@@ -32,9 +32,50 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // The student hotel, Archangelkade 20: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252532': 'archangelkade-20',
+  // Koivistokade 60-82, offices with black decks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252692': 'koivistokade-60',
+  // Rigakade 20, open floors with concrete edges: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249741': 'rigakade-20',
+  // Danzigerbocht 45, workshops with glass towers: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249737': 'danzigerbocht-45',
+  // Danzigerbocht 41, workshops with glass floors: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249736': 'danzigerbocht-41',
+  // Salt, Danzigerbocht 39: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250251': 'danzigerbocht-39',
+  // Houthavenkade 26 block, Houthavens: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247232': 'houthavenkade-26',
+  // Wiborgeiland, the solar house at the head of the island: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247676': 'wiborgeiland-solar',
+  // De Nieuwe Houthaven, Revaleiland: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250187': 'revaleiland-187',
+  // Revaleiland, the red block with the twin shafts: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250186': 'revaleiland-186',
+  // Narva-eiland, north-eastern rows: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252366': 'narva-252366',
+  // Narva-eiland 250155: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250155': 'narva-250155',
+  // Narva-eiland 247037: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247037': 'narva-247037',
+  // Libau-eiland, park side: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012251849': 'libau-park',
+  // Houthavenweg, the gabled block round the raised court: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247551': 'houthavenweg-gables',
+  // Afzelia, five gables between two brick blocks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012253602': 'afzelia-houthavens',
+  // Van Bleiswijkstraat 10 (large recipe): the hand landmark draws its shops, printed glass screens and concrete drums.
+  'ordinary-0363100012110408': 'van-bleiswijkstraat-10',
+  // Het Funen, Cruquiuskade 45-309 (large recipe, ribbon windows): the hand landmark draws its shutters, shopfronts and toothed glass screen.
+  'ordinary-0363100012184743': 'funenpark-427',
+  // Haarlemmerdijk 1 (simple block of October): the hand landmark draws its three street sides with the shops of Albert Heijn and Kaasland.
+  'ordinary-0363100012165204': 'haarlemmerdijk-1',
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',
+  // Hyatt Regency, Sarphatistraat / Spinozastraat 51 (large recipe): one yellow box with plain windows and a blank west end; the hand model
+  // (2026-12-23) draws the splayed brick bays and the three old fronts beside them.
+  'ordinary-0363100012243487': 'sarphati-hyatt',
   // Hotel Arena, 's-Gravesandestraat 51 (large recipe): the hand landmark (lane landmarks-east-20261206) draws the former
   // Sint Elisabeth Gesticht on the same 3DBAG shell with its gables, ridge turret and set-in cross windows.
   'ordinary-0363100012236788': 'hotel-arena',

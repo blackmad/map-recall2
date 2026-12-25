@@ -51,7 +51,8 @@ test('one material per level: every pavement class draws paving, the carriage le
   // Lane road-look-continuity 2026-10-29 (user: "why isn't the grey continuous?"): no brick layer, no asphalt at the
   // sidewalk top; grass stays lawn, a fietsstraat section red, gravel gravel.
   for (const cls of ['foot', 'pedestrian', 'driveway', 'island', 'berm', 'verge', 'square'] as const) {
-    for (const mesh of ['asphalt', 'klinker', 'paving', 'gravel'] as const) assert.equal(surfaceLayer(cls, mesh), 'paving', `${cls}/${mesh}`);
+    // A footpath with a material of its own lies in the green, away from every pavement (build-road-paving.ts, 2026-12-22).
+    for (const mesh of ['asphalt', 'klinker', 'paving', 'gravel'] as const) assert.equal(surfaceLayer(cls, mesh), cls === 'foot' && (mesh === 'asphalt' || mesh === 'gravel') ? mesh : 'paving', `${cls}/${mesh}`);
     assert.equal(surfaceLayer(cls, 'grass'), 'lawn');
   }
   assert.equal(surfaceLayer('parking', 'klinker'), 'klinker');
@@ -110,6 +111,13 @@ test('unsignalised junction (guessed paint on): the side arms give way with teet
   assert.ok(stats.centreDashes >= 4, `dashes ${stats.centreDashes}`);
   const centre = all.filter(c => Math.abs(c[0]) < 0.2);
   assert.ok(centre.length > 0 && centre.every(c => Math.abs(c[1]) > 4 + CENTRE_CUT_M - 0.5), 'no centre dash at the junction');
+});
+
+test('no centre dashes on clinkers (Jan Vrijmanstraat): the asphalt arm has them, the clinker arm of the same road not', () => {
+  const ways = prepareWays([{ id: 1, tags: { highway: 'tertiary' }, g: [[-50, 0], [50, 0]] }], p => p as Vec2);
+  const x = centroids(build([], ways, true).paint).map(c => c[0]);
+  assert.ok(x.length > 0 && Math.min(...x) < -20, 'dashes on the asphalt');
+  assert.ok(x.every(v => v < 4), `a dash on the clinkers at x = ${Math.max(...x).toFixed(1)}`);
 });
 
 test('a one-way arm merging into a road gives way up to that road\'s lane, not across it (Oostertoegang)', () => {

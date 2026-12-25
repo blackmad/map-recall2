@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-40-48",
+ "pand": "0363100012177657",
+ "brief": "scripts/landmarks/haarlemmerdijk-40-48-brief.md",
+ "signature": [
+  "h46-oriel",
+  "h44-oriel",
+  "h48-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 7.9,
+   "centre": [
+    4.888418,
+    52.3822765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 7.6,
+   "centre": [
+    4.8882405,
+    52.382154
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00647",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h46-oriel",
+     "kind": "other",
+     "where": "46: cream Art Nouveau front with a round oriel, a balcony on top and coloured upper lights",
+     "approxSizeM": [
+      5.7,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00648",
+     "how": "cantedBayOn, ironRail"
+    },
+    {
+     "id": "h44-oriel",
+     "kind": "other",
+     "where": "44: square white oriel over three floors between round arches in orange brick",
+     "approxSizeM": [
+      2,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00648",
+     "how": "cantedBayOn, archBand"
+    },
+    {
+     "id": "h48-shop",
+     "kind": "other",
+     "where": "48: black shop front with a bowed window",
+     "approxSizeM": [
+      5.4,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00648",
+     "how": "shopFrame"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

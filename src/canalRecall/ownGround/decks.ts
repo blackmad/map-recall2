@@ -19,11 +19,12 @@ import earcut from 'earcut';
 import { drapeTriangles, emptyMesh, vertex, type MeshArrays } from './drape.js';
 import {
   basculeColour, basculeLeaves, basculeStyle, basculeUnit, basementEnd, BASCULE_TRIM, bridgeFacts, buildKit, flatHintAt, flatKind, FRAME, LATTICE_FRAME, materialOf, measuredKind, registerHint, KIT_BUDGET, KIT_COLOURS,
-  BRIDGE_TOWER, bridgeTower, heelAtEnd, kitAllowance, PORTAL_FIT, singleLeafPlan, SWING, towardCompass, towerTriangles, swingPivot, type BasculeStyle, type BridgeFacts, type FrameLook, type BridgeKind, type KitInput, type KitRow, type RegisterHint, type RGB,
+  BRIDGE_TOWER, bridgeTower, PIER_SPAN_M, heelAtEnd, kitAllowance, PORTAL_FIT, singleLeafPlan, SWING, towardCompass, towerTriangles, swingPivot, type BasculeStyle, type BridgeFacts, type BridgeMaterial, type FrameLook, type BridgeKind, type KitInput, type KitRow, type RegisterHint, type RGB, type KitFeet,
 } from './bridgeKit.js';
 import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
 import { sideWidths } from '../elevation/bridgeDeck.js';
 import { waterOutside, type CrossingTest } from './railingRuns.js';
+import type { Widths } from './deckLine.js';
 import { dryOverpassFacts, isDryOverpass } from './dryOverpasses.js';
 import { DRY_WAY_DECK, HOLE_M } from './wayDecks.js';
 /** How far outside a way deck's edge over a hole the drop is looked for (past the deck's DECK_BLEND_M). */
@@ -266,8 +267,18 @@ export function mouthFacts(facts: BridgeFacts | null, masonry: boolean, waterM: 
   };
 }
 
+/**
+ * A humped canal-belt deck of steel or concrete is girders on brick piers, not a brick arch: of the 159 whose face was read
+ * from the city's photos 110 are steel and 25 brick (BRU0117, BRU0065 from the water). A read family other than steel stays.
+ */
+export function steelFacts(facts: BridgeFacts | null, material: BridgeMaterial, waterM: number): BridgeFacts | null {
+  const steel = facts?.family ? facts.family === 'steel' : material !== 'masonry';
+  if (!steel || facts?.shapes) return facts;
+  return { ...(facts ?? { named: false }), family: 'steel', arches: facts?.arches ?? (waterM <= PIER_SPAN_M ? 1 : waterM <= 60 ? 3 : 5), shapes: ['flat'] };
+}
+
 /** What one measured deck drew (named regressions and the lane report). */
-export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; topRows: number; mouth?: boolean; parapetSides?: [[number, number], [number, number]] }
+export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; topRows: number; mouth?: boolean; parapetSides?: [[number, number], [number, number]]; feet?: KitFeet }
 
 /**
  * One measured deck. `ground` is the relief without decks (for burying the
@@ -275,7 +286,7 @@ export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number
  * deck top and the tops of the side faces follow it exactly). `detail` false
  * is the far ring (LOD 1): the kit's far budget, no railings.
  */
-export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean } = {}): MeshArrays {
+export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: Widths, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean } = {}): MeshArrays {
   const p = deck.profile, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
   const idx: number[] = [];
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) idx.push(i);
@@ -285,6 +296,10 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], [hl, hr] = widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i);
     const L: Vec2 = [p.x[i] + n[0] * hl, p.y[i] + n[1] * hl], R: Vec2 = [p.x[i] - n[0] * hr, p.y[i] - n[1] * hr];
     const z = deck.z[i];
+    // A line laid inside the walk's edge (deckLine.ts) is no nearer to the bank: the water is asked for from the wider of the
+    // two, or the railing stopped where the edge drew back from it (BRU0039's south side).
+    const out = widths?.walked, el = Math.max(hl, out?.left[i] ?? 0), er = Math.max(hr, out?.right[i] ?? 0);
+    const oL: Vec2 = [p.x[i] + n[0] * el, p.y[i] + n[1] * el], oR: Vec2 = [p.x[i] - n[0] * er, p.y[i] - n[1] * er];
     // Past the road's half-width (an outline wider than the road, DeckProfile.sides) the surface there is the canal: the deck's own level.
     const zAt = (q: Vec2, w: number) => (!height ? z : w > hw + 0.01 ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
     return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl), zR: zAt(R, hr),
@@ -293,8 +308,8 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
       // (dryOverpasses.ts), an edge with a drop outside it takes a parapet, as over the water; an edge beside
       // another deck at its level does not.
       ...((isDryOverpass(p.id) || p.under?.some(([a, b]) => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6)) && height
-        ? { oL: height(L[0] + n[0] * HOLE_DROP_PROBE_M, L[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(R[0] - n[0] * HOLE_DROP_PROBE_M, R[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
-        : waterOutside(L, R, n, overWater, plein)) };
+        ? { oL: height(oL[0] + n[0] * HOLE_DROP_PROBE_M, oL[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(oR[0] - n[0] * HOLE_DROP_PROBE_M, oR[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
+        : waterOutside(oL, oR, n, overWater, plein)) };
   });
   // Water spans: the profile's measured water (the pipeline's AHN water) where it has one, else the mask's runs along the centre.
   const runs: [number, number][] = [];
@@ -347,22 +362,23 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const flush = isFlushDeck(deck, onSpan), material = materialOf(p.family, hint);
   const mouth = !isDryOverpass(p.id) && canalMouth(deck, flush, width, hint, widths);
   const baseFacts = dryOverpassFacts(p.id) ?? bridgeFacts(p.id);
-  const facts = mouth ? mouthFacts(baseFacts, material === 'masonry', waterM) : baseFacts;
+  const read = mouth ? mouthFacts(baseFacts, material === 'masonry', waterM) : baseFacts;
   // beltArches (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug): the classic-deck arch rule holds inside the belt only.
   const mid = rows[rows.length >> 1].c;
-  const kind = measuredKind(p.family, width, hump, waterM, hint, facts, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
+  const kind = measuredKind(p.family, width, hump, waterM, hint, read, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
+  const facts = kind === 'arch' ? steelFacts(read, material, waterM) : read;
   const sides = widths ? parapetRuns(deck, widths) : undefined;
   // classicSpan (lane street-leftovers-20261211, feedback fd835ca9): a classic deck the belt rule turned from an arch into a
   // girder spans its water in one, as the 19th/early-20th-century steel decks outside the belt do (the Hennetjesbrug BRU0179).
-  const oneSpan = !!trial.classicSpan && kind === 'girder' && waterM <= CLASSIC_ONE_SPAN_M && measuredKind(p.family, width, hump, waterM, hint, facts) === 'arch';
+  const oneSpan = !!trial.classicSpan && kind === 'girder' && waterM <= CLASSIC_ONE_SPAN_M && measuredKind(p.family, width, hump, waterM, hint, read) === 'arch';
   // A dry overpass: one deck over all of it, its columns on the land side of each water edge, at either side's own station.
   const dry = isDryOverpass(p.id) && p.under?.length ? { columns: ([1, -1] as const).flatMap((end): [number, number][] => {
     const edge = (k: 'wL' | 'wR') => { const w = rows.filter(r => r[k] && spans.some(([a, b]) => r.s > a && r.s < b)); return w.length ? (end > 0 ? w[0].s - 0.8 : w[w.length - 1].s + 0.8) : null; };
     const l = edge('wL'), r = edge('wR');
     return l === null || r === null ? [] : [[l, r]];
   }) } : undefined;
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
-  info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}), ...(k.feet ? { feet: k.feet } : {}) });
   return mesh;
 }
 
@@ -751,6 +767,27 @@ type CrossTest = (x: number, y: number) => boolean;
 const DRAWN_STREET_M = 0.25;
 /** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink within STREET_OVER_TOP_M (0.33 m). */
 const MAX_DEFICIT_M = 0.15;
+/** The deepest a corner of a top goes under the riding surface: over STREET_OVER_TOP_M (0.25 m) the street reads as another level. */
+const MAX_TOP_SINK_M = 0.24;
+/**
+ * Between its corners a top's triangle is a straight chord, and the street on the side of a narrow hump is a hollow under
+ * it: the corners lay under the street, the grey between them up to 20 cm over the bricks (12.5 m² on OSM7039534,
+ * 52.351181, 4.999131). The corners of such a triangle go down by what its middle stands over the street.
+ */
+function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): void {
+  const P = top.positions, I = top.indices, down = new Map<number, number>();
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3];
+    let over = 0;
+    for (const [u, v] of [[1 / 3, 1 / 3], [0.5, 0], [0, 0.5], [0.5, 0.5]] as const) {
+      const w = 1 - u - v, x = P[a] * w + P[b] * u + P[c] * v, y = P[a + 1] * w + P[b + 1] * u + P[c + 1] * v, street = drawn(x, y);
+      if (street === -Infinity || street < height(x, y) - DRAWN_STREET_M) continue;
+      over = Math.max(over, P[a + 2] * w + P[b + 2] * u + P[c + 2] * v - street + 0.01);
+    }
+    if (over > 0.01) for (const v of [a, b, c]) down.set(v, Math.max(down.get(v) ?? 0, over));
+  }
+  for (const [v, d] of down) P[v + 2] = Math.min(P[v + 2], Math.max(P[v + 2] - d, height(P[v], P[v + 1]) - MAX_TOP_SINK_M));
+}
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
  * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
@@ -760,7 +797,7 @@ const MAX_DEFICIT_M = 0.15;
  * corner over it. Where paving lies on every side it goes COVERED_DEEP_M down, and where `drawn` shows the street itself
  * sits lower than the riding surface it sinks further by that deficit (up to MAX_DEFICIT_M).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn, /** Also under the street between the corners (sinkUnderChords): not on a deck over dry land, whose end it pulled 7 to 14 cm under the road that meets it (Overschiestraat 52.343444, 4.840884). */ chords = true): number {
   let n = 0;
   const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
@@ -797,6 +834,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
+  if (drawn && chords) sinkUnderChords(top, height, drawn);
   return n;
 }
 
@@ -1028,20 +1066,63 @@ const FLAT_FREEBOARD_M = 1.8;
  * e2e 2026-10-14). The quay walls skip shores in here.
  */
 export function underDeck(decks: readonly DeckSurface[], inset = 1.5, pad = 2): (x: number, y: number) => boolean {
+  const over = deckOver(decks, inset, pad);
+  return (x, y) => !!over(x, y);
+}
+
+/**
+ * Under a beam bridge's deck, a shore across the bridge's axis (n: its normal) is the bank the deck lands on: its wall is
+ * seen beside and under the slab (Prins Hendrikkade, BRU0486: 8 m of sky there). A shore along the axis is where the
+ * extract's water stops at the bridge's face, and an arch bridge's kit has its own abutments.
+ */
+export function bankUnderDeck(decks: readonly DeckSurface[]): (x: number, y: number, nx: number, ny: number) => boolean {
+  const over = deckOver(decks, 1.5, 2);
+  return (x, y, nx, ny) => { const o = over(x, y); return !!o && o.deck.profile.family !== 'masonry-arch' && Math.abs(nx * o.axis[0] + ny * o.axis[1]) > BANK_ACROSS_MIN; };
+}
+/** Within 45 degrees of square to the bridge. */
+const BANK_ACROSS_MIN = Math.SQRT1_2;
+
+/** The deck whose corridor over the water (see underDeck) holds a point, and its unit axis there. */
+function deckOver(decks: readonly DeckSurface[], inset: number, pad: number): (x: number, y: number) => { deck: DeckSurface; axis: Vec2 } | null {
   const boxes = decks.map(d => d.profile.bbox);
   return (x, y) => {
     for (let k = 0; k < decks.length; k++) {
       const b = boxes[k];
       if (x < b[0] - 30 || x > b[2] + 30 || y < b[1] - 30 || y > b[3] + 30) continue;
-      const p = decks[k].profile, ext = p.water ?? p.deck;
+      // The bridge itself: its ramps (surface.ts rampEnds) are ground, and the quay goes on beside them.
+      const p = decks[k].profile, core = p.ramped ? p.core : undefined, ext = p.water ?? core ?? p.deck;
       let best = -1, bd = Infinity;
       for (let i = 0; i < p.s.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < bd) { bd = d; best = i; } }
       if (best < 0 || p.s[best] < ext[0] + inset || p.s[best] > ext[1] - inset) continue;
       // Which side of the road line, and that side's half-width (DeckProfile.sides).
-      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [hl, hr] = sideWidths(p, best);
-      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return true;
+      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [wl, wr] = sideWidths(p, best);
+      // A ramp takes the bridge's surveyed width over its first station; the terrace beside it kept no quay (Doelensluis).
+      const ramp = core && (p.s[best] < core[0] || p.s[best] > core[1]), hl = ramp ? Math.min(wl, p.halfWidth[best]) : wl, hr = ramp ? Math.min(wr, p.halfWidth[best]) : wr;
+      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return { deck: decks[k], axis: [dx / l, dy / l] };
     }
-    return false;
+    return null;
+  };
+}
+
+/** The widest deck a canal is followed under, m (Torensluis is 42 m wide). */
+export const DECK_ACROSS_MAX_M = 60;
+
+/**
+ * What to do with a quay wall under a bridge: `false` draws it whole (not under a deck), `true` leaves it out (the
+ * canal goes on behind it: a shore the water polygons drew across the canal at the bridge's face), 'under' draws it up
+ * into the deck. `underDeck` alone left out every shore in the corridor, real banks too: where the bridge's own
+ * abutment stands further in, the sky showed under its edge (BRU0096, Prinsengracht at the Leidsegracht, 2026-12-23).
+ */
+export function quayUnderDeck(under: (x: number, y: number) => boolean, overWater: (x: number, y: number) => boolean): (x: number, y: number, nx: number, ny: number) => boolean | 'under' {
+  return (x, y, nx, ny) => {
+    if (!under(x, y)) return false;
+    // The first metre is the shore's own ragged line.
+    for (let d = 1.5; d <= DECK_ACROSS_MAX_M; d++) {
+      const px = x + nx * d, py = y + ny * d;
+      if (overWater(px, py)) return true;
+      if (!under(px, py)) return overWater(px + nx * 1.5, py + ny * 1.5) ? true : 'under';
+    }
+    return 'under';
   };
 }
 

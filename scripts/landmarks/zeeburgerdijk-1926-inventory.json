@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-1926",
+ "pand": "0363100012081365",
+ "brief": "scripts/landmarks/zeeburgerdijk-1926-brief.md",
+ "signature": [
+  "white-band",
+  "white-triangles",
+  "round-corner",
+  "green-storey"
+ ],
+ "walls": [
+  {
+   "tag": "w01-0",
+   "bearing": 0,
+   "lengthM": 15.4,
+   "centre": [
+    4.939158,
+    52.366025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01057",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-band",
+     "kind": "other",
+     "where": "white band with grey bars over brown brick shop fronts",
+     "approxSizeM": [
+      29,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01057",
+     "how": "tier and slabs"
+    },
+    {
+     "id": "white-triangles",
+     "kind": "other",
+     "where": "three white triangles beside the windows",
+     "approxSizeM": [
+      0.9,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01057",
+     "how": "closed strips"
+    },
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "round brick corner with one window a floor",
+     "approxSizeM": [
+      3.1,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01057",
+     "how": "three short sides"
+    },
+    {
+     "id": "green-storey",
+     "kind": "other",
+     "where": "pale green top storey set back on the old school",
+     "approxSizeM": [
+      25,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01057",
+     "how": "tier"
+    }
+   ]
+  },
+  {
+   "tag": "w02-89",
+   "bearing": 89,
+   "lengthM": 7.5,
+   "centre": [
+    4.939299,
+    52.3659765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00455",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-89",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01057",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

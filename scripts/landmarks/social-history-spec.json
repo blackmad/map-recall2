@@ -33,6 +33,50 @@
     "sourceUrl": "https://www.atelierpro.nl/projecten/internationaal-instituut-voor-sociale-geschiedenis",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free reconstruction of the1961 concrete cocoa warehouse transformed by AtelierPRO in1989; off-white vertical ribs, blind archives, raised entrance, library cantilever, tall harbour atrium and rounded glass pavilion. No imported meshes or image pixels. Exact BAG/OSM suppression preserves the adjacent historic warehouse and waterfront."
-  }
+    "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): ribbed concrete panels, the name band on round columns, the entrance steps, the window band along the water, the tall glass hall, the red-capped lobby and the red spiral stair."
+  },
+  "materialOverrides": {
+    "concrete": "#ddd6c8",
+    "stone": "#8d8078",
+    "brick": "#7c7672",
+    "ochre": "#4d4542",
+    "frame": "#393a3c",
+    "white": "#e6e6e2",
+    "glass": "#56666f",
+    "slate": "#6d7073",
+    "red": "#7f2434",
+    "green": "#9aa1a9",
+    "bronze": "#8a8f92",
+    "copper": "#6e7a4c",
+    "pink": "#e6e6e2"
+  },
+  "standoffDecks": [
+    {
+      "bearing": 180,
+      "span": [
+        [
+          -14.6,
+          -13.7
+        ],
+        [
+          32.0,
+          -14.2
+        ]
+      ],
+      "reach": 5.2,
+      "lateral": true,
+      "evidence": "TMX7316010203-001587_pano_0000_001572 and 001575 (Gemeente Amsterdam, CC BY 4.0): the first-floor window band overhangs the pavement by four metres with nothing under it; BAG counts it in the outline."
+    }
+  ],
+  "detachedStructures": [
+    {
+      "box": [
+        -41.6,
+        -10.9,
+        -38.3,
+        -7.5
+      ],
+      "evidence": "TMX7316010203-001475_pano_0003_000585 (Gemeente Amsterdam, CC BY 4.0): red spiral fire stair standing before the west wall."
+    }
+  ]
 }

@@ -1,0 +1,23 @@
+{
+  "id": "hugo-de-groot-68",
+  "pand": "0363100012236745",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Tweede Hugo de Grootstraat 58-80 with Kringloop West, Koffie Bar Prut and Cafe Marktzicht; Gillis van Ledenberchstraat 132-136; the BAG lists 41 verblijfsobjecten",
+    "bouwjaar": 1933,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: names lettered on the panoramas of 2025-06-17"
+  },
+  "streetNAP": 0.528,
+  "partyWallBearings": [
+    113,
+    293,
+    28,
+    298
+  ],
+  "partyWallNote": "The north-west wing and the east end adjoin their neighbours (BAG tiles).",
+  "zeroAt": [
+    4.87107,
+    52.3752
+  ]
+}

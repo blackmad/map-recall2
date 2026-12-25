@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-1889",
+ "pand": "0363100012159385",
+ "brief": "scripts/landmarks/zeeburgerdijk-1889-brief.md",
+ "signature": [
+  "cream-cornice",
+  "hoist-dormers",
+  "wall-anchors",
+  "cafe-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-267",
+   "bearing": 267,
+   "lengthM": 13,
+   "centre": [
+    4.926994,
+    52.3660745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00743",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00976",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-176",
+   "bearing": 176,
+   "lengthM": 6.6,
+   "centre": [
+    4.927048,
+    52.366018
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00976",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-cornice",
+     "kind": "other",
+     "where": "deep cream cornice with brackets over the whole row",
+     "approxSizeM": [
+      5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00976",
+     "how": "slabs"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "cream dormers with a hoisting beam under a red pointed roof",
+     "approxSizeM": [
+      1.25,
+      1.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00976",
+     "how": "lidDormer()"
+    },
+    {
+     "id": "wall-anchors",
+     "kind": "other",
+     "where": "black arches and wall anchors over the windows",
+     "approxSizeM": [
+      1.3,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00976",
+     "how": "closed trim"
+    },
+    {
+     "id": "cafe-corner",
+     "kind": "other",
+     "where": "grey fascia and wide dark-framed cafe windows round the corner",
+     "approxSizeM": [
+      6.5,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00976",
+     "how": "openings and slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-356",
+   "bearing": 356,
+   "lengthM": 6.5,
+   "centre": [
+    4.9270355,
+    52.366135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

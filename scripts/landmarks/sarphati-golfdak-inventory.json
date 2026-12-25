@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-golfdak",
+ "pand": "0363100012182841",
+ "brief": "scripts/landmarks/sarphati-golfdak-brief.md",
+ "signature": [
+  "sagging-lid",
+  "glass-floors",
+  "striped-bands",
+  "set-back-shop",
+  "roof-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 6.4,
+   "centre": [
+    4.907189,
+    52.360703
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 6.4,
+   "centre": [
+    4.90711,
+    52.360846
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03078",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sagging-lid",
+     "kind": "other",
+     "where": "roof lid that sags in the middle",
+     "approxSizeM": [
+      6.5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03078",
+     "how": "extrude()"
+    },
+    {
+     "id": "glass-floors",
+     "kind": "other",
+     "where": "four floors of glass in uneven parts",
+     "approxSizeM": [
+      6.3,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03078",
+     "how": "openings"
+    },
+    {
+     "id": "striped-bands",
+     "kind": "other",
+     "where": "pale bands with dark bars between the floors",
+     "approxSizeM": [
+      6.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03078",
+     "how": "slabs"
+    },
+    {
+     "id": "set-back-shop",
+     "kind": "other",
+     "where": "shop front set back between two piers",
+     "approxSizeM": [
+      6.4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03078",
+     "how": "tier()"
+    },
+    {
+     "id": "roof-floor",
+     "kind": "other",
+     "where": "set-back top floor",
+     "approxSizeM": [
+      6.4,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03078",
+     "how": "tier()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

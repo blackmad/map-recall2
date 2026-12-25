@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "karlskrona-hof",
+ "pand": "0363100100091337",
+ "brief": "scripts/landmarks/karlskrona-hof-brief.md",
+ "signature": [
+  "karlskrona-waves",
+  "karlskrona-passage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-16",
+   "bearing": 16,
+   "lengthM": 45.1,
+   "centre": [
+    4.8835645,
+    52.391896
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00043",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "karlskrona-waves",
+     "kind": "other",
+     "where": "waving brick front with round windows and cream chequered belts",
+     "approxSizeM": [
+      50,
+      13.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_10-48-55_00043",
+     "how": "bay() and belts"
+    },
+    {
+     "id": "karlskrona-passage",
+     "kind": "other",
+     "where": "open passage two storeys high from the road to the yard",
+     "approxSizeM": [
+      8.5,
+      5.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_10-48-55_00043",
+     "how": "buildMass passage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-196",
+   "bearing": 196,
+   "lengthM": 31.5,
+   "centre": [
+    4.8834385,
+    52.3918315
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000237",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 25.3,
+   "centre": [
+    4.883519,
+    52.3917195
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000171",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 9.2,
+   "centre": [
+    4.8829825,
+    52.3917645
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000226",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-230",
+   "bearing": 230,
+   "lengthM": 9,
+   "centre": [
+    4.88326,
+    52.391564
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00586",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-140",
+   "bearing": 140,
+   "lengthM": 7.5,
+   "centre": [
+    4.883174,
+    52.3918485
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0001_000004",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-320",
+   "bearing": 320,
+   "lengthM": 6,
+   "centre": [
+    4.883253,
+    52.3916505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

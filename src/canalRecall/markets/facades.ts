@@ -10,7 +10,7 @@
  *
  * Facades are BGT pand polygons (PDOK OGC API, CC0), the same outline the game's buildings stand on.
  */
-import { STALL } from './stallKit.js';
+import { STAND_PARTS, STALL } from './stallKit.js';
 import type { LngLat, MarketInstance } from './placer.js';
 
 /** Minimum gap (m) from any part of a stall (canvas, parasol, counter, crates) to a house front. */
@@ -80,7 +80,7 @@ export function facadeClearances(instances: readonly MarketInstance[], rings: re
   const out: FacadeHit[] = [];
   for (const i of instances) {
     const isVan = i.part === 'van';
-    if (!isVan && i.part !== 'stall-frame' && i.part !== 'stall-table' && i.part !== 'stall-bare') continue;
+    if (!isVan && !STAND_PARTS.has(i.part) && i.part !== 'stall-bare') continue;
     if (isVan && !vanReach) continue;
     out.push({ stall: i.stall, distM: +footprintToFacades(isVan ? vanReach!(i) : stallReach(i), rings).toFixed(2) });
   }

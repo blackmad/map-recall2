@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-west",
+ "pand": "0363100012151809",
+ "brief": "scripts/landmarks/bolstraat-1986-west-brief.md",
+ "signature": [
+  "stair-glass",
+  "curved-balconies",
+  "shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 11.4,
+   "centre": [
+    4.891865,
+    52.350469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01843",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass set back between the balconies",
+     "approxSizeM": [
+      2.6,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01843",
+     "how": "notch and tall opening"
+    },
+    {
+     "id": "curved-balconies",
+     "kind": "other",
+     "where": "pale concrete balconies with a curved end beside the stair",
+     "approxSizeM": [
+      4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01843",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "shop fronts below the flats",
+     "approxSizeM": [
+      5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01843",
+     "how": "openings with shop glass"
+    }
+   ]
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 8.3,
+   "centre": [
+    4.891796,
+    52.350399
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01839",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-275",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01843",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.891988,
+    52.350499
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-95",
+   "bearing": 95,
+   "lengthM": 4,
+   "centre": [
+    4.8919555,
+    52.350372
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

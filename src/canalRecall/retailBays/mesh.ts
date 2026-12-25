@@ -59,7 +59,7 @@ const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const 
  *  a fixed-word look lettered its trade word on every window (PHONE x19); now nothing is lettered (`span.word` null)
  *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
 function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
-  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
+  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, quietSign: true, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
   // The business is still known to the bay's room: without it a named shop's second window was another, nameless shop.
   const word = (f.chain as { word?: string } | undefined)?.word ?? f.word;
   return tenants ? { ...q, bayWindow: `w${k}`, ...(word && oneShopOn() ? { shopWord: word } : {}) } : q;
@@ -79,7 +79,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // The pand's own row among its units: same template and word, or (lane bay-tenants) the unit with no word, which
   // template-units.ts writes only for the own row; its sign word may have come since from the extract's `names`
   // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
-  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word));
+  // An empty shop has no word either, but it is never the row's business (Bos en Lommerweg 357: a second bakery).
+  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word && u.template !== 'vacant'));
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
   const tenants = bayTenantsOn() && !!front?.units?.length;
   const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];
@@ -115,13 +116,13 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     if (best) { e.pieces = [{ key: best.key, u: best.u, s0: 0, s1: bayLengthM(e.bay) }]; changed = true; }
     }
   }
-  // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit)
-  // carries the word, logo and door; its other pieces are its windows.
+  // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit;
+  // one that may have a door goes first) carries the word, logo and door; its other pieces are its windows.
   const signOf = new Map<string, { k: number; j: number; d: number }>();
   for (const { bay, k, pieces } of plan) pieces.forEach((p, j) => {
     if (p.key === 'vacant' || p.key === 'legacy') return;
     const m = pointOnBay(bay, (p.s0 + p.s1) / 2);
-    const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0);
+    const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0) + (bay.door === false ? 1000 : 0);
     const best = signOf.get(p.key);
     if (!best || d < best.d) signOf.set(p.key, { k, j, d });
   });
@@ -138,8 +139,9 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     else if (d < same.d) Object.assign(same, { k, j, d });
   });
   for (const { bay, k, pieces } of plan) {
-    // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
-    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : Math.max(bay.y0, bay.floorM ?? bay.y0), sill = raised ? { sillM: bay.y0 } : {};
+    // A raised bay: drawn from the pavement before it (pavementM, else 0; the storey to the lintel) on its sill.
+    const foot = bay.pavementM ?? 0, raised = bay.y0 - foot >= RAISED_BAY_SILL_M;
+    const y0 = raised ? foot : Math.max(bay.y0, bay.floorM ?? bay.y0), sill = raised ? { sillM: bay.y0 - foot } : {};
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.
@@ -162,7 +164,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
         if (doorless) f = { ...f, noDoor: true };
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
-      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k, shop: p.key });
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.glass ? { glass: { ...bay.glass, ...(bay.glass.headM !== undefined ? { headM: bay.glass.headM + foot - y0 } : {}) } } : {}), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k, shop: p.key });
     });
   }
   return out;

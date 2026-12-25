@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import sharp from 'sharp';
-import type { Cam, Device, Pose } from './options.ts';
+import type { Cam, Device, Options, Pose } from './options.ts';
 import { holesInShot, holesNote, SKY_MARK, type Holes } from './holes.ts';
 import type { Site } from './site.ts';
 
@@ -46,6 +46,8 @@ function preparePage({ clock, ratio }: { clock: number; ratio: number }): void {
     constructor(...args: unknown[]) { if (args.length) super(...(args as [number])); else super(Real.now() + offset); }
     static now(): number { return Real.now() + offset; }
   };
+  // Canal ripples drift with the clock (ownGround/canalSurfaces.ts): two shots of a canal would never agree.
+  w.__canalRecallStillWater = true;
   // Trees compile in idle time, which a busy machine never has: they came minutes late.
   w.requestIdleCallback = (run: (d: { didTimeout: boolean; timeRemaining(): number }) => void) => setTimeout(() => { const end = performance.now() + 12; run({ didTimeout: false, timeRemaining: () => Math.max(0, end - performance.now()) }); }, 4);
   w.cancelIdleCallback = (id: number) => clearTimeout(id);
@@ -78,7 +80,7 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
 }
 
 export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
 
 export class Ride {
   private readonly errors: string[] = [];
@@ -114,6 +116,8 @@ export class Ride {
       if (boat) g.travelMode = 'boat';
       g.player.handleInput = () => {};
       g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
+      // The boat's own guards sail it back to a mapped fairway: a pose close to the quay turned into a picture from the street.
+      if (boat) { g._boatFitsRenderedWater = () => true; g._updateBoundaryCollisions = () => {}; }
       g._updateCanalQuiz = () => {}; g._updateBridgeQuiz = () => {};
       // The bundle's exports are getters: swap the global for a copy whose guards leave the rider alone.
       if (w.CanalRecallCar) w.CanalRecallCar = { ...w.CanalRecallCar, constrainCarToRoad: () => 'on-road', trackDeadEnd: () => false };
@@ -143,7 +147,7 @@ export class Ride {
       const vm = (window as any).canalRecallGame.vectorMap, w = vm.worldSettled(), tb = vm._threeBuildings, t = vm._inventoryTrees;
       const trees = !!t && (t.busy ? t.busy() : !!(t.enabled && (!t.ready || t.pending?.size || t.queue?.length || t.cellJob || t.cellQueue?.length || t.handoff || t.rebuilds?.pending)));
       vm.host?.triggerRepaint?.();
-      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : [])], buildings: tb?.stats?.().buildings ?? null };
+      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : []), ...((window as any).__canalPlanting?.busy ? ['planting'] : [])], buildings: tb?.stats?.().buildings ?? null };
     });
     if (this.o.site.traffic().idleMs < 1500) now.pending.push('downloads');
     return now as { pending: string[]; buildings: number | null };
@@ -164,6 +168,19 @@ export class Ride {
     return last.pending.length ? last : { ...last, pending: ['the building count'] };
   }
 
+  /** Click a point of the world where it is drawn; false when it is off the screen. */
+  private async tap([lat, lng, heightM]: [number, number, number]): Promise<boolean> {
+    const at = await this.page.evaluate(({ lat, lng, heightM }) => {
+      const g = (window as any).canalRecallGame, vm = g.vectorMap, ground = vm._ownGround?.ready ? Number(vm._ownGround.heightAt([lng, lat])) || 0 : 0;
+      const p = vm.cameraMap.camera.project([lng, lat], ground + heightM), rect = g.canvas.getBoundingClientRect(), view = vm.host.viewport();
+      return p.depth > 0 ? { x: rect.left + p.x * rect.width / view.width, y: rect.top + p.y * rect.height / view.height, w: rect.width, h: rect.height } : null;
+    }, { lat, lng, heightM });
+    if (!at || at.x < 0 || at.y < 0 || at.x > at.w || at.y > at.h) return false;
+    await this.page.mouse.click(at.x, at.y);
+    await this.page.waitForTimeout(1500);
+    return true;
+  }
+
   /** Draw at this pixel ratio while loading; null is the screen's own, with live shadows, for the picture. */
   private pixelRatio(ratio: number | null): Promise<void> {
     return this.page.evaluate(r => { const w = window as any, h = w.canalRecallGame.vectorMap.host; h.setPixelRatio(r ?? w.__frameRatio); w.__frameLoading = r !== null; h.triggerRepaint(); }, ratio);
@@ -181,7 +198,7 @@ export class Ride {
       return { pitch: c.pitch as number, vfov: c.fovDeg as number };
     }, [...SKY_MARK]);
     if (!view) return null;
-    try { return await holesInShot(await this.page.screenshot({ type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
+    try { return await holesInShot(await this.page.screenshot({ timeout: 180_000, type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
   }
 
   async shoot(p: Pose): Promise<Shot> {
@@ -198,12 +215,13 @@ export class Ride {
     if (placed.offStreetM !== null && placed.offStreetM > 3) notes.push(`stands ${placed.offStreetM.toFixed(0)} m off the nearest street`);
     const loaded = await this.settle(deadline);
     await this.pixelRatio(null);
+    if (this.o.tap && !await this.tap(this.o.tap)) problems.push('the point to click is not on the screen');
     // The first shot only shows what was still coming: keep the one that matches the shot before it.
-    let state = loaded.pending.length ? loaded : await this.settle(deadline), image = await this.page.screenshot({ type: 'png' }), small = await thumb(image), moved = 1;
+    let state = loaded.pending.length ? loaded : await this.settle(deadline), image = await this.page.screenshot({ timeout: 180_000, type: 'png' }), small = await thumb(image), moved = 1;
     for (let k = 1; k < MAX_SHOTS && moved > STILL_SHARE && !state.pending.length; k++) {
       await this.page.waitForTimeout(2000);
       state = await this.settle(deadline);
-      image = await this.page.screenshot({ type: 'png' });
+      image = await this.page.screenshot({ timeout: 180_000, type: 'png' });
       const next = await thumb(image);
       moved = changedShare(small, next);
       small = next;

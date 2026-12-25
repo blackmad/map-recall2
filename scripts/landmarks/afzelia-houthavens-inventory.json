@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "afzelia-houthavens",
+ "pand": "0363100012253602",
+ "brief": "scripts/landmarks/afzelia-houthavens-brief.md",
+ "signature": [
+  "afzelia-houthavens-gables",
+  "afzelia-houthavens-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 41.3,
+   "centre": [
+    4.8801675,
+    52.394989
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000277_pano_0001_001518",
+   "capturedAt": "2017-04-24",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 28.2,
+   "centre": [
+    4.8798525,
+    52.3949605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02774",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "afzelia-houthavens-gables",
+     "kind": "other",
+     "where": "five spout gables in two designs with relief arches",
+     "approxSizeM": [
+      41,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0000_000507",
+     "how": "RED1, RED2 and DARK in buildRow"
+    },
+    {
+     "id": "afzelia-houthavens-corner",
+     "kind": "other",
+     "where": "open corner loggias and stacked loggias of the red-brown block",
+     "approxSizeM": [
+      20,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0000_000507",
+     "how": "notched mass with slabs and rails"
+    }
+   ]
+  },
+  {
+   "tag": "w03-231",
+   "bearing": 231,
+   "lengthM": 20.3,
+   "centre": [
+    4.8797895,
+    52.394809
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00956",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-139",
+   "bearing": 139,
+   "lengthM": 12,
+   "centre": [
+    4.8799515,
+    52.3947745
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00962",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-140",
+   "bearing": 140,
+   "lengthM": 12,
+   "centre": [
+    4.88055,
+    52.395085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-230",
+   "bearing": 230,
+   "lengthM": 8.7,
+   "centre": [
+    4.8804415,
+    52.39508
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02777",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-50",
+   "bearing": 50,
+   "lengthM": 8.6,
+   "centre": [
+    4.879977,
+    52.3948395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02778",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-320",
+   "bearing": 320,
+   "lengthM": 8.4,
+   "centre": [
+    4.8801545,
+    52.3951165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02779",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-320",
+   "bearing": 320,
+   "lengthM": 8.3,
+   "centre": [
+    4.8800595,
+    52.395067
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02778",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w10-320",
+   "bearing": 320,
+   "lengthM": 8.2,
+   "centre": [
+    4.880249,
+    52.395166
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02782",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w11-320",
+   "bearing": 320,
+   "lengthM": 7.9,
+   "centre": [
+    4.88034,
+    52.395214
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02783",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

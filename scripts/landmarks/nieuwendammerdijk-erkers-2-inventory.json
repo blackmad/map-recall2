@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-erkers-2",
+ "pand": "0363100012096027",
+ "brief": "scripts/landmarks/nieuwendammerdijk-erkers-2-brief.md",
+ "signature": [
+  "bay",
+  "white-eave",
+  "doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 5.5,
+   "centre": [
+    4.948962,
+    52.386679
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "bay",
+     "kind": "other",
+     "where": "street side: brick bay with white windows all round and a white rim, one a house",
+     "approxSizeM": [
+      2.65,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00614",
+     "how": "erker()"
+    },
+    {
+     "id": "white-eave",
+     "kind": "other",
+     "where": "street side: broad white eave under an orange tile roof",
+     "approxSizeM": [
+      27,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00614",
+     "how": "prism and pitched()"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "street side: doors in different colours with a top light",
+     "approxSizeM": [
+      1,
+      2.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00614",
+     "how": "openings"
+    }
+   ],
+   "note": "the only outer wall the brief lists is the garden side; the items are on the street side"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

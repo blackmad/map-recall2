@@ -28,7 +28,7 @@ test('the published shop extract carries every ride-note fix (re-run scripts/ret
   assert.equal(JSON.stringify(ext), before, 'applying the fixes again changed the extract');
   for (const f of NOTE_FIXES) {
     const r = ext.buildings[f.pand];
-    if (f.row) assert.deepEqual([ext.templates[r[0]], r[3], ext.names[f.pand]], [f.row.template, f.row.word, f.row.word.startsWith('@') ? undefined : f.row.word], `${f.note} ${f.place}`);
+    if (f.row) assert.deepEqual([ext.templates[r[0]], r[3], ext.names[f.pand]], [f.row.template, f.row.word, !f.row.word || f.row.word.startsWith('@') ? undefined : f.row.word], `${f.note} ${f.place}`);
     if (f.refine) assert.equal(ext.refine[f.pand], f.refine, f.note);
     if (f.layout) assert.deepEqual(ext.units[f.pand].map((u: unknown[]) => [ext.templates[u[0] as number], ...u.slice(1)]), f.layout.map(u => [u.template, ...u.s, u.word]), `${f.note} layout`);
   }
@@ -168,8 +168,9 @@ test('Mr Meat / Bank Hotel (1c43a774): glass names fit one pane or split cleanly
   }
 });
 
-test('Bikes pavement lift (3f050446): PROP_PAVEMENT_LIFT_M covers SIDEWALK_TOP + DRAPE_TOL.foot.float', () => {
-  assert.ok(PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP + DRAPE_TOL.foot.float - 1e-9);
+test('Bikes pavement lift (3f050446): the props stand on the pavement, and over a hollow a tyre sinks 2 cm at most', () => {
+  // The shop of the note stood 15 cm under its own pavement; ownGround/shopBase.test.ts pins that.
+  assert.ok(PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP && PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP + DRAPE_TOL.foot.float - 0.02 - 1e-9);
 });
 
 test('See-through bay census fix: redLight shop with cell-glass cuts still emits matching cellRooms', () => {

@@ -26,7 +26,9 @@ export const LOD1_MAX_TEXTURE_SIZE = 256;
  * onto the window edges and the 119 m wall went see-through (integrator review 2026-10-16). 0.001 (0.43 m) keeps every band
  * and pier: 42,807 -> 14,278 triangles, 185 kB. (A locked border also kept it solid but stopped at 31k triangles.)
  */
-export const LOD1_MAX_ERROR_BY_ID: Readonly<Record<string, number>> = {'centraal-station': 0.001};
+export const LOD1_MAX_ERROR_BY_ID: Readonly<Record<string, number>> = {'centraal-station': 0.001,
+  // De Gooyer (2026-12-23): sail lattice, rails and gallery struts are 7-16 cm thick.
+  'de-gooyer': 0.001};
 
 /** meshoptimizer settings for one model's lod1. */
 export function lod1SimplifyOptions(id: string): {ratio: number; error: number} {
@@ -149,19 +151,96 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
+  'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
+  // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
+  'afzelia-houthavens': 420, 'stettineiland-noordwest-oost': 700, 'stettineiland-noordwest-west': 700, 'stettineiland-zuidoost-oost': 700, 'stettineiland-zuidoost-west': 700, 'blok0-ij4you': 420, 'de-rede': 420, 'haparanda': 420, 'haparandadam-2': 420, 'haparandaweg-247357': 420,
+  'haparandaweg-746-786': 420, 'haparandaweg-788-868': 420, 'haparandaweg-870-900': 420, 'haparandaweg-902-950': 420, 'haparandaweg-930-942': 420, 'haparandaweg-952-1002': 420,
+  'haparandaweg-dok': 420, 'houthavenkade-26': 420, 'houthavenkade-45-51': 420, 'houthavenweg-gables': 420, 'karlskrona-hof': 420, 'libau-loodsen': 420,
+  'libau-noord-oost': 420, 'libau-noord-west': 420, 'libau-park': 420, 'libau-zuid': 420, 'memel-153': 420, 'memel-west': 420,
+  'narva-247036': 420, 'narva-247037': 420, 'narva-247038': 420, 'narva-250155': 1000, 'narva-250156': 1000, 'narva-252366': 420,
+  'revaleiland-121': 420, 'revaleiland-186': 420, 'revaleiland-187': 420, 'revaleiland-school': 420, 'stettineiland-north': 420, 'stettineiland-south': 420,
+  'wiborgeiland-76': 420, 'wiborgeiland-solar': 420,
+  // a round drum (2026-12-23)
+  'badhuistheater': 180,
+  // Monk's shared factory with its photographed fronts (2026-12-25)
+  'monk-amsterdam': 550,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
-  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
+  // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average
+  'kalvertoren': 560, 'arti-et-amicitiae': 230, 'rokin-plaza': 430,
+  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 550, 'sportstraat-gratama-oost': 600,
+  // Waterlooplein 131 (2026-12-22): 40 KB at the default cap, over the lod2 average budget
+  'waterlooplein-131': 700, 'hugo-de-groot-68': 450, 'zeeburgerpad-94': 300, 'spaarndammerdijk-3': 500, 'overtoom-2': 500, 'tweede-nassaustraat-23': 500, 'overtoom-120': 500, 'bilderdijkstraat-37': 600, 'willem-de-zwijgerlaan-17': 500, 'bos-en-lommerplein-1': 500, 'gerrit-van-der-veenstraat-57': 500, 'wolvenstraat-32': 600, 'weteringschans-113': 600, 'haarlemmerdijk-1': 500, 'bilderdijkstraat-91': 500, 'funenpark-427': 350, 'molukkenstraat-190': 400, 'draaierweg-9': 400, 'nobelweg-27': 400, 'soerabajastraat-4': 400, 'van-bleiswijkstraat-10': 500,
+  // Fronts of cut-in windows between neighbours (2026-12-23): 16-20 KB each at the default cap.
+  'felix-meritis': 850, 'tuschinski': 700, 'he-hua-temple': 700, 'rembrandt-house': 340, 'singelkerk': 340, 'haarlemmerpoort': 300, 'de-kroon-rembrandtplein': 850, 'muntplein-1': 270, 'huis-de-pinto': 260, 'willet-holthuysen': 300, 'scheltema': 220, 'de-gooyer': 600, 'van-gogh-museum': 400, 'sint-olofskapel': 380,
+  'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
+  // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
+  'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
+  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'ferdinand-bolstraat-93': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+  // Admiraal de Ruijterweg, the same kind of row
+  'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
+  'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
+  'adr-62-72': 320, 'adr-65-71': 320, 'adr-73-77': 320, 'adr-74-82': 320, 'adr-98-116': 320, 'adr-99-109': 320,
+  'ove-306-318': 320, 'ove-320-332': 320, 'ove-334-344': 320, 'ove-346-356': 320, 'ove-200-210': 320, 'ove-212-222': 320,
+  'ove-224-248': 320, 'ove-250-262': 320, 'ove-264-276': 320, 'ove-278-298': 320,
+  'ove-390-398': 320, 'ove-400-412': 320, 'ove-414-426': 320, 'ove-428-442': 320, 'ove-444-458': 320, 'ove-460-474': 320,
+  'ove-476-486': 320, 'ove-488-494': 320, 'ove-496-498': 320, 'ove-500-522': 320, 'ove-524-546': 320, 'ove-548-556': 320,
+  'ove-558-576': 320,
+  'bol-2-8': 320, 'bol-16-18': 320, 'bol-28-38': 320, 'bol-46-48': 320, 'bol-58-60': 320, 'bol-7-9': 320,
+  'bol-13-19': 320, 'bol-23-29': 320, 'bol-33-43': 320, 'bol-47-49': 320, 'bol-98-102': 320, 'bol-106-108': 320,
+  'bol-114-116': 320, 'bol-132-134': 320, 'bol-140-142': 320, 'bol-166-168': 320, 'bol-190-194': 320,
+  'bee-81-91': 320, 'bee-93-103': 320, 'bee-105-119': 320, 'bee-168-152': 320, 'bee-148-132': 320, 'bee-128-112': 320,
+  'bee-110-106': 320, 'bee-96-86': 320, 'bee-80-62': 320, 'bee-3-9': 320, 'bee-11-13': 320, 'bee-23-27': 320,
+  'bee-40': 320,
+  'spa-760-632': 320, 'spa-846-792': 320, 'spa-612': 320, 'spa-460': 320, 'spa-50-34': 320, 'spa-30-18': 320,
+  'spa-14-12': 320, 'spa-69-83': 320, 'spa-85-111': 320, 'spa-29-33': 320, 'spa-11-13': 320, 'spa-23-25': 320,
+  'spa-57-63': 320, 'spa-139-149': 320,
+  'mar-107-119': 320, 'mar-150': 320, 'mar-182-188': 320, 'mar-218-222': 320, 'mar-236-242': 320, 'mar-283-303': 320,
+  'mar-307-317': 320, 'mar-346-356': 320, 'mar-372-382': 320, 'mar-383': 320, 'mar-384-386': 320, 'mar-401-403': 320,
+  'mar-78-82': 320, 'wet-10-14': 320, 'wet-112-128': 320, 'wet-151-157': 320, 'wet-163-171': 320, 'wet-179-181': 320,
+  'wet-34-40': 320, 'wet-71-77': 320, 'wet-84-102': 320, 'wet-91-99': 320,
+  'sar-25-41': 320, 'sar-38-40': 320, 'sar-56-68': 320, 'sar-167-181': 320, 'sar-183-197': 320, 'sar-199-213': 320,
+  'wet-113-129': 320, 'wet-131-147': 320, 'mar-14-26': 320, 'mar-28-38': 320, 'mar-46-56': 320, 'mar-319-335': 320,
+  'mar-341-345': 320,
+  'zee-27-41': 320, 'zee-43-49': 320, 'dac-53-65': 320, 'dac-67-81': 320,
+  'dac-83-87': 320, 'dac-91-95': 320,
+  'adr-85-91': 320, 'adr-154-160': 320, 'adr-221-227': 320, 'adr-251-261': 320, 'adr-263-271': 320, 'adr-275-281': 320,
+  'adr-262-268': 320, 'adr-385-389': 320,
+  // De Clercqstraat rows (2026-12-22): fifteen plain fronts of one street; three to ten pands each, 19 to 33 KB at the default caps
+  'clercq-24-40': 320, 'clercq-95-109': 320, 'clercq-79-93': 320, 'clercq-111-129': 320, 'clercq-52-66': 320, 'clercq-68-82': 320, 'clercq-84-94': 320,
+  'clercq-96-108': 320, 'clercq-110-122': 320, 'clercq-126-136': 320, 'clercq-42-50': 320, 'clercq-59-77': 320, 'clercq-29-41': 320,
+  'clercq-43-51': 320, 'clercq-17-27': 320, 'clercq-1-15': 320,
   // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
-  'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
+  'spaarndammerbuurt-1988-west-1': 700, 'spaarndammerbuurt-1988-west-2': 550, 'spaarndammerbuurt-1991-west': 500, 'spaarndammerbuurt-1988-zuid-1': 550, 'spaarndammerbuurt-1988-zuid-2': 600, 'spaarndammerbuurt-1984-noord-1': 450, 'spaarndammerbuurt-1984-noord-2': 500, 'spaarndammerbuurt-1988-noord-1': 600, 'spaarndammerbuurt-1988-noord-2': 450, 'spaarndammerbuurt-1984-oost': 700, 'spaarndammerbuurt-1980': 700, 'spaarndammerbuurt-1975': 300,
+  'antonies-blauw': 700, 'antonies-noord': 500, 'antonies-wit': 600, 'antonies-balkons': 500, 'antonies-roze': 800,
+  'antonies-1954': 400, 'plein-muiderstraat': 700, 'plein-pannen': 600, 'plein-weesper': 500, 'plein-raster': 600, 'plein-uva': 600, 'plein-euro': 600,
+  'plein-willemspoort': 700, 'plein-herengracht': 400, 'plein-hendrikkade': 350, 'hotel-nieuwezijds': 700,
+  'modern-waterlooplein': 700, 'modern-hoogte-kadijk': 600, 'modern-weesperstraat-105': 600, 'modern-kadijksplein': 700, 'modern-westerpark': 800, 'modern-kadijk-1990': 400,
+  'modern-dapper-1997': 600, 'fronts-martelaarsgracht': 600, 'fronts-vijzelstraat': 600, 'fronts-wijttenbachstraat': 800,
+  'modern-panamalaan': 800, 'modern-roomtuintjes': 800, 'modern-wibautstraat-noord': 700, 'modern-wibautstraat-198': 600, 'modern-geuzenkade': 600, 'modern-nassauplein': 700,
+  'modern-singel-munt': 700, 'modern-amstel-344': 500, 'modern-sarphatistraat-1': 500, 'modern-rode-kruisstraat': 700, 'modern-bosrankstraat': 700, 'modern-papaverweg': 600, 'modern-wittenburg-slager': 350,
+  'modern-irenestraat': 700, 'modern-mosplein': 600, 'modern-vermeerstraat': 500, 'modern-ndsm-smederij': 700, 'modern-westerdok': 700, 'modern-ruijterkade-6': 600,
+  'modern-witten-1973': 600, 'modern-wibautstraat-87': 500, 'modern-middenlaan-4': 450, 'modern-vijzelgracht-51': 450, 'modern-wibautstraat-31': 700, 'modern-herengracht-205': 600,
+  'modern-hogendorp': 600, 'modern-wibautstraat-12': 600, 'modern-jodenbreestraat': 700, 'modern-amsteldijk-35': 700, 'modern-kattenburgerplein': 500, 'modern-dapperstraat-271': 700, 'modern-reesstraat': 700,
+  'modern-herengracht-293': 700, 'modern-huygensstraat': 700, 'modern-bolstraat-146': 600, 'modern-bolstraat-131': 500, 'modern-bloemstraat-3': 500, 'modern-herengracht-537': 600,
+  'modern-bernhardplein': 700,
+  'sarphati-villa-straat': 300, 'sarphati-villa-singel-1': 300, 'sarphati-villa-singel-2': 300, 'sarphati-villa-singel-3': 300, 'sarphati-villa-singel-4': 300, 'sarphati-villa-singel-5': 300, 'sarphati-nescio': 600, 'sarphati-toren': 600, 'sarphati-hoek': 300, 'sarphati-hyatt': 600, 'sarphati-grachtenpand': 220, 'sarphati-dubbelgevel': 260, 'sarphati-golfdak': 200, 'sarphati-huis-1954': 200, 'sarphati-roeterhoek': 400, 'sarphati-spinozahuis': 220, 'sarphati-kadehuis': 260,
+  'weteringschans-boogbalkons-noord': 500, 'weteringschans-boogbalkons-zuid': 600, 'weteringschans-museumplaza': 450, 'weteringschans-villa': 350, 'weteringschans-huis-2004': 250, 'weteringschans-huis-2003': 250,
+  'beethovenstraat-west-trappen': 450, 'beethovenstraat-west-groen': 500, 'beethovenstraat-west-geperforeerd': 500, 'beethovenstraat-west-rond': 500, 'beethovenstraat-west-wit': 450, 'beethovenstraat-west-stadionkade': 600, 'beethovenstraat-hotel': 450,
+  'beethovenstraat-1956-noord': 600, 'beethovenstraat-1956-balkons': 400, 'beethovenstraat-1956-trappen': 400, 'beethovenstraat-1956-raster': 450, 'beethovenstraat-1956-glas': 450, 'beethovenstraat-1961-toren': 700, 'beethovenstraat-1961-boog': 300,
+  'bolstraat-1986-west': 600, 'bolstraat-1986-noord': 450, 'bolstraat-1986-oost': 450, 'bolstraat-1986-zuid': 450, 'bolstraat-1986-halve-manen': 600, 'bolstraat-1986-erkers': 400, 'bolstraat-1986-hoek': 600, 'bolstraat-1986-boogtrappen': 400, 'bolstraat-1986-toren': 600,
+  'marnixstraat-1980': 450, 'marnixstraat-1994-noord': 600, 'marnixstraat-1994-zuid': 450, 'marnixstraat-1996-noord': 500, 'marnixstraat-1996-zuid': 500, 'marnixstraat-1998-noord': 550, 'marnixstraat-1998-zuid': 450, 'marnixstraat-1998-hoek': 500, 'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
   'zeeburgerdijk-werkplaatsen': 500, 'zeeburgerdijk-toren': 600, 'zeeburgerdijk-hoekblok': 500, 'flevoparkweg-hout': 500, 'sporthal-zeeburg': 500,
+  'zeeburgerdijk-1914-west': 600, 'zeeburgerdijk-1914-midden': 600, 'zeeburgerdijk-1914-oost': 600, 'zeeburgerdijk-1926': 600, 'zeeburgerdijk-1977-west': 500,
+  'zeeburgerdijk-1977-oost': 500, 'zeeburgerdijk-2000': 500, 'oostenburgergracht-1984': 600, 'oostenburgergracht-werkspoor': 600, 'sluisstraat-noord': 500, 'sluisstraat-zuid': 500, 'nieuwendammerdijk-1939': 500, 'nieuwendammerdijk-topgevels': 500, 'nieuwendammerdijk-houtrij': 500, 'nieuwendammerdijk-west': 700, 'nieuwendammerdijk-midden': 500, 'nieuwendammerdijk-zuid': 600, 'nieuwendammerdijk-oost-1': 500, 'nieuwendammerdijk-dijkeind-1': 450, 'nieuwendammerdijk-dijkeind-2': 550, 'nieuwendammerdijk-dijkeind-3': 450, 'nieuwendammerdijk-erkers-1': 450, 'nieuwendammerdijk-erkers-2': 400, 'nieuwendammerdijk-erkers-3': 400, 'nieuwendammerdijk-begin-noord-1': 500, 'nieuwendammerdijk-begin-noord-2': 400, 'nieuwendammerdijk-begin-noord-3': 550, 'nieuwendammerdijk-begin-oost': 600, 'nieuwendammerdijk-begin-zuid-1': 500, 'nieuwendammerdijk-begin-zuid-2': 450, 'nieuwendammerdijk-begin-zuid-3': 450, 'nieuwendammerdijk-begin-zuid-4': 400, 'schellingwouderdijk-1': 500, 'schellingwouderdijk-2': 500, 'schellingwouderdijk-3': 500, 'schellingwouderdijk-4': 500, 'schellingwouderdijk-5': 500, 'schellingwouderdijk-6': 500, 'schellingwouderdijk-7': 500, 'schellingwouderdijk-8': 500, 'schellingwouderdijk-9': 500, 'schellingwouderdijk-10': 500, 'schellingwouderdijk-11': 500, 'schellingwouderdijk-12': 500, 'schellingwouderdijk-13': 500, 'schellingwouderdijk-14': 500, 'schellingwouderdijk-15': 500, 'schellingwouderdijk-16': 500, 'schellingwouderdijk-17': 500, 'nieuwendammerdijk-dorp-1': 500, 'nieuwendammerdijk-dorp-2': 550, 'nieuwendammerdijk-dorp-3': 500, 'nieuwendammerdijk-dorp-4': 450, 'nieuwendammerdijk-oost-2': 500, 'nieuwendammerdijk-oost-3': 500,
   // merge group B (2026-12-22): the 28 old rows took the set over its average; two big blocks of one height, 32 and 20 KB
   'de-opgang': 600, 'zeeburgerdijk-woningen': 600,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
-  'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
+  'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 450,
   // Kloveniersburgwal canal ensembles (2026-12-09): five pands each, ~22 KB at the default cap
   'kloveniersburgwal-39-45': 500, 'kloveniersburgwal-47-55': 500,
   // Brouwersgracht 158-160 with the corner warehouse (2026-12-09): two fronts, ~18 KB at the default cap
@@ -176,6 +255,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-458-460': 400,
   // Keizersgracht 529, 535 and 537 (2026-12-11): a cornice house and a pair of neck gables
   'keizersgracht-529-537': 400,
+  // Haarlemmerstraat 165 (2026-12-22): fourteen fronts on two streets, 30 KB at the default cap
+  'haarlemmerstraat-165': 450,
   // Prinsengracht 318-332 and Looiersgracht 2-10 (2026-12-11): eight houses on two fronts at the Looiersgracht corner
   'prinsengracht-318-332': 400,
   // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner
@@ -189,12 +270,19 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'hortus-greenhouses': 600, 'begijnhof': 600, 'weteringschans-corner-office': 600, 'kloveniersburgwal-29-39': 650, 'volewijkshof': 650, 'national-holocaust-museum': 500, 'moco-museum': 500,
   'beta-boulders': 400, 'harmoniehof-staal': 450, 'olvg-oost': 700, 'academie-van-bouwkunst': 500,
   // Weak landmarks round 5 (2026-12-22): the lod2 average has no room left, so a rebuilt model may not weigh more than the one it replaces
-  'westerkerk': 1100, 'allard-pierson': 700, 'rapenburgerstraat-220': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
+  'westerkerk': 1100, 'allard-pierson': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
   // Weak landmarks round 6 (2026-12-23): same rule as round 5
   'artis-library': 600, 'huize-lydia': 500, 'micropia-ledenlokalen': 500, 'de-krakeling': 600, 'vondelstraat-39': 400, 'weesperstraat-284': 450, 'hva-rhijnspoorplein-2': 450,
   // Weak landmarks round 7 (2026-12-23): same rule as round 5
-  'harmoniehof-coenen': 500, 'valkenburgerstraat-69': 1000, 'nieuwe-achtergracht-129': 800, 'pulitzer-amsterdam': 1100, 'roodenburgh-surinamestraat': 1100,
+  'harmoniehof-coenen': 500, 'valkenburgerstraat-69': 750, 'nieuwe-achtergracht-129': 600, 'pulitzer-amsterdam': 700, 'roodenburgh-surinamestraat': 700,
   'haarlemmerweg-333': 450,
+  // round 8 (2026-12-23): the Jewish Museum's four synagogues and wings, the casino's round front
+  'jewish-museum': 420, 'holland-casino-amsterdam': 450, 'fire-station-hendrik': 380, 'amsterdam-in-motion': 400, 'zuiveringshal-west': 430,
+  // round 9 (2026-12-23)
+  'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
+  'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
+  // round 10 (2026-12-23)
+  'atrium-zuidas': 800, 'oude-turfmarkt-139': 800, 'binnengasthuis-kloveniersburgwal': 750, 'krakeling-passeerdersstraat': 700,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -238,6 +326,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211): eleven quay houses on one front. At 400 the 3 m bake stayed
   // under the cap and the guard re-baked at 0.75 m (3,143 triangles, 61 KB); at 300 the bake fills it: 373 triangles, 12.8 KB
   'prins-hendrikkade-142-152': 300,
+  // Hotel Krasnapolsky with its Dam and Warmoesstraat fronts cut in (2026-12-22): 33 KB uncapped put the set's average over 14.1 KB
+  'krasnapolsky': 850,
+  'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650, 'foam': 320,
+  // models that got their lod2 back when sign letters stopped counting as a recipe look (2026-12-22)
+  'da-costakade-146': 450, 'nieuwezijds-voorburgwal-159-177': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
   // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
   'brede-school-kinkerbuurt': 350,
   // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
@@ -275,6 +368,17 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
   'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
   'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  // Haarlemmerdijk 13 to 188 and the last gaps on the five shop streets, 2026-12-23: rows of one to eight houses
+  'haarlemmerdijk-35-39': 420, 'haarlemmerdijk-52-58': 420, 'haarlemmerdijk-40-48': 420, 'haarlemmerdijk-55-61': 420, 'haarlemmerdijk-63-65': 420, 'haarlemmerdijk-64-78': 420,
+  'haarlemmerdijk-13-19': 420, 'haarlemmerdijk-90-102': 420, 'haarlemmerdijk-32-36': 420, 'haarlemmerdijk-80-86': 420, 'haarlemmerdijk-115-121': 420, 'haarlemmerdijk-104-118': 420,
+  'haarlemmerdijk-125-131': 420, 'haarlemmerdijk-124-128': 420, 'haarlemmerdijk-120-122': 420, 'haarlemmerdijk-132-134': 420, 'haarlemmerdijk-135': 420, 'haarlemmerdijk-136-142': 420,
+  'haarlemmerdijk-144-150': 420, 'haarlemmerdijk-152-162': 420, 'haarlemmerdijk-172-180': 420, 'haarlemmerdijk-186-188': 420, 'haarlemmerplein-2': 420, 'haarlemmerdijk-164-168': 420,
+  'haarlemmerdijk-147-155': 420, 'haarlemmerdijk-163-175': 420, 'haarlemmerdijk-139': 420, 'haarlemmerdijk-145': 420, 'nieuwe-hoogstraat-4-8': 420, 'nieuwe-hoogstraat-22-26': 420,
+  'haarlemmerstraat-57-59': 420, 'haarlemmerstraat-69-71': 420, 'haarlemmerstraat-131-139': 420, 'haarlemmerdijk-18': 420, 'haarlemmerdijk-43': 420, 'haarlemmerdijk-49-53': 420,
+  'haarlemmerdijk-93': 420,
+  'the-movies': 420,
+  'dam-15': 420,
+  'oudezijds-voorburgwal-181': 420,
   'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
   'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
   'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
@@ -285,15 +389,17 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 1.0, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 1.0,
+  // Rijksmuseum (rebuilt 2026-12-23 with cut windows): 0.5 m kept 132 KB; the towers and window rows still read at 0.8 m.
+  rijksmuseum: 0.8,
+  // De Gooyer (2026-12-23): at the default the mill loses its sails.
+  'de-gooyer': 0.2,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
-  'munttoren-amsterdam': 0.2,
-  // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
-  // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
-  'felix-meritis': 0.25,
-  // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
-  // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
-  stadhuis: 0.3,
+  'munttoren-amsterdam': 0.25,
+  // The Waag's four corner spires, and the pylon on the Dam, go at the default bound (2026-12-22).
+  waag: 0.7, 'national-monument-on-the-dam': 1,
+  // Stopera (rebuilt 2026-12-23 with cut windows): at 0.3 m it kept 9.7k triangles; the marble slabs and window rows still read at 0.75 m.
+  stadhuis: 0.75,
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
@@ -317,11 +423,21 @@ export const LOD2_MIN_ALPHA = 0.5;
  * 54 KB uncapped, a low tiled housing row the guard read as a tower. herengracht-155-165 (2026-12-11): 1,828 triangles,
  * 40 KB uncapped (4.4 % "lost", the bell and neck tops of a canal row), over the fleet's 14 KB average.
  * singel-184-208 (2026-12-12): 1,701 triangles, 38 KB uncapped (6.7 % "lost", the stoop flights and rails of a
- * canal row; capped 16 KB).
+ * canal row; capped 16 KB). prinsengracht-791-807 (8.0 % "lost", its stoop) and driekoningenstraat-1-17 (its bars and
+ * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+  'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // Houthavens: blocks of one height with many balconies; the guard's re-bake tripled them
+  'narva-250155', 'narva-250156', 'karlskrona-hof',
+  // the Heineken brewery (2026-12-22): 40 KB uncapped; what the guard misses are the thin letters and posts, the five roofs stay
+  'heineken-experience-amsterdam',
+  // Huis Marseille (2026-12-22): 19 KB uncapped; what the guard misses are the stoop rails, the banner and the steps of two neck gables
+  'huis-marseille',
+  // the theatre with the Rabozaal's front stage (2026-12-22): broad blocks, 4,836 triangles and 88 KB uncapped, ~20 KB capped
+  'stadsschouwburg',
   // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
   'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
   // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage
@@ -330,6 +446,12 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'de-krakeling', 'huize-lydia', 'vondelstraat-39', 'prinsengracht-318-332',
   // round 7 (2026-12-23): the gables of 25 canal houses
   'pulitzer-amsterdam',
+  // Round 8 (2026-12-23): the thin finials and glass links it misses cost 70 to 100 KB each at its 0.75 m bound.
+  'jewish-museum', 'amsterdam-in-motion', 'zuiveringshal-west', 'sportstraat-gratama-noord',
+  // round 9 (2026-12-23): the tower keeps its stages at the 1,200 cap; the guard only misses the open lantern's posts
+  'muiderkerk',
+  // round 10 (2026-12-23): the guard only misses the thin ladder on the roof, and kept 7,900 triangles for it
+  'jan-swammerdam-complex',
   // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
   'gulden-nigellestraat', 'bercylaan-801-855']);
 

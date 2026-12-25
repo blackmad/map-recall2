@@ -14,6 +14,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
+import { BAR_HALF, frameColour as frameColourOf, frameWidth } from './look/clearWindows.js';
 import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 import { stoneAccentsOn, stoneCellHex } from './look/stoneAccents.js';
 import { windowRecessOn } from './look/windowRecess.js';
@@ -49,7 +50,7 @@ export interface BayVariant {
   paleAccents?: boolean;
   openingOccupancy?: number;
   openingHeight?: number;
-  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window';
+  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window' | 'wide-narrow' | 'narrow-wide' | 'two-lights';
   facadeAssembly?: 'stacked-open-balcony' | 'stacked-iron-balcony' | 'french-balcony' | 'balcony-band';
   openingGroup?: 'canal-two' | 'canal-three' | 'canal-return';
   groundAssembly?: 'tall-side-entry' | 'tall-commercial';
@@ -285,6 +286,8 @@ function doorThreshold(p: Painter, x: number, w: number, bottom: number): void {
   sillShade(p, x, bottom - 6, w, 6, 9, 0.5);
 }
 
+/** Post-war wide-and-narrow window: where the post stands (share of the width), its width, and the casement's toplight bar (share of the height). */
+export const CASEMENT_SPLIT = 0.66, CASEMENT_POST_PX = 10, CASEMENT_TOPLIGHT = 0.3;
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant, door?: readonly [number, number]): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -338,7 +341,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x-11,y-11,w+22,h+22,headRise+3); ctx.fill(); }
     else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
   }
-  const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  const frameColour = frameColourOf(v);
   // Lane C pass 2: a light sill board under the opening, its shadow on the wall below.
   if (v.sill === 'board') { p.fill('ink', '#dcd8cf'); ctx.fillRect(x - 6, y + h, w + 12, 7); p.shade(() => { ctx.fillStyle = 'rgba(30,22,16,0.35)'; ctx.fillRect(x - 6, y + h + 7, w + 12, 4); }); }
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
@@ -346,7 +349,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }
   else if (shape === 'round') { p.rr(x, y, w, h, Math.min(w / 2, 28)); } else p.rr(x, y, w, h, topR);
   ctx.fill();
-  const m = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
+  const m = frameWidth(v);
   p.shade(() => {
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
@@ -377,17 +380,25 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   // Muntins: six-over-six sashes, a cross in a punched opening.
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
   if (v.sash === 'paired-transom') {
-    const bar = 4;
+    const bar = 2 * BAR_HALF.bar;
     ctx.fillRect(x + m, y + h * .27 - bar / 2, w - 2 * m, bar);
     const mb = v.mullionShare ? Math.round(w * v.mullionShare) : bar;
     ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
   } else if (v.sash === 'transom') {
-    ctx.fillRect(x + m, y + h * .29 - 2, w - 2 * m, 4);
+    ctx.fillRect(x + m, y + h * .29 - BAR_HALF.bar, w - 2 * m, 2 * BAR_HALF.bar);
   } else if (v.sash === 't-window') {
     // Lane C pass 3b: the T-window, an undivided toplight over two leaves; the mullion stops at the toplight bar (MUNTIN.tWindow).
-    const bar = 4, tb = y + h * .27;
+    const bar = 2 * BAR_HALF.bar, tb = y + h * .27;
     ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
     ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
+  } else if (v.sash === 'wide-narrow' || v.sash === 'narrow-wide') {
+    // Post-war housing (look/postwarWindows.ts): a wide fixed light beside a narrow casement under its own toplight (MUNTIN.wideNarrow).
+    const right = v.sash === 'wide-narrow', xb = x + w * (right ? CASEMENT_SPLIT : 1 - CASEMENT_SPLIT), post = CASEMENT_POST_PX;
+    ctx.fillRect(xb - post / 2, y + m, post, h - 2 * m);
+    ctx.fillRect(right ? xb : x + m, y + h * CASEMENT_TOPLIGHT - 3, right ? x + w - m - xb : xb - x - m, 6);
+  } else if (v.sash === 'two-lights') {
+    // Post-war housing: two equal lights, one post (MUNTIN.twoLights).
+    ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
   } else if (v.sash === 'mullions') {
     // Lane C pass 3: a wide ground window in four lights, three 3 px mullions at the quarters (MUNTIN.ribbon).
     for (let c = 1; c < 4; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 4 - 1.5, y + m, 3, h - 2 * m);
@@ -395,9 +406,10 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     // Unsubdivided modern opening; perimeter frame already drawn.
   } else if (v.family === 'punched') { ctx.fillRect(x + w / 2 - 4, y + m, 8, h - 2 * m); ctx.fillRect(x + m, y + h * 0.42, w - 2 * m, 8); }
   else {
-    ctx.fillRect(x + m, y + h / 2 - 3, w - 2 * m, 6);
-    for (let c = 1; c < 3; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 3 - 1.5, y + m, 3, h - 2 * m);
-    for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - 1.5, w - 2 * m, 3);
+    const { rail, pane } = BAR_HALF;
+    ctx.fillRect(x + m, y + h / 2 - rail, w - 2 * m, 2 * rail);
+    for (let c = 1; c < 3; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 3 - pane, y + m, 2 * pane, h - 2 * m);
+    for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - pane, w - 2 * m, 2 * pane);
   }
 }
 
@@ -786,6 +798,8 @@ export function bayWindowGeometry(v: Pick<BayVariant, 'windows' | 'proportions' 
   const height = v.openingHeight !== undefined ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === 'wide' ? 0.76 : v.proportions === 'balanced' ? 0.88 : 1);
   return { width, y: y + (h - height) / 2, height };
 }
+/** The i-th window's sash: a wide-narrow cell mirrors its odd windows, as flats either side of a stair are. */
+export const sashAt = (v: BayVariant, i: number): BayVariant => v.sash === 'wide-narrow' && i % 2 === 0 ? { ...v, sash: 'narrow-wide' } : v;
 function layoutWindows(p: Painter, v: BayVariant, w: number, y: number, h: number): void {
   const geometry = bayWindowGeometry(v, y, h, p.look), ww = geometry.width;
   y = geometry.y; h = geometry.height;
@@ -794,7 +808,7 @@ function layoutWindows(p: Painter, v: BayVariant, w: number, y: number, h: numbe
   if(v.facadeAssembly==='stacked-open-balcony'){for(const axis of [.17,.5,.83]){const wide=w*(axis===.5?.28:.145);windowAt(p,w*axis-wide/2,y,wide,h,{...v,sash:axis===.5?'paired-transom':'transom'});}return;}
   if (v.groundWide && v.kind === 'ground') { const g = groundWideOf(w); windowAt(p, g.x, y, g.w, h, { ...v, sash: 'mullions' }); return; }
   if (v.pair === 'wide-narrow' && v.windows === 2) { for (const q of pairLayout(w, ww)) windowAt(p, q.x, y, q.w, h, { ...v, sash: q.sash }); return; }
-  for (let i = 0; i < v.windows; i++) windowAt(p, ((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, v);
+  for (let i = 0; i < v.windows; i++) windowAt(p, ((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, sashAt(v, i));
   if (v.facadeAssembly === 'french-balcony') frenchBalconyRails(p, v, w, ww, y, h);
   if (v.facadeAssembly === 'balcony-band' && (v.kind === 'upper' || v.kind === 'upperTall')) balconyBand(p, w);
 }

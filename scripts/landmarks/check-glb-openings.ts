@@ -35,7 +35,7 @@ import {loadMaterialSoup} from './material-soup';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ALLOW = path.join(ROOT, 'scripts/landmarks/opening-wall-allowlist.json');
 const CACHE_DIR = path.join(ROOT, '.cache/glb-openings');
-const CHECK_VERSION = 8; // bump when the measurement changes (invalidates the cache)
+const CHECK_VERSION = 12; // bump when the measurement changes (invalidates the cache)
 
 export const GATED = ['float', 'poke', 'outside'] as const;
 export type Counts = Record<(typeof GATED)[number], number>;
@@ -94,7 +94,7 @@ const flag = (n: string) => process.argv.includes(`--${n}`);
 /** Builders per model, for the report: the builder or generator that produced the offending GLB. */
 export function builderOf(id: string): string {
   if (id.startsWith('haparandaweg-')) return 'scripts/haparandaweg/build.ts (block kit, src/canalRecall/blockBuilding)';
-  if (id === 'de-hallen' || id === 'huis-bartolotti') return 'scripts/landmarks/hallen-house-builders.ts';
+  if (id === 'huis-bartolotti') return 'scripts/landmarks/hallen-house-builders.ts';
   for (const f of [`${id}-builder.ts`, `${id}-builders.ts`]) if (fs.existsSync(path.join(ROOT, 'scripts/landmarks', f))) return `scripts/landmarks/${f}`;
   const hit = fs.readdirSync(path.join(ROOT, 'scripts/landmarks')).find(f => /builders?\.ts$/.test(f) && id.startsWith(f.replace(/-builders?\.ts$/, '')));
   return hit ? `scripts/landmarks/${hit}` : 'scripts/landmarks/build-manual-landmarks.ts (inline builder)';

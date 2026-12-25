@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-145",
+ "pand": "0363100012169540",
+ "brief": "scripts/landmarks/haarlemmerdijk-145-brief.md",
+ "signature": [
+  "strip",
+  "frame",
+  "side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 10.6,
+   "centre": [
+    4.8850115,
+    52.3837575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 5.7,
+   "centre": [
+    4.885094,
+    52.3837755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00281",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip",
+     "kind": "other",
+     "where": "closed strip of red brick beside grey panels with french windows",
+     "approxSizeM": [
+      2.4,
+      7.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "slab"
+    },
+    {
+     "id": "frame",
+     "kind": "other",
+     "where": "open steel frame over the glass rail of the roof terrace",
+     "approxSizeM": [
+      5.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "slab"
+    },
+    {
+     "id": "side",
+     "kind": "other",
+     "where": "red brick side on the alley with two window strips and a stack of loggias",
+     "approxSizeM": [
+      10.6,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "at, ironRail"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

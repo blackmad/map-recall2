@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "kattenburgergracht-11-17",
+ "pand": "0363100012180990",
+ "brief": "scripts/landmarks/kattenburgergracht-11-17-brief.md",
+ "signature": [
+  "h11",
+  "h13",
+  "h15"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 4.4,
+   "centre": [
+    4.916837,
+    52.3706415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_00138",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h11",
+     "kind": "other",
+     "where": "11: brown gable with a step half way and a square top",
+     "approxSizeM": [
+      4.3,
+      16.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "gableFace"
+    },
+    {
+     "id": "h13",
+     "kind": "other",
+     "where": "13: brown bell gable with two carved oval lights",
+     "approxSizeM": [
+      4,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "gableFace"
+    },
+    {
+     "id": "h15",
+     "kind": "other",
+     "where": "15: narrow house of about 1885 with orange window heads and three small iron balconies",
+     "approxSizeM": [
+      4.5,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-28",
+   "bearing": 28,
+   "lengthM": 4,
+   "centre": [
+    4.916933,
+    52.3707445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

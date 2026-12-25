@@ -29,12 +29,14 @@ import { RoofSink, type V2, type V3 } from './roofSink.js';
 import { buurtRoofKitOf, drawKitFront, kitDrawsFront, pitchBandM, type BuurtRoofKit } from './buurtGenerator/kit/roofKit.js';
 import { findChamfer, inscribedRects, insetRing, openRing, parapetRingOk, perimeterRoofInset, rectHangM, ringAreaM2, signedArea, uncoveredShare } from './roofFootprint.js';
 import { gableAccents, outlineBand, vergeBoards } from './gableTrim.js';
+import { carveGable, carvingOf, type GableCarvingKind } from './gableCarving.js';
 import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
 import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
+import { SADDLE_MIN_M2, saddleOf, saddleRiseM } from './roofs/measuredSaddle.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
 import { runDesignOf } from './look/runDesign.js';
@@ -84,6 +86,8 @@ export type RoofPlan = {
   accents?: boolean;
   /** The accent colour (white sandstone, cream, aluminium...). */
   trimHex?: string;
+  /** Sandstone scrolls, cap and crest on a described gable (gableCarving.ts). */
+  carving?: GableCarvingKind;
   /** Painted loading-door shutters in a spout gable. */
   shutters?: boolean;
   shutterHex?: string;
@@ -445,6 +449,22 @@ export function alongMeasuredRidge(rect: Rect, plan: RoofPlan, heightM: number, 
   const riseM = Math.min(riseFor(plan.kind, turned.wid), heightM - 4.5);
   if (riseM < 1.2) return null;
   return { rect: turned, plan: { ...plan, riseM, ridgeDeg: deg } };
+}
+
+/**
+ * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
+ * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
+ */
+export function measuredSaddlePlan(seed: string, saddle: readonly [number, number], ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+  const pts = openRing(ring);
+  if (pts.length < 4 || ringAreaM2(pts) < SADDLE_MIN_M2) return null;
+  const fit = fitRect(pts), plain = !!fit && fit.coverage >= 0.88 && fit.maxDev <= 1.0, box = plain ? fit : fitRect(pts, 40);
+  if (!box || box.coverage < 0.6) return null;
+  const base: Rect = plain ? box : { ...box, coverage: 1, maxDev: 0 }, deg = ((ridgeDeg % 180) + 180) % 180;
+  const rect = axisGapDeg(rectAxisDeg(base), deg) <= 45 ? base : turnRect(base), riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
+  if (riseM === null) return null;
+  const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg };
+  return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }) };
 }
 
 /** No pitched roof: the flat lid, or a parapet in the flat-roofed periods. */
@@ -924,6 +944,7 @@ function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], p
       const prof = gableProfile(plan.gable, c.len, plan.riseM), trim = plan.trimHex ?? TRIM_WHITE;
       gableSlab(s, prof, 1, 0.32, 'trim', trim);
       gableAccents(s, { shape: plan.gable, prof, f: 0.16, e: 1, W: c.len, R: plan.riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(c.len, plan.riseM) : undefined, crownBase: crownBaseOf(plan.gable, c.len, plan.riseM) });
+      if (plan.carving) carveGable(s, { shape: plan.gable, prof, f: 0.16, e: 1, hex: trim, kind: plan.carving });
       out = [...out.filter(t => !atEnd(t)), ...s.out];
       crowned.push(c);
     }
@@ -1013,6 +1034,7 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
     }
     const prof = gableProfile(plan.gable, W, R);
     gableSlab(s, prof, e, L, accents && plan.gable !== 'plain' ? 'trim' : 'plate', trim);
+    if (accents && plan.carving) carveGable(s, { shape: plan.gable, prof, f, e, hex: trim, kind: plan.carving });
     if (accents) gableAccents(s, { shape: plan.gable, prof, f, e, W, R, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(W, R) : undefined, crownBase: crownBaseOf(plan.gable, W, R) });
   }
   if (plan.dormers) {
@@ -1335,6 +1357,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
         band(-half,half,top-.34,top-.24);
         for(const side of [-1,1])band(side<0?-half:half-.16,side<0?-half+.16:half,-1.6,top-.24);
       } else gableAccents(sink,{shape:front.shape,prof,f,e:1,W:width,R:plan.riseM,trimHex:plan.trimHex??TRIM_WHITE,shutterHex:'',shutters:false,claws:front.shape==='raisedNeck'?clawArcs(width,plan.riseM):undefined,crownBase:crownBaseOf(front.shape,width,plan.riseM)});
+      if(plan.carving)carveGable(sink,{shape:front.shape,prof,f,e:1,hex:plan.trimHex??TRIM_WHITE,kind:plan.carving});
     }
     const top=Math.max(...sink.out.flatMap(t=>t.p.map(p=>p[2]-h0)));
     // Cornices sit below the hidden rear ridge; raised silhouettes own the full envelope.
@@ -1368,6 +1391,19 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   return out;
 }
 void outlineBand;
+
+/** A plan made on the filed outline, for a building drawn with another outline of the same walls (drawnOutline): its pieces
+ *  and turret are metres about the ring's first vertex, and a straightened front can lose that vertex. Without this the
+ *  roof stands beside the house and is cut away at the walls (Prinsengracht 126). */
+export function planOnOutline(plan: RoofPlan, filed: readonly number[] | undefined, drawn: readonly number[] | undefined): RoofPlan {
+  if (!filed || !drawn || filed[0] === drawn[0] && filed[1] === drawn[1]) return plan;
+  const dx = (filed[0] - drawn[0]) * 111_320 * Math.cos(filed[1] * Math.PI / 180), dy = (filed[1] - drawn[1]) * M_PER_DEG_LAT;
+  const moved = (p: readonly number[]): Vec2 => [p[0] + dx, p[1] + dy], front = plan.sourceCrownFront;
+  return { ...plan,
+    ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ ...pc, rect: { ...pc.rect, cx: pc.rect.cx + dx, cy: pc.rect.cy + dy } })) } : {}),
+    ...(plan.turret ? { turret: { ...plan.turret, x: plan.turret.x + dx, y: plan.turret.y + dy } } : {}),
+    ...(front ? { sourceCrownFront: { ...front, start: moved(front.start), end: moved(front.end) } } : {}) };
+}
 
 /** The footprint frame (`localOuterRing`, metres about the ring's first vertex) carried into the mesh frame. */
 function footprintToMesh(outer: readonly number[][], mesh: readonly Vec2[], kx: number): { at: (x: number, y: number) => Vec2; mapRect: (r: Rect) => Rect; sx: number } {
@@ -1560,6 +1596,9 @@ export function roofPlanForFeature(feature: GeoFeature): RoofPlan | null {
   // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's roof kind and rise are its run's
   // (last in the chain: a terrace row or design unit keeps its own seed); its gables and turret stay its own (`own`).
   const runSeed = terraceSeedOf(p) || p.designUnit ? null : runDesignOf(p, feature.geometry)?.run ?? null;
+  // The saddle the laser measured outranks every draw (decorateRoof stamps `roofSaddleDrawn` where it applies).
+  const saddle = p.roofSaddleDrawn ? saddleOf(p.roofSaddle) : null;
+  if (saddle) return measuredSaddlePlan(terraceSeedOf(p) ?? runSeed ?? seedIdOf(p), saddle, ring, Number(p.roofRidgeDeg), Number.isFinite(year) ? year : null);
   const plan = planBuildingRoof(terraceSeedOf(p) ?? runSeed ?? seedIdOf(p), String(p.facadeStyle ?? ''), height, minHeight, ring, tag && honouredRoofTag(tag) ? tag : undefined, Number.isFinite(year) ? year : null, measured, Number.isFinite(Number(p.roofRidgeDeg)) && p.roofRidgeDeg !== null && p.roofRidgeDeg !== '' ? Number(p.roofRidgeDeg) : null, runSeed ? seedIdOf(p) : undefined);
   const g = feature.geometry as { type: string; coordinates: number[][][] | number[][][][] };
   const polygon = g.type === 'Polygon' ? g.coordinates : g.coordinates[0];
@@ -1583,6 +1622,11 @@ export function roofPlanForFeature(feature: GeoFeature): RoofPlan | null {
     const rk = rowKitOf(p.rowKit);
     const crowned = (q: RoofPlan): RoofPlan => ({ ...q, rowCrown: p.rowCrown as RowCrown, riseM: Number(p.rowCrownRoofRiseM), chimney: false, dormers: false, accents: true, trimHex: q.trimHex ?? TRIM_WHITE, shutters: false, ...(rk ? { buurtKit: rk.kit, rowFrontN: rk.frontN } : {}) });
     return { ...crowned(plan), ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ rect: pc.rect, plan: crowned(pc.plan) })) } : {}) };
+  }
+  const carving = plan ? carvingOf(p) : undefined;
+  if (plan && carving) {
+    const carved = (q: RoofPlan): RoofPlan => ({ ...q, carving });
+    return { ...carved(plan), ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ ...pc, plan: carved(pc.plan) })) } : {}) };
   }
   return plan;
 }
@@ -1630,7 +1674,7 @@ function decoratedRoofPlan(feature: GeoFeature): Pick<RoofPlan, 'kind' | 'riseM'
   const geometry = feature.geometry;
   if (!geometry || typeof geometry !== 'object') return roofPlanForFeature(feature);
   const p = feature.properties;
-  const key = [p.id, p.facadeStyle, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? runDesignOf(p, geometry)?.run ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
+  const key = [p.id, p.facadeStyle, p.roofSaddleDrawn, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? runDesignOf(p, geometry)?.run ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
   let byKey = decoratedPlans.get(geometry);
   if (!byKey) decoratedPlans.set(geometry, byKey = new Map());
   if (byKey.has(key)) return byKey.get(key)!;
@@ -1667,7 +1711,18 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
   // A measured eaves height is never overridden; an OSM roof shape we can draw is honoured, others left alone.
   const tagged = p.roofShape !== undefined && p.roofShape !== null && p.roofShape !== '' && p.roofShape !== 'flat';
   if (Number(p.roofEavesHeightM) > 0 || (tagged && !honouredRoofTag(p.roofShape) && !p.monumentGable)) return feature;
+  // The pieces of a building cut open for a street (buildingPassages.ts) are not outlines a roof can be planned on: each drew
+  // its own ridge, 286 of the city's 466 with a step or a gap over the street. They keep the plain lid at the building's height.
+  if (p.passage === true && !tagged && !p.monumentGable) return feature;
   const plan = decoratedRoofPlan(feature);
+  // Nobody described this roof and the laser saw one saddle: that one, up to its measured ridge, not the draw. The canal
+  // and 19th-century fronts keep a crown they drew; their saddles stand behind it.
+  const saddle = tagged || p.roofShape === 'flat' || p.monumentGable || p.rowRoof || p.rowCrown || p.rowSeries || p.designUnit || p.kitWall || p.kitRoof || p.industrial || p.frontCarrier || Number(p.minHeight) > 0.5
+    || (plan && plan.kind !== 'parapet' && (p.facadeStyle === 'canal' || p.facadeStyle === 'c19')) ? null : saddleOf(p.roofSaddle);
+  if (saddle) {
+    const measured = { ...feature, properties: { ...p, height: saddle[1], roofSaddleDrawn: true } as T['properties'] }, own = roofPlanForFeature(measured);
+    if (own) return { ...feature, properties: { ...measured.properties, roofPlanned: true, roofShape: 'pitched', roofEavesHeightM: saddle[1] - own.riseM } as T['properties'] };
+  }
   if (!plan) return feature;
   // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat
   // roof (its lid, or the flat periods' parapet); any other kind, run seed or not, gives the plain lid at the tile height.

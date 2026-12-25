@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-20-26",
+ "pand": "0363100012175795",
+ "brief": "scripts/landmarks/vijzelgracht-20-26-brief.md",
+ "signature": [
+  "row",
+  "shop",
+  "stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 11.3,
+   "centre": [
+    4.890863,
+    52.360898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-101",
+   "bearing": 101,
+   "lengthM": 4.1,
+   "centre": [
+    4.8909395,
+    52.360871
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00199",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "row",
+     "kind": "other",
+     "where": "four low houses of 1671 under one tiled roof, small-paned sashes, half brown and half black brick",
+     "approxSizeM": [
+      28.7,
+      11.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "at, dormer"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "20: old butcher shop on the corner in red-brown wood",
+     "approxSizeM": [
+      4,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "shopBay, letters"
+    },
+    {
+     "id": "stoops",
+     "kind": "other",
+     "where": "high stoops with wooden rails before the doors",
+     "approxSizeM": [
+      12,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "stoop"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

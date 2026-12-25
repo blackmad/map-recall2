@@ -32,6 +32,7 @@ import { emptyMesh, vertex, type MeshArrays } from './drape.js';
 import { BRIDGE_CODES, BRIDGE_FACTS, FLAT_HINTS } from './bridgeHints.js';
 import { cityTint } from '../look/palette.js';
 import type { Vec2 } from './surface.js';
+import { QUAY } from './water.js';
 import { railRuns, type CrossingTest } from './railingRuns.js';
 
 export type RGB = [number, number, number];
@@ -46,7 +47,7 @@ export type BridgeMaterial = 'masonry' | 'steel' | 'concrete' | 'wood' | 'other'
  * Named canal-belt bridges (bridgeHints BRIDGE_FACTS tier, the ride's most-seen: the Seven Bridges, Torensluis, Blauwbrug,
  * Magere Brug, the radial crossings, the Amstel) take `named`: full arch segments, balusters and lamps.
  */
-export const KIT_BUDGET = { near: 600, far: 60, named: 1500, namedFar: 100 } as const;
+export const KIT_BUDGET = { near: 2200, far: 60, named: 3600, namedFar: 100 } as const;
 
 // ------------------------------------------------------------------ per-bridge facts
 
@@ -98,12 +99,24 @@ export function bridgeFacts(id: string): BridgeFacts | null {
   return c ? decodeFacts(c) : null;
 }
 
+/**
+ * The bridges' brick and stone (2026-12-25). Their own few tones, which canalSurfaces.ts bridgeSurface reads back to lay
+ * the quay's scanned brick, moss and stone blocks on them: a bridge and the quay it lands on are one piece of masonry. The
+ * city's wall tint (cityTint) turned the same red into plain bright orange. `quay`, `coping` and `wet` are the quay
+ * wall's own (water.ts QUAY); the reds and the dark brown are read beside the city's photos from the water.
+ */
+export const MASONRY = {
+  red: hex('#87594a'), redVault: hex('#67483d'), dark: hex('#6b4b3f'), darkVault: hex('#4c372f'),
+  quay: QUAY.brick as RGB, coping: QUAY.coping as RGB, ring: hex('#a99f8c'), wet: QUAY.algae as RGB,
+} as const;
+/** What canalSurfaces.ts bridgeSurface lays its brick and stone on. */
+export const BRIDGE_TONES = { brick: [MASONRY.red, MASONRY.redVault, MASONRY.dark, MASONRY.darkVault, MASONRY.quay], stone: [MASONRY.coping, MASONRY.ring], wet: MASONRY.wet } as const;
 /** Wall colours per material family, through the city look's slot tints (look/palette.ts cityTint). */
 export interface FamilyPalette { spandrel: RGB; pier: RGB; ring: RGB; key: RGB; vault: RGB; coping: RGB }
 const slotTint = (slot: 'brick' | 'stone' | 'stucco', h: string): RGB => hex(cityTint(slot, h));
 export const FAMILY_PALETTE: Record<BridgeFamily, FamilyPalette> = {
-  'brick-red': { spandrel: slotTint('brick', '#8a4c3b'), pier: slotTint('brick', '#7e4636'), ring: slotTint('stone', '#b5ad9e'), key: slotTint('stone', '#d2cab8'), vault: hex('#5c3a2f'), coping: slotTint('stone', '#b5ad9e') },
-  'brick-dark': { spandrel: hex('#5f3e33'), pier: hex('#56382e'), ring: slotTint('stone', '#a49c8d'), key: slotTint('stone', '#c7bfad'), vault: hex('#3e2a23'), coping: slotTint('stone', '#a49c8d') },
+  'brick-red': { spandrel: MASONRY.red, pier: MASONRY.red, ring: MASONRY.ring, key: MASONRY.ring, vault: MASONRY.redVault, coping: MASONRY.coping },
+  'brick-dark': { spandrel: MASONRY.dark, pier: MASONRY.dark, ring: MASONRY.ring, key: MASONRY.ring, vault: MASONRY.darkVault, coping: MASONRY.coping },
   stone: { spandrel: slotTint('stone', '#bdb6a6'), pier: slotTint('stone', '#aea796'), ring: slotTint('stone', '#d0c9b8'), key: slotTint('stone', '#e0d9c8'), vault: hex('#5d5850'), coping: slotTint('stone', '#cfc8b8') },
   'render-white': { spandrel: slotTint('stucco', '#e9e6dd'), pier: slotTint('stucco', '#e1ded4'), ring: slotTint('stucco', '#f1eee6'), key: slotTint('stucco', '#f6f3ec'), vault: hex('#6b6862'), coping: slotTint('stucco', '#f1eee6') },
   concrete: { spandrel: hex('#a9a49b'), pier: hex('#9d988f'), ring: hex('#b4afa6'), key: hex('#b4afa6'), vault: hex('#56534e'), coping: hex('#b4afa6') },
@@ -111,12 +124,12 @@ export const FAMILY_PALETTE: Record<BridgeFamily, FamilyPalette> = {
   // The coping is the girder's own top flange: the iron rail stands on the steel fascia, one dark band from quay to quay
   // (the Berensluis BRU0065 panorama, 2021; a stone coping drew a pale band over a thin dark line, and the bridge read
   // as two pale strips with the road between, user 2026-10-16).
-  steel: { spandrel: hex('#3f4d47'), pier: slotTint('brick', '#7e4636'), ring: hex('#3f4d47'), key: hex('#3f4d47'), vault: hex('#2e3532'), coping: hex('#3f4d47') },
+  steel: { spandrel: hex('#3f4d47'), pier: MASONRY.dark, ring: hex('#3f4d47'), key: hex('#3f4d47'), vault: hex('#2e3532'), coping: hex('#3f4d47') },
 };
 
 /** Bridge colours (sRGB). Brick and natural stone after the canal-belt bridges; Amsterdam railing green. */
 export const KIT_COLOURS = {
-  brick: hex('#8a4c3b'), brickShade: hex('#5c3a2f'), stone: hex('#b5ad9e'), keystone: hex('#d2cab8'),
+  brick: MASONRY.red, brickShade: MASONRY.redVault, stone: MASONRY.coping, keystone: MASONRY.ring,
   iron: hex('#26392e'), lampPole: hex('#1f2a25'), lantern: hex('#efe1b0'),
   steel: hex('#3f4d47'), concrete: hex('#a9a49b'), wood: hex('#6f5338'), woodRail: hex('#5c432d'),
   soffit: hex('#4d4843'), abutment: hex('#7b5a4a'), pier: hex('#8f877b'), joint: hex('#262624'),
@@ -244,6 +257,8 @@ export interface KitInput {
   dry?: { columns: readonly [number, number][] };
   /** The slab alone: no bay piers, its ends closed to its own thickness only (a dry way deck over streets: where its columns stand is not known, and a guessed pier stood across the Europaboulevard). */
   slabOnly?: boolean;
+  /** The underside stays however coarse the body gets (two triangles a station): a measured deck's railings took the whole budget, and twelve of 56 motorway decks had only sky under their road (2026-12-23). */
+  keepSoffit?: boolean;
   id: string;
   kind: BridgeKind;
   material: BridgeMaterial;
@@ -297,15 +312,27 @@ export interface KitInput {
  */
 export const FLUSH_PARAPET = { kerb: 0.22, width: 0.5, rail: 0.07, colour: hex('#55524c') };
 
-export interface KitInfo { kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number }
+export interface KitInfo { kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; feet?: KitFeet }
+/**
+ * Where the body stands in the water, for what joins it (bridgeFeet.ts): on each side [left, right] the first and last point
+ * whose face goes down to the water, and the outer edges of the openings (null: no arches).
+ */
+export interface KitFeet { face: [[Vec2, Vec2], [Vec2, Vec2]]; open: [[Vec2, Vec2], [Vec2, Vec2]] | null }
 
 const BURY = 0.4;
-/** Stone coping band on an arch face, metres under the deck edge. */
-export const COPE_M = 0.3;
+/** Stone coping band on an arch face, metres under the deck edge: as deep as the quay's (water.ts quayWallMesh), which it runs on into. */
+export const COPE_M = 0.25;
 /** Arch ring (voussoir band) depth, metres. */
-export const RING_M = 0.38;
+export const RING_M = 0.34;
 /** Pier length between arches / girder bays, metres. */
 const PIER_LEN = 1.2;
+/** Brick between two arches, and between the bank and the first, metres: a wide canal's piers are thicker (photos from the water of BRU0028, 0038, 0047). */
+const brickBetween = (span: number): number => Math.max(PIER_LEN, Math.min(2.0, span * 0.05));
+const brickAtBank = (span: number): number => Math.max(0.4, Math.min(1.8, span * 0.045));
+/** The arch stones stand this far proud of the brick, metres. */
+const RING_PROUD_M = 0.025;
+/** The wet, green foot of a wall, metres over the water (water.ts quayWallMesh). */
+const WET_M = 0.35;
 const BAY_M = 8;
 export const PIER_SPAN_M = 12;
 /** Railing geometry, metres. */
@@ -433,10 +460,10 @@ export function cleanWater(rows: readonly KitRow[], spans: readonly [number, num
 
 interface Level { flatFace?: boolean; tol: number; archSegs: number; postStep: number; lamps: number; midRail: boolean; ring: boolean; railings: boolean; inner: boolean; soffit: boolean; land: boolean }
 const NEAR_LEVELS: Level[] = [
-  { tol: 0.03, archSegs: 8, postStep: 1, lamps: 4, midRail: true, ring: true, railings: true, inner: true, soffit: true, land: true },
-  { tol: 0.045, archSegs: 8, postStep: 1.5, lamps: 4, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
-  { tol: 0.06, archSegs: 7, postStep: 2.5, lamps: 2, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
-  { tol: 0.1, archSegs: 6, postStep: 5, lamps: 0, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
+  { tol: 0.02, archSegs: 18, postStep: 1, lamps: 4, midRail: true, ring: true, railings: true, inner: true, soffit: true, land: true },
+  { tol: 0.03, archSegs: 14, postStep: 1.5, lamps: 4, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
+  { tol: 0.06, archSegs: 12, postStep: 2.5, lamps: 2, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
+  { tol: 0.1, archSegs: 8, postStep: 5, lamps: 0, midRail: false, ring: true, railings: true, inner: true, soffit: true, land: true },
   { tol: 0.2, archSegs: 3, postStep: 1e9, lamps: 0, midRail: false, ring: false, railings: true, inner: true, soffit: true, land: false },
   // Last resort for a long or ragged footprint (a lock complex): the water faces, the parapet's outer face and one rail.
   { tol: 0.5, archSegs: 3, postStep: 1e9, lamps: 0, midRail: false, ring: false, railings: true, inner: false, soffit: false, land: false },
@@ -452,6 +479,8 @@ const FAR_LEVELS: Level[] = [
 ];
 
 /** Base post spacing per kind, metres (scaled by the level). */
+/** Posts of an iron rail on an arch bridge, metres apart. */
+const IRON_POST_STEP_M = 2.2;
 const POST_STEP: Record<BridgeKind, number> = { arch: 5, girder: 2.6, footbridge: 2.2, bascule: 3 };
 
 /** Minimum shift (metres) of a face's open-water span vs the centreline span to lay out arches per face (skewed wide bridges, e.g. Torensluis BRU0009). */
@@ -491,7 +520,7 @@ export function buildKit(raw: KitInput): { mesh: MeshArrays; info: KitInfo } {
   const levels = input.lod === 0 ? NEAR_LEVELS : FAR_LEVELS, budget = kitAllowance(input) + (input.budget ?? (input.lod === 0 ? (named ? KIT_BUDGET.named : KIT_BUDGET.near) : (named ? KIT_BUDGET.namedFar : KIT_BUDGET.far)));
   let last: { mesh: MeshArrays; info: KitInfo } | null = null;
   for (let k = 0; k < levels.length; k++) {
-    last = buildAt(input, levels[k], k, sideSpans);
+    last = buildAt(input, input.keepSoffit ? { ...levels[k], soffit: true } : levels[k], k, sideSpans);
     if (last.info.triangles <= budget) break;
   }
   return last!;
@@ -505,6 +534,17 @@ export function buildKitAtLevel(input: KitInput, level: number): { mesh: MeshArr
 
 interface Arch { s0: number; s1: number; spring: number; crown: number; R: number; mid: number; shape: ArchShape }
 
+/** A point of the arch at `u` (0 at s0, 1 at s1, even steps round the circle), `out` metres outside the opening. A flat opening: even steps along it. */
+function archPoint(a: Arch, u: number, out = 0): { s: number; z: number } {
+  if (a.shape === 'flat') return { s: a.s0 + (a.s1 - a.s0) * u, z: a.crown + out };
+  const t = Math.asin(Math.min(1, (a.s1 - a.s0) / 2 / a.R)) * (2 * u - 1);
+  // The ends exactly: a station a hair inside the opening gives the face a sliver of wall there.
+  return { s: out === 0 && u === 0 ? a.s0 : out === 0 && u === 1 ? a.s1 : a.mid + (a.R + out) * Math.sin(t), z: a.crown - a.R + (a.R + out) * Math.cos(t) };
+}
+
+/** The families whose walls stand green and wet at the water (a quay wall's band, water.ts). */
+const WET_MASONRY: ReadonlySet<BridgeFamily> = new Set(['brick-red', 'brick-dark', 'stone', 'steel']);
+
 /** Opening widths for n openings: the middle widest (the boat channel), the outer ones smaller. */
 export function openingRatios(n: number): number[] {
   if (n === 1) return [1];
@@ -516,7 +556,7 @@ export function openingRatios(n: number): number[] {
 function paletteOf(facts: BridgeFacts | null | undefined): FamilyPalette {
   if (facts?.family) return FAMILY_PALETTE[facts.family];
   const C = KIT_COLOURS;
-  return { spandrel: C.brick, pier: C.brick, ring: C.stone, key: C.keystone, vault: C.brickShade, coping: C.stone };
+  return { spandrel: C.brick, pier: C.brick, ring: C.keystone, key: C.keystone, vault: C.brickShade, coping: C.stone };
 }
 
 /** Optional trace of each attempt (the census's --trace): stations and triangles per part. */
@@ -539,77 +579,70 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
   // Arches (arch kind): one per span up to PIER_SPAN_M, three up to 60 m, five beyond; piers between.
   const arches: Arch[] = [], piers: number[] = [];
   const zAt = (s: number) => rowAt(rows, s).z;
-  const buildFactArches = (w0: number, w1: number, outArches: Arch[], outPiers?: number[]) => {
-    const n = facts!.arches!, ratio = openingRatios(n), total = ratio.reduce((a, b) => a + b, 0), span = Math.max(1, w1 - w0);
-    const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
-    const cuts: [number, number, number | null][] = ratio.map((_, j) => [cut[j] + (j > 0 ? PIER_LEN / 2 : 0), cut[j + 1] - (j < n - 1 ? PIER_LEN / 2 : 0), null]);
-    if (outPiers) for (let j = 1; j < n; j++) outPiers.push(cut[j]);
-    cuts.forEach(([s0, s1, drop], j) => {
-      if (s1 - s0 < 0.8) return;
-      const shape = facts!.shapes?.[j] ?? facts!.shapes?.[0] ?? 'segmental', half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
-      const under = zAt(mid) - COPE_M - (shape === 'flat' ? 0.35 : RING_M + 0.12);
-      const crown = Math.min(under, drop !== null ? zAt(mid) - drop : under);
-      if (crown - waterZ < 0.5) return;
-      if (shape === 'flat') { outArches.push({ s0, s1, spring: crown, crown, R: Infinity, mid, shape }); return; }
+  /** The lowest the deck stands at a station, both edges and the middle. */
+  const zLow = (s: number) => { const r = rowAt(rows, s); return Math.min(r.z, r.zL, r.zR); };
+  /**
+   * One opening from s0 to s1. An arch keeps its circle: where the deck falls faster than the ring, the whole arch comes
+   * down until ring and coping fit over it (cutting the circle off at the deck made a flat, dented side arch).
+   */
+  const opening = (s0: number, s1: number, shape: ArchShape, drop: number | null = null): Arch | null => {
+    if (s1 - s0 < 0.8) return null;
+    const half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
+    if (shape === 'flat') {
+      const under = zAt(mid) - COPE_M - 0.4, crown = Math.min(under, drop !== null ? zAt(mid) - drop : under);
+      return crown - waterZ < 0.5 ? null : { s0, s1, spring: crown, crown, R: Infinity, mid, shape };
+    }
+    let crown = Math.min(zLow(mid) - COPE_M - RING_M - 0.06, drop !== null ? zAt(mid) - drop : Infinity);
+    for (let pass = 0; pass < 8; pass++) {
+      if (crown - waterZ < 0.5) return null;
       let spring = shape === 'round' ? crown - half : waterZ + 0.25, rise = crown - spring;
       if (spring < waterZ + 0.1) { spring = waterZ + 0.1; rise = crown - spring; }
       if (rise > half) { spring = crown - half; rise = half; }
-      outArches.push({ s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape });
+      const a: Arch = { s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape };
+      let over = 0;
+      for (let j = 1; j < 16; j++) { const q = archPoint(a, j / 16, RING_M); over = Math.max(over, q.z + COPE_M + 0.03 - zLow(q.s)); }
+      if (over <= 0.005) return a;
+      crown -= over + 0.01;
+    }
+    return null;
+  };
+  /** `n` openings over the water w0..w1, the brick between them and at the banks as wide as a masonry bridge's. */
+  const spread = (w0: number, w1: number, ratio: readonly number[], shapeOf: (j: number) => ArchShape, out: Arch[], outPiers?: number[]) => {
+    const n = ratio.length, span = Math.max(1, w1 - w0), flat = shapeOf(0) === 'flat', bank = flat ? 0 : brickAtBank(span), pier = flat ? PIER_LEN : brickBetween(span);
+    const open = Math.max(0, span - 2 * bank - (n - 1) * pier), total = ratio.reduce((a, b) => a + b, 0);
+    let at = w0 + bank;
+    ratio.forEach((k, j) => {
+      const s1 = at + open * k / total, a = opening(at, s1, shapeOf(j));
+      if (a) out.push(a);
+      if (j < n - 1) outPiers?.push(s1 + pier / 2);
+      at = s1 + pier;
     });
   };
-  const buildSpanArches = (w0: number, w1: number, outArches: Arch[], outPiers?: number[]) => {
-    const span = w1 - w0;
-    if (span < 1.5) return;
-    const nb = span <= PIER_SPAN_M ? 1 : span <= 60 ? 3 : 5;
-    // The middle arch is the widest (the boat channel), the side arches smaller.
-    const ratio = nb === 1 ? [1] : nb === 3 ? [1, 1.6, 1] : [0.8, 1, 1.3, 1, 0.8], total = ratio.reduce((a, b) => a + b, 0);
-    const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
-    for (let j = 0; j < nb; j++) {
-      const s0 = cut[j] + (j > 0 ? PIER_LEN / 2 : 0), s1 = cut[j + 1] - (j < nb - 1 ? PIER_LEN / 2 : 0);
-      if (j > 0 && outPiers) outPiers.push(cut[j]);
-      const half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
-      // Crown under the deck: the arch ring and the coping band fit between the intrados and the deck top.
-      const crown = zAt(mid) - COPE_M - RING_M - 0.12;
-      let spring = waterZ + 0.25, rise = crown - spring;
-      if (rise < 0.4) continue; // too low for an arch: the face stays a wall over the water
-      // Segmental arch; a rise over the half chord becomes a semicircle on raised springs.
-      if (rise > half) { spring = crown - half; rise = half; }
-      const R = (half * half + rise * rise) / (2 * rise);
-      outArches.push({ s0, s1, spring, crown, R, mid, shape: 'segmental' });
-    }
+  const buildFactArches = (w0: number, w1: number, out: Arch[], outPiers?: number[]) => spread(w0, w1, openingRatios(facts!.arches!), j => facts!.shapes?.[j] ?? facts!.shapes?.[0] ?? 'segmental', out, outPiers);
+  // One arch per span up to PIER_SPAN_M, three up to 60 m, five beyond; the middle one is the widest (the boat channel).
+  const buildSpanArches = (w0: number, w1: number, out: Arch[], outPiers?: number[], wide = w1 - w0) => {
+    if (w1 - w0 >= 1.5) spread(w0, w1, openingRatios(wide <= PIER_SPAN_M ? 1 : wide <= 60 ? 3 : 5), () => 'segmental', out, outPiers);
   };
   let archesL: Arch[] = arches, archesR: Arch[] = arches;
   const skewed = !lv.flatFace && kind === 'arch' && !!sideSpans;
   if (lv.flatFace) { /* last resort: the face as one wall, no openings */ } else if (skewed) {
     archesL = []; archesR = [];
-    if (facts?.arches) {
-      buildFactArches(sideSpans![0][0], sideSpans![0][1], archesL, piers);
-      buildFactArches(sideSpans![1][0], sideSpans![1][1], archesR);
-    } else {
-      buildSpanArches(sideSpans![0][0], sideSpans![0][1], archesL, piers);
-      buildSpanArches(sideSpans![1][0], sideSpans![1][1], archesR);
-    }
+    // As many on both faces, by the wider one: an arch without its other end was a hole one saw the sky through (BRU0028).
+    const wide = Math.max(...sideSpans!.map(([a, b]) => b - a));
+    const build = (w: readonly [number, number], out: Arch[], outPiers?: number[]) => (facts?.arches ? buildFactArches(w[0], w[1], out, outPiers) : buildSpanArches(w[0], w[1], out, outPiers, wide));
+    build(sideSpans![0], archesL, piers);
+    build(sideSpans![1], archesR);
+    if (archesL.length !== archesR.length) { archesL = []; archesR = []; piers.length = 0; buildSpanArches(...sideSpans![0], archesL, piers, 1); buildSpanArches(...sideSpans![1], archesR, undefined, 1); }
   } else if (kind === 'arch' && facts?.arches) {
     // Measured openings: at their measured places (fractions of the deck span), else the count spread over the water.
     const [p0, p1] = input.parapet, len = p1 - p0;
-    if (facts.openings?.length) {
-      const cuts: [number, number, number | null][] = facts.openings.map(([f0, f1, drop]) => [p0 + f0 * len, p0 + f1 * len, drop]);
-      cuts.forEach(([s0, s1, drop], j) => {
-        if (s1 - s0 < 0.8) return;
-        const shape = facts.shapes?.[j] ?? facts.shapes?.[0] ?? 'segmental', half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
-        const under = zAt(mid) - COPE_M - (shape === 'flat' ? 0.35 : RING_M + 0.12);
-        const crown = Math.min(under, drop !== null ? zAt(mid) - drop : under);
-        if (crown - waterZ < 0.5) return;
-        if (shape === 'flat') { arches.push({ s0, s1, spring: crown, crown, R: Infinity, mid, shape }); return; }
-        let spring = shape === 'round' ? crown - half : waterZ + 0.25, rise = crown - spring;
-        if (spring < waterZ + 0.1) { spring = waterZ + 0.1; rise = crown - spring; }
-        if (rise > half) { spring = crown - half; rise = half; }
-        arches.push({ s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape });
-      });
-    } else {
+    if (facts.openings?.length) facts.openings.forEach(([f0, f1, drop], j) => {
+      const a = opening(p0 + f0 * len, p0 + f1 * len, facts.shapes?.[j] ?? facts.shapes?.[0] ?? 'segmental', drop);
+      if (a) arches.push(a);
+    });
+    else {
       const ws = input.spans.length ? input.spans : [[p0 + len * 0.15, p1 - len * 0.15] as [number, number]];
-      const w0 = Math.max(p0, Math.min(...ws.map(w => w[0]))), w1 = Math.min(p1, Math.max(...ws.map(w => w[1])));
-      buildFactArches(w0, w1, arches, piers);
+      buildFactArches(Math.max(p0, Math.min(...ws.map(w => w[0]))), Math.min(p1, Math.max(...ws.map(w => w[1]))), arches, piers);
     }
   } else for (const [w0, w1] of input.spans) {
     const span = w1 - w0;
@@ -623,11 +656,10 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
   const allArches = skewed ? [...archesL, ...archesR] : arches;
   info.arches = skewed ? Math.max(archesL.length, archesR.length) : arches.length;
   const archOf = (s: number, list: readonly Arch[] = arches) => list.find(a => s >= a.s0 - 1e-6 && s <= a.s1 + 1e-6) ?? null;
-  // The vault never rises into the ring and coping under a deck that falls faster than the arch.
   const intrados = (a: Arch, s: number) => {
     if (a.shape === 'flat') return Math.min(a.crown, zAt(s) - COPE_M - 0.3);
-    const u = Math.max(-1, Math.min(1, (s - a.mid) / ((a.s1 - a.s0) / 2))) * (a.s1 - a.s0) / 2;
-    return Math.max(a.spring, Math.min(a.crown - a.R + Math.sqrt(Math.max(0, a.R * a.R - u * u)), zAt(s) - COPE_M - RING_M - 0.05));
+    const u = Math.max(a.s0, Math.min(a.s1, s)) - a.mid;
+    return Math.max(a.spring, a.crown - a.R + Math.sqrt(Math.max(0, a.R * a.R - u * u)));
   };
 
   // Stations: the simplified spine, arch segments, pier and leaf edges, the parapet ends.
@@ -636,12 +668,15 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
   if (input.lod === 0) for (const [l0, l1] of input.leaves ?? []) extra.push(l0 - 0.05, l0 + 0.05, l1 - 0.05, l1 + 0.05);
   const spine = spineStations(rows, lv.tol, extra, input.lod === 0, input.lateralTol), segs = Math.max(2, Math.round(lv.archSegs * (info.arches > 1 ? 0.75 : 1)));
   const archSt: number[] = [];
-  for (const a of allArches) { const n = a.shape === 'flat' ? 1 : segs; for (let j = 0; j <= n; j++) archSt.push(a.s0 + (a.s1 - a.s0) * j / n); }
+  for (const a of allArches) { const n = a.shape === 'flat' ? 1 : segs; for (let j = 0; j <= n; j++) archSt.push(archPoint(a, j / n).s); }
   // Inside an arch its own segments carry the face; a spine station there stays only where the deck edge leaves their chord by > 3 cm.
   const keepSpine = (s: number) => {
     const a = allArches.find(x => s > x.s0 + 0.04 && s < x.s1 - 0.04);
     if (!a) return true;
-    const j = Math.floor((s - a.s0) / ((a.s1 - a.s0) / segs)), s0 = a.s0 + (a.s1 - a.s0) * j / segs, s1 = a.s0 + (a.s1 - a.s0) * (j + 1) / segs, t = (s - s0) / (s1 - s0);
+    const n = a.shape === 'flat' ? 1 : segs;
+    let j = 0;
+    while (j < n - 1 && archPoint(a, (j + 1) / n).s <= s) j++;
+    const s0 = archPoint(a, j / n).s, s1 = archPoint(a, (j + 1) / n).s, t = (s - s0) / (s1 - s0);
     const r = rowAt(rows, s), r0 = rowAt(rows, s0), r1 = rowAt(rows, s1);
     return Math.max(Math.abs(r.zL - (r0.zL + (r1.zL - r0.zL) * t)), Math.abs(r.zR - (r0.zR + (r1.zR - r0.zR) * t))) > 0.03;
   };
@@ -651,6 +686,7 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
   const inJoint = (s: number) => (input.leaves ?? []).some(([l0, l1]) => Math.abs(s - l0) < 0.051 || Math.abs(s - l1) < 0.051);
 
   // Side faces, left (+n) and right.
+  const wetAt: [[number, number], [number, number]] = [[Infinity, -Infinity], [Infinity, -Infinity]];
   for (let k = 0; k + 1 < R.length; k++) {
     const a = R[k], b = R[k + 1], mid = (a.s + b.s) / 2, archC = skewed ? null : archOf(mid);
     for (const side of [1, -1] as const) {
@@ -671,26 +707,20 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
       // A face segment half over the water ends at the water bottom along its whole length: a land bottom at one end
       // and a water bottom at the other slanted its lower edge, a brick wedge hanging into the canal at each abutment
       // (user 2026-10-16, Berensluis BRU0065); over the land part the face runs on under the relief, hidden.
-      const [wA, wB] = water ? [true, true] : [wa, wb];
+      const [wA, wB] = water ? [true, true] : [wa, wb], reach = wetAt[side > 0 ? 0 : 1];
+      if (water || arch) { reach[0] = Math.min(reach[0], a.s); reach[1] = Math.max(reach[1], b.s); }
       if (kind === 'arch') {
-        // Brick to the extrados (in an arch), to the water (piers and abutments over water) or into the relief; a stone coping band on top.
-        const bottom = (s: number, w: boolean, g: number, z: number) => arch ? Math.min(intrados(arch, s) + (lv.ring ? RING_M : 0), z - (lv.ring ? COPE_M : 0) - 0.05) : w ? waterZ - 0.3 : Math.min(g, z) - BURY;
+        // Brick down to the arch, the water (piers and abutments over water) or into the relief. It runs up to the deck, behind
+        // the coping (the parapet's proud outer face, parapet()): brick cut off under the coping left a saw-toothed line.
+        const bottom = (s: number, w: boolean, g: number, z: number) => arch ? intrados(arch, s) : w ? waterZ - 0.3 : Math.min(g, z) - BURY;
         const ba = bottom(a.s, wA, ga, za), bb = bottom(b.s, wB, gb, zb);
-        if (lv.ring) {
-          // Under the parapet the stone coping (the parapet's proud outer face, parapet()) covers the top COPE_M.
-          // A brick-rail parapet stands on the deck edge (its own face reaches 6 cm down): the face below runs up to the deck.
-          const cope = mid > input.parapet[0] && mid < input.parapet[1] && input.facts?.parapet !== 'brick-rail' ? COPE_M : 0;
-          // A flat opening under a steel deck is the deck's girder: its whole face steel between the brick abutments.
-          const girder = arch?.shape === 'flat' && input.material === 'steel';
-          wall(ba, bb, za - cope, zb - cope, girder ? C.steel : arch ? pal.spandrel : pal.pier);
-          if (arch) {
-            const key = arch.shape !== 'flat' && Math.abs(mid - arch.mid) < (arch.s1 - arch.s0) / (2 * segs) + 1e-6;
-            wall(intrados(arch, a.s), intrados(arch, b.s), ba, bb, key ? pal.key : girder ? C.steel : pal.ring);
-          }
-        } else wall(arch ? intrados(arch, a.s) : ba, arch ? intrados(arch, b.s) : bb, za, zb, arch ? pal.spandrel : pal.pier);
+        // A flat opening under a steel deck is the deck's girder: its whole face steel between the brick abutments.
+        const col = arch?.shape === 'flat' && input.material === 'steel' ? C.steel : arch ? pal.spandrel : pal.pier;
+        const wet = lv.ring && !arch && water && WET_MASONRY.has(facts?.family ?? 'brick-red') ? waterZ + WET_M : -Infinity;
+        if (wet > ba && wet < Math.min(za, zb)) { wall(ba, bb, wet, wet, MASONRY.wet); wall(wet, wet, za, zb, col); } else wall(ba, bb, za, zb, col);
       } else {
         const bottom = (w: boolean, g: number, z: number) => (w ? z - thickness : Math.min(g, z) - BURY);
-        const col = inJoint(mid) ? C.joint : inLeaf(mid) ? input.colour ?? fascia : water ? fascia : C.brick;
+        const col = inJoint(mid) ? C.joint : inLeaf(mid) ? input.colour ?? fascia : water ? fascia : MASONRY.quay;
         wall(bottom(wA, ga, za), bottom(wB, gb, zb), za, zb, col);
       }
     }
@@ -703,18 +733,39 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
       face(m, [[a.L[0], a.L[1], za], [a.R[0], a.R[1], za], [b.R[0], b.R[1], zb], [b.L[0], b.L[1], zb]], inJoint(mid) ? C.joint : C.soffit, [0, 0, -1]);
     }
   }
+  if (input.lod === 0 && wetAt.every(w => w[1] > w[0])) {
+    const at = (s: number, k: number): Vec2 => { const r = rowAt(rows, s); return k ? r.R : r.L; };
+    const pts = (of: readonly (readonly [number, number])[]) => of.map(([a, b], k) => [at(a, k), at(b, k)]) as KitFeet['face'];
+    const ends = [archesL, archesR].map(l => [Math.min(...l.map(a => a.s0)), Math.max(...l.map(a => a.s1))] as const);
+    info.feet = { face: pts(wetAt), open: archesL.length && archesR.length ? pts(ends) : null };
+  }
   // Skewed arch vaults: pair each south arch with its north counterpart so the barrel vaults run parallel to the canal.
   if (skewed && lv.soffit) {
     const pairCount = Math.min(archesL.length, archesR.length);
     for (let j = 0; j < pairCount; j++) {
       const aL = archesL[j], aR = archesR[j], n = aL.shape === 'flat' ? 1 : segs;
       for (let u = 0; u < n; u++) {
-        const sL0 = aL.s0 + (aL.s1 - aL.s0) * u / n, sL1 = aL.s0 + (aL.s1 - aL.s0) * (u + 1) / n;
-        const sR0 = aR.s0 + (aR.s1 - aR.s0) * u / n, sR1 = aR.s0 + (aR.s1 - aR.s0) * (u + 1) / n;
+        const sL0 = archPoint(aL, u / n).s, sL1 = archPoint(aL, (u + 1) / n).s, sR0 = archPoint(aR, u / n).s, sR1 = archPoint(aR, (u + 1) / n).s;
         const rL0 = rowAt(rows, sL0), rL1 = rowAt(rows, sL1), rR0 = rowAt(rows, sR0), rR1 = rowAt(rows, sR1);
         const iL0 = intrados(aL, sL0), iL1 = intrados(aL, sL1), iR0 = intrados(aR, sR0), iR1 = intrados(aR, sR1);
         face(m, [[rL0.L[0], rL0.L[1], iL0], [rR0.R[0], rR0.R[1], iR0], [rR1.R[0], rR1.R[1], iR1], [rL1.L[0], rL1.L[1], iL1]], pal.vault, [0, 0, -1]);
       }
+    }
+  }
+
+  // The arch stones: a band of one width round the arch and down to the water, a little proud of the brick.
+  if (kind === 'arch' && lv.ring) for (const side of [1, -1] as const) for (const a of side > 0 ? archesL : archesR) {
+    if (a.shape === 'flat') continue;
+    const at = (s: number, z: number): V3 => { const r = rowAt(rows, s), e = side > 0 ? r.L : r.R; return [e[0] + r.n[0] * side * RING_PROUD_M, e[1] + r.n[1] * side * RING_PROUD_M, z]; };
+    const n = rowAt(rows, a.mid).n, o = [n[0] * side, n[1] * side, 0];
+    for (let j = 0; j < segs; j++) {
+      const p = archPoint(a, j / segs), q = archPoint(a, (j + 1) / segs), P = archPoint(a, j / segs, RING_M), Q = archPoint(a, (j + 1) / segs, RING_M);
+      face(m, [at(p.s, p.z), at(q.s, q.z), at(Q.s, Q.z), at(P.s, P.z)], pal.ring, o);
+    }
+    // Straight down from where the ring stands upright; a flat arch springs from its abutment at the water.
+    if ((a.s1 - a.s0) / 2 > 0.9 * a.R) for (const u of [0, 1]) {
+      const p = archPoint(a, u), P = archPoint(a, u, RING_M);
+      face(m, [at(p.s, p.z), at(P.s, P.z), at(P.s, waterZ - 0.3), at(p.s, waterZ - 0.3)], pal.ring, o);
     }
   }
 
@@ -735,6 +786,11 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
     beam(m, [ia[0], ia[1], za + 0.06], [ib[0], ib[1], zb + 0.06], 0.09, C.stone, true);
   }
   const tFaces = m.indices.length / 3;
+  const springing = (A: Vec2, za: number, B: Vec2, zb: number, u: readonly number[]) => {
+    const wet = WET_MASONRY.has(facts?.family ?? 'brick-red') ? waterZ + WET_M : waterZ - 0.4, ta = Math.min(za, wet), tb = Math.min(zb, wet);
+    if (za > ta + 0.01 || zb > tb + 0.01) face(m, [[A[0], A[1], za], [B[0], B[1], zb], [B[0], B[1], tb], [A[0], A[1], ta]], pal.pier, u);
+    if (ta > waterZ - 0.39) face(m, [[A[0], A[1], ta], [B[0], B[1], tb], [B[0], B[1], waterZ - 0.4], [A[0], A[1], waterZ - 0.4]], MASONRY.wet, u);
+  };
   // Arch ends: the springing faces of the piers and abutments, across the width from the spring down past the water, facing the opening.
   if (skewed && lv.ring) {
     const pairCount = Math.min(archesL.length, archesR.length);
@@ -742,12 +798,12 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
       const aL = archesL[j], aR = archesR[j];
       for (const [sL, sR, dir] of [[aL.s0, aR.s0, 1], [aL.s1, aR.s1, -1]] as const) {
         const rL = rowAt(rows, sL), rR = rowAt(rows, sR), u = [rL.n[1] * dir, -rL.n[0] * dir, 0];
-        face(m, [[rL.L[0], rL.L[1], aL.spring], [rR.R[0], rR.R[1], aR.spring], [rR.R[0], rR.R[1], waterZ - 0.4], [rL.L[0], rL.L[1], waterZ - 0.4]], pal.pier, u);
+        springing(rL.L, aL.spring, rR.R, aR.spring, u);
       }
     }
   } else for (const a of lv.ring ? arches : []) for (const [s, dir] of [[a.s0, 1], [a.s1, -1]] as const) {
     const r = rowAt(rows, s), u = [r.n[1] * dir, -r.n[0] * dir, 0];
-    face(m, [[r.L[0], r.L[1], a.spring], [r.R[0], r.R[1], a.spring], [r.R[0], r.R[1], waterZ - 0.4], [r.L[0], r.L[1], waterZ - 0.4]], pal.pier, u);
+    springing(r.L, a.spring, r.R, a.spring, u);
   }
   if (kind === 'arch') info.abutments = arches.length ? 2 : 0;
   // The column rows under a dry overpass, along the quays (panorama b_20241211_1256_Track14_Sphere_00119: steel columns at the water's edge).
@@ -766,7 +822,7 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
     for (const { land, toWater } of changes) {
       const u = [land.n[1] * toWater, -land.n[0] * toWater, 0], ext = 0.4, top = Math.min(land.zL, land.zR) - 0.05, bot = input.slabOnly ? top - thickness + 0.05 : waterZ - 0.4;
       const A: Vec2 = [land.L[0] + land.n[0] * ext, land.L[1] + land.n[1] * ext], B: Vec2 = [land.R[0] - land.n[0] * ext, land.R[1] - land.n[1] * ext];
-      face(m, [[A[0], A[1], top], [B[0], B[1], top], [B[0], B[1], bot], [A[0], A[1], bot]], C.brick, u);
+      face(m, [[A[0], A[1], top], [B[0], B[1], top], [B[0], B[1], bot], [A[0], A[1], bot]], MASONRY.quay, u);
       info.abutments++;
     }
   }
@@ -780,7 +836,7 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
 
   const tEnds = m.indices.length / 3;
   // Parapet and railings over the deck span.
-  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, spine, info, fascia);
+  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, st, info, fascia);
   // The far ring keeps a shaped truss as its silhouette: the top chord along each side and the two end posts.
   if (input.lod === 1 && TRUSS_SHAPE[input.id] && TRUSS_PARAPET.has(input.id)) trussSilhouette(m, input, fascia);
   info.triangles = m.indices.length / 3;
@@ -812,16 +868,20 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
   const [g0, g1] = [Math.max(rows[0].s, input.parapet[0]), Math.min(rows[rows.length - 1].s, input.parapet[1])];
   if (g1 - g0 < 1) return;
   // The parapet follows the deck edge's height alone (within the 3-4 cm its outer face reaches down over the face below); rails a little coarser.
-  const edgeSpine = spineStations(rows, lv.tol >= 0.5 ? lv.tol : Math.min(lv.tol, 0.05), [], false, input.lateralTol), railStations = spineStations(rows, 0.06, [], false, input.lateralTol);
+  // `st`: the stations of the faces under it. On stations of its own the coping cut across the brick's corners, and the brick came through it.
+  const railStations = spineStations(rows, 0.02, [], false, input.lateralTol);
   const wood = input.material === 'wood';
   // A bascule's railing takes the bridge's colour (the Magere Brug's is white like its portals).
   const railColour = kind === 'bascule' && input.railColour ? input.railColour : kind === 'bascule' && input.colour ? input.colour : wood ? C.woodRail : C.iron;
-  const facts = input.facts ?? null, pal = paletteOf(facts), cls = facts?.parapet;
+  const facts = input.facts ?? null, pal = paletteOf(facts);
+  // An arch or a deck on piers nobody read has the canal belt's iron rail on a low stone edge: every one of the unread bridges
+  // looked at from the water had it (BRU0028, 0117, 0160), none the stone balustrade with lamps it drew until 2026-12-25.
+  const cls = facts?.parapet ?? (kind === 'arch' ? 'iron-rail' : undefined);
   // A measured parapet class: the stone balustrade (the arch style, balusters on the named tier), an iron rail on a
   // low coping, a solid brick parapet, or the coping alone.
   // Iron rail: the canal-belt arches' stone coping is the parapet's outer face (COPE_M); over it only a thin cap.
   const base = cls === 'iron-rail'
-    ? { plinth: kind === 'arch' ? 0.05 : 0.14, width: 0.3, plinthCol: pal.coping, post: RAILING.post / 2, postCol: C.iron, postTop: RAILING.height, railCol: C.iron, rail: RAILING.rail / 2 }
+    ? { plinth: kind === 'arch' ? 0.06 : 0.14, width: 0.3, plinthCol: pal.coping, post: RAILING.post / 2, postCol: C.iron, postTop: RAILING.height, railCol: C.iron, rail: RAILING.rail / 2 }
     : cls === 'brick-parapet'
       ? { plinth: 0.95, width: 0.32, plinthCol: pal.pier, post: 0, postCol: C.iron, postTop: 0, railCol: C.iron, rail: 0 }
       : cls === 'none'
@@ -835,7 +895,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
   const brickRail = cls === 'brick-rail';
   const baseStyle = brickRail ? { plinth: BRICK_RAIL.wall, width: BRICK_RAIL.width, plinthCol: pal.pier, post: RAILING.post / 2, postCol: C.iron, postTop: RAILING.height, railCol: C.iron, rail: RAILING.rail / 2 } : base;
   // A flush deck: a stone kerb and a heavy top rail (FLUSH_PARAPET); a solid brick parapet already reads.
-  const style = input.flush && !brickRail && base.plinth < FLUSH_PARAPET.kerb + 0.5
+  const style = input.flush && !brickRail && kind !== 'arch' && base.plinth < FLUSH_PARAPET.kerb + 0.5
     ? { ...base, plinth: Math.max(base.plinth, FLUSH_PARAPET.kerb), width: Math.max(base.width, FLUSH_PARAPET.width), plinthCol: base.plinth < FLUSH_PARAPET.kerb ? FLUSH_PARAPET.colour : base.plinthCol, rail: base.rail > 0 ? Math.max(base.rail, FLUSH_PARAPET.rail / 1.4) : 0 }
     : baseStyle;
   // The coping on a brick wall is stone; every other parapet's top is its own colour.
@@ -860,7 +920,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
     for (let piece = 0; piece < runs.length; piece++) {
     const [p0, p1] = runs[piece];
     const onTruss = !trussSpan || ((p0 + p1) / 2 > trussSpan[0] && (p0 + p1) / 2 < trussSpan[1]);
-    const P = [p0, ...edgeSpine.filter(s => s > p0 + 0.3 && s < p1 - 0.3), p1].map(s => rowAt(rows, s));
+    const P = [p0, ...st.filter(s => s > p0 + 0.04 && s < p1 - 0.04), p1].map(s => rowAt(rows, s));
     const railSpine = railStations.filter(s => s > p0 + 0.3 && s < p1 - 0.3);
     const edge = (r: KitRow) => (side > 0 ? r.L : r.R), zt = (r: KitRow) => (side > 0 ? r.zL : r.zR), out = (r: KitRow): Vec2 => [r.n[0] * side, r.n[1] * side];
     const inward = (r: KitRow, d: number): Vec2 => { const e = edge(r), o = out(r); return [e[0] - o[0] * d, e[1] - o[1] * d]; };
@@ -911,7 +971,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       }
     } else if (lv.railings && style.post > 0) {
     // Posts at even spacing, rails straight from post to post.
-    const count = Math.max(1, Math.round(len / Math.min(len, (brickRail ? BRICK_RAIL.postStep : POST_STEP[kind]) * lv.postStep)));
+    const count = Math.max(1, Math.round(len / Math.min(len, (brickRail ? BRICK_RAIL.postStep : cls === 'iron-rail' ? IRON_POST_STEP_M : POST_STEP[kind]) * lv.postStep)));
     const posts: { c: Vec2; z: number; u: Vec2 }[] = [];
     for (let i = 0; i <= count; i++) {
       const r = rowAt(rows, p0 + len * i / count), o = out(r);
@@ -921,6 +981,8 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       // Footbridge posts hang down the edge beam's face: deck and railing are one piece.
       const z0 = kind === 'footbridge' ? zt(r) - 0.25 : zt(r) + style.plinth - 0.02;
       if (kind === 'arch' && cls !== 'iron-rail' && !brickRail) box(m, c, [o[1], -o[0]], style.post, style.post, z0, zt(r) + style.postTop, style.postCol);
+      // Round iron posts, seen along the deck as well as across it; the ones at the ends carry a knob over the rail.
+      else if (cls === 'iron-rail') box(m, c, [o[1], -o[0]], style.post, style.post, z0, zt(r) + style.postTop + (i === 0 || i === count ? 0.12 : 0.02), style.postCol, i === 0 || i === count);
       else {
         // An iron or timber post is a flat bar facing the water and the road (4 triangles; its 7 cm edge and top are never seen).
         const u: Vec2 = [o[1], -o[0]], h = style.post, z1 = zt(r) + style.postTop;
@@ -930,7 +992,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       }
       info.railingPosts++;
     }
-    const levels = brickRail ? [RAILING.height, (RAILING.height + style.plinth) / 2] : kind === 'arch' && cls !== 'iron-rail' ? [RAILING.height - 0.08] : [RAILING.height, ...(lv.midRail || kind === 'footbridge' || cls === 'iron-rail' ? [0.55] : [])];
+    const levels = brickRail ? [RAILING.height, (RAILING.height + style.plinth) / 2] : kind === 'arch' && cls !== 'iron-rail' ? [RAILING.height - 0.08] : [RAILING.height, ...(cls === 'iron-rail' ? (lv.midRail ? [0.74, 0.42] : [0.55]) : lv.midRail || kind === 'footbridge' ? [0.55] : [])];
     // Rails follow the hump (knots where the edge leaves the chord by > 6 cm), passing the posts.
     const knots = [p0, ...railSpine, p1]
       .filter((s, k, all) => k === 0 || s - all[k - 1] > 0.3 || s === p1)
@@ -952,7 +1014,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
     // Lamp posts at the quarter points (arch kind): a pole on the plinth, a lantern and a cap.
     // With measured facts only the balustraded bridges carry lamps (the Blauwbrug's lantern columns stand over its piers);
     // the canal-belt brick arches with an iron rail have none (Reguliersgracht, Torensluis faces).
-    const lampAt = facts?.parapet ? (cls === 'stone-balustrade' ? (input.lampsAt?.length ? input.lampsAt.map(s => (s - p0) / len) : [0.25, 0.75]) : []) : lv.lamps >= 4 ? [0.25, 0.75] : [side > 0 ? 0.25 : 0.75];
+    const lampAt = cls ? (cls === 'stone-balustrade' ? (input.lampsAt?.length ? input.lampsAt.map(s => (s - p0) / len) : [0.25, 0.75]) : []) : lv.lamps >= 4 ? [0.25, 0.75] : [side > 0 ? 0.25 : 0.75];
     if (kind === 'arch' && lv.lamps && len >= 6) for (const f of lampAt) {
       const r = rowAt(rows, p0 + len * f), o = out(r), c = inward(r, style.width / 2), z = zt(r) + style.plinth;
       box(m, c, [o[1], -o[0]], 0.07, 0.07, z, z + 3.3, C.lampPole, false);

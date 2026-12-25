@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-zuid",
+ "pand": "0363100012154157",
+ "brief": "scripts/landmarks/nieuwendammerdijk-zuid-brief.md",
+ "signature": [
+  "plaster-bay",
+  "pilasters",
+  "pediment-dormers",
+  "shopfront",
+  "black-garage",
+  "arched-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-40",
+   "bearing": 40,
+   "lengthM": 10.3,
+   "centre": [
+    4.9424715,
+    52.3900445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00602",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "plaster-bay",
+     "kind": "other",
+     "where": "white plastered middle bay with a balcony over the door",
+     "approxSizeM": [
+      2.35,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "slabs and balcony()"
+    },
+    {
+     "id": "pilasters",
+     "kind": "other",
+     "where": "white pilasters with discs between the houses under a broad white frieze",
+     "approxSizeM": [
+      0.56,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "slabs and paint"
+    },
+    {
+     "id": "pediment-dormers",
+     "kind": "other",
+     "where": "white dormers with pediments on the dark roof",
+     "approxSizeM": [
+      1.5,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "tier and extrude"
+    },
+    {
+     "id": "shopfront",
+     "kind": "other",
+     "where": "white shopfront at the west end",
+     "approxSizeM": [
+      4.3,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "black-garage",
+     "kind": "other",
+     "where": "black timber garage with white verge boards",
+     "approxSizeM": [
+      5.3,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "steep()"
+    },
+    {
+     "id": "arched-porch",
+     "kind": "other",
+     "where": "villa with a white arched porch and a tall hipped roof",
+     "approxSizeM": [
+      1.75,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00602",
+     "how": "slabs and extrude"
+    }
+   ]
+  },
+  {
+   "tag": "w02-219",
+   "bearing": 219,
+   "lengthM": 10.3,
+   "centre": [
+    4.9424105,
+    52.389999
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

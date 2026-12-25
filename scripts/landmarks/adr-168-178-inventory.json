@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-168-178",
+ "pand": "0363100012158609",
+ "brief": "scripts/landmarks/admiraal-north-builder.ts",
+ "signature": [
+  "pointed-dormers",
+  "street-gables",
+  "gutter-blocks",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 260,
+   "lengthM": 50.2,
+   "centre": [
+    4.8586093,
+    52.3751324
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_49_44_00383",
+   "capturedAt": "2025-09-25T12:03:47Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-dormers",
+     "kind": "other",
+     "where": "white dormers with a small pointed roof",
+     "approxSizeM": [
+      1.4,
+      2.0
+     ],
+     "seenIn": "2025_09_25_11_49_44_00383",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gables on two houses",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "2025_09_25_11_49_44_00383",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "gutter-blocks",
+     "kind": "other",
+     "where": "white gutter on small blocks",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "2025_09_25_11_49_44_00383",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_09_25_11_49_44_00383",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_25_11_49_44_00383",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

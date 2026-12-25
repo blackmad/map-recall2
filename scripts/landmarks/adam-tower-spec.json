@@ -1,0 +1,75 @@
+{
+  "standoffDecks": [
+    {
+      "bearing": 225,
+      "span": [
+        [
+          -9.9,
+          -13.0
+        ],
+        [
+          13.0,
+          9.9
+        ]
+      ],
+      "reach": 15,
+      "lateral": true,
+      "evidence": "The crown stands 45 degrees across the shaft and overhangs the plaza at 70 m; nothing stands under its corners (panoramas TMX7316010203-002569_pano_0000_002406 and _001814)."
+    },
+    {
+      "bearing": 315,
+      "span": [
+        [
+          13.0,
+          -9.9
+        ],
+        [
+          -9.9,
+          13.0
+        ]
+      ],
+      "reach": 15,
+      "lateral": true,
+      "evidence": "The crown stands 45 degrees across the shaft and overhangs the plaza at 70 m; nothing stands under its corners (panoramas TMX7316010203-002569_pano_0000_002406 and _001814)."
+    },
+    {
+      "bearing": 45,
+      "span": [
+        [
+          9.9,
+          13.0
+        ],
+        [
+          -13.0,
+          -9.9
+        ]
+      ],
+      "reach": 15,
+      "lateral": true,
+      "evidence": "The crown stands 45 degrees across the shaft and overhangs the plaza at 70 m; nothing stands under its corners (panoramas TMX7316010203-002569_pano_0000_002406 and _001814)."
+    },
+    {
+      "bearing": 135,
+      "span": [
+        [
+          -13.0,
+          9.9
+        ],
+        [
+          9.9,
+          -13.0
+        ]
+      ],
+      "reach": 15,
+      "lateral": true,
+      "evidence": "The crown stands 45 degrees across the shaft and overhangs the plaza at 70 m; nothing stands under its corners (panoramas TMX7316010203-002569_pano_0000_002406 and _001814)."
+    }
+  ],
+  "materialOverrides": {
+    "paintBlack": "#4a4541",
+    "concrete": "#686460",
+    "glass": "#6b7482",
+    "canopyGlass": "#9fb0b2",
+    "dark": "#2c2e30"
+  }
+}

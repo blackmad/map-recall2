@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-middenlaan-4",
+ "pand": "0363100012170502",
+ "brief": "scripts/landmarks/modern-middenlaan-4-brief.md",
+ "signature": [
+  "arched-windows",
+  "cornice",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 16.6,
+   "centre": [
+    4.9093185,
+    52.367044
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02122",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-windows",
+     "kind": "other",
+     "where": "arched windows in groups of three with cream frames",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "openings with arched heads"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep cream cornice on brackets",
+     "approxSizeM": [
+      16.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "closed bodies"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "cream dormers above the cornice",
+     "approxSizeM": [
+      1.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-209",
+   "bearing": 209,
+   "lengthM": 11,
+   "centre": [
+    4.90933,
+    52.366955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02126",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-209",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-30",
+   "bearing": 30,
+   "lengthM": 8.4,
+   "centre": [
+    4.909432,
+    52.3670905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01191",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-30",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-30",
+   "bearing": 30,
+   "lengthM": 8.4,
+   "centre": [
+    4.9095775,
+    52.3670405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01030",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-30",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-210",
+   "bearing": 210,
+   "lengthM": 7.2,
+   "centre": [
+    4.909491,
+    52.366936
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02127",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-120",
+   "bearing": 120,
+   "lengthM": 4.2,
+   "centre": [
+    4.9094295,
+    52.3669355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01197",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-120",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02122",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

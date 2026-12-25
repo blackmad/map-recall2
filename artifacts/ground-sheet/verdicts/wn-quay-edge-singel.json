@@ -1,0 +1,18 @@
+{
+ "pair": "wn-quay-edge-singel",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the after keeps an unbroken stone edge along the water; in the before it stops in a jagged end by the right grip (left in both: the tree island's kerb ends bluntly, and road and pavement meet there without a kerb)",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "46035b5fac001be60418436e3a07871522411855",
+   "after": "f7be62dc4d62a3947c4e22391ff737a56106cc0b"
+  }
+ ],
+ "answer": "winner: 1"
+}

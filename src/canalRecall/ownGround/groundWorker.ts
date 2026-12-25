@@ -38,10 +38,12 @@ import { FLAG_WORKER_SURFACE, frameOf } from './groundV2Format.js';
 import { setSourceTracing } from './sourceTrace.js';
 import { WorkerTrace, phaseSplit, type PhaseEvent } from './workerTrace.js';
 import { ShareHost, shareClient, type ShareRequest, type SharePort } from './groundShare.js';
-import { buildCell, cellTransferables, type BuiltCell, type CellDetail } from './groundCell.js';
+import { buildCell, cellTransferables, type BuiltCell, type CellDetail, type CellInput } from './groundCell.js';
+import { patchInput } from './groundPatch.js';
 import { buildFarBlock, farColours, farTransferables, type FarColours } from './farRing.js';
 import { buildRoadsStandIn } from './roadsFirst.js';
 import { groundPalette, isRoadLookId, type GroundLook } from './groundLook.js';
+import type { LightLook } from '../rendererShared/livelyLight.js';
 import { kerbEndTones, setKerbShadowRoadLook } from './roadSurfaces.js';
 import { GroundBuildQueue, type RoadsJob } from './buildQueue.js';
 import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
@@ -51,11 +53,11 @@ import { BayLines, PavingLooks } from '../paving/load.js';
 import { cellGpuTransferables, compactCell, compactFar, farGpuTransferables } from './compactMesh.js';
 
 type In =
-  | { type: 'init'; root: string; /** Colour and bond per road surface (paving/looks.ts). */ pavingLooks?: boolean; /** Paint round the parking bays (paving/bayLines.ts). */ bayLines?: boolean; /** Lane R5-A #260 step 1: this worker's index and the page's performance.timeOrigin (the trace's clock). */ index?: number; pageOrigin?: number; /** false: `?crossings=0` (crossings.ts, lane G3). */ crossings?: boolean; /** false: `?portalClip=0` (tunnels.ts clipMeshAtCuts). */ portalClip?: boolean; /** false: `?portalEnds=0` (tunnels.ts PortalClipOptions.ends, #269). */ portalEnds?: boolean; /** false: `?rampGaps=0` (tunnels.ts bridgeBankGaps, #270). */ rampGaps?: boolean; /** false: `?roadSlivers=0` (roads-v1 version-2 cells). */ roadSlivers?: boolean; parks?: boolean; rails?: boolean; /** false: `?railRetry=0` (groundResidency.ts). */ railRetry?: boolean; /** The main thread's rail manifest keys (one source of truth, #232). */ railManifest?: string[]; /** The rail manifest comes later in a rail-manifest message (gameGround.ts groundEarlyWorkersFlag). */ railManifestFollows?: boolean; /** false: `?groundParallelInit=0` (groundStore.ts load). */ parallelInit?: boolean; /** false: no far rail corridors (`?farRail=0`). */ farRails?: boolean; /** false: far rail bands at their bends only (`?farRailDrape=0`, #232). */ farRailDrape?: boolean; roads?: boolean; /** false: the pre-fix bridge decks (gameGround bridgeGapsFlag, issue #178). */ bridgeGaps?: boolean; /** false: `?bridgeCarry=0` / `?redDedupe=0` (lane R5-C1). */ bridgeCarry?: boolean; redDedupe?: boolean; /** true: bridgeGaps step 3, dry way decks (gameGround dryWayDecksFlag); 'registered': the crossing register's road decks only (registeredDecks.ts). */ dryWayDecks?: boolean | 'registered'; /** true: `?coveredPassages=1` (crossings.ts CrossingIndexOptions.coveredPassages). */ coveredPassages?: boolean; /** true: `?levels=1` (groundStore `levels`, levels step 2); `levelsSmooth` false: `?levelsSmooth=0`. */ levels?: boolean; levelsSmooth?: boolean; /** `?levelsHold=1`: the records' sloped levels held (FloorCap.held). */ levelsHold?: boolean; groundLook?: GroundLook; compact?: boolean; detail?: CellDetail; tiles?: number; /** Tiles per side for a LOD 0, full-detail cell (cellTiles.ts cellTileGrid). */ nearTiles?: number; tileMin?: number; /** The road look under review (gameGround roadLookFlag), for the kerb shadows' ramp ends. */ roadLook?: string | null; /** false: `?groundPlanShare=0` (groundStore.ts bandedWaterTest, lane R5-A #260 step 4). */ planShare?: boolean; /** false: `?groundDeterministic=0` (groundStore.ts `deterministic`: first-arrival planning). */ deterministic?: boolean; /** false: `?openGround=0` (open-ground-v1 off, groundSurface.ts). */ openGround?: boolean; /** true: `?groundV2=1`, the baked ground v2 surface (groundV2Loader.ts, lane G2a #372). */ groundV2?: boolean; /** `g2c`: `?groundV2Zone=g2c` (gameGround groundV2ZoneFlag), the G2c own zone for files baked on the worker's surface. */ groundV2Zone?: 'g2c'; /** false: `?groundExtras=0` (ground-extras-v1 off, groundExtras.ts). */ groundExtras?: boolean; /** false: `?motorSigns=0` (groundExtras.ts motorEntrySigns). */ motorSigns?: boolean; /** false: `?laneAlign=0` (cycleThrough.ts align). */ laneAlign?: boolean; /** false: `?berthReach=0` (moorings.ts). */ berthReach?: boolean; /** false: `?railSpans=0` (railSpans.ts deck spans off). */ railSpans?: boolean; /** false: `?railDecks=0` (no dry way decks over tracks, wayDecks.ts crossesTrack). */ railDecks?: boolean; /** Lane G1 (#376): the ground fixes the page turned off (groundFixes.ts). */ groundFixes?: GroundFixFlags; /** Lane street-fixes-20261211: the ground trials the page turned on (groundFixes.ts GROUND_TRIALS). */ groundTrials?: GroundTrialFlags; /** Lane R5-A #260 step 3: fetch through the share host (groundShare.ts); the page no longer sends it (the `?groundShare=1` opt-in was retired 2026-11-27). */ sharePort?: MessagePort }
+  | { type: 'init'; root: string; /** The page's light (livelyLight.ts), for the far ring's tones. */ light?: LightLook; /** Colour and bond per road surface (paving/looks.ts). */ pavingLooks?: boolean; /** Paint round the parking bays (paving/bayLines.ts). */ bayLines?: boolean; /** Lane R5-A #260 step 1: this worker's index and the page's performance.timeOrigin (the trace's clock). */ index?: number; pageOrigin?: number; /** false: `?crossings=0` (crossings.ts, lane G3). */ crossings?: boolean; /** false: `?portalClip=0` (tunnels.ts clipMeshAtCuts). */ portalClip?: boolean; /** false: `?portalEnds=0` (tunnels.ts PortalClipOptions.ends, #269). */ portalEnds?: boolean; /** false: `?rampGaps=0` (tunnels.ts bridgeBankGaps, #270). */ rampGaps?: boolean; /** false: `?roadSlivers=0` (roads-v1 version-2 cells). */ roadSlivers?: boolean; parks?: boolean; rails?: boolean; /** false: `?railRetry=0` (groundResidency.ts). */ railRetry?: boolean; /** The main thread's rail manifest keys (one source of truth, #232). */ railManifest?: string[]; /** The rail manifest comes later in a rail-manifest message (gameGround.ts groundEarlyWorkersFlag). */ railManifestFollows?: boolean; /** false: `?groundParallelInit=0` (groundStore.ts load). */ parallelInit?: boolean; /** false: no far rail corridors (`?farRail=0`). */ farRails?: boolean; /** false: far rail bands at their bends only (`?farRailDrape=0`, #232). */ farRailDrape?: boolean; roads?: boolean; /** false: the pre-fix bridge decks (gameGround bridgeGapsFlag, issue #178). */ bridgeGaps?: boolean; /** false: `?bridgeCarry=0` / `?redDedupe=0` (lane R5-C1). */ bridgeCarry?: boolean; redDedupe?: boolean; /** true: bridgeGaps step 3, dry way decks (gameGround dryWayDecksFlag); 'registered': the crossing register's road decks only (registeredDecks.ts). */ dryWayDecks?: boolean | 'registered'; /** true: `?coveredPassages=1` (crossings.ts CrossingIndexOptions.coveredPassages). */ coveredPassages?: boolean; /** true: `?levels=1` (groundStore `levels`, levels step 2); `levelsSmooth` false: `?levelsSmooth=0`. */ levels?: boolean; levelsSmooth?: boolean; /** `?levelsHold=1`: the records' sloped levels held (FloorCap.held). */ levelsHold?: boolean; groundLook?: GroundLook; compact?: boolean; detail?: CellDetail; tiles?: number; /** Tiles per side for a LOD 0, full-detail cell (cellTiles.ts cellTileGrid). */ nearTiles?: number; tileMin?: number; /** The road look under review (gameGround roadLookFlag), for the kerb shadows' ramp ends. */ roadLook?: string | null; /** false: `?groundPlanShare=0` (groundStore.ts bandedWaterTest, lane R5-A #260 step 4). */ planShare?: boolean; /** false: `?groundDeterministic=0` (groundStore.ts `deterministic`: first-arrival planning). */ deterministic?: boolean; /** false: `?openGround=0` (open-ground-v1 off, groundSurface.ts). */ openGround?: boolean; /** true: `?groundV2=1`, the baked ground v2 surface (groundV2Loader.ts, lane G2a #372). */ groundV2?: boolean; /** `g2c`: `?groundV2Zone=g2c` (gameGround groundV2ZoneFlag), the G2c own zone for files baked on the worker's surface. */ groundV2Zone?: 'g2c'; /** false: `?groundExtras=0` (ground-extras-v1 off, groundExtras.ts). */ groundExtras?: boolean; /** false: `?motorSigns=0` (groundExtras.ts motorEntrySigns). */ motorSigns?: boolean; /** false: `?laneAlign=0` (cycleThrough.ts align). */ laneAlign?: boolean; /** false: `?berthReach=0` (moorings.ts). */ berthReach?: boolean; /** false: `?railSpans=0` (railSpans.ts deck spans off). */ railSpans?: boolean; /** false: `?railDecks=0` (no dry way decks over tracks, wayDecks.ts crossesTrack). */ railDecks?: boolean; /** Lane G1 (#376): the ground fixes the page turned off (groundFixes.ts). */ groundFixes?: GroundFixFlags; /** Lane street-fixes-20261211: the ground trials the page turned on (groundFixes.ts GROUND_TRIALS). */ groundTrials?: GroundTrialFlags; /** Lane R5-A #260 step 3: fetch through the share host (groundShare.ts); the page no longer sends it (the `?groundShare=1` opt-in was retired 2026-11-27). */ sharePort?: MessagePort }
   | { type: 'share-host'; root: string; ports: MessagePort[]; capMB?: number }
   /** The page's rail manifest for an init sent with `railManifestFollows` (gameGround.ts groundEarlyWorkersFlag); null: fetch it. */
   | { type: 'rail-manifest'; keys: string[] | null }
-  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Post a stand-in from the cell's own data first (groundFirstAlone). */ alone?: boolean }
+  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Build and post this part of the cell first (groundPatch.ts). */ patch?: [number, number, number, number] }
   | { type: 'far'; key: string; gen: number }
   | { type: 'roads'; key: string; gen: number }
   | { type: 'evict'; x: number; y: number; keepM: number; keep: string[] }
@@ -91,8 +93,8 @@ const evictions: Array<() => void> = [];
 let running = false;
 /** When each cell's latest build request reached the worker (lane R5-A #260: the queue wait in each cell's timing). */
 const askedAt = new Map<string, number>();
-/** Cells asked with `alone` (`?groundFirstAlone=1`): a stand-in from the cell's own data goes out before the full build. */
-const aloneFirst = new Set<string>();
+/** Cells whose part around the rider goes out before the whole (groundPatch.ts). */
+const patchFirst = new Map<string, [number, number, number, number]>();
 let initAt = 0;
 /** Settles an init's rail manifest when it was sent ahead of it (`railManifestFollows`). */
 let handManifest: ((keys: string[] | null) => void) | null = null;
@@ -178,6 +180,19 @@ async function pumpRoads(s: GroundStore): Promise<void> {
   }
 }
 
+/** The part of a cell around the rider, posted before the whole cell is built from the same data (groundPatch.ts). */
+async function buildPatch(input: CellInput, rect: [number, number, number, number], job: { gen: number }, inputMs: number): Promise<void> {
+  const t0 = performance.now(), phases = phaseEvents.length;
+  try {
+    // The looks go by a surface's place in the whole cell's list, not in the patch's shorter one.
+    const built = await withLooks(buildCell(patchInput(input, rect)), input.roads), cell = compact ? compactCell(built) : built;
+    // Small enough to draw whole: no tiles, here or on the main thread.
+    cell.tiles = {};
+    ctx.postMessage({ type: 'patch', gen: job.gen, cell, rect, timing: { inputMs: Math.round(inputMs), buildMs: Math.round(performance.now() - t0), worker: index } }, compact ? cellGpuTransferables(cell) : cellTransferables(cell));
+  } catch { /* the whole cell still builds, and says what is wrong */ }
+  phaseEvents.length = phases;
+}
+
 async function pump(s: GroundStore): Promise<void> {
   if (running) return;
   running = true;
@@ -188,22 +203,14 @@ async function pump(s: GroundStore): Promise<void> {
       const job = queue.next();
       if (!job) break;
       if (job.kind === 'cell') {
-        if (aloneFirst.delete(job.key)) {
-          // The stand-in (GroundStore.cellInput `alone`): posted `provisional`; the main thread draws it and keeps
-          // waiting for the full build below, which replaces it.
-          try {
-            const a0 = performance.now(), input = await s.cellInput(job.key, job.lod, job.detail, true), a1 = performance.now();
-            const built = await withLooks(buildCell(input), input.roads), cell = compact ? compactCell(built) : built;
-            if (tiles > 1) cell.tiles = layerTiles(cell.layers, cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), tileMin);
-            phaseEvents.length = 0;
-            ctx.postMessage({ type: 'cell', provisional: true, gen: job.gen, cell, timing: { inputMs: Math.round(a1 - a0), buildMs: Math.round(performance.now() - a1), worker: index } }, [...(compact ? cellGpuTransferables(cell) : cellTransferables(cell)), ...tileTransferables(cell.tiles)]);
-          } catch { /* the full build still runs */ }
-        }
         try {
           const t0 = performance.now(), queued = queue.size;
           void paving?.cell(job.key);
           const drawn = bays && job.lod === 0 ? bays.of(job.key) : null, input = await s.cellInput(job.key, job.lod, job.detail);
           if (drawn) input.bayLines = await drawn;
+          const rect = patchFirst.get(job.key);
+          patchFirst.delete(job.key);
+          if (rect) await buildPatch(input, rect, job, performance.now() - t0);
           const t1 = performance.now();
           // Ground v2 A/B: the baked surface replaces the worker's where a file is listed and its frame matches. The cell
           // is built with source tracing so the loader keeps what the bake does not own (OSM street bands, junction
@@ -308,7 +315,7 @@ ctx.onmessage = event => {
     tiles = Math.max(0, Math.floor(msg.tiles ?? 0)); nearTiles = Math.max(0, Math.floor(msg.nearTiles ?? 0)); tileMin = Math.max(0, msg.tileMin ?? 0);
     const look = isRoadLookId(msg.roadLook) ? msg.roadLook : null;
     setKerbShadowRoadLook(look);
-    colours = farColours(groundPalette(msg.groundLook || 'default'), look);
+    colours = farColours(groundPalette(msg.groundLook || 'default'), look, msg.light);
     // The v2 manifest: a cell not listed (or no manifest) keeps the worker build.
     const v2Ready = v2Fetch ? v2Fetch('ground-v2/index.json').then(b => { const m = JSON.parse(new TextDecoder().decode(b)) as { cells?: Record<string, Record<string, unknown> | null> }; v2Keys = new Set(Object.entries(m.cells ?? {}).flatMap(([k, c]) => Object.keys(c ?? {}).map(l => `${k}.${l}`))); }).catch(() => { v2Keys = null; }) : Promise.resolve();
     ready = Promise.all([store.init(), v2Ready]).then(() => { trace.readyAt = pageNow(); }).then(() => ctx.postMessage({ type: 'ready', index, cells: [...store!.osmCells], railCells: store!.railCells.size, initMs: Math.round(performance.now() - initAt) }))
@@ -317,7 +324,7 @@ ctx.onmessage = event => {
   }
   if (!store || !ready) return;
   const s = store;
-  if (msg.type === 'build') { askedAt.set(msg.key, performance.now()); if (msg.alone) aloneFirst.add(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
+  if (msg.type === 'build') { askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
   if (msg.type === 'order') { queue.order(msg.keys); return; }

@@ -1,0 +1,33 @@
+{
+ "id": "plein-uva",
+ "name": "Centre: brick and glass university building with a hanging glass hall",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1967,
+ "surveyedSource": "BAG pand 0363100012170473 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170473 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6d5a55",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#3b4144",
+  "sandstone": "#4a3d3a",
+  "pink": "#c9d6d6",
+  "concrete": "#b9bfc0"
+ },
+ "attribution": {
+  "title": "Centre: brick and glass university building with a hanging glass hall",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "koivistokade-60",
+ "pand": "0363100012252692",
+ "brief": "scripts/landmarks/koivistokade-60-brief.md",
+ "signature": [
+  "kk60-decks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-323",
+   "bearing": 323,
+   "lengthM": 37.1,
+   "centre": [
+    4.8723475,
+    52.3969175
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00445",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk60-decks",
+     "kind": "other",
+     "where": "three black decks with rails right round and a thin wide roof",
+     "approxSizeM": [
+      37,
+      23.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00443",
+     "how": "deck() on offset rings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-143",
+   "bearing": 143,
+   "lengthM": 32.4,
+   "centre": [
+    4.872622,
+    52.396702
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00249",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-233",
+   "bearing": 233,
+   "lengthM": 17.6,
+   "centre": [
+    4.8722985,
+    52.39668
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00432",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-234",
+   "bearing": 234,
+   "lengthM": 9.3,
+   "centre": [
+    4.872168,
+    52.3967715
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00434",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ import { layoutRoom, recipeFor } from './layout.js';
 import { MODULES } from './modules.js';
 import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
-import { BAY_MERGE_GAP_M, collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
+import { BAY_MERGE_GAP_M, HALL_DEPTH_M, KIT_DEPTH_M, collectSlots, recordSlot, roomDepthOf, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
 
 const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
@@ -90,11 +90,26 @@ test('a hand-made building: one room behind a shop\'s bays however wide the pier
   const [room, ...none] = roomsOfSlots([at(0, 2), at(6, 8), at(9, 11)]);
   assert.equal(none.length, 0); assert.equal(room.W, 11); assert.equal(room.bays.length, 3);
   assert.equal(roomsOfSlots([at(0, 2), at(3, 5, { key: 'other' }), at(6, 8)]).length, 3);
-  assert.equal(roomsOfSlots([at(0, 2), at(2 + BAY_MERGE_GAP_M + 1, 14)]).length, 2);
+  assert.equal(roomsOfSlots([at(0, 2), at(2 + BAY_MERGE_GAP_M + 1, 2 + BAY_MERGE_GAP_M + 5)]).length, 2);
   // De Opgang's MediaMarkt: window bays, and entrances 0.62 m further in between them. One room, starting at the inner line.
   const e = slot().e, back = (d: number): RoomSlot['e'] => ({ ...e, x0: e.x0 - e.nx * d, y0: e.y0 - e.ny * d });
   const [one, ...others] = roomsOfSlots([at(0, 4), at(5, 7, { e: back(0.62) }), at(8, 12), at(13, 15, { e: back(0.62) })]), [flat] = roomsOfSlots([at(0, 4), at(5, 15)]);
   assert.equal(others.length, 0); assert.equal(one.W, 15); assert.equal(one.bays.length, 4);
   assert.ok(Math.abs(flat.D - one.D - 0.62) < 1e-9, 'the back wall stays where it was');
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.4) })]).length, 2, 'a wall further back is another front');
+  // HEMA, Ferdinand Bolstraat 93: windows either side of its own entrances, which stand 1.5 m back. A room past them would hang in the porch.
+  assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.5) }), at(8, 12)]).length, 3);
+});
+
+test('a supermarket is one deep hall with its way in open (David 2026-12-25)', () => {
+  assert.equal(roomDepthOf('albertHeijn', 40), HALL_DEPTH_M); assert.equal(roomDepthOf('albertHeijn', 10), 5.5); assert.equal(roomDepthOf('albertHeijn', 3), 3); assert.equal(roomDepthOf('cafe', 40), KIT_DEPTH_M);
+  const ah = (o: Partial<RoomSlot>): RoomSlot => slot({ trade: 'albertHeijn', key: 'ah', depth: HALL_DEPTH_M, ...o }), door = ah({ c0: 0, c1: 1.8, r0: 0, r1: 1.8, z0: 0.02, door: { recess: 0.14, tl: 0, tr: 0 } }), glass = ah({ c0: 1.86, c1: 7, r0: 1.86, r1: 7 });
+  const [room, ...more] = roomsOfSlots([door, glass]);
+  assert.equal(more.length, 0, 'no closet behind the door'); assert.equal(room.W, 7); assert.equal(room.D, HALL_DEPTH_M); assert.equal(room.bays.length, 1); assert.equal(room.doors?.length, 1);
+  const [[d0, d1]] = room.doors!;
+  for (const kind of ['albertHeijn', 'supermarket', 'discounter', 'organicShop'] as const) for (const i of layoutRoom(kind, room, 7)) if (i.id !== 'super-strip' && i.y > 1 && Math.abs(i.yaw) < 0.1) assert.ok(i.x + 0.42 <= d0 + 0.45 || i.x - 0.42 >= d1 - 1e-6, `${kind}: ${i.id} at ${i.x} before the door ${d0}..${d1}`);
+  assert.ok(layoutRoom('albertHeijn', room, 7).some(i => i.id === 'super-end-bonus'));
+  // Windows round the corner: the hall stops before the room behind them.
+  const side = ah({ e: { x0: 10, y0: 9, ux: 0, uy: 1, nx: -1, ny: 0 }, c0: 0, c1: 3, r0: 0, r1: 3, depth: KIT_DEPTH_M }), [hall] = roomsOfSlots([door, glass, side]);
+  assert.ok(hall.D >= KIT_DEPTH_M && hall.D <= 4.5, String(hall.D));
 });

@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "memel-153",
+ "pand": "0363100012253898",
+ "brief": "scripts/landmarks/memel-153-brief.md",
+ "signature": [
+  "memel-loggia-frames",
+  "memel-waves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 86.3,
+   "centre": [
+    4.8828545,
+    52.393368
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 61.6,
+   "centre": [
+    4.883266,
+    52.3934085
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0000_000113",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "memel-loggia-frames",
+     "kind": "other",
+     "where": "white frames of loggias on both bridge corners",
+     "approxSizeM": [
+      4,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02611",
+     "how": "balconyFrame on the bridge wall"
+    },
+    {
+     "id": "memel-waves",
+     "kind": "other",
+     "where": "waving parapet and round corner balconies at the point",
+     "approxSizeM": [
+      15,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02611",
+     "how": "crest() and rounded rings"
+    }
+   ]
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 48.7,
+   "centre": [
+    4.882648,
+    52.393088
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0000_000145",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 19.9,
+   "centre": [
+    4.8822785,
+    52.3930145
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00031",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-50",
+   "bearing": 50,
+   "lengthM": 17.4,
+   "centre": [
+    4.883527,
+    52.3936475
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000121",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-320",
+   "bearing": 320,
+   "lengthM": 12.2,
+   "centre": [
+    4.8822515,
+    52.3931175
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00025",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-320",
+   "bearing": 320,
+   "lengthM": 9.5,
+   "centre": [
+    4.883341,
+    52.3936825
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,17 +1,18 @@
 /** Bakers, cheesemongers, butchers, fishmongers and their like: a glazed counter, a wall of the goods, the goods at the glass. */
 import { ACC, ACC2, backPanel, FIX, g, GLOW, SOFT, type Module } from '../common.js';
+import { scanned, type ScanName } from '../bread.js';
 import { dice, KitMesh, paint, type Paint } from '../mesh.js';
 import { BLACK, board, CHROME, croissant, DARK, heap, muffin, plant, WHITE } from '../pieces.js';
 
 const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `food-${id}`, trade: 'food', w, d, h, at, build });
 const glossy = (c: string, k?: number): Paint => paint(c, { gloss: true, k });
-const WOOD = paint(2, { gloss: true }), CHINA = glossy('#f7f4ec'), STEEL = glossy('#b9bec0'), PANE = glossy('#d3e2e0'), CRUST = ['#c9853f', '#b06a2c', '#d79a50', '#9a5a28'].map(c => paint(c)), CHEESE = ['#f0c24a', '#eab13a', '#f4d57a', '#e89a34'].map(c => glossy(c)), RIND = ['#d9502e', '#f0b52e', '#8a5a2c', '#2f3a2c'].map(c => glossy(c)), MEAT = ['#b8402f', '#c95a48', '#8f2f28', '#d87a68'].map(c => glossy(c)), FAT = paint('#f3ddcf'), LEAF = paint('#5f9a45'), ICE = glossy('#e6f1f3');
+const WOOD = paint(2, { gloss: true }), CHINA = glossy('#f7f4ec'), STEEL = glossy('#b9bec0'), PANE = glossy('#d3e2e0'), CHEESE = ['#f0c24a', '#eab13a', '#f4d57a', '#e89a34'].map(c => glossy(c)), RIND = ['#d9502e', '#f0b52e', '#8a5a2c', '#2f3a2c'].map(c => glossy(c)), MEAT = ['#b8402f', '#c95a48', '#8f2f28', '#d87a68'].map(c => glossy(c)), FAT = paint('#f3ddcf'), LEAF = paint('#5f9a45'), ICE = glossy('#e6f1f3');
 type Kind = 'bread' | 'cheese' | 'meat' | 'fish' | 'pastry' | 'salad';
 
+/** A scanned loaf, across the shelf or `along` it; every third is a round one. */
+const LOAVES: ScanName[] = ['farmer', 'oat', 'whiteRoll', 'sesame', 'poppy', 'whiteRoll'];
 function loaf(m: KitMesh, x: number, y: number, z: number, i: number, s = 1, along = false): void {
-  const c = CRUST[i % 4]; if (i % 3 === 2) { m.ball(x, y, z + 0.05 * s, 0.1 * s, c, { sz: 0.62 }); if (m.lod === 0) for (const a of [-0.4, 0.4]) m.box(x + a * 0.08 * s - 0.004, x + a * 0.08 * s + 0.004, y - 0.05 * s, y + 0.05 * s, z + 0.1 * s, z + 0.113 * s, paint('#f0d3a0')); return; }
-  const l = (i % 3 ? 0.13 : 0.16) * s, r = 0.052 * s, p = [-1, -0.8, 0, 0.8, 1].map(t => (along ? [x, y + t * l, z + r * 0.8] : [x + t * l, y, z + r * 0.8]) as [number, number, number]); m.tube(p, [r * 0.35, r * 0.85, r, r * 0.85, r * 0.35], c, { caps: true, seg: m.lod === 2 ? 4 : undefined });
-  if (m.lod === 0) for (let k = -1; k <= 1; k++) { const o = k * l * 0.45; if (along) m.box(x - r * 0.6, x + r * 0.6, y + o - 0.006, y + o + 0.006, z + r * 1.62, z + r * 1.84, paint('#f0d3a0')); else m.box(x + o - 0.006, x + o + 0.006, y - r * 0.6, y + r * 0.6, z + r * 1.62, z + r * 1.84, paint('#f0d3a0')); }
+  const name = LOAVES[i % 6], round = name === 'whiteRoll'; m.add(scanned(m.lod, name, round ? 0 : 1), { at: [x, y, z], yaw: (along ? 0 : Math.PI / 2) + (i % 5 - 2) * 0.06, s: round ? 1.9 * s : s });
 }
 function wheel(m: KitMesh, x: number, y: number, z: number, r: number, i: number, cut = false): void {
   const h = r * 0.62; m.lathe(x, y, [[r * 0.86, z], [r, z + h * 0.25], [r, z + h * 0.75], [r * 0.86, z + h]], RIND[i % 4], { seg: [16, 8, 6][m.lod] });
@@ -64,11 +65,10 @@ export const FOOD: Module[] = [
   }),
   mod('wall-jars', 'wall', 1.2, 0.42, 2.3, lod => { const m = new KitMesh(lod), roll = dice(6); wallBase(m); for (let r = 0; r < 5; r++) { const z = 0.93 + r * 0.28; board(m, -0.58, 0.58, 0.02, 0.26, z, FIX, GLOW); for (let i = 0; i < 8; i++) { const x = -0.505 + i * 0.144, c = g((r * 3 + (i >> 1)) % 8, { gloss: true }), h = 0.12 + ((i >> 1) + r) % 3 * 0.03; if ((r + (i >> 2)) % 3 === 2) { m.box(x - 0.055, x + 0.055, 0.06, 0.2, z, z + h + 0.03, c, { r: 0.008, skip: '-y' }); if (lod === 0) m.rect([x + 0.035, 0.202, z + 0.05], [-0.07, 0, 0], [0, 0, 0.06], CHINA, 9); } else { m.lathe(x, 0.14, [[0.05, z], [0.054, z + h * 0.85], [0.04, z + h * 0.92]], c, { seg: [9, 6, 4][lod] }); if (lod < 2) { m.lathe(x, 0.14, [[0.045, z + h * 0.9], [0.045, z + h * 1.08]], [WOOD, ACC, DARK][(i >> 1) % 3], { seg: lod ? 6 : 9 }); if (!lod) m.lathe(x, 0.14, [[0.0545, z + h * 0.25], [0.0555, z + h * 0.65]], CHINA, { cap0: false, cap1: false, seg: 9 }); } } } } for (let i = 0; i < 3; i++) m.box(-0.5 + i * 0.36, -0.24 + i * 0.36, 0.1, 0.36, 0.755, 0.86, g(i + 4), { r: 0.012 }); void roll; return m; }),
   // At the glass: baskets on a stepped wooden stand.
-  ...(['bread', 'cheese', 'pastry', 'jars'] as const).map((k, n) => mod(`window-${k}`, 'window', 1.6, 0.6, 1, lod => {
+  ...(['bread', 'cheese', 'pastry'] as const).map((k, n) => mod(`window-${k}`, 'window', 1.6, 0.6, 1, lod => {
     const m = new KitMesh(lod), roll = dice(30 + n); m.box(-0.78, 0.78, 0.02, 0.3, 0, 0.34, FIX, { r: 0.01, skip: '-z', step: 0.3 }); m.box(-0.78, 0.78, 0.3, 0.58, 0, 0.12, FIX, { r: 0.01, skip: '-z', step: 0.3 });
     for (const [y, z] of [[0.16, 0.34], [0.44, 0.12]] as const) for (let i = 0; i < 4; i++) { const x = -0.58 + i * 0.387; if (k === 'cheese') { wheel(m, x, y, z, 0.14, i + (z > 0.2 ? 0 : 2), false); wheel(m, x + 0.01, y, z + 0.09, 0.13, i + 1, i % 2 === 0); continue; }
       if (k === 'pastry') { m.lathe(x, y, [[0.05, z], [0.012, z + 0.02], [0.012, z + 0.1], [0.15, z + 0.12], [0.15, z + 0.13]], CHINA, { seg: [14, 8, 5][lod] }); const t = new KitMesh(lod); tray(t, 'pastry', 0, 0, 0, i + (z > 0.2 ? 0 : 1), roll); m.add(t, { at: [x, y - 0.12, z + 0.13], s: 0.62 }); continue; }
-      if (k === 'jars') { for (let q = 0; q < 4; q++) m.lathe(x - 0.07 + (q % 2) * 0.14, y - 0.05 + (q >> 1) * 0.11, [[0.055, z], [0.058, z + 0.15], [0.044, z + 0.17], [0.046, z + 0.2]], g(i + (q >> 1) + (z > 0.2 ? 3 : 0), { gloss: true }), { seg: [9, 6, 4][lod] }); m.lathe(x, y, [[0.05, z + 0.17], [0.055, z + 0.3], [0.04, z + 0.34]], g(i + 5, { gloss: true }), { seg: [9, 6, 4][lod] }); continue; }
       m.lathe(x, y, [[0.13, z], [0.17, z + 0.1], [0.16, z + 0.1], [0.12, z + 0.06]], paint('#b98a4e'), { seg: [14, 8, 5][lod] }); for (let q = 0; q < (lod === 2 ? 2 : 4); q++) loaf(m, x + (q % 2 ? 0.05 : -0.05), y + (q > 1 ? 0.05 : -0.05), z + 0.07 + (q > 1 ? 0.03 : 0), i + q, 0.7, true); } return m;
   })),
   mod('plant', 'floor', 0.7, 0.7, 1.3, lod => new KitMesh(lod).add(plant(lod, 1.3, WHITE, dice(4)), { at: [0, 0.35, 0] })),

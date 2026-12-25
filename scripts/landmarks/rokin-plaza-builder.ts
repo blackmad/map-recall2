@@ -4,6 +4,9 @@ import source from './rokin-plaza-footprints.json';
 import {Acc, type C} from './tier-kit';
 import {bar, cutWall, faceOf, quad, rect, type Face, type Op, type V3} from './block-massing-kit';
 import {upwardRoofPlane} from './house-geometry';
+import {declareRetailBay} from './hand-block-kit';
+import {raisedLettering} from './ornament-kit';
+import {uniqloSquare, uniqloSquares} from './uniqlo-logo';
 
 type P2 = [number, number];
 
@@ -60,6 +63,36 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     const g = new T.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0));
     g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
     b.add(g, c);
+  }
+
+
+  /** Cuts an open retail bay's lined void (the live shop layer draws the tenant's glass, door and room in it) and declares it. */
+  const BAY_DEPTH = 4;
+  const bayOp = (t0: number, t1: number, y1: number): Op => ({t0, t1, y0: 0.05, y1, depth: BAY_DEPTH, back: 'voidLining', rev: 'voidLining'});
+  function declareBay(f: Face, t0: number, t1: number, y1: number, wallCol: C, paint: string) {
+    const a = f.P(t0, 0, 0), c = f.P(t1, 0, 0);
+    declareRetailBay({front: null, s: [t0, t1], a: [a[0], a[2]], b: [c[0], c[2]], n: [f.n[0], f.n[1]], y0: 0.05, y1, depthM: BAY_DEPTH, askedDepthM: BAY_DEPTH, wallCol, paint, signs: {}});
+  }
+  /** The lit shop floor behind the tall upper lights (2025 photos: pale ceiling with lamp rows, clothes rails), `MEZZ` deep behind clear glass. */
+  const MEZZ = 2.6;
+  const mezzOp = (t0: number, t1: number, y0: number, y1: number): Op => ({t0, t1, y0, y1, depth: MEZZ, back: 'white', rev: 'white'});
+  function dressMezzanine(f: Face, t0: number, t1: number, y0: number, y1: number) {
+    const L = t1 - t0, n = Math.max(1, Math.round(L / 1.6)), step = L / n;
+    for (let i = 0; i < n; i++) {
+      const tc = t0 + (i + 0.5) * step;
+      for (const o of [-0.9, -1.8]) solidBar(f, 'white', tc - 0.09, tc + 0.09, y1 - 0.12, y1 - 0.05, o - 0.09, o + 0.09);
+      // a rail of clothes against the back wall
+      bar(acc, 'dark', f, tc - step * 0.38, tc + step * 0.38, y0 + 1.32, y0 + 1.36, -MEZZ + 0.28, -MEZZ + 0.32);
+      const k = Math.max(3, Math.floor(step * 0.7 / 0.17)), cols: C[] = ['blue', 'stone', 'red', 'dark', 'concrete', 'white'];
+      for (let j = 0; j < k; j++) { const u = tc - step * 0.35 + (j + 0.5) * step * 0.7 / k; bar(acc, cols[(j + i * 2) % cols.length], f, u - 0.055, u + 0.055, y0 + 0.42 + (j % 3) * 0.08, y0 + 1.31, -MEZZ + 0.14, -MEZZ + 0.44); }
+    }
+  }
+  /** Raised white lettering centred on `tc`, its foot at `y`, standing on the plane `o` metres out. */
+  function letters(f: Face, text: string, tc: number, y: number, heightM: number, maxWidthM: number, o: number) {
+    const l = raisedLettering({text, heightM, maxWidthM, depthM: 0.05}), g = l.geometry, p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) { const q = f.P(tc + p.getX(i), y + p.getY(i), o + p.getZ(i)); p.setXYZ(i, q[0], q[1], q[2]); }
+    g.computeVertexNormals();
+    b.add(g, 'white');
   }
 
   /**
@@ -180,6 +213,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const rsShopUsable = fRokinSouth.L - rsMarginS - rsMarginN;
   const rsBayW = rsShopUsable / 6;
   const rsPierW = 0.36;
+  // The live shop fills the door storey; the dark band and the lit upper lights over it stay the building's.
+  const RS_BAY_Y1 = 3.45, RS_MEZZ_Y0 = 4.42;
 
   for (let i = 0; i < 6; i++) {
     const t0 = rsMarginS + i * rsBayW + rsPierW / 2;
@@ -189,7 +224,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
       rokinSouthOps.push({t0, t1, y0: 0.05, y1: 3.45, depth: 0.28, back: 'glass'});
     } else {
       // Bays 2-6: Pull&Bear double-height glazed retail bays
-      rokinSouthOps.push({t0, t1, y0: 0.05, y1: 6.32, depth: 0.28, back: 'glass'});
+      rokinSouthOps.push(bayOp(t0, t1, RS_BAY_Y1), mezzOp(t0, t1, RS_MEZZ_Y0, 6.32));
+      declareBay(fRokinSouth, t0, t1, RS_BAY_Y1, 'bronze', '#2f3133');
     }
   }
 
@@ -229,23 +265,13 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
       // Upper white signage panel above Effectory lobby (y=3.9..6.15 m, proud 0.10 m)
       bar(acc, 'white', fRokinSouth, t0 + 0.06, t1 - 0.06, 3.92, 6.18, 0.0, 0.10);
     } else {
-      // Slim interior perimeter frame
-      bar(acc, 'copper', fRokinSouth, t0, t0 + 0.06, 0.05, 6.32, -0.18, -0.05);
-      bar(acc, 'copper', fRokinSouth, t1 - 0.06, t1, 0.05, 6.32, -0.18, -0.05);
+      // Upper lights: slim frame, centre mullion, the lit floor behind; the entrance bay carries the name on a dark board.
+      dressMezzanine(fRokinSouth, t0, t1, RS_MEZZ_Y0, 6.32);
+      for (const t of [t0 + 0.03, tm, t1 - 0.03]) bar(acc, 'copper', fRokinSouth, t - 0.03, t + 0.03, RS_MEZZ_Y0, 6.32, -0.18, -0.05);
       bar(acc, 'copper', fRokinSouth, t0, t1, 6.24, 6.32, -0.18, -0.05);
-
       if (i === 4) {
-        // Bay 5: Pull&Bear main entrance with double doors & dark fascia + crisp white signage bar
-        bar(acc, 'bronze', fRokinSouth, t0 + 0.04, t1 - 0.04, 3.45, 4.35, -0.16, 0.04);
-        bar(acc, 'white', fRokinSouth, t0 + 0.30, t1 - 0.30, 3.74, 4.06, 0.04, 0.13);
-        bar(acc, 'copper', fRokinSouth, t0 + 0.55, t0 + 0.63, 0.08, 3.45, -0.18, -0.06);
-        bar(acc, 'copper', fRokinSouth, t1 - 0.63, t1 - 0.55, 0.08, 3.45, -0.18, -0.06);
-        bar(acc, 'copper', fRokinSouth, tm - 0.035, tm + 0.035, 0.08, 3.45, -0.18, -0.06);
-        bar(acc, 'copper', fRokinSouth, t0 + 0.55, t1 - 0.55, 2.85, 2.93, -0.18, -0.06);
-      } else {
-        // Display window transom bar at mezzanine floor slab height (y=4.55 m)
-        bar(acc, 'copper', fRokinSouth, t0 + 0.04, t1 - 0.04, 4.48, 4.66, -0.18, -0.05);
-        bar(acc, 'copper', fRokinSouth, tm - 0.03, tm + 0.03, 0.08, 6.24, -0.18, -0.08);
+        bar(acc, 'dark', fRokinSouth, t0 + 0.04, t1 - 0.04, 3.50, 4.38, 0.0, 0.06);
+        letters(fRokinSouth, 'PULL&BEAR', tm, 3.72, 0.46, t1 - t0 - 0.4, 0.06);
       }
     }
   }
@@ -349,13 +375,14 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const cubeT1 = fAlleyNorth.L - 0.35;
   // Upper cube (anchored flush at o0=0.0 so zero detached-part gap)
   solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 10.35, 11.75, 0.0, 1.15);
-  // White lettering bands on east/south faces of upper cube
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 10.65, 10.90, 1.15, 1.24);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 11.15, 11.40, 1.15, 1.24);
   // Lower cube (anchored flush at o0=0.0)
   solidBar(fAlleyNorth, 'red', cubeT0, cubeT1, 8.65, 10.05, 0.0, 1.15);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 8.95, 9.20, 1.15, 1.24);
-  bar(acc, 'white', fAlleyNorth, cubeT0 + 0.22, cubeT1 - 0.22, 9.45, 9.70, 1.15, 1.24);
+  // The logo on the cubes' street side (east) and the side facing the alley mouth (south)
+  const cubeEast = outFace([fAlleyNorth.P(cubeT1, 0, 1.15)[0], fAlleyNorth.P(cubeT1, 0, 1.15)[2]], [fAlleyNorth.P(cubeT1, 0, 0)[0], fAlleyNorth.P(cubeT1, 0, 0)[2]]);
+  for (const [yc, kind] of [[11.05, 'kana'], [9.35, 'latin']] as const) {
+    uniqloSquare(acc, fAlleyNorth, (cubeT0 + cubeT1) / 2, yc, 1.35, 1.15, kind, true);
+    uniqloSquare(acc, cubeEast, cubeEast.L / 2, yc, 1.1, 0, kind, true);
+  }
   // Lower smaller red UNIQLO blade sign near ground entrance (y=4.1..5.1 m, anchored at o0=0.0)
   solidBar(fAlleyNorth, 'red', fAlleyNorth.L - 0.90, fAlleyNorth.L - 0.15, 4.15, 5.10, 0.0, 0.65);
 
@@ -388,7 +415,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const rnOps: Op[] = [];
   // Double-height glazed Uniqlo entrance shopfront (y = 0.05 .. 6.42 m)
   const rnSidePier = 0.62;
-  rnOps.push({t0: rnSidePier, t1: fRokinNorth.L - rnSidePier, y0: 0.05, y1: 6.42, depth: 0.28, back: 'glass'});
+  rnOps.push(bayOp(rnSidePier, fRokinNorth.L - rnSidePier, 3.45), mezzOp(rnSidePier, fRokinNorth.L - rnSidePier, 4.55, 6.42));
+  declareBay(fRokinNorth, rnSidePier, fRokinNorth.L - rnSidePier, 3.45, 'stone', '#8f979b');
 
   // Two tall upper storeys: 6 narrow vertical glazed bays separated by 5 projecting granite fins!
   const rnUsable = fRokinNorth.L - rnSidePier * 2;
@@ -413,16 +441,13 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     const t0 = rnSidePier;
     const t1 = fRokinNorth.L - rnSidePier;
     const tm = (t0 + t1) / 2;
-    bar(acc, 'concrete', fRokinNorth, t0, t1, 3.58, 3.74, -0.18, -0.04);
+    dressMezzanine(fRokinNorth, t0, t1, 4.55, 6.42);
+    bar(acc, 'blue', fRokinNorth, t0, t1, 3.45, 4.55, 0.0, 0.05);
     for (let k = 0; k <= 4; k++) {
       const tk = t0 + (t1 - t0) * (k / 4);
-      bar(acc, 'concrete', fRokinNorth, tk - 0.045, tk + 0.045, 0.06, 6.40, -0.18, -0.05);
+      bar(acc, 'concrete', fRokinNorth, tk - 0.045, tk + 0.045, 4.55, 6.40, -0.18, -0.05);
     }
-    bar(acc, 'concrete', fRokinNorth, tm - 0.035, tm + 0.035, 0.06, 3.58, -0.18, -0.05);
-    bar(acc, 'red', fRokinNorth, tm - 0.92, tm - 0.08, 3.88, 4.68, -0.08, 0.04);
-    bar(acc, 'red', fRokinNorth, tm + 0.08, tm + 0.92, 3.88, 4.68, -0.08, 0.04);
-    bar(acc, 'white', fRokinNorth, tm - 0.72, tm - 0.28, 4.18, 4.38, 0.04, 0.08);
-    bar(acc, 'white', fRokinNorth, tm + 0.28, tm + 0.72, 4.18, 4.38, 0.04, 0.08);
+    uniqloSquares(acc, fRokinNorth, tm, 4.0, 0.92, 0.05);
   }
 
   // Upper 6-bay granite-fin blue-grey spandrels at base of floor 2 (glass at -0.16)
@@ -481,7 +506,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const knOps: Op[] = [];
   const knSidePier = 0.55;
   // Double-height glazed shopfront (y = 0.05 .. 6.30 m)
-  knOps.push({t0: knSidePier, t1: fKalverNorth.L - knSidePier, y0: 0.05, y1: 6.30, depth: 0.28, back: 'glass'});
+  knOps.push(bayOp(knSidePier, fKalverNorth.L - knSidePier, 3.30), mezzOp(knSidePier, fKalverNorth.L - knSidePier, 4.32, 6.30));
+  declareBay(fKalverNorth, knSidePier, fKalverNorth.L - knSidePier, 3.30, 'stone', '#8f979b');
   // Floor 2: 10 tall vertical glazed bays separated by 9 projecting pale granite piers!
   const knUsable = fKalverNorth.L - knSidePier * 2;
   const knBayW = knUsable / 10;
@@ -499,15 +525,14 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
     const t0 = knSidePier;
     const t1 = fKalverNorth.L - knSidePier;
     const tm = (t0 + t1) / 2;
-    bar(acc, 'blue', fKalverNorth, t0 + 1.8, t1 - 1.8, 3.30, 4.30, -0.14, 0.06);
-    for (let k = 0; k <= 8; k++) {
-      const tk = t0 + (t1 - t0) * (k / 8);
-      bar(acc, 'concrete', fKalverNorth, tk - 0.04, tk + 0.04, 0.06, 6.28, -0.18, -0.05);
+    dressMezzanine(fKalverNorth, t0, t1, 4.32, 6.30);
+    bar(acc, 'blue', fKalverNorth, t0, t1, 3.30, 4.32, 0.0, 0.05);
+    for (const y of [3.30, 4.28]) bar(acc, 'concrete', fKalverNorth, t0, t1, y, y + 0.05, 0.05, 0.08);
+    for (let k = 0; k <= 5; k++) {
+      const tk = t0 + (t1 - t0) * (k / 5);
+      bar(acc, 'concrete', fKalverNorth, tk - 0.045, tk + 0.045, 4.32, 6.28, -0.18, -0.05);
     }
-    bar(acc, 'red', fKalverNorth, tm - 1.05, tm - 0.10, 3.38, 4.22, 0.06, 0.14);
-    bar(acc, 'red', fKalverNorth, tm + 0.10, tm + 1.05, 3.38, 4.22, 0.06, 0.14);
-    bar(acc, 'white', fKalverNorth, tm - 0.82, tm - 0.32, 3.68, 3.92, 0.14, 0.19);
-    bar(acc, 'white', fKalverNorth, tm + 0.32, tm + 0.82, 3.68, 3.92, 0.14, 0.19);
+    uniqloSquares(acc, fKalverNorth, tm, 3.82, 0.9, 0.05);
   }
   // Floor 2 dark lower spandrel panels + 9 projecting pale granite piers (proud 0.28 m)
   for (let i = 0; i < 10; i++) {
@@ -554,7 +579,8 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   const ksOps: Op[] = [];
   const ksSide = 0.28;
   // Double-height 4-pane Pull&Bear shopfront (y = 0.05 .. 6.32 m)
-  ksOps.push({t0: ksSide, t1: fKalverSouth.L - ksSide, y0: 0.05, y1: 6.32, depth: 0.24, back: 'glass'});
+  ksOps.push(bayOp(ksSide, fKalverSouth.L - ksSide, 3.25), mezzOp(ksSide, fKalverSouth.L - ksSide, 4.05, 6.32));
+  declareBay(fKalverSouth, ksSide, fKalverSouth.L - ksSide, 3.25, 'bronze', '#2f3133');
   // Floor 2: 5 tall narrow glazed bays with dark charcoal-bronze fins
   const ksUsable = fKalverSouth.L - ksSide * 2;
   const ksBayW = ksUsable / 5;
@@ -569,12 +595,13 @@ export function buildRokinPlaza(_w: number, _d: number, b: BuildingTools) {
   {
     const t0 = ksSide;
     const t1 = fKalverSouth.L - ksSide;
+    dressMezzanine(fKalverSouth, t0, t1, 4.05, 6.32);
     for (let k = 0; k <= 4; k++) {
       const tk = t0 + (t1 - t0) * (k / 4);
-      bar(acc, 'copper', fKalverSouth, tk - 0.035, tk + 0.035, 0.06, 6.30, -0.16, -0.04);
+      bar(acc, 'copper', fKalverSouth, tk - 0.035, tk + 0.035, 4.05, 6.30, -0.16, -0.04);
     }
-    bar(acc, 'bronze', fKalverSouth, t0 + 0.03, t1 - 0.03, 3.25, 4.00, -0.14, 0.04);
-    bar(acc, 'white', fKalverSouth, t0 + 0.25, t0 + 2.1, 3.48, 3.78, 0.04, 0.09);
+    bar(acc, 'dark', fKalverSouth, t0, t0 + 2.6, 3.28, 4.02, 0.0, 0.06);
+    letters(fKalverSouth, 'PULL&BEAR', t0 + 1.3, 3.47, 0.38, 2.3, 0.06);
     // Projecting pale PULL&BEAR blade sign at south corner pier (y=5.6..6.1 m, anchored flush at o0=0.0)
     solidBar(fKalverSouth, 'stone', fKalverSouth.L - 0.24, fKalverSouth.L - 0.08, 5.55, 6.08, 0.0, 0.72);
   }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { retailFrontTris, FRONT } from './retailFront.js';
+import { glassNameFor } from './glassName.js';
+import { cornerBoardOf } from './cornerMeet.js';
 import type { RetailTemplate } from './retailTemplates.js';
 
 // Named regression, note 4c8f913e (David's ride 2026-12-11, Jan Pieter Heijestraat 52.36274 4.86432, pand 161535):
@@ -30,4 +32,23 @@ test('noEmptyBoard: chains, logos, measured boards and span members keep their b
     const input = { template: 'famGoods' as RetailTemplate, seed: 'x', letters: 0, faces: 1, ...extra };
     assert.equal(JSON.stringify(withFlag(true, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))), JSON.stringify(withFlag(false, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))), JSON.stringify(extra));
   }
+});
+
+// David 2026-12-22, Gymshark on the Kalverstraat: "also leaving space for a sign when the text is now on the window".
+test('a name lettered on the glass leaves no blank board above it, and a sports shop keeps its name on the board', () => {
+  const seed = Array.from({ length: 200 }, (_, i) => `glass-${i}`).find(s => glassNameFor('gallery', s, { word: 'NOOR', spanM: 6.4 }, true))!;
+  const input = { template: 'gallery' as RetailTemplate, seed, word: 'NOOR', letters: 0, faces: 1 };
+  assert.ok(boardFace(withFlag(false, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))).length > 0, 'off: the blank board, as before');
+  assert.equal(boardFace(withFlag(true, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))).length, 0, 'on: no board face');
+  for (let i = 0; i < 200; i++) assert.equal(glassNameFor('sportsShop', `s-${i}`, { word: 'GYMSHARK', spanM: 20 }, true), null);
+});
+
+// Note 886a199c (David's ride 2026-12-14, Jan van Galenstraat 52.372764 4.848133): "what's with these blank brown boxes?"
+test('the chamfer between a named shop\'s two faces keeps the shop\'s board, without letters', () => {
+  const input = { template: 'famGoods' as RetailTemplate, seed: 'x', letters: 0, faces: 1, wallHex: '#8a4b3a' };
+  const chamfer = withFlag(true, () => retailFrontTris({ ...input, ...cornerBoardOf({ word: 'JAPANESE EXPRESS' }) }, e, 0.3, 2.3, 0, 4.2));
+  assert.ok(boardFace(chamfer).length > 0, 'the board runs across the corner');
+  assert.ok(!chamfer.some(t => /^#8a4b3a$/i.test(t.hex) && t.p.some(p => p[2] > 3.4)), 'no band in the wall colour');
+  assert.deepEqual(cornerBoardOf({}), {}, 'a shop without a name still draws no board');
+  assert.deepEqual(cornerBoardOf({ logo: {}, paint: '#123456' }), { plainBoard: true, paint: undefined });
 });

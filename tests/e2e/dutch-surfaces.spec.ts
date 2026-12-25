@@ -116,6 +116,6 @@ test('Dutch: Free Ride plaque', async ({ page }) => {
   await page.goto('/canal-drive/?ride=free');
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame?.state), { timeout: 120_000 }).toBe(4);
   await page.waitForTimeout(2500);
-  report('FREERIDE', await drawnText(page), await domText(page, '#free-ride-bar, [id*="free"], [class*="free-ride"]'));
+  report('FREERIDE', await drawnText(page), await domText(page, '[id*="free"], [class*="free-ride"]'));
   await page.screenshot({ path: shot('05-freeride') });
 });

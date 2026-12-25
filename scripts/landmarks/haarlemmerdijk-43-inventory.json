@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-43",
+ "pand": "0363100012176277",
+ "brief": "scripts/landmarks/haarlemmerdijk-43-brief.md",
+ "signature": [
+  "parapet",
+  "tiles",
+  "shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 8.7,
+   "centre": [
+    4.8878915,
+    52.3820275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 4.1,
+   "centre": [
+    4.887826,
+    52.3820115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-42",
+   "bearing": 42,
+   "lengthM": 4,
+   "centre": [
+    4.888017,
+    52.382138
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00687",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "parapet",
+     "kind": "other",
+     "where": "wavy yellow brick parapet between two dark stone horns",
+     "approxSizeM": [
+      4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "poly, ribbon"
+    },
+    {
+     "id": "tiles",
+     "kind": "other",
+     "where": "green tile panels with flowers between the orange windows",
+     "approxSizeM": [
+      1.4,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "slab, poly"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "orange shop front with curling bars under a dark stone arch",
+     "approxSizeM": [
+      4,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "ribbon, shopBay"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

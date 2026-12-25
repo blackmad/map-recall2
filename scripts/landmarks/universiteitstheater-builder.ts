@@ -79,10 +79,10 @@ function amstel(c: Ctx) {
   };
   for (const [a, z] of gaps(Y(0.62), Y(2.2))) slab(b, f, (a + z) / 2, Y(0.62), z - a, 1.58, 0.06, 'concrete');
   for (const [a, z] of gaps(Y(2.2), Y(2.38))) slab(b, f, (a + z) / 2, Y(2.2), z - a, 0.18, 0.12, 'stone');
-  slab(b, f, 7.05, Y(1.05), 6.3, 0.95, 0.1, 'white', 0.06);
-  slab(b, f, 19.35, Y(1.05), 3.6, 0.95, 0.1, 'white', 0.06);
-  lettering(b, f, 'UNIVERSITEITS', 7.05, Y(1.2), 0.062, 0.025, 'dark', 0.16, 0.03);
-  lettering(b, f, 'THEATER', 19.35, Y(1.2), 0.062, 0.025, 'dark', 0.16, 0.05);
+  slab(b, f, 7.05, Y(1.05), 6.3, 0.95, 0.125, 'pink', 0.06);
+  slab(b, f, 19.35, Y(1.05), 3.6, 0.95, 0.125, 'pink', 0.06);
+  lettering(b, f, 'UNIVERSITEITS', 7.05, Y(1.2), 0.062, 0.025, 'dark', 0.185, 0.03);
+  lettering(b, f, 'THEATER', 19.35, Y(1.2), 0.062, 0.025, 'dark', 0.185, 0.05);
   // the white stripes of the ground floor, interrupted by the openings
   for (const [y0, y1] of [[2.95, 3.35], [4.1, 4.45], [5.45, 5.8]] as const) for (const [a, z] of gaps(Y(y0), Y(y1))) slab(b, f, (a + z) / 2, Y(y0), z - a, y1 - y0, 0.06, 'white');
   // voussoir blocks over the ground windows (taller than the top stripe) and the first-floor windows
@@ -103,7 +103,7 @@ function amstel(c: Ctx) {
     slab(b, f, s, Y(13.0), w2 + 0.2, 0.4, 0.22, 'sandstone');
   }
   // festoon relief panels
-  for (const s of SE_WIN) festoonPanel(b, f, s, Y(12.0), 2.45, 0.75, {panel: 'sandstone', swag: 'white', d: 0.06, relief: 0.06});
+  for (const s of SE_WIN) festoonPanel(b, f, s, Y(12.0), 2.45, 0.75, {panel: 'sandstone', swag: 'pink', d: 0.06, relief: 0.06});
   // architrave: two cream fasciae across the pilaster tops
   slab(b, f, (SE0 + LSE) / 2, Y(13.4), LSE - SE0, 0.18, 0.24, 'sandstone');
   slab(b, f, (SE0 + LSE) / 2, Y(13.65), LSE - SE0, 0.22, 0.27, 'sandstone');

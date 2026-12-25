@@ -62,9 +62,11 @@ import { capModelBrick, fitStockBrick, readHouseWall, readStockBrick } from './w
 import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
+import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
+import { CLEAR_WINDOWS } from './clearWindows.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -507,6 +509,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -552,7 +555,7 @@ const GLASS_REFLECT_EMISSIVE = /* glsl */ `else {
  * so the colour divided by (1 - share) is the frame/wall the pixel's remainder shows, drawn in linear light.
  */
 const GLASS_VIEW_SLOT_SHARE = /* glsl */ `
-cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`;
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ''}0.0;`;
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
 /**
@@ -691,6 +694,8 @@ varying float vFoot;
 #endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
+#elif defined(CITY_GLASS_VIEW)
+varying vec4 vSlotPos;
 #endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
@@ -759,7 +764,11 @@ vFoot = foot;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
+#endif
+#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
+  // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
+  vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
@@ -778,10 +787,60 @@ const LINING_PUSH = /* glsl */ `
   if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
 }
 #endif`;
+/**
+ * Which of two surfaces in one plane shows (notes d8fff53b, 7fae2c25: "flicker"). Many models lay a frame, a band or a pane
+ * flat on a wall (660 of 1,424, zfight-survey.ts): neither is in front, so the pair changed places as the camera moved.
+ * Each slot cell has a fixed rank here, the thing laid on before what it is laid on; two tints of one cell go by lightness.
+ */
+const SLOT_RANK: Readonly<Record<SlotLayer['cell'], number>> = { brick: 0, brick20: 0, tile: 1, slate: 1, flat: 1, stucco: 1, whiteStucco: 1, stone: 2, glass: 3, glassTint: 3, door: 4, white: 5, frame: 5 };
+/**
+ * Share of its distance a face comes forward per rank: 3 mm at 30 m between a wall and the frame on it. Just over what the
+ * depth buffer resolves (24 bits, near plane 0.17 m: 0.3 mm at 30 m, 1.2 mm at 60 m), because surfaces a millimetre apart
+ * lie either way round (frame before glass 5,700 m2, behind it 5,800) and a larger share would swap those. A constant in
+ * clip z does exactly this (z / w is linear in 1 / distance), so a flat face stays flat whatever its triangles.
+ */
+const SLOT_RANK_DEPTH = 2e-5;
+const slotRankOn = (): boolean => !/[?&]slotRank=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+const SLOT_RANK_PUSH = /* glsl */ `
+#ifdef CITY_SLOT_RANK
+if (layer < 128.0) {
+  const float slotRank[${SLOT_LAYER_COUNT}] = float[${SLOT_LAYER_COUNT}](${SLOT_LAYERS.map(l => glslFloat(SLOT_RANK[l.cell])).join(', ')});
+  gl_Position.z += projectionMatrix[3][2] * ${SLOT_RANK_DEPTH.toExponential()} * (slotRank[int(vLayer - slotBase + 0.5)] + 0.8 * dot(tint.rgb, vec3(0.333)));
+}
+#endif`;
 const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
+${SLOT_RANK_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
+
+/**
+ * Coplanar parts of a model stop flickering (David's note 4f960194, "texture tearing" on the Rijksmuseum's front: a
+ * pilaster's stone and the brick behind it in one plane). 253 landmark models had such pairs, 15,500 m2, in
+ * geometry-audit-baseline.json that day; the audit keeps new ones out. A slot mesh's vertex moves toward the eye by a share of its distance that grows with its
+ * slot's rank, so where a trim and a wall share a plane the trim always wins. Along the view ray the picture does not
+ * move, only the depth: with the eye at the origin (three's own camera, and the shared frame's eye-centred
+ * `clipFromWorld`, which carries the view's rotation in the projection) that is `projectionMatrix[3][2]` times the share.
+ * Never more than COPLANAR_MAX_M, less than the 2.5 cm the audit asks between two faces, so no real step inverts.
+ * Shares of the same rank part by their tint. Any other projection (orthographic, or an eye elsewhere) is left alone.
+ */
+export const COPLANAR_RANK: Readonly<Record<SlotLayer['cell'], number>> = {
+  brick: 0, brick20: 0, stucco: 0, whiteStucco: 0, tile: 0.2, slate: 0.2, flat: 0.2, stone: 1, glass: 1.5, glassTint: 1.5, door: 2, white: 2.5, frame: 2.5,
+};
+export const COPLANAR_SHARE = 2e-4, COPLANAR_MAX_M = 0.018;
+/** The share of its distance a vertex moves toward the eye (the GLSL's rule, for the test). `mix` is the tint's 0..1. */
+export function coplanarShare(cell: SlotLayer['cell'], distanceM: number, mix = 0): number {
+  const top = Math.max(...Object.values(COPLANAR_RANK)) + 0.4, rank = COPLANAR_RANK[cell] + 0.4 * mix;
+  return rank * Math.min(COPLANAR_SHARE, COPLANAR_MAX_M / top / Math.max(distanceM, 1e-3));
+}
+const VERTEX_COPLANAR = /* glsl */ `
+#ifdef CITY_SLOT
+if (layer < 128.0 && projectionMatrix[3][2] < 0.0 && dot(abs(projectionMatrix[3].xyw), vec3(1.0)) < 1e-3) {
+  const float cityRank[CITY_SLOT_COUNT] = float[CITY_SLOT_COUNT](${SLOT_LAYERS.map(l => glslFloat(COPLANAR_RANK[l.cell])).join(', ')});
+  float cityNudge = cityRank[int(vLayer - slotBase + 0.5)] + 0.4 * fract(dot(tint.rgb, vec3(3.7, 5.3, 7.9)));
+  gl_Position.z += projectionMatrix[3][2] * cityNudge * min(${COPLANAR_SHARE.toFixed(6)}, ${(COPLANAR_MAX_M / 2.9).toFixed(6)} / max(vFacDist, 0.001));
+}
+#endif`;
 
 const fragmentDecls = (windowSdf: string) => /* glsl */ `
 precision highp sampler2DArray;
@@ -888,6 +947,8 @@ if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.0
 cityG = cityGrain(cityC);
 ${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`;
 
 const UNLIT_VERTEX = /* glsl */ `
@@ -1119,7 +1180,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>${vDecls}`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>${vBody}`)
-        .replace('#include <project_vertex>', `#include <project_vertex>${VERTEX_HIDE}`);
+        .replace('#include <project_vertex>', `#include <project_vertex>${VERTEX_HIDE}${VERTEX_COPLANAR}`);
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>${fDecls}
 float cityLuma;`)

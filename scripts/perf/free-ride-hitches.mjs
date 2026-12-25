@@ -20,6 +20,7 @@
 //   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker|centre] [--speed max|<px/s>]
 //     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--aerial] [--aerial-zoom 0.12] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
 //     [--tilt 20 | --tilt 0,20 [--tilt-period 4]] [--zoom 1.43]
+//     [--mem [--kit-hz 4]]
 //     [--legacy-pose] [--from-spawn] [--stops 45:5] [--tree-probe] [--dumps <dir>]
 // Default pose (since lane real-pose-ranking 2026-11-30; `--real` before): David's recorded ride (see REAL below): ride5
 // path from the spawn, landing included, his window and camera pose. --legacy-pose rides the pose every figure before
@@ -37,6 +38,9 @@
 // ride 3 was 96 % aerial); a list cycles through it every --tilt-period s (0,20 crosses the aerial threshold back and
 // forth). Every frame's drawn tree crowns and the aerial flag are logged: log.trees.vanishes lists the frames where the
 // drawn crowns fell under 2 % of the frame before (freeRideHitches.ts treeVanishes), log.trees.aerialShare the air.
+// --mem (2026-12-25, pages that crash): once a second from page load one JSON line to <out>.mem.ndjson, written at once so a crash
+// leaves it: the page's and every worker's JS heap and array buffers, three.js's geometry and texture counts, the shop rooms' stats
+// (roomKit/layer.ts) and the sizes of this harness's own logs. --kit-hz N lets the shop rooms update at most N times a second.
 // ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a
 // scratch build. Timing numbers: run it in the exclusive slot (CANAL_PW_TIMING=1 /tmp/canal-pw.sh node ...).
 import { chromium } from 'playwright';
@@ -169,6 +173,14 @@ await context.addInitScript(({ hz }) => {
   window.__workersMade = [];
   window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); window.__workersMade.push({ t: performance.now(), url: String(url).split('/').pop().replace(/\?.*/, '') }); return w; };
   window.Worker.prototype = OrigWorker.prototype;
+  // Jobs sent to each kind of worker so far, by worker file, mode and the key's prefix (--mem writes them out).
+  const post = OrigWorker.prototype.postMessage; window.__workerJobs = {}; window.__workerKeys = [];
+  OrigWorker.prototype.postMessage = function (d, ...rest) {
+    const k = `${(this.__url || '').split('/').pop().replace(/[?#].*/, '')}:${kindOf(d?.key ? { type: `${d.mode ?? d.special ?? 'walls'}/${String(d.key).split(':')[0].slice(0, 12)}` } : d)}`;
+    window.__workerJobs[k] = (window.__workerJobs[k] ?? 0) + 1;
+    if (d?.features) { let h = 0; for (const f of d.features) for (const c of String(f.properties.id)) h = (h * 31 + c.charCodeAt(0)) | 0; let g = 0; for (const f of d.contextFeatures ?? []) for (const c of String(f.properties.id)) g = (g * 31 + c.charCodeAt(0)) | 0; window.__workerKeys.push([Math.round(performance.now()), d.key, d.gen, d.features.length, d.contextFeatures?.length ?? 0, h, g]); }
+    return post.call(this, d, ...rest);
+  };
   const ael = OrigWorker.prototype.addEventListener;
   const wrapped = new WeakMap();
   OrigWorker.prototype.addEventListener = function (type, fn, ...rest) {
@@ -198,6 +210,37 @@ const errors = [];
 page.on('pageerror', e => errors.push(String(e).slice(0, 300)));
 page.on('console', m => { const t = m.text(); if (/detail budget step|quality tier re-probe|governor/i.test(t)) log.consoleSteps = [...(log.consoleSteps ?? []), { at: (Date.now() - T0) / 1000, t: t.slice(0, 200) }]; });
 const cdp = await context.newCDPSession(page);
+
+// --mem: see the header. Workers answer through the page's own session (Target messages), as Playwright gives them none.
+const MEM = has('mem'), KIT_HZ = Number(opt('kit-hz', '0'));
+let memTimer = null;
+page.on('crash', () => { say('PAGE CRASHED'); if (MEM) fs.appendFileSync(`${out}.mem.ndjson`, `${JSON.stringify({ at: (Date.now() - T0) / 1000, crashed: true })}\n`); });
+if (MEM) {
+  const file = `${out}.mem.ndjson`, workers = new Map(), waiting = new Map(), mb = v => +(v / 1048576).toFixed(1); let id = 0, busy = false;
+  fs.writeFileSync(file, '');
+  cdp.on('Target.attachedToTarget', e => { if (e.targetInfo.type === 'worker') workers.set(e.sessionId, e.targetInfo.url.split('/').pop().replace(/[?#].*/, '').slice(0, 40)); });
+  cdp.on('Target.detachedFromTarget', e => workers.delete(e.sessionId));
+  cdp.on('Target.receivedMessageFromTarget', e => { const m = JSON.parse(e.message); waiting.get(m.id)?.(m.result); waiting.delete(m.id); });
+  await cdp.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: false });
+  const heapOf = u => u ? { used: mb(u.usedSize), total: mb(u.totalSize), backing: mb(u.backingStorageSize ?? 0), embedder: mb(u.embedderHeapUsedSize ?? 0) } : null;
+  const workerHeap = sessionId => new Promise(done => { const n = ++id; waiting.set(n, done); setTimeout(() => { waiting.delete(n); done(null); }, 900); cdp.send('Target.sendMessageToTarget', { sessionId, message: JSON.stringify({ id: n, method: 'Runtime.getHeapUsage' }) }).catch(() => done(null)); });
+  memTimer = setInterval(async () => {
+    if (busy) return; busy = true;
+    try {
+      const [main, inPage, ...ws] = await Promise.all([
+        cdp.send('Runtime.getHeapUsage'),
+        page.evaluate(hz => {
+          const v = window.canalRecallGame?.vectorMap, info = v?.host?.renderer?.info, kit = v?._threeBuildings?.roomKit, H = window.__hz ?? {};
+          if (kit && hz && !kit.__slowed) { kit.__slowed = true; const update = kit.update.bind(kit); let at = -Infinity; kit.update = (...a) => { const now = performance.now(); if (now - at < 1000 / hz) return; at = now; update(...a); }; }
+          return { t: Math.round(performance.now()), riddenM: Math.round((H.ridden ?? 0) / 3), geometries: info?.memory.geometries, textures: info?.memory.textures, programs: info?.programs?.length,
+            kit: kit ? { ...kit.stats, batches: kit.batches.size, chunks: kit.rooms.size } : null,
+            chunks: v?._threeBuildings?.chunks?.size, jobs: { ...window.__workerJobs }, keys: window.__workerKeys.splice(0), harness: Object.fromEntries(Object.entries(H).filter(([, a]) => Array.isArray(a)).map(([k, a]) => [k, a.length])) };
+        }, KIT_HZ),
+        ...[...workers].map(async ([s, name]) => ({ name, ...heapOf(await workerHeap(s)) }))]);
+      fs.appendFileSync(file, `${JSON.stringify({ at: (Date.now() - T0) / 1000, main: heapOf(main), workers: ws, ...inPage })}\n`);
+    } catch { /* between pages, or gone */ } finally { busy = false; }
+  }, 1000);
+}
 
 // The in-page flight recorder (engine/hitchRecorder.ts, P-A): its rings hold ~68 s, so it is read every 15 s and merged.
 const recorder = { rafs: [], marks: [], loaf: [], canary: [], heap: [], lastT: -Infinity, lastM: -Infinity, lastL: -Infinity, period: null, on: true };
@@ -510,6 +553,7 @@ clearInterval(recorderTimer);
 await pollRecorder();
 // The facade regroup's phase log (threeBuildingsBrowser.ts regroupLog, lane regroup-slice 2026-12-01): calls and slices over 4 ms.
 log.regroupLog = await page.evaluate(() => window.canalRecallGame?.vectorMap?._threeBuildings?.regroupLog ?? null).catch(() => null);
+clearInterval(memTimer);
 const raw = await page.evaluate(() => {
   const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer); clearInterval(R.tiltTimer);
   const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e);

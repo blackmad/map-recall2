@@ -508,10 +508,11 @@ test('row-warehouse-bay: typed warehouseBayOf, rowGableCrown hoist/coping, p=0, 
   assert.equal(calls.length, 0, 'absent warehouseBays emits nothing');
 
   // Twin sub-fronts with groundShutters: false -> 4 upper storeys x 2 sub-fronts x 2 leaves = 16 3D shutter leaf bodies
-  // (plus 16 mid-rails = 32 boxes in shutterHex), plus recessed 3D frames (o0 < -0.15) & projecting 3D sills (o1 >= 0.09)
+  // in horizontal boards, plus recessed 3D frames (o0 < -0.15) & projecting 3D sills (o1 >= 0.09)
   const twinWbs = [{ x0: 0, x1: 6, shutterHex: '#a8342c', groundShutters: false, sideBays: 1 }, { x0: 6, x1: 12, shutterHex: '#a8342c', groundShutters: false, sideBays: 1 }];
   comp!.build({ ...baseCtx, rowDress: { warehouseBays: twinWbs } } as never, sink, 0.5);
-  assert.ok(calls.filter(c => c.kind === 'box' && c.hex === '#a8342c').length >= 16, '3D box shutter leaves emitted');
+  // Each leaf is boards with dark joints between them (David 2026-12-22, "the shutters still look a little too flat"), not one flat panel.
+  assert.ok(calls.filter(c => c.kind === 'quad' && c.hex === '#a8342c').length >= 16 * 3, `boarded shutter leaves emitted, ${calls.filter(c => c.kind === 'quad').length} quads`);
   assert.ok(calls.some(c => c.kind === 'box' && (c.o0 ?? 0) <= -0.15), 'recessed 3D frames sit inside the brick reveal');
   assert.ok(calls.some(c => c.kind === 'box' && (c.o1 ?? 0) >= 0.09), '3D projecting stone sills stand proud of the wall');
   assert.ok(calls.some(c => c.kind === 'quad'), '3D curved arch soffits and shutter quarter-arch edges emitted');
@@ -533,5 +534,5 @@ test('row-warehouse-bay: typed warehouseBayOf, rowGableCrown hoist/coping, p=0, 
     quad: (_a: unknown, _b: unknown, _c: unknown, _d: unknown, _n: unknown, hex: string) => { straddleCalls.push({ kind: 'quad', hex }); },
   } as never;
   comp!.build({ ...baseCtx, rowDress: { warehouseBays: [{ x0: -2, x1: 4, shutterHex: '#732e29', sideBays: 1 }] } } as never, straddleSink, 0.5);
-  assert.ok(straddleCalls.filter(c => c.kind === 'box' && c.hex === '#732e29').length > 0, 'straddling sub-front draws its clipped 3D shutter leaves');
+  assert.ok(straddleCalls.filter(c => c.kind === 'quad' && c.hex === '#732e29').length > 0, 'straddling sub-front draws its boarded shutter leaves');
 });

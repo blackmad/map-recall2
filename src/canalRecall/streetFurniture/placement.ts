@@ -8,6 +8,7 @@
  */
 import { STREET_FURNITURE_TONES as T } from '../look/palette.js';
 import type { FurnitureRecord } from './extract.js';
+import { clusterName } from './offRoad.js';
 import { DIMENSIONS, lampHeight, type FurnitureModelId } from './models.js';
 
 export type FurnitureInstance = { model: FurnitureModelId; id: string; lng: number; lat: number; yaw: number; scale: number; slotHex: string | null };
@@ -31,8 +32,9 @@ function frontBearing(r: FurnitureRecord, awayFromStreet: boolean): number {
   return hash01(r.id) * 360;
 }
 
-/** Containers: +x along the row (`heading`), +y the side away from the street. */
+/** Containers: +x along the row (`heading`), +y the side the photos show the opening on, else the side away from the street. */
 export function containerYaw(r: FurnitureRecord): number {
+  if (Number.isFinite(r.front)) return -(r.front as number) * RAD;
   const front = frontBearing(r, true);
   if (!Number.isFinite(r.heading)) return -front * RAD;
   // The two fronts perpendicular to the row; keep the one nearer the away-from-street bearing.
@@ -54,7 +56,7 @@ export function containerModelId(subtype: string, cluster?: string | null, form?
   if (subtype === 'glas') return 'container-glas';
   if (subtype === 'papier') return 'container-papier';
   if (subtype !== 'rest' || !cluster) return 'container';
-  return hash01(`${cluster}:top`) < CONTAINER_DRUM_SHARE ? 'container' : 'container-rest';
+  return hash01(`${clusterName(cluster)}:top`) < CONTAINER_DRUM_SHARE ? 'container' : 'container-rest';
 }
 
 export function fractionHex(subtype: string): string { return T.fraction[subtype] ?? T.fraction.unknown; }

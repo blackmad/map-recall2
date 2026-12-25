@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-1956-balkons",
+ "pand": "0363100012148144",
+ "brief": "scripts/landmarks/beethovenstraat-1956-balkons-brief.md",
+ "signature": [
+  "balconies",
+  "garage-doors",
+  "strip-lights",
+  "eave"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 22.3,
+   "centre": [
+    4.877298,
+    52.3438625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02518",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "stacked balconies with pale fronts set into the wall",
+     "approxSizeM": [
+      3.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "openings 1.1 m deep with a parapet"
+    },
+    {
+     "id": "garage-doors",
+     "kind": "other",
+     "where": "dark red garage doors",
+     "approxSizeM": [
+      4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "openings with a coloured back"
+    },
+    {
+     "id": "strip-lights",
+     "kind": "other",
+     "where": "high strip lights beside the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "openings"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "flat roof standing far out",
+     "approxSizeM": [
+      22,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 22.3,
+   "centre": [
+    4.877309,
+    52.343755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01187",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 11.9,
+   "centre": [
+    4.8771405,
+    52.3438025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01003",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_02518",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

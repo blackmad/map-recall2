@@ -3,475 +3,1015 @@
   "countedBy": "pending blind count",
   "facades": [
     {
-      "name": "Damrak front",
+      "name": "Damrak front, north block with the open porch",
       "bearing": 307.5,
       "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        1,
+        3,
+        3,
+        3,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        0,
+        8.3
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, bay beside the north block",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        2,
+        3,
+        3,
+        3,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        8.3,
+        12.9
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, north tower",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        2,
+        3,
+        3,
+        1,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        12.9,
+        16.7
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, four bays over the arcade",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        16,
+        8,
+        16,
+        16,
+        4
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        16.7,
+        47.3
+      ],
+      "heightM": [
+        0.05,
+        26
+      ],
       "mixedRows": [
         {
           "row": 0,
           "rowSizes": "mixed",
-          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "evidence": "TMX7316010203-001177_pano_0000_000292 and b_20250108_1349_Track24_Sphere_00114: the lights stand in pairs, two pairs in every bay",
           "openings": [
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "basement light",
-              "w": 0.75
-            },
-            {
-              "kind": "street door under the porch",
-              "w": 1.5
+              "kind": "cellar light of a pair",
+              "w": 0.7
             }
           ]
         },
         {
-          "row": 4,
+          "row": 2,
           "rowSizes": "mixed",
-          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "evidence": "TMX7316010203-001177_pano_0000_000292 and b_20250108_1349_Track24_Sphere_00114: the lights stand in pairs, two pairs in every bay",
           "openings": [
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "bay window",
-              "w": 1.75
-            },
-            {
-              "kind": "single light of the porch bay",
-              "w": 0.4
-            },
-            {
-              "kind": "single light of the porch bay",
-              "w": 0.4
-            },
-            {
-              "kind": "single light of the porch bay",
-              "w": 0.4
+              "kind": "light of a pair",
+              "w": 0.75
             }
           ]
         },
         {
-          "row": 5,
+          "row": 3,
           "rowSizes": "mixed",
-          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "evidence": "TMX7316010203-001177_pano_0000_000292 and b_20250108_1349_Track24_Sphere_00114: the lights stand in pairs, two pairs in every bay",
           "openings": [
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light of a pair",
+              "w": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Damrak front, door bay",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        2,
+        3,
+        4,
+        4,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        47.7,
+        55.0
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, left tower of the main entrance",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        55.0,
+        59.0
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, main entrance",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        3,
+        6,
+        9,
+        9,
+        2
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        59.0,
+        74.5
+      ],
+      "heightM": [
+        0.05,
+        26
+      ],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-001177_pano_0000_000302 and recording_2025-07-03_03-29-47_02533: a small round porch between two wide ones",
+          "openings": [
+            {
+              "kind": "wide porch",
+              "w": 3.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "small porch",
+              "w": 1.9
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "wide porch",
+              "w": 3.7
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-001177_pano_0000_000302: three groups of three lights with wall between the groups",
+          "openings": [
+            {
+              "kind": "light in a group of three",
+              "w": 0.9
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.8
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.9
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.8
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.8
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.9
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.8
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "light in a group of three",
+              "w": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Damrak front, right tower of the main entrance",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        74.5,
+        78.4
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, six bays to the south",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        24,
+        36,
+        24,
+        24,
+        6
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        78.4,
+        124.1
+      ],
+      "heightM": [
+        0.05,
+        26
+      ],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000719_pano_0000_000992 and TMX7316010203-001667_pano_0000_000020: the lights stand in pairs, two pairs in every bay",
+          "openings": [
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "bay window",
-              "w": 1.75
+              "kind": "cellar light of a pair",
+              "w": 0.7
             },
             {
-              "kind": "three-light window of the porch bay",
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            },
+            {
+              "kind": "cellar light of a pair",
+              "w": 0.7
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000719_pano_0000_000992 and TMX7316010203-001667_pano_0000_000020: two groups of three lights in every bay, with wall between the groups",
+          "openings": [
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            },
+            {
+              "kind": "light in a group of three",
+              "w": 0.65
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000719_pano_0000_000992 and TMX7316010203-001667_pano_0000_000020: the lights stand in pairs, two pairs in every bay",
+          "openings": [
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000719_pano_0000_000992 and TMX7316010203-001667_pano_0000_000020: the lights stand in pairs, two pairs in every bay",
+          "openings": [
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            },
+            {
+              "kind": "light of a pair",
+              "w": 0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Damrak front, south tower",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        124.1,
+        128.1
+      ],
+      "heightM": [
+        0.05,
+        26
+      ]
+    },
+    {
+      "name": "Damrak front, porch bay beside the clock tower",
+      "bearing": 307.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "rows": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-damrak.ts",
+      "alongM": [
+        128.1,
+        135.9
+      ],
+      "heightM": [
+        0.05,
+        26
+      ],
+      "mixedRows": [
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01867: the porch bay has its own window sizes, a three-light window beside narrow single lights",
+          "openings": [
+            {
+              "kind": "three-light window",
               "w": 1.3
             },
             {
-              "kind": "three-light window of the porch bay",
-              "w": 0.6
+              "kind": "three-light window",
+              "w": 0.5
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01867: the porch bay has its own window sizes, a three-light window beside narrow single lights",
+          "openings": [
+            {
+              "kind": "tall three-light window",
+              "w": 1.3
             },
             {
-              "kind": "single light of the porch bay",
+              "kind": "tall three-light window",
+              "w": 0.5
+            },
+            {
+              "kind": "single light",
               "w": 0.4
             },
             {
-              "kind": "single light of the porch bay",
+              "kind": "single light",
               "w": 0.4
             },
             {
-              "kind": "single light of the porch bay",
+              "kind": "single light",
               "w": 0.4
             }
           ]
@@ -479,9 +1019,118 @@
       ]
     },
     {
-      "name": "water side",
+      "name": "Oudebrugsteeg side, arched door and loggia",
       "bearing": 37.5,
-      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg"
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        3.9,
+        9
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, five-light windows",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        9,
+        18
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, three-light windows",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1,
+        2
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        18,
+        24
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, side door",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        1
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        24,
+        30
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, café wing",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        2
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        30,
+        47
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
+    },
+    {
+      "name": "Oudebrugsteeg side, tower on the Damrak corner",
+      "bearing": 37.5,
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-c.jpg",
+      "rows": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "countedBy": "rebuild 2026-12-22, from the rectified panoramas named in beurs-berlage-north.ts",
+      "alongM": [
+        47,
+        54
+      ],
+      "heightM": [
+        -0.2,
+        26
+      ]
     }
   ]
 }

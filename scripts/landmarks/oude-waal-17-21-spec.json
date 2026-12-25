@@ -1,0 +1,42 @@
+{
+ "id": "oude-waal-17-21",
+ "name": "Oude Waal 17-21",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1883,
+ "surveyedSource": "BAG pand 0363100012182107 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012182107 Oude Waal 21; 0363100012182109 Oude Waal 20; 0363100012182108 Oude Waal 18-19; 0363100012182154 Oude Waal 17 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#4f3c34",
+  "sandstone": "#dedcd2",
+  "greyBrick": "#77716b",
+  "gold": "#cda915",
+  "red": "#54342d",
+  "brick": "#4c4039",
+  "ochre": "#e4dec9",
+  "blue": "#8f9196",
+  "green": "#1c2623"
+ },
+ "attribution": {
+  "title": "Oude Waal 17-21",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313
+ ]
+}

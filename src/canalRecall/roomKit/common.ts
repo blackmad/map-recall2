@@ -4,7 +4,7 @@ import { BLACK, CHROME, DARK } from './pieces.js';
 
 /** Palette columns every module paints with; a shop's recipe says what they are. */
 export const COL = { wall: 1, fixture: 2, accent: 3, accent2: 4, floor: 5, goods: 6, goodsCount: 8, soft: 14, dark: 15 } as const;
-export type Trade = 'shoes' | 'sports' | 'candy' | 'cafe' | 'restaurant' | 'cuisine' | 'bar' | 'fashion' | 'wear' | 'salon' | 'office' | 'food' | 'grocer' | 'takeaway' | 'gifts' | 'home' | 'show' | 'wheels' | 'care' | 'dept' | 'brew';
+export type Trade = 'shoes' | 'sports' | 'candy' | 'cafe' | 'restaurant' | 'cuisine' | 'bar' | 'fashion' | 'wear' | 'salon' | 'office' | 'food' | 'grocer' | 'super' | 'takeaway' | 'gifts' | 'home' | 'show' | 'wheels' | 'care' | 'dept' | 'brew' | 'larder' | 'nuts' | 'smoke' | 'craft' | 'sun' | 'warung' | 'sound' | 'weed' | 'telco';
 export type Module = { id: string; trade: Trade | 'any'; /** Footprint and height (m). */ w: number; d: number; h: number; at: 'wall' | 'floor' | 'window' | 'hang'; build: (lod: Lod) => KitMesh };
 
 export const g = (i: number, o?: Parameters<typeof paint>[1]): Paint => paint(COL.goods + (i % COL.goodsCount), o);

@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-131-139",
+ "pand": "0363100012176125",
+ "brief": "scripts/landmarks/haarlemmerstraat-131-139-brief.md",
+ "signature": [
+  "cornice",
+  "windows",
+  "shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-41",
+   "bearing": 41,
+   "lengthM": 6,
+   "centre": [
+    4.8900135,
+    52.3810145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02145",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep white cornice on three brackets with two hoist beams over it",
+     "approxSizeM": [
+      6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "entablature"
+    },
+    {
+     "id": "windows",
+     "kind": "other",
+     "where": "four floors of two wide windows with rails under shallow arches",
+     "approxSizeM": [
+      4.2,
+      7.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "cells, ironRail"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "red-brown wooden shop front with five stained top lights",
+     "approxSizeM": [
+      6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "lightRow, shopBay"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 5.8,
+   "centre": [
+    4.8898105,
+    52.3808785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

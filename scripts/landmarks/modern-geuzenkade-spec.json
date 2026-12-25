@@ -1,0 +1,32 @@
+{
+ "id": "modern-geuzenkade",
+ "name": "De Baarsjes: dark red-brown tower of 2004 with white balconies over a grey base",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2004,
+ "surveyedSource": "BAG pand 0363100012099815 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012099815 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#69463d",
+  "stone": "#e0ddd5",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#a5a39d",
+  "concrete": "#b7bab8"
+ },
+ "attribution": {
+  "title": "De Baarsjes: dark red-brown tower of 2004 with white balconies over a grey base",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

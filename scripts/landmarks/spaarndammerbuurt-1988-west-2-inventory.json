@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1988-west-2",
+ "pand": "0363100012112863",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1988-west-2-brief.md",
+ "signature": [
+  "glass-corners",
+  "sunken-balconies",
+  "dark-foot",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-154",
+   "bearing": 154,
+   "lengthM": 12.8,
+   "centre": [
+    4.880272,
+    52.3892765
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00083",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-corners",
+     "kind": "other",
+     "where": "glass corners over yellow doors",
+     "approxSizeM": [
+      1.9,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00083",
+     "how": "openings on both walls of the corner"
+    },
+    {
+     "id": "sunken-balconies",
+     "kind": "other",
+     "where": "sunken balconies with thin rails",
+     "approxSizeM": [
+      3.1,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00083",
+     "how": "openings 1.1 m deep with a slab and rail"
+    },
+    {
+     "id": "dark-foot",
+     "kind": "other",
+     "where": "dark brown brick foot below a pale line",
+     "approxSizeM": [
+      60,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00083",
+     "how": "second wall colour"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00083",
+     "how": "one tall opening with bars"
+    }
+   ]
+  },
+  {
+   "tag": "w02-102",
+   "bearing": 102,
+   "lengthM": 12.6,
+   "centre": [
+    4.880375,
+    52.3893575
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00078",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-102",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00083",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-333",
+   "bearing": 333,
+   "lengthM": 6.9,
+   "centre": [
+    4.880154,
+    52.389362
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 6.8,
+   "centre": [
+    4.8802095,
+    52.389406
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

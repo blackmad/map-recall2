@@ -1,16 +1,78 @@
 {
   "id": "munttoren-amsterdam",
-  "countedBy": "pending blind count",
+  "countedBy": "read beside panoramas recording_2025-06-16_06-42-40_01674 and _01687 (22 Dec 2026)",
   "facades": [
     {
-      "name": "north (Muntplein)",
+      "name": "Muntgebouw, north (Muntplein)",
       "bearing": 357.5,
-      "photo": "artifacts/landmark-lanes/munttoren-amsterdam/ref-n.jpg"
+      "heightM": [
+        0,
+        9.2
+      ],
+      "openings": [
+        "glass"
+      ],
+      "photo": "panoramas recording_2025-06-16_06-42-40_01674 and _01687",
+      "mixedRows": [
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01691: the three narrower windows over the passage, then the Muntgebouw's four, viewer's left to right",
+          "openings": [
+            {
+              "kind": "link",
+              "w": 0.8
+            },
+            {
+              "kind": "link",
+              "w": 0.8
+            },
+            {
+              "kind": "link",
+              "w": 0.8
+            },
+            {
+              "kind": "house",
+              "w": 1.1
+            },
+            {
+              "kind": "house",
+              "w": 1.1
+            },
+            {
+              "kind": "house",
+              "w": 1.1
+            },
+            {
+              "kind": "house",
+              "w": 1.1
+            }
+          ]
+        }
+      ],
+      "alongM": [
+        7,
+        40
+      ]
     },
     {
-      "name": "east",
+      "name": "brick octagon, north",
+      "bearing": 357.5,
+      "heightM": [
+        9.2,
+        25.9
+      ],
+      "photo": "panoramas recording_2025-06-16_06-42-40_01674 and _01687",
+      "note": "Slits, arched niches and the clock dial. The lantern above 25.9 m is open timber round a bell frame: no windows."
+    },
+    {
+      "name": "brick octagon, east",
       "bearing": 87.5,
-      "photo": "artifacts/landmark-lanes/munttoren-amsterdam/ref-e.jpg"
+      "heightM": [
+        9.2,
+        25.9
+      ],
+      "photo": "panoramas recording_2025-06-19_03-28-47_01595 and _01578"
     }
   ]
 }

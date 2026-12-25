@@ -1,6 +1,7 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { glassCutGlsl } from './signFlush.js';
-import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
+import { findBushes, findFlowerBoxes, findPottedTrees, foldPlants, HousePlants } from './freePlants/housePlants.js';
+import { drapeRange, FRONT_MAX_RAISE_M, pieceBase, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
@@ -57,6 +58,8 @@ import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
+import { houseboatFormsOn, houseboatLookOn } from './houseboatLook.js';
+import { houseboatWindowsOn } from './houseboatWindows.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
@@ -103,7 +106,8 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitOn, roomKitAll } from './roomKit/slots.js';
+import { roomKitAll, roomOwnerId } from './roomKit/slots.js';
+import { roomKitOn } from './roomKit/roomKitOn.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
@@ -555,6 +559,8 @@ export class ThreeBuildings {
   private visible = true;
   private THREE: any;
   private scene: any;
+  /** Real plants in the window boxes and pots of the drawn houses and boats (freePlants/housePlants.ts). */
+  private housePlants: HousePlants | null = null;
   private material: any;
   private renderer: any;
   private camera: any;
@@ -1405,7 +1411,9 @@ export class ThreeBuildings {
     const previousContext=this.contextGroups.get(key);
     this.contextGroups.set(key,context);
     const flying = this.inflight.get(key);
-    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) return;
+    // Built and waiting its turn to install (`staged`) counts as built: without it every regroup in that wait built the
+    // same chunk again, and the copy took the waiting one's place at the back of the queue.
+    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
     this.pending.push(key, () => this.rebuild(key, list));
   }
   /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
@@ -1619,15 +1627,22 @@ export class ThreeBuildings {
   /** The baked tier's per-frame step (its dissolves), run with this layer's own fades in prepareFrame. */
   private bakedFrame: (() => void) | null = null;
   /** Resident feature by id (the baked tier's ground lift), indexed lazily per resident list. */
-  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature> } | null = null;
-  private featureById(id: string): Feature | undefined {
-    if (this.featureIndex?.list !== this.lastFeatures) {
-      const byId = new Map<string, Feature>();
-      for (const f of this.lastFeatures) byId.set(String(f.properties.id ?? ''), f);
-      this.featureIndex = { list: this.lastFeatures, byId };
+  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature>; pieces: Map<string, Feature[]> } | null = null;
+  private residentIndex(): { byId: Map<string, Feature>; pieces: Map<string, Feature[]> } {
+    if (this.featureIndex?.list === this.lastFeatures) return this.featureIndex;
+    const byId = new Map<string, Feature>(), pieces = new Map<string, Feature[]>();
+    for (const f of this.lastFeatures) {
+      byId.set(String(f.properties.id ?? ''), f);
+      if (f.properties.passage !== true) continue;
+      const pand = String(f.properties.pand), list = pieces.get(pand);
+      if (list) list.push(f); else pieces.set(pand, [f]);
     }
-    return this.featureIndex.byId.get(id);
+    this.featureIndex = { list: this.lastFeatures, byId, pieces };
+    return this.featureIndex;
   }
+  private featureById(id: string): Feature | undefined { return this.residentIndex().byId.get(id); }
+  /** The resident pieces of a building cut open for a street (`passage:` features), this one among them. */
+  private piecesOf(feature: Feature): readonly Feature[] | undefined { return this.residentIndex().pieces.get(String(feature.properties.pand)); }
 
   /**
    * Hide these buildings' facades for one `reason`: the answer building draws
@@ -2173,7 +2188,7 @@ export class ThreeBuildings {
   private boatsOf(key: string): Houseboat[] {
     return isNearBoatKey(key) ? this.boatNearTiles.get(key.slice(BOAT_NEAR_PREFIX.length)) ?? [] : this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [];
   }
-  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn() }; }
+  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn(), look: houseboatLookOn(), forms: houseboatFormsOn(), windows: houseboatWindowsOn() }; }
   /** Far boat chunks hide the boats a settled near-tier chunk draws (as coarse shells hide a detail tile's buildings). */
   private refreshNearBoatOwnership(): void {
     const next = new Set<string>();
@@ -2350,7 +2365,10 @@ export class ThreeBuildings {
    */
   setGroundBase(fn: GroundBaseFn | null): void {
     const had = !!this.groundBase;
-    this.groundBase = fn;
+    this.groundBase = fn && (feature => {
+      const pieces = feature.properties.passage === true ? this.piecesOf(feature) : undefined;
+      return pieces ? pieceBase(feature, pieces, fn) : fn(standsOn(feature, id => this.featureById(id)));
+    });
     // Lane R4-A (#243): a chunk installed before the ground was known has no lift and no CPU positions left, so it
     // would stay at z 0 under lifted neighbours for good (the swap-zfight excess at s1-hoftuin: the slab's extras sat
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.
@@ -2411,6 +2429,7 @@ export class ThreeBuildings {
   /** A chunk's positions changed: upload, re-measure, grow its tiles; free the CPU copy once nothing is pending. */
   private settleGroundLift(entry: { mesh: any }, attribute: any, lift: GroundLift): void {
     attribute.needsUpdate = true;
+    this.housePlants?.follow(entry.mesh);
     // The draped feet's v moved with them (lane F): upload the uv too, and let its copy go with the positions'.
     const uv = entry.mesh?.geometry?.getAttribute('uv');
     if (uv?.array) { uv.needsUpdate = true; if (!lift.pending.size && !KEEP_VERTS) uv.onUpload(function (this: any) { this.array = null; }); }
@@ -2629,6 +2648,10 @@ export class ThreeBuildings {
     // three.js uploads a new mesh, then computes its bounding sphere to sort it.
     // With `position` already freed that throws inside MapLibre's frame and the
     // whole map flashes once per new chunk, so measure while the array exists.
+    const plants = !HousePlants.on() ? [] : isNearBoatKey(key) ? findBushes(chunk.positions, chunk.tints)
+      : isKitKey(key) || chunkMode(key) === 'walls' ? findPottedTrees(chunk.positions, chunk.tints, chunk.indices)
+      : key.startsWith(EXTRAS_PREFIX) ? findFlowerBoxes(chunk.positions, chunk.tints) : [];
+    foldPlants(chunk.positions, plants);
     const sphere = boundingSphereOf(chunk.positions);
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(...sphere.center), sphere.radius);
     const mesh = new THREE.Mesh(geometry, recordMaterial ?? this.material);
@@ -2659,6 +2682,7 @@ export class ThreeBuildings {
       mesh.customDepthMaterial = this.depthMaterial;
     }
     if (key.startsWith(BOAT_PREFIX)) mesh.position.z = this.waterLevel;
+    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); })).plant(mesh, plants);
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
     if (key.startsWith('near:')) this.nearTilesDirty = true;
@@ -2699,7 +2723,7 @@ export class ThreeBuildings {
       attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) || entry.mesh.userData.boatFar && this.installedNearBoatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
       touched = true;
     }
-    if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; }
+    if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; this.housePlants?.follow(entry.mesh); }
   }
 
   /**
@@ -2857,7 +2881,7 @@ export class ThreeBuildings {
   }
 
   private disposeMesh(mesh: any): void {
-    this.scene?.remove(mesh); disposeTiles(mesh); mesh.geometry.dispose();
+    this.scene?.remove(mesh); this.housePlants?.drop(mesh); disposeTiles(mesh); mesh.geometry.dispose();
     // F1: a record chunk's rows and material clone go with it.
     const rk = mesh.userData?.recordKey;
     if (rk) { this.facadeRecords?.free(rk); mesh.userData.recordKey = undefined; if (mesh.material?.userData?.facadeRecordUniforms) mesh.material.dispose?.(); }
@@ -3002,10 +3026,10 @@ export class ThreeBuildings {
     if (roomKitOn() && !this.roomKit) {
       // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws (a hand-made building's bay: while its model does).
       this.roomKit = new RoomKitLayer(THREE, {
-        base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
-        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
+        base: 'room-kit', groundAt: (x, y) => this.groundFoot?.(x, y) ?? NaN, nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
+        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; const own = roomOwnerId(id); return !entry || this.hidden.has(own) || entry.lift?.pending.has(own) ? undefined : entry.lift?.applied.get(own) ?? 0; },
       });
-      this.roomKit.warm(renderer, camera);
+      this.roomKit.warm(object => this.sharedFrame.compile(object));
     }
     if (this.roomKit) scene.add(this.roomKit.root);
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls
