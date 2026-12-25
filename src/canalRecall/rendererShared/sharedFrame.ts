@@ -275,6 +275,8 @@ export class SharedFrame {
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?wallRelief=0`: the contact shade takes fine ribs for corners again (contactAo.ts RELIEF_M). */
+  private readonly wallRelief = !/[?&]wallRelief=0/.test(typeof location === 'undefined' ? '' : location.search);
   /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
   private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
@@ -499,7 +501,7 @@ export class SharedFrame {
   compile(object: any): void {
     if (!this.renderer) return;
     if (this.coverPaused) { if (!this.deferredCompiles.includes(object)) this.deferredCompiles.push(object); return; }
-    try { this.renderer.compile(object, this.camera, this.scene); }
+    try { withDrawTone(this, () => this.renderer.compile(object, this.camera, this.scene)); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
   }
@@ -520,7 +522,7 @@ export class SharedFrame {
     // after our timeout. The same poll here: a missing program counts as ready (its first draw compiles), and it ends
     // at the timeout.
     let materials: Set<any>;
-    try { materials = new Set(renderer.compile(object, this.camera, this.scene)); }
+    try { materials = new Set(withDrawTone(this, () => renderer.compile(object, this.camera, this.scene)) as Iterable<any>); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
@@ -950,13 +952,12 @@ export class SharedFrame {
       // Submit without the shadow pass inside it (that is its own slot and a `shadow-redraw` mark).
       if (rec) rec.openExcept(PH.submit, PH.shadow);
       // The overlay pass (route ribbon, question street) keeps its exact colours: the curve is the main pass's only.
-      if (this.lively) renderer.toneMapping = this.THREE.CustomToneMapping;
-      try { ok = renderLosingContext(renderer, this.scene, this.camera, gl); }
-      finally { if (this.lively) renderer.toneMapping = this.THREE.NoToneMapping; if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
+      try { ok = withDrawTone(this, () => renderLosingContext(renderer, this.scene, this.camera, gl)); }
+      finally { if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, relief: this.wallRelief, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {
@@ -982,6 +983,18 @@ export class SharedFrame {
     const s = this.stats[pass];
     s.ms = performance.now() - t0; s.calls = renderer.info.render.calls; s.triangles = renderer.info.render.triangles; s.frames++;
   }
+}
+
+/**
+ * Run `work` with the tone curve the main pass draws with. three.js keys a program by the renderer's tone mapping, so a
+ * precompile outside this built a program no frame used, and the first draw compiled the real one inside the frame
+ * (22 to 25 Dec 2026: every precompile was wasted, 20 of 101 programs at the Westerkerk were such leftovers).
+ */
+export function withDrawTone<T>(frame: { renderer: any; lively?: unknown; THREE?: any }, work: () => T): T {
+  if (!frame.lively) return work();
+  const { renderer, THREE } = frame, before = renderer.toneMapping;
+  renderer.toneMapping = THREE.CustomToneMapping;
+  try { return work(); } finally { renderer.toneMapping = before; }
 }
 
 /**

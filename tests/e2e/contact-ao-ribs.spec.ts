@@ -11,7 +11,7 @@ import { build } from 'esbuild';
 const PAGE = `
 import * as THREE from 'three';
 import { ContactAo } from './src/canalRecall/rendererShared/contactAo.ts';
-(window as any).shade = (dpr: number, metres: number, turn: number) => {
+(window as any).shade = (dpr: number, metres: number, turn: number, relief: boolean) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(dpr); renderer.setSize(960, 600); renderer.setClearColor(0xffffff);
   const scene = new THREE.Scene(), white = new THREE.MeshBasicMaterial({ color: 0xffffff }), hall = new THREE.Group();
@@ -25,7 +25,7 @@ import { ContactAo } from './src/canalRecall/rendererShared/contactAo.ts';
   const camera = new THREE.PerspectiveCamera(60, 1.6, 0.7, 400); camera.up.set(0, 0, 1); camera.lookAt(0, 1, 0); camera.updateMatrixWorld();
   const clip = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), gl = renderer.getContext() as WebGL2RenderingContext;
   renderer.render(scene, camera);
-  const drawn = new ContactAo().draw(gl, clip.elements, clip.clone().invert().elements as any, { strength: 2.6, reachM: 2.2, near: 0.5, nearM: 0.4, proud: 0 });
+  const drawn = new ContactAo().draw(gl, clip.elements, clip.clone().invert().elements as any, { strength: 2.6, reachM: 2.2, near: 0.5, nearM: 0.4, proud: 0, relief });
   const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
   // Mean brightness of the blocks of a band of the picture (shares of its height, from the bottom).
   const blocks = (from: number, to: number) => { const out: number[] = [], n = 12 * dpr; for (let y = Math.round(from * H); y + n <= to * H; y += n) for (let x = Math.round(W * 0.3); x + n <= W * 0.7; x += n) { let s = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) s += px[((y + j) * W + x + i) * 4 + 1]; out.push(s / n / n / 255); } return out; };
@@ -39,11 +39,12 @@ test('fine ribs on a wall draw no dark patches, and the foot of the wall keeps i
   await page.goto('about:blank');
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   for (const dpr of [1, 2]) for (const [metres, turn] of [[25, 0], [35, 25], [45, 40]]) {
-    const got = await page.evaluate(([d, m, t]) => (window as any).shade(d, m, t), [dpr, metres, turn]);
+    const got = await page.evaluate(([d, m, t]) => ({ ...(window as any).shade(d, m, t, true), before: (window as any).shade(d, m, t, false).wall }), [dpr, metres, turn]);
     const at = `${dpr}x at ${metres} m, turned ${turn}: ${JSON.stringify(got)}`;
     console.log(at);
     expect.soft(got.drawn, at).toBe(true);
     expect.soft(got.wall, at).toBeGreaterThan(0.97);
+    expect.soft(got.before, `the rings without the fix, ${at}`).toBeLessThan(0.96);
     expect.soft(got.corner, at).toBeLessThan(0.97);
   }
 });

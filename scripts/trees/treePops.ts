@@ -37,14 +37,17 @@ export async function ridePops(o: PopRide): Promise<PopReport> {
   const g = globalThis as any, real = performance.now.bind(performance);
   let clock = 1000;
   const tasks: ((d: { didTimeout: boolean; timeRemaining(): number }) => void)[] = [], arriving: { at: number; go: () => void }[] = [];
-  const saved = { now: performance.now, location: g.location, fetch: g.fetch, matchMedia: g.matchMedia, ric: g.requestIdleCallback, three: g.CanalRecallThree, window: g.window, document: g.document };
+  const saved = { now: performance.now, location: g.location, fetch: g.fetch, matchMedia: g.matchMedia, ric: g.requestIdleCallback, bitmap: g.createImageBitmap, three: g.CanalRecallThree, window: g.window, document: g.document };
   g.window = g; g.window.CanalRecallThree = { THREE }; g.document ??= {};
   g.location = { href: 'http://localhost/canal-drive/', search: `?${o.query ?? ''}` };
   g.matchMedia = () => ({ matches: !!o.touch });
   performance.now = () => (clock += 0.004);
   g.requestIdleCallback = (f: (d: any) => void) => tasks.push(f);
+  // The leaves' picture: nothing draws it here.
+  g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
   // A tile takes 120 ms to come.
   g.fetch = (url: URL | string) => new Promise(done => {
+    if (String(url).endsWith('.webp')) return void done({ ok: true, blob: async () => ({}) });
     const name = String(url).split('/municipal-trees/')[1];
     const answer = () => { try { const b = readFileSync(`${DATA}/${name}`); done({ ok: true, json: async () => JSON.parse(b.toString()), arrayBuffer: async () => { const t = b[0] === 0x1f ? gunzipSync(b) : b; return t.buffer.slice(t.byteOffset, t.byteOffset + t.length); } }); } catch { done({ ok: false }); } };
     if (name?.endsWith('index.json') || !name?.startsWith('bundles')) answer(); else arriving.push({ at: clock + 120, go: answer });
@@ -104,7 +107,7 @@ export async function ridePops(o: PopRide): Promise<PopReport> {
     layer.remove();
     return { frames: frame, pops, meanDrawn: Math.round(trees / frame), meanTriangles: Math.round(tris / frame), maxTriangles: maxTris, hookMs: +(hook / ticks).toFixed(3) };
   } finally {
-    performance.now = saved.now; g.location = saved.location; g.fetch = saved.fetch; g.matchMedia = saved.matchMedia; g.requestIdleCallback = saved.ric; g.CanalRecallThree = saved.three;
+    performance.now = saved.now; g.location = saved.location; g.fetch = saved.fetch; g.matchMedia = saved.matchMedia; g.requestIdleCallback = saved.ric; g.createImageBitmap = saved.bitmap; g.CanalRecallThree = saved.three;
   }
 }
 

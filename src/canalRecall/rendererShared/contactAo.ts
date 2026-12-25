@@ -69,6 +69,7 @@ uniform float uReach;
 uniform float uPxPerM;
 uniform float uNear;
 uniform float uNearReach;
+uniform bool uRelief;
 out vec4 o;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy) * uStep;
@@ -79,7 +80,7 @@ void main() {
   vec3 n = facing(p, c);
   // Nearer than about 1.7 m a rib is many pixels wide and the pixels beside this one are right.
   int wide = int(uPxPerM * ${RELIEF_REACH_M.toFixed(2)} / dist);
-  if (wide > 2 && float(wide) < uSize.y * 0.12) {
+  if (uRelief && wide > 2 && float(wide) < uSize.y * 0.12) {
     vec3 r = worldAt(p + ivec2(wide, 0)) - c, l = worldAt(p - ivec2(wide, 0)) - c, u = worldAt(p + ivec2(0, wide)) - c, b = worldAt(p - ivec2(0, wide)) - c;
     vec3 m = normalize(cross(r - l, u - b));
     vec4 off = abs(vec4(dot(r, m), dot(l, m), dot(u, m), dot(b, m)));
@@ -184,6 +185,8 @@ export interface ContactAoOptions {
   near?: number; nearM?: number;
   /** Light on corners that stand proud, a share of the colour under it (0 none). */
   proud?: number;
+  /** false: fine ribs on a wall draw rings again, as before 25 Dec 2026 (`?wallRelief=0`, to compare). */
+  relief?: boolean;
 }
 
 interface Resources {
@@ -301,6 +304,7 @@ export class ContactAo {
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uPxPerM'), pxPerM);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNear'), options.near || options.proud ? Math.max(options.near ?? 0, 1e-4) : 0);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNearReach'), options.nearM ?? 0.4);
+    gl.uniform1i(gl.getUniformLocation(r.occlusion, 'uRelief'), options.relief === false ? 0 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.activeTexture(gl.TEXTURE1); gl.bindSampler(1, null);
     for (const [from, to, x, y] of [[r.open, r.acrossFbo, 1, 0], [r.across, r.openFbo, 0, 1]] as const) {

@@ -9,7 +9,7 @@
  *    shopfronts/signs and `attachRetailFit` skips them.
  *  - Bespoke GLBs are default OFF: only glass primitives explicitly tagged by the builder as tenant glass
  *    (`materialSlot === 'shop-glass'` or `canalhouseSurface === 'shop'`) are extracted, unless the model
- *    explicitly opts in with `retailApertures: true` in `signature-landmarks.json`.
+ *    explicitly opts in with `retailApertures: true` in `signature-landmarks.json` or `allGlass: true` in allow.json.
  *  - All extracted apertures must pass `isShopApertureEligible` (1.5 m <= width <= 12 m, area <= 45 m2)
  *    so theatre foyers, curtain walls, and small sash windows are never treated as shop bays.
  *
@@ -94,15 +94,15 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     const ex = m?.extras as { materialSlot?: string; canalhouseSurface?: string } | undefined;
     return !!m && (ex?.materialSlot === 'shop-glass' || (ex?.canalhouseSurface === 'shop' && (ex?.materialSlot === 'glass' || GLASS_RE.test(m.name ?? ''))));
   });
-  const useShopOnly = shopGlass.length > 0 || !allowAllGlass;
-  const glass = shopGlass.length > 0
-    ? shopGlass
-    : allowAllGlass
-      ? g.primitives.filter(p => {
-          const m = g.materials[p.material];
-          return m && (m.extras?.materialSlot === 'glass' || GLASS_RE.test(m.name ?? ''));
-        })
-      : [];
+  // allGlass (allow.json): every glass pane counts, builder-tagged or not, and so do the flat 'dark' panels many builders
+  // drew for a shop window (hidden shops plan, 2026-12-25). Size, sill and the pand's live tenant still decide.
+  const glass = allowAllGlass
+    ? g.primitives.filter(p => {
+        const m = g.materials[p.material];
+        const ex = m?.extras as { materialSlot?: string } | undefined;
+        return m && (ex?.materialSlot === 'shop-glass' || ex?.materialSlot === 'glass' || GLASS_RE.test(m.name ?? '') || m.name === 'dark');
+      })
+    : shopGlass;
   if (!glass.length) return [];
 
   let sx = 0, sz = 0, n = 0;
@@ -121,6 +121,14 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     OPENING_FIND,
   ).filter(isShopApertureEligible);
   if (!ops.length) return [];
+  // allGlass takes untagged panes and dark panels, so a narrow, tall pane down to the model's lowest sill is a door,
+  // not a shop window (Plein '40-'45's side door, blind review 2026-12-25)
+  if (allowAllGlass) {
+    const floor = Math.min(...ops.map(o => o.sillM));
+    const isDoor = (o: (typeof ops)[number]) => o.sillM - floor < 0.25 && o.widthM < 2 && (o.springM - o.sillM) / o.widthM > 1.6;
+    for (let i = ops.length - 1; i >= 0; i--) if (isDoor(ops[i])) ops.splice(i, 1);
+    if (!ops.length) return [];
+  }
 
   return ops.map(o => ({
     ...o,
@@ -134,7 +142,8 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     bearing: r4(o.bearing),
     areaM2: r4(o.areaM2),
     hasHostMullions: true,
-    ...(useShopOnly ? { isShopGlass: true } : {}),
+    // tagged by the builder, or opted in by the allow list (allGlass): tenant glass at runtime either way
+    isShopGlass: true,
   }));
 }
 
@@ -142,6 +151,8 @@ async function main() {
   const optInModels = loadOptInModels(CATALOG_FILE);
   const catalogue = (fs.existsSync(CATALOG_FILE) ? JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).models : {}) as Record<string, CatalogueModel>;
   const allow = JSON.parse(fs.readFileSync(ALLOW_FILE, 'utf8')) as RetailBaysAllowList;
+  // An allow-list entry may opt a model's plain glass in (`allGlass`), so no builder needs editing to open its shops.
+  for (const [id, m] of Object.entries(allow.models)) if (m.mode === 'aperture' && m.allGlass) optInModels.add(id);
   const table = fs.existsSync(TEMPLATES_FILE) ? JSON.parse(fs.readFileSync(TEMPLATES_FILE, 'utf8')) as ApertureShopTemplateTable : null;
   const sources: Array<{ id: string; glbPath: string }> = [];
   if (fs.existsSync(MODELS_DIR)) {
@@ -163,6 +174,8 @@ async function main() {
     try {
       ops = await extractModelApertures(glbPath, optInModels.has(id));
       scanned++;
+      const skip = allow.models[id]?.skipApertures;
+      if (skip) ops = ops.filter(o => !(o.id in skip));
     } catch {
       continue; // Skip malformed/non-standard GLBs
     }
