@@ -8916,9 +8916,9 @@
   "lod2": {
    "sourceHash": "7b8605618d57056f",
    "buildVersion": 6,
-   "bytes": 18988,
-   "triangles": 695,
-   "cap": 700
+   "bytes": 18624,
+   "triangles": 661,
+   "cap": 600
   }
  },
  "sportstraat-gratama-oost": {
@@ -20323,6 +20323,18 @@
    "buildVersion": 6,
    "bytes": 49148,
    "triangles": 2491
+  }
+ },
+ "nieuwendammerdijk-437": {
+  "sourceHash": "4b15a45a9462e160",
+  "buildVersion": 2,
+  "bytes": 40540,
+  "triangles": 1592,
+  "lod2": {
+   "sourceHash": "4b15a45a9462e160",
+   "buildVersion": 6,
+   "bytes": 20240,
+   "triangles": 812
   }
  }
 }

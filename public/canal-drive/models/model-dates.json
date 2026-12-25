@@ -13781,6 +13781,21 @@
       "version": "8ccf89e582035f64",
       "dateSource": "asset-update"
     },
+    "nieuwendammerdijk-437": {
+      "updatedAt": "2026-12-25T16:56:49.148Z",
+      "version": "4b15a45a9462e160",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-437.lod1": {
+      "updatedAt": "2026-12-25T16:57:17.368Z",
+      "version": "6977025766f31fea",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-437.lod2": {
+      "updatedAt": "2026-12-25T16:57:18.660Z",
+      "version": "21cf503686f28bd9",
+      "dateSource": "asset-update"
+    },
     "nieuwendammerdijk-begin-noord-1": {
       "updatedAt": "2026-12-22T21:24:06.922Z",
       "version": "121f2deef8d69e36",
@@ -19137,8 +19152,8 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-west.lod2": {
-      "updatedAt": "2026-12-25T16:48:23.852Z",
-      "version": "42bd7aba54b3a472",
+      "updatedAt": "2026-12-25T16:49:51.164Z",
+      "version": "e86cef05bf658ede",
       "dateSource": "asset-update"
     },
     "spuistraat-172": {

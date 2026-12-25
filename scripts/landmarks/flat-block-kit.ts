@@ -3,8 +3,9 @@
  * (RD) as they are read off the building register and the height scan. The fronts themselves are cut and glazed with masonry-front-kit's
  * `Front`; this file only closes the volumes round them.
  */
+import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {deck, Front, opening, type Col, type Glazing, type Hole, type P2} from './masonry-front-kit';
+import {deck, Front, opening, roof, type Col, type Glazing, type Hole, type P2} from './masonry-front-kit';
 
 /** RD metres to native metres [x east, z south] round a footprint's anchor. */
 export const fromRD = (anchor: readonly number[]) => (x: number, y: number): P2 => [x - anchor[0], anchor[1] - y];
@@ -38,4 +39,28 @@ export function pierced(f: Front, y1: number, wall: Col, rows: {holes: Hole[]; g
     f.glaze(h, {lights: 1, rail: true, ...r.g});
     if (r.sill) f.box(h.t - h.w / 2 - 0.05, h.t + h.w / 2 + 0.05, h.y0 - 0.09, h.y0, -0.05, 0.07, r.sill);
   }
+}
+
+/**
+ * A building's own axes: `u` to the right and `v` away from someone who stands before it looking along `bearing` (degrees from grid
+ * north), both in metres from the RD point `origin`. `base` lifts everything, for a building measured from a street above its lowest ground.
+ */
+export function turned(tools: BuildingTools, anchor: readonly number[], origin: readonly [number, number], bearing: number, base = 0) {
+  const q = bearing * Math.PI / 180, s = Math.sin(q), k = Math.cos(q);
+  const b = base ? {...tools, add: ((g, c, x = 0, y = 0, z = 0, a = 0) => tools.add(g, c, x, y + base, z, a)) as BuildingTools['add']} as BuildingTools : tools;
+  const at = (u: number, v: number): P2 => [origin[0] + u * k + v * s - anchor[0], anchor[1] - (origin[1] - u * s + v * k)];
+  return {
+    b, at,
+    /** A wall between two (u,v) points, from the viewer's left. */
+    wall: (a: P2, z: P2) => new Front(b, at(...a), at(...z)),
+    /** A roof sheet through (u, v, y) points; with a `thick`ness it is a closed plate, that much deep below them. */
+    sheet: (pts: [number, number, number][], c: Col, thick = 0) => {
+      const top = pts.map(([u, v, y]) => { const p = at(u, v); return [p[0], y, p[1]] as [number, number, number]; });
+      if (!thick) return roof(b, top, c);
+      const area = top.reduce((n, p, i) => { const r = top[(i + 1) % top.length]; return n + p[2] * r[0] - p[0] * r[2]; }, 0), t = area > 0 ? top : [...top].reverse(), f: number[] = [];
+      for (let i = 1; i + 1 < t.length; i++) { f.push(...t[0], ...t[i], ...t[i + 1]); for (const p of [t[0], t[i + 1], t[i]]) f.push(p[0], p[1] - thick, p[2]); }
+      t.forEach((p, i) => { const r = t[(i + 1) % t.length], lp = [p[0], p[1] - thick, p[2]], lr = [r[0], r[1] - thick, r[2]]; f.push(...p, ...lp, ...lr, ...p, ...lr, ...r); });
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
+    },
+  };
 }
