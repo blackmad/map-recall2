@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Canal bridges look like bridges",
+      "text": "Brick bridges all over the city now show real brick, round stone arches and fuller railings, in the red-brown of the real ones instead of flat orange. Most quay walls now run right up to the bridge, the water carries on underneath, and far fewer railings climb in steps. Steel bridges that were drawn as brick arches are steel again, like the Atlas Maiorbrug.",
+      "where": [
+        4.88454,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-leidsegracht-bridge-before.jpg",
+          "alt": "A flat orange bridge with angular arches at the end of a canal",
+          "caption": "Leidsegracht, from the boat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.34,
+              0.36,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidsegracht-bridge-after.jpg",
+          "alt": "A brick bridge with three round stone arches, joined to the quays on both sides",
+          "caption": "Leidsegracht, from the boat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-atlas-maior-bridge-before.jpg",
+          "alt": "A small orange arch bridge with stone sides and tall lamps",
+          "caption": "Atlas Maiorbrug — a steel bridge — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.14,
+              0.47,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-atlas-maior-bridge-after.jpg",
+          "alt": "A dark green steel bridge with an open railing between brick quays",
+          "caption": "Atlas Maiorbrug — a steel bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The canals have livelier water",
       "text": "Canal water is darker and browner now, with small ripples that drift and patches of wind that cross the canal. On a computer the ripples also pick up soft, broken streaks of colour from the houses, trees and boats on the other side. Phones get the ripples and the wind.",
       "where": [
