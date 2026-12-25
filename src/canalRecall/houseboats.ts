@@ -665,7 +665,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
         if (bowFree > 3 && halfAt(bikeA) > 1.6 && rnd('bikes') < DECK_LIFE.bikes) bike(sink, fr, bikeA, -waterSide * Math.min(1.1, halfAt(bikeA) - 0.6), sheer(cx + ux * bikeA, cy + uy * bikeA), pick(PART_COLOURS.bikeFrame, id, 'bike0'));
         if (rnd('dinghy') < DECK_LIFE.dinghy) dinghy(sink, fr, 0, waterSide * (W / 2 + 0.85), Math.min(3.4, L * 0.2), pick(PART_COLOURS.dinghy, id, 'dinghy'), WATERLINE);
       }
-      if (barge || rnd('flag') < 0.3) flag(aft);
+      if (barge) flag(aft);
       moor(hullTop);
       return { id, tris: sink.tris };
     }
