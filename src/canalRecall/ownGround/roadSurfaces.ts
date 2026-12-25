@@ -40,6 +40,7 @@ import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput,
 import { SURVEYED_STREETS } from './surveyedUnder.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
+import { fatTriangles } from './fatTriangles.js';
 import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
 
 /** The trace source of a polygon by class (sourceTrace.ts; a red rijbaan section is 'fietsstraat'). */
@@ -1113,7 +1114,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
         const step = input.dataStep?.(f.flat[0], f.flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
-        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
+        drapeAdaptive(layer, f.flat, fatTriangles(f.flat, earcut(f.flat, f.holes)), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
       }
     } else {
       const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
@@ -1122,7 +1123,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
-      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
+      drapeAdaptive(layer, flat, far ? tris : fatTriangles(flat, tris), height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
     for (const piece of floorPieces) {
