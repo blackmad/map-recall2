@@ -20374,5 +20374,18 @@
    "bytes": 16780,
    "triangles": 609
   }
+ },
+ "fons-vitae-lyceum": {
+  "sourceHash": "99ddf5d11f60939f",
+  "buildVersion": 3,
+  "bytes": 165280,
+  "triangles": 9912,
+  "far": true,
+  "lod2": {
+   "sourceHash": "99ddf5d11f60939f",
+   "buildVersion": 6,
+   "bytes": 30740,
+   "triangles": 1500
+  }
  }
 }

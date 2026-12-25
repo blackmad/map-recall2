@@ -22806,6 +22806,11 @@
       "version": "4f5190560a86b2ff",
       "dateSource": "asset-update"
     },
+    "fons-vitae-lyceum": {
+      "updatedAt": "2026-12-25T18:34:16.584Z",
+      "version": "99ddf5d11f60939f",
+      "dateSource": "asset-update"
+    },
     "metis-montessori-mauritskade": {
       "updatedAt": "2026-12-25T17:48:14.268Z",
       "version": "8ec53b2c4896389a",
@@ -22859,6 +22864,16 @@
     "varenweg-schools": {
       "updatedAt": "2026-12-25T18:05:38.656Z",
       "version": "01d431a74e72e067",
+      "dateSource": "asset-update"
+    },
+    "varenweg-schools.lod1": {
+      "updatedAt": "2026-12-25T18:06:28.456Z",
+      "version": "9799e26701c2a26c",
+      "dateSource": "asset-update"
+    },
+    "varenweg-schools.lod2": {
+      "updatedAt": "2026-12-25T18:06:33.484Z",
+      "version": "c244f85150e72024",
       "dateSource": "asset-update"
     },
     "waterlooplein-205": {
