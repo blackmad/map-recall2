@@ -516561,6 +516561,2133 @@
         "bytes": 31096,
         "triangles": 1499
       }
+    },
+    "modern-roeskestraat-115": {
+      "id": "modern-roeskestraat-115",
+      "name": "Zuid: glass box on a brown metal foot with rows of tall narrow windows",
+      "modelUrl": "./models/modern-roeskestraat-115.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012142901"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85885311,
+          52.34071195
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 48,
+        "widthMetres": 93
+      },
+      "surveyed": {
+        "anchor": [
+          4.85885311,
+          52.34071195
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012142901 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2016,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#c9c7c0",
+        "bronze": "#5f5348",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "blue": "#7f8792"
+      },
+      "attribution": {
+        "title": "Zuid: glass box on a brown metal foot with rows of tall narrow windows",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8591124,
+              52.3408649
+            ],
+            [
+              4.8590744,
+              52.3408634
+            ],
+            [
+              4.8590328,
+              52.3408618
+            ],
+            [
+              4.8584558,
+              52.3408394
+            ],
+            [
+              4.8584548,
+              52.3408475
+            ],
+            [
+              4.8583103,
+              52.3408421
+            ],
+            [
+              4.8582295,
+              52.3408379
+            ],
+            [
+              4.8582437,
+              52.3407097
+            ],
+            [
+              4.8582438,
+              52.340709
+            ],
+            [
+              4.85827,
+              52.3404441
+            ],
+            [
+              4.8584942,
+              52.3404524
+            ],
+            [
+              4.8584896,
+              52.3405024
+            ],
+            [
+              4.8590397,
+              52.3405215
+            ],
+            [
+              4.8595971,
+              52.3405426
+            ],
+            [
+              4.8595897,
+              52.3406169
+            ],
+            [
+              4.8595859,
+              52.340655
+            ],
+            [
+              4.8595693,
+              52.3408233
+            ],
+            [
+              4.8595629,
+              52.3408813
+            ],
+            [
+              4.8591124,
+              52.3408649
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -42.45805740356445,
+          -0.46000000834465027,
+          -20.044157028198242
+        ],
+        "max": [
+          50.623165130615234,
+          19.799999237060547,
+          29.610111236572266
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85885311,
+          52.34071195
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 93.08122253417969,
+        "heightMetres": 20.259999245405197,
+        "depthMetres": 49.65426826477051,
+        "depthCoverage": 0.5339168630620484
+      },
+      "triangles": 12218,
+      "bytes": 160928,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2f28368fdad9fd07",
+        "buildVersion": 2,
+        "bytes": 67240,
+        "triangles": 4729
+      },
+      "lod2": {
+        "sourceHash": "2f28368fdad9fd07",
+        "buildVersion": 6,
+        "bytes": 29276,
+        "triangles": 1500
+      }
+    },
+    "modern-buitenveldertselaan-5": {
+      "id": "modern-buitenveldertselaan-5",
+      "name": "Buitenveldert: long office of 1972 in bands of concrete and glass with a green vault on the roof",
+      "modelUrl": "./models/modern-buitenveldertselaan-5.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012072873"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86954782,
+          52.33399717
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 120.3,
+        "widthMetres": 39.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.86954782,
+          52.33399717
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012072873 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1972,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#b3aca0",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "concrete": "#a59a8d",
+        "green": "#8fb0a4"
+      },
+      "attribution": {
+        "title": "Buitenveldert: long office of 1972 in bands of concrete and glass with a green vault on the roof",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8692753,
+              52.334687
+            ],
+            [
+              4.869246,
+              52.3346869
+            ],
+            [
+              4.8692474,
+              52.3342922
+            ],
+            [
+              4.8692767,
+              52.3342923
+            ],
+            [
+              4.869279,
+              52.3336333
+            ],
+            [
+              4.8695066,
+              52.3336334
+            ],
+            [
+              4.8695065,
+              52.3336489
+            ],
+            [
+              4.8695385,
+              52.3336489
+            ],
+            [
+              4.8695387,
+              52.3336489
+            ],
+            [
+              4.869681,
+              52.333649
+            ],
+            [
+              4.8696809,
+              52.3336548
+            ],
+            [
+              4.8697288,
+              52.3336549
+            ],
+            [
+              4.8697728,
+              52.3336549
+            ],
+            [
+              4.8698168,
+              52.333655
+            ],
+            [
+              4.8698286,
+              52.333655
+            ],
+            [
+              4.8698279,
+              52.33383
+            ],
+            [
+              4.8698271,
+              52.33383
+            ],
+            [
+              4.8697432,
+              52.3338298
+            ],
+            [
+              4.8696314,
+              52.3338297
+            ],
+            [
+              4.8695719,
+              52.3338296
+            ],
+            [
+              4.8695058,
+              52.3338295
+            ],
+            [
+              4.8695025,
+              52.334714
+            ],
+            [
+              4.8694925,
+              52.3347139
+            ],
+            [
+              4.8693945,
+              52.3347138
+            ],
+            [
+              4.8692752,
+              52.3347136
+            ],
+            [
+              4.8692753,
+              52.334687
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.42734146118164,
+          -0.46000000834465027,
+          -79.77423858642578
+        ],
+        "max": [
+          18.865142822265625,
+          27.09000015258789,
+          40.4111213684082
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86954782,
+          52.33399717
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 120.18535995483398,
+        "heightMetres": 27.55000016093254,
+        "depthMetres": 40.292484283447266,
+        "depthCoverage": 1.027869497026716
+      },
+      "triangles": 9486,
+      "bytes": 119704,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b17025046f064b5b",
+        "buildVersion": 2,
+        "bytes": 38964,
+        "triangles": 2442
+      },
+      "lod2": {
+        "sourceHash": "b17025046f064b5b",
+        "buildVersion": 6,
+        "bytes": 23728,
+        "triangles": 1214
+      }
+    },
+    "modern-bilderdijkstraat-1993": {
+      "id": "modern-bilderdijkstraat-1993",
+      "name": "Oud-West: dark brown corner of 1993 with square white windows on a pale shop floor with round columns",
+      "modelUrl": "./models/modern-bilderdijkstraat-1993.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012143235"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86999498,
+          52.3705443
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 55.7,
+        "widthMetres": 35.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.86999498,
+          52.3705443
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012143235 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1993,
+      "materialOverrides": {
+        "brick": "#5d4c47",
+        "stone": "#dcd8cb",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "sandstone": "#c9beab",
+        "concrete": "#8d8a85",
+        "red": "#b02c30"
+      },
+      "attribution": {
+        "title": "Oud-West: dark brown corner of 1993 with square white windows on a pale shop floor with round columns",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8701692,
+              52.3705896
+            ],
+            [
+              4.8701709,
+              52.3706212
+            ],
+            [
+              4.8701755,
+              52.3706703
+            ],
+            [
+              4.8701804,
+              52.3707196
+            ],
+            [
+              4.8701849,
+              52.3707545
+            ],
+            [
+              4.8701794,
+              52.3707548
+            ],
+            [
+              4.8701441,
+              52.3707713
+            ],
+            [
+              4.8701421,
+              52.3707746
+            ],
+            [
+              4.8696663,
+              52.3706684
+            ],
+            [
+              4.8696661,
+              52.3706689
+            ],
+            [
+              4.8696607,
+              52.3706676
+            ],
+            [
+              4.8697475,
+              52.3705235
+            ],
+            [
+              4.8697865,
+              52.3704601
+            ],
+            [
+              4.8698085,
+              52.3704268
+            ],
+            [
+              4.8698177,
+              52.3704118
+            ],
+            [
+              4.8699031,
+              52.3702729
+            ],
+            [
+              4.8699069,
+              52.3702737
+            ],
+            [
+              4.8699065,
+              52.3702744
+            ],
+            [
+              4.8701719,
+              52.3703337
+            ],
+            [
+              4.8701683,
+              52.370384
+            ],
+            [
+              4.8701666,
+              52.3704361
+            ],
+            [
+              4.8701665,
+              52.3705168
+            ],
+            [
+              4.8701692,
+              52.3705896
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -22.8574275970459,
+          -0.46000000834465027,
+          -26.125638961791992
+        ],
+        "max": [
+          13.615297317504883,
+          16.719999313354492,
+          30.72898292541504
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86999498,
+          52.3705443
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.85462188720703,
+        "heightMetres": 17.179999321699142,
+        "depthMetres": 36.47272491455078,
+        "depthCoverage": 1.0187911987304688
+      },
+      "triangles": 11072,
+      "bytes": 158388,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ac03763516d224cc",
+        "buildVersion": 2,
+        "bytes": 66080,
+        "triangles": 4024
+      },
+      "lod2": {
+        "sourceHash": "ac03763516d224cc",
+        "buildVersion": 6,
+        "bytes": 30856,
+        "triangles": 1499
+      }
+    },
+    "modern-dapperstraat-1985": {
+      "id": "modern-dapperstraat-1985",
+      "name": "Oost: white market front of 1985 with rooms that hang under the roof edge and brown brick side streets",
+      "modelUrl": "./models/modern-dapperstraat-1985.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012139269"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92785562,
+          52.36143912
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.3,
+        "widthMetres": 38.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.92785562,
+          52.36143912
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012139269 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1985,
+      "materialOverrides": {
+        "brick": "#7c6a5e",
+        "stone": "#dedbd0",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "sandstone": "#d2ccbe",
+        "blue": "#5f7391",
+        "red": "#8d3a3a",
+        "green": "#31483d"
+      },
+      "attribution": {
+        "title": "Oost: white market front of 1985 with rooms that hang under the roof edge and brown brick side streets",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9279273,
+              52.3612591
+            ],
+            [
+              4.9279745,
+              52.3612708
+            ],
+            [
+              4.927977,
+              52.3612744
+            ],
+            [
+              4.9279745,
+              52.3612782
+            ],
+            [
+              4.9280012,
+              52.3612848
+            ],
+            [
+              4.9280316,
+              52.3612923
+            ],
+            [
+              4.928034,
+              52.3612886
+            ],
+            [
+              4.92804,
+              52.361287
+            ],
+            [
+              4.9281051,
+              52.3613032
+            ],
+            [
+              4.9281076,
+              52.3613068
+            ],
+            [
+              4.9281052,
+              52.3613105
+            ],
+            [
+              4.9281343,
+              52.3613178
+            ],
+            [
+              4.9281524,
+              52.3613223
+            ],
+            [
+              4.9281469,
+              52.3613305
+            ],
+            [
+              4.9279472,
+              52.3616309
+            ],
+            [
+              4.9279418,
+              52.3616391
+            ],
+            [
+              4.9279249,
+              52.3616351
+            ],
+            [
+              4.9279023,
+              52.3616298
+            ],
+            [
+              4.9279,
+              52.3616335
+            ],
+            [
+              4.9278941,
+              52.361635
+            ],
+            [
+              4.9278474,
+              52.361624
+            ],
+            [
+              4.9278448,
+              52.3616205
+            ],
+            [
+              4.9278471,
+              52.3616167
+            ],
+            [
+              4.9277973,
+              52.3616049
+            ],
+            [
+              4.9277911,
+              52.3616035
+            ],
+            [
+              4.9277854,
+              52.3616048
+            ],
+            [
+              4.9277849,
+              52.3616056
+            ],
+            [
+              4.9277386,
+              52.3615946
+            ],
+            [
+              4.9277391,
+              52.3615939
+            ],
+            [
+              4.9277363,
+              52.3615905
+            ],
+            [
+              4.9276458,
+              52.3615692
+            ],
+            [
+              4.9276401,
+              52.3615705
+            ],
+            [
+              4.9276396,
+              52.3615713
+            ],
+            [
+              4.927594,
+              52.3615605
+            ],
+            [
+              4.9275945,
+              52.3615597
+            ],
+            [
+              4.9275917,
+              52.3615564
+            ],
+            [
+              4.9275907,
+              52.3615561
+            ],
+            [
+              4.9276568,
+              52.3614513
+            ],
+            [
+              4.9276695,
+              52.3614543
+            ],
+            [
+              4.9277424,
+              52.3614715
+            ],
+            [
+              4.927782,
+              52.361412
+            ],
+            [
+              4.9277972,
+              52.3614158
+            ],
+            [
+              4.9278265,
+              52.3613715
+            ],
+            [
+              4.9277625,
+              52.3613556
+            ],
+            [
+              4.927826,
+              52.3612602
+            ],
+            [
+              4.9278371,
+              52.3612438
+            ],
+            [
+              4.9278391,
+              52.3612443
+            ],
+            [
+              4.9278431,
+              52.3612418
+            ],
+            [
+              4.9278478,
+              52.3612405
+            ],
+            [
+              4.9278536,
+              52.3612405
+            ],
+            [
+              4.9278845,
+              52.3612483
+            ],
+            [
+              4.9278937,
+              52.3612506
+            ],
+            [
+              4.9279273,
+              52.3612591
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -17.912748336791992,
+          -0.46000000834465027,
+          -22.507097244262695
+        ],
+        "max": [
+          20.989639282226562,
+          16.270000457763672,
+          22.253629684448242
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92785562,
+          52.36143912
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 44.76072692871094,
+        "heightMetres": 16.730000466108322,
+        "depthMetres": 38.902387619018555,
+        "depthCoverage": 1.0210600424939253
+      },
+      "triangles": 6826,
+      "bytes": 101860,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "449cbb5dc8186558",
+        "buildVersion": 2,
+        "bytes": 47052,
+        "triangles": 2276
+      },
+      "lod2": {
+        "sourceHash": "449cbb5dc8186558",
+        "buildVersion": 6,
+        "bytes": 27520,
+        "triangles": 1254
+      }
+    },
+    "modern-onneslaan-97": {
+      "id": "modern-onneslaan-97",
+      "name": "Watergraafsmeer: office in pinkish stone panels with five long rows of dark windows and a glass stair",
+      "modelUrl": "./models/modern-onneslaan-97.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012088678"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92086025,
+          52.34812351
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 39.7,
+        "widthMetres": 111.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.92086025,
+          52.34812351
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012088678 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1990,
+      "materialOverrides": {
+        "brick": "#a19389",
+        "stone": "#dcdad2",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "sandstone": "#8a766b"
+      },
+      "attribution": {
+        "title": "Watergraafsmeer: office in pinkish stone panels with five long rows of dark windows and a glass stair",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9208325,
+              52.3481065
+            ],
+            [
+              4.9208814,
+              52.3480261
+            ],
+            [
+              4.9214132,
+              52.3481474
+            ],
+            [
+              4.9215377,
+              52.3481128
+            ],
+            [
+              4.9215181,
+              52.3481451
+            ],
+            [
+              4.9215035,
+              52.3481692
+            ],
+            [
+              4.9214736,
+              52.3482183
+            ],
+            [
+              4.9214468,
+              52.3482624
+            ],
+            [
+              4.9211178,
+              52.3481869
+            ],
+            [
+              4.9210588,
+              52.3482838
+            ],
+            [
+              4.9208039,
+              52.3482256
+            ],
+            [
+              4.9208019,
+              52.3482262
+            ],
+            [
+              4.9200349,
+              52.348051
+            ],
+            [
+              4.9199543,
+              52.3480326
+            ],
+            [
+              4.9198993,
+              52.3479591
+            ],
+            [
+              4.9200285,
+              52.3479229
+            ],
+            [
+              4.920618,
+              52.3480575
+            ],
+            [
+              4.9206031,
+              52.3480821
+            ],
+            [
+              4.9208176,
+              52.348131
+            ],
+            [
+              4.9208325,
+              52.3481065
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -65.62699890136719,
+          -0.46000000834465027,
+          -15.0236177444458
+        ],
+        "max": [
+          45.983306884765625,
+          23.899999618530273,
+          21.98493766784668
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92086025,
+          52.34812351
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 111.61030578613281,
+        "heightMetres": 24.359999626874924,
+        "depthMetres": 37.00855541229248,
+        "depthCoverage": 0.3313209974242836
+      },
+      "triangles": 6587,
+      "bytes": 98656,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "34fd39983369e856",
+        "buildVersion": 2,
+        "bytes": 37656,
+        "triangles": 2220
+      },
+      "lod2": {
+        "sourceHash": "34fd39983369e856",
+        "buildVersion": 6,
+        "bytes": 18536,
+        "triangles": 874
+      }
+    },
+    "modern-zaandijkstraat": {
+      "id": "modern-zaandijkstraat",
+      "name": "Westerpark: school of 1984 in grey-brown brick with white timber hoods and bays and red pipes",
+      "modelUrl": "./models/modern-zaandijkstraat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012123575"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87997449,
+          52.38790066
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 61.5,
+        "widthMetres": 59.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.87997449,
+          52.38790066
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012123575 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1984,
+      "materialOverrides": {
+        "brick": "#746860",
+        "stone": "#d9d5c6",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "concrete": "#a9a698",
+        "red": "#b03436"
+      },
+      "attribution": {
+        "title": "Westerpark: school of 1984 in grey-brown brick with white timber hoods and bays and red pipes",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8804186,
+              52.3879064
+            ],
+            [
+              4.8804396,
+              52.3879127
+            ],
+            [
+              4.8804221,
+              52.3879336
+            ],
+            [
+              4.880301,
+              52.3880853
+            ],
+            [
+              4.8802805,
+              52.3880791
+            ],
+            [
+              4.8802758,
+              52.3880849
+            ],
+            [
+              4.8802615,
+              52.3881028
+            ],
+            [
+              4.8801026,
+              52.3880553
+            ],
+            [
+              4.8801016,
+              52.388055
+            ],
+            [
+              4.8801085,
+              52.3880463
+            ],
+            [
+              4.8800753,
+              52.3880365
+            ],
+            [
+              4.8800684,
+              52.3880451
+            ],
+            [
+              4.8800624,
+              52.3880434
+            ],
+            [
+              4.8799893,
+              52.3880214
+            ],
+            [
+              4.8799834,
+              52.3880287
+            ],
+            [
+              4.8799432,
+              52.3880168
+            ],
+            [
+              4.8799491,
+              52.3880095
+            ],
+            [
+              4.8798728,
+              52.3879866
+            ],
+            [
+              4.8798666,
+              52.3879937
+            ],
+            [
+              4.8798263,
+              52.3879817
+            ],
+            [
+              4.8798324,
+              52.3879744
+            ],
+            [
+              4.879756,
+              52.3879515
+            ],
+            [
+              4.8797499,
+              52.3879588
+            ],
+            [
+              4.8797097,
+              52.3879468
+            ],
+            [
+              4.8797157,
+              52.3879394
+            ],
+            [
+              4.879637,
+              52.387916
+            ],
+            [
+              4.8796363,
+              52.3879158
+            ],
+            [
+              4.8796432,
+              52.3879072
+            ],
+            [
+              4.8795767,
+              52.3878873
+            ],
+            [
+              4.8795698,
+              52.3878959
+            ],
+            [
+              4.8795673,
+              52.3878952
+            ],
+            [
+              4.8795653,
+              52.3878944
+            ],
+            [
+              4.8796435,
+              52.3877973
+            ],
+            [
+              4.8798611,
+              52.3875875
+            ],
+            [
+              4.8798705,
+              52.3875784
+            ],
+            [
+              4.8799549,
+              52.3875484
+            ],
+            [
+              4.8799982,
+              52.3875941
+            ],
+            [
+              4.8799487,
+              52.3876117
+            ],
+            [
+              4.8798416,
+              52.3877126
+            ],
+            [
+              4.8799275,
+              52.3877382
+            ],
+            [
+              4.8799254,
+              52.3877408
+            ],
+            [
+              4.8798899,
+              52.3877854
+            ],
+            [
+              4.8798499,
+              52.3877735
+            ],
+            [
+              4.8798328,
+              52.3877949
+            ],
+            [
+              4.8798728,
+              52.3878068
+            ],
+            [
+              4.8798348,
+              52.3878545
+            ],
+            [
+              4.8799126,
+              52.3878778
+            ],
+            [
+              4.8798928,
+              52.3879025
+            ],
+            [
+              4.8799279,
+              52.387913
+            ],
+            [
+              4.8799477,
+              52.3878883
+            ],
+            [
+              4.8800293,
+              52.3879127
+            ],
+            [
+              4.8800095,
+              52.3879375
+            ],
+            [
+              4.8800447,
+              52.387948
+            ],
+            [
+              4.8800645,
+              52.3879232
+            ],
+            [
+              4.8801404,
+              52.3879459
+            ],
+            [
+              4.8802196,
+              52.3878469
+            ],
+            [
+              4.8802798,
+              52.3878649
+            ],
+            [
+              4.8803037,
+              52.387872
+            ],
+            [
+              4.8803472,
+              52.3878851
+            ],
+            [
+              4.8803658,
+              52.3878906
+            ],
+            [
+              4.880399,
+              52.3879006
+            ],
+            [
+              4.8804186,
+              52.3879064
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -27.86672592163086,
+          -0.46000000834465027,
+          -22.347944259643555
+        ],
+        "max": [
+          31.671438217163086,
+          12.670000076293945,
+          39.182411193847656
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87997449,
+          52.38790066
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 61.53035545349121,
+        "heightMetres": 13.130000084638596,
+        "depthMetres": 59.538164138793945,
+        "depthCoverage": 1.0006414140973772
+      },
+      "triangles": 7493,
+      "bytes": 96560,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b5ff12062747ab1a",
+        "buildVersion": 2,
+        "bytes": 39980,
+        "triangles": 2126
+      },
+      "lod2": {
+        "sourceHash": "b5ff12062747ab1a",
+        "buildVersion": 6,
+        "bytes": 18784,
+        "triangles": 779
+      }
+    },
+    "modern-hobbemakade-122": {
+      "id": "modern-hobbemakade-122",
+      "name": "Oud-Zuid: boat club on a deck at the water with zinc wings and a round white room under a dome",
+      "modelUrl": "./models/modern-hobbemakade-122.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012078791"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88575788,
+          52.34959153
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 25.7,
+        "widthMetres": 37.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88575788,
+          52.34959153
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012078791 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1959,
+      "materialOverrides": {
+        "brick": "#7d4a43",
+        "stone": "#dcdad2",
+        "bronze": "#2b2d31",
+        "slate": "#5b564f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "concrete": "#a3a7a6",
+        "ochre": "#a79a63"
+      },
+      "attribution": {
+        "title": "Oud-Zuid: boat club on a deck at the water with zinc wings and a round white room under a dome",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8861678,
+              52.3495569
+            ],
+            [
+              4.8861725,
+              52.3495905
+            ],
+            [
+              4.8861143,
+              52.3495936
+            ],
+            [
+              4.8857846,
+              52.3496111
+            ],
+            [
+              4.8857774,
+              52.3496115
+            ],
+            [
+              4.8857273,
+              52.3496141
+            ],
+            [
+              4.8857238,
+              52.3496142
+            ],
+            [
+              4.8857203,
+              52.3496142
+            ],
+            [
+              4.8857168,
+              52.3496143
+            ],
+            [
+              4.8857133,
+              52.3496143
+            ],
+            [
+              4.8857098,
+              52.3496143
+            ],
+            [
+              4.8857063,
+              52.3496144
+            ],
+            [
+              4.8857028,
+              52.3496144
+            ],
+            [
+              4.8856994,
+              52.3496144
+            ],
+            [
+              4.8856959,
+              52.3496143
+            ],
+            [
+              4.8856924,
+              52.3496143
+            ],
+            [
+              4.8856889,
+              52.3496143
+            ],
+            [
+              4.8856854,
+              52.3496142
+            ],
+            [
+              4.8856826,
+              52.3496142
+            ],
+            [
+              4.8856797,
+              52.3496141
+            ],
+            [
+              4.8856768,
+              52.3496141
+            ],
+            [
+              4.885674,
+              52.349614
+            ],
+            [
+              4.8856711,
+              52.3496139
+            ],
+            [
+              4.8856683,
+              52.3496139
+            ],
+            [
+              4.8856654,
+              52.3496138
+            ],
+            [
+              4.8856626,
+              52.3496137
+            ],
+            [
+              4.8856597,
+              52.3496136
+            ],
+            [
+              4.8856569,
+              52.3496135
+            ],
+            [
+              4.885654,
+              52.3496134
+            ],
+            [
+              4.8856512,
+              52.3496132
+            ],
+            [
+              4.8856508,
+              52.3496101
+            ],
+            [
+              4.885628,
+              52.3494127
+            ],
+            [
+              4.8861436,
+              52.3493854
+            ],
+            [
+              4.8861441,
+              52.3493892
+            ],
+            [
+              4.8861678,
+              52.3495569
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.984207153320312,
+          -1.2999999523162842,
+          -2.6258387565612793
+        ],
+        "max": [
+          28.51572036743164,
+          8.699999809265137,
+          23.381696701049805
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88575788,
+          52.34959153
+        ],
+        "altitudeMetres": -1.2999999523162842,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 37.49992752075195,
+        "heightMetres": 9.999999761581421,
+        "depthMetres": 26.007535457611084,
+        "depthCoverage": 0.6991272972476097
+      },
+      "triangles": 3570,
+      "bytes": 59212,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9a7582771a5437da",
+        "buildVersion": 2,
+        "bytes": 24704,
+        "triangles": 1027
+      },
+      "lod2": {
+        "sourceHash": "9a7582771a5437da",
+        "buildVersion": 6,
+        "bytes": 13392,
+        "triangles": 529
+      }
+    },
+    "modern-marcantilaan-57": {
+      "id": "modern-marcantilaan-57",
+      "name": "Westerpark: flats in dark brick with white balconies and a white steel tulip on the side wall",
+      "modelUrl": "./models/modern-marcantilaan-57.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012064133"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86920724,
+          52.37525455
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 14.5,
+        "widthMetres": 21
+      },
+      "surveyed": {
+        "anchor": [
+          4.86920724,
+          52.37525455
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012064133 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1990,
+      "materialOverrides": {
+        "brick": "#64574f",
+        "stone": "#d8d5cb",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e"
+      },
+      "attribution": {
+        "title": "Westerpark: flats in dark brick with white balconies and a white steel tulip on the side wall",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8693272,
+              52.375255
+            ],
+            [
+              4.8693171,
+              52.3752957
+            ],
+            [
+              4.8693157,
+              52.3753011
+            ],
+            [
+              4.8693111,
+              52.3753198
+            ],
+            [
+              4.8692636,
+              52.3753154
+            ],
+            [
+              4.8692587,
+              52.3753149
+            ],
+            [
+              4.8692051,
+              52.3753099
+            ],
+            [
+              4.8692024,
+              52.3753207
+            ],
+            [
+              4.8691576,
+              52.3753165
+            ],
+            [
+              4.8691603,
+              52.3753057
+            ],
+            [
+              4.8690248,
+              52.3752931
+            ],
+            [
+              4.8690403,
+              52.3752311
+            ],
+            [
+              4.8690314,
+              52.3752303
+            ],
+            [
+              4.869038,
+              52.3752036
+            ],
+            [
+              4.8690418,
+              52.375204
+            ],
+            [
+              4.8690859,
+              52.3752081
+            ],
+            [
+              4.8690904,
+              52.3751902
+            ],
+            [
+              4.8692467,
+              52.3752048
+            ],
+            [
+              4.8692518,
+              52.3752053
+            ],
+            [
+              4.8692846,
+              52.3752083
+            ],
+            [
+              4.8692901,
+              52.3752089
+            ],
+            [
+              4.8692888,
+              52.3752143
+            ],
+            [
+              4.8692857,
+              52.3752265
+            ],
+            [
+              4.8693332,
+              52.375231
+            ],
+            [
+              4.8693286,
+              52.3752496
+            ],
+            [
+              4.8693272,
+              52.375255
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.391030311584473,
+          -0.46000000834465027,
+          -7.3540120124816895
+        ],
+        "max": [
+          8.992241859436035,
+          16.15999984741211,
+          7.954018592834473
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86920724,
+          52.37525455
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.383272171020508,
+        "heightMetres": 16.61999985575676,
+        "depthMetres": 15.308030605316162,
+        "depthCoverage": 0.7289538383483887
+      },
+      "triangles": 4732,
+      "bytes": 72880,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e42f16f89b8676c0",
+        "buildVersion": 2,
+        "bytes": 29148,
+        "triangles": 1569
+      },
+      "lod2": {
+        "sourceHash": "e42f16f89b8676c0",
+        "buildVersion": 6,
+        "bytes": 15392,
+        "triangles": 645
+      }
+    },
+    "modern-veemarkt-44": {
+      "id": "modern-veemarkt-44",
+      "name": "Zeeburg: garages in orange-brown brick with white gates before an old brick house with cream dormers",
+      "modelUrl": "./models/modern-veemarkt-44.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012083428"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.93452291,
+          52.36753598
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 34.8,
+        "widthMetres": 33.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.93452291,
+          52.36753598
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012083428 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1993,
+      "materialOverrides": {
+        "brick": "#94674f",
+        "stone": "#d5d5d0",
+        "bronze": "#2b2d31",
+        "slate": "#5a504b",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "red": "#6b5147",
+        "sandstone": "#d8c594",
+        "ochre": "#b08a5c",
+        "concrete": "#a8aaa8"
+      },
+      "attribution": {
+        "title": "Zeeburg: garages in orange-brown brick with white gates before an old brick house with cream dormers",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9348445,
+              52.3677563
+            ],
+            [
+              4.9344186,
+              52.3677522
+            ],
+            [
+              4.9344234,
+              52.3675591
+            ],
+            [
+              4.9343565,
+              52.3675584
+            ],
+            [
+              4.9343559,
+              52.3675584
+            ],
+            [
+              4.9343583,
+              52.3674605
+            ],
+            [
+              4.9343588,
+              52.3674605
+            ],
+            [
+              4.9344259,
+              52.3674611
+            ],
+            [
+              4.9344263,
+              52.3674431
+            ],
+            [
+              4.9345648,
+              52.3674423
+            ],
+            [
+              4.9345647,
+              52.367445
+            ],
+            [
+              4.9348522,
+              52.367449
+            ],
+            [
+              4.9348479,
+              52.3676219
+            ],
+            [
+              4.9348445,
+              52.3677563
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.348731994628906,
+          -0.46000000834465027,
+          -24.378320693969727
+        ],
+        "max": [
+          22.480730056762695,
+          10.579999923706055,
+          10.771590232849121
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.93452291,
+          52.36753598
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 35.14991092681885,
+        "heightMetres": 11.039999932050705,
+        "depthMetres": 33.8294620513916,
+        "depthCoverage": 1.0038416038988605
+      },
+      "triangles": 1850,
+      "bytes": 36360,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "9cb8893e65ab0f62",
+        "buildVersion": 6,
+        "bytes": 9916,
+        "triangles": 294
+      }
+    },
+    "modern-papaverweg-36": {
+      "id": "modern-papaverweg-36",
+      "name": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+      "modelUrl": "./models/modern-papaverweg-36.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012084477"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90770318,
+          52.39644307
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 56.3,
+        "widthMetres": 41.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.90770318,
+          52.39644307
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012084477 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1961,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#dcd5c3",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "concrete": "#a9aaa2",
+        "green": "#6f8672"
+      },
+      "attribution": {
+        "title": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9080036,
+              52.3966461
+            ],
+            [
+              4.9078717,
+              52.3966966
+            ],
+            [
+              4.9074028,
+              52.39624
+            ],
+            [
+              4.9075346,
+              52.3961896
+            ],
+            [
+              4.9080036,
+              52.3966461
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -20.935415267944336,
+          -0.46000000834465027,
+          -28.45720863342285
+        ],
+        "max": [
+          20.814552307128906,
+          8.859999656677246,
+          28.38492774963379
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90770318,
+          52.39644307
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.84213638305664,
+        "heightMetres": 9.319999665021896,
+        "depthMetres": 41.74996757507324,
+        "depthCoverage": 1.0133487275503212
+      },
+      "triangles": 3452,
+      "bytes": 56676,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8df8ac069f30a40b",
+        "buildVersion": 2,
+        "bytes": 21544,
+        "triangles": 913
+      },
+      "lod2": {
+        "sourceHash": "8df8ac069f30a40b",
+        "buildVersion": 6,
+        "bytes": 11028,
+        "triangles": 405
+      }
     }
   }
 }

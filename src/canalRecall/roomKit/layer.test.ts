@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { RoomKitLayer } from './layer.js';
-import type { KitRoom } from './slots.js';
+import { roomOwnerId, type KitRoom } from './slots.js';
 
 test('rooms are placed about a point near the rider: kilometre coordinates made pictures and labels flicker', () => {
   const fetched = globalThis.fetch; globalThis.fetch = (() => new Promise(() => {})) as typeof fetch;
@@ -19,4 +19,10 @@ test('rooms are placed about a point near the rider: kilometre coordinates made 
       assert.ok(Math.abs(layer.root.position.x + m[12] - x) < 1e-4 && Math.abs(layer.root.position.y + m[13] - y) < 1e-4, 'and still at its shop');
     }
   } finally { globalThis.fetch = fetched; }
+});
+
+test("a shop in the second piece of a building hides and lifts with its pand (Van Aemstel, Hobbemakade 122)", () => {
+  assert.equal(roomOwnerId('NL.IMBAG.Pand.0363100012078791:part1'), 'NL.IMBAG.Pand.0363100012078791');
+  assert.equal(roomOwnerId('NL.IMBAG.Pand.0363100012078791'), 'NL.IMBAG.Pand.0363100012078791');
+  assert.equal(roomOwnerId('NL.IMBAG.Pand.0363100012078791:bay'), 'NL.IMBAG.Pand.0363100012078791:bay');
 });

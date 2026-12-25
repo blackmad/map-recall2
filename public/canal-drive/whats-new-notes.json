@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Ten more modern buildings as they really look",
+      "text": "Ten newer buildings that rides pass often are drawn from their photos: a school with its name in loose letters across the wall, the garages on the Veemarkt, the boat club on the Hobbemakade, flats with round balconies on the Marcantilaan and offices and shops from Buitenveldert to Noord.",
+      "where": [
+        4.880571,
+        52.388061
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-zaandijkstraat-school-before.jpg",
+          "alt": "A plain brown block with even rows of windows",
+          "caption": "School on the Zaandijkstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-zaandijkstraat-school-after.jpg",
+          "alt": "Grey-brown brick with red pipes, tall windows and the school name in big letters",
+          "caption": "School on the Zaandijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-veemarkt-garages-before.jpg",
+          "alt": "A bare brown wall with three grey panels",
+          "caption": "Veemarkt — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-veemarkt-garages-after.jpg",
+          "alt": "Orange brick with tall windows and four pale garage doors",
+          "caption": "Veemarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-marcantilaan-flats-before.jpg",
+          "alt": "A yellow-brown block with even windows",
+          "caption": "Marcantilaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-marcantilaan-flats-after.jpg",
+          "alt": "Brown flats with round white balconies on tall posts",
+          "caption": "Marcantilaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Five more markets on their real pitches",
       "text": "The Dappermarkt, the Monday market on the Westerstraat, the Saturday market on the Lindengracht, the Haarlemmerplein and Plein '40-'45 now follow the city's own numbered pitches too, with fish, fries, bread, cheese and flowers where the city keeps a pitch for them. On the Westerstraat the stalls face each other across a walkway down the middle. The Lindengracht market is an unbroken double row behind the trees, and the Dappermarkt stands as close around you as the real one.",
       "where": [

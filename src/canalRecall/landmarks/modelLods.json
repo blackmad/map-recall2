@@ -20183,5 +20183,121 @@
       "bytes": 31096,
       "triangles": 1499
     }
+  },
+  "modern-roeskestraat-115": {
+    "sourceHash": "2f28368fdad9fd07",
+    "buildVersion": 2,
+    "bytes": 67240,
+    "triangles": 4729,
+    "lod2": {
+      "sourceHash": "2f28368fdad9fd07",
+      "buildVersion": 6,
+      "bytes": 29276,
+      "triangles": 1500
+    }
+  },
+  "modern-buitenveldertselaan-5": {
+    "sourceHash": "b17025046f064b5b",
+    "buildVersion": 2,
+    "bytes": 38964,
+    "triangles": 2442,
+    "lod2": {
+      "sourceHash": "b17025046f064b5b",
+      "buildVersion": 6,
+      "bytes": 23728,
+      "triangles": 1214
+    }
+  },
+  "modern-bilderdijkstraat-1993": {
+    "sourceHash": "ac03763516d224cc",
+    "buildVersion": 2,
+    "bytes": 66080,
+    "triangles": 4024,
+    "lod2": {
+      "sourceHash": "ac03763516d224cc",
+      "buildVersion": 6,
+      "bytes": 30856,
+      "triangles": 1499
+    }
+  },
+  "modern-dapperstraat-1985": {
+    "sourceHash": "449cbb5dc8186558",
+    "buildVersion": 2,
+    "bytes": 47052,
+    "triangles": 2276,
+    "lod2": {
+      "sourceHash": "449cbb5dc8186558",
+      "buildVersion": 6,
+      "bytes": 27520,
+      "triangles": 1254
+    }
+  },
+  "modern-onneslaan-97": {
+    "sourceHash": "34fd39983369e856",
+    "buildVersion": 2,
+    "bytes": 37656,
+    "triangles": 2220,
+    "lod2": {
+      "sourceHash": "34fd39983369e856",
+      "buildVersion": 6,
+      "bytes": 18536,
+      "triangles": 874
+    }
+  },
+  "modern-zaandijkstraat": {
+    "sourceHash": "b5ff12062747ab1a",
+    "buildVersion": 2,
+    "bytes": 39980,
+    "triangles": 2126,
+    "lod2": {
+      "sourceHash": "b5ff12062747ab1a",
+      "buildVersion": 6,
+      "bytes": 18784,
+      "triangles": 779
+    }
+  },
+  "modern-hobbemakade-122": {
+    "sourceHash": "9a7582771a5437da",
+    "buildVersion": 2,
+    "bytes": 24704,
+    "triangles": 1027,
+    "lod2": {
+      "sourceHash": "9a7582771a5437da",
+      "buildVersion": 6,
+      "bytes": 13392,
+      "triangles": 529
+    }
+  },
+  "modern-marcantilaan-57": {
+    "sourceHash": "e42f16f89b8676c0",
+    "buildVersion": 2,
+    "bytes": 29148,
+    "triangles": 1569,
+    "lod2": {
+      "sourceHash": "e42f16f89b8676c0",
+      "buildVersion": 6,
+      "bytes": 15392,
+      "triangles": 645
+    }
+  },
+  "modern-veemarkt-44": {
+    "lod2": {
+      "sourceHash": "9cb8893e65ab0f62",
+      "buildVersion": 6,
+      "bytes": 9916,
+      "triangles": 294
+    }
+  },
+  "modern-papaverweg-36": {
+    "sourceHash": "8df8ac069f30a40b",
+    "buildVersion": 2,
+    "bytes": 21544,
+    "triangles": 913,
+    "lod2": {
+      "sourceHash": "8df8ac069f30a40b",
+      "buildVersion": 6,
+      "bytes": 11028,
+      "triangles": 405
+    }
   }
 }

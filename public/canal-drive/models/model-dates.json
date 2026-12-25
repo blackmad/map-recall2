@@ -2722,7 +2722,7 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-25T11:00:07.888Z",
+      "updatedAt": "2026-12-25T10:52:30.174Z",
       "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
@@ -22644,6 +22644,151 @@
     "vijzelgracht-51-63.lod2": {
       "updatedAt": "2026-12-23T06:16:48.005Z",
       "version": "ef932cc2ee9f3c26",
+      "dateSource": "asset-update"
+    },
+    "modern-bilderdijkstraat-1993": {
+      "updatedAt": "2026-12-23T07:09:05.223Z",
+      "version": "ac03763516d224cc",
+      "dateSource": "asset-update"
+    },
+    "modern-bilderdijkstraat-1993.lod1": {
+      "updatedAt": "2026-12-23T07:17:42.171Z",
+      "version": "c990d3ec5f08b748",
+      "dateSource": "asset-update"
+    },
+    "modern-bilderdijkstraat-1993.lod2": {
+      "updatedAt": "2026-12-23T07:17:49.687Z",
+      "version": "7cc8de3af2bca97b",
+      "dateSource": "asset-update"
+    },
+    "modern-buitenveldertselaan-5": {
+      "updatedAt": "2026-12-23T07:21:44.111Z",
+      "version": "b17025046f064b5b",
+      "dateSource": "asset-update"
+    },
+    "modern-buitenveldertselaan-5.lod1": {
+      "updatedAt": "2026-12-23T07:22:11.219Z",
+      "version": "00ef3b9a2640fc42",
+      "dateSource": "asset-update"
+    },
+    "modern-buitenveldertselaan-5.lod2": {
+      "updatedAt": "2026-12-23T07:22:12.687Z",
+      "version": "ff5e2be86e050891",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985": {
+      "updatedAt": "2026-12-23T07:19:13.403Z",
+      "version": "449cbb5dc8186558",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985.lod1": {
+      "updatedAt": "2026-12-23T07:20:04.519Z",
+      "version": "f4ad0ac7f70cc4c7",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985.lod2": {
+      "updatedAt": "2026-12-23T07:20:08.731Z",
+      "version": "46a440a838e4852e",
+      "dateSource": "asset-update"
+    },
+    "modern-hobbemakade-122": {
+      "updatedAt": "2026-12-25T11:44:30.234Z",
+      "version": "9a7582771a5437da",
+      "dateSource": "asset-update"
+    },
+    "modern-hobbemakade-122.lod1": {
+      "updatedAt": "2026-12-25T11:42:25.254Z",
+      "version": "06e7d10f941fe82c",
+      "dateSource": "asset-update"
+    },
+    "modern-hobbemakade-122.lod2": {
+      "updatedAt": "2026-12-25T11:42:25.922Z",
+      "version": "f09199807d21f6b2",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57": {
+      "updatedAt": "2026-12-23T07:30:18.947Z",
+      "version": "e42f16f89b8676c0",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57.lod1": {
+      "updatedAt": "2026-12-23T07:30:46.587Z",
+      "version": "aa05498ac142bd64",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57.lod2": {
+      "updatedAt": "2026-12-23T07:30:47.951Z",
+      "version": "97331b2215a0bfaa",
+      "dateSource": "asset-update"
+    },
+    "modern-onneslaan-97": {
+      "updatedAt": "2026-12-25T12:06:04.258Z",
+      "version": "34fd39983369e856",
+      "dateSource": "asset-update"
+    },
+    "modern-onneslaan-97.lod1": {
+      "updatedAt": "2026-12-23T07:20:04.407Z",
+      "version": "6e09e4b64b650287",
+      "dateSource": "asset-update"
+    },
+    "modern-onneslaan-97.lod2": {
+      "updatedAt": "2026-12-23T07:20:07.571Z",
+      "version": "e353cded3f9b596c",
+      "dateSource": "asset-update"
+    },
+    "modern-papaverweg-36": {
+      "updatedAt": "2026-12-23T07:40:48.471Z",
+      "version": "8df8ac069f30a40b",
+      "dateSource": "asset-update"
+    },
+    "modern-papaverweg-36.lod1": {
+      "updatedAt": "2026-12-23T07:40:56.439Z",
+      "version": "56abdb4d7fd0a90b",
+      "dateSource": "asset-update"
+    },
+    "modern-papaverweg-36.lod2": {
+      "updatedAt": "2026-12-23T07:40:57.083Z",
+      "version": "4aca5011a277ea33",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115": {
+      "updatedAt": "2026-12-23T07:10:43.755Z",
+      "version": "2f28368fdad9fd07",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115.lod1": {
+      "updatedAt": "2026-12-23T07:17:41.935Z",
+      "version": "454b2a772c1c3f91",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115.lod2": {
+      "updatedAt": "2026-12-23T07:17:45.051Z",
+      "version": "3da3a2d5fa256932",
+      "dateSource": "asset-update"
+    },
+    "modern-veemarkt-44": {
+      "updatedAt": "2026-12-23T07:33:29.135Z",
+      "version": "9cb8893e65ab0f62",
+      "dateSource": "asset-update"
+    },
+    "modern-veemarkt-44.lod2": {
+      "updatedAt": "2026-12-23T07:33:09.315Z",
+      "version": "9b1b5ed62ca99154",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat": {
+      "updatedAt": "2026-12-25T11:31:25.890Z",
+      "version": "b5ff12062747ab1a",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat.lod1": {
+      "updatedAt": "2026-12-25T11:31:29.506Z",
+      "version": "4de193f9995db41d",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat.lod2": {
+      "updatedAt": "2026-12-25T11:31:30.506Z",
+      "version": "93fc6449b56a5e5c",
       "dateSource": "asset-update"
     }
   }
