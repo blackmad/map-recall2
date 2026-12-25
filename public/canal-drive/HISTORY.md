@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
+
+- **Cause of the crashes on fast rides through the centre** ("V8 javascript OOM", always in a worker): all workers of a page share one heap of about
+  4 GB, and it stood at 3.7 to 4.1 GB. The three ground workers held 2.5 to 2.9 GB of it, nearly all of that while a square is being built: every piece sat
+  in plain number lists until the last step.
+- **Now** a finished piece moves into typed buffers (`drape.ts` `offHeap`), which don't count toward that heap. In Node, cell 0_0: 407 to 262 MB in use at
+  the fullest moment; over five squares in the centre the heap of one worker peaks at 700 MB, was 850. Doubles stay doubles: cells 0_0, -3_-4, 3_-7 and
+  -4_1 are byte-identical. A step that writes to a layer takes it back with `onHeap` first (`greenBeds.ts`); a push on a typed one throws.
+- Between squares a worker keeps only about 150 MB. Next if it is still tight: the edge grids of `seamTears.ts` (60 MB as lists).
+
 ## The finished view came later: quays and the first patch of ground (2026-12-25)
 
 - **Measured on a Mac (M4 Pro):** with PR 674 the whole first view was done 1.3 s later on desktop and 5.4 s later on a phone-sized page. Every ground
