@@ -9,6 +9,14 @@ way (530 in hand-made models, 99 per-house, 26 block faces; the P.C. Hooftstraat
 them all (2026-12-25), with a plan first for hand-made landmarks (museum cafés stay behind their own entrance; famous interiors
 get their own room). First step: 39 per-house models that the house-bays lane had converted to retail slots but never
 reinstalled; reinstalled and published. 655 -> 616 (613 once the three hand-fitted landmarks count as shown).
+First step for hand-made models, group A of the approved plan (David 2026-12-25 14:44 UTC "Sounds good"): 72 ordinary
+shop floors opt into all-glass apertures (`allGlass` in `scripts/retail-bays/allow.json`). Their ground glass, builder-tagged
+or not, and the flat `dark` panels many builders drew for a shop window become apertures; the pane's own pand gives its live
+tenant. Two rules came from the pictures: a pand point tenant (one shop, no unit spans) fills only the panes within 9 m of
+the pane nearest its point (`POINT_TENANT_REACH_M`; Heinekenplein is one pand and lettered one chemist into 24 windows), and
+a tall, narrow pane at the model's lowest sill is a door, not a shop window (a separate reviewer caught a lit side door on
+the Haarlemmerplein). 13 models matched no tenant (list in TODO 11c); 6 were refused (open mode needs a builder void, or
+protected). 613 -> 533.
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

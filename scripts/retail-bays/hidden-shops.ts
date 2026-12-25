@@ -9,7 +9,7 @@ import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
 
 /** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays; 613 once hand-fitted landmarks (Hirschgebouw, American Hotel, Magna Plaza) count as shown. */
-export const HIDDEN_SHOPS_CEILING = 613;
+export const HIDDEN_SHOPS_CEILING = 533;
 
 const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -18,7 +18,18 @@ const bays = read('public/data/extracts/amsterdam/retail-bays.json') as { bays: 
 const fits = read('src/canalRecall/retailFit/retail-fits.json') as { models: Record<string, { status?: string }> };
 const fitted = new Set(Object.entries(fits.models).filter(([, m]) => m.status === 'published').map(([id]) => id));
 const { specs } = await gameModels(ROOT, [4.89, 52.37], 1e9);
-const hidden = hiddenShops(shops.buildings, shops.templates, specs as never, new Set(Object.keys(bays.bays)), fitted);
+// Aperture-mode models (retail-apertures.json, allow-listed): a pane with a pand index shows that pand's shop; panes of a
+// model without footprints carry none and stand for all its pands.
+const allow = read('scripts/retail-bays/allow.json') as { models: Record<string, { mode: string }> };
+const apertures = read('public/canal-drive/retail-apertures.json') as { models: Record<string, Array<{ pand?: number }>> };
+const shown = new Set(Object.keys(bays.bays));
+for (const m of specs as Array<{ id: string; suppressOsmIds?: string[] }>) {
+  const ops = apertures.models[m.id];
+  if (!ops?.length || allow.models[m.id]?.mode !== 'aperture') continue;
+  const pands = (m.suppressOsmIds ?? []).filter(id => id.startsWith('NL.IMBAG.Pand.'));
+  for (const o of ops) for (const id of o.pand === undefined ? pands : [m.suppressOsmIds?.[o.pand] ?? '']) if (id) shown.add(id);
+}
+const hidden = hiddenShops(shops.buildings, shops.templates, specs as never, shown, fitted);
 const json = process.argv.find(a => a.startsWith('--json='))?.slice(7);
 if (json) fs.writeFileSync(json, JSON.stringify(hidden, null, 0) + '\n');
 if (process.argv.includes('--list')) for (const h of hidden) console.log(`${h.model}\t${h.pand}\t${h.template}\t${h.word}`);

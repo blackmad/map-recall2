@@ -121,6 +121,9 @@ export interface RetailBaysAllowList {
     hostSigns?: boolean;
     /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
     nameCleared?: string;
+    /** Aperture mode: every eligible ground glass of the model is a candidate opening, not only builder-tagged shop glass
+     *  (hidden shops plan, David 2026-12-25: "Sounds good"). A pane shows a room only where it matches a live tenant of its pand. */
+    allGlass?: boolean;
   }>;
 }
 
