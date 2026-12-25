@@ -41,24 +41,5 @@
     "tenantVbo": "0363010012074249",
     "tenantCount": 14,
     "labelPolicy": "Monk labels the venue destination; whole shared factory not renamed or assigned exclusive tenant ownership."
-  },
-  "materialOverrides": {
-    "greyBrick": "#57544f",
-    "copper": "#4a525c",
-    "brick": "#a0654b",
-    "red": "#8a4b49",
-    "concrete": "#7d8081",
-    "bronze": "#6a5c54",
-    "glass": "#5b7687",
-    "canopyGlass": "#dfe4dc",
-    "frame": "#d9dad5",
-    "white": "#f1f0ea",
-    "dark": "#26282b",
-    "blue": "#5c9ac0",
-    "ochre": "#e0b848",
-    "pink": "#c4453c",
-    "green": "#4e8a5c",
-    "gold": "#efeadb",
-    "stone": "#b6babb"
   }
 }

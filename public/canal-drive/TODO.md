@@ -678,7 +678,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   Harmoniehof and Holocaust Museum school are inferred; greenhouse glass is opaque; the catalogue name of `kloveniersburgwal-29-39` ("29-67") does not fit its house numbers.
   Round 5: `rapenburgerstraat-220` counts 1.4 % stickers for real glazed bays that stand out from the wall (baseline 0); the clinic `allard-pierson` carries the museum's
   name; its open passage (74 m2) and the Schreierstoren terrace (48 m2) are new in `check:hidden-houses`; the Raadhuisstraat stone of the Handelsbank is fitted on one frame.
-  Round 9: an inner wall of `monk-amsterdam` (226 m2) has no photo and fails `check:blank-walls`; `check-landmark-attachment.ts` (in no gate) cannot read
+  Round 9: the rebuilt `monk-amsterdam` lands separately; `check-landmark-attachment.ts` (in no gate) cannot read
   `muiderkerk` or `hva-rhijnspoorplein-2`, whose builders mark no shell.
   Round 10: `noorlander-hasebroekstraat` still has the half gables and dark brick its Bellamystraat neighbour lost; the pool side of `flevoparkbad`, the back of the
   Hulpwacht on the Wittenburgergracht and the south walls of `atrium-zuidas` have no photo.

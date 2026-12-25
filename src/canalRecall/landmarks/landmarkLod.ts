@@ -277,7 +277,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // round 8 (2026-12-23): the Jewish Museum's four synagogues and wings, the casino's round front
   'jewish-museum': 420, 'holland-casino-amsterdam': 450, 'fire-station-hendrik': 380, 'amsterdam-in-motion': 400, 'zuiveringshal-west': 430,
   // round 9 (2026-12-23)
-  'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'monk-amsterdam': 550, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
+  'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
   'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
   // round 10 (2026-12-23)
   'atrium-zuidas': 800, 'oude-turfmarkt-139': 800, 'binnengasthuis-kloveniersburgwal': 750, 'krakeling-passeerdersstraat': 700,
