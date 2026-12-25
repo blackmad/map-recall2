@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Terraces on a model's raised square (2026-12-25)
+
+- **Papillon lost its whole terrace:** its permit lies on the raised square of the rebuilt Republica, 1.65 m over the street, half over the wide steps. `clear.ts` took
+  its seven sets for tables in a flight of steps. A low part of 40 m2 or more is a deck now (`withDecks`, `deckOf`): a set that has no room on the street goes up onto it,
+  at most 1.2 m past its permit, and the unit row carries the height as a seventh number (cm) that `terraceLayer.ts` draws it at.
+- **Planters before doors** move aside too; before, only table sets did. Room inside the permit still decides: seven pieces are gone (six at Le Patron Anonyme, one at
+  Café Cenc), where the models of the Vijzelgracht have doors right behind the permit.
+
 ## Raised doors, half windows beside a neighbour, P.C. Hooftstraat 99, OLVG West (2026-12-25)
 
 - **"weird looking door, what's the cross piece?" (4e6f7a9b):** a door lifted onto a stoop kept its surround, pediment or portiek at the height it had before.
