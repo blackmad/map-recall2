@@ -27,8 +27,8 @@ export const SET_IN_IDS = new Map<string, SetInPartsOptions>([
   // houseboat one-offs 2026-12-17: deckhouse windows sat flush on their walls (de-ceuvel: the gate guard abandons the pass, baselined instead)
   ['pollux', {}], ['bunkerstation-slurink', {}],
   // low-poly upgrade 2026-12-17: houseboat cabin windows were stickers on the cabin walls (check:window-stickers 0.67-1.0);
-  // the pass sets 17/18, 4/4 and 6/6 in. Bags and Purses: 2 of its 20 canal-front panes (the rest are shaped or blocked).
-  ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['houseboat-mondrian-bilderdijk', {}], ['houseboat-martini', {}], ['museum-of-bags-and-purses', {}],
+  // the pass sets 4/4 and 6/6 in (Najade and Martini: second batch below, which moves a window's own sill with it). Bags and Purses: 2 of its 20 canal-front panes (the rest are shaped or blocked).
+  ['houseboat-doris', {}], ['houseboat-angeline', {}], ['houseboat-mondrian-bilderdijk', {}], ['museum-of-bags-and-purses', {}],
   // Rozengracht 133 (Roothaan house, PESCA) 2026-12-20: set facade and oriel windows into brick reveals
   ['rozengracht-133', {}],
   // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
@@ -82,7 +82,7 @@ const SET_IN_BITS_2 = new Map<string, number>([
   ['haarlemmermeerstation', 16], ['henrick-de-keijser-buurtgebouw', 16], ['herengracht-475', 16], ['het-nieuwe-huis', 16], ['hirschgebouw', 16],
   ['hollandsche-manege', 16], ['hotel-notting-hill', 16], ['hotel-v-frederiksplein', 16], ['houseboat-botel', 16],
   ['houseboat-gewoonboot', 16], ['houseboat-haddock', 16], ['houseboat-kapitein-anna', 16], ['houseboat-lightship', 16],
-  ['houseboat-prins-van-oranje', 16], ['houseboat-svalbard', 16], ['houseboat-veronica', 16], ['huis-met-de-hoofden', 16],
+  ['houseboat-martini', 16], ['houseboat-najade', 16], ['houseboat-prins-van-oranje', 16], ['houseboat-svalbard', 16], ['houseboat-veronica', 16], ['huis-met-de-hoofden', 16],
   ['huis-met-de-kabouters', 16], ['huize-frankendael', 16], ['jeruzalemkerk', 16], ['kadijksplein-17-18', 16], ['kattenkabinet', 16],
   ['koetshuis-keizersgracht-607', 16], ['koningskerk', 16], ['kraanspoor', 16], ['krijtberg', 16], ['leidsestraat-1', 16],
   ['lekstraat-synagoge', 16], ['levend-paardenmuseum', 16], ['ljg-synagoge', 16], ['maison-de-vries-leidseplein', 16],

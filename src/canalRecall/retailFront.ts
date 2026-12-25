@@ -39,7 +39,7 @@ import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
-import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
+import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn, type ChainFrontStyle } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
@@ -505,9 +505,16 @@ function content(b: Builder, look: TemplateLook, a0: number, a1: number, z0: num
   }
 }
 
+/** Where the two stands before a shop go, 0.6 m wide: near its ends, and beside a door rather than before it. */
+export function standsClearOf(a0: number, a1: number, door?: { a0: number; a1: number } | null): number[] {
+  const W = 0.6, gap = 0.15, blocks = (a: number): boolean => !!door && a < door.a1 + gap && a + W > door.a0 - gap;
+  const at = [a0 + 0.4, a1 - 1.0].map((a, k) => door && blocks(a) ? (k ? door.a0 - gap - W : door.a1 + gap) : a).filter(a => a >= a0 && a + W <= a1 && !blocks(a));
+  return at.length === 2 && at[1] - at[0] < W ? at.slice(0, 1) : at;
+}
 /** What stands on the pavement in front of the shop. */
-function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: number, seed: string): void {
+function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: number, seed: string, door?: { a0: number; a1: number } | null): void {
   if (!look.pavement) return;
+  const stands = standsClearOf(a0, a1, door);
   if (look.pavement === 'crates') {
     for (let a = a0 + 0.3, k = 0; a < a1 - 0.6; a += 0.62, k++) {
       // Round 3c (cost): front and top of each crate and of the produce in it.
@@ -518,7 +525,7 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
     // Round 7 (David: "weird blue slabs"): a postcard stand: two slim dark uprights, a top bar and, on its face, rows
     // of small cards in many colours with the gaps between them open.
     const CARDS = ['#f4efe2', '#2f6fb0', '#e8572d', '#f2b92e', '#d9302f', '#3f8f4a', '#8fc6e8', '#f7a8c4', '#1d1d1b'];
-    for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
+    for (const a of stands) {
       for (const x of [a, a + 0.57]) b.fin(x, x + 0.03, 0.34, 0.38, base, base + 1.65, '#3a3a3a');
       b.box(a, a + 0.6, 0.34, 0.38, base + 1.62, base + 1.66, '#3a3a3a');
       for (let row = 0; row < 6; row++) for (let col = 0; col < 3; col++) {
@@ -530,7 +537,7 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
     // A chain's promotional stand (Kruidvat): a solid stand in the template's rack colour, 0.6 x 1.4 m, three shelves of
     // small boxed products in mixed colours and a header panel on top. Fronts and tops only.
     const BOXES = ['#f4efe2', '#2f6fb0', '#f2b92e', '#3f8f4a', '#f7a8c4', '#ffffff', '#8fc6e8'], red = look.rack ?? '#c8102e';
-    for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
+    for (const a of stands) {
       b.slab(a, a + 0.6, 0.3, 0.42, base, base + 1.2, red, 'top');
       for (let row = 0; row < 3; row++) {
         const z = base + 0.12 + row * 0.34;
@@ -545,13 +552,13 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
     }
   } else if (look.pavement === 'boards' && retailBrandOn()) {
     // Round 7: an A-board: a timber frame round a chalkboard with a few lines of chalk on it.
-    for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
+    for (const a of stands) {
       b.box(a, a + 0.6, 0.34, 0.4, base, base + 0.95, '#2a342e');
       b.panel(a + 0.05, a + 0.55, 0.405, base + 0.3, base + 0.9, '#2b2f2c');
       for (const [k, w] of [[0, 0.36], [1, 0.28], [2, 0.32], [3, 0.2]] as const) b.panel(a + 0.1, a + 0.1 + w, 0.41, base + 0.78 - k * 0.12, base + 0.805 - k * 0.12, '#e8e4da');
     }
   } else if (look.pavement === 'racks' || look.pavement === 'boards') {
-    for (const a of [a0 + 0.4, a1 - 1.0]) if (a + 0.6 <= a1 && a >= a0) {
+    for (const a of stands) {
       b.box(a, a + 0.6, 0.3, 0.42, base, base + (look.pavement === 'racks' ? 1.6 : 0.9), look.pavement === 'racks' ? '#d9d4c7' : '#5a4632');
       b.panel(a + 0.04, a + 0.56, 0.425, base + 0.3, base + (look.pavement === 'racks' ? 1.5 : 0.85), look.pavement === 'racks' ? look.rack ?? '#2f6fb0' : '#c9a227');
     }
@@ -729,7 +736,7 @@ export type RetailFrontInput = {
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
-export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM'>, s0: number, s1: number): Array<[number, number]> {
+export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'chain' | 'neutral'>, s0: number, s1: number): Array<[number, number]> {
   const door = retailDoor(input, s0, s1);
   if (TEMPLATE_LOOKS[input.template].content === 'redGlow') return [[s0 + 0.1, s1 - 0.1]];
   // Lane r25-h: a span member's street door splits the front in two pieces, each between its posts (an end post or the
@@ -738,6 +745,16 @@ export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'doo
     door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + FRONT.postM, door.a0 - FRONT.mullionM], [door.a1 + FRONT.mullionM, p1 - FRONT.postM]] : [[p0 + FRONT.postM, p1 - FRONT.postM]]);
 }
 
+/** How far a chain's automatic doors stand behind its glass (m). */
+const SLIDING_DOOR_M = 0.14;
+/** The front read off a chain's own shops, when this is one. */
+const chainStyleOf = (input: Pick<RetailFrontInput, 'template' | 'chain' | 'neutral'>): ChainFrontStyle | undefined => input.neutral ? undefined : chainFrontStyle(chainFrontKey({ template: input.template, ...(input.chain ? { chain: input.chain } : {}) }));
+/** The panes' foot and head on a front, as the mesher cuts the wall behind them: a chain's glass runs nearly to the
+ *  pavement, and up to its board where it has no transom bar. */
+export function retailGlassSpan(input: Pick<RetailFrontInput, 'template' | 'chain' | 'neutral' | 'sillM'>, base: number, groundM: number): { z0: number; z1: number } {
+  const own = input.sillM ? undefined : chainStyleOf(input), head = doorHead(base, groundM);
+  return { z0: base + (own ? Math.min(FRONT.riserM, Math.max(0.04, own.glazing.riserM)) : FRONT.riserM), z1: own && !own.glazing.transom ? Math.max(head, retailPuiTop(base, groundM)) : head };
+}
 export function doorHead(base: number, groundM: number): number {
   const top = base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM;
   return Math.min(base + FRONT.doorHeadM, top - FRONT.fasciaM - 0.15);
@@ -749,7 +766,7 @@ export function doorHead(base: number, groundM: number): number {
  * was the round-2 default and read as a painted panel). Window rows (red-light) have none. The mesher cuts the wall
  * over the returned span (threeBuildingMesh retailFrontOn), so the recess is open.
  */
-export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'windowOnly'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
+export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'windowOnly' | 'chain' | 'neutral'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
   if (input.windowOnly) return null;
   // A raised bay's front has no street door: it stands on its sill, the model's own doors serve the shop.
@@ -759,7 +776,7 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
     const clear = (d: { a0: number; a1: number }) => input.homeDoors!.every(h => d.a1 <= h.a0 - FRONT.postM + 1e-6 || d.a0 >= h.a1 + FRONT.postM - 1e-6);
     const [p0, p1] = piecesBeside(s0, s1, input.homeDoors).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] ?? [s0, s0];
     const traced = input.door && clear(input.door) ? input.door : undefined;
-    const d = retailDoor({ template: input.template, seed: input.seed, ...(traced ? { door: traced } : {}) }, traced ? s0 : p0, traced ? s1 : p1);
+    const d = retailDoor({ template: input.template, seed: input.seed, chain: input.chain, neutral: input.neutral, ...(traced ? { door: traced } : {}) }, traced ? s0 : p0, traced ? s1 : p1);
     if (!d || !clear(d)) return null;
     // At the end of that piece away from the homes' door (8 of 12 read fronts), unless a photo traced it.
     const left = input.homeDoors.some(h => Math.abs(h.a1 - p0) < 1e-6), right = input.homeDoors.some(h => Math.abs(h.a0 - p1) < 1e-6);
@@ -772,12 +789,21 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
   if (input.spanDoor) {
     const { a0: b0, a1: b1 } = input.spanDoor, [p0, p1] = frontPieces(s0, s1, [b0, b1]).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0];
     const traced = input.door && (input.door.a1 <= b0 - FRONT.postM || input.door.a0 >= b1 + FRONT.postM) ? input.door : undefined;
-    const d = retailDoor({ template: input.template, seed: input.seed, ...(traced ? { door: traced } : {}) }, p0, p1);
+    const d = retailDoor({ template: input.template, seed: input.seed, chain: input.chain, neutral: input.neutral, ...(traced ? { door: traced } : {}) }, p0, p1);
     return d && (d.a1 <= b0 - FRONT.postM + 1e-6 || d.a0 >= b1 + FRONT.postM - 1e-6) ? d : null;
   }
   if (input.door) {
     const a0 = Math.max(s0 + FRONT.postM, input.door.a0), a1 = Math.min(s1 - FRONT.postM, input.door.a1);
     return a1 - a0 > 0.5 ? { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : FRONT.recessM } : null;
+  }
+  const own = chainStyleOf(input);
+  if (own) {
+    // The chain's own door (retailChainFront.ts): sliding glass leaves stand on the glass line, not in a porch. Which end it
+    // is at differs from shop to shop, so the seed picks; a door in the middle needs a window's width on either side.
+    const { kind, side } = own.door, dw = Math.min(own.door.widthM, (s1 - s0) * 0.36), depthM = kind === 'sliding' ? SLIDING_DOOR_M : FRONT.recessM;
+    if (dw <= 0.5) return null;
+    const a0 = side === 'centre' && s1 - s0 - dw >= 3.4 ? (s0 + s1 - dw) / 2 : hash01(`${input.seed}:door`) < 0.5 ? s0 + FRONT.postM : s1 - FRONT.postM - dw;
+    return { a0, a1: a0 + dw, depthM };
   }
   const w = Math.min(look.doorM ?? FRONT.doorM, (s1 - s0) * 0.25);
   if (w <= 0.5) return null;
@@ -788,8 +814,17 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
 /** Glass with nothing modelled behind it, in a front whose rooms are lit: the street's pale sky in it. */
 const DAY_GLASS = '#8d9aa1';
 /** A shop door: a slim frame round a tall glass leaf over a kick plate; at `o` from the wall. */
-function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6)): void {
+function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6), sliding = false): void {
   const f = 0.06;
+  if (sliding) {
+    // Two automatic glass leaves in slim stiles that meet in the middle, a rail at foot and head.
+    const mid = (d0 + d1) / 2, t = 0.035;
+    for (const [a0, a1] of [[d0, mid], [mid, d1]] as const) {
+      if (!open) b.panel(a0, a1, o, base, head, glassHex);
+      for (const [x0, x1, z0, z1] of [[a0, a0 + t, base, head], [a1 - t, a1, base, head], [a0 + t, a1 - t, base, base + 0.09], [a0 + t, a1 - t, head - 0.07, head]] as const) b.panel(x0, x1, o + 0.01, z0, z1, frame);
+    }
+    return;
+  }
   if (open) {
     // The shared kit's shop shows through the leaf's glass (roomKit/shopSlot.ts kitDoor): stiles, rails and a pull bar.
     for (const [a0, a1, z0, z1] of [[d0, d0 + f, base, head], [d1 - f, d1, base, head], [d0 + f, d1 - f, base, base + 0.28], [d0 + f, d1 - f, head - f, head]] as const) b.panel(a0, a1, o, z0, z1, frame);
@@ -1549,7 +1584,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
-  const door = retailDoor(input, s0, s1);
+  const door = retailDoor(input, s0, s1), sliding = !input.door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding';
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
     // The recess: reveals, soffit and a tiled step floor, the door at the back (the mesher cuts the wall over [d0, d1] x [base, head]).
@@ -1559,7 +1594,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.face([b.P(d1, -d, base), b.P(d1, 0, base), b.P(d1, 0, head), b.P(d1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
     b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined);
+    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined, sliding);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
@@ -1579,12 +1614,16 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const props = shopPropsFor(input.template, input.shopWord ?? input.chain?.shop ?? input.chain?.word ?? input.word);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
+  // A chain's window divisions: its count of panes over all its glass, each 1.2 to 2.6 m wide.
+  const glassM = segs.reduce((m, [a, c]) => m + Math.max(0, c - a), 0), ownPaneM = cf && !input.sillM ? Math.max(1.2, Math.min(2.6, glassM / cf.glazing.panes + 0.01)) : undefined;
+  const doorHeadZ = head;
   for (const [bay, [c0, c1]] of segs.entries()) {
+    const head = cf && !input.sillM ? Math.max(doorHeadZ, retailGlassSpan(input, base, groundM).z1) : doorHeadZ;
     if (c1 - c0 < 0.4) { if (c1 > c0) b.fin(c0, c1, 0, FRONT.frameOutM - 0.02, floor, puiTop, timber); continue; }
     // Lane shop-goods: every bay its own seed (pand and bay index), so no two windows of a front draw the same goods.
     const seed = baySeed(input.seed, bay);
     if (windows) { content(b, look, c0, c1, zr, puiTop - FRONT.headGapM, seed); continue; }
-    const panes = Math.max(1, Math.ceil((c1 - c0) / paneMax(look, input))), pw = (c1 - c0) / panes;
+    const panes = Math.max(1, Math.ceil((c1 - c0) / (ownPaneM ?? paneMax(look, input)))), pw = (c1 - c0) / panes;
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
     const riserOut = props?.inside && !room ? INSIDE.riserOutM : 0.04;
     if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, floor, zr, riserOut, input.seed)) {
@@ -1697,7 +1736,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
     const [p0, p1] = sd || input.homeDoors?.length ? [...street].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
-    pavement(b, look, p0, p1, base + propPavementLift(), input.seed);
+    pavement(b, look, p0, p1, base + propPavementLift(), input.seed, door);
   }
   return b.out;
 }
