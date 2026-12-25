@@ -329,8 +329,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350910,
-  "pipelineMs": 15863,
-  "roofMs": 46,
+  "pipelineMs": 23599,
+  "roofMs": 31,
   "hiddenIds": 6959,
   "hiddenPlaced": 6749,
   "against": {
@@ -416,13 +416,13 @@
     "kept": 0,
     "baked": 603,
     "groupsBaked": 295,
-    "jobs": 4,
-    "bakeCode": "ebc79f03acb07f5d77ab0c68d636c59e",
+    "jobs": 2,
+    "bakeCode": "188963c02875cdf59483895928c2d3e2",
     "beyondReach": 40,
     "reachKm": 5,
     "coarseTriangles": 13648853,
     "farPrisms": 282195,
-    "wallMs": 202648,
+    "wallMs": 373561,
     "shelGzMedian": 50262,
     "shelGzMax": 3003918,
     "shelGzTotal": 98505830,
@@ -430,5 +430,5 @@
     "farGzMax": 70856,
     "farGzTotal": 4790138
   },
-  "ms": 246669
+  "ms": 420508
 }

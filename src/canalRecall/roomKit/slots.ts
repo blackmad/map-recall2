@@ -18,11 +18,14 @@ export type RoomSlot = {
 };
 
 type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-/** On for everyone since 2026-12-22 (David: every shop); `?roomKit=0` (ROOM_KIT=0) draws the triangle rooms of before. */
+/**
+ * Off by default since 2026-12-25: on David's Mac 12 of 16 rides through the centre with these rooms crashed the page (out of
+ * JavaScript memory, where logged) and 0 of 6 with the triangle rooms of before (HISTORY). `?roomKit=1` (ROOM_KIT=1) turns them on, `?roomKit=all` too.
+ */
 export function roomKitOn(): boolean {
   const g = globalThis as G;
   if (typeof g.__canalRecallRoomKit === 'boolean') return g.__canalRecallRoomKit;
-  return !/[?&]roomKit=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_KIT !== '0';
+  return /[?&]roomKit=(1|all)\b/.test(g.location?.search ?? '') || g.process?.env?.ROOM_KIT === '1';
 }
 /**
  * `?roomKit=all` (measuring, scripts/room-kit/cost.mjs): every shop takes one of the kit's trades, whatever it sells, and no

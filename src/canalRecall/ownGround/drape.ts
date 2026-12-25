@@ -312,6 +312,21 @@ export function gridHeight(height: HeightFn, step: number): HeightFn {
 }
 
 /** Concatenate meshes, into arrays of the final size (growing ones hold up to half as much again). */
+/** Under this many indices a mesh stays as it is: the buffers' own overhead would outweigh it. */
+const OFF_HEAP_MIN = 300;
+/**
+ * A finished mesh in typed buffers, for reading only. A page's workers share one JavaScript heap of about 4 GB, and typed
+ * buffers lie outside it: three ground workers with their pieces in plain lists filled it to the limit and the page
+ * crashed (2026-12-25). Doubles stay doubles, so whatever is built from it is the same to the bit.
+ */
+export function offHeap(m: MeshArrays): MeshArrays {
+  if (m.indices.length < OFF_HEAP_MIN || !Array.isArray(m.positions)) return m;
+  const f = (a: number[]) => Float64Array.from(a) as unknown as number[];
+  return { ...m, positions: f(m.positions), uvs: f(m.uvs), indices: Uint32Array.from(m.indices) as unknown as number[], ...(m.colors ? { colors: f(m.colors) } : {}) };
+}
+/** The mesh in plain lists again, which can be written to. */
+export const onHeap = (m: MeshArrays): MeshArrays => (Array.isArray(m.positions) ? m : { ...m, positions: Array.from(m.positions), uvs: Array.from(m.uvs), indices: Array.from(m.indices), ...(m.colors ? { colors: Array.from(m.colors) } : {}) });
+
 export function merge(meshes: readonly MeshArrays[]): MeshArrays {
   const total = (of: (m: MeshArrays) => number) => new Array<number>(meshes.reduce((n, m) => n + of(m), 0));
   const positions = total(m => m.positions.length), uvs = total(m => m.uvs.length), indices = total(m => m.indices.length);
