@@ -2,8 +2,8 @@
 import { fromLocal } from '../terraces/extract';
 
 export const CITY_LIFE_EXTRACT = 'city-life-v1.json';
-/** Clutter and birds, off until David has seen them: `?cityLife=1` for both, `=clutter` or `=birds` for one; `=0` takes the statues away too. */
-export const CITY_LIFE_DEFAULT = false;
+/** Clutter and birds are on for computers; phones wait for a try on a real one. `?cityLife=1` for both anywhere, `=clutter` or `=birds` for one; `=0` for nothing, the statues included. */
+export const CITY_LIFE_DEFAULT = { desk: true, touch: false } as const;
 /** What a thing stands on: the pavement, the water, a boat or the air (the height of both is over the water). */
 export const LEVELS = ['ground', 'water', 'boat', 'air'] as const;
 export type Level = (typeof LEVELS)[number];
@@ -21,7 +21,7 @@ export function decodeLife(ex: CityLifeExtract): LifeItem[] {
 
 export type LifePart = 'clutter' | 'bird' | 'statue';
 /** What the address asks for. */
-export function lifeParts(search: string | null | undefined, dflt = CITY_LIFE_DEFAULT): Set<LifePart> {
+export function lifeParts(search: string | null | undefined, dflt: boolean = CITY_LIFE_DEFAULT.desk): Set<LifePart> {
   const v = new URLSearchParams(search ?? '').get('cityLife');
   if (v === 'clutter') return new Set(['clutter', 'statue']);
   if (v === 'birds') return new Set(['bird', 'statue']);

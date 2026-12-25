@@ -19,9 +19,9 @@ test('every borrowed file is on the list, every one on the list is there, small,
     for (const part of [m.source, m.maker, m.changes, LICENCE_URL[m.licence]]) assert.ok(page.includes(part), `credits.html lacks "${part}" for ${m.id}: npx tsx scripts/city-life/credits.ts`);
   }
 });
-test('statues always, the rest only when the address asks, and by halves', () => {
-  assert.equal(CITY_LIFE_DEFAULT, false);
-  assert.deepEqual([...lifeParts('')], ['statue']); assert.equal(lifeParts('?cityLife=0', true).size, 0);
+test('statues always, the rest on computers or when the address asks, and by halves', () => {
+  assert.deepEqual(CITY_LIFE_DEFAULT, { desk: true, touch: false });
+  assert.deepEqual([...lifeParts('', false)], ['statue']); assert.equal(lifeParts('', true).size, 3); assert.equal(lifeParts('?cityLife=0', true).size, 0);
   assert.deepEqual([...lifeParts('?cityLife=1')], ['clutter', 'bird', 'statue']); assert.deepEqual([...lifeParts('?a=1&cityLife=birds')], ['bird', 'statue']);
   assert.deepEqual(STATUES.map(s => s.model).sort(), BORROWED.filter(m => m.kind === 'statue').map(m => m.id).sort());
 });

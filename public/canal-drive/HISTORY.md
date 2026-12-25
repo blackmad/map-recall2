@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Birds and deck clutter on for computers
+
+- `CITY_LIFE_DEFAULT` in `cityLife/extract.ts`: on for computers, off on touch devices until a real phone was tried. Timed with
+  `scripts/perf/city-life-ab.mjs` on an M4 Pro: TIMING_HERE.
+- At most 30,000 triangles in the busy centre (36 things near one view), a median of 6,400 for the birds alone.
+
 ## 2026-12-25: The first scanned statue, Hildo Krop's "Hands of the creator"
 
 - Found while going through Sketchfab's Amsterdam models: Kusjekusje's CC BY 4.0 photo scan of the 1940 sculpture on the Joep Langebrug (bridge

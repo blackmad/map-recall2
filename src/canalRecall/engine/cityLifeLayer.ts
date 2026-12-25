@@ -1,20 +1,20 @@
 // The free models borrowed from others (cityLife/models.ts): clutter on houseboat decks, quays and terraces, and birds on
-// the water and the squares, both only with `?cityLife=1` (`=clutter`, `=birds` for one half), and scanned statues at
+// the water and the squares, both on computers only unless the address says so (cityLife/extract.ts), and scanned statues at
 // their real places, always. One InstancedMesh a part of a model, the lists rebuilt when the rider has moved MOVE_M; a model's
 // file is asked for when the first of its kind comes near. Birds move on the frame's own clock, as the flags do: a still
 // frame costs nothing and nothing asks for repaints.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { tuftModel } from '../frontGreens/tuft';
 import { BORROWED, BORROWED_DIR, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
-import { CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
+import { CITY_LIFE_DEFAULT, CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
 import { soar, swim } from '../cityLife/motion';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often things still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
 /** Metres round the rider that a thing is drawn at, and the most of them. */
 export const REACH = { desk: { clutter: 75, bird: 110, statue: 250, most: 220 }, touch: { clutter: 45, bird: 70, statue: 150, most: 110 } } as const;
-export const cityLifeParts = (): Set<LifePart> => lifeParts(W().location?.search);
 const touch = (): boolean => { try { return !!W().matchMedia?.('(pointer: coarse)')?.matches; } catch { return false; } };
+export const cityLifeParts = (): Set<LifePart> => lifeParts(W().location?.search, CITY_LIFE_DEFAULT[touch() ? 'touch' : 'desk']);
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Thing { item: LifeItem; x: number; y: number; kind: LifeKind }

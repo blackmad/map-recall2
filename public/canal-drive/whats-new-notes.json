@@ -3,6 +3,49 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Ducks, pigeons, gulls and things on deck",
+      "text": "On a computer the canals have life on them: mallards and coots drift on the water, gulls circle over it and rest on houseboat roofs, and pigeons stand about on the squares. Houseboat decks and quays have planters, watering cans, lifebuoys and the odd garden gnome. They are free models by a dozen makers, all named on the credits page. Phones follow once we know they stay smooth.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-birds-square-before.jpg",
+          "alt": "Terrace tables on an empty square of brick",
+          "caption": "Square — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.53,
+              0.51,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-square-after.jpg",
+          "alt": "The same square with a flock of pigeons on the brick",
+          "caption": "Square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-canal-before.jpg",
+          "alt": "A wide canal with a houseboat and empty water",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.575,
+              0.04,
+              0.065
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-canal-after.jpg",
+          "alt": "The same canal with three mallards on the water and gulls in the sky",
+          "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Hildo Krop's hands on the Joep Langebrug",
       "text": "On the corner of the Joep Langebrug two great stone hands hold two figures: Hildo Krop's Hands of the creator, from 1940. It stands there now on its round brick base, taken from a photo scan that Kusjekusje shares on Sketchfab.",
       "where": [
