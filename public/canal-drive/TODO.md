@@ -24,7 +24,7 @@ On computers; `?cityLife=1` (`=clutter`, `=birds`) elsewhere: free models by oth
 and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Re-run
 `npm run city-life:place` after any change to the houseboats' shapes, then `cityLife.test.ts`.
 Birds, in the same list: ducks and coots drift on the water, pigeons stand on squares, gulls on houseboat roofs and circling. An animated
-file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000 (counted, not timed).
+file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000; at most 0.35 ms a frame on an M4 Pro.
 - Left: try it on a real phone, then turn it on there. All ducks are drakes, and nothing flaps or walks.
 - Ideas from Sketchfab's Amsterdam scenes: warm light behind only some of the windows, so that a row looks lived in; a snowy winter look
   for the season. Neither is started.

@@ -3,7 +3,9 @@
 ## 2026-12-25: Birds and deck clutter on for computers
 
 - `CITY_LIFE_DEFAULT` in `cityLife/extract.ts`: on for computers, off on touch devices until a real phone was tried. Timed with
-  `scripts/perf/city-life-ab.mjs` on an M4 Pro: TIMING_HERE.
+  `scripts/perf/city-life-ab.mjs` on an M4 Pro (two runs, two
+  busy canal places, 1512x900 at pixel ratio 2): main thread -0.1 to 0.3 ms, graphics -0.29 to 0.09 ms, at most 0.35 ms together. The bar was 0.5.
+  The Mac was busy with its own indexing (load 13 to 18), so read it as "too small to see", not as an exact number.
 - At most 30,000 triangles in the busy centre (36 things near one view), a median of 6,400 for the birds alone.
 
 ## 2026-12-25: The first scanned statue, Hildo Krop's "Hands of the creator"
