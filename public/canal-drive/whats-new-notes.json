@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Doors for Magna Plaza and 71 more buildings",
+      "text": "The black street door of Magna Plaza has glass doors now, and its cellar windows have bars. The Waag, the Beurs van Berlage, the Raadhuisstraat arcade and 68 more buildings got their missing door panels, panes or bars from street photos too.",
+      "where": [
+        4.89068,
+        52.37346
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-magna-plaza-doors-before.jpg",
+          "alt": "Magna Plaza with a flat black street door and black cellar windows",
+          "caption": "Magna Plaza — Before",
+          "guard": {
+            "target": [
+              0.625,
+              0.42,
+              0.055,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-magna-plaza-doors-after.jpg",
+          "alt": "The same front with glass double doors and barred cellar windows",
+          "caption": "Magna Plaza — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "No more black doorways on 43 buildings",
       "text": "Many hand-made buildings had doors and basement windows that were only a black hole. On the 43 that riders pass most, 102 doorways now have leaves, panels and handles, and 135 basement windows have bars or panes, as the street photos show. The telephone exchange on the Spuistraat, the Droogbak, the Trippenhuis and the city hall are among them. More buildings follow.",
       "where": [
