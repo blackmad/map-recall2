@@ -857,18 +857,18 @@
       "dateSource": "asset-update"
     },
     "badhuistheater": {
-      "updatedAt": "2026-12-13T21:29:44.573Z",
-      "version": "eca9998fbd7d13a4",
+      "updatedAt": "2026-12-25T11:05:08.076Z",
+      "version": "eaa297b32a1ce3b8",
       "dateSource": "asset-update"
     },
     "badhuistheater.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.517Z",
-      "version": "d6a1c4531a273e9c",
+      "updatedAt": "2026-12-25T11:02:23.032Z",
+      "version": "6cc00feb11242a88",
       "dateSource": "asset-update"
     },
     "badhuistheater.lod2": {
-      "updatedAt": "2026-12-13T22:08:59.340Z",
-      "version": "efb045664d721a80",
+      "updatedAt": "2026-12-25T11:02:23.032Z",
+      "version": "2d8a17403e0f3e3a",
       "dateSource": "asset-update"
     },
     "banana-bar": {
@@ -1902,8 +1902,8 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-23T06:30:13.748Z",
-      "version": "50cd330ec74d38c7",
+      "updatedAt": "2026-12-25T11:02:14.448Z",
+      "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod2": {
@@ -15592,13 +15592,13 @@
       "dateSource": "asset-update"
     },
     "singel-387-401.lod1": {
-      "updatedAt": "2026-12-25T08:34:36.720Z",
-      "version": "5daaf7e21ac46e4f",
+      "updatedAt": "2026-12-25T11:02:15.760Z",
+      "version": "e0e286d001b6ec87",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod2": {
-      "updatedAt": "2026-12-25T08:34:38.268Z",
-      "version": "c15d4809866fd268",
+      "updatedAt": "2026-12-25T11:02:15.760Z",
+      "version": "da6750ee83e2170c",
       "dateSource": "asset-update"
     },
     "singel-480-500": {

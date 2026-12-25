@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {test} from 'node:test';
 import * as T from 'three';
-import {isConfirmed, overDebt, type ConfirmedBlank} from './blank-walls';
+import {isConfirmed, overDebt, seen, type ConfirmedBlank} from './blank-walls';
 import {rowOpenings} from '../../src/canalRecall/landmarks/wallOpenings';
 import {addWallWindows, openingParts, wallWindowsFile, type WallWindowsFile} from './wall-windows';
 import {allSpecs, ROOT} from '../lib/placedFootprints';
@@ -22,6 +22,12 @@ test('a photo confirms the wall it shows, not the next one', () => {
 test('the debt may fall; a new model has none', () => {
   assert.ok(!overDebt(100, 100)); assert.ok(!overDebt(20, 100)); assert.ok(overDebt(160, 100));
   assert.ok(overDebt(45, undefined)); assert.ok(!overDebt(0, undefined));
+});
+
+test('a big wall across the water counts as seen from afar, a small one there does not', () => {
+  const spec = allSpecs().find(s => s.id === 'zeeburgerdijk-59-109')!, back = {bearingDeg: 359.4, widthM: 109.8, heightM: 9.8, areaM2: 1070, bottomM: 0, centre: [0, 4.9, 0] as [number, number, number]};
+  const [big, small] = seen(spec, [4.935719, 52.366301], [back, {...back, areaM2: 100}]);
+  assert.ok(big.far && big.seenM >= 40); assert.ok(!small.far && small.seenM < 8);
 });
 
 test('a row spreads its openings over its part of the wall and repeats per storey', () =>

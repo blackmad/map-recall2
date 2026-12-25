@@ -1477,15 +1477,16 @@
     }
   },
   "badhuistheater": {
-    "sourceHash": "eca9998fbd7d13a4",
+    "sourceHash": "eaa297b32a1ce3b8",
     "buildVersion": 2,
-    "bytes": 40584,
-    "triangles": 779,
+    "bytes": 53908,
+    "triangles": 2395,
     "lod2": {
-      "sourceHash": "eca9998fbd7d13a4",
+      "sourceHash": "eaa297b32a1ce3b8",
       "buildVersion": 6,
-      "bytes": 5744,
-      "triangles": 126
+      "bytes": 8716,
+      "triangles": 179,
+      "cap": 180
     }
   },
   "cinecenter": {

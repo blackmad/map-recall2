@@ -194,6 +194,64 @@
     },
     {
       "date": "2026-12-23",
+      "title": "The corner of the Spiegelgracht gets its windows",
+      "text": "The corner house had a tall blank brick wall on its side street. It now has paired windows, a round window, a stoop and a white shop corner, all measured from street photos.",
+      "where": [
+        4.887103,
+        52.362337
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-spiegelgracht-corner-before.jpg",
+          "alt": "A corner house with a tall brick side wall without any windows",
+          "caption": "Spiegelgracht — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0,
+              0.4,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-spiegelgracht-corner-after.jpg",
+          "alt": "The same corner with tall white windows, a round window and a white shop front around the corner",
+          "caption": "Spiegelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Badhuistheater looks like the old bathhouse",
+      "text": "The round bathhouse on the Boerhaaveplein had two black holes for doors and letters floating in front of its roof. It now has its dark red doors, wide window, white rings of small windows, slate roof and chimney.",
+      "where": [
+        4.912793,
+        52.359622
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-badhuistheater-before.jpg",
+          "alt": "A brick building with two black openings and large letters hanging in front of the roof",
+          "caption": "Boerhaaveplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0,
+              0.75,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-badhuistheater-after.jpg",
+          "alt": "A low brick building with dark red doors, a white window, a red lettered sign and two white rings under a slate roof",
+          "caption": "Boerhaaveplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
       "where": [

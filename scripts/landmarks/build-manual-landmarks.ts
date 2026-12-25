@@ -705,6 +705,7 @@ import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
+import {buildBadhuistheater} from './badhuistheater-builder';
 import {buildHuizeLydia} from './huize-lydia-builder';
 import {buildMicropiaLedenlokalen} from './micropia-ledenlokalen-builder';
 import {buildVanGoghMuseum} from './van-gogh-museum-builder';
@@ -1673,7 +1674,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='amsterdam-pipe-museum')buildCanalCollectionLandmark(id,w,d,helpers);
     else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);
     else if(id==='vredeskerk')buildNeoChurchLandmark(id,w,d,helpers);
-    else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
+    else if(id==='badhuistheater')buildBadhuistheater(helpers);
+    else if(['cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
     else if(id==='lab111')buildLab111(w,d,helpers);
     else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
     else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
