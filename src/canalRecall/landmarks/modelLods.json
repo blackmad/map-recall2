@@ -4606,13 +4606,13 @@
   }
  },
  "roeterseiland-rec-a": {
-  "sourceHash": "e256d7ec99f2dd73",
+  "sourceHash": "34319fcc89cd08ba",
   "buildVersion": 3,
-  "bytes": 329968,
-  "triangles": 23785,
+  "bytes": 328476,
+  "triangles": 23763,
   "far": true,
   "lod2": {
-   "sourceHash": "e256d7ec99f2dd73",
+   "sourceHash": "34319fcc89cd08ba",
    "buildVersion": 6,
    "bytes": 19060,
    "triangles": 696,
@@ -5974,16 +5974,16 @@
   }
  },
  "oude-turfmarkt-139": {
-  "sourceHash": "2644573e09ab749b",
+  "sourceHash": "342b4e4034ccb7db",
   "buildVersion": 3,
-  "bytes": 199500,
-  "triangles": 12480,
+  "bytes": 198752,
+  "triangles": 12429,
   "far": true,
   "lod2": {
-   "sourceHash": "2644573e09ab749b",
+   "sourceHash": "342b4e4034ccb7db",
    "buildVersion": 6,
-   "bytes": 25124,
-   "triangles": 845,
+   "bytes": 25268,
+   "triangles": 856,
    "cap": 800
   }
  },
@@ -6128,14 +6128,14 @@
   }
  },
  "sint-nicolaaslyceum": {
-  "sourceHash": "c0cf1d48e08dbc53",
+  "sourceHash": "50f74c29acf8cf1d",
   "buildVersion": 2,
-  "bytes": 85220,
-  "triangles": 4854,
+  "bytes": 86604,
+  "triangles": 4865,
   "lod2": {
-   "sourceHash": "c0cf1d48e08dbc53",
+   "sourceHash": "50f74c29acf8cf1d",
    "buildVersion": 6,
-   "bytes": 15120,
+   "bytes": 15112,
    "triangles": 591,
    "cap": 600
   }

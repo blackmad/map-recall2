@@ -35,16 +35,24 @@ export function panelRects(s: number, y: number, w: number, h: number, leaves: n
 export function streetDoor(K: FrontKit, b: BuildingTools, S: Sec, s: number, y: number, w: number, h: number, look: DoorLook, o: DoorOpts = {}) {
   if (look.leaf === S.F.c) throw Error('streetDoor: the leaf has the colour of the wall round it');
   const depth = o.depth ?? 0.24, n = o.leaves ?? 1, fw = 0.08, f = K.faceFrame(S, -depth), glass = look.glass ?? 'glass';
-  K.opening(S, s, y, w, h, {back: look.leaf, frame: look.frame, depth, edge: 0, ...(o.rise ? {rise: o.rise} : {})});
+  K.opening(S, s, y, w, h, {back: o.glazed ? glass : look.leaf, frame: look.frame, depth, edge: 0, ...(o.rise ? {rise: o.rise} : {})});
   const hr = h - (o.rise ?? 0);
   for (const sd of [-1, 1]) ledgeStrip(b, f, s + sd * (w - fw) / 2, y, fw, hr, 0.1, look.frame);
   if (!o.rise) ledgeStrip(b, f, s, y + h - fw, w - 2 * fw, fw, 0.1, look.frame);
   const shares = o.panels ?? [0.3, 0.7], rects = panelRects(s, y, w, hr, n, shares, fw);
-  rects.forEach(([t, py, pw, ph], i) => ledgeStrip(b, f, t, py, pw, ph, 0.045, o.glazed && i % shares.length === shares.length - 1 ? glass : look.panel));
+  // a glazed door is glass behind its rails: the pane is the back of the opening, the leaf stands 5 cm in front of it
+  const pane = o.glazed ? rects[shares.length - 1] : null, lead = pane ? 0.05 : 0;
+  if (pane) {
+    const [, py, pw, ph] = pane, solid = py - y, stile = (w - 2 * fw) / n - pw;
+    ledgeStrip(b, f, s, y, w - 2 * fw, solid, lead, look.leaf);
+    ledgeStrip(b, f, s, py + ph, w - 2 * fw, y + hr - fw - py - ph, lead, look.leaf);
+    for (let i = 0; i < n; i++) for (const sd of [-1, 1]) ledgeStrip(b, f, rects[i * shares.length][0] + sd * (pw + stile / 2) / 2, py, stile / 2, ph, lead, look.leaf);
+  }
+  rects.forEach(([t, py, pw, ph], i) => { if (!pane || i % shares.length < shares.length - 1) ledgeStrip(b, f, t, py, pw, ph, 0.045 + lead, look.panel); });
   const lw = (w - 2 * fw) / n;
-  for (let i = 1; i < n; i++) ledgeStrip(b, f, s - w / 2 + fw + lw * i, y + 0.02, 0.05, hr - fw - 0.02, 0.07, look.leaf);       // the cover strip where two leaves meet
+  for (let i = 1; i < n; i++) ledgeStrip(b, f, s - w / 2 + fw + lw * i, y + 0.02, 0.05, hr - fw - 0.02, 0.07 + lead, look.leaf);       // the cover strip where two leaves meet
   const hs = n === 1 ? s + w / 2 - fw - 0.07 : s + 0.08;
-  slab(b, f, hs, y + Math.min(1.0, hr * 0.5), 0.05, 0.16, 0.12, look.metal);
+  slab(b, f, hs, y + Math.min(1.0, hr * 0.5), 0.05, 0.16, 0.12 + lead, look.metal);
   if (!o.light) return;
   const {h: lh, pattern = 'plain', rise} = o.light, ly = y + h + 0.08, lr = lh - (rise ?? 0);
   K.opening(S, s, ly, w, lh, {frame: look.frame, back: glass, depth, edge: 0.07, ...(rise ? {rise} : {})});

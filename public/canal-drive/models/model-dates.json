@@ -1962,8 +1962,8 @@
       "dateSource": "asset-update"
     },
     "binnengasthuis-kloveniersburgwal.lod2": {
-      "updatedAt": "2026-12-25T17:46:55.788Z",
-      "version": "0242cbef308ffad0",
+      "updatedAt": "2026-12-25T17:48:50.092Z",
+      "version": "530b69cc93b9dc47",
       "dateSource": "asset-update"
     },
     "binnenkant-18-26": {
@@ -14262,18 +14262,18 @@
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139": {
-      "updatedAt": "2026-12-25T17:33:36.840Z",
-      "version": "2644573e09ab749b",
+      "updatedAt": "2026-12-25T17:53:11.520Z",
+      "version": "342b4e4034ccb7db",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod1": {
-      "updatedAt": "2026-12-25T17:46:39.752Z",
-      "version": "17eb820bfac2ba8e",
+      "updatedAt": "2026-12-25T17:54:05.120Z",
+      "version": "999f052a0e20b880",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod2": {
-      "updatedAt": "2026-12-25T17:46:57.936Z",
-      "version": "e4950d8ade6d82b2",
+      "updatedAt": "2026-12-25T17:54:11.396Z",
+      "version": "d2ad61c138dfd793",
       "dateSource": "asset-update"
     },
     "oude-waal-13-16": {
@@ -16362,13 +16362,13 @@
       "dateSource": "asset-update"
     },
     "roeterseiland-rec-a": {
-      "updatedAt": "2026-12-25T17:43:11.264Z",
-      "version": "e256d7ec99f2dd73",
+      "updatedAt": "2026-12-25T11:13:12.110Z",
+      "version": "34319fcc89cd08ba",
       "dateSource": "asset-update"
     },
     "roeterseiland-rec-a.lod1": {
-      "updatedAt": "2026-12-25T17:46:39.320Z",
-      "version": "d2b8ccafa335c1df",
+      "updatedAt": "2026-12-25T11:13:25.338Z",
+      "version": "29cb005b901c5eb2",
       "dateSource": "asset-update"
     },
     "roeterseiland-rec-a.lod2": {
@@ -17557,18 +17557,18 @@
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum": {
-      "updatedAt": "2026-12-25T17:43:12.060Z",
-      "version": "c0cf1d48e08dbc53",
+      "updatedAt": "2026-12-25T17:57:28.280Z",
+      "version": "50f74c29acf8cf1d",
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum.lod1": {
-      "updatedAt": "2026-12-25T17:46:39.912Z",
-      "version": "4e474ac38d723420",
+      "updatedAt": "2026-12-25T17:57:39.764Z",
+      "version": "c0abf46b8c8cda92",
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum.lod2": {
-      "updatedAt": "2026-12-23T04:32:13.572Z",
-      "version": "f9fdf22912d8fa85",
+      "updatedAt": "2026-12-25T17:57:44.672Z",
+      "version": "5490cbd850348d99",
       "dateSource": "asset-update"
     },
     "sint-olofskapel": {

@@ -58896,18 +58896,18 @@
         "depthMetres": 144.22797775268555,
         "depthCoverage": 1.1085932186985823
       },
-      "triangles": 38376,
-      "bytes": 494812,
+      "triangles": 38386,
+      "bytes": 494992,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e256d7ec99f2dd73",
+        "sourceHash": "3f6f4f86b0f9164e",
         "buildVersion": 3,
-        "bytes": 329968,
-        "triangles": 23785,
+        "bytes": 329784,
+        "triangles": 23770,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e256d7ec99f2dd73",
+        "sourceHash": "3f6f4f86b0f9164e",
         "buildVersion": 6,
         "bytes": 19060,
         "triangles": 696,
@@ -93309,21 +93309,21 @@
         "depthMetres": 101.03506469726562,
         "depthCoverage": 1.0093413056669893
       },
-      "triangles": 35471,
-      "bytes": 489700,
+      "triangles": 35495,
+      "bytes": 490236,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2644573e09ab749b",
+        "sourceHash": "342b4e4034ccb7db",
         "buildVersion": 3,
-        "bytes": 199500,
-        "triangles": 12480,
+        "bytes": 198752,
+        "triangles": 12429,
         "far": true
       },
       "lod2": {
-        "sourceHash": "2644573e09ab749b",
+        "sourceHash": "342b4e4034ccb7db",
         "buildVersion": 6,
-        "bytes": 25124,
-        "triangles": 845,
+        "bytes": 25268,
+        "triangles": 856,
         "cap": 800
       }
     },
@@ -98279,19 +98279,19 @@
         "depthMetres": 62,
         "depthCoverage": 0.98256735340729
       },
-      "triangles": 19768,
-      "bytes": 245000,
+      "triangles": 19808,
+      "bytes": 246780,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c0cf1d48e08dbc53",
+        "sourceHash": "50f74c29acf8cf1d",
         "buildVersion": 2,
-        "bytes": 85220,
-        "triangles": 4854
+        "bytes": 86604,
+        "triangles": 4865
       },
       "lod2": {
-        "sourceHash": "c0cf1d48e08dbc53",
+        "sourceHash": "50f74c29acf8cf1d",
         "buildVersion": 6,
-        "bytes": 15120,
+        "bytes": 15112,
         "triangles": 591,
         "cap": 600
       }

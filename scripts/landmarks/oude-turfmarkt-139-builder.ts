@@ -60,7 +60,7 @@ const ZONES: FrontZone[] = [
   // them as the photos show (a zone cut through these concave pieces left 3DBAG walls overlapping by 2 cm, a z-fight)
 ];
 /**
- * Cuts every roof ring back to `d` behind each measured front over that front's length, so a 3DBAG wall that bulges up to
+ * Cuts every roof ring back to `d` behind each measured front over that front's length (0.65 m: the space of its reveals and doors), so a 3DBAG wall that bulges up to
  * 0.28 m outside the BAG chord (the St. Bernardus front) never stands within centimetres of the front wall or an opening's
  * back. Outside a front's length the ring is kept as it is.
  */
@@ -81,7 +81,7 @@ function trimBehindFronts(rings: Ring3[], chords: Chord[], d: number): Ring3[] {
 }
 const area = (r: Ring3) => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[2] - q[0] * p[2]; }, 0) / 2;
 /** The massing rings after the trims and caps (exported for the geometry check). */
-export const massingRings = (lifted: Ring3[]) => capRoofsUnderFronts(trimBehindFronts(lifted, [PAV_N, WING_N, CENTRE, WING_S, PAV_S, UVA, BERN], 0.08), ZONES);
+export const massingRings = (lifted: Ring3[]) => capRoofsUnderFronts(trimBehindFronts(lifted, [PAV_N, WING_N, CENTRE, WING_S, PAV_S, UVA, BERN], 0.65), ZONES);
 export const liftedRoofs = () => source.roofs.filter(r => r.length === 1).map(r => r[0] as Ring3).filter(r => Math.max(...r.map(p => p[1])) > 1.0).map(r => r.map(p => [p[0], Math.max(0.1, p[1]), p[2]] as [number, number, number]));
 function massing(b: BuildingTools) {
   const outer = source.roofs.filter(r => r.length === 1).map(r => r[0] as Ring3);
@@ -257,11 +257,11 @@ function dnb(K: FrontKit, b: BuildingTools) {
   wing(K, b, WING_S);
   pavilion(K, b, PAV_S, false);
   // returns where the pavilions and the centre stand forward of the wings
-  K.endCap(PAV_N, chordLength(PAV_N), 0, 18.2, 'stone', 1, -0.4);
+  K.endCap(PAV_N, chordLength(PAV_N), 0, 18.2, 'stone', 1, -0.75);
   K.endCap(CENTRE, 0, 0, 18.2, 'stone', -1, -0.8);
   K.endCap(CENTRE, chordLength(CENTRE), 0, 18.2, 'stone', 1, -0.8);
-  K.endCap(PAV_S, 0, 0, 18.2, 'stone', -1, -0.4);
-  K.endCap(PAV_N, 0, 0, 18.2, 'stone', -1, 0);
+  K.endCap(PAV_S, 0, 0, 18.2, 'stone', -1, -0.75);
+  K.endCap(PAV_N, 0, 0, 18.2, 'stone', -1, -0.75);
 }
 
 // ---- three Vingboons houses under one cornice: the University of Amsterdam front -------------------------------------------
@@ -280,7 +280,7 @@ function uva(K: FrontKit, b: BuildingTools) {
   // white entablature with the frieze and the straight cornice (the UNIVERSITEIT VAN AMSTERDAM letters are skipped: too small)
   K.coping(S, 15.3, 1.5, 0.12, 'gold', 0.05, L);
   K.coping(S, 16.8, 0.8, 0.5, 'gold', 0.05, L);
-  K.endCap(UVA, 0, 0, 17.6, 'brick', -1, 0);
+  K.endCap(UVA, 0, 0, 17.6, 'brick', -1, -0.75);
   K.along(UVA, 0.05, L - 0.05, [[OFF + 0.4, 17.6], [-9.0, 19.8], [-9.0, 17.5], [OFF + 0.4, 17.5]], 'slate');   // the slate slope over the cornice
 }
 
@@ -346,7 +346,7 @@ function bernardus(K: FrontKit, b: BuildingTools) {
   K.coping(G, 13.8, 0.35, 0.3, 'gold');
   K.coping(S, 13.8, 0.35, 0.3, 'gold');
   K.along(BERN, 0.05, L - 0.05, [[OFF + 0.2, 14.05], [-6.0, 17.1], [-6.0, 13.75], [OFF + 0.2, 13.75]], 'slate');
-  K.endCap(BERN, L, 0, 13.8, 'red', 1, -0.6);
+  K.endCap(BERN, L, 0, 13.8, 'red', 1, -0.75);
 }
 
 /** Brick runs of a band at height y..y+h between the section's cut openings (each opening widened by `gap`). */
