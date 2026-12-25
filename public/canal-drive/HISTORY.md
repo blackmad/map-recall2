@@ -14,6 +14,8 @@
 - **Awnings:** 60 flat awnings are shallower; 35 of them had no name anywhere, and an awning now carries the name when the board has none.
 - **Hotel V:** a lobby in the model and four live bays (`hotel-v-frederiksplein-retail-bays.json`). An ordinary hotel keeps plain house windows, as before.
 - The corner beside Suunsu is The Health House (street photo 2025).
+- **Homes' doors on a wall without a shopfront** (`threeBuildingMesh.ts` `homeDoorsAlone`): The Health House now ends before its side wall, and the
+  stairs' door there went with the front. A homes' door no front holds is drawn in its own street wall. `check:home-doors` 9 to 6 missing (limit 8 to 6).
 ## HEMA on the Ferdinand Bolstraat, two blocks on the Bos en Lommerweg (2026-12-23)
 
 - **Ferdinand Bolstraat 93** (0363100012233666, 1938, `ferdinand-bolstraat-93-builder.ts`): the canopy curves round the cut-off corner. Its depth comes

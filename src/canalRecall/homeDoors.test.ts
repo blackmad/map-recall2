@@ -2,9 +2,11 @@
 //   node --import tsx --test src/canalRecall/homeDoors.test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, HOME_PORCHES, piecesBeside, placeShopDoor, planHomeDoors, porchForm, sameDoors, type AddressUnit } from './homeDoors.js';
+import { doorsInWall, HOME_DOOR, homeDoorHex, homeDoorsEnabled, layHomeDoors, HOME_PORCHES, piecesBeside, placeShopDoor, planHomeDoors, porchForm, sameDoors, type AddressUnit } from './homeDoors.js';
 import { retailDoor, retailFrontTris, retailWindowBays, wallDoorTris } from './retailFront.js';
 import { RETAIL_TEMPLATES } from './retailTemplates.js';
+import { buildFeatureChunk, ORIGIN, type Feature } from './threeBuildingFeatures.js';
+import { frontProbe, type FrontProbeRec } from './threeBuildingMesh.js';
 
 const S = 'Ceintuurbaan', home = (nr: number, t?: number, street = S): AddressUnit => ({ street, nr, use: 'woonfunctie', t }), shop = (nr: number, t?: number): AddressUnit => ({ street: S, nr, use: 'winkelfunctie', t });
 
@@ -154,4 +156,29 @@ test('one stair at a party wall read from both neighbours is one door; two real 
   assert.deepEqual(sameDoors([stair('tulp', 0, 0.2), stair('klein', 0.6, 0.5)]), [0]);
   assert.deepEqual(sameDoors([{ pand: 'a', x: 0, y: 0, inM: 0.6 }, { pand: 'b', x: 1.35, y: 0, inM: 0.6 }]), []);
   assert.deepEqual(sameDoors([{ pand: 'a', x: 0, y: 0, inM: 0.6 }, { pand: 'a', x: 1, y: 0, inM: 1.6 }]), []);
+});
+
+test('a homes\' door in a wall without a shopfront stands there on its own, the wall cut behind it (The Health House, Ferdinand Bolstraat 90)', () => {
+  const kx = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), ll = (x: number, y: number): [number, number] => [ORIGIN.lng + x / kx, ORIGIN.lat + y / 110_540];
+  // A shop of 9 m in the middle of a wall of 16 m; the stairs in the side wall round the corner.
+  const pand = (doors: unknown[]): Feature => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(16, 0), ll(16, 12), ll(0, 12), ll(0, 0)]] },
+    properties: { id: 'corner', height: 13, minHeight: 0, constructionYear: 1895, shopTemplate: ['drugstore', ...ll(8, 0), 'THE HEALTH HOUSE'], ...(doors.length ? { shopHomeDoors: doors } : {}) } });
+  const build = (doors: unknown[]) => {
+    const seen: FrontProbeRec[] = [];
+    frontProbe.sink = r => { seen.push(r); };
+    try { return { chunk: buildFeatureChunk([pand(doors)], 'photo', 'walls'), home: seen.find(r => r.home)?.home }; } finally { frontProbe.sink = undefined; }
+  };
+  const bare = build([]), side = build([[...ll(16, 8), 0, '#23252a']]), far = build([[...ll(60, 8), 0, '#23252a']]);
+  assert.equal(side.home?.alone, 1);
+  assert.ok(side.chunk.vertexCount > bare.chunk.vertexCount);
+  assert.equal(far.home?.alone, undefined, 'a door 44 m off stands on no wall of this house');
+  assert.equal(far.chunk.vertexCount, bare.chunk.vertexCount);
+});
+
+test('two doors in one wall without a front keep clear of each other and of its ends', () => {
+  const bays = doorsInWall(6, [{ along: -0.4 }, { along: 0.5 }, { along: 5.9, leaves: 2 }]);
+  assert.equal(bays.length, 3);
+  assert.ok(bays[0].a0 >= HOME_DOOR.postM - 1e-9 && bays[2].a1 <= 6 - HOME_DOOR.postM + 1e-9);
+  for (let i = 1; i < 3; i++) assert.ok(bays[i].a0 >= bays[i - 1].a1 + 2 * HOME_DOOR.postM - 1e-9);
+  assert.equal(doorsInWall(0.9, [{ along: 0.4 }]).length, 0, 'no room');
 });
