@@ -1662,8 +1662,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord": {
-      "updatedAt": "2026-12-23T00:02:40.967Z",
-      "version": "a6a107d407589594",
+      "updatedAt": "2026-12-25T09:59:35.111Z",
+      "version": "13e917e15c925598",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord.lod1": {
@@ -1677,8 +1677,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost": {
-      "updatedAt": "2026-12-23T06:45:28.075Z",
-      "version": "7551cb65001e79a0",
+      "updatedAt": "2026-12-25T09:59:35.211Z",
+      "version": "4bbd11d4de0dd26b",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost.lod1": {
@@ -1897,8 +1897,8 @@
       "dateSource": "asset-update"
     },
     "breitner-tower": {
-      "updatedAt": "2026-12-23T06:17:18.504Z",
-      "version": "3f93f1ca1707c283",
+      "updatedAt": "2026-12-25T09:47:14.228Z",
+      "version": "180c11010457ffba",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
@@ -2472,8 +2472,8 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod2": {
-      "updatedAt": "2026-12-25T08:29:23.518Z",
-      "version": "adbf56a6a5095430",
+      "updatedAt": "2026-12-25T09:41:27.187Z",
+      "version": "b9cfb98340ea647e",
       "dateSource": "asset-update"
     },
     "conservatorium": {
@@ -19587,8 +19587,8 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod1": {
-      "updatedAt": "2026-12-25T08:29:22.638Z",
-      "version": "94762107b0a2cccc",
+      "updatedAt": "2026-12-25T09:41:27.187Z",
+      "version": "df7b1022b75b7640",
       "dateSource": "asset-update"
     },
     "metro-mauritskade": {
@@ -20022,28 +20022,28 @@
       "dateSource": "asset-update"
     },
     "bee-105-119": {
-      "updatedAt": "2026-12-23T07:00:30.509Z",
-      "version": "5e633c7e0c0bdb94",
+      "updatedAt": "2026-12-25T09:46:47.898Z",
+      "version": "4c077769c35dd64a",
       "dateSource": "asset-update"
     },
     "bee-105-119.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.185Z",
-      "version": "9c3e468224b80593",
+      "updatedAt": "2026-12-25T09:46:54.478Z",
+      "version": "ff62148eac8cd597",
       "dateSource": "asset-update"
     },
     "bee-105-119.lod2": {
-      "updatedAt": "2026-12-23T07:04:56.401Z",
-      "version": "3d3fae61de471b20",
+      "updatedAt": "2026-12-25T09:46:56.882Z",
+      "version": "69a5221b412434a3",
       "dateSource": "asset-update"
     },
     "bee-11-13": {
-      "updatedAt": "2026-12-23T07:00:26.777Z",
-      "version": "148f99384383f587",
+      "updatedAt": "2026-12-25T09:47:43.178Z",
+      "version": "89cb2f0d78ec2b25",
       "dateSource": "asset-update"
     },
     "bee-11-13.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.845Z",
-      "version": "ed828e196d4b3517",
+      "updatedAt": "2026-12-25T09:48:23.822Z",
+      "version": "3f3c9d5ff966b4b5",
       "dateSource": "asset-update"
     },
     "bee-11-13.lod2": {
@@ -20112,13 +20112,13 @@
       "dateSource": "asset-update"
     },
     "bee-23-27": {
-      "updatedAt": "2026-12-23T06:56:18.977Z",
-      "version": "49515ca10b364e61",
+      "updatedAt": "2026-12-25T09:48:07.022Z",
+      "version": "73c2901d6914bad1",
       "dateSource": "asset-update"
     },
     "bee-23-27.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.961Z",
-      "version": "6b735fa1f8f44eab",
+      "updatedAt": "2026-12-25T09:48:23.926Z",
+      "version": "2ae2d09d161b047f",
       "dateSource": "asset-update"
     },
     "bee-23-27.lod2": {
@@ -20172,33 +20172,33 @@
       "dateSource": "asset-update"
     },
     "bee-81-91": {
-      "updatedAt": "2026-12-23T07:00:24.665Z",
-      "version": "4d032e297044eafa",
+      "updatedAt": "2026-12-25T09:46:47.646Z",
+      "version": "09f673105384b427",
       "dateSource": "asset-update"
     },
     "bee-81-91.lod1": {
-      "updatedAt": "2026-12-23T07:03:13.897Z",
-      "version": "e21637bbfcb7a23c",
+      "updatedAt": "2026-12-25T09:46:54.218Z",
+      "version": "3bbdbdb3152498e8",
       "dateSource": "asset-update"
     },
     "bee-81-91.lod2": {
-      "updatedAt": "2026-12-23T07:04:54.361Z",
-      "version": "215e0e296203e7be",
+      "updatedAt": "2026-12-25T09:46:55.514Z",
+      "version": "0dabd32f77719d94",
       "dateSource": "asset-update"
     },
     "bee-93-103": {
-      "updatedAt": "2026-12-23T07:00:39.333Z",
-      "version": "1eaf643a159d7073",
+      "updatedAt": "2026-12-25T09:46:47.794Z",
+      "version": "c5cc24691543386d",
       "dateSource": "asset-update"
     },
     "bee-93-103.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.045Z",
-      "version": "0b0aa243817fb3c0",
+      "updatedAt": "2026-12-25T09:46:54.354Z",
+      "version": "c7fb7e596aeee64b",
       "dateSource": "asset-update"
     },
     "bee-93-103.lod2": {
-      "updatedAt": "2026-12-23T07:04:55.405Z",
-      "version": "a2c5b3a934ea3bb4",
+      "updatedAt": "2026-12-25T09:46:56.258Z",
+      "version": "6b9c1fdaf24b18d2",
       "dateSource": "asset-update"
     },
     "bee-96-86": {
@@ -20557,13 +20557,13 @@
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod1": {
-      "updatedAt": "2026-12-23T07:03:05.117Z",
-      "version": "71b4b69ca0a72451",
+      "updatedAt": "2026-12-25T09:41:27.167Z",
+      "version": "e87764fc35c9e58b",
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod2": {
-      "updatedAt": "2026-12-23T07:03:50.265Z",
-      "version": "77c2ed647aa32c6a",
+      "updatedAt": "2026-12-25T09:41:27.167Z",
+      "version": "9b30ddf5b020390f",
       "dateSource": "asset-update"
     },
     "clercq-52-66": {
@@ -21412,18 +21412,18 @@
       "dateSource": "asset-update"
     },
     "sar-56-68": {
-      "updatedAt": "2026-12-23T06:56:13.141Z",
-      "version": "a46b08e9bdc90441",
+      "updatedAt": "2026-12-25T09:37:49.558Z",
+      "version": "d18610a36e27f668",
       "dateSource": "asset-update"
     },
     "sar-56-68.lod1": {
-      "updatedAt": "2026-12-23T07:03:10.285Z",
-      "version": "4d2c4e95592be57a",
+      "updatedAt": "2026-12-25T09:58:54.855Z",
+      "version": "2ad8582c8bdc8211",
       "dateSource": "asset-update"
     },
     "sar-56-68.lod2": {
-      "updatedAt": "2026-12-23T07:04:26.317Z",
-      "version": "1f3a5e585e31e2ee",
+      "updatedAt": "2026-12-25T09:58:54.855Z",
+      "version": "2836993499230a2b",
       "dateSource": "asset-update"
     },
     "spa-11-13": {
@@ -21652,13 +21652,13 @@
       "dateSource": "asset-update"
     },
     "wet-113-129.lod1": {
-      "updatedAt": "2026-12-23T07:03:08.953Z",
-      "version": "063971e01734f2c3",
+      "updatedAt": "2026-12-25T09:41:27.415Z",
+      "version": "f9d7838157f06ed1",
       "dateSource": "asset-update"
     },
     "wet-113-129.lod2": {
-      "updatedAt": "2026-12-23T07:04:18.081Z",
-      "version": "a057f2bd5a5a34e6",
+      "updatedAt": "2026-12-25T09:41:27.415Z",
+      "version": "c0d006c9ef804b5c",
       "dateSource": "asset-update"
     },
     "wet-131-147": {
@@ -21804,36 +21804,6 @@
     "zee-43-49.lod2": {
       "updatedAt": "2026-12-22T18:37:59.937Z",
       "version": "a6903bc136953a7c",
-      "dateSource": "asset-update"
-    },
-    "zee-56-68": {
-      "updatedAt": "2026-12-22T18:37:18.925Z",
-      "version": "c56113f2ce6246c3",
-      "dateSource": "asset-update"
-    },
-    "zee-56-68.lod1": {
-      "updatedAt": "2026-12-22T18:37:36.521Z",
-      "version": "82b08922cd6b283c",
-      "dateSource": "asset-update"
-    },
-    "zee-56-68.lod2": {
-      "updatedAt": "2026-12-22T18:38:00.461Z",
-      "version": "fe0e6f57ef28ed8e",
-      "dateSource": "asset-update"
-    },
-    "zee-72-82": {
-      "updatedAt": "2026-12-22T18:37:18.925Z",
-      "version": "ee0381d6bc80c90b",
-      "dateSource": "asset-update"
-    },
-    "zee-72-82.lod1": {
-      "updatedAt": "2026-12-22T18:37:36.609Z",
-      "version": "9d2e0175c83b73ce",
-      "dateSource": "asset-update"
-    },
-    "zee-72-82.lod2": {
-      "updatedAt": "2026-12-22T18:38:00.921Z",
-      "version": "761233cef15216fa",
       "dateSource": "asset-update"
     }
   }

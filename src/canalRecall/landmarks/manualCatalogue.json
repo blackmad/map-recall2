@@ -341752,54 +341752,6 @@
         [
           [
             [
-              4.9458741,
-              52.3671848
-            ],
-            [
-              4.9458565,
-              52.3671847
-            ],
-            [
-              4.9458563,
-              52.3672005
-            ],
-            [
-              4.9458561,
-              52.3672095
-            ],
-            [
-              4.945856,
-              52.3672241
-            ],
-            [
-              4.9455743,
-              52.3672229
-            ],
-            [
-              4.9455778,
-              52.3670006
-            ],
-            [
-              4.9455988,
-              52.3670007
-            ],
-            [
-              4.9456528,
-              52.3670011
-            ],
-            [
-              4.9458752,
-              52.3670025
-            ],
-            [
-              4.9458741,
-              52.3671848
-            ]
-          ]
-        ],
-        [
-          [
-            [
               4.946615,
               52.3670057
             ],
@@ -343239,6 +343191,8 @@
   },
   {
     "id": "zeeburgerdijk-1914-west",
+    "status": "held",
+    "heldReason": "Superseded by `zee-27-41`, the same houses measured front by front: slate roofs, the twin gable, live shops (2026-12-25). Beside the street photo the row was closer; the GLB stays in git.",
     "name": "Zeeburgerdijk: row of 1914, west part",
     "modelUrl": "./models/zeeburgerdijk-1914-west.glb",
     "suppressOsmIds": [
@@ -343391,6 +343345,8 @@
   },
   {
     "id": "zeeburgerdijk-1914-midden",
+    "status": "held",
+    "heldReason": "Superseded by `zee-27-41`, the same houses measured front by front: slate roofs, the twin gable, live shops (2026-12-25). Beside the street photo the row was closer; the GLB stays in git.",
     "name": "Zeeburgerdijk: row of 1914, middle part",
     "modelUrl": "./models/zeeburgerdijk-1914-midden.glb",
     "suppressOsmIds": [
@@ -343543,6 +343499,8 @@
   },
   {
     "id": "zeeburgerdijk-1914-oost",
+    "status": "held",
+    "heldReason": "Superseded by `zee-43-49`, the same houses measured front by front: slate roofs, the twin gable, live shops (2026-12-25). Beside the street photo the row was closer; the GLB stays in git.",
     "name": "Zeeburgerdijk: row of 1914, east part",
     "modelUrl": "./models/zeeburgerdijk-1914-oost.glb",
     "suppressOsmIds": [
@@ -402541,575 +402499,6 @@
     }
   },
   {
-    "id": "zee-56-68",
-    "name": "Zeeburgerdijk 56-68",
-    "modelUrl": "./models/zee-56-68.glb",
-    "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012119301",
-      "NL.IMBAG.Pand.0363100012139587",
-      "NL.IMBAG.Pand.0363100012093210",
-      "NL.IMBAG.Pand.0363100012123386",
-      "NL.IMBAG.Pand.0363100012074063",
-      "NL.IMBAG.Pand.0363100012081210",
-      "NL.IMBAG.Pand.0363100012126786"
-    ],
-    "spatialSuppression": false,
-    "footprint": {
-      "centre": [
-        4.93423751,
-        52.36591691
-      ],
-      "headingDegrees": 0,
-      "lengthMetres": 12.7,
-      "widthMetres": 43.4
-    },
-    "surveyed": {
-      "anchor": [
-        4.93423751,
-        52.36591691
-      ],
-      "northOffsetDegrees": -0.41,
-      "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
-    },
-    "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 0,
-    "heightMetres": 17.5,
-    "galleryView": {
-      "theta": 0.6,
-      "phi": 1.2
-    },
-    "bagYear": 1913,
-    "materialOverrides": {
-      "brick": "#8d6b5a",
-      "greyBrick": "#7a6157",
-      "sandstone": "#a8805f",
-      "red": "#a0563f",
-      "slate": "#5a5c5d",
-      "ochre": "#dfdccf",
-      "white": "#e4e1d6",
-      "frame": "#e4e2d8",
-      "green": "#2b3230",
-      "bronze": "#7a5136",
-      "copper": "#55565a",
-      "stone": "#a5a49c",
-      "concrete": "#6d7478",
-      "dark": "#1f2422",
-      "pink": "#938974",
-      "gold": "#3f6552",
-      "glass": "#3b4448",
-      "blue": "#454c4c"
-    },
-    "attribution": {
-      "title": "Zeeburgerdijk 56-68 (1913)",
-      "author": "Map Recall",
-      "sourceUrl": "https://data.amsterdam.nl/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
-    },
-    "buildingFootprint": {
-      "type": "MultiPolygon",
-      "coordinates": [
-        [
-          [
-            [
-              4.9342788,
-              52.3659745
-            ],
-            [
-              4.9341858,
-              52.3659735
-            ],
-            [
-              4.934188,
-              52.3658943
-            ],
-            [
-              4.9342454,
-              52.3658948
-            ],
-            [
-              4.9342458,
-              52.365882
-            ],
-            [
-              4.9342813,
-              52.3658824
-            ],
-            [
-              4.9342788,
-              52.3659745
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9343696,
-              52.3659755
-            ],
-            [
-              4.9342788,
-              52.3659745
-            ],
-            [
-              4.9342813,
-              52.3658824
-            ],
-            [
-              4.9343168,
-              52.3658827
-            ],
-            [
-              4.9343165,
-              52.3658956
-            ],
-            [
-              4.9343717,
-              52.3658961
-            ],
-            [
-              4.9343696,
-              52.3659755
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9344596,
-              52.3659764
-            ],
-            [
-              4.9343696,
-              52.3659755
-            ],
-            [
-              4.9343717,
-              52.3658961
-            ],
-            [
-              4.9344262,
-              52.3658967
-            ],
-            [
-              4.9344265,
-              52.3658838
-            ],
-            [
-              4.9344621,
-              52.3658842
-            ],
-            [
-              4.9344596,
-              52.3659764
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9345495,
-              52.3659773
-            ],
-            [
-              4.9344596,
-              52.3659764
-            ],
-            [
-              4.9344621,
-              52.3658842
-            ],
-            [
-              4.9344976,
-              52.3658845
-            ],
-            [
-              4.9344972,
-              52.3658974
-            ],
-            [
-              4.9345517,
-              52.3658979
-            ],
-            [
-              4.9345495,
-              52.3659773
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9346401,
-              52.3659781
-            ],
-            [
-              4.9345495,
-              52.3659773
-            ],
-            [
-              4.9345517,
-              52.3658979
-            ],
-            [
-              4.9346067,
-              52.3658985
-            ],
-            [
-              4.9346071,
-              52.3658856
-            ],
-            [
-              4.9346426,
-              52.365886
-            ],
-            [
-              4.9346401,
-              52.3659781
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9346401,
-              52.3659781
-            ],
-            [
-              4.9346426,
-              52.365886
-            ],
-            [
-              4.9346431,
-              52.3658648
-            ],
-            [
-              4.9347334,
-              52.3658655
-            ],
-            [
-              4.9347328,
-              52.3658869
-            ],
-            [
-              4.9347324,
-              52.3658997
-            ],
-            [
-              4.9347303,
-              52.3659788
-            ],
-            [
-              4.9346401,
-              52.3659781
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.934822,
-              52.36598
-            ],
-            [
-              4.9347303,
-              52.3659788
-            ],
-            [
-              4.9347324,
-              52.3658997
-            ],
-            [
-              4.9347871,
-              52.3659003
-            ],
-            [
-              4.9347875,
-              52.3658874
-            ],
-            [
-              4.9348245,
-              52.3658878
-            ],
-            [
-              4.934822,
-              52.36598
-            ]
-          ]
-        ]
-      ]
-    }
-  },
-  {
-    "id": "zee-72-82",
-    "name": "Zeeburgerdijk 72-82",
-    "modelUrl": "./models/zee-72-82.glb",
-    "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012083849",
-      "NL.IMBAG.Pand.0363100012120631",
-      "NL.IMBAG.Pand.0363100012088199",
-      "NL.IMBAG.Pand.0363100012103977",
-      "NL.IMBAG.Pand.0363100012119824",
-      "NL.IMBAG.Pand.0363100012102651"
-    ],
-    "spatialSuppression": false,
-    "footprint": {
-      "centre": [
-        4.93519586,
-        52.3659276
-      ],
-      "headingDegrees": 0,
-      "lengthMetres": 10.5,
-      "widthMetres": 37.4
-    },
-    "surveyed": {
-      "anchor": [
-        4.93519586,
-        52.3659276
-      ],
-      "northOffsetDegrees": -0.41,
-      "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
-    },
-    "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 0,
-    "heightMetres": 17.5,
-    "galleryView": {
-      "theta": 0.6,
-      "phi": 1.2
-    },
-    "bagYear": 1914,
-    "materialOverrides": {
-      "brick": "#8d6b5a",
-      "greyBrick": "#7a6157",
-      "sandstone": "#a8805f",
-      "red": "#a0563f",
-      "slate": "#5a5c5d",
-      "ochre": "#dfdccf",
-      "white": "#e4e1d6",
-      "frame": "#e4e2d8",
-      "green": "#2b3230",
-      "bronze": "#7a5136",
-      "copper": "#55565a",
-      "stone": "#a5a49c",
-      "concrete": "#6d7478",
-      "dark": "#1f2422",
-      "pink": "#938974",
-      "gold": "#3f6552",
-      "glass": "#3b4448",
-      "blue": "#454c4c"
-    },
-    "attribution": {
-      "title": "Zeeburgerdijk 72-82 (1914)",
-      "author": "Map Recall",
-      "sourceUrl": "https://data.amsterdam.nl/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
-    },
-    "buildingFootprint": {
-      "type": "MultiPolygon",
-      "coordinates": [
-        [
-          [
-            [
-              4.9352378,
-              52.3659848
-            ],
-            [
-              4.9351434,
-              52.3659839
-            ],
-            [
-              4.9351453,
-              52.3659051
-            ],
-            [
-              4.9352042,
-              52.3659056
-            ],
-            [
-              4.9352045,
-              52.3658929
-            ],
-            [
-              4.93524,
-              52.3658932
-            ],
-            [
-              4.9352378,
-              52.3659848
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.935328,
-              52.3659857
-            ],
-            [
-              4.9352378,
-              52.3659848
-            ],
-            [
-              4.93524,
-              52.3658932
-            ],
-            [
-              4.9352755,
-              52.3658935
-            ],
-            [
-              4.9352752,
-              52.3659063
-            ],
-            [
-              4.9353299,
-              52.3659068
-            ],
-            [
-              4.935328,
-              52.3659857
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9354183,
-              52.3659865
-            ],
-            [
-              4.9354041,
-              52.3659864
-            ],
-            [
-              4.935328,
-              52.3659857
-            ],
-            [
-              4.9353299,
-              52.3659068
-            ],
-            [
-              4.9353847,
-              52.3659073
-            ],
-            [
-              4.935385,
-              52.3658945
-            ],
-            [
-              4.9354205,
-              52.3658949
-            ],
-            [
-              4.9354183,
-              52.3659865
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.935508,
-              52.3659873
-            ],
-            [
-              4.9354183,
-              52.3659865
-            ],
-            [
-              4.9354205,
-              52.3658949
-            ],
-            [
-              4.935456,
-              52.3658952
-            ],
-            [
-              4.9354557,
-              52.3659079
-            ],
-            [
-              4.9355099,
-              52.3659084
-            ],
-            [
-              4.935508,
-              52.3659873
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9355994,
-              52.3659881
-            ],
-            [
-              4.935508,
-              52.3659873
-            ],
-            [
-              4.9355099,
-              52.3659084
-            ],
-            [
-              4.9355659,
-              52.3659089
-            ],
-            [
-              4.9355662,
-              52.3658962
-            ],
-            [
-              4.9356017,
-              52.3658965
-            ],
-            [
-              4.9355994,
-              52.3659881
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9356916,
-              52.365989
-            ],
-            [
-              4.9355994,
-              52.3659881
-            ],
-            [
-              4.9356017,
-              52.3658965
-            ],
-            [
-              4.9356372,
-              52.3658968
-            ],
-            [
-              4.9356369,
-              52.3659096
-            ],
-            [
-              4.9356936,
-              52.3659101
-            ],
-            [
-              4.9356916,
-              52.365989
-            ]
-          ]
-        ]
-      ]
-    }
-  },
-  {
     "id": "dac-53-65",
     "name": "Da Costakade 53-65",
     "modelUrl": "./models/dac-53-65.glb",
@@ -407668,13 +407057,11 @@
   },
   {
     "id": "sar-56-68",
-    "name": "Sarphatistraat 56-68",
+    "name": "Sarphatistraat 56-58 and 66-68",
     "modelUrl": "./models/sar-56-68.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012181692",
       "NL.IMBAG.Pand.0363100012181693",
-      "NL.IMBAG.Pand.0363100012181694",
-      "NL.IMBAG.Pand.0363100012181695",
       "NL.IMBAG.Pand.0363100012170288",
       "NL.IMBAG.Pand.0363100012170294"
     ],
@@ -407725,7 +407112,7 @@
       "blue": "#474648"
     },
     "attribution": {
-      "title": "Sarphatistraat 56-68 (1776)",
+      "title": "Sarphatistraat 56-58 and 66-68 (1776)",
       "author": "Map Recall",
       "sourceUrl": "https://data.amsterdam.nl/",
       "licence": "CC BY 4.0",
@@ -407836,98 +407223,6 @@
             [
               4.9088163,
               52.3611973
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.908925,
-              52.3612192
-            ],
-            [
-              4.9088201,
-              52.3611974
-            ],
-            [
-              4.9088198,
-              52.3611981
-            ],
-            [
-              4.9088163,
-              52.3611973
-            ],
-            [
-              4.9088875,
-              52.3610686
-            ],
-            [
-              4.908996,
-              52.3610911
-            ],
-            [
-              4.908925,
-              52.3612192
-            ]
-          ]
-        ],
-        [
-          [
-            [
-              4.9092073,
-              52.3611293
-            ],
-            [
-              4.9091329,
-              52.3612634
-            ],
-            [
-              4.9089248,
-              52.3612195
-            ],
-            [
-              4.908925,
-              52.3612192
-            ],
-            [
-              4.908996,
-              52.3610911
-            ],
-            [
-              4.9090555,
-              52.3609838
-            ],
-            [
-              4.9091138,
-              52.3609959
-            ],
-            [
-              4.9091598,
-              52.3610055
-            ],
-            [
-              4.9092248,
-              52.361019
-            ],
-            [
-              4.9092535,
-              52.3610249
-            ],
-            [
-              4.909254,
-              52.361025
-            ],
-            [
-              4.909264,
-              52.3610271
-            ],
-            [
-              4.9092432,
-              52.3610646
-            ],
-            [
-              4.9092073,
-              52.3611293
             ]
           ]
         ],
@@ -415123,7 +414418,7 @@
     "materialOverrides": {
       "brick": "#8c746a",
       "greyBrick": "#6a5a55",
-      "sandstone": "#7a675a",
+      "sandstone": "#dfdccf",
       "red": "#9a5844",
       "slate": "#4d4b4c",
       "ochre": "#dfdccf",
@@ -415400,7 +414695,7 @@
     "materialOverrides": {
       "brick": "#8c746a",
       "greyBrick": "#6a5a55",
-      "sandstone": "#7a675a",
+      "sandstone": "#dfdccf",
       "red": "#9a5844",
       "slate": "#4d4b4c",
       "ochre": "#dfdccf",
@@ -415702,7 +414997,7 @@
     "materialOverrides": {
       "brick": "#8c746a",
       "greyBrick": "#6a5a55",
-      "sandstone": "#7a675a",
+      "sandstone": "#dfdccf",
       "red": "#9a5844",
       "slate": "#4d4b4c",
       "ochre": "#dfdccf",
@@ -417682,7 +416977,7 @@
     "materialOverrides": {
       "brick": "#968470",
       "greyBrick": "#6b5e58",
-      "sandstone": "#82746a",
+      "sandstone": "#dfdccf",
       "red": "#9a5844",
       "slate": "#4f4a48",
       "ochre": "#dfdccf",
@@ -417799,7 +417094,7 @@
     "materialOverrides": {
       "brick": "#968470",
       "greyBrick": "#6b5e58",
-      "sandstone": "#82746a",
+      "sandstone": "#dfdccf",
       "red": "#9a5844",
       "slate": "#4f4a48",
       "ochre": "#dfdccf",

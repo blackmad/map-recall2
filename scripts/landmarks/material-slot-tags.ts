@@ -356,6 +356,8 @@ const rowTags = (id: string): Readonly<Record<string, SlotTag>> => {
   const own = (JSON.parse(fs.readFileSync(path.join(import.meta.dirname, `${id}-spec.json`), 'utf8')) as {materialOverrides: Record<string, string>}).materialOverrides;
   return Object.fromEntries(Object.entries(ADMIRAAL_TAGS).map(([name, tag]) => [name, tag.measured ? {...tag, measured: own[name] ?? tag.measured, why: `${name} of ${id}-spec.json`} : tag]));
 };
+/** Beethovenstraat 11-119: the white plastered bays and set-back stair houses are walls. */
+const plasterTags = (id: string): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, sandstone: {...own.sandstone, slot: 'stucco', why: 'white plaster of the bays and the set-back houses'}}; };
 /** De Clercqstraat 29-41 (1901, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_29_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#7d6757', why: 'the brown fronts'},
@@ -6655,17 +6657,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'bol-2-8': rowTags('bol-2-8'),
   'bee-96-86': rowTags('bee-96-86'),
   'bee-3-9': rowTags('bee-3-9'),
-  'bee-11-13': rowTags('bee-11-13'),
-  'bee-23-27': rowTags('bee-23-27'),
+  'bee-11-13': plasterTags('bee-11-13'),
+  'bee-23-27': plasterTags('bee-23-27'),
   'bee-40': rowTags('bee-40'),
   'bee-148-132': rowTags('bee-148-132'),
   'bee-128-112': rowTags('bee-128-112'),
   'bee-168-152': rowTags('bee-168-152'),
   'bee-110-106': rowTags('bee-110-106'),
   'bee-80-62': rowTags('bee-80-62'),
-  'bee-81-91': rowTags('bee-81-91'),
-  'bee-93-103': rowTags('bee-93-103'),
-  'bee-105-119': rowTags('bee-105-119'),
+  'bee-81-91': plasterTags('bee-81-91'),
+  'bee-93-103': plasterTags('bee-93-103'),
+  'bee-105-119': plasterTags('bee-105-119'),
   'spa-760-632': rowTags('spa-760-632'),
   'spa-846-792': rowTags('spa-846-792'),
   'spa-612': rowTags('spa-612'),
@@ -6721,8 +6723,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'dac-91-95': rowTags('dac-91-95'),
   'zee-27-41': rowTags('zee-27-41'),
   'zee-43-49': rowTags('zee-43-49'),
-  'zee-56-68': rowTags('zee-56-68'),
-  'zee-72-82': rowTags('zee-72-82'),
   'adr-111-125': rowTags('adr-111-125'),
   'adr-127-137': rowTags('adr-127-137'),
   'adr-139-149': rowTags('adr-139-149'),

@@ -38,6 +38,9 @@ function east(b: BuildingTools) {
   }
   b.box(14.4, 86.1, 36.8, 0.7, 0.65, 29.1, EDGE);
   for (const y of [81.5, 82.0]) { b.box(x1, y, 37.1, 0.05, 0.05, 34.2, BAR); b.box(11, y, 54.3, 9.7, 0.05, 0.05, BAR); }
+  // the uprights the two rails hang on
+  for (let i = 0; i <= 14; i++) b.box(x1, 80.9, 20.05 + i * 34.1 / 14, 0.05, 1.13, 0.05, BAR);
+  for (let i = 0; i < 4; i++) b.box(6.25 + i * 9.6 / 4, 80.9, 54.3, 0.05, 1.13, 0.05, BAR);
   // the hall under it, glass with thin rails, round at the south corner
   const hall: Pt[] = [[2, 20.3], [12.6, 20.3], [13.4, 48.6], [12.9, 50.9], [11.4, 52.4], [9.4, 52.9], [2, 52.6]]; slabOf(b, hall, 0, 7.6, GLASS);
   for (let y = 0.9; y < 7.4; y += 0.93) slabOf(b, offset(hall, 0.07), y, y + 0.09, BAR); slabOf(b, offset(hall, 0.1), 0, 0.35, DARK);

@@ -21,8 +21,8 @@
 
 ## Ten streets of repeated houses, front by front (2026-12-23)
 
-136 models, about 610 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
-Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 4, Da Costakade 4.
+134 models, about 595 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
+Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 2, Da Costakade 4.
 
 - **Method:** the De Clercqstraat one. A row is measured on its rectified panorama and written one line per house. `amsterdam-1910-row.ts` holds the
   words for 1890-1915, `amsterdam-1930-row.ts` adds the Amsterdam School's (bays, loggias, corner bodies, awnings). No generated description.
@@ -38,6 +38,12 @@ Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, 
 - **Corner houses:** a row's last house got a side wall square to its front. No. 81 Da Costakade really turns 24 degrees more: give a corner its own
   fronts and one `cornerBody`.
 
+- **Fifteen more houses left to main's models, eleven taken over (2026-12-25):** Zeeburgerdijk 56-68 and 72-82 and Sarphatistraat 60-64 were built on
+  main the same week (`zeeburgerdijk-zuid-west`/`-oost`, which also hold the schools, `sarphati-dubbelgevel`, `sarphati-grachtenpand`). Beside the
+  photo they are as close or closer, so the rows here are gone. On Zeeburgerdijk 27-49 the measured rows are closer (slate roofs, the twin gable, live
+  shops): `zeeburgerdijk-1914-west`/`-midden`/`-oost` are held. The four models that stay stood 0.8 to 1.4 m deep in the pavement; they have a lift now.
+- **White plaster is a wall (2026-12-25):** the white bays and set-back stair houses of Beethovenstraat 11-119 were drawn in the paint of the trim, so
+  `check:window-stickers` took the brick behind them for the wall and their windows for stickers. They are `stucco` now.
 - **Two corners left out (2026-12-25):** De Clercqstraat 49-51 and Weteringschans 113 were also built on main as `bilderdijkstraat-37` and
   `weteringschans-113`, with their own shops. The rows now stop beside them.
 
@@ -88,6 +94,7 @@ and `wibautstraat-singel-builder.ts`; ten more models sit in builders of the ent
   (`blank-walls-confirmed.json`, with the photo), and where no photo sees a wall its windows follow the storeys of the rest and the file says so. The south corners of the Ferdinand Bolstraat got the round balconies the photo shows.
 - **A window that crosses the roof of a lower block** in front fails the openings check: rows stop below or start above it. Old panes that fail only after a cut are rounding: `CUT_14BIT_IDS`.
 - **The sticker check** picked a trim band 1 cm in the wall as the wall itself: trim now starts at the wall face or well behind the glass.
+- **Pale lintels over set-back top windows** hung 2.2 m in front of them on the Ferdinand Bolstraat blocks of 1986: the outline kit now lays a lintel on the wall its window stands in (`check:floating-parts` found one of them).
 - **Built twice:** five buildings of this batch (Haarlemmerplein 2, Haarlemmerstraat 165, Sarphatistraat 131-141, Spaarndammerdijk 3, Tweede Nassaustraat 23) and Zeeburgerpad 94 had meanwhile landed from other threads. Those versions stay, ours are
   gone, so entries below that mention them speak of the landed ones. 207 models remain; count with everything on main: 19,859 of 133,613 (14.9 %).
 - **Guessed:** courts and rear walls, and what trees or scaffolding hid; each builder's header says which. **Not live:** shops are plain glass.
