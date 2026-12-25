@@ -5,7 +5,7 @@
  *   overlap   rule 1, one owner: two surfaces over one spot of the map, on one level (m², every pair)
  *   crossing  the part of it where they cut through each other, so which one shows changes within the spot (m² on the smaller side)
  *   seam      rule 2, shared edges: two surfaces end beside each other SEAM_M to STEP_M apart in height, open between (m of edge)
- *   weld      rule 2: they meet at one height, but not at the same points, which can open to a hairline (m)
+ *   weld      rule 2: they meet at one height, but not at the same points and with no face behind, which can open to a hairline (m)
  *   hole      rule 2: a surface ends and nothing is drawn beside it (m)
  *   step      rule 3, every step has a face: a surface ends over STEP_M above its neighbour with no upright face, or one that looks the other way (m)
  *   join      rule 4, levels join at declared ends: along a deck's end the way on or off it jumps, or nothing lies there (m of the end's width)
@@ -231,6 +231,10 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
       // The low side of it is asked from above.
       if (near > z || facesAt(x, y, ox, oy, near, z, (z - near) / 3) === 'closed') return;
       open(near);
+    } else if (near === near) {
+      // Meeting at other points they can part by some millimetres: a face under the edge stands behind the hairline.
+      if (facesAt(x, y, ox, oy, z - STEP_M, z, 0.005) === 'closed') return;
+      open(Math.min(near, z));
     }
     if (near === near) { report(Math.abs(near - z) >= SEAM_M ? 'seam' : 'weld', len, Math.abs(near - z), x, y, name < names[nl] ? `${name}/${names[nl]}` : `${names[nl]}/${name}`); return; }
     if (over) return; // The low side of a step: asked from above.

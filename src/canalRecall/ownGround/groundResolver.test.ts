@@ -42,3 +42,7 @@ test('water only answers to water', () => {
 test('what lies on the ground passes through untouched', () => {
   const paint = pad(1, 1, 2, 2, 0.01); assert.equal(resolveGround({ land: pad(0, 0, 20, 20, 0), paint }).layers.paint, paint);
 });
+test('a bed laid on a square stays on it; land that comes through a street does not', () => {
+  const l = resolveGround({ square: pad(0, 0, 20, 20, 0), lawn: pad(5, 5, 15, 15, 0.12) }).layers; assert.ok(Math.abs(area(l.lawn) - 100) < 0.2); assert.ok(Math.abs(area(l.square) - 300) < 0.2);
+  const m = resolveGround({ klinker: pad(0, 0, 20, 20, 0), land: pad(5, 5, 15, 15, 0.12) }).layers; assert.ok(area(m.land) < 0.2); assert.equal(area(m.klinker), 400);
+});

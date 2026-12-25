@@ -29,20 +29,22 @@ const JOIN_M = 0.012;
 const LAND_UNDER_M = 1;
 /** Points per metre of the grid: a float holds them exactly up to 16 km from the origin. */
 const Q = 256;
-/** The bridge slab lies under whatever is laid on it, and over the greens and the land. */
-const rankOf = (l: GroundLayer): number => (l === 'water' ? -1 : l === 'deckTop' ? 2.5 : SURFACE_RANK[l] ?? { turf: 2.1, clay: 2.1, pond: 2.05 }[l as string] ?? 5);
+/** A piece that stands this far over a better-ranked one, over TOP_SHARE of where they overlap, was laid on it: a flower bed on a square, metres. */
+const TOP_M = 0.03, TOP_SHARE = 0.7;
+/** The bridge slab lies under whatever is laid on it, and over the greens and the land; a quay's coping over all that ends at it. */
+const rankOf = (l: GroundLayer): number => (l === 'water' ? -1 : l === 'deckTop' ? 2.5 : l === 'quay' ? 9 : SURFACE_RANK[l] ?? { turf: 2.1, clay: 2.1, pond: 2.05 }[l as string] ?? 5);
 /** Who owns a point, lowest first. Water is one sheet of its own: it lies on under banks and low decks, where the shader's shore line ends it, and only water covers water. */
 let ranked: readonly GroundLayer[] | undefined;
-export const ownerOrder = (): readonly GroundLayer[] => ranked ??= GROUND_SURFACES.map((l, i) => ({ l, i })).sort((a, b) => rankOf(a.l) - rankOf(b.l) || (DRAW_RANK[a.l] ?? 0) - (DRAW_RANK[b.l] ?? 0) || a.i - b.i).map(o => o.l);
+export const ownerOrder = (): readonly GroundLayer[] => ranked ??= [...GROUND_SURFACES, 'quay' as const].map((l, i) => ({ l, i })).sort((a, b) => rankOf(a.l) - rankOf(b.l) || (DRAW_RANK[a.l] ?? 0) - (DRAW_RANK[b.l] ?? 0) || a.i - b.i).map(o => o.l);
 
-export interface ResolveStats { triangles: number; dropped: number; cut: number; failed: number; welded: number; ms: number; phases: Record<string, number> }
+export interface ResolveStats { triangles: number; dropped: number; cut: number; failed: number; welded: number; /** Pieces that own by lying on top. */ raised: number; ms: number; phases: Record<string, number> }
 
 const G = 2, cross = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
 
 export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>): { layers: Partial<Record<GroundLayer, PackedMesh>>; stats: ResolveStats } {
   const t0 = Date.now(), phases: Record<string, number> = {}; let tp = t0; const phase = (n: string) => { const t = Date.now(); phases[n] = t - tp; tp = t; };
   const names = ownerOrder().filter(l => layers[l]?.indices.length), out: Partial<Record<GroundLayer, PackedMesh>> = { ...layers };
-  const stats: ResolveStats = { triangles: 0, dropped: 0, cut: 0, failed: 0, welded: 0, ms: 0, phases };
+  const stats: ResolveStats = { triangles: 0, dropped: 0, cut: 0, failed: 0, welded: 0, raised: 0, ms: 0, phases };
   if (!names.length) return { layers: out, stats };
 
   // 1. The places of the map that corners stand on, each once, `head` the first of its heights below.
@@ -102,6 +104,20 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
     const o = t * 4; if (X < boxes[o] || X > boxes[o + 2] || Y < boxes[o + 1] || Y > boxes[o + 3]) return false;
     const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; return cross(x[a], y[a], x[b], y[b], X, Y) >= -1e-9 && cross(x[b], y[b], x[c], y[c], X, Y) >= -1e-9 && cross(x[c], y[c], x[a], y[a], X, Y) >= -1e-9;
   };
+  // What was laid on a better-ranked surface owns it there. Not land and bare earth: they come through a street by accident.
+  {
+    const over = new Map<number, { all: number; up: number; top: number }>(), low = new Set([names.indexOf('land'), names.indexOf('bare'), WATER]);
+    for (let t = 0; t < nT; t++) {
+      if (low.has(O[t])) continue;
+      const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], X = (x[a] + x[b] + x[c]) / 3, Y = (y[a] + y[b] + y[c]) / 3, Z = (z[a] + z[b] + z[c]) / 3, k = tris.square(X, Y); let hit = -1, hz = 0;
+      for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (prio[o] > prio[t] && (hit < 0 || prio[o] > prio[hit]) && holds(o, X, Y)) { const q = zAt(o, X, Y); if (Math.abs(q - Z) < LEVEL_M) { hit = o; hz = q; } } }
+      if (hit < 0) continue;
+      const m2 = cross(x[a], y[a], x[b], y[b], x[c], y[c]) / 2; let s = over.get(prio[t]); if (!s) over.set(prio[t], s = { all: 0, up: 0, top: 0 }); s.all += m2; if (Z > hz + TOP_M) { s.up += m2; s.top = Math.max(s.top, prio[hit]); }
+    }
+    const raised = new Map<number, number>(); for (const [p, s] of over) if (s.up > TOP_SHARE * s.all) raised.set(p, s.top + 0.25 + (p % 2 ** 20) / 2 ** 21);
+    if (raised.size) for (let t = 0; t < nT; t++) { const p = raised.get(prio[t]); if (p !== undefined) prio[t] = p; }
+    stats.raised = raised.size;
+  }
   const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => {
     const k = tris.square(X, Y), P = prio[t], water = O[t] === WATER, level = levelOf[O[t]];
     for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (prio[o] > P && (!water || O[o] === WATER) && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < level) return true; }
@@ -295,7 +311,7 @@ const FACE_FOOT_M = 0.04;
 const SLIT_M = 0.6;
 /** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */
 const SLIT_LAP_M = 0.03, SLIT_UNDER_M = 0.002;
-/** Rules 2 and 3: a strip over every slit, and a face of the upper surface's own material under every edge that stands open over its neighbour. */
+/** Rules 2 and 3: a strip over every slit, and a face of the upper surface's own material under every edge that stands open over its neighbour, or meets it at other points. */
 export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'all' = 'all'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
   /** Per corner of the edge: how far out the strip reaches there, and its height. */
   interface Foot { d: number; z: number }
