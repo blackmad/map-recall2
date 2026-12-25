@@ -58,8 +58,8 @@ export const saddleOf = (v: unknown): SaddleStamp | null =>
   Array.isArray(v) && (v.length === 2 || (v.length === 4 && v[3] > v[2])) && v.every(n => typeof n === 'number' && Number.isFinite(n)) && v[1] > v[0] ? (v as unknown as SaddleStamp) : null;
 
 /** A row of scripts/data/laser-saddles.json.gz (scripts/roofs/laser-saddles.ts): the ridge (dm), where it stands and how far
- *  each slope reaches, across the ridge from the outline's middle (dm), the two pitches (degrees), the cells read. */
-export type LaserRow = readonly [ridgeDm: number, offsetDm: number, leftDeg: number, rightDeg: number, leftReachDm: number, rightReachDm: number, ...rest: number[]];
+ *  each slope reaches, across the ridge from the outline's middle (dm), the two pitches (degrees), the cells read, the side of the street (-1 left, 1 right). */
+export type LaserRow = readonly [ridgeDm: number, offsetDm: number, leftDeg: number, rightDeg: number, leftReachDm: number, rightReachDm: number, cells?: number, streetSide?: number];
 /** The last clean cell of a slope lies this far inside the wall: the next one mixes roof and ground. */
 const EDGE_M = 0.6;
 
@@ -86,7 +86,7 @@ export function laserEavesM(ridgeM: number, spanM: number, laser: LaserRow): [nu
 /**
  * The eaves to draw a saddle under this ridge with, over an outline of this span. The kit draws both sides alike, so a house
  * with a long and a short side gets the wall that one of them has (never the mean: a wall of one and a half storeys
- * stretches its doors), the one whose roof is nearer the pitch the laser read. Without a reading, 3DBAG's eaves within
+ * stretches its doors): the one on the street, else the one whose roof is nearer the pitch the laser read. Without a reading, 3DBAG's eaves within
  * SADDLE_UNREAD_PITCH_DEG.
  */
 export function drawnEavesM(eavesM: number, ridgeM: number, spanM: number, laser?: LaserRow | null): number {
@@ -94,7 +94,7 @@ export function drawnEavesM(eavesM: number, ridgeM: number, spanM: number, laser
   if (usable(ridgeM, spanM, laser)) {
     const reach = saddleReachM(ridgeM, spanM, laser), half = (reach ? reach[1] - reach[0] : spanM) / 2, wanted = (laser[2] + laser[3]) / 2;
     const [l, r] = laserEavesM(ridgeM, spanM, laser), miss = (e: number) => Math.abs((Math.atan((ridgeM - e) / half) * 180) / Math.PI - wanted);
-    return Math.max(SADDLE_MIN_WALL_M, Math.abs(l - r) < 1 ? (l + r) / 2 : miss(l) < miss(r) ? l : r);
+    return Math.max(SADDLE_MIN_WALL_M, Math.abs(l - r) < 1 ? (l + r) / 2 : laser[7] ? (laser[7] < 0 ? l : r) : miss(l) < miss(r) ? l : r);
   }
   const half = spanM / 2;
   return Math.max(SADDLE_MIN_WALL_M, ridgeM - Math.max(half * tan(SADDLE_UNREAD_PITCH_DEG[0]), Math.min(half * tan(SADDLE_UNREAD_PITCH_DEG[1]), ridgeM - eavesM)));

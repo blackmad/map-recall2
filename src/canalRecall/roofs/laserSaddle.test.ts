@@ -26,6 +26,12 @@ test('a dormer over half a slope does not flatten it', () => {
   near(s.right.pitch, 35, 2); near(s.ridgeM, 9, 0.15);
 });
 
+test('a dormer as wide as the house hides the foot of the slope, but the slope goes on under it', () => {
+  // Gaasperdam 1986: 50 degrees from 8.7 m down to 3 m, dormers with a flat top at 5.2 m over the lower half on both sides.
+  const s = laserSaddle(house(v => (Math.abs(v) > 3 && Math.abs(v) < 4.4 ? 5.2 : 8.7 - 1.19 * Math.abs(v)), -4.8, 4.8))!;
+  near(s.left.pitch, 50, 1.5); near(s.left.reach, -4.6, 0.4); near(s.right.reach, 4.6, 0.4);
+});
+
 test('a long and a short side keep their own pitch, with the ridge off the middle', () => {
   const s = laserSaddle(house(v => (v < 1 ? 9 - 0.5 * (1 - v) : 9 - 1.2 * (v - 1))))!;
   near(s.ridgeV, 1, 0.2); near(s.left.pitch, 26.6, 1.5); near(s.right.pitch, 50.2, 1.5);

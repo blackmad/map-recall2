@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chimneyShare, drawnEavesM, isSaddle, saddleReachM, saddleRiseM } from './measuredSaddle.ts';
+import { layoutWall } from '../facadeLayout.ts';
 import { applyRidgeAxes } from './ridgeFacts.ts';
 import { decorateRoof, roofPlanForFeature } from '../roofMesh.ts';
 
@@ -31,6 +32,8 @@ test('drawnEavesM: the slopes the laser read, not the eaves of a kitchen', () =>
   // Three metres of kitchen behind the house: the wall ends where the slope does, not where the kitchen does.
   near(drawnEavesM(2.8, 9, 11, [90, -15, 35, 35, -49, 19]), 9 - 4 * Math.tan(35 * Math.PI / 180));
   // A long and a short side: a wall that one of the two has.
+  // The same house with its street on the low side, then on the high side.
+  near(drawnEavesM(2.8, 9, 11, [90, -15, 35, 35, -49, 49, 200, 1]), 9 - 7 * Math.tan(35 * Math.PI / 180)); near(drawnEavesM(2.8, 9, 11, [90, -15, 35, 35, -49, 49, 200, -1]), 9 - 4 * Math.tan(35 * Math.PI / 180));
   near(drawnEavesM(3, 9, 8, [90, 10, 27, 50, -34, 34]), 9 - 3 * Math.tan(50 * Math.PI / 180));
   // No reading, or one of another roof: the kitchen's eaves, but no steeper than a house is built.
   near(drawnEavesM(2, 9, 8), 9 - 4 * Math.tan(52 * Math.PI / 180)); near(drawnEavesM(2, 9, 8, [140, 0, 30, 30, -34, 34]), drawnEavesM(2, 9, 8));
@@ -75,4 +78,10 @@ test('ridge tiles stamp the heights in the order of their ridges', () => {
   assert.equal(a.properties.roofSaddle, undefined); assert.deepEqual(b.properties.roofSaddle, [2.6, 7.1]);
   applyRidgeAxes([b], { '0363100000000001': 10, '0394100000000002': 20 }, { eaves: [0, 26], top: [0, 71], from: [0, -35], to: [0, 5] });
   assert.deepEqual(b.properties.roofSaddle, [2.6, 7.1, -3.5, 0.5]);
+});
+
+test('a wall of five and a half metres has two floors, a wall of three and a half one', () => {
+  const two = layoutWall('modern', 6, 5.5, 0.3)!, one = layoutWall('modern', 6, 3.5, 0.3)!;
+  assert.equal(two.storeys, 1); assert.ok(two.groundM > 2.6 && two.groundM < 3.2, String(two.groundM)); assert.ok(two.storeyM > 2.4);
+  assert.equal(one.storeys, 0); assert.equal(one.groundM, 3.5);
 });

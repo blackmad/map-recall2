@@ -1,8 +1,9 @@
 // Read both slopes of every one-ridge roof from the laser's own height raster (AHN, PDOK's open coverage service, 0.5 m)
 // into scripts/data/laser-saddles.json.gz: pand -> [ridge dm, ridge offset dm from the outline's middle across the ridge,
-// left pitch, right pitch, left reach dm, right reach dm, cells]. stamp-saddles.ts draws its eaves from it.
+// left pitch, right pitch, left reach dm, right reach dm, cells, street side -1 left, 1 right, 0 unclear]. stamp-saddles.ts draws its eaves from it.
 //
-//   node --import tsx scripts/roofs/laser-saddles.ts [--part=0/3] [--tiles=20]     about 12 minutes for the city in 3 parts
+//   node --import tsx scripts/roofs/laser-saddles.ts [--part=0/3] [--tiles=20]     about 20 minutes for the city in 3 parts;
+//                                                                          --keep keeps the rasters (5 GB) for another run
 //   node --import tsx scripts/roofs/laser-saddles.ts --merge=3
 //
 // Heights are above the street: the lower third of the ground raster round the house. Left is the side with the smaller v,
@@ -14,21 +15,14 @@ import sharp from 'sharp';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
+import { streetSideOf, type Pt } from '../../src/canalRecall/roofs/streetSide.ts';
 import { laserSaddle, type LaserCell } from '../../src/canalRecall/roofs/laserSaddle.ts';
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const EXTRACT = path.resolve(import.meta.dirname, '../../public/data/extracts/amsterdam'), OUT = path.resolve(import.meta.dirname, '../data/laser-saddles.json.gz');
 const WORK = path.resolve(import.meta.dirname, '../../artifacts/roofs/laser'), PREFIX = 'NL.IMBAG.Pand.', read = (f: string) => JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString());
 fs.mkdirSync(WORK, { recursive: true });
-
-if (arg('merge')) {
-  const all: Record<string, number[]> = {};
-  for (let i = 0; i < Number(arg('merge')); i++) for (const line of fs.readFileSync(path.join(WORK, `part-${i}.jsonl`), 'utf8').split('\n')) if (line) { const [id, row] = JSON.parse(line); all[id] = row; }
-  const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)));
-  fs.writeFileSync(OUT, zlib.gzipSync(JSON.stringify(sorted), { level: 9 }));
-  console.log(`${Object.keys(sorted).length} saddles, ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB`);
-  process.exit(0);
-}
 
 const [part, parts] = (arg('part') ?? '0/1').split('/').map(Number), KM = 1000, PAD = 40;
 interface House { id: string; ring: [number, number][]; deg: number }
@@ -46,6 +40,38 @@ for (const x of fs.readdirSync(path.join(EXTRACT, 'ridge-axes/14'))) for (const 
     (squares.get(key) ?? squares.set(key, []).get(key)!).push({ id, ring, deg });
   }
 }
+
+/** The streets a house can face, in squares of 100 m: the named ones, and the unnamed ones apart. */
+function streets(): Record<'named' | 'other', Map<string, [Pt, Pt][]>> {
+  const out = { named: new Map<string, [Pt, Pt][]>(), other: new Map<string, [Pt, Pt][]>() };
+  for (const w of routingWayRecords(JSON.parse(fs.readFileSync(path.join(EXTRACT, 'streets-routing.json'), 'utf8')) as { name: string; highway?: string; path: [number, number][]; paths?: [number, number][][] }[])) {
+    if (/motorway|trunk|busway/.test(w.highway ?? '')) continue;
+    const map = w.name && !/service|cycleway/.test(w.highway ?? '') ? out.named : out.other, pts = w.path.map(([lat, lng]) => lngLatToRd(lng, lat) as Pt);
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      for (let x = Math.floor(Math.min(p[0], q[0]) / 100); x <= Math.max(p[0], q[0]) / 100; x++) for (let y = Math.floor(Math.min(p[1], q[1]) / 100); y <= Math.max(p[1], q[1]) / 100; y++) (map.get(`${x} ${y}`) ?? map.set(`${x} ${y}`, []).get(`${x} ${y}`)!).push([p, q]);
+    }
+  }
+  return out;
+}
+
+if (arg('merge')) {
+  const all: Record<string, number[]> = {}, ways = streets(), sides = [0, 0, 0];
+  for (let i = 0; i < Number(arg('merge')); i++) for (const line of fs.readFileSync(path.join(WORK, `part-${i}.jsonl`), 'utf8').split('\n')) if (line) { const [id, row] = JSON.parse(line); all[id] = row; }
+  for (const houses of squares.values()) for (const { id, ring, deg } of houses) {
+    if (!all[id]) continue;
+    const a = (deg * Math.PI) / 180, us = ring.map(p => p[0] * Math.cos(a) + p[1] * Math.sin(a)), vs = ring.map(p => -p[0] * Math.sin(a) + p[1] * Math.cos(a));
+    const u = (Math.min(...us) + Math.max(...us)) / 2, v = (Math.min(...vs) + Math.max(...vs)) / 2, mid: Pt = [u * Math.cos(a) - v * Math.sin(a), u * Math.sin(a) + v * Math.cos(a)];
+    const near = (map: Map<string, [Pt, Pt][]>) => [-1, 0, 1].flatMap(dx => [-1, 0, 1].flatMap(dy => map.get(`${Math.floor(mid[0] / 100) + dx} ${Math.floor(mid[1] / 100) + dy}`) ?? []));
+    const box = { mid, deg, halfM: (Math.max(...vs) - Math.min(...vs)) / 2 }, side = streetSideOf(box, near(ways.named)) || streetSideOf(box, near(ways.other));
+    all[id].push(side); sides[side + 1]++;
+  }
+  const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)));
+  fs.writeFileSync(OUT, zlib.gzipSync(JSON.stringify(sorted), { level: 9 }));
+  console.log(`${Object.keys(sorted).length} saddles, ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB; the street is on the left of ${sides[0]}, on the right of ${sides[2]}, unclear for ${sides[1]}`);
+  process.exit(0);
+}
+
 const todo = [...squares.keys()].sort().filter((_, i) => i % parts === part).slice(0, Number(arg('tiles') ?? Infinity));
 
 const run = promisify(execFile);
@@ -53,9 +79,9 @@ const run = promisify(execFile);
 async function raster(coverage: string, x: number, y: number, scale: string): Promise<{ data: Float32Array; w: number; h: number }> {
   const url = `https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=${coverage}&FORMAT=image/tiff&SUBSET=x(${x - PAD},${x + KM + PAD})&SUBSET=y(${y - PAD},${y + KM + PAD})${scale}`;
   const file = path.join(WORK, `${coverage}-${x}-${y}.tif`);
-  await run('curl', ['-sSf', '--retry', '3', '--retry-all-errors', '-m', '240', '-o', file, url]);
+  if (!fs.existsSync(file)) { await run('curl', ['-sSf', '--retry', '3', '--retry-all-errors', '-m', '240', '-o', `${file}.part`, url]); fs.renameSync(`${file}.part`, file); }
   const { data, info } = await sharp(file, { limitInputPixels: false }).extractChannel(0).raw({ depth: 'float' }).toBuffer({ resolveWithObject: true });
-  fs.unlinkSync(file);
+  if (!process.argv.includes('--keep')) fs.unlinkSync(file);
   const f = new Float32Array(data.buffer, data.byteOffset, data.byteLength / 4);
   for (let i = 0; i < f.length; i++) if (!(f[i] > -30 && f[i] < 300)) f[i] = NaN;
   return { data: f, w: info.width, h: info.height };

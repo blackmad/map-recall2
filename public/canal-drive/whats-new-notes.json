@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Houses get their upper floor back",
+      "text": "The pitched roofs added on 23 December had one mistake: a low kitchen at the back often set the height of the whole house. The roofs are now read from the laser heights themselves. About 4,200 houses in Amsterdam stand at least a metre higher, most with the floor they were missing, and houses built after 1970 no longer all have a brick chimney.",
+      "where": [
+        4.944948,
+        52.340731
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-upper-floors-before.jpg",
+          "alt": "A brick row of one floor under a very tall steep roof",
+          "caption": "Watergraafsmeer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-upper-floors-after.jpg",
+          "alt": "The same row with two floors of windows under a lower roof",
+          "caption": "Watergraafsmeer — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",

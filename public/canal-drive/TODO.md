@@ -561,9 +561,9 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 - Measured roofs (ride 12): 10,812 pands with a slanted roof have no eaves in bag-tiles and stay flat; pre-war blocks with a slate slope and a flat top behind it
   (measured share over 0.82) still draw their roof by chance; hips are drawn as gables.
-- Pitched roofs after the laser check (2026-12-25): 7,400 houses have a long and a short side (wall heights more than 2 m apart) and are drawn with two equal sides, because the kit has one
-  wall height per house (52.3009,4.9920 is one). The part behind the roof (32,000 kitchens) is a flat lid at the height of the house wall, not at its own. Which house
-  has a chimney is a draw at its decade's rate; the laser raster could say it per house.
+- Pitched roofs after the laser check (2026-12-25): 2,500 houses in the city have a long and a short side (wall heights more than 2 m apart) and are drawn with two equal sides, the
+  street's, because the kit has one wall height per house (52.3009,4.9920 is one). The part behind the roof (2,500 kitchens) is a flat lid at the height of the house wall, not at its
+  own. Which house has a chimney is a draw at its decade's rate; the laser raster could say it per house. New-build walls of 3.8 to 4.6 m (about 450) are still one floor with a tall door.
 - Greenhouses under 400 m2, or more than 700 m from a known one, are not read yet. Multi-ridge sheds in Aalsmeer draw a flat roof.
 - Paths of asphalt on dikes are drawn as slabs (Osdorp dike 52.37273,4.75901), and the grass bank beside one as paving with grey shards on the path
   (Kreugerlaan 52.29241,5.08492, heading 39): check after PR 608.
