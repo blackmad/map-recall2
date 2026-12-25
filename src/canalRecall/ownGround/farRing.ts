@@ -27,6 +27,8 @@ import { addStandInLand, dryNodes, STAND_IN_QUAY } from './standInLand.js';
 import type { HeightFn, Vec2 } from './surface.js';
 import type { Rect } from './groundStore.js';
 import { CANAL_WATER } from './canalSurfaces.js';
+import { litTone } from './groundLight.js';
+import type { LightLook } from '../rendererShared/livelyLight.js';
 import { groundPalette, roadLookTones, type GroundPalette, type RoadLookId } from './groundLook.js';
 import { RAIL_SECTION, RAIL_STRIPE, RAIL_TONES, type RailWay } from './railTracks.js';
 
@@ -52,13 +54,14 @@ const hex = (h: string): RGB => { const v = parseInt(h.slice(1), 16); return [((
  * The near ring's flat tones (its textures' base colours) for a ground palette (groundLook.ts) and road look. Under a
  * road look the near ring draws its look tones and bare land as the pavement (gameGround makeMaterials), so the far
  * ring does too; round 1's palette (null) left a lighter asphalt past the resident cells (user at the RAI, 2026-10-31).
+ * The pale and coloured layers take the page's `light` out again, as near by (groundLight.ts litTone).
  */
-export function farColours({ street, tones: G }: GroundPalette, look: RoadLookId | null = 'B') {
-  const t = roadLookTones(street, look);
+export function farColours({ street, tones: G }: GroundPalette, look: RoadLookId | null = 'B', light: LightLook = 'today') {
+  const t = roadLookTones(street, look), lit = (c: readonly number[]) => rgb(litTone(c, `?light=${light}`));
   // Water past the resident cells keeps the near water's tone from above (canalSurfaces.ts), or it would end in a blue edge.
   return {
-    land: rgb(look ? t.pavement : G.land.base), water: hex(G === groundPalette('default').tones ? CANAL_WATER.above : G.water), park: rgb(G.park), wood: rgb(G.wood),
-    asphalt: rgb(t.asphalt), klinker: rgb(t.klinker), cycle: rgb(street.cycle.base),
+    land: lit(look ? t.pavement : G.land.base), water: hex(G === groundPalette('default').tones ? CANAL_WATER.above : G.water), park: lit(G.park), wood: lit(G.wood),
+    asphalt: rgb(t.asphalt), klinker: rgb(t.klinker), cycle: lit(street.cycle.base),
   } as const;
 }
 export type FarColours = ReturnType<typeof farColours>;

@@ -2,7 +2,8 @@
  * Wall colours of the housing complexes built since 1945, from eye readings to src/canalRecall/look/postwar-walls.json.
  *
  *   node --import tsx scripts/look/postwar-walls.ts --list=1000            the complexes to photograph, biggest first (one building each);
- *                                                                          --from= and --to= keep to those building years
+ *                                                                          --from= and --to= keep to those building years,
+ *                                                                          --tall= to those at least that many metres high
  *   node --import tsx scripts/look/postwar-walls.ts --readings=r.txt --sheets=artifacts/industrial-fronts/postwar-
  *                                                                          add readings of the photo sheets
  *   node --import tsx scripts/look/postwar-walls.ts --publish              spread the readings over their complexes
@@ -51,7 +52,7 @@ if (arg('list') || process.argv.includes('--publish')) {
   const groups = complexes(homes(arg('list') ? FIRST : 1945, arg('list') ? LAST : 2030), SAME);
   if (arg('list')) {
     const mass = (c: Home[]) => c.reduce((s, h) => s + h.height, 0);
-    const unread = groups.filter(c => !c.some(h => readings[h.id])).sort((a, b) => mass(b) - mass(a)).slice(0, Number(arg('list')));
+    const unread = groups.filter(c => !c.some(h => readings[h.id]) && c[0].height >= Number(arg('tall') ?? 0)).sort((a, b) => mass(b) - mass(a)).slice(0, Number(arg('list')));
     console.log(unread.map(c => middleHome(c).id).join(','));
   } else {
     const seen = (id: string) => readings[id] === '-' ? undefined : readings[id];
