@@ -4,11 +4,13 @@
 
 - David's iPhone closed the page on all four loads of the speed test. In the iPhone simulator the page takes 1.1 GB within 10 s and up to 1.75 GB. That it is
   too much for the phone is likely, not proven: the simulator has no limit and nothing crashed there.
-- Loading writes about 10 GB of short-lived data in 22 s (phone profile, all threads). WebKit keeps freed memory for a while, so garbage counts there.
+- Loading writes about 10 GB of short-lived data in 22 s (phone profile, all threads).
 - The search for the taller neighbour of an annex copied every other house's outline for every house: 0.8 GB in the houses worker, now 0.07 (`annexHostOf`).
 - Tree shapes were collected in plain arrays on the page: 0.6 GB, now about 0.03, and made in half the time (`Numbers` in `treeModels.ts`).
 - Same picture: all 252 tree meshes are equal byte for byte; 2,500 made-up houses get the same neighbour as before.
-- Fewer hand-made models (33 for 179) or `?atlasWorker=0`, `?earlyLoad=0` do not lower the peak; `?texCompress=0` nearly doubles it. Next in size: the ground worker, which ready-made ground replaces.
+- **It does not lower the peak in the iPhone simulator** (three loads each: 1,461-1,488 MB before, 1,386-1,459 after, less than the spread), nor does ready-made ground (1,411-1,526).
+  So this is not the crash fix. What it gives is less work: garbage is not what fills the page at 10 s, and what it holds there is spread over many parts.
+- Fewer hand-made models (33 for 179) or `?atlasWorker=0`, `?earlyLoad=0` do not lower the peak; `?texCompress=0` nearly doubles it.
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
