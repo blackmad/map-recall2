@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The flower market sells flowers again",
+      "text": "The stalls on the Singel were rows of red and yellow blocks on brick stubs. Now they are open shops with buckets of tulips, crates of bulbs, shelves of seed packets, hanging plants and awnings, and one roof carries painted house gables. From across the canal you see their flower prints along the water.",
+      "where": [
+        4.89125,
+        52.36672
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-flower-market-before.jpg",
+          "alt": "White frames with red, white and yellow blocks on brick stubs",
+          "caption": "Flower market, looking west — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.1,
+              0.7,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flower-market-after.jpg",
+          "alt": "Open stalls with tulips in buckets, crates of bulbs and shelves of packets under green awnings",
+          "caption": "Flower market, looking west — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-flower-market-gables-before.jpg",
+          "alt": "An empty floor with coloured blocks along the edge",
+          "caption": "Looking towards the Munttoren — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              0.75,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flower-market-gables-after.jpg",
+          "alt": "Stalls full of flowers, with coloured house gables on a roof farther on",
+          "caption": "Looking towards the Munttoren — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
