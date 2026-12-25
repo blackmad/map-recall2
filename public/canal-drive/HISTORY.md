@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Feedback buttons in What's New (2026-12-25)
+
+- **Why:** David, 2026-12-25: "Add a feedback button per what's new. On every photo in what's new. Etc."
+- Every entry, every photo (also opened large) and every 3D model card has a Feedback button. It opens the ride's own form, so the notes land
+  in the same queue (`scripts/feedback/queue.mjs pull`). `src/canalRecall/whatsNewFeedback.ts` names what a note is about: target ids start
+  with `whats-new:`, `whats-new-photo:` or `whats-new-model:`, and `context.whatsNew` holds the entry, photo or model.
+- A photo's note carries the picture and the marked spot. That needs the thumbnail loaded with CORS, which raw.githubusercontent.com allows.
+- "Report a problem" stands in this page's footer, not floating, so it does not cover the buttons on a phone.
+
 ## 2026-12-25: Three faults the landing group's gate found in the random rides
 
 - Eleven mapped columns under a canopy stood as high as the building beside them (28 m through a deck at 4 m). A column
