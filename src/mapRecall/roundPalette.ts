@@ -2,7 +2,7 @@
  * One colour per round on the game-over review map, so a player can tell which
  * line, pin and connector belong together. Eight hues, all dark enough to read
  * (>= 3:1) on CARTO light paper (#f2f0eb), spread around the wheel and kept
- * clear of the enamel plaque blue (#0b3a8c) that carries the names.
+ * clear of the enamel plaque blue (#1d2877) that carries the names.
  */
 export const ROUND_PALETTE = [
   '#c2352b', // vermilion

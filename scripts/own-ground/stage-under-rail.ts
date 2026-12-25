@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
+import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, joinFloorEnds, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 import { STACK_DECKS } from '../../src/canalRecall/ownGround/stackDecks.ts';
 import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
@@ -196,4 +196,4 @@ if (STACK) {
   const mine = all.filter(f => f.line.some((p, i) => { const q = f.line[i + 1] ?? p; for (let k = 0; k < 6; k++) { const x = p[0] + (q[0] - p[0]) * k / 6, y = p[1] + (q[1] - p[1]) * k / 6; if (under.some(d => inDeck(d, x, y))) return true; } return false; }) && !have.some(h => f.line.every(p => near([h], p, 3))));
   console.log(`${mine.length} of them under a measured deck and new`);
   if (!process.argv.includes('--dry')) writeFileSync(`${TO}/stackDeckFloors.json`, `[\n${mine.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`);
-} else if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
+} else if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${joinFloorEnds([...all.map(strip), ...BESIDE]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);

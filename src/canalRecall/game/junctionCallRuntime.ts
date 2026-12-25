@@ -3,7 +3,7 @@
 // so `this` is the Game. Only with teach first on, on Medium, not on transit; `?calls=1`.
 
 import { t } from '../../i18n/index.ts';
-import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign.ts';
+import { drawEnamelSign, enamelSignLayout } from '../enamelSign.ts';
 import type { RecallHost } from './host';
 import {
   ARM_PROBE_M, ARM_SIGN_M, armSigns, armsAhead, bend, callSigns, CLEAR_OF_FINISH_M, isRealChoice, CALL_THROUGH_M, judgeCall, junctionCallsEnabled, LIT_SECONDS, ON_ROUTE_M, placeSigns, planTurns,
@@ -260,7 +260,7 @@ export class GameJunctionCallRuntime {
       }
       ctx.save();
       ctx.translate(left, top);
-      drawEnamelSign(ctx, layout, signRevealPose(null));
+      drawEnamelSign(ctx, layout);
       ctx.restore();
     });
   }

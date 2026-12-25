@@ -192,11 +192,13 @@ export function rasterise(mesh: RasterMesh, atlas: RasterAtlas, view: RasterView
       const w1 = ((cx - sx) * (ay - sy) - (ax - sx) * (cy - sy)) / area;
       const w2 = 1 - w0 - w1;
       if (w0 < -1e-7 || w1 < -1e-7 || w2 < -1e-7) continue;
-      const z = w0 * Z[a] + w1 * Z[b] + w2 * Z[c], i = py * W + qx;
+      // Perspective-correct weights (ortho: w = 1, so these are the screen weights). The depth takes them too: screen
+      // weights put the middle of a long wall decimetres off, and floor bands sank into it.
+      const p0 = w0 * ia, p1 = w1 * ib, p2 = w2 * ic, inv = 1 / (p0 + p1 + p2), i = py * W + qx;
+      const z = (p0 * Z[a] + p1 * Z[b] + p2 * Z[c]) * inv;
       if (z >= zbuf[i] - 1e-5) continue;
       zbuf[i] = z;
-      // Perspective-correct weights (ortho: w = 1, so these are the screen weights).
-      const p0 = w0 * ia, p1 = w1 * ib, p2 = w2 * ic, inv = 1 / (p0 + p1 + p2), q0 = p0 * inv, q1 = p1 * inv, q2 = p2 * inv;
+      const q0 = p0 * inv, q1 = p1 * inv, q2 = p2 * inv;
       const u = q0 * U[a * 2] + q1 * U[b * 2] + q2 * U[c * 2], v = q0 * U[a * 2 + 1] + q1 * U[b * 2 + 1] + q2 * U[c * 2 + 1];
       if (rec) {
         // The record shader's twin; fwidth = |d/dx| + |d/dy| of the wall metres over one sample.

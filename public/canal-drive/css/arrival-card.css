@@ -53,7 +53,7 @@
 .compact .arrival-ink { width: 112px; height: 77px; }
 .arrival-ink-line { fill: none; stroke: var(--day-ink, #1f1c17); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .arrival-ink-start { fill: var(--day-paper-raised, #fbf8f2); stroke: var(--day-ink, #1f1c17); stroke-width: 1.6; }
-.arrival-ink-end { fill: #0b3a8c; stroke: #fff; stroke-width: 1.6; }
+.arrival-ink-end { fill: var(--enamel); stroke: #fff; stroke-width: 1.6; }
 
 .arrival-story { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
 .arrival-story p { margin: 4px 0 0; font-size: 13px; color: #2e2a23; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -128,7 +128,6 @@
 .sign-wall-group h3 span { font-weight: 500; margin-left: 6px; }
 .sign-wall-signs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 /* A street not named yet: the sign's place on the wall. */
-.sign-wall .street-sign.gap { background: var(--day-paper-sunk); color: rgba(31, 28, 23, .45); box-shadow: none; }
-.sign-wall .street-sign.gap::before { border-color: rgba(31, 28, 23, .16); }
+.sign-wall .street-sign.gap { background: var(--day-paper-sunk); color: rgba(31, 28, 23, .45); box-shadow: inset 0 0 0 1px rgba(31, 28, 23, .16); }
 
 .arrival-scrim:has(.arrival-card.delivery) { background: rgba(28, 24, 18, .34); }
