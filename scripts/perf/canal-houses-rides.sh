@@ -6,7 +6,7 @@
 # started and removes the two copies and their branches; only the results folder stays.
 set -eu
 ROOT=${ROOT:-/Users/blackmad/Code/map-recall2}; TREES=/Users/blackmad/Code/map-recall2-worktrees; OUT=${OUT:-/Users/blackmad/Code/_canal-houses-$(date +%H%M)}
-OLD=2a0688012; NEW=3953e17e2; REF=claude/canal-houses-timing; STAMP=$(date +%s); G=/usr/bin/git
+OLD=2a0688012; NEW=d3562ab2e; REF=claude/canal-houses-timing; STAMP=$(date +%s); G=/usr/bin/git
 free=$(df -g "$ROOT" | awk 'NR==2{print $4}'); load=$(sysctl -n vm.loadavg | awk '{print int($2)}')
 echo "free disk ${free} GB, load ${load}, swap $(sysctl -n vm.swapusage)"
 if [ "${FORCE:-0}" != 1 ] && { [ "$free" -lt 15 ] || [ "$load" -gt 5 ]; }; then echo "The Mac is busy or full. Nothing was started."; exit 1; fi
