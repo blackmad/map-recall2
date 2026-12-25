@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "No more black doorways on 43 buildings",
+      "text": "Many hand-made buildings had doors and basement windows that were only a black hole. On the 43 that riders pass most, 102 doorways now have leaves, panels and handles, and 135 basement windows have bars or panes, as the street photos show. The telephone exchange on the Spuistraat, the Droogbak, the Trippenhuis and the city hall are among them. More buildings follow.",
+      "where": [
+        4.88943,
+        52.37261
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-spuistraat-door-before.jpg",
+          "alt": "A brick front on the Spuistraat with a flat black doorway and a black basement window",
+          "caption": "Spuistraat — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.33,
+              0.13,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-spuistraat-door-after.jpg",
+          "alt": "The same front with panelled double doors and a barred basement window",
+          "caption": "Spuistraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-droogbak-windows-before.jpg",
+          "alt": "Black basement windows along the foot of the Droogbak",
+          "caption": "Droogbak — Before",
+          "guard": {
+            "target": [
+              0.11,
+              0.36,
+              0.1,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-droogbak-windows-after.jpg",
+          "alt": "The same basement windows with grey bars",
+          "caption": "Droogbak — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Allard Pierson gets its doors",
       "text": "The museum door on the Oude Turfmarkt was a black hole. It is now a pair of glass doors under the museum's name, and every other door of the row has its panels, fanlight and steps. The black basement windows have glass behind grey bars. The brick front beside it and the five canal houses got their windows in the measured places. Eight more buildings got proper street doors or window bars, among them the Jewish Museum and De Balie.",
       "where": [

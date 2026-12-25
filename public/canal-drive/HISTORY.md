@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Black doorways, busiest streets first: 43 more models, and a count that may only fall (2026-12-25)
+
+- 102 doorways and 135 basement windows on the 43 models most riders pass now have leaves, glass or bars, each after a look at a street photo
+  (Stadhuis, Droogbak, Trippenhuis, Telefooncentrale, Utrechtsestraat 9-17 and others). 28 more patches are dark in the photo too and stay (`leave`).
+- `check:flat-doors` counts the patches per model against `flat-doors.known.json` (2,728 doorways and 1,166 basement windows at the start, 2,622 and
+  1,015 now). `open` in `dressFlatDoors.ts` marks a patch nobody could see in a photo: it stays in the count.
+- Three faults of the first eight models, fixed on all of them:
+  - **Lit from inside.** The pieces' triangles turned the wrong way, so the game lit them from behind. A test holds every piece to its normal.
+  - **Covered panes.** A new panel could hide a pane the builder had drawn, also one behind a hole in the leaf (Westerkerk). `clearOfDetail` leaves that panel out.
+  - **Sticker glass.** On a patch in the face of its wall a pane on top is a sticker. `framed` keeps the patch as the glass and puts a frame and bars round it.
+- `slim` is for models at their size limit (Westerkerk, Droogbak). Magna Plaza and the Raadhuisstraat arcade have no room left and wait.
+
 ## Flat black doorways get their doors (2026-12-25)
 
 - David: "something looks wrong with this door" (Allard Pierson, south door) and "also black windows at the bottom of both?".
