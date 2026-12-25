@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-902-950",
+ "pand": "0363100012244558",
+ "brief": "scripts/landmarks/haparandaweg-902-950-brief.md",
+ "signature": [
+  "pakhuis-gables",
+  "pakhuis-letters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 20.1,
+   "centre": [
+    4.8779175,
+    52.3951395
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00155",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pakhuis-gables",
+     "kind": "other",
+     "where": "five warehouse gables with pointed windows",
+     "approxSizeM": [
+      20,
+      30.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00710",
+     "how": "gableWall()"
+    },
+    {
+     "id": "pakhuis-letters",
+     "kind": "other",
+     "where": "HET PAKHUIS in raised cream letters",
+     "approxSizeM": [
+      17.5,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00710",
+     "how": "wallLetters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 20,
+   "centre": [
+    4.8780885,
+    52.395016
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00886",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

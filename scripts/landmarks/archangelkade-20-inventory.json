@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "archangelkade-20",
+ "pand": "0363100012252532",
+ "brief": "scripts/landmarks/archangelkade-20-brief.md",
+ "signature": [
+  "hotel-steps"
+ ],
+ "walls": [
+  {
+   "tag": "w01-161",
+   "bearing": 161,
+   "lengthM": 81.2,
+   "centre": [
+    4.872065,
+    52.3978025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-341",
+   "bearing": 341,
+   "lengthM": 81.2,
+   "centre": [
+    4.871792,
+    52.3982865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-251",
+   "bearing": 251,
+   "lengthM": 57,
+   "centre": [
+    4.8713645,
+    52.397925
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00593",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-71",
+   "bearing": 71,
+   "lengthM": 57,
+   "centre": [
+    4.8724925,
+    52.398164
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00478",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "hotel-steps",
+     "kind": "other",
+     "where": "rooms stepping up a storey at a time over a glass foot",
+     "approxSizeM": [
+      81,
+      30
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00475",
+     "how": "block() volumes with rooms() fronts over foot() strips"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

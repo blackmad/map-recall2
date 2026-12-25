@@ -20,6 +20,9 @@
     "sexmuseum-venustempel 0363100012253755": { "decision": "keep", "reason": "186 m2 long neighbour strip beside the museum, 27% under the footprint" },
     "andaz-prinsengracht 0363100012168555": { "decision": "keep", "reason": "Keizersgracht 440, a building of its own behind the hotel; one old OSM outline (w266678976) names both, 0% under the footprint" },
     "roeterseiland-rec-a 0363100012253754": { "decision": "keep", "reason": "the campus block next door, named by the same OSM id, under 15% under the footprint" },
-    "telegraaf-gebouw 0363100012167525": { "decision": "keep", "reason": "Kalverstraat 28, the shop house next door; one old OSM outline (w266904002) names both, 0% under the footprint" }
+    "telegraaf-gebouw 0363100012167525": { "decision": "keep", "reason": "Kalverstraat 28, the shop house next door; one old OSM outline (w266904002) names both, 0% under the footprint" },
+    "narva-247037 0363100012247036": { "decision": "keep", "reason": "the block next door on the shared deck 247047 (the deck pand is outlined right under it); drawn by its own model narva-247036, which hides it" },
+    "narva-247037 0363100012247038": { "decision": "keep", "reason": "the block next door on the shared deck 247047 (the deck pand is outlined right under it); drawn by its own model narva-247038, which hides it" },
+    "narva-250155 0363100012250156": { "decision": "keep", "reason": "the block next door on the shared deck 250162 (the deck pand is outlined right under it); drawn by its own model narva-250156, which hides it" }
   }
 }

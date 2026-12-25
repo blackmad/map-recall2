@@ -224,6 +224,8 @@ export function glassEdge(ring: readonly Pt[], party: readonly boolean[], house:
 // ---------------------------------------------------------------------------
 
 export type GardenRoomInput = {
+  /** The most triangles the lid may take (a round kiosk has many edges); absent: 28. */
+  lidMaxTris?: number;
   /** CCW open ring, local metres. */
   ring: Pt[];
   heightM: number;
@@ -290,7 +292,8 @@ export function gardenRoomTriangles(input: GardenRoomInput): FlatTri[] {
 
   // 1. Lid slab: top face and fascia. Skipped on a ring too complex for the budget.
   const lidTris = m - 2 + 2 * m;
-  if (lidTris <= 28) {
+  const lidMax = input.lidMaxTris ?? 28;
+  if (lidTris <= lidMax) {
     const lid = overhangRing(ring, party);
     const idx = earcut(lid.flat());
     for (let k = 0; k < idx.length; k += 3) {
@@ -305,7 +308,7 @@ export function gardenRoomTriangles(input: GardenRoomInput): FlatTri[] {
       quad(out, [[a[0], a[1], fasciaBottom], [b[0], b[1], fasciaBottom], [b[0], b[1], top], [a[0], a[1], top]], n, input.fasciaHex);
     }
   }
-  const wallTop = lidTris <= 28 ? fasciaBottom : h;
+  const wallTop = lidTris <= lidMax ? fasciaBottom : h;
 
   // 2. Glass front: a dark frame panel, a fixed pane and a door leaf (one pane on a narrow wall).
   if (glass >= 0) {

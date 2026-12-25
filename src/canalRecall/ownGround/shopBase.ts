@@ -13,6 +13,13 @@ import { hypot2 } from '../hypot2.js';
 export const SHOP_DROP_MIN_M = 0.12;
 /** The other walls may stand this much under their ground at most, metres (under a shop window's 0.6 m panel; 0.3 left the Hazenstraat bench 23 cm up). */
 export const SHOP_BURY_M = 0.5;
+/**
+ * The same for a house, whose fronts are all its walls on a street: what is left are yards, and a raised yard (a garage
+ * deck) held whole blocks a metre above their own pavement, doors and all (note e98847fd, Weteringschans).
+ */
+export const YARD_BURY_M = 1.5;
+/** Where a building's fronts are ([lng, lat] each), and how far its other walls may stand under their ground. */
+export type FrontPoints = [number, number][] & { buryM?: number };
 /** Walls shorter than this are no shop wall, metres. */
 const WALL_MIN_M = 1.5;
 /** Share of the other walls' samples that may lie over the limit (a bush bed, a parapet). */
@@ -28,9 +35,9 @@ export function shopBaseOn(): boolean {
  * The base of a building whose fronts are at `fronts` (local metres: a shop's point, a street wall's middle), given the
  * base all its walls ask for: the median ground before the wall nearest each front, the highest of those (no front may
  * sink: Papenbrugsteeg's La Vie stands on the higher street of a pand whose main shop is on the lower one), never above
- * `base` nor below what SHOP_BURY_M allows the other walls.
+ * `base` nor below what `buryM` allows the other walls.
  */
-export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], base: number, height: HeightFn): number {
+export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], base: number, height: HeightFn, buryM = SHOP_BURY_M): number {
   let area = 0;
   for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; area += a[0] * b[1] - b[0] * a[1]; }
   const out = area > 0 ? 1 : -1, walls: { a: Vec2; ux: number; uy: number; len: number; zs: number[] }[] = [];
@@ -56,7 +63,7 @@ export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], ba
   let to = -Infinity;
   for (const w of own) to = Math.max(to, w.zs[w.zs.length >> 1]);
   const rest = walls.filter(w => !own.has(w)).flatMap(w => w.zs).sort((a, b) => a - b);
-  if (rest.length) to = Math.max(to, rest[Math.min(rest.length - 1, Math.floor(rest.length * (1 - BURY_SHARE)))] - SHOP_BURY_M);
+  if (rest.length) to = Math.max(to, rest[Math.min(rest.length - 1, Math.floor(rest.length * (1 - BURY_SHARE)))] - buryM);
   return to < base - SHOP_DROP_MIN_M ? to : base;
 }
 
@@ -64,11 +71,11 @@ export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], ba
  * Where a building's fronts are ([lng, lat] each): its shops' points (the template row, and every unit of a pand of
  * several), else the street walls of a house that stood too high (houseFronts.ts stamps `frontAt`); null for the rest.
  */
-export function frontPointsOf(p: Record<string, unknown> | null | undefined): [number, number][] | null {
+export function frontPointsOf(p: Record<string, unknown> | null | undefined): FrontPoints | null {
   if (!p) return null;
-  const out: [number, number][] = [], row = p.shopTemplate;
+  const out: FrontPoints = [], row = p.shopTemplate;
   if (Array.isArray(row) && Number.isFinite(row[1]) && Number.isFinite(row[2])) out.push([row[1], row[2]]);
   if (Array.isArray(p.shopUnits)) for (const u of p.shopUnits) if (Array.isArray(u) && u.slice(1, 5).every(Number.isFinite)) out.push([(u[1] + u[3]) / 2, (u[2] + u[4]) / 2]);
-  if (!out.length && Array.isArray(p.frontAt)) for (const q of p.frontAt) if (Array.isArray(q)) out.push([q[0], q[1]]);
+  if (!out.length && Array.isArray(p.frontAt)) { for (const q of p.frontAt) if (Array.isArray(q)) out.push([q[0], q[1]]); out.buryM = YARD_BURY_M; }
   return out.length ? out : null;
 }

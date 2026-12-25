@@ -78,12 +78,9 @@
       5.7,
       2.0
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "temporary",
-      "note": "spray paint that changes between captures (2021 vs 2025 differ); the panels are drawn white"
-     },
-     "seenIn": "recording_2025-06-16_03-46-32_01055; TMX7316010203-001979_pano_0001_000568"
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-46-32_01055; TMX7316010203-001979_pano_0001_000568",
+     "how": "kioskKit outline decals: the 2025 red word as six plain blocks on the back, made-up zigzag tags there and on the north-west end (the paint changes between captures, but the stall is painted over in all of them)"
     }
    ]
   },
