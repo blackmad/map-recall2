@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Houseboats carry their own windows (2026-12-25)
+
+- **Why:** David, 2026-12-25: "Put real Boats on the backlog ... Can we use cheaper models for vision", then the go-ahead for all of them on API credits.
+- **Reading:** `scripts/houseboat-kinds/windows/read.py` sent 1,927 photos taken from the water to Claude Haiku 5.5, and 822 odd answers again to Sonnet 5.6:
+  $4.40, 11,029 openings (`windows-read.json`). On 50 boats labelled by eye Haiku found 94 % of the openings and 94 % of what it named is there. Sonnet's second
+  readings are not scored.
+- **Drawing:** `place.ts` turns a photo into metres along the wall (`houseboatWindows.ts`): 10,411 windows, doors and portholes on 1,797 of 2,857 boats. Only the side
+  in the photo; the other side and whatever lies past the photo's edge keep made-up windows. No made-up shutters or door on a photographed side.
+- **Left as they were:** 60 boats half hidden with under four openings (the wall came out nearly blank), 42 without an opening, 12 seen from an end, 11 whose photo
+  does not fit the outline, 5 not drawn with cabins.
+- **Flower boxes on roofs:** one flat roof in twenty instead of one in five; the photos show them rarely.
+- **Off:** `?boatWindows=0`. Far triangles of these boats 390,961 to 377,715. Frame time on a real graphics card not measured.
+
 ## Houseboat levels, hulls and colours from the photos (2026-12-25)
 
 - **Why:** David, 2026-12-25: "are there that many two-story/multi-level houseboats? are those all long-boat shaped? ... I think this needs a redo", and of the

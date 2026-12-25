@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Houseboats get their own windows",
+      "text": "About 1,800 houseboats now have the windows, doors and portholes you see in photos taken from the water, in the right place and size. Before, they were made up. The side facing away from the photo is still made up, and so are the other 1,060 boats, most of which have no clear photo. Rows of flower boxes on roofs are rarer now, because the photos hardly show any.",
+      "where": [
+        4.79073,
+        52.34189
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-nieuwemeerdijk-before.jpg",
+          "alt": "A white houseboat with an even row of windows",
+          "caption": "Nieuwemeerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-nieuwemeerdijk-after.jpg",
+          "alt": "The same houseboat with a glass door at one end, a wide window and a second door",
+          "caption": "Nieuwemeerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-sarphatistraat-before.jpg",
+          "alt": "A dark blue houseboat with windows along the whole wall",
+          "caption": "By the Sarphatistraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-sarphatistraat-after.jpg",
+          "alt": "The same houseboat with a blank left half and three white windows on the right",
+          "caption": "By the Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Houseboats with the right number of floors",
       "text": "You asked if there are really that many two-storey houseboats. There aren't. Tree branches over a boat were counted as another floor, so one in five single-storey boats got a raised part or a big step in the roof that isn't there. Now photos taken from the water decide which boats are ships, and which have an upper floor or a wheelhouse, for about 1,900 boats. The other 930 or so have no clear photo and are estimated. 248 boats also changed to the colour in their photo. Windows and plants are still made up.",
       "where": [

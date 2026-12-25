@@ -359,8 +359,8 @@ function roofLife(s: TriSink, boat: VolumeBoat, v: Placed, w0: number, w1: numbe
   if (boat.cover === 'sedum') { sedum(s, f, w0 + 0.3, w1 - 0.3, v.b0 + 0.2, v.b1 - 0.2, z, tier, rnd); return; }
   const lights = rnd('lights') < 0.65 ? Math.min(3, Math.max(1, Math.floor(len / 5))) : 0, long = 0.35 + 0.5 * rnd('long');
   for (let k = 0; k < lights; k++) { const m = w0 + len * (k + 0.3 + 0.4 * rnd(`at${k}`)) / lights, b = c + half * (rnd(`side${k}`) - 0.5) * 0.7; box(s, f, m - long, m + long, b - 0.38, b + 0.38, z, z + 0.18, SKYLIGHT, TRIM); }
-  if (main && rnd('boxes') < 0.2) {
-    // A row of flower boxes along the water side, as many boats keep them.
+  if (main && rnd('boxes') < 0.05) {
+    // A row of flower boxes along the water side: 85 of 1,927 photographed boats have plants on the roof.
     const n = Math.min(tier === 'near' ? 9 : 3, Math.floor(len / 1.5)), b = boat.waterSide * (half - 0.35) + c;
     for (let k = 0; k < n; k++) { const m = w0 + len * (k + 0.5) / n; box(s, f, m - 0.42, m + 0.42, b - 0.13, b + 0.13, z, z + 0.2, null, '#7a5a40'); box(s, f, m - 0.45, m + 0.45, b - 0.2, b + 0.2, z + 0.2, z + 0.42 + 0.25 * rnd(`grow${k}`), k % 3 ? '#4f8a3c' : of(['#e0475a', '#f08a3c', '#f4d54a', '#6f9a4a'], rnd(`bloom${k}`)), '#4f8a3c'); }
   }

@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openingsOn, packWindows, placeOpenings, windowsIn, type ReadOpening } from './houseboatWindows.js';
 import { readGlazing } from './houseboatVolumes.js';
+import fs from 'node:fs';
+import { withLooks } from './houseboatLook.js';
+import { houseboatGeometry, type Houseboat } from './houseboats.js';
 
 const cabin = { a0: -6, a1: 6, b0: -2, b1: 2 }, win = (left: number, right: number, row: 'lower' | 'upper' = 'lower'): ReadOpening => ({ left, right, kind: 'window', row });
 const close = (a: number, b: number, by = 0.06) => assert.ok(Math.abs(a - b) < by, `${a} is not ${b}`);
@@ -42,4 +45,19 @@ test('openings keep apart and inside the wall; a door reaches the floor and a po
   const [window, door, light] = readGlazing([{ t: 1, w: 1, kind: 'window' }, { t: 3, w: 1.4, kind: 'door' }, { t: 5, w: 0.6, kind: 'porthole' }], 0.5, 3, 'sets');
   assert.ok(door.z0 < 0.6 && window.z0 > 1.2 && light.round && !window.round);
   assert.deepEqual(readGlazing([{ t: 1, w: 1, kind: 'window' }], 0, 0.3, 'sets'), []);
+});
+
+test('David 2026-12-25, "real boats": the city\'s boats carry the windows their photos show', () => {
+  const read = (f: string) => JSON.parse(fs.readFileSync(`public/data/extracts/amsterdam/${f}`, 'utf8')), looks = read('houseboat-looks.json');
+  const boats: Houseboat[] = withLooks(read('houseboats.json').boats, looks), own = boats.filter(b => b.windows && !b.stale);
+  assert.ok(own.length > 1600, `${own.length} boats`);
+  const draw = (b: Houseboat, windows: boolean) => houseboatGeometry(b, { lng: b.ring[0][0], lat: b.ring[0][1] }, { tier: 'far', parts: true, look: true, forms: true, windows })!.tris;
+  let changed = 0, before = 0, after = 0;
+  for (const b of own) { const x = draw(b, false), y = draw(b, true); before += x.length; after += y.length; if (JSON.stringify(x) !== JSON.stringify(y)) changed++; }
+  assert.ok(changed > own.length * 0.95, `${changed} of ${own.length} drawn otherwise`);
+  assert.ok(after < before * 1.05, `${before} triangles before, ${after} after`);
+  // The red ark on the Prinsengracht (w266670061): its two glass fronts are each over 3 m wide.
+  const red = windowsIn(own.find(b => b.id === 'w266670061')!.windows, 1, 0)!;
+  assert.ok(red.openings.filter(o => o.a1 - o.a0 > 2.5).length >= 2, JSON.stringify(red.openings));
+  console.log(`${own.length} boats with their own windows; far triangles ${before} -> ${after}`);
 });

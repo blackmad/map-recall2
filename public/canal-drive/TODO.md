@@ -981,11 +981,9 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 
-- **Real windows, roof plants and missed colours for the ~1,900 boats with a clear photo from the water** (backlog, David 2026-12-25: "Put real Boats on the
-  backlog"). Now chosen by the boat's id (`houseboatVolumes.ts`): the wall's make, the kind and place of windows, plants. First missed colour: w266604419 on the
-  Prinsengracht (the long glass strip) is white in the photo, grey-brown in the game. Tokens, from the 25 December readings (Sonnet: colours 510,000 for
-  2,020 photos, hulls and levels about 1.3 million): 2-3 million on Sonnet alone, or 0.3-0.5 million with a free picture model first, plus a guessed
-  0.3-0.5 million on the main model for drawing a read layout. A test of the cheaper models on 50 boats comes first; the full reading waits for David's yes.
+- **Houseboats, what the photos still do not decide:** the wall's make and roof plants. The 25 December reading of roof plants is no use (of 24 boats it said yes
+  to, some 5 to 8 have them). 1,060 boats keep made-up windows: 930 without a clear photo from the water, the rest half hidden, seen from an end or without a
+  window read. Missed colour: w266604419 on the Prinsengracht (the long glass strip) is white in the photo, grey-brown in the game.
 - Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama

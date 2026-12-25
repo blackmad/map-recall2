@@ -36,11 +36,14 @@ for (const boat of boats) {
   const placed = placeOpenings({ a: x * ux + y * uy, b: x * vx + y * vy, da: sin * ux + cos * uy, db: sin * vx + cos * vy, fov }, cabins, answer.openings);
   count('openings read', answer.openings.length);
   if (!placed?.windows.openings.length) { count('boats seen from an end, left to the generator'); count('openings read, not drawn', answer.openings.length); lost.push(boat.id); continue; }
+  // Most of what was read has no place on this boat: the photo and the outline are not of one boat, or not of today's.
+  if (placed.left > answer.openings.length / 2) { count('boats that do not fit their photo, left to the generator'); count('openings read, not drawn', answer.openings.length); lost.push(boat.id); continue; }
+  // A wall half hidden behind branches or another boat: a window or two found on it are not all it has.
+  if (!answer.sure && placed.windows.openings.length < 4) { count('boats half hidden, left to the generator'); count('openings read, not drawn', answer.openings.length); continue; }
   count('boats with their own windows'); count('openings placed', placed.windows.openings.length); count('openings read, not drawn', placed.left);
-  if (placed.left > answer.openings.length / 2) lost.push(boat.id);
   out[boat.id] = packWindows((Math.atan2(ux, uy) * 180 / Math.PI + 360) % 360, placed.windows);
 }
-console.log(tally); console.log(`more than half not drawn: ${lost.length}`, lost.slice(0, 12).join(' '));
+console.log(tally); console.log(`not placed: ${lost.length}`, lost.slice(0, 12).join(' '));
 if (!process.argv.includes('--dry')) {
   const { looks: colours, shapes, forms, ...head } = looks, rows = (o: object) => `{\n${Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}`;
   delete head.windows;
