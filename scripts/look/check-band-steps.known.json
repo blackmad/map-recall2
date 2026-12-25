@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
  "note": "Floor bands that stop or step at a party wall inside a terrace, per z14 tile (check-band-steps.ts, 2026-12-22). May only fall. 2026-12-24: 8413/5384 at 215 (was 212), recorded for group 7 with David's yes on a card; the changed pairs are generated houses. 2026-12-25: 206 = 663's 203 plus the 3 David accepted for group 7.",
-=======
- "note": "Floor bands that stop or step at a party wall inside a terrace, per z14 tile (check-band-steps.ts, 2026-12-22). May only fall. 2026-12-24: 8413/5384 at 215 (was 212), recorded for group 7 with David's yes on a card; the changed pairs are generated houses. 2026-12-25: 663 alone counts 203, with group 7 and 665 it is 206 (group 7 had added three).",
->>>>>>> 2bdb4f00cc932eadfb4922fca30c52584058eddf
  "steps": {
   "8418/5385": 2,
   "8413/5384": 206,
