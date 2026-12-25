@@ -1,10 +1,59 @@
 {
   "id": "fatih-moskee",
+  "countedBy": "lane landmarks 2026-12-23, counted on straightened Gemeente Amsterdam panoramas (CC BY 4.0) before the model was drawn. Each front is cropped to a stretch whose rhythm is regular.",
   "facades": [
     {
-      "name": "front (Rozengracht, S)",
-      "bearing": 157.5,
-      "photo": "artifacts/landmark-lanes/fatih-moskee/ref-front.jpg"
+      "name": "Akoleienstraat: two rows of sash windows",
+      "bearing": 291.4,
+      "photo": "TMX7316010203-001551_pano_0000_001096",
+      "symmetric": false,
+      "heightM": [
+        1,
+        7.6
+      ],
+      "alongM": [
+        1.4,
+        11.6
+      ],
+      "rows": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "Rozengracht: the four pointed windows in the gable",
+      "bearing": 157.7,
+      "photo": "b_20250120_0926_Track14_Sphere_00046",
+      "symmetric": false,
+      "heightM": [
+        5.7,
+        8.8
+      ],
+      "alongM": [
+        16.8,
+        23.4
+      ],
+      "rows": [
+        4
+      ]
+    },
+    {
+      "name": "Rozengracht: sashes of the presbytery",
+      "bearing": 157.7,
+      "photo": "b_20250120_0926_Track14_Sphere_00046",
+      "symmetric": false,
+      "heightM": [
+        4.7,
+        10.4
+      ],
+      "alongM": [
+        5.6,
+        8.6
+      ],
+      "rows": [
+        2,
+        2
+      ]
     }
   ]
 }

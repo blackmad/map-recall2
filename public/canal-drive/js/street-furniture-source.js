@@ -14,6 +14,7 @@ import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rende
 import {RIDE_BASE_LIFT_M,rideModel} from '../../../src/canalRecall/streetFurniture/models.ts';
 import {alignContainerRows,instancesOf} from '../../../src/canalRecall/streetFurniture/placement.ts';
 import {clearFurniture,furnitureClearOn} from '../../../src/canalRecall/streetFurniture/clearance.ts';
+import {TILE_SETS,TileBundleReader} from '../../../src/canalRecall/tileBundles.ts';
 const {THREE} = window.CanalRecallThree;
 
 export const MIN_ZOOM = 16;
@@ -92,7 +93,7 @@ export class StreetFurniture {
     const generation=++this.generation;
     this.clear();this.ready=false;this.index=null;
     if(!root.endsWith('/amsterdam'))return;
-    this.root=new URL(`${root}/street-furniture/`,location.href);
+    this.root=new URL(`${root}/street-furniture/`,location.href);this.bundles=new TileBundleReader(this.root,TILE_SETS.streetFurniture);
     try {
       const response=await fetch(new URL('index.json',this.root));
       if(!response.ok)return;
@@ -136,11 +137,8 @@ export class StreetFurniture {
   async fetchTile(key){
     const controller=new AbortController(),generation=this.generation;this.pending.set(key,controller);
     try {
-      const response=await fetch(new URL(this.meta.get(key).url,this.root),{signal:controller.signal});
-      if(!response.ok)throw Error('Missing street-furniture tile');
-      const bytes=new Uint8Array(await response.arrayBuffer());
-      const text=bytes[0]===0x1f&&bytes[1]===0x8b?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);
-      const data=JSON.parse(text);
+      const data=await this.bundles.tile(key); // shared with the tiles beside it, so it is not aborted with this one
+      if(controller.signal.aborted)return;
       if(data.version!==1||data.key!==key||!Array.isArray(data.items))throw Error('Invalid street-furniture tile');
       if(!controller.signal.aborted&&generation===this.generation){
         // Instances depend only on the record: expand once per tile, keep them with it.

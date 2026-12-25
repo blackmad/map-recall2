@@ -3,7 +3,7 @@
 import { linearOf } from '../markets/stallKit';
 
 export type V = [number, number, number];
-export interface IconArrays { positions: Float32Array; colours: Float32Array; triangles: number }
+export interface IconArrays { positions: Float32Array; colours: Float32Array; triangles: number; /** Only of a rounded model; without them every face is flat. */ normals?: Float32Array }
 
 export class IconSoup {
   private readonly p: number[] = []; private readonly c: number[] = [];
@@ -73,7 +73,39 @@ export class IconSoup {
     for (let i = 0; i < q.length; i += 3) { const e = x + q[i] * c - q[i + 1] * s; this.p.push(e, y + q[i] * s + q[i + 1] * c, z + q[i + 2] + e * rise); }
     for (const v of part.c) this.c.push(v);
   }
-  done(): IconArrays { return { positions: Float32Array.from(this.p), colours: Float32Array.from(this.c), triangles: this.p.length / 9 }; }
+  /** A finished model set down the same way. */
+  arrays(part: IconArrays, x: number, y: number, z = 0, yaw = 0): void {
+    const c = Math.cos(yaw), s = Math.sin(yaw), q = part.positions;
+    for (let i = 0; i < q.length; i += 3) this.p.push(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
+    for (const v of part.colours) this.c.push(v);
+  }
+  /** Another soup, `k` times as large, at the origin. */
+  addScaled(part: IconSoup, k: number): void { for (const v of part.p) this.p.push(v * k); for (const v of part.c) this.c.push(v); }
+  /** `smooth` rounds the shading over edges that bend less than so many degrees. */
+  done(smooth = 0): IconArrays {
+    const positions = Float32Array.from(this.p);
+    return { positions, colours: Float32Array.from(this.c), triangles: this.p.length / 9, ...(smooth ? { normals: roundedNormals(positions, smooth) } : {}) };
+  }
+}
+
+/** A normal a corner: the mean, by area, of the faces meeting there that turn less than `degrees` from its own. */
+export function roundedNormals(p: Float32Array, degrees: number): Float32Array {
+  const faces = p.length / 9, face = new Float64Array(faces * 3), length = new Float64Array(faces), at = new Map<string, number[]>(), limit = Math.cos(degrees * Math.PI / 180), out = new Float32Array(p.length);
+  const key = (i: number): string => `${Math.round(p[i] * 1e4)},${Math.round(p[i + 1] * 1e4)},${Math.round(p[i + 2] * 1e4)}`;
+  for (let f = 0; f < faces; f++) {
+    const o = f * 9, ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2], vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; face.set(n, f * 3); length[f] = Math.hypot(...n);
+    for (let k = 0; k < 3; k++) { const c = key(o + k * 3), l = at.get(c); if (l) l.push(f); else at.set(c, [f]); }
+  }
+  for (let f = 0; f < faces; f++) for (let k = 0; k < 3; k++) {
+    let x = 0, y = 0, z = 0;
+    for (const g of at.get(key(f * 9 + k * 3))!) {
+      const d = face[f * 3] * face[g * 3] + face[f * 3 + 1] * face[g * 3 + 1] + face[f * 3 + 2] * face[g * 3 + 2];
+      if (g === f || d > limit * length[f] * length[g]) { x += face[g * 3]; y += face[g * 3 + 1]; z += face[g * 3 + 2]; }
+    }
+    const l = Math.hypot(x, y, z); out.set(l > 0 ? [x / l, y / l, z / l] : [0, 0, 1], f * 9 + k * 3);
+  }
+  return out;
 }
 
 /** The turn about z that points a model's +x at a compass bearing (degrees). */

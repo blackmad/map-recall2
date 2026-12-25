@@ -24,3 +24,13 @@ export const CHAMFER_FRONT_MIN_M = 0.8;
 export function cornerEnd(x0: number, y0: number, ux: number, uy: number, len: number, cx: number, cy: number): 'start' | 'end' {
   return Math.hypot(cx - x0, cy - y0) <= Math.hypot(cx - (x0 + ux * len), cy - (y0 + uy * len)) ? 'start' : 'end';
 }
+/**
+ * What a chamfer piece takes from the shop it belongs to (note 886a199c, Japanese Express, Jan van Galenstraat 173: "what's
+ * with these blank brown boxes?"). The piece carries no letters, so `noEmptyBoard` read it as a shop without a name and
+ * painted its board out in the flat wall colour, between the two lettered boards. A shop with something on its board keeps
+ * the plain board across the corner, in the same colour: a logo's board is the template's, never the pui paint's.
+ */
+export function cornerBoardOf(front: { word?: string; logo?: unknown; chain?: unknown; board?: unknown; paint?: string }): { plainBoard?: true; paint?: undefined } {
+  if (!front.word?.trim() && !front.logo && !front.chain && !front.board) return {};
+  return { plainBoard: true, ...(front.logo && front.paint ? { paint: undefined } : {}) };
+}

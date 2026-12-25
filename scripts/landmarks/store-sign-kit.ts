@@ -26,3 +26,9 @@ export function logoGeometry(k: StoreSign, f: Frame, t: number, y: number, w: nu
 export function storeSign(decal: Decal, k: StoreSign, hex: string, f: Frame, t: number, y: number, w: number, out: number, d = 0.12) {
   decal(logoGeometry(k, f, t, y, w, out, d), hex);
 }
+/** The logo standing on a board that runs from height `y0` to `y1`, in the middle of its height. `storeSign`'s own `y` is the foot of the
+ *  letters: read as their middle it lifted names over the board's top edge and under canopies (Beethovenstraat, 2026-12-25). */
+export function boardSign(decal: Decal, k: StoreSign, hex: string, f: Frame, t: number, [y0, y1]: [number, number], w: number, out: number, d = 0.12) {
+  const h = signHeight(k, w); if (h > y1 - y0 - 0.02) throw new Error(`sign ${k}: ${w.toFixed(2)} m wide is ${h.toFixed(2)} m high, its board ${(y1 - y0).toFixed(2)} m`);
+  storeSign(decal, k, hex, f, t, (y0 + y1 - h) / 2, w, out, d);
+}

@@ -1,0 +1,39 @@
+{
+ "id": "houthavenkade-45-51",
+ "name": "Houthavenkade 45-51",
+ "heightMetres": 17.9,
+ "galleryView": {
+  "yawDeg": 140,
+  "pitchDeg": 14
+ },
+ "bagYear": 2015,
+ "surveyedSource": "BAG pand 0363100012243793 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-48-40_00106 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012243793 Houthavenkade 51; 0363100012243795 Houthavenkade 49; 0363100012243797 Houthavenkade 47; 0363100012243799 Houthavenkade 45 (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#75564f",
+  "greyBrick": "#5d5a5e",
+  "white": "#ece7d6",
+  "copper": "#a09684",
+  "concrete": "#b5aea1",
+  "green": "#6f7c55"
+ },
+ "attribution": {
+  "title": "Houthavenkade 45-51",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-48-40_00106/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  50
+ ]
+}

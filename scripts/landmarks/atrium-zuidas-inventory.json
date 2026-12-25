@@ -48,7 +48,7 @@
           ],
           "plan": "modelled",
           "seenIn": "TMX7316010203-002125_pano_0000_003332",
-          "how": "bandedCurtain on the 074056 grid walls: storeyBands + explicit mullion lines in a 2.6/2.6/1.0 m rhythm"
+          "how": "unbroken full-height mullions and full-length transoms measured on TMX7316010203-002228_pano_0002_000389 and recording_2024-09-03_05-15-44_00034: 4.1 m storeys, transoms at 0/1.4/2.0/3.4 m, 1.45 m bays with a 0.35 m sliver after every sixth, a grey spandrel row at the foot"
         },
         {
           "id": "nmb-cantilever",
@@ -58,9 +58,9 @@
             45,
             1.2
           ],
-          "plan": "simplified",
+          "plan": "modelled",
           "seenIn": "TMX7316010203-002125_pano_0000_003332",
-          "how": "a dark band 0.55 m tall, 0.22 m proud at the 18.8 m break on the exposed grid walls; the recessed lower band itself is not set back"
+          "how": "the block is split at 20.3 m: the lower storeys stand 2 m back on the north and west fronts under the upper block's soffit, with a dark band below it"
         },
         {
           "id": "nmb-glass-bay",
@@ -70,9 +70,9 @@
             3.5,
             30
           ],
-          "plan": "simplified",
+          "plan": "modelled",
           "seenIn": "TMX7316010203-002125_pano_0000_003332",
-          "how": "a glazed box 3.5 m wide, 0.9 m proud from the break to the roof edge on the longest north grid face, four mullions and a transom per storey"
+          "how": "a splayed slot 2.3 m deep in the north front with a half-round glazed shaft (radius 1.3 m), its own mullions and hoops, a pale foot at the soffit and a head above the roof edge"
         },
         {
           "id": "deck-canopy",
@@ -84,7 +84,7 @@
           ],
           "plan": "modelled",
           "seenIn": "TMX7316010203-002125_pano_0000_003332",
-          "how": "a white slab 1.8 m proud and 0.8 m deep at the deck edge (8.2 m) along every exposed north-facing deck edge of 6 m or more; no columns"
+          "how": "the 3DBAG deck as a 1.1 m thick bronze-brown slab at 7.6-8.7 m on dark round columns, with the brown stone ground floor, its window rows, toplights and doors behind it"
         },
         {
           "id": "address-lettering",
@@ -246,7 +246,7 @@
           ],
           "plan": "modelled",
           "seenIn": "recording_2024-09-02_09-15-33_01297",
-          "how": "letters() 0.14 m deep in dark, 7 x 0.9 m (camera-matched on the w04 review overlay), standing on the canopy top over x = -47 (the lobby entrance)"
+          "how": "letters() in solid boxes 0.14 m deep, 7 x 0.9 m, standing on the canopy top over x = -47 (the lobby entrance)"
         },
         {
           "id": "north-canopy",
@@ -258,7 +258,7 @@
           ],
           "plan": "modelled",
           "seenIn": "recording_2024-09-02_09-15-33_01297",
-          "how": "the deck-canopy slab (white, 1.8 m proud, 0.8 m deep) runs on over the lobby; the lobby is its 3DBAG prism in glass with slim mullions every 1.5 m and a transom at 4.3 m"
+          "how": "the deck slab runs on over the lobby; the lobby is its 3DBAG prism in glass up to the slab, with dark slim mullions at mixed widths, a high transom and a grey foot"
         },
         {
           "id": "stone-joint",

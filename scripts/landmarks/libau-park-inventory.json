@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "libau-park",
+ "pand": "0363100012251849",
+ "brief": "scripts/landmarks/libau-park-brief.md",
+ "signature": [
+  "libau-grid",
+  "libau-passage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 123.2,
+   "centre": [
+    4.8818,
+    52.392294
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002621_pano_0006_000130",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "libau-grid",
+     "kind": "other",
+     "where": "three French windows a storey with a light edge on head and side",
+     "approxSizeM": [
+      7.5,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00042",
+     "how": "HOUSE()"
+    },
+    {
+     "id": "libau-passage",
+     "kind": "other",
+     "where": "open way of 9 m between the two blocks",
+     "approxSizeM": [
+      9,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00042",
+     "how": "the blocks are separate volumes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 114.8,
+   "centre": [
+    4.882037,
+    52.392181
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001596_pano_0000_000339",
+   "capturedAt": "2020-01-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-230",
+   "bearing": 230,
+   "lengthM": 20,
+   "centre": [
+    4.881205,
+    52.3918675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002621_pano_0006_000158",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-50",
+   "bearing": 50,
+   "lengthM": 20,
+   "centre": [
+    4.882585,
+    52.3925835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00041",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-141",
+   "bearing": 141,
+   "lengthM": 8.3,
+   "centre": [
+    4.881347,
+    52.391823
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_08_29_07_00567",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
