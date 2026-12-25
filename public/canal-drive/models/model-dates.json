@@ -22805,6 +22805,41 @@
       "updatedAt": "2026-12-25T18:06:41.255Z",
       "version": "450fa4d96545aeca",
       "dateSource": "asset-update"
+    },
+    "rode-kruisstraat-8": {
+      "updatedAt": "2026-12-25T19:23:24.907Z",
+      "version": "3d7dc72efafcd8fc",
+      "dateSource": "asset-update"
+    },
+    "rode-kruisstraat-8.lod1": {
+      "updatedAt": "2026-12-25T19:23:27.739Z",
+      "version": "5e74b3087b44fe3f",
+      "dateSource": "asset-update"
+    },
+    "rode-kruisstraat-8.lod2": {
+      "updatedAt": "2026-12-25T19:23:28.155Z",
+      "version": "4af2475ca107b38d",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-14": {
+      "updatedAt": "2026-12-25T19:23:37.243Z",
+      "version": "3eb230fd13997caa",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-14.lod1": {
+      "updatedAt": "2026-12-25T19:23:40.563Z",
+      "version": "5cb652624fd17530",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-14.lod2": {
+      "updatedAt": "2026-12-25T19:23:41.071Z",
+      "version": "2a8734a381d1ba3b",
+      "dateSource": "asset-update"
+    },
+    "wognumerplantsoen-2": {
+      "updatedAt": "2026-12-25T19:23:50.095Z",
+      "version": "b0071085f6c4439e",
+      "dateSource": "asset-update"
     }
   }
 }
