@@ -1,0 +1,37 @@
+{
+ "id": "el-hijra-mosque",
+ "name": "El Hijra mosque (De Olijftak)",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1956,
+ "surveyedSource": "BAG pand 0363100012143236 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012143236 El Hijra mosque (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#948975",
+  "greyBrick": "#b39c6f",
+  "stone": "#a9a69c",
+  "white": "#e8e6df",
+  "glass": "#566268",
+  "dark": "#34383c",
+  "slate": "#7b8286",
+  "pink": "#b58a54",
+  "copper": "#6fae9c",
+  "concrete": "#5a4d43",
+  "ochre": "#c9a23f"
+ },
+ "attribution": {
+  "title": "El Hijra mosque (De Olijftak)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.828159,
+  52.375962
+ ]
+}

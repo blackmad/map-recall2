@@ -1,5 +1,5 @@
 {
-  "toolchain": "517688510b80968e8c7aef0659bf6557823cb2045be3a8431c65df8a93fd3fb0",
+  "toolchain": "a542837892e023c542764225d8060f433df89b9cb3182fa0d2e44762fc699dab",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -344,6 +344,7 @@
     "eden-hotel": "a3da147fcfac925f11e28b86019d592309361a652058695e7dab9997338e8719",
     "eerste-openluchtschool": "01277b55064a5e1bcb03adf85070cc475226f2c8faf92dc3e012a53bb9331501",
     "effectenbeurs": "3c701ea9a3a2e5243f40cb855a072f448878a802d8442762cbbf86bb28947e2c",
+    "el-hijra-mosque": "37b34b101f0a64429190c3a2eaa067f93e2231484fc39b97d75c0149f839426b",
     "el-tawheed": "9054c567169cf77d5b541f725fc2c6e9f25666f9c157b8e067765b1864e26e3b",
     "eldering-dacostaplein-noordoost": "95ba6669d590da9969300bfd9f1ed8f4fe1c5e020dd4037836a43449fa7318bb",
     "eldering-dacostaplein-noordwest": "cb37fc6d5a468c00779356a2b94ab39b09381d5d63affa0b48847c6b0e0b9aab",
