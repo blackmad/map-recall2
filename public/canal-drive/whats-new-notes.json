@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The rest of the Overtoom, house by house",
+      "text": "Almost the whole Overtoom now follows the real street. Another 166 buildings have their own front: white pilasters and balconies by the Saxenburgerstraat, canted bays, bell gables and corner houses, with the shops that are there now below them.",
+      "where": [
+        4.860373,
+        52.35901
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-429-before.jpg",
+          "alt": "Plain brown houses with even rows of windows above a music shop and a café",
+          "caption": "Overtoom 429–435 — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-429-after.jpg",
+          "alt": "Red brick houses with white pilasters, key stones and iron balconies above the same shops",
+          "caption": "Overtoom 429–435 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-207-before.jpg",
+          "alt": "Flat brown fronts, one with an orange awning",
+          "caption": "Overtoom 207–215 — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-207-after.jpg",
+          "alt": "Red gables with balconies, brown canted bays and a yellow brick front",
+          "caption": "Overtoom 207–215 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
