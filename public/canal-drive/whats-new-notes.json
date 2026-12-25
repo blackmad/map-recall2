@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The Haarlemmerweg blocks opposite the Westerpark get their real fronts",
+      "text": "Numbers 63 to 109 are now modelled from street photos. The block from 1983 has windows round its corners, glass stairwells between the brick fronts and half-round balconies with red rails. The block from 1992 has slanted glass bays, a tall strip of stair windows at every entrance, red-brown brick at the foot and the top, and round parapets round the corner. Nine buildings had generated fronts without doors.",
+      "where": [
+        4.8755,
+        52.3853
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-63-before.jpg",
+          "alt": "A sand-coloured block with plain rows of windows",
+          "caption": "Haarlemmerweg 63 to 89 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.5,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-63-after.jpg",
+          "alt": "The same corner with windows round it, red balconies and doors",
+          "caption": "Haarlemmerweg 63 to 89 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-91-before.jpg",
+          "alt": "A plain sand-coloured block with even rows of windows",
+          "caption": "Haarlemmerweg 91 to 109 — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-91-after.jpg",
+          "alt": "A buff block with a red-brown foot, slanted glass bays and a cream eaves board",
+          "caption": "Haarlemmerweg 91 to 109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The big church of Weesp is a church again",
       "text": "The Laurenskerk from 1462 has its brick tower with rows of small arches, the slate spire with clocks and an open lantern, tall choir windows and low aisles behind buttresses. It was a plain brick block with long blind windows. Measured from street photos and the national height scan.",
       "where": [
