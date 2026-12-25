@@ -16,9 +16,10 @@
  */
 import Delaunator from 'delaunator';
 import Constrainautor from '@kninnug/constrainautor';
-import { DRAW_RANK, type GroundLayer, type PackedMesh } from './groundCell.js';
+import { DRAW_RANK, type GroundLayer, type GroundMask, type PackedMesh } from './groundCell.js';
 import { SURFACE_RANK } from './groundAudit.js';
-import { GROUND_SURFACES, LEVEL_M, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
+import { BoxGrid, Floats, Ints, Keys, Pairs } from './typedTables.js';
+import { GROUND_SURFACES, LEVEL_M, TriGrid, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
 
 /** Two surfaces that meet closer in height than this meet at one height, metres: over a drape's lift, under a kerb. */
 export const WELD_M = 0.05;
@@ -31,222 +32,241 @@ const Q = 256;
 /** The bridge slab lies under whatever is laid on it, and over the greens and the land. */
 const rankOf = (l: GroundLayer): number => (l === 'water' ? -1 : l === 'deckTop' ? 2.5 : SURFACE_RANK[l] ?? { turf: 2.1, clay: 2.1, pond: 2.05 }[l as string] ?? 5);
 /** Who owns a point, lowest first. Water is one sheet of its own: it lies on under banks and low decks, where the shader's shore line ends it, and only water covers water. */
-export const OWNER_ORDER: readonly GroundLayer[] = GROUND_SURFACES.map((l, i) => ({ l, i })).sort((a, b) => rankOf(a.l) - rankOf(b.l) || (DRAW_RANK[a.l] ?? 0) - (DRAW_RANK[b.l] ?? 0) || a.i - b.i).map(o => o.l);
+let ranked: readonly GroundLayer[] | undefined;
+export const ownerOrder = (): readonly GroundLayer[] => ranked ??= GROUND_SURFACES.map((l, i) => ({ l, i })).sort((a, b) => rankOf(a.l) - rankOf(b.l) || (DRAW_RANK[a.l] ?? 0) - (DRAW_RANK[b.l] ?? 0) || a.i - b.i).map(o => o.l);
 
 export interface ResolveStats { triangles: number; dropped: number; cut: number; failed: number; welded: number; ms: number; phases: Record<string, number> }
 
-/** Growable typed list. */
-class Floats { a = new Float64Array(4096); n = 0; push(v: number): void { if (this.n === this.a.length) { const b = new Float64Array(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = v; } }
-
-const G = 4, cross = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-
-/** Boxes on a grid of G metres, as one flat list per square. */
-class Grid {
-  private readonly start: Int32Array; private readonly items: Int32Array;
-  constructor(private readonly x0: number, private readonly y0: number, private readonly w: number, private readonly h: number, n: number, box: (i: number, out: Float64Array) => boolean) {
-    const b = new Float64Array(4), count = new Int32Array(w * h + 1), run = (f: (k: number, i: number) => void) => { for (let i = 0; i < n; i++) if (box(i, b)) for (let y = this.row(b[1]), y1 = this.row(b[3]); y <= y1; y++) for (let x = this.col(b[0]), x1 = this.col(b[2]); x <= x1; x++) f(y * w + x, i); };
-    run(k => { count[k + 1]++; }); for (let k = 0; k < w * h; k++) count[k + 1] += count[k];
-    this.start = count.slice(); this.items = new Int32Array(count[w * h]); run((k, i) => { this.items[count[k]++] = i; });
-  }
-  private col(x: number): number { return Math.max(0, Math.min(this.w - 1, Math.floor((x - this.x0) / G))); }
-  private row(y: number): number { return Math.max(0, Math.min(this.h - 1, Math.floor((y - this.y0) / G))); }
-  each(x0: number, y0: number, x1: number, y1: number, f: (i: number) => void): void { for (let y = this.row(y0), ye = this.row(y1); y <= ye; y++) for (let x = this.col(x0), xe = this.col(x1); x <= xe; x++) { const k = y * this.w + x; for (let i = this.start[k]; i < this.start[k + 1]; i++) f(this.items[i]); } }
-  some(x: number, y: number, f: (i: number) => boolean): boolean { const k = this.row(y) * this.w + this.col(x); for (let i = this.start[k]; i < this.start[k + 1]; i++) if (f(this.items[i])) return true; return false; }
-}
+const G = 2, cross = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
 
 export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>): { layers: Partial<Record<GroundLayer, PackedMesh>>; stats: ResolveStats } {
   const t0 = Date.now(), phases: Record<string, number> = {}; let tp = t0; const phase = (n: string) => { const t = Date.now(); phases[n] = t - tp; tp = t; };
-  const names = OWNER_ORDER.filter(l => layers[l]?.indices.length), out: Partial<Record<GroundLayer, PackedMesh>> = { ...layers };
+  const names = ownerOrder().filter(l => layers[l]?.indices.length), out: Partial<Record<GroundLayer, PackedMesh>> = { ...layers };
   const stats: ResolveStats = { triangles: 0, dropped: 0, cut: 0, failed: 0, welded: 0, ms: 0, phases };
   if (!names.length) return { layers: out, stats };
 
-  // 1. The flat triangles: corners on the grid. Uprights stay as they are.
-  const px = new Floats(), py = new Floats(), pz = new Floats(), base: number[] = [], tri: number[] = [], own: number[] = [], prio: number[] = [], source: number[] = [], upright: number[][] = names.map(() => []);
-  let X0 = Infinity, Y0 = Infinity, X1 = -Infinity, Y1 = -Infinity;
-  const placed = new Map<number, number[]>(), cellOf = (v: number) => Math.floor(v / JOIN_M);
-  /** The corner to use for (X, Y): one already there within JOIN_M, else itself. */
-  const place = (X: number, Y: number): readonly [number, number] => {
-    const i = cellOf(X), j = cellOf(Y); let bx = NaN, by = NaN, bd = JOIN_M * JOIN_M;
-    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const l = placed.get((a + 2 ** 24) * 2 ** 25 + b + 2 ** 24); if (l) for (let k = 0; k < l.length; k += 2) { const d = (l[k] - X) ** 2 + (l[k + 1] - Y) ** 2; if (d < bd) { bd = d; bx = l[k]; by = l[k + 1]; } } }
-    if (bx === bx) return [bx, by];
-    const k = (i + 2 ** 24) * 2 ** 25 + j + 2 ** 24, l = placed.get(k); if (l) l.push(X, Y); else placed.set(k, [X, Y]); return [X, Y];
+  // 1. The places of the map that corners stand on, each once, `head` the first of its heights below.
+  let X0 = Infinity, Y0 = Infinity, X1 = -Infinity, Y1 = -Infinity, corners = 0;
+  for (const l of names) { const p = layers[l]!.positions; corners += p.length / 3; for (let v = 0; v < p.length; v += 3) { if (p[v] < X0) X0 = p[v]; if (p[v] > X1) X1 = p[v]; if (p[v + 1] < Y0) Y0 = p[v + 1]; if (p[v + 1] > Y1) Y1 = p[v + 1]; } }
+  X0 = Math.floor(X0) - 1; Y0 = Math.floor(Y0) - 1;
+  const PX = new Floats(corners), PY = new Floats(corners), head = new Ints(corners), linked = new Ints(corners), exact = new Keys(corners), near = new Keys(corners), J = JOIN_M * JOIN_M;
+  /** The place for (X, Y): one already there within JOIN_M, else a new one on the grid. */
+  const place = (x: number, y: number): number => {
+    const qx = Math.round((x - X0) * Q), qy = Math.round((y - Y0) * Q), k = qx * 2 ** 24 + qy, was = exact.get(k); if (was >= 0) return was;
+    const X = X0 + qx / Q, Y = Y0 + qy / Q, i = Math.floor((X - X0) / JOIN_M) + 1, j = Math.floor((Y - Y0) / JOIN_M) + 1; let best = -1, bd = J;
+    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (let p = near.get(a * 2 ** 24 + b); p >= 0; p = linked.a[p]) { const d = (PX.a[p] - X) ** 2 + (PY.a[p] - Y) ** 2; if (d < bd) { bd = d; best = p; } }
+    if (best < 0) { best = PX.n; PX.push(X); PY.push(Y); head.push(-1); const c = i * 2 ** 24 + j; linked.push(near.get(c)); near.set(c, best); }
+    exact.set(k, best); return best;
   };
+  const base: number[] = []; { let b = 0; for (const l of names) { base.push(b); b += layers[l]!.positions.length / 3; } }
+  const VP = new Int32Array(corners), z = new Float64Array(corners), upright: number[][] = names.map(() => []), tri = new Ints(corners * 3), own = new Ints(corners);
   // The owners first, so the lower surfaces come to them.
-  for (let li = names.length - 1; li >= 0; li--) { const p = layers[names[li]]!.positions; for (let v = 0; v < p.length; v += 3) place(Math.round(p[v] * Q) / Q, Math.round(p[v + 1] * Q) / Q); }
+  for (let li = names.length - 1; li >= 0; li--) { const p = layers[names[li]]!.positions, b = base[li]; for (let v = 0, n = p.length / 3; v < n; v++) { VP[b + v] = place(p[v * 3], p[v * 3 + 1]); z[b + v] = p[v * 3 + 2]; } }
+  // The flat triangles. Uprights stay as they are.
   names.forEach((name, li) => {
-    const { positions: p, indices: ix } = layers[name]!, b = px.n; base.push(b);
-    for (let v = 0; v < p.length; v += 3) { const [X, Y] = place(Math.round(p[v] * Q) / Q, Math.round(p[v + 1] * Q) / Q); px.push(X); py.push(Y); pz.push(p[v + 2]); }
+    const { positions: p, indices: ix } = layers[name]!, b = base[li];
     for (let t = 0; t < ix.length; t += 3) {
       const A = ix[t] * 3, B = ix[t + 1] * 3, C = ix[t + 2] * 3, ux = p[B] - p[A], uy = p[B + 1] - p[A + 1], uz = p[B + 2] - p[A + 2], wx = p[C] - p[A], wy = p[C + 1] - p[A + 1], wz = p[C + 2] - p[A + 2], nz = ux * wy - uy * wx;
-      if (Math.abs(nz) < 0.2 * Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, nz) || Math.abs(nz) < 1e-9) { upright[li].push(ix[t], ix[t + 1], ix[t + 2]); continue; }
-      const a = b + ix[t], c = b + ix[t + 1], d = b + ix[t + 2], s = cross(px.a[a], py.a[a], px.a[c], py.a[c], px.a[d], py.a[d]);
+      if (Math.abs(nz) < 1e-9 || nz * nz < 0.04 * ((uy * wz - uz * wy) ** 2 + (uz * wx - ux * wz) ** 2 + nz * nz)) { upright[li].push(ix[t], ix[t + 1], ix[t + 2]); continue; }
+      const a = b + ix[t], c = b + ix[t + 1], d = b + ix[t + 2], s = cross(PX.a[VP[a]], PY.a[VP[a]], PX.a[VP[c]], PY.a[VP[c]], PX.a[VP[d]], PY.a[VP[d]]);
       if (Math.abs(s) < 1e-9) continue;
       // Counter-clockwise always: the few that were not lie face down.
-      if (s > 0) tri.push(a, c, d); else tri.push(a, d, c);
-      own.push(li); source.push(t); X0 = Math.min(X0, px.a[a], px.a[c], px.a[d]); X1 = Math.max(X1, px.a[a], px.a[c], px.a[d]); Y0 = Math.min(Y0, py.a[a], py.a[c], py.a[d]); Y1 = Math.max(Y1, py.a[a], py.a[c], py.a[d]);
+      tri.push(a); if (s > 0) { tri.push(c); tri.push(d); } else { tri.push(d); tri.push(c); } own.push(li);
     }
   });
-  const nT = own.length, x = px.a, y = py.a, z = pz.a, T = Int32Array.from(tri), W = Math.ceil((X1 - X0) / G) + 1, H = Math.ceil((Y1 - Y0) / G) + 1;
+  const nT = own.n, T = tri.a, O = own.a, nV = corners, x = new Float64Array(nV), y = new Float64Array(nV); for (let v = 0; v < nV; v++) { x[v] = PX.a[VP[v]]; y[v] = PY.a[VP[v]]; }
+  const W = Math.ceil((X1 - X0) / G) + 2, H = Math.ceil((Y1 - Y0) / G) + 2;
   stats.triangles = nT; phase('read');
 
   // The outlines: the edges without a triangle on their other side. Pieces of one layer that overlap have an order too: the later one owns.
-  const id = new Int32Array(px.n), seen = new Map<number, number>(), key = (v: number, zq: number) => (Math.round((x[v] - X0) * Q) * 2 ** 21 + Math.round((y[v] - Y0) * Q)) * 2 ** 11 + (Math.round(zq * 100) & 2047);
-  names.forEach((_, li) => { seen.clear(); const end = li + 1 < base.length ? base[li + 1] : px.n; for (let v = base[li]; v < end; v++) { const k = key(v, z[v]), w = seen.get(k); if (w === undefined) { seen.set(k, v); id[v] = v; } else id[v] = w; } });
+  const ids = new Keys(nV), id = new Int32Array(nV), prio = new Float64Array(nT); names.forEach((_, li) => { const end = li + 1 < base.length ? base[li + 1] : nV; for (let v = base[li]; v < end; v++) id[v] = ids.id((VP[v] * 2048 + (Math.round(z[v] * 100) & 2047)) * 64 + li); });
   // A piece: triangles that lie on either side of a shared edge. (Two features that only touch are two pieces: they may overlap.)
-  const half = new Map<number, number>(), N = px.n, root = Int32Array.from({ length: nT }, (_, i) => i), find = (v: number): number => { while (root[v] !== v) v = root[v] = root[root[v]]; return v; };
-  for (let t = 0; t < nT; t++) for (let e = 0; e < 3; e++) { const a = id[T[t * 3 + e]], b = id[T[t * 3 + (e + 1) % 3]], k = a * N + b; half.set(k, half.has(k) ? -1 : t * 3 + e); }
-  for (const [k, e] of half) { if (e < 0) continue; const o = half.get(k % N * N + Math.floor(k / N)); if (o === undefined || o < 0) continue; const p = find(e / 3 | 0), q = find(o / 3 | 0); if (p !== q) root[Math.max(p, q)] = Math.min(p, q); }
-  for (let t = 0; t < nT; t++) prio.push(own[t] * 2 ** 26 + find(t));
-  const rim: number[] = []; for (let t = 0; t < nT; t++) for (let e = 0; e < 3; e++) { const o = half.get(id[T[t * 3 + (e + 1) % 3]] * N + id[T[t * 3 + e]]); if (o === undefined || o < 0) rim.push(t * 3 + e); }
+  const N = ids.size, half = new Pairs(N, nT * 3), root = new Int32Array(nT), other = new Int32Array(nT * 3), find = (v: number): number => { while (root[v] !== v) v = root[v] = root[root[v]]; return v; }, after = (e: number) => (e % 3 === 2 ? e - 2 : e + 1);
+  for (let t = 0; t < nT; t++) root[t] = t;
+  for (let e = 0; e < nT * 3; e++) { const n = half.size, i = half.at(id[T[e]], id[T[after(e)]]); half.value[i] = i === n ? e : -2; }
+  let rimN = 0;
+  for (let e = 0; e < nT * 3; e++) {
+    const a = id[T[e]], b = id[T[after(e)]], h = half.find(b, a), o = h < 0 ? -1 : half.value[h]; other[e] = o; if (o < 0) { rimN++; continue; }
+    if (half.value[half.find(a, b)] !== e) continue; const p = find(e / 3 | 0), q = find(o / 3 | 0); if (p !== q) root[Math.max(p, q)] = Math.min(p, q);
+  }
+  for (let t = 0; t < nT; t++) prio[t] = O[t] * 2 ** 26 + find(t);
+  const rim = new Int32Array(rimN), rimBox = new Float64Array(rimN * 4), rimP = new Int32Array(rimN), rimQ = new Int32Array(rimN); rimN = 0;
+  for (let e = 0; e < nT * 3; e++) if (other[e] < 0) { const p = T[e], q = T[after(e)], i = rimN++; rim[i] = e; rimP[i] = p; rimQ[i] = q; rimBox[i * 4] = Math.min(x[p], x[q]); rimBox[i * 4 + 1] = Math.min(y[p], y[q]); rimBox[i * 4 + 2] = Math.max(x[p], x[q]); rimBox[i * 4 + 3] = Math.max(y[p], y[q]); }
   phase('outlines');
 
-  const WATER = names.indexOf('water'), levelOf = Float64Array.from(names, n => (n === 'land' ? LAND_UNDER_M : LEVEL_M));
-  const triBox = (t: number, o: Float64Array): boolean => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; o[0] = Math.min(x[a], x[b], x[c]); o[1] = Math.min(y[a], y[b], y[c]); o[2] = Math.max(x[a], x[b], x[c]); o[3] = Math.max(y[a], y[b], y[c]); return true; };
-  const boxes = new Float64Array(nT * 4), tmp = new Float64Array(4); for (let t = 0; t < nT; t++) { triBox(t, tmp); boxes.set(tmp, t * 4); }
-  const tris = new Grid(X0, Y0, W, H, nT, triBox);
-  const rims = new Grid(X0, Y0, W, H, rim.length, (i, o) => { const e = rim[i], t = (e / 3 | 0) * 3, a = T[e], b = T[t + (e + 1) % 3]; o[0] = Math.min(x[a], x[b]); o[1] = Math.min(y[a], y[b]); o[2] = Math.max(x[a], x[b]); o[3] = Math.max(y[a], y[b]); return true; });
+  const WATER = names.indexOf('water'), levelOf = Float64Array.from(names, n => (n === 'land' ? LAND_UNDER_M : LEVEL_M)), boxes = new Float64Array(nT * 4);
+  for (let t = 0; t < nT; t++) { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; boxes[t * 4] = Math.min(x[a], x[b], x[c]); boxes[t * 4 + 1] = Math.min(y[a], y[b], y[c]); boxes[t * 4 + 2] = Math.max(x[a], x[b], x[c]); boxes[t * 4 + 3] = Math.max(y[a], y[b], y[c]); }
+  const tris = new BoxGrid(X0, Y0, W, H, G, boxes, nT), rims = new BoxGrid(X0, Y0, W, H, G, rimBox, rimN);
   const zAt = (t: number, X: number, Y: number): number => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], d = cross(x[a], y[a], x[b], y[b], x[c], y[c]), u = cross(X, Y, x[b], y[b], x[c], y[c]) / d, v = cross(X, Y, x[c], y[c], x[a], y[a]) / d; return u * z[a] + v * z[b] + (1 - u - v) * z[c]; };
-  const holds = (t: number, X: number, Y: number): boolean => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; return cross(x[a], y[a], x[b], y[b], X, Y) >= -1e-9 && cross(x[b], y[b], x[c], y[c], X, Y) >= -1e-9 && cross(x[c], y[c], x[a], y[a], X, Y) >= -1e-9; };
-  const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => tris.some(X, Y, o => prio[o] > prio[t] && (own[t] !== WATER || own[o] === WATER) && X >= boxes[o * 4] && X <= boxes[o * 4 + 2] && Y >= boxes[o * 4 + 1] && Y <= boxes[o * 4 + 3] && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < levelOf[own[t]]);
+  const holds = (t: number, X: number, Y: number): boolean => {
+    const o = t * 4; if (X < boxes[o] || X > boxes[o + 2] || Y < boxes[o + 1] || Y > boxes[o + 3]) return false;
+    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; return cross(x[a], y[a], x[b], y[b], X, Y) >= -1e-9 && cross(x[b], y[b], x[c], y[c], X, Y) >= -1e-9 && cross(x[c], y[c], x[a], y[a], X, Y) >= -1e-9;
+  };
+  const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => {
+    const k = tris.square(X, Y), P = prio[t], water = O[t] === WATER, level = levelOf[O[t]];
+    for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (prio[o] > P && (!water || O[o] === WATER) && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < level) return true; }
+    return false;
+  };
   phase('grid');
 
   // 2. Each triangle against the outlines of its owners.
-  /** What is left, corner by corner: x, y, height, and the weights of the source triangle's corners. */
-  const made: { li: number; t: number; v: number[] }[] = [], heights = new Map<number, { z: number; prio: number }[]>(), at = (X: number, Y: number) => Math.round((X - X0) * Q) * 2 ** 21 + Math.round((Y - Y0) * Q);
-  const offer = (X: number, Y: number, Z: number, p: number): void => { const k = at(X, Y), l = heights.get(k); if (!l) heights.set(k, [{ z: Z, prio: p }]); else { const q = l.find(h => Math.abs(h.z - Z) <= WELD_M); if (!q) l.push({ z: Z, prio: p }); else if (p > q.prio) { q.z = Z; q.prio = p; } } };
-  const snap = (v: number) => Math.round(v * Q) / Q, TOL = JOIN_M * 1.2;
-  const near: number[] = [], stamp = new Int32Array(rim.length).fill(-1);
+  /** What is left: per piece its triangle, per corner the place, the height, and the weights of the triangle's first two corners. */
+  const mT = new Ints(nT * 2), mP = new Ints(nT * 6), mZ = new Floats(nT * 6), mF = new Floats(nT * 6), mG = new Floats(nT * 6), put = (p: number, Z: number, f: number, g: number): void => { mP.push(p); mZ.push(Z); mF.push(f); mG.push(g); };
+  /** The heights offered at each place, and the owner who set each. */
+  const hZ = new Floats(corners), hP = new Floats(corners), hNext = new Ints(corners);
+  const heightAt = (p: number, Z: number): number => { let h = head.a[p]; while (h >= 0 && Math.abs(hZ.a[h] - Z) > WELD_M) h = hNext.a[h]; return h; };
+  const offer = (p: number, Z: number, by: number): void => { const h = heightAt(p, Z); if (h < 0) { hNext.push(head.a[p]); head.a[p] = hZ.n; hZ.push(Z); hP.push(by); } else if (by > hP.a[h]) { hZ.a[h] = Z; hP.a[h] = by; } };
+  const TOL = JOIN_M * 1.2, stamp = new Int32Array(rimN).fill(-1), crossing: number[] = [];
   for (let t = 0; t < nT; t++) {
-    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], cx = [x[a], x[b], x[c]], cy = [y[a], y[b], y[c]], bx = boxes.subarray(t * 4, t * 4 + 4), li = own[t], P = prio[t];
-    // The owners' outlines that run through it.
-    near.length = 0;
-    rims.each(bx[0], bx[1], bx[2], bx[3], i => { if (stamp[i] === t) return; stamp[i] = t; const e = rim[i], o = e / 3 | 0; if (prio[o] <= P || li === WATER && own[o] !== WATER) return; const p = T[e], q = T[o * 3 + (e + 1) % 3]; if (Math.max(x[p], x[q]) < bx[0] || Math.min(x[p], x[q]) > bx[2] || Math.max(y[p], y[q]) < bx[1] || Math.min(y[p], y[q]) > bx[3]) return; near.push(e); });
-    const pts: number[] = [cx[0], cy[0], cx[1], cy[1], cx[2], cy[2]], add = (X0: number, Y0: number): number => { const [X, Y] = place(X0, Y0); for (let k = 0; k < pts.length; k += 2) if (pts[k] === X && pts[k + 1] === Y) return k / 2; pts.push(X, Y); return pts.length / 2 - 1; };
-    const segs: [number, number][] = [];
-    for (const e of near) {
-      const o = e / 3 | 0, p = T[e], q = T[o * 3 + (e + 1) % 3]; let s = 0, f = 1; const dx = x[q] - x[p], dy = y[q] - y[p];
-      for (let k = 0; k < 3 && s < f; k++) { const m = (k + 1) % 3, d0 = cross(cx[k], cy[k], cx[m], cy[m], x[p], y[p]), d1 = cross(cx[k], cy[k], cx[m], cy[m], x[q], y[q]); if (d0 < 0 && d1 < 0) { s = 1; f = 0; } else if (d0 < 0) s = Math.max(s, d0 / (d0 - d1)); else if (d1 < 0) f = Math.min(f, d0 / (d0 - d1)); }
+    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ax = x[a], ay = y[a], bx = x[b], by = y[b], cx = x[c], cy = y[c], x0 = boxes[t * 4], y0 = boxes[t * 4 + 1], x1 = boxes[t * 4 + 2], y1 = boxes[t * 4 + 3], li = O[t], P = prio[t], water = li === WATER, level = levelOf[li];
+    // The owners' outlines that run through it, each from s to f of its length.
+    crossing.length = 0;
+    for (let r = rims.row(y0), r1 = rims.row(y1), ca = rims.col(x0), cb = rims.col(x1); r <= r1; r++) for (let i = rims.start[r * W + ca], e = rims.start[r * W + cb + 1]; i < e; i++) {
+      const m = rims.items[i]; if (stamp[m] === t) continue; stamp[m] = t; const o = rim[m] / 3 | 0;
+      if (prio[o] <= P || water && O[o] !== WATER || rimBox[m * 4 + 2] < x0 || rimBox[m * 4] > x1 || rimBox[m * 4 + 3] < y0 || rimBox[m * 4 + 1] > y1) continue;
+      const p = rimP[m], q = rimQ[m], xp = x[p], yp = y[p], dx = x[q] - xp, dy = y[q] - yp; let s = 0, f = 1;
+      for (let k = 0; k < 3 && s < f; k++) {
+        const d0 = k === 0 ? cross(ax, ay, bx, by, xp, yp) : k === 1 ? cross(bx, by, cx, cy, xp, yp) : cross(cx, cy, ax, ay, xp, yp), d1 = k === 0 ? cross(ax, ay, bx, by, x[q], y[q]) : k === 1 ? cross(bx, by, cx, cy, x[q], y[q]) : cross(cx, cy, ax, ay, x[q], y[q]);
+        if (d0 < 0 && d1 < 0) { s = 1; f = 0; } else if (d0 < 0) s = Math.max(s, d0 / (d0 - d1)); else if (d1 < 0) f = Math.min(f, d0 / (d0 - d1));
+      }
       if (!(f - s > 1e-9)) continue;
-      const mx = x[p] + dx * (s + f) / 2, my = y[p] + dy * (s + f) / 2; if (Math.abs(z[p] + (z[q] - z[p]) * (s + f) / 2 - zAt(t, mx, my)) >= levelOf[li]) continue;
-      // The crossing is reckoned from the edge's lower end, so the triangle on the other side finds the same point.
-      const i = add(snap(x[p] + dx * s), snap(y[p] + dy * s)), j = add(snap(x[p] + dx * f), snap(y[p] + dy * f)); if (i !== j) segs.push([i, j]);
+      const h = (s + f) / 2; if (Math.abs(z[p] + (z[q] - z[p]) * h - zAt(t, xp + dx * h, yp + dy * h)) >= level) continue;
+      crossing.push(m, s, f);
     }
-    const whole = !segs.length, mx = (cx[0] + cx[1] + cx[2]) / 3, my = (cy[0] + cy[1] + cy[2]) / 3;
-    if (whole) {
-      if (ownerAt(t, mx, my, (z[a] + z[b] + z[c]) / 3)) { stats.dropped++; continue; }
-      made.push({ li, t, v: [cx[0], cy[0], z[a], 1, 0, cx[1], cy[1], z[b], 0, 1, cx[2], cy[2], z[c], 0, 0] });
-      for (const v of [a, b, c]) offer(x[v], y[v], z[v], P);
+    if (!crossing.length) {
+      if (ownerAt(t, (ax + bx + cx) / 3, (ay + by + cy) / 3, (z[a] + z[b] + z[c]) / 3)) { stats.dropped++; continue; }
+      mT.push(t); put(VP[a], z[a], 1, 0); put(VP[b], z[b], 0, 1); put(VP[c], z[c], 0, 0);
+      offer(VP[a], z[a], P); offer(VP[b], z[b], P); offer(VP[c], z[c], P);
       continue;
     }
+    const at: number[] = [VP[a], VP[b], VP[c]], pts: number[] = [ax, ay, bx, by, cx, cy], add = (X: number, Y: number): number => { const p = place(X, Y), was = at.indexOf(p); if (was >= 0) return was; at.push(p); pts.push(PX.a[p], PY.a[p]); return at.length - 1; };
+    const segs: [number, number][] = [];
+    for (let k = 0; k < crossing.length; k += 3) { const p = rimP[crossing[k]], q = rimQ[crossing[k]], s = crossing[k + 1], f = crossing[k + 2], dx = x[q] - x[p], dy = y[q] - y[p], i = add(x[p] + dx * s, y[p] + dy * s), j = add(x[p] + dx * f, y[p] + dy * f); if (i !== j) segs.push([i, j]); }
     // Outlines that cross each other inside it.
     const n0 = segs.length;
     for (let i = 0; i < n0; i++) for (let j = i + 1; j < n0; j++) {
       const [p, q] = segs[i], [r, s] = segs[j]; if (p === r || p === s || q === r || q === s) continue;
       const d0 = cross(pts[p * 2], pts[p * 2 + 1], pts[q * 2], pts[q * 2 + 1], pts[r * 2], pts[r * 2 + 1]), d1 = cross(pts[p * 2], pts[p * 2 + 1], pts[q * 2], pts[q * 2 + 1], pts[s * 2], pts[s * 2 + 1]); if (d0 * d1 >= 0) continue;
       const e0 = cross(pts[r * 2], pts[r * 2 + 1], pts[s * 2], pts[s * 2 + 1], pts[p * 2], pts[p * 2 + 1]), e1 = cross(pts[r * 2], pts[r * 2 + 1], pts[s * 2], pts[s * 2 + 1], pts[q * 2], pts[q * 2 + 1]); if (e0 * e1 >= 0) continue;
-      const f = d0 / (d0 - d1); add(snap(pts[r * 2] + (pts[s * 2] - pts[r * 2]) * f), snap(pts[r * 2 + 1] + (pts[s * 2 + 1] - pts[r * 2 + 1]) * f));
+      const f = d0 / (d0 - d1); add(pts[r * 2] + (pts[s * 2] - pts[r * 2]) * f, pts[r * 2 + 1] + (pts[s * 2 + 1] - pts[r * 2 + 1]) * f);
     }
     segs.push([0, 1], [1, 2], [2, 0]);
     // Every line through the points that lie on it.
-    const lines = new Set<number>(), M = pts.length / 2; const sides: number[][] = [[], [], []];
+    const lines = new Set<number>(), M = at.length, outline: number[] = [];
     segs.forEach(([p, q], si) => {
-      const dx = pts[q * 2] - pts[p * 2], dy = pts[q * 2 + 1] - pts[p * 2 + 1], l = Math.hypot(dx, dy), on: [number, number][] = [[0, p], [1, q]];
-      for (let k = 0; k < M; k++) { if (k === p || k === q) continue; const ex = pts[k * 2] - pts[p * 2], ey = pts[k * 2 + 1] - pts[p * 2 + 1], f = (ex * dx + ey * dy) / (l * l); if (f > 0 && f < 1 && Math.abs(dx * ey - dy * ex) / l < TOL) on.push([f, k]); }
-      on.sort((u, v) => u[0] - v[0]); if (si >= segs.length - 3) sides[si - segs.length + 3] = on.map(o => o[1]);
-      for (let k = 1; k < on.length; k++) { const u = on[k - 1][1], v = on[k][1]; if (u !== v) lines.add(Math.min(u, v) * 4096 + Math.max(u, v)); }
+      const px = pts[p * 2], py = pts[p * 2 + 1], dx = pts[q * 2] - px, dy = pts[q * 2 + 1] - py, l2 = dx * dx + dy * dy, off = TOL * Math.sqrt(l2), on: number[] = [], f: number[] = [];
+      for (let k = 0; k < M; k++) { if (k === p || k === q) continue; const ex = pts[k * 2] - px, ey = pts[k * 2 + 1] - py, g = (ex * dx + ey * dy) / l2; if (g > 0 && g < 1 && Math.abs(dx * ey - dy * ex) < off) { let i = on.length; while (i > 0 && f[i - 1] > g) i--; on.splice(i, 0, k); f.splice(i, 0, g); } }
+      let u = p; for (let k = 0; k <= on.length; k++) { const v = k < on.length ? on[k] : q; if (u !== v) lines.add(u < v ? u * 4096 + v : v * 4096 + u); u = v; }
+      if (si >= segs.length - 3) outline.push(p, ...on);
     });
     let parts: ArrayLike<number> | null = null;
     try { const del = new Delaunator(Float64Array.from(pts)), con = new Constrainautor(del); for (const l of lines) con.constrainOne(Math.floor(l / 4096), l % 4096); parts = del.triangles; } catch { stats.failed++; }
-    if (!parts) { made.push({ li, t, v: [cx[0], cy[0], z[a], 1, 0, cx[1], cy[1], z[b], 0, 1, cx[2], cy[2], z[c], 0, 0] }); continue; }
-    const outline = [...sides[0].slice(0, -1), ...sides[1].slice(0, -1), ...sides[2].slice(0, -1)], det = cross(cx[0], cy[0], cx[1], cy[1], cx[2], cy[2]);
-    let kept = 0;
+    if (!parts) { mT.push(t); put(VP[a], z[a], 1, 0); put(VP[b], z[b], 0, 1); put(VP[c], z[c], 0, 0); continue; }
+    const det = cross(ax, ay, bx, by, cx, cy); let kept = 0;
     for (let k = 0; k < parts.length; k += 3) {
-      const q = [parts[k], parts[k + 2], parts[k + 1]], [u, v, w] = q, area = cross(pts[u * 2], pts[u * 2 + 1], pts[v * 2], pts[v * 2 + 1], pts[w * 2], pts[w * 2 + 1]);
+      const u = parts[k], v = parts[k + 2], w = parts[k + 1], area = cross(pts[u * 2], pts[u * 2 + 1], pts[v * 2], pts[v * 2 + 1], pts[w * 2], pts[w * 2 + 1]);
       if (Math.abs(area) < 1e-12) continue;
       const X = (pts[u * 2] + pts[v * 2] + pts[w * 2]) / 3, Y = (pts[u * 2 + 1] + pts[v * 2 + 1] + pts[w * 2 + 1]) / 3;
       // Outside the triangle's own outline (it bends a millimetre through the points on it).
-      let inside = false; for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) { const ax = pts[outline[i] * 2], ay = pts[outline[i] * 2 + 1], ex = pts[outline[j] * 2], ey = pts[outline[j] * 2 + 1]; if (ay > Y !== ey > Y && X < (ex - ax) * (Y - ay) / (ey - ay) + ax) inside = !inside; }
+      let inside = false; for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) { const qx = pts[outline[i] * 2], qy = pts[outline[i] * 2 + 1], ex = pts[outline[j] * 2], ey = pts[outline[j] * 2 + 1]; if (qy > Y !== ey > Y && X < (ex - qx) * (Y - qy) / (ey - qy) + qx) inside = !inside; }
       if (!inside || ownerAt(t, X, Y, zAt(t, X, Y))) continue;
-      const vs: number[] = [];
-      for (const i of area > 0 ? [u, v, w] : [u, w, v]) { const px1 = pts[i * 2], py1 = pts[i * 2 + 1], f = cross(px1, py1, cx[1], cy[1], cx[2], cy[2]) / det, g = cross(px1, py1, cx[2], cy[2], cx[0], cy[0]) / det, Z = f * z[a] + g * z[b] + (1 - f - g) * z[c]; vs.push(px1, py1, Z, f, g); offer(px1, py1, Z, P); }
-      made.push({ li, t, v: vs }); kept++;
+      mT.push(t); kept++;
+      for (let q = 0; q < 3; q++) { const i = q === 0 ? u : (q === 1) === (area > 0) ? v : w, X2 = pts[i * 2], Y2 = pts[i * 2 + 1], f = cross(X2, Y2, bx, by, cx, cy) / det, g = cross(X2, Y2, cx, cy, ax, ay) / det, Z = f * z[a] + g * z[b] + (1 - f - g) * z[c]; put(at[i], Z, f, g); offer(at[i], Z, P); }
     }
     if (kept) stats.cut++; else stats.dropped++;
   }
   phase('cut');
 
-  // 3. One height per place and level: the highest owner's. 4. The points on every open edge.
+  // 3. One height per place and level: the highest owner's.
   // An owner's outline is offered its own height along it too, where only the lower surface has a point.
-  const best2 = new Float64Array(made.length * 3);
-  made.forEach((m, mi) => { for (let k = 0; k < 15; k += 5) {
-    const X = m.v[k], Y = m.v[k + 1], l = heights.get(at(X, Y)); let Z = m.v[k + 2], best = prio[m.t];
-    tris.some(X, Y, o => { if (prio[o] > best && m.li !== WATER && holds(o, X, Y)) { const q = zAt(o, X, Y); if (Math.abs(q - m.v[k + 2]) <= WELD_M) { best = prio[o]; Z = q; } } return false; });
-    // Or it lies on the outline of one, a rounding outside it.
-    if (m.li !== WATER) rims.some(X, Y, i => {
-      const e = rim[i], o = e / 3 | 0; if (prio[o] <= best) return false; const p = T[e], q = T[o * 3 + (e + 1) % 3], dx = x[q] - x[p], dy = y[q] - y[p], l2 = dx * dx + dy * dy, f = ((X - x[p]) * dx + (Y - y[p]) * dy) / l2;
-      if (f < 0 || f > 1 || Math.abs(dx * (Y - y[p]) - dy * (X - x[p])) > TOL * Math.sqrt(l2)) return false;
-      const Z2 = z[p] + (z[q] - z[p]) * f; if (Math.abs(Z2 - m.v[k + 2]) <= WELD_M) { best = prio[o]; Z = Z2; } return false;
-    });
-    const h = l?.find(q => Math.abs(q.z - m.v[k + 2]) <= WELD_M); if (h && h.prio > best) Z = h.z; else if (h && best > h.prio) { h.z = Z; h.prio = best; }
-    m.v[k + 2] = Z; best2[mi * 3 + k / 5] = best;
-  } });
+  const nM = mT.n, nC = nM * 3, best2 = new Float64Array(nC), asked = new Int32Array(PX.n).fill(-1), askedNext = new Int32Array(nC), z0s = mZ.a.slice(0, nC);
+  for (let i = 0; i < nC; i++) {
+    const p = mP.a[i], t = mT.a[i / 3 | 0], z0 = z0s[i], P = prio[t]; let was = asked[p]; while (was >= 0 && !(z0s[was] === z0 && prio[mT.a[was / 3 | 0]] === P)) was = askedNext[was];
+    // Its neighbours in the piece ask the same.
+    if (was >= 0) { best2[i] = best2[was]; mZ.a[i] = mZ.a[was]; continue; }
+    const X = PX.a[p], Y = PY.a[p]; let Z = z0, best = P;
+    if (O[t] !== WATER) {
+      const k = tris.square(X, Y);
+      for (let q = tris.start[k], e = tris.start[k + 1]; q < e; q++) { const o = tris.items[q]; if (prio[o] > best && holds(o, X, Y)) { const h = zAt(o, X, Y); if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; } } }
+      // Or it lies on the outline of one, a rounding outside it.
+      for (let q = rims.start[k], e = rims.start[k + 1]; q < e; q++) {
+        const m = rims.items[q], o = rim[m] / 3 | 0; if (prio[o] <= best || X < rimBox[m * 4] - TOL || X > rimBox[m * 4 + 2] + TOL || Y < rimBox[m * 4 + 1] - TOL || Y > rimBox[m * 4 + 3] + TOL) continue;
+        const a = rimP[m], b = rimQ[m], dx = x[b] - x[a], dy = y[b] - y[a], l2 = dx * dx + dy * dy, f = ((X - x[a]) * dx + (Y - y[a]) * dy) / l2;
+        if (f < 0 || f > 1 || Math.abs(dx * (Y - y[a]) - dy * (X - x[a])) > TOL * Math.sqrt(l2)) continue;
+        const h = z[a] + (z[b] - z[a]) * f; if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; }
+      }
+    }
+    const h = heightAt(p, z0); if (h >= 0 && hP.a[h] > best) Z = hZ.a[h]; else if (h >= 0 && best > hP.a[h]) { hZ.a[h] = Z; hP.a[h] = best; }
+    mZ.a[i] = Z; best2[i] = best; askedNext[i] = asked[p]; asked[p] = i;
+  }
   // Again, now that every owner has spoken: the same place gets the same height whoever asked first.
-  heights.clear(); made.forEach((m, mi) => { for (let k = 0; k < 15; k += 5) offer(m.v[k], m.v[k + 1], m.v[k + 2], best2[mi * 3 + k / 5]); });
-  for (const m of made) for (let k = 0; k < 15; k += 5) { const h = heights.get(at(m.v[k], m.v[k + 1]))!.find(q => Math.abs(q.z - m.v[k + 2]) <= WELD_M); if (h) m.v[k + 2] = h.z; }
+  head.a.fill(-1); hZ.n = hP.n = hNext.n = 0; for (let i = 0; i < nC; i++) offer(mP.a[i], mZ.a[i], best2[i]);
+  for (let i = 0; i < nC; i++) { const h = heightAt(mP.a[i], mZ.a[i]); if (h >= 0) mZ.a[i] = hZ.a[h]; }
   phase('heights');
-  const edges = new Map<string, number>(), ek = (v: number[], i: number) => `${at(v[i], v[i + 1])}:${Math.round(v[i + 2] * 200)}`;
-  made.forEach((m, mi) => { for (let e = 0; e < 3; e++) { const i = ek(m.v, e * 5), j = ek(m.v, (e + 1) % 3 * 5), k = `${m.li} ${i < j ? `${i} ${j}` : `${j} ${i}`}`; edges.set(k, edges.has(k) ? -1 : mi * 3 + e); } });
-  const open = new Map<number, number>(); for (const e of edges.values()) if (e >= 0) open.set(e / 3 | 0, (open.get(e / 3 | 0) ?? 0) | 1 << e % 3);
-  const posts: number[] = [], known = new Map<number, number[]>(); for (const [mi] of open) for (let k = 0; k < 15; k += 5) { const v = made[mi].v, h = at(v[k], v[k + 1]), l = known.get(h); if (l?.some(q => Math.abs(q - v[k + 2]) < 1e-4)) continue; if (l) l.push(v[k + 2]); else known.set(h, [v[k + 2]]); posts.push(v[k], v[k + 1], v[k + 2]); }
-  const postGrid = new Grid(X0, Y0, W, H, posts.length / 3, (i, o) => { o[0] = o[2] = posts[i * 3]; o[1] = o[3] = posts[i * 3 + 1]; return true; });
-  const faces: { li: number; t: number; v: number[] }[] = [];
-  made.forEach((m, mi) => {
-    const mask = open.get(mi); if (!mask) { faces.push(m); return; }
+
+  // 4. The points on every open edge.
+  const nodes = new Keys(nC), node = new Int32Array(nC); for (let i = 0; i < nC; i++) node[i] = nodes.id((mP.a[i] * 65536 + (Math.round(mZ.a[i] * 200) & 65535)) * 32 + O[mT.a[i / 3 | 0]]);
+  const NN = nodes.size, edges = new Pairs(NN, nC), edgeOf = (i: number): number => { const a = node[i], b = node[after(i)]; return a < b ? edges.at(a, b) : edges.at(b, a); };
+  for (let i = 0; i < nC; i++) edges.value[edgeOf(i)]++;
+  const open = new Uint8Array(nM); for (let i = 0; i < nC; i++) if (edges.value[edgeOf(i)] === 1) open[i / 3 | 0] |= 1 << i % 3;
+  const postOf = new Ints(), known = new Uint8Array(NN); for (let m = 0; m < nM; m++) if (open[m]) for (let i = m * 3; i < m * 3 + 3; i++) if (!known[node[i]]) { known[node[i]] = 1; postOf.push(i); }
+  const postBox = new Float64Array(postOf.n * 4); for (let k = 0; k < postOf.n; k++) { const p = mP.a[postOf.a[k]]; postBox[k * 4] = postBox[k * 4 + 2] = PX.a[p]; postBox[k * 4 + 1] = postBox[k * 4 + 3] = PY.a[p]; }
+  const posts = new BoxGrid(X0, Y0, W, H, G, postBox, postOf.n);
+  const fT = new Ints(nM * 2), fP = new Ints(nM * 6), fZ = new Floats(nM * 6), fF = new Floats(nM * 6), fG = new Floats(nM * 6);
+  type Corner = readonly [place: number, z: number, f: number, g: number];
+  const face = (t: number, a: Corner, b: Corner, c: Corner): void => { fT.push(t); for (const q of [a, b, c]) { fP.push(q[0]); fZ.push(q[1]); fF.push(q[2]); fG.push(q[3]); } };
+  for (let m = 0; m < nM; m++) {
+    const t = mT.a[m], mask = open[m], A = m * 3;
+    if (!mask) { fT.push(t); for (let i = A; i < A + 3; i++) { fP.push(mP.a[i]); fZ.push(mZ.a[i]); fF.push(mF.a[i]); fG.push(mG.a[i]); } continue; }
     // Fans, one edge at a time: the first edge's pieces each keep one of the others whole.
-    let queue: { v: number[]; mask: number }[] = [{ v: m.v, mask }];
+    const corner = (i: number): Corner => [mP.a[i], mZ.a[i], mF.a[i], mG.a[i]], C = [corner(A), corner(A + 1), corner(A + 2)]; let queue: [Corner, Corner, Corner][] = [[C[0], C[1], C[2]]];
     for (let e = 0; e < 3; e++) {
       if (!(mask >> e & 1)) continue;
-      const i = e * 5, j = (e + 1) % 3 * 5, ax = m.v[i], ay = m.v[i + 1], dx = m.v[j] - ax, dy = m.v[j + 1] - ay, l = Math.hypot(dx, dy), on: [number, number[]][] = [], z0 = m.v[i + 2], z1 = m.v[j + 2];
-      if (l < 2 * TOL) continue;
-      postGrid.each(Math.min(ax, ax + dx) - TOL, Math.min(ay, ay + dy) - TOL, Math.max(ax, ax + dx) + TOL, Math.max(ay, ay + dy) + TOL, k => {
-        const X = posts[k * 3], Y = posts[k * 3 + 1], f = ((X - ax) * dx + (Y - ay) * dy) / (l * l); if (f * l < TOL / 2 || (1 - f) * l < TOL / 2 || Math.abs(dx * (Y - ay) - dy * (X - ax)) / l > TOL) return;
-        const Z = posts[k * 3 + 2], own = z0 + (z1 - z0) * f; if (Math.abs(Z - own) > WELD_M || on.some(o => o[1][0] === X && o[1][1] === Y)) return;
-        on.push([f, [X, Y, Z, m.v[i + 3] + (m.v[j + 3] - m.v[i + 3]) * f, m.v[i + 4] + (m.v[j + 4] - m.v[i + 4]) * f]]);
-      });
-      if (!on.length) continue;
-      on.sort((p, q) => p[0] - q[0]); stats.welded += on.length;
-      // The piece that still has this whole edge.
-      const A = m.v.slice(i, i + 5), B = m.v.slice(j, j + 5), same = (p: number[], o: number, q: number[]) => p[o] === q[0] && p[o + 1] === q[1];
-      const next: typeof queue = [];
-      for (const q of queue) {
-        const s = [0, 5, 10].find(o => same(q.v, o, A) && same(q.v, (o + 5) % 15, B)); if (s === undefined) { next.push(q); continue; }
-        const C = q.v.slice((s + 10) % 15, (s + 10) % 15 + 5), chain = [A, ...on.map(o => o[1]), B];
-        for (let k = 1; k < chain.length; k++) next.push({ v: [...chain[k - 1], ...chain[k], ...C], mask: 0 });
+      const p = C[e], q = C[(e + 1) % 3], px = PX.a[p[0]], py = PY.a[p[0]], dx = PX.a[q[0]] - px, dy = PY.a[q[0]] - py, l2 = dx * dx + dy * dy, l = Math.sqrt(l2); if (l < 2 * TOL) continue;
+      const on: Corner[] = [], fs: number[] = [], xa = Math.min(px, px + dx) - TOL, xb = Math.max(px, px + dx) + TOL, ya = Math.min(py, py + dy) - TOL, yb = Math.max(py, py + dy) + TOL;
+      for (let r = posts.row(ya), r1 = posts.row(yb), ca = posts.col(xa), cb = posts.col(xb); r <= r1; r++) for (let i = posts.start[r * W + ca], i1 = posts.start[r * W + cb + 1]; i < i1; i++) {
+        const c = postOf.a[posts.items[i]], k = mP.a[c], X = PX.a[k], Y = PY.a[k]; if (X < xa || X > xb || Y < ya || Y > yb) continue;
+        const f = ((X - px) * dx + (Y - py) * dy) / l2; if (f * l < TOL / 2 || (1 - f) * l < TOL / 2 || Math.abs(dx * (Y - py) - dy * (X - px)) > TOL * l) continue;
+        const Z = mZ.a[c]; if (Math.abs(Z - (p[1] + (q[1] - p[1]) * f)) > WELD_M || on.some(o => o[0] === k)) continue;
+        let n = on.length; while (n > 0 && fs[n - 1] > f) n--; fs.splice(n, 0, f); on.splice(n, 0, [k, Z, p[2] + (q[2] - p[2]) * f, p[3] + (q[3] - p[3]) * f]);
       }
+      if (!on.length) continue;
+      stats.welded += on.length;
+      // The piece that still has this whole edge.
+      const next: typeof queue = [], chain = [p, ...on, q];
+      for (const w of queue) { const s = w[0] === p && w[1] === q ? 0 : w[1] === p && w[2] === q ? 1 : w[2] === p && w[0] === q ? 2 : -1; if (s < 0) { next.push(w); continue; } const apex = w[(s + 2) % 3]; for (let k = 1; k < chain.length; k++) next.push([chain[k - 1], chain[k], apex]); }
       queue = next;
     }
-    for (const q of queue) faces.push({ li: m.li, t: m.t, v: q.v });
-  });
+    for (const w of queue) face(t, w[0], w[1], w[2]);
+  }
   phase('weld');
 
   // Back into meshes, the other attributes from the source triangle.
-  const per: number[][] = names.map(() => []); faces.forEach((f, i) => per[f.li].push(i));
+  const firstOf = new Int32Array(names.length + 1); for (let i = 0; i < fT.n; i++) firstOf[O[fT.a[i]] + 1]++; for (let k = 0; k < names.length; k++) firstOf[k + 1] += firstOf[k];
+  const order = new Int32Array(fT.n), fill = firstOf.slice(); for (let i = 0; i < fT.n; i++) order[fill[O[fT.a[i]]]++] = i;
+  const first = new Int32Array(PX.n).fill(-1);
   names.forEach((name, li) => {
-    const m = layers[name]!, up = upright[li], pos: number[] = [], nor: number[] = [], uv: number[] = [], col: number[] = [], look: number[] = [], ix: number[] = [], known = new Map<string, number>();
-    const attr = (src: ArrayLike<number>, n: number, dst: number[], a: number, b: number, c: number, f: number, g: number, whole: boolean) => { for (let k = 0; k < n; k++) dst.push(whole ? (f >= g && f >= 1 - f - g ? src[a * n + k] : g >= 1 - f - g ? src[b * n + k] : src[c * n + k]) : f * src[a * n + k] + g * src[b * n + k] + (1 - f - g) * src[c * n + k]); };
-    const lookN = m.look ? m.look.length / (m.positions.length / 3) : 0;
-    const put = (X: number, Y: number, Z: number, a: number, b: number, c: number, f: number, g: number, tag: number): number => {
-      const s = pos.length, n: number[] = []; attr(m.normals, 3, n, a, b, c, f, g, false); const h = Math.hypot(n[0], n[1], n[2]) || 1, u: number[] = []; attr(m.uvs, 2, u, a, b, c, f, g, false);
-      const k = `${X} ${Y} ${Z.toFixed(4)} ${u[0].toFixed(3)} ${u[1].toFixed(3)} ${(n[2] / h).toFixed(1)} ${tag}`, was = known.get(k); if (was !== undefined) return was;
-      pos.push(X, Y, Z); nor.push(n[0] / h, n[1] / h, n[2] / h); uv.push(u[0], u[1]); if (m.colors) attr(m.colors, 3, col, a, b, c, f, g, false); if (lookN) attr(m.look!, lookN, look, a, b, c, f, g, true);
-      known.set(k, s / 3); return s / 3;
+    const m = layers[name]!, up = upright[li], b0 = base[li], lookN = m.look ? m.look.length / (m.positions.length / 3) : 0, room = (firstOf[li + 1] - firstOf[li]) * 3 + up.length;
+    const pos = new Float32Array(room * 3), nor = new Float32Array(room * 3), uv = new Float32Array(room * 2), col = m.colors && new Float32Array(room * 3), look = m.look && new Uint8Array(room * lookN), ix = new Uint32Array(room), next = new Int32Array(room), at = new Int32Array(room); let n = 0, k = 0;
+    const N3 = m.normals, U = m.uvs;
+    /** The corner at a place with these weights of a, b and c: one already made when it says the same. */
+    const corner = (p: number, X: number, Y: number, Z: number, a: number, b: number, c: number, f: number, g: number): number => {
+      const h = 1 - f - g, u0 = f * U[a * 2] + g * U[b * 2] + h * U[c * 2], u1 = f * U[a * 2 + 1] + g * U[b * 2 + 1] + h * U[c * 2 + 1]; let nx = f * N3[a * 3] + g * N3[b * 3] + h * N3[c * 3], ny = f * N3[a * 3 + 1] + g * N3[b * 3 + 1] + h * N3[c * 3 + 1], nz = f * N3[a * 3 + 2] + g * N3[b * 3 + 2] + h * N3[c * 3 + 2]; const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l;
+      if (p >= 0) for (let i = first[p]; i >= 0; i = next[i]) if (Math.abs(pos[i * 3 + 2] - Z) < 1e-4 && Math.abs(uv[i * 2] - u0) < 1e-3 && Math.abs(uv[i * 2 + 1] - u1) < 1e-3 && Math.abs(nor[i * 3 + 2] - nz) < 0.05) return i;
+      pos[n * 3] = X; pos[n * 3 + 1] = Y; pos[n * 3 + 2] = Z; nor[n * 3] = nx; nor[n * 3 + 1] = ny; nor[n * 3 + 2] = nz; uv[n * 2] = u0; uv[n * 2 + 1] = u1;
+      if (col) for (let q = 0; q < 3; q++) col[n * 3 + q] = f * m.colors![a * 3 + q] + g * m.colors![b * 3 + q] + h * m.colors![c * 3 + q];
+      if (look) { const s = f >= g && f >= h ? a : g >= h ? b : c; for (let q = 0; q < lookN; q++) look[n * lookN + q] = m.look![s * lookN + q]; }
+      at[n] = p; if (p >= 0) { next[n] = first[p]; first[p] = n; } return n++;
     };
-    for (const i of per[li]) {
-      const { t, v } = faces[i], s = source[t], a = T[t * 3] - base[li], b = T[t * 3 + 1] - base[li], c = T[t * 3 + 2] - base[li], q = [0, 5, 10].map(o => put(v[o], v[o + 1], v[o + 2], a, b, c, v[o + 3], v[o + 4], 0));
-      void s; if (q[0] !== q[1] && q[1] !== q[2] && q[2] !== q[0]) ix.push(...q);
+    for (let o = firstOf[li]; o < firstOf[li + 1]; o++) {
+      const i = order[o], t = fT.a[i], a = T[t * 3] - b0, b = T[t * 3 + 1] - b0, c = T[t * 3 + 2] - b0;
+      const q0 = corner(fP.a[i * 3], PX.a[fP.a[i * 3]], PY.a[fP.a[i * 3]], fZ.a[i * 3], a, b, c, fF.a[i * 3], fG.a[i * 3]), q1 = corner(fP.a[i * 3 + 1], PX.a[fP.a[i * 3 + 1]], PY.a[fP.a[i * 3 + 1]], fZ.a[i * 3 + 1], a, b, c, fF.a[i * 3 + 1], fG.a[i * 3 + 1]), q2 = corner(fP.a[i * 3 + 2], PX.a[fP.a[i * 3 + 2]], PY.a[fP.a[i * 3 + 2]], fZ.a[i * 3 + 2], a, b, c, fF.a[i * 3 + 2], fG.a[i * 3 + 2]);
+      if (q0 !== q1 && q1 !== q2 && q2 !== q0) { ix[k++] = q0; ix[k++] = q1; ix[k++] = q2; }
     }
-    for (let k = 0; k < up.length; k++) { const v = up[k], g = base[li] + v; ix.push(put(x[g], y[g], z[g], v, v, v, 1, 0, 1)); }
-    out[name] = { positions: Float32Array.from(pos), normals: Float32Array.from(nor), uvs: Float32Array.from(uv), indices: Uint32Array.from(ix), ...(m.colors ? { colors: Float32Array.from(col) } : {}), ...(m.look ? { look: Uint8Array.from(look) } : {}) };
+    for (let i = 0; i < n; i++) if (at[i] >= 0) first[at[i]] = -1;
+    // An upright's corners as they were, shared among uprights alone.
+    const seen = new Map<number, number>(); for (const v of up) { let i = seen.get(v); if (i === undefined) { i = corner(-1, x[b0 + v], y[b0 + v], z[b0 + v], v, v, v, 1, 0); seen.set(v, i); } ix[k++] = i; }
+    out[name] = { positions: pos.slice(0, n * 3), normals: nor.slice(0, n * 3), uvs: uv.slice(0, n * 2), indices: ix.slice(0, k), ...(col ? { colors: col.slice(0, n * 3) } : {}), ...(look ? { look: look.slice(0, n * lookN) } : {}) };
   });
   phase('write'); stats.ms = Date.now() - t0;
   return { layers: out, stats };
@@ -257,27 +277,28 @@ const FACE_FOOT_M = 0.04;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
 const SLIT_M = 0.6;
 /** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */
-const SLIT_LAP_M = 0.03;
+const SLIT_LAP_M = 0.03, SLIT_UNDER_M = 0.002;
 /** Rules 2 and 3: a strip over every slit, and a face of the upper surface's own material under every edge that stands open over its neighbour. */
 export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'all' = 'all'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
-  const by = new Map<GroundLayer, (OpenStep & { d: number })[]>(); let faces = 0;
-  /** How far past the edge the next surface starts, and its height there. */
-  const across = slitFinder(layers);
-  validateGround(layers, rect, { mask: o.mask, onStep: s => {
-    let d = 0, below = s.below;
-    if (below === below && what === 'slits') return;
-    if (below !== below) { const q = across((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s.ox, s.oy); if (!q) return; d = q.d + SLIT_LAP_M; below = q.z; }
-    const l = by.get(s.layer), t = { ...s, d, below }; if (l) l.push(t); else by.set(s.layer, [t]); faces++;
+  /** Per corner of the edge: how far out the strip reaches there, and its height. */
+  interface Foot { d: number; z: number }
+  const by = new Map<GroundLayer, (OpenStep & { feet?: readonly [Foot, Foot] })[]>(), across = slitFinder(layers); let faces = 0;
+  const foot = (x: number, y: number, z: number, s: OpenStep): Foot | null => { const q = across(x, y, z, s.ox, s.oy); return q && { d: q.d + SLIT_LAP_M, z: q.z - SLIT_UNDER_M }; };
+  validateGround(layers, rect, { mask: o.mask, edgesOnly: what === 'slits' ? 'holes' : true, onStep: s => {
+    if (s.below === s.below) { if (what === 'slits') return; push(s); return; }
+    // Asked at the corners, so two strips side by side share one.
+    const m = foot((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s); if (m) push({ ...s, feet: [foot(s.ax, s.ay, s.az, s) ?? m, foot(s.bx, s.by, s.bz, s) ?? m] });
   } });
+  function push(s: OpenStep & { feet?: readonly [Foot, Foot] }): void { const l = by.get(s.layer); if (l) l.push(s); else by.set(s.layer, [s]); faces++; }
   const out = { ...layers };
   for (const [name, list] of by) {
     const m = layers[name]!, n = m.positions.length / 3, add = list.length * 4, grow = <T extends Float32Array | Uint8Array>(a: T, size: number): T => { const b = new (a.constructor as new (n: number) => T)(a.length + add * size); b.set(a); return b; };
     const positions = grow(m.positions, 3), normals = grow(m.normals, 3), uvs = grow(m.uvs, 2), colors = m.colors && grow(m.colors, 3), lookN = m.look ? m.look.length / n : 0, look = m.look && grow(m.look, lookN), indices = new Uint32Array(m.indices.length + list.length * 6); indices.set(m.indices);
     list.forEach((s, i) => {
-      const v = n + i * 4, foot = s.d ? s.below : s.below - FACE_FOOT_M, ux = s.ox * s.d, uy = s.oy * s.d, len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
-      positions.set([s.ax, s.ay, s.az, s.bx, s.by, s.bz, s.bx + ux, s.by + uy, foot, s.ax + ux, s.ay + uy, foot], v * 3);
+      const v = n + i * 4, foot = s.below - FACE_FOOT_M, [A, B] = s.feet ?? [{ d: 0, z: foot }, { d: 0, z: foot }], len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
+      positions.set([s.ax, s.ay, s.az, s.bx, s.by, s.bz, s.bx + s.ox * B.d, s.by + s.oy * B.d, B.z, s.ax + s.ox * A.d, s.ay + s.oy * A.d, A.z], v * 3);
       for (let k = 0; k < 4; k++) {
-        normals.set(s.d ? [0, 0, 1] : [s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? s.az - foot : 0)], (v + k) * 2);
+        normals.set(s.feet ? [0, 0, 1] : [s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? (s.feet ? A.d : s.az - foot) : 0)], (v + k) * 2);
         if (colors) for (let q = 0; q < 3; q++) colors[(v + k) * 3 + q] = m.colors![c * 3 + q];
         if (look) for (let q = 0; q < lookN; q++) look[(v + k) * lookN + q] = m.look![c * lookN + q];
       }
@@ -291,24 +312,22 @@ export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rec
 }
 
 function slitFinder(layers: Partial<Record<GroundLayer, PackedMesh>>): (x: number, y: number, z: number, ox: number, oy: number) => { d: number; z: number } | null {
-  const S = 2, cells = new Map<number, number[]>(), T: number[] = [], key = (i: number, j: number) => (i + 2 ** 20) * 2 ** 21 + j + 2 ** 20;
+  const flat = new TriGrid();
   for (const l of [...GROUND_SURFACES, 'kerb', 'quay'] as GroundLayer[]) {
     const m = l === 'water' ? undefined : layers[l]; if (!m) continue; const p = m.positions, ix = m.indices;
-    for (let t = 0; t < ix.length; t += 3) {
-      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3, s = cross(p[a], p[a + 1], p[b], p[b + 1], p[c], p[c + 1]); if (Math.abs(s) < 1e-7) continue;
-      const n = T.length; T.push(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2]);
-      for (let i = Math.floor(Math.min(p[a], p[b], p[c]) / S), i1 = Math.floor(Math.max(p[a], p[b], p[c]) / S); i <= i1; i++) for (let j = Math.floor(Math.min(p[a + 1], p[b + 1], p[c + 1]) / S), j1 = Math.floor(Math.max(p[a + 1], p[b + 1], p[c + 1]) / S); j <= j1; j++) { const k = key(i, j), q = cells.get(k); if (q) q.push(n); else cells.set(k, [n]); }
-    }
+    for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; if (Math.abs(cross(p[a], p[a + 1], p[b], p[b + 1], p[c], p[c + 1])) >= 1e-7) flat.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], 0); }
   }
   return (x, y, z, ox, oy) => {
     for (let d = 0.02; d <= SLIT_M; d += 0.02) {
       const X = x + ox * d, Y = y + oy * d; let best = NaN;
-      for (const n of cells.get(key(Math.floor(X / S), Math.floor(Y / S))) ?? []) {
-        const s = cross(T[n], T[n + 1], T[n + 3], T[n + 4], T[n + 6], T[n + 7]), u = cross(X, Y, T[n + 3], T[n + 4], T[n + 6], T[n + 7]) / s, v = cross(X, Y, T[n + 6], T[n + 7], T[n], T[n + 1]) / s; if (u < 0 || v < 0 || u + v > 1) continue;
-        const q = u * T[n + 2] + v * T[n + 5] + (1 - u - v) * T[n + 8]; if (Math.abs(q - z) < LEVEL_M && !(Math.abs(q - z) >= Math.abs(best - z))) best = q;
-      }
+      for (const i of flat.at(X, Y)) { const q = flat.z(i, X, Y); if (Math.abs(q - z) < LEVEL_M && !(Math.abs(q - z) >= Math.abs(best - z))) best = q; }
       if (best === best) return { d, z: best };
     }
     return null;
   };
+}
+
+/** The whole pass, as the cell's build runs it: slits filled, every spot given one owner, and what still stands open closed. */
+export function wholeGround(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], mask: GroundMask | null): Partial<Record<GroundLayer, PackedMesh>> {
+  return closeSteps(resolveGround(closeSteps(layers, rect, { mask }, 'slits').layers).layers, rect, { mask }).layers;
 }

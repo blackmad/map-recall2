@@ -17,6 +17,7 @@
  * An edge lying under another surface is not asked: the rider cannot see it, and `overlap` has it. The rim of the cell is
  * left out (RIM_M). Pure.
  */
+import { BoxGrid, Floats, Ints, Keys, Pairs } from './typedTables.js';
 import { CUT_CHANNEL, maskChannelAt, type GroundLayer, type GroundMask } from './groundCell.js';
 
 /** Surfaces this much apart or more are two levels (a deck and the street under it), metres. */
@@ -53,7 +54,7 @@ export const JOIN_BESIDE_M = 12;
 export const JOIN_REACH_M = 3, JOIN_STEP_M = 0.25, JOIN_JUMP_M = 0.08;
 /** A kerb's rise (kerbs of 12 to 16 cm). */
 const KERB_RISE_M = 0.16;
-export interface ValidateOptions { mask?: GroundMask | null; /** Nobody sees the ground here: under a building. */ hidden?: (x: number, y: number) => boolean; ends?: readonly DeckEnd[]; /** Every step and open seam without a face, with the stretch of edge it was asked for: what a face needs to close it. */ onStep?: (s: OpenStep) => void; /** Every stretch of edge with nothing drawn beside it, by this cell: a neighbour may draw there (an area belongs whole to one cell). */ onHole?: (x: number, y: number, ox: number, oy: number, len: number, layer: GroundLayer) => void }
+export interface ValidateOptions { mask?: GroundMask | null; /** Nobody sees the ground here: under a building. */ hidden?: (x: number, y: number) => boolean; ends?: readonly DeckEnd[]; /** Rules 2 and 3 alone, told to `onStep`: nothing is totalled; 'holes': only the edges beside nothing. */ edgesOnly?: boolean | 'holes'; /** Every step and open seam without a face, with the stretch of edge it was asked for: what a face needs to close it. */ onStep?: (s: OpenStep) => void; /** Every stretch of edge with nothing drawn beside it, by this cell: a neighbour may draw there (an area belongs whole to one cell). */ onHole?: (x: number, y: number, ox: number, oy: number, len: number, layer: GroundLayer) => void }
 /** The upper edge from (ax, ay, az) to (bx, by, bz), looking out along (ox, oy) at ground on height `below` (NaN: at nothing). */
 export interface OpenStep { layer: GroundLayer; ax: number; ay: number; az: number; bx: number; by: number; bz: number; ox: number; oy: number; below: number; /** A corner of the triangle it belongs to, in its layer's mesh. */ corner: number }
 
@@ -70,23 +71,25 @@ export const PAVED: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['asphalt', 
 /** Uprights that are nobody's street wall. */
 const NO_FACE: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bollard', 'furniture', 'hedge', 'paint', 'tram', 'track']);
 
-const G = 2, KEY = 65536, key = (i: number, j: number) => (i + KEY / 2) * KEY + j + KEY / 2;
+const G = 2;
 
-/** Triangles bucketed on a G-metre grid. */
-class TriGrid {
-  readonly tri: number[] = []; readonly layer: number[] = []; private readonly cells = new Map<number, number[]>();
-  add(ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, layer: number): number {
-    const id = this.layer.length;
-    this.tri.push(ax, ay, az, bx, by, bz, cx, cy, cz); this.layer.push(layer);
-    const x1 = Math.floor(Math.max(ax, bx, cx) / G), y1 = Math.floor(Math.max(ay, by, cy) / G);
-    for (let i = Math.floor(Math.min(ax, bx, cx) / G); i <= x1; i++) for (let j = Math.floor(Math.min(ay, by, cy) / G); j <= y1; j++) { const k = key(i, j), l = this.cells.get(k); if (l) l.push(id); else this.cells.set(k, [id]); }
-    return id;
+/** Triangles filed on a G-metre grid: `add` them all, then ask. */
+export class TriGrid {
+  private readonly corners = new Floats(1 << 16); private readonly layers = new Ints(1 << 14); private readonly bb = new Floats(1 << 16); private filed: BoxGrid | null = null;
+  add(ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, layer: number): void {
+    const t = this.corners, b = this.bb; t.push(ax); t.push(ay); t.push(az); t.push(bx); t.push(by); t.push(bz); t.push(cx); t.push(cy); t.push(cz); this.layers.push(layer);
+    b.push(Math.min(ax, bx, cx)); b.push(Math.min(ay, by, cy)); b.push(Math.max(ax, bx, cx)); b.push(Math.max(ay, by, cy)); this.filed = null;
   }
-  at(x: number, y: number): readonly number[] { return this.cells.get(key(Math.floor(x / G), Math.floor(y / G))) ?? []; }
-  *buckets(): Iterable<[number, number, readonly number[]]> { for (const [k, l] of this.cells) yield [Math.floor(k / KEY) - KEY / 2, (k % KEY) - KEY / 2, l]; }
+  get grid(): BoxGrid { return this.filed ??= BoxGrid.over(this.bb.a, G, this.layers.n); }
+  /** Nine numbers per triangle; its layer; its box. */
+  get tri(): Float64Array { return this.corners.a; }
+  get layer(): Int32Array { return this.layers.a; }
+  get boxes(): Float64Array { return this.bb.a; }
+  at(x: number, y: number): Int32Array { const g = this.grid, k = g.square(x, y); return g.items.subarray(g.start[k], g.start[k + 1]); }
   /** The triangle's height at a point, or NaN outside it. */
   z(id: number, x: number, y: number): number {
-    const T = this.tri, o = id * 9, x3 = T[o + 6], y3 = T[o + 7], det = (T[o + 4] - y3) * (T[o] - x3) + (x3 - T[o + 3]) * (T[o + 1] - y3);
+    const B = this.bb.a, b = id * 4; if (x < B[b] - 1e-4 || x > B[b + 2] + 1e-4 || y < B[b + 1] - 1e-4 || y > B[b + 3] + 1e-4) return NaN;
+    const T = this.corners.a, o = id * 9, x3 = T[o + 6], y3 = T[o + 7], det = (T[o + 4] - y3) * (T[o] - x3) + (x3 - T[o + 3]) * (T[o + 1] - y3);
     const u = ((T[o + 4] - y3) * (x - x3) + (x3 - T[o + 3]) * (y - y3)) / det, v = ((y3 - T[o + 1]) * (x - x3) + (T[o] - x3) * (y - y3)) / det;
     return u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6 ? u * T[o + 2] + v * T[o + 5] + (1 - u - v) * T[o + 8] : NaN;
   }
@@ -109,6 +112,7 @@ function maskEdges(m: GroundMask, rect: readonly [number, number, number, number
   const r = m.res;
   for (const ch of [0, 1] as const) for (let j = 0; j < m.height - 1; j++) for (let i = 0; i < m.width - 1; i++) {
     const x = m.x0 + (i + 0.5) * r, y = m.y0 + (j + 0.5) * r; if (x < rect[0] - r || x > rect[2] || y < rect[1] - r || y > rect[3]) continue;
+    const q = (j * m.width + i) * 2 + ch, up = q + m.width * 2, dry = (m.texels[q] >= 128 ? 1 : 0) + (m.texels[q + 2] >= 128 ? 1 : 0) + (m.texels[up] >= 128 ? 1 : 0) + (m.texels[up + 2] >= 128 ? 1 : 0); if (dry === 0 || dry === 4) continue;
     const c = [maskChannelAt(m, x, y, ch), maskChannelAt(m, x + r, y, ch), maskChannelAt(m, x + r, y + r, ch), maskChannelAt(m, x, y + r, ch)].map(v => v - 0.5);
     if (c.every(v => v >= 0) || c.every(v => v < 0)) continue;
     const at: [number, number][] = []; const P = [[x, y], [x + r, y], [x + r, y + r], [x, y + r]];
@@ -122,14 +126,15 @@ function maskEdges(m: GroundMask, rect: readonly [number, number, number, number
 /** Faults of one kind within `SPOT_M` of each other and between the same layers are one spot in the list. */
 const SPOT_M = 2;
 
-export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], onStep, onHole }: ValidateOptions = {}): Validation {
-  /** Not drawn here: the shader's water cut. */
-  const cut = (l: GroundLayer, x: number, y: number): boolean => { const ch = CUT_CHANNEL[l]; return !!mask && ch !== undefined && maskChannelAt(mask, x, y, ch) < 0.5; };
+export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], edgesOnly = false, onStep, onHole }: ValidateOptions = {}): Validation {
   const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [];
+  /** Not drawn here: the shader's water cut. */
+  const channel = names.map(l => (mask ? CUT_CHANNEL[l] ?? -1 : -1)), cut = (li: number, x: number, y: number): boolean => channel[li] >= 0 && maskChannelAt(mask!, x, y, channel[li] as 0 | 1) < 0.5;
   const zero = <T>(v: () => T) => Object.fromEntries(FAULT_KINDS.map(k => [k, v()])) as Record<FaultKind, T>;
   const total = zero(() => 0), pairs = zero<Record<string, number>>(() => ({})), spots = new Map<string, Fault & { w: number }>();
   const inside = (x: number, y: number, m = RIM_M) => x > rect[0] + m && x < rect[2] - m && y > rect[1] + m && y < rect[3] - m && !hidden(x, y);
   const report = (kind: FaultKind, size: number, dz: number, x: number, y: number, what: string): void => {
+    if (edgesOnly) return;
     total[kind] += size; pairs[kind][what] = (pairs[kind][what] ?? 0) + size;
     const k = `${kind} ${what} ${Math.floor(x / SPOT_M)} ${Math.floor(y / SPOT_M)}`, s = spots.get(k);
     if (!s) { spots.set(k, { kind, size, dz, x, y, what, w: size }); return; }
@@ -144,25 +149,24 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     for (let t = 0; t < ix.length; t += 3) {
       const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
       const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], wx = p[c] - p[a], wy = p[c + 1] - p[a + 1], wz = p[c + 2] - p[a + 2];
-      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, len = Math.hypot(nx, ny, nz);
+      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, len = Math.sqrt(nx * nx + ny * ny + nz * nz);
       if (len < 1e-7) continue;
       if (Math.abs(nz) < 0.2 * len) { up.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], li); upN.push(nx / len, ny / len); }
       else if (li >= 0) {
         flat.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], li); flatCorner.push(ix[t]);
+        if (edgesOnly) continue;
         const slope = Math.hypot(nx, ny) / Math.abs(nz), x = (p[a] + p[b] + p[c]) / 3, y = (p[a + 1] + p[b + 1] + p[c + 1]) / 3, dz = Math.max(p[a + 2], p[b + 2], p[c + 2]) - Math.min(p[a + 2], p[b + 2], p[c + 2]);
-        if (slope > CLIFF_SLOPE && dz > 2 * STEP_M && PAVED.has(name) && inside(x, y) && !cut(name, x, y)) report('cliff', len / 2, dz, x, y, name);
+        if (slope > CLIFF_SLOPE && dz > 2 * STEP_M && PAVED.has(name) && inside(x, y) && !cut(li, x, y)) report('cliff', len / 2, dz, x, y, name);
       }
     }
   }
 
   // Rule 1: every pair of triangles over one spot, asked once, in the grid square of the corner their boxes share.
-  const T = flat.tri;
-  const box = (id: number): [number, number, number, number] => { const o = id * 9; return [Math.min(T[o], T[o + 3], T[o + 6]), Math.min(T[o + 1], T[o + 4], T[o + 7]), Math.max(T[o], T[o + 3], T[o + 6]), Math.max(T[o + 1], T[o + 4], T[o + 7])]; };
-  const boxes = new Float64Array(flat.layer.length * 4); for (let i = 0; i < flat.layer.length; i++) boxes.set(box(i), i * 4);
-  for (const [gi, gj, list] of flat.buckets()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-    const a = list[i], b = list[j]; if (stone[flat.layer[a]] || stone[flat.layer[b]]) continue;
+  const T = flat.tri, boxes = flat.boxes, grid = flat.grid;
+  if (!edgesOnly) for (let gj = 0; gj < grid.h; gj++) for (let gi = 0; gi < grid.w; gi++) for (let i = grid.start[gj * grid.w + gi], end = grid.start[gj * grid.w + gi + 1]; i < end; i++) for (let j = i + 1; j < end; j++) {
+    const a = grid.items[i], b = grid.items[j]; if (stone[flat.layer[a]] || stone[flat.layer[b]]) continue;
     const A = a * 4, B = b * 4, x0 = Math.max(boxes[A], boxes[B]), y0 = Math.max(boxes[A + 1], boxes[B + 1]);
-    if (x0 >= Math.min(boxes[A + 2], boxes[B + 2]) - 1e-4 || y0 >= Math.min(boxes[A + 3], boxes[B + 3]) - 1e-4 || Math.floor(x0 / G) !== gi || Math.floor(y0 / G) !== gj) continue;
+    if (x0 >= Math.min(boxes[A + 2], boxes[B + 2]) - 1e-4 || y0 >= Math.min(boxes[A + 3], boxes[B + 3]) - 1e-4 || grid.col(x0) !== gi || grid.row(y0) !== gj) continue;
     const o = b * 9, s = Math.sign((T[o + 3] - T[o]) * (T[o + 7] - T[o + 1]) - (T[o + 4] - T[o + 1]) * (T[o + 6] - T[o])), q = a * 9;
     let poly = [T[q], T[q + 1], T[q + 2], T[q + 3], T[q + 4], T[q + 5], T[q + 6], T[q + 7], T[q + 8]];
     for (let e = 0; e < 3 && poly.length >= 9; e++) { const c = o + e * 3, d = o + ((e + 1) % 3) * 3, ex = T[d] - T[c], ey = T[d + 1] - T[c + 1]; poly = clip(poly, (x, y) => s * (ex * (y - T[c + 1]) - ey * (x - T[c]))); }
@@ -182,7 +186,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     const la = names[flat.layer[a]], lb = names[flat.layer[b]];
     // Water runs on under a low deck and a bank: it only has to be one sheet itself.
     if ((la === 'water') !== (lb === 'water')) continue;
-    if (cut(la, x, y) || cut(lb, x, y)) continue;
+    if (cut(flat.layer[a], x, y) || cut(flat.layer[b], x, y)) continue;
     const what = la < lb ? `${la}/${lb}` : `${lb}/${la}`;
     report('overlap', m2, Math.max(Math.abs(lo), Math.abs(hi)), x, y, what);
     if (la !== lb && lo < -CROSS_M && hi > CROSS_M) report('crossing', Math.min(area(clip(poly, (_x, _y, d) => d)), area(clip(poly, (_x, _y, d) => -d))), Math.min(-lo, hi), x, y, what);
@@ -207,12 +211,15 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
   /** One place on an edge of a surface: what lies past it? */
   const askEdge = (li: number, x: number, y: number, z: number, ox: number, oy: number, len: number, corner: number, za = z, zb = z): void => {
     const name = names[li], X = x + ox * EDGE_OUT_M, Y = y + oy * EDGE_OUT_M, ix = x - ox * EDGE_OUT_M, iy = y - oy * EDGE_OUT_M;
-    if (!inside(x, y) || cut(name, ix, iy)) return;
+    if (!inside(x, y)) return;
+    // Something of the same level beside it: no hole.
+    if (edgesOnly === 'holes') for (const i of flat.at(X, Y)) { const q = flat.z(i, X, Y); if (q < z + LEVEL_M && !cut(flat.layer[i], X, Y)) return; }
+    if (cut(li, ix, iy)) return;
     // Under another surface: not seen.
-    for (const i of flat.at(ix, iy)) { if (flat.layer[i] === li) continue; const q = flat.z(i, ix, iy); if (q > z + 0.001 && (name === 'water' || q < z + CRAWL_M) && !cut(names[flat.layer[i]], ix, iy)) return; }
+    for (const i of flat.at(ix, iy)) { if (flat.layer[i] === li) continue; const q = flat.z(i, ix, iy); if (q > z + 0.001 && (name === 'water' || q < z + CRAWL_M) && !cut(flat.layer[i], ix, iy)) return; }
     let near = NaN, below = -Infinity, bl = -1, nl = -1, over = false;
     for (const i of flat.at(X, Y)) {
-      const q = flat.z(i, X, Y); if (q !== q || cut(names[flat.layer[i]], X, Y)) continue;
+      const q = flat.z(i, X, Y); if (q !== q || cut(flat.layer[i], X, Y)) continue;
       if (Math.abs(q - z) <= STEP_M) { if (!(Math.abs(q - z) >= Math.abs(near - z))) { near = q; nl = flat.layer[i]; } }
       else if (q > z) { if (name === 'water' || q < z + LEVEL_M) over = true; } else if (q > below) { below = q; bl = flat.layer[i]; }
     }
@@ -233,13 +240,13 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
   };
   // An edge two surfaces share point for point closes both, whatever their layers.
   const place = (p: ArrayLike<number>, v: number): number => (Math.round((p[v * 3] - rect[0] + 500) * 1000) * 2 ** 21 + Math.round((p[v * 3 + 1] - rect[1] + 500) * 1000)) * 2 ** 11 + (Math.round(p[v * 3 + 2] * 500) & 2047);
-  const ids = new Map<number, number>(), shared = new Map<number, number>(), points = names.map(name => { const p = layers[name]!.positions, id = new Int32Array(p.length / 3); for (let v = 0; v < id.length; v++) { const k = place(p, v), w = ids.get(k); if (w === undefined) { id[v] = ids.size; ids.set(k, id[v]); } else id[v] = w; } return id; });
-  const edgeKey = (a: number, b: number): number => Math.min(a, b) * 2 ** 26 + Math.max(a, b);
-  names.forEach((name, li) => { const ix = layers[name]!.indices, id = points[li]; for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) { const k = edgeKey(id[ix[t + e]], id[ix[t + (e + 1) % 3]]); shared.set(k, (shared.get(k) ?? 0) + 1); } });
+  const ids = new Keys(1 << 18), points = names.map(name => { const p = layers[name]!.positions, id = new Int32Array(p.length / 3); for (let v = 0; v < id.length; v++) id[v] = ids.id(place(p, v)); return id; }), shared = new Pairs(ids.size, names.reduce((s, l) => s + layers[l]!.indices.length, 0));
+  const edgeAt = (a: number, b: number): number => (a < b ? shared.at(a, b) : shared.at(b, a));
+  names.forEach((name, li) => { const ix = layers[name]!.indices, id = points[li]; for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) shared.value[edgeAt(id[ix[t + e]], id[ix[t + (e + 1) % 3]])]++; });
   names.forEach((name, li) => {
     const m = layers[name]!, p = m.positions, ix = m.indices, id = points[li];
     for (let te = 0; te < ix.length; te++) {
-      if (shared.get(edgeKey(id[ix[te]], id[ix[te - te % 3 + (te % 3 + 1) % 3]])) !== 1) continue;
+      if (shared.value[edgeAt(id[ix[te]], id[ix[te % 3 === 2 ? te - 2 : te + 1]])] !== 1) continue;
       const t = te - te % 3, e = te % 3, a = ix[t + e] * 3, b = ix[t + (e + 1) % 3] * 3, c = ix[t + (e + 2) % 3] * 3, dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], l = Math.hypot(dx, dy);
       if (l < 0.01) continue;
       // An upright face's own edge is no end of the ground: it only closes the edge of the flat piece it shares it with.
@@ -253,21 +260,21 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
   if (mask) maskEdges(mask, rect, (ch, x, y, ox, oy, len) => {
     // The top drawn layer this channel cuts, just inside the line.
     const X = x - ox * EDGE_OUT_M, Y = y - oy * EDGE_OUT_M; let top = -Infinity, li = -1, corner = 0;
-    for (const i of flat.at(X, Y)) { const q = flat.z(i, X, Y); if (q > top && !cut(names[flat.layer[i]], X, Y)) { top = q; li = flat.layer[i]; corner = flatCorner[i]; } }
+    for (const i of flat.at(X, Y)) { const q = flat.z(i, X, Y); if (q > top && !cut(flat.layer[i], X, Y)) { top = q; li = flat.layer[i]; corner = flatCorner[i]; } }
     if (li >= 0 && CUT_CHANNEL[names[li]] === ch) askEdge(li, x, y, top, ox, oy, len, corner);
   });
   // Rule 4: a rider goes over each end of a deck, on every line across its width.
   for (const e of ends) {
     if (!inside(e.x, e.y, JOIN_REACH_M + RIM_M) || !(e.left + e.right > 0)) continue;
     /** Paving at the deck's height at t along the line, s past it. */
-    const paved = (s: number, t: number): boolean => { const x = e.x + e.ox * s - e.oy * t, y = e.y + e.oy * s + e.ox * t; return flat.at(x, y).some(i => PAVED.has(names[flat.layer[i]]) && Math.abs(flat.z(i, x, y) - e.z) < 2 * LEVEL_M && !cut(names[flat.layer[i]], x, y)); };
+    const paved = (s: number, t: number): boolean => { const x = e.x + e.ox * s - e.oy * t, y = e.y + e.oy * s + e.ox * t; return flat.at(x, y).some(i => PAVED.has(names[flat.layer[i]]) && Math.abs(flat.z(i, x, y) - e.z) < 2 * LEVEL_M && !cut(flat.layer[i], x, y)); };
     const run = (from: number, way: number): number => { let t = from; while (t < from + JOIN_BESIDE_M && paved(-1, way * (t + EDGE_STEP_M)) && paved(1, way * (t + EDGE_STEP_M))) t += EDGE_STEP_M; return t; };
     const lo = -run(e.right, -1), hi = run(e.left, 1), n = Math.max(1, Math.round((hi - lo) / EDGE_STEP_M)), w = (hi - lo) / n;
     for (let k = 0; k < n; k++) {
       const t = lo + (k + 0.5) * w; let z = e.z, worst = 0, gone = false;
       for (let s = -JOIN_REACH_M; s <= JOIN_REACH_M + 1e-6; s += JOIN_STEP_M) {
         const x = e.x + e.ox * s - e.oy * t, y = e.y + e.oy * s + e.ox * t; let to = NaN;
-        for (const i of flat.at(x, y)) { const q = flat.z(i, x, y); if (q !== q || names[flat.layer[i]] === 'water' || cut(names[flat.layer[i]], x, y)) continue; if (!(to >= q) && q < z + LEVEL_M * 2) to = q; }
+        for (const i of flat.at(x, y)) { const q = flat.z(i, x, y); if (q !== q || names[flat.layer[i]] === 'water' || cut(flat.layer[i], x, y)) continue; if (!(to >= q) && q < z + LEVEL_M * 2) to = q; }
         if (to !== to) { gone = true; break; }
         if (s > -JOIN_REACH_M) worst = Math.max(worst, Math.abs(to - z));
         z = to;
