@@ -20090,12 +20090,12 @@
   }
  },
  "vijzelgracht-13-19": {
-  "sourceHash": "b17b7d86883fcaee",
+  "sourceHash": "e5b97d8847bab05a",
   "buildVersion": 2,
-  "bytes": 94220,
-  "triangles": 3446,
+  "bytes": 94336,
+  "triangles": 3452,
   "lod2": {
-   "sourceHash": "b17b7d86883fcaee",
+   "sourceHash": "e5b97d8847bab05a",
    "buildVersion": 6,
    "bytes": 28276,
    "triangles": 1176

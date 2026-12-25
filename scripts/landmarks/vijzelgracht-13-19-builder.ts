@@ -101,7 +101,7 @@ export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) 
   // the house belongs to no. 13 but looks out on the Noorderstraat: brown brick, a painted board over the ground floor, broad white windows
   loose(b, 'Noorderstraat', [[[-0.34, 17.43], [10.31, 19.82]]], [
     {k: SIDE, S: storeys([4.7, 7.9, 11.0], [6.6, 9.8, 12.6]), e: 13.5, slope: {eaves: 13.5, roof: 14.8, lean: 1.2}, foot: 4.4, heads: ['flat', 'flat', 'flat'], gutter: 'coping', deep: 11, bays: [{t: 0.95, w: 1.1}, {t: 2.75, w: 1.3}, {t: 5.45, w: 3.2}, {t: 8.15, w: 1.3}, {t: 9.95, w: 1.1}],
-      more: (p, W) => { p.box(0.1, W - 0.1, 3.5, 4.3, 0, 0.06, C.white); for (const y of [0.35, 1.0]) p.box(0, W, y, y + 0.28, 0, 0.03, C.hard); p.box(-0.05, W + 0.05, 13.1, 13.5, 0, 0.35, C.white); },
+      more: (p, W) => { p.box(0.1, W - 0.1, 3.5, 4.3, 0, 0.06, C.white); for (const [t0, t1] of [[0, 4.05], [5.4, 9.3], [10.3, W]]) for (const y of [0.35, 1.0]) p.box(t0, t1, y, y + 0.28, 0, 0.03, C.hard); p.box(-0.05, W + 0.05, 13.1, 13.5, 0, 0.35, C.white); },
       g: {windows: [win(0.95, 1.1, 1.35, 3.1), win(2.75, 1.2, 1.35, 3.1), win(6.6, 1.2, 1.35, 3.1), win(8.25, 1.2, 1.35, 3.1)], doors: [{t0: 4.15, t1: 5.3, leaf: C.wood}, {t0: 9.4, t1: 10.2, leaf: C.hard}]}, doorTop: 3.0},
   ]);
 }
