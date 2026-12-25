@@ -20025,6 +20025,26 @@
         "northOffsetDegrees": 0,
         "source": "Full shared BAG host 0363100012136881; all native LoD2.2 roof patches and walls, registered to current BAG boundary."
       },
+      "materialOverrides": {
+        "greyBrick": "#57544f",
+        "copper": "#4a525c",
+        "brick": "#a0654b",
+        "red": "#8a4b49",
+        "concrete": "#7d8081",
+        "bronze": "#6a5c54",
+        "glass": "#5b7687",
+        "canopyGlass": "#dfe4dc",
+        "frame": "#d9dad5",
+        "white": "#f1f0ea",
+        "dark": "#26282b",
+        "blue": "#5c9ac0",
+        "ochre": "#e0b848",
+        "pink": "#c4453c",
+        "green": "#4e8a5c",
+        "gold": "#efeadb",
+        "stone": "#b6babb",
+        "sandstone": "#ab977b"
+      },
       "attribution": {
         "title": "Monk Amsterdam shared industrial host",
         "author": "Map Recall",
@@ -20044,14 +20064,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -89.2215576171875,
-          0.0010000000474974513,
-          -78.15662384033203
+          -89.27374267578125,
+          0,
+          -78.32826232910156
         ],
         "max": [
-          91.53653717041016,
-          14.66100025177002,
-          77.0916976928711
+          92.09669494628906,
+          14.850000381469727,
+          77.26209259033203
         ]
       },
       "placement": {
@@ -20065,25 +20085,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 180.75809478759766,
-        "heightMetres": 14.660000251722522,
-        "depthMetres": 155.24832153320312,
-        "depthCoverage": 1.001602074407762
+        "widthMetres": 181.3704376220703,
+        "heightMetres": 14.850000381469727,
+        "depthMetres": 155.5903549194336,
+        "depthCoverage": 1.0038087414157006
       },
-      "triangles": 4135,
-      "bytes": 57584,
+      "triangles": 18616,
+      "bytes": 245716,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d9da83391c4cdbb3",
+        "sourceHash": "d8b39eb1f6bf8852",
         "buildVersion": 2,
-        "bytes": 19472,
-        "triangles": 732
+        "bytes": 81328,
+        "triangles": 3786
       },
       "lod2": {
-        "sourceHash": "d9da83391c4cdbb3",
+        "sourceHash": "d8b39eb1f6bf8852",
         "buildVersion": 6,
-        "bytes": 12388,
-        "triangles": 496
+        "bytes": 17508,
+        "triangles": 525,
+        "cap": 550
       }
     },
     "straat-museum": {

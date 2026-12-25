@@ -2755,15 +2755,16 @@
     }
   },
   "monk-amsterdam": {
-    "sourceHash": "d9da83391c4cdbb3",
+    "sourceHash": "d8b39eb1f6bf8852",
     "buildVersion": 2,
-    "bytes": 19472,
-    "triangles": 732,
+    "bytes": 81328,
+    "triangles": 3786,
     "lod2": {
-      "sourceHash": "d9da83391c4cdbb3",
+      "sourceHash": "d8b39eb1f6bf8852",
       "buildVersion": 6,
-      "bytes": 12388,
-      "triangles": 496
+      "bytes": 17508,
+      "triangles": 525,
+      "cap": 550
     }
   },
   "straat-museum": {

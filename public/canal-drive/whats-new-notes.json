@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Monk's factory in Noord gets its real walls",
+      "text": "The shared factory of Monk, FC Hyena and the Skatecafe was a plain black box. It has its real fronts now, from street photos: long window bands, roller doors and signs. On the square behind it are the brown brick offices with their outside stair, and the Skatecafe's glass front.",
+      "where": [
+        4.92878,
+        52.38466
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-skatecafe-square-before.jpg",
+          "alt": "A black wall without windows behind a paved square",
+          "caption": "The square by the Skatecafe — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-skatecafe-square-after.jpg",
+          "alt": "A brown brick building with two rows of white-framed windows and a steel stair with a yellow rail",
+          "caption": "The square by the Skatecafe — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-before.jpg",
+          "alt": "A black wall without windows",
+          "caption": "The factory of Monk, Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-after.jpg",
+          "alt": "Shop windows, a white roller door and a yellow sign",
+          "caption": "The factory of Monk, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The ends of post-war rows are quiet brick",
       "text": "Ride past the end of a row of houses or flats built after the war and you now see mostly brick, as in the street, with a few small windows on some. Before, about 22,000 buildings had a front door, wide windows and sometimes balconies on their end wall.",
       "where": [
