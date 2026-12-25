@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The bronze lizards by the Leidseplein (2026-12-25)
+
+- **Blauw Jan** (Hans van Houwelingen, 1994) had an info card but no model. `streetIcons/lizards.ts` now draws 35 of the 40: 15 on the granite rim, 20 on the lawn.
+  `?lizards=0` leaves them out.
+- **Places:** read off the 2026 aerial (PDOK) and checked against panoramas of 2024-12-11 and 2025-07-14 laid flat on the rim's plane. Heads and poses follow the
+  panoramas where they show, else the Commons photographs; those were looked at only, nothing is copied from them. The other five are not in sight from the street.
+- **The bed:** the game had a flat patch of grass. It is now 0.43 m up in a granite rim of 0.45 m, with the wall over the parking's ramp and the ventilation ring. The ramp
+  itself is still flat paving in the game.
+- **Shading:** `IconSoup.done(60)` gives rounded normals; without the argument a street icon is flat-shaded as before. The whole bed is one draw of about 55,000 triangles, within 300 m.
 ## Mistral's tenant changes checked on street photos (2026-12-25)
 
 Mistral's job A (branch `mistral/shop-tenants`) listed 20 web-checked tenant changes on six shop streets. Each was read on

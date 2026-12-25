@@ -1,14 +1,16 @@
 // Things of Amsterdam that are not buildings and stand in one known spot: harbour cranes, herring stalls, cruise
-// moorings, rental sloops and the I amsterdam letters
+// moorings, rental sloops, the I amsterdam letters and the bronze lizards by the Leidseplein
 // (streetIcons/ has the shapes and the places). One mesh each, built when the rider first comes near and drawn only
 // within its range; a working crane has a second mesh that turns or runs on the frame's own clock, as the wind turbines'
 // rotors do (a still frame costs nothing and nothing asks for repaints).
 // The real playgrounds and children's farms (playPlaces/) stand here too, one mesh a part so each finds its own ground.
-// `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`, `?cruiseMoorings=0`, `?rentalSloops=0` and `?cityLetters=0` leave each out.
+// `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`, `?cruiseMoorings=0`, `?rentalSloops=0`, `?cityLetters=0`
+// and `?lizards=0` leave each out.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty, type CruiseMooring, type Lettering, type MooringPart } from '../streetIcons/cruiseMooring';
 import { CITY_LETTERS, cityLetters } from '../streetIcons/cityLetters';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
+import { LIZARD_BED, lizardGarden } from '../streetIcons/lizards';
 import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
 import { PLAY_PLACES } from '../playPlaces';
 import { SLOOP_SPOTS, sloopFleet } from '../streetIcons/rentalSloops';
@@ -17,7 +19,7 @@ import { paintMooringSigns, signUv } from './mooringSigns';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
-export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
+export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, PLAY_RANGE_M = 320, LIZARD_RANGE_M = 300, MIN_ZOOM = 13;
 /** How often what is near reads its ground again, s. */
 const STAND_EVERY_S = 0.25;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -30,6 +32,7 @@ export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
 export const cruiseMooringsOn = (): boolean => on('cruiseMoorings', 'CRUISE_MOORINGS');
 export const rentalSloopsOn = (): boolean => on('rentalSloops', 'RENTAL_SLOOPS');
 export const cityLettersOn = (): boolean => on('cityLetters', 'CITY_LETTERS');
+export const lizardsOn = (): boolean => on('lizards', 'LIZARDS');
 export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
@@ -86,6 +89,7 @@ export class StreetIconLayer {
     }
     if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({ id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.assemble(s.id, sloopFleet(s), null, null) });
     if (cityLettersOn()) this.icons.push({ id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null, build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null) });
+    if (lizardsOn()) this.icons.push({ id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null, build: () => this.assemble(LIZARD_BED.id, lizardGarden(), null, null) });
     if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
       const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
       this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
@@ -148,7 +152,7 @@ export class StreetIconLayer {
     const mesh = (a: IconArrays, name: string) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
-      g.computeVertexNormals();
+      if (a.normals) g.setAttribute('normal', new THREE.BufferAttribute(a.normals, 3)); else g.computeVertexNormals();
       const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
       return m;
     };

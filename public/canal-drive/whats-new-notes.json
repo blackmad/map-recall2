@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The bronze lizards by the Leidseplein",
+      "text": "Blauw Jan, the bronze iguanas, monitor lizards and agamas by Hans van Houwelingen, now sit in the grass and on the granite rim of the Kleine-Gartmanplantsoen. There are 35 of them, each about where it is in the real city.",
+      "where": [
+        4.88372,
+        52.36304
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-bike-before.jpg",
+          "alt": "A flat triangle of grass on a paved square",
+          "caption": "Kleine-Gartmanplantsoen, from the north — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.4,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-bike-after.jpg",
+          "alt": "A raised lawn in a pale granite rim with bronze lizards all over it",
+          "caption": "Kleine-Gartmanplantsoen, from the north — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-street-before.jpg",
+          "alt": "A flat strip of grass with one tree",
+          "caption": "The same lawn from the City cinema — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.5,
+              0.9,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-street-after.jpg",
+          "alt": "A row of lizards along the granite rim, more of them in the grass behind",
+          "caption": "The same lawn from the City cinema — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Six shop names brought up to date",
       "text": "Six shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
       "where": [
