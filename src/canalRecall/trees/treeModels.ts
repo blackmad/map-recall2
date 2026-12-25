@@ -409,6 +409,9 @@ function speck(out: Soup, m: TreeModel, style: TreeStyle, far: MeshData): void {
   const normal = (p: V3): V3 => unit([(p[0] - cx) / m.radius, (p[1] - cy) / m.radius, (p[2] - mid[2]) / h]);
   type Tri = { p: [V3, V3, V3]; n: [V3, V3, V3]; tone: number; uv: number[] };
   const tris: Tri[] = [];
+  // Nothing stands out past the far mesh, or the tree would grow where the one takes over from the other.
+  const box = [0, 1, 2].map(q => { let lo = Infinity, hi = -Infinity; for (let k = q; k < far.positions.length; k += 3) { lo = Math.min(lo, far.positions[k]); hi = Math.max(hi, far.positions[k]); } return [lo * m.height, hi * m.height]; });
+  const within = (p: V3): V3 => p.map((v, q) => Math.min(box[q][1], Math.max(box[q][0], v))) as V3;
   const add = (p: [V3, V3, V3], tone: number, uv: number[], n = p.map(normal) as [V3, V3, V3]) => { if (Math.hypot(...cross(sub(p[1], p[0]), sub(p[2], p[0]))) > 1e-6) tris.push({ p, n, tone, uv }); };
   const cover = [0.54, 0.54, 0.95, 0.56, 0.74, 0.94];
   for (let i = 0; i < SPECK_RINGS; i++) for (let q = 0; q < SPECK_SIDES; q++) {
@@ -420,7 +423,7 @@ function speck(out: Soup, m: TreeModel, style: TreeStyle, far: MeshData): void {
     const u = 0.92 - (1.7 * i) / (SPECK_CARDS - 1), a = i * 2.39996, z = mid[2] + h * u * 0.86, r = reach(mid[2] + h * u, a, dz), c = at(z, a, r * 0.84), n = normal(c);
     const t0 = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), b0 = cross(n, t0), roll = rand() * 6.28, tip = 0.2 + 0.35 * rand(), size = Math.min(m.radius, h) * (0.5 + 0.14 * rand());
     const t1 = [0, 1, 2].map(q => t0[q] * Math.cos(roll) + b0[q] * Math.sin(roll)) as V3, b1 = cross(n, t1), t2 = [0, 1, 2].map(q => t1[q] * Math.cos(tip) + n[q] * Math.sin(tip)) as V3;
-    const corner = (x: number, y: number) => [0, 1, 2].map(q => c[q] + n[q] * 0.1 + (t2[q] * x + b1[q] * y) * size) as V3, A = corner(-1, -1), B = corner(1, -1), D = corner(1, 1), E = corner(-1, 1);
+    const corner = (x: number, y: number) => [0, 1, 2].map(q => c[q] + n[q] * 0.1 + (t2[q] * x + b1[q] * y) * size) as V3, [A, B, D, E] = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)].map(within);
     const cell = i % 3, e = 5 / 256, x0 = (cell % 2) * 0.5 + e, y0 = (cell >> 1) * 0.5 + e, x1 = x0 + 0.5 - 2 * e, y1 = y0 + 0.5 - 2 * e, tone = 0.95 + 0.25 * rand();
     add([A, B, D], tone, [x0, y0, x1, y0, x1, y1], [n, n, n]); add([A, D, E], tone, [x0, y0, x1, y1, x0, y1], [n, n, n]);
   }
