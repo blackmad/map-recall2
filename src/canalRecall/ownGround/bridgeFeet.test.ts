@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
 import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
+import { axisAt, besideDecks } from './decks';
+import type { DeckSurface } from './surface';
 import { cutLandUnderBridges } from './underBridgeWater';
 import type { Vec2 } from './surface';
 
@@ -89,4 +91,28 @@ test('a notch in the survey\'s polygon is not the deck\'s edge, and the water is
   assert.ok(got.left[4] < 4.9 && got.left[4] > 4.7, `${got.left[4]}`);
   assert.equal(got.left[20], 5);
   assert.equal(got.walked!.left, wide);
+});
+
+test('a railing runs straight past the heads of the piers', () => {
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), deck: [number, number] = [0, 40];
+  // The survey's deck is 5 m wide on this side, and runs 0.6 m further out round two pier heads of 1.5 m.
+  const edge = (x: number) => ((x > 12 && x < 13.6) || (x > 26 && x < 27.6) ? 5.6 : 5), width = Float64Array.from(s, x => edge(x) + 0.2);
+  const got = onSurveyEdge({ x: s, y: new Float64Array(n), s, deck }, { left: width, right: width }, (px, py) => Math.abs(py) < edge(px));
+  for (const w of [got.left, got.right]) assert.ok(w.every(v => Math.abs(v - 5) < 0.1), [...w].map(v => v.toFixed(2)).join(' '));
+});
+
+test('on a wide deck whose line wavers the edge is straight on the ground', () => {
+  // The road's line zigzags 5 cm; 22 m out that turns the stations' own directions by half a metre and more.
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), y = Float64Array.from({ length: n }, (_, i) => 0.05 * Math.sin(i / 3)), w = new Float64Array(n).fill(22.2);
+  const p = { x: s, y, s, deck: [0, 40] as [number, number] }, got = onSurveyEdge(p, { left: w, right: w }, (_x, py) => Math.abs(py) < 22);
+  for (let i = 12; i < n - 12; i++) { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy); assert.ok(Math.abs(y[i] + dx / l * got.left[i] - 22) < 0.2); }
+});
+
+test('of two decks side by side neither has a railing between them', () => {
+  const n = 21, s = Float64Array.from({ length: n }, (_, i) => i), flat = (v: number) => new Float64Array(n).fill(v);
+  const deck = (id: string, y: number, z = 0) => ({ profile: { id, x: s, y: flat(y), s, halfWidth: flat(4), deck: [0, 20], bbox: [0, y - 4, 20, y + 4] }, z: flat(z) }) as unknown as DeckSurface;
+  const beside = besideDecks(deck('a', 0), [deck('a', 0), deck('b', 8.3)]);
+  assert.ok(beside(10, 4) && !beside(10, -4));
+  // Another one passing higher up, and one further off, leave it.
+  assert.ok(!besideDecks(deck('a', 0), [deck('b', 8.3, 3), deck('c', 10)])(10, 4));
 });

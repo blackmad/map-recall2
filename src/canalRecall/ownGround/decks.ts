@@ -53,7 +53,7 @@ function quad(m: MeshArrays, a: number, b: number, c: number, d: number): void {
  * (the Blauwbrug's deck top and faces zigzagged).
  */
 const AXIS_WINDOW = 4;
-function axisAt(p: { x: Float64Array; y: Float64Array }, i: number): [number, number] {
+export function axisAt(p: { x: Float64Array; y: Float64Array }, i: number): [number, number] {
   const n = p.x.length, a = Math.max(0, i - AXIS_WINDOW), b = Math.min(n - 1, i + AXIS_WINDOW);
   return [p.x[b] - p.x[a], p.y[b] - p.y[a]];
 }
@@ -279,6 +279,25 @@ export function steelFacts(facts: BridgeFacts | null, material: BridgeMaterial, 
 
 /** What one measured deck drew (named regressions and the lane report). */
 export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; topRows: number; mouth?: boolean; parapetSides?: [[number, number], [number, number]]; feet?: KitFeet }
+
+/** Two decks whose edges lie this near each other, m, and no further apart in height than this, are one roadway. */
+const BESIDE_M = 0.6, BESIDE_DZ_M = 0.4;
+/**
+ * Whether another deck goes on beside this one at a point of its edge: no railing stands between the two. Each carriageway
+ * of a viaduct is a deck of its own, and each drew its inner railing: two together down the middle (Daalwijkdreef 52.3256, 4.9623).
+ */
+export function besideDecks(deck: DeckSurface, others: readonly DeckSurface[]): (x: number, y: number) => boolean {
+  const own = deck.profile, [x0, y0, x1, y1] = own.bbox;
+  const near = others.filter(o => { const b = o.profile.bbox; return o.profile.id !== own.id && b[0] <= x1 + BESIDE_M && b[2] >= x0 - BESIDE_M && b[1] <= y1 + BESIDE_M && b[3] >= y0 - BESIDE_M; });
+  if (!near.length) return () => false;
+  const at = (p: DeckSurface['profile'], x: number, y: number) => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return k; };
+  return (x, y) => near.some(o => {
+    const p = o.profile, i = at(p, x, y), [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
+    if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1]) return false;
+    const off = ((x - p.x[i]) * -dy + (y - p.y[i]) * dx) / l, along = Math.abs((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, [left, right] = sideWidths(p, i);
+    return along < 1 && (off > 0 ? off < left + BESIDE_M : -off < right + BESIDE_M) && Math.abs(o.z[i] - deck.z[at(own, x, y)]) < BESIDE_DZ_M;
+  });
+}
 
 /**
  * One measured deck. `ground` is the relief without decks (for burying the
