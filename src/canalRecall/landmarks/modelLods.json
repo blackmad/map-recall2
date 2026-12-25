@@ -20097,12 +20097,12 @@
   }
  },
  "vijzelgracht-27-35": {
-  "sourceHash": "6152821ac244c49b",
+  "sourceHash": "943e1b5f938821f9",
   "buildVersion": 2,
   "bytes": 69476,
   "triangles": 3069,
   "lod2": {
-   "sourceHash": "6152821ac244c49b",
+   "sourceHash": "943e1b5f938821f9",
    "buildVersion": 6,
    "bytes": 22752,
    "triangles": 777
@@ -20123,14 +20123,14 @@
   }
  },
  "vijzelgracht-51-63": {
-  "sourceHash": "1d9c843df4aa6d31",
+  "sourceHash": "b65bd03020a1f74f",
   "buildVersion": 2,
   "bytes": 94604,
   "triangles": 4514,
   "lod2": {
-   "sourceHash": "1d9c843df4aa6d31",
+   "sourceHash": "b65bd03020a1f74f",
    "buildVersion": 6,
-   "bytes": 28604,
+   "bytes": 28164,
    "triangles": 1124
   }
  },

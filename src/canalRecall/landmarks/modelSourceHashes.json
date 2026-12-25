@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "toolchain": "145b6ccd2752adce060080278404cea11dbae02487fbb8cb3b7eef0f9b54ca95",
+=======
+  "toolchain": "1366a963bdfcd1e063cda8313ac1fc466aaf512af9f41da535e68f93662a2701",
+>>>>>>> 4ab00031b (Vijzelgracht: shop names where the photos have them, two awnings higher)
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1401,16 +1405,16 @@
     "victoria-hotel": "dcc248790ad6b08846edbc3f961be44e92e35e76849583d20ebdfb58f4496eb9",
     "victoriabad": "4cdc4b4f41d3c5f64449b94fb179bdcbe75c4b971bfa77bd04d25c60002a4517",
     "vijzelbank": "4ec82934e9bf243e2bec20da5be4b7be75d76281b5c8f982284402d76538c428",
-    "vijzelgracht-1-11": "bedf0822f92378fefd21fa5abda45be4ca1c883aa3b2c22d8ba6e1647408e6c8",
+    "vijzelgracht-1-11": "b8add383b6f6ebf06d64e7c81184a7e23e7cb1d43c74419f61d840705854eb04",
     "vijzelgracht-12-18": "de4e871b48644e3510ced9e9fc901459bf258c7b238d153578b361bf08699d81",
-    "vijzelgracht-13-19": "ad352cd48a835e87f9247ec58002fe0f565875714941d898ce29e0a521d77f89",
+    "vijzelgracht-13-19": "708330de42c4e32725bf9a2267f31596228d42d72a5f2529a844d861fb004f2f",
     "vijzelgracht-2": "9bbaf428551438aa661ffd67d8cdc5c64bcbc43446a688f4e5c36f590dcda5ee",
     "vijzelgracht-20-26": "5bb2f42362c3627259a7a75f19060f3b50f1a456abad3eaafeed52118a22fc07",
     "vijzelgracht-21-25": "f903a2b66ce01256826c336e950d3cbec40412e9ed36a549a55a387339f31242",
-    "vijzelgracht-27-35": "9e7de8997a89b42541776ec8fd8b60d84b1abb02286467876bcdce86897a0636",
-    "vijzelgracht-37-49": "afe9974e716d09c6ad27ee5034d4b6ba4ca7dfc77caa690a8392f641bc08b3e0",
+    "vijzelgracht-27-35": "62481a9574879d2748d24a989f999a5b3c18fc94347e24a02ce231b032f00bfa",
+    "vijzelgracht-37-49": "48dc1b89c92b512ffd16124b130785b5c0507f462db65074dfa46987d9a018fb",
     "vijzelgracht-4-10": "85d5e1407e8c8b68d068e7644bbe36ef39ae1463cda27c84894c2168309dd1c9",
-    "vijzelgracht-51-63": "a79cb81e327bba5a800fa124f87b365c4afaa7a4b638928b69920c2f82af07ba",
+    "vijzelgracht-51-63": "3bb41fad931fcb64e5f658c8d08429aa76d375dca1272be8d4a1a77beb75f4df",
     "villa-heineken": "67e9551898c42b7c9b3a53fc091a867a0c4f00b74f479c9469cb9432df4d3950",
     "vinoly": "3de4401a36dc9c3fd15e1b71583ed95a21b91a769fd7f3134c4887ad5d02dcf3",
     "voc-amsterdam": "60a6e017ebcf747f91651b6b2494838efc67682f3482574847540303aeedde74",

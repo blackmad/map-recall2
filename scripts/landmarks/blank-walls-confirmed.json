@@ -352,7 +352,6 @@
   {"id": "oostenburgergracht-west", "at": [4.920818, 52.369329], "bearing": 299.9, "width": 10.3, "bottom": 0, "height": 10.3, "what": "plain white gable", "photo": "recording_2025-06-19_07-14-50_01549", "date": "2025-06-19"},
   {"id": "plein-euro", "at": [4.914638, 52.364209], "bearing": 29.8, "width": 19.3, "bottom": 8, "height": 6.5, "what": "cantilevered brick box", "photo": "recording_2025-06-19_04-38-42_01658", "date": "2025-06-19"},
   {"id": "plein-hendrikkade", "at": [4.91118, 52.371312], "bearing": 298.8, "width": 5.5, "bottom": 3, "height": 14.3, "what": "dark metal cladding", "photo": "recording_2025-06-19_06-21-49_01533", "date": "2025-06-19"},
-  {"id": "plein-herengracht", "at": [4.904406, 52.366015], "bearing": 73.1, "width": 4.8, "bottom": 0, "height": 11.3, "what": "yellow brick side wall", "photo": "recording_2025-06-19_04-38-42_00159", "date": "2025-06-19"},
   {"id": "plein-raster", "at": [4.906296, 52.363704], "bearing": 73.5, "width": 9, "bottom": 6.3, "height": 10.3, "what": "plain brick end wall", "photo": "recording_2025-06-19_03-28-47_03337", "date": "2025-06-19"},
   {"id": "plein-raster", "at": [4.906153, 52.363942], "bearing": 73.5, "width": 7, "bottom": 6.3, "height": 12.5, "what": "plain brick end wall", "photo": "recording_2025-06-19_03-28-47_03331", "date": "2025-06-19"},
   {"id": "plein-uva", "at": [4.911742, 52.365195], "bearing": 29.6, "width": 6.3, "bottom": 4, "height": 15.8, "what": "perforated brick screen", "photo": "recording_2025-06-19_04-38-42_01569", "date": "2025-06-19"},

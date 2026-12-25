@@ -156,6 +156,10 @@ David's rule is to apply a fix citywide, so the markets with the same kind of de
 Main had meanwhile modelled two of these buildings alone: `plein-herengracht` (Nieuwe Herengracht 20) and
 `modern-vijzelgracht-51` (Vijzelgracht 51-55). Compared beside the street photo, the rows were closer, so the two single
 models are held (2026-12-25).
+
+The shop names follow the photos: at Vijzelgracht 3-5, 13, 19, 43 and 59 the name is on the glass, not on a board above it,
+and the awnings of 35 and 59 hang higher, clear of the names (2026-12-25). `model-dates.ts` had stopped every model build at
+the end, before the openings gate: the git history it reads had passed 1 MB.
 ## Canal cruise landings at Damrak, Rokin, Prins Hendrikkade and Stadhouderskade (2026-12-25)
 
 - **Asked by David on 2026-12-25** ("Moorings yes") after the one at Leidseplein. 13 landings with some 30 boats: six piers of three companies on the Damrak,
