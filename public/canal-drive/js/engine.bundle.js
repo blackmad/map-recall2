@@ -55,13 +55,18 @@ void main() {
   float dist = length(c);
   if (dist > ${nm[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 n = facing(p, c);
-  // Nearer than about 3 m a rib is many pixels wide and the pixels beside this one are right.
+  // Nearer than about 1.7 m a rib is many pixels wide and the pixels beside this one are right.
   int wide = int(uPxPerM * ${oL.toFixed(2)} / dist);
   if (wide > 2 && float(wide) < uSize.y * 0.12) {
     vec3 r = worldAt(p + ivec2(wide, 0)) - c, l = worldAt(p - ivec2(wide, 0)) - c, u = worldAt(p + ivec2(0, wide)) - c, b = worldAt(p - ivec2(0, wide)) - c;
     vec3 m = normalize(cross(r - l, u - b));
     vec4 off = abs(vec4(dot(r, m), dot(l, m), dot(u, m), dot(b, m)));
-    if (max(max(off.x, off.y), max(off.z, off.w)) < ${rL.toFixed(2)}) n = dot(m, c) > 0.0 ? -m : m;
+    if (dot(m, c) > 0.0) m = -m;
+    if (max(max(off.x, off.y), max(off.z, off.w)) < ${rL.toFixed(2)} && dot(m, n) < 0.98) {
+      // The side of a shallow recess looks another way than its wall too, and rightly: its own plane goes on for a few pixels, a rib's edge does not.
+      vec4 on = abs(vec4(dot(worldAt(p + ivec2(4, 0)) - c, n), dot(worldAt(p - ivec2(4, 0)) - c, n), dot(worldAt(p + ivec2(0, 4)) - c, n), dot(worldAt(p - ivec2(0, 4)) - c, n)));
+      if (max(min(on.x, on.y), min(on.z, on.w)) > 0.01) n = m;
+    }
   }
   float px = min(uPxPerM * uReach / dist, uSize.y * 0.25);
   if (px < 2.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
