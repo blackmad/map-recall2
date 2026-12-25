@@ -1,4 +1,42 @@
-{"id": "muiderkerk", "facades": [
-  {"name": "west (Linnaeusstraat, tower front)", "bearing": 252.5, "depthBand": 9, "photo": "artifacts/landmark-lanes/muiderkerk/ref-west.jpg"},
-  {"name": "south (Wensplein corner)", "bearing": 162.5, "photo": "artifacts/landmark-lanes/muiderkerk/ref-south.jpg"}
-]}
+{
+ "id": "muiderkerk",
+ "countedBy": "rectified Gemeente Amsterdam panoramas, 2026-12-23; not a blind count",
+ "facades": [
+  {
+   "name": "west, north wing (Linnaeusstraat)",
+   "bearing": 250.5,
+   "depthBand": 10,
+   "alongM": [
+    0,
+    13
+   ],
+   "photo": "TMX7316010203-002907_pano_0000_000167"
+  },
+  {
+   "name": "west, church front (Linnaeusstraat)",
+   "bearing": 250.5,
+   "depthBand": 10,
+   "alongM": [
+    13,
+    29.4
+   ],
+   "symmetric": true,
+   "photo": "TMX7316010203-002907_pano_0000_000164"
+  },
+  {
+   "name": "west, south wing (Linnaeusstraat)",
+   "bearing": 250.5,
+   "depthBand": 10,
+   "alongM": [
+    29.4,
+    42
+   ],
+   "photo": "TMX7316010203-002907_pano_0000_000162"
+  },
+  {
+   "name": "south street front",
+   "bearing": 160.5,
+   "photo": "TMX7316010203-002907_pano_0000_000152"
+  }
+ ]
+}

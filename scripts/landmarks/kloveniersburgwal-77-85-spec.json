@@ -1,0 +1,43 @@
+{
+ "id": "kloveniersburgwal-77-85",
+ "name": "Kloveniersburgwal 77-85",
+ "heightMetres": 21.4,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012171199 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012171199 Kloveniersburgwal 77; 0363100012571643 Kloveniersburgwal 79; 0363100012571644 Kloveniersburgwal 81; 0363100012171186 Kloveniersburgwal 83; 0363100012171185 Kloveniersburgwal 85 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5b4b3f",
+  "red": "#6a473a",
+  "pink": "#745543",
+  "greyBrick": "#5c4d44",
+  "sandstone": "#d9d0bb",
+  "brick": "#632a2c",
+  "blue": "#2f5f9e",
+  "ochre": "#e2dccb",
+  "gold": "#c99a4a",
+  "green": "#171e1f"
+ },
+ "attribution": {
+  "title": "Kloveniersburgwal 77-85",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  30,
+  210
+ ]
+}

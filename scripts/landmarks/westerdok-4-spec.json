@@ -1,22 +1,28 @@
 {
  "id": "westerdok-4",
  "name": "Westerdok 4-318 housing block",
- "heightMetres": 39,
+ "heightMetres": 38.2,
  "bagYear": 2007,
  "galleryView": {
   "theta": 4.6,
   "phi": 1.0
  },
- "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012184746 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/westerdok-4-footprints.json, bag-shell-prepare.ts); the fronts read from the rectified Gemeente Amsterdam panoramas recording_2025-06-17_10-16-05_00155 (2025, Westerdok), recording_2025-06-17_10-16-05_00135 (2025, the north side) and the south-side panoramas listed in scripts/landmarks/westerdok-4-inventory.json, CC BY 4.0.",
+ "surveyedSource": "Wall lines and roof heights from the 3DBAG LoD2.2 shell of BAG pand 0363100012184746 (3DBAG CC BY 4.0, BAG CC0); fronts and the undersides of the three boxes read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/westerdok-4-builder.ts.",
  "materialOverrides": {
-  "greyBrick": "#3f4248",
-  "stone": "#dcdad4",
-  "dark": "#26282b",
-  "ochre": "#9a6c44",
-  "slate": "#34363a",
-  "concrete": "#b8bab6",
-  "frame": "#4a4640",
-  "glass": "#47525a"
+  "greyBrick": "#585a5f",
+  "stone": "#e2e0d9",
+  "frame": "#33373b",
+  "glass": "#86a0ad",
+  "copper": "#b3c8cd",
+  "green": "#8cbdb1",
+  "ochre": "#c0ad7e",
+  "gold": "#9c6e47",
+  "slate": "#36393d",
+  "bronze": "#5d6063",
+  "concrete": "#c3c4bf",
+  "sandstone": "#c4d0d7",
+  "blue": "#7d8c96",
+  "pink": "#7f8f66"
  },
  "attribution": {
   "title": "Westerdok 4-318, Amsterdam (housing, 2007)",
@@ -24,7 +30,7 @@
   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-16-05_00155/",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012184746 (CC0): the towers and wings with their window systems, the staggered cantilevered balconies, the balcony stacks, the caf\u00e9 awning, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  "modifications": "Original texture-free flat-colour geometry: dark brick walls with cut windows, white window frames, balconies, shopfronts and three pale boxes reaching over the streets, read from Gemeente Amsterdam panoramas (CC BY 4.0) on BAG/3DBAG wall lines. No pixels or meshes imported."
  },
  "standoffDecks": [
   {
@@ -39,9 +45,57 @@
      53.16
     ]
    ],
-   "reach": 6.6,
-   "evidence": "the staggered cantilevered balconies on the Westerdok front (w01-275, s 73-93): timber decks about 6.4 m off the wall at 8.2-19.3 m, open beneath (panorama recording_2025-06-17_10-16-05_00155). Street-height rays under them meet the ground floor of the 3DBAG wall; no wall is missing.",
+   "reach": 3.0,
+   "evidence": "the staggered balconies on the Westerdok front: decks 2.3 m deep with a slatted box across the end, at 7.5-19 m, open beneath (panorama recording_2025-06-17_10-16-05_00155). Street-height rays under them meet the ground floor of the wall; no wall is missing.",
    "lateral": true
+  },
+  {
+   "bearing": 274.3,
+   "span": [
+    [
+     33.35,
+     -1.25
+    ],
+    [
+     33.1,
+     -16.4
+    ]
+   ],
+   "reach": 6,
+   "evidence": "the east box reaches about 5 m over the Westerdoksdijk pavement with its underside at 24.6 m; the street wall stands behind (panoramas recording_2025-06-17_09-10-34_02283 and _02798).",
+   "lateral": true
+  },
+  {
+   "bearing": 346,
+   "span": [
+    [
+     -15.2,
+     43.8
+    ],
+    [
+     0.6,
+     39.75
+    ]
+   ],
+   "reach": 9.5,
+   "evidence": "the south box reaches over the square with its underside at 25.4 m; the brick wall runs on behind it (panoramas TMX7316010203-001899_pano_0000_000350 and TMX7316010203-002050_pano_0001_002646).",
+   "lateral": true
+  },
+  {
+   "bearing": 355.6,
+   "span": [
+    [
+     7,
+     -10.6
+    ],
+    [
+     20,
+     -9.6
+    ]
+   ],
+   "reach": 8,
+   "lateral": true,
+   "evidence": "the court side of the east box: its underside at 24.6 m runs back over the court (seen from the street in recording_2025-06-17_09-10-34_02283); the low court wing behind it is placed from the 3DBAG roof edge, not from a photo."
   }
  ]
 }

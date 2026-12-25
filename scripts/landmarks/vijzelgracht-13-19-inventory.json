@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-13-19",
+ "pand": "0363100012180079",
+ "brief": "scripts/landmarks/vijzelgracht-13-19-brief.md",
+ "signature": [
+  "h13",
+  "h15",
+  "h19"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 4.7,
+   "centre": [
+    4.8917595,
+    52.3617025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00179",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h13",
+     "kind": "other",
+     "where": "13: yellow brick with white bands, a white bay with a balcony, cornice on brackets",
+     "approxSizeM": [
+      4.7,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "slab, faceWindow"
+    },
+    {
+     "id": "h15",
+     "kind": "other",
+     "where": "15: pastry shop in orange wood under a dark green board, gable stone, mansard with dormer",
+     "approxSizeM": [
+      4.8,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "shopBay, dormer"
+    },
+    {
+     "id": "h19",
+     "kind": "other",
+     "where": "19: corner pharmacy with a white shop front, tiled hipped roof, stoop on the side street",
+     "approxSizeM": [
+      4.9,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "eaves, stoop"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

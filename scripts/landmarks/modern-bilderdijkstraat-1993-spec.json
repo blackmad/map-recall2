@@ -1,0 +1,33 @@
+{
+ "id": "modern-bilderdijkstraat-1993",
+ "name": "Oud-West: dark brown corner of 1993 with square white windows on a pale shop floor with round columns",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1993,
+ "surveyedSource": "BAG pand 0363100012143235 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012143235 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#5d4c47",
+  "stone": "#dcd8cb",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#c9beab",
+  "concrete": "#8d8a85",
+  "red": "#b02c30"
+ },
+ "attribution": {
+  "title": "Oud-West: dark brown corner of 1993 with square white windows on a pale shop floor with round columns",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

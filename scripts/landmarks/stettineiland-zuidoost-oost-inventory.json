@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "stettineiland-zuidoost-oost",
+ "pand": "0363100012249610",
+ "brief": "scripts/landmarks/stettineiland-zuidoost-oost-brief.md",
+ "signature": [
+  "stettineiland-zuidoost-oost-rows",
+  "stettineiland-zuidoost-oost-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-230",
+   "bearing": 230,
+   "lengthM": 9.7,
+   "centre": [
+    4.880322,
+    52.394424
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00968",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-141",
+   "bearing": 141,
+   "lengthM": 4.2,
+   "centre": [
+    4.880392,
+    52.394403
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00972",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stettineiland-zuidoost-oost-rows",
+     "kind": "other",
+     "where": "two house designs in groups of three to seven",
+     "approxSizeM": [
+      170,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "drawRows groups"
+    },
+    {
+     "id": "stettineiland-zuidoost-oost-eaves",
+     "kind": "other",
+     "where": "wide pale eaves and glazed bands along the water",
+     "approxSizeM": [
+      170,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "roof and band parts"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

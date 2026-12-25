@@ -1,0 +1,38 @@
+{
+ "id": "vijzelgracht-4-10",
+ "name": "Vijzelgracht 4-10",
+ "heightMetres": 18.3,
+ "galleryView": {
+  "yawDeg": 105,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012176048 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012176048 Vijzelgracht 4; 0363100012175968 Vijzelgracht 6; 0363100012175973 Vijzelgracht 8; 0363100012168496 Vijzelgracht 10 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8d6a55",
+  "pink": "#8f4233",
+  "bronze": "#6a5446",
+  "brick": "#584039",
+  "greyBrick": "#77685a",
+  "sandstone": "#cbc3b0",
+  "copper": "#8f5138",
+  "blue": "#2c3036",
+  "green": "#23322c"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 4-10",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

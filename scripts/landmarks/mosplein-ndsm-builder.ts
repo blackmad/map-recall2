@@ -1,10 +1,9 @@
 /**
- * Four corners of the city: the brick church on the Mosplein (1953, now the Coptic Orthodox church) with its bell gable, its columned porch and
- * the presbytery beside it; the red brick offices at Johannes Vermeerstraat 7 under a wide roof; the school of wood and furniture on the
- * Danzigerkade with its slotted top floor; and the old smithy of the NDSM yard, brick panels in a white steel frame.
+ * Three corners of the city: the brick church on the Mosplein (1953, now the Coptic Orthodox church) with its bell gable, its columned porch and
+ * the presbytery beside it; the red brick offices at Johannes Vermeerstraat 7 under a wide roof; and the old smithy of the NDSM yard, brick panels in a white steel frame.
  *
  * Metres read off grids over the panoramas of 2019 to 2022, CC BY 4.0, heights counted from the street in front, scaled on the AHN roofs and
- * the BAG outlines. Guessed: the courts of the school, and the walls that trees hide.
+ * the BAG outlines. Guessed: the walls that trees hide.
  */
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type P2} from './modern-front-kit';
@@ -62,20 +61,6 @@ export function buildModernVermeerstraat(tools: BuildingTools) {
   s.body(ring.map(([t, v]): P2 => [t, v]), TOP, 13.8, 'stone'); s.body([[-0.25, -0.25], [6.9, -0.25], [6.9, 1.2], [9.7, 1.2], [9.7, -0.25], [W + 0.25, -0.25], [W + 0.25, D + 0.25], [-0.25, D + 0.25]], 13.8, 14.3, 'sandstone'); s.body([[-0.55, -0.55], [W + 0.55, -0.55], [W + 0.55, D + 0.55], [-0.55, D + 0.55]], 14.3, 14.85, 'sandstone', {}, 'slate');
   s.body(s.box(1.3, W - 1.3, 1.3, D - 1.3), 14.8, 16.2, 'stone', {0: each(5, i => span(0.4 + i * 2.7, 2.7 + i * 2.7, 15.05, 0.85, {...pale, cols: 2})), 1: each(8, i => span(0.4 + i * 2.8, 2.8 + i * 2.8, 15.05, 0.85, {...pale, cols: 2})), 2: each(5, i => span(0.4 + i * 2.7, 2.7 + i * 2.7, 15.05, 0.85, {...pale, cols: 2})), 3: each(8, i => span(0.4 + i * 2.8, 2.8 + i * 2.8, 15.05, 0.85, {...pale, cols: 2}))});
   s.body(s.box(-0.5, W + 0.5, -0.5, D + 0.5), 16.15, 16.45, 'stone'); { const q = (t: number, v: number, y: number): [number, number, number] => { const k = s.P.A(t, v); return [k[0], y, k[1]]; }; solid(b, [q(-0.6, -0.6, 16.44), q(W + 0.6, -0.6, 16.44), q(W + 0.6, D + 0.6, 16.44), q(-0.6, D + 0.6, 16.44)], [q(8.2, 6.7, 19.6), q(8.4, 6.7, 19.6), q(8.4, 19, 19.6), q(8.2, 19, 19.6)], 'slate'); }
-}
-
-export function buildModernDanzigerkade(tools: BuildingTools) {
-  const b = up(tools, 0.1, 0), s = lineAt(b, [-3624.73, 2946.888])([-3629.2, 2983.2], [-3653.3, 2963.0]), W = 31.4, D = 59, TOP = 17.75;
-  const walls: Record<number, Light[]> = {}; for (const [k, L] of [[0, W], [1, D], [2, W], [3, D]] as [number, number][]) {
-    const n = Math.round(L / 7.8), p = L / n, m = Math.floor((L - 0.8) / 1.35), o = (L - m * 1.35) / 2, g = Math.round(L / 3.92), q = L / g;
-    walls[k] = [...each(n, i => [6.2, 9.95].map(y => span(i * p + 1.3, (i + 1) * p - 1.2, y, 2.1, {...dark, cols: 4, bars: [1.5]}))).flat(), ...each(m, i => span(o + i * 1.35 + 0.3, o + i * 1.35 + 1.05, 13.9, 3.45, {...dark, bars: [1.3, 2.7], edge: 0.06, reveal: 'sandstone'})), ...each(g, i => i % 3 === 1 ? [span(i * q + 0.95, i * q + 2.95, 0.4, 3.75, {frame: 'greyBrick', cols: 2, bars: [2.8]})] : [span(i * q + 0.95, i * q + 2.95, 0.5, 2.6, {frame: 'greyBrick', cols: 2}), span(i * q + 1.6, i * q + 2.3, 3.85, 0.65, {frame: 'greyBrick'})]).flat()];
-  }
-  s.body(s.box(0, W, 0, D), -9, TOP, 'brick', walls);
-  for (const [l, L] of [[side(b, s, [0, 0], [W, 0]), W], [side(b, s, [W, 0], [W, D]), D], [side(b, s, [W, D], [0, D]), W], [side(b, s, [0, D], [0, 0]), D]] as [Line, number][]) {
-    const m = Math.floor((L - 0.8) / 1.35), o = (L - m * 1.35) / 2, n = Math.round(L / 7.8), p = L / n; for (let i = 0; i <= m; i++) { const [x0, x1] = [i ? o + i * 1.35 - 0.28 : 0, i < m ? o + i * 1.35 + 0.28 : L]; slab(b, l.F.f, (x0 + x1) / 2, 15.2, x1 - x0, TOP - 15.2, 0.06, 'sandstone', -0.01); } slab(b, l.F.f, L / 2, 17.4, L, 0.42, 0.07, 'sandstone', -0.005);
-    for (let i = 0; i < n; i++) for (const y of [8.32, 12.07]) slab(b, l.F.f, i * p + p / 2 + 0.05, y, p - 2.4, 0.2, 0.14, 'bronze', -0.02);
-  }
-  s.body(s.box(-1.7, 0.05, 14.8, 44.3), -9, 9.0, 'brick', {3: each(4, i => [span(1.0 + i * 7.3, 6.0 + i * 7.3, 5.9, 2.0, {...dark, cols: 4}), span(1.4 + i * 7.3, 3.6 + i * 7.3, 0.5, 3.4, {...dark, cols: 2, bars: [2.5]}), span(4.4 + i * 7.3, 5.8 + i * 7.3, 0.9, 2.2, dark)]).flat()}); for (const bx of [[13.5, 22.7, 47.2, 50.7], [13.3, 22.6, 7.8, 12.0]] as [number, number, number, number][]) s.body(s.box(...bx), TOP - 0.05, 20.2, 'sandstone');
 }
 
 export function buildModernNdsmSmederij(tools: BuildingTools) {

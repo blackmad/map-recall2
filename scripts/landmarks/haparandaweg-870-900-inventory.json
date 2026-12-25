@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-870-900",
+ "pand": "0363100012243309",
+ "brief": "scripts/landmarks/haparandaweg-870-900-brief.md",
+ "signature": [
+  "balcony-stack",
+  "quay-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-50",
+   "bearing": 50,
+   "lengthM": 41,
+   "centre": [
+    4.8779995,
+    52.3949405
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00712",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-321",
+   "bearing": 321,
+   "lengthM": 20.1,
+   "centre": [
+    4.877691,
+    52.3950235
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00159",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stack",
+     "kind": "other",
+     "where": "eight deep balconies between two glass walls in a dark concrete frame",
+     "approxSizeM": [
+      6.1,
+      23
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00707",
+     "how": "loggia items"
+    },
+    {
+     "id": "quay-windows",
+     "kind": "other",
+     "where": "two black window groups on the taupe quay house",
+     "approxSizeM": [
+      5.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00707",
+     "how": "group() and surround()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 20,
+   "centre": [
+    4.8780815,
+    52.394742
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00890",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

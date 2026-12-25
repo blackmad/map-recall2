@@ -7,14 +7,14 @@ import path from 'node:path';
 export function refreshModelDates(out: string) {
   const dest = path.join(out, 'model-dates.json');
   const previous = fs.existsSync(dest) ? JSON.parse(fs.readFileSync(dest, 'utf8')).models : {};
-  const history = execFileSync('git', ['log', '--format=DATE:%cI', '--name-only', '--', `${out}/*.glb`], {encoding: 'utf8', maxBuffer: 64 << 20});
+  const history = execFileSync('git', ['log', '--format=DATE:%cI', '--name-only', '--', `${out}/*.glb`], {encoding: 'utf8', maxBuffer: 1 << 28});
   const committed: Record<string, string> = {};
   let date = '';
   for (const line of history.split('\n')) {
     if (line.startsWith('DATE:')) date = line.slice(5);
     else if (line.endsWith('.glb') && !committed[line]) committed[line] = date;
   }
-  const changed = new Set(execFileSync('git', ['diff', '--name-only', 'HEAD', '--', out], {encoding: 'utf8'}).trim().split('\n'));
+  const changed = new Set(execFileSync('git', ['diff', '--name-only', 'HEAD', '--', out], {encoding: 'utf8', maxBuffer: 1 << 28}).trim().split('\n'));
   const models: Record<string, {updatedAt: string; version: string; dateSource: string}> = {};
   for (const filename of fs.readdirSync(out).filter(name => name.endsWith('.glb')).sort()) {
     const file = path.join(out, filename), id = filename.slice(0, -4);

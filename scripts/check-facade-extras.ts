@@ -2,6 +2,7 @@
 // each of its styles; door items need a door; choices are deterministic; the triangle budgets hold;
 // ornaments are all-or-nothing; generic components turn up in a sample city and explicit assemblies
 // require their recipe; extras only exist in the near chunk.
+import { DOOR_FOOT } from '../src/canalRecall/doorFoot.js';
 import type { PostwarFront } from '../src/canalRecall/postwarKit/fronts.js';
 import assert from 'node:assert/strict';
 import { ExtraSink, EXTRA_BUDGET, ORNAMENT_COMPONENTS, ROOF_COMPONENTS, WALL_COMPONENTS, COMPONENT_COUNT, chanceFor, wallExtras, extraUsage, type ExtraContext } from '../src/canalRecall/facadeExtras.ts';
@@ -301,5 +302,6 @@ const walls = buildChunk(houses, origin), extras = buildChunk(houses, origin, 'e
 assert.equal(walls.vertexCount, plain.vertexCount, 'walls mode ignores extras');
 assert.ok(extras.vertexCount > 0, 'extras mode has extras');
 const tris = extras.vertexCount / 3 | 0;
-assert.ok(tris <= 40 * EXTRA_BUDGET.building, `building budget holds (${tris} for 40)`);
+// Each of a house's four walls may add its door's step (doorFoot.ts) on top.
+assert.ok(tris <= 40 * (EXTRA_BUDGET.building + 4 * DOOR_FOOT.tris), `building budget holds (${tris} for 40)`);
 console.log(`facade extras: ok (${COMPONENT_COUNT} components, ${ORNAMENT_COMPONENTS.length} ornaments, ${tris} triangles for 40 houses; max street wall ${maxStreet}, side wall ${maxSide})`);
