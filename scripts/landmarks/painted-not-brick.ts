@@ -14,7 +14,7 @@ export const PAINTED_NOT_BRICK: Readonly<Record<string, readonly string[]>> = {
   'arti-et-amicitiae': ['red'],
   'banana-bar': ['red'],
   'barbizon-palace': ['red'],
-  'bloemenmarkt-stalls': ['red'],
+  'bloemenmarkt-stalls': ['red', 'brick', 'ochre', 'bronze', 'greyBrick', 'slate'],
   'boom-chicago': ['red'],
   'brouwerij-het-ij': ['red'],
   'bulldog-first': ['red'],

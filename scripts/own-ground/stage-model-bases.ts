@@ -12,6 +12,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fromLocal, GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { modelFootprint, outsidePoints, type Placed } from './modelOutline.ts';
+import { modelEdge, monumentLift, ownFoot } from '../../src/canalRecall/landmarks/modelEdge.ts';
+import { SIDEWALK_TOP } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 import { fitToStreet, STREET, streetCost, type WallSample } from '../../src/canalRecall/ownGround/streetBase.ts';
 import { FOOT } from '../../src/canalRecall/landmarks/modelFoot.ts';
@@ -191,6 +194,7 @@ const KEEP: Record<string, string> = {
   'modern-wibautstraat-31': 'built to the street photo: 1.1 m down, half of its shop windows was in the pavement (2026-12-25)',
   'bolstraat-1986-hoek': 'its sills stand right as built; 0.5 m down, the glass started in the pavement (2026-12-25)',
   'bolstraat-1986-oost': 'as its corner house, bolstraat-1986-hoek (2026-12-25)',
+  'modern-hobbemakade-122': 'a boat club low on the water; 0.8 m up, it stood on a blank grey base over the street (2026-12-25)',
   'singel-381-385': 'beside the street photo its red door and arches stand right; 0.9 m down, the door was half in the pavement (2026-12-23)',
 };
 const NAMED = [
@@ -257,6 +261,18 @@ const facesStreet = (at: V, n: V): boolean => STREET_REACH_M.some((m, k) => {
 const groups = new Map<string, Group>(); let bare = 0, traced = 0;
 /** Statues and other small monuments: a model without a building outline, at most this long, has a foot instead of walls. */
 const MONUMENT_MAX_M = 6, monuments = new Map<string, number>();
+/**
+ * A wide monument stands on the ground round its edge, not on the ground under its middle: the height survey holds the round steps of
+ * the National Monument on the Dam as a mound, and it stood on top of that, 0.94 m over the square (David, 2026-12-25: "floating").
+ */
+const wide = new Map<string, number>();
+async function wideMonument(s: Spec, anchor: V): Promise<void> {
+  const soup = await loadMaterialSoup(`public/canal-drive/${s.modelUrl.replace('./', '')}`), edge = modelEdge(soup.positions, soup.indices, s.surveyed);
+  const [x, y] = toLocal(...anchor), east = edge.points.map(p => x + p[0]), north = edge.points.map(p => y + p[1]);
+  await store.ensureRelief([Math.min(x, ...east) - 20, Math.min(y, ...north) - 20, Math.max(x, ...east) + 20, Math.max(y, ...north) + 20]);
+  let b0 = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) b0 = Math.min(b0, store.surface.ground(x + dx, y + dy));
+  wide.set(s.id, monumentLift(edge.points.map(([e, n, low]) => b0 + low - store.surface.ground(x + e, y + n)), ownFoot(edge.lowest), SIDEWALK_TOP));
+}
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
   if (!inRingLL(anchor, ring)) continue;
@@ -264,7 +280,7 @@ for (const s of specs) {
   if (NOT_GROUNDED.has(s.id)) { bare++; continue; }
   if (!polys.length && s.assetKind === 'memorial') {
     const half = Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0) / 2;
-    if (half * 2 > MONUMENT_MAX_M) { bare++; continue; }
+    if (half * 2 > MONUMENT_MAX_M) { await wideMonument(s, anchor); continue; }
     // The lowest ground within 3 m can be the water steps beside it: it stands on the lowest ground under its own foot.
     const [x, y] = toLocal(...anchor), r = Math.min(half / 2, 1); await store.ensureRelief([x - 20, y - 20, x + 20, y + 20]);
     const low = (h: number) => { let z = Infinity; for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) z = Math.min(z, store.surface.ground(x + dx, y + dy)); return z; };
@@ -353,12 +369,13 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
 }
 let raised = 0;
 for (const [id, lift] of monuments) if (lift > DEEP_M && lift <= LIFT_MAX_M) { raised++; out[id] = { lift: +lift.toFixed(2), gx: 0, gy: 0 }; console.log(`monument ${id}: raised ${lift.toFixed(2)} m`); }
+for (const [id, lift] of wide) if (lift) { out[id] = { lift, gx: 0, gy: 0 }; console.log(`wide monument ${id}: set down ${(-lift).toFixed(2)} m`); }
 const dist = (v: number[]) => [2, 1, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -1].map(t => `${t > 0 ? '>' : '<'}${t} m ${(100 * v.filter(w => t > 0 ? w > t : w < t).length / v.length).toFixed(1)} %`).join(', ');
 console.log(`${groups.size} models in the ring measured, ${traced} of them on their own outline (${bare} left out: bridges, and monuments under 2.5 m), ${before.length} wall samples`);
 console.log(`ground over the floor, before: ${dist(before)}\n                        after: ${dist(after)}`);
 console.log(`${moved} models set by the ground all round, ${toStreet} by their street; ${Object.keys(sunk).length} still stand wrong at their street (0 right, 1 every wall over ${DEEP_M} m under it)`);
 for (const [id, c] of Object.entries(sunk).sort((a, b) => b[1] - a[1])) console.log(`  ${id}: ${c}`);
-console.log(`${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
+console.log(`${wide.size} wide monuments measured along their edge; ${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
 Object.assign(out, SET); // the monuments in it have no walls and were never measured above
 /** The models that still stand wrong at their street: the list may only get shorter (`--update` after a gain). */
 const KNOWN = 'scripts/own-ground/stage-model-bases.known.json', known = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, 'utf8')) as { why: string; models: Record<string, number> } : null;

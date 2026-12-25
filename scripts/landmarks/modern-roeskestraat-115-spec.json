@@ -1,0 +1,31 @@
+{
+ "id": "modern-roeskestraat-115",
+ "name": "Zuid: glass box on a brown metal foot with rows of tall narrow windows",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2016,
+ "surveyedSource": "BAG pand 0363100012142901 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012142901 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#c9c7c0",
+  "bronze": "#5f5348",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "blue": "#7f8792"
+ },
+ "attribution": {
+  "title": "Zuid: glass box on a brown metal foot with rows of tall narrow windows",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

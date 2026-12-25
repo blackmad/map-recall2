@@ -8,6 +8,7 @@
  */
 import { STREET_FURNITURE_TONES as T } from '../look/palette.js';
 import type { FurnitureRecord } from './extract.js';
+import { clusterName } from './offRoad.js';
 import { DIMENSIONS, lampHeight, type FurnitureModelId } from './models.js';
 
 export type FurnitureInstance = { model: FurnitureModelId; id: string; lng: number; lat: number; yaw: number; scale: number; slotHex: string | null };
@@ -55,7 +56,7 @@ export function containerModelId(subtype: string, cluster?: string | null, form?
   if (subtype === 'glas') return 'container-glas';
   if (subtype === 'papier') return 'container-papier';
   if (subtype !== 'rest' || !cluster) return 'container';
-  return hash01(`${cluster}:top`) < CONTAINER_DRUM_SHARE ? 'container' : 'container-rest';
+  return hash01(`${clusterName(cluster)}:top`) < CONTAINER_DRUM_SHARE ? 'container' : 'container-rest';
 }
 
 export function fractionHex(subtype: string): string { return T.fraction[subtype] ?? T.fraction.unknown; }

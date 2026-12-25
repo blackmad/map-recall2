@@ -157,9 +157,9 @@ export async function groundLook(search = ''): Promise<GroundLook> {
     if (m.map?.image) {
       map = maps.get(m.map.image) ?? null;
       if (!map) {
-        // A canvas, or the plain pixels of a data texture.
-        const c = m.map.image, px = c.getContext ? c.getContext('2d').getImageData(0, 0, c.width, c.height).data : c.data;
-        map = texture2D(px, c.width, c.height, true, false);
+        // A painter's canvas, or a data texture's own pixels.
+        const c = m.map.image, data = typeof c.getContext === 'function' ? c.getContext('2d').getImageData(0, 0, c.width, c.height).data : c.data;
+        map = texture2D(data, c.width, c.height, true, false);
         maps.set(m.map.image, map);
       }
     }

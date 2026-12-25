@@ -50,6 +50,9 @@ export interface RetailBay {
   /** The pavement before this bay, metres over the model's zero: the streets round one building can lie at different heights
    *  (the Jodenbreestraat side of Waterlooplein 131 is 1.5 m above the square). Absent: 0. */
   pavementM?: number;
+  /** How the photo divides this bay's glass, where the live front's own bars would stand elsewhere (or cut through a name
+   *  the building letters on that glass). */
+  glass?: BayGlass;
   /** `false`: the photos show glass here and no way in, so the live front draws none. Absent: the front decides. */
   door?: false;
 }
@@ -77,6 +80,11 @@ export interface SignSlot {
   clearM?: Array<[number, number]>;
 }
 export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
+/** `paneM`: the widest pane between two upright bars. `headM`: the bar under the top lights, `riserM`: the foot of the glass,
+ *  both in metres over the pavement at the bay. Each absent: the live front's own rule. */
+export interface BayGlass { paneM?: number; headM?: number; riserM?: number;
+  /** The frame colour on the photo, over the chain's own. */ frame?: string;
+  /** The glass over the crossbar, where it is dark behind a light name. */ lights?: string }
 /** The slots with their heights carried through `y` (a frame change or a rounding) and their places along the bay through `along`; outward distances rounded alike. */
 export function mapSignSlots(s: SignSlots, y: (v: number) => number, along: (v: number) => number = v => v): SignSlots {
   const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}), ...(q.clearM ? { clearM: q.clearM.map(([a, b]): [number, number] => [along(a), along(b)]) } : {}) });

@@ -1,0 +1,41 @@
+{
+ "id": "vijzelgracht-13-19",
+ "name": "Vijzelgracht 13-19",
+ "heightMetres": 14.6,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1800,
+ "surveyedSource": "BAG pand 0363100012180079 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012180079 Vijzelgracht 13; 0363100012180078 Vijzelgracht 15; 0363100012168503 Vijzelgracht 17; 0363100012168502 Vijzelgracht 19 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#c79f63",
+  "red": "#9c6043",
+  "bronze": "#8a4b38",
+  "brick": "#98614a",
+  "gold": "#b5651f",
+  "sandstone": "#b8b09c",
+  "green": "#1d4034",
+  "greyBrick": "#8f9694",
+  "copper": "#a85f3e"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 13-19",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  12
+ ]
+}

@@ -144,7 +144,7 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
  for(const y of [6.6,11.5,16.4])fbox(SU0+.45,SU1-.45,y,y+.35,SD1,0,'frame','sign');
  // one crisp label a letter (they were 5x7 pixel boxes); the blade's street face looks out along -d
  const px=.22,step=1.95,out=dirOf(0,0,-1);let top=19.6;
- for(const ch of 'PATHÉ'){const p=P((SU0+SU1)/2,top-7*px,SD0);b.sign(ch,p.x,p.y,p.z,px,'gold',SU1-SU0-.1,Math.atan2(out.x,out.z));top-=step}
+ for(const ch of 'PATHÉ'){const p=P((SU0+SU1)/2,top-7*px,SD0-.04);b.sign(ch,p.x,p.y,p.z,px,'gold',SU1-SU0-.1,Math.atan2(out.x,out.z));top-=step}
  // Pathé rooster-and-oval logo at the foot of the blade: gold oval with a dark centre
  const oval=(rx:number,ry:number,d0:number,d1:number,c:Colour)=>{const g=new T.CylinderGeometry(1,1,d1-d0,14);g.rotateX(Math.PI/2);g.scale(rx,ry,1);g.translate((SU0+SU1)/2,7.3,(d0+d1)/2);
   const m=new T.Matrix4().makeBasis(dirOf(1,0,0),new T.Vector3(0,1,0),dirOf(0,0,1)).setPosition(P(0,0,0));g.applyMatrix4(m);const ix=g.index!.array;for(let i=0;i<ix.length;i+=3){const k=ix[i+1];ix[i+1]=ix[i+2];ix[i+2]=k}g.computeVertexNormals();b.add(role(g,'sign'),c)};

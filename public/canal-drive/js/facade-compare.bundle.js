@@ -18063,11 +18063,24 @@ ${SHOP_INTERIOR_VERTEX_BODY}`
 }
 #endif`
   );
+  var SLOT_RANK = { brick: 0, brick20: 0, tile: 1, slate: 1, flat: 1, stucco: 1, whiteStucco: 1, stone: 2, glass: 3, glassTint: 3, door: 4, white: 5, frame: 5 };
+  var SLOT_RANK_DEPTH = 2e-5;
+  var SLOT_RANK_PUSH = (
+    /* glsl */
+    `
+#ifdef CITY_SLOT_RANK
+if (layer < 128.0) {
+  const float slotRank[${SLOT_LAYER_COUNT}] = float[${SLOT_LAYER_COUNT}](${SLOT_LAYERS.map((l) => glslFloat2(SLOT_RANK[l.cell])).join(", ")});
+  gl_Position.z += projectionMatrix[3][2] * ${SLOT_RANK_DEPTH.toExponential()} * (slotRank[int(vLayer - slotBase + 0.5)] + 0.8 * dot(tint.rgb, vec3(0.333)));
+}
+#endif`
+  );
   var VERTEX_HIDE = (
     /* glsl */
     `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
+${SLOT_RANK_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
   );
   var COPLANAR_RANK = {
@@ -19905,7 +19918,8 @@ ${HIGHLIGHT_GLSL}`
     "flat-1985": { garages: 3 / 28, stores: 1 / 28, lights: 2 / 28 }
   };
   var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
-  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 };
+  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.18, rise: 0.08, rail: 1.05, barEvery: 0.21, barHalfW: 0.026, topRail: 0.08, maxStacks: 6, maxStoreys: 8, trisPerFloor: 84 };
+  var STACK_DOOR = { width: 0.9, frame: 0.08, foot: 0.32, out: 0.1 };
   var SLAB_HEX = "#cfccc3";
   var FRAME_HEX = "#efece4";
   var GLASS_HEX2 = "#3b444a";
@@ -19941,6 +19955,10 @@ ${HIGHLIGHT_GLSL}`
     if (most < 1) return;
     const framed = front2.balcony === "framed", depth = framed ? STACK.framedDepth : STACK.depth;
     const back = shadeHex2(c2.wallHex, 0.62);
+    const casementRight = (x) => {
+      const cell = (x - (c2.layout.gridStartM ?? 0)) / c2.layout.bayWidthM / ((c2.openings?.upper.axes.length ?? 1) > 1 ? 1 : 2);
+      return cell - Math.floor(cell) > 0.5;
+    };
     for (const axis of stackAxes(row.length, doorAxis, most)) {
       const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
       const half = Math.min(STACK.halfW, gap - 0.08);
@@ -19950,7 +19968,7 @@ ${HIGHLIGHT_GLSL}`
       if (s2.room() < floors * STACK.trisPerFloor + 40) return;
       let topZ = 0;
       for (let k = 0; k < floors; k++) {
-        const w = windowSpans(c2, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c2, k) + 0.04, rail3 = deck + STACK.rail;
+        const w = windowSpans(c2, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c2, k) + STACK.rise, rail3 = deck + STACK.rail;
         const ceiling = Math.min(deck + c2.layout.storeyM - STACK.slab, c2.top - 0.25);
         if (!w || rail3 + 0.3 > ceiling) break;
         s2.begin();
@@ -19960,30 +19978,36 @@ ${HIGHLIGHT_GLSL}`
           s2.strip(c2.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 4e-3);
           if (ceiling > w.z1 + 0.02) s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 4e-3);
         }
-        const l = w.x - w.hw, r = w.x + w.hw, sill = Math.min(w.z0 + 0.03, w.z1 - 0.04);
-        if (sill > deck + 0.1) {
-          s2.strip(c2.f, l, r, 0.014, deck + 0.02, sill, FRAME_HEX, 6e-3);
-          s2.strip(c2.f, l + 0.08, w.x - 0.04, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
-          s2.strip(c2.f, w.x + 0.04, r - 0.08, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
-        }
+        const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw), fr = STACK_DOOR.frame, o = STACK_DOOR.out;
+        if (framed) s2.strip(c2.f, l, r, 0.012, deck, w.z0, back, 4e-3);
+        const onRight = front2.casement ? casementRight(x) : x < (door?.x ?? c2.f.len / 2);
+        const d0 = onRight ? r - doorW : l, d1 = d0 + doorW, light2 = w.z1 - (w.z1 - w.z0) * 0.3;
+        s2.strip(c2.f, d0, d1, o, deck, w.z1, FRAME_HEX, o);
+        s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, deck + STACK_DOOR.foot, light2 - 0.03, GLASS_HEX2, 4e-3);
+        s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, light2 + 0.03, w.z1 - fr, GLASS_HEX2, 4e-3);
         const side = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
-        if (front2.front === "panel") s2.box(c2.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, front2.frontHex, true, true);
-        else {
-          s2.box(c2.f, a0, a1, depth - 0.05, depth, rail3 - 0.06, rail3, front2.frontHex, true, true);
-          for (let i = 0; i <= STACK.bars; i++) {
-            const b = a0 + 0.04 + (a1 - a0 - 0.08) * i / STACK.bars;
-            s2.slope(c2.f, b - 0.018, b + 0.018, depth - 0.02, depth - 0.02, rail3 - 0.05, deck, front2.frontHex);
+        const hex = front2.frontHex, posts = (f7, from, to, out) => {
+          s2.strip(f7, from, to, out, rail3 - STACK.topRail, rail3, hex, 0.05);
+          const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
+          for (let i = 0; i <= n; i++) {
+            const b = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n;
+            s2.slope(f7, b - STACK.barHalfW, b + STACK.barHalfW, out - 0.01, out - 0.01, rail3 - STACK.topRail, deck, hex);
           }
+        };
+        if (front2.front === "panel") s2.box(c2.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, hex, true, true);
+        else {
+          posts(c2.f, a0, a1, depth);
+          s2.strip(c2.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02);
         }
         if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
-          const z0 = front2.front === "panel" ? deck + 0.06 : rail3 - 0.06;
-          s2.strip(side(at, sign), 0, depth - 0.02, 0.01, z0, rail3, front2.frontHex, 0.01);
+          if (front2.front === "panel") s2.strip(side(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail3, hex, 0.01);
+          else posts(side(at, sign), 0.02, depth - 0.02, 0.01);
         }
         if (!s2.commit()) break;
         topZ = ceiling;
       }
       if (framed && topZ > 0) {
-        const z0 = storeyZ(c2, 0) + 0.04 - STACK.slab, cap = topZ + STACK.slab;
+        const z0 = storeyZ(c2, 0) + STACK.rise - STACK.slab, cap = topZ + STACK.slab;
         s2.begin();
         for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap, SLAB_HEX, true, true);
         s2.box(c2.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
@@ -20538,11 +20562,15 @@ ${HIGHLIGHT_GLSL}`
     // --- Street life ------------------------------------------------------------------
     // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
     // wall as dark pickets on the pavement (user: "bunch of weird artifacts here too").
+    // Two boards on two legs, for no more triangles than the lump had (a wall's allowance is tight): a seat box down to the pavement read as a lump of wood (note d4525726 "what is this").
     { id: "bench", styles: ["canal", "c19"], p: 0.1, build: (c2, s2) => {
       if (!c2.groundLevel || c2.shopfront) return;
-      const x = c2.f.len * 0.3;
-      s2.box(c2.f, x - 0.8, x + 0.8, 0.1, 0.5, c2.base, c2.base + 0.45, WOOD);
-      s2.box(c2.f, x - 0.8, x + 0.8, 0.05, 0.12, c2.base + 0.45, c2.base + 0.9, WOOD);
+      const x = c2.f.len * 0.3, z = c2.base;
+      s2.begin();
+      s2.box(c2.f, x - 0.8, x + 0.8, 0.08, 0.5, z + 0.39, z + 0.45, WOOD);
+      s2.strip(c2.f, x - 0.8, x + 0.8, 0.1, z + 0.6, z + 0.85, WOOD);
+      for (const a of [x - 0.7, x + 0.6]) s2.strip(c2.f, a, a + 0.1, 0.42, z, z + 0.39, IRON2);
+      s2.commit();
     } },
     { id: "door-lantern", styles: ["canal", "c19"], p: 0.3, build: (c2, s2) => {
       const x = doorX(c2);
@@ -20627,7 +20655,19 @@ ${HIGHLIGHT_GLSL}`
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c2, s2, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c2.z, c2.z + 1.6, IRON2);
     } }
   ];
-  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 };
+  var EXTRA_BUDGET = {
+    wall: 180,
+    sideWall: 30,
+    building: 230,
+    streetReserve: 160,
+    stoopWall: 60,
+    readBay: 130,
+    rowWall: 1600,
+    rowGlazing: 1600,
+    rowWarehouseBay: 1600,
+    /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */
+    balconyStacks: 500
+  };
   var FIRST = [
     "kroonlijst",
     "console-cornice",

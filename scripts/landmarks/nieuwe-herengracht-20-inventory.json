@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-herengracht-20",
+ "pand": "0363100012181981",
+ "brief": "scripts/landmarks/nieuwe-herengracht-20-brief.md",
+ "signature": [
+  "front",
+  "roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 18.5,
+   "centre": [
+    4.9041805,
+    52.3660385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 18.5,
+   "centre": [
+    4.9043795,
+    52.3660765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 14.2,
+   "centre": [
+    4.9043205,
+    52.365978
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 14.2,
+   "centre": [
+    4.9042395,
+    52.366137
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002762",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front",
+     "kind": "other",
+     "where": "five tall windows a floor round a white door case, a white tablet over the middle one",
+     "approxSizeM": [
+      14.2,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "front"
+    },
+    {
+     "id": "roof",
+     "kind": "other",
+     "where": "tall hipped roof with four chimneys and a dormer",
+     "approxSizeM": [
+      14.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "hipBoxes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

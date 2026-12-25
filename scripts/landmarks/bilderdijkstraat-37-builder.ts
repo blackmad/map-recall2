@@ -108,7 +108,7 @@ function ground(b: BuildingTools, decal: Decal) {
   for (const t of [13.66, 19.67]) slab(b, C.f, t, -0.1, 0.62, 3.1, 0.04, IRON);
   const plinth = (F: FR, a: number, c: number) => band(b, F, a, c, -0.1, 0.42, 0.05, IRON); for (const [F, s] of [[CLERCQ, [[0, 5.4], [8.1, 11.4]]], [CORNER, [[0, CORNER.len]]], [A, [[0, 0.9], [5.9, 10.6], [11.68, 12.28], [13.4, 16.6], [17.7, A.len]]], [B, [[0.66, 0.9], [2.72, 10.05], [11.12, 11.68], [12.7, B.len]]], [C, [[0, 2.05], [7.38, 8.02], [9.02, 14], [21, C.len]]]] as [FR, [number, number][]][]) for (const [a, c] of s) plinth(F, a, c);
   const sign = (k: StoreSign, hex: string, F: FR, t: number, y: number, w: number, out: number) => storeSign(decal, k, hex, F.f, t, y, w, out, 0.08);
-  sign('albert-heijn', '#22a3e6', A, 3.45, 3.42, 4.1, 0.29); sign('etos', '#f2f2ee', C, 4.25, 2.52, 0.85, 0.06); sign('decathlon', '#f2f3f4', C, 16.7, 3.42, 3.5, 0.29);
+  sign('albert-heijn', '#22a3e6', A, 3.45, 3.42, 4.1, 0.29); sign('etos', '#f2f2ee', C, 4.25, 2.25, 0.72, 0.16); sign('decathlon', '#f2f3f4', C, 16.7, 3.42, 3.5, 0.29);
   for (const [F, t] of [[CLERCQ, 1.1], [CLERCQ, 7.9], [A, 10.45], [B, 9.85]] as [FR, number][]) { slab(b, F.f, t, 3.3, 0.1, 0.62, 0.55, 'concrete', 0.3); for (const s of [-1, 1]) slab(b, F.f, t + s * 0.08, 3.36, 0.04, 0.5, 0.45, 'blue', 0.35); }
 }
 

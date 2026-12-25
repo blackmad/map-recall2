@@ -222,5 +222,8 @@ test('units stand on what is drawn under them: paving, the carriageway plane or 
   const { readFileSync } = await import('node:fs');
   const extract = JSON.parse(readFileSync('public/data/extracts/amsterdam/terraces-v1/index.json', 'utf8'));
   const beurs = extract.terraces.find((t: { id: string }) => t.id === '1764630380077042200');
-  assert.equal(beurs.units.filter((u: number[]) => u[5] === 2).length, 4, 'the four sets by the Beurs wall');
+  // The four sets that hung there stood before the entrance ("floating tables, blocked doors"): terraces:clear took them away.
+  assert.equal(beurs.units.filter((u: number[]) => u[5] === 2).length, 0, 'no sets before the Beurs entrance');
+  assert.equal(beurs.units.length, 24, 'the other sets of the terrace stay');
+  assert.ok(extract.terraces.some((t: { units: number[][] }) => t.units.some(u => u[5] === 2)), 'sets on bare ground elsewhere keep their level');
 });

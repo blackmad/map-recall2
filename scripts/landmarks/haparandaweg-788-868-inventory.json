@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-788-868",
+ "pand": "0363100012243162",
+ "brief": "scripts/landmarks/haparandaweg-788-868-brief.md",
+ "signature": [
+  "bay-boxes",
+  "garden-stair"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 10.6,
+   "centre": [
+    4.8779095,
+    52.394653
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00893",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-230",
+   "bearing": 230,
+   "lengthM": 10.1,
+   "centre": [
+    4.877802,
+    52.3946565
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00898",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "bay-boxes",
+     "kind": "other",
+     "where": "three stacks of eight glazed boxes on the street wall",
+     "approxSizeM": [
+      2.05,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00703",
+     "how": "bay items"
+    },
+    {
+     "id": "garden-stair",
+     "kind": "other",
+     "where": "straight outside stair from the quay to the raised garden",
+     "approxSizeM": [
+      2,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00703",
+     "how": "thirteen steps in the alley"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
