@@ -25,7 +25,7 @@ import { join } from 'node:path';
 import { GroundStore, toLocal, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { RAIL_SECTION, type RailWay } from '../../src/canalRecall/ownGround/railTracks.ts';
-import { joinSites, judgeCrossing, judgeFree, judgeJoin, measureJoin, railRoadCrossings, ratchet, uniqueWays, type JoinFailure, type RailJoinAllow, type RoadLine } from '../../src/canalRecall/ownGround/railJoins.ts';
+import { bedOrSetInRails, SET_IN_TOP_LIFT_M, trackAt, joinSites, judgeCrossing, judgeFree, judgeJoin, measureJoin, railRoadCrossings, ratchet, uniqueWays, type JoinFailure, type RailJoinAllow, type RoadLine } from '../../src/canalRecall/ownGround/railJoins.ts';
 import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 import { hitsAt, triIndex, type TriIndex } from './probe-rails-class.ts';
 import { readExtract } from './probe-rails.ts';
@@ -58,7 +58,9 @@ export const RAIL_JOIN_PINS: readonly RailJoinPin[] = [
 const BED = new Set<GroundLayer>(['ballast']);
 const ROAD = new Set<GroundLayer>(['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'deckTop', 'tram']);
 const LAND = new Set<GroundLayer>([...ROAD, 'land', 'park', 'wood', 'square', 'parking', 'lawn', 'garden', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'gravel', 'quay', 'bare', 'hedge']);
-const ALL = new Set<GroundLayer>([...BED, ...LAND]);
+/** Rails without a bed: a tram's, set into a paved street. */
+const RAILS = new Set<GroundLayer>(['track']);
+const ALL = new Set<GroundLayer>([...BED, ...RAILS, ...LAND]);
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 
@@ -118,7 +120,7 @@ export async function run(opts: { /** GroundStore options (A/B of a flag). */ st
   for (const { own, crossings } of mine) {
     n++;
     for (const s of own) {
-      const ixs = await cellsNear(s.path), bed = sampler(ixs, BED);
+      const ixs = await cellsNear(s.path), gravel = sampler(ixs, BED), bed = bedOrSetInRails(s, gravel, sampler(ixs, RAILS));
       if (s.cls === 'join') {
         sites.join++;
         const m = measureJoin(s.path, s.join, bed), f = judgeJoin(s, m);
@@ -127,14 +129,14 @@ export async function run(opts: { /** GroundStore options (A/B of a flag). */ st
       } else {
         sites.free++;
         const tops = bed(s.at[0], s.at[1]);
-        const f = judgeFree(s, tops.length ? Math.max(...tops) : NaN, RAIL_SECTION.topLift, sampler(ixs, LAND), (x, y) => bed(x, y));
+        const f = judgeFree(s, tops.length ? Math.max(...tops) : NaN, gravel(s.at[0], s.at[1]).length ? RAIL_SECTION.topLift : SET_IN_TOP_LIFT_M, sampler(ixs, LAND), (x, y) => gravel(x, y));
         if (f) failures.push(f);
       }
     }
     for (const c of crossings) {
       sites.crossing++;
       const ixs = await cellsNear([c.at]), [x, y] = c.at;
-      const f = judgeCrossing(c, sampler(ixs, BED)(x, y), sampler(ixs, ROAD)(x, y), store.surface.height(x, y));
+      const f = judgeCrossing(c, bedOrSetInRails(trackAt(c.rail, c.at), sampler(ixs, BED), sampler(ixs, RAILS))(x, y), sampler(ixs, ROAD)(x, y), store.surface.height(x, y));
       if (f) failures.push(f);
     }
     if (n % 10 === 0) opts.log?.(`${n} cells, ${failures.length} failures so far`);

@@ -2013,6 +2013,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }) : undefined;
       try { return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' || mode === 'cellRooms' ? 'rooms' : 'walls') : undefined, true, wallCuts);; } finally { frontRoomJoin = undefined; }
     })() : null;
+    // A pier is the house's wall coming down beside the shop, so it takes the wall's colour. It kept the shop cell's paint
+    // (David 2026-12-22, Kalverstraat: "the extra green brick strip": green pui paint on 0.3 m of brown brick).
+    const pierTint = (g: Quad): Quad['tint'] => (quads.find(w => w.e === g.e && (w.kind === 'upper' || w.kind === 'upper-wall' || w.kind === 'parapet')) ?? g).tint;
     // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off): the house's ground and door cells under the
     // template front become a dark backing, and a cell its end cuts becomes plain wall (a pier), so none shows round it.
     if (frontGroundOn() && retail?.spans?.length && b.plainLayer !== undefined) {
@@ -2026,9 +2029,6 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const v0 = q.v0 ?? 0, vm = v0 + (q.v1 - v0) * (top - q.z0) / (q.z1 - q.z0);
         quads.splice(qi, 1, { ...q, kind: 'ground', z1: top, v1: vm }, { ...q, z0: top, v0: vm });
       }
-      // A pier is the house's wall coming down beside the shop, so it takes the wall's colour. It kept the shop cell's paint
-      // (David 2026-12-22, Kalverstraat: "the extra green brick strip": green pui paint on 0.3 m of brown brick).
-      const pierTint = (g: Quad): Quad['tint'] => (quads.find(w => w.e === g.e && (w.kind === 'upper' || w.kind === 'upper-wall' || w.kind === 'parapet')) ?? g).tint;
       for (let qi = quads.length - 1; qi >= 0; qi--) {
         const q = quads[qi], on = (q.kind === 'ground' || q.kind === 'door') && byEdge.get(q.e);
         if (!on) continue;
@@ -2186,7 +2186,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       for (let i = visibleQuads.length - 1; i >= 0; i--) {
         const q = visibleQuads[i], at = ends.get(q.e);
         if (!at) continue;
-        const pieces = wholeColumnPieces([q], b.plainLayer, q.e.len, at);
+        // The rest of a ground cell its cut left plain is such a pier too (pand 12175341, blue pui paint on 0.6 m).
+        const pieces = wholeColumnPieces([q], b.plainLayer, q.e.len, at)
+          .map(p => p !== q && p.layer === b.plainLayer && (q.kind === 'ground' || q.kind === 'door') ? { ...p, tint: pierTint(q) } : p);
         if (pieces.length !== 1 || pieces[0] !== q) visibleQuads.splice(i, 1, ...pieces);
       }
     }
@@ -2195,12 +2197,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (b.plainLayer !== undefined && !b.recipe?.openingGroup && !b.rowDress?.warehouseBays?.length) for (const c of wallExtraContexts) {
       if (c.groundFrontageActive) continue;
       const { x0, y0, ux, uy, nx, ny, len } = c.f;
+      let foot = Infinity;
       c.glassCells = visibleQuads.flatMap(({ kind, layer, e, along0, along1, z0, z1 }) => {
-        if (layer === b.plainLayer || kind !== 'upper' && kind !== 'ground' && kind !== 'door' || e.nx * nx + e.ny * ny < 0.999 || Math.abs((e.x0 - x0) * nx + (e.y0 - y0) * ny) > 0.02) return [];
+        if (e.nx * nx + e.ny * ny < 0.999 || Math.abs((e.x0 - x0) * nx + (e.y0 - y0) * ny) > 0.02) return [];
+        const mid = (e.x0 + (e.x1 - e.x0) * (along0 + along1) / 2 - x0) * ux + (e.y0 + (e.y1 - e.y0) * (along0 + along1) / 2 - y0) * uy;
+        if (mid > 0 && mid < len) foot = Math.min(foot, z0);
+        if (layer === b.plainLayer || kind !== 'upper' && kind !== 'ground' && kind !== 'door') return [];
         const at = (t: number) => (e.x0 + (e.x1 - e.x0) * t - x0) * ux + (e.y0 + (e.y1 - e.y0) * t - y0) * uy, a = at(along0), z = at(along1);
         const lo = Math.max(0, Math.min(a, z)), hi = Math.min(len, Math.max(a, z));
         return hi > lo ? [[lo, hi, z0, z1] as const] : [];
       });
+      if (foot < Infinity) c.wallFootZ = foot;
     }
     let roof: StreetCrownTri[] = cornice;
     if(b.surveyedEnvelope){

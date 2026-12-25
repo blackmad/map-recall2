@@ -73,12 +73,12 @@ export function densify(pts: readonly Vec2[], step: number): Vec2[] {
  * twice `minStep` with the surface at its midpoint or quarter points more than `tol` off the chord (keeps original
  * vertices). A graded street's kerb keeps its own corners; a hump or a quay ramp gets the stations.
  */
-export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: number, minStep: number, maxStep: number): Vec2[] {
+export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: number, minStep: number, maxStep: number, /** No cuts for the height here (the end of a deck over dry land). */ calm?: (x: number, y: number) => boolean): Vec2[] {
   const out: Vec2[] = [];
   const off = (a: Vec2, za: number, b: Vec2, zb: number, t: number) => Math.abs(height(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) - (za + (zb - za) * t)) > tol;
   const run = (a: Vec2, za: number, b: Vec2, zb: number): void => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (len > maxStep || (len >= 2 * minStep && (off(a, za, b, zb, 0.5) || off(a, za, b, zb, 0.25) || off(a, za, b, zb, 0.75)))) {
+    if (len > maxStep || (len >= 2 * minStep && !calm?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) && (off(a, za, b, zb, 0.5) || off(a, za, b, zb, 0.25) || off(a, za, b, zb, 0.75)))) {
       const m: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], zm = height(m[0], m[1]);
       run(a, za, m, zm); out.push(m); run(m, zm, b, zb);
     }
