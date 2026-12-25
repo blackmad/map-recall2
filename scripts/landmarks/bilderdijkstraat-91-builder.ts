@@ -99,7 +99,7 @@ function range(b: BuildingTools, F: FR, t0: number, L: Levels, depth: number) {
 }
 
 /** The shops' glass: slim uprights, down to the pavement. */
-const GLASS = {paneM: 1.2, headM: 2.54, riserM: 0.08};
+const GLASS = {paneM: 1.2, headM: 2.54, riserM: 0.08, frame: '#e8e6de'};
 /** The two words of the round Coolblue sign, `w` wide and centred on height `y`. */
 const logo = (decal: Decal, F: FR, t: number, y: number, w: number, out: number) => { storeSign(decal, 'cool', '#ffffff', F.f, t, y + 0.03 * w, w, out, 0.015); storeSign(decal, 'blue', '#ffffff', F.f, t, y - 0.39 * w, w, out, 0.015); };
 /** A cream flag on a slanting pole, square to the wall. */

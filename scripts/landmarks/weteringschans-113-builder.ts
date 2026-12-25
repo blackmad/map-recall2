@@ -43,7 +43,7 @@ function front(b: BuildingTools, decal: Decal) {
   }
   slab(b, F.f, 6.6, 3.82, 11.3, 0.17, 0.12, WHITE); for (const t of [4.32, 8.4]) slab(b, F.f, t, 4, 0.14, FRIEZE - 4, 0.06, BLACK);
   // three shop windows, one pane under one top light, on a stone foot; the door at the right
-  for (const [t0, t1] of [[1.1, 4.02], [4.9, 8.06], [8.78, 10.74]] as P2[]) { const w = t1 - t0; faceRetailBay(b, X, t0, t1, [0.5, 3.2], {front: 'sportsShop', paint: '#e9e6dc', signs: {}, door: false, glass: {paneM: w, headM: 2.04, riserM: 0.06}}); frame(b, t0, t1, 0.5, 3.2); }
+  for (const [t0, t1] of [[1.1, 4.02], [4.9, 8.06], [8.78, 10.74]] as P2[]) { const w = t1 - t0; faceRetailBay(b, X, t0, t1, [0.5, 3.2], {front: 'sportsShop', paint: '#e9e6dc', signs: {}, door: false, glass: {paneM: w, headM: 2.04, riserM: 0.06, lights: '#2c3230'}}); frame(b, t0, t1, 0.5, 3.2); }
   opening(b, X, 11.28, 0.04, 0.98, 3.16, {depth: 0.25, edge: 0.09, frame: WHITE, bars: [2.05], bar: 0.12}); frame(b, 10.79, 11.77, 0.04, 3.2);
   band(b, F, 0, 10.7, 0, 0.5, 0.06, FOOT); pipe(b, F, 12.22, 0, 15.4, ZINC);
   // the neon name in the middle top light: a ring over its I

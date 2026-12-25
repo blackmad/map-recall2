@@ -79,7 +79,9 @@ export interface SignSlot {
 export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
 /** `paneM`: the widest pane between two upright bars. `headM`: the bar under the top lights, `riserM`: the foot of the glass,
  *  both in metres over the pavement at the bay. Each absent: the live front's own rule. */
-export interface BayGlass { paneM?: number; headM?: number; riserM?: number }
+export interface BayGlass { paneM?: number; headM?: number; riserM?: number;
+  /** The frame colour on the photo, over the chain's own. */ frame?: string;
+  /** The glass over the crossbar, where it is dark behind a light name. */ lights?: string }
 /** The slots with their heights carried through `y` (a frame change or a rounding); outward distances rounded alike. */
 export function mapSignSlots(s: SignSlots, y: (v: number) => number): SignSlots {
   const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}) });

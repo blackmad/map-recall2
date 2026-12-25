@@ -1449,8 +1449,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane storefront-20261217 (frontTone.ts, class c): an unmeasured front whose template states no frame draws the
   // panorama-measured mix of pui paints, not one near-black timber; a chain keeps its own.
   const headAt = input.glass?.headM !== undefined ? base + input.glass.headM : undefined;
-  const frame = input.frameHex ?? input.paint ?? cf?.frame.hex ?? look.frame ?? (frontToneOn() && !input.chain && !brand ? measuredDefaultFrame(input.seed) : '#2b2724'), head = headAt ?? (input.sillM ? Math.max(floor + RAISED_FRONT.riserM + 0.3, Math.min(base + FRONT.doorHeadM, bottom - 0.15)) : doorHead(base, groundM)), puiTop = bottom - FRONT.beadM;
-  const timber = input.frameHex ?? (cf ? frame : look.surround ?? frame), riser = input.frameHex ? shadeHex(input.frameHex, 0.92) : cf?.glazing.riserHex ?? look.surround ?? shadeHex(frame, 1.12);
+  const ownFrame = input.glass?.frame ?? input.frameHex, frame = ownFrame ?? input.paint ?? cf?.frame.hex ?? look.frame ?? (frontToneOn() && !input.chain && !brand ? measuredDefaultFrame(input.seed) : '#2b2724'), head = headAt ?? (input.sillM ? Math.max(floor + RAISED_FRONT.riserM + 0.3, Math.min(base + FRONT.doorHeadM, bottom - 0.15)) : doorHead(base, groundM)), puiTop = bottom - FRONT.beadM;
+  const timber = ownFrame ?? (cf ? frame : look.surround ?? frame), riser = ownFrame ? shadeHex(ownFrame, 0.92) : cf?.glazing.riserHex ?? look.surround ?? shadeHex(frame, 1.12);
   const flush = cf?.fascia.mount === 'flush', boardOut = flush ? FRONT.frameOutM : FRONT.fasciaOutM;
   // Fascia board, a cornice cap over it (a step darker, standing further out) and a bead under it.
   // Round 3c (cost): each member draws the faces a rider sees (Builder.slab): the board and cap their front, underside
@@ -1566,7 +1566,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const zr = input.glass?.riserM !== undefined ? floor + input.glass.riserM : input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
   // With the kit's lit rooms under them the transom lights are day glass: the street's pale sky in them, not a dark shop.
-  const lightHex = kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65);
+  const lightHex = input.glass?.lights ?? (kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65));
   if (door && puiTop - head > 0.25) {
     b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
@@ -2055,7 +2055,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     || (named && (gf.sign.kind === 'fascia' || gf.sign.kind === 'wall-letters' || gf.sign.kind === 'lightbox')));
   let drewInOpeningSign = false;
   const hasDoorOpening = ops.some(o => o.kind === 'door');
-  const lightHex = glassTone('#7f8b93', 0.5);
+  const lightHex = input.glass?.lights ?? glassTone('#7f8b93', 0.5);
   // Lane shop-variety: the goods tiles of every shop opening, planned together with the front's doors.
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   const doors: Array<[number, number]> = ops.filter(o => o.kind === 'door').map(o => [o.a0, o.a1]);

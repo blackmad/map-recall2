@@ -507,13 +507,13 @@
       "dateSource": "asset-update"
     },
     "akzonobel-center": {
-      "updatedAt": "2026-12-13T21:52:58.159Z",
-      "version": "99eb33b49e55df7b",
+      "updatedAt": "2026-12-25T11:37:18.795Z",
+      "version": "d405f94f035ff0a7",
       "dateSource": "asset-update"
     },
     "akzonobel-center.lod1": {
-      "updatedAt": "2026-12-13T22:08:47.301Z",
-      "version": "618b65921bd82b8a",
+      "updatedAt": "2026-12-25T11:37:30.339Z",
+      "version": "f52a45cd011461b2",
       "dateSource": "asset-update"
     },
     "akzonobel-center.lod2": {
@@ -667,13 +667,13 @@
       "dateSource": "asset-update"
     },
     "amsterdam-dungeon": {
-      "updatedAt": "2026-12-13T21:30:16.017Z",
-      "version": "979b8a017a823859",
+      "updatedAt": "2026-12-25T11:31:34.399Z",
+      "version": "f165a502f5054eb2",
       "dateSource": "asset-update"
     },
     "amsterdam-dungeon.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.407Z",
-      "version": "01b9971e79129a1c",
+      "updatedAt": "2026-12-25T11:31:50.811Z",
+      "version": "6ad44ecbde691f99",
       "dateSource": "asset-update"
     },
     "amsterdam-dungeon.lod2": {
@@ -1907,13 +1907,13 @@
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-37": {
-      "updatedAt": "2026-12-23T00:22:16.016Z",
-      "version": "134f98c44a5e2b9b",
+      "updatedAt": "2026-12-25T11:31:36.287Z",
+      "version": "3d5d2fd12be6d402",
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-37.lod1": {
-      "updatedAt": "2026-12-23T00:22:32.620Z",
-      "version": "e2eb87ed9001ce38",
+      "updatedAt": "2026-12-25T11:31:53.003Z",
+      "version": "e4cb566eb8654828",
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-37.lod2": {
@@ -1927,13 +1927,13 @@
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-91.lod1": {
-      "updatedAt": "2026-12-23T02:32:25.522Z",
-      "version": "fca746baf1da923b",
+      "updatedAt": "2026-12-25T11:26:30.491Z",
+      "version": "4c019a9e19f4e36b",
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-91.lod2": {
-      "updatedAt": "2026-12-23T03:01:46.346Z",
-      "version": "b705d103e0271de5",
+      "updatedAt": "2026-12-25T11:26:34.715Z",
+      "version": "18dd5b4b538f63c0",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27": {
@@ -4347,18 +4347,18 @@
       "dateSource": "asset-update"
     },
     "de-piramides": {
-      "updatedAt": "2026-12-13T21:30:20.563Z",
-      "version": "17ed70a9bdd94e9e",
+      "updatedAt": "2026-12-25T11:31:34.651Z",
+      "version": "f7652b5d6d420b19",
       "dateSource": "asset-update"
     },
     "de-piramides.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.965Z",
-      "version": "97f9b0baf32765e4",
+      "updatedAt": "2026-12-25T11:31:51.031Z",
+      "version": "7ac187973afa96a5",
       "dateSource": "asset-update"
     },
     "de-piramides.lod2": {
-      "updatedAt": "2026-12-13T22:09:04.417Z",
-      "version": "b8e2bd4978ff9740",
+      "updatedAt": "2026-12-25T11:31:54.615Z",
+      "version": "11e0466e264cc517",
       "dateSource": "asset-update"
     },
     "de-rede": {
@@ -4662,18 +4662,18 @@
       "dateSource": "asset-update"
     },
     "dominicus-savius-school": {
-      "updatedAt": "2026-12-13T21:53:03.018Z",
-      "version": "1d2f41534c35c5c0",
+      "updatedAt": "2026-12-25T11:31:35.187Z",
+      "version": "34cb37988afd565e",
       "dateSource": "asset-update"
     },
     "dominicus-savius-school.lod1": {
-      "updatedAt": "2026-12-13T22:08:47.817Z",
-      "version": "39880fe76eb5e38e",
+      "updatedAt": "2026-12-25T11:31:51.699Z",
+      "version": "7a665a15297e7b07",
       "dateSource": "asset-update"
     },
     "dominicus-savius-school.lod2": {
-      "updatedAt": "2026-12-13T22:09:24.474Z",
-      "version": "a81c46b523c70f17",
+      "updatedAt": "2026-12-25T11:31:57.095Z",
+      "version": "f843052343dee7f0",
       "dateSource": "asset-update"
     },
     "dominicuskerk": {
@@ -5707,13 +5707,13 @@
       "dateSource": "asset-update"
     },
     "funenpark-427": {
-      "updatedAt": "2026-12-23T06:11:23.751Z",
-      "version": "c2c6da6791fa6c4e",
+      "updatedAt": "2026-12-25T11:37:19.527Z",
+      "version": "6f1c6fd103d21e5f",
       "dateSource": "asset-update"
     },
     "funenpark-427.lod1": {
-      "updatedAt": "2026-12-23T06:25:15.656Z",
-      "version": "56945580828fdb04",
+      "updatedAt": "2026-12-25T11:37:30.951Z",
+      "version": "26780d88458fce54",
       "dateSource": "asset-update"
     },
     "funenpark-427.lod2": {
@@ -5892,13 +5892,13 @@
       "dateSource": "asset-update"
     },
     "gerrit-van-der-veenstraat-57.lod1": {
-      "updatedAt": "2026-12-23T01:10:38.500Z",
-      "version": "e873d3149a29d61c",
+      "updatedAt": "2026-12-25T11:26:30.223Z",
+      "version": "10d1a785ae046913",
       "dateSource": "asset-update"
     },
     "gerrit-van-der-veenstraat-57.lod2": {
-      "updatedAt": "2026-12-23T01:10:39.440Z",
-      "version": "cae60dde4e7be516",
+      "updatedAt": "2026-12-25T11:26:31.635Z",
+      "version": "0bd91629c0ef1918",
       "dateSource": "asset-update"
     },
     "graansilo-korthals-altes": {
@@ -6137,18 +6137,18 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-1": {
-      "updatedAt": "2026-12-23T01:59:06.786Z",
-      "version": "61c46c622dc3b7c1",
+      "updatedAt": "2026-12-25T11:31:36.499Z",
+      "version": "88152ab39b947668",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-1.lod1": {
-      "updatedAt": "2026-12-23T01:59:33.410Z",
-      "version": "866d488daf143028",
+      "updatedAt": "2026-12-25T11:31:53.163Z",
+      "version": "29ae797f72e2a19c",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-1.lod2": {
-      "updatedAt": "2026-12-23T03:01:44.978Z",
-      "version": "3c4b13fa078332c0",
+      "updatedAt": "2026-12-25T11:32:04.807Z",
+      "version": "ea8e1c4b9d72b7f9",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-104-118": {
@@ -6227,8 +6227,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-13-19": {
-      "updatedAt": "2026-12-23T01:11:10.943Z",
-      "version": "679df8d812321339",
+      "updatedAt": "2026-12-25T11:37:18.915Z",
+      "version": "2add2cfa381b0e5d",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-13-19.lod1": {
@@ -7732,18 +7732,18 @@
       "dateSource": "asset-update"
     },
     "hnk-sloterdijk": {
-      "updatedAt": "2026-12-13T21:30:20.770Z",
-      "version": "285e7e0ad1e4ded4",
+      "updatedAt": "2026-12-25T11:31:34.787Z",
+      "version": "1c0cc0efa45a8c35",
       "dateSource": "asset-update"
     },
     "hnk-sloterdijk.lod1": {
-      "updatedAt": "2026-12-13T22:08:46.023Z",
-      "version": "a8b90ea76f3e557f",
+      "updatedAt": "2026-12-25T11:31:51.203Z",
+      "version": "25e3c6b8b04850a5",
       "dateSource": "asset-update"
     },
     "hnk-sloterdijk.lod2": {
-      "updatedAt": "2026-12-13T22:09:04.665Z",
-      "version": "69c177e9232bbb34",
+      "updatedAt": "2026-12-25T11:31:55.115Z",
+      "version": "eb380b5ec35cbdb3",
       "dateSource": "asset-update"
     },
     "hofkerk": {
@@ -8427,18 +8427,18 @@
       "dateSource": "asset-update"
     },
     "hugo-de-groot-68": {
-      "updatedAt": "2026-12-22T21:51:35.328Z",
-      "version": "9387af2bcc12a2da",
+      "updatedAt": "2026-12-25T11:31:35.643Z",
+      "version": "cede7aa8da3dbc84",
       "dateSource": "asset-update"
     },
     "hugo-de-groot-68.lod1": {
-      "updatedAt": "2026-12-22T21:51:46.012Z",
-      "version": "549b7d0aada8ed03",
+      "updatedAt": "2026-12-25T11:31:52.459Z",
+      "version": "9c9983ecfb253dc0",
       "dateSource": "asset-update"
     },
     "hugo-de-groot-68.lod2": {
-      "updatedAt": "2026-12-22T21:54:26.292Z",
-      "version": "6ec4142e9d356582",
+      "updatedAt": "2026-12-25T11:32:00.755Z",
+      "version": "db9c36b99b2ab26a",
       "dateSource": "asset-update"
     },
     "hugo-de-vries-laboratorium": {
@@ -14802,18 +14802,18 @@
       "dateSource": "asset-update"
     },
     "overtoom-120": {
-      "updatedAt": "2026-12-22T23:53:31.332Z",
-      "version": "ee14b2ea8da0f2fc",
+      "updatedAt": "2026-12-25T11:31:36.091Z",
+      "version": "7cdb59cae1c21afc",
       "dateSource": "asset-update"
     },
     "overtoom-120.lod1": {
-      "updatedAt": "2026-12-22T23:53:41.416Z",
-      "version": "b17fd1e86022d9fe",
+      "updatedAt": "2026-12-25T11:31:52.839Z",
+      "version": "dda9e10ac9aef85e",
       "dateSource": "asset-update"
     },
     "overtoom-120.lod2": {
-      "updatedAt": "2026-12-22T23:47:08.500Z",
-      "version": "1a079c2ec4b97794",
+      "updatedAt": "2026-12-25T11:32:02.579Z",
+      "version": "b10f707c9d55ec41",
       "dateSource": "asset-update"
     },
     "overtoom-197": {
@@ -15022,8 +15022,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
-      "updatedAt": "2026-12-22T15:51:41.477Z",
-      "version": "3a2a25bfffb2b001",
+      "updatedAt": "2026-12-25T11:31:34.831Z",
+      "version": "3e463ef0d25b9838",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -16957,18 +16957,18 @@
       "dateSource": "asset-update"
     },
     "sarphatistraat-141": {
-      "updatedAt": "2026-12-22T19:32:11.784Z",
-      "version": "a02887217ec3ec12",
+      "updatedAt": "2026-12-25T11:31:35.327Z",
+      "version": "c1862df0e6e1241e",
       "dateSource": "asset-update"
     },
     "sarphatistraat-141.lod1": {
-      "updatedAt": "2026-12-22T19:34:07.952Z",
-      "version": "4d93aa64732b91cf",
+      "updatedAt": "2026-12-25T11:31:52.159Z",
+      "version": "81ee97d6f1ebc4cf",
       "dateSource": "asset-update"
     },
     "sarphatistraat-141.lod2": {
-      "updatedAt": "2026-12-22T19:34:10.080Z",
-      "version": "284f436f872a923f",
+      "updatedAt": "2026-12-25T11:31:59.099Z",
+      "version": "b3389a25dbc9b095",
       "dateSource": "asset-update"
     },
     "sarphatistraat-47": {
@@ -18162,18 +18162,18 @@
       "dateSource": "asset-update"
     },
     "spaarndammerdijk-3": {
-      "updatedAt": "2026-12-22T22:40:47.356Z",
-      "version": "8037a01d32db4afc",
+      "updatedAt": "2026-12-25T11:31:35.819Z",
+      "version": "c0ffa3eed5ff3d4d",
       "dateSource": "asset-update"
     },
     "spaarndammerdijk-3.lod1": {
-      "updatedAt": "2026-12-22T22:41:00.924Z",
-      "version": "8bfac86f89cb23e4",
+      "updatedAt": "2026-12-25T11:31:52.719Z",
+      "version": "db07c37f1e13a4ea",
       "dateSource": "asset-update"
     },
     "spaarndammerdijk-3.lod2": {
-      "updatedAt": "2026-12-22T22:41:02.020Z",
-      "version": "d24f7d9c908f980b",
+      "updatedAt": "2026-12-25T11:32:01.835Z",
+      "version": "0760f35c78b9a668",
       "dateSource": "asset-update"
     },
     "spanjemonument": {
@@ -20092,13 +20092,13 @@
       "dateSource": "asset-update"
     },
     "waterlooplein-131": {
-      "updatedAt": "2026-12-22T21:27:22.244Z",
-      "version": "de9eedf0a3680446",
+      "updatedAt": "2026-12-25T11:31:35.499Z",
+      "version": "2626564b7f3dda17",
       "dateSource": "asset-update"
     },
     "waterlooplein-131.lod1": {
-      "updatedAt": "2026-12-22T21:27:42.340Z",
-      "version": "b1f27487cf5809be",
+      "updatedAt": "2026-12-25T11:31:52.315Z",
+      "version": "546f00858d0de024",
       "dateSource": "asset-update"
     },
     "waterlooplein-131.lod2": {
@@ -20552,28 +20552,28 @@
       "dateSource": "asset-update"
     },
     "weteringschans-113.lod1": {
-      "updatedAt": "2026-12-23T05:36:40.995Z",
-      "version": "9c11354943ca8489",
+      "updatedAt": "2026-12-25T11:26:30.335Z",
+      "version": "9c613d7da33f647e",
       "dateSource": "asset-update"
     },
     "weteringschans-113.lod2": {
-      "updatedAt": "2026-12-23T05:36:41.747Z",
-      "version": "56b44d09ae038a58",
+      "updatedAt": "2026-12-25T11:26:32.283Z",
+      "version": "8f1e88ac4d5bac35",
       "dateSource": "asset-update"
     },
     "weteringschans-165": {
-      "updatedAt": "2026-12-22T22:20:53.544Z",
-      "version": "1e457f72ad7ca978",
+      "updatedAt": "2026-12-25T11:31:35.267Z",
+      "version": "2843afce1b2a37f9",
       "dateSource": "asset-update"
     },
     "weteringschans-165.lod1": {
-      "updatedAt": "2026-12-22T22:20:59.688Z",
-      "version": "a080ca648be201b5",
+      "updatedAt": "2026-12-25T11:31:52.031Z",
+      "version": "08beceeb4cc7267e",
       "dateSource": "asset-update"
     },
     "weteringschans-165.lod2": {
-      "updatedAt": "2026-12-22T18:19:09.000Z",
-      "version": "b244f33d16fc1774",
+      "updatedAt": "2026-12-25T11:31:57.975Z",
+      "version": "82f55341843a8f75",
       "dateSource": "asset-update"
     },
     "weteringschans-boogbalkons-noord": {
@@ -21567,18 +21567,18 @@
       "dateSource": "asset-update"
     },
     "zeeburgerpad-94": {
-      "updatedAt": "2026-12-22T22:16:17.988Z",
-      "version": "7304175b19d1999e",
+      "updatedAt": "2026-12-25T11:31:35.703Z",
+      "version": "010fa8cf8d6d3d1a",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-94.lod1": {
-      "updatedAt": "2026-12-22T22:16:30.072Z",
-      "version": "3fa2f0af028a8fec",
+      "updatedAt": "2026-12-25T11:31:52.579Z",
+      "version": "aec35590f0b13326",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-94.lod2": {
-      "updatedAt": "2026-12-22T22:16:30.452Z",
-      "version": "93fe07fa3d15ec07",
+      "updatedAt": "2026-12-25T11:32:01.071Z",
+      "version": "3f368a7b7c0d47ca",
       "dateSource": "asset-update"
     },
     "zeeburgerpad-bedrijven": {
@@ -21687,13 +21687,13 @@
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
-      "updatedAt": "2026-12-22T15:51:41.709Z",
-      "version": "4a7ea9981a570681",
+      "updatedAt": "2026-12-25T11:37:18.695Z",
+      "version": "6e29061b0c7c7732",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod1": {
-      "updatedAt": "2026-12-22T15:52:02.097Z",
-      "version": "503da7e139a7d49a",
+      "updatedAt": "2026-12-25T11:37:30.095Z",
+      "version": "550ff3b7ae4f6cda",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod2": {

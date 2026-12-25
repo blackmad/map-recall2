@@ -20,7 +20,8 @@
    "glass": {
     "paneM": 1.2,
     "headM": 2.54,
-    "riserM": 0.08
+    "riserM": 0.08,
+    "frame": "#e8e6de"
    }
   },
   {
@@ -41,7 +42,8 @@
    "glass": {
     "paneM": 1.2,
     "headM": 2.54,
-    "riserM": 0.08
+    "riserM": 0.08,
+    "frame": "#e8e6de"
    },
    "door": false
   },
@@ -63,7 +65,8 @@
    "glass": {
     "paneM": 1.2,
     "headM": 2.54,
-    "riserM": 0.08
+    "riserM": 0.08,
+    "frame": "#e8e6de"
    },
    "door": false
   },
@@ -85,7 +88,8 @@
    "glass": {
     "paneM": 1.2,
     "headM": 2.54,
-    "riserM": 0.08
+    "riserM": 0.08,
+    "frame": "#e8e6de"
    }
   }
  ]
