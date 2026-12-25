@@ -519,9 +519,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - The ground by the Beurs wall on Beursplein humps 0.6 m over 5 m; the four terrace sets there stand on the hump.
 - Terrace sets may stand before a door: `placement.ts` does not know the doors (note 3fee40d1 "blocked doors").
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
-- Seven more markets have a city layout decision with numbered pitches, not used yet: Dappermarkt (gmb-2025-446390), Westerstraat Monday (gmb-2026-209909),
-  Haarlemmerplein Wednesday (gmb-2026-213624), Lindengracht Saturday (gmb-2025-420920), Plein '40-'45 (gmb-2024-286837), Tussen Meer (gmb-2023-443010),
-  Lambertus Zijlplein (gmb-2024-420745, a temporary place). Look for a newer one first. Method: HISTORY "Stalls on the city's own numbered pitches".
+- Two markets keep their traced rows although the city numbers their pitches: Tussen Meer (gmb-2023-443010 draws two rows, the 2025 photos show one) and
+  Lambertus Zijlplein (gmb-2024-420745 is a temporary place). Look for a newer decision or photo. Lindengracht has no Saturday photo to check its rows against.
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
 - **Clear windows:** the glass of oriels on described rows is still one flat teal (`facadeOrnaments.ts`).
