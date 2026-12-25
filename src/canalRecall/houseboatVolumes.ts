@@ -72,6 +72,12 @@ export function planGlazing(len: number, floor: number, head: number, style: Win
   const out: Glazing[] = [], top = Math.min(floor + 2.08, head - 0.16), room = top - floor, sill = (z: number) => Math.min(top - 0.35, floor + z * Math.min(1, room / 2.08)), rows = style === 'bars' ? 3 : 1;
   if (room < 0.55 || len < 1.1) return out;
   let at = 0;
+  // A ship's low cabin: a row of wide, low lights along it, as high as the wall lets them.
+  if (room < 1.45 && side !== 'end') {
+    const w = 0.85 + 0.55 * rnd('low-w'), every = w + 0.7 + 0.9 * rnd('low-gap'), n = Math.min(12, Math.max(1, Math.floor((len - 0.8) / every))), z0 = floor + 0.24 * room;
+    for (let k = 0; k < n; k++) if (rnd(`low${k}`) > 0.12) out.push({ t: len * (k + 0.5) / n, w, z0, z1: top, lights: w > 1.15 ? 2 : 1, rows: 1 });
+    return out;
+  }
   for (let k = 0; k < 24; k++) {
     const r = rnd(`g${k}`), v = rnd(`v${k}`);
     let g: { w: number; z: number; lights: number; rows: number; tall?: boolean; n?: number };
@@ -138,8 +144,8 @@ export function shrub(s: TriSink, f: BoatXY, a: number, b: number, z: number, r:
 }
 
 /** Floors a wall of `height` holds: one, one over a low basement in the pontoon, or two. */
-export function storeysOf(height: number): { /** Above the deck. */ floors: number[]; /** The wall under the first floor has small windows of its own. */ low: boolean } {
-  if (height >= 4.35) return { floors: [0, height / 2], low: false };
+export function storeysOf(height: number, two = height >= 4.35): { /** Above the deck. */ floors: number[]; /** The wall under the first floor has small windows of its own. */ low: boolean } {
+  if (two && height >= 2.6) return { floors: [0, height / 2], low: false };
   const lift = Math.max(0, height - 2.7);
   return { floors: [lift], low: lift >= 0.85 };
 }
@@ -158,15 +164,13 @@ export interface VolumeBoat {
   pipe(a: number, b: number, z: number): void;
 }
 /** A volume as it is drawn, and the volume beside it at each end. */
-interface Placed extends BoatVolume { plan: Pt2[]; role: 'cabin' | 'hold' | 'wheelhouse'; i: number; before: BoatVolume | null; after: BoatVolume | null }
+interface Placed extends Omit<BoatVolume, 'role'> { plan: Pt2[]; role: 'cabin' | 'hold' | 'wheelhouse'; /** Two floors, as the photo shows. */ two: boolean; i: number; before: BoatVolume | null; after: BoatVolume | null }
 
 const widthOf = (plan: readonly Pt2[], a: number): [number, number] | null => {
   let lo = Infinity, hi = -Infinity;
   plan.forEach((p, i) => { const q = plan[(i + 1) % plan.length]; if ((p[0] <= a && q[0] > a) || (q[0] <= a && p[0] > a)) { const b = p[1] + (q[1] - p[1]) * (a - p[0]) / (q[0] - p[0]); lo = Math.min(lo, b); hi = Math.max(hi, b); } });
   return hi > lo ? [lo, hi] : null;
 };
-/** Wheelhouse: short, and higher than what lies beside it. */
-const isWheelhouse = (v: BoatVolume, all: readonly BoatVolume[]) => { const others = all.filter(o => o !== v); return v.a1 - v.a0 <= 6.2 && v.ridge > 2 && (!others.length || v.ridge >= Math.max(...others.map(o => o.ridge)) + 0.45); };
 
 /** The volumes fitted on the hull: walls by the hull's edge follow it, others keep the deck beside them. */
 export function placeVolumes(boat: Pick<VolumeBoat, 'kind' | 'L' | 'W' | 'hullTop' | 'plan'>, volumes: readonly BoatVolume[]): Placed[] {
@@ -180,11 +184,11 @@ export function placeVolumes(boat: Pick<VolumeBoat, 'kind' | 'L' | 'W' | 'hullTo
   }).filter(v => v.a1 - v.a0 >= 1.2 && v.ridge > hullTop + 0.45);
   const single = kind !== 'ark';
   return fitted.map((v, i) => {
-    const wheel = single && isWheelhouse(v, fitted), tall = v.eaves - hullTop, role = wheel ? 'wheelhouse' as const : single && tall < 1.55 ? 'hold' as const : 'cabin' as const;
+    const wheel = single && v.role === 'wheelhouse', tall = v.eaves - hullTop, role = wheel ? 'wheelhouse' as const : tall < (kind === 'barge' ? 1.45 : single ? 0.8 : 0) ? 'hold' as const : 'cabin' as const;
     let plan: Pt2[] = inset ? clipPlan(clipPlan(clipPlan(clipPlan(inset, 0, v.a0, true), 0, v.a1, false), 1, v.b0, true), 1, v.b1, false) : [[v.a0, v.b0], [v.a1, v.b0], [v.a1, v.b1], [v.a0, v.b1]];
-    if (wheel) { const at = [v.a0 + 0.05, (v.a0 + v.a1) / 2, v.a1 - 0.05].map(a => widthOf(plan, a)); const lo = Math.max(...at.map(x => x?.[0] ?? -0.8)), hi = Math.min(...at.map(x => x?.[1] ?? 0.8)); if (hi - lo > 1) { plan = [[v.a0, lo], [v.a1, lo], [v.a1, hi], [v.a0, hi]]; v = { ...v, b0: lo, b1: hi }; } }
-    const beside = (o: BoatVolume | undefined, d: number) => o && d < 0.6 ? o : null;
-    return { ...v, plan, role, i, before: beside(fitted[i - 1], v.a0 - (fitted[i - 1]?.a1 ?? -1e9)), after: beside(fitted[i + 1], (fitted[i + 1]?.a0 ?? 1e9) - v.a1) };
+    if (wheel || (single && v.role === 'upper')) { const at = [v.a0 + 0.05, (v.a0 + v.a1) / 2, v.a1 - 0.05].map(a => widthOf(plan, a)); const lo = Math.max(...at.map(x => x?.[0] ?? -0.8)), hi = Math.min(...at.map(x => x?.[1] ?? 0.8)); if (hi - lo > 1) { const c = (lo + hi) / 2, h = Math.max(0.8, (hi - lo) * (wheel ? 0.39 : 0.5)); plan = [[v.a0, c - h], [v.a1, c - h], [v.a1, c + h], [v.a0, c + h]]; v = { ...v, b0: c - h, b1: c + h }; } }
+    const beside = (o: BoatVolume | undefined, d: number) => o && o.role !== 'wheelhouse' && d < 0.6 ? o : null;
+    return { ...v, plan, role, two: v.role === 'upper' || (!v.role && v.eaves - hullTop >= 4.35), i, before: beside(fitted[i - 1], v.a0 - (fitted[i - 1]?.a1 ?? -1e9)), after: beside(fitted[i + 1], (fitted[i + 1]?.a0 ?? 1e9) - v.a1) };
   }).filter(v => v.plan.length >= 3);
 }
 
@@ -210,14 +214,16 @@ export function drawVolumes(s: TriSink, given: VolumeBoat, volumes: readonly Boa
     const salt = `v${v.i}`, sub: Rnd = k => rnd(`${salt}:${k}`), c = (v.b0 + v.b1) / 2, half = (v.b1 - v.b0) / 2, len = v.a1 - v.a0;
     if (v.role === 'wheelhouse') { wheelhouse(s, boat, v, sub); continue; }
     if (v.role === 'hold') { hold(s, boat, v, sub, v === main); continue; }
-    const own = finish.upper && placed.length > 1 && v.ridge > lowest + 1.2 ? finish.upper : null, hex = own?.hex ?? dress.wall, make = own ? own.walls : finish.walls;
-    const flat = v.roof === 'flat', lean = v.roof === 'lean', up = flat ? Math.min(0.24, finish.edge * 0.6) : 0;
+    const own = finish.upper && v.two && placed.length > 1 && v.ridge > lowest + 1.2 ? finish.upper : null, hex = own?.hex ?? dress.wall, make = own ? own.walls : finish.walls;
+    const flat = v.roof === 'flat', lean = v.roof === 'lean', lowWall = v.ridge - hullTop < 1.7;
+    // A low cabin has a thin roof: a deep board would hide its windows.
+    const edge = lowWall ? 0.11 + 0.2 * (finish.edge - 0.16) : finish.edge, brim = lowWall ? Math.min(0.16, finish.out) : finish.out, up = flat ? Math.min(0.24, edge * 0.6) : 0;
     const wallTop = (b: number) => flat ? v.ridge - up : lean ? v.eaves + (v.ridge - v.eaves) * (b - v.b0) / Math.max(0.5, v.b1 - v.b0) - 0.12 : v.eaves;
     walls(s, f, v.plan, hullTop, wallTop, hex, make, sub('run') * 3);
     // Windows and doors, storey by storey, where the side runs straight.
-    const low = Math.min(wallTop(v.b0), wallTop(v.b1)), { floors, low: basement } = storeysOf(low - hullTop);
+    const low = Math.min(wallTop(v.b0), wallTop(v.b1)), { floors, low: basement } = storeysOf(low - hullTop, v.two);
     let w0 = v.a0 + 0.12, w1 = v.a1 - 0.12;
-    if (!ark) { const full = v.b1 - v.b0, ok = (a: number) => { const w = widthOf(v.plan, a); return !!w && w[1] - w[0] > full * 0.96; }; while (w0 < w1 && !ok(w0)) w0 += 0.25; while (w1 > w0 && !ok(w1)) w1 -= 0.25; }
+    if (!ark) { const full = v.b1 - v.b0, ok = (a: number) => { const w = widthOf(v.plan, a); return !!w && w[1] - w[0] > full * 0.93; }; while (w0 < w1 && !ok(w0)) w0 += 0.25; while (w1 > w0 && !ok(w1)) w1 -= 0.25; }
     for (const sg of [1, -1] as const) {
       const b = sg > 0 ? v.b1 : v.b0, wall = sideWall(f, w0, w1, b, sg), water = sg === waterSide, head = Math.min(wallTop(b), low + 0.6);
       if (w1 - w0 < 1) continue;
@@ -252,10 +258,10 @@ export function drawVolumes(s: TriSink, given: VolumeBoat, volumes: readonly Boa
     }
     if (near && ark) for (const [a, b] of v.plan) box(s, f, a - 0.06, a + 0.06, b - 0.06, b + 0.06, hullTop, wallTop(b), null, dress.frame);
     if (flat) {
-      const over = (a: number, n: BoatVolume | null) => n && n.ridge > v.ridge ? 0 : finish.out, o0 = over(v.a0, v.before), o1 = over(v.a1, v.after);
-      const kb = 1 + finish.out / half, plan = v.plan.map(([a, b]) => [a <= v.a0 + 0.02 ? a - o0 : a >= v.a1 - 0.02 ? a + o1 : a, c + (b - c) * kb] as Pt2), z = v.ridge;
-      prism(s, f, plan, z - finish.edge, z, boat.cover === 'solar' ? '#55595d' : boat.roofHex ?? '#8a8e91', own ? dress.frame : dress.fascia);
-      if (finish.out > 0.12) lidOf(s, f, plan, () => z - finish.edge, UNDER, -1);
+      const over = (a: number, n: BoatVolume | null) => n && n.ridge > v.ridge ? 0 : brim, o0 = over(v.a0, v.before), o1 = over(v.a1, v.after);
+      const kb = 1 + brim / half, plan = v.plan.map(([a, b]) => [a <= v.a0 + 0.02 ? a - o0 : a >= v.a1 - 0.02 ? a + o1 : a, c + (b - c) * kb] as Pt2), z = v.ridge;
+      prism(s, f, plan, z - edge, z, boat.cover === 'solar' ? '#55595d' : boat.roofHex ?? '#8a8e91', own ? dress.frame : dress.fascia);
+      if (brim > 0.12) lidOf(s, f, plan, () => z - edge, UNDER, -1);
       if (near) plan.forEach((p, i) => { const q = plan[(i + 1) % plan.length]; strut(s, f.at(p[0], p[1], z), f.at(q[0], q[1], z), 0.06, TRIM); });
       roofLife(s, boat, v, w0, w1, sub, v === main);
     } else if (lean) {
@@ -266,7 +272,7 @@ export function drawVolumes(s: TriSink, given: VolumeBoat, volumes: readonly Boa
   }
   // A stove pipe on the longest cabin, away from its middle.
   if (main.role !== 'wheelhouse') {
-    const a = main.a0 + (main.a1 - main.a0) * (rnd('pipe') < 0.5 ? 0.14 : 0.86), w = widthOf(main.plan, a), b = w ? (w[0] + w[1]) / 2 + (w[1] - w[0]) * 0.2 * waterSide : 0, c = (main.b0 + main.b1) / 2, half = (main.b1 - main.b0) / 2;
+    const helm = placed.find(v => v.role === 'wheelhouse'), ends = rnd('pipe') < 0.5 ? [0.14, 0.86] : [0.86, 0.14], spots = ends.map(k => main.a0 + (main.a1 - main.a0) * k), a = spots.find(q => !helm || q < helm.a0 - 0.4 || q > helm.a1 + 0.4) ?? spots[0], w = widthOf(main.plan, a), b = w ? (w[0] + w[1]) / 2 + (w[1] - w[0]) * 0.2 * waterSide : 0, c = (main.b0 + main.b1) / 2, half = (main.b1 - main.b0) / 2;
     if (w && w[1] - w[0] > 1) boat.pipe(a, b, main.roof === 'gable' ? main.ridge - (main.ridge - main.eaves) * Math.abs(b - c) / half - 0.1 : main.roof === 'lean' ? Math.min(main.eaves, main.ridge) : main.ridge - 0.02);
   }
   return placed;
@@ -378,25 +384,18 @@ export function porthole(s: TriSink, w: Wall, t: number, z: number, r: number, n
   for (let k = 0; k < 8; k++) s.quad(inner[k], rim[k], rim[(k + 1) % 8], inner[(k + 1) % 8], PART_COLOURS.brass, w.n);
 }
 
-/** The wheelhouse: a painted or varnished foot, glass all round between posts, and a roof that stands out over it. */
+/** The wheelhouse, standing through the roof of the cabin or hold it serves: a painted or varnished foot, glass all round between posts, and a roof that stands out over it. */
 function wheelhouse(s: TriSink, boat: VolumeBoat, v: Placed, rnd: Rnd) {
   const { f, tier, hullTop, dress } = boat, near = tier === 'near', top = v.ridge, teak = rnd('teak') < 0.55, post = teak ? of(TEAK, rnd('wood')) : dress.frame, foot = teak && rnd('foot') < 0.6 ? post : rnd('white') < 0.5 ? '#e9e6dc' : dress.wall;
-  const sill = Math.max(hullTop + 0.6, top - 1.15), head = top - 0.22, out = 0.12 + 0.2 * rnd('brim');
-  // One that stands on a cabin of its own has that cabin's wall under it, with lights in it.
-  const under = top - hullTop > 3 ? top - 2.25 : hullTop;
-  if (under > hullTop) {
-    prism(s, f, v.plan, hullTop, under, null, dress.wall);
-    const z1 = Math.min(under - 0.25, hullTop + 1.75), z0 = Math.max(hullTop + 0.35, z1 - 0.7);
-    if (z1 - z0 > 0.3) for (const w of [sideWall(f, v.a0, v.a1, v.b1, 1), sideWall(f, v.a0, v.a1, v.b0, -1)]) for (let k = 0, n = Math.max(1, Math.floor(w.len / 1.7)); k < n; k++) drawGlazing(s, w, { t: w.len * (k + 0.5) / n, w: 0.8, z0, z1, lights: 1, rows: 1 }, tier, dress.frame, x => rnd(`u${k}${x}`));
-  }
-  prism(s, f, v.plan, under, head + 0.06, null, foot);
+  const sill = Math.max(hullTop + 0.6, top - 1.05), head = top - 0.22, out = 0.12 + 0.2 * rnd('brim');
+  prism(s, f, v.plan, hullTop, head + 0.06, null, foot);
   if (head - sill > 0.35) for (const w of [sideWall(f, v.a0, v.a1, v.b1, 1), sideWall(f, v.a0, v.a1, v.b0, -1), endWall(f, v.a0, v.b0, v.b1, -1), endWall(f, v.a1, v.b0, v.b1, 1)]) {
     const n = Math.max(2, Math.min(near ? 6 : 3, Math.round(w.len / 0.85))), step = (w.len - 0.16) / n;
     s.quad(w.p(0.04, 0.02, sill - 0.07), w.p(w.len - 0.04, 0.02, sill - 0.07), w.p(w.len - 0.04, 0.02, head + 0.05), w.p(0.04, 0.02, head + 0.05), post, w.n);
     for (let k = 0; k < n; k++) { const a = 0.08 + step * k + 0.05, b = 0.08 + step * (k + 1) - 0.05; s.quad(w.p(a, 0.04, sill), w.p(b, 0.04, sill), w.p(b, 0.04, head), w.p(a, 0.04, head), paneTone(0.15 + 0.85 * rnd(`w${k}${w.len.toFixed(1)}`)), w.n); }
   }
   // The door, on the quay side.
-  if (v.a1 - v.a0 > 1.8 && under === hullTop && top - hullTop > 1.9) { const w = sideWall(f, v.a0, v.a1, boat.waterSide > 0 ? v.b0 : v.b1, boat.waterSide > 0 ? -1 : 1); s.quad(w.p(0.2, 0.05, hullTop + 0.1), w.p(0.85, 0.05, hullTop + 0.1), w.p(0.85, 0.05, sill), w.p(0.2, 0.05, sill), of(TEAK, rnd('door')), w.n); }
+  if (v.a1 - v.a0 > 1.8 && top - hullTop > 1.9) { const w = sideWall(f, v.a0, v.a1, boat.waterSide > 0 ? v.b0 : v.b1, boat.waterSide > 0 ? -1 : 1); s.quad(w.p(0.2, 0.05, hullTop + 0.1), w.p(0.85, 0.05, hullTop + 0.1), w.p(0.85, 0.05, sill), w.p(0.2, 0.05, sill), of(TEAK, rnd('door')), w.n); }
   const c = (v.b0 + v.b1) / 2, half = (v.b1 - v.b0) / 2, plan: Pt2[] = [[v.a0 - out, v.b0 - out], [v.a1 + out, v.b0 - out], [v.a1 + out, v.b1 + out], [v.a0 - out, v.b1 + out]];
   prism(s, f, plan, head + 0.04, head + 0.12, null, post);
   camberedRoof(s, { at: (a, b, z) => f.at(a, b + c, z), dir: f.dir }, plan.map(([a, b]) => [a, b - c] as Pt2), half + out, head + 0.12, 0.14, boat.roofHex && luma(boat.roofHex) > 0.6 ? boat.roofHex : '#d9d6cb', near ? 4 : 2);

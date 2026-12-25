@@ -1,5 +1,5 @@
 """5. Two views have to agree, or one be clear. Writes public/data/extracts/amsterdam/houseboat-looks.json and prints the
-   shares houseboatLook.ts gives the boats nobody photographed. Run forms.ts first.
+   shares houseboatLook.ts gives the boats nobody photographed. Run forms.ts first, and drawn.ts and colours.py apply after.
 Run from the repository root, in the order of the numbers; pictures and working files go to .cache/houseboat-looks/."""
 import json,os,sys,numpy as np,collections
 sys.path.insert(0,os.path.dirname(__file__)); from read import lab
@@ -23,9 +23,9 @@ for k,es in R.items():
   if o: out[k]=o
 head={'version':1,'source':'City of Amsterdam panoramas taken from the water (api.data.amsterdam.nl, tag surface-water, 2016-2021), read by scripts/houseboat-kinds/looks/'}
 # The boats' shapes in the same file come from scripts/houseboat-kinds/shapes.ts and stay.
-shapes=json.load(open('public/data/extracts/amsterdam/houseboat-looks.json')).get('shapes',{})
+old=json.load(open('public/data/extracts/amsterdam/houseboat-looks.json')); shapes,forms=old.get('shapes',{}),old.get('forms',{})
 rows=lambda d:'{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in sorted(d.items()))+'\n}'
-text=json.dumps(head,separators=(',',':'))[:-1]+',\n"looks":'+rows(out)+',\n"shapes":'+rows(shapes)+'}'
+text=json.dumps(head,separators=(',',':'))[:-1]+',\n"looks":'+rows(out)+',\n"shapes":'+rows(shapes)+',\n"forms":'+rows(forms)+'}'
 open('public/data/extracts/amsterdam/houseboat-looks.json','w').write(text+'\n'); print(len(R),len(out),{k:len(v) for k,v in pool.items()})
 rng=np.random.default_rng(1)
 from PIL import Image,ImageDraw

@@ -14,19 +14,26 @@ export interface BoatVolume {
   /** Top of the lower long wall over the water, m; for `lean` the wall at b0 stands `eaves` high and the one at b1 `ridge`. */
   eaves: number; ridge: number;
   roof: RoofForm;
+  /** What stands here once the photo has been read (`settleVolumes`): one floor, a steering house, or two floors. */
+  role?: VolumeRole;
 }
+export type VolumeRole = 'cabin' | 'wheelhouse' | 'upper';
 /** `heading`: compass bearing of +a, degrees, so a frame that comes out the other way round can turn the volumes. */
 export interface BoatShape { heading: number; from: 'height' | 'like'; volumes: BoatVolume[] }
-/** As stored: [heading, 1 when taken from a like boat, a0, a1, b0, b1, eaves, ridge, roof, …] in decimetres. */
+/** As stored: [heading, 1 when taken from a like boat, a0, a1, b0, b1, eaves, ridge, roof, …] in decimetres; `roof` carries the role as well, in threes. */
 export type PackedShape = readonly number[];
 
 const ROOFS: readonly RoofForm[] = ['flat', 'gable', 'lean'];
+const ROLES: readonly (VolumeRole | undefined)[] = [undefined, 'cabin', 'wheelhouse', 'upper'];
 const dm = (v: number) => Math.round(v * 10);
-export const packShape = (s: BoatShape): number[] => [Math.round(s.heading), s.from === 'like' ? 1 : 0, ...s.volumes.flatMap(v => [dm(v.a0), dm(v.a1), dm(v.b0), dm(v.b1), dm(v.eaves), dm(v.ridge), ROOFS.indexOf(v.roof)])];
+export const packShape = (s: BoatShape): number[] => [Math.round(s.heading), s.from === 'like' ? 1 : 0, ...s.volumes.flatMap(v => [dm(v.a0), dm(v.a1), dm(v.b0), dm(v.b1), dm(v.eaves), dm(v.ridge), ROOFS.indexOf(v.roof) + 3 * ROLES.indexOf(v.role)])];
 export function unpackShape(p: PackedShape | undefined): BoatShape | null {
   if (!p || p.length < 9 || (p.length - 2) % 7) return null;
   const volumes: BoatVolume[] = [];
-  for (let i = 2; i < p.length; i += 7) volumes.push({ a0: p[i] / 10, a1: p[i + 1] / 10, b0: p[i + 2] / 10, b1: p[i + 3] / 10, eaves: p[i + 4] / 10, ridge: p[i + 5] / 10, roof: ROOFS[p[i + 6]] ?? 'flat' });
+  for (let i = 2; i < p.length; i += 7) {
+    const role = ROLES[Math.floor(p[i + 6] / 3)];
+    volumes.push({ a0: p[i] / 10, a1: p[i + 1] / 10, b0: p[i + 2] / 10, b1: p[i + 3] / 10, eaves: p[i + 4] / 10, ridge: p[i + 5] / 10, roof: ROOFS[p[i + 6] % 3] ?? 'flat', ...(role ? { role } : {}) });
+  }
   return { heading: p[0], from: p[1] ? 'like' : 'height', volumes };
 }
 /** The volumes in a frame whose +a points along (ux, uy), east and north. */
@@ -99,4 +106,87 @@ export function readShape(grid: readonly (readonly (number | null)[])[], length:
   }
   const area = out.reduce((s, v) => s + (v.a1 - v.a0) * (v.b1 - v.b0), 0);
   return out.length && area > 0.22 * length * width ? out : null;
+}
+
+/** What a photo from the water shows above the main roof (scripts/houseboat-kinds/water-read.json); `open`: a ship with a low hold only. */
+export type BoatTop = 'none' | 'open' | 'wheelhouse' | 'upper';
+export interface BoatReading {
+  hull: 'flat' | 'ship';
+  /** Null for a boat no photo shows: only the heights speak, and only when they are plain. */
+  top: BoatTop | null;
+  /** Which end the raised part stands at along +a: -1, 0 in the middle, 1; null over the whole boat or not known. */
+  end: -1 | 0 | 1 | null;
+  /** The height model's own storey verdict (scripts/houseboat-kinds/storeyLevels.ts). */
+  levels?: number;
+}
+/**
+ * One floor over the water, m, at most: a ship's cabin stands on its deck, an ark may have a cellar in its float.
+ * Nine in ten photographed boats with one roof measure less; the rest had a tree over them.
+ */
+const ONE_FLOOR_M = { ship: 2.8, flat: 4.2 } as const;
+const USUAL_M = { ship: 2.2, flat: 2.7 } as const;
+/** Roofs closer in height than this are one roof. */
+const STEP_M = 0.55;
+
+/**
+ * Settles the measured heights with what the photos show (David, 2026-12-25: "are there that many two-story/multi-level
+ * houseboats?"). The height model sees branches and masts over a boat as roof, so by itself it put a raised part on one
+ * in five boats that have none. Here a boat gets one roof, with lower stretches where they were measured, and a steering
+ * house or a second floor only where the photo shows one.
+ */
+export function settleVolumes(measured: readonly BoatVolume[], length: number, width: number, read: BoatReading): BoatVolume[] {
+  const ship = read.hull === 'ship', kind = ship ? 'ship' : 'flat', cap = ONE_FLOOR_M[kind], end = length / 2 - 0.4;
+  const len = (v: BoatVolume) => v.a1 - v.a0, wall = (v: BoatVolume) => v.roof === 'gable' ? v.eaves : Math.max(v.eaves, v.ridge), mid = (v: BoatVolume) => (v.a0 + v.a1) / 2;
+  // An ark with rooms in its float stands higher; one roof over most of the boat is that, and not a tree.
+  const fits = (v: BoatVolume) => { const most = ship || len(v) < 0.55 * length ? cap : cap + 0.7; return wall(v) <= most && v.ridge <= most + (v.roof === 'gable' ? 1.6 : 0); };
+  // The main roof: the height most of the boat has, among heights one floor can have.
+  const low = measured.filter(v => fits(v) && wall(v) >= 1.6).sort((p, q) => wall(p) - wall(q)), half = low.reduce((s, v) => s + len(v), 0) / 2;
+  let run = 0;
+  const middle = low.find(v => (run += len(v)) >= half);
+  let main = middle ? wall(middle) : USUAL_M[kind];
+  if (ship) main = Math.max(read.top === 'open' ? 1.6 : 2.1, main);
+  if (read.top === 'open') main = Math.min(main, 2.1);
+  const twoFloors = read.top === 'upper' || (read.top === null && !ship && read.levels === 2);
+  const flatAt = (v: BoatVolume, h: number): BoatVolume => ({ ...v, eaves: h, ridge: h, roof: 'flat' });
+  const plain = (v: BoatVolume): BoatVolume => v.roof === 'lean' && Math.abs(v.ridge - v.eaves) > 0.9 ? flatAt(v, main) : v.roof === 'gable' && ship ? flatAt(v, wall(v)) : v;
+  const body: BoatVolume[] = [];
+  for (const v of measured) {
+    if (wall(v) < 1.6 && !ship) continue; // an ark's open deck with things on it
+    // A ship photographed under one roof line has one roof: a tree or a tarpaulin moved the height of a part of it.
+    const tall = !fits(v) || wall(v) > main + STEP_M || (ship && read.top === 'none' && wall(v) >= 1.6), next: BoatVolume = { ...(tall ? flatAt(v, main) : plain(v)), role: 'cabin' }, last = body[body.length - 1];
+    const same = last && next.a0 - last.a1 < 0.6 && (Math.abs(wall(next) - wall(last)) < STEP_M || len(next) < 2.5 || len(last) < 2.5);
+    if (!same) { body.push(next); continue; }
+    const lead = len(last) >= len(next) ? last : next;
+    body[body.length - 1] = { ...lead, a0: last.a0, a1: next.a1, b0: Math.min(last.b0, next.b0), b1: Math.max(last.b1, next.b1) };
+  }
+  const covered = body.reduce((s, v) => s + len(v), 0);
+  if (covered < 0.4 * length) body.splice(0, body.length, { a0: -length * 0.42, a1: length * 0.42, b0: -width / 2, b1: width / 2, eaves: main, ridge: main, roof: 'flat', role: 'cabin' });
+  const from = body[0].a0, to = body[body.length - 1].a1;
+  const atEnd = (a: number) => read.end === null || (read.end === 0 ? Math.abs(a) < 0.3 * length : a * read.end > 0);
+
+  if (twoFloors) {
+    const high = measured.filter(v => (wall(v) >= Math.max(3.6, main + 1.2) || (v.roof === 'gable' && v.ridge >= 4.2)) && v.ridge < 7.5 && len(v) >= 2.5 && atEnd(mid(v)));
+    // Two floors over the whole boat: the stretches the model read lower had their roof hidden.
+    const whole = high.length && read.end === null && read.top === 'upper' && high.reduce((s, v) => s + len(v), 0) < 0.8 * (to - from), tallest = whole ? high.reduce((m, v) => len(v) > len(m) ? v : m) : null;
+    const spans = tallest ? [{ ...tallest, a0: from, a1: to }] : high.length ? high : [{ ...body.reduce((m, v) => len(v) > len(m) ? v : m), ...(read.end === null ? { a0: from, a1: to } : read.end === 0 ? { a0: Math.max(from, -0.22 * length), a1: Math.min(to, 0.22 * length) } : read.end > 0 ? { a0: Math.max(from, to - 0.45 * length), a1: to } : { a0: from, a1: Math.min(to, from + 0.45 * length) }) }];
+    const uppers = spans.map((v): BoatVolume => {
+      // Rooms under a pitched roof: as measured.
+      if (high.length && v.roof === 'gable' && !ship) return { ...v, role: 'upper' };
+      const h = Math.max(ship ? 4 : 4.4, Math.min(high.length ? wall(v) : ship ? 4.3 : 4.9, 6));
+      return { ...v, eaves: h, ridge: h, roof: 'flat', role: 'upper' };
+    });
+    // What is left of the one-floor part beside them.
+    const rest = uppers.reduce<BoatVolume[]>((parts, u) => parts.flatMap(p => [{ ...p, a1: Math.min(p.a1, u.a0) }, { ...p, a0: Math.max(p.a0, u.a1) }].filter(q => len(q) > 0)), body).filter(q => len(q) >= 1.2);
+    return [...rest, ...uppers].sort((p, q) => p.a0 - q.a0);
+  }
+
+  const raised = ship && (read.top === 'wheelhouse' || read.top === null)
+    ? measured.filter(v => len(v) <= 6.2 && wall(v) >= main + (read.top ? 0.45 : 0.65) && wall(v) <= main + (read.top ? 2.6 : 1.5) && (!read.top || atEnd(mid(v)))).sort((p, q) => Math.abs(wall(p) - main - 1.1) - Math.abs(wall(q) - main - 1.1))[0]
+    : undefined;
+  if (!raised && read.top !== 'wheelhouse') return body;
+  // It stands on the main roof line, about a man's chest over it: the glass, not another floor.
+  const l = Math.max(2.2, Math.min(raised ? len(raised) : 3, 0.2 * length, 4.4)), at = Math.max(-end + l / 2 + 0.6, Math.min(end - l / 2 - 0.6, raised ? mid(raised) : (read.end ?? 1) * 0.3 * length));
+  const under = (p: number, q: number) => body.reduce((h, v) => v.a0 < q && v.a1 > p ? Math.max(h, v.ridge) : h, 1.5), here = under(at - 0.3, at + 0.3), beside = under(at - l / 2, at + l / 2);
+  const top = Math.max(beside + 0.6, here + 0.95, Math.min(here + 1.25, raised ? wall(raised) : here + 1.1));
+  return [...body, { a0: at - l / 2, a1: at + l / 2, b0: -width / 2, b1: width / 2, eaves: top, ridge: top, roof: 'flat', role: 'wheelhouse' }];
 }

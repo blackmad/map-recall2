@@ -981,8 +981,12 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 
-- Read per boat from the photos from the water what is still chosen by its id (`houseboatVolumes.ts`): the wall's make, the kind and place of
-  windows. Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
+- **Real windows, roof plants and missed colours for the ~1,900 boats with a clear photo from the water** (backlog, David 2026-12-25: "Put real Boats on the
+  backlog"). Now chosen by the boat's id (`houseboatVolumes.ts`): the wall's make, the kind and place of windows, plants. First missed colour: w266604419 on the
+  Prinsengracht (the long glass strip) is white in the photo, grey-brown in the game. Tokens, from the 25 December readings (Sonnet: colours 510,000 for
+  2,020 photos, hulls and levels about 1.3 million): 2-3 million on Sonnet alone, or 0.3-0.5 million with a free picture model first, plus a guessed
+  0.3-0.5 million on the main model for drawing a read layout. A test of the cheaper models on 50 boats comes first; the full reading waits for David's yes.
+- Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
@@ -992,7 +996,7 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
   (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
   hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
   AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
-- After the stained boards (2026-12-23): 1,109 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
+- After the stained boards (2026-12-23): about 1,000 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
   a boat repainted since shows its old colour. Small private boats along the quays are not drawn yet (reading them from the 2026 aerial).
 - Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
