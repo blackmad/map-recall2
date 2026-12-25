@@ -6,6 +6,7 @@
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --write                   # stamp the parts on building-tiles and bag-tiles
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --check                   # exit 1 unless both tile sets carry exactly these parts
  *   node --import tsx scripts/roof-parts/build-roof-parts.ts --prune                   # drop the parts of pands whose outline changed since, then --write
+ *   node --import tsx scripts/roof-parts/build-roof-parts.ts --close                   # give the parts the wedges between them and the outline, then --write
  *
  * `--faces` comes from read-3dbag.ts. The committed parts file is enough to
  * stamp the tiles again after a tile rebuild. Left with one height, and listed
@@ -16,7 +17,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { packRoofParts, splitRoofParts, unpackRoofParts } from '../../src/canalRecall/roofParts.ts';
+import { closeCorners, packRoofParts, splitRoofParts, unpackRoofParts } from '../../src/canalRecall/roofParts.ts';
 import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 
 const flag = (name: string): string | undefined => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -87,6 +88,22 @@ if (process.argv.includes('--prune')) {
   for (const id of gone) delete file.pands[id];
   writeFileSync(PARTS, gzipSync(JSON.stringify(file), { level: 9 }));
   console.log(`${gone.size} pands back to one height: ${[...gone].join(', ')}`);
+}
+
+if (process.argv.includes('--close')) {
+  const file = readGz<PartsFile>(PARTS), done = new Set<string>();
+  let closed = 0;
+  const failed: string[] = [];
+  for (const tile of tilesOf('building-tiles')) for (const f of readGz<{ features: Feature[] }>(tile).features) {
+    const id = String(f.properties.id), part = file.pands[id], outline = polygonsOf(f.geometry), pieces = part && !done.has(id) ? unpackRoofParts(part.p, part.at) : null;
+    if (!pieces) continue;
+    done.add(id);
+    let next: ReturnType<typeof closeCorners> = null;
+    try { next = closeCorners(outline, pieces); } catch { failed.push(id); }
+    if (next) { part.p = packRoofParts(next, part.at); closed++; }
+  }
+  writeFileSync(PARTS, gzipSync(JSON.stringify(file), { level: 9 }));
+  console.log(`${closed} of ${done.size} pands had ground between their parts and their outline${failed.length ? `; could not read ${failed.join(', ')}` : ''}`);
 }
 
 if (write || check) {

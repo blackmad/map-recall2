@@ -322,10 +322,6 @@
    "reason": "baseline 5.04391,52.31204: ballast 0.05 m over the road"
   },
   {
-   "id": "crossing:rail:rail:98986,-65071",
-   "reason": "baseline 5.04564,52.31113: ballast 0.05 m over the road"
-  },
-  {
    "id": "crossing:rail:subway:-18074,-34254",
    "reason": "baseline 4.87341,52.33901: ballast 0.06 m over the road"
   },
@@ -1278,10 +1274,6 @@
    "reason": "baseline 4.84442,52.38613: road deck 2.81 m over the ballast"
   },
   {
-   "id": "join:tram:-53840,-25967:-53760,-25959",
-   "reason": "baseline 4.82079,52.34651: slope 0.136 > 0.120 (round 46: deckBisect moved this deck's south-track failure here from join:tram:-53940,-25972:-54020,-25974 at 4.82064,52.34650, slope 0.142, 15 m west; the deck's worst slope fell)"
-  },
-  {
    "id": "join:subway:-16107,-33824:-16187,-33829",
    "reason": "baseline 4.87630,52.33940: step 0.17 m; slope 0.090 > 0.075"
   },
@@ -1318,10 +1310,6 @@
    "reason": "baseline 4.83423,52.35215: slope 0.086 > 0.075"
   },
   {
-   "id": "join:tram:2993,-2115:3013,-2110",
-   "reason": "baseline 4.90440,52.36809: slope 0.130 > 0.120"
-  },
-  {
    "id": "crossing:rail:subway:18821,-41613",
    "reason": "baseline 4.92769,52.33235: ballast 2.92 m over the road"
   },
@@ -1332,10 +1320,6 @@
   {
    "id": "join:rail:-102029,16928:-102104,16957",
    "reason": "baseline 4.74989,52.38531: slope 0.053 > 0.045"
-  },
-  {
-   "id": "join:tram:3254,9034:3289,9025",
-   "reason": "baseline 4.90479,52.37817: slope 0.127 > 0.120"
   },
   {
    "id": "join:subway:11372,-24598:11400,-24673",

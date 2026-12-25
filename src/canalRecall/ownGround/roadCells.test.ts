@@ -150,8 +150,11 @@ test('roads-v1 extract: every listed cell file is a valid cell within budget, on
     assert.ok(d.surfaces.length > 0, `${key}: no surfaces`);
     // Mesh follows class where the class fixes it.
     for (const s of d.surfaces) {
-      if (s.c === 'foot' || s.c === 'pedestrian') assert.equal(s.k, 'paving', `${key}: ${s.c} drawn as ${s.k}`);
-      if (s.c === 'cycle') assert.equal(s.k, 'cycle');
+      if (s.c === 'pedestrian') assert.equal(s.k, 'paving', `${key}: ${s.c} drawn as ${s.k}`);
+      // Tiles, or asphalt or gravel for a path through the green.
+      if (s.c === 'foot') assert.ok(s.k === 'paving' || s.k === 'asphalt' || s.k === 'gravel', `${key}: foot drawn as ${s.k}`);
+      // Red, or grey where the paving register says so (road paving, 2026-12-22).
+      if (s.c === 'cycle') assert.ok(s.k === 'cycle' || s.k === 'asphalt', `${key}: cycle drawn as ${s.k}`);
       if (s.c === 'parking') assert.notEqual(s.k, 'cycle');
     }
     // Every kerb vertex lies on some polygon boundary (the cell's or a neighbour's: a kerb at the cell edge follows

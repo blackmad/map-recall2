@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {getSink, poly, put, ringFrame, segBand, setSink, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {getSink, letters, poly, put, ringFrame, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import {balustrade} from '../../src/canalRecall/landmarks/balustrade';
 import {arcFrame, domeProfile} from '../../src/canalRecall/landmarks/roundTower';
 import {openRotunda} from '../../src/canalRecall/landmarks/openRotunda';
@@ -128,12 +127,11 @@ function spandrel(b: BuildingTools, F: Frame, t: number, y0: number, y1: number,
   for (const s of [-0.3, 0, 0.3]) slab(b, F, t + s * w, y0 + 0.1, 0.1, y1 - y0 - 0.2, 0.12, 'sandstone', out);
 }
 
-/** Mixed-case lettering from mixed-case-glyphs.ts, centred at t, bottom at y. */
+/** Mixed-case lettering, centred at t, bottom at y; one label a letter where the colours change. */
 function text(b: BuildingTools, F: Frame, s: string, t: number, y: number, px: number, pxY: number, out: number, col: Col | ((ch: number) => Col)) {
+  if (typeof col !== 'function') { letters(b, F, s, t, y, out, Math.min(px * 1.2, pxY), 0.05, col); return; }
   const total = ([...s].length * 6 - 1) * px;
-  [...s].forEach((ch, i) => {
-    for (const r of glyphRuns(ch, px).runs) slab(b, F, t - total / 2 + i * 6 * px + (r.t0 + r.t1) / 2, y + (r.y0 / px) * pxY, r.t1 - r.t0, pxY, 0.05, typeof col === 'function' ? col(i) : col, out);
-  });
+  [...s].forEach((ch, i) => { if (ch !== ' ') letters(b, F, ch, t - total / 2 + (i * 6 + 2.5) * px, y, out, pxY, 0.05, col(i)); });
 }
 
 /** Segmental-hooded dormer over an axis, its front on the attic plane `o`: a stone box, a two-light window, a dark curved cap. */

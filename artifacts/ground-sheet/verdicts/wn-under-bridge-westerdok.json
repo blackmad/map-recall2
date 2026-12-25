@@ -1,0 +1,18 @@
+{
+ "pair": "wn-under-bridge-westerdok",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "continuous kerbs and clean pavement corners; the other has no kerbs along the red path and loose, jagged paving shards on the brown road at left and on the right edge of the path",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "7d310538e744d0e792436adf9040056e7b8d86b7",
+   "after": "32f8f03e8ea1f66b25ff537b76148199cb7eee29"
+  }
+ ],
+ "answer": "01 1: continuous kerbs and clean pavement corners; the other has no kerbs along the red path and loose, jagged paving shards on the brown road at left and on the right edge of the path"
+}

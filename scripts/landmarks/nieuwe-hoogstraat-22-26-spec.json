@@ -1,0 +1,40 @@
+{
+ "id": "nieuwe-hoogstraat-22-26",
+ "name": "Nieuwe Hoogstraat 22-26",
+ "heightMetres": 15.8,
+ "galleryView": {
+  "yawDeg": 23,
+  "pitchDeg": 10
+ },
+ "bagYear": 1816,
+ "surveyedSource": "BAG pand 0363100012178158 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012178158 Nieuwe Hoogstraat 22; 0363100012178157 Nieuwe Hoogstraat 24; 0363100012182328 Nieuwe Hoogstraat 26 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#33333a",
+  "red": "#7e4f41",
+  "pink": "#2f3036",
+  "sandstone": "#b8a988",
+  "ochre": "#ddd2b8",
+  "blue": "#26282c",
+  "gold": "#a42a22"
+ },
+ "attribution": {
+  "title": "Nieuwe Hoogstraat 22-26",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  293,
+  113
+ ]
+}

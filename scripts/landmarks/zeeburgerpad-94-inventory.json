@@ -1,0 +1,269 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-94",
+ "pand": "0363100012145763",
+ "brief": "scripts/landmarks/zeeburgerpad-94-brief.md",
+ "signature": [
+  "corrugation",
+  "strips",
+  "garage",
+  "entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 20.3,
+   "centre": [
+    4.94572,
+    52.367
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_01005",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corrugation",
+     "kind": "other",
+     "where": "silver steel in horizontal waves over the whole box",
+     "approxSizeM": [
+      20,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01005",
+     "how": "corrugate(), 20 cm from ridge to ridge where the real sheet has about 8"
+    },
+    {
+     "id": "strips",
+     "kind": "window-shape",
+     "where": "two dark window strips over each other under the roof",
+     "approxSizeM": [
+      19.6,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01005",
+     "how": "strips()"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "anthracite garage door and panels under a pale lintel",
+     "approxSizeM": [
+      6.5,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01003",
+     "how": "opening(), slab()"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glass doors under a sloping steel hood",
+     "approxSizeM": [
+      1.8,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01005",
+     "how": "opening(), hood"
+    },
+    {
+     "id": "windows-s",
+     "kind": "other",
+     "where": "two shop windows down to the pavement",
+     "approxSizeM": [
+      7.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01008",
+     "how": "live bays without a door"
+    },
+    {
+     "id": "cars",
+     "kind": "other",
+     "where": "parked car, street signs, weeds",
+     "approxSizeM": [
+      4,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_12-22-09_01005",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-090",
+   "bearing": 90,
+   "lengthM": 20.3,
+   "centre": [
+    4.94588,
+    52.36709
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_01235",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-e",
+     "kind": "other",
+     "where": "three shop windows of the gym",
+     "approxSizeM": [
+      14.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01235",
+     "how": "live bays without a door"
+    },
+    {
+     "id": "names",
+     "kind": "lettering",
+     "where": "Amafitness Studios, Personal Training, Official Hyrox Gym on the glass",
+     "approxSizeM": [
+      1.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01235",
+     "how": "storeSign(); its mark of two leaning As as plain letters"
+    },
+    {
+     "id": "small-print",
+     "kind": "lettering",
+     "where": "list of trainings, sponsor and square code",
+     "approxSizeM": [
+      1.5,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_12-22-09_01235",
+     "skip": {
+      "reason": "too-small",
+      "note": "lines of 6 cm"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-090",
+   "bearing": 90,
+   "lengthM": 4.4,
+   "centre": [
+    4.94585,
+    52.3672
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_12-04-41_02066",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "blind-end",
+     "kind": "other",
+     "where": "set-back end without windows",
+     "approxSizeM": [
+      4.4,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_12-04-41_02066",
+     "how": "corrugate()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-000",
+   "bearing": 0,
+   "lengthM": 19.2,
+   "centre": [
+    4.94571,
+    52.36722
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_000279",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strips-n",
+     "kind": "window-shape",
+     "where": "window strips on both floors, the lower ones two windows long",
+     "approxSizeM": [
+      14,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001983_pano_0001_000279",
+     "how": "strips()"
+    },
+    {
+     "id": "signs-n",
+     "kind": "other",
+     "where": "two small sponsor signs",
+     "approxSizeM": [
+      0.4,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001983_pano_0001_000279",
+     "skip": {
+      "reason": "too-small",
+      "note": "gone or changed since"
+     }
+    },
+    {
+     "id": "quay",
+     "kind": "other",
+     "where": "concrete quay under the wall",
+     "approxSizeM": [
+      19,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001983_pano_0001_000279",
+     "skip": {
+      "reason": "temporary",
+      "note": "the quay is drawn by the canal"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-270",
+   "bearing": 270,
+   "lengthM": 24.7,
+   "centre": [
+    4.94557,
+    52.36712
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_000276",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "west",
+     "kind": "other",
+     "where": "blind steel wall over the blue neighbour",
+     "approxSizeM": [
+      24.7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001983_pano_0001_000276",
+     "how": "corrugate()"
+    }
+   ]
+  }
+ ]
+}

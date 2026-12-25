@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-147-155",
+ "pand": "0363100012171353",
+ "brief": "scripts/landmarks/haarlemmerdijk-147-155-brief.md",
+ "signature": [
+  "necks",
+  "h151-dormers",
+  "h147-side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 11.6,
+   "centre": [
+    4.8849745,
+    52.3837735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 5.8,
+   "centre": [
+    4.8848855,
+    52.3837525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 5.7,
+   "centre": [
+    4.885001,
+    52.3838295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00283",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "necks",
+     "kind": "other",
+     "where": "147 and 149: a pair of neck gables with carved wings, scrolls and rounded tops",
+     "approxSizeM": [
+      11.4,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h151-dormers",
+     "kind": "other",
+     "where": "151-155: two strips of steel french windows between zinc bands that run up into tall dormers",
+     "approxSizeM": [
+      1.8,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "timberWindow, slab"
+    },
+    {
+     "id": "h147-side",
+     "kind": "other",
+     "where": "147: three old side windows with small white panes on the alley",
+     "approxSizeM": [
+      11.5,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "surround"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

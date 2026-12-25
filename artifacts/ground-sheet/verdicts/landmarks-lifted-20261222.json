@@ -1,0 +1,18 @@
+{
+ "pair": "landmarks-lifted-20261222",
+ "sheet": "artifacts/ground-sheet/landmarks-20261222/blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the full stair flight and taller basement stand on the pavement in 2 as in the photo; in 1 the lowest steps and rail post are sunk into the pavement",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "6c039e82d82512e5499cf2ea6e334f8314f15f83",
+   "after": "9bb4c7c9cc3c134dd6d8fd2dc0b09076c289a88b"
+  }
+ ],
+ "answer": "artifacts/ground-sheet/landmarks-20261222/answer.txt"
+}

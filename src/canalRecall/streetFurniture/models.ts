@@ -567,10 +567,20 @@ export const RIDE_BASE_LIFT_M = 0.15;
 /** Container plates in the ride carry a skirt this far below their base, so a plate on a lower carriageway-level spot (a parking strip at 0.03 m) shows a plinth edge, not a gap. */
 export const RIDE_PLATE_SKIRT_M = 0.2;
 
-/** The ride's mesh: the gallery model, plus the plate skirt on containers. */
+/**
+ * Everything else in the ride reaches this far below its base: a lamp post on a flush grass verge (roadVerges.ts), a lawn
+ * or a parking strip stands in the ground, not 12 cm over it. On a pavement the foot is under the paving.
+ */
+export const RIDE_FOOT_M = 0.14;
+
+/** The ride's mesh: the gallery model with its foot in the ground, plus the plate skirt on containers. */
 export function rideModel(id: FurnitureModelId): FurnitureMesh {
   const m = FURNITURE_MODELS[id]();
-  if (!id.startsWith('container')) return m;
+  if (!id.startsWith('container')) {
+    const positions = Float32Array.from(m.positions);
+    for (let k = 2; k < positions.length; k += 3) if (Math.abs(positions[k]) < 0.003) positions[k] = -RIDE_FOOT_M;
+    return { ...m, positions };
+  }
   const b = new Builder(), G = DIMENSIONS.containerBg;
   const hx = id === 'container-bg' ? G.width / 2 + G.baseOut : DIMENSIONS.container.plate / 2, hy = id === 'container-bg' ? G.depth / 2 + G.baseOut : hx;
   b.box(-hx, -hy, -RIDE_PLATE_SKIRT_M, hx, hy, 0, T.containerPlateEdge, false, false);

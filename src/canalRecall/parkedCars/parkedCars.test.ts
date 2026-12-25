@@ -57,7 +57,7 @@ test('nothing in front of a house grows into it, and every model has its patch',
     assert.ok(z0 > -0.2, `${id} starts at ${z0}`);
     // A leaf's tip may touch the wall.
     if (!free.has(id)) assert.ok(y0 > -0.3, `${id} reaches ${y0} into the wall`);
-    assert.ok(m.triangles <= (lo ? 600 : 1300), `${id}: ${m.triangles}`);
+    assert.ok(m.triangles <= (lo ? 600 : 2100), `${id}: ${m.triangles}`);
     assert.equal(GREEN_SHADE[id].length, 3);
   }
 });

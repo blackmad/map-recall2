@@ -193,7 +193,7 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
       const { lines } = await parapetLines(readExtract, opts, reg.at, [reg.id]);
       return [...lines.values()].flatMap(l => l.pieces).reduce((a, l) => a + parapetCrossings(l, () => false).turnM, 0);
     };
-    const t = await turns({}), was = await turns({ capSmooth: false });
+    const t = await turns({}), was = await turns({ capSmooth: false, approachRamps: false }); // the fault stood on the old, short ramps
     check(t === 0, `${reg.id} (survey caps smoothed): railing turns ${t.toFixed(1)} m (0)`);
     check(was >= reg.pinMinM, `${reg.id}: without capSmooth ${was.toFixed(1)} m of turns (>= ${reg.pinMinM}, the pin is live)`);
   }
@@ -241,7 +241,8 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
 export const HOLE_JUNCTIONS: readonly { id: string; label: string; at: [number, number]; maxSunk: number; pinMin?: number; maxAreaM2?: number; pinMinAreaM2?: number }[] = [
   { id: 'OSM7376770', label: 'Ringweg-Noord over the Noordhollandsch Kanaal, east deck end (user 2026-11-14)', at: [4.89927, 52.42386], maxSunk: 1 },
   { id: 'OSM7376548', label: 'Ringweg-Noord, the next deck east (F1b frame)', at: [4.90762, 52.42066], maxSunk: 0, pinMin: 1, maxAreaM2: 25, pinMinAreaM2: 50 },
-  { id: 'OSM7377715', label: 'Coentunnelcircuit', at: [4.87538, 52.4176], maxSunk: 2, pinMin: 10 },
+  // 2 until 2026-12-23, of 46 m2 of long triangles; the same road is now drawn in short ones (DRAPE_MISS_M), so more corners but 3.3 m2. 188 and 52 m2 without holeCarried.
+  { id: 'OSM7377715', label: 'Coentunnelcircuit', at: [4.87538, 52.4176], maxSunk: 85, pinMin: 150, maxAreaM2: 8, pinMinAreaM2: 40 },
   { id: 'OSM323258135', label: 'Jan Evertsenstraat over the Ringweg-West', at: [4.84791, 52.36977], maxSunk: 0, pinMin: 100 },
 ];
 export const JUNCTION_M = 12, JUNCTION_SUNK_M = 0.3;
@@ -279,7 +280,14 @@ export function junctionSunk(st: GroundStore, cell: ReturnType<typeof buildCell>
   for (const layer of JUNCTION_LAYERS) {
     const g = cell.layers[layer], pos = g?.positions, ix = g?.indices;
     if (!pos) continue;
+    // Only the road itself: the foot of a pavement's own side (seamTears.ts `free`, two vertical triangles) lies lower by design.
+    const lies = new Uint8Array(pos.length / 3);
+    if (ix) for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      if (Math.abs((pos[b] - pos[a]) * (pos[c + 1] - pos[a + 1]) - (pos[c] - pos[a]) * (pos[b + 1] - pos[a + 1])) > 1e-9) lies[a / 3] = lies[b / 3] = lies[c / 3] = 1;
+    }
     for (let i = 0; i < pos.length; i += 3) {
+      if (ix && !lies[i / 3]) continue;
       const sunk = sunkAt(pos[i], pos[i + 1], pos[i + 2], true);
       if (sunk) { n++; maxM = Math.max(maxM, sunk); }
     }
@@ -408,7 +416,7 @@ export const TOP_LAYER_SPOTS: readonly { id: string; label: string; at: [number,
   { id: 'BRU0220', label: 'Doelensluis, the notch at the near-left abutment (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetNearDecks', max: 7, pinMin: 35 }, // measured 2026-11-19: 13 / 41; 2026-11-20: 5 / 41
   { id: 'BRU0220', label: 'Doelensluis, the slivers between wet-ground polygons (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetHoles', max: 7, pinMin: 10 }, // measured 2026-11-20: 5 / 12
   // The carriageway polygon crosses the deck's lateral blend; at a 3 m drape edge it lay 12-15 cm under the deck top.
-  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 10 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13
+  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 1 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13; 2026-12-23: 1 left, the finer road triangles (roadSurfaces.ts DRAPE_MISS_M, no switch) hide the rest
   // Skewed asphalt deck polygon: the kit's pale top showed between it and the parapet.
   { id: 'BRU0223', label: 'Oost-Indische Huisbrug, the pale wedge beside the asphalt (935a6807)', at: [4.897653, 52.369923], half: 5, bad: ['deckTop'], flag: 'coveredTopTone', max: 2, pinMin: 9 }, // measured 2026-11-19: 0 / 12
 ];
@@ -569,7 +577,9 @@ export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road
  * Since 2026-12-22 a third fix holds it: the survey has a street under this bridge (surveyedUnder.ts), so the kerb's land
  * is that street and not the bridge's lift (groundCell.ts carryLand). The before turns that off too (`holeStreets: false`).
  */
-export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb); 2026-12-17: 1.05, kerbLevels alone 1.05, both off 4.83
+export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number],
+  /** 130 m up the same quay, where the old build still lifts the kerb (1.05 / 4.45): at `at` the kerb line is cut at the cell's border since 2026-12-22 and lies right either way. */
+  pinAt: [4.89029, 52.38297] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb); 2026-12-17: 1.05, kerbLevels alone 1.05, both off 4.83
 export async function kerbFloat(readExtract: Read, opts: Record<string, boolean>, at: [number, number], half: number): Promise<number> {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
   await st.init();
@@ -601,9 +611,10 @@ export async function floatingDeckEnds(readExtract: Read, opts: Record<string, b
   return buildCell(await st.cellInput(st.cellAt(cx, cy), 0)).stats.bridges.floating.filter(f => f.startsWith(`${id}:`));
 }
 export async function fbNight20261130Regressions(readExtract: Read, check: Check): Promise<void> {
-  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false, holeStreets: false }, k.at, k.half);
+  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false, holeStreets: false, approachRamps: false }, k.pinAt, k.half), there = await kerbFloat(readExtract, {}, k.pinAt, k.half);
   const kerbOnly = await kerbFloat(readExtract, { deckLevelReach: false, holeStreets: false }, k.at, k.half);
   check(now <= k.maxM, `${k.label}: highest kerb/bollard vertex ${now.toFixed(2)} m over the riding surface (<= ${k.maxM})`);
+  check(there <= k.maxM, `${k.label}: 130 m north ${there.toFixed(2)} m (<= ${k.maxM})`);
   check(kerbOnly <= k.maxM, `${k.label}: kerbLevels alone (no deckLevelHeight reach bound, no holeStreets) ${kerbOnly.toFixed(2)} m (<= ${k.maxM})`);
   check(was >= k.pinMinM, `${k.label}: without kerbLevels, the deckLevelHeight reach bound and holeStreets ${was.toFixed(2)} m (>= ${k.pinMinM}, the pin is live)`);
   const b = LAMONG_BRIDGE, ends = await floatingDeckEnds(readExtract, {}, b.at, b.id), before = await floatingDeckEnds(readExtract, { reachDeckWidth: false }, b.at, b.id);

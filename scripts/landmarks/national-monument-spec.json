@@ -27,7 +27,7 @@
       52.37281966395349
     ],
     "northOffsetDegrees": 0,
-    "source": "Current mapped 36.97 m circular podium, exact curved urn wall and pylon/relief base, plus separately mapped lion positions. Native local east/south coordinates; no legacy fitted rectangle. Internal heights and sculpture details approximate."
+    "source": "Current mapped 36.97 m circular podium, exact curved urn wall and pylon/relief base, plus separately mapped lion positions. Native local east/south coordinates; no legacy fitted rectangle. Heights and figure poses read off the 2025 street panoramas."
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -37,6 +37,6 @@
     "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/530906",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free shared-palette reconstruction from the exact mapped podium, curved wall, pylon/relief base and separate lion positions, primary heritage description and Committee photographs. Six concentric steps, pale conical pylon, curved urn wall and original faceted sculpture silhouettes. Internal details approximate; surrounding Dam square and host buildings retained. No downloaded geometry or photo pixels."
+    "modifications": "Original texture-free shared-palette reconstruction from the exact mapped podium, curved wall, pylon/relief base and separate lion positions, primary heritage description and Committee photographs. Six concentric steps, pale conical pylon, curved urn wall with fourteen coats of arms, posed figures, dogs, doves and lions modelled by hand after the 2025 street panoramas; surrounding Dam square and host buildings retained. No downloaded geometry or photo pixels."
   }
 }
