@@ -28,7 +28,7 @@ The next stretches of block D on the four canals, from the most-seen list down, 
 - Window bars are 3 cm (3.5 at most) in every sash or gable light of six panes or more: `paneKinds` in `canal-house.ts`, from David's note on heavy fronts of
   25 December. The older rows built with `canalRow` got them too.
 - Weight: a slab is a whole box, so pilasters and bands carried faces that look into the wall. `withoutBacks` leaves those off (about 5 % a model). The 100
-  models are 13.8 MB, 138 KB and 9,700 triangles on average (41 KB a building); the largest is Prinsengracht 677-693, 415 KB.
+  models are 14.0 MB, 140 KB and 9,700 triangles on average (41 KB a building); the largest is Prinsengracht 677-693, 415 KB.
 - Glass in lofts, attics and step gables stands in a cut opening now (`litBox`, `cut` on a step gable) instead of on the wall.
 - A corner house needs its second street: Prinsengracht 294 has its Berenstraat side with three balconies, Herengracht 211 its long side on the Raadhuisstraat
   with the ivy. The backs of Herengracht 434-446 have plain sashes that no photo shows. `check:blank-walls` found all three.
