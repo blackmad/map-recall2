@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Eighteen newer offices by the Minervahaven
+
+- The Danzigerkade (2, 4, 9, 13, 16, 19, 23, 221), Moermanskkade (301, 401, 500, 600), Archangelkade 22, Rigakade 28 and Koivistokade 54, 56 and 58 were generated blocks: the
+  right outline with the same windows all round. Each has its own model now, read from the city's street photos of 2019-2025. Theater Amsterdam already had a plain model; it is rebuilt.
+- Shared parts are in `scripts/landmarks/glass-office-parts.ts`: `strips` (rows of window bays), `sheet` (a wall and its openings), `glassFloor` (a glass storey on any outline), `posts`.
+- Floors on columns and gateways are open: Theater Amsterdam's canopy, Danzigerkade 13 and 23, Moermanskkade 600, Archangelkade 22 and Koivistokade 56 (`throughPassages` in their specs).
+- Yard sides that no street photo sees repeat the front's rhythm (Koivistokade 54, 56 and 58). Every plain wall seen from a street has its photo in `blank-walls-confirmed.json`.
+- Several builds at once overwrite each other's lines in `signature-landmarks.json` and the model lists: build the whole batch once with `--only=a,b,c` before committing.
+
 ## 2026-12-25: The phone test sends its own results
 
 - David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):

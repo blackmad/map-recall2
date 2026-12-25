@@ -13018,7 +13018,7 @@
         "bronze": "#38393b",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#4a4a48",
-        "concrete": "#8f8d86",
+        "concrete": "#848688",
         "red": "#9a3a34"
       },
       "attribution": {
@@ -13268,13 +13268,13 @@
       "bytes": 77796,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c957a49c779c099c",
+        "sourceHash": "626b01ec9c490252",
         "buildVersion": 2,
         "bytes": 27868,
         "triangles": 1249
       },
       "lod2": {
-        "sourceHash": "c957a49c779c099c",
+        "sourceHash": "626b01ec9c490252",
         "buildVersion": 6,
         "bytes": 6304,
         "triangles": 123
@@ -519534,9 +519534,9 @@
         "slate": "#4a4b4d",
         "bronze": "#77766f",
         "canopyGlass": "#a9b9bd",
-        "stone": "#a3a19a",
-        "concrete": "#8b8880",
-        "gold": "#d8d6cf"
+        "stone": "#97999c",
+        "concrete": "#7f8184",
+        "gold": "#cacccf"
       },
       "attribution": {
         "title": "Danzigerkade 9, concrete offices with long balconies",
@@ -519645,16 +519645,16 @@
         "depthCoverage": 1.0666720072428386
       },
       "triangles": 5950,
-      "bytes": 79000,
+      "bytes": 79004,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "da8a1de2267da0a9",
+        "sourceHash": "c0663deb10b08185",
         "buildVersion": 2,
-        "bytes": 40412,
+        "bytes": 40416,
         "triangles": 2161
       },
       "lod2": {
-        "sourceHash": "da8a1de2267da0a9",
+        "sourceHash": "c0663deb10b08185",
         "buildVersion": 6,
         "bytes": 8396,
         "triangles": 289
@@ -519701,7 +519701,7 @@
         "slate": "#4a4b4d",
         "bronze": "#4c4d4e",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#8e8a82",
+        "concrete": "#818387",
         "red": "#7a6a58"
       },
       "attribution": {
@@ -519794,7 +519794,7 @@
       "bytes": 44252,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "66f70d19276d40c9",
+        "sourceHash": "69a661f63394f647",
         "buildVersion": 6,
         "bytes": 7392,
         "triangles": 244
@@ -519841,7 +519841,7 @@
         "slate": "#4a4b4d",
         "bronze": "#3f4142",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#a09d95",
+        "concrete": "#939598",
         "stone": "#ccd3d3",
         "green": "#6f9a94"
       },
@@ -519955,13 +519955,13 @@
       "bytes": 75788,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ae9f05dd75b597a7",
+        "sourceHash": "7a9527a044af3682",
         "buildVersion": 2,
         "bytes": 41932,
         "triangles": 2189
       },
       "lod2": {
-        "sourceHash": "ae9f05dd75b597a7",
+        "sourceHash": "7a9527a044af3682",
         "buildVersion": 6,
         "bytes": 8628,
         "triangles": 275
@@ -520008,8 +520008,8 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "gold": "#a07c45",
-        "concrete": "#a5a29a"
+        "gold": "#8a6d42",
+        "concrete": "#989a9d"
       },
       "attribution": {
         "title": "Danzigerkade 4, offices with gold floors",
@@ -520241,13 +520241,13 @@
       "bytes": 68556,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "183cd9d6bf8656c7",
+        "sourceHash": "84627216c5af71fd",
         "buildVersion": 2,
         "bytes": 32644,
         "triangles": 1636
       },
       "lod2": {
-        "sourceHash": "183cd9d6bf8656c7",
+        "sourceHash": "84627216c5af71fd",
         "buildVersion": 6,
         "bytes": 10668,
         "triangles": 490
@@ -520295,7 +520295,7 @@
         "bronze": "#6a665d",
         "canopyGlass": "#a9b9bd",
         "red": "#6f675b",
-        "concrete": "#8a8882"
+        "concrete": "#808184"
       },
       "attribution": {
         "title": "Danzigerkade 23, boarded offices on columns",
@@ -520535,13 +520535,13 @@
       "bytes": 76016,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8a0cf065d5435a8e",
+        "sourceHash": "14c31be7c898524e",
         "buildVersion": 2,
         "bytes": 23144,
         "triangles": 981
       },
       "lod2": {
-        "sourceHash": "8a0cf065d5435a8e",
+        "sourceHash": "14c31be7c898524e",
         "buildVersion": 6,
         "bytes": 8204,
         "triangles": 270
@@ -520588,8 +520588,8 @@
         "slate": "#4a4d50",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "stone": "#cdc9c0",
-        "concrete": "#8f8d88",
+        "stone": "#bdbfc3",
+        "concrete": "#858688",
         "green": "#7b7f46"
       },
       "attribution": {
@@ -520946,13 +520946,13 @@
       "bytes": 147108,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "633ffe1e845050de",
+        "sourceHash": "b161e8fe4ff9e937",
         "buildVersion": 2,
-        "bytes": 86416,
+        "bytes": 86420,
         "triangles": 5156
       },
       "lod2": {
-        "sourceHash": "633ffe1e845050de",
+        "sourceHash": "b161e8fe4ff9e937",
         "buildVersion": 6,
         "bytes": 12060,
         "triangles": 506
@@ -520964,7 +520964,10 @@
       "name": "Koivistokade 58, channel glass in a concrete frame",
       "modelUrl": "./models/koivistokade-58.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012247876"
+        "NL.IMBAG.Pand.0363100012247876",
+        "passage:NL.IMBAG.Pand.0363100012247876:1",
+        "passage:NL.IMBAG.Pand.0363100012247876:2",
+        "passage:NL.IMBAG.Pand.0363100012247876:0"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -520999,8 +521002,8 @@
         "slate": "#4a4b4d",
         "bronze": "#4c4d4e",
         "canopyGlass": "#a9b9bd",
-        "stone": "#b3b0a9",
-        "white": "#c6c8c6",
+        "stone": "#a6a8ab",
+        "white": "#bfbfbf",
         "concrete": "#a3a5a4"
       },
       "attribution": {
@@ -521162,10 +521165,10 @@
         "depthCoverage": 1.0026512766730857
       },
       "triangles": 2910,
-      "bytes": 48264,
+      "bytes": 48260,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "1e836c5ae0249158",
+        "sourceHash": "073951e1d6bbc0d1",
         "buildVersion": 6,
         "bytes": 8012,
         "triangles": 208
@@ -521213,8 +521216,8 @@
         "bronze": "#505154",
         "canopyGlass": "#a9b9bd",
         "brick": "#45464a",
-        "stone": "#bcbdba",
-        "concrete": "#8b8983"
+        "stone": "#b4b4b5",
+        "concrete": "#818285"
       },
       "attribution": {
         "title": "Moermanskkade 600-616, dark offices on slanting legs",
@@ -521447,16 +521450,16 @@
         "depthCoverage": 0.7889811769663858
       },
       "triangles": 8840,
-      "bytes": 118940,
+      "bytes": 118944,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c567219b9e479ee5",
+        "sourceHash": "c7ae64e802b2cc4e",
         "buildVersion": 2,
-        "bytes": 78376,
+        "bytes": 78380,
         "triangles": 4801
       },
       "lod2": {
-        "sourceHash": "c567219b9e479ee5",
+        "sourceHash": "c7ae64e802b2cc4e",
         "buildVersion": 6,
         "bytes": 12248,
         "triangles": 439
@@ -521503,8 +521506,8 @@
         "slate": "#5a5b5c",
         "bronze": "#7a7d7f",
         "canopyGlass": "#a9b9bd",
-        "stone": "#b9b7b1",
-        "concrete": "#a5a39d"
+        "stone": "#adaeb1",
+        "concrete": "#9a9b9e"
       },
       "attribution": {
         "title": "Archangelkade 22, stepped white offices",
@@ -521629,16 +521632,16 @@
         "depthCoverage": 0.7318579832510845
       },
       "triangles": 9594,
-      "bytes": 119284,
+      "bytes": 119280,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d5f52b1c41fac8c0",
+        "sourceHash": "ee38906b3aa8b243",
         "buildVersion": 2,
-        "bytes": 58128,
+        "bytes": 58124,
         "triangles": 3715
       },
       "lod2": {
-        "sourceHash": "d5f52b1c41fac8c0",
+        "sourceHash": "ee38906b3aa8b243",
         "buildVersion": 6,
         "bytes": 8484,
         "triangles": 260
@@ -521685,8 +521688,8 @@
         "slate": "#3d3d3e",
         "bronze": "#4a403b",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#a9a49b",
-        "stone": "#c9c5bb"
+        "concrete": "#999ca0",
+        "stone": "#b8bbbf"
       },
       "attribution": {
         "title": "Moermanskkade 301-309, glass offices with dark slabs",
@@ -521863,16 +521866,16 @@
         "depthCoverage": 1.0922478500907944
       },
       "triangles": 10056,
-      "bytes": 130904,
+      "bytes": 130908,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f87147daa29d04bb",
+        "sourceHash": "f94e6b9c1789c502",
         "buildVersion": 2,
         "bytes": 77396,
         "triangles": 5303
       },
       "lod2": {
-        "sourceHash": "f87147daa29d04bb",
+        "sourceHash": "f94e6b9c1789c502",
         "buildVersion": 6,
         "bytes": 10504,
         "triangles": 410
@@ -521884,7 +521887,9 @@
       "name": "Danzigerkade 19-21, concrete frame with a round hole in the roof",
       "modelUrl": "./models/danzigerkade-19.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012076680"
+        "NL.IMBAG.Pand.0363100012076680",
+        "passage:NL.IMBAG.Pand.0363100012076680:1",
+        "passage:NL.IMBAG.Pand.0363100012076680:0"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -521919,8 +521924,8 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#9b9a96",
-        "stone": "#bcbcb8"
+        "concrete": "#929394",
+        "stone": "#b2b3b4"
       },
       "attribution": {
         "title": "Danzigerkade 19-21, concrete frame with a round hole in the roof",
@@ -522040,13 +522045,13 @@
       "bytes": 52488,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4e93e2d9b1fb2343",
+        "sourceHash": "20168704cbf8568a",
         "buildVersion": 2,
         "bytes": 31632,
         "triangles": 1570
       },
       "lod2": {
-        "sourceHash": "4e93e2d9b1fb2343",
+        "sourceHash": "20168704cbf8568a",
         "buildVersion": 6,
         "bytes": 7792,
         "triangles": 233
@@ -522091,9 +522096,9 @@
         "glass": "#5d7480",
         "dark": "#33302f",
         "slate": "#4a4b4d",
-        "bronze": "#542c26",
+        "bronze": "#44261f",
         "canopyGlass": "#a9b9bd",
-        "brick": "#6e4138"
+        "brick": "#573630"
       },
       "attribution": {
         "title": "Danzigerkade 2, rust-red offices with a saw-tooth roof",
@@ -522209,7 +522214,7 @@
       "bytes": 45024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "3bd9f483d2b65221",
+        "sourceHash": "21d3e7a629930057",
         "buildVersion": 6,
         "bytes": 9104,
         "triangles": 294
@@ -522254,11 +522259,11 @@
         "glass": "#66787f",
         "dark": "#3a3733",
         "slate": "#4a4b4d",
-        "bronze": "#6a5d50",
+        "bronze": "#585149",
         "canopyGlass": "#a9b9bd",
-        "stone": "#a49f94",
-        "greyBrick": "#7b7a77",
-        "red": "#857360"
+        "stone": "#94979c",
+        "greyBrick": "#747476",
+        "red": "#70665b"
       },
       "attribution": {
         "title": "Danzigerkade 221-227, tall windows between brown panels",
@@ -522366,13 +522371,13 @@
       "bytes": 59796,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "02c5cc437ab62b2f",
+        "sourceHash": "ac673451eb0a1fcd",
         "buildVersion": 2,
         "bytes": 38984,
         "triangles": 1963
       },
       "lod2": {
-        "sourceHash": "02c5cc437ab62b2f",
+        "sourceHash": "ac673451eb0a1fcd",
         "buildVersion": 6,
         "bytes": 9120,
         "triangles": 255
@@ -522419,8 +522424,8 @@
         "slate": "#6d6e6e",
         "bronze": "#77797a",
         "canopyGlass": "#a9b9bd",
-        "stone": "#cfcdc8",
-        "concrete": "#b9b8b3"
+        "stone": "#c2c4c6",
+        "concrete": "#aeafb1"
       },
       "attribution": {
         "title": "Moermanskkade 500-516, stacked white glass boxes",
@@ -522504,13 +522509,13 @@
       "bytes": 76944,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4bca51aa2724b868",
+        "sourceHash": "015a9d0bfd03280f",
         "buildVersion": 2,
         "bytes": 49028,
         "triangles": 3038
       },
       "lod2": {
-        "sourceHash": "4bca51aa2724b868",
+        "sourceHash": "015a9d0bfd03280f",
         "buildVersion": 6,
         "bytes": 7384,
         "triangles": 197
@@ -522522,7 +522527,10 @@
       "name": "Rigakade 28-30, builders' merchant hall",
       "modelUrl": "./models/rigakade-28.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012239475"
+        "NL.IMBAG.Pand.0363100012239475",
+        "passage:NL.IMBAG.Pand.0363100012239475:0",
+        "passage:NL.IMBAG.Pand.0363100012239475:1",
+        "passage:NL.IMBAG.Pand.0363100012239475:2"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -522558,7 +522566,7 @@
         "bronze": "#6a6c6d",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#8c8d8d",
-        "concrete": "#a4a5a4",
+        "concrete": "#9e9e9e",
         "blue": "#3e5a7e",
         "stone": "#c4c6c5"
       },
@@ -522656,7 +522664,7 @@
       "bytes": 25592,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "f1231b339ffb6574",
+        "sourceHash": "8bbadb39fea42439",
         "buildVersion": 6,
         "bytes": 7020,
         "triangles": 194
@@ -522668,7 +522676,10 @@
       "name": "Koivistokade 54, dark brick with fins",
       "modelUrl": "./models/koivistokade-54.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012239974"
+        "NL.IMBAG.Pand.0363100012239974",
+        "passage:NL.IMBAG.Pand.0363100012239974:2",
+        "passage:NL.IMBAG.Pand.0363100012239974:0",
+        "passage:NL.IMBAG.Pand.0363100012239974:1"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -522704,7 +522715,7 @@
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
         "brick": "#47464a",
-        "concrete": "#a8a9a8"
+        "concrete": "#a2a2a2"
       },
       "attribution": {
         "title": "Koivistokade 54, dark brick with fins",
@@ -522860,7 +522871,7 @@
       "bytes": 27680,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "97cb8bed00f4518e",
+        "sourceHash": "d80ff75b4eb4af2c",
         "buildVersion": 6,
         "bytes": 6012,
         "triangles": 116
@@ -522872,7 +522883,9 @@
       "name": "Koivistokade 56, leaning glass over an open car park",
       "modelUrl": "./models/koivistokade-56.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012241970"
+        "NL.IMBAG.Pand.0363100012241970",
+        "passage:NL.IMBAG.Pand.0363100012241970:1",
+        "passage:NL.IMBAG.Pand.0363100012241970:2"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -522909,7 +522922,7 @@
         "canopyGlass": "#a9b9bd",
         "red": "#8a3236",
         "green": "#75764a",
-        "concrete": "#8f8d88"
+        "concrete": "#858688"
       },
       "attribution": {
         "title": "Koivistokade 56, leaning glass over an open car park",
@@ -523033,7 +523046,7 @@
       "bytes": 38272,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "9659c21fff59798a",
+        "sourceHash": "d85f3cf2cf56dd9d",
         "buildVersion": 6,
         "bytes": 5448,
         "triangles": 85
