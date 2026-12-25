@@ -611,6 +611,8 @@
     "check:under-rail-edges": "node --import tsx scripts/own-ground/check-under-rail-edges.ts",
     "stage:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts",
     "check:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts --check",
+    "build:rail-strips": "node --max-old-space-size=5000 --import tsx scripts/own-ground/build-rail-strips.ts",
+    "check:rail-strips": "node --import tsx scripts/own-ground/build-rail-strips.ts --check",
     "build:flush-verges": "node --import tsx scripts/own-ground/build-flush-verges.ts",
     "check:loading-ground": "node --import tsx scripts/own-ground/check-loading-ground.ts",
     "check:flush-verges": "node --import tsx scripts/own-ground/build-flush-verges.ts --check",

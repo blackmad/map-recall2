@@ -748,6 +748,10 @@ function coverCuts(w: LocalWay, band: Band, index: RoadIndex): [number, number][
   for (let s = 0; s <= total; s += 1) {
     const t = Math.min(s, total), p = pointAt(w.points, st, t), q = pointAt(w.points, st, Math.min(total, t + 0.5)), r = pointAt(w.points, st, Math.max(0, t - 0.5));
     const nl = leftOf(dirOf(r, q));
+    // A side band (pavement, side path) of a street whose own axis lies on the survey here: the surveyed street has its own
+    // pavement, so what the band still shows beside it is the drawn line's offset, not a pavement (Prinseneiland, 52.38516,
+    // 4.88652, note 365ab938: the line runs 2.8 m beside the street and its pavement came out as a second path into a wall).
+    if (band.offset !== 0 && index.classAt(p[0], p[1], bridge) !== null) { cuts.push([s - 0.5, s + 0.5]); continue; }
     // The axis and the lines a sixth and a third of the width either side: a band whose axis runs in a survey gap
     // beside a polygon (De Clercqstraat's east arm, between the tram rijbaan and the fietspad) is not drawn half over it.
     if ([0, 1 / 6, -1 / 6, 1 / 3, -1 / 3].some(k => index.classAt(p[0] + nl[0] * (band.offset + k * band.width), p[1] + nl[1] * (band.offset + k * band.width), bridge) !== null)) cuts.push([s - 0.5, s + 0.5]);

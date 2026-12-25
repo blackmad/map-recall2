@@ -892,9 +892,34 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const ownDeck = (k: number): HeightFn | null => {
     if (!input.deckHeightFor || index.records[k].h < 1) return null;
     let f = ownDecks.get(k);
-    if (f === undefined) { const { flat, tris } = index.flatOf(k), own = input.deckHeightFor(flat, tris); ownDecks.set(k, f = own && memoHeight(own)); }
+    if (f === undefined) {
+      const { flat, tris } = index.flatOf(k);
+      let own = input.deckHeightFor(flat, tris);
+      // The survey cuts one path over a bridge into pieces. A piece that lies wholly under a higher bridge shows no jump of
+      // its own, the path it is part of does (the Eenhoornsluis cycle bridge, 52.382463, 4.889924: 7 m of it lay on the
+      // Haarlemmer Houttuinen above, notes 76b10d46 and 8dcca1ef).
+      const mates = own ? [] : deckMates(k);
+      if (mates.length) {
+        const all = [...flat], at = [...tris];
+        for (const j of mates) { const m = index.flatOf(j), base = all.length / 2; for (const v of m.flat) all.push(v); for (const t of m.tris) at.push(t + base); }
+        own = input.deckHeightFor(all, at);
+      }
+      ownDecks.set(k, f = own && memoHeight(own));
+    }
     return f;
   };
+  /** The deck polygons of the same class and level that share an edge (two corners) with this one. */
+  let deckCorners: Map<string, number[]> | null = null;
+  const cornerKey = (p: Vec2) => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+  function deckMates(k: number): number[] {
+    if (!deckCorners) {
+      deckCorners = new Map();
+      for (let j = 0; j < index.records.length; j++) if (index.records[j].h >= 1) for (const p of index.ringsOf(j)[0] ?? []) { const key = cornerKey(p), list = deckCorners.get(key); if (!list) deckCorners.set(key, [j]); else if (!list.includes(j)) list.push(j); }
+    }
+    const rec = index.records[k], shared = new Map<number, number>();
+    for (const p of index.ringsOf(k)[0] ?? []) for (const j of deckCorners.get(cornerKey(p)) ?? []) if (j !== k && index.records[j].h === rec.h && index.drawClass(j) === index.drawClass(k)) shared.set(j, (shared.get(j) ?? 0) + 1);
+    return [...shared].filter(([, n]) => n >= 2).map(([j]) => j).sort((a, b) => a - b);
+  }
   /** A bridge kerb's: its polygons' own deck where every deck polygon beside it has one. */
   const ownDeckAt = (x: number, y: number): HeightFn | null => {
     if (!input.deckHeightFor) return null;
