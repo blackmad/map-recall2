@@ -2,6 +2,16 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Five shop names brought up to date",
+      "text": "Five shops that had changed hands still showed their old name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) and Samsoe Samsoe (Utrechtsestraat 34).",
+      "where": [4.875348, 52.367976],
+      "images": [
+        { "src": "whats-new/2026-12-25-shop-tenants-before.jpg", "alt": "A deli on the Kinkerstraat lettered SILKTHAI", "caption": "Kinkerstraat 21 — Before", "guard": { "target": [0.55, 0.15, 0.36, 0.22] } },
+        { "src": "whats-new/2026-12-25-shop-tenants-after.jpg", "alt": "The same front lettered SALUMERIA, with deli goods in the window", "caption": "Kinkerstraat 21 — After" }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
