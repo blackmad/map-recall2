@@ -9,7 +9,8 @@
  *     --five-floor=<n> wait while this much or less of the five-hour limit is left (default 5)     --first=<n> only the first n of the queue
  *     --model=gemini-4-neon-low --per=5 --at-once=2 --max=<pictures>
  *
- * The limits are shared with other work. A file limits.json in --dir, {"week": 39, "five": 65}, overrides the two floors while it runs.
+ * The limits are shared with other work. A file limits.json in --dir, {"week": 39, "five": 65, "per": 10}, overrides
+ * the two floors and the photos a call while it runs. The briefs are read afresh for every call, so those can be changed too.
  *
  * A kind other than front is asked with its own <kind>-brief.md and <kind>-schema.json beside this file (panes: window panes of old houses).
  *
@@ -45,10 +46,10 @@ const todo = queue.slice(0, FIRST).filter(i => !had.has(`${i.kind} ${idOf(i)}`) 
 let next = 0, answered = 0, failed = 0, waits = 0, over = '', limits: Awaited<ReturnType<typeof left>> = null, looked = 0, asking: Promise<void> = Promise.resolve();
 const state = (now: string) => fs.writeFileSync(at('state.json'), JSON.stringify({now, pid: process.pid, at: new Date().toISOString(), answered, had: had.size, todo: todo.length, failed, limits}));
 
-/** The two floors as they are now: limits.json, when there, goes over the arguments. */
-function floors(): {week: number; five: number} {
+/** The floors and the photos a call as they are now: limits.json, when there, goes over the arguments. */
+function floors(): {week: number; five: number; per: number} {
   const f = fs.existsSync(at('limits.json')) ? JSON.parse(fs.readFileSync(at('limits.json'), 'utf8')) : {};
-  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE)};
+  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE), per: Number(f.per ?? PER)};
 }
 /** Holds or ends the run: PAUSE and STOP files, the disk, the limits. False when it is over. */
 async function mayGo(): Promise<boolean> {
@@ -82,8 +83,8 @@ async function batch(items: Item[]) {
 }
 async function worker() {
   while (next < todo.length && await mayGo()) {
-    const kind = todo[next].kind, items: Item[] = [];
-    while (items.length < PER && todo[next]?.kind === kind) items.push(todo[next++]);
+    const kind = todo[next].kind, per = floors().per, items: Item[] = [];
+    while (items.length < per && todo[next]?.kind === kind) items.push(todo[next++]);
     state('reading');
     for (let go = 0; go < 2; go++) try { await batch(items); failed = 0; waits = 0; break; } catch (e) {
       failed++; say(`${kind} ${idOf(items[0])}: failed, ${String(e).slice(0, 300)}`);
