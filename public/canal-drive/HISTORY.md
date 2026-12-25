@@ -17,6 +17,13 @@ the bridge turned up at the notes of the Haarlemmer Houttuinen ("why still look 
 - **A bridge took the bricks of the street below.** Paving looks were found by position alone, so a bridge over a parking bay with known bricks was drawn in those.
   `crossingLevel` (paving/applyLooks.ts) reads off the triangles which of the two lies above. At least 7,300 m² of street at 99 spots, counted in the 54 squares measured, the likeliest among them.
 - **Left:** at Tussen de Bogen the pavement beside the ramp is still a heap where a wall stands (TODO).
+## The site fits its host again: street tiles in packs (2026-12-25)
+
+- **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.
+- Road covers, bins, leaves on fronts, hanging lights and bollards were 1,617 files, many under 200 bytes. They are 191 now: sixteen tiles (4 by 4) to a pack
+  (`parkedCars/tilePacks.ts`; an index with `pack` says so, and a set of single tiles still loads). The builders write packs through `scripts/street-life/write-tiles.ts`.
+- `firebase.json` keeps two extracts off the site that the ride does not fetch: `bag-facts` (nothing reads it in the browser) and `open-ground-v1` (v2 replaced it; `?openGroundClip=0` finds nothing on the live site).
+- `npm run check:site-files`, in the gate, fails before a deploy would.
 
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
