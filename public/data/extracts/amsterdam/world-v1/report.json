@@ -329,15 +329,15 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350796,
-  "pipelineMs": 13137,
-  "roofMs": 33,
+  "pipelineMs": 12396,
+  "roofMs": 31,
   "hiddenIds": 8859,
   "hiddenPlaced": 8636,
   "against": {
     "dir": "public/data/extracts/amsterdam/world-v1",
     "referenceFormat": 5,
     "globalInputsMatch": false,
-    "coversMatch": false,
+    "coversMatch": true,
     "hideCompared": 0,
     "compared": 0,
     "buildings": 0,
@@ -973,24 +973,24 @@
     "sha256": "f3fcb68126b7a0803cae9293c27e23d8ddcefaf5757e3167c85da5ebde50b821"
   },
   "bytes": {
-    "writtenRaw": 26526632,
-    "writtenGz": 12314818,
-    "maxCellGz": 245097,
-    "allCellsGz": 12314818,
+    "writtenRaw": 26530833,
+    "writtenGz": 12316628,
+    "maxCellGz": 245288,
+    "allCellsGz": 12316628,
     "stringsGz": 25090,
-    "cityTotalGz": 12339908,
+    "cityTotalGz": 12341718,
     "perStream": {
       "STRS": {
-        "raw": 1404897,
-        "gz": 638683
+        "raw": 1405447,
+        "gz": 638856
       },
       "FOOT": {
         "raw": 10922047,
         "gz": 5695758
       },
       "STYL": {
-        "raw": 12547972,
-        "gz": 5206588
+        "raw": 12551623,
+        "gz": 5208182
       },
       "ROOF": {
         "raw": 603,
@@ -998,15 +998,15 @@
       },
       "GRP": {
         "raw": 1569172,
-        "gz": 615600
+        "gz": 615597
       },
       "HIDE": {
         "raw": 52488,
-        "gz": 34281
+        "gz": 34295
       },
       "SHEL": {
-        "raw": 340415173,
-        "gz": 108560704
+        "raw": 340423915,
+        "gz": 108561055
       },
       "SHL1": {
         "raw": 6863711,
@@ -1017,22 +1017,22 @@
   "shells": {
     "look": "photo",
     "cells": 603,
-    "kept": 598,
-    "baked": 5,
-    "groupsBaked": 9,
+    "kept": 0,
+    "baked": 603,
+    "groupsBaked": 295,
     "jobs": 4,
-    "bakeCode": "62381ad7503101c5c6fa57341fcf3a76",
+    "bakeCode": "52d904d41df34fda2130ab5f146c9ccd",
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 14077416,
+    "coarseTriangles": 14077637,
     "farPrisms": 280230,
-    "wallMs": 68896,
+    "wallMs": 201848,
     "shelGzMedian": 55909,
-    "shelGzMax": 3019927,
-    "shelGzTotal": 108570421,
+    "shelGzMax": 3019900,
+    "shelGzTotal": 108570769,
     "farGzMedian": 2335,
     "farGzMax": 70949,
     "farGzTotal": 4808617
   },
-  "ms": 103188
+  "ms": 235588
 }
