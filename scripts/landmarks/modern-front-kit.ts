@@ -83,6 +83,7 @@ export function flushFaces(b: BuildingTools) {
 
 /** `bar`: the width of mullions, transoms and glazing bars (default 6 cm; heavier timber frames ~9-10 cm). */
 export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Col; back?: Col | null; edge?: number; bars?: number[]; sill?: Col | false; colsAt?: number[]; bar?: number;
+  /** the meeting rail's thickness: the glazing bar at half height of an even number of `rows` (absent: `bar`) */ mid?: number;
   /** the reveal's colour (absent: the wall's); lane blocks-spaarndam-20261206, the cream sides of De Bazel's loggias */ reveal?: Col;
   /** the glazing bars' colour (cols, rows, bars; absent: `frame`); lane blocks-leliman-tugela-20261207, Leliman's white sashes
    * inside ochre outer frames */ barCol?: Col;
@@ -109,7 +110,7 @@ export function opening(b: BuildingTools, F: Face, t: number, y: number, w: numb
   }
   const cols = o.cols ?? 1, rows = o.rows ?? 1, bw = o.bar ?? 0.06, bc = o.barCol ?? frame;
   for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => w * (k + 1) / cols)) ledgeStrip(b, F.f, t - w / 2 + at, y + fw, bw, h - 2 * fw, d, bc, out);
-  for (let k = 1; k < rows; k++) ledgeStrip(b, F.f, t, y + h * k / rows - bw / 2, w - 2 * fw, bw, d, bc, out);
+  for (let k = 1; k < rows; k++) { const bh = o.mid && 2 * k === rows ? o.mid : bw; ledgeStrip(b, F.f, t, y + h * k / rows - bh / 2, w - 2 * fw, bh, d, bc, out); }
   for (const yb of o.bars ?? []) ledgeStrip(b, F.f, t, y + yb - bw / 2, w - 2 * fw, bw, d, bc, out);
   if (o.sill) slab(b, F.f, t, y - 0.07, w + 0.1, 0.07, 0.1, o.sill);
 }
@@ -127,7 +128,8 @@ function partJoinery(b: BuildingTools, F: Face, t: number, y: number, w: number,
   }
   const cols = o.cols ?? 1, rows = o.rows ?? 1, bw = o.bar ?? 0.06, bc = o.barCol ?? frame;
   for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => part.w * (k + 1) / cols)) strip(L + at - bw / 2, L + at + bw / 2, y + fw, h - 2 * fw, bc);
-  for (const yb of [...Array.from({length: rows - 1}, (_, k) => h * (k + 1) / rows), ...(o.bars ?? [])]) strip(L + fw, R - fw, y + yb - bw / 2, bw, bc);
+  for (let k = 1; k < rows; k++) { const bh = o.mid && 2 * k === rows ? o.mid : bw; strip(L + fw, R - fw, y + h * k / rows - bh / 2, bh, bc); }
+  for (const yb of o.bars ?? []) strip(L + fw, R - fw, y + yb - bw / 2, bw, bc);
   if (o.sill) slab(b, F.f, t, y - 0.07, w + (part.ends[0] ? 0 : 0.05) + (part.ends[1] ? 0 : 0.05), 0.07, 0.1, o.sill);
 }
 

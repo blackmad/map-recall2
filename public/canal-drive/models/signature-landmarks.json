@@ -380438,19 +380438,19 @@
         "depthCoverage": 0.5409831146024309
       },
       "triangles": 17946,
-      "bytes": 256552,
+      "bytes": 256460,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "71cbc4b83144a406",
+        "sourceHash": "dc8e04faaaf9a2b3",
         "buildVersion": 2,
-        "bytes": 81812,
-        "triangles": 4071
+        "bytes": 82492,
+        "triangles": 4077
       },
       "lod2": {
-        "sourceHash": "71cbc4b83144a406",
+        "sourceHash": "dc8e04faaaf9a2b3",
         "buildVersion": 6,
-        "bytes": 18268,
-        "triangles": 599,
+        "bytes": 18316,
+        "triangles": 600,
         "cap": 600
       }
     },
@@ -380952,19 +380952,19 @@
         "depthCoverage": 1.0114923109088028
       },
       "triangles": 18301,
-      "bytes": 272000,
+      "bytes": 272104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5587ff3b5137caab",
+        "sourceHash": "a7853d21d7510a0b",
         "buildVersion": 2,
-        "bytes": 100524,
+        "bytes": 100992,
         "triangles": 4099
       },
       "lod2": {
-        "sourceHash": "5587ff3b5137caab",
+        "sourceHash": "a7853d21d7510a0b",
         "buildVersion": 6,
-        "bytes": 26476,
-        "triangles": 1037
+        "bytes": 26420,
+        "triangles": 1036
       }
     },
     "oude-waal-13-16": {
@@ -384461,19 +384461,19 @@
         "depthCoverage": 0.6990204237203682
       },
       "triangles": 12842,
-      "bytes": 181808,
+      "bytes": 181852,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7d48105cd08908d8",
+        "sourceHash": "c96abffdb390bd12",
         "buildVersion": 2,
-        "bytes": 62344,
+        "bytes": 63016,
         "triangles": 2775
       },
       "lod2": {
-        "sourceHash": "7d48105cd08908d8",
+        "sourceHash": "c96abffdb390bd12",
         "buildVersion": 6,
-        "bytes": 15844,
-        "triangles": 537
+        "bytes": 15808,
+        "triangles": 538
       }
     },
     "weteringschans-165": {
