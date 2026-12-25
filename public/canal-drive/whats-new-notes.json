@@ -2795,6 +2795,53 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Real shop fronts under the viaduct",
+      "text": "The last 31 shops under the railway by the Haarlemmer Houttuinen stood in plain brick boxes. They now have the fronts from the street photos: concrete frames, posters and stepped beams on the street, and long windows between pale panels on the water side, with rooms behind the glass.",
+      "where": [
+        4.88484,
+        52.38505
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-viaduct-street-before.jpg",
+          "alt": "Dark shop windows in brown brick boxes under the railway",
+          "caption": "Haarlemmer Houttuinen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-street-after.jpg",
+          "alt": "Pale concrete and glass fronts under the railway",
+          "caption": "Haarlemmer Houttuinen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-north-before.jpg",
+          "alt": "Brown brick boxes with house windows under the railway",
+          "caption": "The north side — Before",
+          "guard": {
+            "target": [
+              0,
+              0.05,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-north-after.jpg",
+          "alt": "Pale concrete and glass fronts under the railway",
+          "caption": "The north side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [

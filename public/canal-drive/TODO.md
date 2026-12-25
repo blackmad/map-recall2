@@ -387,21 +387,20 @@ Free for Antigravity:
 - Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test
   counts green over 10 cm above the relief).
 - **Landed in #542 (Wave 9):** narrow-neck splitting and `<0.5 m` sub-cell barrier support in `greenBeds.ts` (with regressions in `greenBeds.test.ts`), lifting Haarlemmer Houttuinen (`local -799.1, 1378.6`) as well as the small beds behind narrow paving strips at `4.888243,52.382472` and `4.889526,52.380163`.
-## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
+## Shops in viaduct arches: what is left (2026-12-19, updated 2026-12-25) — HISTORY "Shops set in De Bogen's arches"
 
-- 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
-  over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
-  one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
+- At the eastern passage (4.8886,52.3833) railBridge.ts draws red brick arches in front of unit 12169277, whose front is built behind them. The photos show
+  concrete beams on pairs of round columns, about one pair every 14 m along the whole water side ("Fix the ground and viaducts" has it on its list).
+- The Oostertoegang has no registered unit. The new fronts on the alley between the two rows are a guess: no panorama goes there.
 - 26 of the 49 fronts have no shop in our data, so no name, and none has an interior. Tenants move: the 2022 photo shows Het Ei van
   Ubachs where the data has Unrobe (4.88731,52.38377). The photos
   show small varied decals low on the side panes; ours are one large white face on a band over the doors, with a bar the photos lack.
 - railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
   each; the bays hide it except at the western units.
 - The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
-- West of the road through the viaduct (4.8850,52.3850) the five wide units are brick boxes with house windows; the photos show square
-  concrete frames with glass and shutters, and stepped beams under the deck. The one brick arch just west of the road is not drawn.
+- The one brick arch just west of the road through the viaduct (4.8850,52.3850) is not drawn.
 - The brick is redder than in the photos, and the tall pale parapet over the arches is missing.
-- After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
+- After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`, then `build-viaduct-fronts.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2)

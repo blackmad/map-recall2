@@ -71,6 +71,7 @@ import { prewarWall } from './look/prewarWalls.js';
 import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf, houseNear } from './look/annexes.js';
 import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
+import { VIADUCT_FRONT_HEX, viaductFrontsOf } from './viaductFronts.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -842,8 +843,24 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.parapetM = undefined;
     building.setbackCrown = false;
   }
-  if (p.underViaduct) setInArch(building, id);
+  if (p.underViaduct) { setInArch(building, id); setUnderViaduct(building, id, roofBase + 3); }
   return building;
+}
+
+/** A unit under the viaduct without an arch of its own (viaductFronts.ts): bare pale walls, the photographed fronts on its open sides. */
+function setUnderViaduct(building: MeshBuilding, id: string, flatLayer: number): void {
+  const fronts = viaductFrontsOf(id);
+  if (!fronts) return;
+  const f = building.retailFront, name = f?.word, letters = retailLogoLayer(), word = f?.chain?.word ?? f?.word;
+  building.viaductFronts = {
+    fronts: fronts.map(q => ({ ...q, a: fromLocal(...q.a), b: fromLocal(...q.b) })),
+    ...(archRoomsOn() ? { tenant: { template: f?.template ?? 'famServices', ...(word ? { word } : {}) } } : {}),
+    ...(name && letters !== null ? { name, letters } : {}),
+  };
+  building.bare = true; building.plainWalls = false; building.wallHex = VIADUCT_FRONT_HEX.panel; building.plainLayer = flatLayer;
+  building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.layoutScale = undefined;
+  building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
+  building.extras = false;
 }
 
 /** A shop in a brick viaduct's arch (archUnits.ts): its box steps back behind the viaduct's face and the glazed bay is its front. */
