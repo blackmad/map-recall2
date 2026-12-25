@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Seven shop names brought up to date",
+      "text": "Seven shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34), Balenciaga (P.C. Hooftstraat 99) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
+      "where": [
+        4.875348,
+        52.367976
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-tenants-before.jpg",
+          "alt": "A deli on the Kinkerstraat lettered SILKTHAI",
+          "caption": "Kinkerstraat 21 — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.15,
+              0.36,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-tenants-after.jpg",
+          "alt": "The same front lettered SALUMERIA, with deli goods in the window",
+          "caption": "Kinkerstraat 21 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "39 hidden shops open again",
       "text": "Where a house was modelled by hand, its shop front could vanish behind dark windows, like Six and Sons and Gems by Shy on the Haarlemmerdijk. 39 of these houses now show their shops again, with sign, window and room. The rest follow.",
       "where": [
@@ -1153,35 +1182,6 @@
     },
     {
       "date": "2026-12-25",
-      "title": "Six shop names brought up to date",
-      "text": "Six shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
-      "where": [
-        4.875348,
-        52.367976
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-shop-tenants-before.jpg",
-          "alt": "A deli on the Kinkerstraat lettered SILKTHAI",
-          "caption": "Kinkerstraat 21 — Before",
-          "guard": {
-            "target": [
-              0.55,
-              0.15,
-              0.36,
-              0.22
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-shop-tenants-after.jpg",
-          "alt": "The same front lettered SALUMERIA, with deli goods in the window",
-          "caption": "Kinkerstraat 21 — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
@@ -2037,48 +2037,6 @@
         {
           "src": "whats-new/2026-12-23-empty-column-after.jpg",
           "alt": "The same house with four full columns of windows",
-          "caption": "After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Paint on the herring stall",
-      "text": "The back of Stubbe's Haring by the Haarlemmersluis was a blank white box. It now has the big red letters and tags that cover it in the street.",
-      "where": [
-        4.8942388,
-        52.3790635
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-stubbes-haring-before.jpg",
-          "alt": "A plain white stall on a bridge",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-stubbes-haring-after.jpg",
-          "alt": "The same stall with big red painted letters and tags",
-          "caption": "After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "The long block on the Eendrachtstraat",
-      "text": "It was a dark brick house with one long gym in it. Now it is the real 1993 block, with corner towers, round arches, a stack of round balconies, and Happy Bodies and Vidvast each in their own half.",
-      "where": [
-        4.888165,
-        52.344617
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-eendrachtstraat-before.jpg",
-          "alt": "A plain dark red house with a row of gym windows",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-eendrachtstraat-after.jpg",
-          "alt": "A brick corner tower with wide white windows over a round arch",
           "caption": "After"
         }
       ]
@@ -5851,6 +5809,48 @@
           "src": "whats-new/2026-12-23-large-shop-bays-after.jpg",
           "alt": "The same block with lettered, lit shop fronts",
           "caption": "Hoofdweg 578-720 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Paint on the herring stall",
+      "text": "The back of Stubbe's Haring by the Haarlemmersluis was a blank white box. It now has the big red letters and tags that cover it in the street.",
+      "where": [
+        4.8942388,
+        52.3790635
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stubbes-haring-before.jpg",
+          "alt": "A plain white stall on a bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-stubbes-haring-after.jpg",
+          "alt": "The same stall with big red painted letters and tags",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The long block on the Eendrachtstraat",
+      "text": "It was a dark brick house with one long gym in it. Now it is the real 1993 block, with corner towers, round arches, a stack of round balconies, and Happy Bodies and Vidvast each in their own half.",
+      "where": [
+        4.888165,
+        52.344617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-eendrachtstraat-before.jpg",
+          "alt": "A plain dark red house with a row of gym windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-eendrachtstraat-after.jpg",
+          "alt": "A brick corner tower with wide white windows over a round arch",
+          "caption": "After"
         }
       ]
     },
