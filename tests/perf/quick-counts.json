@@ -1,36 +1,36 @@
 {
  "views": {
   "desktop westerkerk": {
-   "triangles": 3126926,
-   "draws": 354,
-   "programs": 78,
-   "linksInFrame": 39,
-   "gpuMB": 614.2,
-   "loadMB": 233.5
+   "triangles": 3362094,
+   "draws": 375,
+   "programs": 89,
+   "linksInFrame": 47,
+   "gpuMB": 620.7,
+   "loadMB": 240.3
   },
   "phone westerkerk": {
-   "triangles": 985386,
-   "draws": 291,
-   "programs": 57,
-   "linksInFrame": 28,
-   "gpuMB": 226.5,
-   "loadMB": 142.1
-  },
-  "desktop belt-36s": {
-   "triangles": 3317476,
-   "draws": 427,
-   "programs": 82,
-   "linksInFrame": 43,
-   "gpuMB": 735.4,
-   "loadMB": 252.3
-  },
-  "phone belt-36s": {
-   "triangles": 1201748,
-   "draws": 318,
+   "triangles": 1067955,
+   "draws": 302,
    "programs": 60,
    "linksInFrame": 31,
-   "gpuMB": 227.7,
-   "loadMB": 165.1
+   "gpuMB": 234.9,
+   "loadMB": 144.6
+  },
+  "desktop belt-36s": {
+   "triangles": 3606018,
+   "draws": 444,
+   "programs": 94,
+   "linksInFrame": 52,
+   "gpuMB": 777.8,
+   "loadMB": 259.1
+  },
+  "phone belt-36s": {
+   "triangles": 1309569,
+   "draws": 334,
+   "programs": 65,
+   "linksInFrame": 34,
+   "gpuMB": 245.8,
+   "loadMB": 168.6
   }
  },
  "history": [
@@ -69,6 +69,44 @@
      "linksInFrame": 31,
      "gpuMB": 227.7,
      "loadMB": 165.1
+    }
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "why": "Group 14: free plants (756) +178,000 triangles and 3 shaders; water (762) and birds (767) 6 shaders; bridges and ground (741, 747, 758, 763) +23,000; landmarks (749, 753, 761) +9,000; gables (769) and boat windows (768) about +20,000",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3362094,
+     "draws": 375,
+     "programs": 89,
+     "linksInFrame": 47,
+     "gpuMB": 620.7,
+     "loadMB": 240.3
+    },
+    "phone westerkerk": {
+     "triangles": 1067955,
+     "draws": 302,
+     "programs": 60,
+     "linksInFrame": 31,
+     "gpuMB": 234.9,
+     "loadMB": 144.6
+    },
+    "desktop belt-36s": {
+     "triangles": 3606018,
+     "draws": 444,
+     "programs": 94,
+     "linksInFrame": 52,
+     "gpuMB": 777.8,
+     "loadMB": 259.1
+    },
+    "phone belt-36s": {
+     "triangles": 1309569,
+     "draws": 334,
+     "programs": 65,
+     "linksInFrame": 34,
+     "gpuMB": 245.8,
+     "loadMB": 168.6
     }
    }
   }
