@@ -447967,5 +447967,167 @@
       "copper": "#9aa0a3",
       "pink": "#f1efe9"
     }
+  },
+  {
+    "id": "wognumerplantsoen-2",
+    "name": "Wognumerplantsoen 2, former school",
+    "modelUrl": "./models/wognumerplantsoen-2.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012145699",
+      "tower:0363100012145699"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.94889962,
+        52.38740419
+      ],
+      "headingDegrees": 70.6,
+      "lengthMetres": 57.3,
+      "widthMetres": 19.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.949321,
+        52.387424
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012145699 (CC0, built 1927) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2018, 2024 and 2025 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Wognumerplantsoen 2, former school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002177_pano_0000_000452/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012145699 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1927,
+    "heightMetres": 16.5,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#7a4636",
+      "stone": "#8b8478",
+      "white": "#eeece3",
+      "dark": "#25282a",
+      "glass": "#4a5a66",
+      "slate": "#4c4b49",
+      "copper": "#9aa0a3",
+      "green": "#3c3a36"
+    }
+  },
+  {
+    "id": "rode-kruisstraat-8",
+    "name": "Rode Kruisstraat 8, school gym hall",
+    "modelUrl": "./models/rode-kruisstraat-8.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012142124",
+      "tower:0363100012142124"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.93303053,
+        52.39457223
+      ],
+      "headingDegrees": 121.1,
+      "lengthMetres": 28.9,
+      "widthMetres": 18.4
+    },
+    "surveyed": {
+      "anchor": [
+        4.932782,
+        52.394571
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012142124 (CC0, built 1978) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2018, 2024 and 2025 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Rode Kruisstraat 8, school gym hall, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001508_pano_0005_000060/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012142124 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1978,
+    "heightMetres": 7,
+    "galleryView": {
+      "yawDeg": 30,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#7a4438",
+      "greyBrick": "#8a7f70",
+      "white": "#e4e4dc",
+      "dark": "#25282a",
+      "glass": "#46525a",
+      "slate": "#4c4b49",
+      "copper": "#9aa0a3",
+      "green": "#2c3b36",
+      "stone": "#b9b5a8"
+    }
+  },
+  {
+    "id": "willem-witsenstraat-14",
+    "name": "De Amsterdamse Montessori School, Willem Witsenstraat 14",
+    "modelUrl": "./models/willem-witsenstraat-14.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012083302",
+      "tower:0363100012083302"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87028488,
+        52.35090122
+      ],
+      "headingDegrees": 86.3,
+      "lengthMetres": 24.4,
+      "widthMetres": 19.05
+    },
+    "surveyed": {
+      "anchor": [
+        4.870253,
+        52.350818
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012083302 (CC0, built 1983) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2022 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "De Amsterdamse Montessori School, Willem Witsenstraat 14, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002457_pano_0000_000945/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012083302 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1983,
+    "heightMetres": 13.2,
+    "galleryView": {
+      "yawDeg": 330,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#a3947d",
+      "stone": "#c9c3b4",
+      "concrete": "#948874",
+      "white": "#ecebe4",
+      "dark": "#25282a",
+      "glass": "#4a5a66",
+      "slate": "#5b5a57",
+      "copper": "#9aa0a3",
+      "red": "#c03426",
+      "green": "#7f9a92"
+    }
   }
 ]
