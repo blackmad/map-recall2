@@ -18,7 +18,8 @@ const HOUTHAVEN: [number, number] = [4.8775, 52.3935], IJBURG: [number, number] 
 const ids = Array.from({ length: 400 }, (_, i) => `NL.IMBAG.Pand.03631000122${String(i).padStart(5, '0')}`);
 
 test('on: the tall French-balcony and balcony-band presets are in the array', () => {
-  assert.equal(BAY_STYLES.modern.length, 11);
+  // Two of its own, then the dark-framed wide window of 1985-2004 (look/postwarWindows.ts LATE_DARK_STYLE).
+  assert.equal(BAY_STYLES.modern.length, 12);
   assert.equal(BAY_STYLES.modern[TALL_PRESET_INDEX].facadeAssembly, 'french-balcony');
   assert.equal(BAY_STYLES.modern[BAND_PRESET_INDEX].facadeAssembly, 'balcony-band');
   assert.ok(BAY_ENTRIES.some(e => e.archetype === 'modern' && e.style === TALL_PRESET_INDEX && e.kind === 'upper'));
@@ -93,6 +94,20 @@ test('on: a tagged block draws a set-back glazed top storey over a terrace, in i
   // One range for the pand, crown included: hiding the pand (a landmark's suppression) hides its crown too.
   assert.deepEqual(chunk.ranges.map(r => r.id), [id]);
   assert.equal(chunk.ranges[0].count, chunk.vertexCount);
+});
+
+test('on: with a shop on its ground floor the top storey still lies in the pand\'s range, and carries no shop of its own (Houthavenkade 26)', () => {
+  const ring = [[4.8770, 52.3930], [4.8780, 52.3930], [4.8780, 52.3936], [4.8770, 52.3936], [4.8770, 52.3930]];
+  const id = 'NL.IMBAG.Pand.0363100012247232', at = [4.8775, 52.3930];
+  const f = { type: 'Feature' as const, properties: { id, height: 20, minHeight: 0, constructionYear: 2018, facade: 'modern|x', facadeStyle: 'modern', shopTemplate: ['cafe', ...at], shopKind: 'shopCafe', shopSignature: at, shopAnchors: [at] }, geometry: { type: 'Polygon', coordinates: [ring] } };
+  assert.equal(withSetbackCrown(meshBuildingFor(f, 'photo')!, 'photo').length, 2);
+  const chunk = buildFeatureChunk([f], 'photo', 'walls', new Float32Array([-1600, 2540, -1400, 2540]));
+  assert.ok(chunk.ranges.length > 1, 'the shop has a range of its own');
+  assert.deepEqual(chunk.ranges.filter(r => r.id.includes(':setback')), []);
+  const own = chunk.ranges[0], top = (from: number, to: number) => { let z = -Infinity; for (let v = from; v < to; v++) z = Math.max(z, chunk.positions[v * 3 + 2]); return z; };
+  assert.equal(own.id, id);
+  assert.ok(top(own.start, own.start + own.count) >= 20 - 1e-3, 'the top storey is in the pand\'s range');
+  assert.ok(top(own.count, chunk.vertexCount) < 8, 'nothing outside it stands higher than the shop');
 });
 
 test('on: a pand with its own measured front draws it, not the area draw (round 2, houthaven-2018 and Zeeburgereiland strips)', () => {

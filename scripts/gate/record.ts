@@ -9,6 +9,7 @@
  * own record does not fail too. Once main's record is green, that allows nothing at all.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { copyFile, readdir, rename, stat, utimes } from 'node:fs/promises';
 import { hostname } from 'node:os';
 import { join } from 'node:path';
 import type { Part } from '../check-canal/steps.ts';
@@ -54,6 +55,35 @@ export function failingLines(output: string): string[] {
 /** The folder records and remembered passes are shared through: every thread's container sees the project folder. */
 export const sharedDir = (env: NodeJS.ProcessEnv = process.env): string | undefined =>
   env.GATE_SHARED === '' ? undefined : env.GATE_SHARED ?? (existsSync('/mnt/project-files/') ? '/mnt/project-files/gate' : undefined);
+
+/**
+ * Copy the results `to` lacks or has older; how many. Each arrives whole: another machine may be reading. A copy takes
+ * its source's date. With the date of copying, every run sent all it had fetched back to the shared folder and made
+ * every other machine fetch it again (22 Dec 2026: 9,000 files, ten minutes at each end of a run), and an old result
+ * could replace a newer one. The project folder keeps its own dates, so a result this machine sent is fetched once more.
+ */
+export async function syncResults(from: string, to: string, atOnce = 24): Promise<number> {
+  const names = await readdir(from).catch(() => [] as string[]);
+  mkdirSync(to, { recursive: true });
+  const waiting = names.filter(name => name.endsWith('.json'));
+  let count = 0;
+  const work = async () => {
+    for (let name = waiting.pop(); name !== undefined; name = waiting.pop()) {
+      const source = join(from, name), target = join(to, name);
+      try {
+        const [theirs, ours] = await Promise.all([stat(source), stat(target).catch(() => undefined)]);
+        if (ours && ours.mtimeMs >= theirs.mtimeMs - 1) continue; // folders round a date differently
+        const part = `${target}.${process.pid}`;
+        await copyFile(source, part);
+        await utimes(part, theirs.atimeMs / 1000, theirs.mtimeMs / 1000);
+        await rename(part, target);
+        count += 1;
+      } catch { /* gone or being written: the next sync has it */ }
+    }
+  };
+  await Promise.all(Array.from({ length: atOnce }, work));
+  return count;
+}
 
 export const recordsDir = (root = process.cwd(), env: NodeJS.ProcessEnv = process.env): string => join(sharedDir(env) ?? join(root, '.cache', 'gate'), 'records');
 

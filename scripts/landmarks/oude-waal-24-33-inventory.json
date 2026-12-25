@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-waal-24-33",
+ "pand": "0363100012182143",
+ "brief": "scripts/landmarks/oude-waal-24-33-brief.md",
+ "signature": [
+  "bells",
+  "raised",
+  "broad",
+  "tall",
+  "side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 4.7,
+   "centre": [
+    4.9047715,
+    52.372476
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002964_pano_0001_000055",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "bells",
+     "kind": "other",
+     "where": "33 and 32: brown bell gables with a white rim",
+     "approxSizeM": [
+      4.8,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "bellGable"
+    },
+    {
+     "id": "raised",
+     "kind": "other",
+     "where": "30: raised neck gable with white scrolls",
+     "approxSizeM": [
+      18.4,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "broad",
+     "kind": "other",
+     "where": "27: broad neck gable with iron balconies under it",
+     "approxSizeM": [
+      34.6,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "gableFace, ironRail"
+    },
+    {
+     "id": "tall",
+     "kind": "other",
+     "where": "26: the tallest, a bell gable with carved beasts on its shoulders",
+     "approxSizeM": [
+      40.7,
+      18.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "bellGable"
+    },
+    {
+     "id": "side",
+     "kind": "other",
+     "where": "24: pointed gable on the side street",
+     "approxSizeM": [
+      53.7,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "gableFace"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 4,
+   "centre": [
+    4.904552,
+    52.37234
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

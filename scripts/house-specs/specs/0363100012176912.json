@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "pandId": "0363100012176912",
+ "design": {
+  "fronts": [
+   {
+    "storeys": 3,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   }
+  ],
+  "palette": {
+   "wallMaterial": "brick",
+   "brick": "#b59876"
+  },
+  "notes": [
+   "house-rows prinseneiland-5-25: series prinseneiland-5-25/s8"
+  ]
+ },
+ "provenance": {
+  "fronts/0/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/wallMaterial": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/brick": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallFamily": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallJudged": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "notes": {
+   "source": "default",
+   "confidence": 0.3,
+   "ref": "house-rows prinseneiland-5-25",
+   "at": "2026-12-22"
+  }
+ },
+ "address": "Prinseneiland 25",
+ "facts": {
+  "wallFamily": "buff",
+  "wallJudged": {
+   "v": 1,
+   "source": "judged",
+   "family": "buff-brick",
+   "hex": "#b59876",
+   "by": "neighbours",
+   "why": "house-rows series prinseneiland-5-25/s8: reviewed (Gemeente Amsterdam panorama TMX7315120208-000073_pano_0005_001195 (2016-06-09, CC BY 4.0) (2026-12-19))",
+   "ruling": "user 2026-11-14: judge colour from neighbours and brick knowledge, not exact samples",
+   "year": 1886
+  }
+ }
+}

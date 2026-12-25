@@ -32,31 +32,21 @@ async function driving(page: import('@playwright/test').Page) {
     game._render = () => undefined;
     const setup = document.getElementById('route-setup');
     if (setup) setup.style.display = 'none';
+    game._overlay.store.setSetupOpen(false);
     game.currentNeighborhood = 'De Wallen';
     game._landmarkNotice = notice;
     game._landmarkNoticeAlpha = 1;
     game._renderLandmarkNotice();
+    game._renderNeighborhoodNotice();
   }, NOTICE);
 }
 
-test('the drawn card is a hit target, and clicking it opens the panel', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'canvas hit-testing needs a true layout viewport');
-
+test('the card is a hit target, and clicking it opens the panel', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   await driving(page);
 
-  const bounds = await page.evaluate(() => (window as any).canalRecallGame._landmarkCardBounds);
-  expect(bounds).not.toBeNull();
-
-  const box = (await page.locator('canvas').first().boundingBox())!;
-  const logical = await page.evaluate(() => {
-    const game = (window as any).canalRecallGame;
-    return { w: game.viewport.width, h: game.viewport.height };
-  });
-  await page.mouse.click(
-    box.x + (bounds.x + bounds.w / 2) * (box.width / logical.w),
-    box.y + (bounds.y + bounds.h / 2) * (box.height / logical.h));
+  await page.locator('#notice-card .notice-body').click();
 
   await expect(page.locator('#landmark-panel')).toBeVisible();
   expect(errors).toEqual([]);
@@ -73,15 +63,16 @@ test('the drawn card is a hit target, and clicking it opens the panel', async ({
     const game = (window as any).canalRecallGame;
     game._clearLandmarkNotice();
     game._renderLandmarkNotice();
+    game._renderNeighborhoodNotice();
   });
+  await expect(page.locator('#notice-card')).toHaveCount(0);
   expect(await page.evaluate(() => (window as any).canalRecallGame._landmarkCardBounds)).toBeNull();
 });
 
 // Named request (David, 2026-10-03, "leave the trivia cards onscreen longer,
 // maybe honestly until I x them out or something else replaces them"). Cards
 // no longer time out, so every card carries a close "×" in its corner.
-test('the × closes the card, and the card stays until then', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'canvas hit-testing needs a true layout viewport');
+test('the × closes the card, and the card stays until then', async ({ page }) => {
   await driving(page);
   const held = await page.evaluate(() => {
     const game = (window as any).canalRecallGame;
@@ -89,18 +80,11 @@ test('the × closes the card, and the card stays until then', async ({ page }, t
     game.player = game.player || { x: 0, y: 0 };
     for (let i = 0; i < 600; i++) game._updateLandmarks(0.1); // a minute, far from it
     game._renderLandmarkNotice();
-    return { up: !!game._landmarkNotice, close: game._landmarkCloseBounds };
+    game._renderNeighborhoodNotice();
+    return { up: !!game._landmarkNotice };
   });
   expect(held.up).toBe(true);
-  expect(held.close).not.toBeNull();
-  const box = (await page.locator('canvas').first().boundingBox())!;
-  const logical = await page.evaluate(() => {
-    const game = (window as any).canalRecallGame;
-    return { w: game.viewport.width, h: game.viewport.height };
-  });
-  await page.mouse.click(
-    box.x + (held.close.x + held.close.w / 2) * (box.width / logical.w),
-    box.y + (held.close.y + held.close.h / 2) * (box.height / logical.h));
+  await page.locator('#notice-card .notice-close').click();
   expect(await page.evaluate(() => (window as any).canalRecallGame._landmarkNotice)).toBeNull();
   await expect(page.locator('#landmark-panel')).toBeHidden();
 });
@@ -114,7 +98,7 @@ test("the panel holds the whole extract, not the card's two lines", async ({ pag
   await expect(page.locator('#landmark-panel-body')).toHaveText(NOTICE.longDetail);
   await expect(page.locator('#landmark-panel-link')).toHaveAttribute('href', NOTICE.wikipediaUrl);
   // A Dutch card says why it is Dutch rather than leaving the reader to guess.
-  await expect(page.locator('#landmark-panel-badges')).toContainText('NOT TRANSLATED YET');
+  await expect(page.locator('#landmark-panel-badges')).toContainText('not translated yet');
 });
 
 test('the panel fits a phone-width viewport, and scrolls inside it', async ({ page }, testInfo) => {

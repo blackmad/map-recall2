@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-163-175",
+ "pand": "0363100012172832",
+ "brief": "scripts/landmarks/haarlemmerdijk-163-175-brief.md",
+ "signature": [
+  "h169-balconies",
+  "h171-gable",
+  "h171-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 5.6,
+   "centre": [
+    4.884569,
+    52.384073
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00290",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h169-balconies",
+     "kind": "other",
+     "where": "169: yellow brick with three iron balconies and a tall middle piece between two horns",
+     "approxSizeM": [
+      4,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00583",
+     "how": "ironRail, gableFace"
+    },
+    {
+     "id": "h171-gable",
+     "kind": "other",
+     "where": "171: tall pointed gable in red-brown brick",
+     "approxSizeM": [
+      3.8,
+      18.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00583",
+     "how": "gableFace"
+    },
+    {
+     "id": "h171-front",
+     "kind": "other",
+     "where": "171: old wooden cafe front with five stained top lights under a deep cornice",
+     "approxSizeM": [
+      3.8,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00583",
+     "how": "lightRow, longBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -13,7 +13,7 @@
       4.891634499471685,
       52.35771184229546
     ],
-    "headingDegrees": 275.66,
+    "headingDegrees": 95.6,
     "lengthMetres": 96.73778031683932,
     "widthMetres": 44.705812770835806
   },
@@ -22,16 +22,39 @@
       4.891634499471685,
       52.35771184229546
     ],
-    "northOffsetDegrees": 185.66000000000003
+    "northOffsetDegrees": 0,
+    "source": "BAG 0363100012166152 (CC0) in native east/south metres above 0.52 m NAP; the street front and the gable are drawn from rectified Gemeente Amsterdam panoramas of 2025 (CC BY 4.0), roofs and back from 3DBAG LoD2.2 (CC BY 4.0)"
   },
   "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 90,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 33.4,
+  "materialOverrides": {
+    "brick": "#b5705a",
+    "ochre": "#b69672",
+    "greyBrick": "#8f6a55",
+    "copper": "#61524e",
+    "concrete": "#d08e68",
+    "stone": "#dcd6c8",
+    "white": "#efece4",
+    "frame": "#1d5648",
+    "slate": "#454a50",
+    "bronze": "#6f6353",
+    "pink": "#9a4a3a",
+    "green": "#168a45",
+    "red": "#c4262b",
+    "gold": "#e3d8bd",
+    "dark": "#22201f",
+    "glass": "#33424a",
+    "glassShop": "#46606a",
+    "canopyGlass": "#a9b8b8"
+  },
   "attribution": {
     "title": "Heineken Experience",
     "author": "Map Recall",
     "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/complexen/527808",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original manual facade details and regional massing. AHN5 2023 roof-plane samples calibrate rebuilt roof patch surfaces; no imported asset mesh. Current single BAG parent encloses three surviving historic fronts and low museum wings; surrounding 1990s residences/retail stay outside exact suppression. BAG nominal 1886 does not date all present parts: RCE identifies 1911\u201313/1925/1933\u201334."
-  }
+    "modifications": "Original texture-free geometry: the malt silo, brew house, glass entrance and hall of the Stadhouderskade front and the Ferdinand Bolstraat gable read from Gemeente Amsterdam panoramas of 2025; roofs and low buildings behind squared up from 3DBAG LoD2.2. The back is not visible from a street and stays plain."
+  },
+  "bagYear": 1886
 }

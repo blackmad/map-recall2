@@ -1,11 +1,24 @@
 {
   "id": "kleine-komedie",
-  "countedBy": "pending blind count",
+  "countedBy": "counted on the rectified front panoramas TMX7316010203-001658_pano_0000_001634 and _001636 (2020)",
   "facades": [
     {
-      "name": "east (front)",
-      "bearing": 92.5,
-      "photo": "artifacts/landmark-lanes/kleine-komedie/ref-e1.jpg"
+      "name": "theatre, Amstel 56-58",
+      "bearing": 354.1,
+      "photo": "TMX7316010203-001658_pano_0000_001634 rectified onto the front",
+      "rows": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "columns": 5,
+      "symmetric": true,
+      "gables": 0,
+      "alongM": [
+        5.85,
+        18.03
+      ]
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+ "id": "oude-waal-13-16",
+ "name": "Oude Waal 13-16",
+ "heightMetres": 15.4,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012171766 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012171766 Oude Waal 16; 0363100012171842 Oude Waal 15; 0363100012171910 Oude Waal 14; 0363100012171911 Oude Waal 13 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5e453a",
+  "brick": "#5a463b",
+  "greyBrick": "#2b2c30",
+  "pink": "#3a302d",
+  "ochre": "#e4dec9",
+  "green": "#1c2623"
+ },
+ "attribution": {
+  "title": "Oude Waal 13-16",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313
+ ]
+}

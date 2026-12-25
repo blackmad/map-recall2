@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { cellDistanceM, farCellOrigin, farPartHidden, farShellBudget, farShellsEnabled, FarShells, nearTileCells, planFarCells, tileBounds, type FarCellData, type FarShellHost } from './farShells.js';
 import { CELL_GRID, cellBounds } from '../world/cellGrid.js';
 import { shellOrigin } from '../world/shellMesh.js';
+import { uploadCoordinator } from './uploadCoordinator.js';
 
 const cells = (keys: string[]) => new Map(keys.map(k => [k, 1000]));
 const ring: string[] = [];
@@ -91,6 +92,33 @@ test('FarShells: installs one mesh per cell, hides a tile part while its coarse 
   for (const m of kept) { assert.equal(m.geometry.attrs.has('accent'), false); assert.equal(m.geometry.disposed, true); }
   far.setEnabled(false); far.setEnabled(false);
   assert.equal(far.stats().cells, 0);
+});
+
+test('FarShells: a cell waiting for upload room is not fetched again by a re-plan, so no second mesh stays behind', async () => {
+  const uploads = uploadCoordinator(), limit = uploads.stats().limitBytes;
+  const { host, added, fetched } = harness(new Set(['a', 'b']));
+  const far = new FarShells(host, { budget: { cells: 10, triangles: 1e6 } });
+  try {
+    uploads.setLimitBytes(1); uploads.beginFrame(); uploads.tryConsume(1); // this frame's room is gone
+    far.update(centre[0], centre[1], 3000);
+    await settle(); await settle();
+    assert.equal(added.length, 0, 'both cells wait');
+    far.update(centre[0], centre[1], 3500); // the rider moved, or the radius grew
+    await settle(); await settle();
+    assert.deepEqual(fetched.sort(), ['0_0', '1_0'], 'each cell fetched once');
+    uploads.setLimitBytes(1e6); uploads.beginFrame();
+    far.frame();
+    assert.equal(added.length, 2, 'one mesh a cell');
+    assert.ok(added.every(m => !m.visible), 'all hidden under the coarse shells');
+    far.update(centre[0], centre[1], 0);
+    assert.equal(added.length, 0, 'nothing left behind');
+    // A cell no longer wanted, or a cleared tier, does not install what was waiting.
+    uploads.setLimitBytes(1); uploads.beginFrame(); uploads.tryConsume(1);
+    far.update(centre[0], centre[1], 3000); await settle(); await settle();
+    far.setEnabled(false);
+    uploads.setLimitBytes(1e6); uploads.beginFrame(); far.frame();
+    assert.equal(added.length, 0);
+  } finally { uploads.setLimitBytes(limit); uploads.beginFrame(); }
 });
 
 test('FarShells: an AbortError (a dead worker) is retried; another error is not asked again', async () => {

@@ -23,3 +23,7 @@ export function fateOf(successors: readonly Successor[]): Fate {
 
 /** The register's 16 digits in a tile feature's id (a whole building or a piece of one); null for one from OSM. */
 export const registerIdOf = (featureId: unknown): string | null => /(?:^|:)NL\.IMBAG\.Pand\.(\d{16})(?=$|:)/.exec(String(featureId ?? ''))?.[1] ?? null;
+
+/** The buildings of scripts/data/torn-down.json that the tiles leave out, as tile ids: all but the held ones. */
+export const leftOut = (list: { buildings: Record<string, { fate: string }> }): Set<string> =>
+  new Set(Object.entries(list.buildings).filter(([, b]) => b.fate !== 'held').map(([id]) => `NL.IMBAG.Pand.${id}`));

@@ -4,12 +4,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { meshBuildingFor, type Feature } from '../threeBuildingFeatures.ts';
 import { resetPostwarFinish } from './postwarFinish.ts';
+import { bayLayer, bayLookFor } from '../bayLook.ts';
 import { postwarBrickColour } from '../modernFacades.ts';
 
 const ring = (i: number) => { const x = 4.8 + i * 0.001, y = 52.37; return [[x, y], [x + 0.0002, y], [x + 0.0002, y + 0.0001], [x, y + 0.0001], [x, y]]; };
 const feature = (i: number, colour: string): Feature => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(i)] },
   properties: { id: `NL.IMBAG.Pand.03631000${200000 + i}`, height: 12, minHeight: 0, constructionYear: 1970, facadeMappedColour: colour } }) as unknown as Feature;
 const mesh = (i: number, colour: string, on: boolean) => { resetPostwarFinish(on); try { return meshBuildingFor(feature(i, colour), 'photo')!; } finally { resetPostwarFinish(); } };
+const finish = (i: number) => { resetPostwarFinish(true); try { const [x, y] = ring(i)[0]; return bayLookFor(`NL.IMBAG.Pand.03631000${200000 + i}`, 1970, 12, 'photo', 'quiet', undefined, undefined, null, { footprintM2: 150, buildingType: null, at: [x, y] }).layersKept; } finally { resetPostwarFinish(); } };
 
 test('a stated colour: white or grey keeps today\'s cells under the rule, a brick colour still moves', () => {
   assert.equal(postwarBrickColour('#eeeeea'), false); assert.equal(postwarBrickColour('#7a797a'), false); assert.equal(postwarBrickColour('#8c4a38'), true);
@@ -17,10 +19,14 @@ test('a stated colour: white or grey keeps today\'s cells under the rule, a bric
   for (let i = 0; i < 120; i++) {
     for (const white of ['#eeeeea', '#7a797a']) {
       const off = mesh(i, white, false), on = mesh(i, white, true);
-      assert.deepEqual(on.layers, off.layers, `${i} ${white}`); assert.equal(on.plainLayer, off.plainLayer);
+      assert.deepEqual(on.layers, off.layers, `${i} ${white}`);
+      // These have no facade: a bare wall in its own colour is smooth, whatever cell the windows beside it take.
+      assert.ok(on.plainLayer === off.plainLayer || (on.bare && on.plainLayer === bayLayer('modern', 2, 'plain')), `${i} ${white} plain ${on.plainLayer}`);
     }
     const off = mesh(i, '#8c4a38', false), on = mesh(i, '#8c4a38', true);
-    if (JSON.stringify(on.layers) !== JSON.stringify(off.layers)) moved++;
+    // Both finishes have the same wide window since 2026-12-23, so the move shows in the finish rule's record of it.
+    if (finish(i)) moved++;
+    assert.deepEqual(on.layers, off.layers, `${i} the window is the block's, whatever the wall is made of`);
   }
   assert.ok(moved >= 3, `${moved} fronts with a stated brick colour moved`);
 });

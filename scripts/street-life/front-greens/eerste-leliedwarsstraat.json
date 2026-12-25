@@ -1,0 +1,41 @@
+{"street": "Eerste Leliedwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_08-35-58_00734", "at": [4.8827419, 52.3756858], "items": [
+  [96,"pot-flowers",{"scale":0.8}],
+  [97,"pot-tree",{"scale":1.6}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00731", "at": [4.8828214, 52.3755455], "items": [
+  [47,"pot-bamboo",{"scale":1.4}],
+  [107,"pot-bamboo",{"scale":1.3}],
+  [292,"shrub-tall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00729", "at": [4.8828689, 52.3754609], "items": [
+  [36,"grass-plume"],
+  [98,"shrub-tall",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00727", "at": [4.8829191, 52.3753765], "items": [
+  [85,"shrub-wall",{"scale":0.3}],
+  [108,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00736", "at": [4.8826884, 52.3757726], "items": [
+  [26,"pot-bamboo",{"scale":0.9}],
+  [243,"bench"],
+  [270,"pot-bamboo",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00738", "at": [4.8826343, 52.3758609], "items": [
+  [33,"bench"],
+  [90,"shrub-wall",{"scale":0.8}],
+  [107,"shrub-wall",{"scale":0.5}],
+  [270,"bench"],
+  [284,"grass-plume",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00740", "at": [4.8825843, 52.3759514], "items": [
+  [33,"climber-rose",{"scale":0.8}],
+  [54,"shrub-wall",{"scale":0.5}],
+  [100,"climber-up"],
+  [110,"shrub-wall",{"scale":0.4}],
+  [228,"climber-up",{"scale":0.9}],
+  [251,"climber",{"scale":0.8}],
+  [284,"shrub-wall",{"scale":0.6}],
+  [292,"climber",{"scale":0.8}]
+ ]}
+]}

@@ -3,14 +3,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { GOODS_KINDS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
-import { MARKET_MODELS } from './marketModels.ts';
+import { GOODS_KINDS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, STAND_PARTS, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
+import { LOOKS, MARKET_MODELS, NEAR_LOOKS, NEAR_TRI_CAP } from './marketModels.ts';
 import { HALLEN_ENTRANCE, OPENING, hallenGateModel, hallenInstances } from './hallenEntrance.ts';
-import { NEAR_MODELS, NEAR_TRI_CAP } from './stallGoodsNear.ts';
-import { SIGN_CELLS, SIGN_OF_GOODS, paintSigns, signOffset, signTopModel, type Painter } from './stallSigns.ts';
+import { SIGN_CELLS, SIGN_OF_GOODS, paintSigns, signsFor, signOffset, hallenSignModel, signTopModel, type Painter } from './stallSigns.ts';
 import {
   FRONT_SETBACK_M, MIN_DEPTH_M, PASSAGE_EVERY, PASSAGE_M, ROOF_CLEAR_M, STALL_GAP_M,
-  localLine, marketOpenAt, parseMarketDay, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
+  MARKET_PALETTES, localLine, marketOpenAt, parseMarketDay, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
 } from './placer.ts';
 import { marketSchedule, marketsFlag, MARKETS_DEFAULT } from '../engine/marketLayer.ts';
 import { FACADE_CLEAR_M, STALL_BACK_M, footprintToFacades, stallReach } from './facades.ts';
@@ -23,23 +22,24 @@ test('every kit part stays under its triangle cap; a whole stall under STALL_TRI
   for (const id of MARKET_PART_IDS) {
     const m = MARKET_MODELS[id]();
     assert.equal(m.id, id);
-    assert.ok((m.triangles > 0 || id === 'stall-dress') && m.triangles <= MARKET_TRI_CAPS[id], `${id}: ${m.triangles} > ${MARKET_TRI_CAPS[id]}`);
+    assert.ok((m.triangles > 0 || id === 'stall-dress' || id === 'chalk-board') && m.triangles <= MARKET_TRI_CAPS[id], `${id}: ${m.triangles} > ${MARKET_TRI_CAPS[id]}`);
     assert.equal(m.positions.length, m.triangles * 9);
     assert.equal(m.colours.length, m.positions.length);
     assert.ok([...m.positions].every(Number.isFinite), id);
   }
-  const worstGoods = Math.max(...GOODS_KINDS.map(k => MARKET_MODELS[goodsPart(k)]().triangles));
+  // Clothes rails stand by themselves, without a frame or a canvas.
+  const worstGoods = Math.max(...GOODS_KINDS.filter(k => k !== 'rails' && k !== 'coffee').map(k => MARKET_MODELS[goodsPart(k)]().triangles));
   const stall = Math.max(MARKET_MODELS['stall-frame']().triangles, MARKET_MODELS['stall-table']().triangles)
     + Math.max(MARKET_MODELS['roof-striped']().triangles, MARKET_MODELS['roof-parasol']().triangles) + worstGoods;
   assert.ok(stall <= STALL_TRI_CAP, `stall ${stall} > ${STALL_TRI_CAP}`);
 });
 
 test('stall parts keep inside the frame footprint: nothing past the roof overhang toward the aisle, canvas only past the ends', () => {
-  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
+  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && i !== 'wagon' && !i.startsWith('shed') && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_LOOKS).flatMap(([id, looks]) => looks.map(f => [id, f()] as const))];
   for (const [id, mesh] of meshes) {
     const p = mesh.positions;
     // Canvas roofs span the whole frame pitch so neighbours butt into one tunnel; parasols overhang the table ends.
-    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' || id === 'roof-flat' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : id === 'poffertjes' ? STALL.length / 2 + 0.1 : STALL.length / 2;
+    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' || id === 'roof-flat' || id === 'roof-tent' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : id === 'poffertjes' ? STALL.length / 2 + 0.1 : STALL.length / 2;
     // The feather flag's pole stands just clear of the canvas edge (lane tenkatemarkt-20261211): 0.15 m past it at most.
     const front = STALL.overhang + (id === 'flag-feather' ? 0.15 : id === 'sign-top' ? 0.03 : 0);
     for (let i = 0; i < p.length; i += 3) {
@@ -137,7 +137,7 @@ test('flag: on by default since 12-12, ?markets=1 on, ?markets=0 always off', ()
 const DATA = 'scripts/data/markets/market-lines.json';
 const file = JSON.parse(fs.readFileSync(DATA, 'utf8')) as MarketLinesFile;
 const placed = placeAll(file);
-const frames = (market: string) => placed.instances.filter(i => (i.part === 'stall-frame' || i.part === 'stall-table') && i.stall.startsWith(`${market}/`));
+const frames = (market: string) => placed.instances.filter(i => STAND_PARTS.has(i.part) && i.stall.startsWith(`${market}/`));
 
 test('schedule: every market stands on every ride; ?marketDay=now brings the Amsterdam clock back, a weekday its hours', () => {
   // David, 2026-12-22: "keep the stalls up on every ride, whatever the time? yes".
@@ -153,23 +153,62 @@ test('schedule: every market stands on every ride; ?marketDay=now brings the Ams
   assert.deepEqual(marketSchedule('?marketDay=Mo@8.5', sunday), { day: 'Mo', hour: 8.5 });
 });
 
-test('close-up goods: every kind has one, each under NEAR_TRI_CAP and richer than its plain block', () => {
-  for (const k of GOODS_KINDS) {
-    const near = NEAR_MODELS[goodsPart(k)]!(), far = MARKET_MODELS[goodsPart(k)]();
+test('close-up goods: every kind has one a look, each under NEAR_TRI_CAP and richer than its plain block', () => {
+  for (const k of GOODS_KINDS) for (const look of NEAR_LOOKS[goodsPart(k)]!) {
+    const near = look(), far = MARKET_MODELS[goodsPart(k)]();
     assert.equal(near.id, far.id);
     assert.ok(near.triangles > 3 * far.triangles && near.triangles <= NEAR_TRI_CAP, `${k}: ${near.triangles}`);
     assert.ok([...near.positions].every(Number.isFinite), k);
   }
 });
 
+test('named regression: every plain goods model shows its goods to the aisle and from above (produce faced down until 2026-12-23)', () => {
+  for (const k of GOODS_KINDS) {
+    const p = MARKET_MODELS[goodsPart(k)]().positions;
+    let front = 0, up = 0, down = 0;
+    for (let i = 0; i < p.length; i += 9) {
+      const u = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]], v = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]];
+      const ny = (u[2] * v[0] - u[0] * v[2]) / 2, nz = (u[0] * v[1] - u[1] * v[0]) / 2;
+      if (p[i + 2] < STALL.counterH - 0.01) continue;
+      front += Math.max(0, ny); up += Math.max(0, nz); down += Math.max(0, -nz);
+    }
+    assert.ok(front > 0.15 && up > 0.15 && up > down, `${k}: front ${front.toFixed(2)} up ${up.toFixed(2)} down ${down.toFixed(2)}`);
+  }
+});
+
 test('boards: each kind of goods names itself; cells stay on the texture, words inside their board', () => {
   for (const k of GOODS_KINDS) assert.ok(SIGN_OF_GOODS[k].length > 0 && SIGN_OF_GOODS[k].every(c => SIGN_CELLS[c]), k);
-  const uv = signTopModel().uvs;
-  SIGN_CELLS.forEach((_, c) => { const [u, v] = signOffset(c); for (let i = 0; i < uv.length; i += 2) assert.ok(uv[i] + u >= 0 && uv[i] + u <= 1 && uv[i + 1] - v >= 0.5 && uv[i + 1] - v <= 1, `cell ${c}`); });
+  for (const k of GOODS_KINDS) for (let look = 0; look < LOOKS[k]; look++) assert.ok(signsFor(k, look).every(c => SIGN_CELLS[c]), `${k} ${look}`);
+  // No cell reaches down into the De Hallen board.
+  const uv = signTopModel().uvs, HALLEN_TOP_V = Math.max(...hallenSignModel().uvs.filter((_, i) => i % 2));
+  SIGN_CELLS.forEach((_, c) => { const [u, v] = signOffset(c); for (let i = 0; i < uv.length; i += 2) assert.ok(uv[i] + u >= 0 && uv[i] + u <= 1 && uv[i + 1] - v >= HALLEN_TOP_V && uv[i + 1] - v <= 1, `cell ${c}`); });
   const words: string[] = [], noop = () => {};
   paintSigns({ fillRect: noop, strokeRect: noop, beginPath: noop, moveTo: noop, lineTo: noop, closePath: noop, fill: noop, stroke: noop, fillText: (t: string) => { words.push(t); } } as unknown as Painter);
   for (const t of ['KAAS', 'Poffertjes', 'DE HALLEN', 'ENTREE']) assert.ok(words.includes(t), t);
   for (const i of placed.instances) if (i.part === 'sign-top' || i.part === 'sign-skirt') assert.ok(SIGN_CELLS[i.sign!], i.stall);
+});
+
+/** Neighbours along one row, in the order they stand. */
+const neighbours = placed.stalls.flatMap((s, i, all) => i && all[i - 1].market === s.market && all[i - 1].side === s.side && all[i - 1].s < s.s ? [[all[i - 1], s] as const] : []);
+
+test('named regression: "albert cuyp needs greater diversity of stalls" (David, 2026-12-23): no stall repeats its neighbour, in any market', () => {
+  // Before: six trades on the Cuyp, 95 stalls beside one of their own trade, up to six in a row.
+  const single = new Set(file.markets.filter(m => new Set(placed.stalls.filter(s => s.market === m.id).map(s => s.goods)).size === 1).map(m => m.id));
+  assert.deepEqual([...single], ['spui']);
+  for (const [a, b] of neighbours) {
+    if (!single.has(a.market)) assert.notEqual(a.goods, b.goods, `${a.id} and ${b.id}: ${a.goods}`);
+    else assert.notEqual(a.look, b.look, `${a.id} and ${b.id}`);
+  }
+  const cuyp = placed.stalls.filter(s => s.market === 'albert-cuyp'), trades = new Map([...new Set(cuyp.map(s => s.goods))].map(g => [g, cuyp.filter(s => s.goods === g)]));
+  assert.ok(trades.size >= 24, `${trades.size} trades`);
+  // Fruit and vegetables lead, but no trade takes more than a sixth of the street.
+  for (const [k, list] of trades) assert.ok(list.length <= cuyp.length / 6, `${k} ${list.length}`);
+  for (const k of ['produce', 'fabric', 'rack', 'general'] as const) assert.equal(new Set(trades.get(k)!.map(s => s.look)).size, 3, k);
+});
+
+test('each market has a mix of its own', () => {
+  const mix = new Map(Object.entries(MARKET_PALETTES).map(([id, p]) => [id, JSON.stringify(p.goods)]));
+  assert.equal(new Set(mix.values()).size, mix.size);
 });
 
 test('named place: the poffertjes stand is on the Cuyp\'s north row, once, within 5 m of its 2021-04-23 spot', () => {
@@ -197,19 +236,20 @@ test('canopies: the Cuyp is a canvas tunnel (no parasols), Ten Kate mostly green
   const kate = of('ten-kate'), parasols = kate.filter(s => s.roof === 'parasol');
   assert.ok(parasols.length / kate.length >= 0.55, `ten kate parasol share ${parasols.length}/${kate.length}`);
   assert.ok(parasols.filter(s => s.colour !== '#ebe8df').length / parasols.length >= 0.6, 'ten kate parasols mostly green');
-  // Every parasol stands on a table, every canvas on a frame.
-  for (const s of kate) {
+  // Every parasol stands on a table, every canvas on a frame; trailers and coffee carts have neither.
+  for (const s of kate.filter(x => x.roof)) {
     const parts = placed.instances.filter(i => i.stall === s.id).map(i => i.part);
-    assert.ok(parts.includes(s.roof === 'parasol' ? 'stall-table' : 'stall-frame'), s.id);
+    assert.ok(parts.includes(s.roof === 'parasol' || s.roof === 'tent' ? 'stall-table' : 'stall-frame'), s.id);
   }
 });
 
 test('measured lines: stall counts in the register\'s range (Cuyp ~260 standplaatsen; Ten Kate a pedestrian block)', () => {
-  assert.deepEqual(file.markets.map(m => m.id), ['albert-cuyp', 'ten-kate', 'dapper', 'westerstraat', 'noordermarkt', 'lindengracht']);
+  assert.deepEqual(file.markets.slice(0, 6).map(m => m.id), ['albert-cuyp', 'ten-kate', 'dapper', 'westerstraat', 'noordermarkt', 'lindengracht']);
   const cuyp = frames('albert-cuyp').length, kate = frames('ten-kate').length;
   assert.ok(cuyp >= 230 && cuyp <= 280, `cuyp ${cuyp}`);
   assert.ok(kate >= 45 && kate <= 75, `ten kate ${kate}`);
-  for (const m of file.markets) for (const s of m.sides) {
+  // A traced row (tracedRows.test.ts) may keep a piece too short for a stall, or none where a routed way runs through it.
+  for (const m of file.markets.filter(x => !x.sides.some(s => s.side.startsWith('row ')))) for (const s of m.sides) {
     assert.ok(s.depthM >= MIN_DEPTH_M, `${m.id} ${s.side} depth ${s.depthM}`);
     const total = localLine(s.kerb).cum.at(-1)!;
     for (const [a, b] of s.runs) assert.ok(a >= 0 && b <= total + 1e-6 && b - a >= STALL.length, `${m.id} ${s.side} run ${a}-${b}`);

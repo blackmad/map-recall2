@@ -166,6 +166,9 @@ export function schoolRoof(facts: SchoolFacts | undefined, heightM: number): { e
   if (facts?.pitch === undefined || facts.pitch === null) return schoolHipRoof(facts, heightM);
   return pitchedHip(facts, heightM, (facts.year ?? 0) < SCHOOL_HIP_BEFORE ? SCHOOL_HIP_MIN_EAVES_M : SCHOOL_PITCHED_MIN_EAVES_M);
 }
+/** The frames of a school no photo was read for, and a pre-war one's window width (Ruysdaelkade: 1.5 m wide, 2.4 m high). */
+export const SCHOOL_FRAME = '#f1efe9';
+const SCHOOL_WINDOW_M = 1.6;
 /** A post-1940 pitched school stands one storey under its eaves at least. */
 export const SCHOOL_PITCHED_MIN_EAVES_M = 3;
 
@@ -179,6 +182,7 @@ function cinemaKit(name: string, id: string, eavesM: number, era: PublicEra, fac
   const hip = era !== 'm' && facts?.roofFits !== false ? pitchedHip(facts, eavesM, 4) : null;
   const eaves = hip?.eavesM ?? eavesM, windows = measuredOpenings(eaves, era, facts, '#3a434c');
   if (!hip && !windows) return { name, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+  if (windows && !windows.sash && facts?.glazing !== 'ribbon') windows.sash = { hex: SCHOOL_FRAME, ...SASH, barM: 0.11 };
   if (windows && era !== 'm') windows.plinth = { z1: 0.6, hex: '#8c877d' };
   return {
     name, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [],
@@ -202,10 +206,14 @@ export function publicKit([id, kind, mode, eavesM, riseM, era]: PublicEntry, fac
   const ribbon = facts?.glazing === 'ribbon', frame = measuredFrame(facts);
   // Round 4 (GitHub #43): only the storeys where light-walled crops saw windows (kitFacts.ts measuredRows).
   const rows = measuredRows(ribbon ? schoolWindows(eaves, era).map(r => ({ ...r, ribbon: true, bayM: SCHOOL_RIBBON_MULLION_M })) : schoolWindows(eaves, era), facts);
-  const windows: KitWindows = { rows, glassHex: '#3a4650', frameHex: ribbon ? SCHOOL_RIBBON_FRAME : frame ?? (era === 'm' ? undefined : '#d8d2c4'), plinth: era === 'm' ? undefined : { z1: 0.8, hex: '#8c877d' } };
+  // No frame read off a photo (166 of the 281 schools): a white cross-barred window like the measured ones, not a bare dark
+  // slab in a stone casing (David 2026-12-23 on the Ruysdaelkade: "these windows look real bad and very different").
+  const plain = !frame && !ribbon;
+  const windows: KitWindows = { rows: plain && era !== 'm' ? rows.map(r => ({ ...r, widthM: Math.min(r.widthM, SCHOOL_WINDOW_M) })) : rows, glassHex: plain ? '#333c45' : '#3a4650', frameHex: ribbon ? SCHOOL_RIBBON_FRAME : frame ?? undefined, plinth: era === 'm' ? undefined : { z1: 0.8, hex: '#8c877d' } };
   // Round 3 (rows 337, 344, 345, 482, 488, 491, 494, 495, 519): punched windows whose crops read pale frames are framed
   // in that colour and divided into panes.
   if (frame && !ribbon) windows.sash = { hex: frame, ...SASH };
+  else if (plain) windows.sash = { hex: SCHOOL_FRAME, ...SASH, barM: 0.11 };
   // The measured pale band under the eaves, on a flat-roofed school (a hipped roof's eaves have no parapet band).
   // Window rows give way to it: a row whose head would run into the band is cut under it, or dropped when too short.
   if (facts?.topBandHex && !hip && mode === 'f') {

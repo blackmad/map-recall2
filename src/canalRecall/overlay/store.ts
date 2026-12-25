@@ -9,8 +9,11 @@ import {
   type ZoomClamp,
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
+import type { ShopCardModel } from '../shopDirectory/card.ts';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 import type { RideHudModel } from '../game/rideHud.ts';
+import type { PauseCardModel } from '../game/pauseCard.ts';
+import type { NoticeCardModel } from '../game/noticeCard.ts';
 
 export interface AccountState {
   visible: boolean;
@@ -56,6 +59,12 @@ export interface OverlayState {
   arrivalCompact: boolean;
   /** The riding screen's sign and goal card (game/rideHud.ts); null when no ride is on screen. */
   ride: RideHudModel | null;
+  /** The place or neighbourhood card at the bottom of the riding screen (overlay/NoticeCard.tsx). */
+  notice: NoticeCardModel | null;
+  /** The pause card (overlay/PauseCard.tsx); null while riding. */
+  pause: PauseCardModel | null;
+  /** The clicked shop's card (game/shopRuntime.ts) and its place on screen; null otherwise. */
+  shop: { model: ShopCardModel; box: { left: number; bottom: number; width: number; maxHeight: number } } | null;
 }
 
 /**
@@ -94,6 +103,9 @@ export function createOverlayStore(initial: CanalPreferences) {
     arrival: null,
     arrivalCompact: false,
     ride: null,
+    notice: null,
+    pause: null,
+    shop: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -158,6 +170,21 @@ export function createOverlayStore(initial: CanalPreferences) {
     setRide(ride: RideHudModel | null): void {
       if (state.ride === ride) return;
       state = { ...state, ride };
+      emit();
+    },
+    setNotice(notice: NoticeCardModel | null): void {
+      if (state.notice === notice) return;
+      state = { ...state, notice };
+      emit();
+    },
+    setPause(pause: PauseCardModel | null): void {
+      if (state.pause === pause) return;
+      state = { ...state, pause };
+      emit();
+    },
+    setShop(shop: OverlayState['shop']): void {
+      if (state.shop === shop) return;
+      state = { ...state, shop };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

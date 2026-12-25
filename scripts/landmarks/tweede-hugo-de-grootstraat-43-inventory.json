@@ -31,9 +31,9 @@
       60,
       7.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002055_pano_0000_000532",
-     "how": "one storey style by height on every podium wall (hand-block-kit `zoned`): plinth, red band, shop glass 2.2 m pitch, sign band, glazed storey 1.5 m pitch with transom, pale blinds drawn in five panes of seven (2019 crop); the glass stair tower in the notch by the sign corner as a dark-framed curtain wall with two round grey columns (2025 aimed view); the curved corners stay the 3DBAG facets"
+     "how": "every faceted podium wall: brick plinth, shop glass with red strip and foil in navy frames, brick band, glazed storey with blinds and curtains, doors and the corner entrance"
     },
     {
      "id": "s-zinc-fascia",
@@ -45,7 +45,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002055_pano_0000_000532",
-     "how": "a boxed band 0.3 m proud at 7.55-8.35 m on every podium-only wall"
+     "how": "a raked zinc hood with standing seams, mitred round every podium corner"
     }
    ]
   },
@@ -86,7 +86,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-18_08-56-14_01786",
-     "how": "raised block lettering (nearbar-kit pixel font, upper case: the kit has no lower case) 7 cm proud in the measured red, 0.84 m tall from 3.72 m, on the three corner walls that carry it"
+     "how": "raised red stroke letters in mixed case on three sign bands"
     }
    ]
   },
@@ -153,9 +153,9 @@
       6,
       5.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-000280_pano_0000_002330",
-     "how": "two round columns 0.6 m in front of the glazed ground wall"
+     "how": "the west brick head stands on five round columns over a set-back glazed ground floor"
     }
    ]
   },
@@ -320,9 +320,9 @@
       65,
       8.2
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001878_pano_0005_001090",
-     "how": "buff brick (measured, by judgement between the 2019-2022 crops) with paired windows at 2.7 m pitch and stone sills on every housing wall"
+     "how": "brick heads and piers with the window sizes and places read from the 2019-2025 photos"
     },
     {
      "id": "s01-curved-balconies",
@@ -332,9 +332,9 @@
       5,
       1.1
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001878_pano_0005_001090",
-     "how": "straight slab balconies 1.5 m deep with glass rails at s 1.4-6.1 and 51.2-60 on three decks; the curved ends are square"
+     "how": "four bays of splayed glass with rounded balconies and panelled rails"
     },
     {
      "id": "s01-top-eave",
@@ -346,7 +346,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001878_pano_0005_001090",
-     "how": "a boxed band 0.9 m proud along every top-storey wall"
+     "how": "oversailing roof slabs over the housing and the set-back top storey"
     }
    ]
   },
@@ -385,12 +385,9 @@
       3.5,
       1.5
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-000790_pano_0000_006040",
-     "skip": {
-      "reason": "too-small",
-      "note": "a 3.5 m glass canopy between the podium front and the cropped plane; its plane is not cropped"
-     }
+     "how": "raked glass canopies over the three stair-tower entrances"
     }
    ]
   },
@@ -415,9 +412,9 @@
       9,
       8
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002552_pano_0001_000022",
-     "how": "three slender columns and open steel rails (top and bottom rail, balusters every 0.6 m) on the front plane at s 5.6-14.1; the recess itself is not cut"
+     "how": "open galleries 1.5 m deep with doors, windows, bar rails, navy posts and round holes in the roof"
     }
    ]
   },

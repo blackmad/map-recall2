@@ -44,6 +44,117 @@
    "alongM": [
     29.1,
     41.55
+   ],
+   "mixedRows": [
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_06-21-49_00258 (2025-06-19), rectified on the front at 108.5 px/m from the plan corner; outer frame edges read in px: first storey 118-197, 284-352, 415-535, 597-667, 750-820, 885-998, 1067-1133, 1222-1300",
+     "openings": [
+      {
+       "kind": "narrow arched light",
+       "w": 0.73
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.63
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.11
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.04
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.61
+      },
+      {
+       "kind": "narrow arched light",
+       "w": 0.72
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_06-21-49_00258 (2025-06-19), rectified on the front at 108.5 px/m from the plan corner; outer frame edges read in px: second storey 118-200, 273-343, 418-535, 602-672, 737-805, 870-1010, 1075-1143, 1225-1303",
+     "openings": [
+      {
+       "kind": "narrow arched light",
+       "w": 0.76
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.08
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.63
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.29
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.63
+      },
+      {
+       "kind": "narrow arched light",
+       "w": 0.72
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_06-21-49_00258 (2025-06-19), rectified on the front at 108.5 px/m from the plan corner; outer frame edges read in px: gable storey 273-343, 418-533, 602-673, 737-807, 885-1000, 1072-1143",
+     "openings": [
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.06
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      },
+      {
+       "kind": "wide shuttered window",
+       "w": 1.06
+      },
+      {
+       "kind": "narrow light",
+       "w": 0.65
+      }
+     ]
+    }
    ]
   },
   {

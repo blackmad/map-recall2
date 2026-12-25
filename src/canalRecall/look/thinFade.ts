@@ -43,6 +43,17 @@ export const THIN_OWNER_CLASSES = [
 /** Below this many framebuffer pixels across a thin element is gone; above THIN_FADE_TO_PX it is solid. */
 export const THIN_FADE_FROM_PX = 1;
 export const THIN_FADE_TO_PX = 2;
+/**
+ * The same two limits for the facade extras (balcony railings, window bars, hoists; classes 6 to 9). A bar one to two
+ * pixels wide is what MSAA draws well, and there the screen door turned it into a dotted line: on 51,600 buildings with a
+ * balcony the railing was dots from 14 m on (random ride 8, 2026-12-22). They now stay whole down to one pixel. Cornices,
+ * trim and decals, the parts whose stripes moved on the Weesperstraat slab, keep the wider ramp.
+ */
+export const THIN_FADE_EXTRAS_FROM_PX = 0.5;
+export const THIN_FADE_EXTRAS_TO_PX = 1;
+/** The same two for `?thinFade=smooth`: from one pixel up, multisampling draws an element well enough by itself. */
+export const THIN_SMOOTH_FROM_PX = 0.375;
+export const THIN_SMOOTH_TO_PX = 1;
 /** Clip-space depth bias of `trim` (decals 1-2 cm proud, gableTrim.ts PROUD), in units of w. */
 export const THIN_TRIM_DEPTH_BIAS = 4e-6;
 /** Largest cross-section the attribute records (cm); anything wider is not thin. */
@@ -60,8 +71,10 @@ export function thinCm(a: readonly number[], b: readonly number[], c: readonly n
 }
 
 /** The fade's coverage at `px` framebuffer pixels across (the shader's ramp, for tests and reports). */
-export function thinFadeCoverage(px: number): number {
-  return Math.max(0, Math.min(1, (px - THIN_FADE_FROM_PX) / (THIN_FADE_TO_PX - THIN_FADE_FROM_PX)));
+export function thinFadeCoverage(px: number, thinClass: ThinClass = THIN_CLASS.trim): number {
+  const extra = thinClass >= THIN_CLASS.frontage && thinClass <= THIN_CLASS.extrasOther;
+  const from = extra ? THIN_FADE_EXTRAS_FROM_PX : THIN_FADE_FROM_PX, to = extra ? THIN_FADE_EXTRAS_TO_PX : THIN_FADE_TO_PX;
+  return Math.max(0, Math.min(1, (px - from) / (to - from)));
 }
 
 /** `thinFocalPx`: framebuffer pixels per metre at 1 m from the eye (projectionMatrix[1][1] · height / 2). */
@@ -101,6 +114,27 @@ export function thinFadeEnabled(): boolean {
   const g = globalThis as Record<string, unknown>;
   const asked = g.__canalRecallThinFade ?? pageParam('thinFade');
   return !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
+}
+
+/**
+ * `?thinFade=smooth` (or `window.__canalRecallThinFade = 'smooth'`): a trial, off by default (notes aabfa8b4, 7f9ec75c "why
+ * are these flickering in the distance"). The element fades below one pixel, not two, and its coverage goes to the
+ * multisample mask (alpha to coverage) instead of dropping whole pixels in a pattern fixed to the screen, which a riding camera drags
+ * the element through. Without multisampling (`?msaa=0`, small phones) thin elements stay solid.
+ */
+export function thinFadeSmooth(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  return (g.__canalRecallThinFade ?? pageParam('thinFade')) === 'smooth';
+}
+
+/**
+ * `?thinFade=pixel`: the same limits as `smooth` (solid from one pixel up) with today's dropped pixels below them, a trial, off
+ * by default. `smooth` cost 3 to 4.5 ms a frame on an M4 Pro (2026-12-22): it blends every wall and writes a sample mask. This
+ * one only moves the ramp, so it draws with the same state as today.
+ */
+export function thinFadeFromOnePixel(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  return (g.__canalRecallThinFade ?? pageParam('thinFade')) === 'pixel';
 }
 
 /**
@@ -190,12 +224,29 @@ ${THIN_OWNER_CLASSES.map(k => `  if (c < ${f(k.id + 0.5)}) return ${v3(k.rgb)};`
 }
 `;
 const FRAGMENT_FADE = /* glsl */ `
+float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f(THIN_FADE_EXTRAS_FROM_PX)}) / ${f(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+#if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
+  thinCover = clamp((thinPx - ${f(THIN_SMOOTH_FROM_PX)}) / ${f(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
+#endif
+#ifdef CITY_THIN_SMOOTH
+  if (thinCover <= 0.0) discard;
+  thinAlpha = thinCover;
+#else
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
+#endif
 }
+#endif
+`;
+const FRAGMENT_SMOOTH = /* glsl */ `
+#ifdef CITY_THIN_SMOOTH
+gl_FragColor.a = thinAlpha;
 #endif
 `;
 const FRAGMENT_OWNER = /* glsl */ `
@@ -239,10 +290,10 @@ export function patchThinShaders(vertex: string, fragment: string, lit: boolean)
   let fr = fragment.replace(main, `${FRAGMENT_DECLS}${main}`).replace(ghost, `${ghost}${FRAGMENT_FADE}`);
   if (lit) {
     if (!fr.includes('#include <dithering_fragment>')) return null;
-    fr = fr.replace('#include <dithering_fragment>', `#include <dithering_fragment>${FRAGMENT_OWNER}`);
+    fr = fr.replace('#include <dithering_fragment>', `#include <dithering_fragment>${FRAGMENT_OWNER}${FRAGMENT_SMOOTH}`);
   } else {
     const end = fr.lastIndexOf('}');
-    fr = `${fr.slice(0, end)}${FRAGMENT_OWNER}${fr.slice(end)}`;
+    fr = `${fr.slice(0, end)}${FRAGMENT_OWNER}${FRAGMENT_SMOOTH}${fr.slice(end)}`;
   }
   return { vertex: v, fragment: fr };
 }
@@ -251,10 +302,16 @@ export function patchThinShaders(vertex: string, fragment: string, lit: boolean)
  * The one hook: patch a facade-chunk material (city look, lit or unlit, or the lit facade material) for the thin fade
  * and the owner view. A no-op (the material and its program key untouched) when both are off.
  */
-export function installThinFade(material: any, lit: boolean, options: { fade?: boolean; debug?: 'owner' | null } = {}): any {
+export function installThinFade(material: any, lit: boolean, options: { fade?: boolean; debug?: 'owner' | null; smooth?: boolean; fromOnePixel?: boolean } = {}): any {
   const fade = options.fade ?? thinFadeEnabled(), debug = options.debug === undefined ? thinDebugMode() : options.debug;
   if (!fade && !debug) return material;
-  material.defines = { ...(material.defines ?? {}), ...(fade ? { CITY_THIN_FADE: '' } : {}), ...(debug ? { CITY_THIN_OWNER: '' } : {}) };
+  const smooth = fade && (options.smooth ?? thinFadeSmooth()), fromOnePixel = fade && !smooth && (options.fromOnePixel ?? thinFadeFromOnePixel());
+  if (smooth) {
+    material.alphaToCoverage = true;
+    // The alpha is the mask only: the picture's own alpha stays 1 (the page would show through the canvas).
+    Object.assign(material, { blending: 5 /* CustomBlending */, blendEquation: 100 /* Add */, blendSrc: 201 /* One */, blendDst: 200 /* Zero */, blendSrcAlpha: 200, blendDstAlpha: 201 });
+  }
+  material.defines = { ...(material.defines ?? {}), ...(fade ? { CITY_THIN_FADE: '' } : {}), ...(smooth ? { CITY_THIN_SMOOTH: '' } : {}), ...(fromOnePixel ? { CITY_THIN_PIXEL: '' } : {}), ...(debug ? { CITY_THIN_OWNER: '' } : {}) };
   // A mesh without `thin` (kits, boats) reads the attribute's generic value, which WebGL shares across programs per
   // location: pin it to (0, 0) (not thin, class other) so a value another program left there cannot fade a kit out.
   material.defaultAttributeValues = { ...(material.defaultAttributeValues ?? {}), thin: [0, 0] };
