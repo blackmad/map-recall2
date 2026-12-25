@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Hand-made buildings are one draw again (2026-12-25)
+
+Found while tracing why a ride with 338 new canal houses (PR 776) was rougher than main.
+
+- Cause: `sinkFoot` (`modelFoot.ts`) writes the positions of the walls it lowers as Float32 and leaves the other parts 16-bit.
+  `mergeSiblingsByMaterial` (`landmarkBatch.ts`) joins only equal layouts, so most hand-made buildings cost two draws of one material.
+- Now positions that read as floats join whatever they are stored in; the joined mesh is Float32, the same numbers the shader read before.
+  Two canal views before and after are the same picture.
+- Draws in two views on main: 321 to 302 (Prinsengracht) and 256 to 238 (Keizersgracht). Triangles are the same, graphics memory 2 to 4 MB up.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
