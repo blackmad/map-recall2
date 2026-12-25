@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { compareCells } from './finishedCheck.js';
 import { packFinishedCell, readFinishedCell } from './finishedCell.js';
-import { FinishedGround, finishedName, groundSign } from './finishedGround.js';
+import { connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign } from './finishedGround.js';
 import type { BuiltCell } from './groundCell.js';
 import type { CompactMesh } from './compactMesh.js';
 
@@ -66,23 +66,37 @@ test('a file for other settings, a broken file and a missing one are refused', a
   assert.equal(sign, groundSign({ type: 'init', root: '/b', tiles: 0, parks: true, finishedGround: true, levels: undefined }));
   assert.notEqual(sign, groundSign({ parks: true, somethingNew: 1 }));
   const name = finishedName('-1_2', 0, 'full'), file = packFinishedCell(cell(), sign, MeshoptEncoder, MeshoptDecoder), asked: string[] = [];
-  const files = (withSign: string): FinishedGround => new FinishedGround(async path => {
+  const files = (withSign: string, source = 'g1'): FinishedGround => new FinishedGround(async path => {
     asked.push(path);
-    if (path.endsWith('index.json')) return new TextEncoder().encode(JSON.stringify({ version: 1, build: 'b1', sign: withSign, cells: [name, 'gone.lod0.full'] }));
+    if (path === 'index.json') return new TextEncoder().encode(JSON.stringify({ version: 2, source: 'g1', sign: withSign, cells: { [name]: `${name}.ab.bin.gz`, 'gone.lod0.full': 'gone.bin.gz' } }));
     if (path.includes('gone')) throw new Error('404');
     return file;
-  }, sign);
+  }, sign, async () => new TextEncoder().encode(JSON.stringify({ source })));
   const on = files(sign); await on.init();
   assert.equal(on.off, null);
   assert.equal(on.ask('0_0.lod0.full'), false);
   assert.equal(on.ask(name), true);
   assert.deepEqual([on.has('-1_2'), on.has('0_0')], [true, false]);
   assert.deepEqual(compareCells(cell(), await on.take(name, MeshoptDecoder)), []);
-  assert.equal(asked.filter(p => p === `finished-ground/b1/${name}.bin.gz`).length, 1);
+  assert.equal(asked.filter(p => p === `${name}.ab.bin.gz`).length, 1);
   await assert.rejects(on.take('gone.lod0.full', MeshoptDecoder));
   const other = files('x'); await other.init();
   assert.equal(other.off, 'built with other settings');
   assert.equal(other.ask(name), false);
+  // The site was deployed with newer ground than the files: never old ground under a new city.
+  const older = files(sign, 'g2'); await older.init();
+  assert.equal(older.off, 'built from other ground code or data');
+  assert.equal(older.ask(name), false);
   assert.throws(() => readFinishedCell(file, 'x', MeshoptDecoder), /other data or settings/);
   assert.throws(() => readFinishedCell(file.slice(20), sign, MeshoptDecoder), /not a finished cell/);
+});
+
+test('finished cells are standard on the live site on a computer, and nowhere else unasked', () => {
+  const g = globalThis as { location?: unknown }, before = g.location;
+  const from = (hostname: string, search: string, detail: 'full' | 'touch' = 'full') => { g.location = { hostname, search }; return finishedGroundFlag(detail); };
+  try {
+    assert.deepEqual([from('rideamsterdam.nl', ''), from('rideamsterdam.nl', '', 'touch'), from('rideamsterdam.nl', '?finishedGround=0')], ['site', null, null]);
+    assert.deepEqual([from('localhost', ''), from('localhost', '?finishedGround=1'), from('localhost', '?a=1&finishedGround=site')], [null, 'local', 'site']);
+  } finally { g.location = before; }
+  assert.deepEqual([connectionFits(undefined), connectionFits({ effectiveType: '4g' }), connectionFits({ effectiveType: '3g' }), connectionFits({ effectiveType: '4g', saveData: true })], [true, true, false, false]);
 });

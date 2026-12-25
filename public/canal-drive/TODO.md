@@ -74,10 +74,11 @@ Rules for every packet:
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
 
-### Finished ground squares (P2, a trial, 2026-12-25) — HISTORY "Ground that arrives finished"
+### Finished ground squares (P2, 2026-12-25) — HISTORY "Ground squares arrive finished on computers"
 
-- Timed on David's Mac (HISTORY). David decides whether it becomes the standard on computers (asked 2026-12-25), and where the files live. `scripts/perf/finished-ground-rides.sh` needs the `LAB=1` harness of PR 752.
-- Before it can go on: a check that the files match the current ground data and code, `touch` squares for phones, and the repair pass (`groundWhole`) in the builder once that is approved.
+- After the first landing: see that the `Finished ground` workflow published, and that `_ownGround.startup.finishedGround` says `on` on the live site. Without that every page builds as before.
+- Phones and tablets: build the `touch` squares too and measure the memory on a real phone first.
+- The repair pass (`groundWhole`) goes into the builder once it is approved: it is too slow to run in the page.
 
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
 

@@ -1,17 +1,22 @@
 # Canal Recall — what is built
 
-## Ground that arrives finished, a trial behind `?finishedGround=1` (2026-12-25)
+## Ground squares arrive finished on computers (2026-12-25)
 
-- **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is packed beforehand and fetched.
-- **The file** (`ownGround/finishedCell.ts`): each place once on the world's 1/256 m grid, guessed from its neighbours; normals only where they differ from the triangle's own. A near square of the
-  centre is 2.6 MB on average over 25 squares, a far one 0.7 MB. The same squares with ordinary vertices, packed with the same codec, were 5.6 to 10.9 MB.
-- **The builder** (`npx tsx scripts/own-ground/build-finished-ground.ts --near=0_0 --reach=2 --check`) runs the game's own ground worker in Node with the settings it reads from the page. `--check`
-  reads each file back and compares every triangle: 50 of 50 the same. A file built with other settings is refused, and the square is built as always.
+- **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
+  David chose it for the whole city on a card, knowing the download: about 34 MB more in a fast 50-second ride.
 - **David's Mac, four rides of 50 s, 100 Mbit/s and 243 ms, empty cache (today / finished):** all ground around 8.8 and 10.7 s after the start / 0.2 and 0.2 s; nearby ground missing 18 and 26 % / none;
   the ride can start after 14.4 and 14.5 s / 11.6 and 11.6 s; whole download 111 to 115 MB / 146 to 148 MB. Long frames were rare in both.
-- The raw heights, roads and OSM files are still fetched: the page plans the decks and heights the rider stands on from them. Brotli would take 15 % off the files; a tighter code for the points hardly more.
-- **Not decided, not on:** the files are not in git and not on the site. The host takes 20,000 files and has about 1,000 left. Nothing notices yet when the ground's data changes under the files.
-- Only desktop detail is built; touch devices ask for `touch` squares and still build them.
+- **The file** (`ownGround/finishedCell.ts`): each place once on the world's 1/256 m grid, guessed from its neighbours; normals only where they differ from the triangle's own. A near square of the
+  centre is 2.6 MB on average over 25 squares, a far one 0.7 MB. The same squares with ordinary vertices, packed with the same codec, were 5.6 to 10.9 MB. Brotli would take 15 % more off.
+- **Where:** a Cloudflare Pages project of its own (`rideamsterdam-ground`), not git and not the site's 20,000 files. `.github/workflows/finished-ground.yml` runs after every push to main: it does
+  nothing when the ground is the same, else six runners build all squares with the game's own ground worker in Node (`scripts/own-ground/build-finished-ground.ts`), check every triangle of every file
+  against the square as built, and publish.
+- **Never old ground:** the deploy writes what its ground is made of (`finishedSource.ts`: the worker's bundle and the data folders it reads, as git has them). A page takes files only when they were
+  built from the same, with the same settings. Otherwise, for a missing file, no answer in 20 s, a slow connection or a data saver, it builds the square as before. The builder stops on a read
+  outside the listed folders.
+- **Not covered:** touch devices (their far squares are coarser and not built beforehand). The raw heights, roads and OSM files are still fetched, because the page plans the decks and heights the
+  rider stands on from them.
+- `?finishedGround=0` builds everything as before; `=1` on another host reads a local build, `=site` the live files. `_ownGround.startup.finishedGround` says `on`, or why not.
 
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 

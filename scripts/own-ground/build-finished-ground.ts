@@ -6,12 +6,20 @@
 //   npx tsx scripts/own-ground/build-finished-ground.ts --near=0_0 --reach=2       # the cells within two of 0_0
 //   ... --lods=0 --details=full,touch --query='bayLines=0' --trials='{"groundWhole":true}' --jobs=3 --check
 //
-// Goes to public/data/extracts/amsterdam/finished-ground (not in git: a trial), or --out. `--check` reads every file
-// back and compares it with the cell as built, triangle by triangle.
+//   ... --all                                                                      # the whole city
+//
+// Goes to public/data/extracts/amsterdam/finished-ground (not in git), or --out. `--check` reads every file back and
+// compares it with the cell as built, triangle by triangle.
+//
+// The live store is built on several machines (.github/workflows/finished-ground.yml):
+//   --settings=<file>                                write the page's settings and stop
+//   --init=<file> --current=<index.json>             `true` when that index is of other ground: build
+//   --all --init=<file> --shard=2/6 --out=<dir>      build one share, with the settings of that file
+//   --merge=<dir>                                    one index from the shares' parts in <dir>
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
@@ -22,8 +30,8 @@ import { FINISHED_EXTRACT, finishedName, groundSign, type FinishedIndex } from '
 import type { BuiltCell, CellDetail } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { launchBrowser } from '../frame/ride.ts';
 import { serveSite } from '../frame/site.ts';
+import { EXTRACT_ROOT as ROOT, GROUND_FOLDERS, groundSource } from './finishedSource.ts';
 
-const ROOT = 'public/data/extracts/amsterdam';
 const arg = (k: string): string | undefined => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const list = (k: string, or: string): string[] => (arg(k) ?? or).split(',').filter(Boolean);
 const out = arg('out') ?? join(ROOT, FINISHED_EXTRACT);
@@ -61,7 +69,11 @@ async function worker(init: Record<string, unknown>): Promise<(key: string, lod:
       else if (m.type === 'cell') { waiting.get(m.cell!.key)?.ok(m.cell!); waiting.delete(m.cell!.key); }
     },
   };
-  Object.assign(globalThis, { self, fetch: async (url: string) => existsSync(url) ? new Response(readFileSync(url)) : new Response(null, { status: 404 }) });
+  Object.assign(globalThis, { self, fetch: async (url: string) => {
+    const folder = relative(ROOT, url).split('/')[0];
+    if (!(GROUND_FOLDERS as readonly string[]).includes(folder)) { console.error(`the ground read ${url}: add ${folder} to GROUND_FOLDERS (finishedSource.ts)`); process.exit(1); }
+    return existsSync(url) ? new Response(readFileSync(url)) : new Response(null, { status: 404 });
+  } });
   await import('../../src/canalRecall/ownGround/groundWorker.ts');
   const started = new Promise<void>((ok, no) => { ready = e => e ? no(new Error(e)) : ok(); });
   const { sharePort: _s, railManifestFollows: _f, finishedGround: _g, ...rest } = init;
@@ -80,34 +92,58 @@ async function share(names: string[], init: Record<string, unknown>, dir: string
     try { cell = await build(key, lod === 'lod0' ? 0 : 1, detail); } catch (error) { console.log(`${name} not built: ${String((error as Error).message).slice(0, 200)}`); continue; }
     const t1 = performance.now(), file = packFinishedCell(cell, sign, MeshoptEncoder, MeshoptDecoder), gz = gzipSync(file, { level: 9 });
     const wrong = process.argv.includes('--check') ? compareCells(cell, readFinishedCell(file, sign, MeshoptDecoder)) : [];
-    if (wrong.length) { console.log(`${name} DIFFERS ${wrong.slice(0, 5).join('; ')}`); process.exitCode = 1; }
-    writeFileSync(join(dir, `${name}.bin.gz`), gz);
+    if (wrong.length) { // Left out: the rider's own computer builds it.
+      console.log(`${name} DIFFERS ${wrong.slice(0, 5).join('; ')}`); continue; }
+    writeFileSync(join(dir, `${name}.${createHash('sha256').update(gz).digest('hex').slice(0, 10)}.bin.gz`), gz);
     console.log(`${name} ${cell.stats.triangles} triangles, ${(gz.length / 1e6).toFixed(2)} MB, built in ${Math.round(t1 - t0)} ms, packed in ${Math.round(performance.now() - t1)} ms`);
   }
+}
+
+/** The index of the files in `dir`, whoever built them. */
+function writeIndex(dir: string, sign: string, source: string): FinishedIndex {
+  const cells = Object.fromEntries(readdirSync(dir).filter(f => f.endsWith('.bin.gz')).sort().map(f => [f.split('.').slice(0, 3).join('.'), f])), index: FinishedIndex = { version: 2, source, sign, cells };
+  writeFileSync(join(dir, 'index.json'), `${JSON.stringify(index)}\n`);
+  return index;
 }
 
 async function main(): Promise<void> {
   const given = arg('names');
   if (given) { await share(given.split(','), JSON.parse(readFileSync(arg('init')!, 'utf8')), arg('dir')!); return; }
-  const near = arg('near')?.split('_').map(Number), reach = Number(arg('reach') ?? 1), keys = near ? [] as string[] : list('cells', '0_0');
-  if (near) for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) keys.push(`${near[0] + x}_${near[1] + y}`);
-  const names = keys.flatMap(k => list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail))));
-  const init = await pageInit(arg('query') ?? '');
+  const merge = arg('merge');
+  if (merge) {
+    const parts = readdirSync(merge).filter(f => /^part-\d+\.json$/.test(f)).map(f => JSON.parse(readFileSync(join(merge, f), 'utf8')) as { sign: string; source: string; names: string[]; of: number });
+    if (!parts.length || parts.length !== parts[0].of || new Set(parts.map(p => p.sign + p.source)).size !== 1) throw new Error(`${parts.length} shares of ${parts[0]?.of}, or not of one build`);
+    for (const f of readdirSync(merge)) if (f.startsWith('part-')) rmSync(join(merge, f));
+    const index = writeIndex(merge, parts[0].sign, parts[0].source), missing = parts.flatMap(p => p.names).filter(n => !index.cells[n]);
+    // A few cells short is no reason to keep old files: those are built by the rider's own computer.
+    console.log(`${Object.keys(index.cells).length} cells${missing.length ? `, not built: ${missing.join(' ')}` : ''}`);
+    if (missing.length > 10) throw new Error('too many cells were not built');
+    return;
+  }
+  const init = arg('init') ? JSON.parse(readFileSync(arg('init')!, 'utf8')) as Record<string, unknown> : await pageInit(arg('query') ?? '');
   if (arg('trials')) init.groundTrials = { ...(init.groundTrials as object | undefined), ...JSON.parse(arg('trials')!) };
-  const sign = groundSign(init), build = createHash('sha256').update(sign).update(String(Date.now())).digest('hex').slice(0, 10), dir = join(out, build);
-  rmSync(out, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  if (arg('settings')) { writeFileSync(arg('settings')!, JSON.stringify(init)); console.log(groundSign(init)); return; }
+  const current = arg('current');
+  if (current) { const live = JSON.parse(readFileSync(current, 'utf8')) as Partial<FinishedIndex>; console.log(String(live.version !== 2 || live.source !== groundSource() || live.sign !== groundSign(init))); return; }
+  const near = arg('near')?.split('_').map(Number), reach = Number(arg('reach') ?? 1), keys = near ? [] as string[] : process.argv.includes('--all') ? (JSON.parse(readFileSync(join(ROOT, 'own-ground-osm-v1/cells.json'), 'utf8')) as { cells: string[] }).cells : list('cells', '0_0');
+  if (near) for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) keys.push(`${near[0] + x}_${near[1] + y}`);
+  const [shard, of] = (arg('shard') ?? '1/1').split('/').map(Number);
+  const names = keys.flatMap(k => list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail)))).filter((_, i) => Math.floor(i / 2) % of === shard - 1);
+  const sign = groundSign(init), source = groundSource();
+  rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const initFile = join(out, 'init.json'); writeFileSync(initFile, JSON.stringify(init));
   const jobs = Math.max(1, Math.min(names.length, Number(arg('jobs') ?? 3)));
   await Promise.all(Array.from({ length: jobs }, async (_, j) => {
-    const mine = names.filter((_n, i) => i % jobs === j);
-    const run = promisify(execFile)(process.execPath, ['--import', 'tsx', '--max-old-space-size=6000', fileURLToPath(import.meta.url), `--names=${mine.join(',')}`, `--init=${initFile}`, `--dir=${dir}`, ...(process.argv.includes('--check') ? ['--check'] : [])], { maxBuffer: 1 << 26 });
+    // Pairs stay together: a cell's far version finds its data loaded.
+    const mine = names.filter((_n, i) => Math.floor(i / 2) % jobs === j);
+    if (!mine.length) return;
+    const run = promisify(execFile)(process.execPath, ['--import', 'tsx', '--max-old-space-size=6000', fileURLToPath(import.meta.url), `--names=${mine.join(',')}`, `--init=${initFile}`, `--dir=${out}`, ...(process.argv.includes('--check') ? ['--check'] : [])], { maxBuffer: 1 << 26 });
     run.child.stdout?.pipe(process.stdout); run.child.stderr?.pipe(process.stderr);
     await run;
   }));
   rmSync(initFile);
-  const index: FinishedIndex = { version: 1, build, sign, cells: names.filter(n => existsSync(join(dir, `${n}.bin.gz`))) };
-  writeFileSync(join(out, 'index.json'), `${JSON.stringify(index)}\n`);
-  console.log(`${index.cells.length} of ${names.length} cells in ${out}`);
+  if (arg('shard')) { writeFileSync(join(out, `part-${shard}.json`), JSON.stringify({ sign, source, names, of })); return; }
+  console.log(`${Object.keys(writeIndex(out, sign, source).cells).length} of ${names.length} cells in ${out}`);
 }
 
 main().catch(error => { console.error(error); process.exit(1); });

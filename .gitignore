@@ -82,6 +82,7 @@ tmp/
 artifacts/
 # Finished ground cells: a trial, written by scripts/own-ground/build-finished-ground.ts.
 public/data/extracts/amsterdam/finished-ground/
+public/data/extracts/amsterdam/finished-ground.json
 
 # OS / local debug noise
 .DS_Store
