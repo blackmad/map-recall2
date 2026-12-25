@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Canal bridges look like bridges",
+      "text": "Brick bridges all over the city now show real brick, round stone arches and fuller railings, in the red-brown of the real ones instead of flat orange. Most quay walls now run right up to the bridge, the water carries on underneath, and far fewer railings climb in steps. Steel bridges that were drawn as brick arches are steel again, like the Atlas Maiorbrug.",
+      "where": [
+        4.88454,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-leidsegracht-bridge-before.jpg",
+          "alt": "A flat orange bridge with angular arches at the end of a canal",
+          "caption": "Leidsegracht, from the boat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.34,
+              0.36,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidsegracht-bridge-after.jpg",
+          "alt": "A brick bridge with three round stone arches, joined to the quays on both sides",
+          "caption": "Leidsegracht, from the boat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-atlas-maior-bridge-before.jpg",
+          "alt": "A small orange arch bridge with stone sides and tall lamps",
+          "caption": "Atlas Maiorbrug — a steel bridge — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.14,
+              0.47,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-atlas-maior-bridge-after.jpg",
+          "alt": "A dark green steel bridge with an open railing between brick quays",
+          "caption": "Atlas Maiorbrug — a steel bridge — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
