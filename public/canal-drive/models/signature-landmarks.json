@@ -3603,8 +3603,7 @@
         "buildVersion": 6,
         "bytes": 13852,
         "triangles": 397,
-        "cap": 400,
-        "lod1SourceHash": "1de6f664c17f25aa"
+        "cap": 400
       }
     },
     "stedelijk-museum": {
@@ -16259,18 +16258,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "6c13235e5cab6630",
-        "buildVersion": 2,
+        "buildVersion": 3,
         "bytes": 258060,
         "triangles": 20002,
-        "lod1SourceHash": "13a6f07c0f2fdae5"
+        "far": true
       },
       "lod2": {
         "sourceHash": "6c13235e5cab6630",
         "buildVersion": 6,
         "bytes": 19452,
         "triangles": 995,
-        "cap": 1000,
-        "lod1SourceHash": "13a6f07c0f2fdae5"
+        "cap": 1000
       }
     },
     "faralda-crane-hotel": {
@@ -17597,18 +17595,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "abe0485db1bf86c7",
-        "buildVersion": 2,
+        "buildVersion": 3,
         "bytes": 238548,
         "triangles": 15176,
-        "lod1SourceHash": "fa731d85b7dfe6ab"
+        "far": true
       },
       "lod2": {
         "sourceHash": "abe0485db1bf86c7",
         "buildVersion": 6,
         "bytes": 23352,
         "triangles": 996,
-        "cap": 1000,
-        "lod1SourceHash": "fa731d85b7dfe6ab"
+        "cap": 1000
       }
     },
     "kinderkookkafe": {
@@ -18285,7 +18282,7 @@
           4.896426,
           52.4013
         ],
-        "altitudeMetres": -4.5414762439577316e-7,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -18304,16 +18301,14 @@
         "buildVersion": 3,
         "bytes": 160124,
         "triangles": 8786,
-        "far": true,
-        "lod1SourceHash": "3780cc2941778324"
+        "far": true
       },
       "lod2": {
         "sourceHash": "65ee4af7f730da40",
         "buildVersion": 6,
         "bytes": 28620,
         "triangles": 1144,
-        "cap": 1200,
-        "lod1SourceHash": "3780cc2941778324"
+        "cap": 1200
       }
     },
     "midwest": {
@@ -33211,7 +33206,7 @@
           4.92456757055646,
           52.36173861588029
         ],
-        "altitudeMetres": -5.9604645663569045e-9,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -33227,18 +33222,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "8c965bc0fb00cf89",
-        "buildVersion": 2,
+        "buildVersion": 3,
         "bytes": 190128,
         "triangles": 10770,
-        "lod1SourceHash": "3427779327dbe6ff"
+        "far": true
       },
       "lod2": {
         "sourceHash": "8c965bc0fb00cf89",
         "buildVersion": 6,
         "bytes": 28268,
         "triangles": 1194,
-        "cap": 1200,
-        "lod1SourceHash": "3427779327dbe6ff"
+        "cap": 1200
       }
     },
     "aron-schuster-synagoge": {
@@ -104098,16 +104092,14 @@
         "sourceHash": "b6e60f31e3ee4231",
         "buildVersion": 2,
         "bytes": 74960,
-        "triangles": 3389,
-        "lod1SourceHash": "05582ea7ccd6ee94"
+        "triangles": 3389
       },
       "lod2": {
         "sourceHash": "b6e60f31e3ee4231",
         "buildVersion": 6,
         "bytes": 21592,
         "triangles": 898,
-        "cap": 900,
-        "lod1SourceHash": "05582ea7ccd6ee94"
+        "cap": 900
       }
     },
     "werf-kromhout": {
@@ -128370,16 +128362,14 @@
         "buildVersion": 3,
         "bytes": 164008,
         "triangles": 11333,
-        "far": true,
-        "lod1SourceHash": "9dcd3a49023d6fb8"
+        "far": true
       },
       "lod2": {
         "sourceHash": "f5e9f6c578403385",
         "buildVersion": 6,
         "bytes": 14644,
         "triangles": 524,
-        "cap": 420,
-        "lod1SourceHash": "9dcd3a49023d6fb8"
+        "cap": 420
       }
     },
     "tweede-atjehstraat-2": {
@@ -129748,18 +129738,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "d3d58a5da5a77568",
-        "buildVersion": 2,
+        "buildVersion": 3,
         "bytes": 193096,
         "triangles": 12794,
-        "lod1SourceHash": "e5845002e39f706e"
+        "far": true
       },
       "lod2": {
         "sourceHash": "d3d58a5da5a77568",
         "buildVersion": 6,
         "bytes": 20328,
         "triangles": 681,
-        "cap": 420,
-        "lod1SourceHash": "e5845002e39f706e"
+        "cap": 420
       }
     },
     "erotic-museum": {
