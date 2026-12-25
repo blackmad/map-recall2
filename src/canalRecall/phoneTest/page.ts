@@ -60,7 +60,9 @@ async function show(s: TestState): Promise<void> {
   $('again').hidden = false;
   const about = [`${screen.width} × ${screen.height} points, ${devicePixelRatio}×`];
   const os = /(?:iPhone )?OS (\d+[_.]\d+)|Android (\d+)|Mac OS X/.exec(navigator.userAgent);
-  if (os) about.unshift(os[2] ? `Android ${os[2]}` : os[1] ? `iOS ${os[1].replace('_', '.')}` : 'Mac or iPad');
+  // Safari freezes the number after `OS` at an old one; its own version is the phone's.
+  const safari = /Version\/(\d+\.\d+)/.exec(navigator.userAgent)?.[1];
+  if (os) about.unshift(os[2] ? `Android ${os[2]}` : os[1] ? `iOS ${safari ?? os[1].replace('_', '.')}` : 'Mac or iPad');
   try { const d = await (await fetch('deployment.json')).json() as { short?: string }; if (d.short) about.push(`version ${d.short}`); } catch { /* a local page has none */ }
   about.push(new Date(s.startedAt).toLocaleString());
   $('about').textContent = about.join(' · ');

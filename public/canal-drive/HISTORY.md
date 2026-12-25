@@ -356,6 +356,8 @@ as grass, land or a hole. The height map was that steep already. Those pieces ne
   steps, and a crash or reload if there was one (`src/canalRecall/phoneTest/`). "Compare" adds rides with shop interiors, living rooms and birds, each only once this site's engine has it, and the
   plain ride again at the end to show how much a warm phone slows down. Nothing is sent; the player's saves are put back afterwards.
 - The rider moves by the clock, not the game's step, so a slow phone passes the same places in the same time. A page that dies leaves its last beat, and the next page reports it.
+- **Tried in Safari on a simulated iPhone:** no crash, but it rode the boat: `?ride=free` ignored `&travel=`. It takes it now, and the test refuses to measure anything but the bike. The welcome
+  cards of a first visit stay away during the test, and the result names the phone's real iOS version.
 
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
