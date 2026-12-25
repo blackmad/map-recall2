@@ -1,5 +1,40 @@
 # Canal Recall — what is built
 
+## 25 December 2026: the Houthavens' west side
+
+Six blocks by the Danzigerbocht and the Rigakade replaced: Salt (Danzigerbocht 39), Danzigerbocht 41 and 45, Rigakade 20, Koivistokade 60-82 and the
+student hotel (Archangelkade 20). They were `recipe-large` models described from one photographed front, with 18 blank street walls between them. Every wall on a
+public street is now read from straightened Gemeente Amsterdam panoramas, the massing from 3DBAG; walls no public camera sees repeat the design of the ones it does.
+`newbuild-kit.ts` got `offset()` (an outline pushed out, corners mitred) and `deck()` (a slab right round a building with its rail). Rigakade 20 carries its own
+grass bank: 3DBAG puts its ground 1.3 m over the street, the game's ground there is flat. Tenants' names are left out, house numbers stay.
+
+## Stettineiland: 120 houses in four rows (2026-12-23)
+
+David: "some of the islands of houthavens have a repeated look, maybe will help you model the whole thing".
+
+- **Two designs, one file:** `scripts/landmarks/stettineiland-rows.ts` draws a row from its house widths and a list of groups (`tall`, `dormers`,
+  `low`, `wide`); the four builders hold only those lists. The rows across the inner street are the same drawing in mirror image.
+- **The inner street is open.** The register has two garages under it (247673, 249553), already on the underground list; the footbridge path
+  crosses both western rows through their real slanted gaps.
+- **Colour:** a stated brick stronger than chroma 48 counts as painted enamel (`capModelBrick`) and skips the brick cap, so the two water-house
+  blocks (`stettineiland-north`, `-south`) drew bright orange. No other new Houthavens model is over the line.
+- **Kit:** `newbuild-kit.ts` now names every opening written down by hand that cannot be cut (past its wall, over its top, over another one).
+- **Same cause elsewhere:** plain walls on large ordinary buildings that were described from one photographed front: 86 buildings, 232 walls seen
+  from a street outside the Houthavens (`check:blank-walls`), being worked through with photographed windows (PR 619).
+
+## Houthavens: 38 buildings from photographs, passages open (2026-12-23)
+
+David, riding there: "why no windows? houthavens needs a redo", "I think a cut through?", "there should be a custom building here with a hole".
+
+- **Cause of the blank walls:** these panden were `recipe-large` models whose description held one photographed quay front; the other walls fell
+  back to plain brick. The gate block and the Haparanda had no passage because a recipe cannot say one. They are hand models now, with every wall
+  read from its own panorama strip (`blank-walls-confirmed.json` lists the nine that are plain in the photo too).
+- **Shared kit, `scripts/landmarks/newbuild-kit.ts`:** post-2005 blocks in a few lines: `buildMass` takes any outline with a design per wall and an
+  open passage, `buildRow` a street of houses, items are windows, bays, loggias, balconies, gates and doors, all cut in. It prints `DROPPED` when an
+  opening stands across a seam or past the end of its wall; dropping them silently had cost two buildings a column of windows.
+- **Passages you can ride through:** Houthavenkade under pand 247232 (6.5 m clear, on columns), HAPARANDA through 247438, and the road under the new
+  building on the Houthavenweg (255140, still going up in the 2025 photos, so its heights are estimates).
+- Left out: 092285 and 571467 on Karlskrona-eiland (in scaffolding on every photo). Tools and one config per building: `/mnt/project-files/houthavens`.
 ## Monuments stand on the ground round them (2026-12-25)
 
 - **Report:** David on the What's New picture of the National Monument on the Dam: "floating". The lowest step hung over the paving with its shadow under it.

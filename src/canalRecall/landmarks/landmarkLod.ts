@@ -151,6 +151,16 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
+  'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
+  // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
+  'afzelia-houthavens': 420, 'stettineiland-noordwest-oost': 700, 'stettineiland-noordwest-west': 700, 'stettineiland-zuidoost-oost': 700, 'stettineiland-zuidoost-west': 700, 'blok0-ij4you': 420, 'de-rede': 420, 'haparanda': 420, 'haparandadam-2': 420, 'haparandaweg-247357': 420,
+  'haparandaweg-746-786': 420, 'haparandaweg-788-868': 420, 'haparandaweg-870-900': 420, 'haparandaweg-902-950': 420, 'haparandaweg-930-942': 420, 'haparandaweg-952-1002': 420,
+  'haparandaweg-dok': 420, 'houthavenkade-26': 420, 'houthavenkade-45-51': 420, 'houthavenweg-gables': 420, 'karlskrona-hof': 420, 'libau-loodsen': 420,
+  'libau-noord-oost': 420, 'libau-noord-west': 420, 'libau-park': 420, 'libau-zuid': 420, 'memel-153': 420, 'memel-west': 420,
+  'narva-247036': 420, 'narva-247037': 420, 'narva-247038': 420, 'narva-250155': 1000, 'narva-250156': 1000, 'narva-252366': 420,
+  'revaleiland-121': 420, 'revaleiland-186': 420, 'revaleiland-187': 420, 'revaleiland-school': 420, 'stettineiland-north': 420, 'stettineiland-south': 420,
+  'wiborgeiland-76': 420, 'wiborgeiland-solar': 420,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average
@@ -206,7 +216,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'modern-dapper-1997': 600, 'fronts-martelaarsgracht': 600, 'fronts-vijzelstraat': 600, 'fronts-wijttenbachstraat': 800,
   'modern-panamalaan': 800, 'modern-roomtuintjes': 800, 'modern-wibautstraat-noord': 700, 'modern-wibautstraat-198': 600, 'modern-geuzenkade': 600, 'modern-nassauplein': 700,
   'modern-singel-munt': 700, 'modern-amstel-344': 500, 'modern-sarphatistraat-1': 500, 'modern-rode-kruisstraat': 700, 'modern-bosrankstraat': 700, 'modern-papaverweg': 600, 'modern-wittenburg-slager': 350,
-  'modern-irenestraat': 700, 'modern-mosplein': 600, 'modern-vermeerstraat': 500, 'modern-danzigerkade': 600, 'modern-ndsm-smederij': 700, 'modern-westerdok': 700, 'modern-ruijterkade-6': 600,
+  'modern-irenestraat': 700, 'modern-mosplein': 600, 'modern-vermeerstraat': 500, 'modern-ndsm-smederij': 700, 'modern-westerdok': 700, 'modern-ruijterkade-6': 600,
   'modern-witten-1973': 600, 'modern-wibautstraat-87': 500, 'modern-middenlaan-4': 450, 'modern-vijzelgracht-51': 450, 'modern-wibautstraat-31': 700, 'modern-herengracht-205': 600,
   'modern-hogendorp': 600, 'modern-wibautstraat-12': 600, 'modern-jodenbreestraat': 700, 'modern-amsteldijk-35': 700, 'modern-kattenburgerplein': 500, 'modern-dapperstraat-271': 700, 'modern-reesstraat': 700,
   'modern-herengracht-293': 700, 'modern-huygensstraat': 700, 'modern-bolstraat-146': 600, 'modern-bolstraat-131': 500, 'modern-bloemstraat-3': 500, 'modern-herengracht-537': 600,
@@ -408,6 +418,8 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // Houthavens: blocks of one height with many balconies; the guard's re-bake tripled them
+  'narva-250155', 'narva-250156', 'karlskrona-hof',
   // the Heineken brewery (2026-12-22): 40 KB uncapped; what the guard misses are the thin letters and posts, the five roofs stay
   'heineken-experience-amsterdam',
   // Huis Marseille (2026-12-22): 19 KB uncapped; what the guard misses are the stoop rails, the banner and the steps of two neck gables

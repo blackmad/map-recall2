@@ -76,9 +76,9 @@ export const SET_IN_BITS = new Map<string, number>([
  */
 const SET_IN_BITS_2 = new Map<string, number>([
   ['amsterdam-pipe-museum', 16], ['amsterdam-tulip-museum', 16], ['andaz-prinsengracht', 16], ['astoria', 16], ['banks-mansion', 16],
-  ['blok0-ij4you', 16], ['brouwerij-het-ij', 16], ['bungehuis', 16], ['canals-museum', 16], ['cavia', 16], ['centrale-markthal', 16],
+  ['brouwerij-het-ij', 16], ['bungehuis', 16], ['canals-museum', 16], ['cavia', 16], ['centrale-markthal', 16],
   ['cromhouthuizen', 16], ['dageraad', 16], ['damrak-37', 16], ['de-bloem', 16], ['de-burcht', 16], ['de-ceuvel', 16],
-  ['de-coenen-coenenstraat', 16], ['de-dolphijn', 16], ['de-rede', 16], ['diamant-museum', 16], ['fire-station-weesp', 16],
+  ['de-coenen-coenenstraat', 16], ['de-dolphijn', 16], ['diamant-museum', 16], ['fire-station-weesp', 16],
   ['haarlemmermeerstation', 16], ['henrick-de-keijser-buurtgebouw', 16], ['herengracht-475', 16], ['het-nieuwe-huis', 16], ['hirschgebouw', 16],
   ['holland-casino-amsterdam', 16], ['hollandsche-manege', 16], ['hotel-notting-hill', 16], ['hotel-v-frederiksplein', 16], ['houseboat-botel', 16],
   ['houseboat-gewoonboot', 16], ['houseboat-haddock', 16], ['houseboat-kapitein-anna', 16], ['houseboat-lightship', 16],

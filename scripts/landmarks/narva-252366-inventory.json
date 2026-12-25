@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-252366",
+ "pand": "0363100012252366",
+ "brief": "scripts/landmarks/narva-252366-brief.md",
+ "signature": [
+  "narva-portals",
+  "narva-water-ends"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 107.4,
+   "centre": [
+    4.8826112,
+    52.3935148
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 107.3,
+   "centre": [
+    4.8821831,
+    52.3938232
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_01005",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-portals",
+     "kind": "other",
+     "where": "tall white portal frames standing out round three storeys of glass, one in each run of houses",
+     "approxSizeM": [
+      2.5,
+      9.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00020",
+     "how": "portal() in narva-types.ts"
+    },
+    {
+     "id": "narva-water-ends",
+     "kind": "other",
+     "where": "five storeys of glass behind slabs with glass rails that wrap the corners over the water",
+     "approxSizeM": [
+      15,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00020",
+     "how": "slabs, ring() and glass()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 45,
+   "centre": [
+    4.8829986,
+    52.3939811
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 45,
+   "centre": [
+    4.8817958,
+    52.3933569
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00021",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

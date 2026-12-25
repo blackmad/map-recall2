@@ -3,6 +3,69 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The student hotel on the Archangelkade",
+      "text": "The hotel now steps up a storey at a time, in dark panels of three greys, and hangs over a tall glass ground floor. A steel frame stands on the roof at the far corner.",
+      "where": [
+        4.872841,
+        52.397757
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-hotel-before.jpg",
+          "alt": "Student hotel, Archangelkade: a blue block with the same small windows down to the pavement",
+          "caption": "Student hotel, Archangelkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-hotel-after.jpg",
+          "alt": "Student hotel, Archangelkade: grey panels in three tones over a glass ground floor, stepping up to the left",
+          "caption": "Student hotel, Archangelkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Rigakade 20 on its grass bank",
+      "text": "The open floors with their deep concrete edges stand on a grass bank, with light columns, dark glass and steps up beside the number.",
+      "where": [
+        4.87393,
+        52.395465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-rigakade-before.jpg",
+          "alt": "Rigakade 20: a brown block standing flat on the street",
+          "caption": "Rigakade 20 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-rigakade-after.jpg",
+          "alt": "Rigakade 20: light columns and concrete floor edges on a grass bank, a wall with the number 20",
+          "caption": "Rigakade 20 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Salt and the two dark workshops beside it",
+      "text": "Salt has its square concrete frames, every window divided its own way, and blank panels where the real building has them. Danzigerbocht 41 and 45 next door have ribbed dark brick below and white glass floors above, and Koivistokade 60 has its three black balconies all round.",
+      "where": [
+        4.874519,
+        52.39738
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-salt-before.jpg",
+          "alt": "Salt, Danzigerbocht: Salt with one row of identical shop windows",
+          "caption": "Salt, Danzigerbocht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-salt-after.jpg",
+          "alt": "Salt, Danzigerbocht: Salt with square concrete frames, windows divided in different ways and the four letters on a blank panel",
+          "caption": "Salt, Danzigerbocht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The National Monument stands on the Dam",
       "text": "The round steps of the monument hung almost a metre over the square, with their shadow under them. They now stand on the paving, step by step. The name of the monument is at its foot too, and no longer on the paving in front of your wheel.",
       "where": [
@@ -610,6 +673,132 @@
           "src": "whats-new/2026-12-24-clear-windows-after.jpg",
           "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
           "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Stettineiland: the inner street with its red doors",
+      "text": "All 120 houses of the four long rows on Stettineiland are new models. The street between them has the tall red houses and the low purple ones in their real groups, each with its own door and windows.",
+      "where": [
+        4.878348,
+        52.393542
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-stettineiland-street-before.jpg",
+          "alt": "Stettineiland, inner street: two plain brick blocks with the same small windows",
+          "caption": "Stettineiland, inner street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stettineiland-street-after.jpg",
+          "alt": "Stettineiland, inner street: low purple houses and tall red houses with red front doors and pale bands",
+          "caption": "Stettineiland, inner street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Stettineiland from the bridge",
+      "text": "From the water the rows show their slate roofs, dormers, solar panels and long bands of windows, with a taller corner house at the IJ end.",
+      "where": [
+        4.878569,
+        52.393057
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-stettineiland-water-before.jpg",
+          "alt": "Stettineiland from the bridge: flat-roofed orange brick blocks",
+          "caption": "Stettineiland from the bridge — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stettineiland-water-after.jpg",
+          "alt": "Stettineiland from the bridge: red and purple rows with slate roofs, dormers and long window bands",
+          "caption": "Stettineiland from the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "You can ride under the Houthavenkade gate",
+      "text": "The block at the start of the Houthavenkade stands over the road on tall columns. In the game the road ran into a closed wall. The block is rebuilt from street photos and the road is open.",
+      "where": [
+        4.87633,
+        52.39446
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-gate-before.jpg",
+          "alt": "Houthavenkade: a closed ochre wall across the road",
+          "caption": "Houthavenkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-gate-after.jpg",
+          "alt": "Houthavenkade: the grey block on columns with the road running under it",
+          "caption": "Houthavenkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Houthavens: every wall has its own windows",
+      "text": "38 buildings in the Houthavens are new models: the row along the Haparandaweg, Narva-, Memel-, Libau-, Reval- and Wiborgeiland. Before, only the photographed quay side of a block had been described, so inner streets like this one were blank brick. Each side is now drawn from its own street photos.",
+      "where": [
+        4.8822,
+        52.3938
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-narva-before.jpg",
+          "alt": "Narva-eiland, inner street: a long blank brown wall",
+          "caption": "Narva-eiland, inner street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-narva-after.jpg",
+          "alt": "Narva-eiland, inner street: red, grey and yellow houses with windows and doors",
+          "caption": "Narva-eiland, inner street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A way through the Haparanda building",
+      "text": "The pale building by the footbridge has its real open passage with the name over it, and the tower beside it has its own windows.",
+      "where": [
+        4.8791,
+        52.3957
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-haparanda-before.jpg",
+          "alt": "Haparandaweg: one brown block with small windows",
+          "caption": "Haparandaweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-haparanda-after.jpg",
+          "alt": "Haparandaweg: the open passage with HAPARANDA over it and a red tower beside it",
+          "caption": "Haparandaweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Memeleiland and Libau-eiland as they are",
+      "text": "The blocks on Memeleiland have their striped brick, porches and white bays, each from its own photo.",
+      "where": [
+        4.8812,
+        52.3924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-memel-before.jpg",
+          "alt": "Memeleiland: a plain orange brick block",
+          "caption": "Memeleiland — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-memel-after.jpg",
+          "alt": "Memeleiland: striped brick fronts with porches and bays",
+          "caption": "Memeleiland — After"
         }
       ]
     },
