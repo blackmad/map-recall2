@@ -161,6 +161,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'narva-247036': 420, 'narva-247037': 420, 'narva-247038': 420, 'narva-250155': 1000, 'narva-250156': 1000, 'narva-252366': 420,
   'revaleiland-121': 420, 'revaleiland-186': 420, 'revaleiland-187': 420, 'revaleiland-school': 420, 'stettineiland-north': 420, 'stettineiland-south': 420,
   'wiborgeiland-76': 420, 'wiborgeiland-solar': 420,
+  // a round drum (2026-12-23)
+  'badhuistheater': 180,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average

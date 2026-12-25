@@ -1,5 +1,5 @@
 {
-  "toolchain": "2bfd277a419d40e0c27691ac3808c154a82cc370074267d081690668db2a5c9b",
+  "toolchain": "cecd91416613b55134a5eb9d6277bd51d25556747955c7433fd4dc265ef2a02e",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -54,7 +54,7 @@
     "baanders-roosevelt-midden": "c087455ad2b1c36c9842a7b8b56c53e4253a325f93f23507cac02098277f4003",
     "baanders-roosevelt-oost": "0a6b182bbb4cab44837da05a3e206a75528d0a9c8caca313b7efcc56f6a82967",
     "baanders-roosevelt-west": "ce32fbdbfd21d588e120e263fca1afaf7648d0697ebcb864d7b1473dcced8edd",
-    "badhuistheater": "961bba3f1be5da2df87a3b800c5e0421f700bc3bcae853ba274fd4d3db5eceee",
+    "badhuistheater": "d7946c9ef038a32f168aea02b0cbf90f31e98ee5c58c95d65a4260834320ba14",
     "banana-bar": "8c4a1b0f924455e1ce3593bee038bbf4fde052129be8984b10fbdef79cec895d",
     "banks-mansion": "8a8e33aacf36915e2318111b0ad9c3a931dc6807352d20a75ffee32d50716df4",
     "barbizon-palace": "df15c239a81e474a3f68a13456200551d42c831eaeea5ce3b3930fe122433961",

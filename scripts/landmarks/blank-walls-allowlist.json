@@ -1,5 +1,5 @@
 {
- "note": "Square metres of plain wall a rider can see that nobody has checked against a photo, per model (scripts/landmarks/blank-walls.ts). Only --write changes it, and only downwards; a model without an entry may have none.",
+ "note": "Square metres of plain wall a rider can see that nobody has checked against a photo, per model (scripts/landmarks/blank-walls.ts). Only --write changes it, and only downwards; a model without an entry may have none. \"far\" holds the walls of 150 m2 or more that are seen only from over 60 m off, first counted 2026-12-23.",
  "models": {
   "abn-amro-hoofdkantoor": 2170,
   "academie-theater-dans": 388,
@@ -612,5 +612,39 @@
   "zuiderbad": 373,
   "zuiderkerk": 660,
   "zwembad-bijlmer": 704
+ },
+ "far": {
+  "abn-amro-hoofdkantoor": 466,
+  "artis-aquarium": 230,
+  "beethovenstraat-1956-noord": 180,
+  "belastingdienst-amsterdam": 965,
+  "centraal-station": 359,
+  "centrale-markthal": 198,
+  "da-costakade-49": 217,
+  "gerechtshof-ijdok": 300,
+  "hilton-amsterdam": 182,
+  "hotel-arena": 162,
+  "houtveemloods": 1618,
+  "mountain-network": 977,
+  "oba-staatsliedenbuurt": 211,
+  "olvg-oost": 214,
+  "olvg-west": 173,
+  "ordinary-0363100012078772": 466,
+  "ordinary-0363100012094874": 1280,
+  "ordinary-0363100012114605": 953,
+  "ordinary-0363100012201637": 691,
+  "ordinary-0363100012240270": 428,
+  "orgelpark": 248,
+  "oude-turfmarkt-139": 279,
+  "plein-uva": 313,
+  "roeterseiland-rec-a": 480,
+  "sar-38-40": 169,
+  "stedelijk-museum": 342,
+  "van-gogh-museum": 620,
+  "vu-hoofdgebouw": 1000,
+  "wet-131-147": 593,
+  "zee-27-41": 1018,
+  "zee-43-49": 519,
+  "zeeburgerdijk-59-109": 1507
  }
 }

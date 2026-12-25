@@ -4635,6 +4635,21 @@
       "lengthMetres": 19.31788960379386,
       "widthMetres": 19.040379422032384
     },
+    "materialOverrides": {
+      "brick": "#726a65",
+      "white": "#e6e8e0",
+      "stone": "#e6e8e0",
+      "bronze": "#4b2b25",
+      "concrete": "#7d7f7c",
+      "slate": "#50575e",
+      "glass": "#5f8597",
+      "dark": "#262a2d",
+      "red": "#a03a34",
+      "gold": "#c99a35",
+      "blue": "#5b7d92",
+      "ochre": "#a07f4c",
+      "green": "#56713f"
+    },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "spatialSuppression": false,

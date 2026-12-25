@@ -235,6 +235,15 @@ Verdicts with photo dates: /mnt/project-files/retail-bays/tenants-20261225/verdi
   on its corner, taken over from PR 681 with its kit helpers.
 - **Recorded as bare, with the photo:** seven walls on five models. Two of them (Prinsengracht 499 and 549) are hidden by the house next door.
 - **Still a debt:** the north-west wall of Nieuwe Achtergracht 129 (116 m2) has no street photo.
+## Walls seen only from afar, and the Badhuistheater (2026-12-23)
+
+`check:blank-walls` looked 60 m far, so a big plain wall across water or a park was never counted. It now also looks for walls of 150 m2 or more
+from up to 200 m (`far` in `blank-walls.ts`), with a debt list of its own (`far` in `blank-walls-allowlist.json`) that may only fall. Six such
+walls are plain in the photo too; 49 walls on 32 models are left, mostly hidden behind trees in every photo.
+
+`badhuistheater-builder.ts` replaces the box and floating letters with the round building; its curved wall was read off panoramas unrolled
+around the outline's centre.
+
 ## Cuyperspassage: open end to end, with its foot side (2026-12-22)
 
 - **Fault (David: "broken pavement and a lot of walls when you go through the tunnel"):** the side walls of the raised tracks
