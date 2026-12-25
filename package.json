@@ -731,6 +731,7 @@
     "stage:stack-ramps": "node --max-old-space-size=6000 --import tsx scripts/own-ground/stage-embankments.ts --stack",
     "check:shop-signs": "node --import tsx scripts/shop-signs/check.ts",
     "city-life:place": "tsx scripts/city-life/place.ts",
+    "check:city-life-places": "tsx scripts/city-life/place.ts --check",
     "city-life:credits": "tsx scripts/city-life/credits.ts"
   },
   "dependencies": {

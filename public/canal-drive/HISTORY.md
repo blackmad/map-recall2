@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The things on deck follow the new houseboat shapes
+
+- The new shapes (PR 737) and the birds and clutter (PR 767) landed in one group, so the things still stood where the old boats had room: 1,740 of
+  2,928 no longer fitted. All places are read again (16,605 things, 2,528 on boats: lower boats have less wall to hang a lifebuoy on).
+- `check:city-life-places` in the gate fails when more than one in fifty no longer fits, so a later change to the boats cannot leave them behind.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
