@@ -351,5 +351,9 @@
   {"id": "modern-irenestraat", "at": [4.875485, 52.341637], "bearing": 356.9, "width": 16.5, "bottom": 7.8, "height": 7.3, "what": "closed box over the entrance with one screen", "photo": "recording_2025-07-29_10-56-07_00519", "date": "2025-07-29"},
   {"id": "modern-witten-1973", "at": [4.876218, 52.383475], "bearing": 314.7, "width": 4.5, "bottom": 4.3, "height": 11.0, "what": "brick between the windows and doors read on the same photo", "photo": "recording_2025-06-18_07-44-47_03235", "date": "2025-06-18"},
   {"id": "modern-wibautstraat-87", "at": [4.911551, 52.356322], "bearing": 68.6, "width": 6.0, "bottom": 3.3, "height": 7.3, "what": "closed brick below the windows of the upper floors", "photo": "recording_2025-06-20_10-43-25_00048", "date": "2025-06-20"},
-  {"id": "modern-bernhardplein", "at": [4.919369, 52.348729], "bearing": 141.5, "width": 5.5, "bottom": 0.0, "height": 7.5, "what": "rubble stone garage wall", "photo": "recording_2025-06-20_08-09-45_03647", "date": "2025-06-20"}
-]}
+  {"id": "modern-bernhardplein", "at": [4.919369, 52.348729], "bearing": 141.5, "width": 5.5, "bottom": 0.0, "height": 7.5, "what": "rubble stone garage wall", "photo": "recording_2025-06-20_08-09-45_03647", "date": "2025-06-20"},
+  {"id": "van-gogh-museum", "at": [4.881063, 52.358546], "bearing": 336.7, "width": 22.3, "bottom": 11, "height": 10, "what": "plain grey block wall over the entrance canopy", "photo": "recording_2025-07-30_09-59-09_01566", "date": "2025-07-30"},
+  {"id": "van-gogh-museum", "at": [4.880706, 52.358552], "bearing": 336.7, "width": 10.5, "bottom": 0, "height": 12.8, "what": "plain grey block wall of the main building beside the entrance", "photo": "recording_2025-07-30_09-59-09_01562", "date": "2025-07-30"},
+  {"id": "van-gogh-museum", "at": [4.880666, 52.358381], "bearing": 246.1, "width": 32, "bottom": 5.8, "height": 7, "what": "plain grey block wall above the ground-floor window band", "photo": "b_20250115_1006_Track23_Sphere_00004", "date": "2025-01-15"},
+  {"id": "van-gogh-museum", "at": [4.880876, 52.358497], "bearing": 336.7, "width": 5.5, "bottom": 13.3, "height": 7.8, "what": "plain grey block wall behind the name board", "photo": "recording_2025-07-30_09-59-09_01563", "date": "2025-07-30"}
+ ]}

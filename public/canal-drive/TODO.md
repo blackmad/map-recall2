@@ -253,7 +253,7 @@ Free for Antigravity:
     street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
     of the bar (there: ground-floor glass too dark, red brick too orange).
     Ranked by how often they are ridden past and how well known they are (2026-12-22):
-    Van Gogh Museum, EYE (both built on branch claude/project-thread-8v15la). De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
+    De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
     2025 photos) and its walls towards the Kinkerstraat and the Ten Katestraat are plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
     The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The model is at its size limit (499 of 500 KB), so that side needs a second

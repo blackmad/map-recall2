@@ -48,8 +48,7 @@
    "outside": 3
   },
   "anne-frank-house": {
-   "poke": 4,
-   "outside": 1
+   "poke": 1
   },
   "aron-schuster-synagoge": {
    "poke": 5,
@@ -139,9 +138,6 @@
   },
   "de-bijenkorf": {
    "poke": 5
-  },
-  "de-gooyer": {
-   "float": 6
   },
   "de-nederlandsche-bank": {
    "outside": 2
@@ -249,9 +245,6 @@
    "poke": 1,
    "outside": 16
   },
-  "haarlemmerpoort": {
-   "outside": 1
-  },
   "hannekes-boom": {
    "poke": 6,
    "outside": 3
@@ -297,18 +290,11 @@
   "hnk-sloterdijk": {
    "outside": 24
   },
-  "hollandsche-schouwburg": {
-   "float": 3
-  },
   "hoofdbureau-elandsgracht": {
    "outside": 1
   },
   "hotel-jakarta": {
    "outside": 15
-  },
-  "huis-de-pinto": {
-   "poke": 2,
-   "outside": 4
   },
   "huize-frankendael": {
    "outside": 4
@@ -526,9 +512,6 @@
    "poke": 2,
    "outside": 1
   },
-  "rembrandt-house": {
-   "outside": 4
-  },
   "rembrandt-tower": {
    "float": 2
   },
@@ -547,10 +530,6 @@
   "scheepvaartmuseum": {
    "outside": 11
   },
-  "scheltema": {
-   "poke": 1,
-   "outside": 2
-  },
   "sea-palace": {
    "outside": 14
   },
@@ -558,17 +537,12 @@
    "poke": 8,
    "outside": 5
   },
-  "singelkerk": {
-   "float": 6,
-   "outside": 8
-  },
   "sint-jorishof": {
    "poke": 183,
    "outside": 55
   },
   "sint-olofskapel": {
-   "poke": 1,
-   "outside": 1
+   "poke": 1
   },
   "social-history": {
    "float": 20,
@@ -667,10 +641,6 @@
   },
   "willem-de-zwijgerlaan-350": {
    "outside": 1
-  },
-  "willet-holthuysen": {
-   "poke": 4,
-   "outside": 10
   },
   "wine-guildhall": {
    "outside": 2

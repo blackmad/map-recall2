@@ -970,6 +970,547 @@
     },
     {
       "date": "2026-12-23",
+      "title": "Felix Meritis, a temple on the canal",
+      "text": "The big stone front on the Keizersgracht now has its tall columns with leafy capitals, garlands over the windows and small panes in every sash, and the pediment on top. Round the back, the two houses on the Prinsengracht are there as well.",
+      "where": [
+        4.88366,
+        52.37
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-felix-meritis-before.jpg",
+          "alt": "A plain stone front with flat dark windows between the trees across the canal",
+          "caption": "Keizersgracht — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.05,
+              0.22,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-felix-meritis-after.jpg",
+          "alt": "The same front with columns, paned windows, balconies and a carved pediment",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "In 't Aepjen, one of the last wooden houses",
+      "text": "The old café at Zeedijk 1 has its timber front back: each floor leans out over the one below, with the cream shop front, the bottles in the window and the hoisting hatch high up in the gable.",
+      "where": [
+        4.90014,
+        52.37629
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-in-t-aepjen-before.jpg",
+          "alt": "Four plain tall windows with the name running across a post",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-in-t-aepjen-after.jpg",
+          "alt": "A cream wooden shop front with a door, bottles on a shelf and the café's name on the glass",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The temple gate on the Zeedijk",
+      "text": "The He Hua Temple has its real gate: three arches under sweeping tiled roofs, dragon beams in blue and green, and the name and wishes in Chinese characters. Look through the big arch to see the stairs and the red hall. The cream wings on both sides have their windows and curved gables too.",
+      "where": [
+        4.90007,
+        52.37373
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-he-hua-temple-before.jpg",
+          "alt": "Plain grey arches with red blocks for letters and coarse red beams",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-he-hua-temple-after.jpg",
+          "alt": "A white Chinese gate with tiled roofs, painted beams and dark Chinese characters between cream wings",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Hollandsche Schouwburg looks like a theatre again",
+      "text": "The old theatre on the Plantage Middenlaan has its grey-green front back, with columns, balconies, arched doors and the pediment full of figures. Behind it is the quiet open court with the memorial.",
+      "where": [
+        4.91104,
+        52.36636
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-hollandsche-schouwburg-before.jpg",
+          "alt": "A grey box with five dark arches and a white balustrade",
+          "caption": "Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hollandsche-schouwburg-after.jpg",
+          "alt": "A pale green theatre front with columns, balconies, arched doors and posters",
+          "caption": "Plantage Middenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Tuschinski in full decoration",
+      "text": "The cinema in the Reguliersbreestraat has its carved front: the stepped brick ornament, green lanterns, the bronze lamps beside the canopy and the poster cases. Its back on the Reguliersdwarsstraat has the big TUSCHINSKI sign and orange doors.",
+      "where": [
+        4.89452,
+        52.36627
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-tuschinski-before.jpg",
+          "alt": "A brown front with plain rectangles for doors and ornament",
+          "caption": "Reguliersbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-tuschinski-after.jpg",
+          "alt": "A brown front with carved ornament, green lanterns and lit poster cases",
+          "caption": "Reguliersbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Anne Frank House, door for door",
+      "text": "The front on the Prinsengracht now has its black wooden ground floor with the double doors, the tall windows in dark frames, the hoisting beam and the flagpole, as you see it from the canal.",
+      "where": [
+        4.8842,
+        52.37527
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-anne-frank-house-before.jpg",
+          "alt": "A brick house with three blue double doors",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.0,
+              0.27,
+              0.76
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-anne-frank-house-after.jpg",
+          "alt": "A narrow brick house with a black wooden ground floor and dark-framed windows",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "De Kroon with its ivy and balconies",
+      "text": "Café de Kroon on Rembrandtplein has its glass veranda, iron balconies and corner tower back, with ivy round the door. The side on the Amstel is a real front as well.",
+      "where": [
+        4.89675,
+        52.36655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-kroon-before.jpg",
+          "alt": "A white building with plain windows and one balcony",
+          "caption": "Rembrandtplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-kroon-after.jpg",
+          "alt": "The same building with arched windows, iron balconies, a dark glass front and ivy round the door",
+          "caption": "Rembrandtplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Gebouw Batavia, dark brick and carved wood",
+      "text": "The narrow Amsterdam School building opposite the station has its brick patterns, carved figures and big gilded name. It also got the front on the Oudezijds Kolk, where you used to see a wall without a single window.",
+      "where": [
+        4.90168,
+        52.37665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-gebouw-batavia-before.jpg",
+          "alt": "A dark brick front with small lettering and plain windows",
+          "caption": "Prins Hendrikkade — Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.0,
+              0.25,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-gebouw-batavia-after.jpg",
+          "alt": "A dark brick front with brick patterns, carved figures and the name in large letters",
+          "caption": "Prins Hendrikkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Rembrandt House, stone and shutters",
+      "text": "The house where Rembrandt lived is the right size again, with small-paned windows, red shutters, arched stone bands and the green door up its steps. The museum wing stands beside it.",
+      "where": [
+        4.90125,
+        52.369444
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rembrandt-house-before.jpg",
+          "alt": "A front with oversized windows and flat red panels",
+          "caption": "Jodenbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-house-after.jpg",
+          "alt": "A grey-brown front with red shutters, small-paned windows and the museum wing beside it",
+          "caption": "Jodenbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Huis de Pinto shows its pilasters",
+      "text": "The pale stone front on the Sint Antoniesbreestraat has its tall pilasters, scrolled ironwork at the windows and the balustrade that hides the roof.",
+      "where": [
+        4.9008,
+        52.37015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-huis-de-pinto-before.jpg",
+          "alt": "A pale front with wheel shapes standing before its windows",
+          "caption": "Sint Antoniesbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-huis-de-pinto-after.jpg",
+          "alt": "A pale stone front with small-paned windows, scrolled ironwork and a stone door case",
+          "caption": "Sint Antoniesbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Haarlemmerpoort, the last city gate",
+      "text": "The gate on the Haarlemmerplein has its tall columns with carved heads, doors and windows inside the deep passage, and the rounded bay on its side.",
+      "where": [
+        4.8831,
+        52.3849
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-city-before.jpg",
+          "alt": "A simple gate with flat windows",
+          "caption": "Haarlemmerplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-city-after.jpg",
+          "alt": "A classical gate whose columns have carved heads, with doors and arched windows inside the passage",
+          "caption": "Haarlemmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-side-before.jpg",
+          "alt": "A plain side wall",
+          "caption": "Haarlemmerpoort, the side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-side-after.jpg",
+          "alt": "The side with a rounded bay, stone corners and a deep cornice",
+          "caption": "Haarlemmerpoort, the side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Scheltema, all three streets",
+      "text": "The big bookshop on the Rokin has its brick and sandstone front of 1896, with two gables, carved beasts on the piers and the stone bay over the door. The back on the Nes has its white shopfront.",
+      "where": [
+        4.8933,
+        52.37218
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-scheltema-rokin-before.jpg",
+          "alt": "A flat red front with two blue awnings",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0,
+              0.29,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-rokin-after.jpg",
+          "alt": "A brick and sandstone front with carved piers, and BOOKS and BOEKEN over the shop windows",
+          "caption": "Rokin — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-nes-before.jpg",
+          "alt": "A bare red brick corner with nothing at street level",
+          "caption": "Nes — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-nes-after.jpg",
+          "alt": "A corner with tall shop windows in a pale front under the name Scheltema",
+          "caption": "Nes — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A canal house you can look up at: Willet-Holthuysen",
+      "text": "The museum house on the Herengracht has its double steps, the carved balcony window, garlands under the sills and dormers with hoisting beams.",
+      "where": [
+        4.898971,
+        52.365687
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-willet-holthuysen-before.jpg",
+          "alt": "Loose posts and beams around a simple stair",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-willet-holthuysen-after.jpg",
+          "alt": "A double stoop with iron rails, a tall stone door case, barred cellar windows and the red museum banner",
+          "caption": "Herengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The corner house at Muntplein 1",
+      "text": "The corner building across from the Munttoren has large windows in stone frames all the way up its cut-off corner, set back in the wall like the rest.",
+      "where": [
+        4.8937,
+        52.36705
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-muntplein-1-before.jpg",
+          "alt": "A corner building with flat windows",
+          "caption": "Muntplein — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0,
+              0.16,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-muntplein-1-after.jpg",
+          "alt": "The corner building with windows set in the stone",
+          "caption": "Muntplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The hidden church on the Singel, from both sides",
+      "text": "The Singelkerk stands inside the block. From the Herengracht you now look through its iron fence, with lanterns at the gate, at the pale church front with its tall round-headed windows. On the Singel, the church house at number 452 has its big windows, white cornice and shop front.",
+      "where": [
+        4.8883,
+        52.367535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-singelkerk-heren-before.jpg",
+          "alt": "A pale front behind a low rail",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-heren-after.jpg",
+          "alt": "The church front with round-headed windows behind a spiked iron fence",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-canal-before.jpg",
+          "alt": "A plain red house with sky showing through its gate house",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.357,
+              0,
+              0.25,
+              0.64
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-canal-after.jpg",
+          "alt": "A dark brown brick house with six large windows under a white cornice",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Sint Olofskapel has its gates back",
+      "text": "The old chapel on the Zeedijk has its stone gate of 1671 with the date carved over it, tall windows set deep in the walls, buttresses, and the low houses with red shutters that lean against it.",
+      "where": [
+        4.900136,
+        52.376209
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-steeg-before.jpg",
+          "alt": "A bare brick wall with one flat window",
+          "caption": "Sint Olofssteeg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-steeg-after.jpg",
+          "alt": "A heavy stone gate dated 1671 in the brick wall, windows and pilasters beyond",
+          "caption": "Sint Olofssteeg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-zeedijk-before.jpg",
+          "alt": "A blank brick wall beside a square gate",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-zeedijk-after.jpg",
+          "alt": "A lean-to with a slate roof, small windows with red shutters and a green door",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "De Gooyer is a windmill you'd recognise",
+      "text": "The mill beside the brewery now stands on its square brick foot, with a dark thatched body narrowing to the cap, the wide balcony on white struts, and sails with open lattice.",
+      "where": [
+        4.926173,
+        52.366808
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-sw-before.jpg",
+          "alt": "A round grey tower with a balcony",
+          "caption": "De Gooyer, from the south-west — Before",
+          "guard": {
+            "target": [
+              0.357,
+              0,
+              0.22,
+              0.64
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-sw-after.jpg",
+          "alt": "The mill, brick below and dark thatch above, with a wide balcony on white struts",
+          "caption": "De Gooyer, from the south-west — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-north-before.jpg",
+          "alt": "A pale round tower with small sails",
+          "caption": "De Gooyer, across the water — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0,
+              0.21,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-north-after.jpg",
+          "alt": "The mill with a brick foot, a dark body, a wide balcony and its tail poles",
+          "caption": "De Gooyer, across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Van Gogh Museum, both halves",
+      "text": "The main building has its stacked blocks, ribbon windows and entrance canopy. The round wing on Museumplein is the right height, with its grey titanium panels, tilted roof and glass entrance hall.",
+      "where": [
+        4.881111,
+        52.358389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-van-gogh-potter-before.jpg",
+          "alt": "A sloping beige box with one glass strip",
+          "caption": "Paulus Potterstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-potter-after.jpg",
+          "alt": "Stacked pale blocks with ribbon windows, an entrance canopy and the museum sign",
+          "caption": "Paulus Potterstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-plein-before.jpg",
+          "alt": "A tall grey drum with a blue wedge",
+          "caption": "Museumplein — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.2,
+              0.45,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-plein-after.jpg",
+          "alt": "A low round wing of grey panels under a tilted roof, with a curved glass hall",
+          "caption": "Museumplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "EYE's folded white shape",
+      "text": "The film museum across the IJ is folded the way it really is: white tiles in a diamond pattern, the long overhang above the steps, and glass set in under it.",
+      "where": [
+        4.900836,
+        52.384347
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-eye-prow-before.jpg",
+          "alt": "A plain cream wedge over a grey wall",
+          "caption": "EYE, from the steps — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-prow-after.jpg",
+          "alt": "White tiled planes folding out over the steps, with glass and the EYE sign beneath",
+          "caption": "EYE, from the steps — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-quay-before.jpg",
+          "alt": "Cream bands and grey glass",
+          "caption": "EYE, the quay side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-quay-after.jpg",
+          "alt": "Tiled white folds above a long glass wall with green panels",
+          "caption": "EYE, the quay side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No two market stalls alike, side by side",
       "text": "The Albert Cuyp sold six kinds of things, often the same at one stall after another. It now has 25 trades, read off photos of a real market day: nuts, olives, stroopwafels, spices, socks, phone cases, suitcases, a coffee cart. Common stalls come in two or three versions, some traders sell from a trailer or a tent, and in every market but the book market a stall never stands beside one of its own trade.",
       "where": [
