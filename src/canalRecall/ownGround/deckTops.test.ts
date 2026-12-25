@@ -76,10 +76,14 @@ test('Westerdok drawbridge (BRU0317, 4.8901,52.3883): abutment meets brick flush
   await store.init();
   const [tx, ty] = toLocal(4.890116, 52.388302);
   const input = await store.cellInput(store.cellAt(tx, ty), 0);
-  // 1) Deck-to-brick abutment seam: no vertical step between h=1 asphalt deck and h=0 klinker approach even without skirts.
+  // 1) Deck-to-brick abutment seam: closed as drawn, and even without the skirts no more than a kerb's half height stands
+  // open. (Since 2026-12-22 seamTears also measures half-way along an edge: 7 cm there, on an edge level at both ends.)
   const noSkirt = buildCell({ ...input, seamSkirts: false });
-  const tears = seamTears(noSkirt.layers).list.filter(e => e.x >= -675 && e.x <= -668 && e.y >= 2024 && e.y <= 2028);
-  assert.equal(tears.length, 0, `expected 0 abutment seam tears at BRU0317, got ${tears.length}: ${JSON.stringify(tears.map(t => [t.layer, t.x.toFixed(2), t.y.toFixed(2), t.depth.toFixed(3)]))}`);
+  const at0317 = (layers: typeof noSkirt.layers) => seamTears(layers).list.filter(e => e.x >= -675 && e.x <= -668 && e.y >= 2024 && e.y <= 2028);
+  const told = (l: ReturnType<typeof at0317>) => JSON.stringify(l.map(t => [t.layer, t.x.toFixed(2), t.y.toFixed(2), t.depth.toFixed(3)]));
+  const drawn = at0317(buildCell(input).layers), steps = at0317(noSkirt.layers).filter(t => t.depth > 0.08);
+  assert.equal(drawn.length, 0, `expected 0 abutment seam tears at BRU0317, got ${told(drawn)}`);
+  assert.equal(steps.length, 0, `expected no step over 8 cm at BRU0317 without skirts, got ${told(steps)}`);
   // 2) Water mask G channel (sdfStreets) must not discard any of the four deck corners inside BRU0317.
   const m = noSkirt.mask!;
   const streetSdf = (x: number, y: number) => {

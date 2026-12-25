@@ -18,10 +18,14 @@ const LEAF = { mid: ['#5f8f3c', '#74a548', '#4c7a35', '#86b257'], deep: ['#3f6d3
 const FLOWERS = ['#e4577c', '#f2b632', '#f4f0e6', '#d8452f'];
 const GREY = lin('#a8aaa6'), DARK = lin('#4a4e52'), CLAY = lin('#b8683f'), SOIL = lin('#5b4636'), STONE = lin('#a7aaa8'), WOOD = lin('#c49a63'), WOOD_OLD = lin('#8d7355'), IRON = lin('#2f3336'), BARK = lin('#6d5a45'), PLUME = lin('#ddcfa6'), RUBBER = lin('#232426'), SEAT = lin('#2b2725'), LAMP = lin('#f1f3ee'), TAIL = lin('#b8221f');
 
+/** Near leaves are seen from the bike a metre away: a leaf of 16 cm reads as a paper cut-out. Backs are left out, which pays for them. */
+const FINE = { count: 3.8, size: 0.8, core: 0.76, from: 0.9, to: 1.12 } as const;
+
 class Kit {
   readonly p: number[] = []; readonly n: number[] = []; readonly c: number[] = [];
   private s: number;
-  constructor(seed: number) { this.s = seed >>> 0; }
+  /** `fine`: close by, many small leaves drawn from outside only; far off, fewer and larger ones seen from both sides. */
+  constructor(seed: number, readonly fine: boolean) { this.s = seed >>> 0; }
   rnd(a = 0, b = 1): number { this.s = (Math.imul(this.s, 1664525) + 1013904223) >>> 0; return a + (b - a) * (this.s / 4294967296); }
   tri(a: V3, b: V3, d: V3, col: V3, normal?: V3): void {
     let n = normal;
@@ -47,13 +51,14 @@ class Kit {
    * `y0`: the wall, nothing grows behind it.
    */
   leaves(at: V3, r: V3, count: number, size: number, greens: readonly string[], y0 = -Infinity, bloom = 0): void {
-    this.core(at, [r[0] * 0.84, r[1] * 0.84, r[2] * 0.84], greens, y0);
+    const inner = this.fine ? FINE.core : 0.84; this.core(at, [r[0] * inner, r[1] * inner, r[2] * inner], greens, y0);
+    if (this.fine) { count = Math.round(count * FINE.count); size *= FINE.size; }
     for (let i = 0; i < count; i++) {
-      const t = this.rnd(0, Math.PI * 2), h = this.rnd(-0.75, 1), q = Math.sqrt(Math.max(0, 1 - h * h)), f = this.rnd(0.8, 1.1), d: V3 = [Math.cos(t) * q, Math.sin(t) * q, h];
+      const t = this.rnd(0, Math.PI * 2), h = this.rnd(-0.75, 1), q = Math.sqrt(Math.max(0, 1 - h * h)), f = this.fine ? this.rnd(FINE.from, FINE.to) : this.rnd(0.8, 1.1), d: V3 = [Math.cos(t) * q, Math.sin(t) * q, h];
       const o: V3 = [at[0] + d[0] * r[0] * f, Math.max(y0 + 0.03, at[1] + d[1] * r[1] * f), Math.max(0.05, at[2] + d[2] * r[2] * f)];
       const flower = this.rnd() < bloom && f > 0.92, s = size * this.rnd(0.7, 1.25) * (flower ? 0.7 : 1), base = lin(flower ? FLOWERS[Math.floor(this.rnd(0, FLOWERS.length))] : greens[Math.floor(this.rnd(0, greens.length))]);
-      const shade = flower ? 1 : (0.58 + 0.42 * Math.max(0, Math.min(1, (h + 0.75) / 1.5))) * (0.75 + 0.25 * (f - 0.8) / 0.3);
-      this.leaf(o, [d[0] + this.rnd(-0.5, 0.5), d[1] + this.rnd(-0.5, 0.5), d[2] + this.rnd(-0.2, 0.6)], s, base.map(v => v * shade) as unknown as V3, [d[0] * 0.7, d[1] * 0.7, d[2] * 0.7 + 0.5]);
+      const shade = flower ? 1 : (0.58 + 0.42 * Math.max(0, Math.min(1, (h + 0.75) / 1.5))) * (this.fine ? this.rnd(0.72, 1) : 0.75 + 0.25 * (f - 0.8) / 0.3);
+      this.leaf(o, [d[0] + this.rnd(-0.5, 0.5), d[1] + this.rnd(-0.5, 0.5), d[2] + this.rnd(-0.2, 0.6)], s, base.map(v => v * shade) as unknown as V3, [d[0] * 0.7, d[1] * 0.7, d[2] * 0.7 + 0.5], !this.fine);
     }
   }
   /** The dark mass behind the leaves: a lumpy closed ball, so nobody looks through a shrub. */
@@ -136,10 +141,10 @@ const BUILD: Readonly<Record<GreenModelId, (k: Kit, lo: boolean) => void>> = {
   // The drawn wall stands up to 0.2 m proud of the footprint: the plant hangs clear of its frames and bands.
   climber: (k, lo) => {
     k.tube([1.9, 0.24, 0], [1.75, 0.24, 2.7], 0.03, 0.018, BARK, 5); k.tube([1.75, 0.25, 2.7], [-2.3, 0.25, 2.95], 0.018, 0.012, BARK, 4);
-    const n = lo ? 70 : 300;
+    const n = lo ? 70 : 640;
     for (let i = 0; i < n; i++) {
       const u = k.rnd(-2.5, 2.4), tail = Math.abs(u) > 1.7 ? k.rnd() ** 1.6 * 1.7 : k.rnd() ** 2 * 0.75, z = 3.12 - tail + 0.12 * Math.sin(u * 3), col = lin(LEAF.vine[i % 4]).map(v => v * k.rnd(0.72, 1.05)) as unknown as V3;
-      k.leaf([u, k.rnd(0.2, 0.48), z], [k.rnd(-0.5, 0.5), 1, k.rnd(-0.2, 0.7)], (lo ? 0.42 : 0.22) * k.rnd(0.8, 1.2), col, [k.rnd(-0.3, 0.3), 0.8, 0.5]);
+      k.leaf([u, k.rnd(0.2, 0.48), z], [k.rnd(-0.5, 0.5), 1, k.rnd(-0.2, 0.7)], (lo ? 0.42 : 0.15) * k.rnd(0.8, 1.2), col, [k.rnd(-0.3, 0.3), 0.8, 0.5], lo);
     }
   },
   // Ivy or wisteria; the rose is the same plant in flower, used only where flowers were seen.
@@ -147,18 +152,18 @@ const BUILD: Readonly<Record<GreenModelId, (k: Kit, lo: boolean) => void>> = {
   'climber-rose': (k, lo) => upTheWall(k, lo, 0.06),
   // Two metres of clipped garden hedge.
   hedge: (k, lo) => {
-    const g = lin(LEAF.deep[2]); k.box(-1.02, -0.26, 0, 1.02, 0.26, 1.2, g.map(v => v * 0.75) as unknown as V3, g);
-    const n = lo ? 50 : 270;
+    const g = lin(LEAF.deep[2]); k.box(-1.02, -0.26, 0, 1.02, 0.26, 1.2, g.map(v => v * (lo ? 0.75 : 0.6)) as unknown as V3, g);
+    const n = lo ? 50 : 1000;
     for (let i = 0; i < n; i++) {
       const top = k.rnd() < 0.3, end = !top && k.rnd() < 0.2, s = k.rnd() < 0.5 ? -1 : 1, z = top ? k.rnd(1.18, 1.26) : k.rnd(0.06, 1.2), x = end ? s * 1.03 : k.rnd(-1, 1), y = top || end ? k.rnd(-0.27, 0.27) : s * 0.28;
       const out: V3 = top ? [0, 0, 1] : end ? [s, 0, 0.3] : [0, s, 0.3], col = lin(LEAF.deep[i % 4]).map(v => v * (top ? 1.05 : 0.62 + 0.36 * z / 1.2)) as unknown as V3;
-      k.leaf([x, y, z], [out[0] + k.rnd(-0.4, 0.4), out[1] + k.rnd(-0.4, 0.4), out[2] + k.rnd(-0.2, 0.4)], (lo ? 0.36 : 0.145) * k.rnd(0.8, 1.2), col, [out[0], out[1], out[2] + 0.3]);
+      k.leaf([x, y, z], [out[0] + k.rnd(-0.4, 0.4), out[1] + k.rnd(-0.4, 0.4), out[2] + k.rnd(-0.2, 0.4)], (lo ? 0.36 : 0.125) * k.rnd(0.8, 1.2), col, [out[0], out[1], out[2] + 0.3], lo);
     }
   },
   // A planted bed round a street tree, 4 m by 2 m, stone-edged.
   bed: (k, lo) => {
     k.box(-2, -1, 0, 2, 1, 0.09, STONE); k.box(-1.88, -0.88, 0.05, 1.88, 0.88, 0.10, SOIL);
-    for (let i = 0; i < 7; i++) k.leaves([k.rnd(-1.6, 1.6), k.rnd(-0.65, 0.65), 0.24], [0.5, 0.42, 0.3], lo ? 7 : 28, lo ? 0.32 : 0.17, i % 2 ? LEAF.mid : LEAF.deep, -Infinity, 0.12);
+    for (let i = 0; i < 7; i++) k.leaves([k.rnd(-1.6, 1.6), k.rnd(-0.65, 0.65), 0.24], [0.5, 0.42, 0.3], lo ? 7 : 26, lo ? 0.32 : 0.17, i % 2 ? LEAF.mid : LEAF.deep, -Infinity, 0.12);
   },
   bench: k => {
     for (const x of [-0.7, 0.7]) { k.box(x - 0.025, 0.12, 0, x + 0.025, 0.17, 0.82, IRON); k.box(x - 0.025, 0.52, 0, x + 0.025, 0.57, 0.62, IRON); k.box(x - 0.025, 0.12, 0.58, x + 0.025, 0.57, 0.62, IRON); }
@@ -195,7 +200,7 @@ const BUILD: Readonly<Record<GreenModelId, (k: Kit, lo: boolean) => void>> = {
 const cache = new Map<string, CarMesh>();
 export function greenModel(id: GreenModelId, lo = false): CarMesh {
   const key = `${id}${lo ? '-lo' : ''}`, hit = cache.get(key); if (hit) return hit;
-  const k = new Kit(GREEN_MODEL_IDS.indexOf(id) * 7919 + 17); BUILD[id](k, lo);
+  const k = new Kit(GREEN_MODEL_IDS.indexOf(id) * 7919 + 17, !lo); BUILD[id](k, lo);
   const out = k.done(); cache.set(key, out); return out;
 }
 /** The dark patch each stands on: length along the wall, depth, and how far its middle is off the wall. */

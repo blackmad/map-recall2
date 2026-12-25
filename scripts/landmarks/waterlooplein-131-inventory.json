@@ -1,0 +1,399 @@
+{
+ "schemaVersion": 1,
+ "id": "waterlooplein-131",
+ "pand": "0363100012171991",
+ "brief": "scripts/landmarks/waterlooplein-131-brief.md",
+ "signature": [
+  "panel-bays",
+  "hex-windows",
+  "hoists",
+  "zigzag-top",
+  "ekoplaza-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w03-214",
+   "bearing": 214,
+   "lengthM": 31.7,
+   "centre": [
+    4.90221,
+    52.36853
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04230",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "panel-bays",
+     "kind": "other",
+     "where": "grey concrete frames with whole storeys of white panels and glass, five and four storeys",
+     "approxSizeM": [
+      8.3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "glazedBay()"
+    },
+    {
+     "id": "hoists",
+     "kind": "other",
+     "where": "concrete hoists in the shape of an A over the parapet",
+     "approxSizeM": [
+      0.9,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "hoist(); places from the orthophoto"
+    },
+    {
+     "id": "boxed-windows",
+     "kind": "window-shape",
+     "where": "one column of small windows in white boxes that stand out",
+     "approxSizeM": [
+      0.6,
+      0.62
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "boxed()"
+    },
+    {
+     "id": "zigzag-top",
+     "kind": "other",
+     "where": "set-back top floor with a zigzag front behind a roof terrace",
+     "approxSizeM": [
+      18,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "roofs(): top, zig()"
+    },
+    {
+     "id": "beans-front",
+     "kind": "other",
+     "where": "white glazing in two rows, Screaming Beans, and round the corner",
+     "approxSizeM": [
+      7,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "live bay and four upper windows"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "porch with two white doors under panes",
+     "approxSizeM": [
+      6.5,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "square131(): B; depth inferred"
+    },
+    {
+     "id": "ekoplaza-glass",
+     "kind": "other",
+     "where": "glass wall two storeys high in thin aluminium with a purple strip",
+     "approxSizeM": [
+      15,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "live bay, nineteen upper panes"
+    },
+    {
+     "id": "ekoplaza-board",
+     "kind": "sign",
+     "where": "purple board with the logo half way up the glass",
+     "approxSizeM": [
+      3.6,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "how": "purple slab with storeSign ekoplaza and ekoplaza-leaf at the photo's place"
+    },
+    {
+     "id": "flats-door",
+     "kind": "other",
+     "where": "brick end with a six-sided window over a door, letter boxes beside it",
+     "approxSizeM": [
+      3.1,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04226",
+     "how": "square131(): Q"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "sun blinds, one let down",
+     "approxSizeM": [
+      4,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_03-28-47_04230",
+     "skip": {
+      "reason": "temporary",
+      "note": "blinds of single flats, up or down by the day"
+     }
+    },
+    {
+     "id": "creeper",
+     "kind": "other",
+     "where": "climbing plant on the brick end",
+     "approxSizeM": [
+      1.5,
+      15
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_03-28-47_04228",
+     "skip": {
+      "reason": "temporary",
+      "note": "a plant, not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w01-305",
+   "bearing": 305,
+   "lengthM": 43.05,
+   "centre": [
+    4.9022,
+    52.36876
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03765",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hex-windows",
+     "kind": "window-shape",
+     "where": "a column of five six-sided windows in white frames at the square end",
+     "approxSizeM": [
+      1.0,
+      0.86
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03762",
+     "how": "hexagon()"
+    },
+    {
+     "id": "side-panel-bays",
+     "kind": "other",
+     "where": "four grey frames with white panels and glass",
+     "approxSizeM": [
+      4.3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03765",
+     "how": "glazedBay()"
+    },
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "two brick parts that rise one storey higher",
+     "approxSizeM": [
+      5.8,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03762",
+     "how": "upperFronts(): faces to TOP"
+    },
+    {
+     "id": "loading-bay",
+     "kind": "other",
+     "where": "open bay behind a railing with lilac posters under it",
+     "approxSizeM": [
+      7.4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03765",
+     "how": "sideStreet(): O; depth inferred"
+    },
+    {
+     "id": "kruidvat-window",
+     "kind": "sign",
+     "where": "closed red window with the Kruidvat logo",
+     "approxSizeM": [
+      2.7,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03767",
+     "how": "red panel and storeSign kruidvat"
+    },
+    {
+     "id": "ekoplaza-back",
+     "kind": "sign",
+     "where": "EKOPLAZA with its leaf on the concrete band over goods doors and a shutter",
+     "approxSizeM": [
+      2.9,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03765",
+     "how": "storeSign ekoplaza, ekoplaza-leaf"
+    },
+    {
+     "id": "games-room",
+     "kind": "other",
+     "where": "glass doors under a white sign box",
+     "approxSizeM": [
+      2.7,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03767",
+     "how": "sideStreet(): G; the box is left blank"
+    },
+    {
+     "id": "street-signs",
+     "kind": "other",
+     "where": "traffic signs, lamp posts, cameras",
+     "approxSizeM": [
+      0.6,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_03-28-47_03765",
+     "skip": {
+      "reason": "too-small",
+      "note": "street furniture, not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-34",
+   "bearing": 34,
+   "lengthM": 31.7,
+   "centre": [
+    4.90258,
+    52.36884
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03554",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "studio",
+     "kind": "window-shape",
+     "where": "a wide strip of glass over a taller window in the raised middle",
+     "approxSizeM": [
+      8.4,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001658 (2020-04-21, bare trees)",
+     "how": "upperFronts(): the studio"
+    },
+    {
+     "id": "north-hexagons",
+     "kind": "window-shape",
+     "where": "four six-sided windows at the corner",
+     "approxSizeM": [
+      1.0,
+      0.86
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "how": "hexagon()"
+    },
+    {
+     "id": "north-panel-bay",
+     "kind": "other",
+     "where": "grey frame with two flats a storey",
+     "approxSizeM": [
+      8.2,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "how": "glazedBay()"
+    },
+    {
+     "id": "kruidvat",
+     "kind": "sign",
+     "where": "red strip with the Kruidvat logo over the entrance; windows on both sides",
+     "approxSizeM": [
+      3.4,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "how": "live bays; red strip with storeSign kruidvat over the entrance"
+    },
+    {
+     "id": "slate-floor",
+     "kind": "other",
+     "where": "dark slate shop floor with short concrete piers and a dark strip under the white band",
+     "approxSizeM": [
+      28,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "how": "jodenbreestraat(): G"
+    },
+    {
+     "id": "cash-machines",
+     "kind": "other",
+     "where": "two yellow cash machines at the corner and one in a black door",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track16_Sphere_00042",
+     "how": "jodenbreestraat()"
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "yellow and red posters behind the closed shop windows",
+     "approxSizeM": [
+      3,
+      2.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "skip": {
+      "reason": "temporary",
+      "note": "advertising of the month"
+     }
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "two small flags",
+     "approxSizeM": [
+      0.8,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03554",
+     "skip": {
+      "reason": "temporary",
+      "note": "flags put out for a day"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-125-131",
+ "pand": "0363100012171347",
+ "brief": "scripts/landmarks/haarlemmerdijk-125-131-brief.md",
+ "signature": [
+  "h125-brackets",
+  "h131-arch",
+  "h127-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 5,
+   "centre": [
+    4.885656,
+    52.383458
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00271",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h125-brackets",
+     "kind": "other",
+     "where": "125: checkered tiles in the window arches, a cornice on ten white brackets, a pink shop front",
+     "approxSizeM": [
+      5,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "entablature, archBand"
+    },
+    {
+     "id": "h131-arch",
+     "kind": "other",
+     "where": "131: white cornice bending over a round loft window",
+     "approxSizeM": [
+      4.4,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "ringSlab, disc"
+    },
+    {
+     "id": "h127-cornice",
+     "kind": "other",
+     "where": "127: deep cream cornice with stars over black brick",
+     "approxSizeM": [
+      4.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "entablature"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

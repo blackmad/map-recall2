@@ -59,7 +59,7 @@ function front(c: Ctx) {
   }
   disc(b, f, 5.3, Y(805), 0.32, 0.06, 'bronze');                                          // the emblem on the middle pier
   // CRISTOFORI in gold letters between the arches and the first floor
-  lettering(b, f, 'CRISTOFORI', L / 2 - 0.1, Y(712), 0.056, 0.06, 'gold', 0, 0.2);
+  lettering(b, f, 'CRISTOFORI', L / 2 - 0.1, Y(712) + 0.22, 0.056, 0.06, 'gold', 0, 0.2);
   // first floor (stone): six windows in two mirrored groups, ornamental balconettes under the wide ones
   const y1 = Y(640), h1 = Y(560) - y1;
   for (const [s, w] of [[0.83, 1.06], [2.53, 1.55], [4.1, 0.8], [6.48, 1.04], [8.2, 1.6], [9.92, 1.04]] as Array<[number, number]>) {

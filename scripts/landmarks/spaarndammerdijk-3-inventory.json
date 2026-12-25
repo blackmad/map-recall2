@@ -1,0 +1,282 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerdijk-3",
+ "pand": "0363100012095236",
+ "brief": "scripts/landmarks/spaarndammerdijk-3-brief.md",
+ "signature": [
+  "fins",
+  "galleries",
+  "bands",
+  "round-walls",
+  "houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-070",
+   "bearing": 70,
+   "lengthM": 22.2,
+   "centre": [
+    4.87787,
+    52.39166
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_01071",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "fins",
+     "kind": "other",
+     "where": "brick fins that stand closer together towards the bend",
+     "approxSizeM": [
+      1,
+      11.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "fins(), each at its measured place"
+    },
+    {
+     "id": "galleries",
+     "kind": "other",
+     "where": "open galleries behind the fins with glass balustrades, a cream wall behind",
+     "approxSizeM": [
+      18,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "fins(); depth and doors inferred"
+    },
+    {
+     "id": "open-top",
+     "kind": "other",
+     "where": "open top row with slanting steel, sky through it",
+     "approxSizeM": [
+      18,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "fins(), struts"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "white concrete bands: over the shop, under the top row, along the roof",
+     "approxSizeM": [
+      22,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "beam()"
+    },
+    {
+     "id": "round-walls",
+     "kind": "other",
+     "where": "round walls of white ribbed concrete beside the entrance",
+     "approxSizeM": [
+      5,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "ribbed()"
+    },
+    {
+     "id": "ah-sign",
+     "kind": "lettering",
+     "where": "blue Albert Heijn letters over a blue bar, blue blade signs at both ends",
+     "approxSizeM": [
+      4.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00991",
+     "how": "storeSign(), slab()"
+    },
+    {
+     "id": "ah-front",
+     "kind": "other",
+     "where": "supermarket entrance and windows behind white columns",
+     "approxSizeM": [
+      8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "live bays, strut()"
+    },
+    {
+     "id": "side-door",
+     "kind": "other",
+     "where": "grey side door between ribbed walls",
+     "approxSizeM": [
+      1,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "how": "opening()"
+    },
+    {
+     "id": "bikes",
+     "kind": "other",
+     "where": "parked bicycles, people, posts, screens in the window",
+     "approxSizeM": [
+      10,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-10-16_06-25-31_01071",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-052",
+   "bearing": 52,
+   "lengthM": 13,
+   "centre": [
+    4.87776,
+    52.39183
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_01068",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hall",
+     "kind": "other",
+     "where": "glass hall of the flats round the bend",
+     "approxSizeM": [
+      5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001597_pano_0000_000540",
+     "how": "opening(); letter boxes left out"
+    },
+    {
+     "id": "coffeeshop",
+     "kind": "lettering",
+     "where": "green letters COFFEESHOP over a door",
+     "approxSizeM": [
+      2.75,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01068",
+     "how": "storeSign(), opening()"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "grey garage gate",
+     "approxSizeM": [
+      2.65,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01068",
+     "how": "opening()"
+    },
+    {
+     "id": "flats",
+     "kind": "window-shape",
+     "where": "narrow windows with grey panels between the last fins",
+     "approxSizeM": [
+      0.9,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_01068",
+     "how": "opening()"
+    }
+   ]
+  },
+  {
+   "tag": "w10-080",
+   "bearing": 80,
+   "lengthM": 10.3,
+   "centre": [
+    4.87794,
+    52.39152
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-11_11-32-11_01548",
+   "capturedAt": "2024-09-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "houses",
+     "kind": "other",
+     "where": "two brown brick houses with yellow bands, segment arches with red tiles, wall anchors",
+     "approxSizeM": [
+      10.3,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_11-32-11_01548",
+     "how": "houses()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "French doors with iron rails",
+     "approxSizeM": [
+      1.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_11-32-11_01548",
+     "how": "houses()"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "two white dormers with hoisting beams on a slate mansard",
+     "approxSizeM": [
+      2,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_11-32-11_01548",
+     "how": "houses()"
+    },
+    {
+     "id": "shop-doors",
+     "kind": "other",
+     "where": "white folding doors of the supermarket, a flat door and a garage door",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_11-32-11_01548",
+     "how": "live bay, opening()"
+    },
+    {
+     "id": "street-sign",
+     "kind": "other",
+     "where": "street name plate, camera, rainwater head",
+     "approxSizeM": [
+      1,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-11_11-32-11_01548",
+     "skip": {
+      "reason": "too-small",
+      "note": "too small"
+     }
+    }
+   ]
+  }
+ ]
+}

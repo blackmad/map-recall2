@@ -29,7 +29,9 @@ export const outline = (h: Hole, g = 0, seg = h.seg ?? ARC): P2[] => [[h.t - h.w
 export const round = (t: number, w: number, y0: number, y1: number): Hole => ({t, w, y0, y1, rise: w / 2});
 export const rect = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
 
-export interface Glazing {frame?: Col; glass?: Col; depth?: number; lights?: number; transoms?: number[]; bar?: number; oculus?: boolean}
+export interface Glazing {frame?: Col; glass?: Col; depth?: number; lights?: number; transoms?: number[]; bar?: number; oculus?: boolean;
+  /** The top of the bottom rail, back to the glass: it also ties glass and frame into one window for the checks, however many bars there are. */
+  rail?: boolean}
 
 export class Front {
   readonly len: number;
@@ -91,6 +93,7 @@ export class Front {
     const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {seg: h.seg, t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
     this.face(outline(h), [], z, glass);
     this.face(outline(h), [outline(inner)], z + 0.06, frame);
+    if (g.rail) this.quad([inner.t - inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z], [inner.t - inner.w / 2, inner.y0, z], frame);
     const spring = h.y1 - (h.rise ?? 0), top = g.oculus ? spring + 0.05 : h.y1 - bar;
     for (let i = 1; i < lights; i++) {
       const t = h.t - h.w / 2 + h.w * i / lights, dt = Math.abs(t - h.t), r = h.w / 2;

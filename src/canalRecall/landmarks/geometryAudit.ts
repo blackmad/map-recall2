@@ -1861,8 +1861,9 @@ export function materialSlotCoverage(s: MaterialSoup): MaterialSlotCoverage {
   let area = 0, tagged = 0;
   const untagged: {material: string; area: number}[] = [];
   for (const [m, a] of byMat) {
-    area += a;
     const mat = s.materials[m];
+    if (mat?.signLabel) continue; // lettering draws from the sign-font atlas: it must not carry a wall slot
+    area += a;
     if (mat?.slot && mat.tint) tagged += a; else untagged.push({material: mat?.name ?? 'unnamed', area: +a.toFixed(1)});
   }
   untagged.sort((p, q) => q.area - p.area);

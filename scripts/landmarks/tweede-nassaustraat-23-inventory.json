@@ -1,0 +1,339 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-nassaustraat-23",
+ "pand": "0363100012140258",
+ "brief": "scripts/landmarks/tweede-nassaustraat-23-brief.md",
+ "signature": [
+  "stair-windows",
+  "balconies",
+  "arcade",
+  "white-bay",
+  "sign"
+ ],
+ "walls": [
+  {
+   "tag": "w01-046",
+   "bearing": 46,
+   "lengthM": 33,
+   "centre": [
+    4.87812,
+    52.38246
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01671",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-windows",
+     "kind": "window-shape",
+     "where": "two arched stair windows, green steel, yellow panels",
+     "approxSizeM": [
+      1.9,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "stairWindow()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "windows of two panes with a low rail, blind boxes over them",
+     "approxSizeM": [
+      1.58,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "flat()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "stack of three blue balconies between green posts",
+     "approxSizeM": [
+      1.9,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "balconies()"
+    },
+    {
+     "id": "top-storey",
+     "kind": "other",
+     "where": "white top storey under a dark blue edge with a lighter cap",
+     "approxSizeM": [
+      33,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "attic()"
+    },
+    {
+     "id": "pipes",
+     "kind": "other",
+     "where": "green rain pipes over the whole height",
+     "approxSizeM": [
+      0.11,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "slab()"
+    },
+    {
+     "id": "arcade",
+     "kind": "other",
+     "where": "arcade behind square and round dark blue columns",
+     "approxSizeM": [
+      33,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "arcade()"
+    },
+    {
+     "id": "sign",
+     "kind": "lettering",
+     "where": "Dirk van den Broek in white on a red board under the beam",
+     "approxSizeM": [
+      4.95,
+      0.84
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "storeSign()"
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "red shop flags on leaning poles",
+     "approxSizeM": [
+      0.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "flag()"
+    },
+    {
+     "id": "front-doors",
+     "kind": "other",
+     "where": "front doors, letterboxes and red panels in the wall behind",
+     "approxSizeM": [
+      8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "how": "arcade(); drawn simpler"
+    },
+    {
+     "id": "hoists",
+     "kind": "other",
+     "where": "hoisting beams over the roof edge",
+     "approxSizeM": [
+      0.1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin poles over the roof"
+     }
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "price posters, hanging flower baskets, bicycles, parked cars",
+     "approxSizeM": [
+      3,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_07-44-47_01671",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-046",
+   "bearing": 46,
+   "lengthM": 8.9,
+   "centre": [
+    4.8779,
+    52.38259
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01676",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bay",
+     "kind": "other",
+     "where": "white bay window of four storeys on a brick foot",
+     "approxSizeM": [
+      3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01676",
+     "how": "whiteBay()"
+    },
+    {
+     "id": "loggias",
+     "kind": "other",
+     "where": "open loggias on the corner with green rails",
+     "approxSizeM": [
+      1.7,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01968",
+     "how": "corner()"
+    },
+    {
+     "id": "corner-sign",
+     "kind": "lettering",
+     "where": "red board with the name round the corner",
+     "approxSizeM": [
+      4.95,
+      0.84
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01968",
+     "how": "storeSign()"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glass entrance with sliding doors behind the arcade",
+     "approxSizeM": [
+      3.1,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01676",
+     "how": "live bay"
+    },
+    {
+     "id": "street-names",
+     "kind": "other",
+     "where": "street name plates, cable, camera",
+     "approxSizeM": [
+      0.8,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_07-44-47_01968",
+     "skip": {
+      "reason": "too-small",
+      "note": "plates"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-315",
+   "bearing": 315,
+   "lengthM": 8.9,
+   "centre": [
+    4.8778,
+    52.38259
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01968",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bay-w",
+     "kind": "other",
+     "where": "the second white bay window",
+     "approxSizeM": [
+      3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01970",
+     "how": "whiteBay()"
+    },
+    {
+     "id": "corner-w",
+     "kind": "other",
+     "where": "loggias, windows and the red board on this side",
+     "approxSizeM": [
+      5.9,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01968",
+     "how": "corner(), arcade()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-315",
+   "bearing": 315,
+   "lengthM": 13.9,
+   "centre": [
+    4.87769,
+    52.38252
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01970",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w",
+     "kind": "other",
+     "where": "windows, blue balconies, white top storey as on the other street",
+     "approxSizeM": [
+      13.9,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01970",
+     "how": "mainFronts()"
+    },
+    {
+     "id": "red-panels",
+     "kind": "other",
+     "where": "red panels in white frames at the pavement, one window",
+     "approxSizeM": [
+      7,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01970",
+     "how": "arcade()"
+    },
+    {
+     "id": "trolleys",
+     "kind": "other",
+     "where": "roll containers, lamp post, van",
+     "approxSizeM": [
+      7,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_07-44-47_01970",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  }
+ ]
+}

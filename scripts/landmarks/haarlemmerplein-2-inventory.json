@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerplein-2",
+ "pand": "0363100012173018",
+ "brief": "scripts/landmarks/haarlemmerplein-2-brief.md",
+ "signature": [
+  "bays",
+  "brick-wall",
+  "open-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 17.9,
+   "centre": [
+    4.8844095,
+    52.384307
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_02109",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays",
+     "kind": "other",
+     "where": "three pointed bay windows, one side glass and one side brick, dark red underneath",
+     "approxSizeM": [
+      7.2,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00587",
+     "how": "planPrism, timberWindow"
+    },
+    {
+     "id": "brick-wall",
+     "kind": "other",
+     "where": "blind dark brick wall on the square, rising over the roof and curving down on both sides",
+     "approxSizeM": [
+      5.5,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00587",
+     "how": "poly"
+    },
+    {
+     "id": "open-corner",
+     "kind": "other",
+     "where": "the corner stands open on the street floor under the brick wall",
+     "approxSizeM": [
+      3,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00587",
+     "how": "planPrism"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 8.9,
+   "centre": [
+    4.8843835,
+    52.3844095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-46",
+   "bearing": 46,
+   "lengthM": 3.8,
+   "centre": [
+    4.8846575,
+    52.384378
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

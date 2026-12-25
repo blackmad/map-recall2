@@ -10,18 +10,22 @@
 // The survey is BGT (https://api.data.amsterdam.nl/v1/bgt/wegdelen?_format=csv, 1.1 GB): the pavements the register has no material for.
 // Each roads-v1 (cells-v3) surface takes the material of the register polygon most of its sample points lie in, on its
 // own level, and its tone from the sunlit points on the orthophoto (src/canalRecall/paving/looks.ts). Readings are kept
-// per cell in artifacts/street-life/paving-read, so a stopped run goes on; --merge stages paving-v1.
+// per cell in artifacts/street-life/paving-read, so a stopped run goes on; --merge stages paving-v1. How red its brick is
+// comes from the street panoramas where read-ground-photos.ts has read them (src/canalRecall/paving/groundTone.ts).
 // Sources: Gemeente Amsterdam Objecten openbare ruimte, verhardingen; PDOK Actueel_orthoHR (CC BY 4.0, Beeldmateriaal.nl).
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
+import { readRedKeys } from './read-red.ts';
+import { brickTones, type Sight } from '../../src/canalRecall/paving/groundTone.ts';
 import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, runOf, STONE_KINDS, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type SurfaceLook, type StoneKind, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
 import { fromLocal } from '../../src/canalRecall/terraces/extract.ts';
+import type { GroundPhotos } from './read-ground-photos.ts';
 
 const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const READ = 'artifacts/street-life/paving-read', CYCLE = 'artifacts/street-life/cycle-read', STONE = 'artifacts/street-life/stone-read', SURVEY = 'artifacts/street-life/paving-survey.json', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
+const READ = 'artifacts/street-life/paving-read', CYCLE = 'artifacts/street-life/cycle-read', STONE = 'artifacts/street-life/stone-read', SURVEY = 'artifacts/street-life/paving-survey.json', PANOS = 'artifacts/street-life/ground-photos', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
 /** The photo at 25 cm: the tone of a surface, not its bricks. */
 const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160, BORROW_M = 15, SAME_STREET_M = 60;
 mkdirSync(READ, { recursive: true }); mkdirSync(CYCLE, { recursive: true }); mkdirSync(STONE, { recursive: true }); mkdirSync(RAW, { recursive: true });
@@ -237,6 +241,18 @@ if (argOf('--stone')) {
     const list = JSON.parse(readFileSync(`${STONE}/${f}`, 'utf8')) as StoneRead[]; stoneRead.set(f.slice(0, -5), list);
     for (const r of list) { const kind = stoneKind(r); if (kind && r[4]) { const l = shine.get(kind); if (l) l.push(luma(r[4])); else shine.set(kind, [luma(r[4])]); } }
   }
+  // The street panoramas: a drive runs through many cells, so all of them are read together.
+  const sights: Sight[] = [];
+  for (const c of cells) {
+    if (!existsSync(`${PANOS}/${c.key}.json`)) continue;
+    const by = new Map(c.readings.map(r => [r.key, r])), laid = new Set((stoneRead.get(c.key) ?? []).filter(r => stoneKind(r)?.endsWith('brick') || r[1].startsWith('Gemengde')).map(r => r[0]));
+    for (const p of (JSON.parse(readFileSync(`${PANOS}/${c.key}.json`, 'utf8')) as GroundPhotos).panos) for (const [key, , samples, r, g, b, even] of p.seen) {
+      const own = by.get(key), is = !own ? null : own.brick === 'tile' || (own.use === 'road' && own.drawn !== 'cycle' && coverOf(own.type) === 'asphalt') ? 'grey' as const : own.brick || laid.has(key) ? 'brick' as const : null;
+      if (own && is) sights.push({ key, use: own.use, is, drive: p.id.replace(/_\d+$/, ''), at: p.at, rgb: [r, g, b], samples, even });
+    }
+  }
+  const toned = brickTones(sights);
+  const byPano = { own: 0, street: 0, air: 0 };
   const stones: Record<string, number> = {};
   let bytes = 0, looks = 0, seen = 0, borrowed = 0, surveyed = 0; const covers: Record<Cover | 'road', number> = { asphalt: 0, gravel: 0, road: 0 };
   for (const c of cells) {
@@ -247,14 +263,24 @@ if (argOf('--stone')) {
     const at = new Map<number, readonly [number, number]>(); for (const { rings: [ring] } of roadCell(c.key)) if (ring?.length) at.set(surfaceKey(ring), midOf(ring));
     const lit = c.readings.filter(r => r.seen && r.brick && at.has(r.key));
     const beside = (r: Reading): RGB | null => { const p = at.get(r.key); let d = SAME_STREET_M, out: RGB | null = null; if (p) for (const o of lit) if (kind(o) === kind(r)) { const q = at.get(o.key)!, e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < d) { d = e; out = o.seen; } } return out; };
-    const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, (r.seen ? null : beside(r)) ?? here.get(kind(r)) ?? null);
+    // The brick's red: its own on the panoramas, else that of the nearest brick of its use along the street.
+    const shown = c.readings.filter(r => toned.has(r.key) && at.has(r.key));
+    const toneOf = (r: { key: number; use: Use; brick?: Brick | null }): number | null => {
+      if (r.brick === 'tile') return null;
+      const own = toned.get(r.key); if (own !== undefined) { byPano.own++; return own; }
+      const p = at.get(r.key); let d = SAME_STREET_M, out: number | null = null;
+      if (p) for (const o of shown) if (o.use === r.use) { const q = at.get(o.key)!, e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < d) { d = e; out = toned.get(o.key)!; } }
+      byPano[out === null ? 'air' : 'street']++; return out;
+    };
+    const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, (r.seen ? null : beside(r)) ?? here.get(kind(r)) ?? null, toneOf(r));
     const grey = new Map((existsSync(`${CYCLE}/${c.key}.json`) ? JSON.parse(readFileSync(`${CYCLE}/${c.key}.json`, 'utf8')) as [number, string, RGB | null][] : []).filter(([, type, tone]) => greyCycle(type.split('|')[1] ?? null, tone)).map(([key, type]) => [key, type]));
+    for (const key of readRedKeys(roadCell(c.key))) grey.delete(key);
     for (const [key, type] of grey) { list.push(encodeLook(key, coverLook('asphalt'))); cycle[type && type[0] !== '|' ? 'grey' : 'greyByPhoto']++; }
     for (const r of c.readings) if (r.brick && !grey.has(r.key)) { const own = look(r), tiled = r.drawn === 'cycle' && r.brick === 'tile'; if (r.drawn === 'cycle') cycle[r.brick]++; list.push(encodeLook(r.key, tiled ? cycleTile(own, r.seen, here.get('tile pavement') ?? city.get('tile pavement') ?? null) : own)); looks++; if (r.seen) seen++; }
     const stone = new Map((stoneRead.get(c.key) ?? []).map(r => [r[0], r])), ofStone = (r: StoneRead, run = r[3]): SurfaceLook | null => {
       const [, type, use, , tone] = r, kind = stoneKind(r);
-      if (kind) return stoneLook(kind, use, run, tone ? luma(tone) / median(shine.get(kind)!) : 1);
-      return type.startsWith('Gemengde') ? lookOf('concrete', use, run, tone, here.get(`concrete ${use}`) ?? city.get(`concrete ${use}`) ?? null) : null;
+      if (kind) return stoneLook(kind, use, run, tone ? luma(tone) / median(shine.get(kind)!) : 1, kind.endsWith('brick') ? toneOf({ key: r[0], use }) : null);
+      return type.startsWith('Gemengde') ? lookOf('concrete', use, run, tone, here.get(`concrete ${use}`) ?? city.get(`concrete ${use}`) ?? null, toneOf({ key: r[0], use })) : null;
     };
     for (const r of stone.values()) {
       const [key, type] = r, kind = stoneKind(r), l = ofStone(r);
@@ -294,7 +320,7 @@ if (argOf('--stone')) {
   }
   writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 2, cells: keys, attribution: 'Verhardingen © Gemeente Amsterdam; luchtfoto © Beeldmateriaal.nl (CC BY 4.0)' } satisfies PavingManifest)}\n`);
   console.log(Object.fromEntries([...city].map(([k, v]) => [k, `${v} warmth ${warmth(v).toFixed(3)}`])));
-  console.log({ cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, covers, cycle, stones, surveyed, borrowed, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
+  console.log({ byPano, sights: sights.length, cells: keys.length, KB: Math.round(bytes / 1024), looks, tonesRead: seen, covers, cycle, stones, surveyed, borrowed, notInRegister: cells.reduce((n, c) => n + c.missing, 0) }, Object.fromEntries(Object.entries(area).sort().map(([k, v]) => [k, `${(v / 1e4).toFixed(1)} ha`])));
 } else {
   const file = argOf('--register');
   if (!file) throw new Error('--register <csv>, or --merge');
