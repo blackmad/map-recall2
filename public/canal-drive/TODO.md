@@ -17,8 +17,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
-A pilot behind `?homeRooms=1`, waiting for David's verdict. Before it can go on by default: the shader can't tell an office from a home (offices with wide street windows get a sofa too), described rows
-(`row-sash`, `row-glazing`) and hand-made models draw flat glass of their own and get no room, and nobody has ridden with it on a phone.
+On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+hand-made models draw flat glass of their own; offices from before 1945 are not told apart from homes; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 

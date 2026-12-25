@@ -21,7 +21,7 @@
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
 import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
-import { HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
+import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
 
@@ -747,7 +747,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     if (k >= kinds.x && k < kinds.y) {
       o = mix(o, ${v3(linHex(P.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
     } else if (isVenetian) {
-      float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;
+      float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
       float slatPitch = 0.85 / slatFreq;
@@ -758,7 +758,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v3(linHex(P.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
-      float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;
+      float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f(P.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));

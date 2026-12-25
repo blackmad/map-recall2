@@ -7,14 +7,16 @@
 - **How:** no models. The facade shader already casts a ray into a plain dark box behind each pane (`glassReflect.ts`); it now goes on into a furnished room: sitting room, TV room, dining
   room, kitchen, study, or sofa and dining table. A room is 6.4 m of front, so most houses are one room seen from every window. All of it is invented, picked by a hash. A rider sees the side
   walls most, so those carry the hall door, books or pictures.
-- **Which windows:** street storey, glass from about 0.8 m wide and 18-44 pixels on screen. Blinds and drawn-back curtains stay in front of the room; net curtains go; 14 % of houses (a
+- **Which windows:** street storey, glass from about 0.8 m wide and 18-44 pixels on screen. A blind in front of a room is rolled up into the top quarter of the pane (lower down it hid the hanging lamps); curtains stay; net curtains go; 14 % of houses (a
   guess) keep their street blinds down. The window beside a front door was only ever painted; it is a drawn window now.
 - **Not homes:** offices, schools, sports halls and old school blocks (`noRooms`) mark the low two bits of their walls' accent colour (`markNoHome`), which the shader reads. No new vertex
-  data, but the compiled cells must be rebuilt for it. Offices from before 1945 in ordinary houses are not told apart from homes.
+  data; the workers add it as they build, so the compiled cells stay as they are. Offices from before 1945 in ordinary houses are not told apart from homes.
 - **Count, every tenth tile:** 84 % of 19,794 homes have street glass of 1 m or wider, 52 % of 1.3 m, 7 % of 1.8 m. "First floor" is read as street level.
 - **Phones** draw painted windows, not the shader's (`windowSdfEnabled`), so they show no rooms.
 - **Preview page:** `scripts/home-rooms/build.ts` writes a page that shuffles these rooms and the shop rooms and keeps David's verdicts.
-- **Cost:** no triangles, texture, download or worker job. TIMING
+- **Cost:** no triangles, texture, download or worker job. On an M4 Pro 0.5-0.6 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, blended so nothing is skipped); a street view
+  gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
+  (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
 
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
