@@ -79,6 +79,7 @@ import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } fr
 import { deckFloorM, isPassageDeck } from './passageFloors.js';
 import { wholeWindowsOn } from './partyWallStoreys.js';
 import { postwarStoreys } from './look/postwarWindows.js';
+import { parseReadEnd } from './postwarKit/endWalls.js';
 import { DECK, levelRunBands, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
@@ -422,6 +423,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   // With the measured ridge, so an end wall is told from a front (postwarKit/endWalls.ts).
   if (bay.postwarGrid) building.postwarGrid = typeof p.roofRidgeDeg === 'number' ? { ...bay.postwarGrid, ridgeDeg: p.roofRidgeDeg } : bay.postwarGrid;
+  if (building.postwarGrid && typeof p.readEnd === 'string') { const end = parseReadEnd(p.readEnd); if (end) building.readEnd = end; }
   // Over a passage the building starts on one of its own floor lines (passageFloors.ts).
   if (building.postwarGrid && wholeWindowsOn() && isPassageDeck(id, minHeightM)) building.minHeightM = deckFloorM(heightM, postwarStoreys(heightM), minHeightM);
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);

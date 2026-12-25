@@ -1698,6 +1698,13 @@ export function replanTerraceRoof<T extends GeoFeature>(feature: T): T {
 }
 
 /**
+ * A flat of 1945 or later, on which the laser saw no saddle: the draw gave it a pitched roof, and took 2 to 5 m of wall for
+ * it (Archimedesplantsoen, David 2026-12-25). On street photos of 20 of the 323 in Amsterdam every wall that could be seen
+ * runs up to the building's height.
+ */
+const postwarFlat = (p: Record<string, unknown>): boolean => Number(p.constructionYear) >= 1945 && Number(p.height) >= 10.5 && !saddleOf(p.roofSaddle);
+
+/**
  * Tile decorator for the three.js looks: buildings that get a real roof have
  * their plain wall lowered to the eaves (`roofEavesHeightM`, which the wall-top
  * expression already honours) and stop drawing the flat lid (a shaped
@@ -1724,6 +1731,7 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
     if (own) return { ...feature, properties: { ...measured.properties, roofPlanned: true, roofShape: 'pitched', roofEavesHeightM: saddle[1] - own.riseM } as T['properties'] };
   }
   if (!plan) return feature;
+  if (postwarFlat(p) && !tagged && !p.monumentGable && !p.rowRoof && (plan.kind === 'pitched' || plan.kind === 'hipped')) return feature;
   // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat
   // roof (its lid, or the flat periods' parapet); any other kind, run seed or not, gives the plain lid at the tile height.
   // A register or HouseSpec gable (`monumentGable`) still outranks it, as it does any tag.
