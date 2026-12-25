@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Live shop bays in large recipe models (2026-12-22)
+
+The coordinator asked what happened to the shop houses still drawn with a dark window after the per-house fix. 56 large-kit
+models (`kind: large`) stand on a pand with a shop row; their glazed ground was fixed glass, so the live shop layer never drew.
+
+- **compose `retailVoid`**: a glazed ground window whose mouth comes within 1.5 m of one of the pand's shop units (or 5 m of
+  the row's point when it has no units) is cut as a lined void up to 3 m deep, as deep as the 3DBAG ground allows behind both
+  ends and the middle (`src/canalRecall/buildingRecipe/largeRetailBays.ts`). Off unless the intent says `"retailBays": true`.
+- `install-large.ts` writes `houses/<id>/retail-bays.json`; `scripts/retail-bays/build.ts` reads it (as for per-house models).
+- **Publishing recipe bays again** (2026-12-23): `build.ts` needs each model's anchor and looked only in `signature-landmarks.json`,
+  so every per-house and large recipe sidecar failed with "no anchor". It now takes the anchor from `catalogue.json`
+  (`recipeAnchors`) and leaves out a recipe model the game does not draw (a landmark shadows it, a hold, or a block chunk took
+  its pand): check:bay-fit had 17 such per-house models on merge group 7.
+- **Drawn models only** (2026-12-23): 8 of the 19 are shadowed by hand-built landmarks (Apollohal, Kinkerstraat 32 and 89,
+  Europarking, Park Centraal, Westerdok 748, the Weteringschans corner office) or kept out (Van Oldenbarneveldtstraat 48).
+  They are back as they were; **11 models, 93 bays** stay. David said yes to all 19 on a card (2026-12-23); Piri Reisplein's
+  name holds a hotel, so it carries `nameCleared`.
+- **Projection** (2026-12-23): `install-large.ts` projected the voids through RD, whose grid north is ~0.4 deg off here, and
+  check:bay-fit found the fronts up to 0.8 m beside their openings. It now writes east/north off the entry's anchor in the
+  sidecar's degrees (`retailBays/frame.ts`). The 11 sidecars were projected again and checked against their GLBs with
+  `scripts/retail-bays/snap-to-openings.ts` (all within 0.02 m, none dropped). bay-fit: 0 slipped, no unmeasured bay of these.
+- Units stretched over 40 m are not trusted: on the Bos en Lommerplein a pharmacy "unit" ran 113 m along an office ground and
+  opened 43 bays; the street photo shows office windows.
+- Read, not drawn: 28 models have no glazed ground near a shop, 3 lost every bay to the 40 m rule, 7 are drawn by another model, 8 by a landmark,
+  13 public buildings were left out. List: /mnt/project-files/retail-bays/large-bays-20261222/models.md.
 ## P.C. Hooftstraat 67-99 and 114-142 pass their install gate again (2026-12-22)
 
 - Follow-up to the brick-pillar fix (#621), which David let install with the geometry audit skipped for three faces.

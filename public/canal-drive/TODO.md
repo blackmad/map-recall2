@@ -209,6 +209,12 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
+11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
+    /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
+    whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
+    re-lay the units from photos), the Bos en Lommerplein pharmacy unit of 113 m, and 8 models a landmark draws over
+    (Apollohal, Kinkerstraat 32 and 89, Europarking, Park Centraal, Westerdok 748, Weteringschans corner, Van Oldenbarneveldtstraat 48):
+    their shops would need bays in the landmark itself.
 12. **One P.C. Hooftstraat model installed with the geometry audit skipped** (David's card, 2026-12-22; red on main too).
     hooft-29-63: 0.7 m2 of doubled surfaces (0.3 glass/frame coplanar around the 157173 pediment dormer at (-16.2, 14.8),
     0.4 frame 2-3 cm over brick on 068180|159316 at (19.1, 15.9)) against 0.5 allowed. 67-99 and 114-142 pass since the
