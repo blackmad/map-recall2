@@ -1,5 +1,5 @@
 {
-  "toolchain": "80b0a1088e06e636968adab96858e959a49a15e8691c94bf33b41fa0c5b6d095",
+  "toolchain": "c2871058248ac97214c0081336dfad89d44bba31cbc7657af1029c11e29e4283",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -220,6 +220,7 @@
     "ceramiquelaan-437": "d206f1ea68f522e90e1ffb97c520dac88cdc70c310fd80530d508d1bd6dec680",
     "chassekerk": "ed6538e9d19d63c3a56102a3ed7cf3ecc46912dafe4b95efd1581eb3743922a0",
     "christ-church-groenburgwal": "f2fbcac924c711fa845454391fef5730db21951aae483305c7df2b0ccf520d92",
+    "christus-koningkerk": "3cba18bead71ef64de58ea5d2ccf72a130028e28f1fd64d8bc0745d907acb5bb",
     "cinecenter": "acba4a42139909f334c5615ecb74296105536b3b6fc9100e7dda2e481320b4b3",
     "citroen-zuid": "aafa12f52ae2e416126b742d789b47fddeb3a39ef51a58be2a2f1d4099901977",
     "clercq-1-15": "6d4cea5d7bbc827067218ba20b7226a2526868281be57f3235801a344e5f7bbf",

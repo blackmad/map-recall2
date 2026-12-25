@@ -529,5 +529,8 @@
   {"id": "bunk-stephanuskerk", "at": [4.914054, 52.388174], "bearing": 279.7, "width": 7, "bottom": 3, "height": 6, "what": "plain brick of the west gable beside the front block", "photo": "TMX7316010203-002184_pano_0000_000244", "date": "2021-06-17"},
   {"id": "bunk-stephanuskerk", "at": [4.914655, 52.388008], "bearing": 130.9, "width": 6, "bottom": 4, "height": 8, "what": "plain brick face of the pointed choir", "photo": "recording_2025-06-30_06-27-54_02744", "date": "2025-06-30"},
   {"id": "bunk-stephanuskerk", "at": [4.914588, 52.388119], "bearing": 99.7, "width": 6.8, "bottom": 0, "height": 9, "what": "plain brick east gable beside the choir", "photo": "recording_2025-06-30_06-27-54_02744", "date": "2025-06-30"},
-  {"id": "bunk-stephanuskerk", "at": [4.914666, 52.388055], "bearing": 68.1, "width": 6, "bottom": 0, "height": 12, "what": "plain brick face of the pointed choir", "photo": "recording_2025-06-30_06-27-54_02744", "date": "2025-06-30"}
+  {"id": "bunk-stephanuskerk", "at": [4.914666, 52.388055], "bearing": 68.1, "width": 6, "bottom": 0, "height": 12, "what": "plain brick face of the pointed choir", "photo": "recording_2025-06-30_06-27-54_02744", "date": "2025-06-30"},
+  {"id": "christus-koningkerk", "at": [4.925174, 52.351856], "bearing": 135.6, "width": 13.5, "bottom": 0, "height": 5.8, "what": "plain brick of the street wall between two groups of windows", "photo": "TMX7316010203-002422_pano_0000_000075", "date": "2022-01-17"},
+  {"id": "christus-koningkerk", "at": [4.92518, 52.352074], "bearing": 45.6, "width": 14, "bottom": 6, "height": 7.3, "what": "ribbed brick end of the hall without windows", "photo": "TMX7316010203-002422_pano_0000_000068", "date": "2022-01-17"},
+  {"id": "christus-koningkerk", "at": [4.925158, 52.352117], "bearing": 45.6, "width": 12.3, "bottom": 0, "height": 5.8, "what": "plain brick of the low wall behind the parked cars", "photo": "recording_2025-06-20_08-09-45_03392", "date": "2025-06-20"}
  ]}

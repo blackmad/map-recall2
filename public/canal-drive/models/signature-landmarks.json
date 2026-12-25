@@ -524758,6 +524758,223 @@
       "triangles": 14149,
       "bytes": 184336,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "christus-koningkerk": {
+      "id": "christus-koningkerk",
+      "name": "Christus Koningkerk, James Wattstraat",
+      "modelUrl": "./models/christus-koningkerk.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012088135"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92465528,
+          52.35187415
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 79.2,
+        "widthMetres": 77.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.92465528,
+          52.35187415
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012088135 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.4,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1958,
+      "materialOverrides": {
+        "brick": "#8b6b5e",
+        "greyBrick": "#76635c",
+        "stone": "#aaa498",
+        "white": "#e9e6dc",
+        "glass": "#55646e",
+        "dark": "#3a4046",
+        "slate": "#4c4a49",
+        "concrete": "#7d7c79",
+        "pink": "#d8cfb4",
+        "ochre": "#3b4044"
+      },
+      "attribution": {
+        "title": "Christus Koningkerk, James Wattstraat",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9248779,
+              52.3516862
+            ],
+            [
+              4.9248836,
+              52.3516827
+            ],
+            [
+              4.9253712,
+              52.3519775
+            ],
+            [
+              4.9250892,
+              52.3521533
+            ],
+            [
+              4.9245797,
+              52.3518465
+            ],
+            [
+              4.9245535,
+              52.3518628
+            ],
+            [
+              4.9249785,
+              52.3521192
+            ],
+            [
+              4.9249819,
+              52.3521171
+            ],
+            [
+              4.9250677,
+              52.3521688
+            ],
+            [
+              4.9247595,
+              52.35236
+            ],
+            [
+              4.9246073,
+              52.3522681
+            ],
+            [
+              4.924808,
+              52.3521437
+            ],
+            [
+              4.9243992,
+              52.3518972
+            ],
+            [
+              4.9244874,
+              52.351843
+            ],
+            [
+              4.9243828,
+              52.3517806
+            ],
+            [
+              4.9243648,
+              52.3517917
+            ],
+            [
+              4.9243741,
+              52.3517973
+            ],
+            [
+              4.924359,
+              52.3518066
+            ],
+            [
+              4.9243497,
+              52.351801
+            ],
+            [
+              4.9242905,
+              52.3518377
+            ],
+            [
+              4.924233,
+              52.3518046
+            ],
+            [
+              4.9244356,
+              52.351679
+            ],
+            [
+              4.9245815,
+              52.3517672
+            ],
+            [
+              4.9245895,
+              52.351772
+            ],
+            [
+              4.9245946,
+              52.3517751
+            ],
+            [
+              4.9245951,
+              52.3517754
+            ],
+            [
+              4.9245945,
+              52.3517758
+            ],
+            [
+              4.9246079,
+              52.3517839
+            ],
+            [
+              4.9248112,
+              52.351657
+            ],
+            [
+              4.9248063,
+              52.3516543
+            ],
+            [
+              4.9248153,
+              52.3516483
+            ],
+            [
+              4.9248779,
+              52.3516862
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.80065155029297,
+          -0.47999998927116394,
+          -54.31753921508789
+        ],
+        "max": [
+          49.33287811279297,
+          21.100000381469727,
+          28.698814392089844
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92465528,
+          52.35187415
+        ],
+        "altitudeMetres": -0.47999998927116394,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 83.01635360717773,
+        "heightMetres": 21.58000037074089,
+        "depthMetres": 78.13352966308594,
+        "depthCoverage": 1.0055795323434482
+      },
+      "triangles": 14424,
+      "bytes": 192972,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
