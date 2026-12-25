@@ -5,6 +5,8 @@
 - The housing rows of West and Zuid (Orteliusstraat, Hoofdweg, Mercatorplein, Aurikelstraat) and the last single buildings no other pull request held:
   house doors with panels, barred cellar lights, garage doors with slats, by the same rules as batches 1 and 2.
 - Left out until their builder is looked at (a rebuild differs from the model in the game): midwest, petruskerk, oba-staatsliedenbuurt, amsterdam-pipe-museum, kesbeke-shop.
+- Door pieces of all batches carry their own material name (`leafpaint-`): as `decal-` they counted as lettering, and `check:shop-signs` read panels as hidden
+  shop names. SIMYO (KPN Teleport) and BIOSCOOP (De Roode Bioscoop) moved a few centimetres clear of a window bar and the console.
 
 ## Black doorways, batch 2: 72 more models (2026-12-25)
 
@@ -41,6 +43,16 @@
 - `dressFlatDoors.ts` adds leaves, handles, rails or bars to such patches at export, for listed models only; every patch of a
   listed model was looked at beside a street photo first. Eight are listed; the other models still have to be looked at.
 - Roeterseiland's entrance stays a dark glazed opening: its own centre strip would end up behind added rails.
+
+## 2026-12-25: The phone test sends its own results
+
+- David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
+  the figures or the crash, the system, the screen size and the site's version. A ride that crashed is sent when the page opens again, one that found no connection too. The page says so before the start;
+  a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
+- The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
+  Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
+- `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
