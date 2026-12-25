@@ -400,7 +400,7 @@ export function buildAkzoNobelCenter(_w: number, _d: number, b: BuildingTools) {
     const a = W.pts[i], c = W.pts[(i + 1) % W.pts.length], L = len2(sub2(c, a));
     if (L < 8) continue;
     const f = frameOn(a, c), k = Math.max(1, Math.floor(L / 8));
-    for (let j = 0; j < k; j++) letters(b, f, 'EARTH', L * (j + 0.5) / k, 5.75, 0, 0.2, 0.06, 'white');
+    for (let j = 0; j < k; j++) letters(b, f, 'EARTH', L * (j + 0.5) / k, 5.75, 0.3, 0.2, 0.06, 'white');
   }
   acc.flush();
 }

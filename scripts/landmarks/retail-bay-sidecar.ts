@@ -170,6 +170,7 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
       ...(bay.signs ? {signs: mapSignSlots(bay.signs, y => +y.toFixed(3))} : {}),
       ...(bay.setbackM ? {setbackM: bay.setbackM} : {}),
       ...(bay.pavementM ? {pavementM: bay.pavementM} : {}),
+      ...(bay.glass ? {glass: bay.glass} : {}),
       ...(bay.door === false ? {door: bay.door} : {}),
     };
   });

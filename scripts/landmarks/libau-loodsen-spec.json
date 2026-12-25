@@ -1,0 +1,42 @@
+{
+ "id": "libau-loodsen",
+ "name": "Libau-eiland, the timber warehouses",
+ "heightMetres": 14.1,
+ "galleryView": {
+  "yawDeg": 230,
+  "pitchDeg": 14
+ },
+ "bagYear": 2023,
+ "surveyedSource": "BAG pand 0363100012254563 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00049 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012254563 Libau-eiland, 73 homes in two rows of timber sheds (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#787c80",
+  "bronze": "#3f3f40",
+  "canopyGlass": "#a9b9bd",
+  "blue": "#3b4146",
+  "brick": "#8f6053",
+  "ochre": "#a89c90",
+  "concrete": "#b4b4b0",
+  "gold": "#c2b9aa",
+  "green": "#7b8380",
+  "greyBrick": "#5c6063",
+  "pink": "#7c7067",
+  "stone": "#eeeae0",
+  "white": "#efece4",
+  "copper": "#c4c8ca"
+ },
+ "attribution": {
+  "title": "Libau-eiland, the timber warehouses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00049/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "siteModel": true
+}
