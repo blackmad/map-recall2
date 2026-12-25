@@ -14,6 +14,7 @@ import { lookAtlasLayers, type LookAtlasArrays } from '../../src/canalRecall/loo
 import type { Look } from '../../src/canalRecall/bayTextures.ts';
 import { c19WindowsOn } from '../../src/canalRecall/look/c19Windows.ts';
 import { modernWindowsOn } from '../../src/canalRecall/look/modernWindows.ts';
+import { postwarWindowsOn } from '../../src/canalRecall/look/postwarWindows.ts';
 
 export const ATLAS_DIR = path.join(REPO_ROOT, 'artifacts/house-preview');
 const PAINTER = 'src/canalRecall/look/paintLookAtlas.ts';
@@ -39,7 +40,7 @@ export async function loadAtlas(look: Look = 'photo', size = 256): Promise<Atlas
   // The layer count joins the key: a flag that appends presets (newbuildFamily, buurtKit) paints another atlas.
   // Lane C: the repainted c19/modern cells change pixels, not the layer count or the painter's source, so the flag state
   // joins the key when it differs from the named defaults (an env-flag run painted under one state is not read by the other).
-  const flags = `${c19WindowsOn() ? 'c' : '-'}${modernWindowsOn() ? 'm' : '-'}`;
+  const flags = `${c19WindowsOn() ? 'c' : '-'}${modernWindowsOn() ? 'm' : '-'}${postwarWindowsOn() ? 'p' : ''}`;
   const file = path.join(ATLAS_DIR, `atlas-${look}-${size}-${hash}-L${total}${flags === '--' ? '' : `-${flags}`}.bin`);
   if (fs.existsSync(file)) {
     const buf = fs.readFileSync(file);

@@ -453,3 +453,14 @@ test('NEMO kit chunk: one range per part id covering every vertex, and no coping
   assert.deepEqual(kitGeometry(kit, parts, true).map(p => p.id).filter(id => deck.includes(id)), []);
   assert.deepEqual(kitGeometry(kit, parts, false).map(p => p.id).filter(id => deck.includes(id)).sort(), [...deck].sort());
 });
+
+test('no school or cinema has bare dark slabs for windows (David 2026-12-23, Ruysdaelkade: "these windows look real bad")', () => {
+  const bare: string[] = [];
+  for (const e of PUBLIC_BUILDINGS) for (const h of publicKit(e).halls ?? []) {
+    const w = h.windows;
+    if (w?.rows?.length && !w.sash && w.rows.some(r => !(r as { ribbon?: boolean }).ribbon)) bare.push(`${e[1]} ${e[0]}`);
+  }
+  assert.deepEqual(bare, []);
+  const ruysdaelkade = publicKit(PUBLIC_BUILDINGS.find(e => e[0] === 'NL.IMBAG.Pand.0363100012087825')!);
+  assert.ok(ruysdaelkade.halls![0].windows!.sash, 'the 1912 school of the ride note');
+});

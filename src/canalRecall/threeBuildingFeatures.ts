@@ -75,6 +75,10 @@ import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, garden
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
+import { deckFloorM, isPassageDeck } from './passageFloors.js';
+import { wholeWindowsOn } from './partyWallStoreys.js';
+import { postwarStoreys } from './look/postwarWindows.js';
+import { DECK, levelRunBands, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
 import { officeFront } from './industrial/officeFronts.js';
@@ -411,6 +415,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
+  if (bay.postwarGrid) building.postwarGrid = bay.postwarGrid;
+  // Over a passage the building starts on one of its own floor lines (passageFloors.ts).
+  if (building.postwarGrid && wholeWindowsOn() && isPassageDeck(id, minHeightM)) building.minHeightM = deckFloorM(heightM, postwarStoreys(heightM), minHeightM);
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
   // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
@@ -462,8 +469,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane E (`?wallSurface=1`): the finish rule moved this front to brick, but the pand's own stated colour (drawn above)
     // is not a brick colour (a neutral grey or a paint): today's cells, as an own measured wall keeps today's draw.
     if (sourced && bay.layersKept && !postwarBrickColour(String(sourced))) {
-      building.layers = bay.layersKept;
-      if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
+      building.layers = bay.layersKept; if (!bay.wallKept?.grid) delete building.postwarGrid;
+      if (bay.wallKept && building.plainLayer === bay.plain) building.plainLayer = bay.wallKept.plain;
     }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
     if (specRecipe?.heldBrick && p.sideColourSource !== 'measured-accepted' && archetype) building.wallHex = heldBrickWall(building.wallHex, periodWallList('photo', archetype, PERIOD_WALLS.photo[archetype as keyof typeof PERIOD_WALLS.photo]), hashSeed(sid) >>> 7);
@@ -723,6 +730,18 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (typeof p.readBay === 'boolean' && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
     building.readBay = p.readBay;
     if (p.readBay) building.registerForce = [...(building.registerForce ?? []), 'read-bay'];
+  }
+  // Generated flats of 1945-2004 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels. A read
+  // balcony or a 1965+ kit read keeps its own.
+  if (building.postwarGrid && building.extras && !building.postwarKit && !p.gardenShed && postwarFrontsOn()) {
+    // One draw per terrace: its houses differ a little in height or year, and a band or panel must not stop at a party wall.
+    const year = Number(p.constructionYear), storeys = postwarStoreys(heightM - minHeightM), seed = typeof p.wallRun === 'string' && p.wallRun ? p.wallRun : building.postwarGrid.seed;
+    const drawn = building.postwarGrid.old ? {} : postwarFrontFor(year, storeys, seed, longestWallM(polygons) >= DECK.lengthM);
+    const front = building.shop || building.shopfront || minHeightM > 0.5 || building.postwarGrid.old || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
+    if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
+    building.postwarFront = front;
+    const ids = postwarFrontIds(front);
+    if (ids.length) building.registerForce = [...(building.registerForce ?? []), ...ids];
   }
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
@@ -1078,8 +1097,10 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible, ...(handReadWall(wholePandId(p)) ? { fixed: true } : {}) };
   }), ORIGIN.lat) : null;
   const builtWalls = complexOverrides?.size ? builtRaw.map(b => { const ov = complexOverrides.get(b.id); return ov ? { ...b, wallHex: ov.wallHex, ...(ov.wallRun ? { wallRun: ov.wallRun } : {}) } : b; }) : builtRaw;
+  // A terrace of post-war houses shares its floor bands, or has none (postwarKit/fronts.ts).
+  const builtLevel = builtWalls.some(b => b.postwarFront) ? levelRunBands<MeshBuilding>(builtWalls, b => { const run = featureById.get(b.id)?.properties.wallRun; return typeof run === 'string' && run ? run : null; }, b => postwarStoreys(b.heightM - b.minHeightM)) : builtWalls;
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
-  const built = shopHostOn() && !hostPuiOn() && builtWalls.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtWalls, [...marked, ...contextFeatures]) : builtWalls;
+  const built = shopHostOn() && !hostPuiOn() && builtLevel.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtLevel, [...marked, ...contextFeatures]) : builtLevel;
   const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);
   const chunk = buildChunk(built.flatMap(b => withRoofParts(b, featureById.get(b.id)?.properties)).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withRoofParts(b,f.properties):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).

@@ -121,6 +121,35 @@
     },
     {
       "date": "2026-12-24",
+      "title": "Windows you can look at",
+      "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
+      "where": [
+        4.862055,
+        52.364029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-clear-windows-before.jpg",
+          "alt": "A street of brick houses with foggy grey windows in thin cream frames",
+          "caption": "An ordinary street in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.4,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-24-clear-windows-after.jpg",
+          "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
+          "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
       "title": "Buildings stand on the street with softer edges",
       "text": "Walls met the paving in one hard line. There is now a soft shade where they meet, a little light on corners that stick out, and a darker brick foot on 940 buildings without a base of their own. Phones get the foot only.",
       "where": [
@@ -166,6 +195,115 @@
           "src": "whats-new/2026-12-24-street-signs-after.jpg",
           "alt": "The same sign in deep blue, in open capitals on two lines, with Weesperbuurt small at the lower right",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Windows that belong to their house",
+      "text": "Homes from 1985 to 2004 that were built as one complex now look like one complex: the same brick, the same wide windows, and floors that line up over the passage. Windows cut in half where two houses meet are gone too: 2,878 houses had one, and 86 are left. Schools and cinemas drawn without a photo got white windows with crossbars in place of dark slabs, and shopfronts now run to the corner of their house instead of leaving a slice of window beside them.",
+      "where": [
+        4.88368,
+        52.42267
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-before.jpg",
+          "alt": "A complex drawn as a dozen different red-brick houses with mismatched windows",
+          "caption": "Potvisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-after.jpg",
+          "alt": "The same complex in yellow and dark brown brick with matching wide windows on level floors",
+          "caption": "Potvisstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-before.jpg",
+          "alt": "A school with large bare dark slabs for windows",
+          "caption": "Ruysdaelkade — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.27,
+              0.85
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-after.jpg",
+          "alt": "The same school with narrower white windows with crossbars",
+          "caption": "Ruysdaelkade — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-before.jpg",
+          "alt": "A sliver of a house window beside the front of Brut de Mer",
+          "caption": "Marie Heinekenplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.1,
+              0.25,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-after.jpg",
+          "alt": "The front of Brut de Mer runs to the corner of its house",
+          "caption": "Marie Heinekenplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Garages and storage under post-war flats",
+      "text": "Many flats from the fifties and sixties have no homes on the ground floor. About 5,600 of them now have garage doors, storage doors or small high windows there instead of living-room windows, about as often as in street photos.",
+      "where": [
+        4.957024,
+        52.389646
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-garages-before.jpg",
+          "alt": "Red-brown flats with narrow windows and flower boxes",
+          "caption": "Naardermeerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-garages-after.jpg",
+          "alt": "The same flats with two green garage doors",
+          "caption": "Naardermeerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Post-war flats look like post-war flats",
+      "text": "Flats and houses built between 1945 and 1984 had tall, narrow windows like a canal house. About 68,000 of them now have the wide, low windows you see on the street, divided into a large and a small pane. Many flats also have stacks of balconies, pale floor bands or coloured panels under the windows, about as often as in street photos.",
+      "where": [
+        4.8194,
+        52.3834
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-before.jpg",
+          "alt": "Brown brick flats with tall narrow windows and flower boxes",
+          "caption": "Burgemeester De Vlugtlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-after.jpg",
+          "alt": "The same flats with wide divided windows, balconies and small high windows on the ground floor",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-before.jpg",
+          "alt": "Brick flats with narrow upright windows",
+          "caption": "Nieuwersluishof — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-after.jpg",
+          "alt": "The same flats with square windows and a stack of balconies",
+          "caption": "Nieuwersluishof — After"
         }
       ]
     },

@@ -123,7 +123,7 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
     assert.doesNotMatch(chunk.fs, /gc = min\(gc \* glassGain/, 'no longer scaled to the wall (glassGain)');
     const slot = describe({ lit: true, kind: 'slot' });
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');
-    assert.match(slot.fs, /cityGlassK = vSlot\.w > 0\.5 && abs\(vLayer - slotBase - 5\.0\) < 0\.5 \? 1\.0 : 0\.0;/);
+    assert.match(slot.fs, /cityGlassK = vSlot\.w > 0\.5 && abs\(vLayer - slotBase - 5\.0\) < 0\.5 \? 1\.0 : vSlot\.w > 0\.5 && abs\(vLayer - slotBase - \d+\.0\) < 0\.5 \? 0\.75 : 0\.0;/);
     assert.match(slot.fs, /uniform highp float slotBase;/);
     assert.doesNotMatch(GLASS_VIEW_GLSL, /cityGlassEnv\b|cloud/, 'the view draws its sky without the env clouds (four sines a fragment)');
     assert.match(GLASS_REFLECT_GLSL, /vec3 cityGlassEnv\(vec3 r\)/, 'the landmark glass keeps its env');

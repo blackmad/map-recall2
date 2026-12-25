@@ -493,6 +493,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
+- **Clear windows:** the glass of oriels on described rows is still one flat teal (`facadeOrnaments.ts`).
+- 1,362 rows of 1945-1984 homes and 86 houses with a half window (a ground storey over a slope) are left.
+
 - **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.
 - **`check:bare-fronts` leftovers:** 152 blank wall pieces and 205 roofs without their edge on two tiles (`--list` names them).
 - **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
@@ -1025,6 +1028,11 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Post-war housing, left over** (fronts shipped 2026-12-23, HISTORY; sample and readings in `scripts/postwar-fronts/`): stair
+  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; stair glazing is not drawn; low rows
+  have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
+  ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
+  colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a
   photo. Next: large ordinary buildings held in `held-installs.json` with a plain wall (halls and car parks need their own wall type, not the
   window grid), and generated houses (`blank-walls-census.ts`). Eight shop-street blocks still need a recompile for their corner windows but fail
@@ -1728,5 +1736,5 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
 - **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).
 - **Het Veem's windows stand 23 cm proud of the wall** (sticker share 0.863): take it along in the window set-in batch.
-- **1870-1944 rows still diced:** 6,906 houses that stand alone in year or height (`prewar-fronts.ts --list=7000`), and which house of a mixed row has the bay.
+- **1870-1944 homes nobody read:** 7,501 take their nearest read neighbour's brick (right 2 times in 3); their bays and balconies, and which house of a mixed row has the bay, are still by chance.
 - **Read bay windows** are one shape; the photos also show rounded, square and two-storey ones.
