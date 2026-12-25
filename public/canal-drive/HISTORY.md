@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Black doorways, batch 3: 68 more models (2026-12-25)
+
+- The housing rows of West and Zuid (Orteliusstraat, Hoofdweg, Mercatorplein, Aurikelstraat) and the last single buildings no other pull request held:
+  house doors with panels, barred cellar lights, garage doors with slats, by the same rules as batches 1 and 2.
+- Left out until their builder is looked at (a rebuild differs from the model in the game): midwest, petruskerk, oba-staatsliedenbuurt, amsterdam-pipe-museum, kesbeke-shop.
+
 ## Black doorways, batch 2: 72 more models (2026-12-25)
 
 - Door leaves, glass and bars on 68 models from the Rozengracht to Oost, by the same rules as batch 1 (`dressFlatDoors.ts`), after a street photo of each patch.

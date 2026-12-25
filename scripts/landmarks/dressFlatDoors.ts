@@ -186,6 +186,88 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'sarphati-toren': {doors: 'slats', basements: 'leave'},
   'hamer-en-bouwershofje': {doors: 'leave', basements: 'leave'},
   'eldering-dacostaplein-noordoost': {doors: 'panels', basements: 'leave'},
+  // batch 3 (25 December 2026)
+  'de-bloem': {doors: 'panels', basements: 'leave'},
+  'kinkerstraat-32': {doors: 'window', basements: 'leave', as: [{at: [-29.32, 6.29], look: 'slats'}]},
+  'nieuwe-achtergracht-129': {doors: 'open', basements: 'open'},
+  'rode-hoed': {framed: true, doors: 'panels', basements: 'leave'}, // the arched doors
+  'artis-entrance': {doors: 'window', basements: 'leave', as: [{at: [-5.79, 1.61], look: 'leave'}, {at: [-6.44, 1.6], look: 'leave'}, {at: [6.11, 1.93], look: 'leave'}, {at: [-6.13, 1.93], look: 'leave'}, {at: [-6.11, 1.28], look: 'leave'}, {at: [6.13, 1.28], look: 'leave'}, {at: [6.44, 1.61], look: 'leave'}, {at: [5.79, 1.6], look: 'leave'}]}, // the ticket windows; the gate posts are dark iron
+  'red-light-secrets': {doors: 'panels', basements: 'window'},
+  'vdmey-hoofdweg-zuid': {doors: 'panels', basements: 'leave'}, // pairs of house doors
+  'oude-kerk': {framed: true, slim: true, doors: 'panels', basements: 'leave', as: [{at: [-40.01, 4.24], look: 'open'}]},
+  'begijnhofkapel': {framed: true, doors: 'window', basements: 'leave'},
+  'banana-bar': {doors: 'panels', basements: 'leave'},
+  'wine-guildhall': {doors: 'panels', basements: 'leave'},
+  'vu-hoofdgebouw': {doors: 'open', basements: 'open'},
+  'erotic-museum': {doors: 'panels', basements: 'leave'},
+  'belle': {doors: 'leave', basements: 'leave'}, // the bronze plinth
+  'obrechtkerk': {doors: 'panels', basements: 'leave'},
+  'vondelpark-open-air-theater': {doors: 'slats', basements: 'leave'}, // the closed stage
+  'oudemanhuispoort': {doors: 'panels', basements: 'leave'},
+  'raadhuis-nieuwer-amstel': {doors: 'panels', basements: 'leave'},
+  'mercatorplein-noordtoren': {doors: 'panels', basements: 'leave'},
+  'roodenburgh-vespuccistraat-zuid': {doors: 'panels', basements: 'leave'},
+  'crea': {doors: 'panels', basements: 'leave'},
+  'bogortuin-101': {doors: 'open', basements: 'leave'},
+  'nieuwen-amstel-churchill-oost': {doors: 'panels', basements: 'leave'},
+  'oranje-nassau-kazerne': {slim: true, doors: 'panels', basements: 'bars'}, // barred cellar lights and the doors of the homes
+  'mercatorplein-zuidtoren': {doors: 'glass', basements: 'leave', as: [{at: [-6.94, 7.35], look: 'leave'}, {at: [0.14, -3.53], look: 'open'}, {at: [2.49, 4.75], look: 'open'}]},
+  'overtoom-197': {framed: true, doors: 'leave', basements: 'leave', as: [{at: [-11.93, -39.67], look: 'window'}]}, // the open mouth of the garage
+  'nieuwen-amstel-churchill-west': {doors: 'panels', basements: 'leave', as: [{at: [-16.56, -8.4], look: 'leave'}]}, // house doors, and an open way through
+  'vdmey-hoofdweg-noord': {doors: 'panels', basements: 'leave'}, // pairs of house doors
+  'telegraaf-gebouw': {doors: 'panels', basements: 'leave', as: [{at: [-8.83, -12.54], look: 'open'}]},
+  'politie-lijnbaansgracht': {doors: 'window', basements: 'leave', as: [{at: [-20.45, -10.71], look: 'open'}]},
+  'staalk-orteliusstraat-west-noord': {doors: 'panels', basements: 'leave'}, // house doors in fours
+  'meerpadkerk': {doors: 'leave', basements: 'leave'},
+  'jeruzalemkerk': {doors: 'panels', basements: 'leave'},
+  'garage-noord': {doors: 'panels', basements: 'leave'},
+  'stadsbank-van-lening': {framed: true, doors: 'panels', basements: 'panels', as: [{at: [23.82, -2.9], look: 'open'}]},
+  'museum-van-loon': {framed: true, doors: 'panels', basements: 'leave'},
+  'vijzelbank': {doors: 'leave', basements: 'leave'}, // the open arcade behind the columns
+  'gulden-mesdag-noord': {doors: 'panels', basements: 'leave'},
+  'gashouder': {framed: true, doors: 'panels', basements: 'leave'},
+  'cavia': {doors: 'panels', basements: 'leave'},
+  'odessa': {doors: 'leave', basements: 'leave'}, // the dark hull
+  'hotel-boat-and-co': {doors: 'glass', basements: 'leave'},
+  'foam': {doors: 'panels', basements: 'panels'},
+  'aron-schuster-synagoge': {doors: 'panels', basements: 'leave'},
+  'kiosk-park-bea': {doors: 'panels', basements: 'leave'},
+  'skatecafe': {doors: 'panels', basements: 'leave'},
+  'nieuwe-waalse-kerk': {doors: 'leave', basements: 'leave'},
+  'huis-bartolotti': {doors: 'panels', basements: 'leave'},
+  'gerard-dou-synagogue': {doors: 'panels', basements: 'leave'},
+  'de-duif': {doors: 'panels', basements: 'leave'},
+  'klapmutsenveem-30': {doors: 'leave', basements: 'leave'}, // the open mouth of the garage
+  'multatuli': {doors: 'open', basements: 'open'},
+  'mezrab-veemkade': {doors: 'leave', basements: 'leave'}, // the shadow under the loading platform
+  'vrijburg': {framed: true, doors: 'panels', basements: 'leave'},
+  'voc-kade-600': {doors: 'slats', basements: 'leave'}, // black louvred doors
+  'afrikahuis': {doors: 'leave', basements: 'leave'}, // the open ground floor
+  'olympus-hygieaplein': {doors: 'panels', basements: 'leave'},
+  'electric-ladyland': {doors: 'leave', basements: 'leave'}, // the black foot of the shop fronts
+  'weesperzijde-23': {doors: 'panels', basements: 'leave'},
+  'leonardo-rembrandtpark': {doors: 'window', basements: 'leave'},
+  'graansilo-korthals-altes': {doors: 'panels', basements: 'leave'},
+  'sportcity-haarlemmer-houttuinen': {doors: 'panels', basements: 'leave'},
+  'uilenburger-synagoge': {doors: 'panels', basements: 'leave'},
+  'staalk-orteliusstraat-oost-zuid': {doors: 'panels', basements: 'leave'}, // house doors in fours
+  'oba-buitenveldert': {doors: 'panels', basements: 'leave'},
+  'politie-nieuwezijds-voorburgwal': {doors: 'panels', basements: 'leave'},
+  'kpn-teleport': {doors: 'panels', basements: 'leave'},
+  'lofi': {doors: 'panels', basements: 'leave'},
+  'staalk-orteliusstraat-west-zuid': {doors: 'panels', basements: 'leave'}, // house doors in fours
+  'winkelcentrum-plein-40-45': {framed: true, doors: 'panels', basements: 'leave', as: [{at: [-24.44, -45.94], look: 'slats'}]},
+  'gulden-aurikel-noord': {doors: 'panels', basements: 'leave'},
+  'oba-postjesweg': {doors: 'window', basements: 'leave', as: [{at: [-6.38, -18.5], look: 'bars'}, {at: [6.28, -18.52], look: 'bars'}]}, // shop windows, and two barred garage gates
+  'andreas-ensemble': {doors: 'slats', basements: 'leave'},
+  'gulden-aurikel-zuid': {doors: 'panels', basements: 'leave'},
+  'gulden-nigelle-aurikel': {doors: 'panels', basements: 'leave'},
+  'spinoza20first': {doors: 'glass', basements: 'leave', as: [{at: [9.25, -3.25], look: 'bars'}]},
+  'danzigerkade-165': {doors: 'glass', basements: 'leave'},
+  'gulden-nigellestraat': {doors: 'panels', basements: 'leave'},
+  'oba-reigersbos': {doors: 'slats', basements: 'leave', as: [{at: [-7.47, -15.49], look: 'panels'}, {at: [8.12, 53.05], look: 'panels'}, {at: [0.58, 55.05], look: 'panels'}, {at: [16.5, -7.17], look: 'panels'}]},
+  'zonnehuis': {doors: 'panels', basements: 'leave'},
+  'houtveemloods': {doors: 'panels', basements: 'window'},
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
