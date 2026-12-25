@@ -525,10 +525,21 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - **The kit cannot say yet:** corrugated sheets (drawn as flat colour with seams), painted murals (flat shapes), hedges and gardens in front of the timber rows.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
+- Measured roofs (ride 12): 10,812 pands with a slanted roof have no eaves in bag-tiles and stay flat; pre-war blocks with a slate slope and a flat top behind it
+  (measured share over 0.82) still draw their roof by chance; hips are drawn as gables.
+- Greenhouses under 400 m2, or more than 700 m from a known one, are not read yet. Multi-ridge sheds in Aalsmeer draw a flat roof.
+- Paths of asphalt on dikes are drawn as slabs (Osdorp dike 52.37273,4.75901), and the grass bank beside one as paving with grey shards on the path
+  (Kreugerlaan 52.29241,5.08492, heading 39): check after PR 608.
+- Pitched transformer houses still draw as little houses.
+- Wall colours: 1,300 smaller complexes of 14 m and more are photographed but not read, and some 5,000 lower ones since 1945 have no reading (`scripts/look/postwar-walls.ts --list`).
 
 - **Streets that still run through a solid building: 236 stretches, 126 buildings** (`check:street-passages` counts them). The camera car did not drive these (Radioweg 52.34826,4.94396, Hannie Dankbaarpassage 52.36645,4.86775,
   Esplanade de Meer, Waagdragerhof 52.37582,4.92737), so each needs a look at a photo: a walk-through goes in `passage-overrides.json`, a hall gets its street taken out of the routes.
 - **260 torn-down buildings are held** (`scripts/data/torn-down.json`, fate `held`): the finished new building is in the register but not in our tiles. Add its outline (`scripts/survey-new-pands.ts`), then the old one goes.
+- **Buildings stored in pieces: the raised piece starts its storeys anew** (ride 10, 2026-12-22). A piece over a passage or a road (`part:`, `passage:`) counts its ground floor from its own underside, so its floor bands and windows sit 0.5 m off the piece beside it (0363100012131622, 3.49/6.53 beside 6.99/10.03). Count the storeys from the street instead.
+- **Mapped heights that do not match the laser** (ride 10, 2026-12-22): 17 buildings that stand alone are mapped 6 m or more taller than AHN4 sees (w279860318, w277272774, w274439367, w280839130). Some are new, some are half court, some are wrong: look at a photo of each.
+- **Brown notches at the foot of the houses on the Zwanebloemlaan** (52.35511,4.99307, heading 325): the pavement stops 20 to 40 cm short of some fronts and the wall below street level shows. The paving outlines leave
+  20 cm or more along 625 of 1,624 km of paved fronts, but the game closes most of it (the row at 52.3513,4.9987 is whole), so find out first why it does not here.
 - **Homes since 2005 have old windows**: Meer en Vaart draws sash-like windows and no shops in its ground floor; the photo has tall narrow windows and a glass shop storey.
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.
@@ -922,6 +933,8 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 
+- Read per boat from the photos from the water what is still chosen by its id (`houseboatVolumes.ts`): the wall's make, the kind and place of
+  windows. Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
@@ -931,6 +944,8 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
   (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
   hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
   AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
+- After the stained boards (2026-12-23): 1,109 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
+  a boat repainted since shows its old colour. Small private boats along the quays are not drawn yet (reading them from the 2026 aerial).
 - Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
   on the shape classifier.

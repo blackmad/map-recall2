@@ -13,6 +13,7 @@
 // the number of stages, the silhouette. They are not surveys. The licence is
 // clean, since nothing here is copied from a model or a photograph.
 
+import type { Boarding } from './look/boards.js';
 import { fitRect, roofTriangles, type Rect, type RoofPlan, type RoofTri } from './roofMesh.js';
 import { insetRing, openRing, signedArea } from './roofFootprint.js';
 import { formTriangles, type KitForm } from './landmarkForms.js';
@@ -659,7 +660,8 @@ export function decorateKitRoof<T extends GeoFeature>(feature: T): T {
 type Vec3 = [number, number, number];
 type Vec2 = [number, number];
 export type KitMat = 'plain' | 'flat' | 'slope';
-export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3 };
+/** `boards`: horizontal boarding or another wall drawn by the city shader (look/boards.ts Boarding); `uv` is then metres along the wall and metres down from its top. */
+export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3; boards?: Boarding };
 export type KitPartGeometry = { id: string; tris: KitTri[] };
 export type PartInput = { id: string; ring: Vec2[]; minHeightM: number; heightM: number };
 
