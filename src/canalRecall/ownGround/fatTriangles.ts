@@ -10,8 +10,11 @@ const MAX_FLIPS = 12;
 /** What counts as a needle, metres wide. The edge audit (groundAudit.ts) says half a metre; the drape's splits still shave a corner off. */
 const NEEDLE_M = 0.77;
 
-/** `tris` with its inside edges flipped. The outline's edges and holes stay as they are. */
-export function fatTriangles(xy: ArrayLike<number>, tris: ArrayLike<number>): number[] {
+/** How often an edge is tried for a place that keeps its triangles, metres. */
+const STAY_STEP_M = 4;
+
+/** `tris` with its inside edges flipped. The outline's edges and holes stay as they are, and so does an edge that passes a place where `stay` holds. */
+export function fatTriangles(xy: ArrayLike<number>, tris: ArrayLike<number>, stay?: (x: number, y: number) => boolean): number[] {
   const n = tris.length / 3, t = Array.from(tris), cross = (a: number, b: number, c: number) => (xy[b * 2] - xy[a * 2]) * (xy[c * 2 + 1] - xy[a * 2 + 1]) - (xy[b * 2 + 1] - xy[a * 2 + 1]) * (xy[c * 2] - xy[a * 2]);
   if (n < 2) return t;
   const N = xy.length / 2, key = (a: number, b: number) => (a < b ? a * N + b : b * N + a), sides = new Map<number, number[]>();
@@ -25,6 +28,12 @@ export function fatTriangles(xy: ArrayLike<number>, tris: ArrayLike<number>): nu
   const cot = (p: number, a: number, b: number) => ((xy[a * 2] - xy[p * 2]) * (xy[b * 2] - xy[p * 2]) + (xy[a * 2 + 1] - xy[p * 2 + 1]) * (xy[b * 2 + 1] - xy[p * 2 + 1])) / cross(p, a, b);
   /** Twice its area when it is a needle: under NEEDLE_M wide, over twenty times as long. */
   const needle = (a: number, b: number, c: number) => { const m2 = Math.abs(cross(a, b, c)), l2 = Math.max(len2(a, b), len2(b, c), len2(c, a)); return l2 > 20 * m2 && m2 * m2 < NEEDLE_M ** 2 * l2 ? m2 : 0; };
+  /** Does one of two edges pass a place that keeps its triangles (tried every STAY_STEP_M)? */
+  const stays = (a: number, b: number, c: number, d: number) => !!stay && [[a, b], [c, d]].some(([p, q]) => {
+    const m = Math.ceil(Math.sqrt(len2(p, q)) / STAY_STEP_M) + 1;
+    for (let i = 1; i < m; i++) if (stay(xy[p * 2] + (xy[q * 2] - xy[p * 2]) * i / m, xy[p * 2 + 1] + (xy[q * 2 + 1] - xy[p * 2 + 1]) * i / m)) return true;
+    return false;
+  });
   /** Flip where `better(a, b, c, d)` says so: the edge a-b with c and d facing it becomes c-d. */
   const round = (better: (a: number, b: number, c: number, d: number) => boolean) => {
     const queue = [...sides.keys()].filter(k => sides.get(k)!.length === 2);
@@ -35,7 +44,7 @@ export function fatTriangles(xy: ArrayLike<number>, tris: ArrayLike<number>): nu
       const a = t[i * 3 + e], b = t[i * 3 + (e + 1) % 3], c = t[i * 3 + (e + 2) % 3], d = [0, 1, 2].map(q => t[j * 3 + q]).find(v => v !== a && v !== b);
       if (d === undefined || d === c || sides.has(key(c, d))) continue;
       // The two triangles must turn left before and after (the four corners are convex).
-      if (cross(c, a, d) < 1e-6 || cross(d, b, c) < 1e-6 || cross(a, b, c) < 1e-9 || cross(b, a, d) < 1e-9 || !better(a, b, c, d)) continue;
+      if (cross(c, a, d) < 1e-6 || cross(d, b, c) < 1e-6 || cross(a, b, c) < 1e-9 || cross(b, a, d) < 1e-9 || !better(a, b, c, d) || stays(a, b, c, d)) continue;
       t.splice(i * 3, 3, c, a, d); t.splice(j * 3, 3, d, b, c);
       sides.delete(k); sides.set(key(c, d), [i, j]);
       swap(key(a, d), j, i); swap(key(b, c), i, j);

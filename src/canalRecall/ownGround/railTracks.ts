@@ -245,6 +245,21 @@ export function yardReach(gap: number): number | null {
   return gap < RAIL_MERGE.maxM ? Math.max(RAIL_SECTION.topHalf, gap / 2 + RAIL_MERGE.overlap) : null;
 }
 
+/** Is a place within `reach` metres of a railway's bridge (a tram's lies in its street)? Undefined where there is none. */
+export function nearRailBridge(ways: readonly RailWay[], reach: number): ((x: number, y: number) => boolean) | undefined {
+  const bridges = ways.filter(w => w.bridge && w.kind !== 'tram');
+  if (!bridges.length) return undefined;
+  const { grid, cellM } = railSegIndex(bridges), r = Math.ceil(reach / cellM), reach2 = reach * reach;
+  return (x, y) => {
+    const gx = Math.floor(x / cellM), gy = Math.floor(y / cellM);
+    for (let i = gx - r; i <= gx + r; i++) for (let j = gy - r; j <= gy + r; j++) for (const { a, b } of grid.get(`${i}:${j}`) ?? []) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      if ((x - a[0] - t * dx) ** 2 + (y - a[1] - t * dy) ** 2 <= reach2) return true;
+    }
+    return false;
+  };
+}
+
 export interface RailMeshes { ballast: MeshArrays; track: MeshArrays; slab: MeshArrays; /** Piers, girders and railings under and beside the bridge decks (railBridge.ts; empty without `under`). */ structure: MeshArrays; stats: RailBuildStats }
 export interface RailBuildStats {
   /** The decks' closed area between the slabs and their outline's own edge (railDecks.ts). */

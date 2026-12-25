@@ -25,3 +25,12 @@ test('a hole and an inward corner stay open', () => {
     assert.ok(!(cx > 4 && cx < 8 && cy > 1 && cy < 3), 'nothing in the hole');
   }
 });
+
+test('where `stay` holds the triangles are left alone, and the rest is flipped', () => {
+  const xy: number[] = [];
+  for (let x = 0; x <= 60; x += 3) xy.push(x, 0);
+  for (let x = 60; x >= 0; x -= 3) xy.push(x, 6);
+  const before = earcut(xy), sorted = (t: readonly number[]) => Array.from({ length: t.length / 3 }, (_, i) => t.slice(i * 3, i * 3 + 3).sort((a, b) => a - b).join()).sort();
+  assert.notDeepEqual(sorted(fatTriangles(xy, before)), sorted(before));
+  assert.deepEqual(sorted(fatTriangles(xy, before, () => true)), sorted(before));
+});

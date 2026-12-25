@@ -231,6 +231,8 @@ export const DRAPE_CALM_WALK_EDGE_M = 8;
 /** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
 export const KERB_MISS_STEP_M = 0.5;
 
+/** Where the ground is this steep the triangles stay as earcut cut them: 12 degrees, the counters' own `steep` (groundSurvey.ts STEEP_DEG). */
+const SLOPE = Math.tan(12 * Math.PI / 180);
 const ALONG_M = 4;
 /** Does any triangle edge pass a place where `at` holds (tried every ALONG_M)? */
 function alongEdges(xy: ArrayLike<number>, tris: ArrayLike<number>, at: (x: number, y: number) => boolean): boolean {
@@ -738,6 +740,8 @@ const COVER_EDGE_REACH_M = 0.5;
 export interface RoadBuildInput {
   /** Where a ground triangle is split for DRAPE_MISS_M only down to DRAPE_CALM_EDGE_M, and a kerb not at all: the road at the ends of decks over dry land; a pavement or a square down to DRAPE_CALM_WALK_EDGE_M (wayDecks.ts calmZones). */
   calm?: CalmZones;
+  /** Under or beside a railway's bridge: the ground there is cut in fuller triangles (fatTriangles.ts). */
+  underRail?: (x: number, y: number) => boolean;
   /** false: nothing is split for DRAPE_MISS_M (groundFixes.ts `drapeMiss`). */
   drapeMiss?: boolean;
   /** The land surface the h = 0 polygons drape on (groundCell `onLand`). */
@@ -1116,9 +1120,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       for (let i = 0; i < flat.length; i += 2) { x0 = Math.min(x0, flat[i]); y0 = Math.min(y0, flat[i + 1]); x1 = Math.max(x1, flat[i]); y1 = Math.max(y1, flat[i + 1]); }
       if (input.decksNear(x0, y0, x1, y1)) fine = { minEdge: DECK_SIDE_MIN_EDGE_M * (touch ? TOUCH_MIN_EDGE_SCALE : 1), at: input.deckWeight };
     }
-    // The ramp at the end of a deck over dry land keeps its long triangles: they run along the climb, fuller ones lie across
-    // it and left an 11 cm step in the Gooiseweg (52.323974, 4.956754).
-    const fuller = (xy: readonly number[], t: readonly number[]) => (far || (input.calm && alongEdges(xy, t, input.calm.road)) ? t : fatTriangles(xy, t));
+    // Only under and beside a railway's bridges, where long needles from one side of the street to the other lay in folds. On
+    // a slope the long triangles stay: they run along the climb, fuller ones lie across it. Citywide and on slopes they put
+    // four of nine squares over their count of steep, crossing or blocked paving, and left an 11 cm step at the end of a deck
+    // over dry land (`calm`; the Gooiseweg, 52.323974, 4.956754).
+    const onSlope = (x: number, y: number) => Math.hypot(height(x + 1, y) - height(x - 1, y), height(x, y + 1) - height(x, y - 1)) > 2 * SLOPE;
+    const fuller = (xy: readonly number[], t: readonly number[]) => (far || !input.underRail || !alongEdges(xy, t, input.underRail) || (input.calm && alongEdges(xy, t, input.calm.road)) ? t : fatTriangles(xy, t, onSlope));
     if (rec.h >= 1) drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DECK_DRAPE_MAX_EDGE_M : DECK_DRAPE_MAX_EDGE_M, DECK_DRAPE_TOL_M, 1.5, DECK_DRAPE_TOL_M, 0, Infinity, undefined, sealCtx);
     else if (pieces) {
       const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
