@@ -21,7 +21,7 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
-import { StreetIconLayer, cityLettersOn, cruiseMooringsOn, fishStallsOn, harbourCranesOn, playPlacesOn, rentalSloopsOn } from './streetIconLayer';
+import { StreetIconLayer, cityLettersOn, cruiseMooringsOn, fishStallsOn, harbourCranesOn, lizardsOn, playPlacesOn, rentalSloopsOn } from './streetIconLayer';
 import { ParkedBikeLayer, parkedBikesOn } from './parkedBikeLayer';
 import { FRONT_GREENS, FRONT_LEAVES, HANGING_LIGHTS, PARKED_CARS, ROAD_COVERS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, hangingLightsOn, parkedCarsOn, roadCoversOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
 import { PlantingLayer, plantingOn } from './plantingLayer';
@@ -203,7 +203,7 @@ export class CityExtras {
         void this.bikes.load(h.extractPath());
       } catch (error) { h.fail('parked bikes', error); }
     }
-    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn() || cruiseMooringsOn() || cityLettersOn() || rentalSloopsOn()) && three) {
+    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn() || cruiseMooringsOn() || cityLettersOn() || rentalSloopsOn() || lizardsOn()) && three) {
       try {
         this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
         W().__canalStreetIcons = this.icons;

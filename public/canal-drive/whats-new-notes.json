@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The bronze lizards by the Leidseplein",
+      "text": "Blauw Jan, the bronze iguanas, monitor lizards and agamas by Hans van Houwelingen, now sit in the grass and on the granite rim of the Kleine-Gartmanplantsoen. There are 35 of them, each about where it is in the real city.",
+      "where": [
+        4.88372,
+        52.36304
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-bike-before.jpg",
+          "alt": "A flat triangle of grass on a paved square",
+          "caption": "Kleine-Gartmanplantsoen, from the north — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.4,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-bike-after.jpg",
+          "alt": "A raised lawn in a pale granite rim with bronze lizards all over it",
+          "caption": "Kleine-Gartmanplantsoen, from the north — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-street-before.jpg",
+          "alt": "A flat strip of grass with one tree",
+          "caption": "The same lawn from the City cinema — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.5,
+              0.9,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-leidseplein-lizards-street-after.jpg",
+          "alt": "A row of lizards along the granite rim, more of them in the grass behind",
+          "caption": "The same lawn from the City cinema — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",

@@ -6,6 +6,7 @@ import { cityLetters } from './cityLetters';
 import { BOAT, CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty } from './cruiseMooring';
 import { FISH_STALLS, signRect, stallModel } from './fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel } from './harbourCranes';
+import { LAWN_LIZARDS, LIZARDS, LIZARD_BED, RIM_INSIDE, RIM_LIZARDS, RIM_OUTSIDE, lizardBed, lizardGarden, lizardModel } from './lizards';
 import { SLOOP, SLOOP_SPOTS, sloopFleet } from './rentalSloops';
 import { PLAY_PLACES } from '../playPlaces';
 import { IconSoup, yawOf, type IconArrays } from './soup';
@@ -92,6 +93,21 @@ test('the city letters: as wide as on the aerial, taller than a rider, light', (
   assert.ok(hi[0] - lo[0] > 29 && hi[0] - lo[0] < 34, `${hi[0] - lo[0]}`); assert.ok(lo[2] >= -0.31 && hi[2] > 2.2 && hi[2] < 3); assert.ok(a.triangles < 4000, `${a.triangles}`);
 });
 
+test('the lizards of the Leidseplein: feet on the bed, life-size, inside its outline, rounded and light', () => {
+  assert.equal(LIZARDS.length, 35);
+  for (const z of LIZARDS) {
+    const m = lizardModel(z).done(), { lo, hi } = size(m), id = `${z.kind} at ${z.at}`;
+    assert.ok(lo[2] > -0.02 && lo[2] < 0.02, `${id} stands at ${lo[2]}`); assert.ok(hi[2] > 0.12 && hi[2] < 0.5, `${id} is ${hi[2]} high`);
+    assert.ok(hi[0] - lo[0] > 0.7 && hi[0] - lo[0] < 1.6, `${id} is ${hi[0] - lo[0]} long`); assert.ok(m.triangles < 1500);
+  }
+  const within = ([x, y]: readonly [number, number], shape: readonly (readonly [number, number])[]): boolean => shape.reduce((odd, a, i) => { const b = shape[(i + 1) % shape.length]; return (a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] ? !odd : odd; }, false);
+  for (const z of RIM_LIZARDS) assert.ok(within(z.at, RIM_OUTSIDE) && !within(z.at, RIM_INSIDE), `on the granite: ${z.at}`);
+  for (const z of LAWN_LIZARDS) assert.ok(within(z.at, [...RIM_INSIDE, [8, -4.2], [5.5, -6.8], [3, -8.7], [0, -10]]), `on the lawn: ${z.at}`);
+  const bed = size(lizardBed().done()); assert.ok(bed.hi[2] > LIZARD_BED.rim && bed.hi[2] < 1.1); assert.ok(bed.hi[0] - bed.lo[0] < 21);
+  const all = lizardGarden(); assert.ok(all.triangles < 56000, `${all.triangles}`); assert.equal(all.normals!.length, all.positions.length);
+  for (let i = 0; i < all.normals!.length; i += 3) assert.ok(Math.abs(Math.hypot(...all.normals!.subarray(i, i + 3)) - 1) < 1e-3);
+});
+
 test('the layer builds what is near one a frame, turns it to its bearing, stands it on known ground and drops it when far', async () => {
   const g = globalThis as any;
   g.window ??= g; g.window.CanalRecallThree = { THREE }; g.location ??= { href: 'http://localhost/canal-drive/', search: '' };
@@ -100,7 +116,7 @@ test('the layer builds what is near one a frame, turns it to its bearing, stands
   let rider: [number, number] = HARBOUR_CRANES[0].at;
   const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => rider });
   layer.load('/data/extracts/amsterdam');
-  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 1 + PLAY_PLACES.reduce((n, p) => n + p.parts.length, 0));
+  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 2 + PLAY_PLACES.reduce((n, p) => n + p.parts.length, 0));
   assert.equal(layer.hiddenPands().length, 3 + PLAY_PLACES.flatMap(p => p.pands).length);
   assert.equal(layer.update(0), 1);
   for (let i = 0; i < 40; i++) layer.update(i);
