@@ -9,9 +9,11 @@
  * `lod` is 0 (at the window), 1 (across the street) or 2 (down the street): the primitives take their segment counts
  * from it, so a piece is written once.
  */
+import { labelBytes } from './labels.js';
+
 export type V3 = [number, number, number];
 export type Lod = 0 | 1 | 2;
-export type Paint = { rgb: V3; col: number; gloss: boolean; glow: boolean };
+export type Paint = { rgb: V3; col: number; gloss: boolean; glow: boolean; /** A place on the label sheet (labels.ts): rgb is then 1 and the two bytes over 255. */ label?: boolean };
 
 /** A literal colour (`#rrggbb`), or a palette column with a brightness multiplier. */
 export function paint(c: string | number, o: { k?: number; gloss?: boolean; glow?: boolean } = {}): Paint {
@@ -41,7 +43,7 @@ export class KitMesh {
 
   vert(p: V3, n: V3, c: Paint): number {
     this.pos.push(...p); this.nor.push(...n); this.rgb.push(...c.rgb);
-    this.slot.push(c.col | (c.gloss ? 16 : 0) | (c.glow ? 32 : 0));
+    this.slot.push(c.col | (c.gloss ? 16 : 0) | (c.glow ? 32 : 0) | (c.label ? 64 : 0));
     return this.vertexCount - 1;
   }
   /** Copy `m` in at a place, optionally repainting its palette columns (`cols[from] = to`). */
@@ -71,6 +73,20 @@ export class KitMesh {
     const lu = Math.hypot(...u), lv = Math.hypot(...v), nu = Math.max(1, Math.round(lu / step)), nv = Math.max(1, Math.round(lv / step)), n = unit(cross(u, v)), base = this.vertexCount;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) this.vert([0, 1, 2].map(k => o[k] + u[k] * i / nu + v[k] * j / nv) as V3, n, c);
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = base + j * (nu + 1) + i, b = a + nu + 1; this.idx.push(a, a + 1, b + 1, a, b + 1, b); }
+    return this;
+  }
+  /** One picture of the label sheet, upright on [o, o + u] x [o, o + v] (u to the reader's right), over the paint's colour. */
+  label(o: V3, u: V3, v: V3, cell: number, c: Paint): this {
+    const [a, b, top, foot] = labelBytes(cell), n = unit(cross(u, v)), base = this.vertexCount;
+    for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) this.vert([0, 1, 2].map(k => o[k] + u[k] * i + v[k] * j) as V3, n, { ...c, label: true, rgb: [1, (i ? b : a) / 255, (j ? top : foot) / 255] });
+    this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    return this;
+  }
+  /** A board of the sheet's signs on the same corners: it lies on its side in its cell, so the reader's right is down the sheet. */
+  sign(o: V3, u: V3, v: V3, cell: number, c: Paint): this {
+    const [a, b, top, foot] = labelBytes(cell), n = unit(cross(u, v)), base = this.vertexCount;
+    for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) this.vert([0, 1, 2].map(k => o[k] + u[k] * i + v[k] * j) as V3, n, { ...c, label: true, rgb: [1, (j ? b : a) / 255, (i ? foot : top) / 255] });
+    this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     return this;
   }
   /** A box; `r` rounds its edges (a chamfer with smooth normals: two triangles more per edge, a soft highlight). `skip` drops faces: any of `-x +x -y +y -z +z`. */

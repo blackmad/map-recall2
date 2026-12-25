@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { lowTriangles, movedClear, onTriangles, standsOnModel } from './clearModels.ts';
+import { lowTriangles, movedClear, onTriangles, standsOnModel, deckOf, withDecks } from './clearModels.ts';
 import { blocksDoor } from './doors.ts';
 
 test('only level parts that face up count: a step, not a wall, its foot, an awning or a flower box', () => {
@@ -42,4 +42,15 @@ test('the count of pieces in the way may only fall', async () => {
   assert.deepEqual(judgeInTheWay({ door: 3, step: 0 }, { door: 3, step: 0 }), []);
   assert.match(judgeInTheWay({ door: 4, step: 0 }, { door: 3, step: 0 })[0], /4 terrace pieces stand before a street door, 3 allowed/);
   assert.match(judgeInTheWay({ door: 3, step: 1 }, { door: 3, step: 2 })[0], /set "step" to 1/);
+});
+
+// Papillon (2026-12-25): the whole terrace lay on Republica's raised square and was taken for sets in a flight of steps.
+test('deckOf: a set on a large raised square stands on it; one on a step, or half over the edge, does not', () => {
+  const flat = (x0: number, y0: number, x1: number, y1: number) => [[x0, y0, x1, y0, x1, y1], [x0, y0, x1, y1, x0, y1]];
+  const tris = withDecks([...flat(0, 0, 10, 5), ...flat(0, -2, 10, 0)], [1.65, 1.65, 0.8, 0.8]);
+  const at = (x: number, y: number): [number, number][] => [[x, y], [x + 0.5, y], [x - 0.5, y], [x, y + 0.5], [x, y - 0.5]];
+  assert.equal(deckOf(at(5, 2), tris), 165);
+  assert.equal(deckOf(at(5, -1), tris), 0, 'a wide step of 20 m2 is no deck');
+  assert.equal(deckOf(at(5, 0.2), tris), 0, 'half over the edge');
+  assert.equal(deckOf(at(20, 2), tris), 0, 'the street');
 });
