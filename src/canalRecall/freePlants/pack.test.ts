@@ -46,3 +46,17 @@ test('the grown trees: 1 high, as wide as our own model, with its bark, and the 
   assert.equal(grownTree('tree-palm-0', 'near'), null); assert.equal(grownTree('tree-elm-0', 'speck'), null);
 });
 test('three.js still turns back faces with the line we take out', () => assert.notEqual(KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin), THREE.ShaderChunk.normal_fragment_begin));
+test('a grown crown fills no more pixels than our own model of its kind: its cards seen from the side, back faces too', () => {
+  const area = (m: { positions: ArrayLike<number>; bark: ArrayLike<number>; triangles: number }, both: boolean) => {
+    let a = 0;
+    for (let t = 0; t < m.triangles; t++) {
+      if (m.bark[3 * t]) continue; const p = (k: number, q: number) => m.positions[9 * t + 3 * k + q], s = (p(1, 0) - p(0, 0)) * (p(2, 2) - p(0, 2)) - (p(2, 0) - p(0, 0)) * (p(1, 2) - p(0, 2));
+      if (both || s > 0) a += Math.abs(s) / 2;
+    }
+    return a;
+  };
+  for (const kind of Object.keys(KINDS)) for (const [lod, most] of [['near', 0.7], ['far', 0.95]] as const) {
+    const now = area(grow(`${kind}-0`)[lod], true), own = area(modelMesh(`tree-${kind}-0`, 'lush', lod) as any, false);
+    assert.ok(now < most * own, `${kind} ${lod}: ${(now / own).toFixed(2)} of our own`);
+  }
+});

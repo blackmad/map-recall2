@@ -21,7 +21,7 @@ On for desktop, off on touch devices: nobody has ridden with them on a real phon
 
 ## Free plant models: what is left (P2, 2026-12-25)
 
-Hedges, bushes, climbers and window boxes are on (HISTORY); on a phone only the window boxes and pots, until a real phone is timed (`?freePlants=fronts` against `=boxes`). **The grown trees are off (`?freePlants=all` draws them).** Beside the Sarphatipark (52.35437,4.8990 heading 270) on David's Mac the bushes and other small plants cost 0.9 ms a frame and the trees 2.4 ms; each should cost under about 0.5 ms. Not proven, but likely: leaf cards over each other near the camera. To try: tighter cards, fewer and larger ones, the far model sooner.
+Hedges, bushes, climbers and window boxes are on (HISTORY); on a phone only the window boxes and pots, until a real phone is timed (`?freePlants=fronts` against `=boxes`). **The grown trees are off (`?freePlants=all` draws them).** Beside the Sarphatipark (52.35437,4.8990 heading 270) on David's Mac the bushes and other small plants cost 0.9 ms a frame and the trees 2.4 ms; both have been made cheaper since (HISTORY) and must be timed again. The trees go on once they cost under about 0.5 ms, with a What's New pair.
 The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 

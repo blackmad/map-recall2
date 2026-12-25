@@ -30,8 +30,8 @@ export const KINDS: Record<string, Kind> = {
  * layers of cards over its outline: the leaf picture is a dense sprig (build-leaves.ts), and few of them close a crown.
  */
 const DETAIL = {
-  near: { sectionStride: 6, segmentFactor: 0.4, leafScale: 1.9, cards: 3.4 },
-  far: { sectionStride: 12, segmentFactor: 0.25, leafScale: 2.9, cards: 2.4, billboard: 'single' },
+  near: { sectionStride: 6, segmentFactor: 0.4, leafScale: 1.5, cards: 4.6 },
+  far: { sectionStride: 12, segmentFactor: 0.25, leafScale: 2.3, cards: 3, billboard: 'single' },
 } as const;
 /** The thickest branches that are drawn: the leaves hide the rest. */
 const BRANCHES = { near: 110, far: 30 } as const;
@@ -103,7 +103,13 @@ function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
       }
       // Shade as our own crowns have it: light and warm on top and outside, dark and cool below and within.
       const up = (z - low) / (1 - low), outer = Math.min(1, Math.hypot(x, y) / (0.25 * (1 + up)) + up * 0.6), s = (0.74 + 0.5 * up) * (0.72 + 0.4 * outer);
-      C[3 * c] = s * (0.9 + 0.16 * up); C[3 * c + 1] = s * 1.04; C[3 * c + 2] = s * (1.04 - 0.2 * up);
+      // Four corners a card, each card a little lighter or darker than the next, so leaves show against leaves.
+      const own = (0.8 + 0.3 * ((Math.floor(i / 4) * 0.618034) % 1)) * (0.68 + 0.6 * uv.getY(i)), t = s * own;
+      C[3 * c] = t * (0.9 + 0.16 * up); C[3 * c + 1] = t * 1.04; C[3 * c + 2] = t * (1.04 - 0.2 * up);
+      // Lit as one round crown, not as so many flat cards.
+      const h = (z - low) / (1 - low) - 0.42, m = Math.hypot(x, y, h * 0.6) || 1;
+      let e = 0; for (const [q, v] of [x / m, y / m, h * 0.6 / m + 0.25].entries()) { N[3 * c + q] = 0.3 * N[3 * c + q] + 0.8 * v; e += N[3 * c + q] ** 2; }
+      for (let q = 0; q < 3; q++) N[3 * c + q] /= Math.sqrt(e) || 1;
       U[2 * c] = (leaf + 0.01 + 0.98 * uv.getX(i)) / 2; U[2 * c + 1] = 1 - (0.01 + 0.98 * uv.getY(i));
     }
   }

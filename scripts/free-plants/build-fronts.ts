@@ -59,12 +59,29 @@ function plant(file: string): Plant {
 const BUSH = plant('Bush_Common'), FLOWERING = plant('Bush_Common_Flowers'), GRASS = plant('Grass_Wispy_Tall'), BLADES = plant('Grass_Common_Tall');
 for (const [n, p] of Object.entries({ BUSH, FLOWERING, GRASS, BLADES })) console.log(n, p.cards.length, 'cards', p.half.map(v => v.toFixed(2)).join(' '));
 
+/** What a leaf cell's picture really fills, in the sheet's own coordinates. */
+const LEAFY: [u0: number, v0: number, u1: number, v1: number][] = [];
+for (const name of ['Leaves_TwistedTree', 'Leaves_NormalTree']) {
+  const { data, info } = await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true }), box = [1, 1, 0, 0], [cx, cy] = CELLS[name];
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (data[4 * (y * info.width + x) + 3] > 60) { box[0] = Math.min(box[0], x / info.width); box[1] = Math.min(box[1], y / info.height); box[2] = Math.max(box[2], (x + 1) / info.width); box[3] = Math.max(box[3], (y + 1) / info.height); }
+  LEAFY.push([(cx + box[0]) / 2, (cy + box[1]) / 2, (cx + box[2]) / 2, (cy + box[3]) / 2]);
+}
+/** A leaf card without its empty margin: the graphics chip pays for every pixel of a card, and four in ten showed nothing. */
+function trimmed(p: V3[], uv: [number, number][]): { p: V3[]; uv: [number, number][] } {
+  const us = uv.map(q => q[0]), vs = uv.map(q => q[1]), [u0, u1, v0, v1] = [Math.min(...us), Math.max(...us), Math.min(...vs), Math.max(...vs)], box = LEAFY.find(b => (u0 + u1) / 2 > b[0] && (u0 + u1) / 2 < b[2] && (v0 + v1) / 2 > b[1] && (v0 + v1) / 2 < b[3]);
+  if (p.length !== 4 || !box || u1 - u0 < 0.2 || v1 - v0 < 0.2) return { p, uv };
+  const at = (far: boolean, low: boolean) => uv.findIndex(q => (q[0] > (u0 + u1) / 2) === far && (q[1] > (v0 + v1) / 2) === low), corner = [at(false, false), at(true, false), at(false, true), at(true, true)]; if (corner.includes(-1)) return { p, uv };
+  const cut = uv.map((q): [number, number] => [Math.min(box[2], Math.max(box[0], q[0])), Math.min(box[3], Math.max(box[1], q[1]))]);
+  return { uv: cut, p: cut.map(([u, v]) => { const a = (u - u0) / (u1 - u0), b = (v - v0) / (v1 - v0), w = [(1 - a) * (1 - b), a * (1 - b), (1 - a) * b, a * b]; return [0, 1, 2].map(k => w.reduce((t, x, i) => t + x * p[corner[i]][k], 0)) as V3; }) };
+}
+
 const unit = (v: number[]): V3 => { const l = Math.hypot(...v) || 1; return v.map(q => q / l) as V3; };
 class Bed {
   /** `bark` 0: the leaves take the colour of the plant they are drawn for. */
   constructor(private readonly bark = 1) {}
   readonly m: IndexedMesh = { positions: [], normals: [], colours: [], bark: [], uvs: [], index: [] };
   private put(p: V3[], n: V3[], c: V3[], uv: [number, number][], tris: number[]): void {
+    ({ p, uv } = trimmed(p, uv));
     const at = this.m.positions.length / 3; p.forEach((q, i) => { this.m.positions.push(...q); this.m.normals.push(...unit(n[i])); this.m.colours.push(...c[i]); this.m.bark.push(this.bark); this.m.uvs.push(...uv[i]); });
     for (const t of tris) this.m.index.push(at + t);
   }
@@ -222,7 +239,7 @@ for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (c
   // The leaves of a flowering mound are always green: its colour is the flowers'.
   const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
-  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 12 : 3, card: far ? 2.4 : 1.4, turn: t });
+  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 12 : 4, card: far ? 2.2 : 1.55, turn: t });
   if (id === 'flower') b.faces(lod);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
 }
