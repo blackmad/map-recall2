@@ -101,6 +101,7 @@ import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
 import { annexDoorKind, annexDoorTris, depthBehind } from './annexDoors.js';
 import { clipTrisAlong, frontFitOn, frontLineBack, trimSetBackEnds } from './frontFit.js';
+import { viaductFrame, viaductFrontTris, viaductRoomOpening, type ViaductFront } from './viaductFronts.js';
 import { ARCH_UNIT, archRoomHead, archUnitShape, archUnitTris, type ArchUnitRow } from './archUnits.js';
 import { clearOfOtherWalls, cornerWall, retailFrontCandidates, shopRunWallOn, retailPointDistM, shutsGround, frontWallLen, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
@@ -290,6 +291,8 @@ export type MeshBuilding = {
   gardenRoom?: { tris: readonly FlatTri[] };
   /** A shop in a viaduct's arch (archUnits.ts): the glazed bay on the viaduct's face, walls chunk only. Ends in lng/lat. */
   archUnit?: ArchUnitRow;
+  /** The other units under that viaduct (viaductFronts.ts): their open sides, ends in lng/lat; the tenant's room and name. */
+  viaductFronts?: { fronts: ViaductFront[]; tenant?: { template: string; word?: string }; name?: string; letters?: number };
   /** The contemporary family steps this building's top storey back (contemporaryFamily.ts; threeBuildingFeatures.ts withSetbackCrown). */
   setbackCrown?: boolean;
   /**
@@ -1395,6 +1398,12 @@ function archRoomFrame(row: ArchUnitRow, origin: { lng: number; lat: number }) {
   return { u, n, half, head: archRoomHead(r), mid, backAt: r.a[0] * n[0] + r.a[1] * n[1] - ARCH_UNIT.backM };
 }
 
+/** A unit's fronts under the viaduct in chunk metres, with the glass their room shows through. */
+const viaductFrontsIn = (fronts: readonly ViaductFront[], origin: Origin) => fronts.map(f => {
+  const at = ([lng, lat]: readonly [number, number]): [number, number] => [(lng - origin.lng) * mPerDegLng(origin.lat), (lat - origin.lat) * M_PER_DEG_LAT], front = { ...f, a: at(f.a), b: at(f.b) };
+  return { front, opening: viaductRoomOpening(front) };
+});
+
 export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, mode: 'walls' | 'extras' | 'shell' | 'rooms' | 'cellRooms' = 'walls', streets?: Float32Array, context: readonly MeshBuilding[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], options: ChunkOptions = {}): Chunk {
   const recordMode = !!options.facadeRecord && mode === 'walls';
   // Contact shade (`?contactShade=1`, look/contactShadeGlsl.ts): the near chunk's walls carry their crown line and the
@@ -2126,6 +2135,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (t1 - t0 > 0.5) cellCuts.push({ e: front, cut: { a0: t0 / front.len, a1: t1 / front.len, z0: b.minHeightM, z1: b.minHeightM + head, other: `${b.id}:arch-room` } });
       }
     }
+    // The units beside the arches (viaductFronts.ts): the same cut behind each clear window.
+    const viaductFronts = mode === 'walls' && b.viaductFronts ? viaductFrontsIn(b.viaductFronts.fronts, origin) : [];
+    if (b.viaductFronts?.tenant) for (const { front, opening } of viaductFronts) if (opening) {
+      const { u, n, mid } = viaductFrame(front);
+      for (const e of edges) {
+        if (e.hole || e.nx * n[0] + e.ny * n[1] < 0.95 || Math.abs(((e.x0 + e.x1) / 2 - mid[0]) * n[0] + ((e.y0 + e.y1) / 2 - mid[1]) * n[1]) > 0.6) continue;
+        const along = (s: number) => ((mid[0] + u[0] * s - e.x0) * (e.x1 - e.x0) + (mid[1] + u[1] * s - e.y0) * (e.y1 - e.y0)) / e.len, s0 = along(-opening.half), s1 = along(opening.half);
+        const t0 = Math.max(0, Math.min(s0, s1)), t1 = Math.min(e.len, Math.max(s0, s1));
+        if (t1 - t0 > 0.05) cellCuts.push({ e, cut: { a0: t0 / e.len, a1: t1 / e.len, z0: b.minHeightM, z1: b.minHeightM + opening.head, other: `${b.id}:viaduct-room` } });
+      }
+    }
     // The spec's own shop windows win their stretch of wall: a painted shop cell under one is not opened (it took the whole
     // cell behind De Aardige Pers's front, and the spec's window looked at the brick beside it).
     const specPanes = b.specGlass && b.lid && specRoomsOn() && shop3dInteriorsOn() && b.minHeightM < 0.5 ? specGlassOnEdges(b.specGlass.rects, edges.filter(e => !e.hole), origin).filter(g => !hiddenByNeighbour(g.e, b)) : [];
@@ -2351,6 +2371,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       if (archRoom && b.archUnit.room) {
         const { u, n, half, head, mid } = archRoom, fr = { x0: mid[0], y0: mid[1], ux: u[0], uy: u[1], nx: n[0], ny: n[1] };
         for (const t of archRoomTris(b.archUnit.room, b.id, fr, -half, half, head)) sign.push({ ...t, p: t.p.map(([x, y, z]) => [x, y, z + b.minHeightM] as [number, number, number]) });
+      }
+    }
+    for (const { front, opening } of walled ? viaductFronts : []) {
+      const v = b.viaductFronts!, room = opening ? v.tenant : undefined, lift = <T extends { p: [number, number, number][] }>(t: T): T => ({ ...t, p: t.p.map(([x, y, z]) => [x, y, z + b.minHeightM] as [number, number, number]) });
+      for (const t of viaductFrontTris(front, room ? { ...room, word: v.name, letters: v.letters } : undefined)) sign.push(lift(t));
+      if (room && opening) {
+        const { u, n, mid } = viaductFrame(front);
+        for (const t of archRoomTris(room, b.id, { x0: mid[0], y0: mid[1], ux: u[0], uy: u[1], nx: n[0], ny: n[1] }, -opening.half, opening.half, opening.head)) sign.push(lift(t));
       }
     }
     if (walled && b.gardenRoom) { sign.push(...b.gardenRoom.tris); gardenTotal += b.gardenRoom.tris.length; }
