@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## P.C. Hooftstraat 67-99 and 114-142 pass their install gate again (2026-12-22)
+
+- Follow-up to the brick-pillar fix (#621), which David let install with the geometry audit skipped for three faces.
+- 67-99, Louis Vuitton (254583): its 3DBAG front roof stood 6 cm over the cornice (`roof-under-crown`); the strip shows a
+  flat roof behind the white cornice, so the house states `roof: {form: flat, source: front}` with that evidence.
+- 67-99, 166585|160724: closeFrontSlits builds both houses to one corner, but 166585's BAG ring has a 25 x 20 cm lip in
+  front of 160724's corner, so 160724's pui end faces on that corner read as 0.4 m2 inside the neighbour. The
+  interference measure now leaves out faces lying on a closed slit's corner plane (every vertex within 1 cm), as the
+  detail-overhang measure already did; other pairs measure as before. Pinned in kitGatesKoninginneweg.test.ts.
+- 114-142, Boss (080749): the entablature ran 1.1 cm past the party line into the lower neighbour's roof (236029, eaves
+  0.9 m lower): `partyClip` on the front, the existing kit lever.
+- Both reinstalled with their kitRetail variants and lod2 (no `--force-install`). 29-63 still needs it (TODO P1 item 12).
+
+## No brick pillars inside P.C. Hooftstraat shops (2026-12-22)
+
+- David (Emporio Armani): "better, but what's with the brick inside the store?" The house shell's returns and jogs
+  (`shell/0`, `shell/jog-backing-front0`) ran through the baked shop room volume. shopRooms.ts cutFrontWall now also clips
+  non-street-facing wall triangles inside a room's span and depth (`?roomPiers=0` off): 35 shops in 7 faces.
+- Reinstalled hooft-29-63, -30-78, -67-99, -80-112, -101-105, -111-133, -114-142 with their kitRetail variants and lod2.
+  David chose on a card (2026-12-22) to install 29-63, 67-99 and 114-142 with the geometry audit skipped (--force-install):
+  they fail it on main too (29-63 glass on frame 0.7 m2; 67-99 a room wall on the front wall 0.4 m2 plus a roof gate;
+  114-142 one window frame through a roof). Fixing those three so they pass without the skip is the open follow-up (TODO).
 ## What stands, hangs and lies in the streets, from photos and registers (2026-12-23)
 
 - **Plants on the fronts, within 5 km of the Dam** (`front-leaves-v1`, `?frontLeaves=0`). `read-fronts.ts` lays two panoramas flat on each house wall and

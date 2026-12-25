@@ -209,6 +209,10 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
+12. **One P.C. Hooftstraat model installed with the geometry audit skipped** (David's card, 2026-12-22; red on main too).
+    hooft-29-63: 0.7 m2 of doubled surfaces (0.3 glass/frame coplanar around the 157173 pediment dormer at (-16.2, 14.8),
+    0.4 frame 2-3 cm over brick on 068180|159316 at (19.1, 15.9)) against 0.5 allowed. 67-99 and 114-142 pass since the
+    follow-up to #621 (HISTORY 2026-12-22). Report: staging/block-face/hooft-29-63/report.json after `compile.ts --face=hooft-29-63`.
 
 12. **Second round of shop rooms, left over** (2026-12-23): 21 other hand-built hotels still have flat glass on the ground floor (Hotel V's builder shows how: a lobby,
     a sidecar and an allow entry); Hotel V itself stands about 1 m too deep until the sunken-buildings work lands; NK Thai Noodles has blue painted bays beside
