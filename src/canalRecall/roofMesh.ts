@@ -35,7 +35,7 @@ import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
-import { SADDLE_MIN_M2, saddleOf, saddleRiseM } from './roofs/measuredSaddle.js';
+import { SADDLE_MIN_M2, saddleOf, saddleRiseM, type SaddleStamp } from './roofs/measuredSaddle.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
 import { runDesignOf } from './look/runDesign.js';
@@ -462,13 +462,21 @@ export function measuredSaddleBox(ring: readonly Vec2[], ridgeDeg: number): { re
  * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
  * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
  */
-export function measuredSaddlePlan(seed: string, saddle: readonly [number, number], ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+export function measuredSaddlePlan(seed: string, saddle: SaddleStamp, ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
   const box = measuredSaddleBox(ring, ridgeDeg);
   if (!box) return null;
-  const { rect, plain, deg } = box, riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
+  const { plain, deg } = box, [, , from, to] = saddle;
+  let { rect } = box;
+  // The saddle stands on the house; the kitchen behind it keeps the flat lid.
+  const part = from !== undefined && to !== undefined;
+  if (part) {
+    const a = (deg * Math.PI) / 180, sign = rect.ux * Math.cos(a) + rect.uy * Math.sin(a) < 0 ? -1 : 1, by = (sign * (from + to)) / 2;
+    rect = { ...rect, cx: rect.cx - rect.uy * by, cy: rect.cy + rect.ux * by, wid: to - from };
+  }
+  const riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
   if (riseM === null) return null;
   const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg };
-  return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }) };
+  return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }), ...(part ? { keepLid: true } : {}) };
 }
 
 /** No pitched roof: the flat lid, or a parapet in the flat-roofed periods. */

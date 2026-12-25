@@ -1,7 +1,7 @@
 // The dike houses of Zwanenburg stood as flat-topped city blocks (random city ride, 2026-12-23).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawnEavesM, isSaddle, saddleRiseM } from './measuredSaddle.ts';
+import { drawnEavesM, isSaddle, saddleReachM, saddleRiseM } from './measuredSaddle.ts';
 import { applyRidgeAxes } from './ridgeFacts.ts';
 import { decorateRoof, roofPlanForFeature } from '../roofMesh.ts';
 
@@ -25,13 +25,15 @@ test('saddleRiseM: the measured rise, within the pitches houses have', () => {
 test('drawnEavesM: the slopes the laser read, not the eaves of a kitchen', () => {
   const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.06, `${a} is not ${b}`);
   // Gaasperdam 1986, David 2026-12-25: 3DBAG's eaves are 2.9 m, the slopes 40 degrees, the walls two storeys.
-  near(drawnEavesM(2.9, 9.4, 9.3, [94, 0, 40, 40]), 5.5);
+  near(drawnEavesM(2.9, 9.4, 9.3, [94, 0, 40, 40, -41, 41]), 5.5);
   // Its neighbours really are that steep.
-  near(drawnEavesM(3.1, 8.8, 9.6, [87, 0, 50, 50]), 3.08);
-  // A long and a short side: between the two eaves.
-  near(drawnEavesM(3, 9, 8, [90, 10, 27, 50]), 9 - (Math.tan(27 * Math.PI / 180) * 5 + Math.tan(50 * Math.PI / 180) * 3) / 2);
+  near(drawnEavesM(3.1, 8.8, 9.6, [87, 0, 50, 50, -42, 42]), 3.08);
+  // Three metres of kitchen behind the house: the wall ends where the slope does, not where the kitchen does.
+  near(drawnEavesM(2.8, 9, 11, [90, -15, 35, 35, -49, 19]), 9 - 4 * Math.tan(35 * Math.PI / 180));
+  // A long and a short side: a wall that one of the two has.
+  near(drawnEavesM(3, 9, 8, [90, 10, 27, 50, -34, 34]), 9 - 3 * Math.tan(50 * Math.PI / 180));
   // No reading, or one of another roof: the kitchen's eaves, but no steeper than a house is built.
-  near(drawnEavesM(2, 9, 8), 9 - 4 * Math.tan(52 * Math.PI / 180)); near(drawnEavesM(2, 9, 8, [140, 0, 30, 30]), drawnEavesM(2, 9, 8));
+  near(drawnEavesM(2, 9, 8), 9 - 4 * Math.tan(52 * Math.PI / 180)); near(drawnEavesM(2, 9, 8, [140, 0, 30, 30, -34, 34]), drawnEavesM(2, 9, 8));
 });
 
 test('a modern house takes its measured saddle, ridge at the measured height', () => {
@@ -51,8 +53,20 @@ test('what is described, mapped or built otherwise keeps its roof', () => {
   assert.ok(!decorateRoof(house({}, 5, 6)).properties.roofSaddleDrawn, 'a shed');
 });
 
+test('the saddle stands on the house and not on the kitchen behind it', () => {
+  assert.equal(saddleReachM(9, 8, [90, 0, 35, 35, -34, 34]), null, 'the whole outline');
+  assert.deepEqual(saddleReachM(9, 11, [90, -15, 35, 35, -49, 19]), [-5.5, 2.5]);
+  // 9 m deep, the ridge along the 7 m street front, 3 m of kitchen on the north side.
+  const plan = roofPlanForFeature(decorateRoof(house({ roofSaddle: [4.5, 7.1, -3.5, 0.5] })))!, { rect } = plan.pieces![0];
+  assert.ok(Math.abs(rect.wid - 4) < 0.01 && Math.abs(rect.cy - 2) < 0.05 && Math.abs(rect.len - 9) < 0.05, JSON.stringify(rect));
+  assert.equal(plan.keepLid, true); assert.ok(Math.abs(plan.riseM - 2.6) < 0.01);
+  assert.equal(roofPlanForFeature(decorateRoof(house()))!.keepLid, undefined);
+});
+
 test('ridge tiles stamp the heights in the order of their ridges', () => {
   const at = (id: string): { properties: Record<string, unknown> } => ({ properties: { id: `NL.IMBAG.Pand.${id}` } }), a = at('0363100000000001'), b = at('0394100000000002');
   applyRidgeAxes([a, b], { '0363100000000001': 10, '0394100000000002': 20 }, { eaves: [0, 26], top: [0, 71] });
   assert.equal(a.properties.roofSaddle, undefined); assert.deepEqual(b.properties.roofSaddle, [2.6, 7.1]);
+  applyRidgeAxes([b], { '0363100000000001': 10, '0394100000000002': 20 }, { eaves: [0, 26], top: [0, 71], from: [0, -35], to: [0, 5] });
+  assert.deepEqual(b.properties.roofSaddle, [2.6, 7.1, -3.5, 0.5]);
 });
