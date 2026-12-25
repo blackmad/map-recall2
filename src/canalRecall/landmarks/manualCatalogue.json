@@ -427854,5 +427854,46 @@
         ]
       ]
     }
+  },
+  {
+    "id": "man-with-violin-case",
+    "name": "Man with a violin case (De blauwe vioolspeler)",
+    "landmarkId": "extract_street_art_n5949735385",
+    "modelUrl": "./models/man-with-violin-case.glb",
+    "suppressOsmIds": [],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8761058,
+        52.3741895
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 1.2,
+      "widthMetres": 1.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.8761058,
+        52.3741895
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM node 5949735385 for the statue; its place (2 m south of the node), its height of 1.42 m and its south-east facing from six Amsterdam street panoramas of 2020 to 2025 whose bearings meet within 7 cm; its shape from one Wikimedia Commons photograph (Alf van Beem, public domain)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "assetKind": "memorial",
+    "materialOverrides": {
+      "bronze": "#24478c",
+      "dark": "#141f40",
+      "stone": "#6e3f36"
+    },
+    "attribution": {
+      "title": "Man with a violin case - original low-poly reconstruction",
+      "author": "Map Recall; after De blauwe vioolspeler (1982, maker unknown), Tweede Marnixplantsoen",
+      "sourceUrl": "https://www.openstreetmap.org/node/5949735385",
+      "modifications": "Original texture-free low-poly figure built from a Commons photograph (Tweede Marnixplantsoen, De blauwe vioolspeler foto 1, Alf van Beem, public domain) and measured on Amsterdam street panoramas. No pixels or third-party meshes imported.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
   }
 ]

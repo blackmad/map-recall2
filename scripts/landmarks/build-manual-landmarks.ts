@@ -856,6 +856,7 @@ import {buildGandhiChurchillLaan} from './gandhi-churchill-laan-builder';
 import {buildDeSchreeuwOosterpark} from './de-schreeuw-oosterpark-builder';
 import {buildWaterdraagsterBellamyplein} from './waterdraagster-bellamyplein-builder';
 import {buildMamaBaranka} from './mama-baranka-builder';
+import {buildManWithViolinCase} from './man-with-violin-case-builder';
 import {buildSpanjemonument} from './spanjemonument-builder';
 import {buildHuisMetDeHoofden} from './huis-met-de-hoofden-builder';
 import {buildLensbomen} from './lensbomen-builder';
@@ -1807,6 +1808,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='de-schreeuw-oosterpark')buildDeSchreeuwOosterpark(w,d,helpers);
     else if(id==='waterdraagster-bellamyplein')buildWaterdraagsterBellamyplein(w,d,helpers);
     else if(id==='mama-baranka')buildMamaBaranka(w,d,helpers);
+    else if(id==='man-with-violin-case')buildManWithViolinCase(w,d,helpers);
     else if(id==='spanjemonument')buildSpanjemonument(w,d,helpers);
     else if(id==='huis-met-de-hoofden')buildHuisMetDeHoofden(w,d,helpers);
     else if(id==='lensbomen')buildLensbomen(w,d,helpers);

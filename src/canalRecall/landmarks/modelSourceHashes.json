@@ -1,5 +1,5 @@
 {
-  "toolchain": "6cd4b6ea2e46b3b172b5d9a0d886cc3f4964e2b25ef189d9ba03de0942be65c9",
+  "toolchain": "2e0c8c51e1343a964b06d716e8e04ece3a5ba2e8aaf45ebe6db9f2d93cde1397",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1496,6 +1496,7 @@
     "wet-84-102": "1369dfdabbddd5919aebc182de063a73e65c57a2397b2fff097ba07ef414122e",
     "wet-91-99": "d40bcc71a44c7ad6976e8422b58f1f33d24a18aaf07beb15d92adfd57e05ca94",
     "zee-27-41": "a0ae1b0916ddece89c70fd8dcfc8a0d793b1822e72f06f2ac632a5a6f7ec1a00",
-    "zee-43-49": "1042b6046f2053e6fa188709d188852af9f0a27c0d4393a8b74e2226363e2dc8"
+    "zee-43-49": "1042b6046f2053e6fa188709d188852af9f0a27c0d4393a8b74e2226363e2dc8",
+    "man-with-violin-case": "75ffb2585071101bcd16ccaf5edb3cbbbd104e81dcc6a65f6089cb6bb0cd1f34"
   }
 }
