@@ -54,7 +54,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     // The wall beside a door starts a step further in, so that the way in is open.
     const byDoor = D > (plan.aisles ? 3.5 : 2.4) && (room.doors ?? []).some(d => (s < 0 ? d[0] + W / 2 : W / 2 - d[1]) < 0.7);
     for (let i = 0; i < k; i++) {
-      if (byDoor && y0 + (i + 0.5) * ww > D - (plan.aisles ? 1.6 : 1.1)) continue;
+      if (byDoor && y0 + (i + 0.5) * ww > D - (plan.aisles ? 1.6 : 2.4)) continue;
       put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? (plan.aisles ? plan.sides.length >> 1 : 1) : 0), other), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
       const y = y0 + (i + 0.5) * ww; if (benches && y > 1 && y < D - wd - 0.75) put(benches, x(y) - s * 0.5, y, yaw, { shadow: [0.36, 0.5] });
     }
@@ -106,7 +106,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   }
   // The way in: nothing stands on the floor behind a door for the first steps, whatever the trade.
   if (room.doors?.length) {
-    const y0 = D - Math.min(2, Math.max(0.9, D - 1.6));
+    const y0 = D - Math.min(3.2, Math.max(0.9, D - 1.3));
     for (let i = out.length - 1; i >= 0; i--) { const { x, y, shadow } = out[i]; if (shadow && y + shadow[1] * 2 > y0 && room.doors.some(d => x + shadow[0] > d[0] + 0.05 && x - shadow[0] < d[1] - 0.05)) out.splice(i, 1); }
   }
   // Light over it all: spots on a track, or pendants over the tables.

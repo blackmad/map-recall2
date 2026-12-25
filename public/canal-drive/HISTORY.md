@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Shop doors a rider can see (2026-12-25)
+
+- David on Albert Heijn, Damrak 89: "will this shop still have a door? do shops get doors?" There was one, at the far end, drawn as one more pane in the window's own thin frame. Citywide count
+  (`scripts/shop-doors/census.ts`, 17,526 fronts): 238 buildings without any door, 2,237 doors under 0.8 m wide (a quarter of a narrow front, and none at all under 2 m).
+- `doorUnit` now draws a door in a tone of its own: sliding leaves half apart under their drive box, with the white band across the glass; a swing door with broad stiles, a tall kick plate and a steel pull.
+  `retailDoor` keeps 0.9 m, puts sliding doors in the middle of fronts of 8 m and more (the photo of Damrak 89 has its shutter there), and never drops a door for want of a share of the front.
+- Behind it the shop's own room runs on (it was a closet of its own with goods across the way in), and `layout.ts` keeps the floor behind the door free. A blind reviewer found the door on every front.
+- Goods deep in a hall took the plainest model from 9 m off, so the open door showed walls of colour blocks; from across the street they keep their labels up to 16 m (`DEEP_FROM_M`). Frame counts unchanged.
+- `check:shop-doors` holds it: 6 buildings on two tiles still have none, and the list may only get shorter.
+
 ## Coffeeshop Rusland back on its own side of the street (2026-12-25)
 
 - Found while looking at the narrow walls that `check:bare-fronts` counts since the hand-read fronts became live ones: a house with such a front was drawn at one height, now at its real ones, so its steps count.

@@ -28,6 +28,8 @@ const SLACK_M = 1.5;
 const PALETTE_ROWS = 1024;
 /** Goods this far behind the glass take the next plainer model (m). */
 const DEEP_M = 4.5;
+/** ...but from across the street only from here on: a hall seen through its open doors at 12 m had walls of plain colour blocks (Damrak 89). */
+const DEEP_FROM_M = 16;
 /** Meshes made in one frame at most: a street that comes into view with thirty new ones would hold the frame up. */
 const NEW_MESHES = 6;
 
@@ -116,7 +118,7 @@ void main() {
 }`;
 
 const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, board: 4, panels: 1 } as const;
-type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
+type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Far enough off for plain goods deep inside. */ plain?: boolean; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
 type Batch = { mesh: any; row: any; module: PackModule; level: number; used: number };
 
 /** The five inside faces of a unit room, gently lit: brighter under the lamps and by the window, soft in the corners. */
@@ -276,8 +278,8 @@ export class RoomKitLayer {
       for (const [a, s] of [[0, 1], [0, -1], [1, 1], [1, -1]] as const) { const A = m[3] + s * m[a], B = m[7] + s * m[4 + a], C = m[11] + s * m[8 + a], e = w + s * (m[a] * p.cx + m[4 + a] * p.cy + m[8 + a] * cz + m[12 + a]); if (e < -(p.r + 0.5) * Math.hypot(A, B, C)) { seen = false; break; } }
       if (!seen) continue;
       const near = (this.opts.nearM ?? NEAR_M) + (p.level === 0 ? SLACK_M : 0), mid = MID_M + (p.level >= 0 && p.level < 2 ? SLACK_M : 0);
-      p.level = d < near ? 0 : d < mid ? 1 : 2;
-      list.push(p); pick.push(`${chunk}/${i}/${p.level}`);
+      p.level = d < near ? 0 : d < mid ? 1 : 2; p.plain = d > DEEP_FROM_M - (p.plain ? SLACK_M : 0);
+      list.push(p); pick.push(`${chunk}/${i}/${p.level}${p.plain ? 'p' : ''}`);
     }
     const key = pick.join('|');
     if (key === this.shown && !this.dirty) return;
@@ -302,7 +304,7 @@ export class RoomKitLayer {
       for (const it of p.items) {
         const up = climb * (room.D - it.y);
         // Deep in a hall the shelves are as far off as a shop across the street.
-        const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M ? 1 : 0))); if (!b) continue;
+        const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M && (p.level === 0 || p.plain) ? 1 : 0))); if (!b) continue;
         add(b, p.row, mat(it.x, it.y, it.z + up, it.yaw, it.sx, it.sy, it.sz));
         if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004 + up, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }

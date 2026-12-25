@@ -1629,7 +1629,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const open = kitDoor(input, b.e, d0, d1, base + 0.02, head, d);
     if (open && d > 0.2) for (const [a, n] of [[d0, -1], [d1, 1]] as const) b.face([b.P(a, -d, base), b.P(a, -0.02, base), b.P(a, -0.02, head), b.P(a, -d, head)], b.N(n, 0, 0), rev, false, 0.8);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
-    b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
+    if (!sliding) b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
+    // The step's own face: its foot goes down to the pavement with the walls' (drapeRange), so no door hangs over a gap
+    // where the shop's floor is higher than the street (Amsterdam Today, Damrak 88: 0.5 m).
+    b.panel(d0, d1, 0, base, base + 0.02, '#77736b');
     doorUnit(b, d0, d1, -d, base + 0.02, head, frame, open, kitFront(input) ? DAY_GLASS : undefined, sliding);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);

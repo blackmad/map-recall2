@@ -3,6 +3,18 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "You can see where to walk in",
+      "text": "Every kind of shop now has a door you can tell from its windows. Supermarkets and big chains have sliding glass doors that stand half open, in the middle of a wide front. Other shops have a solid framed door with a handle. Behind it you look straight into the shop, with the first steps kept free of tables and stands. In 156 shop buildings that had no door at all there is one now, and doors too narrow to walk through are gone. Shelves deep in a supermarket also show their real packs from across the street.",
+      "where": [4.893913, 52.37386],
+      "images": [
+        { "src": "whats-new/2026-12-26-shop-doors-damrak-before.jpg", "alt": "A supermarket front of glass panes; its door at the far end looks like one more pane, with a bare wall behind it", "caption": "Albert Heijn, Damrak 89 — Before", "guard": { "target": [0.44, 0.35, 0.46, 0.22] } },
+        { "src": "whats-new/2026-12-26-shop-doors-damrak-after.jpg", "alt": "Dark sliding doors stand half open in the middle of the front, with a free lane into the shop", "caption": "Albert Heijn, Damrak 89 — After" },
+        { "src": "whats-new/2026-12-26-shop-doors-small-before.jpg", "alt": "Four shop fronts, each with a closet of shelves behind the door", "caption": "Bakery, restaurant, butcher and hairdresser — Before", "guard": { "target": [0.05, 0.15, 0.36, 0.3] } },
+        { "src": "whats-new/2026-12-26-shop-doors-small-after.jpg", "alt": "The same four with a framed door and handle, and the shop's own room behind it", "caption": "Bakery, restaurant, butcher and hairdresser — After" }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [
