@@ -54,3 +54,12 @@ test('the strip looks like its path, the rest like the entrance', () => {
   assert.equal(made.length, 3);
   assert.deepEqual(made.map(m => m.like[0][0] === 0 && m.like[0][1] === -20), [false, true, true]);
 });
+
+test('a corner of the entrance that sticks a little into the strip bends its side, and the piece behind it stays entrance', () => {
+  const notched = poly('driveway', [[0, -20], [100, -20], [100, 0], [100, 20], [60, 17], [50, 80], [0, 80], [0, 20], [0, 0]]);
+  const input = cell([west, east, notched]), { cells: [c], stats } = pathsThrough([input]);
+  assert.equal(stats.strips, 1);
+  assert.equal(stats.unfit, 0);
+  assert.ok(Math.abs(sum(c.surfaces) - sum(input.surfaces)) < 0.01, 'the same ground');
+  assert.equal(c.surfaces.filter(s => s.c === 'driveway').length, 2);
+});

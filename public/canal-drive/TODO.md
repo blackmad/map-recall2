@@ -218,7 +218,6 @@ Free for Antigravity:
   street's paving covers in part, shows a ragged edge (Park Centraal, repaired). 79 models have at least 1 m of such an edge under a ceiling and in reach from
   the street; about half are shop rooms behind glass, where nobody sees it. Look first at raadhuisstraat-galerij, sarphatistraat-141, waterlooplein-131,
   gerrit-van-der-veenstraat-57, tweede-nassaustraat-23, hoofdbureau-elandsgracht. The repair is a floor just over the pavement in the builder.
-- **Four driveways where the cycle path still stops** (`check:paths-through` prints `unfit`): the strip between the two ends leaves the entrance's polygon.
 - 52 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
 - **Red cycle paths you can see but not ride, what is left (2026-12-23):** 216 pieces, 4.7 ha (`npm run check:red-paths -- --list`), after 109 fell away with `red-paths-v1`. Most have no OSM way within 4 m (along the A4 at Sloten 52.3393,4.8017; Duivendrecht 52.3388,4.9510): they need a centreline from the survey piece itself. The rest are works or closed to bikes.
 - **Tree islands and quay pavements that end in a blunt kerb (Nicolaas Witsenkade, 52.35811,4.89832, heading 69):** the raised kerb stops in mid-paving and road meets pavement in a straight line without one.

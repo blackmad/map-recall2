@@ -150,34 +150,37 @@ export function pathsThrough(cells: readonly RoadCell[], across: ReadonlySet<Roa
     for (const { a, b, m } of pairs) {
       const r = poly.rings[0], n = r.length, a0 = a.pts[0], a1 = a.pts[a.pts.length - 1], b0 = b.pts[0], b1 = b.pts[b.pts.length - 1];
       const chain = (from: P, to: P): P[] => { const s = r.findIndex(p => same(p, from)), out: P[] = [from]; for (let k = 1; k < n; k++) { const p = r[(s + k) % n]; out.push(p); if (same(p, to)) break; } return out; };
+      const middle: P = [(a0[0] + a1[0] + b0[0] + b1[0]) / 4, (a0[1] + a1[1] + b0[1] + b1[1]) / 4];
       // Side by side: the entrance's own outline and the path's side. What is too small to be entrance goes to the strip.
       const sides = ([[a1, b0, a.last, b.first], [b1, a0, b.last, a.first]] as const).map(([p, t, dp, dt]) => {
         const out = chain(p, t);
         // The entrance's own edge is as good as straight there: the strip runs along it, so no needle stays behind.
-        if (areaOf(out) < LEFTOVER_M2 * 100 || out.every(v => offLine(p, t, v) <= SLIVER_M * 10)) return { line: out, rest: null, ok: true };
+        if (areaOf(out) < LEFTOVER_M2 * 100 || out.every(v => offLine(p, t, v) <= SLIVER_M * 10)) return { line: out, parts: [{ line: out, rest: null }], ok: true };
         for (const line of [bend(p, dp, t, dt), [p, t] as P[]]) {
           if (!line.slice(1).every((p1, k) => inside(r, [(line[k][0] + p1[0]) / 2, (line[k][1] + p1[1]) / 2]) && (k + 2 === line.length || inside(r, p1)))) continue;
           const rest = tidy([...out, ...line.slice(1, -1).reverse()]);
-          if (rest.length < 3 || areaOf(rest) < 1) return { line: out, rest: null, ok: true };
-          if (simple(rest)) return { line, rest, ok: true };
+          if (rest.length < 3 || areaOf(rest) < 1) return { line: out, parts: [{ line: out, rest: null }], ok: true };
+          if (simple(rest)) return { line, parts: [{ line, rest }], ok: true };
         }
+        const parts = aroundCorners(r, out, middle);
+        if (parts) return { line: parts.flatMap((q, k) => (k ? q.line.slice(1) : q.line)), parts, ok: true };
         // The survey often draws the crossing itself as a piece of its own: then its edge is the path's.
-        return { line: out, rest: null, ok: out.every(v => offLine(p, t, v) <= OWN_EDGE_M * 10) };
+        return { line: out, parts: [{ line: out, rest: null }], ok: out.every(v => offLine(p, t, v) <= OWN_EDGE_M * 10) };
       });
       const strip = tidy([...a.pts, ...sides[0].line.slice(1), ...b.pts.slice(1), ...sides[1].line.slice(1, -1)]);
-      const total = areaOf(strip) + sides.reduce((s, x) => s + (x.rest ? areaOf(x.rest) : 0), 0);
+      const total = areaOf(strip) + sides.reduce((s, x) => s + x.parts.reduce((t, q) => t + (q.rest ? areaOf(q.rest) : 0), 0), 0);
       if (!sides.every(s => s.ok) || !simple(strip) || Math.abs(total - areaOf(r)) > 1) continue;
       unlink(i); poly.gone = true; poly.changed = true;
       const flush = poly.s.f === 1;
       for (const e of [a, b]) for (let k = 0; k + 1 < e.pts.length; k++) kerbGone.add(edgeKey(e.pts[k], e.pts[k + 1]));
       const { f: _flush, ...plain } = poly.s;
       polys.push({ s: { ...plain, c: 'cycle', k: 'cycle' }, cell: poly.cell, rings: [strip], changed: true, like: polys[a.poly].like ?? a.poly }); link(polys.length - 1);
-      for (const s of sides) if (s.rest) {
+      for (const s of sides.flatMap(x => x.parts)) if (s.rest) {
         polys.push({ s: poly.s, cell: poly.cell, rings: [s.rest], changed: true, like: poly.like ?? i }); link(polys.length - 1); queue.push(polys.length - 1);
         if (!flush && kerbBetween({ c: poly.s.c, h: 0 }, { c: 'cycle', h: 0 })) (kerbNew.get(poly.cell) ?? kerbNew.set(poly.cell, []).get(poly.cell)!).push(s.line);
       }
       // Where the strip now borders what the entrance bordered itself: a kerb to paving, none to the road.
-      for (const s of sides) if (!s.rest) for (let k = 0; k + 1 < s.line.length; k++) {
+      for (const s of sides.flatMap(x => x.parts)) if (!s.rest) for (let k = 0; k + 1 < s.line.length; k++) {
         const e = edgeKey(s.line[k], s.line[k + 1]), by = owners.get(e)?.find(j => j !== polys.length - 1 && !polys[j].gone && polys[j].s.c !== 'cycle');
         kerbGone.add(e);
         if (by !== undefined && !polys[by].s.f && kerbBetween({ c: polys[by].s.c, h: 0 }, { c: 'cycle', h: 0 })) (kerbNew.get(poly.cell) ?? kerbNew.set(poly.cell, []).get(poly.cell)!).push([s.line[k], s.line[k + 1]]);
@@ -209,6 +212,32 @@ export function pathsThrough(cells: readonly RoadCell[], across: ReadonlySet<Roa
   stats.metres = Math.round(stats.metres); stats.m2 = Math.round(stats.m2);
   const made = polys.flatMap((p): MadePiece[] => (p.like === undefined || p.gone ? [] : [{ cell: p.cell, ring: p.rings[0], likeCell: polys[p.like].cell, like: polys[p.like].rings[0] }]));
   return { cells: out, stats, made };
+}
+
+/** One stretch of a strip's side: its line, and the piece of entrance beside it. */
+interface SidePart { line: P[]; rest: P[] | null }
+/**
+ * The side of a strip from the first to the last point of `out`, a stretch of the entrance's outline `ring`, drawn tight round the corners of the
+ * outline that stick into the strip (it lies on `mid`'s side) by OWN_EDGE_M at most: one part from corner to corner. Null when a corner sticks in further.
+ */
+function aroundCorners(ring: readonly P[], out: readonly P[], mid: P): SidePart[] | null {
+  const knots = [0, out.length - 1];
+  for (let k = 0; k + 1 < knots.length;) {
+    const a = out[knots[k]], b = out[knots[k + 1]], side = (q: P) => (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]);
+    let far = 0, at = -1;
+    for (let i = knots[k] + 1; i < knots[k + 1]; i++) { const d = offLine(a, b, out[i]); if (side(out[i]) * side(mid) > 0 && d > far) { far = d; at = i; } }
+    if (far > OWN_EDGE_M * 10) return null;
+    if (at < 0) k++; else knots.splice(k + 1, 0, at);
+  }
+  if (knots.length < 3) return null;
+  const parts: SidePart[] = [];
+  for (let k = 0; k + 1 < knots.length; k++) {
+    const own = out.slice(knots[k], knots[k + 1] + 1), a = own[0], b = own[own.length - 1], rest = tidy(own.slice());
+    if (own.length < 3 || rest.length < 3 || areaOf(rest) < LEFTOVER_M2 * 100) { parts.push({ line: own, rest: null }); continue; }
+    if (!simple(rest) || !inside(ring, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])) return null;
+    parts.push({ line: [a, b], rest });
+  }
+  return parts;
 }
 
 /** A line without repeated points. */
