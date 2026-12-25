@@ -40,8 +40,9 @@ in the browser on desktop or phone, and needs no account.
 | Wikipedia / Wikidata / Wikimedia Commons | encyclopedia text and images |
 | OpenFreeMap / OpenMapTiles, Gemeente Amsterdam trees | basemap and street trees |
 
-No Google or Apple imagery, and no third-party meshes. Every model is
-original geometry in a flat-colour house style. The Amsterdam extracts are
+No Google or Apple imagery. Every building is original geometry in a
+flat-colour house style; trees are grown with EZ-Tree (MIT) and small plants
+use Quaternius' Stylized Nature MegaKit (CC0). The Amsterdam extracts are
 cached and versioned in `public/data/extracts/`, so the game doesn't depend on
 third-party APIs at runtime.
 

@@ -1,6 +1,6 @@
 /**
- * Plants from Quaternius' Stylized Nature MegaKit (CC0) for the plant trial (src/canalRecall/plantTrial/trial.ts).
- *   node --import tsx scripts/plant-trial/build-fronts.ts --kit <glTF folder of the standard kit>
+ * Plants from Quaternius' Stylized Nature MegaKit (CC0) for the game (src/canalRecall/freePlants/pack.ts).
+ *   node --import tsx scripts/free-plants/build-fronts.ts --kit <glTF folder of the standard kit>
  * Its two bushes, their flowers and its grass make every plant our fronts have. The kit has no hedge and no climber: those
  * are its leaf cards laid over a clipped box, and its bush pressed flat along the wall. Pots, stone edges and benches stay ours.
  */
@@ -12,9 +12,9 @@ import sharp from 'sharp';
 import { greenModel, type GreenModelId } from '../../src/canalRecall/frontGreens/models.ts';
 import { TUFTS, TUFT_R, tuftModel } from '../../src/canalRecall/frontGreens/tuft.ts';
 import { plantMesh } from '../../src/canalRecall/planting/plantingModels.ts';
-import { encodePack, PLANT_TRIAL_EXTRACT, type IndexedMesh } from '../../src/canalRecall/plantTrial/trial.ts';
+import { encodePack, FREE_PLANTS_EXTRACT, type IndexedMesh } from '../../src/canalRecall/freePlants/pack.ts';
 
-const { values } = parseArgs({ options: { kit: { type: 'string' }, out: { type: 'string', default: `public/data/extracts/amsterdam/${PLANT_TRIAL_EXTRACT}` } } });
+const { values } = parseArgs({ options: { kit: { type: 'string' }, out: { type: 'string', default: `public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}` } } });
 if (!values.kit) throw new Error('--kit is needed');
 type V3 = [number, number, number];
 const lin = (hex: string): V3 => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as V3;
@@ -76,6 +76,21 @@ class Bed {
       const at = (a: Float32Array) => [0, 3, 6].map(o => [a[i + o], a[i + o + 1], a[i + o + 2]] as V3); this.put(at(g.positions), at(g.normals), at(g.colours), [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], [0, 1, 2]);
     }
     return this;
+  }
+  /** Our own mound's flower faces: they take the bed's colour, which the kit's painted flowers cannot. */
+  faces(lod: 'near' | 'mid'): this {
+    const g = plantMesh('flower', lod);
+    for (let i = 0; i < g.bark.length; i += 3) {
+      if (g.bark[i] > 0.5) continue;
+      const at = (a: Float32Array) => [0, 3, 6].map(o => [a[3 * i + o], a[3 * i + o + 1], a[3 * i + o + 2]] as V3), first = this.m.bark.length;
+      this.put(at(g.positions).map(p => [p[0] * 1.14, p[1] * 1.14, p[2] * 1.12] as V3), at(g.normals), at(g.colours), [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], [0, 1, 2]);
+      this.m.bark.fill(0, first);
+    }
+    return this;
+  }
+  /** One card. `own`: how far it keeps its own colour instead of its instance's. */
+  card(p: V3[], n: V3, c: V3, uv: [number, number][], own: number): this {
+    const first = this.m.bark.length; this.put(p, p.map(() => n), p.map(() => c), uv, [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first); return this;
   }
   /** A dark body behind the leaves. */
   core(at: V3, r: V3, green: string, dark = 0.3, sides = 8): this {
@@ -145,28 +160,70 @@ const BUILD: Partial<Record<GreenModelId, (b: Bed, lo: boolean) => void>> = {
   'pot-bamboo': (b, lo) => { b.hard('pot-bamboo', lo).blades(BLADES, [0, 0.29, 0.38], 0.34, 1.25, lo ? 2 : 1).grow(BUSH, [0, 0.3, 1.05], [0.36, 0.28, 0.6], GREEN.lime, { keep: lo ? 14 : 4, card: lo ? 2 : 1.1 }); },
   'grass-plume': (b, lo) => { b.blades(GRASS, [0, 0.35, 0], 0.5, 1.2, lo ? 3 : 1); },
   'climber-up': (b, lo) => climb(b, lo, BUSH), 'climber-rose': (b, lo) => climb(b, lo, FLOWERING),
+  // Along the wall over the ground floor's windows, hanging down at both ends (5 m), as our own.
+  climber: (b, lo) => {
+    b.hard('climber', lo);
+    for (let i = 0; i < 11; i++) {
+      const x = -2.3 + i * 0.46, end = Math.abs(x) > 1.7, z = 2.92 + 0.1 * Math.sin(x * 3), low = end ? 0.62 : 0.3 + 0.1 * (i % 3);
+      b.core([x, 0.26, z - low * 0.4], [0.2, 0.08, low * 0.6], GREEN.deep, 0.42, 5).grow(BUSH, [x, 0.38, z - low * 0.45], [0.36, 0.2, low * 0.8], i % 2 ? GREEN.vine : GREEN.deep, { keep: lo ? 24 : 9, card: lo ? 2.8 : 1.8, wall: true, turn: i });
+    }
+  },
   bed: (b, lo) => { b.hard('bed', lo); for (let i = 0; i < 7; i++) { const x = -1.5 + i * 0.5, y = i % 2 ? 0.35 : -0.35; b.grow(i % 3 ? BUSH : FLOWERING, [x, y, 0.32], [0.48, 0.44, 0.3], i % 2 ? GREEN.mid : GREEN.deep, { keep: lo ? 12 : 4, card: lo ? 2.2 : 1.4, turn: i }); } },
 };
 /** Up the wall between two windows and wide above them, as our own (frontGreens/models.ts upTheWall). */
 function climb(b: Bed, lo: boolean, src: Plant): void {
   b.hard('climber-up', lo);
-  for (let i = 0; i < 5; i++) { const z = 0.4 + i * 0.5, w = 0.3 + 0.1 * i; b.grow(src, [Math.sin(i * 1.9) * 0.12, 0.16, z], [w, 0.2, 0.5], i % 2 ? GREEN.vine : GREEN.deep, { keep: lo ? 14 : 4, card: lo ? 2.2 : 1.35, wall: true, turn: i }); }
-  for (const [x, z, w] of [[-0.6, 2.45, 0.46], [0.64, 2.6, 0.44]] as const) b.grow(src, [x, 0.16, z], [w, 0.2, 0.32], GREEN.vine, { keep: lo ? 14 : 4, card: lo ? 2.2 : 1.35, wall: true, turn: x * 5 });
+  // A thin dark body behind the leaves: without it the wall shows through a climber seen from the road.
+  const leafy = lo ? { keep: src === BUSH ? 8 : 12, card: src === BUSH ? 2 : 2.2, wall: true } : { keep: 4, card: 1.35, wall: true };
+  for (let i = 0; i < 5; i++) { const z = 0.4 + i * 0.5, w = 0.3 + 0.1 * i, x = Math.sin(i * 1.9) * 0.12; b.core([x, 0.05, z], [w * 0.66, 0.09, 0.4], GREEN.deep, 0.42, lo ? 5 : 8).grow(src, [x, 0.16, z], [w, 0.2, 0.5], i % 2 ? GREEN.vine : GREEN.deep, { ...leafy, turn: i }); }
+  for (const [x, z, w] of [[-0.6, 2.45, 0.46], [0.64, 2.6, 0.44]] as const) b.core([x, 0.05, z], [w * 0.66, 0.09, 0.26], GREEN.deep, 0.42, lo ? 5 : 8).grow(src, [x, 0.16, z], [w, 0.2, 0.32], GREEN.vine, { ...leafy, turn: x * 5 });
+}
+
+/** One of the kit's five-petalled flowers, the pale one (its yellow heart stays): `size` half its width. */
+const PALE = [0.006, 0.005, 0.462, 0.445];
+/** The plants of a window box: 1 wide, hanging over its front edge. x along the wall, y out, z up, from the middle of the lower front edge. */
+function windowBox(): Bed {
+  const b = new Bed(1), [cx, cy] = CELLS.Flowers; let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+  /** A place on the plants' round front, `t` from its hanging foot (below 0) over the front to the top (1.5). */
+  const at = (x: number, t: number, r: number): V3 => [x, -0.11 + Math.cos(t) * r, 0.13 + Math.sin(t) * r];
+  /** A card there, square to the front but for a tip of up to `loose`. */
+  const card = (x: number, t: number, r: number, s: number, loose: number) => {
+    const out = unit([(rnd() - 0.5) * loose, Math.cos(t) + (rnd() - 0.5) * loose, Math.sin(t) + 0.15 + (rnd() - 0.5) * loose]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], turn = rnd() * 6.28, m = at(x, t, r);
+    const corner = (p: number, q: number): V3 => { const c = p * Math.cos(turn) - q * Math.sin(turn), d = p * Math.sin(turn) + q * Math.cos(turn); return [0, 1, 2].map(k => m[k] + s * (u[k] * c + v[k] * d)) as V3; };
+    return { p: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], out };
+  };
+  // The dark inside, seen only between the leaves.
+  for (const [t0, t1] of [[-0.6, 0.5], [0.5, 1.5]]) b.card([at(-0.45, t0, 0.09), at(0.45, t0, 0.09), at(0.45, t1, 0.09), at(-0.45, t1, 0.09)], [0, Math.cos((t0 + t1) / 2), Math.sin((t0 + t1) / 2)], lin(GREEN.deep).map(v => v * 0.45) as V3, [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], 1);
+  const leaves = 46, flowers = 15;
+  for (let i = 0; i < leaves; i++) {
+    const t = -0.75 + 2.3 * ((i * 0.618) % 1), c = card(-0.46 + 0.92 * ((i + 0.5) / leaves), t, 0.115 + 0.035 * rnd(), 0.095 + 0.03 * rnd(), 1.1), [lx, ly] = i % 3 ? CELLS.Leaves_NormalTree : CELLS.Leaves_TwistedTree;
+    const tone = (0.72 + 0.4 * Math.max(0, Math.sin(t))) * (0.8 + 0.4 * rnd()), g = lin(i % 4 === 1 ? GREEN.lime : i % 2 ? GREEN.mid : GREEN.vine).map(v => v * tone) as V3;
+    b.card(c.p, [c.out[0], c.out[1], c.out[2] + 0.3], g, [[(lx + 0.02) / 2, (ly + 0.02) / 2], [(lx + 0.98) / 2, (ly + 0.02) / 2], [(lx + 0.98) / 2, (ly + 0.98) / 2], [(lx + 0.02) / 2, (ly + 0.98) / 2]], 1);
+  }
+  for (let i = 0; i < flowers; i++) {
+    const c = card(-0.44 + 0.88 * ((i + 0.5) / flowers) + (rnd() - 0.5) * 0.04, -0.35 + 1.6 * ((i * 0.618) % 1), 0.175, 0.045 + 0.02 * rnd(), 0.6), tone = 1.25 + 0.2 * rnd(), uv = ([[0, 0], [1, 0], [1, 1], [0, 1]] as const).map(([p, q]): [number, number] => [(cx + PALE[p ? 2 : 0]) / 2, (cy + PALE[q ? 3 : 1]) / 2]);
+    // One in three paler than the rest.
+    b.card(c.p, c.out, [tone, tone, tone], uv, i % 3 === 1 ? 0.55 : 0);
+  }
+  return b;
 }
 
 const meshes = new Map<string, IndexedMesh>(), line = (id: string, now: number, was: number) => console.log(id.padEnd(20), 'triangles', now, 'ours', was);
 for (const [id, make] of Object.entries(BUILD)) for (const lo of [false, true]) { const b = new Bed(); make!(b, lo); meshes.set(`${id}/${lo ? 'far' : 'near'}`, b.m); line(`${id}/${lo ? 'far' : 'near'}`, b.m.index.length / 3, greenModel(id as GreenModelId, lo).triangles); }
+{ const b = windowBox(); meshes.set('window-box/near', b.m); line('window-box/near', b.m.index.length / 3, 8); }
 TUFTS.forEach((id, i) => { for (const lo of [false, true]) {
-  const b = new Bed(), g = [GREEN.deep, GREEN.mid, GREEN.lime][i >> 1], r = TUFT_R * 1.05; b.core([0, 0.02, 0], [r * 0.75, 0.13, r * 0.7], g, 0.32, lo ? 5 : 7).grow(BUSH, [0, 0.05, 0], [r, 0.22, r], g, { keep: lo ? 60 : 9, card: lo ? 3 : 1.7, wall: true, turn: i * 1.3 });
+  const b = new Bed(), g = [GREEN.deep, GREEN.mid, GREEN.lime][i >> 1], r = TUFT_R * 1.35; b.core([0, 0.02, 0], [r * 0.75, 0.13, r * 0.7], g, 0.32, lo ? 5 : 7).grow(BUSH, [0, 0.05, 0], [r, 0.22, r], g, { keep: lo ? 60 : 9, card: lo ? 3 : 1.7, wall: true, turn: i * 1.3 });
   // A tuft's middle is its origin, so nothing is held above the ground.
   meshes.set(`${id}/${lo ? 'far' : 'near'}`, b.m); line(`${id}/${lo ? 'far' : 'near'}`, b.m.index.length / 3, tuftModel(id, lo).triangles);
 } });
 
-// The city's own beds and hedges (planting/plantingModels.ts): 1 wide and 1 high, tinted by the bed. The widest level and the flowers stay ours.
-for (const id of ['bush0', 'bush1', 'mound', 'hedge'] as const) for (const lod of ['near', 'mid'] as const) {
-  const b = new Bed(0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' ? 4 : 0;
+// The city's own beds and hedges (planting/plantingModels.ts): 1 wide and 1 high, tinted by the bed. The widest level stays ours.
+for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (const lod of ['near', 'mid'] as const) {
+  // The leaves of a flowering mound are always green: its colour is the flowers'.
+  const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
   else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 12 : 3, card: far ? 2.4 : 1.4, turn: t });
+  if (id === 'flower') b.faces(lod);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
 }
 

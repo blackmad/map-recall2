@@ -24,7 +24,7 @@ import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry } from './landmarkKits.js';
 import { houseboatDress, houseboatFormsOn, houseboatLookOn, luma, paneTone, type HouseboatColours } from './houseboatLook.js';
 import { unpackShape, volumesIn, type PackedShape } from './houseboatShape.js';
-import { boatFinish, drawVolumes, placeVolumes, porthole, shrub, sideWall, type VolumeBoat } from './houseboatVolumes.js';
+import { boatFinish, BUSH_LEAF, BUSH_PLAIN, drawVolumes, placeVolumes, porthole, shrub, sideWall, type VolumeBoat } from './houseboatVolumes.js';
 import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
 import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, strut, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
 
@@ -70,7 +70,7 @@ const ARK_DECKS = ['#a5835a', '#8f8a80', '#8f8a80', '#7d7f7b', '#6d5a45', '#5f7a
 const STRIPES = ['#f1ece0', '#f1ece0', '#e0c25a', '#9c3f35', '#2f5f86', '#3f7a5c'], stripeHex = (hull: string, r: number) => r < 0.16 && luma(hull) < 0.6 ? hull : STRIPES[Math.floor(r * 7.1) % STRIPES.length];
 const DOORS = ['#c0392b', '#2f6e4f', '#2d5d8c', '#efc24a', '#3d3d3d', '#7b4a8c'];
 const FLOWERS = ['#e0475a', '#f08a3c', '#e86fa8', '#f4d54a', '#ffffff'];
-const SKYLIGHT = '#b9c7cf', DECK = '#b08a5c', GLASS = '#4d687d', FRAME = '#f7f3ea', GUNWALE = '#f1ece0', LEAF = '#4f8a3c', POT = '#b8643c', PIPE = '#2f2f2f';
+const SKYLIGHT = '#b9c7cf', DECK = '#b08a5c', GLASS = '#4d687d', FRAME = '#f7f3ea', GUNWALE = '#f1ece0', LEAF = BUSH_LEAF, POT = '#b8643c', PIPE = '#2f2f2f';
 const FLAG = ['#ae1c28', '#ffffff', '#21468b'];
 /** Bitumen under a solar array, and a sailing barge's tarred hatch covers. */
 const SOLAR_BED = '#55595d', HATCH_COVER = '#4a3b2c';
@@ -387,7 +387,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   /** A terracotta pot with a shrub, or a flowering one, standing at (a, b) on a surface at z. */
   const plant = (a: number, b: number, z: number, salt: string) => {
     const r = 0.22 + hash(`${id}:${salt}:r`) * 0.08, h = 0.45 + hash(`${id}:${salt}:h`) * 0.35;
-    if (volumes && near) { shrub(sink, fr, a, b, z, r, h, POT, LEAF, hash(`${id}:${salt}:f`) < 0.5 ? pick(FLOWERS, id, `${salt}:c`) : '#6a9f4c'); return; }
+    if (volumes && near) { shrub(sink, fr, a, b, z, r, h, POT, hash(`${id}:${salt}:f`) < 0.5 ? pick(FLOWERS, id, `${salt}:c`) : BUSH_PLAIN); return; }
     box(a - r, a + r, b - r, b + r, z, z + 0.35, null, false, POT);
     const top = hash(`${id}:${salt}:f`) < 0.5 ? pick(FLOWERS, id, `${salt}:c`) : LEAF;
     box(a - r - 0.08, a + r + 0.08, b - r - 0.08, b + r + 0.08, z + 0.35, z + 0.35 + h, top, false, LEAF);

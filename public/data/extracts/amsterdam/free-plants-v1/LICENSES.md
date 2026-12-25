@@ -1,6 +1,6 @@
-# Sources of the plant trial
+# Sources of the free plant models
 
-- `trees.bin`, `trees.webp`: grown with EZ-Tree, https://github.com/dgreenheck/ez-tree, and its leaf pictures (`textures/LICENSE.md` puts them under the
+- `trees.webp`: the leaf pictures of EZ-Tree, https://github.com/dgreenheck/ez-tree, whose code (`src/vendor/ez-tree`) grows the trees (`textures/LICENSE.md` puts them under the
   project's licence; the files are those of npm `@dgreenheck/ez-tree` 1.1.0). No bark picture is used.
 - `fronts.bin`, `fronts.webp`: Stylized Nature MegaKit (standard) by Quaternius, CC0 1.0 (`License_Standard.txt` in the kit),
   https://opengameart.org/content/stylized-nature-megakit

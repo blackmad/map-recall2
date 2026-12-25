@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Free plant models across the city (2026-12-25)
+
+- **Why:** David on hedges and climbers: "plants still look bad"; on window boxes: "those triangle flower windowboxes are still terrible". He chose trees, hedges and
+  bushes for the whole city after a one-street trial. `?freePlants=0` draws our own models again, `=trees` or `=fronts` keeps one half (`freePlants/pack.ts`).
+- **Trees are grown, not downloaded:** EZ-Tree (MIT, `src/vendor/ez-tree`, only its leaf picture is sent, 94 kB) grows 13 shapes for ten kinds while the tree lists load,
+  about 0.2 s in Node (`grownTrees.ts`). The trial's file was 1.4 MB. Each is 1 high and as wide as our own model of its kind, so measured sizes hold.
+- **Fewer triangles than the trial:** every third leaf and half the trunk's sides near, the 36 thickest branches far. On the three fixed rides trees draw 22 to 45 % more
+  triangles a frame than ours did (rider 288,000 to 353,000, behind 164,000 to 239,000, phone 95,000 to 117,000), and none pops (`tree-pops.known.json` raised for this change).
+- **Bushes, hedges, climbers, flower beds, pots:** leaves of Quaternius' Stylized Nature MegaKit (CC0), 0.5 MB, built by `scripts/free-plants/build-fronts.ts`. It has no hedge
+  and no climber; those are its leaves over a clipped box and a thin dark body. Without that body the wall showed through a climber seen from the road.
+- **Window boxes (`housePlants.ts`):** the mesher gives a box eight flat triangles, too few for a flower. They stay in the mesh as a marker: where a chunk of facade parts is
+  installed they are found by colour and shape, folded away, and one instanced draw puts leaves and five-petalled flowers in every box. The plants follow their house when it is
+  lifted or hidden. In the tile round the Amstel (14/8415/5384) 533 of 2,918 buildings have boxes, 1,192 in all. No world recompile is needed. Pots and roof boxes of 1,240
+  generated houseboats go the same way.
+
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut

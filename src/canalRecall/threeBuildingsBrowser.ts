@@ -1,5 +1,6 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { glassCutGlsl } from './signFlush.js';
+import { findBushes, findFlowerBoxes, foldPlants, HousePlants } from './freePlants/housePlants.js';
 import { drapeRange, FRONT_MAX_RAISE_M, pieceBase, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
@@ -557,6 +558,8 @@ export class ThreeBuildings {
   private visible = true;
   private THREE: any;
   private scene: any;
+  /** Real plants in the window boxes and pots of the drawn houses and boats (freePlants/housePlants.ts). */
+  private housePlants: HousePlants | null = null;
   private material: any;
   private renderer: any;
   private camera: any;
@@ -2425,6 +2428,7 @@ export class ThreeBuildings {
   /** A chunk's positions changed: upload, re-measure, grow its tiles; free the CPU copy once nothing is pending. */
   private settleGroundLift(entry: { mesh: any }, attribute: any, lift: GroundLift): void {
     attribute.needsUpdate = true;
+    this.housePlants?.follow(entry.mesh);
     // The draped feet's v moved with them (lane F): upload the uv too, and let its copy go with the positions'.
     const uv = entry.mesh?.geometry?.getAttribute('uv');
     if (uv?.array) { uv.needsUpdate = true; if (!lift.pending.size && !KEEP_VERTS) uv.onUpload(function (this: any) { this.array = null; }); }
@@ -2643,6 +2647,8 @@ export class ThreeBuildings {
     // three.js uploads a new mesh, then computes its bounding sphere to sort it.
     // With `position` already freed that throws inside MapLibre's frame and the
     // whole map flashes once per new chunk, so measure while the array exists.
+    const plants = !HousePlants.on() ? [] : key.startsWith(EXTRAS_PREFIX) ? findFlowerBoxes(chunk.positions, chunk.tints) : isNearBoatKey(key) ? findBushes(chunk.positions, chunk.tints) : [];
+    foldPlants(chunk.positions, plants);
     const sphere = boundingSphereOf(chunk.positions);
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(...sphere.center), sphere.radius);
     const mesh = new THREE.Mesh(geometry, recordMaterial ?? this.material);
@@ -2673,6 +2679,7 @@ export class ThreeBuildings {
       mesh.customDepthMaterial = this.depthMaterial;
     }
     if (key.startsWith(BOAT_PREFIX)) mesh.position.z = this.waterLevel;
+    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); })).plant(mesh, plants);
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
     if (key.startsWith('near:')) this.nearTilesDirty = true;
@@ -2713,7 +2720,7 @@ export class ThreeBuildings {
       attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) || entry.mesh.userData.boatFar && this.installedNearBoatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
       touched = true;
     }
-    if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; }
+    if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; this.housePlants?.follow(entry.mesh); }
   }
 
   /**
@@ -2871,7 +2878,7 @@ export class ThreeBuildings {
   }
 
   private disposeMesh(mesh: any): void {
-    this.scene?.remove(mesh); disposeTiles(mesh); mesh.geometry.dispose();
+    this.scene?.remove(mesh); this.housePlants?.drop(mesh); disposeTiles(mesh); mesh.geometry.dispose();
     // F1: a record chunk's rows and material clone go with it.
     const rk = mesh.userData?.recordKey;
     if (rk) { this.facadeRecords?.free(rk); mesh.userData.recordKey = undefined; if (mesh.material?.userData?.facadeRecordUniforms) mesh.material.dispose?.(); }

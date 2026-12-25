@@ -2,6 +2,82 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Real flowers in the window boxes",
+      "text": "Window boxes on houses all over the city now hold leaves and five-petalled flowers instead of flat coloured triangles. The pots and flower boxes on most houseboats got the same plants.",
+      "where": [
+        4.903436,
+        52.372439
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-window-boxes-before.jpg",
+          "alt": "A window box with flat orange triangles for flowers",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.56,
+              0.18,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-window-boxes-after.jpg",
+          "alt": "The same window box full of leaves and orange flowers",
+          "caption": "Nieuwe Ridderstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Fuller trees, hedges and bushes",
+      "text": "Trees, clipped hedges, bushes and climbers have new shapes across the whole city: branches you can see between the leaves, hedges that are leafy all round, and rounder bushes.",
+      "where": [
+        4.9617227,
+        52.3844274
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hedges-before.jpg",
+          "alt": "A dark box hedge with loose square leaves",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hedges-after.jpg",
+          "alt": "A hedge covered in small leaves, with leafy bushes opposite",
+          "caption": "Schellingwouderdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-trees-before.jpg",
+          "alt": "Trees with crowns of large flat clumps",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-trees-after.jpg",
+          "alt": "Trees with visible branches and separate leaves",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",

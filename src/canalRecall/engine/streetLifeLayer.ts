@@ -23,7 +23,7 @@ import { HANGING_LIGHTS_EXTRACT, decodeLights } from '../hangingLights/extract';
 import { lightMesh } from '../hangingLights/models';
 import { ROAD_COVERS_EXTRACT, coverMesh, decodeCovers } from '../roadCovers/extract';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
-import { KEEP_NORMAL, loadPack, plantTrialOn, type TrialMesh, type TrialPack } from '../plantTrial/trial';
+import { KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantMesh, type PlantPack } from '../freePlants/pack';
 
 const W = () => globalThis as any;
 function flagOn(name: string, env: string, kill: string, dflt: boolean): boolean {
@@ -46,8 +46,8 @@ export interface StreetSet {
   name: string; extract: string; order: number; roughness: number;
   /** Draw all items as one mesh: fewer draws where few items share a model. */
   merged?: boolean;
-  /** `?plantTrial=fronts` (plantTrial/trial.ts, off by default): its plants take the shapes and picture of the trial extract. */
-  trial?: boolean;
+  /** Its plants take the shapes and picture of the free models (freePlants/pack.ts). */
+  freePlants?: boolean;
   /** Lies flat on the ground: drawn over the surface it is in. */
   flat?: boolean;
   /** A touch screen keeps fewer. */
@@ -66,12 +66,12 @@ export const PARKED_CARS: StreetSet = {
   shade: m => { const s = CAR_SHAPES[m as CarModelId]; return [s.length, s.width, 0]; },
 };
 export const FRONT_GREENS: StreetSet = {
-  name: 'front-greens', extract: FRONT_GREENS_EXTRACT, trial: true, order: 35, roughness: 0.85, merged: true, lift: SIDEWALK_TOP,
+  name: 'front-greens', extract: FRONT_GREENS_EXTRACT, freePlants: true, order: 35, roughness: 0.85, merged: true, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 26 }, touch: { radius: 75, fade: 55, near: 14 } },
   decode: decodeGreens, mesh: (m, lo) => greenModel(m as GreenModelId, lo), shade: m => GREEN_SHADE[m as GreenModelId],
 };
 export const FRONT_LEAVES: StreetSet = {
-  name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, trial: true, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
+  name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, freePlants: true, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 22 }, touch: { radius: 70, fade: 50, near: 12 } },
   decode: decodeLeaves, mesh: (m, lo) => tuftModel(m as Tuft, lo),
 };
@@ -97,7 +97,7 @@ export const ROAD_COVERS: StreetSet = {
   decode: decodeCovers, mesh: coverMesh,
 };
 export const MIN_ZOOM = 16;
-/** The trial picture's last texel is white: what our own models point at. */
+/** The free plants' picture's last texel is white: what our own models point at. */
 const WHITE_UV = 0.999;
 export const REBUILD_M = 15;
 
@@ -121,7 +121,7 @@ export class StreetLifeLayer {
   private meshes: any[] = []; private culls: InstanceCull[] = [];
   private readonly rider: { value: any }; private builtAt: [number, number] | null = null; private suspended = false;
   private groundBase: ((p: [number, number]) => number | undefined) | null = null;
-  private pack: TrialPack | null = null; private map: any = null;
+  private pack: PlantPack | null = null;
   private readonly wait = new GroundWait(() => { this.rebuilds.request('ground'); this.cameraMap.triggerRepaint?.(); });
   private readonly rebuilds: RebuildCoalescer; private readonly clip: any; private readonly frustum: any;
 
@@ -141,7 +141,7 @@ export class StreetLifeLayer {
     if (!extractPath.endsWith('/amsterdam')) return;
     try {
       this.base = `${extractPath}/${this.set.extract}`;
-      if (this.set.trial && plantTrialOn('fronts')) this.pack ??= await loadPack(extractPath, 'fronts');
+      if (this.set.freePlants && freePlantsOn('fronts')) this.pack ??= await loadPack(extractPath);
       const res = await fetch(new URL(`${this.base}/index.json`, location.href));
       if (!res.ok) return;
       const index = await res.json() as { version: number; tiles: string[] };
@@ -156,7 +156,7 @@ export class StreetLifeLayer {
   remove(): void {
     this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.wait.cancel(); this.clear();
     for (const g of this.geometries.values()) g.dispose(); this.geometries.clear();
-    this.patch?.dispose(); this.material?.dispose(); this.patchMaterial?.dispose(); this.map?.dispose(); this.map = null; this.patch = this.material = this.patchMaterial = null;
+    this.patch?.dispose(); this.material?.dispose(); this.patchMaterial?.dispose(); this.patch = this.material = this.patchMaterial = null;
   }
 
   private local(lng: number, lat: number): [number, number] {
@@ -207,8 +207,8 @@ export class StreetLifeLayer {
     return all;
   }
   private clear(): void { for (const m of this.meshes) { this.scene.remove(m); if (m.userData.merged) m.geometry.dispose(); else m.dispose?.(); } this.meshes = []; this.culls = []; }
-  /** The item's shape: the trial's where it has one, else our own (whose texture coordinate is the picture's white corner). */
-  private shape(id: string, lo: boolean): CarMesh & { uvs?: Float32Array } { const t: TrialMesh | undefined = this.pack?.meshes.get(`${id}/${lo ? 'far' : 'near'}`); return t ?? this.set.mesh(id, lo); }
+  /** The item's shape: the free model's where it has one, else our own (whose texture coordinate is the picture's white corner). */
+  private shape(id: string, lo: boolean): CarMesh & { uvs?: Float32Array } { const t: PlantMesh | undefined = this.pack?.meshes.get(`${id}/${lo ? 'far' : 'near'}`); return t ?? this.set.mesh(id, lo); }
   private uvsOf(m: CarMesh & { uvs?: Float32Array }): Float32Array { return m.uvs ?? new Float32Array(m.positions.length / 3 * 2).fill(WHITE_UV); }
   private geometry(id: string, lo: boolean): any {
     const key = `${id}${lo ? '-lo' : ''}`, hit = this.geometries.get(key); if (hit) return hit;
@@ -221,7 +221,6 @@ export class StreetLifeLayer {
   private materials(THREE: any): void {
     if (this.material) return;
     const { radius, fade } = this.range, pack = this.pack;
-    if (pack) this.map = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 4, colorSpace: THREE.SRGBColorSpace, needsUpdate: true });
     const dither = (m: any, key: string, paint: boolean) => {
       m.onBeforeCompile = (s: any) => {
         s.uniforms.uItemRider = this.rider;
@@ -239,7 +238,7 @@ export class StreetLifeLayer {
       m.customProgramCacheKey = () => key;
       return m;
     };
-    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: this.map, alphaTest: 0.4, side: THREE.DoubleSide } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-trial' : ''}`, true);
+    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: packTexture(THREE, pack), alphaTest: 0.4, side: THREE.DoubleSide } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-kit' : ''}`, true);
     this.patchMaterial = dither(new THREE.MeshBasicMaterial({ color: '#0c0d10', transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), `canal-street-life-patch-${radius}-${fade}`, false);
     // The patch: dark under the body, gone a hand's breadth outside it (alpha in the vertex colour).
     const inner = 0.40, outer = 0.60, pos: number[] = [], col: number[] = [], ring = (s: number): [number, number][] => [[-s, -s], [s, -s], [s, s], [-s, s]];

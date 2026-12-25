@@ -1,0 +1,94 @@
+/**
+ * The crowns of the leafy trees, grown in the browser by EZ-Tree (MIT, Daniel Greenheck; src/vendor/ez-tree): a tree is a
+ * preset and a seed, so only its leaf picture is downloaded. `treeModels.ts` still decides everything else: every grown
+ * tree is 1 high and as wide as our own model of that kind, so an instance keeps its measured size.
+ * Pure: three.js is used for its arithmetic only.
+ */
+import { loadPreset, Tree } from '../../vendor/ez-tree/index.js';
+import type { PlantMesh } from './pack.ts';
+
+/** Where a kind's leaf stands in `trees.webp`, two cells side by side. The last corner is white, for bark. */
+export const LEAF_CELL = { ash: 0, oak: 1 } as const;
+const BARK_UV = 0.999;
+type Kind = { preset: string; leaf: keyof typeof LEAF_CELL; /** One a shape. */ seeds: number[]; /** Half the crown's width of our own near and far model, which nine leaves in ten stay inside. */ wide: [number, number]; /** Linear RGB, as our own model has it. */ bark: [number, number, number] };
+const BROWN: Kind['bark'] = [0.133, 0.095, 0.053];
+/** What stands in for each of our kinds. The palm, fir, weeping, pruned, globe and trained trees keep our own. */
+export const KINDS: Record<string, Kind> = {
+  elm: { preset: 'Ash Medium', leaf: 'ash', seeds: [36330, 11], wide: [0.27, 0.301], bark: BROWN },
+  plane: { preset: 'Oak Large', leaf: 'oak', seeds: [23399, 12], wide: [0.322, 0.348], bark: [0.275, 0.262, 0.175] },
+  round: { preset: 'Oak Medium', leaf: 'ash', seeds: [35729, 13], wide: [0.265, 0.299], bark: BROWN },
+  dome: { preset: 'Ash Medium', leaf: 'oak', seeds: [21], wide: [0.251, 0.274], bark: [0.153, 0.122, 0.08] },
+  airy: { preset: 'Ash Small', leaf: 'ash', seeds: [31], wide: [0.274, 0.3], bark: [0.162, 0.122, 0.072] },
+  spread: { preset: 'Oak Large', leaf: 'oak', seeds: [41], wide: [0.351, 0.385], bark: [0.114, 0.091, 0.058] },
+  cone: { preset: 'Aspen Medium', leaf: 'ash', seeds: [51], wide: [0.208, 0.23], bark: BROWN },
+  column: { preset: 'Aspen Medium', leaf: 'ash', seeds: [61], wide: [0.137, 0.166], bark: BROWN },
+  upright: { preset: 'Aspen Medium', leaf: 'ash', seeds: [71], wide: [0.196, 0.223], bark: [0.147, 0.12, 0.08] },
+  birch: { preset: 'Aspen Medium', leaf: 'ash', seeds: [81], wide: [0.19, 0.209], bark: [0.687, 0.694, 0.558] },
+};
+/** Between EZ-Tree's own second and third level near, past the third far off: fewer, larger leaves. */
+const DETAIL = {
+  near: { sectionStride: 4, segmentFactor: 0.5, leafStride: 3, leafScale: 1.65 },
+  far: { sectionStride: 12, segmentFactor: 0.25, leafStride: 6, leafScale: 2.6, billboard: 'single' },
+} as const;
+/** The far model carries this many of the thickest branches: the leaves hide the rest. */
+const FAR_BRANCHES = 36;
+type Lod = keyof typeof DETAIL;
+
+/** Every shape that is grown: `elm-0`, `elm-1`, ... */
+export const GROWN: readonly string[] = Object.entries(KINDS).flatMap(([kind, k]) => k.seeds.map((_, i) => `${kind}-${i}`));
+const grown = new Map<string, Record<Lod, PlantMesh>>();
+
+/** A shape's two models, grown the first time (some 10-20 ms) and kept. */
+export function grow(shape: string): Record<Lod, PlantMesh> {
+  const known = grown.get(shape); if (known) return known;
+  const [kind, at] = shape.split('-'), k = KINDS[kind], tree = new Tree();
+  tree.options.copy(loadPreset(k.preset)); tree.options.seed = k.seeds[Number(at)]; tree.options.branch.radius[0] *= 0.6;
+  // No levels: the skeleton alone, meshed below as we want it.
+  tree.generateLODs([]);
+  const near = meshOf(tree, kind, 'near');
+  tree.skeleton.branches.sort((a, b) => b.baseRadius - a.baseRadius).splice(FAR_BRANCHES);
+  const both = { near, far: meshOf(tree, kind, 'far') };
+  grown.set(shape, both); return both;
+}
+
+/** The grown model of one of our tree models (`tree-elm-2`), or null: that one stays our own. */
+export function grownTree(key: string, lod: string): PlantMesh | null {
+  const [, kind, variant] = key.split('-'), k = KINDS[kind];
+  return k && (lod === 'near' || lod === 'far') ? grow(`${kind}-${Number(variant) % k.seeds.length}`)[lod] : null;
+}
+
+/** The value nine in ten stay under. */
+const ninth = (n: number, at: (i: number) => number): number => Float32Array.from({ length: n }, (_, i) => at(i)).sort()[Math.floor(n * 0.9)];
+
+function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
+  const k = KINDS[kind], { branches, leaves } = tree.createGeometry(DETAIL[lod]), leaf = LEAF_CELL[k.leaf], wood = k.bark;
+  const at = leaves.attributes.position;
+  let top = 0, low = Infinity; for (let i = 0; i < at.count; i++) { top = Math.max(top, at.getY(i)); low = Math.min(low, at.getY(i)); }
+  low /= top;
+  // As wide as our own; the trunk is squeezed or widened with the crown.
+  const side = k.wide[lod === 'near' ? 0 : 1] / ninth(at.count, i => Math.hypot(at.getX(i), at.getZ(i)));
+  const corners = branches.index!.count + leaves.index!.count;
+  const out: PlantMesh = { positions: new Float32Array(3 * corners), normals: new Float32Array(3 * corners), colours: new Float32Array(3 * corners), bark: new Float32Array(corners), uvs: new Float32Array(2 * corners), triangles: corners / 3 };
+  const { positions: P, normals: N, colours: C, uvs: U } = out;
+  let c = 0;
+  for (const g of [branches, leaves]) {
+    const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv, index = g.index!;
+    for (let j = 0; j < index.count; j++, c++) {
+      // y is up there, z is up here.
+      const i = index.getX(j), x = p.getX(i) * side, y = -p.getZ(i) * side, z = p.getY(i) / top, l = Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) || 1;
+      P[3 * c] = x; P[3 * c + 1] = y; P[3 * c + 2] = Math.max(0, z);
+      N[3 * c] = n.getX(i) / l; N[3 * c + 1] = -n.getZ(i) / l; N[3 * c + 2] = n.getY(i) / l;
+      if (g === branches) {
+        const s = 1 - 0.35 * Math.min(1, Math.max(0, (z - 0.3) / 0.4));
+        C[3 * c] = wood[0] * s; C[3 * c + 1] = wood[1] * s; C[3 * c + 2] = wood[2] * s; out.bark[c] = 1; U[2 * c] = U[2 * c + 1] = BARK_UV;
+        continue;
+      }
+      // Shade as our own crowns have it: light and warm on top and outside, dark and cool below and within.
+      const up = (z - low) / (1 - low), outer = Math.min(1, Math.hypot(x, y) / (0.25 * (1 + up)) + up * 0.6), s = (0.74 + 0.5 * up) * (0.72 + 0.4 * outer);
+      C[3 * c] = s * (0.9 + 0.16 * up); C[3 * c + 1] = s * 1.04; C[3 * c + 2] = s * (1.04 - 0.2 * up);
+      U[2 * c] = (leaf + 0.01 + 0.98 * uv.getX(i)) / 2; U[2 * c + 1] = 1 - (0.01 + 0.98 * uv.getY(i));
+    }
+  }
+  branches.dispose(); leaves.dispose();
+  return out;
+}

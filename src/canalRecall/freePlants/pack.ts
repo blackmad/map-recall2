@@ -1,19 +1,18 @@
 /**
- * The trial of free plant models (2026-12-25), off unless asked: `?plantTrial=1`, or `=trees` / `=fronts` for one half.
- * Trees grown by EZ-Tree (MIT, Daniel Greenheck) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the
- * place of our own models at the same spots and sizes. Off, nothing is fetched. scripts/plant-trial/ writes the extract.
- * Pure but for `loadPack`, which fetches.
+ * The free plant models, on since 2026-12-25; `?freePlants=0` draws our own again, `=trees` or `=fronts` keeps one half.
+ * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
+ * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
  */
-export const PLANT_TRIAL_EXTRACT = 'plant-trial-v1';
-export type TrialPart = 'trees' | 'fronts';
-export function plantTrialOn(part: TrialPart, search?: string, g: any = globalThis): boolean {
+export const FREE_PLANTS_EXTRACT = 'free-plants-v1';
+export type PlantPart = 'trees' | 'fronts';
+export function freePlantsOn(part: PlantPart, search?: string, g: any = globalThis): boolean {
   let v: string | null = null;
-  try { v = new URLSearchParams(search ?? g.location?.search ?? '').get('plantTrial'); } catch { /* no page */ }
-  return v === '1' || v === part;
+  try { v = new URLSearchParams(search ?? g.location?.search ?? '').get('freePlants'); } catch { /* no page */ }
+  return v !== '0' && (v !== 'trees' && v !== 'fronts' || v === part);
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */
-export interface TrialMesh { positions: Float32Array; normals: Float32Array; colours: Float32Array; bark: Float32Array; uvs: Float32Array; triangles: number }
+export interface PlantMesh { positions: Float32Array; normals: Float32Array; colours: Float32Array; bark: Float32Array; uvs: Float32Array; triangles: number }
 /** As stored: corners shared between triangles. */
 export interface IndexedMesh { positions: number[]; normals: number[]; colours: number[]; bark: number[]; uvs: number[]; index: number[] }
 interface Entry { name: string; vertices: number; indices: number; scale: number }
@@ -45,11 +44,11 @@ export function encodePack(meshes: ReadonlyMap<string, IndexedMesh>): Uint8Array
   return out;
 }
 
-export function decodePack(bytes: Uint8Array): Map<string, TrialMesh> {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), headed = view.getUint32(0, true), out = new Map<string, TrialMesh>();
+export function decodePack(bytes: Uint8Array): Map<string, PlantMesh> {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), headed = view.getUint32(0, true), out = new Map<string, PlantMesh>();
   let at = 4 + headed;
   for (const { name, vertices: n, indices, scale } of JSON.parse(new TextDecoder().decode(bytes.subarray(4, at))) as Entry[]) {
-    const m: TrialMesh = { positions: new Float32Array(3 * indices), normals: new Float32Array(3 * indices), colours: new Float32Array(3 * indices), bark: new Float32Array(indices), uvs: new Float32Array(2 * indices), triangles: indices / 3 };
+    const m: PlantMesh = { positions: new Float32Array(3 * indices), normals: new Float32Array(3 * indices), colours: new Float32Array(3 * indices), bark: new Float32Array(indices), uvs: new Float32Array(2 * indices), triangles: indices / 3 };
     for (let k = 0; k < indices; k++) {
       const v = view.getUint16(at + n * STRIDE + 2 * k, true);
       for (let q = 0; q < 3; q++) {
@@ -65,15 +64,31 @@ export function decodePack(bytes: Uint8Array): Map<string, TrialMesh> {
   return out;
 }
 
-export interface TrialPack { meshes: Map<string, TrialMesh>; picture: ImageBitmap }
-/** `trees` or `fronts` of the extract: its shapes and its one picture. Null (with a warning) when it cannot be read: our own models stay. */
-export async function loadPack(root: string, part: TrialPart): Promise<TrialPack | null> {
+export interface PlantPack { meshes: Map<string, PlantMesh>; picture: ImageBitmap }
+const file = (root: string, name: string): Promise<Response> => fetch(new URL(`${root}/${FREE_PLANTS_EXTRACT}/${name}`, location.href)).then(r => { if (!r.ok) throw new Error(`${name} ${r.status}`); return r; });
+/** A part's one picture. Null (with a warning) when it cannot be read: our own models stay. */
+export async function loadPicture(root: string, part: PlantPart): Promise<ImageBitmap | null> {
+  // `colorSpaceConversion`, `premultiplyAlpha`: the leaf's clear edge keeps its green.
+  try { return await createImageBitmap(await (await file(root, `${part}.webp`)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }
+  catch (error) { console.warn(`Free plants (${part}) unavailable; drawing our own.`, error); return null; }
+}
+/** The plants at the fronts and in the parks: shapes and picture, or null as above. */
+export const loadPack = (root: string): Promise<PlantPack | null> => { let p = packs.get(root); if (!p) packs.set(root, p = readPack(root)); return p; };
+/** Read once a page: several layers draw from it. */
+const packs = new Map<string, Promise<PlantPack | null>>();
+async function readPack(root: string): Promise<PlantPack | null> {
   try {
-    const at = (file: string) => fetch(new URL(`${root}/${PLANT_TRIAL_EXTRACT}/${file}`, location.href)).then(r => { if (!r.ok) throw new Error(`${file} ${r.status}`); return r; });
-    const [shapes, image] = await Promise.all([at(`${part}.bin`).then(r => r.arrayBuffer()), at(`${part}.webp`).then(r => r.blob())]);
-    // `colorSpaceConversion`, `premultiplyAlpha`: the leaf's clear edge keeps its green.
-    return { meshes: decodePack(new Uint8Array(shapes)), picture: await createImageBitmap(image, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) };
-  } catch (error) { console.warn('Plant trial unavailable.', error); return null; }
+    const [shapes, picture] = await Promise.all([file(root, 'fronts.bin').then(r => r.arrayBuffer()), loadPicture(root, 'fronts')]);
+    return picture && { meshes: decodePack(new Uint8Array(shapes)), picture };
+  } catch (error) { console.warn('Free plants (fronts) unavailable; drawing our own.', error); return null; }
+}
+
+const textures = new WeakMap<PlantPack, any>();
+/** The pack's one texture, shared by every layer that draws from it: never dispose it. */
+export function packTexture(THREE: any, pack: PlantPack): any {
+  let t = textures.get(pack);
+  if (!t) textures.set(pack, t = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 4, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }));
+  return t;
 }
 
 /** Both sides of a leaf are lit as the crown it hangs in: three.js turns a back face's normal round, which blackens half the leaves. */
