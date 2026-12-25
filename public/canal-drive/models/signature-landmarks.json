@@ -118187,18 +118187,18 @@
       "bytes": 344084,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "6eb623a7a59dfa11",
+        "sourceHash": "32627f78d3bde686",
         "buildVersion": 2,
-        "bytes": 148372,
-        "triangles": 7389,
-        "lod1SourceHash": "8ad5ebcba5f90106"
+        "bytes": 149336,
+        "triangles": 7415,
+        "lod1SourceHash": "62d3d151f99b0a49"
       },
       "lod2": {
-        "sourceHash": "6eb623a7a59dfa11",
+        "sourceHash": "32627f78d3bde686",
         "buildVersion": 6,
-        "bytes": 16220,
-        "triangles": 461,
-        "lod1SourceHash": "8ad5ebcba5f90106"
+        "bytes": 16336,
+        "triangles": 465,
+        "lod1SourceHash": "62d3d151f99b0a49"
       }
     },
     "de-ateliers": {
