@@ -42,7 +42,7 @@ export type Column = {
 export type Item = {t: number; w: number; y: [number, number]; /** `loggia`: a recess with glazing at its back and a rail; `balcony`: glazing to the floor behind a slab with a rail; `bay`: a glazed
    * box standing `deep` out of the wall; `hollow`: a recess with a bare back */
   kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number; /** an arched head: its rise in metres */ arch?: number;
-  /** a French-window rail across the opening's foot, just before the wall: its kind, colour and height */ guard?: [RailKind, Col, number]};
+  /** a French-window rail across the opening's foot, just before the wall: its kind, colour and height; with a fourth number it stands between the jambs, that far in */ guard?: [RailKind, Col, number, number?]};
 export type Design = Omit<Glaze, 'cols'> & {
   wall: Col;
   /** finished floors, ground first; the last entry is the underside of the parapet zone */ floors: number[];
@@ -199,7 +199,7 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
   for (let i = 0; i + 1 < cuts.length; i++) faces.push(face(F, cuts[i], cuts[i + 1], colourAt((cuts[i] + cuts[i + 1]) / 2)));
   for (const h of holes) {
     const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift', 'arch', 'guard'].includes(k)))};
-    if (h.guard) { const [k, c, hh] = h.guard; later.push(() => rail(b, F, t0 - 0.05, t1 + 0.05, h.y[0], 0.07, k, c, false, hh)); }
+    if (h.guard) { const [k, c, hh, into] = h.guard; later.push(() => into ? rail(b, F, t0 + 0.01, t1 - 0.01, h.y[0], -into, k, c, false, hh) : rail(b, F, t0 - 0.05, t1 + 0.05, h.y[0], 0.07, k, c, false, hh)); }
     const on = faces.filter(f => h.y[0] < f.y1 - 1e-6 && h.y[1] > f.y0 + 1e-6);
     // an opening over a colour change is cut in the wall of the zone that holds most of it, and only the hole in the others
     const main = on.slice().sort((p, q) => Math.min(q.y1, h.y[1]) - Math.max(q.y0, h.y[0]) - (Math.min(p.y1, h.y[1]) - Math.max(p.y0, h.y[0])))[0];
