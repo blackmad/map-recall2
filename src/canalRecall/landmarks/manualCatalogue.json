@@ -15979,8 +15979,6 @@
   },
   {
     "id": "pathe-de-munt",
-    "status": "held",
-    "heldReason": "Facade rebuilt as folded brick planes, entrance slot and PATHÉ blade (2026-10-09); held until the user reviews artifacts/landmark-lanes/pathe-de-munt/contact.png.",
     "name": "Pathé de Munt",
     "landmarkId": "extract_landmarks_257271103",
     "modelUrl": "./models/pathe-de-munt.glb",
@@ -16008,7 +16006,7 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "greyBrick": "#9a9893",
+      "greyBrick": "#74675b",
       "slate": "#5e5f61",
       "white": "#eceeec",
       "glass": "#4f6670",
@@ -16022,7 +16020,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Path%C3%A9_de_Munt",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free model. Massing: BAG pand 0363100012179384 with 3DBAG LoD2.2 roof faces. Vijzelstraat frontage authored from the rectified 2022 municipal panorama: stepped sloping-top grey-brick blocks, triangular facets folding from the 17.3 m parapet into the recess, a warm-lit glazed entrance slot, poster cases, rows of point lights and the vertical PATHÉ blade sign. No imported mesh or photo textures."
+      "modifications": "Original texture-free model on the BAG footprint (3DBAG LoD2.2 roof faces): the brick street wall that leans back over the entrance, the two brick fins, lit slits, posters and the vertical Pathé sign. Street front measured from municipal panoramas of 2019 and 2022. No imported mesh or photo textures."
     },
     "buildingFootprint": {
       "type": "Polygon",

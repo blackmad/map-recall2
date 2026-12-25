@@ -28033,8 +28033,6 @@
     },
     "pathe-de-munt": {
       "id": "pathe-de-munt",
-      "status": "held",
-      "heldReason": "Facade rebuilt as folded brick planes, entrance slot and PATHÉ blade (2026-10-09); held until the user reviews artifacts/landmark-lanes/pathe-de-munt/contact.png.",
       "name": "Pathé de Munt",
       "landmarkId": "extract_landmarks_257271103",
       "modelUrl": "./models/pathe-de-munt.glb",
@@ -28062,7 +28060,7 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "greyBrick": "#9a9893",
+        "greyBrick": "#74675b",
         "slate": "#5e5f61",
         "white": "#eceeec",
         "glass": "#4f6670",
@@ -28076,7 +28074,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Path%C3%A9_de_Munt",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free model. Massing: BAG pand 0363100012179384 with 3DBAG LoD2.2 roof faces. Vijzelstraat frontage authored from the rectified 2022 municipal panorama: stepped sloping-top grey-brick blocks, triangular facets folding from the 17.3 m parapet into the recess, a warm-lit glazed entrance slot, poster cases, rows of point lights and the vertical PATHÉ blade sign. No imported mesh or photo textures."
+        "modifications": "Original texture-free model on the BAG footprint (3DBAG LoD2.2 roof faces): the brick street wall that leans back over the entrance, the two brick fins, lit slits, posters and the vertical Pathé sign. Street front measured from municipal panoramas of 2019 and 2022. No imported mesh or photo textures."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -28196,8 +28194,8 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -9.253358840942383,
-          -5.7220457705398076e-8,
+          -9.26045036315918,
+          0,
           -13.612000465393066
         ],
         "max": [
@@ -28211,21 +28209,26 @@
           4.8934706,
           52.3664519
         ],
-        "altitudeMetres": -5.7220457705398076e-8,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 114.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 46.4483585357666,
-        "heightMetres": 24.27499967575073,
+        "widthMetres": 46.4554500579834,
+        "heightMetres": 24.274999618530273,
         "depthMetres": 40.11100101470947,
         "depthCoverage": 1.0032766636995867
       },
-      "triangles": 1343,
-      "bytes": 57176,
+      "triangles": 3030,
+      "bytes": 76932,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true
+      "lod1": {
+        "sourceHash": "72d51fb8881a51d2",
+        "buildVersion": 2,
+        "bytes": 50656,
+        "triangles": 1023
+      }
     },
     "houseboat-museum": {
       "id": "houseboat-museum",

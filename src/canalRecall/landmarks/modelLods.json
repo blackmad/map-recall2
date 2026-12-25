@@ -20298,5 +20298,11 @@
    "bytes": 11028,
    "triangles": 405
   }
+ },
+ "pathe-de-munt": {
+  "sourceHash": "72d51fb8881a51d2",
+  "buildVersion": 2,
+  "bytes": 50656,
+  "triangles": 1023
  }
 }

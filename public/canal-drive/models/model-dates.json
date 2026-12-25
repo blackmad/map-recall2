@@ -15007,8 +15007,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
-      "updatedAt": "2026-12-25T11:31:34.831Z",
-      "version": "3e463ef0d25b9838",
+      "updatedAt": "2026-12-25T16:33:14.672Z",
+      "version": "72d51fb8881a51d2",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -22789,6 +22789,11 @@
     "modern-zaandijkstraat.lod2": {
       "updatedAt": "2026-12-25T11:31:30.506Z",
       "version": "93fc6449b56a5e5c",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod1": {
+      "updatedAt": "2026-12-25T16:29:36.632Z",
+      "version": "74f403e4cb72d5cd",
       "dateSource": "asset-update"
     }
   }
