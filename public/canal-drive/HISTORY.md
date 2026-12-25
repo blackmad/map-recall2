@@ -17,6 +17,8 @@
 - **Ransdorp:** the kit came from an OpenStreetMap outline as well as from the register, so the model also hides that way (`extraSuppressOsmIds`).
 - **Weesp, far away:** some 400 loose stones on the buttresses kept the far model at 8,300 triangles. The builder has a `plain` version of itself (flat glass, no
   stones) that is saved as the source of the far models (`lod1-sources/`): 19 KB, and the windows and lantern read better than before.
+- **Sloping streets:** `deepFoot` (`flat-block-kit.ts`) takes walls that end at the pavement 0.46 m further down. Without it the churches of Ransdorp and Nieuwendammerdijk 437
+  stood 0.2 and 0.4 m above the low end of their street (`check:hovering-models` counts 0 such models again).
 - **Not on any photo, so inferred:** the south aisle of the Laurenskerk stands behind trees and repeats the bays of the north one; the inner yards of the schools; three
   small dormers in the yard of the Fons Vitae are left out.
 

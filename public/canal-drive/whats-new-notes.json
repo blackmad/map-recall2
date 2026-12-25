@@ -117,21 +117,21 @@
       "images": [
         {
           "src": "whats-new/2026-12-25-fons-vitae-before.jpg",
-          "alt": "A brown office front with wide dark windows close to the pavement",
-          "caption": "Side street of the Reijnier Vinkeleskade — Before",
+          "alt": "A brown office front with wide bands of dark glass behind a hedge",
+          "caption": "Front of the Fons Vitae Lyceum — Before",
           "guard": {
             "target": [
-              0.2,
               0,
-              0.6,
-              0.6
+              0,
+              0.88,
+              0.56
             ]
           }
         },
         {
           "src": "whats-new/2026-12-25-fons-vitae-after.jpg",
-          "alt": "A glass entrance hall with white posts between two brick wings",
-          "caption": "Side street of the Reijnier Vinkeleskade — After"
+          "alt": "A brick school with white small-paned windows, gold letters and an entrance porch behind the same hedge",
+          "caption": "Front of the Fons Vitae Lyceum — After"
         },
         {
           "src": "whats-new/2026-12-25-varenweg-before.jpg",
