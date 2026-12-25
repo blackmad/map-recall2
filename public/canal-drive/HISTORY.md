@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Eight blocks inside the size budget again (2026-12-25)
+
+- The new windows took eight landmarks 1 to 7 % over 500 KB or 40,000 triangles. No limit is raised for them: `NORMAL8_IDS` stores their face directions in 8 bits (about 14 % smaller),
+  and `buriedCaps.ts` leaves out the end caps of glazing bars that lie against the rail above, 3,288 to 4,206 triangles on three housing blocks.
+- 96 drawn views, old against new: at most 0.005 % of the pixels differ. Try both on the next model that goes over, before asking for a higher limit.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end

@@ -537,6 +537,7 @@ import {buildKinderkookkafe} from './kinderkookkafe-builder';
 import {buildBetaBoulders} from './beta-boulders-builder';
 import {buildWillemDeZwijgerFrontage} from './willem-de-zwijger-frontage-builder';
 import {buildKesbeke, buildKesbekeShop} from './kesbeke-builder';
+import {buriedCaps} from '../../src/canalRecall/landmarks/buriedCaps';
 import {graphicProtectionBounds, splitGraphicSupportGeometry, quantizeOrdinaryMesh} from './selective-position-precision';
 import {buildKlimmuurCentraal} from './klimmuur-centraal-builder';
 import {buildKeithHaringMural} from './keith-haring-mural-builder';
@@ -1322,7 +1323,7 @@ function snapPartOpenings(id:string){
 }
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
-const NORMAL8_IDS=new Set<string>([]);
+const NORMAL8_IDS=new Set<string>(['american-hotel','diamantbuurt-amsteldijk','harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','hoofdbureau-elandsgracht','olympisch-stadion','westerdoksdijk-215']);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
 const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
@@ -1360,6 +1361,20 @@ for(const g of BERLAGE_SPREEUWEN_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of EPEN_VOGELBUURT_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of ['kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat'])THIN_SLIVER_IDS.add(g);
 for(const g of ['sportstraat-gratama-west','sportstraat-gratama-noord','sportstraat-gratama-oost','theseusstraat-gratama-noord','theseusstraat-gratama-zuid'])THIN_SLIVER_IDS.add(g);
+// Blocks over 40,000 triangles leave out the caps of their glazing bars that lie against the rail above (buriedCaps.ts): no picture changes.
+const BURIED_CAP_IDS=new Set(['diamantbuurt-amsteldijk','harmoniehof-noord','harmoniehof-zuid']);
+function dropBuriedCaps(id:string){
+ if(!BURIED_CAP_IDS.has(id))return;
+ const frames=parts.filter(p=>p.c==='frame'&&!p.label);
+ for(const part of frames)if(part.g.index)part.g=part.g.toNonIndexed();
+ let n=0;
+ for(const [k,drop]of buriedCaps(frames.map(p=>p.g.getAttribute('position').array as Float32Array))){
+  const g=frames[k].g,ng=new T.BufferGeometry();n+=drop.size;
+  for(const name of Object.keys(g.attributes)){const at=g.getAttribute(name),step=at.itemSize*3;ng.setAttribute(name,new T.Float32BufferAttribute(Array.from(at.array).filter((_,i)=>!drop.has(Math.floor(i/step))),at.itemSize));}
+  ng.computeBoundingBox();ng.computeBoundingSphere();frames[k].g=ng;
+ }
+ console.log(id,'buried caps dropped',n);
+}
 function dropNeedles(id:string){
  if(!THIN_SLIVER_IDS.has(id))return;
  let n=0;
@@ -1399,6 +1414,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
    console.log(id,'setIn',JSON.stringify(await setInPartsGated(parts,slotOf,SET_IN_IDS.get(id)!,gate)));}
  // Doors a street photo shows where the builder drew none (photo-doors.ts, `<id>-doors.json`; none: unchanged). After the set-in pass, whose cut walls they close.
  if(snap){const doors=addPhotoDoors(process.cwd(),spec as never,parts);if(doors){const {at,...counts}=doors;console.log(id,'doors',JSON.stringify(counts));if(process.env.DOORS_AT)fs.appendFileSync(process.env.DOORS_AT,JSON.stringify({id,at})+'\n');}}
+ if(snap)dropBuriedCaps(id);
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
   if(!Object.hasOwn(palette,name)||!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid ${id} material override: ${name}`);
  }
