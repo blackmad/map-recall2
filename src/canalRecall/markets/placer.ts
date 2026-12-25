@@ -11,7 +11,7 @@
  */
 import { GOODS_KINDS, STALL, VAN, WAGON, WAGON_GOODS_M, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
 import { CHANCE_LOOKS } from './marketModels.js';
-import { PITCH_PLANS, bakesLikely, mayTrade, ownStandAt, tradeOf, type NamedTrade } from './pitchPlan.js';
+import { PITCH_PLANS, bakesLikely, emptyAt, mayTrade, ownStandAt, tradeOf, wagonOf, type NamedTrade } from './pitchPlan.js';
 import { POFFERTJES_CELL, signsFor } from './stallSigns.js';
 
 export type LngLat = [number, number];
@@ -227,6 +227,9 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
   },
 };
 
+/** Paint of a named trade's wagon where the market's own list has none for it. */
+const WAGON_TONES: Readonly<Partial<Record<GoodsKind, string>>> = { bread: '#8a5a2c', sausage: '#c8322b', olives: '#e7c23a', nuts: '#2b2724' };
+
 /** Trades that are also sold from a trailer with an awning (2021-04-23: grill, fish, fries, stroopwafels, nuts, coffee). */
 const TRAILER_TRADES: ReadonlySet<GoodsKind> = new Set(['fish', 'snacks', 'hotfood', 'waffles', 'nuts', 'juice', 'sausage', 'olives']);
 /** A trade is this much less likely with another stall of it within SEEN_TOGETHER_M: across the aisle, one row over. */
@@ -323,6 +326,8 @@ export function wagonSlots(s0: number, s1: number): number[] {
   return Array.from({ length: Math.max(0, n) }, (_, k) => first + k * pitch);
 }
 
+/** Pitches closer than a frame and its gap: every other stall stands this much back, so that two canvases never share a plane. */
+const STAGGER_M = 0.05;
 /** Room a van takes at a run end (its length plus a gap to the first stall). */
 export const VAN_SLOT_M = VAN.length + 0.8;
 
@@ -381,6 +386,14 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
       for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON_GOODS_M, FRONT_SETBACK_M), part: goodsPart(look.goods), colour: null, stall: id });
       stalls.push({ id, market: m.id, side: side.side, s, goods: look.goods, roof: null, colour: look.hex });
     };
+    /** One long wagon over the pitches let together, selling what the decision names for them. */
+    const placeNamedWagon = (s: number, id: string, t: NamedTrade & { goods: GoodsKind }): Choice => {
+      const own = P.wagons ?? WAGONS, look = t.look ?? 0, f = frameAt(s, FRONT_SETBACK_M), paint = own.find(w => w.goods === t.goods)?.hex ?? WAGON_TONES[t.goods] ?? own[Math.floor(hash01(id) * own.length)].hex, words = signsFor(t.goods, look);
+      instances.push({ ...f, part: 'wagon', colour: paint, stall: id }, { ...f, part: 'sign-top', colour: null, sign: t.sign ?? words[Math.floor(hash01(`${id}:words`) * words.length)], stall: id });
+      for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON_GOODS_M, FRONT_SETBACK_M), part: goodsPart(t.goods), colour: null, look, stall: id });
+      stalls.push({ id, market: m.id, side: side.side, s, goods: t.goods, roof: null, colour: paint, look });
+      return { goods: t.goods, look, roof: { hex: paint, kind: 'plain', weight: 1 } };
+    };
     side.runs.forEach(([s0, s1], ri) => {
       if (side.fill === 'wagon') {
         // Wagons are towed in on the day: nothing of them stands before trading.
@@ -411,10 +424,20 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
       };
       let before: NamedTrade | null = null;
       for (const [k, { s, nr }] of slots.entries()) {
-        // Benches on the city's map.
-        if (nr !== undefined && plan?.seating.includes(nr)) { prev = null; before = null; continue; }
+        if (nr !== undefined && plan && emptyAt(plan, nr)) { prev = null; before = null; continue; }
+        const joined = nr !== undefined && plan ? wagonOf(plan, nr) : null;
+        if (joined && slots[k - 1]?.nr !== undefined && joined.includes(slots[k - 1].nr!)) continue;
         const id = `${m.id}/${side.side}/${nr === undefined ? s.toFixed(1) : `nr${nr}`}`, rule = ruleOf(k);
-        const f = frameAt(s, FRONT_SETBACK_M);
+        if (joined && rule?.named && rule.named.goods !== 'poffertjes') {
+          const last = slots.filter(x => x.nr !== undefined && joined.includes(x.nr)).at(-1)!, mid = (s + last.s) / 2, f = frameAt(mid, FRONT_SETBACK_M);
+          // Wagons are towed in on the day.
+          const c = state === 'open' ? placeNamedWagon(mid, id, { ...rule.named, goods: rule.named.goods }) : null;
+          prev = c; before = null;
+          if (c) seen.push({ lng: f.lng, lat: f.lat, goods: c.goods, look: c.look, hex: c.roof.hex });
+          continue;
+        }
+        const tight = nr !== undefined && k % 2 === 1 && s - slots[k - 1].s < STALL.length + STALL_GAP_M - 0.02;
+        const f = frameAt(s, FRONT_SETBACK_M + (tight ? STAGGER_M : 0));
         // Pitches side by side kept for one trade read as one trader: one canvas, one cloth, one board.
         const same: boolean = !!rule?.named && rule.named === before && !!prev;
         const pick: Choice = same ? prev! : chooseStall(P, id, f, prev, seen, side.fill !== 'flea', rule);
