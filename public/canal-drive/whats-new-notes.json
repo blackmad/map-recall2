@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Bikes square to the shop window",
+      "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
+      "where": [
+        4.854454,
+        52.380943
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-bikes-square-before.jpg",
+          "alt": "Two bikes at a slant before the window of Rijken Tweewielers",
+          "caption": "Rijken Tweewielers — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.47,
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bikes-square-after.jpg",
+          "alt": "The same two bikes with their front wheels to the wall",
+          "caption": "Rijken Tweewielers — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [
