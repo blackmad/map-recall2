@@ -28,6 +28,11 @@ export const STACK_DECKS = DATA as StackDeckFile;
 export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number] }
 /** A cell places the pieces this near it, metres: more than any deck's half-width with its survey edges. */
 export const STACK_DECK_REACH_M = 60;
+/** Whether a cell loads this piece itself (groundStore.ts planWayDecks), whatever other cells its store built before: the cell may depend on no other. */
+export function standingReaches(p: Pick<DeckProfile, 'x' | 'y'>, rect: readonly [number, number, number, number]): boolean {
+  const r = STACK_DECK_REACH_M;
+  return Math.min(...p.x) <= rect[2] + r && Math.max(...p.x) >= rect[0] - r && Math.min(...p.y) <= rect[3] + r && Math.max(...p.y) >= rect[1] - r;
+}
 /** An end this far over the ground is held: the next piece, or the next way's deck, carries on there. */
 export const HELD_END_M = 0.5;
 /** A piece that nowhere stands this far over the ground is no deck. */
