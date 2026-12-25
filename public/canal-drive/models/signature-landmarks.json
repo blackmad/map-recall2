@@ -479851,7 +479851,7 @@
       "materialOverrides": {
         "brick": "#8c746a",
         "greyBrick": "#6a5a55",
-        "sandstone": "#7a675a",
+        "sandstone": "#dfdccf",
         "red": "#9a5844",
         "slate": "#4d4b4c",
         "ochre": "#dfdccf",
@@ -480119,18 +480119,18 @@
         "depthCoverage": 1.0206118496981533
       },
       "triangles": 14940,
-      "bytes": 196600,
+      "bytes": 197820,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4d032e297044eafa",
+        "sourceHash": "09f673105384b427",
         "buildVersion": 2,
-        "bytes": 94784,
-        "triangles": 4563
+        "bytes": 96640,
+        "triangles": 4666
       },
       "lod2": {
-        "sourceHash": "4d032e297044eafa",
+        "sourceHash": "09f673105384b427",
         "buildVersion": 6,
-        "bytes": 13868,
+        "bytes": 14272,
         "triangles": 390,
         "cap": 320
       }
@@ -480173,7 +480173,7 @@
       "materialOverrides": {
         "brick": "#8c746a",
         "greyBrick": "#6a5a55",
-        "sandstone": "#7a675a",
+        "sandstone": "#dfdccf",
         "red": "#9a5844",
         "slate": "#4d4b4c",
         "ochre": "#dfdccf",
@@ -480465,18 +480465,18 @@
         "depthCoverage": 1.0213752857689717
       },
       "triangles": 15814,
-      "bytes": 204728,
+      "bytes": 205952,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1eaf643a159d7073",
+        "sourceHash": "c5cc24691543386d",
         "buildVersion": 2,
-        "bytes": 96084,
-        "triangles": 4604
+        "bytes": 97672,
+        "triangles": 4632
       },
       "lod2": {
-        "sourceHash": "1eaf643a159d7073",
+        "sourceHash": "c5cc24691543386d",
         "buildVersion": 6,
-        "bytes": 13776,
+        "bytes": 14192,
         "triangles": 351,
         "cap": 320
       }
@@ -480520,7 +480520,7 @@
       "materialOverrides": {
         "brick": "#8c746a",
         "greyBrick": "#6a5a55",
-        "sandstone": "#7a675a",
+        "sandstone": "#dfdccf",
         "red": "#9a5844",
         "slate": "#4d4b4c",
         "ochre": "#dfdccf",
@@ -480760,18 +480760,18 @@
         "depthCoverage": 1.024829720457395
       },
       "triangles": 15083,
-      "bytes": 198664,
+      "bytes": 199976,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5e633c7e0c0bdb94",
+        "sourceHash": "4c077769c35dd64a",
         "buildVersion": 2,
-        "bytes": 94148,
-        "triangles": 4325
+        "bytes": 95264,
+        "triangles": 4356
       },
       "lod2": {
-        "sourceHash": "5e633c7e0c0bdb94",
+        "sourceHash": "4c077769c35dd64a",
         "buildVersion": 6,
-        "bytes": 12628,
+        "bytes": 13036,
         "triangles": 336,
         "cap": 320
       }
@@ -482862,7 +482862,7 @@
       "materialOverrides": {
         "brick": "#968470",
         "greyBrick": "#6b5e58",
-        "sandstone": "#82746a",
+        "sandstone": "#dfdccf",
         "red": "#9a5844",
         "slate": "#4f4a48",
         "ochre": "#dfdccf",
@@ -482972,16 +482972,16 @@
         "depthCoverage": 0.757457346529574
       },
       "triangles": 3042,
-      "bytes": 54816,
+      "bytes": 56164,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "148f99384383f587",
+        "sourceHash": "89cb2f0d78ec2b25",
         "buildVersion": 2,
-        "bytes": 42256,
-        "triangles": 1620
+        "bytes": 43548,
+        "triangles": 1632
       },
       "lod2": {
-        "sourceHash": "148f99384383f587",
+        "sourceHash": "89cb2f0d78ec2b25",
         "buildVersion": 6,
         "bytes": 6804,
         "triangles": 153,
@@ -483024,7 +483024,7 @@
       "materialOverrides": {
         "brick": "#968470",
         "greyBrick": "#6b5e58",
-        "sandstone": "#82746a",
+        "sandstone": "#dfdccf",
         "red": "#9a5844",
         "slate": "#4f4a48",
         "ochre": "#dfdccf",
@@ -483146,16 +483146,16 @@
         "depthCoverage": 0.6867922477002414
       },
       "triangles": 3113,
-      "bytes": 55528,
+      "bytes": 56636,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "49515ca10b364e61",
+        "sourceHash": "73c2901d6914bad1",
         "buildVersion": 2,
-        "bytes": 46848,
+        "bytes": 47920,
         "triangles": 1764
       },
       "lod2": {
-        "sourceHash": "49515ca10b364e61",
+        "sourceHash": "73c2901d6914bad1",
         "buildVersion": 6,
         "bytes": 7084,
         "triangles": 189,

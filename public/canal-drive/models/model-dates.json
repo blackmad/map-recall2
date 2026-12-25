@@ -20022,28 +20022,28 @@
       "dateSource": "asset-update"
     },
     "bee-105-119": {
-      "updatedAt": "2026-12-23T07:00:30.509Z",
-      "version": "5e633c7e0c0bdb94",
+      "updatedAt": "2026-12-25T09:46:47.898Z",
+      "version": "4c077769c35dd64a",
       "dateSource": "asset-update"
     },
     "bee-105-119.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.185Z",
-      "version": "9c3e468224b80593",
+      "updatedAt": "2026-12-25T09:46:54.478Z",
+      "version": "ff62148eac8cd597",
       "dateSource": "asset-update"
     },
     "bee-105-119.lod2": {
-      "updatedAt": "2026-12-23T07:04:56.401Z",
-      "version": "3d3fae61de471b20",
+      "updatedAt": "2026-12-25T09:46:56.882Z",
+      "version": "69a5221b412434a3",
       "dateSource": "asset-update"
     },
     "bee-11-13": {
-      "updatedAt": "2026-12-23T07:00:26.777Z",
-      "version": "148f99384383f587",
+      "updatedAt": "2026-12-25T09:47:43.178Z",
+      "version": "89cb2f0d78ec2b25",
       "dateSource": "asset-update"
     },
     "bee-11-13.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.845Z",
-      "version": "ed828e196d4b3517",
+      "updatedAt": "2026-12-25T09:46:54.594Z",
+      "version": "e0143cb4276bdc8e",
       "dateSource": "asset-update"
     },
     "bee-11-13.lod2": {
@@ -20112,13 +20112,13 @@
       "dateSource": "asset-update"
     },
     "bee-23-27": {
-      "updatedAt": "2026-12-23T06:56:18.977Z",
-      "version": "49515ca10b364e61",
+      "updatedAt": "2026-12-25T09:48:07.022Z",
+      "version": "73c2901d6914bad1",
       "dateSource": "asset-update"
     },
     "bee-23-27.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.961Z",
-      "version": "6b735fa1f8f44eab",
+      "updatedAt": "2026-12-25T09:46:54.706Z",
+      "version": "eb4af127f4e3da2b",
       "dateSource": "asset-update"
     },
     "bee-23-27.lod2": {
@@ -20172,33 +20172,33 @@
       "dateSource": "asset-update"
     },
     "bee-81-91": {
-      "updatedAt": "2026-12-23T07:00:24.665Z",
-      "version": "4d032e297044eafa",
+      "updatedAt": "2026-12-25T09:46:47.646Z",
+      "version": "09f673105384b427",
       "dateSource": "asset-update"
     },
     "bee-81-91.lod1": {
-      "updatedAt": "2026-12-23T07:03:13.897Z",
-      "version": "e21637bbfcb7a23c",
+      "updatedAt": "2026-12-25T09:46:54.218Z",
+      "version": "3bbdbdb3152498e8",
       "dateSource": "asset-update"
     },
     "bee-81-91.lod2": {
-      "updatedAt": "2026-12-23T07:04:54.361Z",
-      "version": "215e0e296203e7be",
+      "updatedAt": "2026-12-25T09:46:55.514Z",
+      "version": "0dabd32f77719d94",
       "dateSource": "asset-update"
     },
     "bee-93-103": {
-      "updatedAt": "2026-12-23T07:00:39.333Z",
-      "version": "1eaf643a159d7073",
+      "updatedAt": "2026-12-25T09:46:47.794Z",
+      "version": "c5cc24691543386d",
       "dateSource": "asset-update"
     },
     "bee-93-103.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.045Z",
-      "version": "0b0aa243817fb3c0",
+      "updatedAt": "2026-12-25T09:46:54.354Z",
+      "version": "c7fb7e596aeee64b",
       "dateSource": "asset-update"
     },
     "bee-93-103.lod2": {
-      "updatedAt": "2026-12-23T07:04:55.405Z",
-      "version": "a2c5b3a934ea3bb4",
+      "updatedAt": "2026-12-25T09:46:56.258Z",
+      "version": "6b9c1fdaf24b18d2",
       "dateSource": "asset-update"
     },
     "bee-96-86": {
@@ -21417,13 +21417,13 @@
       "dateSource": "asset-update"
     },
     "sar-56-68.lod1": {
-      "updatedAt": "2026-12-23T07:03:10.285Z",
-      "version": "4d2c4e95592be57a",
+      "updatedAt": "2026-12-25T09:44:15.362Z",
+      "version": "2ad8582c8bdc8211",
       "dateSource": "asset-update"
     },
     "sar-56-68.lod2": {
-      "updatedAt": "2026-12-23T07:04:26.317Z",
-      "version": "1f3a5e585e31e2ee",
+      "updatedAt": "2026-12-25T09:44:15.362Z",
+      "version": "2836993499230a2b",
       "dateSource": "asset-update"
     },
     "spa-11-13": {
