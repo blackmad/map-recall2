@@ -1,6 +1,21 @@
 # Canal Recall — what is built
 
-## Nieuwe Spiegelstraat, both sides, house by house (2026-12-23)
+## Stone blocks on the Prins Hendrikkade, and shop windows that were black (2026-12-25)
+
+David on Prins Hendrikkade 101 (the red stepped gable) and 100 beside it: "brick accents look off here", "also black windows at the bottom of both?".
+
+- **The blocks:** 101 drew its arches as flat bricks with every other one missing. They are tilted wedges with brick between now, and the corner blocks, bands,
+  steps and the three attic lights follow the street photos. A search of every model builder found no other arch drawn that way.
+- **The black windows had two causes, both shared.** `windowKinds().SHOP` (canal-monument-row-kit) gave each shop window a dark back, and the rows of small panes
+  over shop fronts (`lightRow`) were painted dark in 30 builders. Both are glass. 100 and 99 have live shops, 99 to 102 door leaves.
+- **White strips inside windows:** a window split where a wall piece ends got two jambs in its middle. `Front.joinSplit` is the default now (hand-block-kit);
+  `epen-hobbemakade` turns it off, because its gate threshold would sink behind the brick.
+- 141 more models were rebuilt for these two kit fixes. `klapmutsenveem-30` keeps its published model: today's builder makes it 560 bytes too big, with or without this.
+- **`check:window-stickers`:** once those panes were glass the check called some of them stuck on the wall. A pane 20 cm deep behind piers was measured against
+  the wall's inner face (`setBehindOtherFace`, windowGridAudit.ts, with a test). 122 entries went down and none up.
+- **Known:** the same check also misses some real stickers for the opposite reason. Correcting that side would raise 18 entries, so it is on the TODO.
+
+## Nieuwe Spiegelstraat, both sides, house by house (2026-12-25)
 
 - **10 models, 38 buildings:** the odd side from the Keizersgracht to the Prinsengracht (23–67) and the even side at 20–58 and 70–74, with Keizersgracht 539–543
   on the corner, because the register counts those three old fronts and number 22 as one building. Measured on straightened panoramas from the street,

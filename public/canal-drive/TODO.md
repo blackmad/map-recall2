@@ -1826,5 +1826,8 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
 - **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).
 - **Het Veem's windows stand 23 cm proud of the wall** (sticker share 0.863): take it along in the window set-in batch.
+- **Stickers the check still misses** (P3, 2026-12-25): `attachGlassPanes` compares each side's outermost plane, so trim before a wall can also hide glass that does
+  stand proud. Taking the nearest plane instead raises 18 models (spaarbank-singel-548 0.05 to 0.41, huis-fuld 0.43 to 0.77, soundgarden 0.02 to 0.11 first).
+  Set those windows in, then change the comparison (HISTORY "Stone blocks on the Prins Hendrikkade").
 - **1870-1944 homes nobody read:** 7,501 take their nearest read neighbour's brick (right 2 times in 3); their bays and balconies, and which house of a mixed row has the bay, are still by chance.
 - **Read bay windows** are one shape; the photos also show rounded, square and two-storey ones.
