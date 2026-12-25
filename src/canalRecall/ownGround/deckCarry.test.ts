@@ -194,3 +194,18 @@ test('raised paving beside a deck that stands over a street is not drawn on the 
   assert.ok(far(false) > 0, 'without the footprint it lies on the car park');
   assert.equal(far(true), 0);
 });
+
+test('a kerb of a deck standing over a path has its face on the deck, not lost to the path below', () => {
+  const polys: { c: RoadClass; k: RoadMesh; h: number; ring: Vec2[] }[] = [
+    { c: 'carriage', k: 'asphalt', h: 1, ring: [[0, -4], [40, -4], [40, 0], [0, 0]] },
+    { c: 'island', k: 'paving', h: 1, ring: [[0, 0], [40, 0], [40, 3], [0, 3]] },
+    { c: 'cycle', k: 'cycle', h: 0, ring: [[-5, -20], [45, -20], [45, 20], [-5, 20]] },
+  ];
+  const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring)] })), kerbs: [encodeLine([[0, 0], [40, 0]])], coverWays: [] } as unknown as RoadCell;
+  const on = (_x: number, y: number) => y > -5 && y < 4;
+  const build = (standing: boolean) => buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => -4, deckHeight: () => 0, deckWeight: (x: number, y: number) => (on(x, y) ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, kerbLevels: true, ...(standing ? { standingDeck: on } : {}) } as never);
+  assert.equal(build(false).layers.kerb?.positions.length ?? 0, 0, 'before: no kerb');
+  const p = build(true).layers.kerb!.positions, z: number[] = [];
+  for (let i = 2; i < p.length; i += 3) z.push(p[i]);
+  assert.ok(p.length > 0 && Math.min(...z) > -0.5 && Math.max(...z) > 0.1, `the kerb stands on the deck: ${Math.min(...z)} to ${Math.max(...z)}`);
+});

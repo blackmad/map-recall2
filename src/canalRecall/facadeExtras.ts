@@ -33,6 +33,11 @@ export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
 export { ORNAMENT_COMPONENTS } from './facadeOrnaments.js';
 
+/** A railing's bar and a balcony door's frame, m. The city drops a part narrower than two pixels bit by bit and wholly at
+ *  one (look/thinFade.ts): the 2 cm bars this had were dotted from 7 m and gone at 14 m on a 900 px screen, so every balcony on a new street
+ *  was a bare shelf with a dashed line over it (random ride 8, Zwanebloemlaan, 2026-12-22). 4 cm, and the extras' own limits, hold to 28 m. */
+const BAR = .04;
+
 /** A compact balcony assembly repeats on one real opening axis, never an alternating wall fraction. */
 export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): void {
   if (!c.layout.storeys || c.recipe?.facadeAssembly && c.assemblyOwner === false) return;
@@ -87,20 +92,24 @@ export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): vo
     const glass = Math.min(opening.z0 + .008, opening.z1 - .04);
     if (glass > deck + .05) {
       const l = opening.x - opening.hw, right = opening.x + opening.hw, frame = c.recipe?.frameHex ?? WHITE;
-      s.strip(c.f, l + .015, right - .015, .012, deck + .035, glass, GLASS, .006);
-      s.strip(c.f, l - .015, l + .015, .018, deck + .025, glass, frame, .01);
-      s.strip(c.f, right - .015, right + .015, .018, deck + .025, glass, frame, .01);
-      if (divided) s.strip(c.f, opening.x - .015, opening.x + .015, .02, deck + .035, glass, frame, .01);
+      // Flat faces, two triangles each: a ledge 1 cm deep on a pane shows nobody anything, and what it cost buys the side bars.
+      const flat = (from: number, to: number, out: number, z0: number, hex: string) => s.slope(c.f, from, to, out, out, glass, z0, hex);
+      // Only a stated frame gets its two sides: unstated they were white beside the window's own blue, grey or green one.
+      const sides = c.recipe?.frameHex ? BAR / 2 : 0;
+      flat(l + sides, right - sides, .012, deck + .035, GLASS);
+      if (sides) for (const x of [l, right]) flat(x - sides, x + sides, .018, deck + .025, frame);
+      if (divided) flat(opening.x - BAR / 2, opening.x + BAR / 2, .02, deck + .035, frame);
     }
-    s.strip(c.f, a0, a1, depth - .02, rail, rail + .04, railHex, .025);
+    s.strip(c.f, a0, a1, depth - .02, rail - .02, rail + .04, railHex, .04);
     for (let i = 0; i < 8; i++) {
-      const x = a0 + .035 + (a1 - a0 - .07) * i / 7;
-      // A front-facing flat bar needs two triangles; eight fine bars cost the old four solids.
-      s.slope(c.f, x - .010, x + .010, depth - .02, depth - .02, rail + .02, deck, railHex);
+      const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+      // A front-facing flat bar needs two triangles; eight bars cost the old four solids.
+      s.slope(c.f, x - BAR / 2, x + BAR / 2, depth - .02, depth - .02, rail + .02, deck, railHex);
     }
     for (const [x, sign] of [[a0, -1], [a1, 1]] as const) {
       const side = { x0: c.f.x0 + c.f.ux * x, y0: c.f.y0 + c.f.uy * x, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth };
-      s.strip(side, .02, depth - .02, .015, rail, rail + .04, railHex, .025);
+      s.strip(side, .02, depth - .02, .02, rail - .02, rail + .04, railHex, .04);
+      for (const t of [1 / 3, 2 / 3]) s.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, .02, .02, rail + .02, deck, railHex);
     }
     s.commit();
   }
@@ -442,6 +451,11 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     for (let z = 2; z < h; z += 2) s.box(c.f, 0, L, 0.3, 1.0, c.base + z, c.base + z + 0.05, '#c9a76a', true); } },
 ];
 
+/** Roof height from which homes have a lift, and so a shaft and plant on the roof, metres: five storeys. The dice gave a
+ *  lift shaft to 27,083 buildings under 9 m and air conditioners to 27,784, beige cubes as tall as a storey on terraced
+ *  houses (random ride 9, Vreeswijkpad, 2026-12-22). */
+const LIFT_FROM_M = 14;
+
 export const ROOF_COMPONENTS: readonly RoofComponent[] = [
   { id: 'roof-terrace', styles: ['canal', 'c19', 'school', 'postwar'], p: 0.18, build: (c, s, r) => {
     const { len, wid } = c.rect, u = len * 0.25, v = wid * 0.25;
@@ -450,16 +464,20 @@ export const ROOF_COMPONENTS: readonly RoofComponent[] = [
   { id: 'roof-extension', styles: ['c19', 'school', 'postwar'], p: 0.15, build: (c, s) => {
     const { len, wid } = c.rect; if (len < 8 || wid < 6) return; roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.1, wid * 0.35, c.z, c.z + 2.6, '#5d6064'); roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c.z + 0.3, c.z + 2.2, GLASS); } },
   { id: 'ac-units', styles: ['postwar', 'modern', 'tower', 'school'], p: 0.35, build: (c, s) => {
+    if (c.z < LIFT_FROM_M && !c.notHome) return;
     for (let k = 0; k < 3; k++) { const u = (hash01(`${c.id}:ac${k}`) - 0.5) * c.rect.len * 0.7, v = (hash01(`${c.id}:av${k}`) - 0.5) * c.rect.wid * 0.7; roofBox(c, s, u - 0.5, u + 0.5, v - 0.4, v + 0.4, c.z, c.z + 0.9, '#c9cbcd'); } } },
   { id: 'skylights', styles: ALL, p: 0.3, build: (c, s) => {
     for (let k = 0; k < 2; k++) { const u = (hash01(`${c.id}:sk${k}`) - 0.5) * c.rect.len * 0.6; roofBox(c, s, u - 0.6, u + 0.6, -0.5, 0.5, c.z, c.z + 0.35, GLASS); } } },
   { id: 'solar-panels', styles: ['c19', 'school', 'postwar', 'modern'], p: 0.25, build: (c, s) => {
-    const { len, wid } = c.rect; for (let k = 0; k < Math.min(5, Math.floor(len / 2.2)); k++) { const u = -len * 0.35 + k * 2.2; roofBox(c, s, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1.0, c.z + 0.2, c.z + 0.45, '#2b3a55'); } } },
+    // A row of 1.7 m panels, 0.5 m apart, in the middle of the roof and half a metre off its ends: counted from 0.35 of the
+    // length, the last one stuck out over the front of every short roof (random ride 9, 2026-12-22).
+    const { len, wid } = c.rect, n = Math.min(5, Math.floor((len - 0.5) / 2.2)); for (let k = 0; k < n; k++) { const u = -(n * 2.2 - 0.5) / 2 + k * 2.2; roofBox(c, s, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1.0, c.z + 0.2, c.z + 0.45, '#2b3a55'); } } },
   { id: 'antenna', styles: ['canal', 'c19', 'school', 'postwar'], p: 0.15, build: (c, s) => { roofBox(c, s, -0.03, 0.03, 0.3, 0.36, c.z, c.z + 3.2, '#8a8f94'); roofBox(c, s, -0.6, 0.6, 0.31, 0.35, c.z + 2.8, c.z + 2.84, '#8a8f94'); } },
-  { id: 'roof-garden', styles: ['postwar', 'modern', 'school'], p: 0.15, build: (c, s) => { const { len, wid } = c.rect; roofBox(c, s, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c.z, c.z + 0.08, '#5f8a4a'); roofBox(c, s, -0.6, 0.6, -0.6, 0.6, c.z + 0.08, c.z + 1.4, GREEN); } },
-  { id: 'lift-housing', styles: ['postwar', 'modern', 'tower'], p: 0.4, build: (c, s) => { const u = c.rect.len * 0.2; roofBox(c, s, u - 1.2, u + 1.2, -1.2, 1.2, c.z, c.z + 2.4, '#a7a49c'); } },
+  { id: 'roof-garden', styles: ['postwar', 'modern', 'school'], p: 0.15, build: (c, s) => { const { len, wid } = c.rect; roofBox(c, s, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c.z, c.z + 0.08, '#5f8a4a'); } },
+  { id: 'lift-housing', styles: ['postwar', 'modern', 'tower'], p: 0.4, build: (c, s) => { if (c.z < LIFT_FROM_M) return; const u = c.rect.len * 0.2; roofBox(c, s, u - 1.2, u + 1.2, -1.2, 1.2, c.z, c.z + 2.4, '#a7a49c'); } },
   { id: 'vent-stacks', styles: ['canal', 'c19', 'school', 'postwar'], p: 0.3, build: (c, s) => { for (let k = 0; k < 3; k++) { const u = (hash01(`${c.id}:vs${k}`) - 0.5) * c.rect.len * 0.7; roofBox(c, s, u - 0.1, u + 0.1, -0.1 + k * 0.4, 0.1 + k * 0.4, c.z, c.z + 0.9, '#6a6d70'); } } },
-  { id: 'water-tank', styles: ['school', 'postwar'], p: 0.06, build: (c, s) => { roofBox(c, s, -1.2, 1.2, -1.2, 1.2, c.z + 1.6, c.z + 3.6, '#7c6a58'); for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON); } },
+  // Never dice (p 0): a tank on legs is a New York roof. Register-stated only.
+  { id: 'water-tank', styles: ['school', 'postwar'], p: 0, build: (c, s) => { roofBox(c, s, -1.2, 1.2, -1.2, 1.2, c.z + 1.6, c.z + 3.6, '#7c6a58'); for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON); } },
 ];
 
 /**
