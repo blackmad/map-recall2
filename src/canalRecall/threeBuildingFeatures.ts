@@ -746,6 +746,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const drawn = building.postwarGrid.old ? {} : postwarFrontFor(year, storeys, seed, longestWallM(polygons) >= DECK.lengthM);
     const front = building.shop || building.shopfront || minHeightM > 0.5 || building.postwarGrid.old || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
     if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
+    if (front.balcony && building.postwarGrid.casement) front.casement = true;
     building.postwarFront = front;
     const ids = postwarFrontIds(front);
     if (ids.length) building.registerForce = [...(building.registerForce ?? []), ...ids];
