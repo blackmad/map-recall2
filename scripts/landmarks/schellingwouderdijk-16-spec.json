@@ -1,0 +1,35 @@
+{
+ "id": "schellingwouderdijk-16",
+ "name": "Schellingwouderdijk: two pointed arches of 2018 and three low houses",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2018,
+ "surveyedSource": "BAG pand 0363100012246476 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012246476, 0363100012246477, 0363100012155355, 0363100012163483, 0363100012161019, 0363100012158856, 0363100012153473 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a6456",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#6c6f6e",
+  "concrete": "#c9c6bd",
+  "red": "#8a5a49",
+  "sandstone": "#8e9183",
+  "ochre": "#a07a4e",
+  "green": "#2f5145"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: two pointed arches of 2018 and three low houses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four volumes (footprints file; panoramas of 2016 to 2025)."
+}

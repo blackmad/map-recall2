@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-herengracht-537",
+ "pand": "0363100012179346",
+ "brief": "scripts/landmarks/modern-herengracht-537-brief.md",
+ "signature": [
+  "stone-windows",
+  "stone-door",
+  "cornice",
+  "dome"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 37.1,
+   "centre": [
+    4.89395,
+    52.365234
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002537_pano_0001_000158",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-windows",
+     "kind": "other",
+     "where": "stone blocks round tall windows in threes",
+     "approxSizeM": [
+      6.1,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000158",
+     "how": "slabs"
+    },
+    {
+     "id": "stone-door",
+     "kind": "other",
+     "where": "stone middle with a heavy door",
+     "approxSizeM": [
+      10.9,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000158",
+     "how": "slabs"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep cornice on brackets",
+     "approxSizeM": [
+      37.1,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000158",
+     "how": "slabs"
+    },
+    {
+     "id": "dome",
+     "kind": "other",
+     "where": "round glass dome on the roof",
+     "approxSizeM": [
+      7.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000158",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 20.9,
+   "centre": [
+    4.893925,
+    52.3655015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 14.2,
+   "centre": [
+    4.8942045,
+    52.365464
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001641_pano_0003_000035",
+   "capturedAt": "2020-02-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-13",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000158",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

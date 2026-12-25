@@ -1,0 +1,330 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-hyatt",
+ "pand": "0363100012243487",
+ "brief": "scripts/landmarks/sarphati-hyatt-brief.md",
+ "signature": [
+  "splayed-bays",
+  "skylights",
+  "mansion",
+  "moss-roof",
+  "glass-boxes",
+  "dark-house",
+  "green-courts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 65,
+   "centre": [
+    4.9116625,
+    52.361507
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03552",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-162",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      65,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 45.7,
+   "centre": [
+    4.911839,
+    52.3618265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03651",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "splayed-bays",
+     "kind": "other",
+     "where": "window bays splayed to one side and the other in turn",
+     "approxSizeM": [
+      2.8,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "openings and brick wedges"
+    },
+    {
+     "id": "skylights",
+     "kind": "other",
+     "where": "sloping brick roof with a skylight over every bay",
+     "approxSizeM": [
+      2.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "pitched() and thin slabs"
+    },
+    {
+     "id": "mansion",
+     "kind": "other",
+     "where": "mansion with striped corners, white middle and round dormers",
+     "approxSizeM": [
+      19.3,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "tier(), slabs and lidDormer()"
+    },
+    {
+     "id": "moss-roof",
+     "kind": "other",
+     "where": "green upper roof behind the dormers",
+     "approxSizeM": [
+      17.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "tier()"
+    },
+    {
+     "id": "glass-boxes",
+     "kind": "other",
+     "where": "warehouse with loose dark glass boxes in its brick",
+     "approxSizeM": [
+      12.9,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "openings and cages of slabs"
+    },
+    {
+     "id": "dark-house",
+     "kind": "other",
+     "where": "dark plaster house under a white cornice",
+     "approxSizeM": [
+      8.5,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "tier() and slabs"
+    },
+    {
+     "id": "green-courts",
+     "kind": "other",
+     "where": "two courts clad in green tiles on the canal side",
+     "approxSizeM": [
+      11,
+      8.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 34.7,
+   "centre": [
+    4.911033,
+    52.3614955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-122",
+   "bearing": 122,
+   "lengthM": 24,
+   "centre": [
+    4.912208,
+    52.3616915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-341",
+   "bearing": 341,
+   "lengthM": 19.2,
+   "centre": [
+    4.911382,
+    52.361735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03657",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      19.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 14.7,
+   "centre": [
+    4.9122665,
+    52.3618455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03440",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-72",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-341",
+   "bearing": 341,
+   "lengthM": 12.5,
+   "centre": [
+    4.9111625,
+    52.3616855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02746",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-129",
+   "bearing": 129,
+   "lengthM": 9.1,
+   "centre": [
+    4.9111685,
+    52.361382
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w09-341",
+   "bearing": 341,
+   "lengthM": 8.9,
+   "centre": [
+    4.9110125,
+    52.361656
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02748",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w10-341",
+   "bearing": 341,
+   "lengthM": 5.4,
+   "centre": [
+    4.9121945,
+    52.3619
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00239",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03651",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

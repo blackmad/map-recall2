@@ -1,0 +1,32 @@
+{
+ "id": "marnixstraat-1994-noord",
+ "name": "Marnixstraat: the orange tower and the shops under a flat eave",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1994,
+ "surveyedSource": "BAG pand 0363100012173745 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012173745, 0363100012184744, 0363100012168722 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6a5a52",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "concrete": "#b9b8b3",
+  "ochre": "#b8845c"
+ },
+ "attribution": {
+  "title": "Marnixstraat: the orange tower and the shops under a flat eave",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "3 BAG panden of one closed row"
+}

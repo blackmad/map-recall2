@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "fronts-vijzelstraat",
+ "pand": "0363100012180257",
+ "brief": "scripts/landmarks/fronts-vijzelstraat-brief.md",
+ "signature": [
+  "yellow-front",
+  "shoulder-gable",
+  "mansard",
+  "arched-lights",
+  "corner-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 28.1,
+   "centre": [
+    4.8923645,
+    52.3625535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 24.8,
+   "centre": [
+    4.892078,
+    52.362608
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00307",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-front",
+     "kind": "other",
+     "where": "yellow brick front with a corbel table",
+     "approxSizeM": [
+      4.35,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "openings"
+    },
+    {
+     "id": "shoulder-gable",
+     "kind": "other",
+     "where": "dark red gable with shoulders and a tall white window",
+     "approxSizeM": [
+      4.9,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "extrude()"
+    },
+    {
+     "id": "mansard",
+     "kind": "other",
+     "where": "slate mansard with white dormers",
+     "approxSizeM": [
+      5.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "pitched() and boxes"
+    },
+    {
+     "id": "arched-lights",
+     "kind": "other",
+     "where": "white arched heads over the windows",
+     "approxSizeM": [
+      1.24,
+      0.26
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "extrude()"
+    },
+    {
+     "id": "corner-front",
+     "kind": "other",
+     "where": "broad corner front with a white cornice",
+     "approxSizeM": [
+      8,
+      16.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "tier() with openings"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

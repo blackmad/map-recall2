@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-hendrikkade",
+ "pand": "0363100012170748",
+ "brief": "scripts/landmarks/plein-hendrikkade-brief.md",
+ "signature": [
+  "yellow-corner",
+  "glass-stair",
+  "galleries",
+  "roof-storey"
+ ],
+ "walls": [
+  {
+   "tag": "w01-298",
+   "bearing": 298,
+   "lengthM": 25.6,
+   "centre": [
+    4.911111,
+    52.3712335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01531",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-298",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      25.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01539",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 12.4,
+   "centre": [
+    4.9112795,
+    52.3713085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01539",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-corner",
+     "kind": "other",
+     "where": "yellow brick wing that turns the corner",
+     "approxSizeM": [
+      4.5,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01539",
+     "how": "tier() with openings"
+    },
+    {
+     "id": "glass-stair",
+     "kind": "other",
+     "where": "narrow glass stair between brown and yellow",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01539",
+     "how": "openings"
+    },
+    {
+     "id": "galleries",
+     "kind": "other",
+     "where": "galleries round the back stair",
+     "approxSizeM": [
+      4.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01539",
+     "how": "balcony()"
+    },
+    {
+     "id": "roof-storey",
+     "kind": "other",
+     "where": "pale roof storey set back",
+     "approxSizeM": [
+      5,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01539",
+     "how": "closed boxes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

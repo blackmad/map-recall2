@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-hoogte-kadijk",
+ "pand": "0363100012245785",
+ "brief": "scripts/landmarks/modern-hoogte-kadijk-brief.md",
+ "signature": [
+  "brick-grid",
+  "red-loggias",
+  "cafe-floor",
+  "roof-edge"
+ ],
+ "walls": [
+  {
+   "tag": "w01-135",
+   "bearing": 135,
+   "lengthM": 48.6,
+   "centre": [
+    4.9222305,
+    52.369029
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_01226",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-grid",
+     "kind": "other",
+     "where": "grid of beige brick piers with soldier courses",
+     "approxSizeM": [
+      48.6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "openings"
+    },
+    {
+     "id": "red-loggias",
+     "kind": "other",
+     "where": "red-brown loggias behind pale glass screens",
+     "approxSizeM": [
+      3.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "deep openings and slabs"
+    },
+    {
+     "id": "cafe-floor",
+     "kind": "other",
+     "where": "cafes behind wide dark windows",
+     "approxSizeM": [
+      48,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "openings"
+    },
+    {
+     "id": "roof-edge",
+     "kind": "other",
+     "where": "white roof edge",
+     "approxSizeM": [
+      48.6,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-315",
+   "bearing": 315,
+   "lengthM": 28.5,
+   "centre": [
+    4.9221465,
+    52.369207
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-45",
+   "bearing": 45,
+   "lengthM": 18,
+   "centre": [
+    4.922388,
+    52.369241
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_01217",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-45",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-211",
+   "bearing": 211,
+   "lengthM": 4.6,
+   "centre": [
+    4.92195,
+    52.3688845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00073",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-211",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01226",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

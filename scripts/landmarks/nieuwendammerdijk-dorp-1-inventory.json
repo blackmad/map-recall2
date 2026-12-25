@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dorp-1",
+ "pand": "0363100012248854",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dorp-1-brief.md",
+ "signature": [
+  "scrolled-dormer",
+  "black-gable",
+  "long-white",
+  "wide-eave"
+ ],
+ "walls": [
+  {
+   "tag": "w01-230",
+   "bearing": 230,
+   "lengthM": 14,
+   "centre": [
+    4.945011,
+    52.388677
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00370",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "scrolled-dormer",
+     "kind": "other",
+     "where": "white dormer with a pediment and scrolled sides on a wide brick house",
+     "approxSizeM": [
+      2.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "pediment()"
+    },
+    {
+     "id": "black-gable",
+     "kind": "other",
+     "where": "black timber gable in white boards with a square top piece",
+     "approxSizeM": [
+      5.8,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "steep(), boards and extrude"
+    },
+    {
+     "id": "long-white",
+     "kind": "other",
+     "where": "long low white house with six dark windows and a red door",
+     "approxSizeM": [
+      14.1,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "body and pitched"
+    },
+    {
+     "id": "wide-eave",
+     "kind": "other",
+     "where": "brick house under a wide white eave on brackets",
+     "approxSizeM": [
+      7.8,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "prism and slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-50",
+   "bearing": 50,
+   "lengthM": 14,
+   "centre": [
+    4.9451365,
+    52.388741
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-321",
+   "bearing": 321,
+   "lengthM": 11.1,
+   "centre": [
+    4.945007,
+    52.388757
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00005",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-321",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-140",
+   "bearing": 140,
+   "lengthM": 11.1,
+   "centre": [
+    4.9451405,
+    52.388661
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00364",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-140",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00370",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

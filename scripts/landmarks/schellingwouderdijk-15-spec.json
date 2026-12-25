@@ -1,0 +1,33 @@
+{
+ "id": "schellingwouderdijk-15",
+ "name": "Schellingwouderdijk: the white-brick row of 1957 and its neighbours",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1957,
+ "surveyedSource": "BAG pand 0363100012165252 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012165252, 0363100012100827, 0363100012113949, 0363100012129518, 0363100012166408, 0363100012152389, 0363100012166284 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#74594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#6c6f6e",
+  "blue": "#5b7f9a",
+  "ochre": "#8a5a34",
+  "green": "#26292a"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: the white-brick row of 1957 and its neighbours",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four volumes (footprints file; panoramas of 2016 to 2025)."
+}

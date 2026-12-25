@@ -1,0 +1,33 @@
+{
+ "id": "marnixstraat-1996-zuid",
+ "name": "Marnixstraat: four pairs with grey bays and tilted roofs",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1996,
+ "surveyedSource": "BAG pand 0363100012173372 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012173372, 0363100012169399, 0363100012169398, 0363100012173178 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#73493e",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#5a636b",
+  "concrete": "#b9b8b3",
+  "pink": "#7a2a28",
+  "sandstone": "#cdb891"
+ },
+ "attribution": {
+  "title": "Marnixstraat: four pairs with grey bays and tilted roofs",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "4 BAG panden of one closed row"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "schellingwouderdijk-5",
+ "name": "Schellingwouderdijk: white and red fronts",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1928,
+ "surveyedSource": "BAG pand 0363100012153616 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012153616, 0363100012160314, 0363100012159665, 0363100012153653, 0363100012154238, 0363100012162207, 0363100012156692 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6e66",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#4c5358",
+  "pink": "#c46a5c",
+  "green": "#24423a"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: white and red fronts",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four separate volumes, 1 to 2 m apart (footprints file; panoramas of 2025-10-01)."
+}

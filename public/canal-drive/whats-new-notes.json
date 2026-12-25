@@ -2,6 +2,256 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The Zeeburgerpad, building by building",
+      "text": "All 41 buildings along the path beside the canal are modelled from street photos: boarded workshops, painted sheds, the hall with arches and the office tower. The shops that had a real room behind the glass keep it.",
+      "where": [
+        4.929044,
+        52.366755
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-zeeburgerpad-west-before.jpg",
+          "alt": "A red brick office with a row of car workshops",
+          "caption": "Zeeburgerpad — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-zeeburgerpad-west-after.jpg",
+          "alt": "A pale brick workshop with blue boards between cream posts",
+          "caption": "Zeeburgerpad — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Zeeburgerdijk with its real rows",
+      "text": "The rows of 1889, 1914 and 1927, two old schools and the blocks at the corners are drawn from their photos, with the stone blocks round the windows and the small iron balconies.",
+      "where": [
+        4.929932,
+        52.3662
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-zeeburgerdijk-before.jpg",
+          "alt": "A plain brick row with evenly spaced windows",
+          "caption": "Zeeburgerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-zeeburgerdijk-after.jpg",
+          "alt": "The row of 1914 with paired narrow windows, iron balconies and pale stone blocks",
+          "caption": "Zeeburgerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Dyke houses on the Nieuwendammerdijk",
+      "text": "158 houses on the old dyke in Noord are now their own houses: timber gables in white, green and black, small brick homes and the 1930s row with orange doors.",
+      "where": [
+        4.942962,
+        52.389922
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-nieuwendammerdijk-before.jpg",
+          "alt": "Two tall brick houses that do not stand there",
+          "caption": "Nieuwendammerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwendammerdijk-after.jpg",
+          "alt": "A white timber house beside a low brick row with orange doors",
+          "caption": "Nieuwendammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Dyke houses on the Schellingwouderdijk",
+      "text": "109 houses along the dyke are drawn from their street photos, five to eight neighbours at a time.",
+      "where": [
+        4.955895,
+        52.386393
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-schellingwouderdijk-before.jpg",
+          "alt": "Two-storey brick houses that do not stand there",
+          "caption": "Schellingwouderdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-schellingwouderdijk-after.jpg",
+          "alt": "A low brick row with pale stones over the windows and a wide white gutter",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Marnixstraat: the long row of the 1980s and 1990s",
+      "text": "26 buildings on both sides of the street have their brick towers, balconies and stair windows.",
+      "where": [
+        4.882286,
+        52.382665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-marnixstraat-before.jpg",
+          "alt": "Dark brick houses with evenly spaced windows",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-marnixstraat-after.jpg",
+          "alt": "A brown brick block with broad windows and small round balconies",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Spaarndammerbuurt: the newer blocks",
+      "text": "49 buildings of 1975 to 1991 have their long balconies, garage doors and corner windows. Before, the game drew them as old brick rows.",
+      "where": [
+        4.881729,
+        52.389371
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-spaarndammerbuurt-before.jpg",
+          "alt": "A plain red brick block with rows of equal windows",
+          "caption": "Spaarndammerbuurt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-spaarndammerbuurt-after.jpg",
+          "alt": "The same block with long pale balconies, a garage door and windows in groups",
+          "caption": "Spaarndammerbuurt — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Ferdinand Bolstraat and Beethovenstraat after 1950",
+      "text": "51 buildings on two busy cycling streets are drawn from photos: yellow doors and round bay windows on the Ferdinand Bolstraat, red garage doors and white balconies on the Beethovenstraat. The shops in these blocks have plain glass for now.",
+      "where": [
+        4.893365,
+        52.350429
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bolstraat-before.jpg",
+          "alt": "A dark brick row next to a white one",
+          "caption": "Ferdinand Bolstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-bolstraat-after.jpg",
+          "alt": "A pale brick block with yellow doors and a round bay window",
+          "caption": "Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-before.jpg",
+          "alt": "A brown block with rows of equal windows",
+          "caption": "Beethovenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-after.jpg",
+          "alt": "The block of 1956 with red garage doors and pale balconies",
+          "caption": "Beethovenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Weteringschans and Sarphatistraat: flats, offices and a hotel",
+      "text": "31 buildings of 1954 to 2004 have their own shape: curved glass balconies on the Weteringschans, and the Hyatt, the pavilions and the pale flats by the water along the Sarphatistraat.",
+      "where": [
+        4.890311,
+        52.359768
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-weteringschans-before.jpg",
+          "alt": "A red brick block with a clothes shop that is not there",
+          "caption": "Weteringschans — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-weteringschans-after.jpg",
+          "alt": "A pale brick block with curved glass balconies and a garage door",
+          "caption": "Weteringschans — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-sarphatistraat-before.jpg",
+          "alt": "A grey block with rows of equal windows",
+          "caption": "Sarphatistraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sarphatistraat-after.jpg",
+          "alt": "White flats with three stacks of balconies and green doors",
+          "caption": "Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Modern blocks from the Westerdok to Betondorp",
+      "text": "70 modern buildings that riders pass often now follow their photos, among them the row on the Sint Antoniesbreestraat with its folded roofs. The shops there have plain glass for now. On 246 bare stretches of wall we checked the photo: most got their missing windows, the others really are blank.",
+      "where": [
+        4.900446,
+        52.370868
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-antoniesbreestraat-before.jpg",
+          "alt": "A red brick row with a flower shop",
+          "caption": "Sint Antoniesbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-antoniesbreestraat-after.jpg",
+          "alt": "Brown brick flats with pale round balconies on posts and blue window frames above",
+          "caption": "Sint Antoniesbreestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-westerdok-before.jpg",
+          "alt": "A red brick block with small doors and equal windows",
+          "caption": "Westerdok — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-westerdok-after.jpg",
+          "alt": "Tall windows between brick piers under a pale line and glass balconies",
+          "caption": "Westerdok — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rode-kruisstraat-before.jpg",
+          "alt": "A cream office with long rows of windows",
+          "caption": "Rode Kruisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-rode-kruisstraat-after.jpg",
+          "alt": "A dark ribbed hall with one narrow strip of windows",
+          "caption": "Rode Kruisstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Oostenburgergracht: the whole north side",
+      "text": "The old Werkspoor offices with their yellow brick bands and stepped gable, and the blocks of the 1980s beside them, are drawn from their photos.",
+      "where": [
+        4.923608,
+        52.368172
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-oostenburgergracht-before.jpg",
+          "alt": "A brown block with green shop fronts",
+          "caption": "Oostenburgergracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-oostenburgergracht-after.jpg",
+          "alt": "The old Werkspoor offices with arched windows and yellow brick bands",
+          "caption": "Oostenburgergracht — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
@@ -5194,7 +5444,7 @@
         },
         {
           "src": "whats-new/2026-12-22-zeeburg-blue-workshop-before.jpg",
-          "alt": "An invented bicycle shop with glass fronts",
+          "alt": "A made-up white front with a row of glass shop windows",
           "caption": "Zeeburgerdijk — Before"
         },
         {

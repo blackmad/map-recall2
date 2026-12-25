@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-muiderstraat",
+ "pand": "0363100012164943",
+ "brief": "scripts/landmarks/plein-muiderstraat-brief.md",
+ "signature": [
+  "tilted-canopies",
+  "balconies",
+  "shop-floor",
+  "corner-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 62.3,
+   "centre": [
+    4.90657,
+    52.367898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 31.5,
+   "centre": [
+    4.9062515,
+    52.3678285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00618",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "tilted-canopies",
+     "kind": "other",
+     "where": "white canopies that tilt over the roof terraces",
+     "approxSizeM": [
+      2.25,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "extrude()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "white balconies with dark rails in the recesses",
+     "approxSizeM": [
+      2.25,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "balcony()"
+    },
+    {
+     "id": "shop-floor",
+     "kind": "other",
+     "where": "white shop floor with wide windows",
+     "approxSizeM": [
+      63.6,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "openings"
+    },
+    {
+     "id": "corner-house",
+     "kind": "other",
+     "where": "corner one floor higher on the canal",
+     "approxSizeM": [
+      8,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "tier() with openings"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 28.7,
+   "centre": [
+    4.906745,
+    52.367659
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00626",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      28.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-134",
+   "bearing": 134,
+   "lengthM": 15.2,
+   "centre": [
+    4.9070135,
+    52.367645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00695",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-134",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-210",
+   "bearing": 210,
+   "lengthM": 7.5,
+   "centre": [
+    4.906507,
+    52.3677405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00622",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00618",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

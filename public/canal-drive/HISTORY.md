@@ -1,5 +1,230 @@
 # Canal Recall — what is built
 
+## Fifty-three modern buildings all over the city, the most ridden past first (2026-12-23)
+
+Count 19,272 → 19,325 (19,512 with what landed on main meanwhile). The list is now ordered by how often riders pass a building that has no evidence yet, wherever it stands, so these run from the Westerdok to Betondorp. The new builders
+are `amsteldijk-stirumstraat-`, `bolstraat-bernhardplein-`, `dapper-huygens-`, `hogesluis-offices-`, `mosplein-ndsm-`, `noord-irenestraat-`, `panamalaan-roomtuintjes-`, `vijzelgracht-herengracht-205-`, `westerdok-ruijterkade-`
+and `wibautstraat-singel-builder.ts`; ten more models sit in builders of the entries below.
+
+- **Two designs were used twice:** the Ferdinand Bolstraat corners of 1993 (numbers 146 and 131) are one description of bays, `bolLights`/`bolTrim`, and all of them share `streetLine()` and the plain front kit. Every model has its own far version.
+- **A street below the model's zero** (Wibautstraat 31, Prins Bernhardplein) is built with `sunk()` down to that pavement, with `belowGroundMetres` and its reason in the spec.
+- **A model over a building that the game also draws as a tower** needs `tower:<pand>` in `suppressOsmIds`, or both show (Bosrankstraat).
+- **Windowless walls:** all 246 plain stretches of these and the earlier models in this batch were laid beside a flat photo of the same wall. 71 models got the missing windows (`<id>-wall-windows.json`), 134 stretches are really blank
+  (`blank-walls-confirmed.json`, with the photo), and where no photo sees a wall its windows follow the storeys of the rest and the file says so. The south corners of the Ferdinand Bolstraat got the round balconies the photo shows.
+- **A window that crosses the roof of a lower block** in front fails the openings check: rows stop below or start above it. Old panes that fail only after a cut are rounding: `CUT_14BIT_IDS`.
+- **The sticker check** picked a trim band 1 cm in the wall as the wall itself: trim now starts at the wall face or well behind the glass.
+- **Built twice:** five buildings of this batch (Haarlemmerplein 2, Haarlemmerstraat 165, Sarphatistraat 131-141, Spaarndammerdijk 3, Tweede Nassaustraat 23) and Zeeburgerpad 94 had meanwhile landed from other threads. Those versions stay, ours are
+  gone, so entries below that mention them speak of the landed ones. 207 models remain; count with everything on main: 19,859 of 133,613 (14.9 %).
+- **Guessed:** courts and rear walls, and what trees or scaffolding hid; each builder's header says which. **Not live:** shops are plain glass.
+
+## Sint Antoniesbreestraat, Weesperstraat, Plantage and the hotel on the Nieuwezijds: seventeen modern blocks (2026-12-23)
+
+Count 19,255 → 19,272. Six blocks on the Sint Antoniesbreestraat (`antoniesbreestraat-builder.ts`, `-blokken-`), four round the Weesperplein (`weesperstraat-blokken-`), five in the Plantage, on the Haarlemmerplein, the Herengracht and
+the Prins Hendrikkade (`plantage-haarlemmerplein-`), the hotel of 1986 on the Nieuwezijds Voorburgwal and the row at the Haarlemmer Houttuinen (`nieuwendijk-houttuinen-`).
+
+- **`streetLine()` is the shared tool:** a body, box or front in metres along the street and behind it, so a new block is written straight off the photo grid.
+- **Heights are game heights:** photo grids and AHN minus 1.26 m already count from the game's own zero, so `up(tools, base, 0)`. Eleven models first stood 0.7 to 0.9 m too high; the roof levels of the built GLBs were read back against AHN.
+- **A ghost house** showed through the north row because the old map outline of the house of 1954 behind it also covers the row. That house is now a model too.
+- **Guessed:** yard sides, and the hotel's fronts on the Nieuwendijk and the alley. **Not live:** shops are plain glass.
+
+## Sarphatistraat: flats, pavilions, a tower, the Hyatt and eight fronts (2026-12-23)
+
+Count 19,232 → 19,255. Eighteen models in `sarphatistraat-villas-builder.ts`, `-blokken-`, `-hyatt-`, `-huizen-` and `-hoeken-builder.ts`: the five pale flats of 1988 on the Singelgracht and their dark sister on the street (one design, six
+buildings), the Nescio pavilions, the grey front with lozenge windows, the block of white window boxes with orange blinds and its 45 m tower, the dark corner beside it, the Hyatt with the three old fronts it swallowed, and eight single fronts.
+
+- **The Hyatt replaces a large recipe** (one yellow box with plain windows and a blank west end): `SHADOWED_BY_LANDMARK`.
+- **The front kit learned** `Light.reveal`: the sides of an opening in their own colour, which is what makes the white window boxes.
+- **Colours were judged in the game against the same panorama:** nine bricks came out too red or too yellow and were made greyer.
+- **Guessed:** rear walls, and the right-hand bay of the arched front below its second floor (a tree). **Not live:** shops are plain glass.
+
+## Weteringschans: eight buildings from 1954 to 2004 (2026-12-23)
+
+Count 19,224 → 19,232. Models `weteringschans-*` in `weteringschans-boogbalkons-builder.ts` and `weteringschans-huizen-builder.ts`: two long blocks with curved balconies, the flats beside the Museumplaza, three houses, a villa, and the little white park house
+that the register calls a transformer building.
+
+- **The outline kit learned** wide windows with two narrow side lights (`sideLight`).
+- **Round windows** are two solid discs, not painted shapes: a painted pane floats in front of its wall and fails the opening check.
+
+## Beethovenstraat: the long rows on the west side and the hotel of 2013 (2026-12-23)
+
+Count 19,218 → 19,224. Seven models in `beethovenstraat-west-builder.ts`, across the street from the 1956 slabs and from the same kit: white balconies beside glass stairs, green and black half-round balconies in
+white frames, cream fronts with rows of holes, white concrete frames round a glass stair, the row over a yellow passage at the Stadionkade, and the hotel of white boxes with glass at four depths.
+
+- **Low decks** of garages or shops along the garden are separate low blocks that reach a little into the flats, so no two walls lie in one plane.
+- **Garden sides stand back** behind the outline: photo positions there were rescaled about the camera and checked against AHN roof heights.
+- **Guessed:** the garden side of the white-framed row past its first ten metres, and the west ends. **Not live:** shops are plain glass.
+
+## Beethovenstraat: the open rows of 1956 and the tower of 1961, east side (2026-12-23)
+
+Count 19,208 → 19,218 (the twelve garages of the curved row are drawn too, but do not count as buildings). Seven models in `beethovenstraat-1956-builder.ts`: the row over a passage, balconies over red garage doors,
+glass stairs between white balconies, a white grid of balconies on the garden side, glass bays with grey panels, the tower with three wings, and the studio with its curved row of garages.
+
+- **One building read, two drawn:** each slab is two buildings that mirror each other; the second is the first list run backwards (`mir()`), checked against its own photo.
+- **The outline kit learned:** an eave standing out over the walls, pale lines at every floor, a block that starts above the ground (the passage), strip lights, stair windows half a floor up, and windows with a panel below.
+- **Heights** come from AHN's surface model a few metres behind each wall; the window rows are hung from those roofs. Photos of March 2022, before the leaves.
+- **Guessed:** two east ends no street sees, and one window beside the tower's entrance.
+
+## Ferdinand Bolstraat: the blocks of 1985 to 1987 (2026-12-22)
+
+Count 19,173 → 19,208. Nine models `bolstraat-1986-*`, 35 buildings, in `bolstraat-1986-builder.ts` and `bolstraat-1986-stegen-builder.ts`: glass stairs set back between curved balconies, a saw-toothed row with
+half-round concrete balconies, round glass porches, flats with stair towers, a dark block with white pointed bays, arched stairs, and the tall corner block with small bays.
+
+- **Colours were judged in the game, not on the sheet:** the first pictures came out too yellow with solid yellow doors; the brick is now the cream of the photos and the doors are glass in a yellow frame. The same check lightened the Spaarndammerbuurt bricks.
+- **Left out:** 098285, which no photo shows.
+- **Guessed:** yard sides, and the ground floor behind the building huts at 101514. **Not live:** shop fronts are plain glass.
+
+## Spaarndammerbuurt: the blocks of 1975 to 1991, drawn from their outlines (2026-12-22)
+
+Count 19,125 → 19,173. Twelve models `spaarndammerbuurt-*`, 49 buildings, in `spaarndammerbuurt-builder.ts`: pale brown blocks with glass corners and stair glass, red-brown blocks
+with orange or green doors and cut-corner balconies, five equal houses with a tower over a passage, the shop block of 1975 and two old fronts kept in the new corner.
+
+- **A new shared kit, `outline-block-kit.ts`:** give it the building's outline and, for each street wall, a list of `[left, right, floors, kind]` in metres read off the photo sheet.
+  It cuts windows, doors, stairs and glass corners, hangs balconies (square, round, cut corners, bar rail), sinks loggias and sets back a stretch of wall between two heights.
+  A corner building is about six lines; a yard side without a list gets plain pairs. Two openings that overlap stop the build with the wall and the metre.
+- **Heights** of window rows were read once per design and shared; flat roofs come from 3DBAG.
+- **Guessed:** the yard sides, which no street sees. **Not live:** shop fronts are plain glass.
+
+## Marnixstraat: the long row of 1980 to 1999, both sides (2026-12-22)
+
+Count 19,099 → 19,125. Eight models `marnixstraat-1980` to `marnixstraat-1998-hoek`, 26 buildings, all in `marnixstraat-1980-1999-builder.ts`: brick towers between green
+stair fronts, brown fronts under a wide flat eave with orange garden sides, pairs with a pointed grey bay and a tipping roof, red blocks with a striped attic, and three old houses.
+
+- **One building is a few `slice` calls:** a stretch along the street and a depth, with windows listed as seen from the street (`w`) and from the garden (`e`).
+  A design is one function (`front94`, `back94`, `pair96`, `block98`) that the next building calls with shifted windows.
+- **Both sides are read from photos:** the street in January 2020, the canal side from the boat in February 2023 and December 2024.
+- **Trim stands 5 cm proud:** `slab` counts its depth from where it starts, so a strip that starts inside the wall needs that much more (it flickered otherwise).
+- **Top flats behind a gutter** get a `ribbon` of equal panes that ends 20 cm under the tipping roof.
+- **Guessed:** doors behind shop glass, the end walls against neighbours.
+- **Not live:** the shop fronts are plain glass; which shops open is a separate choice.
+
+## Schellingwouderdijk: 109 dyke houses from their photos (2026-12-22)
+
+Count 18,990 → 19,099. `schellingwouderdijk-1` to `-17`, five to eight houses a model, in `-west-builder.ts` (1 to 4), `-midden-builder.ts` (5 to 8) and
+`-oost-builder.ts` (9 to 17): kinked white pairs of 1933, low brick rows with banded fronts, two pairs of 1960 with white balconies, the flat-topped terrace of 1927,
+white brick between brown piers of 1957 and the two pointed arches of 2018. 350 to 800 triangles a house.
+
+- **The street has its own small kit,** `schellingwouderdijk-kit.ts`: `row` (one low volume over one or two houses: walls, eave, roof, dormers, chimneys), `kink`, `dorm`,
+  `banded`, `door`, `verges` and `shot`, which turns metres read off the photo sheet into metres along the front. Most houses are one or two calls.
+- **Heights:** the road in the game lies 1 to 1.5 m lower than the real dyke, so everything counts from the road and the ridges are checked against the photos.
+  Five houses were photographed from the lower road across the grass; there 1.87 m is taken off, proved on a pair of twins seen from both roads.
+- **A wide flat eave** has to share its edge with the wall top (slabs at the sides), or the audit reads the roof as hovering.
+- **Guessed:** backs and most side windows; the ground floors of 125207 and 158101 are partly behind plants.
+- **Left out:** 085551 (behind a tree), sheds, and the buildings behind the boatyard hedge.
+
+## Nieuwendammerdijk: the west end, 44 houses (2026-12-22)
+
+Count 18,946 → 18,990. `nieuwendammerdijk-begin-noord-1` to `-3`, `-oost` and `-zuid-1` to `-4`, all in `nieuwendammerdijk-begin-builder.ts`: ten old timber gables
+(square, round and scrolled tops), low brick rows of 1888 and 1962, mansard gables and a boarded barn with raised flaps. 500 to 1,250 triangles a house.
+
+- **One call for what repeats:** `zaan` (timber clock gable with its boards, casings and top), `squareTop`, `deep` (brick gable under deep boards), `row1962`, `broad` (flat
+  dormer roof over two houses) and `low1888` (low front with a corniced eave and a dormer).
+- **Dormers on a low, flat roof:** the sill has to clear the slope in front of it. Start the front on the wall line and raise the glass, not the other way round.
+- **Colours:** the bricks of the six models at the east end were redder than the photos and are corrected here; the first house of 1931 has its dark sashes.
+- **Guessed:** backs and most side windows.
+- **Left out:** the two churches and seven houses that stand back from the road.
+
+## Nieuwendammerdijk: the 58 houses east of the church (2026-12-22)
+
+Count 18,888 → 18,946. `nieuwendammerdijk-dorp-1` to `-4` (`-dorp-builder.ts`), `-dijkeind-1` to `-3` and `-erkers-1` to `-3` (`-oosteinde-builder.ts`): black, white and
+brick gables, low plastered pairs, and the terrace of 1933 with its sixteen bays. 450 to 900 triangles a house.
+
+- **One call for what repeats:** `mansard` (gable with a kink), `crown` (wide dormer with a taller middle), `pair1931`, `pair1956`, `shouldered` (brick front that stands
+  up above the roof, chimney on its point) and `erker` (a run of the 1933 terrace: give the door colours and which ends are hipped).
+- **Eaves:** 3DBAG carries a roof slope down to the outline's edge, so its lowest point lies up to 1 m under the real gutter. Eaves here come from the photo, ridges from 3DBAG.
+- **Deep verge boards** hang 0.6 m in front of the wall and read a fifth too wide and too high on a flat photo; the black pair (153752, 161944) is corrected for that.
+- **Guessed:** backs, most side windows, and the door colours of five terrace houses behind hedges.
+
+## Nieuwendammerdijk: 56 dyke houses from their photos (2026-12-22)
+
+Count 18,832 → 18,888. From the black clock gable at the west end to the wide brick house by the church, both sides of the road, in nine models of 5 to 7 houses:
+`nieuwendammerdijk-1939`, `-topgevels`, `-houtrij` (`nieuwendammerdijk-builder.ts`), `-west`, `-midden`, `-zuid` (`-west-builder.ts`), `-oost-1` to `-oost-3`
+(`-oost-builder.ts`). 550 to 1,100 triangles a house.
+
+- **What repeats on the dyke is now one call each:** `clock` (timber clock gable with hollow sides, round or pointed top), `steep` (brick or boarded gable with its
+  roof), `boards` and `laps` (joints that stop at the openings), `casing`, `pediment` (dormer with scrolls, closed or broken pediment), `body` (walls on a cellar).
+- **Heights on a dyke:** the game puts a model on the lowest ground within 3 m of its first building, which here is a garden 1 to 2 m under the road. Heights are read
+  from the road, the model is lifted by the difference (`sunk` with a negative depth) and every house stands on a cellar that runs down to its garden. The road's height
+  comes from the AHN, the game's own from `GroundStore`.
+- **Reading a front:** one photo a front, laid flat with 1 m to spare on both sides. Where the front then measures wider than the BAG says, the wall stands nearer to the
+  camera than thought: scale widths and heights by the same factor about the camera (`scale` in the east builder).
+- **South side:** trees hide the plastered terrace and the villa in summer; December 2018 and 2019 show them.
+- **Guessed:** backs and most side windows; the ground floor of 161686 and part of 103951, under ivy; the middle ground floor window of 158979 and one of 161604, behind hedges.
+- **Left out:** 0363100012155506, a house behind the row that is barely seen.
+
+## Mary van der Sluisstraat: the four flats of 2015 and 2016 (2026-12-22)
+
+Count 18,828 → 18,832. `sluisstraat-noord` (balconies in a chequer, the steel gallery over the passage) and `sluisstraat-zuid` (patterned glass balconies, deep
+loggias), both in `sluisstraat-builder.ts`, 17,300 and 11,300 triangles.
+
+- **Reading balconies off a flat photo:** a balcony 2 m proud reads a quarter too large and too high from 10 m. Divide its height over the camera by d / (d - 2) before
+  giving it a floor. The windows behind keep their own grid.
+- **Guessed:** the courtyard sides. The terrace with its steps stands outside the buildings' outline, so it is only a pale foot here.
+
+## Oostenburgergracht: the whole north side (2026-12-22)
+
+Sixteen more buildings, 230 m of canal front. Count 18,812 → 18,828.
+
+- **Old houses, 7 panden** (`oostenburgergracht-west`, eleven fronts): cornice houses, a pointed gable with hollow sides, a white front with round arches, a neck gable
+  over the pizzeria. 9,500 triangles. **Homes of 1984 with two older neighbours, 5** (`-1984`): one unit placed six times, curved parapets, French balconies.
+  **Office of the Koninklijke Fabriek van Stoom- en Andere Werktuigen and the long house with red shutters, 3** (`-werkspoor`): stepped gables, yellow brick bands, the
+  name on the frieze. **Corner flats of 1986, 1** (`-1986`). All in `oostenburgergracht-builder.ts`.
+- **Kit:** `plain-front-kit.ts` gained `gableMiddle`: windows cut into the middle of a gable of any outline. Painted-on gable lights hang loose in the audit.
+- **Far versions:** nine long rows here and on the Zeeburgerdijk are capped at 500-600 triangles, so the set keeps its 14.1 KB average.
+- **Guessed:** the backs. The white house stood in scaffolding in June 2025; it is drawn from January 2023 and December 2024.
+- **Left out:** the low hall behind the row (0363100012169169), which no street shows.
+
+## Zeeburgerdijk: the south side, from end to end (2026-12-22)
+
+Thirty-four more buildings, all of the street's south side that a rider sees. Count 18,778 → 18,812.
+
+- **Row of 1913 and three schools, 17 panden** (`zeeburgerdijk-zuid-west`/`-oost`): one house typed once and mirrored thirteen times, a shared gable where two stairs
+  meet. 14,600 and 14,000 triangles.
+- **Block of 1926 with the school of 1914** (`zeeburgerdijk-1926`), **flats of 1977-79** (`-1977-west`/`-oost`, one design seven times), **flats of 2000** (`-2000`, with the
+  leaning brim and its round holes) and the **cream corner block with the wooden hall** (`-106205`): `zeeburgerdijk-zuidoost-builder.ts`.
+- **Kit:** `plain-front-kit.ts` gained `tier`: walls of any plan between two heights with openings per side. Tiers of different colours stack, and a corner cut into three
+  short sides reads as round.
+- **Method:** February 2021 panoramas show the fronts through bare trees; June 2025 gives the ground floors and colours. Laying 60 m flat takes a minute.
+- **Left out:** the bird mural on the west end wall of the 1977 flats. The barber school in the 1926 block has plain glass now, no live room: the shop guard refuses a
+  model that also holds a school, and that is right.
+
+## Zeeburgerdijk: the rows of 1889 and 1914, two old schools, and live rooms behind photographed glass (2026-12-22)
+
+Twenty-three more buildings on the north side. Count 18,755 → 18,778.
+
+- **Row of 1889, 8 panden** (`zeeburgerdijk-1889`): one house function, eight lines of colour and door side, plus the corner cafe. 10,900 triangles.
+- **Row of 1914, 11 panden** (`zeeburgerdijk-1914-west`/`-midden`/`-oost`): one mirrored house with a table of tops (cornice, raised wall, gable, shoulder) and ground floors. 6,300 each.
+- **Schools** (`zeeburgerdijk-school-1900`, `zeeburgerdijk-19a`, both in `zeeburgerdijk-scholen-builder.ts`): half a front drawn once and turned round. 5,600 and 6,600 triangles.
+- **Kit:** `plain-front-kit.ts` gained `lidDormer` and a floor for `sunk`, for a row on a sloping street.
+- **Live shop rooms (David, 2026-12-22 18:53 UTC: keep them live):** seven of these models tag their shop glass (`shop: true`), so the game draws the present tenant's
+  room behind the building's own photographed bars: `scripts/retail-bays/allow.json` mode `aperture`, then `extract-glb-apertures.ts --publish --only=<ids>`. First use of
+  that mode in the live game. `hostSigns` in the allow list keeps the game from writing a second name where the model carries the real board. Salsa te Gusto and Zeeburg
+  Autoverhuur show only closed gates on every photo, so they have no room.
+- **Fixed:** `extract-glb-apertures.ts` knew only the first pand of a model of several, so the other shops never matched.
+
+## Zeeburgerdijk: the terrace of 1927 and the corner blocks of 1913 (2026-12-22)
+
+Twenty more buildings on the Zeeburgerdijk, both designs that repeat. Count 18,735 → 18,755.
+
+- **Terrace, 12 panden, 172 m** (`zeeburgerdijk-terras-west`/`-oost`): the whole front is one list of places along it, read from a flat strip of panoramas at one metre
+  a square; low part, high part and tower are one function each. 5,900 and 5,600 triangles.
+- **Corner blocks, 8 panden** (`zeeburgerdijk-topgevels`): half a front and one side street, typed once, mirrored and set down twice. 13,700 triangles, 1,700 a house.
+- **Kit:** `plain-front-kit.ts` gained `wallGable` (a gable flush with the wall, its windows cut in, with its own little roof and verge boards) and `archHead` (an arched
+  head over a square opening).
+- **Gotcha:** a roof whose eave stands over the wall line runs through the glass of a gable window that starts at the eave. Start that roof 0.3 m back; the gutter hides the strip.
+- **Zeeburgerpad, the boarded workshops:** the two big doors are white with a row of lights, not black holes.
+
+## Zeeburgerpad: the whole path, 41 buildings from their street photos (2026-12-22)
+
+A kilometre of workshops, studios and offices on the north side of the Zeeburgerpad, 1.5 % of all ride view, was kit houses. Every building still standing is now
+drawn from its own photo: the two red office towers with their fins, the tyre workshop, the hall under graffiti murals, the timber yard, the arched hall, number 54
+and the hundred-metre dark wall at the east end. Count 18,694 → 18,735.
+
+- **Models (7):** `zeeburgerpad-west`, `-midden`, `-oost` (`zeeburgerpad-builder.ts`), `-rij`, `-studios`, `-hallen`, `-bedrijven` (`zeeburgerpad-rijen-builder.ts`).
+- **Kit:** `plain-front-kit.ts` gained `skew` (back corners outside the front's), a coloured foot that doors and gates run through, `extrude` for any profile along or
+  across a front (arches, awnings, eaves), and the small helpers `span`, `paint`, `disc`. Fronts can be typed in RD, so a table checks against the BAG outline.
+- **Demolished:** panden 0363100012 153044, 090617, 079210, 102563 and 079555 are gone from the BAG; new buildings are going up there. The city extract still draws them.
+  They are not modelled. A photo of 2018 to 2021 shows them standing, so check the BAG status before building from an old photo.
+- **Signs:** names from photos older than 2020 are left off.
 ## Parked bikes have real tyres (2026-12-23)
 
 David, on a Swapfiets shop: "bike wheels too thin". Every parked bike's wheel was a flat ring: from the front there was nothing to see.

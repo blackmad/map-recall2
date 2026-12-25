@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-hoek",
+ "pand": "0363100012124464",
+ "brief": "scripts/landmarks/bolstraat-1986-hoek-brief.md",
+ "signature": [
+  "pointed-bays",
+  "red-shops",
+  "rail-balconies",
+  "stair-towers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-82",
+   "bearing": 82,
+   "lengthM": 40.5,
+   "centre": [
+    4.894439,
+    52.350197
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00035",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-bays",
+     "kind": "other",
+     "where": "white pointed bays, two by two",
+     "approxSizeM": [
+      2.1,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "tier()"
+    },
+    {
+     "id": "red-shops",
+     "kind": "other",
+     "where": "red shop frames in the dark brick",
+     "approxSizeM": [
+      4.5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "openings in the door colour"
+    },
+    {
+     "id": "rail-balconies",
+     "kind": "other",
+     "where": "balconies with bar rails between the bays",
+     "approxSizeM": [
+      4.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "balcony()"
+    },
+    {
+     "id": "stair-towers",
+     "kind": "other",
+     "where": "brick stair towers with tall glass before the flats",
+     "approxSizeM": [
+      3.5,
+      14.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "tier() with a tall opening"
+    }
+   ]
+  },
+  {
+   "tag": "w02-262",
+   "bearing": 262,
+   "lengthM": 18.1,
+   "centre": [
+    4.894248,
+    52.3501945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-172",
+   "bearing": 172,
+   "lengthM": 14.5,
+   "centre": [
+    4.894377,
+    52.3500075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00026",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-172",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 10.6,
+   "centre": [
+    4.8943185,
+    52.350381
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00044",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-5",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00035",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

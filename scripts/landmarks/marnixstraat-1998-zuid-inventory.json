@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "marnixstraat-1998-zuid",
+ "pand": "0363100012168354",
+ "brief": "scripts/landmarks/marnixstraat-1998-zuid-brief.md",
+ "signature": [
+  "striped-attic",
+  "blue-doors",
+  "garden-towers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-112",
+   "bearing": 112,
+   "lengthM": 15,
+   "centre": [
+    4.879962,
+    52.379212
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_07-31-54_00246",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-112",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00151",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-291",
+   "bearing": 291,
+   "lengthM": 15,
+   "centre": [
+    4.8797935,
+    52.379252
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00151",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-attic",
+     "kind": "other",
+     "where": "striped attic with paired windows under a tipping roof",
+     "approxSizeM": [
+      45,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00151",
+     "how": "attic98()"
+    },
+    {
+     "id": "blue-doors",
+     "kind": "other",
+     "where": "blue doors beside wide windows on a grey foot",
+     "approxSizeM": [
+      0.9,
+      3.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00151",
+     "how": "openings and strips"
+    },
+    {
+     "id": "garden-towers",
+     "kind": "other",
+     "where": "two brick towers beside sunken balconies on the garden side",
+     "approxSizeM": [
+      4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00151",
+     "how": "block98()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

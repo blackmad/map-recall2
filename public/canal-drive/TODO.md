@@ -528,8 +528,20 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
-- **Next, east:** Zeeburgerpad (46 low workshops, 1.5 % of ride view), the 1913 and 1927 rows of the Zeeburgerdijk (one design each), Oostenburgergracht, Mary van der
-  Sluisstraat, then the timber dyke houses of the Nieuwendammerdijk and Schellingwouderdijk (ten first). Use `scripts/landmarks/plain-front-kit.ts`.
+- **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
+- **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
+- **Sint Antoniesbreestraat:** main blocks done; neighbours left: panden 171628 (Pentagon), 182986-182988, 183056, 182579, 182578, 182320, 182329-182331, 182909, 185844, 171311.
+- **Beethovenstraat:** both sides between the Stadionkade and the De Boelelaan are done (HISTORY). Left: 088744, 126552, 105329, number 1 and Apollolaan 86.
+- **Ferdinand Bolstraat:** 1985 to 1987 is done (HISTORY). Left: 098285, 130876, 086323 (1993), 244385 (2016), and the hall 116974, 114096, 135128.
+- **Spaarndammerbuurt:** the blocks of 1975 to 1991 are done (HISTORY). Left: 156474, 162590, 153400 (old fronts), 245770 (2017), 127052 (1981), 134214, 130356, 089186, and the care home 065969.
+  New blocks with a complicated outline: use `outline-block-kit.ts`.
+- **Marnixstraat:** 1 to 199 done (HISTORY). Left: 185421 (1972), 169858 (2010), 251648 (2021), 170795 and 170732 (1962), 172600 (old front of 1956), 168446, 169798, and the 27 equal
+  houses of 1872. Reuse `slice`, `ribbon` and `strip` in `scripts/landmarks/marnixstraat-1980-1999-builder.ts`.
+- **Nieuwendammerdijk and Schellingwouderdijk:** 267 houses done (HISTORY). Left: the churches 0363100012166825 and 0363100012120986, set-back houses (145275, 190082, 249729,
+  249109, 156716, 135532, 135081, 159747) and 085551 behind a tree. Parts to reuse: `row`, `kink`, `dorm`, `banded` in `scripts/landmarks/schellingwouderdijk-kit.ts`, `clock`, `steep`, `boards`, `casing`, `body` in `scripts/landmarks/nieuwendammerdijk-builder.ts`, `pediment`,
+  `scale` in `-oost-builder.ts`, `mansard`, `crown` in `-dorp-builder.ts`, `zaan`, `low1888` in `-begin-builder.ts`.
+- **Demolished buildings still drawn (citywide, not counted yet):** five on the Zeeburgerpad are gone from the BAG but still in our extract (HISTORY "Zeeburgerpad"). Compare
+  every pand of the extract with the BAG's current list and drop the ones that are gone.
 - **The kit cannot say yet:** corrugated sheets (drawn as flat colour with seams), painted murals (flat shapes), hedges and gardens in front of the timber rows.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
