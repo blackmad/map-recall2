@@ -1,0 +1,41 @@
+{
+ "id": "haparandaweg-952-1002",
+ "name": "Haparandaweg 952-1002",
+ "heightMetres": 30.2,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2016,
+ "surveyedSource": "BAG pand 0363100012244592 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00721 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012244592 Haparandaweg 952-1002, 31 homes; 0363100012242809 garden house on the square, 3 homes (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#5b5d5e",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "red": "#9c1c33",
+  "greyBrick": "#85847f",
+  "concrete": "#d8d4ca",
+  "stone": "#cfc6bc",
+  "white": "#e9ecec",
+  "sandstone": "#a69c90",
+  "green": "#6f7c55"
+ },
+ "attribution": {
+  "title": "Haparandaweg 952-1002",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00721/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  230,
+  50
+ ]
+}

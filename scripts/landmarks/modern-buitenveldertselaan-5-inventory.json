@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-buitenveldertselaan-5",
+ "pand": "0363100012072873",
+ "brief": "scripts/landmarks/modern-buitenveldertselaan-5-brief.md",
+ "signature": [
+  "concrete-bands",
+  "green-vault",
+  "low-storey"
+ ],
+ "walls": [
+  {
+   "tag": "w01-90",
+   "bearing": 90,
+   "lengthM": 98.5,
+   "centre": [
+    4.8695065,
+    52.3342735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-02_11-01-07_01287",
+   "capturedAt": "2024-09-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "concrete-bands",
+     "kind": "other",
+     "where": "bands of concrete and long strips of glass",
+     "approxSizeM": [
+      114,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "openings"
+    },
+    {
+     "id": "green-vault",
+     "kind": "other",
+     "where": "green metal vault on the roof",
+     "approxSizeM": [
+      27.7,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "extrude()"
+    },
+    {
+     "id": "low-storey",
+     "kind": "other",
+     "where": "first floor that stands out over the terrace",
+     "approxSizeM": [
+      43.9,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-270",
+   "bearing": 270,
+   "lengthM": 73.3,
+   "centre": [
+    4.8692805,
+    52.3339645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-13-06_00614",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-270",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      73.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-270",
+   "bearing": 270,
+   "lengthM": 43.9,
+   "centre": [
+    4.8692495,
+    52.3344915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_16-00-26_00411",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-270",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      43.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-0",
+   "bearing": 0,
+   "lengthM": 22,
+   "centre": [
+    4.8696695,
+    52.3338315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-90",
+   "bearing": 90,
+   "lengthM": 19.5,
+   "centre": [
+    4.869831,
+    52.3337445
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315080123-000308_pano_0000_000607",
+   "capturedAt": "2016-06-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-90",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      19.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-180",
+   "bearing": 180,
+   "lengthM": 15.5,
+   "centre": [
+    4.8693955,
+    52.333635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-13-06_00601",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-0",
+   "bearing": 0,
+   "lengthM": 15.5,
+   "centre": [
+    4.8693915,
+    52.334716
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_16-00-26_00426",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-0",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-180",
+   "bearing": 180,
+   "lengthM": 11.9,
+   "centre": [
+    4.8695965,
+    52.333651
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_09-16-01_00509",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-02_11-01-07_01287",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

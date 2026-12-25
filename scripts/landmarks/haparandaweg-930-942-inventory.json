@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-930-942",
+ "pand": "0363100012243479",
+ "brief": "scripts/landmarks/haparandaweg-930-942-brief.md",
+ "signature": [
+  "dark-grid",
+  "crimson-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 24,
+   "centre": [
+    4.8781611,
+    52.3952659
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00150",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "dark-grid",
+     "kind": "other",
+     "where": "dark concrete grid of cells two storeys high",
+     "approxSizeM": [
+      24,
+      28.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00715",
+     "how": "gridHouse()"
+    },
+    {
+     "id": "crimson-house",
+     "kind": "other",
+     "where": "crimson house with red window groups on the quay",
+     "approxSizeM": [
+      8.8,
+      12.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00715",
+     "how": "RED design"
+    }
+   ]
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 24,
+   "centre": [
+    4.8785503,
+    52.3949845
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00881",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

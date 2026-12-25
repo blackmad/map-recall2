@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-247036",
+ "pand": "0363100012247036",
+ "brief": "scripts/landmarks/narva-247036-brief.md",
+ "signature": [
+  "narva-red-bridge-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 27,
+   "centre": [
+    4.8802005,
+    52.3924235
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000896",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-230",
+   "bearing": 230,
+   "lengthM": 16.5,
+   "centre": [
+    4.8799695,
+    52.3922415
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001596_pano_0000_000409",
+   "capturedAt": "2020-01-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 15.2,
+   "centre": [
+    4.880254,
+    52.392306
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002621_pano_0006_000148",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-red-bridge-corner",
+     "kind": "other",
+     "where": "red corner on the footbridge with white-framed loggias and tall lined slits",
+     "approxSizeM": [
+      6,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "2022-06-22_03-002621_pano_0006_000148",
+     "how": "bridge()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 14.7,
+   "centre": [
+    4.880383,
+    52.3924385
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000888",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-323",
+   "bearing": 323,
+   "lengthM": 11,
+   "centre": [
+    4.879957,
+    52.392336
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000899",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-141",
+   "bearing": 141,
+   "lengthM": 6.1,
+   "centre": [
+    4.8801435,
+    52.3922345
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002621_pano_0006_000148",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

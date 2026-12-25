@@ -29,7 +29,7 @@ async function layerAt(aerialCells: boolean) {
   const key = tileKey(4.9, 52.37);
   g.fetch = async (url: URL | string) => {
     if (String(url).endsWith('index.json')) return { ok: true, json: async () => ({ version: 1, zoom: 15, sourceUrl: 'https://maps.amsterdam.nl/bomen/', tiles: [{ key, url: 'tiles/t.json' }] }) };
-    return { ok: true, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify({ version: 1, key, trees })).buffer };
+    return { ok: true, arrayBuffer: async () => new TextEncoder().encode(`${key}\t${JSON.stringify({ version: 1, key, trees })}\n`).buffer };
   };
   const view = { pitch: 50 };
   const camera = {

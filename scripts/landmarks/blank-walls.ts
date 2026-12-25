@@ -8,7 +8,8 @@
  *
  * The patches come from src/canalRecall/landmarks/blankElevation.ts. A patch counts when at least SEEN_MIN metres of
  * street or path within REACH_M look at it over the neighbouring roofs, and when no neighbour stands against it (a party
- * wall above a lower house). Rank = area x metres of street that see it.
+ * wall above a lower house). A wall of FAR_MIN_M2 or more also counts when it is only seen from farther off, across water
+ * or a park (Narva-eiland's quay front, 107 x 15 m, was missed). Rank = area x metres of street that see it.
  *
  * The gate: a counted wall is fine when blank-walls-confirmed.json holds it (someone saw it blank on the cited panorama).
  * The rest is a debt per model in blank-walls-allowlist.json that may only fall: more unconfirmed wall than the entry fails,
@@ -26,6 +27,8 @@ import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landm
 import {blankPatches, CLASS_CODE, surfaceClass, type BlankPatch, type ElevationSoup} from '../../src/canalRecall/landmarks/blankElevation';
 
 export const REACH_M = 60, SEEN_MIN = 8, EYE_M = 1.7, STEP_ALONG_M = 4;
+/** A big wall over open water, a park or a square is seen from farther off: at least FAR_SEEN_MIN metres of street within FAR_REACH_M. */
+export const FAR_REACH_M = 200, FAR_MIN_M2 = 150, FAR_SEEN_MIN = 40;
 type LngLat = readonly [number, number];
 const KY = 110_574, kx = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
 
@@ -74,14 +77,21 @@ interface Block {id: string; own: boolean; h: number; rings: [number, number][][
 const inRing = (x: number, y: number, r: [number, number][]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const inside = (x: number, y: number, b: Block) => x >= b.box[0] && x <= b.box[2] && y >= b.box[1] && y <= b.box[3] && b.rings.some(r => inRing(x, y, r));
 
-export interface SeenPatch extends BlankPatch {id: string; at: LngLat; seenM: number; street: string; party: boolean; rank: number}
+export interface SeenPatch extends BlankPatch {id: string; at: LngLat; seenM: number; street: string; party: boolean; rank: number;
+  /** seen only from farther than REACH_M */ far?: true}
 
 /** Which patches of a placed model are seen, from how much street, and whether a neighbour stands against them. */
 export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[]): SeenPatch[] {
+  const near = look(spec, anchor, patches, REACH_M), wide = near.map((p, i) => ({p, i})).filter(({p}) => !p.party && p.seenM < SEEN_MIN && p.areaM2 >= FAR_MIN_M2);
+  look(spec, anchor, wide.map(({i}) => patches[i]), FAR_REACH_M).forEach((q, k) => { if (q.seenM >= FAR_SEEN_MIN) near[wide[k].i] = {...q, far: true}; });
+  return near;
+}
+
+function look(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[], reach: number): SeenPatch[] {
   const own = new Set(spec.suppressOsmIds ?? []), m = kx(anchor[1]), [ax, ay] = xy(anchor);
   if (!patches.length) return [];
   // The neighbours of the whole model once, in metres; each patch then keeps those within reach.
-  const span = (REACH_M + Math.max(...patches.map(p => Math.hypot(p.centre[0], p.centre[2]) + p.widthM))) / 60_000;
+  const span = (reach + Math.max(...patches.map(p => Math.hypot(p.centre[0], p.centre[2]) + p.widthM))) / 60_000;
   const window = {w: anchor[0] - span, e: anchor[0] + span, s: anchor[1] - span, n: anchor[1] + span};
   const around: Block[] = touching(buildingsIn(window), window).map(b => {
     const rings = b.rings.map(q => q.map(v => xy(v as unknown as LngLat))), box: Block['box'] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -91,16 +101,16 @@ export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPat
   return patches.map(p => {
     const cx = ax + p.centre[0], cy = ay + p.centre[2], r = p.bearingDeg * Math.PI / 180, nx = Math.sin(r), ny = -Math.cos(r), tx = -ny, ty = nx;
     const at: LngLat = [anchor[0] + p.centre[0] / m, anchor[1] - p.centre[2] / KY];
-    const blocks = around.filter(b => Math.hypot(Math.max(b.box[0] - cx, 0, cx - b.box[2]), Math.max(b.box[1] - cy, 0, cy - b.box[3])) < REACH_M);
+    const blocks = around.filter(b => Math.hypot(Math.max(b.box[0] - cx, 0, cx - b.box[2]), Math.max(b.box[1] - cy, 0, cy - b.box[3])) < reach);
     const along = [-0.35, 0, 0.35].map(k => [cx + tx * p.widthM * k, cy + ty * p.widthM * k] as const);
     const party = along.filter(([x, y]) => blocks.some(b => !b.own && inside(x + nx * 0.8, y + ny * 0.8, b))).length >= 2;
     // A block's own houses hide its back walls. The house the wall stands on does not: its outline reaches past a set-back wall, and its one
     // height is that of its tallest part, so it would hide every wall above its own annex.
     const blockers = blocks.filter(b => !b.own || !along.some(([x, y]) => inside(x + nx * 0.4, y + ny * 0.4, b) || inside(x - nx * 0.8, y - ny * 0.8, b)));
-    let seenN = 0; const names = new Map<string, number>(), R = Math.ceil((REACH_M + 10) / 50), gx = Math.floor(cx / 50), gy = Math.floor(cy / 50);
+    let seenN = 0; const names = new Map<string, number>(), R = Math.ceil((reach + 10) / 50), gx = Math.floor(cx / 50), gy = Math.floor(cy / 50);
     for (let i = gx - R; i <= gx + R; i++) for (let j = gy - R; j <= gy + R; j++) for (const q of streets().get(`${i},${j}`) ?? []) {
       const dx = q.x - cx, dy = q.y - cy, d = Math.hypot(dx, dy), front = dx * nx + dy * ny;
-      if (d > REACH_M || front < 1 || front / d < 0.34) continue; // flatter than 20 degrees along the wall: not read as a wall
+      if (d > reach || front < 1 || front / d < 0.34) continue; // flatter than 20 degrees along the wall: not read as a wall
       // Seen when the sight line to at least two of three points clears every roof between.
       let clear = 0;
       for (const [x, y] of along) {
@@ -150,10 +160,12 @@ async function main() {
   }
   rows.sort((a, b) => b.rank - a.rank);
   if (arg('out')) fs.writeFileSync(arg('out')!, JSON.stringify({models, rows}, null, 0));
-  const live = rows.filter(r => !r.party && r.seenM >= SEEN_MIN), confirmed = (JSON.parse(fs.readFileSync(CONFIRMED, 'utf8')) as {walls: ConfirmedBlank[]}).walls, open = live.filter(r => !isConfirmed(r, confirmed));
+  const live = rows.filter(r => !r.party && !r.far && r.seenM >= SEEN_MIN), confirmed = (JSON.parse(fs.readFileSync(CONFIRMED, 'utf8')) as {walls: ConfirmedBlank[]}).walls, open = live.filter(r => !isConfirmed(r, confirmed));
   console.log(`${models} models, ${rows.length} plain patches, ${live.length} seen from a street and not against a neighbour, on ${new Set(live.map(r => r.id)).size} models; ${live.length - open.length} confirmed blank on a photo, ${open.length} not (${verdicts.summary()})`);
-  if (ids) for (const r of rows) console.log(`${r.id.padEnd(34)} ${r.widthM}x${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen ${r.seenM} m ${r.street}${r.party ? ' PARTY' : ''}${isConfirmed(r, confirmed) ? ' CONFIRMED' : ''} @ ${r.at[1]},${r.at[0]}`);
-  const debt = JSON.parse(fs.readFileSync(DEBT, 'utf8')) as {note: string; models: Record<string, number>}, now = new Map<string, number>();
+  const afar = rows.filter(r => r.far && !isConfirmed(r, confirmed));
+  console.log(`${afar.length} more big walls are seen only from over ${REACH_M} m, on ${new Set(afar.map(r => r.id)).size} models`);
+  if (ids) for (const r of rows) console.log(`${r.id.padEnd(34)} ${r.widthM}x${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen ${r.seenM} m ${r.street}${r.far ? ' FROM AFAR' : ''}${r.party ? ' PARTY' : ''}${isConfirmed(r, confirmed) ? ' CONFIRMED' : ''} @ ${r.at[1]},${r.at[0]}`);
+  const debt = JSON.parse(fs.readFileSync(DEBT, 'utf8')) as {note: string; models: Record<string, number>; far: Record<string, number>}, now = new Map<string, number>();
   for (const s of specs) now.set(s.id, 0);
   for (const r of open) now.set(r.id, (now.get(r.id) ?? 0) + r.areaM2);
   const over = [...now].filter(([id, m2]) => overDebt(m2, debt.models[id])), lower = [...now].filter(([id, m2]) => debt.models[id] !== undefined && m2 < debt.models[id]);
@@ -161,11 +173,17 @@ async function main() {
     console.error(`BLANK WALL ${id}: ${m2} m2 of plain wall seen from the street without a photo saying so, ${debt.models[id] === undefined ? 'a model without an entry may have none' : `allowed ${debt.models[id]}`}`);
     for (const r of open.filter(q => q.id === id).slice(0, 4)) console.error(`     ${r.widthM} x ${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen from ${r.street || 'a path'} @ ${r.at[1]},${r.at[0]}`);
   }
-  if (process.argv.includes('--write') && lower.length) {
+  // walls seen only from afar have a debt of their own: it may only fall too
+  const nowFar = new Map<string, number>(specs.map(s => [s.id, 0]));
+  for (const r of afar) nowFar.set(r.id, (nowFar.get(r.id) ?? 0) + r.areaM2);
+  const overFar = [...nowFar].filter(([id, m2]) => overDebt(m2, debt.far[id])), lowerFar = [...nowFar].filter(([id, m2]) => debt.far[id] !== undefined && m2 < debt.far[id]);
+  for (const [id, m2] of overFar) console.error(`BLANK WALL ${id}: ${m2} m2 of plain wall seen only from afar, ${debt.far[id] === undefined ? 'a model without an entry may have none' : `allowed ${debt.far[id]}`}; largest faces ${afar.find(r => r.id === id)!.bearingDeg} @ ${afar.find(r => r.id === id)!.at[1]},${afar.find(r => r.id === id)!.at[0]}`);
+  if (process.argv.includes('--write')) for (const [id, m2] of lowerFar) if (m2) debt.far[id] = m2; else delete debt.far[id];
+  if (process.argv.includes('--write') && (lower.length || lowerFar.length)) {
     for (const [id, m2] of lower) if (m2) debt.models[id] = m2; else delete debt.models[id];
     fs.writeFileSync(DEBT, JSON.stringify(debt, null, 1) + '\n');
-    console.log(`lowered ${lower.length} entries`);
-  } else if (lower.length) console.log(`${lower.length} models are under their entry (--write lowers them)`);
-  if (over.length) { console.error('Give the wall the openings its photo shows (<id>-wall-windows.json), or confirm it in blank-walls-confirmed.json with the photo: blank-wall-photos.ts puts them side by side.'); process.exitCode = 1; }
+    console.log(`lowered ${lower.length + lowerFar.length} entries`);
+  } else if (lower.length + lowerFar.length) console.log(`${lower.length + lowerFar.length} models are under their entry (--write lowers them)`);
+  if (over.length + overFar.length) { console.error('Give the wall the openings its photo shows (<id>-wall-windows.json), or confirm it in blank-walls-confirmed.json with the photo: blank-wall-photos.ts puts them side by side.'); process.exitCode = 1; }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
