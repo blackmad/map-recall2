@@ -439,7 +439,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const tracing = sourceTracing(), from: Partial<Record<GroundLayer, GroundSource[]>> = {};
   /** The OSM area fills in the street layers (squares, parking): a baked surface builds only some of them (drawnStreet). */
   const fillMeshes = new Set<MeshArrays>();
-  const add = (layer: GroundLayer, mesh: MeshArrays, src: GroundSource = 'other') => { if (mesh.indices.length) { const m = offHeap(mesh); (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
+  const add = (layer: GroundLayer, mesh: MeshArrays, src: GroundSource = 'other') => { if (mesh.indices.length) { const m = tracing ? mesh : offHeap(mesh); (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
   /** A step's own layers, handed over: the engine keeps a finished block's variables alive, and with them every piece. */
   const addAll = (layers: Partial<Record<string, MeshArrays>>, src: GroundSource) => { for (const l of Object.keys(layers)) { if (layers[l]) add(l as GroundLayer, layers[l]!, src); delete layers[l]; } };
   const phases: Record<string, number> = {};
