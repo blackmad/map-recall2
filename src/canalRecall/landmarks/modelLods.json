@@ -20893,5 +20893,41 @@
       "triangles": 273,
       "cap": 320
     }
+  },
+  "rode-kruisstraat-8": {
+    "sourceHash": "3d7dc72efafcd8fc",
+    "buildVersion": 2,
+    "bytes": 32820,
+    "triangles": 1220,
+    "lod2": {
+      "sourceHash": "3d7dc72efafcd8fc",
+      "buildVersion": 6,
+      "bytes": 7776,
+      "triangles": 206
+    }
+  },
+  "willem-witsenstraat-14": {
+    "sourceHash": "3eb230fd13997caa",
+    "buildVersion": 2,
+    "bytes": 72664,
+    "triangles": 3528,
+    "lod2": {
+      "sourceHash": "3eb230fd13997caa",
+      "buildVersion": 6,
+      "bytes": 12796,
+      "triangles": 440
+    }
+  },
+  "wognumerplantsoen-2": {
+    "sourceHash": "b0071085f6c4439e",
+    "buildVersion": 2,
+    "bytes": 70952,
+    "triangles": 3663,
+    "lod2": {
+      "sourceHash": "b0071085f6c4439e",
+      "buildVersion": 6,
+      "bytes": 29484,
+      "triangles": 1456
+    }
   }
 }

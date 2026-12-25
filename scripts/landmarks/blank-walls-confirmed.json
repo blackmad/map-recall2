@@ -539,5 +539,7 @@
   {"id": "ove-305-325", "at": [4.865472, 52.360004], "bearing": 160.8, "width": 22.5, "bottom": 8.3, "height": 5.3, "what": "hidden behind the flats of the Kattenlaan", "photo": "TMX7316010203-002062_pano_0000_000892", "date": "2021-03-26"},
   {"id": "ove-237-261", "at": [4.868309, 52.360676], "bearing": 158.7, "width": 6.8, "bottom": 9.3, "height": 6.3, "what": "blank plastered wall over the hedge", "photo": "b_20241129_0829_Track62_Sphere_00017", "date": "2024-11-29"},
   {"id": "ove-415-427", "at": [4.8609, 52.358894], "bearing": 156.4, "width": 4.8, "bottom": 0, "height": 10.8, "what": "hidden behind the building next door", "photo": "recording_2025-07-31_06-59-14_01358", "date": "2025-07-31"},
-  {"id": "ove-219-227", "at": [4.869381, 52.361], "bearing": 156.6, "width": 5.3, "bottom": 0, "height": 7.8, "what": "painted lower wall, no windows", "photo": "recording_2025-07-31_10-53-44_01203", "date": "2025-07-31"}
+  {"id": "ove-219-227", "at": [4.869381, 52.361], "bearing": 156.6, "width": 5.3, "bottom": 0, "height": 7.8, "what": "painted lower wall, no windows", "photo": "recording_2025-07-31_10-53-44_01203", "date": "2025-07-31"},
+  {"id": "willem-witsenstraat-14", "at": [4.870187, 52.350812], "bearing": 176.3, "width": 7.5, "bottom": 3.3, "height": 9, "what": "plain concrete blocks above the ground-floor windows", "photo": "TMX7316010203-002457_pano_0000_000948", "date": "2022-03-21"},
+  {"id": "rode-kruisstraat-8", "at": [4.933232, 52.394524], "bearing": 121.1, "width": 13.5, "bottom": 0, "height": 6.5, "what": "the pale brick end wall of the hall: one rainwater pipe, no opening", "photo": "TMX7316010203-001508_pano_0005_000066", "date": "2019-12-11"}
  ]}

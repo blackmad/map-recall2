@@ -1377,6 +1377,45 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Three more schools that look like themselves",
+      "text": "The Montessori school on the Willem Witsenstraat has its pale concrete blocks, hanging window bays and red awnings. The 1927 school at the Wognumerplantsoen has its long white row of windows, stepped towers and chimneys. The gym hall on the Rode Kruisstraat has its dark green roof edge over a band of high windows. All three were plain boxes before; they are built from street photos and measured roof heights.",
+      "where": [
+        4.870253,
+        52.350818
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-montessori-school-before.jpg",
+          "alt": "A brown box with rows of equal windows on the corner of the Apollolaan",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.26,
+              0,
+              0.46,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-montessori-school-after.jpg",
+          "alt": "The same corner with pale concrete blocks, white window bays and red awnings",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-25-wognumerplantsoen-school-before.jpg",
+          "alt": "A plain brown box with rows of big square windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-wognumerplantsoen-school-after.jpg",
+          "alt": "A long red-brick school with a white row of windows, a tower and a chimney",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The old school on the Purmerplein",
       "text": "The 1931 school at Purmerweg 116 was a plain box with big square windows. It now has its two tall gables, the long white row of small-paned windows under the eaves, its wooden front door and its chimneys, built from street photos and measured roof heights.",
       "where": [
