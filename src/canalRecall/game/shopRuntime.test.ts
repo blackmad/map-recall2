@@ -4,6 +4,8 @@ import type { ShopEntry } from '../shopDirectory/format.ts';
 
 (globalThis as any).window = { CanalRecallGameModules: [], innerHeight: 900, CanalRecallUi: {
   landmarkCardWidth: () => 440, hudLayout: () => ({ landmark: { x: 500, y: 600, width: 440, height: 220 } }) } };
+// A page script's global (js/constants.js): cards measure the way ridden since they opened with it.
+(globalThis as any).PIXELS_PER_METER = 3;
 const { GameLandmarkRuntime } = await import('./landmarkRuntime');
 
 const PAND = 'NL.IMBAG.Pand.0363100012175579', AT: [number, number] = [4.891269, 52.374101];
@@ -15,7 +17,7 @@ function game(over: Record<string, unknown> = {}) {
   let resident = true;
   const lit: any[] = [], shown: any[] = [];
   const host: any = Object.assign(Object.create(GameLandmarkRuntime.prototype), {
-    player: {}, landmarks: [], bridges: [], canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1440, height: 900 }) }, viewport: { mode: 'full', width: 1440, height: 900 },
+    player: { x: 0, y: 0 }, landmarks: [], bridges: [], canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1440, height: 900 }) }, viewport: { mode: 'full', width: 1440, height: 900 },
     vectorMap: { inspectBuilding: () => host.hit, setActiveLandmark: (l: any) => lit.push(l) },
     hit: { id: PAND, height: 14, lngLat: AT, surface: { lngLat: AT, heightM: 1.5 }, featureTarget: null },
     _buildingFacts: { lookup: () => [1635, -1, 0], article: () => null, ensureAt: () => Promise.resolve() },

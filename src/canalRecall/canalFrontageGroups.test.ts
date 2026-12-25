@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BAY_LAYER_COUNT, BAY_STYLES, bayLayer, bayLookFor, bayVariant, BAY_ENTRIES } from './bayLook.js';
+import { BAY_LAYER_COUNT, BAY_STYLES, bayLayer, bayLookFor, bayVariant, listedPreset, BAY_ENTRIES } from './bayLook.js';
 import { canalGroundGeometry } from './bayTextures.js';
 import { recipeBayOpenings } from './facadeOpenings.js';
 import { frontageLayoutScale, PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
@@ -35,7 +35,7 @@ test('tall ground geometry owns same texture and ornament coordinates; bounded s
 test('plain cells share only equal material and remain within procedural byte layer capacity',()=>{
   assert.ok(PROCEDURAL_RECIPE_LAYER_OFFSET+BAY_LAYER_COUNT<=256);
   for(const archetype of ['canal','c19','school','modern'] as const){
-    const styles=BAY_STYLES[archetype];
+    const styles=BAY_STYLES[archetype].map((_,i)=>listedPreset(archetype,i));
     for(let a=0;a<styles.length;a++)for(let b=0;b<styles.length;b++){
       const same=(styles[a].wallMaterial??(archetype==='modern'?'smooth':'brick'))===(styles[b].wallMaterial??(archetype==='modern'?'smooth':'brick'));
       assert.equal(bayLayer(archetype,a,'plain')===bayLayer(archetype,b,'plain'),same);

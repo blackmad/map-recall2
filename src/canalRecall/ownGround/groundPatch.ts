@@ -15,6 +15,7 @@ import type { ParksCell } from './parks.js';
 import type { RoadCell } from './roadCells.js';
 import type { OsmGroundExtract } from './osmGround.js';
 import type { Rect } from './groundStore.js';
+import type { Vec2 } from './surface.js';
 
 /** Half side of the box around the rider, metres. */
 export const PATCH_HALF_M = 180;
@@ -50,7 +51,24 @@ function lineReaches(line: readonly number[] | undefined, box: Rect): boolean {
   return x0 <= box[2] * 10 && x1 >= box[0] * 10 && y0 <= box[3] * 10 && y1 >= box[1] * 10;
 }
 
-/** A cell's input cut down to the box: same surface, decks and water, only the surveyed and mapped features that reach it. */
+/** The stretches of the shores that come within the box, each with its water's level: the quays of the rest of the cell are not built. */
+function shoresIn<W extends { shores: Vec2[][]; shoreLevels?: readonly number[] }>(water: W, box: Rect): W {
+  const shores: Vec2[][] = [], levels: number[] = [];
+  water.shores.forEach((line, li) => {
+    let run: Vec2[] = [];
+    const end = () => { if (run.length > 1) { shores.push(run); if (water.shoreLevels) levels.push(water.shoreLevels[li]); } run = []; };
+    for (let i = 0; i + 1 < line.length; i++) {
+      const [ax, ay] = line[i], [bx, by] = line[i + 1];
+      if (Math.min(ax, bx) > box[2] || Math.max(ax, bx) < box[0] || Math.min(ay, by) > box[3] || Math.max(ay, by) < box[1]) { end(); continue; }
+      if (!run.length) run.push(line[i]);
+      run.push(line[i + 1]);
+    }
+    end();
+  });
+  return { ...water, shores, ...(water.shoreLevels ? { shoreLevels: levels } : {}) };
+}
+
+/** A cell's input cut down to the box: same surface and water, only the bridges, the quays and the surveyed and mapped features that reach it. */
 export function patchInput(input: CellInput, rect: Rect): CellInput {
   const box: Rect = [rect[0] - PATCH_PAD_M, rect[1] - PATCH_PAD_M, rect[2] + PATCH_PAD_M, rect[3] + PATCH_PAD_M];
   const reaches = (l: readonly number[] | undefined) => lineReaches(l, box);
@@ -75,8 +93,14 @@ export function patchInput(input: CellInput, rect: Rect): CellInput {
   const extras = once<NonNullable<CellInput['extras']>>(e => ({ ...e, areas: e.areas.filter(a => reaches(a.r[0])), lines: e.lines.filter(l => reaches(l.g)) }));
   const osm = once<OsmGroundExtract>(o => ({ ...o, ways: o.ways.filter(w => pointsReach(w.g)), areas: o.areas.filter(a => pointsReach(a.rings[0])) }));
   const some = <K extends keyof CellInput>(k: K, f: (v: any) => any): Partial<CellInput> => (input[k] === undefined ? {} : { [k]: Array.isArray(input[k]) ? (input[k] as unknown[]).map(f) : f(input[k]) } as Partial<CellInput>);
+  const over = (b: readonly number[]) => b[0] <= box[2] && b[2] >= box[0] && b[1] <= box[3] && b[3] >= box[1];
+  const flat = input.flatDecks.map(r => over([Math.min(...r.map(p => p[0])), Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[0])), Math.max(...r.map(p => p[1]))]));
   return {
     ...input, rect,
+    ...(input.water ? { water: shoresIn(input.water, box) } : {}),
+    decks: input.decks.filter(d => over(d.profile.bbox)),
+    flatDecks: input.flatDecks.filter((_, k) => flat[k]),
+    ...(input.flatDeckMeta ? { flatDeckMeta: input.flatDeckMeta.filter((_, k) => flat[k]) } : {}),
     ...some('osm', osm), ...some('osmAround', osm),
     ...some('roads', road), ...some('roadsAround', road),
     ...some('parks', park), ...some('parksAround', park),

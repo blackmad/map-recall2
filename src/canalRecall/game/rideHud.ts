@@ -63,13 +63,19 @@ export function needleDegrees(screenAngle: number | null | undefined): number | 
   return ((deg % 360) + 360) % 360;
 }
 
+/** The small line of a sign: nothing when it would only say the name again (Narva-eiland is a street and a buurt). */
+export function signSub(name: string, neighborhood: string): string | undefined {
+  const plain = (text: string) => text.normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+  return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : undefined;
+}
+
 export function rideHudModel(input: RideHudInput): RideHudModel {
   const notes: RideHudModel['notes'] = [];
   if (input.rule) notes.push({ id: 'rule', text: input.rule });
   if (input.feedback) notes.push({ id: 'feedback', text: input.feedback });
   if (input.score && input.attempts > 0) notes.push({ id: 'score', text: input.score });
   const here: RideHudSign | null = input.hidden ? { name: '', hidden: true, sub: input.neighborhood || undefined }
-    : input.street ? { name: input.street, sub: input.neighborhood || undefined, reveal: input.reveal || undefined }
+    : input.street ? { name: input.street, sub: signSub(input.street, input.neighborhood), reveal: input.reveal || undefined }
       : input.neighborhood ? { name: input.neighborhood } : null;
   return { compact: input.compact, stacked: input.stacked, ...(input.lead && here && !here.hidden ? { lead: input.lead } : {}), here, notes, goal: input.goal };
 }
@@ -98,11 +104,31 @@ export function measureRideCards(canvas: HTMLCanvasElement | null | undefined, c
   const box = canvas?.getBoundingClientRect();
   if (!root || !box?.width || !box.height) return null;
   const sx = canvasW / box.width, sy = canvasH / box.height;
+  // The part a card really covers: `.ride-here` is as wide as it may get, the sign and notes in it are not.
   const rectOf = (selector: string): Rect | null => {
-    const r = root.querySelector(selector)?.getBoundingClientRect();
-    return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+    const shown = [...root.querySelectorAll(selector)].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+    if (!shown.length) return null;
+    const left = Math.min(...shown.map(r => r.left)), top = Math.min(...shown.map(r => r.top));
+    const right = Math.max(...shown.map(r => r.right)), bottom = Math.max(...shown.map(r => r.bottom));
+    return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
   };
-  const here = rectOf('.ride-here');
+  const here = rectOf('.ride-here > *');
   const goal = rectOf('.ride-goal');
   return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r): r is Rect => !!r) };
+}
+
+/** A name longer than this goes on two lines, as on the real signs (NIEUWE / KEIZERSGRACHT). */
+const ONE_LINE_LETTERS = 17;
+
+/** The name in the one or two lines a sign gives it: broken at the space that leaves the shortest longer line. */
+export function signLines(name: string): string[] {
+  const words = name.trim().split(/\s+/);
+  if (words.length < 2 || name.trim().length <= ONE_LINE_LETTERS) return [words.join(' ')];
+  const breaks = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  return breaks.reduce((best, lines) => (Math.max(...lines.map(l => l.length)) < Math.max(...best.map(l => l.length)) ? lines : best));
+}
+
+/** Letters in a name's longest word: what the sign sizes its type by, so that it never breaks a word in the middle. */
+export function longestWord(name: string): number {
+  return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length));
 }

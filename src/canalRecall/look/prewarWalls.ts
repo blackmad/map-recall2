@@ -3,6 +3,9 @@
  * An unmeasured house drew its brick from its area's mix; on 900 photographed rows (2026-12-22) brown fronts drew
  * brown 39 % of the time (38 % of all did), red ones red 51 % (45 %), yellow ones never yellow.
  *
+ * A house nobody read takes the brick of the nearest read one: right for 66 % of 4,327 read houses tried that way, where
+ * the area's mix was right for 70 of 212 (2026-12-23). A house's own measurement or description comes first.
+ *
  * `prewar-walls.json`: per code the packed ids of its homes. `B`, `R`, `Y`, `D` name the brick family; a digit after it
  * is the row's own swatch, so a row of 1906-1944, one builder's brick, draws one colour. `?prewarWalls=0` draws the mix.
  */
