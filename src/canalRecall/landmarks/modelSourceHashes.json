@@ -1,5 +1,5 @@
 {
-  "toolchain": "ea4872e82bb2021bf074bdb98ae8e6be2a49ee723afba8f0eeca3988a5f9bbc0",
+  "toolchain": "631b561cde5e47373f4da39e80bd158a731737099fd19de0415f8d32f885f41e",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -650,7 +650,7 @@
     "kinderbrug-jongen-konijnen": "da153ac6fce1be22b95a74a0299a9de98d693e9e59db5e9ad4b007a388dbf9a5",
     "kinderbrug-meisje-eekhoorns": "79d9428078c3fc668d9583459b20657f78c0f3566e17edaef22899186166eeb9",
     "kinderkookkafe": "4c2c4786f5657c84ab5771d77c14bc4a5c18be43e0ede0b16edf760d5a630fcb",
-    "kinkerstraat-1-29": "064c2960cfa031c031f6619167df2919bd6a18e92a77c711d39edd820c5f23f5",
+    "kinkerstraat-1-29": "06f58144fcaf34bcafed7f47953f169a2fc5d9b34e89d4287cdde275701028bf",
     "kinkerstraat-109": "b9b857ba82dbe7d00f3899a93d816b68dfdd037ee28f033ec6779eb0240a2439",
     "kinkerstraat-112-116": "1456db6640d7d42ea7d9ad86a0f48ab2d6a81dcd5ea586d7b1c1bb4d8ed669f5",
     "kinkerstraat-120-138": "dd9da5b53540e4dff35447add4925df329733d0d143b71fc60aff7d2b01eba74",

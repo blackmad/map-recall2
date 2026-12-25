@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Shop fronts as wide as their houses (2026-12-25)
+
+David on two What's New pictures (Kinkerstraat 21, Haarlemmerdijk 31-33): "why are these so narrow in the bay?" The live
+front fills the hole the building's model cut for it, and models cut it about one house window wide. Measured against the
+BAG street fronts (script and list in /mnt/project-files/retail-bays/narrow-fronts-20261225/): 733 of 1,472 shop pands with
+bays had glass over less than 70 % of the front with more than 1.6 m of wall left (557 in hand-made models, 120 block
+faces, 56 per-house). Six of eight sampled 2025 photos show the pui wall to wall, with at most a stair door beside it.
+First step: per-house retail slots (fit.ts, retailSlot.ts) stand on 0.12 m party jambs instead of 0.3 m shopfront piers;
+89 houses reinstalled (fit-golden re-recorded for the 94 slot houses only). Four keep their old model because the wider
+void fails the open-edges gate (bilder-152669, -154127, -155417, spec-0363100012182857) and Zeedijk 54 keeps its own.
+Kinkerstraat 21 in kinkerstraat-1-29-builder.ts: the pand runs 66.47..71.73, not the 66.99..70.71 the builder had; its
+bay now runs from its stair door to the party wall. The photo reading of all 733 fronts (shop glass, shop door, stair door)
+is with the sign-reading thread; the block faces and hand-made models follow from it.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end
