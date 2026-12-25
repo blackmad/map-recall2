@@ -21,8 +21,9 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
-import { StreetIconLayer, cityLettersOn, cruiseMooringsOn, fishStallsOn, harbourCranesOn, playPlacesOn, rentalSloopsOn } from './streetIconLayer';
+import { StreetIconLayer, cityLettersOn, cruiseMooringsOn, fishStallsOn, harbourCranesOn, lizardsOn, playPlacesOn, rentalSloopsOn } from './streetIconLayer';
 import { ParkedBikeLayer, parkedBikesOn } from './parkedBikeLayer';
+import { CityLifeLayer, cityLifeParts } from './cityLifeLayer';
 import { FRONT_GREENS, FRONT_LEAVES, HANGING_LIGHTS, PARKED_CARS, ROAD_COVERS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, hangingLightsOn, parkedCarsOn, roadCoversOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
 import { PlantingLayer, plantingOn } from './plantingLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
@@ -72,6 +73,8 @@ export class CityExtras {
   icons: StreetIconLayer | null = null;
   /** The bikes in the city's racks (parkedBikeLayer.ts); `?parkedBikes=0` never builds it. */
   bikes: ParkedBikeLayer | null = null;
+  /** Borrowed free models: clutter on decks and quays, birds (cityLifeLayer.ts); only with `?cityLife=1`. */
+  cityLife: CityLifeLayer | null = null;
   /** Cars in the real parking bays, plants and benches along the fronts, posts along the kerbs, waste bins (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0` or `?frontLeaves=0`. */
   streetLife: StreetLifeLayer[] = [];
   /** Shrubs, flower beds and hedges from the city's green register (plantingLayer.ts); `?planting=0` never builds it. */
@@ -203,7 +206,14 @@ export class CityExtras {
         void this.bikes.load(h.extractPath());
       } catch (error) { h.fail('parked bikes', error); }
     }
-    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn() || cruiseMooringsOn() || cityLettersOn() || rentalSloopsOn()) && three) {
+    if (cityLifeParts().size && three) {
+      try {
+        this.cityLife = new CityLifeLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
+        W().__canalCityLife = this.cityLife;
+        void this.cityLife.load(h.extractPath());
+      } catch (error) { h.fail('city life', error); }
+    }
+    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn() || cruiseMooringsOn() || cityLettersOn() || rentalSloopsOn() || lizardsOn()) && three) {
       try {
         this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
         W().__canalStreetIcons = this.icons;
@@ -258,7 +268,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons, this.bikes, this.planting, ...this.streetLife]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons, this.bikes, this.cityLife, this.planting, ...this.streetLife]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -277,6 +287,7 @@ export class CityExtras {
       ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.bikes ? [() => this.bikes!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...(this.cityLife ? [() => this.cityLife!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat), (lngLat) => ground.waterLevelAt?.(lngLat))] : []),
       ...(this.icons ? [() => this.icons!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat), (lngLat) => ground.waterLevelAt?.(lngLat))] : []),
       ...this.streetLife.map(layer => () => layer.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))),
       ...(this.planting ? [() => this.planting!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
@@ -304,6 +315,7 @@ export class CityExtras {
     this.turbines?.refreshGroundBases();
     this.icons?.refreshGroundBases();
     this.bikes?.refreshGroundBases();
+    this.cityLife?.refreshGroundBases();
     for (const layer of this.streetLife) layer.refreshGroundBases();
     this.planting?.refreshGroundBases();
     this.delivery?.refreshGroundBases();

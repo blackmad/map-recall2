@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-dok",
+ "pand": "0363100012255140",
+ "brief": "scripts/landmarks/haparandaweg-dok-brief.md",
+ "signature": [
+  "road-bridge",
+  "cream-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-2",
+   "bearing": 2,
+   "lengthM": 65.5,
+   "centre": [
+    4.8751073,
+    52.3944154
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00195",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "road-bridge",
+     "kind": "other",
+     "where": "six storeys of the slab carried over the road",
+     "approxSizeM": [
+      15.5,
+      19.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00464",
+     "how": "mass from 8.2 m up with a soffit"
+    },
+    {
+     "id": "cream-tower",
+     "kind": "other",
+     "where": "ten-storey cream brick tower on a two-storey colonnade",
+     "approxSizeM": [
+      11.4,
+      30.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00464",
+     "how": "EAST design"
+    }
+   ]
+  },
+  {
+   "tag": "w02-182",
+   "bearing": 182,
+   "lengthM": 50,
+   "centre": [
+    4.8749734,
+    52.3939116
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_003458",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-92",
+   "bearing": 92,
+   "lengthM": 44.7,
+   "centre": [
+    4.8753482,
+    52.3941073
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00665",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-182",
+   "bearing": 182,
+   "lengthM": 15.6,
+   "centre": [
+    4.8754704,
+    52.3943066
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00667",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-92",
+   "bearing": 92,
+   "lengthM": 11.5,
+   "centre": [
+    4.8755864,
+    52.3943566
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00677",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

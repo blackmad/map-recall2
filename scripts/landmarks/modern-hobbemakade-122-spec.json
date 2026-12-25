@@ -1,0 +1,34 @@
+{
+ "id": "modern-hobbemakade-122",
+ "name": "Oud-Zuid: boat club on a deck at the water with zinc wings and a round white room under a dome",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1959,
+ "surveyedSource": "BAG pand 0363100012078791 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012078791 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d4a43",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#5b564f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "concrete": "#a3a7a6",
+  "ochre": "#a79a63"
+ },
+ "attribution": {
+  "title": "Oud-Zuid: boat club on a deck at the water with zinc wings and a round white room under a dome",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block",
+ "belowGroundMetres": -1.3,
+ "belowGroundEvidence": "The workshops stand on the quay at the water, more than a metre below the street behind them: game ground -1.2 to -1.3 at the water front (078791 edge 2), 0.8 to 0.9 on the Hobbemakade, and the panorama over the water shows their gates standing on that quay."
+}

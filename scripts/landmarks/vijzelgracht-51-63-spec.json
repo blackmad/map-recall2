@@ -1,0 +1,43 @@
+{
+ "id": "vijzelgracht-51-63",
+ "name": "Vijzelgracht 51-63",
+ "heightMetres": 18.4,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1990,
+ "surveyedSource": "BAG pand 0363100012168285 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012168285 Vijzelgracht 51-55; 0363100012176743 Vijzelgracht 59; 0363100012176742 Vijzelgracht 61; 0363100012175476 Vijzelgracht 63 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#d9d2c0",
+  "red": "#c48a4e",
+  "pink": "#8f4a35",
+  "brick": "#96694f",
+  "bronze": "#66493a",
+  "sandstone": "#c4b08a",
+  "gold": "#c43f2e",
+  "green": "#2f5b3a",
+  "greyBrick": "#8b8a84",
+  "blue": "#9a5a2a"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 51-63",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  193,
+  13
+ ]
+}

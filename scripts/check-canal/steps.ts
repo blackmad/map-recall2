@@ -74,6 +74,8 @@ export const CORE_CHECKS = [
   'check:facade-rebuild',
   'check:enamel-css',
   'check:bundles-fresh',
+  'check:site-files',
+  'check:tile-bundles',
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
@@ -193,14 +195,14 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:sign-line', 'check:home-doors', 'test:landmark-abutters',
-  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:floating-parts', 'check:landmark-lods',
+  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-bases', 'check:landmark-lods',
   'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
@@ -220,32 +222,34 @@ export const REST_CHECKS = [
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
   'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
+  'check:terrace-doors',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
 /** The gate judges check:viaducts' registered state alone; the other one only prints today's default beside it, and
  *  measuring both ran past CI's 120 min job limit from 2026-12-20 on, so the check's verdict was never seen. */
-export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only'];
+export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only', 'check:deck-cliffs', 'check:bores'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
-export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'check:viaducts', 'test:own-ground']);
+export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'check:viaducts', 'check:deck-cliffs', 'check:bores', 'test:own-ground']);
 
 /**
  * Scripts the result cache (scripts/gate/results.ts) must never answer for, whatever their trace says. The tracer
  * already refuses a unit that starts git or a browser, uses the network, or reads file times, and binds one that asks
  * for today's date to the day; this list is for a check found to depend on something it cannot see.
  */
+// check:site-files counts files and reads almost none of them.
 // check:bundles-fresh: esbuild is a native binary, so the tracer cannot see which sources it read.
-export const NO_CACHE = new Set<string>(['check:bundles-fresh']);
+export const NO_CACHE = new Set<string>(['check:bundles-fresh', 'check:site-files']);
 
 /** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
 export const MEMORY_MB: Readonly<Record<string, number>> = {
   'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
-  'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500,
+  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500,
 };
 
 export interface StepOptions {

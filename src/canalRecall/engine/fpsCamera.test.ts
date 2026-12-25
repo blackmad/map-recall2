@@ -76,7 +76,7 @@ test('fpsRequested reads ?cam= and the stored choice', () => {
 // `exact` test put the eye point itself inside pand ...4217 (top 14.25 m) and ...2887 (8.95 m), the teleport spots being
 // off the road graph on the plaza that the footprint covers. Not a margin fault.
 import { eyeInsideBuilding, nearPlaneReachM } from './streetVisibility';
-import { FPS_NEAR_DIVISOR, clearBackM as clearBack } from './fpsCamera';
+import { FPS_NEAR_DIVISOR, FPS_NEAR_DIVISOR_OPEN, fpsNearDivisor, clearBackM as clearBack } from './fpsCamera';
 
 const wallEast = (lng: number, lat: number, gapM: number, topM = 12) => {
   const x0 = lng + gapM / kx, x1 = x0 + 10 / kx, dy = 10 / 111_320;
@@ -193,4 +193,13 @@ test('inside a footprint off a covered passage, the eye stands at the first clea
   // A covered passage: the road runs under the building too, nothing clears before the centreline.
   assert.equal(clearTowardRoad(rider, road, () => true), null);
   assert.equal(clearTowardRoad(rider, rider, () => true), null, 'on the centreline');
+});
+
+test('the near plane is close only with a wall at arm\'s length', () => {
+  const reach = (near: number) => nearPlaneReachM(near, 65, 1440 / 900), at = (wallM: number, open = true) => fpsNearDivisor(20.65, reach, r => wallM < r, open);
+  assert.equal(at(5), FPS_NEAR_DIVISOR_OPEN);
+  assert.equal(at(1), FPS_NEAR_DIVISOR);
+  assert.equal(at(5, false), FPS_NEAR_DIVISOR);
+  // Nothing the open near plane cuts off is beyond the reach asked for.
+  assert.ok(reach(20.65 / FPS_NEAR_DIVISOR_OPEN) > 20.65 / FPS_NEAR_DIVISOR_OPEN);
 });

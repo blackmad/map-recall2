@@ -451,6 +451,21 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'telecom', word: '@mediamarkt', s: [4.938242, 52.397528, 4.938573, 52.397394] },
       { template: 'clothes', word: '@decathlon', s: [4.938574, 52.397395, 4.938674, 52.397355] },
     ] },
+  // Tenant check (2026-12-25): Mistral's job A listed 20 web-checked changes; each was checked on the newest street photo.
+  // These five hold. Most of the rest were already right: on shared panden the game letters each unit at its own
+  // place (Pearle at 209, Takumi Ramen at 140A-142, Beijing Massage beside Universal Nails, HEMA at 93A).
+  { note: 'tenants-20261225', place: 'Haarlemmerstraat 142 (Kapsalon Manous)', pand: P('012176105'), why: 'street photo 2025-06: KAPSALON hairstyling sign, no coffee house; listings 2026 name Hairstyling Manous',
+    row: { template: 'hairdresser', word: 'KAPSALON MANOUS' } },
+  { note: 'tenants-20261225', place: 'Kinkerstraat 21H (Salumeria Italiana)', pand: P('012165338'), why: 'street photo 2025-06: SALUMERIA ITALIANA in the window, not SILKTHAI; confirmed by David 2026-12-23',
+    row: { template: 'deli', word: 'SALUMERIA ITALIANA' } },
+  { note: 'tenants-20261225', place: 'Kinkerstraat 161 (VILA)', pand: P('012079593'), why: 'street photo 2025-06: VILA lettered on the middle windows; an old BEST STYLES board still hangs above; Yelp 2026-09 lists VILA Clothes',
+    units: { 1: { template: 'boutique', word: 'VILA' } } },
+  { note: 'tenants-20261225', place: 'Jan Evertsenstraat 129A (Beauty Hair & Cosmetics)', pand: P('012102496'), why: 'street photo 2024-12: BEAUTY HAIR & COSMETICS on the fascia; the game lettered a bare HAARSALON',
+    row: { template: 'hairdresser', word: 'BEAUTY HAIR & COSMETICS' } },
+  { note: 'tenants-20261225', place: 'Utrechtsestraat 34C (Samsøe Samsøe)', pand: P('012178964'), why: 'same tenant, misspelled: Samsøe Samsøe (the sign alphabet has no Ø, so SAMSOE)',
+    row: { template: 'boutique', word: 'SAMSOE SAMSOE' } },
+  { note: '6a3bae59', place: 'Nieuwe Spiegelstraat (Lombardo\'s)', pand: P('012177099'), why: 'David: "are there really two staches right next to each other?" Street photo 2025-06: three Stach fronts were drawn in 31 m; this one is LOMBARDO\'S, the corner (177098) and 177102 do carry a STACH sign',
+    row: { template: 'eatery', word: "LOMBARDO'S" } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];

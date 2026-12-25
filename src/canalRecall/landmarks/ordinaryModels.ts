@@ -32,6 +32,38 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // The student hotel, Archangelkade 20: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252532': 'archangelkade-20',
+  // Koivistokade 60-82, offices with black decks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252692': 'koivistokade-60',
+  // Rigakade 20, open floors with concrete edges: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249741': 'rigakade-20',
+  // Danzigerbocht 45, workshops with glass towers: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249737': 'danzigerbocht-45',
+  // Danzigerbocht 41, workshops with glass floors: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249736': 'danzigerbocht-41',
+  // Salt, Danzigerbocht 39: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250251': 'danzigerbocht-39',
+  // Houthavenkade 26 block, Houthavens: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247232': 'houthavenkade-26',
+  // Wiborgeiland, the solar house at the head of the island: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247676': 'wiborgeiland-solar',
+  // De Nieuwe Houthaven, Revaleiland: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250187': 'revaleiland-187',
+  // Revaleiland, the red block with the twin shafts: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250186': 'revaleiland-186',
+  // Narva-eiland, north-eastern rows: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252366': 'narva-252366',
+  // Narva-eiland 250155: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250155': 'narva-250155',
+  // Narva-eiland 247037: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247037': 'narva-247037',
+  // Libau-eiland, park side: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012251849': 'libau-park',
+  // Houthavenweg, the gabled block round the raised court: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247551': 'houthavenweg-gables',
+  // Afzelia, five gables between two brick blocks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012253602': 'afzelia-houthavens',
   // Van Bleiswijkstraat 10 (large recipe): the hand landmark draws its shops, printed glass screens and concrete drums.
   'ordinary-0363100012110408': 'van-bleiswijkstraat-10',
   // Het Funen, Cruquiuskade 45-309 (large recipe, ribbon windows): the hand landmark draws its shutters, shopfronts and toothed glass screen.

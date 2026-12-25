@@ -38,7 +38,7 @@ run_step() {
   echo "== ${name}: exit ${code} in $((ended - started)) s" >&2
   # A failed step's failures go to the job log too: the full log only reaches the (multi-GB) artifact.
   if [ "$code" -ne 0 ]; then
-    grep -E '✘|Error:|Expected|Received|arrived=false' "${out}/${name}.log" | head -60 >&2 || true
+    grep -E '✘|^ +[0-9]+\) |Error:|Expected|Received|arrived=false|spec\.ts:[0-9]+|helpers\.ts:[0-9]+' "${out}/${name}.log" | head -60 >&2 || true
   fi
 }
 

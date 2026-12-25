@@ -1,0 +1,18 @@
+{
+ "pair": "wn-wladiwostok-height",
+ "sheet": "wn-street-height",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 has the tall openings raised on a high stepped base like the photo; in 1 the base is only a thin strip",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "ce2c57faf3049bf7261b7be7db39640e309fc8ed",
+   "after": "a1160660266cab7e4e3117053a370fc8beb9589f"
+  }
+ ],
+ "answer": "wn-street-height/answer.txt"
+}
