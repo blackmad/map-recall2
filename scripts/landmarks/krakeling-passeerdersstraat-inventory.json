@@ -4,13 +4,13 @@
  "pand": "0363100012174374",
  "brief": "scripts/landmarks/krakeling-passeerdersstraat-brief.md",
  "signature": [
-  "c-letters",
   "n-stepped-gable",
   "n-hall-windows",
-  "n-red-fascia",
+  "n-annex",
+  "n-buttresses",
+  "n-pavilion-doors",
   "m-date-anchors",
-  "l-portico",
-  "n-buttresses"
+  "l-portico"
  ],
  "walls": [
   {
@@ -35,7 +35,7 @@
       2.6
      ],
      "plan": "modelled",
-     "how": "latticeWindow(): frame, pane, two mullions, transom, 2 x 3 glass lozenges per light on the white ground; archBand x3 over each non-gable window",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001047_pano_0000_001548"
     },
     {
@@ -47,20 +47,20 @@
       4.8
      ],
      "plan": "modelled",
-     "how": "slab buttress 0.4 m deep, stone cap course, slated triangular cap; the two at the gable taller",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001047_pano_0000_001548"
     },
     {
      "id": "n-stepped-gable",
      "kind": "other",
-     "where": "the stepped gable over the two middle bays: three steps with stone copings, a top block with a pair of small windows and the pinecone finial",
+     "where": "the stepped gable over the two middle bays: four treads with pantile caps and a scrolled chimney pinnacle",
      "approxSizeM": [
       7.6,
       5.8
      ],
      "plan": "modelled",
-     "how": "steppedGable() poly with stone copings per tread, stone pedestal and a hexagonal cone finial, win() pair in the top block",
-     "seenIn": "TMX7316010203-001047_pano_0000_001548"
+     "how": "one wall sheet with the gable, treads(), pinnacle prisms",
+     "seenIn": "recording_2025-07-03_10-58-37_00241"
     },
     {
      "id": "n-gable-arches",
@@ -71,20 +71,20 @@
       1.4
      ],
      "plan": "modelled",
-     "how": "archBand rowlocks, shield polys and a stone plaque slab",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001047_pano_0000_001548"
     },
     {
      "id": "n-annex",
      "kind": "window-shape",
-     "where": "the single-storey annex along the street: barred windows between brick piers, brick base",
+     "where": "the low gallery along the street since the rebuild: sixteen segment-arched windows between brick piers under a standing-seam zinc roof, behind an iron fence",
      "approxSizeM": [
       30.6,
       3.4
      ],
      "plan": "modelled",
-     "how": "annex(): nine window groups with mullions and iron bars every 14 cm, brick plinth",
-     "seenIn": "TMX7316010203-001047_pano_0000_001548"
+     "how": "gallery(): cut openings, hipped zinc roof with seams, fence on a stone kerb",
+     "seenIn": "recording_2025-07-03_10-58-37_00241"
     },
     {
      "id": "n-red-fascia",
@@ -94,9 +94,12 @@
       30.8,
       0.35
      ],
-     "plan": "modelled",
-     "how": "red slab 0.2 m proud with the slated edge over it",
-     "seenIn": "TMX7316010203-001047_pano_0000_001548"
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001047_pano_0000_001548",
+     "skip": {
+      "reason": "gone",
+      "note": "the annex was rebuilt; recording_2025-07-03_10-58-37_00241 shows a low gallery under a zinc roof"
+     }
     },
     {
      "id": "n-red-door",
@@ -106,9 +109,12 @@
       1.1,
       2.4
      ],
-     "plan": "modelled",
-     "how": "red leaf slab and a red head board",
-     "seenIn": "TMX7316010203-001047_pano_0000_001548"
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001047_pano_0000_001548",
+     "skip": {
+      "reason": "gone",
+      "note": "went with the old annex; recording_2025-07-03_10-58-37_00241"
+     }
     },
     {
      "id": "n-pavilion-doors",
@@ -119,7 +125,7 @@
       4
      ],
      "plan": "modelled",
-     "how": "door(), stone posts and frieze, a four-sided slated hood, win() + segHead()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001047_pano_0000_001548"
     },
     {
@@ -131,7 +137,7 @@
       0.35
      ],
      "plan": "modelled",
-     "how": "two slabs per run either side of the gable",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001047_pano_0000_001548"
     },
     {
@@ -142,12 +148,9 @@
       0.9,
       1.1
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "too-small",
-      "note": "under 1 m wide, 9 m up behind the annex; the one 3DBAG roof polygon over the hall is warped, so a dormer placed on its plane is half buried in the triangulated roof"
-     },
-     "seenIn": "TMX7316010203-001047_pano_0000_001548"
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00241",
+     "how": "dormer(): six white gabled roof windows"
     },
     {
      "id": "n-posters",
@@ -218,7 +221,7 @@
       1.4
      ],
      "plan": "modelled",
-     "how": "archWin() with bars every 11 cm and a brick arch; door() arched leaves (one dark, one brown)",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -230,7 +233,7 @@
       1.9
      ],
      "plan": "modelled",
-     "how": "win() 2 x 4 panes, brick reveals, stone sills; white cornice slab with a dentil row",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -242,7 +245,7 @@
       2.4
      ],
      "plan": "modelled",
-     "how": "win() + segHead() / roundHead()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -254,7 +257,7 @@
       0.5
      ],
      "plan": "modelled",
-     "how": "lettering() glyph pixels in dark iron, a torus ring for the last anchor",
+     "how": "iron strokes for A 1 8 8 7",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -266,7 +269,7 @@
       0.09
      ],
      "plan": "modelled",
-     "how": "bands() via speklagen, broken at every opening",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -278,7 +281,7 @@
       2.3
      ],
      "plan": "modelled",
-     "how": "poly() brick body with shoulders, stone coping poly behind, kneeler slabs, finial slab, archSlab x4, win()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -290,7 +293,7 @@
       1.6
      ],
      "plan": "modelled",
-     "how": "whiteDormer(): white box set back from the eaves, two-light window, slated cap",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -302,7 +305,7 @@
       0.35
      ],
      "plan": "modelled",
-     "how": "white slab along the eaves",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "b_20241216_0911_Track04_Sphere_00032"
     },
     {
@@ -340,9 +343,12 @@
       7,
       0.9
      ],
-     "plan": "modelled",
-     "how": "lettering() mixed-case pixel glyphs (0.098 m px) in red, 0.16 m off the wall on the cornice",
-     "seenIn": "TMX7316010203-001178_pano_0001_003686"
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001178_pano_0001_003686",
+     "skip": {
+      "reason": "gone",
+      "note": "the letters are off the cornice in recording_2025-07-03_10-58-37_00239"
+     }
     },
     {
      "id": "c-cornice",
@@ -353,7 +359,7 @@
       0.7
      ],
      "plan": "modelled",
-     "how": "white slab 0.34 m deep and consoles every 0.85 m",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001178_pano_0001_003686"
     },
     {
@@ -377,7 +383,7 @@
       2.4
      ],
      "plan": "modelled",
-     "how": "archWin(), win(), segHead(), roundHead()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001178_pano_0001_003686"
     },
     {
@@ -389,7 +395,7 @@
       2.5
      ],
      "plan": "modelled",
-     "how": "steppedGable() + archSlab x4 + win()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-001178_pano_0001_003686"
     },
     {
@@ -446,7 +452,7 @@
       5.5
      ],
      "plan": "modelled",
-     "how": "stone step slabs, door(), loggia recess with a stone column and arch band",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002978_pano_0004_000262"
     },
     {
@@ -458,7 +464,7 @@
       2.5
      ],
      "plan": "modelled",
-     "how": "leidseColumn(): win() + segHead()/roundHead() per storey",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002978_pano_0004_000262"
     },
     {
@@ -470,7 +476,7 @@
       0.45
      ],
      "plan": "modelled",
-     "how": "fleur() polys in dark iron and a stone console slab",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002978_pano_0004_000262"
     },
     {
@@ -482,7 +488,7 @@
       0.1
      ],
      "plan": "modelled",
-     "how": "bands() and a stone slab at 2.0 m",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002978_pano_0004_000262"
     },
     {
@@ -494,7 +500,7 @@
       2.2
      ],
      "plan": "modelled",
-     "how": "steppedGable() + two win()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002978_pano_0004_000262"
     }
    ]
@@ -521,7 +527,7 @@
       2.5
      ],
      "plan": "modelled",
-     "how": "leidseColumn() x2",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002994_pano_0002_000530"
     },
     {
@@ -533,7 +539,7 @@
       0.45
      ],
      "plan": "modelled",
-     "how": "fleur() and anchor()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002994_pano_0002_000530"
     },
     {
@@ -545,7 +551,7 @@
       0.7
      ],
      "plan": "modelled",
-     "how": "win() 3 x 1",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002994_pano_0002_000530"
     },
     {
@@ -556,8 +562,8 @@
       5.5,
       4
      ],
-     "plan": "simplified",
-     "how": "the 3DBAG gable wall (crown 17.4 m) as scanned",
+     "plan": "modelled",
+     "how": "five treads with pantile caps over the 3DBAG gable line",
      "seenIn": "TMX7316010203-002994_pano_0002_000530"
     },
     {
@@ -569,7 +575,7 @@
       0.1
      ],
      "plan": "modelled",
-     "how": "bands()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002994_pano_0002_000530"
     }
    ]
@@ -596,7 +602,7 @@
       2.5
      ],
      "plan": "modelled",
-     "how": "archWin(), win(), roundHead(), win() 6 x 4 with two mullions and three arch bands",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002550_pano_0000_001599"
     },
     {
@@ -608,7 +614,7 @@
       0.4
      ],
      "plan": "modelled",
-     "how": "stone slab and bands()",
+     "how": "hand-built front with cut openings (masonry-front-kit), read on the rectified photo",
      "seenIn": "TMX7316010203-002550_pano_0000_001599"
     },
     {

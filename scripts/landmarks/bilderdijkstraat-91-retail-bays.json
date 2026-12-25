@@ -16,7 +16,13 @@
    "y1": 2.66,
    "depthM": 4,
    "paint": "#e8e6de",
-   "signs": {}
+   "signs": {},
+   "glass": {
+    "paneM": 1.2,
+    "headM": 2.54,
+    "riserM": 0.08,
+    "frame": "#e8e6de"
+   }
   },
   {
    "pandId": "0363100012233514",
@@ -33,6 +39,12 @@
    "depthM": 4,
    "paint": "#e8e6de",
    "signs": {},
+   "glass": {
+    "paneM": 1.2,
+    "headM": 2.54,
+    "riserM": 0.08,
+    "frame": "#e8e6de"
+   },
    "door": false
   },
   {
@@ -50,6 +62,12 @@
    "depthM": 4,
    "paint": "#e8e6de",
    "signs": {},
+   "glass": {
+    "paneM": 1.2,
+    "headM": 2.54,
+    "riserM": 0.08,
+    "frame": "#e8e6de"
+   },
    "door": false
   },
   {
@@ -66,7 +84,13 @@
    "y1": 2.7,
    "depthM": 4,
    "paint": "#e8e6de",
-   "signs": {}
+   "signs": {},
+   "glass": {
+    "paneM": 1.2,
+    "headM": 2.54,
+    "riserM": 0.08,
+    "frame": "#e8e6de"
+   }
   }
  ]
 }

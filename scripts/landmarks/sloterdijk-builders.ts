@@ -40,6 +40,7 @@ export function buildSloterdijkLandmark(id:string,_width:number,_depth:number,b:
    const place=(dx:number,dz:number):P=>[x+dx*Math.cos(angle)+dz*Math.sin(angle),z-dx*Math.sin(angle)+dz*Math.cos(angle)];
    for(let floor=1;floor<=7;floor++){const y=5.0+(floor-1)*4.45;b.box(x,y,z,2.7,.16,3.0,'frame',angle);for(const side of[-1,1]){const p=place(side*1.28,0);b.box(p[0],y+.16,p[1],.075,1.0,3.0,'frame',angle)}const a=place(-1.1,-1.35),q=place(1.1,1.35);strut([a[0],y,a[1]],[q[0],y+4.45,q[1]],.08,'frame');for(let j=0;j<9;j++){const p=place(-1.1+2.2*j/9,-1.35+2.7*j/9);b.box(p[0],y+4.45*j/9,p[1],1.2,.11,.37,'frame',angle)}}
   }
-  b.box(17.7,3.75,-6,7.0,.24,4.5,'white');b.sign('HNK',17.7,4.15,-3.65,.32,'dark');
+  // the name on the white band of the south-east front (it stood inside the building, with a canopy nobody could see)
+  b.sign('HNK',17.54,3.6,15.63,.17,'dark',undefined,.597);
  }
 }

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "memel-west",
+ "pand": "0363100012247159",
+ "brief": "scripts/landmarks/memel-west-brief.md",
+ "signature": [
+  "memel-bridge",
+  "memel-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 67.1,
+   "centre": [
+    4.881818,
+    52.392656
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001875_pano_0003_001917",
+   "capturedAt": "2020-08-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "memel-bridge",
+     "kind": "other",
+     "where": "white glazed bridge of two storeys over the open passage",
+     "approxSizeM": [
+      5.8,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00034",
+     "how": "buildMass from y 6.4 over the gap"
+    },
+    {
+     "id": "memel-bays",
+     "kind": "other",
+     "where": "glazed white bays on both ends",
+     "approxSizeM": [
+      4.4,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00034",
+     "how": "bay()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 59.2,
+   "centre": [
+    4.881646,
+    52.392767
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 10.9,
+   "centre": [
+    4.882143,
+    52.3929025
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00032",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 10,
+   "centre": [
+    4.8812675,
+    52.392547
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002621_pano_0006_000137",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -45,6 +45,8 @@ export const VAN = { length: 5.4, width: 2.05, height: 2.55, cabLength: 1.25, wh
 
 /** Sales wagon with one long side open over the aisle (Nieuwmarkt, Buikslotermeerplein): squareGoods.ts builds it. */
 export const WAGON = { length: 7.2, width: 2.4, height: 2.8 } as const;
+/** A wagon's counter holds two stalls' goods, their middles this far from its own; its apron hides the cloths they bring. */
+export const WAGON_GOODS_M = 1.7;
 
 export const MARKET_TONES = {
   steel: '#9a9d9b',
@@ -119,7 +121,7 @@ export const STAND_PARTS: ReadonlySet<MarketPartId> = new Set<MarketPartId>(['st
  * every stall; Albert Cuyp places ~250 stalls). A whole stall (frame + roof + goods) stays under STALL_TRI_CAP.
  */
 export const MARKET_TRI_CAPS: Readonly<Record<MarketPartId, number>> = {
-  'stall-frame': 64, 'stall-table': 64, 'roof-plain': 40, 'roof-striped': 140, 'roof-parasol': 40,
+  'stall-frame': 72, 'stall-table': 72, 'roof-plain': 40, 'roof-striped': 140, 'roof-parasol': 40,
   'goods-produce': 140, 'goods-fabric': 160, 'goods-fish': 120, 'goods-general': 140, 'goods-cheese': 140, 'goods-flowers': 140,
   van: 160, 'stall-bare': 120, 'roof-open': 140, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 144,
   'roof-flat': 48, 'stall-crates': 80, 'flag-feather': 48,
@@ -171,18 +173,42 @@ const S = STALL, L = S.length / 2;
 /** Roof height at y (front posts at y = 0, back at y = -depth), extended over the overhang. */
 export const roofZ = (y: number): number => S.roofFrontZ + (S.roofBackZ - S.roofFrontZ) * (-y / S.depth);
 
+/**
+ * Skirts (David, 2026-12-25: "gaps in the skirt look bad"). They used to stop 2 to 5 cm above the stall's own foot, short
+ * of the corner posts and without ends, so on a street that falls away along or across the stall the paving showed under
+ * them. Now a skirt runs from the counter to SKIRT_FOOT, under the paving, so the street's own slope trims its hem, and
+ * round both ends. SKIRT_X: the counters run on to half the frame pitch, a centimetre short, so neighbours close up.
+ */
+export const SKIRT_FOOT = -0.3, SKIRT_X = STALL.roofLength / 2 - 0.01;
+/** A cloth round the front and both ends of a counter, `y` proud of the posts; `inset` keeps one cloth behind another. */
+export function drape(b: Soup, hex: string, y: number, top: number, inset = 0, back = -STALL.counterDepth): void {
+  const x = SKIRT_X - inset, z = SKIRT_FOOT;
+  b.quad2([-x, y, z], [x, y, z], [x, y, top], [-x, y, top], hex);
+  for (const e of [-x, x]) b.quad2([e, back, z], [e, y, z], [e, y, top], [e, back, top], hex);
+}
+/** A skirt of upright stripes, laid over the counter's own: `n` along the front, a third as many round each end. */
+export function stripedDrape(b: Soup, hexes: readonly string[], n: number, top: number, y = 0.056): void {
+  const x = SKIRT_X + 0.002, z = SKIRT_FOOT, w = 2 * x / n, e = Math.max(2, Math.round(n / 4)), d = (y + STALL.counterDepth) / e;
+  for (let i = 0; i < n; i++) { const xa = -x + i * w; b.quad([xa + w, y, z], [xa, y, z], [xa, y, top], [xa + w, y, top], hexes[i % hexes.length]); }
+  for (let i = 0; i < e; i++) {
+    const ya = y - i * d, yb = ya - d;
+    b.quad([-x, ya, z], [-x, yb, z], [-x, yb, top], [-x, ya, top], hexes[(i + 1) % hexes.length]);
+    b.quad([x, yb, z], [x, ya, z], [x, ya, top], [x, yb, top], hexes[(n + i) % hexes.length]);
+  }
+}
+
 /** Counter: a board on trestles at the front, the cloth skirt hiding the crates under it (frame and table stalls). */
 function counter(b: Soup, cloth: string = MARKET_TONES.counterCloth): void {
   const T = MARKET_TONES;
-  b.box(-L + 0.08, -S.counterDepth, S.counterH - S.counterT, L - 0.08, 0.02, S.counterH, T.counter, true, true);
+  b.box(-SKIRT_X, -S.counterDepth, S.counterH - S.counterT, SKIRT_X, 0.02, S.counterH, T.counter, true, true);
   // Both windings: until 2026-12-22 only the trader saw the cloth, and riders looked through under every counter.
-  b.quad2([-L + 0.1, 0.03, 0.05], [L - 0.1, 0.03, 0.05], [L - 0.1, 0.03, S.counterH - S.counterT], [-L + 0.1, 0.03, S.counterH - S.counterT], cloth);
+  drape(b, cloth, 0.03, S.counterH - 0.012, 0.012);
 }
 
 /** Frame: four posts up to the canvas, the front roof rail, the counter. */
 export function frameModel(): MarketMesh {
   const b = new Soup(), p = S.post / 2, T = MARKET_TONES;
-  for (const x of [-L + p, L - p]) for (const y of [-p, -S.depth + p]) b.box(x - p, y - p, -0.2, x + p, y + p, roofZ(y), T.steel, false);
+  for (const x of [-L + p, L - p]) for (const y of [-p, -S.depth + p]) b.box(x - p, y - p, SKIRT_FOOT, x + p, y + p, roofZ(y), T.steel, false);
   b.box(-L, -p, roofZ(0) - 0.19, L, p, roofZ(0) - 0.14, T.steel, true, true); // clear of the canvas where it hangs (openRoof)
   counter(b, SLOT);
   return b.done('stall-frame');
@@ -191,7 +217,7 @@ export function frameModel(): MarketMesh {
 /** Table stall (under a parasol, Ten Kate): the counter on four trestle legs, crates stacked behind. */
 export function tableModel(): MarketMesh {
   const b = new Soup(), T = MARKET_TONES;
-  for (const x of [-L + 0.15, L - 0.2]) for (const y of [-0.08, -S.counterDepth + 0.05]) b.box(x, y, -0.2, x + 0.05, y + 0.04, S.counterH - S.counterT, T.steelDark, false);
+  for (const x of [-L + 0.15, L - 0.2]) for (const y of [-0.08, -S.counterDepth + 0.05]) b.box(x, y, SKIRT_FOOT, x + 0.05, y + 0.04, S.counterH - S.counterT, T.steelDark, false);
   counter(b, SLOT);
   b.box(-L + 0.3, -S.depth + 0.3, 0, -L + 1.0, -S.depth + 0.85, 0.75, T.crate);
   return b.done('stall-table');
@@ -374,8 +400,7 @@ export function vanModel(): MarketMesh {
 
 /** A cloth skirt from the counter top to the ground on the aisle side, in the instance colour (red, blue, black). */
 export function skirt(b: Soup): void {
-  b.quad2([-L + 0.08, 0.05, 0.02], [L - 0.08, 0.05, 0.02], [L - 0.08, 0.05, S.counterH - 0.01], [-L + 0.08, 0.05, S.counterH - 0.01], SLOT);
-  for (const x of [-L + 0.08, L - 0.08]) b.quad2([x, 0.05, 0.02], [x, -S.counterDepth, 0.02], [x, -S.counterDepth, S.counterH - 0.01], [x, 0.05, S.counterH - 0.01], SLOT);
+  drape(b, SLOT, 0.05, S.counterH - 0.006, 0.006);
 }
 
 /**
@@ -430,7 +455,7 @@ export function boltsModel(): MarketMesh {
  */
 export function bareModel(): MarketMesh {
   const b = new Soup(), p = S.post / 2, T = MARKET_TONES, ply = '#b08d5e', plyDark = '#8a6c46', sheet = '#c9ccc8';
-  for (const x of [-L + p, L - p]) for (const y of [-p, -S.depth + p]) b.box(x - p, y - p, -0.2, x + p, y + p, roofZ(y), T.steel, false);
+  for (const x of [-L + p, L - p]) for (const y of [-p, -S.depth + p]) b.box(x - p, y - p, SKIRT_FOOT, x + p, y + p, roofZ(y), T.steel, false);
   // Roof rails: front and back along the row, both ends front-to-back (sloped with the roof).
   for (const y of [0, -S.depth]) b.box(-L, y - p, roofZ(y) - 0.05, L, y + p, roofZ(y), T.steel, false, true);
   for (const x of [-L, L]) b.quad2([x, 0, roofZ(0) - 0.02], [x, -S.depth, roofZ(-S.depth) - 0.02], [x, -S.depth, roofZ(-S.depth) - 0.07], [x, 0, roofZ(0) - 0.07], T.steel);

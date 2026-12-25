@@ -23,15 +23,15 @@
     {
      "row": 0,
      "rowSizes": "mixed",
-     "evidence": "w03-71 blind count at 50 px/m: two doors x 15-55, 75-118 (0.80, 0.86 m) beside four arched souterrain windows x 175-235, 290-350, 408-468, 525-585 (1.2 m)",
+     "evidence": "b_20241216_0911_Track04_Sphere_00032 (2024) rectified at 60 px/m on ring edge 0: two arched house doors (0.90 m) beside four arched barred cellar windows (1.2 m)",
      "openings": [
       {
        "kind": "door",
-       "w": 0.8
+       "w": 0.9
       },
       {
        "kind": "door",
-       "w": 0.86
+       "w": 0.9
       },
       {
        "kind": "window",
@@ -54,19 +54,15 @@
     {
      "row": 1,
      "rowSizes": "mixed",
-     "evidence": "w03-71 blind count at 50 px/m: narrow pair x 10-55, 72-115 (0.90, 0.86 m), three wide windows x 175-232, 290-350, 408-465 (1.14-1.2 m), narrow pair x 522-568, 585-628 (0.92, 0.86 m)",
+     "evidence": "b_20241216_0911_Track04_Sphere_00032 (2024) rectified at 60 px/m on ring edge 0: a narrow pair with higher sills x 0.30-1.15, 1.55-2.40, three wide windows (1.2 m), a narrow pair on the low sill x 10.7-11.5, 11.95-12.75",
      "openings": [
       {
-       "kind": "narrow",
-       "w": 0.9
+       "kind": "narrow-high",
+       "w": 0.85
       },
       {
-       "kind": "narrow",
-       "w": 0.86
-      },
-      {
-       "kind": "wide",
-       "w": 1.14
+       "kind": "narrow-high",
+       "w": 0.85
       },
       {
        "kind": "wide",
@@ -74,15 +70,19 @@
       },
       {
        "kind": "wide",
-       "w": 1.14
+       "w": 1.2
       },
       {
-       "kind": "narrow",
-       "w": 0.92
+       "kind": "wide",
+       "w": 1.2
       },
       {
-       "kind": "narrow",
-       "w": 0.86
+       "kind": "narrow-low",
+       "w": 0.82
+      },
+      {
+       "kind": "narrow-low",
+       "w": 0.82
       }
      ]
     }

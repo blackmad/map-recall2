@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-herengracht-18",
+ "pand": "0363100012171837",
+ "brief": "scripts/landmarks/nieuwe-herengracht-18-brief.md",
+ "signature": [
+  "pediment",
+  "entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 32.6,
+   "centre": [
+    4.903786,
+    52.3660483
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00147",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "pediment",
+     "kind": "other",
+     "where": "wide curved pediment with a carved shield between two figures, over two sandstone pilasters",
+     "approxSizeM": [
+      13.2,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "poly, lump"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "double stairs to an arched door in a carved stone case with a tablet over it",
+     "approxSizeM": [
+      8,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "doubleStoop, lump"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 28.8,
+   "centre": [
+    4.9038691,
+    52.3658279
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 17.6,
+   "centre": [
+    4.9036291,
+    52.3658646
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 17.4,
+   "centre": [
+    4.9040325,
+    52.3659411
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-72",
+   "bearing": 72,
+   "lengthM": 7.6,
+   "centre": [
+    4.9040317,
+    52.3660597
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-253",
+   "bearing": 253,
+   "lengthM": 5.3,
+   "centre": [
+    4.9035693,
+    52.3659817
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-161",
+   "bearing": 161,
+   "lengthM": 4,
+   "centre": [
+    4.9040218,
+    52.3660216
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 3.2,
+   "centre": [
+    4.9035682,
+    52.3659357
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-343",
+   "bearing": 343,
+   "lengthM": 3.2,
+   "centre": [
+    4.9035586,
+    52.3659546
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

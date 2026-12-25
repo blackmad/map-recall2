@@ -1,6 +1,6 @@
-# Brief: wiborgeiland-76 (BAG 0363100012249707)
+# Brief: Wiborgeiland 76-171 housing row (BAG 0363100012249707)
 
-Generated 2026-11-21 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012249707 --id=wiborgeiland-76`. Crops are under
+Generated 2026-12-23 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012249707 --id=wiborgeiland-76`. Crops are under
 `artifacts/landmark-briefs/wiborgeiland-76/` (not committed; re-run the command, responses are cached). Panoramas: Gemeente Amsterdam, CC BY 4.0.
 
 **Rules.** Describe the building only from the crops and the cited texts below; nothing from memory. Fill
@@ -26,7 +26,7 @@ inventory's `signature`). Each must end up `modelled` or `simplified`; a signatu
 | 3DBAG roof type | slanted | 3DBAG |
 | tile height | 16.87 m | building-tiles extract |
 | roof shape (OSM/aerial) | - | buildings-colored.geojson |
-| exposed walls | 5 (5 >= 4 m in this brief) | footprint vs neighbours |
+| exposed walls | 5 (4 >= 6 m in this brief, 1 shorter/extra not shown) | footprint vs neighbours |
 
 ## Register and encyclopedia text (verbatim, cited)
 
@@ -40,19 +40,18 @@ Contact sheet: ![all walls](../../artifacts/landmark-briefs/wiborgeiland-76/cont
 
 | tag | facing | length | panorama | captured | camera | obliquity | second view |
 |---|---|---|---|---|---|---|---|
-| w01-320 | NW 320 | 151.3 m | TMX7316010203-002854_pano_0023_000056 | 2022-12-14 | 8 m | 1 deg | TMX7316010203-002057_pano_0000_000536 (2021) |
+| w01-320 | NW 320 | 151.3 m | 2025_09_29_07_20_07_00934 | 2025-09-29 | 6 m | 1 deg | recording_2024-10-16_06-25-31_02749 (2024) |
 | w02-140 | SE 140 | 142.4 m | TMX7316010203-001129_pano_0001_001078 | 2019-04-16 | 33 m | 5 deg | - |
-| w03-74 | E 74 | 21.9 m | recording_2024-10-16_06-25-31_02802 | 2024-10-16 | 33 m | 0 deg | 2025_09_29_07_20_07_00959 (2025) |
-| w04-230 | SW 230 | 15.3 m | TMX7316010203-001129_pano_0001_001054 | 2019-04-16 | 8 m | 46 deg | TMX7316010203-002026_pano_0000_002877 (2020) |
-| w05-231 | SW 231 | 4 m | TMX7316010203-002026_pano_0000_002874 | 2021-02-24 | 8 m | 33 deg | TMX7316010203-002854_pano_0023_000074 (2022) |
+| w03-74 | E 74 | 21.9 m | 2025_09_29_07_20_07_00959 | 2025-09-29 | 34 m | 1 deg | recording_2024-10-16_06-25-31_02802 (2024) |
+| w04-230 | SW 230 | 15.3 m | 2025_09_29_07_54_42_00124 | 2025-09-29 | 5 m | 14 deg | recording_2024-10-16_06-25-31_02699 (2024) |
 
 ### w01-320: faces NW (320 deg), 151.3 m
 
 ![w01-320 rectified](../../artifacts/landmark-briefs/wiborgeiland-76/w01-320.jpg)
-![w01-320 2021](../../artifacts/landmark-briefs/wiborgeiland-76/w01-320.alt.jpg)
+![w01-320 2024](../../artifacts/landmark-briefs/wiborgeiland-76/w01-320.alt.jpg)
 ![w01-320 aimed](../../artifacts/landmark-briefs/wiborgeiland-76/w01-320.thumb.jpg)
 
-Panorama TMX7316010203-002854_pano_0023_000056 (2022-12-14), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002854_pano_0023_000056/
+Panorama 2025_09_29_07_20_07_00934 (2025-09-29), https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00934/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w01-320]`.
 
@@ -68,29 +67,19 @@ Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy,
 ### w03-74: faces E (74 deg), 21.9 m
 
 ![w03-74 rectified](../../artifacts/landmark-briefs/wiborgeiland-76/w03-74.jpg)
-![w03-74 2025](../../artifacts/landmark-briefs/wiborgeiland-76/w03-74.alt.jpg)
+![w03-74 2024](../../artifacts/landmark-briefs/wiborgeiland-76/w03-74.alt.jpg)
 ![w03-74 aimed](../../artifacts/landmark-briefs/wiborgeiland-76/w03-74.thumb.jpg)
 
-Panorama recording_2024-10-16_06-25-31_02802 (2024-10-16), https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02802/
+Panorama 2025_09_29_07_20_07_00959 (2025-09-29), https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00959/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w03-74]`.
 
 ### w04-230: faces SW (230 deg), 15.3 m
 
 ![w04-230 rectified](../../artifacts/landmark-briefs/wiborgeiland-76/w04-230.jpg)
-![w04-230 2020](../../artifacts/landmark-briefs/wiborgeiland-76/w04-230.alt.jpg)
+![w04-230 2024](../../artifacts/landmark-briefs/wiborgeiland-76/w04-230.alt.jpg)
 ![w04-230 aimed](../../artifacts/landmark-briefs/wiborgeiland-76/w04-230.thumb.jpg)
 
-Panorama TMX7316010203-001129_pano_0001_001054 (2019-04-16), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001129_pano_0001_001054/
+Panorama 2025_09_29_07_54_42_00124 (2025-09-29), https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00124/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w04-230]`.
-
-### w05-231: faces SW (231 deg), 4 m
-
-![w05-231 rectified](../../artifacts/landmark-briefs/wiborgeiland-76/w05-231.jpg)
-![w05-231 2022](../../artifacts/landmark-briefs/wiborgeiland-76/w05-231.alt.jpg)
-![w05-231 aimed](../../artifacts/landmark-briefs/wiborgeiland-76/w05-231.thumb.jpg)
-
-Panorama TMX7316010203-002026_pano_0000_002874 (2021-02-24), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002026_pano_0000_002874/
-
-Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w05-231]`.

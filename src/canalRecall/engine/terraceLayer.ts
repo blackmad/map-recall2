@@ -10,6 +10,8 @@
 // no sorting). Rebuilt (coalesced, off the game frame) when the rider has moved REBUILD_M or the ground re-based.
 // Stands on the own ground's riding surface like the street furniture: pavement units at RIDE_BASE_LIFT_M, units on a
 // parking bay at the carriageway plane. Registered with the shared frame (order 33, after the furniture's 32).
+import { PlantParts } from '../freePlants/housePlants';
+import { freePlantsOn } from '../freePlants/pack';
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
@@ -24,6 +26,8 @@ export const terraceLayerFlag = terracesFlag;
 export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
+/** The box hedge's leaves (about 1.3 x 1.3 x 1.1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
+const HEDGE = [0.84, 0.44, 0.47] as const, HEDGE_FOOT_M = 0.41, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;
@@ -35,7 +39,7 @@ export const BARE_LIFT_M = 0;
 export const unitLiftM = (level: number): number => (level === 1 ? PARKING_LIFT_M : level === 2 ? BARE_LIFT_M : RIDE_BASE_LIFT_M);
 
 /** One decoded unit: model index, lng/lat, yaw (radians, ccw from east), slot colour index (-1 none), level (0 pavement, 1 carriageway, 2 bare ground). */
-export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number }
+export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number; /** Metres over the street of the model's deck it stands on. */ deckM?: number }
 
 /** Per-terrace cap on table sets decoded at runtime (keeps large permits from flooding the pavement with tables, c1695b30). */
 export const MAX_RUNTIME_TABLE_UNITS = 20;
@@ -54,7 +58,7 @@ export function decodeUnits(ex: Pick<TerracesExtract, 'terraces' | 'models'>, ma
     const [ax, ay] = toLocal(t.lng, t.lat);
     const emit = (u: (typeof t.units)[number]) => {
       const [lng, lat] = fromLocal(ax + u[1] / 10, ay + u[2] / 10);
-      out.push({ m: u[0], lng, lat, yaw: u[3] * Math.PI / 180, c: u[4] ?? -1, level: u[5] ?? 0 });
+      out.push({ m: u[0], lng, lat, yaw: u[3] * Math.PI / 180, c: u[4] ?? -1, level: u[5] ?? 0, ...(u[6] ? { deckM: u[6] / 100 } : {}) });
     };
     const tables = t.units.filter(u => tableIdx.has(u[0]));
     if (tables.length <= maxTables) {
@@ -202,6 +206,7 @@ export class TerraceLayer {
   }
   async load(extractPath: string): Promise<void> {
     if (!extractPath.endsWith('/amsterdam')) return;
+    this.root = extractPath;
     try {
       const res = await fetch(new URL(`${extractPath}/${TERRACES_EXTRACT}/index.json`, location.href));
       if (!res.ok) return;
@@ -225,7 +230,7 @@ export class TerraceLayer {
       this.rebuilds.request(); this.cameraMap.triggerRepaint?.();
     } catch (error) { console.warn('Terraces unavailable.', error); }
   }
-  private colours: string[] = [];
+  private colours: string[] = []; private root = ''; private plants: PlantParts | null = null; private plantsAsked = false;
   setGroundBase(fn: ((p: [number, number]) => number | undefined) | null): void { this.groundBase = fn; this.refreshGroundBases(); }
   refreshGroundBases(): void { if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
   /**
@@ -254,7 +259,7 @@ export class TerraceLayer {
     for (const [ids, lo] of [[near, false], [far, true]] as const) for (const i of ids) {
       const u = this.units[i], id = TERRACE_MODEL_IDS[u.m], key = `${id}${lo ? '-lo' : ''}`;
       byModel[key] = (byModel[key] ?? 0) + 1;
-      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
+      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
       const slot = u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : col.setRGB(1, 1, 1);
       list.push({ model: terraceModel(id, lo), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
     }
@@ -272,6 +277,19 @@ export class TerraceLayer {
     Object.assign(this.debug, { instances: near.length + far.length, near: near.length, far: far.length, byModel, rebuilds: this.debug.rebuilds + 1, buildMs: +(performance.now() - t0).toFixed(2) });
     this.cameraMap.triggerRepaint?.();
   }
+  /** Real leaves over the green block of every near planter (the free models' box hedge, freePlants/pack.ts); the block stays as its dark inside. */
+  private plantHedges(THREE: any, near: number[]): void {
+    const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'); if (!some.length) return;
+    this.plants ??= new PlantParts(THREE, this.root);
+    if (!this.plants.here) { if (!this.plantsAsked) { this.plantsAsked = true; void this.plants.ready().then(ok => { if (ok) { this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); } }); } return; }
+    const mesh = new THREE.InstancedMesh(this.plants.shape('plant-hedge/near'), this.plants.leaves(), some.length), m = new THREE.Matrix4(), green = new THREE.Color();
+    some.forEach((i, j) => {
+      const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
+      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1)); mesh.setColorAt(j, green.set(HEDGE_GREENS[i % HEDGE_GREENS.length]));
+    });
+    mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
+    this.scene.add(mesh); this.meshes.push(mesh);
+  }
   private rebuild(): void {
     if (!this.debug.ready || this.suspended) return;
     const t0 = performance.now();
@@ -285,6 +303,7 @@ export class TerraceLayer {
     const picked = selectUnits(this.pos, this.buckets, c[0], c[1]);
     const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
     const near = known(picked.near), far = known(picked.far);
+    if (freePlantsOn('beds')) this.plantHedges(THREE, near);
     if (merge) { this.rebuildMerged(THREE, near, far, t0); return; }
     const groups = new Map<string, { id: TerraceModelId; lo: boolean; items: number[] }>();
     for (const [list, lo] of [[near, false], [far, true]] as const) for (const i of list) {
@@ -297,7 +316,7 @@ export class TerraceLayer {
       const geometry = this.geometry(g.id, g.lo), mesh = new THREE.InstancedMesh(geometry, this.material, g.items.length);
       mesh.name = `terraces/${key}`;
       g.items.forEach((i, j) => {
-        const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
+        const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
         pos.set(this.pos[2 * i], this.pos[2 * i + 1], base); q.setFromAxisAngle(z, u.yaw);
         m4.compose(pos, q, one); mesh.setMatrixAt(j, m4);
         mesh.setColorAt(j, u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : white);

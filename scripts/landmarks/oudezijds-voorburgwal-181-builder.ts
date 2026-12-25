@@ -5,6 +5,7 @@ import {longBand, type P2} from './hand-block-kit';
 import {front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {at, dormer, entablature, fan, ironRail, lightRow, quayRow, raiseRow, shopBay, surround, type RowSource} from './quay-row-kit';
 import {roundCorner} from './round-corner-kit';
+import {markWindowBox, PETALS} from './plant-marks';
 import source from './oudezijds-voorburgwal-181-footprints.json';
 
 /**
@@ -14,7 +15,7 @@ import source from './oudezijds-voorburgwal-181-footprints.json';
  * cut stone, a white rounded corner with bent windows over a round iron balcony, a deep white cornice on brackets that follows the corner, a round
  * dormer, black shop fronts with stained top lights and the door in the corner. The rear walls are inferred.
  */
-const C = {brick: 'red', shop: 'blue', leaf: 'green', bloom: 'gold', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
+const C = {brick: 'red', shop: 'blue', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark);
 
 export function buildOudezijdsVoorburgwal181(_w: number, _d: number, b: BuildingTools) {
@@ -37,7 +38,7 @@ export function buildOudezijdsVoorburgwal181(_w: number, _d: number, b: Building
     for (const [s, w] of wins) for (const [k, y] of ys.entries()) {
       surround(t, F, s, w, y, C.white); fan(t, F, s, y[1] + 0.12, w + 0.14, C.brick, 0.26); ironRail(t, F, s, w, y[0] + 0.04, 0.84, C.iron, 0.1);
       // flower boxes on the second floor's rails
-      if (k === 1) for (let j = 0; j < 5; j++) { slab(t, F.f, s + (j - 2) * w * 0.2, y[0] + 0.88, 0.22, 0.2 + 0.08 * (j % 2), 0.2, C.leaf, 0.12); slab(t, F.f, s + (j - 2) * w * 0.2 + 0.05, y[0] + 0.98 + 0.08 * (j % 2), 0.09, 0.09, 0.24, C.bloom, 0.12); }
+      if (k === 1) { slab(t, F.f, s, y[0] + 0.8, w * 0.96, 0.16, 0.2, C.iron, 0.12); markWindowBox(F.f, s, y[0] + 0.94, w * 0.94, 0.3, PETALS.gold); }
     }
     strip(t, F, 2.62, 0.4); anchors(t, F, [0.24, 2.2, 3.02, 4.72, 6.4]); crown(t, F, [2.62, F.len - 0.2]);
   });

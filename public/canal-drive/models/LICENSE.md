@@ -14,11 +14,13 @@ as you give credit. Suggested credit:
 > (CC BY 4.0), BAG/BGT (CC0) and © OpenStreetMap contributors (ODbL).
 
 **Not covered:** `pink-city-bicycle-runtime.glb` is Kin Chen's "Pink city
-bicycle", released CC0 via MorfVision / BlenderKit; it keeps that licence.
+bicycle", released CC0 via MorfVision / BlenderKit; it keeps that licence. The files in
+`borrowed/` are free models by other makers, each under its own CC0 or CC BY
+licence: see the [credits page](../credits.html#borrowed-models).
 
 ## What the models are built from
 
-The geometry is original: modelled individually or generated from recipes, with
+Except for those, the geometry is original: modelled individually or generated from recipes, with
 flat materials and no imported meshes or photo textures. It uses open data,
 which carries its own terms:
 

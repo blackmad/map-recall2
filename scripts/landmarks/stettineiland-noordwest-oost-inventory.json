@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "stettineiland-noordwest-oost",
+ "pand": "0363100012249554",
+ "brief": "scripts/landmarks/stettineiland-noordwest-oost-brief.md",
+ "signature": [
+  "stettineiland-noordwest-oost-rows",
+  "stettineiland-noordwest-oost-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-230",
+   "bearing": 230,
+   "lengthM": 9.8,
+   "centre": [
+    4.8801015,
+    52.3945835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00963",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-321",
+   "bearing": 321,
+   "lengthM": 4.2,
+   "centre": [
+    4.8800785,
+    52.394629
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00958",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stettineiland-noordwest-oost-rows",
+     "kind": "other",
+     "where": "two house designs in groups of three to seven",
+     "approxSizeM": [
+      170,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "drawRows groups"
+    },
+    {
+     "id": "stettineiland-noordwest-oost-eaves",
+     "kind": "other",
+     "where": "wide pale eaves and glazed bands along the water",
+     "approxSizeM": [
+      170,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "roof and band parts"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

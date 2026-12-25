@@ -1,6 +1,6 @@
-# Brief: revaleiland-121 (BAG 0363100012253889)
+# Brief: Revaleiland 121-286 housing block (BAG 0363100012253889)
 
-Generated 2026-11-21 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012253889 --id=revaleiland-121`. Crops are under
+Generated 2026-12-23 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012253889 --id=revaleiland-121`. Crops are under
 `artifacts/landmark-briefs/revaleiland-121/` (not committed; re-run the command, responses are cached). Panoramas: Gemeente Amsterdam, CC BY 4.0.
 
 **Rules.** Describe the building only from the crops and the cited texts below; nothing from memory. Fill
@@ -26,7 +26,7 @@ inventory's `signature`). Each must end up `modelled` or `simplified`; a signatu
 | 3DBAG roof type | slanted | 3DBAG |
 | tile height | 16.72 m | building-tiles extract |
 | roof shape (OSM/aerial) | - | buildings-colored.geojson |
-| exposed walls | 4 (4 >= 4 m in this brief) | footprint vs neighbours |
+| exposed walls | 4 (4 >= 6 m in this brief) | footprint vs neighbours |
 
 ## Register and encyclopedia text (verbatim, cited)
 
@@ -40,18 +40,18 @@ Contact sheet: ![all walls](../../artifacts/landmark-briefs/revaleiland-121/cont
 
 | tag | facing | length | panorama | captured | camera | obliquity | second view |
 |---|---|---|---|---|---|---|---|
-| w01-140 | SE 140 | 82.7 m | TMX7316010203-002026_pano_0000_002934 | 2021-02-24 | 11 m | 1 deg | TMX7316010203-002057_pano_0000_000615 (2021) |
+| w01-140 | SE 140 | 82.7 m | 2025_09_29_07_54_42_00066 | 2025-09-29 | 8 m | 22 deg | recording_2024-10-16_06-25-31_02640 (2024) |
 | w02-254 | W 254 | 59.1 m | TMX7316010203-001716_pano_0000_001381 | 2020-05-15 | 15 m | 39 deg | - |
-| w03-50 | NE 50 | 59 m | TMX7316060226-000469_pano_0000_000282 | 2019-11-06 | 9 m | 5 deg | TMX7316010203-000529_pano_0000_001385 (2017) |
-| w04-320 | NW 320 | 57.3 m | TMX7315080123-000291_pano_0000_001691 | 2016-06-15 | 11 m | 0 deg | TMX7316010203-000802_pano_0000_001035 (2018) |
+| w03-50 | NE 50 | 59 m | recording_2024-10-16_06-25-31_02868 | 2024-10-16 | 8 m | 15 deg | TMX7316010203-002855_pano_0000_000046 (2022) |
+| w04-320 | NW 320 | 57.3 m | TMX7316010203-000802_pano_0000_001035 | 2018-06-21 | 21 m | 6 deg | TMX7315080123-000291_pano_0000_001691 (2016) |
 
 ### w01-140: faces SE (140 deg), 82.7 m
 
 ![w01-140 rectified](../../artifacts/landmark-briefs/revaleiland-121/w01-140.jpg)
-![w01-140 2021](../../artifacts/landmark-briefs/revaleiland-121/w01-140.alt.jpg)
+![w01-140 2024](../../artifacts/landmark-briefs/revaleiland-121/w01-140.alt.jpg)
 ![w01-140 aimed](../../artifacts/landmark-briefs/revaleiland-121/w01-140.thumb.jpg)
 
-Panorama TMX7316010203-002026_pano_0000_002934 (2021-02-24), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002026_pano_0000_002934/
+Panorama 2025_09_29_07_54_42_00066 (2025-09-29), https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00066/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w01-140]`.
 
@@ -67,34 +67,19 @@ Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy,
 ### w03-50: faces NE (50 deg), 59 m
 
 ![w03-50 rectified](../../artifacts/landmark-briefs/revaleiland-121/w03-50.jpg)
-![w03-50 2017](../../artifacts/landmark-briefs/revaleiland-121/w03-50.alt.jpg)
+![w03-50 2022](../../artifacts/landmark-briefs/revaleiland-121/w03-50.alt.jpg)
 ![w03-50 aimed](../../artifacts/landmark-briefs/revaleiland-121/w03-50.thumb.jpg)
 
-Panorama TMX7316060226-000469_pano_0000_000282 (2019-11-06), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316060226-000469_pano_0000_000282/
+Panorama recording_2024-10-16_06-25-31_02868 (2024-10-16), https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02868/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w03-50]`.
 
 ### w04-320: faces NW (320 deg), 57.3 m
 
 ![w04-320 rectified](../../artifacts/landmark-briefs/revaleiland-121/w04-320.jpg)
-![w04-320 2018](../../artifacts/landmark-briefs/revaleiland-121/w04-320.alt.jpg)
+![w04-320 2016](../../artifacts/landmark-briefs/revaleiland-121/w04-320.alt.jpg)
 ![w04-320 aimed](../../artifacts/landmark-briefs/revaleiland-121/w04-320.thumb.jpg)
 
-Panorama TMX7315080123-000291_pano_0000_001691 (2016-06-15), https://api.data.amsterdam.nl/panorama/panoramas/TMX7315080123-000291_pano_0000_001691/
+Panorama TMX7316010203-000802_pano_0000_001035 (2018-06-21), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000802_pano_0000_001035/
 
 Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w04-320]`.
-
-## Post-completion evidence (hand-blocks-b-20261121)
-
-The building was completed in 2023; every capture in the wall table above (2016-2021) shows the building site, so none
-of them was used. The model is read from:
-
-| wall | panoramas (CC BY 4.0) | captured | crops |
-|---|---|---|---|
-| w01-140 (SE quay, 82.7 m) | 2025_09_29_07_54_42_00066 (whole wall, 22 deg), _00060, _00064, _00068, _00074 (four 20.7 m segments) | 2025-09-29 | `pand-reference/all-walls.ts --date=2023,2024,2025` (block-sized triage `walls2/`) and map-recall2-source-data `pand-reference-walls/0363100012253889/w01-140s{1..4}x.jpg` (houthavens round 3, 577852fb9) |
-| w03-50 (NE, 59 m) | recording_2024-10-16_06-25-31_02863, _02868, _02872 | 2024-10-16 | source-data `pand-reference-walls/0363100012253889/w03-50s{1..3}x.jpg` |
-| w02-254 (W), w04-320 (NW) | none after completion within reach | - | **inferred** (buff window grid) |
-
-Signature, most recognisable first: the SE quay wall's three fronts in one buff family (banded west block, six proud bays
-with recessed brick-parapet balconies over a pale stone colonnade, the taller pinkish east block), then the NE grey
-gallery block with its concrete fins. Hand triangle budget: ~20 k (built 18.7 k).

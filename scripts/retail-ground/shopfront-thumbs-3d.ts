@@ -1,8 +1,7 @@
 /**
- * Shopfront gallery 3D thumbnails: each card's picture as the page's own "3D Preview" draws it (standard pui, variant 1),
- * captured through window.shopfrontsPage.renderThumb (960x594, the card's 480:297) and written as WebP beside the flat
- * thumbs under 3d/ with the same file name. The flat thumbs (shopfront-gallery.ts) stay: they are the card's fallback and
- * the preview's fascia-colour source.
+ * The shopfront gallery's stored pictures: each card as the page draws it with the game's own code, captured through
+ * window.shopfrontsPage.renderThumb (960x594) and written as WebP under the index's file names. Run it after any change
+ * to the fronts, the rooms or the index (shopfront-gallery.ts).
  *
  *   node --import tsx scripts/retail-ground/shopfront-thumbs-3d.ts [--url=http://127.0.0.1:3000/canal-drive/shopfronts.html]
  *     [--out=~/Code/map-recall2-screenshots/ui/shopfronts/3d] [--only=ah,lidl] [--quality=85]
@@ -25,8 +24,9 @@ type Page = { ready: boolean; entriesCount(): number; thumbFile(i: number): stri
 type Entry = { id: string; kind: string };
 
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ headless: true, args: ['--use-angle=metal', '--enable-unsafe-swiftshader'] });
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROME, args: ['--use-gl=angle', `--use-angle=${process.platform === 'darwin' ? 'metal' : 'swiftshader'}`, '--enable-unsafe-swiftshader'] });
+// As a touch device, on which the page draws no cards of its own meanwhile.
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, hasTouch: true, isMobile: true });
 const errors: string[] = [];
 page.on('pageerror', e => errors.push(e.message));
 await page.goto(URL, { waitUntil: 'load' });
