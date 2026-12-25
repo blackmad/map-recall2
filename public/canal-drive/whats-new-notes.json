@@ -16,10 +16,10 @@
           "caption": "Marnixstraat — Before",
           "guard": {
             "target": [
-              0.3,
-              0.2,
-              0.4,
-              0.5
+              0.37,
+              0.35,
+              0.11,
+              0.22
             ]
           }
         },
