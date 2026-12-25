@@ -62,7 +62,7 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
-import { SHED_LID_HEX, eavesOf, isGardenShed, isStreetShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
+import { SHED_LID_HEX, eavesOf, isGardenShed, isHolidayCabin, isStreetShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { MODERN_STYLE, postwarBrickColour } from './modernFacades.js';
 import { asShopKiosk, shopKioskIds, shopKioskOn } from './shopKiosk.js';
 import { asUtilityKiosk, kioskIds, kioskTriangles, utilityKioskOn } from './utilityKiosk.js';
@@ -1023,7 +1023,7 @@ function withoutRowedUnits(built: MeshBuilding[], pool: readonly Feature[]): Mes
 
 export function buildFeatureChunk(features: readonly Feature[], look: BuildingLook, mode: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms' = 'walls', streets?: Float32Array, profiles: readonly StreetAppearanceProfile[] = [], contextFeatures: readonly Feature[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], surveyedEnvelopes: ReadonlyMap<string,SurveyedMeshBinding> = new Map(), chunkOptions: FeatureChunkOptions = {}): Chunk {
   features = towersOnWalls(features, contextFeatures, wallTopHeightM);
-  const garden = features.filter(isAllotmentHouse);
+  const garden = features.filter(f => isAllotmentHouse(f) || isHolidayCabin(f));
   // Garden sheds draw as low muted boxes in the near tier and not at all beyond it (gardenSheds.ts). Without the
   // chunk's streets nothing is classified, so a street kiosk is never dropped for want of a street file.
   const shedStreets = streets?.length ? new SegmentGrid(streets) : null;
@@ -1054,7 +1054,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     annexOf.set(String(p.id), { parent: host, linked: true });
     return true;
   };
-  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) && !isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : stalls?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, shopKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) { if (!linkAnnex(f, false) && isStreetShed(f, shedStreets)) return { ...f, properties: { ...f.properties, streetShed: true } }; return f; } const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const hex = mappedWallHex(f.properties), pf = annexPool!.find(x => String(x.properties.id) === parent); annexOf.set(String(f.properties.id), { parent, ...(hex && wallMeasured(f.properties) ? { ownHex: hex } : {}), ...(hex && !wallMeasured(f.properties) ? { guessHex: hex } : {}), parentMeasured: !pf || wallMeasured(pf.properties) }); return f; } if (linkAnnex(f, true)) return f; return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
+  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f) && !isHolidayCabin(f)).map(f => kiosks?.has(String(f.properties.id)) && !isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : stalls?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, shopKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) { if (!linkAnnex(f, false) && isStreetShed(f, shedStreets)) return { ...f, properties: { ...f.properties, streetShed: true } }; return f; } const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const hex = mappedWallHex(f.properties), pf = annexPool!.find(x => String(x.properties.id) === parent); annexOf.set(String(f.properties.id), { parent, ...(hex && wallMeasured(f.properties) ? { ownHex: hex } : {}), ...(hex && !wallMeasured(f.properties) ? { guessHex: hex } : {}), parentMeasured: !pf || wallMeasured(pf.properties) }); return f; } if (linkAnnex(f, true)) return f; return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
   // Garden rooms need their neighbours (party walls, the main house): only built when the chunk has one.
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const featureById = new Map<string, Feature>();

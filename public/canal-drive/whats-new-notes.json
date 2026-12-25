@@ -169,6 +169,27 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The towers by the Uitdammerdijk are holiday cabins",
+      "text": "The tall blank boxes beside the dike near Durgerdam turned out to be real holiday cabins, about 3 metres high. They now have a pitched roof where it was measured, a door and windows, and the slope of the dike no longer pushes them up. The same goes for four more rows of cabins on the water, 179 in all. Another 186 small buildings beside a dike or bank stand lower too. The colours and the side with the door are guesses.",
+      "where": [
+        5.01845,
+        52.3866
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-cabins-before.jpg",
+          "alt": "A row of tall blank brown boxes beside a path",
+          "caption": "Uitdammerdijk campsite — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-cabins-after.jpg",
+          "alt": "A row of small cabins with pitched roofs, doors and windows",
+          "caption": "Uitdammerdijk campsite — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
       "images": [
