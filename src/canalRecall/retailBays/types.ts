@@ -5,6 +5,7 @@
 // Pure data and checks: Node (build script, tests) and the browser read the same records.
 
 export type LngLat = [number, number];
+import type { CuratedApertureTenant } from '../retailFit/curatedTenants.js';
 
 /**
  * `open`: the model leaves a lined void between its piers and lintel; the live layer draws the whole front into it
@@ -121,6 +122,9 @@ export interface RetailBaysAllowList {
     hostSigns?: boolean;
     /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
     nameCleared?: string;
+    /** Aperture mode: tenants named by hand on stretches of the model's shop glass (retailFit/curatedTenants.ts), for a
+     *  building whose pand carries no live shop. */
+    tenants?: CuratedApertureTenant[];
   }>;
 }
 

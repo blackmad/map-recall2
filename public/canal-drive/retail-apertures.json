@@ -1,6 +1,225 @@
 {
  "version": 1,
  "models": {
+  "stedelijk-museum": [
+   {
+    "id": "157:-24.5",
+    "base": [
+     -4.8716,
+     -0.001,
+     50.5487
+    ],
+    "n": [
+     0.3964,
+     0.9181
+    ],
+    "t": [
+     0.9181,
+     -0.3964
+    ],
+    "widthM": 2.9479,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.6475,
+    "areaM2": 12.984,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-36.5",
+    "base": [
+     -15.9215,
+     -0.001,
+     55.3076
+    ],
+    "n": [
+     0.3961,
+     0.9182
+    ],
+    "t": [
+     0.9182,
+     -0.3961
+    ],
+    "widthM": 2.8736,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.6632,
+    "areaM2": 12.657,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-30.5",
+    "base": [
+     -10.4107,
+     -0.001,
+     52.931
+    ],
+    "n": [
+     0.3961,
+     0.9182
+    ],
+    "t": [
+     0.9182,
+     -0.3961
+    ],
+    "widthM": 2.8736,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.6633,
+    "areaM2": 12.657,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-33.5",
+    "base": [
+     -13.1661,
+     -0.001,
+     54.123
+    ],
+    "n": [
+     0.3957,
+     0.9184
+    ],
+    "t": [
+     0.9184,
+     -0.3957
+    ],
+    "widthM": 2.8813,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.6882,
+    "areaM2": 12.6908,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-39.5",
+    "base": [
+     -18.6769,
+     -0.001,
+     56.4987
+    ],
+    "n": [
+     0.3952,
+     0.9186
+    ],
+    "t": [
+     0.9186,
+     -0.3952
+    ],
+    "widthM": 2.8806,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.7226,
+    "areaM2": 12.6875,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-27.5",
+    "base": [
+     -7.6543,
+     -0.001,
+     51.7474
+    ],
+    "n": [
+     0.3949,
+     0.9187
+    ],
+    "t": [
+     0.9187,
+     -0.3949
+    ],
+    "widthM": 2.8823,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.7374,
+    "areaM2": 12.6951,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   },
+   {
+    "id": "157:-42.5",
+    "base": [
+     -21.4587,
+     -0.001,
+     57.6936
+    ],
+    "n": [
+     0.3942,
+     0.919
+    ],
+    "t": [
+     0.919,
+     -0.3942
+    ],
+    "widthM": 2.9449,
+    "sillM": -0.001,
+    "springM": 4.4035,
+    "crownM": 4.4035,
+    "head": "flat",
+    "bearing": 156.7821,
+    "areaM2": 12.9709,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "hostSign": true,
+    "tenant": {
+     "name": "Cafe Restaurant Sandberg",
+     "template": "restaurant"
+    },
+    "pilot": true
+   }
+  ],
   "zeeburgerdijk-1889": [
    {
     "id": "177:-0.4",

@@ -35,6 +35,7 @@ import type { ShopAperture } from '../../src/canalRecall/retailFit/types.ts';
 import { modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import type { RetailBaysAllowList } from '../../src/canalRecall/retailBays/types.ts';
 import { apertureIndexOfPand, type PandRings } from '../../src/canalRecall/retailFit/aperturePand.ts';
+import { curatedTenantProblems, stampCuratedTenants } from '../../src/canalRecall/retailFit/curatedTenants.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS_DIR = arg('dir') ?? 'public/canal-drive/models';
@@ -173,15 +174,22 @@ async function main() {
     if (!v.ok || v.mode !== 'aperture') { refused.push({ id, why: v.ok ? `allow list says ${v.mode} mode` : v.why, apertures: ops.length }); continue; }
     const ids = spec.suppressOsmIds ?? [];
     const rings = pandRingsOf(id);
-    const placed = ops.map(o => { const pand = apertureIndexOfPand(o, ids, rings); return { ...o, ...(pand === undefined ? {} : { pand }), ...(allow.models[id]?.hostSigns ? { hostSign: true } : {}) }; });
+    const a = allow.models[id];
+    const toNative = nativeOf(spec);
+    // Hand-named tenants (curatedTenants.ts) and the pilot mark (no `approved`): absent on every approved model without
+    // `tenants`, whose apertures come out as before.
+    const bad = curatedTenantProblems(id, a?.tenants, table?.templates ?? []);
+    if (bad.length) { refused.push({ id, why: bad.join('; '), apertures: ops.length }); continue; }
+    if (a?.tenants?.length && !toNative) { refused.push({ id, why: 'tenants named but no surveyed placement to place them', apertures: ops.length }); continue; }
+    const pandOf = ops.map(o => { const pand = apertureIndexOfPand(o, ids, rings); return { ...o, ...(pand === undefined ? {} : { pand }), ...(a?.hostSigns ? { hostSign: true } : {}) }; });
+    const placed = (toNative ? stampCuratedTenants(pandOf, a?.tenants, toNative) : pandOf).map(o => (a?.approved ? o : { ...o, pilot: true }));
     models[id] = placed;
     totalOpenings += placed.length;
-    const toNative = nativeOf(spec);
     const items = table && toNative ? matchLiveTenants(placed, ids, toNative, table) : [];
     totalMatched += items.length;
     const tenants = new Map<string, number>();
     for (const it of items) { const k = `${it.template}${it.sign?.name ? ` "${it.sign.name}"` : ''}`; tenants.set(k, (tenants.get(k) ?? 0) + 1); }
-    report.push(`  ${id}: ${placed.length} apertures (${placed.filter(o => o.pand !== undefined).length} in a pand of their own), ${items.length} matched${tenants.size ? `: ${[...tenants].map(([k, n]) => `${k} x${n}`).join(', ')}` : ''}${toNative ? '' : ' (no surveyed placement: match not checked)'}`);
+    report.push(`  ${id}${a?.approved ? '' : ' (pilot: ?retailPilot=1 only)'}: ${placed.length} apertures (${placed.filter(o => o.pand !== undefined).length} in a pand of their own), ${items.length} matched${tenants.size ? `: ${[...tenants].map(([k, n]) => `${k} x${n}`).join(', ')}` : ''}${toNative ? '' : ' (no surveyed placement: match not checked)'}`);
   }
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });

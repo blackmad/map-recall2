@@ -14,6 +14,7 @@ import { shopRoomBase } from '../retailPages.js';
 import { liveShopOf, pandKey, type LiveShop, type ShopTemplateTable } from '../kitRetail/kitRetail.js';
 import { RETAIL_CHAINS } from '../retailChains.js';
 import { TEMPLATE_LOOKS, type RetailTemplate } from '../retailTemplates.js';
+import { retailPilotOn } from './curatedTenants.js';
 
 type UnitSpanRow = readonly [number, number, number, number, number, string?];
 export type ApertureShopTemplateTable = ShopTemplateTable & {
@@ -60,6 +61,8 @@ type TenantMatch = {
   mid: [number, number];
   pandIdx: number;
   seg?: [[number, number], [number, number]];
+  /** Curated tenants: openings averaged into `mid` so far. */
+  n?: number;
 };
 
 export const APERTURE_FIT_LIMITS = {
@@ -94,7 +97,9 @@ export function selectAutoRetailApertures(
 ): ShopAperture[] {
   if (spec.chunkPands || spec.id.startsWith('chunk-face-')) return [];
   const scoped = spec.retailApertures ? ops : ops.filter(op => op.isShopGlass === true);
-  return scoped.filter(isShopApertureEligible);
+  // A pilot (allow entry without `approved`) stays the model's glass unless the page asks for pilots.
+  const shown = scoped.some(op => op.pilot) && !retailPilotOn() ? scoped.filter(op => !op.pilot) : scoped;
+  return shown.filter(isShopApertureEligible);
 }
 
 /** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (unit spans first, then pand points). */
@@ -105,13 +110,21 @@ export function matchLiveTenants(
   table: ApertureShopTemplateTable | null = liveShopTable,
 ): ApertureItem[] {
   const eligibleOps = ops.filter(isShopApertureEligible);
-  if (!table || !suppressOsmIds?.length || !eligibleOps.length) return [];
+  // Hand-named tenants (curatedTenants.ts) need no live table: one tenant per name, its middle at its openings' middle.
+  const curated = new Map<string, TenantMatch>();
+  for (const op of eligibleOps) {
+    if (!op.tenant) continue;
+    const key = `curated:${op.tenant.name}`, c = curated.get(key);
+    if (c) { c.n = (c.n ?? 1) + 1; c.mid = [c.mid[0] + (op.base[0] - c.mid[0]) / c.n, c.mid[1] + (op.base[2] - c.mid[1]) / c.n]; }
+    else curated.set(key, { key, template: op.tenant.template, word: op.tenant.name, mid: [op.base[0], op.base[2]], pandIdx: op.pand ?? -1, n: 1 });
+  }
+  if (!curated.size && (!table || !suppressOsmIds?.length || !eligibleOps.length)) return [];
 
   const byPandIdx = new Map<number, TenantMatch>();
   const unitTenants: TenantMatch[] = [];
   const pointTenants: TenantMatch[] = [];
 
-  for (let i = 0; i < suppressOsmIds.length; i++) {
+  for (let i = 0; table && suppressOsmIds && i < suppressOsmIds.length; i++) {
     const key = pandKey(suppressOsmIds[i]);
     const unitRows = table.units?.[key];
     if (unitRows && unitRows.length > 0) {
@@ -151,13 +164,13 @@ export function matchLiveTenants(
     byPandIdx.set(i, t);
     pointTenants.push(t);
   }
-  if (!unitTenants.length && !pointTenants.length) return [];
+  if (!unitTenants.length && !pointTenants.length && !curated.size) return [];
 
   // Assign each opening to its matching unit span (within 6.5 m, same pand when known) or its own pand's shop.
   const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
   for (const op of eligibleOps) {
-    let hit: TenantMatch | undefined;
-    if (unitTenants.length) {
+    let hit: TenantMatch | undefined = op.tenant ? curated.get(`curated:${op.tenant.name}`) : undefined;
+    if (!hit && unitTenants.length) {
       let bestD = 6.5;
       for (const u of unitTenants) {
         if (op.pand !== undefined && op.pand !== u.pandIdx) continue;
