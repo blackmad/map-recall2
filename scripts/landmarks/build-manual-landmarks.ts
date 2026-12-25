@@ -331,6 +331,7 @@ import {buildVijzelgracht3749} from './vijzelgracht-37-49-builder';
 import {buildVijzelgracht5163} from './vijzelgracht-51-63-builder';
 import {buildVijzelgracht2026, buildVijzelgracht1218, buildVijzelgracht410} from './vijzelgracht-4-26-builder';
 import {buildVijzelgracht2} from './vijzelgracht-2-builder';
+import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2711,6 +2712,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='vijzelgracht-12-18')buildVijzelgracht1218(w,d,helpers);
     else if(id==='vijzelgracht-4-10')buildVijzelgracht410(w,d,helpers);
     else if(id==='vijzelgracht-2')buildVijzelgracht2(w,d,helpers);
+    else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

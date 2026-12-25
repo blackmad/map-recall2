@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Six real canal houses on the Kloveniersburgwal",
+      "text": "Kloveniersburgwal 105 to 115 now look like the houses that stand there: brick with white stone blocks, a white plastered front with a balcony over its red door, small red-framed windows, stoops with iron rails, a bell-shaped dormer. They were guessed fronts before, some in the wrong colour. Everything is measured from photos taken on the water.",
+      "where": [
+        4.896936,
+        52.368716
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-kloveniersburgwal-105-before.jpg",
+          "alt": "The Kloveniersburgwal with a striped brick house and a cream brick house",
+          "caption": "Kloveniersburgwal 105 — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.64,
+              0.92
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-kloveniersburgwal-105-after.jpg",
+          "alt": "The same houses with white stone blocks, a stoop, a white plastered front with a balcony, and red sashes further on",
+          "caption": "Kloveniersburgwal 105 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Eden Hotel's corner on the Amstelstraat",
       "text": "The corner of the Amstelstraat was a blank brick wall. It now has its bay window on stepped brick bands, the restaurant door and the tall windows with small panes. The long front beside it has real, set-in windows, red shop fronts with panels under the glass, downpipes and gables, all measured from street photos.",
       "where": [
