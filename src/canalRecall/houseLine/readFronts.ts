@@ -10,6 +10,7 @@
  * the roof planner's own `roofDormer`. It is composed into gameTileEnricher.ts, so live tiles and baked cells agree.
  */
 import { unpackIds } from '../look/packedIds.js';
+import { PANE_CELLS, type PaneCells } from '../look/smallPanes.js';
 
 export const READ_FRONTS_FILE = 'read-fronts.json';
 export const READ_FRONTS_DEFAULT: boolean = true;
@@ -23,7 +24,9 @@ export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean; /*
 export interface ReadRows { bays: string; balconies: string; both: string; bare: string }
 export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows;
   /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
-  carving?: { rich: string; crest: string } }
+  carving?: { rich: string; crest: string };
+  /** Packed ids by the panes counted in one upper window (look/smallPanes.ts); beats `w`. */
+  panes?: Partial<Record<PaneCells, string>> }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -44,6 +47,14 @@ const carvings = new WeakMap<Carving, Map<string, keyof Carving>>();
 function carvingRead(table: Carving, id: string): keyof Carving | undefined {
   let of = carvings.get(table);
   if (!of) { of = new Map(); for (const kind of ['rich', 'crest'] as const) for (const pand of unpackIds(table[kind] ?? '')) of.set(pand, kind); carvings.set(table, of); }
+  return of.get(id.slice(-16));
+}
+
+type Panes = NonNullable<ReadFrontsTable['panes']>;
+const counted = new WeakMap<Panes, Map<string, PaneCells>>();
+function panesCounted(table: Panes, id: string): PaneCells | undefined {
+  let of = counted.get(table);
+  if (!of) { of = new Map(); for (const cells of PANE_CELLS) for (const pand of unpackIds(table[cells] ?? '')) of.set(pand, cells); counted.set(table, of); }
   return of.get(id.slice(-16));
 }
 
@@ -68,6 +79,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
   for (const f of features) {
     const id = String(f.properties?.id ?? ''), carving = table.carving && carvingRead(table.carving, id);
     if (carving) f.properties.readCarving = carving;
+    const cells = table.panes && panesCounted(table.panes, id);
+    if (cells) f.properties.readPaneCells = cells;
     const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.

@@ -7,6 +7,7 @@
  * the photographs say.
  */
 import { BAY_PX, C19_HEAD, STOREY_PX, bayWindowGeometry, type BayVariant } from '../bayTextures.js';
+import { PANE_CELLS, PANE_WORDS, type PaneCells } from './smallPanes.js';
 import { labToRgb, rgbToLab } from './brickTone.js';
 
 type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
@@ -148,6 +149,8 @@ export function panesOf(v: Pick<BayVariant, 'sash' | 'family'>): number {
   if (v.sash === 'plain') return 1;
   if (v.sash === 'mullions') return 4;
   if (v.sash === 't-window') return 3;
+  if (v.sash === 'six-panes') return 6;
+  if (v.sash === 'nine-panes') return 9;
   return v.family === 'punched' ? 4 : 12;
 }
 
@@ -201,6 +204,8 @@ export interface StatedWindows {
   surround?: string;
   /** palette.frame read as a dark (true) or light (false) frame; absent when unread. */
   frameDark?: boolean;
+  /** The panes counted on a street photo (look/smallPanes.ts paneCellsOf). */
+  cells?: PaneCells;
 }
 const LIGHT_FRAME_NAMES = new Set(['white', 'white-painted', 'cream', 'off-white', 'ivory']);
 function frameDarkOf(frame: unknown): boolean | undefined {
@@ -288,6 +293,8 @@ export function statedPick(style: number, s: StatedWindows | null | undefined): 
 /** The `houseSpecWindows` stamp of a feature's properties, when well formed. */
 export function statedWindowsOfProps(p: Record<string, unknown>): StatedWindows | null {
   const w = p.houseSpecWindows, stated = w && typeof w === 'object' && !Array.isArray(w) ? w as StatedWindows : null;
+  // Counted panes say more than any description's word.
+  if (PANE_CELLS.includes(p.readPaneCells as PaneCells)) return { ...stated, kind: PANE_WORDS[p.readPaneCells as PaneCells], cells: p.readPaneCells as PaneCells };
   // The panes read off a street photo (houseLine/readFronts.ts), where the description says nothing of the lights.
   if (stated?.kind || (p.readPanes !== 'small' && p.readPanes !== 'large')) return stated;
   return { ...stated, kind: p.readPanes === 'small' ? 'sash-small-panes' : 'casement-toplight' };

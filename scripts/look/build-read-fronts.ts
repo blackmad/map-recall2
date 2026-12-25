@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { packIds } from '../../src/canalRecall/look/packedIds.ts';
-import { statedPanes } from '../../src/canalRecall/look/smallPanes.ts';
+import { PANE_CELLS, paneCellsOf, statedPanes } from '../../src/canalRecall/look/smallPanes.ts';
 import { READ_FRONTS_FILE, isReadFrontsTable, type ReadFront, type ReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
 
 const DIRS = ['answers-v43-crop', 'ring-20261114/answers'].map(d => path.join('artifacts/describer-d1', d));
@@ -51,9 +51,14 @@ const rich = Object.entries(facts).filter(([, f]) => ['neck', 'bell', 'raisedNec
 /** Neck and bell gables whose crest a photo shows and the register leaves out: Prinsengracht 122. */
 const RICH_SEEN = ['0363100012174776'];
 const carving = { rich: packIds([...new Set([...rich, ...RICH_SEEN])]), crest: packIds(CREST_SEEN) };
+// Panes counted on a photo (pane-counts.json), by the cell that shows them.
+const counts = Object.entries((JSON.parse(fs.readFileSync('scripts/look/pane-counts.json', 'utf8')) as { panes: Record<string, [number, number]> }).panes);
+const counted = Object.fromEntries(PANE_CELLS.map(c => [c, counts.filter(([, [across, rows]]) => paneCellsOf(across, rows) === c).map(([id]) => id)]));
+const panesTable = Object.fromEntries(Object.entries(counted).filter(([, l]) => l.length).map(([c, l]) => [c, packIds(l)]));
+console.log(`panes counted: ${Object.entries(counted).map(([c, l]) => `${c} ${l.length}`).join(', ')}`);
 // The rows read by eye (prewar-fronts.ts) share the table and pass through.
 const rows = isReadFrontsTable(old) ? old.rows : undefined;
-const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, panes: panesTable, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));

@@ -39,6 +39,23 @@ const CANAL_LARGE_STYLES: readonly number[] = [7, 8];
 export const CANAL_LARGE_STYLE = 1;
 /** Its small-paned stand-in for a front whose photo shows the grid: pale frames under a flat lintel. */
 export const CANAL_SMALL_STYLE = 3;
+/**
+ * The panes of one upper window as counted on a street photo (2026-12-25), and the cell that shows them. Checked on 147 photos:
+ * a window two panes across is a sash under a split toplight (`four`) or three rows with a middle upright (`six`), never the
+ * six-over-six the word "small" drew. `nine` is three by three; four rows and more keep the six-over-six.
+ */
+export type PaneCells = 'large' | 'four' | 'six' | 'nine' | 'small';
+export const PANE_CELLS: readonly PaneCells[] = ['large', 'four', 'six', 'nine', 'small'];
+export const paneCellsOf = (across: number, rows: number): PaneCells =>
+  across < 2 ? 'large' : across < 3 ? (rows < 3 ? 'four' : 'six') : rows < 4 ? 'nine' : 'small';
+/** The same in the describer's words, for the presets that only know small and large panes (1860-1914). */
+export const PANE_WORDS: Readonly<Record<PaneCells, string>> = { large: 'casement-toplight', four: 't-window', six: 't-window', nine: 'six-pane', small: 'sash-small-panes' };
+/** The canal preset with a split toplight, for `four`. */
+export const CANAL_FOUR_STYLE = 9;
+/** `six` and `nine` have a cell each, made from the large-paned preset: plain brick heads, pale frames. */
+export const PANE_GRID_SASH = { six: 'six-panes', nine: 'nine-panes' } as const satisfies Partial<Record<PaneCells, BayVariant['sash']>>;
+export type PaneGrid = keyof typeof PANE_GRID_SASH;
+
 export function panePreset<P extends { sash?: BayVariant['sash'] }>(archetype: string, style: number, preset: P): P {
   return archetype === 'canal' && CANAL_LARGE_STYLES.includes(style) && preset.sash === undefined ? { ...preset, sash: 'transom' } : preset;
 }
