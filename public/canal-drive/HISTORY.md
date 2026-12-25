@@ -6,6 +6,7 @@
   Five pieces more, none a new fault: Radisson Blu (0363100012171180) has that strip of wall on the street photo; The Sting's (0363100012165128) is an inner wall that was counted as an empty column before;
   Hotel de l'Europe (0363100012168170) is drawn by its own model, and its frame is the same to the pixel.
 - On the Radisson the live front showed RUSLAND over the hotel's garage. The coffeeshop is at no. 16, over the road; its map point had fallen on the wrong building (`shopNoteFixes.ts`, `rusland-20261225`).
+- The ceiling of that check only goes up with David's yes, so the three buildings keep their hand-read fronts for now (`HELD` in `scripts/storefronts/build-live.ts`).
 
 ## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
 
