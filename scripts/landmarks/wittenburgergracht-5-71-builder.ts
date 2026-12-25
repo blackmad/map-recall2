@@ -3,7 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Seg, type Win} from './hand-block-kit';
 import {gableWall} from './shell-gable-fit';
-import {along, cornice, line, windowKinds, type Line} from './canal-monument-row-kit';
+import {along, cornice, line, STOUT, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './wittenburgergracht-5-71-footprints.json';
 
 /**
@@ -37,7 +37,7 @@ const C = {
 
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRings: number[][][]; nativeRing: number[][]; surfacePand: number[]};
-const {SASH, DOOR, SHOP} = windowKinds(C.frame, C.dark);
+const {SASH, DOOR, SHOP} = windowKinds(C.frame, C.dark, STOUT);
 const at = (s0: number, s1: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s: (s0 + s1) / 2, w: s1 - s0, y, o, ...more});
 const cw = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
 /** a round head (semicircle) over an opening `w` wide whose apex is `top` */

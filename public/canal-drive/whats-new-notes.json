@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Thinner window bars on old houses",
+      "text": "The bars between small window panes were thicker than the real ones on 116 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "where": [
+        4.90186,
+        52.37618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-thin-bars-geldersekade-before.jpg",
+          "alt": "A dark warehouse front with thick bars in its small-paned windows",
+          "caption": "Geldersekade 2-16 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-geldersekade-after.jpg",
+          "alt": "The same front with thin bars and one stronger rail in the middle of each window",
+          "caption": "Geldersekade 2-16 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-prinsengracht-before.jpg",
+          "alt": "Two brick canal houses with thick bars in their windows",
+          "caption": "Prinsengracht 230-246 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-prinsengracht-after.jpg",
+          "alt": "The same houses with thinner window bars",
+          "caption": "Prinsengracht 230-246 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Lighter windows on every street",
       "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
       "where": [

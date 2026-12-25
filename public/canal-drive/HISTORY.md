@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Thinner sash bars on 116 more hand-made blocks (2026-12-25)
+
+- **Count:** of 595 older hand-made models, 137 have small-paned sashes, and 131 of those drew them mostly at 4 cm or more (5,172 windows). 116 are rebuilt, 2,864 windows; the
+  2,337 two-by-two windows stay as they were.
+- **Rule**, read off flat street photos of 239 houses: a sash with six panes or more gets 3 cm bars and a 7 cm meeting rail (`slimSash` in `canal-monument-row-kit.ts`, now the
+  `windowKinds` default). A sash two panes wide gets thin level bars but keeps a 4.5 cm middle upright, because about half the real ones are 8 to 12 cm (`stile` in `modern-front-kit.ts`).
+- **Left thick, as in their photos:** Wittenburgergracht 5-71 and Prins Hendrikkade 153-156 (`STOUT`).
+- **Correction:** the change before this one also thinned the uprights of Kalkmarkt 3 and 4. The real ones are about 6 and 11 cm, so they are thick again.
+- With three rows of panes the thick rail stands above the lower two, as the upper sash is the smaller one.
+- `onRail` starts a window's uprights on the bottom rail. They used to run 3 cm down behind it, and at Oude Waal 41 the openings check read that as a sunk bar.
+
 ## Lighter window glass, a window at a time on models too (2026-12-25)
 
 - **Why:** David on four fronts (Brouwersgracht 86, Kalkmarkt 1-6, a street in West, Oude Waal 17-21): "looks a bit heavy", "something busy". Beside flat street photos
