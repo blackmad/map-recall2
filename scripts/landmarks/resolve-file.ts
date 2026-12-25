@@ -31,7 +31,7 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
   let best: {report: FileReport; bytes: Uint8Array} | undefined;
   for (const attempt of ATTEMPTS) {
     const doc = (await io.readBinary(source)).setLogger(new Logger(Logger.Verbosity.ERROR)), report = resolveDocument(doc, attempt);
-    let bytes: Uint8Array = source, after = before, holes: Holes = {pixels: 0, worstArea: 0, worstPixels: 0}, openingsWorse: string[] = [];
+    let bytes: Uint8Array = source, after = before, holes: Holes = {pixels: 0, worstArea: 0, worstPixels: 0, paintedOver: 0, paintedPixels: 0}, openingsWorse: string[] = [];
     if (report.cut || report.moved) {
       // Street chunks look their pands up by triangle range, so their order stays.
       const ranged = doc.getRoot().listMeshes().some(m => m.listPrimitives().some(p => (p.getExtras() as {pandRanges?: unknown} | null)?.pandRanges));
@@ -58,17 +58,17 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
 
 /** The bar a resolved model has to pass before it replaces the shipped one. */
 export const FLICKER_LEFT_M2 = 0.5, HOLE_M2 = 0.1, HOLE_PX = 5;
-const holds = (h: Holes): boolean => h.worstArea <= HOLE_M2 || h.worstPixels <= HOLE_PX;
+const holds = (h: Holes): boolean => (h.worstArea <= HOLE_M2 || h.worstPixels <= HOLE_PX) && (h.paintedOver <= HOLE_M2 || h.paintedPixels <= HOLE_PX);
 export const proven = (r: Pick<FileReport, 'after' | 'holes' | 'openingsWorse'>): boolean => r.after <= FLICKER_LEFT_M2 && holds(r.holes) && !r.openingsWorse.length;
 
 /** Lower is better: a pass, then no hole, then the least flicker. */
-const score = (r: FileReport): number => (proven(r) ? 0 : holds(r.holes) ? 1e6 + r.openingsWorse.length : 2e6 + r.holes.worstArea * 1e3) + r.after;
+const score = (r: FileReport): number => (proven(r) ? 0 : holds(r.holes) ? 1e6 + r.openingsWorse.length : 2e6 + (r.holes.worstArea + r.holes.paintedOver) * 1e3) + r.after;
 
 /** m2 of visible overlap under 3 cm apart. */
 export function flicker(s: MaterialSoup): number { const z = auditZFight(s, undefined, undefined, true); return +(z.area + z.tightArea).toFixed(2); }
 
 /** One line for a build log. */
-export const resolveLine = (id: string, r: FileReport): string => `${proven(r) ? 'ok  ' : 'FAIL'} ${id}: flicker ${r.before} -> ${r.after} m2, ${r.trianglesBefore} -> ${r.trianglesAfter} triangles, ${r.bytesBefore} -> ${r.bytesAfter} bytes, ${r.moved} fronts moved, ${r.cut} faces cut (${r.removedArea.toFixed(0)} m2)${r.seeThroughPairs ? `, ${r.seeThroughPairs} see-through pairs left` : ''}${r.failed ? `, ${r.failed} faces not cut` : ''}, largest hole ${r.holes.worstArea.toFixed(2)} m2${r.holes.at ? ` at ${r.holes.at}` : ''}${r.openingsWorse.length ? `, openings ${r.openingsWorse.join(', ')}` : ''}`;
+export const resolveLine = (id: string, r: FileReport): string => `${proven(r) ? 'ok  ' : 'FAIL'} ${id}: flicker ${r.before} -> ${r.after} m2, ${r.trianglesBefore} -> ${r.trianglesAfter} triangles, ${r.bytesBefore} -> ${r.bytesAfter} bytes, ${r.moved} fronts moved, ${r.cut} faces cut (${r.removedArea.toFixed(0)} m2)${r.seeThroughPairs ? `, ${r.seeThroughPairs} see-through pairs left` : ''}${r.failed ? `, ${r.failed} faces not cut` : ''}, largest hole ${r.holes.worstArea.toFixed(2)} m2${r.holes.at ? ` at ${r.holes.at}` : ''}${r.holes.paintedOver > HOLE_M2 ? `, ${r.holes.paintedOver.toFixed(2)} m2 painted over` : ''}${r.openingsWorse.length ? `, openings ${r.openingsWorse.join(', ')}` : ''}`;
 
 /**
  * The last step of an export: resolves the GLB just written, in place, and prints what it did. A file that already holds is not touched. A result

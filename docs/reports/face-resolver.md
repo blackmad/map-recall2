@@ -40,8 +40,13 @@ It runs last on an export, on the corners as they are stored (`scripts/landmarks
 2. **What is left is cut** (`faceResolver.ts`). The face that ends up behind is cut away where the other covers it. Faces are cut one at a time against
    what is left of their rivals, so a spot can only lose a face while another still covers it. The edge runs a few millimetres under the face that
    stays, and an open slot is closed with a strip.
-3. **It is proven.** A result counts only when the audit reads at most 0.5 m2 of flicker, a depth picture from 13 sides finds no hole, and no opening
-   count of `check-glb-openings.ts` is higher than before. If the first attempt fails, three others are tried. A result that fails is not kept.
+3. **It is proven.** A result counts only when the audit reads at most 0.5 m2 of flicker, a depth picture from 13 sides finds no hole, a look
+   straight at each of the eight largest walls finds nothing painted over (a material that stood behind another and now shows), and no opening count of `check-glb-openings.ts`
+   is higher than before. If the first attempt fails, three others are tried. A result that fails is not kept.
+
+Which of two faces on one plane stays is decided over the whole surface, not triangle by triangle. Painted letters stand 3 to 5 mm in front of their
+board, and rounding tilts and shifts their small triangles by as much; the sign of the Kesbeke shop lost parts of its letters that way, in a result
+without flicker or holes. The check on painted-over surfaces was added because of it, and also caught the Tobacco Theater.
 
 ## Where it runs
 

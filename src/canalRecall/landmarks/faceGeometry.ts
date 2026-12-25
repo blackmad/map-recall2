@@ -65,7 +65,9 @@ export function frame(n: V3): [V3, V3] {
   return [u, cross(n, u)];
 }
 
-export function pickOnTie(a: Tri, b: Tri, materials: ResolverMaterial[], patchArea: number[]): Tri {
+export function pickOnTie(a: Tri, b: Tri, materials: ResolverMaterial[], patchArea: number[], order: PatchOrder): Tri {
+  const ahead = order.mean(a, b);
+  if (Math.abs(ahead) > order.clear) return ahead > 0 ? a : b;
   const A = materials[a.m], B = materials[b.m];
   if (!!A.seeThrough !== !!B.seeThrough) return A.seeThrough ? b : a;
   if (!!A.opening !== !!B.opening) return A.opening ? a : b;
@@ -144,5 +146,34 @@ export class PlaneCells {
       for (const [x, y] of shared) { const h = (Q.d - dot(Q.n, u) * x - dot(Q.n, v) * y) / qn - R.d; lo = Math.min(lo, h); hi = Math.max(hi, h); }
       if (lo <= reach && hi >= -reach) found(Q === A ? a : b, Q === A ? b : a, lo, hi);
     }
+  }
+}
+
+/** One step (m) of the grid a stored file rounds its corners to: 14 bits over the model's longest side. */
+export function roundingStep(positions: ArrayLike<number>): number {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < positions.length; i++) { lo[i % 3] = Math.min(lo[i % 3], positions[i]); hi[i % 3] = Math.max(hi[i % 3], positions[i]); }
+  return Math.max(...lo.map((v, k) => hi[k] - v)) / 16384;
+}
+
+/**
+ * How far one surface stands in front of another on average. Rounding moves single corners by millimetres, more than a letter painted 3 mm in front
+ * of its board stands clear; over the whole letter it evens out. Two whole planes can still be one
+ * rounding step off, so only a mean of more than `clear` gives an order.
+ */
+export class PatchOrder {
+  private sums = new Map<string, {area: number; height: number}>();
+  readonly clear: number;
+  constructor(tris: Tri[], cells: PlaneCells, positions: ArrayLike<number>, reach: number, cosTol: number, skip: (a: number, b: number) => boolean) {
+    this.clear = Math.max(0.0008, roundingStep(positions));
+    cells.overlaps(reach, cosTol, skip, (q, r, lo, hi) => {
+      const Q = tris[q], R = tris[r], flip = Q.patch > R.patch, key = flip ? `${R.patch}|${Q.patch}` : `${Q.patch}|${R.patch}`, area = Math.min(Q.area, R.area), height = ((lo + hi) / 2) * (flip ? -1 : 1);
+      const sum = this.sums.get(key);
+      if (sum) { sum.area += area; sum.height += area * height; } else this.sums.set(key, {area, height: area * height});
+    });
+  }
+  mean(a: Tri, b: Tri): number {
+    const sum = this.sums.get(a.patch > b.patch ? `${b.patch}|${a.patch}` : `${a.patch}|${b.patch}`);
+    return sum ? (sum.height / sum.area) * (a.patch > b.patch ? -1 : 1) : 0;
   }
 }

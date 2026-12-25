@@ -101,3 +101,10 @@ test('a part that already stands clear, or has something solid close in front, d
   assert.deepEqual(moves(...wall, {mat: 2, at: [1.05, 1, 3.05, 3], z: 0.05}), []);
   assert.deepEqual(moves(...wall, {mat: 2, at: [1.05, 1, 3.05, 3], z: -0.01}), []);
 });
+
+test('a letter a rounding step in front of its board stays, also where its patch is the larger one', () => {
+  // The board's piece is smaller than the letter, so on one plane it would win; the letter's mean height decides instead.
+  const s = soupOf({mat: 0, at: [1.2, 1.2, 1.8, 2.8], z: 0}, {mat: 1, at: [1, 1, 2, 3], z: 0.0015}), flat = soupOf({mat: 0, at: [1.2, 1.2, 1.8, 2.8], z: 0}, {mat: 1, at: [1, 1, 2, 3], z: 0});
+  near(areas(s, resolveFaces(s))[1], 2, 1e-6);
+  assert.ok(areas(flat, resolveFaces(flat))[1] < 1.2, 'on one plane the smaller patch wins');
+});

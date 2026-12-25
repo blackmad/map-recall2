@@ -6,7 +6,7 @@
  * of one plane lands on the next one.
  *
  * Which face stays: the one in front (by more than `tie`). Two faces that cross at a slight angle each keep the side where they are in front.
- * On one plane: an opaque face over a see-through one, then an opening (glass, frame, door) over anything else, then the smaller surface
+ * On one plane, on average over the two surfaces: an opaque face over a see-through one, then an opening (glass, frame, door) over anything else, then the smaller surface
  * (trim on a wall), then the material name.
  *
  * No holes: faces are cut one at a time against what is left of their rivals at that moment, so a spot can only lose a face while another one
@@ -18,7 +18,7 @@ import polygonClipping, {type MultiPolygon, type Polygon, type Ring} from 'polyg
 import earcut from 'earcut';
 import Delaunator from 'delaunator';
 import Constrainautor from '@kninnug/constrainautor';
-import {CELL_M, PlaneCells, cross, dot, frame, labelPatches, pickOnTie, readTriangles, ringArea, sub, type ResolverOptions, type ResolverSoup, type Tri, type V3, RESOLVER_DEFAULTS} from './faceGeometry';
+import {CELL_M, PatchOrder, PlaneCells, cross, dot, frame, labelPatches, pickOnTie, readTriangles, ringArea, sub, type ResolverOptions, type ResolverSoup, type Tri, type V3, RESOLVER_DEFAULTS} from './faceGeometry';
 
 /** A corner of a replacement triangle: weights on the three corners of the original triangle it lies in (a 1: that very corner). */
 export interface Corner {tri: number; w: [number, number, number]; /** Moved off the face by this much (m), with this normal: a corner of a closing strip. */ lift?: V3; normal?: V3}
@@ -89,10 +89,11 @@ export function resolveFaces(s: ResolverSoup, options: Partial<ResolverOptions> 
     const list = rivals.get(l);
     if (list) list.push({w, from}); else rivals.set(l, [{w, from}]);
   };
-  cells.overlaps(o.tilt, cosTol, (a, b) => !o.same && tris[a].m === tris[b].m, (q, r, lo, hi) => {
+  const skip = (a: number, b: number) => !o.same && tris[a].m === tris[b].m, order = new PatchOrder(tris, cells, s.positions, o.tilt, cosTol, skip);
+  cells.overlaps(o.tilt, cosTol, skip, (q, r, lo, hi) => {
     if (lo > o.gap || hi < -o.gap) return;
     if (lo < -o.tie && hi > o.tie) { beats(q, r, 0); beats(r, q, 0); return; }
-    const front = hi > o.tie ? q : lo < -o.tie ? r : pickOnTie(tris[q], tris[r], s.materials, patchArea) === tris[q] ? q : r;
+    const front = hi > o.tie ? q : lo < -o.tie ? r : pickOnTie(tris[q], tris[r], s.materials, patchArea, order) === tris[q] ? q : r;
     beats(front, front === q ? r : q, -o.tie);
   });
 

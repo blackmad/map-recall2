@@ -9,7 +9,7 @@ import {quantize} from '@gltf-transform/functions';
 import {MeshoptDecoder, MeshoptEncoder} from 'meshoptimizer';
 import {faults, FLICKER_LIMIT_M2} from './check-model-flicker';
 import {loadMaterialSoup} from './material-soup';
-import {flicker, proven, resolveExport, resolveFile, resolveInstall} from './resolve-file';
+import {flicker, HOLE_PX, proven, resolveExport, resolveFile, resolveInstall} from './resolve-file';
 import {findHoles} from './resolve-proof';
 import {describe} from './resolve-records';
 
@@ -95,4 +95,19 @@ test('a rewritten file gets a new size, count and hashes in its row, and no fiel
   const row = {id: 'x', modelUrl: './x.glb', triangles: 12, bytes: 9, name: 'X'}, next = describe(row, new Uint8Array([1, 2]), 40);
   assert.deepEqual(next, {...row, triangles: 40, bytes: 2});
   assert.match(describe({...row, hash: 'old'}, new Uint8Array([1, 2]), 40).hash, /^[0-9a-f]{64}$/);
+});
+
+test('a letter painted 5 mm in front of its board and lost in it fails the proof; one moved out passes', async () => {
+  const from = temp('sign'), lost = temp('sign-lost'), clear = temp('sign-clear');
+  const board: Box = ['dark', [2, 3, 5.9], [8, 5, 6.1]], letter = (z: number): Box => ['gold', [3, 3.4, 6], [3.6, 4.6, z]];
+  try {
+    fs.writeFileSync(from, await glbOf(HOUSE, board, letter(6.105)));
+    fs.writeFileSync(lost, await glbOf(HOUSE, board, letter(6.09)));
+    fs.writeFileSync(clear, await glbOf(HOUSE, board, letter(6.135)));
+    const whole = await loadMaterialSoup(from), bad = findHoles(whole, await loadMaterialSoup(lost)), good = findHoles(whole, await loadMaterialSoup(clear));
+    assert.ok(bad.worstPixels <= HOLE_PX, 'the hole test alone lets it pass');
+    assert.ok(Math.abs(bad.paintedOver - 0.72) < 0.1, `${bad.paintedOver} m2 painted over`);
+    assert.equal(good.paintedPixels, 0);
+    assert.ok(!proven({after: 0, holes: bad, openingsWorse: []}));
+  } finally { for (const f of [from, lost, clear]) fs.rmSync(f, {force: true}); }
 });

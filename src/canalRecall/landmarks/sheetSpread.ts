@@ -5,7 +5,7 @@
  * and what is mounted on it moves along. A front stays put, and faceResolver.ts cuts behind it, when the move would bring it to or through
  * something solid in front of it, past `most`, or out of the box the file can store.
  */
-import {PlaneCells, RESOLVER_DEFAULTS, dot, labelPatches, pickOnTie, readTriangles, type ResolverOptions, type ResolverSoup, type V3} from './faceGeometry';
+import {PatchOrder, PlaneCells, RESOLVER_DEFAULTS, dot, labelPatches, pickOnTie, readTriangles, type ResolverOptions, type ResolverSoup, type V3} from './faceGeometry';
 
 export interface FrontMoves {/** By vertex number: how far it moves (m). */ shift: Map<number, V3>; /** The fronts that move, and how far. */ distances: number[]}
 
@@ -31,7 +31,8 @@ export function spreadSheets(s: ResolverSoup, options: Partial<ResolverOptions> 
     if (list.length > PART_MAX_TRIANGLES) { for (const i of list) unit[i] = root; continue; }
     const rest = new Set(list.slice().sort((a, b) => tris[b].area - tris[a].area || a - b));
     for (const seed of rest) {
-      const T = tris[seed], on = [...rest].filter(i => dot(tris[i].n, T.n) > cosTol && tris[i].p.every(q => Math.abs(dot(T.n, q) - T.d) < flat));
+      // By place, hardly by normal: a rounded file tilts the small triangles of a letter by several degrees, and they must not part from the rest.
+      const T = tris[seed], on = [...rest].filter(i => dot(tris[i].n, T.n) > 0.5 && tris[i].p.every(q => Math.abs(dot(T.n, q) - T.d) < flat));
       for (const i of on) { rest.delete(i); unit[i] = seed; }
       fronts.set(seed, {n: T.n, tris: on, corners: list.flatMap(i => tris[i].p.filter(q => Math.abs(dot(T.n, q) - T.d) < flat))});
     }
@@ -41,12 +42,12 @@ export function spreadSheets(s: ResolverSoup, options: Partial<ResolverOptions> 
   // What lies behind and in front of each front: [the other unit, how far].
   const behind = new Map<number, [number, number][]>(), infront = new Map<number, [number, number][]>(), stuck = new Set<number>();
   const note = (m: Map<number, [number, number][]>, k: number, v: [number, number]) => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
-  const reach = o.most + o.gap;
-  new PlaneCells(tris, reach).overlaps(reach, cosTol, (a, b) => tris[a].m === tris[b].m || (!fronts.has(unit[a]) && !fronts.has(unit[b])), (q, r, lo, hi) => {
+  const reach = o.most + o.gap, cells = new PlaneCells(tris, reach), skip = (a: number, b: number) => tris[a].m === tris[b].m || (!fronts.has(unit[a]) && !fronts.has(unit[b])), order = new PatchOrder(tris, cells, s.positions, o.tilt, cosTol, skip);
+  cells.overlaps(reach, cosTol, skip, (q, r, lo, hi) => {
     const Q = unit[q], R = unit[r];
     if (Q === R) return;
     if (lo < -o.tie && hi > o.tie) { stuck.add(Q); stuck.add(R); return; }
-    const qInFront = hi > o.tie || (lo >= -o.tie && pickOnTie(tris[q], tris[r], s.materials, patchArea) === tris[q]);
+    const qInFront = hi > o.tie || (lo >= -o.tie && pickOnTie(tris[q], tris[r], s.materials, patchArea, order) === tris[q]);
     const [front, rear, h] = qInFront ? [Q, R, Math.max(0, lo)] : [R, Q, Math.max(0, -hi)];
     if (fronts.has(front)) note(behind, front, [rear, h]);
     if (fronts.has(rear)) note(infront, rear, [front, h]);
