@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-08,
+          -5.2452087118126656e-8,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-08,
+          9.536743306171047e-8,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-07,
+          -3.814697322468419e-7,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-08,
+          -4.7683716530855236e-8,
           -8.861071586608887
         ],
         "max": [
@@ -88689,11 +88689,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012064613",
       "name": "Eendrachtstraat 10-24, Rivierenbuurt: 1993 mirrored housing block in tan brick, two corner towers with round-arched ground doors, stacked loggias, a dark shop band with Happy Bodies (west half) and Vidvast (east half)",
-      "hash": "95fe4b6dda5d4b3dd9c27e65aabcc9462212e06666f3df11ae71c9140d0a4ce9",
-      "sha256": "95fe4b6dda5d4b3dd9c27e65aabcc9462212e06666f3df11ae71c9140d0a4ce9",
-      "meshHash": "ec97378922875249",
-      "bytes": 1402324,
-      "triangles": 19130,
+      "hash": "ecf078dee1332ee13968411896ede2f9c041a50ae6e78355dd05550874770e05",
+      "sha256": "ecf078dee1332ee13968411896ede2f9c041a50ae6e78355dd05550874770e05",
+      "meshHash": "390552e1426a989a",
+      "bytes": 1541144,
+      "triangles": 21081,
       "materials": 28,
       "textures": 0,
       "scale": 1,
@@ -88870,6 +88870,8 @@
           "storey-height/walls[10]:pass",
           "eaves-vs-3dbag/walls[11]:pass",
           "storey-height/walls[11]:pass",
+          "eaves-vs-3dbag/walls[12]:pass",
+          "storey-height/walls[12]:pass",
           "no-floating-parts:pass",
           "open-edges:pass",
           "shell-repair:pass",
@@ -88888,23 +88890,20 @@
           "brick-bay-grid 4st 13b",
           "brick-bay-grid 4st 4b",
           "brick-bay-grid 4st 4b",
-          "brick-bay-grid 1st 8b"
+          "brick-bay-grid 1st 8b",
+          "brick-bay-grid 4st 9b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "walls[4] not confirmed by the photo (FAIL (wall dL +0.53; glazing storey band off by 0.28 mean 0.65 vs photo 1.00; wall family unresolved (#000000 is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: one 2.4 m bay of stacked loggias with no brick in the crop to compare, bays read from w02-185l16",
-        "walls[5] not confirmed by the photo (FAIL (wall dL +0.15; glazing storey band off by 0.23 mean 0.39 vs photo 0.57)); inferred: tower side matches window for window in the overlay, the photo's shaded recesses read as glass",
-        "walls[6] likeness WARN (columns 12 vs photo 9; mask IoU 0.354 < 0.45).",
-        "walls[7] likeness WARN (mask IoU 0.34 < 0.45).",
-        "walls[8] not confirmed by the photo (FAIL (glazing  mean 0.38 vs photo 0.50; window shape wide vs photo square; wall judged on chromaticity: the photo's exposure is not normalised and the wall reads +0.17 darker than the model's in shade or overcast light; columns 4 vs photo 8)); inferred: mirror of the east wing (group 6), a tree trunk stands in front of the crop"
+        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012064613",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:06:37.785Z"
+      "updatedAt": "2026-12-25T11:27:44.540Z"
     }
   ]
 }

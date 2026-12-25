@@ -1797,6 +1797,41 @@
     "windowShape",
     "wallMaterial"
    ]
+  },
+  {
+   "wallSurfaces": [
+    71
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "storeyFactors": [
+    2.95,
+    2.83,
+    2.83,
+    2.83
+   ],
+   "baysPerStorey": 9,
+   "windows": "cross",
+   "windowShape": {
+    "w": 0.9,
+    "h": 0.66,
+    "sill": 0.16
+   },
+   "palette": {
+    "brick": "#8f6e5a",
+    "frame": "#e4e6e3",
+    "stone": "#c9c8c0"
+   },
+   "deepBars": true,
+   "hand": [
+    "system",
+    "storeys",
+    "storeyFactors",
+    "baysPerStorey",
+    "windows",
+    "windowShape",
+    "deepBars"
+   ]
   }
  ],
  "otherWalls": "window-grid",
@@ -1814,6 +1849,7 @@
  "shellClose": true,
  "budgetTriangles": 30000,
  "notes": [
-  "Hand-authored from the leaf-off 2017 crops (l16) for windows, balconies and brick colour, and the 2025 crops w02-185 and w03-185 for the tenants (ride note f80c544f: Happy Bodies takes about 28 m of a 95 m building, not the whole street). Bay positions measured on the crops."
+  "Hand-authored from the leaf-off 2017 crops (l16) for windows, balconies and brick colour, and the 2025 crops w02-185 and w03-185 for the tenants (ride note f80c544f: Happy Bodies takes about 28 m of a 95 m building, not the whole street). Bay positions measured on the crops.",
+  "The courtyard side behind the Eendrachtstraat front (surface 71) is inferred: the wings' courtyard windows at a 3.2 m pitch. No panorama sees it."
  ]
 }
