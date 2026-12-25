@@ -51,3 +51,13 @@ test('the Westerdokskade path is red and whole from the Westerdok to the Korte P
     }
   }
 });
+
+test('a kerb up on the deck stays when the wall its line runs into goes', () => {
+  // A kerb face along the deck at 4 m, x 0 to 10, whose line drops 4 m to the street at x 10 to 10.5.
+  const positions = [0, 0, 4, 0, 0, 4.12, 10, 0, 4, 10, 0, 4.12, 10.5, 0, 0], indices = [0, 2, 3, 0, 3, 1, 2, 4, 3];
+  const kerb = () => ({ kerb: { positions: [...positions], indices: [...indices], uvs: [] as number[] } }) as unknown as Parameters<typeof dropCliffs>[0];
+  const all = kerb(); dropCliffs(all, () => true);
+  assert.equal(all.kerb!.indices.length, 0, 'before: the deck\'s kerb went with the wall');
+  const some = kerb(); assert.equal(dropCliffs(some, () => true, (_x, _y, z) => z < 2), 1);
+  assert.deepEqual([...some.kerb!.indices], [0, 2, 3, 0, 3, 1]);
+});
