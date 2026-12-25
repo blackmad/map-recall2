@@ -1,5 +1,5 @@
 {
-  "toolchain": "913eba194ab036ce869ebdd92faef01f1477328c34b7d447fdca9565c396c2e9",
+  "toolchain": "7872d78b456ceccc41517b1a398f273f0ec37ab7a42ea01acfa8344cf360fdb8",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -81,6 +81,7 @@
     "athenaeum": "91b423527d099386d84fb9e94a188163324d2d2ecc34d9d37ead82c03aae6786",
     "atlanta-stadhouderskade": "983849facca3ac4b49e8106c8452bdc05b7883042fb0157127933857c0a97c9b",
     "atrium-zuidas": "908735c15238567ad46f1bd36faaa6bbdb0135f7de9c2d6164e7bf7f5385ab08",
+    "augustinuskerk-nieuwendam": "4ed2f028606d2288996c3b730aef2f843fca63e802fc10527f161af9ee77178b",
     "aurora-overtoom": "762c78b7246e7719e1bac682dc4ff719a71842e9a8b8ee685bdc13ca3528150f",
     "auschwitz-monument": "5ee267d992db939383a2c856a75eaa3d486457c16229439e4e7b315df12b0e44",
     "autopon": "dc7b240d0dc8c6d2bc4946b7008d714e2720477fdb2743d3add40c9f0e5a09f3",
