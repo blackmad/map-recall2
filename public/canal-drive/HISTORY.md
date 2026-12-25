@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Mistral's tenant changes checked on street photos (2026-12-25)
+
+Mistral's job A (branch `mistral/shop-tenants`) listed 20 web-checked tenant changes on six shop streets. Each was read on
+the newest street panorama (`scripts/landmarks/front-photo.ts --street`) against the game's own rows and units. Five hold and
+are note fixes (`tenants-20261225`). The four "wrong house number" claims were the extraction's own mistake: on shared panden
+the game already letters each unit at its own place (Pearle at Kinkerstraat 209, Takumi Ramen at 140A-142, Beijing Massage
+beside Universal Nails at 317, HEMA at Ferdinand Bolstraat 93A), so `mistral/fixes-a-b`'s Specsavers swap at 209 is wrong.
+Verdicts with photo dates: /mnt/project-files/retail-bays/tenants-20261225/verdicts.json.
 ## Trees, street furniture and the coverage page in tile bundles (2026-12-25)
 
 - **Why:** with the street tiles packed the site stood at 18,996 of the 20,000 files its host takes, and the pull requests waiting that day add about 1,500. It is about 17,850 now.

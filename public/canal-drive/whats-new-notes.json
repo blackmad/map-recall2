@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Six shop names brought up to date",
+      "text": "Six shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
+      "where": [
+        4.875348,
+        52.367976
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-tenants-before.jpg",
+          "alt": "A deli on the Kinkerstraat lettered SILKTHAI",
+          "caption": "Kinkerstraat 21 — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.15,
+              0.36,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-tenants-after.jpg",
+          "alt": "The same front lettered SALUMERIA, with deli goods in the window",
+          "caption": "Kinkerstraat 21 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
