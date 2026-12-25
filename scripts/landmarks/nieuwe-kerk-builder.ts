@@ -6,7 +6,7 @@ type Colour=Parameters<BuildingTools['add']>[1];
 /** The transept (w747911439, 34 m): buff-grey sandstone ashlar in every crop of the south chapel edge, about 1.2x lighter
  * than the banded brick-and-stone chapels and nave. Palette name only (`sandstone`), tagged in material-slot-tags.ts
  * (lane landmark-r6-20261202); the walls and gable infill of every other part keep `brick`. */
-const transeptStone='sandstone' as Colour;
+const transeptStone='sandstone' as Colour,porchStone=transeptStone;
 const TRANSEPT_PARTS=new Set(['w747911439']);
 /** Original Gothic Nieuwe Kerk: exact current roof parts and native facade. */
 export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
@@ -22,7 +22,7 @@ export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
  // The west porch (w748997142) is the only part of the pand's outline outside the mapped parts that stands 13 m high; the
  // rest is low shops, a hall and buttress feet (nieuwe-kerk-street-fronts.ts). As one 13 m block it hid the chapel windows.
  const westPorch=[[[[-49.6,9],[-48.2,13.4],[-46.9,14],[-46.6,13.9],[-42.5,12.6],[-40.9,17.3],[-45.1,18.6],[-45.4,18.7],[-46,20],[-44.6,24.4],[-44.2,24.2],[-44,24.9],[-43.7,25.1],[-43.5,25.8],[-41.9,25.3],[-42.1,24.6],[-40.2,24],[-38.7,24.7],[-38.7,24.2],[-37.3,24.4],[-43.6,5.7],[-44.9,5.2],[-45.8,6.6],[-47.8,7.3],[-48,6.6],[-49.6,7.1],[-49.3,7.8],[-49.2,8.8],[-49.6,9]]]];
- body(westPorch,0,13);
+ body(westPorch,0,13,porchStone);
  for(const p of westPorch){const g=new T.ShapeGeometry(shape(p));g.rotateX(Math.PI/2);add(g,'slate',0,13,0);}
  const lowParts=[...buildStreetFronts(b,source.residualParentPolygons as unknown as number[][][][]),{height:13,localPolygons:westPorch}];
  for(const part of source.parts){
@@ -66,8 +66,53 @@ export function buildNieuweKerk(_w:number,_d:number,b:BuildingTools){
  // The mapped west nave end between the two actual tourelles carries the
  // signature facade seen in the official church exterior photograph.
  pointed(fx+vx*.18,15.3,fz+vz*.18,7.2,8.4,a); // sill above the ambulatory ridge (15 m), same head height
- const [ex,ez]=source.westEntrance.point;for(let i=-1;i<=1;i++)if(!i)pointed(ex+vx*.2,.3,ez+vz*.2,4.4,11.4,a);else{const f=i<0?[-48.9,11.2]:[-45.3,22.2];pointed(f[0]+vx*.05,4.4,f[1]+vz*.05,3.2,6.8,a);}
- for(let y=1.8;y<26;y+=1.45)box((y<13?ex:fx)+vx*.09,y,(y<13?ez:fz)+vz*.09,14.2,.16,.15,'stone',a);
+ // The west porch, off the 2025 panorama on the Nieuwezijds Voorburgwal (feedback c8ad4d7a, "brick walls cutting off the
+ // arch"): one sandstone front in three bays under a balustrade. The middle bay is an open pointed arch with the doors deep
+ // inside; the two beside it stand forward and hold blind niches, not windows. The outline has the middle bay as a notch
+ // open to the sky, so its front wall and vault are closed here.
+ {
+  const pn:[number,number]=[Math.sin(a),Math.cos(a)],pu:[number,number]=[Math.cos(a),-Math.sin(a)];
+  // A wall plate `w` wide and 13 m high with a pointed opening, its back at (x,z), `depth` thick outward.
+  const archWall=(x:number,z:number,w:number,open:number,sill:number,top:number,depth:number)=>{
+   const shapeOf=(o:number,y0:number,y1:number)=>{const q=new T.Path(),sp=y1-o*.8;q.moveTo(-o/2,y0);q.lineTo(o/2,y0);q.lineTo(o/2,sp);q.quadraticCurveTo(o*.42,y1-o*.22,0,y1);q.quadraticCurveTo(-o*.42,y1-o*.22,-o/2,sp);q.closePath();return q;};
+   const v=(x:number,y:number)=>new T.Vector2(x,y);
+   const plate=new T.Shape([v(-w/2,0),...(sill<=0?[v(-open/2,0),...shapeOf(open,0,top).getPoints(6).filter(p=>p.y>.01).reverse(),v(open/2,0)]:[]),v(w/2,0),v(w/2,13),v(-w/2,13)]);
+   if(sill>0)plate.holes.push(shapeOf(open,sill,top));
+   add(new T.ExtrudeGeometry(plate,{depth,bevelEnabled:false,curveSegments:6}),porchStone,x,0,z,a);
+   const jambs=(o:number,t:number)=>{const q=shapeOf(o,sill,t).getPoints(6).slice(1);return q[q.length-1].distanceTo(new T.Vector2(-o/2,sill))<.01?q:[...q,new T.Vector2(-o/2,sill)];};
+   const rim=new T.Shape([...jambs(open+.5,top+.35),...jambs(open,top).reverse()]);
+   add(new T.ExtrudeGeometry(rim,{depth:.12,bevelEnabled:false,curveSegments:6}),'stone',x+pn[0]*depth,0,z+pn[1]*depth,a);
+  };
+  const mid=[-46.15,16.35],bays=[[-48.9,11.2],[-45.3,22.2]],notch=[[[[-46.9,14],[-46.6,13.9],[-42.5,12.6],[-40.9,17.3],[-45.1,18.6],[-45.4,18.7],[-46.9,14]]]];
+  archWall(mid[0]-pn[0]*.9,mid[1]-pn[1]*.9,4.95,3.8,0,10.4,.9);
+  body(notch,10.6,2.4,porchStone);for(const p of notch){const g=new T.ShapeGeometry(shape(p));g.rotateX(Math.PI/2);add(g,'slate',0,13,0);}
+  for(const f of bays)archWall(f[0],f[1],4.6,3,3.4,10,.35);
+  const [ex,ez]=source.westEntrance.point;
+  pointed(ex+vx*.2,3.6,ez+vz*.2,3.6,6.4,a);
+  for(const k of [-1,1])box(ex+vx*.25+pu[0]*k*.82,.1,ez+vz*.25+pu[1]*k*.82,1.56,3.3,.14,'dark',a);
+  box(ex+vx*.2,3.4,ez+vz*.2,3.6,.25,.3,'stone',a);
+  // Stepped buttresses on the corners of the bays, a pinnacle on each; the plinth, two courses and the balustrade.
+  const corners=[[-49.6,9],[-48.2,13.4],[-46,20],[-44.6,24.4]];
+  for(const [x,z] of corners){box(x+pn[0]*.3,0,z+pn[1]*.3,.95,7.4,1.3,porchStone,a);box(x+pn[0]*.2,7.4,z+pn[1]*.2,.75,6.1,.9,porchStone,a);box(x+pn[0]*.2,7.4,z+pn[1]*.2,.95,.18,1.1,'stone',a);box(x+pn[0]*.1,13.5,z+pn[1]*.1,.45,1.5,.45,'stone',a);add(new T.ConeGeometry(.42,1.5,4),'stone',x+pn[0]*.1,15.75,z+pn[1]*.1,a);}
+  for(const [f,w,d] of [[bays[0],4.6,.35],[bays[1],4.6,.35],[mid,4.95,0]] as [number[],number,number][]){
+   const x=f[0]+pn[0]*d,z=f[1]+pn[1]*d;
+   if(d)box(x,0,z,w,1.1,.2,'stone',a);
+   box(x,12.75,z,w,.3,.45,'stone',a);box(x,14.1,z,w,.16,.24,'stone',a);
+   for(let i=0;i<8;i++){const u=(i+.5)/8*w-w/2;box(x+pu[0]*u,13.05,z+pu[1]*u,.13,1.05,.14,'stone',a);}
+  }
+ }
+ // Between the porch and the corner, off the same photo: the end window of the aisle over a low room with a white front.
+ {
+  const w=[-36.55,26.45],at=(u:number,o:number)=>[w[0]+Math.cos(a)*u+Math.sin(a)*o,w[1]-Math.sin(a)*u+Math.cos(a)*o];
+  const put=(u:number,o:number,y:number,ww:number,h:number,d:number,c:Colour)=>{const [x,z]=at(u,o);box(x,y,z,ww,h,d,c,a);};
+  {const [x,z]=at(0,.12);pointed(x,4.6,z,2.4,8.4,a);}
+  put(0,.9,0,4.1,3.5,1.8,'brick');put(0,.95,3.5,4.4,.3,2.05,'white');put(0,1.84,.5,3.1,2.7,.1,'white');
+  for(const u of [-1,1])put(u,1.9,.75,.85,2.3,.1,'glass');put(0,1.9,.05,.9,2.2,.1,'dark');put(0,1.9,2.4,.9,.65,.1,'glass');
+  for(const u of [-1,1]){put(u,1.96,.75,.06,2.3,.05,'white');for(const y of [1.5,2.25])put(u,1.96,y,.85,.05,.05,'white');}
+ }
+ // The stone courses in the brick of the aisles and the nave, behind windows and buttresses.
+ for(const [id,lo,hi] of [['w747911438',4.6,14.4],['w747911441',16.3,24.6]] as [string,number,number][]){const p=source.parts.find(q=>q.osmId===id)!,e=Number(p.properties.height)-Number((p.properties as Record<string,string>)['roof:height']||0);for(const poly of p.localPolygons)for(let y=lo;y<Math.min(hi,e-.5);y+=1.1)band(poly[0],y,.22,.12,'stone');}
+ for(let y=16.3;y<26;y+=1.45)box(fx+vx*.09,y,fz+vz*.09,14.2,.16,.15,'stone',a);
  for(let y=26;y<33;y+=1.45){const width=14.2*(34-y)/10;box(fx+vx*.09,y,fz+vz*.09,width,.14,.15,'stone',a);}
  add(new T.CylinderGeometry(1.2,1.2,.14,16).rotateX(Math.PI/2),'stone',fx+vx*.3,28.1,fz+vz*.3,a);add(new T.CylinderGeometry(.95,.95,.15,16).rotateX(Math.PI/2),'dark',fx+vx*.4,28.1,fz+vz*.4,a);for(let k=0;k<6;k++){const t=k*Math.PI/3;add(new T.TorusGeometry(.27,.065,4,10),'stone',fx+vx*.5+ux*.55*Math.sin(t),28.1+.55*Math.cos(t),fz+vz*.5+uz*.55*Math.sin(t),a);}
  // An open Gothic balustrade sits on the source gable front, with restrained

@@ -58,7 +58,8 @@ export async function watchRide(page: Page, seconds: number): Promise<{ street: 
 }
 
 export function report(label: string, street: string, probe: Probe) {
-  const hit = (s: string) => !!street && s.toLowerCase().includes(street.toLowerCase());
+  // A long name is on two lines of the sign.
+  const hit = (s: string) => !!street && s.replace(/\s+/g, ' ').toLowerCase().includes(street.toLowerCase());
   const canvasHits = [...new Set(probe.texts.filter(hit))];
   const domHits = probe.dom.some(hit);
   const plaques = [...new Set(probe.plaques)];

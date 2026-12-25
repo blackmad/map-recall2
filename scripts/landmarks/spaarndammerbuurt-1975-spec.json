@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1975",
+ "name": "Spaarndammerbuurt: the long block of 1975 with shops below",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1975,
+ "surveyedSource": "BAG pand 0363100012119910 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012119910 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#5d463c",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#b9b8b3",
+  "ochre": "#d8cba2",
+  "pink": "#d9b23c",
+  "blue": "#2f4f86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: the long block of 1975 with shops below",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of the same rebuilt streets"
+}

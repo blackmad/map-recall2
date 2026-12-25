@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-hobbemakade-122",
+ "pand": "0363100012078791",
+ "brief": "scripts/landmarks/modern-hobbemakade-122-brief.md",
+ "signature": [
+  "round-room",
+  "zinc-wings",
+  "workshops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 35.2,
+   "centre": [
+    4.8858885,
+    52.3494015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 34,
+   "centre": [
+    4.885926,
+    52.3496045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00795",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-room",
+     "kind": "other",
+     "where": "round white room under a shallow dome",
+     "approxSizeM": [
+      10.1,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00795",
+     "how": "closed bodies and solid()"
+    },
+    {
+     "id": "zinc-wings",
+     "kind": "other",
+     "where": "zinc wings that rise to both ends",
+     "approxSizeM": [
+      9.3,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00795",
+     "how": "closed bodies and extrude()"
+    },
+    {
+     "id": "workshops",
+     "kind": "other",
+     "where": "workshops with broad windows between white posts under the deck",
+     "approxSizeM": [
+      35,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00795",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 22.9,
+   "centre": [
+    4.8861605,
+    52.3494905
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001967_pano_0000_000531",
+   "capturedAt": "2021-01-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-95",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00795",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-274",
+   "bearing": 274,
+   "lengthM": 22.3,
+   "centre": [
+    4.8856425,
+    52.349515
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001155_pano_0000_000977",
+   "capturedAt": "2019-05-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-274",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00795",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

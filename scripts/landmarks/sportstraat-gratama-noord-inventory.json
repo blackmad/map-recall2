@@ -35,9 +35,9 @@
       2.6,
       2.3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-15_13-02-15_01068",
-     "how": "2.6 m white-framed shop windows on a 3.4 m pitch under a white fascia 12 cm proud; awnings and signs not drawn"
+     "how": "each unit: a 2.5 m open shop window in a white frame, a ladder light, a red glazed door, upper lights under the white lintel, stepped white capitals on the black piers; low corner shops with a bent zinc roof"
     },
     {
      "id": "awnings",
@@ -47,12 +47,9 @@
       3,
       0.6
      ],
-     "plan": "skipped",
-     "seenIn": "recording_2025-07-15_13-02-15_01068",
-     "skip": {
-      "reason": "temporary",
-      "note": "tenants' awnings and signs change"
-     }
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_13-02-15_01065",
+     "how": "dark green awnings over eight of the ten units; tenants' signs not drawn"
     }
    ]
   },
@@ -79,7 +76,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00403",
-     "how": "purple wall band above a white drip course at 6.85 m, two yellow strips 3 cm proud"
+     "how": "purple wall from 6.86 m over a dark drip course, five yellow courses between the windows"
     },
     {
      "id": "inner-eaves",
@@ -91,7 +88,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00403",
-     "how": "a white band 0.55 m proud at the eaves; pitched 3DBAG roof planes in red pantile colour (roofFor)"
+     "how": "white eaves in two steps, 0.58 m proud, red pantile roof planes"
     },
     {
      "id": "inner-entrances",
@@ -101,9 +98,9 @@
       2.0,
       1.4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00403",
-     "how": "a door in a white frame, a white canopy slab 0.65 m deep, red-framed stair lights, a white box dormer over the eaves"
+     "how": "red door in a black flared surround under a stepped white canopy with two small red lights; timber strip with two stair lights; white box with a diamond over the eaves"
     },
     {
      "id": "inner-windows",
@@ -115,7 +112,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00403",
-     "how": "1.9 / 1.7 / 1.3 m windows either side of each entrance, set in 18 cm"
+     "how": "2.15 m windows with narrow side lights, 1.45 m leaded windows in the top storey; the middle block has four canted bays with white windows"
     }
    ]
   },
@@ -156,7 +153,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00488",
-     "how": "the ground storey band in the dark paint colour to 0.17 of the wall top, a white band 7 cm proud over it"
+     "how": "near-black ground storey under a white lintel that steps down at each stair"
     },
     {
      "id": "window-grid",
@@ -168,7 +165,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00488",
-     "how": "windowAxes(): 1.3 m two-light windows set 18 cm into the brick with a transom"
+     "how": "1.38 m two-light windows on the photo's own spacing, narrow lights beside the stair panels, dark courses at sill and head"
     },
     {
      "id": "stair-towers",
@@ -178,9 +175,9 @@
       3.8,
       11.0
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00488",
-     "how": "brick side strips 12 cm proud, white 0.3 m corbel cubes at each floor, 0.55 m stair lights and a 1.6 m four-light top light set in with red frames, a door in a white frame at the foot"
+     "how": "panel 12 cm proud between white cubes at each floor, shield, red-framed stair lights with louvred tops on the Olympiakade, a lying nine-light window on top"
     },
     {
      "id": "attic-hatches",
@@ -190,9 +187,9 @@
       0.7,
       1.0
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-29_13-17-11_00488",
-     "how": "pairs of 0.7 m white hatches set 10 cm into the brick at 0.89-0.95 of the wall top; diamond lights and hoist beams not drawn"
+     "how": "white hatches 0.85 x 1.05 m with a dark diamond, a hoist beam over each"
     },
     {
      "id": "parapet-studs",
@@ -214,12 +211,9 @@
       2.4,
       8.0
      ],
-     "plan": "skipped",
-     "seenIn": "recording_2025-07-29_13-17-11_00488",
-     "skip": {
-      "reason": "not-visible",
-      "note": "the oriels at the far ends of the long fronts lie beyond the 3DBAG wall runs drawn here; the window grid continues instead"
-     }
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002460_pano_0003_000980",
+     "how": "one canted bay per five-storey front, brick between three white window bands, 0.55 m proud"
     }
    ]
   }

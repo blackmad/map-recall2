@@ -9,6 +9,12 @@ import { GroundSurface } from './surface.js';
 export const OWN_DECK = {
   /** A jump: this many metres between two samples at most `pairM` apart (a ramp of 100 % is not a street). */
   jumpM: 1.5, pairM: 1.5,
+  /**
+   * Another bridge lies over a polygon only when it stands at least this much (m) over the polygon's own level: nobody passes under less, so
+   * that is a carriageway beside it. A strip of the Westrandweg fell 1.6 m through its own deck (52.39311, 4.80553). In the whole city
+   * the three real ones stand 3.4 m or more over, the others 1.6 m or less (2026-12-24).
+   */
+  overM: 2.5,
   /** Spacing of the samples, m. */
   stepM: 0.75,
   /** A polygon lying on the deck for at least this share is that deck's own. */
@@ -72,7 +78,12 @@ export function foreignDecks(decks: readonly DeckSurface[], flat: readonly numbe
     return on < OWN_DECK.onMax * pts.size;
   });
   if (!others.length || !jumps(pts, heightWithout(none))) return none;
-  for (const d of others) { const not = new Set([d]); if (!jumps(pts, heightWithout(not))) return not; }
+  const all = heightWithout(none), points = [...pts.values()];
+  for (let i = 0; i < flat.length; i += 2) points.push({ x: flat[i], y: flat[i + 1] });
+  for (const d of others) {
+    const not = new Set([d]), own = heightWithout(not);
+    if (!jumps(pts, own) && points.some(p => all(p.x, p.y) - own(p.x, p.y) >= OWN_DECK.overM)) return not;
+  }
   return none;
 }
 

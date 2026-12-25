@@ -59,8 +59,6 @@
     "setup.freeRideLandmarkQuiz": "Quiz me on landmarks",
     "setup.freeRideLandmarkQuizHint": "A modelled building in view, four names, one right",
     "freeRide.badge": "Free ride",
-    "freeRide.exit": "Exit",
-    "freeRide.exitLabel": "Leave free ride and go back to setup",
     "freeRide.wayCyclePath": "Cycle path",
     "freeRide.wayFootbridge": "Footbridge",
     "freeRide.wayPath": "Path",
@@ -844,6 +842,19 @@
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -943,8 +954,6 @@
     "setup.freeRideLandmarkQuiz": "Overhoor me op gebouwen",
     "setup.freeRideLandmarkQuizHint": "Een gemodelleerd gebouw in zicht, vier namen, \xE9\xE9n goed",
     "freeRide.badge": "Vrij rijden",
-    "freeRide.exit": "Stoppen",
-    "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
     "freeRide.wayCyclePath": "Fietspad",
     "freeRide.wayFootbridge": "Voetbrug",
     "freeRide.wayPath": "Pad",
@@ -1726,6 +1735,19 @@
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -6527,9 +6549,11 @@
 
   // src/canalRecall/hudTheme.ts
   var enamelTheme = {
-    enamel: "#0b3a8c",
-    enamelBright: "#1450b8",
-    enamelDeep: "#072861",
+    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+    enamel: "#1d2877",
+    enamelBright: "#2a378f",
+    enamelDeep: "#151d59",
     night: "#071430",
     ink: "#ffffff",
     inkMuted: "rgba(255,255,255,0.72)",
@@ -6543,7 +6567,12 @@
     copperHi: "#d9a05b",
     copperDeep: "#8a5524",
     copperMid: "#c9844a",
-    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif'
+    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+    /**
+     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+     */
+    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
   };
   var daylightTheme = {
     paper: "#f4efe5",
@@ -6607,38 +6636,16 @@
   };
 
   // src/canalRecall/enamelSign.ts
-  var SIGN_REVEAL_MS = 1e3;
-  var REST = { scale: 1, alpha: 1, screwAngle: Math.PI / 4, running: false };
-  function signRevealPose(elapsedMs, reducedMotion = false) {
-    if (elapsedMs == null || !Number.isFinite(elapsedMs) || elapsedMs < 0 || elapsedMs >= SIGN_REVEAL_MS) return REST;
-    if (reducedMotion) return { ...REST, running: true };
-    const t2 = elapsedMs / SIGN_REVEAL_MS;
-    const ease = (x) => 1 - (1 - x) ** 3;
-    let scale = 1;
-    let alpha = 1;
-    if (t2 < 0.35) {
-      const p = ease(t2 / 0.35);
-      scale = 1.18 - 0.22 * p;
-      alpha = Math.min(1, 0.15 + p);
-    } else if (t2 < 0.55) {
-      const p = (t2 - 0.35) / 0.2;
-      scale = 0.96 + 0.04 * Math.sin(p * Math.PI / 2);
-    }
-    const screwT = t2 < 0.55 ? 0 : ease((t2 - 0.55) / 0.45);
-    return { scale, alpha, screwAngle: Math.PI / 4 - (1 - screwT) * Math.PI * 2, running: true };
-  }
-  function enamelSignFont(size, family = enamelTheme.fontPlaque) {
-    return `700 ${size}px ${family}`;
+  function enamelSignFont(size, family = enamelTheme.fontSign) {
+    return `500 condensed ${size}px ${family}`;
   }
   function enamelSignLayout(measure, opts) {
     const { x, top, height } = opts;
-    const family = opts.family ?? enamelTheme.fontPlaque;
-    const screwRadius = Math.max(1.6, height * 0.075);
-    const padX = Math.round(height * 0.32) + screwRadius * 2;
-    const inset = Math.max(2, Math.round(height * 0.09));
-    const maxFont = Math.round(height * 0.66);
+    const family = opts.family ?? enamelTheme.fontSign;
+    const padX = Math.round(height * 0.38);
+    const maxFont = Math.round(height * 0.68);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "");
+    let text = String(opts.text || "").toLocaleUpperCase("nl");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -6648,22 +6655,16 @@
       text = `${cut.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
-    const midY = top + height / 2;
     return {
       x,
       y: top,
       width,
       height,
-      baseline: Math.round(midY + size * 0.36),
+      // Capitals are 0.7 of the type size.
+      baseline: Math.round(top + height / 2 + size * 0.35),
       fontSize: size,
       text,
-      screws: [
-        { x: x + inset + screwRadius * 2.1, y: midY },
-        { x: x + width - inset - screwRadius * 2.1, y: midY }
-      ],
-      screwRadius,
-      radius: Math.max(3, Math.round(height * 0.16)),
-      inset
+      radius: Math.max(3, Math.round(height * 0.17))
     };
   }
   function roundedPath(ctx, x, y, w, h, r) {
@@ -6676,52 +6677,35 @@
     ctx.arcTo(x, y, x + w, y, rr);
     ctx.closePath();
   }
-  function drawEnamelSign(ctx, layout, pose = REST, family = enamelTheme.fontPlaque) {
-    const { x, y, width: w, height: h } = layout;
+  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
+    const { x, y, width: w, height: h, radius } = layout;
     ctx.save();
-    ctx.globalAlpha *= pose.alpha;
-    if (pose.scale !== 1) {
-      const cx = x + w / 2;
-      const cy = y + h / 2;
-      ctx.translate(cx, cy);
-      ctx.scale(pose.scale, pose.scale);
-      ctx.translate(-cx, -cy);
-    }
-    ctx.shadowColor = "rgba(7,20,48,0.28)";
-    ctx.shadowBlur = Math.max(2, h * 0.12);
-    ctx.shadowOffsetY = Math.max(1, h * 0.05);
-    const grad = ctx.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, enamelTheme.enamelBright);
-    grad.addColorStop(1, enamelTheme.enamel);
-    ctx.fillStyle = grad;
-    roundedPath(ctx, x, y, w, h, layout.radius);
+    ctx.shadowColor = "rgba(31,28,23,0.4)";
+    ctx.shadowBlur = Math.max(2, h * 0.14);
+    ctx.shadowOffsetY = Math.max(1, h * 0.06);
+    ctx.fillStyle = enamelTheme.enamel;
+    roundedPath(ctx, x, y, w, h, radius);
     ctx.fill();
     ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = "rgba(255,255,255,0.92)";
-    ctx.lineWidth = Math.max(1, h * 0.045);
-    roundedPath(ctx, x + layout.inset, y + layout.inset, w - layout.inset * 2, h - layout.inset * 2, Math.max(2, layout.radius - layout.inset));
+    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
+    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fill();
+    const edge = ctx.createLinearGradient(0, y, 0, y + h);
+    edge.addColorStop(0, "rgba(255,255,255,0.3)");
+    edge.addColorStop(0.4, "rgba(255,255,255,0)");
+    edge.addColorStop(0.8, "rgba(0,0,0,0)");
+    edge.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 1;
+    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
     ctx.stroke();
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = enamelTheme.ink;
     ctx.font = enamelSignFont(layout.fontSize, family);
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(layout.text, x + w / 2, layout.baseline);
-    for (const screw of layout.screws) {
-      ctx.fillStyle = "#d9dde6";
-      ctx.beginPath();
-      ctx.arc(screw.x, screw.y, layout.screwRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(7,20,48,0.55)";
-      ctx.lineWidth = Math.max(0.8, layout.screwRadius * 0.35);
-      const dx = Math.cos(pose.screwAngle) * layout.screwRadius * 0.75;
-      const dy = Math.sin(pose.screwAngle) * layout.screwRadius * 0.75;
-      ctx.beginPath();
-      ctx.moveTo(screw.x - dx, screw.y - dy);
-      ctx.lineTo(screw.x + dx, screw.y + dy);
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
@@ -7059,7 +7043,7 @@
         }
         ctx.save();
         ctx.translate(left, top);
-        drawEnamelSign(ctx, layout, signRevealPose(null));
+        drawEnamelSign(ctx, layout);
         ctx.restore();
       });
     }

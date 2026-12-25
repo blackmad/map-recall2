@@ -34,7 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
-import { shopBaseOn, shopFrontBase } from './shopBase.js';
+import { shopBaseOn, shopFrontBase, type FrontPoints } from './shopBase.js';
 import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { railLightTone } from './railLight.js';
@@ -69,11 +69,14 @@ import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
-import { litCycle, gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
+import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
+import { CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
+import { QUAY } from './water.js';
 import { paintNoise } from './groundNoise.js';
-import { FLAT_GROUND_GAIN } from './groundLight.js';
+import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
+import { lightLookFrom } from '../rendererShared/livelyLight.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { SLAB_SCAN, slabScan, TILE_SCAN, tileScan } from '../look/tileScan.js';
 import { bayLinesFlag, pavingLooksFlag } from '../paving/load.js';
@@ -81,10 +84,10 @@ import { roadsFirstFlag, standInAsks, standInFate, sinkBoxes, standInWorker, STA
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
-import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, sharedNeighbours } from './groundWorkers.js';
-import { cutClone, fadeClone, groundProgram, type GroundMarking, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
+import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, repeatedLoad, sharedNeighbours } from './groundWorkers.js';
+import { cutClone, fadeClone, groundProgram, type GroundMarking, type SurfaceEdit, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
-import { flatLayerTones } from '../overviewTiles/layerColours.js';
+import { flatLayerTones, toneRgb, VERTEX_TOP_TONES } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
 import { hitchBegin, hitchEnd, hitchMark } from '../engine/hitchRecorder.js';
 import { uploadCoordinator } from '../engine/uploadCoordinator.js';
@@ -102,7 +105,7 @@ export interface GroundHost {
 
 export interface OwnGroundOptions {
   workerUrl: string;
-  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 3 on desktop, 1 on touch; 0 = that default). */
+  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 3 on desktop (2 for a repeated load), 1 on touch; 0 = that default). */
   workers?: number;
   /** Resident radius from the rider to a cell's nearest edge, metres. */
   radiusM?: number;
@@ -475,6 +478,8 @@ const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
  *  own plane: without a rank over it the pavement drew over the stone from some metres off, in a saw-toothed end. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
+/** Layers painted in the pavement tone of the road look (makeMaterials `pavingMap`). */
+const PAVEMENT_LAYERS = new Set(['land', 'paving', 'square']);
 const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, kerb: 3.5, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
@@ -684,7 +689,7 @@ export class OwnGround {
     // The workers start with the ground (groundEarlyWorkersFlag, lane LS): their own init runs alongside the page's
     // store init and waits for the rail manifest the page hands them below. `?groundEarlyWorkers=0`: after it.
     const early = groundEarlyWorkersFlag();
-    const count = groundWorkersFlag(this.opts.workers || defaultGroundWorkers(this.opts.detail));
+    const count = groundWorkersFlag(this.opts.workers || defaultGroundWorkers(this.opts.detail, repeatedLoad()));
     this.store = new GroundStore(httpFetchBytes(root), storeOptions);
     const gen = this.gen;
     if (early) this.startWorkers(root, true, count);
@@ -711,7 +716,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), pavingLooks: pavingLooksFlag() && scanOn('klinker'), bayLines: bayLinesFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, light: lightLookFrom(), ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), pavingLooks: pavingLooksFlag() && scanOn('klinker'), bayLines: bayLinesFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -878,7 +883,10 @@ export class OwnGround {
   }
 
   /** Per frame, from the shared frame's main pass. */
+  /** Seconds the canal ripples have drifted (canalSurfaces.ts); a page nothing moves on draws no frame for them. */
+  private readonly canalTime = { value: 0 };
   private beforeRender(zoom: number): boolean {
+    this.canalTime.value = canalSeconds();
     this.zoom = zoom;
     // Not in the first moments after a covering card goes (sharedFrame.warmupDue, #109): the first draw compiles then.
     if (typeof this.frame?.warmupDue === 'function' && !this.frame.warmupDue()) { if (!this.precompiled || this.precompileQueue) this.host.repaint(); }
@@ -1063,11 +1071,12 @@ export class OwnGround {
       if (!ask) continue;
       this.asks.delete(key);
       for (const n of GroundStore.neighbours(key)) this.loadedBy[wi].add(n);
-      if (!this.held[wi].size) this.startedNow.add(key);
+      const patch = this.patchFor(key, ask.lod);
+      // One with a patch does get a stand-in at once: around and under the patch the overview's water showed on the streets.
+      if (!this.held[wi].size && !patch) this.startedNow.add(key);
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
-      const patch = this.patchFor(key, ask.lod);
       this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(patch ? { patch } : {}) });
     }
   }
@@ -1388,7 +1397,7 @@ export class OwnGround {
       // 0.5 m mottle (streetTextures asphaltGrain, mean 0), mipmapped, so it is texture up close and the flat base at
       // chase distance (no shimmer: the mips average to the base). The red path's grain is subtler.
       asphalt: std({ map: asphaltMap }),
-      cycle: std({ map: this.canvasTexture(512, 4, (g, s) => grain(g, s, [...litCycle(STREET_GROUND.cycle.base)], { fine: 10, stones: 14, mottle: 1.5 }, 2)), roughness: 0.85 }),
+      cycle: std({ map: this.canvasTexture(512, 4, (g, s) => grain(g, s, [...STREET_GROUND.cycle.base], { fine: 10, stones: 14, mottle: 1.5 }, 2)), roughness: 0.85 }),
       // Pavements: grey-rose klinkers in stretcher bond (Amsterdam's gebakken klinker trottoir).
       paving: std({ map: pavingMap }),
       gravel: std({ map: this.canvasTexture(256, 4, (g, s) => noise(g, s, G.gravel, 30, 2)) }),
@@ -1479,11 +1488,29 @@ export class OwnGround {
     // The basemap's tones are look/sunny.ts `groundTokens` (basemapPalette.ts); the ground fades from the same strings.
     // One table with the overview tiles (overviewTiles/layerColours.ts), so the flat map and the fading ground agree.
     const flat = flatLayerTones(groundPalette(this.opts.groundLook)) as Record<string, readonly number[] | string | 'vertex'>;
+    // The livelier light lifts every tone; the pale and the coloured layers go back to their own (groundLight.ts litGain).
+    // Paving, bare land and squares are painted in the road look's pavement, bridge decks in their vertex tone.
+    for (const [layer, m] of Object.entries(M)) {
+      if (UNGAINED.has(layer) || keepsLift(layer)) continue;
+      const base = PAVEMENT_LAYERS.has(layer) ? lookTones.pavement : layer === 'deckTop' ? VERTEX_TOP_TONES.deckTop : flat[layer];
+      if (!base || base === 'vertex') continue;
+      const [r, g, b] = litGain(toneRgb(base));
+      m.color.r *= r; m.color.g *= g; m.color.b *= b;
+    }
     // Lever 2 of the #161 design note (look/markingFade.ts, `?markingFade=1`): far paint and cycle-path red fade into the
     // asphalt's albedo (its texture averages to the base tone; the material colour carries the ground gain).
     const asphaltAlbedo = new THREE.Color(`rgb(${asphaltBase.map(Math.round).join(',')})`).multiplyScalar(UNGAINED.has('asphalt') ? 1 : FLAT_GROUND_GAIN).toArray();
+    // Canal water and quay walls (canalSurfaces.ts, `?canalLook=0`: one flat colour each).
+    const surfaces: Record<string, SurfaceEdit> = {};
+    if (canalLookOn()) {
+      const brick = scanTexture(THREE, 'brick', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
+      surfaces.water = surfaces.pond = waterSurface(this.canalTime);
+      surfaces.quay = quaySurface({ value: brick }, QUAY);
+      M.water.color.set(CANAL_WATER.body); M.pond.color.set(CANAL_WATER.body);
+      for (const layer of ['water', 'pond']) { M[layer].roughness = 1; M[layer].envMapIntensity = 0; }
+    }
     const marking = (layer: string) => (layer in MARKING_FADE_STRENGTH ? { tone: asphaltAlbedo, strength: MARKING_FADE_STRENGTH[layer as keyof typeof MARKING_FADE_STRENGTH] } : null);
-    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer), layer === 'paint');
+    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer), layer === 'paint', surfaces[layer] ?? null);
     // Rails as their own layer on the bed (railStripes.ts, lane R1-B #224); off: the baked tile above, nothing installed.
     installRailStripes(M.ballast, this.railStripes);
     // Overlays: the game's own route / active-street colours (vector-map.js), draped.
@@ -1578,10 +1605,10 @@ export class OwnGround {
    * (`presenceOf(b)`, blended only while `setGroundTransparent`), and its output colour mixes from `flat` (the palette tone the basemap draws, sRGB; 'vertex' =
    * its own vertex colour) to the lit, textured ground by `b`.
    */
-  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false, bays = false): void {
-    if (!this.opts.transition) { groundProgram(m, null, marking, scan, bays); return; }
+  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false, bays = false, surface: SurfaceEdit | null = null): void {
+    if (!this.opts.transition) { groundProgram(m, null, marking, scan, bays, surface); return; }
     const rgb = flat === 'vertex' ? 'vertex' : typeof flat === 'string' ? new this.THREE.Color(flat).convertLinearToSRGB().toArray() : (flat as number[]).map(v => v / 255);
-    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan, bays);
+    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan, bays, surface);
   }
 
   /**
@@ -1942,7 +1969,7 @@ export class OwnGround {
     if (!local.every(p => this.store.hasRelief(p[0], p[1]))) return undefined;
     if (!groundFrontsOn()) return footprintBase(local, this.store.surface.ground).base;
     const base = frontBase(local, this.store.surface.ground).base;
-    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground) : base;
+    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground, (at as FrontPoints).buryM) : base;
   }
 
   /**

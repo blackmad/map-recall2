@@ -149,7 +149,7 @@ export function fishNear(): MarketMesh {
 }
 
 /** One hanging garment seen from the front (facing the aisle): shoulders, sleeves, a flared or straight body. */
-function dress(b: Soup, x: number, y: number, z: number, len: number, w: number, hex: string, trim: string | null): void {
+export function dress(b: Soup, x: number, y: number, z: number, len: number, w: number, hex: string, trim: string | null): void {
   const at = (u: number, v: number): V => [x + u * w, y, z - v * len];
   b.quad2(at(-0.42, 1), at(0.42, 1), at(0.27, 0.42), at(-0.27, 0.42), hex);
   b.quad2(at(-0.27, 0.42), at(0.27, 0.42), at(0.32, 0.06), at(-0.32, 0.06), hex);
@@ -169,7 +169,7 @@ export function rail(b: Soup, a0: number, a1: number, c: number, z: number, n: n
   }
 }
 /** Folded piles of T-shirts and scarves along the counter. */
-function piles(b: Soup, x0: number, x1: number, n: number, seed: number): void {
+export function piles(b: Soup, x0: number, x1: number, n: number, seed: number): void {
   const w = (x1 - x0) / n;
   for (let i = 0; i < n; i++) for (const [r, y] of [[0, -0.72], [1, -0.27]] as const) {
     const layers = 2 + Math.floor(jit(seed + i * 2 + r) * 3);

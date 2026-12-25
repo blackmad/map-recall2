@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-28-38",
+ "pand": "0363100012172792",
+ "brief": "scripts/landmarks/marnixstraat-builder.ts",
+ "signature": [
+  "white-cornices",
+  "street-gables",
+  "wall-anchors",
+  "tiled-roofs",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 291,
+   "lengthM": 69.7,
+   "centre": [
+    4.8813464,
+    52.382394
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002549_pano_0000_001395",
+   "capturedAt": "2022-04-29T07:15:23.732170Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "white board under the gutter, stepping forward over the stair",
+     "approxSizeM": [
+      11.6,
+      1.2
+     ],
+     "seenIn": "TMX7316010203-002549_pano_0000_001395",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "wide white pediments, one front in four",
+     "approxSizeM": [
+      11.6,
+      2.5
+     ],
+     "seenIn": "TMX7316010203-002549_pano_0000_001395",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "wall-anchors",
+     "kind": "other",
+     "where": "rows of iron wall anchors between the storeys",
+     "approxSizeM": [
+      0.2,
+      0.3
+     ],
+     "seenIn": "TMX7316010203-002549_pano_0000_001395",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tiled-roofs",
+     "kind": "other",
+     "where": "tiled roofs with a chimney near both ends",
+     "approxSizeM": [
+      11.6,
+      2.2
+     ],
+     "seenIn": "TMX7316010203-002549_pano_0000_001395",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "TMX7316010203-002549_pano_0000_001395",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

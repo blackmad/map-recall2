@@ -88,7 +88,7 @@ export function buildVijzelgracht2735(_w: number, _d: number, b: BuildingTools) 
   // ---- 35 and its black side wall
   const w35 = grid([1.66, 4.14, 6.52], 1.3, [[4.9, 6.86]], SASHD(1, 1));
   const f35 = front('s300e', L(4), [[4.05, C.black], [99, C.h35]], [...w35, shopBay(0.5, 2.9, [0.5, 2.9], [4.06, 4.28]), at(4.1, 1.6, [0.12, 2.9], DOORD(2.4)), shopBay(5.3, 7.7, [0.5, 2.9])], (t, F) => {
-    const s = S(t, F); for (const w of w35) { surround(t, F, w.s, w.w, w.y, C.white); s(w.s, 6.28, 1.3, 0.08, 0.06, C.dark, -0.11); } eaves(t, F, 7.2, 7.8, 0.6, C.white, 0.3); longBand(t, F, 0, F.len, 4.3, 4.44, 0.28, C.black); for (const q of [0.3, 3.08, 5.12, F.len - 0.36]) s(q, 0.03, 0.3, 3.95, 0.1, C.black); for (const q of [1.7, 6.5]) s(q, 0.03, 2.5, 0.46, 0.08, C.black); awning(t, F, 0.1, F.len - 0.35, 3.9, 1.4, 1.8);
+    const s = S(t, F); for (const w of w35) { surround(t, F, w.s, w.w, w.y, C.white); s(w.s, 6.28, 1.3, 0.08, 0.06, C.dark, -0.11); } eaves(t, F, 7.2, 7.8, 0.6, C.white, 0.3); longBand(t, F, 0, F.len, 4.3, 4.44, 0.28, C.black); for (const q of [0.3, 3.08, 5.12, F.len - 0.36]) s(q, 0.03, 0.3, 3.95, 0.1, C.black); for (const q of [1.7, 6.5]) s(q, 0.03, 2.5, 0.46, 0.08, C.black); awning(t, F, 0.1, F.len - 0.35, 3.9, 0.9, 1.8);
     dormer(t, F, 4.14, 7.9, 1.3, 1.85, TRIM, {out: 0, deep: 2.4, flat: true}); drawHoistBeam(t, F, 4.1, 9.9, {c: C.white, reach: 0.9, out: 0.06}); s(0.9, 8.5, 0.6, 3.2, 0.7, C.h35, -4.4);
   });
   const w5 = [...grid([7.2, 9.55], 1.2, [[5.1, 6.9], [2.25, 3.85]], SASHD(2, 2)), at(4.75, 0.68, [5.42, 6.5], SASHD(2, 2))], d5 = [at(6.0, 0.9, [0.24, 2.7], DOORD(2.25)), at(7.75, 0.9, [0.08, 1.6], DOORD())];

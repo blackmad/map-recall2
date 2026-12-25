@@ -14,13 +14,19 @@ export type P2 = [number, number];
 type P3 = [number, number, number];
 
 /** An opening: `rise` is the height of its arch (0 flat, w/2 round), `y1` the crown, `seg` the steps its arch is drawn in (default 10). */
-export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number; seg?: number}
+export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number; /** Straight pieces in the arch, for a building with very many of them. */ seg?: number; /** Two arcs that meet in a point; `rise` is then more than half the width. */ pointed?: boolean}
 
 const ARC = 10;
 /** Points of a hole's arch from left spring to right spring, grown outward by `g`. */
 function archLine(h: Hole, g = 0, seg = h.seg ?? ARC): P2[] {
   const rise = h.rise ?? 0, w = h.w / 2;
   if (rise < 1e-3) return [[h.t - w - g, h.y1 + g], [h.t + w + g, h.y1 + g]];
+  if (h.pointed) {
+    // each arc is struck from the springing line; grown outward they keep their centres and the point rises
+    const R = (rise * rise + w * w) / (2 * w) + g, off = (rise * rise + w * w) / (2 * w) - w, top = Math.acos(off / R), n = Math.max(2, Math.round(seg / 2)), y = h.y1 - rise;
+    const side = Array.from({length: n + 1}, (_, k) => { const a = top * k / n; return [R * Math.cos(a) - off, y + R * Math.sin(a)] as P2; });
+    return [...side.map(([x, v]): P2 => [h.t - x, v]), ...side.slice(0, -1).reverse().map(([x, v]): P2 => [h.t + x, v])];
+  }
   const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r, half = rise >= w - 1e-6 ? Math.PI / 2 : Math.asin(Math.min(1, w / r));
   return Array.from({length: seg + 1}, (_, k) => { const a = -half + 2 * half * k / seg; return [h.t + (r + g) * Math.sin(a), cy + (r + g) * Math.cos(a)] as P2; });
 }
@@ -43,6 +49,8 @@ export class Front {
   }
   /** Native ground point at (t, o). */
   at(t: number, o = 0): P2 { const v = new T.Vector3(t, 0, o).applyMatrix4(this.m); return [v.x, v.z]; }
+  /** Another wall between two (t, o) points of this one, seen from the same side: the cant of a bay window. */
+  sub(p: P2, q: P2) { return new Front(this.b, this.at(...p), this.at(...q)); }
   put(g: T.BufferGeometry, c: Col) {
     const n = g.index ? g.toNonIndexed() : g;
     n.deleteAttribute('uv'); n.applyMatrix4(this.m); this.b.add(n, c);
@@ -90,7 +98,7 @@ export class Front {
   }
   /** Glass at the back of a reveal, its frame, mullions and transoms. */
   glaze(h: Hole, g: Glazing = {}, o = 0) {
-    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {seg: h.seg, t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
+    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, seg: h.seg, pointed: h.pointed, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
     this.face(outline(h), [], z, glass);
     this.face(outline(h), [outline(inner)], z + 0.06, frame);
     if (g.rail) this.quad([inner.t - inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z], [inner.t - inner.w / 2, inner.y0, z], frame);
@@ -151,9 +159,9 @@ export class Front {
     if (bracket) for (let i = 0; i <= n; i++) { const t = Math.min(t1 - 0.09, Math.max(t0 + 0.09, t0 + i * p)), y = lift(Math.min(t1 - p / 2, Math.max(t0 + p / 2, t))); this.box(t - 0.09, t + 0.09, y0 + y - 0.42, y0 + y + 0.02, o, o + out + 0.03, bracket); }
   }
   /** A moulding: the profile [o, y] run from t0 to t1, with its ends closed. */
-  run(profile: P2[], t0: number, t1: number, c: Col) {
+  run(profile: P2[], t0: number, t1: number, c: Col, back = false) {
     const f: P3[] = [];
-    profile.forEach((p, i) => { const q = profile[(i + 1) % profile.length]; if (p[0] <= 0 && q[0] <= 0) return; f.push([t0, p[1], p[0]], [t1, p[1], p[0]], [t1, q[1], q[0]], [t0, p[1], p[0]], [t1, q[1], q[0]], [t0, q[1], q[0]]); });
+    profile.forEach((p, i) => { const q = profile[(i + 1) % profile.length]; if (!back && p[0] <= 0 && q[0] <= 0) return; f.push([t0, p[1], p[0]], [t1, p[1], p[0]], [t1, q[1], q[0]], [t0, p[1], p[0]], [t1, q[1], q[0]], [t0, q[1], q[0]]); });
     this.tris(f, c);
     for (const [t, s] of [[t0, -1], [t1, 1]] as const) for (const k of T.ShapeUtils.triangulateShape(profile.map(p => new T.Vector2(...p)), [])) { const v = k.map(i => [t, profile[i][1], profile[i][0]] as P3); this.tris(s < 0 ? v : v.reverse(), c); }
   }
@@ -172,6 +180,28 @@ export function roof(b: BuildingTools, pts: P3[], c: Col) {
     f.push(...p, ...(ny >= 0 ? [...q, ...r] : [...r, ...q]));
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
+}
+
+/** The hole between two t's and two heights. */
+export const opening = (t0: number, t1: number, y0: number, y1: number): Hole => ({t: (t0 + t1) / 2, w: t1 - t0, y0, y1});
+
+/** Plain walls up to `y` along a ground ring in BAG order (outside on the viewer's side), without the edges listed in `skip`. */
+export function ringWalls(b: BuildingTools, ring: P2[], y: number, c: Col, skip: number[] = [], y0 = 0) {
+  ring.forEach((p, i) => { if (!skip.includes(i)) { const f = new Front(b, p, ring[(i + 1) % ring.length]); f.patch(0, f.len, y0, y, 0, c); } });
+}
+
+/** A flat roof over a ground ring, facing up. */
+export function deck(b: BuildingTools, ring: P2[], y: number, c: Col) {
+  const at = ring.map(p => new T.Vector2(...p)), f: P3[] = T.ShapeUtils.triangulateShape(at, []).flatMap(k => {
+    const [p, q, r] = k.map(i => ring[i]), up = (q[1] - p[1]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[1] - p[1]) >= 0;
+    return (up ? [p, q, r] : [p, r, q]).map(v => [v[0], y, v[1]] as P3);
+  });
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f.flat(), 3)); g.computeVertexNormals(); b.add(g, c);
+}
+
+/** A box on a front closed on all sides, for pieces that stand free of the wall. */
+export function solidBox(f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+  f.put(new T.BoxGeometry(t1 - t0, y1 - y0, o1 - o0).translate((t0 + t1) / 2, (y0 + y1) / 2, (o0 + o1) / 2), c);
 }
 
 /**
@@ -245,7 +275,7 @@ export class Bow {
   patch(s0: number, s1: number, y0: number, y1: number, o: number, c: Col) { this.sheet(s0, s1, y0, y1, o, c); }
 }
 
-/** Capitals as strokes on a unit cell (x from the left, y from the foot). */
+/** Capitals, and the small letters asked for so far, as strokes on a unit cell (x from the left, y from the foot). */
 const STROKES: Record<string, P2[][]> = {
   A: [[[0, 0], [0.5, 1], [1, 0]], [[0.2, 0.35], [0.8, 0.35]]], B: [[[0, 0], [0, 1], [0.8, 0.95], [0.85, 0.6], [0, 0.52]], [[0.85, 0.5], [1, 0.25], [0.8, 0], [0, 0]]],
   C: [[[1, 0.85], [0.75, 1], [0.25, 1], [0, 0.75], [0, 0.25], [0.25, 0], [0.75, 0], [1, 0.15]]],
@@ -253,20 +283,25 @@ const STROKES: Record<string, P2[][]> = {
   G: [[[1, 0.85], [0.7, 1], [0.2, 1], [0, 0.75], [0, 0.25], [0.2, 0], [0.8, 0], [1, 0.2], [1, 0.45], [0.6, 0.45]]], H: [[[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0, 0.5], [1, 0.5]]], I: [[[0.5, 0], [0.5, 1]]],
   J: [[[0.9, 1], [0.9, 0.2], [0.65, 0], [0.3, 0], [0.1, 0.2]]], K: [[[0, 0], [0, 1]], [[1, 1], [0, 0.42]], [[0.35, 0.6], [1, 0]]], L: [[[0, 1], [0, 0], [1, 0]]], M: [[[0, 0], [0, 1], [0.5, 0.35], [1, 1], [1, 0]]],
   N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [[[0.25, 0], [0, 0.25], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0.25], [0.75, 0], [0.25, 0]]], P: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]]],
+  Q: [[[0.25, 0], [0, 0.25], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0.25], [0.75, 0], [0.25, 0]], [[0.6, 0.3], [1, -0.08]]],
   R: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]], [[0.5, 0.48], [1, 0]]], S: [[[1, 0.85], [0.75, 1], [0.2, 1], [0, 0.75], [0.2, 0.52], [0.8, 0.48], [1, 0.25], [0.8, 0], [0.25, 0], [0, 0.15]]],
   T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]], U: [[[0, 1], [0, 0.25], [0.25, 0], [0.75, 0], [1, 0.25], [1, 1]]], V: [[[0, 1], [0.5, 0], [1, 1]]], W: [[[0, 1], [0.25, 0], [0.5, 0.7], [0.75, 0], [1, 1]]], X: [[[0, 0], [1, 1]], [[0, 1], [1, 0]]], Y: [[[0, 1], [0.5, 0.5], [1, 1]], [[0.5, 0.5], [0.5, 0]]], Z: [[[0, 1], [1, 1], [0, 0], [1, 0]]],
+  d: [[[1, 1], [1, 0]], [[1, 0.52], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]]], e: [[[0, 0.36], [1, 0.36], [1, 0.5], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.95, 0.02]]],
+  m: [[[0, 0], [0, 0.68]], [[0, 0.55], [0.18, 0.68], [0.38, 0.68], [0.5, 0.55], [0.5, 0]], [[0.5, 0.55], [0.65, 0.68], [0.88, 0.68], [1, 0.55], [1, 0]]], o: [[[0.2, 0], [0, 0.18], [0, 0.5], [0.2, 0.68], [0.8, 0.68], [1, 0.5], [1, 0.18], [0.8, 0], [0.2, 0]]],
+  s: [[[0.95, 0.6], [0.75, 0.68], [0.2, 0.68], [0, 0.52], [0.2, 0.37], [0.8, 0.32], [1, 0.17], [0.8, 0], [0.2, 0], [0, 0.08]]], u: [[[0, 0.68], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]], [[1, 0.68], [1, 0]]],
   '&': [[[1, 0], [0.2, 0.75], [0.25, 1], [0.6, 1], [0.65, 0.75], [0, 0.3], [0.2, 0], [0.6, 0], [1, 0.4]]],
 };
 
 /** Cut-out capitals on a front, centred on t: `cap` high, squeezed to `max` metres, `stroke` half a stroke's width in cap heights. Flat faces, so they keep the slot of their colour
- * (`BuildingTools.sign` letters are a texture and take none). */
-export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09) {
+ * (`BuildingTools.sign` letters are a texture and take none). `thick` makes them solid bars, for letters that stand free on a roof. */
+export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09, thick = 0) {
   const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * stroke;
   [...text].forEach((ch, k) => {
     const x0 = t + (k - (text.length - 1) / 2) * adv - w / 2;
     for (const line of STROKES[ch] ?? []) for (let i = 1; i < line.length; i++) {
       const [p, q] = [line[i - 1], line[i]].map(([u, v]) => [x0 + u * w, y + (v - 0.5) * cap]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / L * th, dy = (q[1] - p[1]) / L * th, e = 0.9;
-      f.face([[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]], [], o, c);
+      const bar: P2[] = [[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]];
+      if (thick) f.prism(bar, o - thick, o, c); else f.face(bar, [], o, c);
     }
   });
 }

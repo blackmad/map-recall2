@@ -75,7 +75,7 @@ export function buildZeeburgerpad94(b: BuildingTools, decal: Decal) {
   slab(b, E.f, 12.75, 4.45, 0.24, 0.14, 0.14, DARK);
   corrugate(b, E, low, ROOF - 0.2, [[-0.1, 15.2, 0, 3.92], ...[MAIN, STRIP].map(r => [0.2, 20.2, r[0] - 0.12, r[0] + r[1]])]);
   // the names on the glass
-  const name = (key: string, t: number, y: number, w: number, hex = '#f0f0ec') => storeSign(decal, key, hex, E.f, t, y, w, 0.03, 0.02);
+  const name = (key: string, t: number, y: number, w: number, hex = '#f0f0ec') => storeSign(decal, key, hex, E.f, t, y, w, 0.11, 0.02);
   for (const [t, w] of [[1.45, 0.42], [4.1, 0.75], [11.35, 0.75], [14.05, 0.42]]) name('amafitness-aa', t, w > 0.5 ? 2.95 : 3.45, w);
   for (const t of [4.1, 11.35]) name('amafitness', t, 2.45, 1.45);
   for (const t of [1.45, 14.05]) name('personal-training', t, 3.05, 1.55); name('hyrox-official', 8.85, 3.45, 0.85); name('hyrox', 8.75, 3.1, 1.15); name('hyrox-gym', 9.3, 2.85, 0.5, '#d9b23a');

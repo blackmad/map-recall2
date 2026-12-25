@@ -9,6 +9,7 @@ import {
   type ZoomClamp,
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
+import type { ShopCardModel } from '../shopDirectory/card.ts';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 import type { RideHudModel } from '../game/rideHud.ts';
 import type { PauseCardModel } from '../game/pauseCard.ts';
@@ -62,6 +63,8 @@ export interface OverlayState {
   notice: NoticeCardModel | null;
   /** The pause card (overlay/PauseCard.tsx); null while riding. */
   pause: PauseCardModel | null;
+  /** The clicked shop's card (game/shopRuntime.ts) and its place on screen; null otherwise. */
+  shop: { model: ShopCardModel; box: { left: number; bottom: number; width: number; maxHeight: number } } | null;
 }
 
 /**
@@ -102,6 +105,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     ride: null,
     notice: null,
     pause: null,
+    shop: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -176,6 +180,11 @@ export function createOverlayStore(initial: CanalPreferences) {
     setPause(pause: PauseCardModel | null): void {
       if (state.pause === pause) return;
       state = { ...state, pause };
+      emit();
+    },
+    setShop(shop: OverlayState['shop']): void {
+      if (state.shop === shop) return;
+      state = { ...state, shop };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

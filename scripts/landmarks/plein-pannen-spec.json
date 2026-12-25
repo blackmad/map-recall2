@@ -1,0 +1,31 @@
+{
+ "id": "plein-pannen",
+ "name": "Weesperstraat: office of 1991 hung with dark roof tiles in a chequered pattern",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012181883 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012181883 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#5b5354",
+  "stone": "#e4e3df",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#3f3b3e",
+  "red": "#544a4d"
+ },
+ "attribution": {
+  "title": "Weesperstraat: office of 1991 hung with dark roof tiles in a chequered pattern",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

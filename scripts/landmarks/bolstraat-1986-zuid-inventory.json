@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-zuid",
+ "pand": "0363100012064721",
+ "brief": "scripts/landmarks/bolstraat-1986-zuid-brief.md",
+ "signature": [
+  "deep-balconies",
+  "roof-terraces",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 22.5,
+   "centre": [
+    4.8920645,
+    52.349766
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00089",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "deep-balconies",
+     "kind": "other",
+     "where": "deep balconies let into the front",
+     "approxSizeM": [
+      4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "notches with balconies inside"
+    },
+    {
+     "id": "roof-terraces",
+     "kind": "other",
+     "where": "top floor behind a terrace",
+     "approxSizeM": [
+      8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "notches in the outline"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass set back between the balconies",
+     "approxSizeM": [
+      2.6,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "notch and tall opening"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 15.8,
+   "centre": [
+    4.8921275,
+    52.349897
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 6.7,
+   "centre": [
+    4.891963,
+    52.3498415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-275",
+   "bearing": 275,
+   "lengthM": 4,
+   "centre": [
+    4.8920145,
+    52.349857
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -478,5 +478,4 @@ const HIL_Z = hilZuidSource as unknown as Shell, HIL_N = hilNoordSource as unkno
 
 export const buildStuytIsraelskade = (_w: number, _d: number, b: BuildingTools) => build(b, KADE, HOF_A, [KADE_N]);
 export const buildStuytIsraelskadeNoord = (_w: number, _d: number, b: BuildingTools) => build(b, KADE_N, HOF_A, [KADE], STREET_STYLE);
-export const buildStuytHilligaertZuid = (_w: number, _d: number, b: BuildingTools) => build(b, HIL_Z, HOF_B, [HIL_N], STREET_STYLE);
 export const buildStuytHilligaertNoord = (_w: number, _d: number, b: BuildingTools) => build(b, HIL_N, HOF_B, [HIL_Z]);

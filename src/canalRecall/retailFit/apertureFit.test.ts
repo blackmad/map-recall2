@@ -175,6 +175,10 @@ test('Landmark safeguard (plan 2026-12-17): exact tenant or nothing; no nearest-
   assert.deepEqual(matchLiveTenants([{ ...near, pand: 1 }], ['NL.IMBAG.Pand.0363100012000001', 'NL.IMBAG.Pand.0363100012000002'], (x, z) => [x, z], table), []);
   // Its own pand's opening does.
   assert.equal(matchLiveTenants([{ ...near, pand: 0 }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0]?.template, 'cafe');
+  // A model with its own photographed name board keeps the live room and draws no second name.
+  const signed = matchLiveTenants([{ ...near, pand: 0, hostSign: true }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0];
+  assert.equal(signed?.template, 'cafe');
+  assert.equal(signed?.sign, undefined);
 });
 
 test('Kinkerstraat 89 AH (David 2026-12-17): one shop over four panes is one open room, no side walls between panes', () => {

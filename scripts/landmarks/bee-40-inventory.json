@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-40",
+ "pand": "0363100012091684",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "rounded-brick-bay",
+  "iron-balconies",
+  "tiled-roofs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 34,
+   "lengthM": 11.8,
+   "centre": [
+    4.8770374,
+    52.3492314
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_11-16-59_01271",
+   "capturedAt": "2025-07-15T11:55:49Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "rounded-brick-bay",
+     "kind": "other",
+     "where": "brick bay with a rounded front over two floors",
+     "approxSizeM": [
+      2.9,
+      6.1
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01271",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01271",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "tiled-roofs",
+     "kind": "other",
+     "where": "dark tiled roofs over a deep white gutter",
+     "approxSizeM": [
+      8.5,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01271",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01271",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

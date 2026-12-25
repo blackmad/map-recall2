@@ -1,0 +1,69 @@
+/* The card of a clicked shop (overlay/ShopCard.tsx): paper, one copper link (the shop's own site), the rest quiet. */
+.shop-card {
+  position: fixed;
+  z-index: 30;
+  left: 50%; bottom: 44px; width: min(440px, calc(100vw - 24px));
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 14px 18px 12px;
+  border-radius: 14px;
+  background: var(--day-paper-raised, #fbf8f2);
+  color: var(--day-ink, #1f1c17);
+  box-shadow: 0 10px 30px rgba(31, 28, 23, .26), 0 0 0 1px var(--day-line, rgba(31,28,23,.14));
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.shop-card p { margin: 0; }
+.shop-card-kind, .shop-card-building-label {
+  font: 700 11px/1.3 "JetBrains Mono", Menlo, Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--day-ink-muted, #5f584d);
+}
+.shop-card-kind { padding-right: 36px; }
+.shop-card-name { margin: 3px 36px 2px 0; font: 700 22px/1.15 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+.shop-card-line { color: var(--day-ink-muted, #5f584d); }
+.shop-card-hours { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.shop-card-hours strong.open { color: #1f6b3a; }
+.shop-card-hours strong.closed { color: var(--day-accent-ink, #8a4a18); }
+.shop-card-close {
+  position: absolute; top: 2px; right: 2px;
+  width: 44px; height: 44px;
+  border: 0; border-radius: 12px; background: none; cursor: pointer;
+  font: 400 24px/1 system-ui, sans-serif; color: var(--day-ink-muted, #5f584d);
+}
+.shop-card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.shop-card-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-height: 40px; max-width: 100%;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid var(--day-line, rgba(31,28,23,.14));
+  background: rgba(31, 28, 23, .045);
+  color: var(--day-ink, #1f1c17);
+  font: 650 14px/1.1 system-ui, sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.shop-card-links a:hover { background: rgba(31, 28, 23, .085); }
+.shop-card-links a.primary { background: #e39a5c; border-color: #b96f33; }
+.shop-card-links a.primary:hover { background: #eaa76d; }
+.shop-card a:focus-visible, .shop-card button:focus-visible { outline: 2px solid var(--enamel); outline-offset: 2px; }
+.shop-card-held { margin-top: 8px !important; font-size: 12px; color: var(--day-ink-muted, #5f584d); }
+.shop-card-building { margin-top: 10px; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
+.shop-card-building button {
+  display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 36px; padding: 8px 0 2px;
+  border: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: 13px/1.4 system-ui, sans-serif;
+}
+.shop-card-building-label { flex: none; }
+.shop-card-building-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--day-ink-muted, #5f584d); }
+.shop-card-building-label::after { content: ' ▸'; }
+.shop-card-building.open button { display: block; }
+.shop-card-building.open .shop-card-building-label::after { content: ' ▾'; }
+.shop-card-building.open .shop-card-building-text { display: block; margin-top: 4px; white-space: normal; }
+.shop-card-building a { display: inline-flex; align-items: center; min-height: 36px; color: var(--enamel); font-size: 13px; }
+/* A phone: every target 44 px, links two to a row. */
+.shop-card.compact { padding: 12px 14px 8px; }
+.shop-card.compact .shop-card-name { font-size: 20px; }
+.shop-card.compact .shop-card-links a { min-height: 44px; flex: 1 1 calc(50% - 4px); }
+.shop-card.compact .shop-card-links a.primary { flex-basis: 100%; }
+.shop-card.compact .shop-card-building button, .shop-card.compact .shop-card-building a { min-height: 44px; }

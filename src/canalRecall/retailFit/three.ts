@@ -199,7 +199,7 @@ export function matchLiveTenants(
     return {
       op,
       template: tenant.template,
-      ...(isPrimary && signName ? { sign: { name: signName, ink, bg: chainBand?.hex ?? bg, isPrimary: true } } : {}),
+      ...(isPrimary && signName && !op.hostSign ? { sign: { name: signName, ink, bg: chainBand?.hex ?? bg, isPrimary: true } } : {}),
       ...(run ? { run } : {}),
       ...(chainBand ? { chainBand } : {}),
     };

@@ -1,0 +1,32 @@
+{
+ "id": "schellingwouderdijk-7",
+ "name": "Schellingwouderdijk: the two-storey terrace and the green dormer",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1937,
+ "surveyedSource": "BAG pand 0363100012082762 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012082762, 0363100012076953, 0363100012061227, 0363100012133978, 0363100012157778, 0363100012164052, 0363100012160575 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75614f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#a3a8a8",
+  "red": "#94796a",
+  "green": "#2b5148"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: the two-storey terrace and the green dormer",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four separate volumes, 1 to 4 m apart (footprints file; panoramas of 2025-10-01)."
+}

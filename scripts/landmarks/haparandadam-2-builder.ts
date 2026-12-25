@@ -1,117 +1,44 @@
-import * as T from 'three';
-import type {BuildingTools} from './cultural-builders';
-import source from './haparandadam-2-footprints.json';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
-
 /**
- * Haparandadam 2 (George Waterfront / Semicircular Dark Metallic Bronze Tower, Houthavens, 43.4 m).
- * Native east/south metres from BAG pand 0363100012248827 (haparandadam-2-footprints.json).
+ * Haparandadam 2 (BAG pand 0363100012248827, 2018-2020): a grid of dark glazed tiles, a tower of eleven storeys whose top steps back at
+ * all four corners, and a low wing of four with deep balconies on the Houthavenkade. Some windows stand out as glass boxes. Read off
+ * straightened Gemeente Amsterdam panoramas (2021-2025, CC BY 4.0); heights 3DBAG. Replaces a single extruded block (2026-12-13).
  */
+import type {BuildingTools} from './cultural-builders';
+import type {P2} from './modern-front-kit';
+import {beginParts, buildMass, endParts, frontOf, placer, plot, rail, slab, type Design, type Item} from './newbuild-kit';
+import source from './haparandadam-2-footprints.json';
+
+/** Storey sills; the last row belongs to the crown and is taller. */
+export const SILL = [6.6, 10, 13.4, 16.8, 20.2, 23.6, 27, 30.4, 33.8], PITCH = 4.03;
+/** One wall of the tile grid: bays by their middles, rows by number, `out` the windows that stand out as boxes, `deep` balconies. */
+export const tiles = (mids: number[], rows: number[], o: {ground?: boolean; out?: [number, number][]; deep?: boolean; crown?: number[]} = {}): Design => ({wall: 'bronze', floors: [0], cols: [], frame: 'frame', depth: 0.42, rail: 'glass', railC: 'frame', items: [
+  ...(o.ground ? mids.map((t): Item => ({t, w: 3.05, y: [0.12, 5.3], cols: 1, bars: [0.44]})) : []),
+  ...mids.flatMap((t, i) => rows.map((k): Item => o.out?.some(([a, b]) => a === i && b === k) ? {t, w: 3.3, y: [SILL[k] - 0.1, SILL[k] + 2.75], kind: 'bay', deep: 0.75, c: 'frame', cols: 1, bars: [0.42]}
+    : o.deep ? {t, w: 3.05, y: [SILL[k], SILL[k] + 2.6], kind: 'loggia', deep: 1.8, c: 'stone', cols: 3} : {t, w: 3.05, y: [SILL[k], SILL[k] + 2.55], cols: 1, bars: [0.4]})),
+  ...(o.crown ?? []).map((t): Item => ({t, w: 3.05, y: [39, 41.7], cols: 1, bars: [0.3]}))],
+  // the pale stone feet of the ground-floor piers
+  boxes: o.ground ? [...mids.map(t => t - PITCH / 2), mids[mids.length - 1] + PITCH / 2].map((t): [number, number, number, number, number, 'stone'] => [t - 0.47, t + 0.47, 0, 1.3, 0.06, 'stone']) : []});
+const mid = (n: number, at = 1.95) => Array.from({length: n}, (_, k) => at + PITCH * k);
+
 export function buildHaparandadam2(_w: number, _d: number, b: BuildingTools) {
-  const {add, box} = b;
-  const ring = source.facadeRing as [number, number][];
-
-  function makeShape(pts: [number, number][]) {
-    return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
-  }
-
-  function closedPrism(shape: T.Shape, bottom: number, top: number): T.BufferGeometry {
-    const g = new T.ExtrudeGeometry(shape, {depth: top - bottom, bevelEnabled: false});
-    g.rotateX(Math.PI / 2);
-    g.translate(0, top, 0);
-    g.computeVertexNormals();
-    return g;
-  }
-
-  function offsetRing(pts: [number, number][], dist: number): [number, number][] {
-    const n = pts.length;
-    const out: [number, number][] = [];
-    for (let i = 0; i < n; i++) {
-      const prev = pts[(i - 1 + n) % n];
-      const cur = pts[i];
-      const next = pts[(i + 1) % n];
-      const dx1 = cur[0] - prev[0], dz1 = cur[1] - prev[1];
-      const l1 = Math.hypot(dx1, dz1) || 1;
-      const n1x = -dz1 / l1, n1z = dx1 / l1;
-      const dx2 = next[0] - cur[0], dz2 = next[1] - cur[1];
-      const l2 = Math.hypot(dx2, dz2) || 1;
-      const n2x = -dz2 / l2, n2z = dx2 / l2;
-      let mx = n1x + n2x, mz = n1z + n2z;
-      const ml = Math.hypot(mx, mz);
-      if (ml < 1e-4) {
-        out.push([cur[0] + n2x * dist, cur[1] + n2z * dist]);
-      } else {
-        mx /= ml;
-        mz /= ml;
-        const dot = Math.max(0.72, mx * n2x + mz * n2z);
-        const scale = Math.min(1.30, 1 / dot) * dist;
-        out.push([cur[0] + mx * scale, cur[1] + mz * scale]);
-      }
-    }
-    return out;
-  }
-
-  // ---- 1. Semicircular D-Shaped Dark Metallic Bronze Tower on Exact 76-Vertex BAG Ring (0..43.40 m) ----
-  const baseShape = makeShape(ring);
-  add(openTopPrism(baseShape, 0, 43.40), 'bronze');
-  add(upwardRoofPlane(baseShape, 43.40), 'slate');
-
-  // ---- 2. Eleven Curved Bronze Horizontal Spandrel Bands ----
-  const bandShape = makeShape(offsetRing(ring, 0.36));
-  for (let fl = 0; fl < 11; fl++) {
-    const y0 = 6.35 + fl * 3.30;
-    add(closedPrism(bandShape, y0, y0 + 0.56), 'bronze');
-  }
-  // Top bronze parapet coping sitting cleanly on 43.40 (43.40..44.05 -> 65 cm clear!)
-  add(closedPrism(makeShape(offsetRing(ring, 0.44)), 43.40, 44.05), 'bronze');
-
-  // ---- 3. Tall Double-Height Ground Restaurant Windows & Eleven Curved Loggia Glazing Storeys ----
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], c = ring[(i + 1) % ring.length];
-    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
-    if (len < 1.6) continue;
-
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
-
-    // Flat SW chord (e46: 41.01 m, 230 deg): 8 symmetrical bays per row matching haparandadam-2-elevations.json
-    const isChord = i === 46;
-    const margin = isChord ? 1.4 : 0.22;
-    const span = len - 2 * margin;
-    const bays = isChord ? 8 : 1;
-    const bayW = span / bays;
-
-    // Ground double-height waterfront restaurant glazing (y = 0.15..6.05 m) flanked by white limestone pier plinths!
-    for (let k = 0; k < bays; k++) {
-      const u = margin + (k + 0.5) * bayW;
-      const [gx, gz] = pt(u, 0.0);
-      box(gx, 0.15, gz, Math.max(0.9, bayW - (isChord ? 0.95 : 0.62)), 5.90, 0.20, 'glass', ang);
-    }
-    // White rustic limestone plinths on the structural piers between ground windows (matches w01-132!)
-    for (let k = 0; k <= bays; k++) {
-      const u = margin + k * bayW;
-      const [px, pz] = pt(u, 0.10);
-      box(px, 0.0, pz, isChord ? 0.68 : 0.44, 1.65, 0.24, 'stone', ang);
-    }
-
-    // Eleven upper storeys of recessed curved glazed loggias cleanly between bronze spandrel bands
-    for (let fl = 0; fl < 11; fl++) {
-      const y0 = 7.08 + fl * 3.30;
-      const winH = 2.40;
-      for (let k = 0; k < bays; k++) {
-        const u = margin + (k + 0.5) * bayW;
-        const [gx, gz] = pt(u, 0.0);
-        box(gx, y0, gz, Math.max(0.9, bayW - (isChord ? 0.72 : 0.26)), winH, 0.20, 'glass', ang);
-      }
-      if (isChord) {
-        for (let m = 0; m <= bays; m++) {
-          const u = margin + m * bayW;
-          const [mx, mz] = pt(u, 0.22);
-          box(mx, y0, mz, 0.14, winH, 0.12, 'frame', ang);
-        }
-      }
-    }
-  }
+  const at = placer(source.anchor), p = plot([-322.9, 208.2], [-348.9, 238.9]), S = 16.15, L = 40.2, D = 16.4, V = -0.3;
+  const all = [0, 1, 2, 3, 4, 5, 6, 7, 8], from = (k: number) => all.slice(k), up = 37.8;
+  beginParts();
+  // the low wing: windows on the water side, balconies on the quay
+  const low = [0, 1, 2];
+  buildMass(b, at, {ring: slab(p, -0.4, S, V, D), top: 17.1, c: 'bronze', walls: [tiles(mid(4, 2.3), low, {ground: true}), 'none', {d: tiles(mid(4, S + 0.4 - 2.3 - 3 * PITCH), low), from: 0}, {d: tiles(mid(4, 2.3), low, {ground: true, deep: true}), from: 0}]});
+  // the tower
+  const T = L - S;
+  buildMass(b, at, {ring: slab(p, S, L, V, D), top: up, c: 'bronze', walls: [tiles(mid(6), all, {ground: true, out: [[2, 0], [1, 1], [2, 2], [1, 3]]}), tiles(mid(4, 2.25), all, {ground: true, out: [[3, 0], [2, 1], [3, 2], [2, 3], [3, 4]]}),
+    // over the neighbours' wing the grid starts higher at the north-west end
+    {d: {...tiles(mid(6, T - 1.95 - 5 * PITCH), from(0)), items: tiles(mid(6, T - 1.95 - 5 * PITCH), from(0)).items!.filter(i => i.t > 12 || i.y[0] > 23.9)}, from: 0},
+    {d: {...tiles(mid(4, 2.3), from(3)), items: tiles(mid(4, 2.3), from(3)).items!.map(i => ({...i, y: [Math.max(17.45, i.y[0]), i.y[1]] as [number, number]}))}, from: 17.09}]});
+  // the crown: a cross in plan, so that each corner is a terrace
+  const c = 4.05, X = L - S, q = (t: number, v: number): P2 => p(S + t, V + v), H = D - V;
+  const wide = mid(4, 1.95), side = mid(2, 2.2), blank: Design = {...tiles([2], [], {crown: [2]})};
+  buildMass(b, at, {ring: [q(c, 0), q(X - c, 0), q(X - c, c), q(X, c), q(X, H - c), q(X - c, H - c), q(X - c, H), q(c, H), q(c, H - c), q(0, H - c), q(0, c), q(c, c)], y0: up - 0.01, top: 42.7, c: 'bronze',
+    walls: [tiles([], [], {crown: wide}), blank, blank, tiles([], [], {crown: side}), blank, blank, tiles([], [], {crown: wide}), blank, blank, tiles([], [], {crown: side}), blank, blank]});
+  for (const [A, B] of [[q(0, 0), q(c, 0)], [q(X - c, 0), q(X, 0)], [q(X, 0), q(X, c)], [q(X, H - c), q(X, H)], [q(X, H), q(X - c, H)], [q(c, H), q(0, H)], [q(0, H), q(0, H - c)], [q(0, c), q(0, 0)]] as [P2, P2][]) { const F = frontOf(at, A, B); rail(b, F, 0.1, F.len - 0.1, up, -0.12, 'glass', 'frame', false); }
+  buildMass(b, at, {ring: slab(p, S + 7, S + 14, 5.5, 10.5), y0: 42.69, top: 44, c: 'slate', walls: ['plain', 'plain', 'plain', 'plain']});
+  endParts(b);
 }

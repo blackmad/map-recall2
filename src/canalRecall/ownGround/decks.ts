@@ -361,7 +361,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const l = edge('wL'), r = edge('wR');
     return l === null || r === null ? [] : [[l, r]];
   }) } : undefined;
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
   info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });
   return mesh;
 }
@@ -781,7 +781,7 @@ function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): vo
  * corner over it. Where paving lies on every side it goes COVERED_DEEP_M down, and where `drawn` shows the street itself
  * sits lower than the riding surface it sinks further by that deficit (up to MAX_DEFICIT_M).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn, /** Also under the street between the corners (sinkUnderChords): not on a deck over dry land, whose end it pulled 7 to 14 cm under the road that meets it (Overschiestraat 52.343444, 4.840884). */ chords = true): number {
   let n = 0;
   const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
@@ -818,7 +818,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
-  if (drawn) sinkUnderChords(top, height, drawn);
+  if (drawn && chords) sinkUnderChords(top, height, drawn);
   return n;
 }
 
@@ -1085,6 +1085,28 @@ function deckOver(decks: readonly DeckSurface[], inset: number, pad: number): (x
       if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return { deck: decks[k], axis: [dx / l, dy / l] };
     }
     return null;
+  };
+}
+
+/** The widest deck a canal is followed under, m (Torensluis is 42 m wide). */
+export const DECK_ACROSS_MAX_M = 60;
+
+/**
+ * What to do with a quay wall under a bridge: `false` draws it whole (not under a deck), `true` leaves it out (the
+ * canal goes on behind it: a shore the water polygons drew across the canal at the bridge's face), 'under' draws it up
+ * into the deck. `underDeck` alone left out every shore in the corridor, real banks too: where the bridge's own
+ * abutment stands further in, the sky showed under its edge (BRU0096, Prinsengracht at the Leidsegracht, 2026-12-23).
+ */
+export function quayUnderDeck(under: (x: number, y: number) => boolean, overWater: (x: number, y: number) => boolean): (x: number, y: number, nx: number, ny: number) => boolean | 'under' {
+  return (x, y, nx, ny) => {
+    if (!under(x, y)) return false;
+    // The first metre is the shore's own ragged line.
+    for (let d = 1.5; d <= DECK_ACROSS_MAX_M; d++) {
+      const px = x + nx * d, py = y + ny * d;
+      if (overWater(px, py)) return true;
+      if (!under(px, py)) return overWater(px + nx * 1.5, py + ny * 1.5) ? true : 'under';
+    }
+    return 'under';
   };
 }
 

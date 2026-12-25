@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-11-13",
+ "pand": "0363100012162470",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "tall-windows",
+  "street-gables",
+  "white-stone-blocks",
+  "stone-courses",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 64,
+   "lengthM": 12.3,
+   "centre": [
+    4.8805077,
+    52.3878302
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00652",
+   "capturedAt": "2025-09-29T07:01:51Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-windows",
+     "kind": "other",
+     "where": "very tall windows on the main floor",
+     "approxSizeM": [
+      1.8,
+      3.3
+     ],
+     "seenIn": "2025_09_29_05_45_16_00652",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "red brick gable with a wide window",
+     "approxSizeM": [
+      3.7,
+      4
+     ],
+     "seenIn": "2025_09_29_05_45_16_00652",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "2025_09_29_05_45_16_00652",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-courses",
+     "kind": "other",
+     "where": "stone courses over every floor",
+     "approxSizeM": [
+      12.3,
+      0.16
+     ],
+     "seenIn": "2025_09_29_05_45_16_00652",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "low basement windows in the stone foot",
+     "approxSizeM": [
+      1.1,
+      0.7
+     ],
+     "seenIn": "2025_09_29_05_45_16_00652",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

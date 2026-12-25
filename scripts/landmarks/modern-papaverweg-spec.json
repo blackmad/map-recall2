@@ -1,0 +1,33 @@
+{
+ "id": "modern-papaverweg",
+ "name": "Noord: flats of 2017 in pale striped brick with loggias that jump from floor to floor",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2017,
+ "surveyedSource": "BAG pand 0363100012245809 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012245809 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#a08f77",
+  "stone": "#d9d7d0",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#cdc0a4",
+  "ochre": "#b7b4ad",
+  "concrete": "#b0b7b6"
+ },
+ "attribution": {
+  "title": "Noord: flats of 2017 in pale striped brick with loggias that jump from floor to floor",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

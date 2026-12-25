@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { STAND_PARTS } from '../../src/canalRecall/markets/stallKit.ts';
 import { placeMarket, stallFootprint, type LngLat, type MarketInstance, type MarketLinesFile } from '../../src/canalRecall/markets/placer.ts';
 import { ROUTE_CLEAR_M, routeConflicts, routedLinesNear, wagonFootprint, type RoutingStreet } from '../../src/canalRecall/markets/clearance.ts';
 import { FACADE_CLEAR_M, footprintToFacades, stallReach } from '../../src/canalRecall/markets/facades.ts';
@@ -49,7 +50,7 @@ async function bagPand(id: string, box: readonly number[]): Promise<LngLat[][]> 
   }
   return JSON.parse(fs.readFileSync(cache, 'utf8')) as LngLat[][];
 }
-const STANDS = new Set(['stall-frame', 'stall-table', 'goods-rails', 'wagon']);
+const STANDS = new Set<string>([...STAND_PARTS, 'goods-rails', 'wagon']);
 
 async function main(): Promise<void> {
   const file = JSON.parse(fs.readFileSync(path.join(DATA, 'traced-rows.json'), 'utf8')) as TracedFile;

@@ -8,7 +8,7 @@ import { wagonFootprint } from './clearance.ts';
 import { MARKET_MODELS } from './marketModels.ts';
 import { overlaps } from './overlap.ts';
 import { MARKET_PALETTES, placeAll, placeMarket, stallFootprint, wagonSlots, type LngLat, type MarketInstance, type MarketLinesFile } from './placer.ts';
-import { MARKET_TRI_CAPS, STALL, WAGON } from './stallKit.ts';
+import { MARKET_TRI_CAPS, STALL, STAND_PARTS, WAGON, WAGON_GOODS_M, SKIRT_X } from './stallKit.ts';
 import { NUDGE_MAX_M, imagePixel, pixelLngLat, tracedLine, tracedSide, type TraceImage, type TracedFile } from './tracedRows.ts';
 
 const KY = 110540, KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180);
@@ -63,11 +63,11 @@ test('wagons stand end to end inside their run and carry their goods inside the 
   assert.equal(two.length, 2);
   assert.ok(two[0] - WAGON.length / 2 >= 5 && two[1] + WAGON.length / 2 <= 25 && two[1] - two[0] > WAGON.length);
   const p = MARKET_MODELS.wagon().positions;
-  for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i]) <= WAGON.length / 2 + 1e-6 && p[i + 1] <= STALL.overhang + 1e-6 && p[i + 1] >= 0.06 - WAGON.width - 1e-6);
+  for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i]) <= (p[i + 2] < 1 ? WAGON_GOODS_M + SKIRT_X + 0.01 : WAGON.length / 2) + 1e-6 && p[i + 1] <= STALL.overhang + 1e-6 && p[i + 1] >= 0.075 - WAGON.width - 1e-6);
   // The aisle side is open over the counter: no face stands in it where the goods show.
   for (let i = 0; i < p.length; i += 9) {
     const ys = [p[i + 1], p[i + 4], p[i + 7]], zs = [p[i + 2], p[i + 5], p[i + 8]], xs = [p[i], p[i + 3], p[i + 6]];
-    const upright = ys.every(y => Math.abs(y - 0.06) < 0.02), wide = Math.max(...xs) - Math.min(...xs) > 1;
+    const upright = ys.every(y => Math.abs(y - 0.075) < 0.02), wide = Math.max(...xs) - Math.min(...xs) > 1;
     if (upright && wide) assert.ok(Math.max(...zs) <= 0.95 || Math.min(...zs) >= 2.4, `${zs}`);
   }
   for (const w of placed.instances.filter(i => i.part === 'wagon')) {
@@ -89,7 +89,7 @@ test('Waterlooplein: tables and rails under the open sky; no rail stands on a ta
 /** Stalls and wagons on each traced market: the canvas counted on its aerial, less what stands in a rider's way. */
 const COUNTS: Record<string, [number, number]> = {
   'plein-40-45': [125, 155], 'anton-de-komplein': [42, 60], buikslotermeerplein: [9, 18], waterlooplein: [38, 60], nieuwmarkt: [4, 9], 'van-der-pek': [42, 65],
-  spui: [18, 28], haarlemmerplein: [12, 22], 'van-eesterenlaan': [11, 20], kraaiennest: [19, 34], noordermarkt: [32, 50], amstelveld: [9, 20], 'lambertus-zijlplein': [36, 58], reigersbos: [62, 90], 'tussen-meer': [24, 40], weesp: [3, 6],
+  spui: [18, 28], haarlemmerplein: [24, 32], 'van-eesterenlaan': [11, 20], kraaiennest: [19, 34], noordermarkt: [32, 50], amstelveld: [9, 20], 'lambertus-zijlplein': [36, 58], reigersbos: [62, 90], 'tussen-meer': [24, 40], weesp: [3, 6],
 };
 for (const m of traced.markets) test(`traced market ${m.id}: published from its trace, right number of stalls, none on another`, () => {
   const line = lines.markets.find(x => x.id === m.id)!, [lo, hi] = COUNTS[m.id], n = of(m.id).length;
@@ -100,7 +100,7 @@ for (const m of traced.markets) test(`traced market ${m.id}: published from its 
   const again = tracedLine(m, empty).line;
   line.sides.forEach((s, k) => { for (const e of [0, 1]) assert.ok(metres(s.kerb[e], again.sides[k].kerb[e]) <= NUDGE_MAX_M + 0.05, `${m.id} ${s.side}`); });
   const foot = (i: MarketInstance) => i.part === 'wagon' ? wagonFootprint(i) : stallFootprint(i);
-  const stands = placed.instances.filter(i => i.stall.startsWith(`${m.id}/`) && ['stall-frame', 'stall-table', 'goods-rails', 'wagon'].includes(i.part));
+  const stands = placed.instances.filter(i => i.stall.startsWith(`${m.id}/`) && (STAND_PARTS.has(i.part) || i.part === 'goods-rails' || i.part === 'wagon'));
   assert.equal(stands.length, n);
   stands.forEach((a, k) => { for (const b of stands.slice(k + 1)) assert.ok(!overlaps(foot(a), foot(b), 0.1), `${a.stall} / ${b.stall}`); });
 });

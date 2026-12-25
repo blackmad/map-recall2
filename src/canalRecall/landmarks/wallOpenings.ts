@@ -52,7 +52,7 @@ const NUDGES = [[0, 0], [0, 0.25], [0, -0.25], [0.35, 0], [-0.35, 0], [0, 0.5], 
 
 type Hit = {d: number; colour: string};
 /** Nearest surface along `dir` from `o` among flat triangle data. */
-function cast(tris: Float32Array, colours: string[], o: T.Vector3, dir: T.Vector3, far: number): Hit | null {
+export function cast(tris: Float32Array, colours: string[], o: T.Vector3, dir: T.Vector3, far: number): Hit | null {
   let best: Hit | null = null, max = far;
   for (let i = 0, t = 0; i < tris.length; i += 9, t++) {
     const ax = tris[i], ay = tris[i + 1], az = tris[i + 2], e1x = tris[i + 3] - ax, e1y = tris[i + 4] - ay, e1z = tris[i + 5] - az, e2x = tris[i + 6] - ax, e2y = tris[i + 7] - ay, e2z = tris[i + 8] - az;

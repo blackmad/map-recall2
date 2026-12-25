@@ -35,7 +35,8 @@ export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 13
   const a3 = 2.42, up: Win[] = [at(a3 - 0.86, 0.36, [8.42, 10.1], SASHD(1, 2)), at(a3, 1.06, [8.42, 10.1], SASH(2, 2)), at(a3 + 0.86, 0.36, [8.42, 10.1], SASHD(1, 2))], top: Win[] = [at(1.06, 0.4, [11.36, 12.96], SASHD(1, 2)), at(a3, 0.94, [11.36, 12.9], SASH(2, 2)), at(3.82, 0.4, [11.36, 12.96], SASHD(1, 2))];
-  const f13 = front('s300a', L(0), [[3.62, C.stoop], [99, C.h13]], [...up, ...top, shopBay(1.36, 4.3, [0.16, 2.42], [3.26, 3.54]), at(0.78, 0.8, [0.16, 2.4], SASHD(1, 1))], (t, F) => {
+  // the clothes shop has its name on the glass
+  const f13 = front('s300a', L(0), [[3.62, C.stoop], [99, C.h13]], [...up, ...top, shopBay(1.36, 4.3, [0.16, 2.42]), at(0.78, 0.8, [0.16, 2.4], SASHD(1, 1))], (t, F) => {
     const s = S(t, F); for (const y of [4.66, 5.55, 6.45, 7.35, 8.24, 9.3, 10.26, 11.36, 12.44]) longBand(t, F, 0, F.len, y, y + 0.17, 0.045, C.white);
     for (const [q, w] of [[0.14, 0.26], [1.28, 0.14], [F.len - 0.18, 0.34]]) s(q, 0.03, w, 3.5, 0.1, q < 1 || q > 4 ? C.white : C.stoop); s(2.82, 2.48, 3.0, 0.66, 0.05, C.dark); s(2.82, 2.42, 3.0, 0.08, 0.1, C.stoop); for (const q of [0.76, 2.3, 3.8]) s(q, 2.5, 0.06, 0.6, 0.09, C.stoop); longBand(t, F, 0, F.len, 3.2, 3.62, 0.12, C.stoop); longBand(t, F, 0, F.len, 3.62, 3.86, 0.16, C.white); longBand(t, F, 0, F.len, 3.86, 4.06, 0.36, C.white);
     // the bay with its balcony
@@ -77,7 +78,8 @@ export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) 
   // ---- 19 and its long side wall
   const w19 = grid([1.42, 3.54], 1.3, [[3.68, 5.62], [6.68, 8.66], [9.68, 11.04]], SASHD(2, 2));
   const pharmacy = (t: BuildingTools, F: FR, x0: number, x1: number) => { const m = (x0 + x1) / 2, w = x1 - x0; for (const [y, h, d] of [[2.44, 0.12, 0.12], [2.56, 0.18, 0.08], [2.74, 0.1, 0.24], [2.84, 0.16, 0.4]]) slab(t, F.f, m, y, w + (d > 0.2 ? d * 0.6 : 0), h, d, C.white, 0); };
-  const f19 = front('s300d', L(3), [[99, C.h19]], [...w19, shopBay(0.58, 3.24, [0.4, 2.3], [2.5, 2.74]), at(4.12, 0.74, [0.1, 2.02], DOORD())], (t, F) => {
+  // APOTHEEK stands on the glass, not on the cornice
+  const f19 = front('s300d', L(3), [[99, C.h19]], [...w19, shopBay(0.58, 3.24, [0.4, 2.3]), at(4.12, 0.74, [0.1, 2.02], DOORD())], (t, F) => {
     const s = S(t, F); trim(t, F, w19, C.h19); pharmacy(t, F, 0, F.len); for (const [q, w] of [[0.28, 0.52], [3.48, 0.42], [F.len - 0.18, 0.36]]) s(q, 0.03, w, 2.44, 0.1, C.white); s(1.9, 0.03, 2.8, 0.34, 0.08, C.white); s(4.12, 2.06, 0.8, 0.3, 0.05, C.dark); doorLeaf(t, F, at(4.12, 0.74, [0.1, 2.02], DOORD()), C.sign);
     eaves(t, F, 11.5, 12.42, 0.5, C.white, 0.3); s(4.5, 3.24, 0.6, 0.2, 0.05, C.iron);
     dormer(t, F, 2.56, 12.36, 1.16, 1.2, TRIM, {out: 0, deep: 2.6}); dormerBars(t, F, 2.56, 12.36, 1.16, 1.2, 0, 2, 2, C.white); for (const g of [-1, 1]) lump(t, F, 2.56 + g * 0.72, 12.56, 0.18, 0.26, 0.16, C.white, -0.2);

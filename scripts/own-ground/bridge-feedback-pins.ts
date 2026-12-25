@@ -241,7 +241,8 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
 export const HOLE_JUNCTIONS: readonly { id: string; label: string; at: [number, number]; maxSunk: number; pinMin?: number; maxAreaM2?: number; pinMinAreaM2?: number }[] = [
   { id: 'OSM7376770', label: 'Ringweg-Noord over the Noordhollandsch Kanaal, east deck end (user 2026-11-14)', at: [4.89927, 52.42386], maxSunk: 1 },
   { id: 'OSM7376548', label: 'Ringweg-Noord, the next deck east (F1b frame)', at: [4.90762, 52.42066], maxSunk: 0, pinMin: 1, maxAreaM2: 25, pinMinAreaM2: 50 },
-  { id: 'OSM7377715', label: 'Coentunnelcircuit', at: [4.87538, 52.4176], maxSunk: 2, pinMin: 10 },
+  // 2 until 2026-12-23, of 46 m2 of long triangles; the same road is now drawn in short ones (DRAPE_MISS_M), so more corners but 3.3 m2. 188 and 52 m2 without holeCarried.
+  { id: 'OSM7377715', label: 'Coentunnelcircuit', at: [4.87538, 52.4176], maxSunk: 85, pinMin: 150, maxAreaM2: 8, pinMinAreaM2: 40 },
   { id: 'OSM323258135', label: 'Jan Evertsenstraat over the Ringweg-West', at: [4.84791, 52.36977], maxSunk: 0, pinMin: 100 },
 ];
 export const JUNCTION_M = 12, JUNCTION_SUNK_M = 0.3;
@@ -336,7 +337,8 @@ export const BANK_DIPS: readonly { way: number; label: string; at: [number, numb
   { way: 7382983, label: 'Ringweg-West slip over the Slotervaart, Lelylaan (user 2026-11-14)', at: [4.84294, 52.35607], maxDipM: 0.3, pinMinM: 2.5 },
   // The bundled dual carriageway beside it (wayDecks.ts groupWayDecks): it climbs its banks as one deck.
   { way: 7382981, label: 'Ringweg-West over the Slotervaart, Lelylaan (bundle)', at: [4.84244, 52.35604], maxDipM: 0.3, pinMinM: 2 },
-  { way: 499557561, label: 'Gaasperdammerweg viaduct', at: [4.99773, 52.31769], maxDipM: 0.35, pinMinM: 2.5 },
+  // The before is also without the measured decks: one carries this viaduct (stackDecks.json, 2026-12-22), so nothing dipped without bankClimb.
+  { way: 499557561, label: 'Gaasperdammerweg viaduct', at: [4.99773, 52.31769], maxDipM: 0.35, pinMinM: 2.5, off: { bankClimb: false, stackDecks: false } },
   { way: 7382973, label: 'Ringweg-West, the crossing south of the Lelylaan (bundle)', at: [4.84251, 52.35227], maxDipM: 0.3, pinMinM: 1.4 },
   // Lane dips-deck-ends 2026-11-14 (wayDecks.ts WAY_END_DIP_M): the four crossings still dipping over 1 m after bankClimb.
   // A flat register footprint (BRU0095) over 50 m of relief filtered under the viaduct: an overFlat deck to the way's ends.
@@ -414,7 +416,7 @@ export const TOP_LAYER_SPOTS: readonly { id: string; label: string; at: [number,
   { id: 'BRU0220', label: 'Doelensluis, the notch at the near-left abutment (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetNearDecks', max: 7, pinMin: 35 }, // measured 2026-11-19: 13 / 41; 2026-11-20: 5 / 41
   { id: 'BRU0220', label: 'Doelensluis, the slivers between wet-ground polygons (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetHoles', max: 7, pinMin: 10 }, // measured 2026-11-20: 5 / 12
   // The carriageway polygon crosses the deck's lateral blend; at a 3 m drape edge it lay 12-15 cm under the deck top.
-  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 10 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13
+  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 1 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13; 2026-12-23: 1 left, the finer road triangles (roadSurfaces.ts DRAPE_MISS_M, no switch) hide the rest
   // Skewed asphalt deck polygon: the kit's pale top showed between it and the parapet.
   { id: 'BRU0223', label: 'Oost-Indische Huisbrug, the pale wedge beside the asphalt (935a6807)', at: [4.897653, 52.369923], half: 5, bad: ['deckTop'], flag: 'coveredTopTone', max: 2, pinMin: 9 }, // measured 2026-11-19: 0 / 12
 ];

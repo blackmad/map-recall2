@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "antonies-wit",
+ "pand": "0363100012171627",
+ "brief": "scripts/landmarks/antonies-wit-brief.md",
+ "signature": [
+  "folding-roofs",
+  "stepped-out-boxes",
+  "struts",
+  "shop-glass",
+  "glass-stacks",
+  "railed-terraces",
+  "glass-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-86",
+   "bearing": 86,
+   "lengthM": 40.5,
+   "centre": [
+    4.9005595,
+    52.3702985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03596",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "folding-roofs",
+     "kind": "other",
+     "where": "roofs that fold upwards over the street",
+     "approxSizeM": [
+      3.2,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "extrude()"
+    },
+    {
+     "id": "stepped-out-boxes",
+     "kind": "other",
+     "where": "white upper floors that step out over the street",
+     "approxSizeM": [
+      3.0,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "tier()"
+    },
+    {
+     "id": "struts",
+     "kind": "other",
+     "where": "slanting struts under the upper floors",
+     "approxSizeM": [
+      0.22,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "extrude()"
+    },
+    {
+     "id": "shop-glass",
+     "kind": "other",
+     "where": "tall white shop windows between posts",
+     "approxSizeM": [
+      2.8,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "openings"
+    },
+    {
+     "id": "glass-stacks",
+     "kind": "other",
+     "where": "narrow glass stacks under their own flying roofs",
+     "approxSizeM": [
+      1.7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "tier() and extrude()"
+    },
+    {
+     "id": "railed-terraces",
+     "kind": "other",
+     "where": "railed terraces between the boxes",
+     "approxSizeM": [
+      3.1,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "balcony()"
+    },
+    {
+     "id": "glass-corner",
+     "kind": "other",
+     "where": "glass bay on the north corner",
+     "approxSizeM": [
+      2.7,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "tier() with openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-28",
+   "bearing": 28,
+   "lengthM": 11.2,
+   "centre": [
+    4.900463,
+    52.3705035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03604",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-28",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 10.1,
+   "centre": [
+    4.9003815,
+    52.3702025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 9.2,
+   "centre": [
+    4.900489,
+    52.3701045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00389",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-192",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-267",
+   "bearing": 267,
+   "lengthM": 8.1,
+   "centre": [
+    4.900388,
+    52.3703165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 5.5,
+   "centre": [
+    4.9004095,
+    52.370432
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w07-282",
+   "bearing": 282,
+   "lengthM": 4.1,
+   "centre": [
+    4.900336,
+    52.370143
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

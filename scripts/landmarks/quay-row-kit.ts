@@ -215,9 +215,9 @@ export function shopFrame(b: BuildingTools, F: FR, y: [number, number, number], 
 
 /** One opening of a front: `w` wide at `s`, between the heights `y`, made by `windowKinds`. */
 export const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
-/** A live shop bay from `s0` to `s1`; with `sign`, the tenant's name hangs on the front's own fascia between those heights, `out` m from the wall. */
-export const shopBay = (s0: number, s1: number, y: [number, number], sign?: [number, number], out = 0.12): Win =>
-  retailBay((s0 + s1) / 2, s1 - s0, y, sign ? {signs: {main: {y0: sign[0], y1: sign[1], outM: out}}} : {});
+/** A live shop bay from `s0` to `s1`; with `sign`, the tenant's name hangs on the front's own fascia between those heights, `out` m from the wall; 'model' = the model letters the name itself. */
+export const shopBay = (s0: number, s1: number, y: [number, number], sign?: [number, number] | 'model', out = 0.12): Win =>
+  retailBay((s0 + s1) / 2, s1 - s0, y, sign === 'model' ? {signs: {}} : sign ? {signs: {main: {y0: sign[0], y1: sign[1], outM: out}}} : {});
 /** Flat brick heads and stone sills over a grid of windows. */
 export function headsAndSills(b: BuildingTools, F: FR, cols: number[], w: number, ys: [number, number][], head: Col, sill: Col) {
   for (const s of cols) for (const [y0, y1] of ys) { fan(b, F, s, y1, w, head, 0.24); slab(b, F.f, s, y0 - 0.1, w + 0.12, 0.1, 0.11, sill, 0); }

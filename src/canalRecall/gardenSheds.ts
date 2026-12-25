@@ -126,6 +126,8 @@ export function isGardenShed(feature: ShedFeature, streets: SegmentGrid | null, 
   if (!streets) return false;
   const p = feature.properties;
   if (p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.monumentGable || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain) return false;
+  // A transformer house stands in public space, not in a garden (industrial/industrialKit.ts `utility`).
+  if (p.industrial === 'utility') return false;
   // House rows: a chunk-owned pand's street wall slab (houseLine/rowFront.ts rowWallSlab) is a house front, never a shed.
   if (p.rowWallOnly) return false;
   if (Number(p.minHeight) > 0.5) return false;
@@ -136,6 +138,26 @@ export function isGardenShed(feature: ShedFeature, streets: SegmentGrid | null, 
   const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
   const local = ring.slice(0, -1).map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT] as [number, number]);
   return !streetWithin(local, streets);
+}
+
+/**
+ * A shed that stands on a street: shed-sized and low, but isGardenShed keeps it whole because a street runs within
+ * SHED_STREET_REACH_M (it could be a kiosk). Nothing read says it is one, so it is the back of a garden: in the new-town
+ * rows of the south-east and the north the brick storage sheds of a whole terrace line the cycle path. Each drew as a
+ * building of its own, in green, white, red and yellow brick from the identity palette (random ride 9, Vreeswijkpad,
+ * 2026-12-22). It takes the wall of the house it belongs to (look/annexes.ts houseNear). One with a measured wall, a shop,
+ * a kit or a stated front keeps what it has.
+ */
+export function isStreetShed(feature: ShedFeature, streets: SegmentGrid | null): boolean {
+  if (!streets) return false;
+  const p = feature.properties, eaves = eavesOf(p);
+  if (p.allotmentHouse || p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.industrial || p.monumentGable || p.rowWallOnly || p.gardenRoom || p.retailFront
+    || p.shop || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain) return false;
+  // A facade named `*-prior*` is a guess from the year; any other was read.
+  if (typeof p.facade === 'string' ? !/-prior/.test(p.facade) : p.facadeStyle) return false;
+  if (Number(p.minHeight) > 0.5 || wallMeasured(p)) return false;
+  const ring = outerRing(feature.geometry);
+  return !!ring && eaves !== null && eaves <= SHED_LOW_EAVES_M && isShedSized({ areaM2: ringAreaM2(ring), eavesM: eaves });
 }
 
 const hash = (text: string): number => {

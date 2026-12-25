@@ -9,10 +9,12 @@
  * and painted-not-brick.test.ts fails on a new one: tag it there, or here when it is paint.
  */
 export const PAINTED_NOT_BRICK: Readonly<Record<string, readonly string[]>> = {
+  'adam-tower': ['red'],
+  'conservatorium-van-amsterdam': ['greyBrick'],
   'arti-et-amicitiae': ['red'],
   'banana-bar': ['red'],
   'barbizon-palace': ['red'],
-  'bloemenmarkt-stalls': ['red'],
+  'bloemenmarkt-stalls': ['red', 'brick', 'ochre', 'bronze', 'greyBrick', 'slate'],
   'boom-chicago': ['red'],
   'brouwerij-het-ij': ['red'],
   'bulldog-first': ['red'],
@@ -106,7 +108,7 @@ export const PAINTED_NOT_BRICK: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Large brick-slot surfaces in a colour outside `isBrickColour`, not yet checked against a photo. May only shrink. */
-export const UNREAD_BRICK_COLOURS: readonly string[] = ['tramremise-lekstraat:greyBrick', 'silodam:ochre', 'silodam:red', 'haparandaweg-2-4:red', 'fire-station-teunis:greyBrick', 'pakhuis-de-zwijger:red', 'waag:red', 'olympisch-stadion:red', 'havengebouw:red', 'y-helling:red', 'atrium-zuidas:greyBrick', 'lofi:greyBrick', 'conservatorium-van-amsterdam:red', 'port-van-cleve:red', 'moulin-rouge-amsterdam:brick', 'de-coenen-coenenstraat:greyBrick', 'de-kandelaar-vening-meineszlaan:red', 'pollux:red'];
+export const UNREAD_BRICK_COLOURS: readonly string[] = ['tramremise-lekstraat:greyBrick', 'silodam:ochre', 'silodam:red', 'haparandaweg-2-4:red', 'fire-station-teunis:greyBrick', 'pakhuis-de-zwijger:red', 'olympisch-stadion:red', 'havengebouw:red', 'y-helling:red', 'lofi:greyBrick', 'conservatorium-van-amsterdam:red', 'port-van-cleve:red', 'moulin-rouge-amsterdam:brick', 'de-coenen-coenenstraat:greyBrick', 'de-kandelaar-vening-meineszlaan:red', 'pollux:red'];
 
 /** Whether brick is ever this colour: red to yellow-grey, never vivid. */
 export function isBrickColour(hex: string): boolean {

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "zee-43-49",
+ "pand": "0363100012073961",
+ "brief": "scripts/landmarks/zeeburgerdijk-builder.ts",
+ "signature": [
+  "street-gables",
+  "stone-corner-blocks",
+  "narrow-stair-windows",
+  "garage-doors",
+  "square-end-front",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 178,
+   "lengthM": 33.4,
+   "centre": [
+    4.9306072,
+    52.3661308
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00104",
+   "capturedAt": "2025-09-26T12:28:34Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gable shared by two houses",
+     "approxSizeM": [
+      4.4,
+      2.4
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "stone-corner-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the upper corners of the windows",
+     "approxSizeM": [
+      0.2,
+      0.5
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "narrow-stair-windows",
+     "kind": "other",
+     "where": "pairs of narrow windows over the front doors under one stone lintel",
+     "approxSizeM": [
+      1.4,
+      2.0
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "garage-doors",
+     "kind": "other",
+     "where": "broad painted garage doors under white beams",
+     "approxSizeM": [
+      2.8,
+      3.1
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "square-end-front",
+     "kind": "other",
+     "where": "square brick top with a white cornice and a low pyramid roof",
+     "approxSizeM": [
+      6.4,
+      3.6
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-26_12-26-58_00104",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    }
+   ]
+  }
+ ]
+}

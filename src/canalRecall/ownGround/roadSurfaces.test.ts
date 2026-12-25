@@ -7,10 +7,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeLine } from './parks';
 import { densifyOnRelief, emptyMesh, type MeshArrays } from './drape';
-import { buildRoadSurfaces, coveredShare, drapeAdaptive, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
+import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
 import { buildStreets, carriageGrid, crossCuts, discOnSurvey, junctionGeometry, prepareWays, LIFT, PAINT_ON_SURVEY, ROAD_MARK_LIFT, type LocalWay } from './streets';
 import { stations } from './drape';
 import { cycleThrough } from './cycleThrough';
+import { calmZones } from './wayDecks';
 import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, luma709, ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId } from './groundLook';
 import type { RoadCell, RoadClass, RoadMesh } from './roadCells';
 import type { Vec2 } from './surface';
@@ -406,4 +407,24 @@ test('road surfaces: a big asphalt square is a carriageway filed as terrain and 
   assert.ok(inside(layers.paving, 200, 240) > 0, 'a big paving square stays paving');
   assert.ok(inside(layers.paving, 300, 340) > 0 && inside(layers.asphalt, 300, 340) === 0, 'a big island stays paving');
   for (const c of centroids(layers.asphalt!).filter(c => c[0] <= 40)) assert.ok(Math.abs(c[2] - SIDEWALK_TOP) < 1e-6, 'the square keeps its own lift');
+});
+
+test('at a deck over dry land the ground is cut less fine: roads at its end, pavements all along it, squares close to its end', () => {
+  // A deck from x = 0 to 80, 8 m wide.
+  const at = [-10, 0, 20, 40, 60, 80, 90], line = (v: (x: number) => number) => Float64Array.from(at, v);
+  const zones = calmZones([{ profile: { x: line(x => x), y: line(() => 0), s: line(x => x), halfWidth: line(() => 4), deck: [0, 80] } }])!;
+  const calm = (x: number, y: number) => [zones.road(x, y), zones.walk(x, y), zones.square(x, y)];
+  assert.deepEqual(calm(5, 0.2), [true, true, true]);
+  assert.deepEqual(calm(12, 0.2), [true, true, false]);
+  assert.deepEqual(calm(40, 0.2), [false, true, false]);
+  assert.deepEqual(calm(40, 6.2), [false, true, false], 'the pavement beside the deck');
+  assert.deepEqual(calm(5, 6.2), [false, true, false], 'the slope beside its end stays fine for roads and squares');
+  assert.deepEqual(calm(40, 9.2), [false, false, false]);
+  assert.equal(calmZones([]), null);
+  // A 6 m piece over a bend: a road there is cut (edges over 4 m), a pavement is not (under 8 m).
+  const coords = [0, 0, 6, 0, 0, 2], bend = (x: number) => Math.max(0, x - 3) * 0.3, road = emptyMesh(), walk = emptyMesh();
+  drapeAdaptive(road, coords, [0, 1, 2], bend, 0, 24, 0.05, 24, 0.05, 0, Infinity, undefined, undefined, 0.75, zones.road);
+  drapeAdaptive(walk, coords, [0, 1, 2], bend, 0, 24, 0.05, 24, 0.05, 0, Infinity, undefined, undefined, 0.75, zones.walk, DRAPE_CALM_WALK_EDGE_M);
+  assert.ok(road.indices.length > 3, 'the road is cut');
+  assert.equal(walk.indices.length, 3, 'the pavement is not');
 });

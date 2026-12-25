@@ -1,0 +1,33 @@
+{
+ "id": "modern-kadijk-1990",
+ "name": "Oost and Centre: brown brick corner of 1990 with a white bay round the corner and red balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1990,
+ "surveyedSource": "BAG pand 0363100012170526 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170526 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7c6d62",
+  "stone": "#e2dfd6",
+  "bronze": "#2b2d31",
+  "slate": "#5b4a45",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "red": "#a33b3a",
+  "sandstone": "#6e5b53",
+  "ochre": "#d9c48b"
+ },
+ "attribution": {
+  "title": "Oost and Centre: brown brick corner of 1990 with a white bay round the corner and red balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-846-792",
+ "pand": "0363100012076143",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "white-top-floor",
+  "street-gables",
+  "round-windows",
+  "iron-balconies",
+  "dark-heads",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 260,
+   "lengthM": 50.5,
+   "centre": [
+    4.8783496,
+    52.3911493
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_01003",
+   "capturedAt": "2025-10-02T09:32:24Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-top-floor",
+     "kind": "other",
+     "where": "top floor plastered white over brown brick",
+     "approxSizeM": [
+      9.0,
+      3.5
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "steep white gables",
+     "approxSizeM": [
+      4.7,
+      3.8
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "round-windows",
+     "kind": "other",
+     "where": "round windows in dark brick rings in the gables",
+     "approxSizeM": [
+      1.3,
+      1.3
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "dark-heads",
+     "kind": "other",
+     "where": "dark brick heads over the windows of the white floor",
+     "approxSizeM": [
+      1.6,
+      0.3
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_10_02_08_47_34_01003",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

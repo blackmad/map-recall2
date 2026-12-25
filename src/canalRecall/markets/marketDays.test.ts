@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, isSlot, roofZ } from './stallKit.ts';
+import { MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, STAND_PARTS, isSlot, roofZ } from './stallKit.ts';
 import { marketState, parseMarketDay, placeAll, placeMarket, stallFootprint, SETUP_HOURS, type LngLat, type MarketLinesFile } from './placer.ts';
 import { MARKET_MODELS } from './marketModels.ts';
 import { distToLine, routeConflicts, routedLinesNear, ROUTE_CLEAR_M, type RoutingStreet } from './clearance.ts';
@@ -15,7 +15,7 @@ const metres = (a: LngLat, b: LngLat) => Math.hypot((a[0] - b[0]) * KX(a[1]), (a
 const DATA = 'scripts/data/markets/market-lines.json';
 const file = JSON.parse(fs.readFileSync(DATA, 'utf8')) as MarketLinesFile;
 const placed = placeAll(file);
-const STANDS = new Set(['stall-frame', 'stall-table', 'stall-bare']);
+const STANDS = new Set<string>([...STAND_PARTS, 'stall-bare']);
 const frames = (market: string, inst = placed.instances) => inst.filter(i => STANDS.has(i.part) && i.stall.startsWith(`${market}/`));
 const byId = (id: string) => file.markets.find(m => m.id === id)!;
 
@@ -71,7 +71,7 @@ test('schedule in placeAll: no schedule = every market open (Cuyp and Ten Kate u
   assert.ok(early.instances.length > 0);
   for (const i of early.instances) assert.ok(i.part === 'stall-bare' || i.part === 'van', i.part);
   // Bare frames stand exactly where the dressed ones do.
-  const open = new Map(placed.instances.filter(i => i.part === 'stall-frame' || i.part === 'stall-table' || i.part === 'poffertjes').map(i => [i.stall, i]));
+  const open = new Map(placed.instances.filter(i => STAND_PARTS.has(i.part) || i.part === 'poffertjes').map(i => [i.stall, i]));
   for (const i of early.instances.filter(x => x.part === 'stall-bare')) {
     const o = open.get(i.stall)!;
     assert.ok(o && o.lng === i.lng && o.lat === i.lat && o.yaw === i.yaw, i.stall);
@@ -91,7 +91,8 @@ test('triangle budget: every market under MARKET_TRI_BUDGET (all instances, befo
  * slack; the register gives standplaatsen only for the Cuyp.
  */
 const COUNTS: Record<string, [number, number]> = {
-  dapper: [150, 260], westerstraat: [70, 170], noordermarkt: [30, 50], lindengracht: [40, 120],
+  // The numbered pitches since 2026-12-25 (pitchPlan.test.ts counts them one by one).
+  dapper: [160, 175], westerstraat: [130, 139], noordermarkt: [30, 50], lindengracht: [205, 224],
 };
 for (const [id, [lo, hi]] of Object.entries(COUNTS)) test(`measured lines: ${id} places ${lo}-${hi} stalls`, () => {
   const n = frames(id).length;
@@ -109,9 +110,10 @@ for (const m of file.markets) test(`rideable corridor: no ${m.id} stall or van w
 });
 
 /** Crossings the rows must break at: OSM junction nodes (the routing graph's) on the market streets. */
+// Pitch 80 stands 3.3 m from the Wagenaarstraat's middle, as its canvas does on the aerial of 2024.
 const CROSSINGS: { market: string; name: string; at: LngLat; clearM: number }[] = [
   { market: 'dapper', name: 'Commelinstraat crossing (routing_20669 x Commelinstraat)', at: [4.926808, 52.363826], clearM: 4 },
-  { market: 'dapper', name: 'Wagenaarstraat crossing', at: [4.927127, 52.363255], clearM: 4 },
+  { market: 'dapper', name: 'Wagenaarstraat crossing', at: [4.927127, 52.363255], clearM: 3 },
   { market: 'dapper', name: 'Eerste Van Swindenstraat crossing', at: [4.927468, 52.36267], clearM: 4 },
   { market: 'westerstraat', name: 'Eerste Anjeliersdwarsstraat / Tweede Boomdwarsstraat crossing', at: [4.883247, 52.378443], clearM: 4 },
   { market: 'westerstraat', name: 'Eerste Boomdwarsstraat / Violettenstraat crossing', at: [4.884884, 52.378741], clearM: 4 },
@@ -125,20 +127,20 @@ for (const c of CROSSINGS) test(`named regression: no ${c.market} stall stands i
   }
 });
 
-test('named regression: Westerstraat and Lindengracht rows stand back to back on the median, facing their carriageways', () => {
-  for (const id of ['westerstraat', 'lindengracht']) {
+test('named regression: Westerstraat serves the walkway down the middle of its median, Lindengracht the roads outside', () => {
+  // Westerstraat stood back to back until 2026-12-25: the Monday aerial of 2022 shows the canvas edges and the shoppers inside.
+  for (const [id, out] of [['westerstraat', -1], ['lindengracht', 1]] as const) {
     const m = byId(id), rows = m.sides.map(s => s.side).sort();
     assert.deepEqual(rows, ['north', 'south'], id);
     const north = frames(id).filter(i => i.stall.includes('/north/')), south = frames(id).filter(i => i.stall.includes('/south/'));
     assert.ok(north.length > 5 && south.length > 5, `${id} ${north.length} ${south.length}`);
-    // Facing: the north row's front (+y) points roughly north, the south row's south.
-    const frontN = (i: typeof north[number]) => Math.cos(i.yaw);
+    const frontN = (i: typeof north[number]) => Math.cos(i.yaw) * out;
     for (const i of north) assert.ok(frontN(i) > 0.5, `${i.stall} faces ${frontN(i)}`);
     for (const i of south) assert.ok(frontN(i) < -0.5, `${i.stall} faces ${frontN(i)}`);
-    // Back to back without overlap: no two footprints of opposite rows share ground (centres >= depth apart across).
     for (const a of north) for (const b of south) if (metres([a.lng, a.lat], [b.lng, b.lat]) < STALL.length) {
       const across = Math.abs((a.lat - b.lat) * KY * Math.cos(a.yaw) - (a.lng - b.lng) * KX(a.lat) * Math.sin(a.yaw));
-      assert.ok(across >= 2 * STALL.depth, `${a.stall} / ${b.stall} ${across.toFixed(2)} m`);
+      // Back to back: two depths. Face to face: room to walk between the two canvas edges.
+      assert.ok(across >= (out > 0 ? 2 * STALL.depth : 2 * STALL.overhang + 0.9), `${a.stall} / ${b.stall} ${across.toFixed(2)} m`);
     }
   }
 });

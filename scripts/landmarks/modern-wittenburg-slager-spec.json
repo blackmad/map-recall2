@@ -1,0 +1,32 @@
+{
+ "id": "modern-wittenburg-slager",
+ "name": "Oost and Centre: corner of 1987 with balconies between two brick fronts over a butcher",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1987,
+ "surveyedSource": "BAG pand 0363100012170324 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170324 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8f7c6a",
+  "stone": "#e4e0d4",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#6d5c52",
+  "concrete": "#a5abac"
+ },
+ "attribution": {
+  "title": "Oost and Centre: corner of 1987 with balconies between two brick fronts over a butcher",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

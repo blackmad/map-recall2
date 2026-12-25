@@ -32,7 +32,7 @@
       9.5
      ],
      "plan": "simplified",
-     "how": "lime ground with a wavy top and 13 blue, purple, orange and lime ellipses painted 7-10 cm in front of the tinted atrium face; the real figures are free curved shapes with outlines",
+     "how": "some thirty free-form patches in six colours, two rings of colour nested like the painting, two loose figures above, behind the mullions",
      "seenIn": "recording_2025-07-31_08-46-40_00898"
     },
     {
@@ -44,7 +44,7 @@
       15.4
      ],
      "plan": "simplified",
-     "how": "tinted wall face with a ten-bay steel mullion grid and three floor edges",
+     "how": "glass wall 2 m back with fourteen bays of mullions and five floor edges",
      "seenIn": "recording_2025-07-31_08-46-40_00898"
     },
     {
@@ -68,7 +68,7 @@
       6
      ],
      "plan": "modelled",
-     "how": "concrete band 0-6 m, fascia 5.25-6, timber-framed shop runs with a transom at 3.3 m, concrete columns",
+     "how": "white concrete podium 6 m high, timber shopfronts set back between the columns, transom at 3.4 m and close-set lights above",
      "seenIn": "recording_2025-07-31_08-46-40_00898"
     },
     {
@@ -79,12 +79,9 @@
       4,
       2
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "temporary",
-      "note": "recruitment poster, changes"
-     },
-     "seenIn": "recording_2025-07-31_08-46-40_00898"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_00898",
+     "how": "a framed poster in plain colours, no text"
     },
     {
      "id": "mast",
@@ -94,12 +91,9 @@
       1.5,
       25
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "not-visible",
-      "note": "stands inside the atrium behind the glass"
-     },
-     "seenIn": "recording_2025-07-31_08-46-40_00898"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_00898",
+     "how": "two ladders up the glass and one leaning 7 m out over the street, a climber on its last rung"
     }
    ]
   },
@@ -138,7 +132,7 @@
       20
      ],
      "plan": "simplified",
-     "how": "tinted face with a steel mullion grid and four floor lines, glazed entrance and steel canopy at the foot",
+     "how": "glass wall 0.6 m back with nine bays of mullions and five floor edges, steel canopy and glazed entrance",
      "seenIn": "recording_2025-07-31_08-46-40_01096"
     },
     {
@@ -149,12 +143,9 @@
       12,
       13
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "too-small",
-      "note": "inside the glass; the kit has no transparent glazing to see it through"
-     },
-     "seenIn": "recording_2025-07-31_08-46-40_01096"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_01096",
+     "how": "branching rods and sixteen shards drawn on the glass"
     },
     {
      "id": "hotel-loggias",
@@ -165,7 +156,7 @@
       5.6
      ],
      "plan": "modelled",
-     "how": "0.42 m deep double-height openings (3DBAG puts the loggia floor 0.48 m back) with a glass balustrade bar",
+     "how": "real loggias 1.9 m deep behind the tall openings, open round the two street corners, with glass balustrades",
      "seenIn": "recording_2025-07-31_08-46-40_01096"
     },
     {
@@ -177,7 +168,7 @@
       1.2
      ],
      "plan": "modelled",
-     "how": "beige boards with MOSAIC, HOTEL, DOWNTOWN in pixel letters; two green shop boards plain",
+     "how": "beige boards with MOSAIC, HOTEL and DOWNTOWN in stroke letters, plain boards where the name is not readable",
      "seenIn": "recording_2025-07-31_08-46-40_01096"
     },
     {
@@ -217,7 +208,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-31_08-46-40_02182",
-     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+     "how": "glazed rear centre with two garden balconies and a full-width terrace, curved canopy on raking posts, gate, glass-block and orange panels"
     }
    ]
   },
@@ -244,7 +235,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-31_08-46-40_02181",
-     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+     "how": "rear brick wings with their window strips and corner lights"
     }
    ]
   },
@@ -271,7 +262,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-31_08-46-40_02187",
-     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+     "how": "staggered glass balconies on the lane side of the hotel"
     }
    ]
   }
