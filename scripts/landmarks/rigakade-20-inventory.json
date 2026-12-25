@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "id": "rigakade-20",
+ "pand": "0363100012249741",
+ "brief": "scripts/landmarks/rigakade-20-brief.md",
+ "signature": [
+  "riga20-edges"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 41.1,
+   "centre": [
+    4.8740895,
+    52.3958365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-318",
+   "bearing": 318,
+   "lengthM": 37.4,
+   "centre": [
+    4.8736655,
+    52.3961005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-228",
+   "bearing": 228,
+   "lengthM": 33.2,
+   "centre": [
+    4.873624,
+    52.395877
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00231",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "riga20-edges",
+     "kind": "other",
+     "where": "deep concrete floor edges right round on light columns",
+     "approxSizeM": [
+      45,
+      17.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002497_pano_0006_000475",
+     "how": "deck() on an offset ring, posts with brackets"
+    }
+   ]
+  },
+  {
+   "tag": "w04-48",
+   "bearing": 48,
+   "lengthM": 33.1,
+   "centre": [
+    4.8741515,
+    52.3960705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-45",
+   "bearing": 45,
+   "lengthM": 7.5,
+   "centre": [
+    4.873959,
+    52.3962075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-228",
+   "bearing": 228,
+   "lengthM": 6.9,
+   "centre": [
+    4.873821,
+    52.39574
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00226",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

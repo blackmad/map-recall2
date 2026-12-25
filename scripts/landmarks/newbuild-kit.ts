@@ -420,5 +420,22 @@ export function spacedLetters(b: BuildingTools, F: FR, text: string, t: number, 
     g.translate(-(q.min.x + q.max.x) / 2, -q.min.y, 0); g.scale(wide, 1, 1); put(b, F.f, g, t + step * i, y, out, c);
   });
 }
+/** The outline pushed `out` metres outward (inward when negative), corners mitred: balcony slabs and eaves that run right round, set-back floors. */
+export function offset(ring: P2[], out: number): P2[] {
+  const n = ring.length, dir = (a: P2, c: P2): P2 => { const L = Math.hypot(c[0] - a[0], c[1] - a[1]); return [(c[0] - a[0]) / L, (c[1] - a[1]) / L]; };
+  return ring.map((p, i) => {
+    const u = dir(ring[(i + n - 1) % n], p), w = dir(p, ring[(i + 1) % n]), k = 1 + u[0] * w[0] + u[1] * w[1];
+    return k < 0.05 ? [p[0] + w[1] * out, p[1] - w[0] * out] : [p[0] + (u[1] + w[1]) * out / k, p[1] - (u[0] + w[0]) * out / k];
+  });
+}
+/** A slab right round a building (its own outline, y0..y1) with a soffit and, when asked, a rail along the edges listed (all of them by default). */
+export function deck(b: BuildingTools, at: (p: P2) => P2, ring: P2[], y0: number, y1: number, c: Col, o: {roof?: Col; soffit?: Col; rail?: RailKind; railC?: Col; h?: number; step?: number; edges?: number[]} = {}) {
+  buildMass(b, at, {ring, y0, top: y1, c, roof: o.roof ?? c, soffit: o.soffit ?? c, walls: ring.map(() => 'plain' as const)});
+  if (o.rail) for (const i of o.edges ?? ring.map((_, k) => k)) { const F = front(at, ring[i], ring[(i + 1) % ring.length]), h = o.h ?? 1.05, n = Math.max(1, Math.round(F.len / 6)), c1 = o.railC ?? 'bronze';
+    // in lengths of about 10 m, each ending beside a post
+    const m = Math.ceil(F.len / 11), s = (F.len - 0.2) / m; for (let k = 0; k < m; k++) rail(b, F, 0.1 + s * k + (k ? 0.08 : 0), 0.1 + s * (k + 1), y1, -0.08, o.rail, c1, false, h, o.step);
+    for (let k = 0; k <= n; k++) { const t = 0.1 + (F.len - 0.25) * k / n; box(b, F, t, t + 0.05, y1 - 0.02, y1 + h - 0.01, -0.13, -0.08, c1); }
+  }
+}
 /** Ends a build: cuts every opening of the parts drawn since `beginParts`. */
 export const beginParts = resetFaces, endParts = flushFaces;

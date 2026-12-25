@@ -32,6 +32,18 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // The student hotel, Archangelkade 20: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252532': 'archangelkade-20',
+  // Koivistokade 60-82, offices with black decks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252692': 'koivistokade-60',
+  // Rigakade 20, open floors with concrete edges: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249741': 'rigakade-20',
+  // Danzigerbocht 45, workshops with glass towers: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249737': 'danzigerbocht-45',
+  // Danzigerbocht 41, workshops with glass floors: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012249736': 'danzigerbocht-41',
+  // Salt, Danzigerbocht 39: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250251': 'danzigerbocht-39',
   // Houthavenkade 26 block, Houthavens: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
   'ordinary-0363100012247232': 'houthavenkade-26',
   // Wiborgeiland, the solar house at the head of the island: the hand model (Houthavens, 2026-12-23) draws every front from street photos.

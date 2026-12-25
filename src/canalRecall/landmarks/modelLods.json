@@ -19829,5 +19829,84 @@
    "triangles": 641,
    "cap": 700
   }
+ },
+ "danzigerbocht-39": {
+  "sourceHash": "fedcf659daf64db6",
+  "buildVersion": 2,
+  "bytes": 31020,
+  "triangles": 1644,
+  "lod2": {
+   "sourceHash": "fedcf659daf64db6",
+   "buildVersion": 6,
+   "bytes": 7552,
+   "triangles": 231,
+   "cap": 420
+  }
+ },
+ "danzigerbocht-41": {
+  "sourceHash": "84ff56f0b1dafcf4",
+  "buildVersion": 2,
+  "bytes": 37600,
+  "triangles": 1720,
+  "lod2": {
+   "sourceHash": "84ff56f0b1dafcf4",
+   "buildVersion": 6,
+   "bytes": 8372,
+   "triangles": 255,
+   "cap": 420
+  }
+ },
+ "danzigerbocht-45": {
+  "sourceHash": "727a905c4b99cacf",
+  "buildVersion": 2,
+  "bytes": 64912,
+  "triangles": 3224,
+  "lod2": {
+   "sourceHash": "727a905c4b99cacf",
+   "buildVersion": 6,
+   "bytes": 10344,
+   "triangles": 355,
+   "cap": 560
+  }
+ },
+ "rigakade-20": {
+  "sourceHash": "e993a244f1bd4727",
+  "buildVersion": 2,
+  "bytes": 44956,
+  "triangles": 2228,
+  "lod2": {
+   "sourceHash": "e993a244f1bd4727",
+   "buildVersion": 6,
+   "bytes": 9576,
+   "triangles": 328,
+   "cap": 420
+  }
+ },
+ "koivistokade-60": {
+  "sourceHash": "376b97ef13cd3eda",
+  "buildVersion": 2,
+  "bytes": 36104,
+  "triangles": 1651,
+  "lod2": {
+   "sourceHash": "376b97ef13cd3eda",
+   "buildVersion": 6,
+   "bytes": 7576,
+   "triangles": 168,
+   "cap": 420
+  }
+ },
+ "archangelkade-20": {
+  "sourceHash": "b7aacf5c006cd955",
+  "buildVersion": 3,
+  "bytes": 195188,
+  "triangles": 13657,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b7aacf5c006cd955",
+   "buildVersion": 6,
+   "bytes": 16592,
+   "triangles": 683,
+   "cap": 700
+  }
  }
 }
