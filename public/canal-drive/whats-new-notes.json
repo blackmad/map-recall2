@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Gunters & Meuser on the Egelantiersgracht",
+      "text": "The ironmongers' shop of 1917 by the Prinsengracht now stands as it does in the street: dark brick with a stepped top, pointed white windows, loading doors with iron rods on both sides, and its names in bent iron. Until now a made-up red house stood there.",
+      "where": [
+        4.88455,
+        52.37678
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-gunters-meuser-before.jpg",
+          "alt": "A plain red brick house with a dark shop front",
+          "caption": "Egelantiersgracht 2-6 — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0,
+              0.33,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-gunters-meuser-after.jpg",
+          "alt": "Dark brick shop with white pointed windows and iron letters",
+          "caption": "Egelantiersgracht 2-6 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
