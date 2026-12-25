@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-25-livelier-water-before.jpg",
           "alt": "The Prinsengracht from the quay, with flat blue-green water",
-          "caption": "Prinsengracht — Before"
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.54,
+              0.78,
+              0.44
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-25-livelier-water-after.jpg",
