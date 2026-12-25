@@ -448,17 +448,24 @@ export function alongMeasuredRidge(rect: Rect, plan: RoofPlan, heightM: number, 
   return { rect: turned, plan: { ...plan, riseM, ridgeDeg: deg } };
 }
 
-/**
- * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
- * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
- */
-export function measuredSaddlePlan(seed: string, saddle: readonly [number, number], ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+/** The box a measured saddle stands on, its length along the ridge; `plain` when the outline is that box. Also the stamper's (stamp-saddles.ts). */
+export function measuredSaddleBox(ring: readonly Vec2[], ridgeDeg: number): { rect: Rect; plain: boolean; deg: number } | null {
   const pts = openRing(ring);
   if (pts.length < 4 || ringAreaM2(pts) < SADDLE_MIN_M2) return null;
   const fit = fitRect(pts), plain = !!fit && fit.coverage >= 0.88 && fit.maxDev <= 1.0, box = plain ? fit : fitRect(pts, 40);
   if (!box || box.coverage < 0.6) return null;
   const base: Rect = plain ? box : { ...box, coverage: 1, maxDev: 0 }, deg = ((ridgeDeg % 180) + 180) % 180;
-  const rect = axisGapDeg(rectAxisDeg(base), deg) <= 45 ? base : turnRect(base), riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
+  return { rect: axisGapDeg(rectAxisDeg(base), deg) <= 45 ? base : turnRect(base), plain, deg };
+}
+
+/**
+ * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
+ * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
+ */
+export function measuredSaddlePlan(seed: string, saddle: readonly [number, number], ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+  const box = measuredSaddleBox(ring, ridgeDeg);
+  if (!box) return null;
+  const { rect, plain, deg } = box, riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
   if (riseM === null) return null;
   const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg };
   return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }) };

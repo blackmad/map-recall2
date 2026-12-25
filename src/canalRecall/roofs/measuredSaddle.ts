@@ -26,8 +26,12 @@ export function isSaddle(eavesM: number, ridgeM: number, heightM: number, year: 
   return at >= SADDLE_P70[0] && at <= (year !== null && year >= SADDLE_MODERN_FROM ? SADDLE_P70_MODERN_MAX : SADDLE_P70[1]);
 }
 
-/** Pitches Dutch houses are built with. The measured eaves are the lowest of the pand, often a kitchen's or a porch's. */
-export const SADDLE_PITCH_DEG: readonly [number, number] = [20, 52];
+/** Pitches Dutch houses are built with. */
+export const SADDLE_PITCH_DEG: readonly [number, number] = [14, 60];
+/** Where the slopes could not be read: the eaves are the lowest of the pand then, often a kitchen's or a porch's. */
+export const SADDLE_UNREAD_PITCH_DEG: readonly [number, number] = [20, 52];
+/** The laser's slopes are of another roof than 3DBAG's ridge when their tops are this far apart. */
+const SAME_RIDGE_M = 1.5;
 /** The lowest wall a house keeps under its roof. */
 export const SADDLE_MIN_WALL_M = 2.3;
 /** Smaller plans are sheds and garages (gardenSheds.ts); wider ones halls, with a roof of several bays. */
@@ -43,3 +47,18 @@ export function saddleRiseM(eavesM: number, ridgeM: number, spanM: number): numb
 
 export const saddleOf = (v: unknown): readonly [number, number] | null =>
   Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && Number.isFinite(n)) && v[1] > v[0] ? (v as [number, number]) : null;
+
+/** A row of scripts/data/laser-saddles.json.gz (scripts/roofs/laser-saddles.ts): dm, dm from the outline's middle, degrees, degrees, ... */
+export type LaserRow = readonly [ridgeDm: number, offsetDm: number, leftDeg: number, rightDeg: number, ...rest: number[]];
+
+/**
+ * The eaves that draw the slopes the laser read, for a saddle of this span under this ridge: the mean of both sides, which
+ * for a ridge off the middle or a long and a short side lies between its two eaves. Without a reading, 3DBAG's eaves within
+ * the pitches of SADDLE_UNREAD_PITCH_DEG.
+ */
+export function drawnEavesM(eavesM: number, ridgeM: number, spanM: number, laser?: LaserRow | null): number {
+  const tan = (deg: number) => Math.tan((deg * Math.PI) / 180), half = spanM / 2, off = laser ? laser[1] / 10 : 0;
+  if (laser && Math.abs(laser[0] / 10 - ridgeM) <= SAME_RIDGE_M && Math.abs(off) <= spanM * 0.35)
+    return Math.max(SADDLE_MIN_WALL_M, ridgeM - (tan(laser[2]) * (half + off) + tan(laser[3]) * (half - off)) / 2);
+  return Math.max(SADDLE_MIN_WALL_M, ridgeM - Math.max(half * tan(SADDLE_UNREAD_PITCH_DEG[0]), Math.min(half * tan(SADDLE_UNREAD_PITCH_DEG[1]), ridgeM - eavesM)));
+}

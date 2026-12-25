@@ -1,7 +1,7 @@
 // The dike houses of Zwanenburg stood as flat-topped city blocks (random city ride, 2026-12-23).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isSaddle, saddleRiseM } from './measuredSaddle.ts';
+import { drawnEavesM, isSaddle, saddleRiseM } from './measuredSaddle.ts';
 import { applyRidgeAxes } from './ridgeFacts.ts';
 import { decorateRoof, roofPlanForFeature } from '../roofMesh.ts';
 
@@ -19,8 +19,19 @@ test('isSaddle: a plain saddle, not the slate slope with a flat top, not a shall
 
 test('saddleRiseM: the measured rise, within the pitches houses have', () => {
   assert.equal(saddleRiseM(2.6, 7.1, 9), 4.5);
-  assert.ok(saddleRiseM(2, 9, 8)! < 5.2, 'eaves of a porch');
   assert.equal(saddleRiseM(3, 9, 30), null, 'a hall');
+});
+
+test('drawnEavesM: the slopes the laser read, not the eaves of a kitchen', () => {
+  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.06, `${a} is not ${b}`);
+  // Gaasperdam 1986, David 2026-12-25: 3DBAG's eaves are 2.9 m, the slopes 40 degrees, the walls two storeys.
+  near(drawnEavesM(2.9, 9.4, 9.3, [94, 0, 40, 40]), 5.5);
+  // Its neighbours really are that steep.
+  near(drawnEavesM(3.1, 8.8, 9.6, [87, 0, 50, 50]), 3.08);
+  // A long and a short side: between the two eaves.
+  near(drawnEavesM(3, 9, 8, [90, 10, 27, 50]), 9 - (Math.tan(27 * Math.PI / 180) * 5 + Math.tan(50 * Math.PI / 180) * 3) / 2);
+  // No reading, or one of another roof: the kitchen's eaves, but no steeper than a house is built.
+  near(drawnEavesM(2, 9, 8), 9 - 4 * Math.tan(52 * Math.PI / 180)); near(drawnEavesM(2, 9, 8, [140, 0, 30, 30]), drawnEavesM(2, 9, 8));
 });
 
 test('a modern house takes its measured saddle, ridge at the measured height', () => {
