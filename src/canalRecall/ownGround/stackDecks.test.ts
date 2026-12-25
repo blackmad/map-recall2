@@ -96,4 +96,7 @@ test('a held end does not reach out past its line', () => {
   const s = plain(0); s.addDeck(stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!, () => 0);
   assert.equal(s.height(60, 0), 6); assert.equal(s.height(60.1, 0), 0); assert.equal(s.height(-0.1, 1), 0);
   assert.equal(s.gridWeight(60.5, 0), 0);
+  // Nor beside its centreline, where nothing meets it: a bridge that ends there got a point 30 cm longer (Johan van Hasseltweg).
+  const wide = stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!, t = plain(0); wide.halfWidth.fill(8); wide.bbox = [-8, -8, 68, 8]; t.addDeck(wide, () => 0);
+  assert.equal(t.height(60, 6), 6); assert.equal(t.height(60.2, 6), 0);
 });

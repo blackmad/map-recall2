@@ -646,13 +646,13 @@ export class GroundSurface {
 
   /**
    * Is a point whose station is a held end's (DeckProfile.heldEnds) still on the piece? Up to the line across the end, the
-   * line included, and beside the centreline a little past it: two pieces that meet at a bend leave a wedge between their
-   * lines on its outside. Without this a point on the line of a joint lay on neither piece and fell to the ground.
+   * line included, and where another piece meets it a little past it beside the centreline: at a bend the two leave a wedge
+   * between their lines on its outside. Without this a point on the line of a joint lay on neither piece and fell to the ground.
    */
   private static onHeldEnd(p: DeckProfile, end: 0 | 1, x: number, y: number): boolean {
     const n = p.x.length, i = end ? n - 1 : 0, j = end ? n - 2 : 1, dx = p.x[i] - p.x[j], dy = p.y[i] - p.y[j], l = Math.hypot(dx, dy) || 1;
     const past = ((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, side = Math.abs((x - p.x[i]) * dy - (y - p.y[i]) * dx) / l;
-    return past <= HELD_LINE_M + side * HELD_TURN;
+    return past <= HELD_LINE_M + (p.joinedEnds?.[end] ? side * HELD_TURN : 0);
   }
 
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */
