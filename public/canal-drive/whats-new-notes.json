@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The Spui gets its missing front",
+      "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
+      "where": [
+        4.888735,
+        52.368699
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-spui-front-before.jpg",
+          "alt": "Terrace chairs in front of a tall, plain brick wall between two houses on the Spui",
+          "caption": "Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-spui-front-after.jpg",
+          "alt": "The same place: a red brick house with white cross windows, a dark awning and a glazed cafe front",
+          "caption": "Spui — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
       "where": [
