@@ -14,11 +14,11 @@ import type { Houseboat, HouseboatKind } from './houseboats.js';
 import type { PackedShape } from './houseboatShape.js';
 
 export interface HouseboatColours { /** Cabin wall, as photographed (sRGB, brought to a common white). */ wall?: string; /** A ship's hull side. */ hull?: string }
-export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>>; /** Measured shapes (scripts/houseboat-kinds/shapes.ts, houseboatShape.ts). */ shapes?: Readonly<Record<string, PackedShape>> }
+export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>>; /** Measured shapes (scripts/houseboat-kinds/shapes.ts, houseboatShape.ts). */ shapes?: Readonly<Record<string, PackedShape>>; /** The hull the photo from the water shows, where the aerial photo or the outline said another. */ forms?: Readonly<Record<string, HouseboatKind>> }
 
 /** The boats with the colours and the shape read for them. */
 export function withLooks<B extends Houseboat>(boats: readonly B[], looks: HouseboatLooks | null | undefined): B[] {
-  return boats.map(b => { const colours = looks?.looks?.[b.id], shape = looks?.shapes?.[b.id]; return colours || shape ? { ...b, ...(colours ? { colours } : {}), ...(shape ? { shape } : {}) } : b; });
+  return boats.map(b => { const colours = looks?.looks?.[b.id], shape = looks?.shapes?.[b.id], form = looks?.forms?.[b.id]; return colours || shape || form ? { ...b, ...(colours ? { colours } : {}), ...(shape ? { shape } : {}), ...(form ? { form } : {}) } : b; });
 }
 
 let cached: boolean | undefined;

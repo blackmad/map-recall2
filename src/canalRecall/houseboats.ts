@@ -593,8 +593,9 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const barge = form === 'barge';
     // A hullbox whose roof reads white on the photo is a white-painted superstructure.
     const cabinHex = dress ? dress.wall : !barge && boat.roofHex === WHITE_ROOF ? pick(WHITE_CABINS, id, 'cabin') : pick(barge ? BARGE_CABINS : HULLBOX_CABINS, id, 'cabin'), hullHex = dress?.hull ?? pick(barge ? BARGE_HULLS : HULLBOX_HULLS, id, 'hull');
-    const shipCabins = measured(barge ? 'barge' : 'hullbox', barge ? 0.9 : 0.7, local);
-    const hullTop = barge ? 0.9 : 0.7, stripe = shipCabins ? 0.1 + 0.2 * rnd('stripe') : 0.16, gunwale = shipCabins ? stripeHex(hullHex, rnd('gunwale')) : GUNWALE, rise = barge ? 0.55 : 0.25;
+    // Beside the photos from the water a hull stands about a metre out of it, and its bow half as much again.
+    const shipCabins = measured(barge ? 'barge' : 'hullbox', barge ? 1.05 : 0.95, local);
+    const hullTop = shipCabins ? (barge ? 1.05 : 0.95) : barge ? 0.9 : 0.7, stripe = shipCabins ? 0.1 + 0.2 * rnd('stripe') : 0.16, gunwale = shipCabins ? stripeHex(hullHex, rnd('gunwale')) : GUNWALE, rise = shipCabins ? (barge ? 0.8 : 0.6) : barge ? 0.55 : 0.25;
     const widthAt = (a: number) => {
       let w = 0;
       for (const [x, y] of pts) { const pa = (x - cx) * ux + (y - cy) * uy; if (Math.abs(pa - a) < L * 0.08) w = Math.max(w, Math.abs((x - cx) * vx + (y - cy) * vy)); }
@@ -612,7 +613,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const halfAt = (a: number) => crossSection(local, a).width / 2;
     if (near) {
       // G4 near tier: a lofted hull (raked stem, bilge, sheer, rubbing strake) at a low station count.
-      const hull = loftedHull(sink, fr, local, stern as 1 | -1, L, W, WATERLINE, hullTop, { hull: hullHex, gunwale, deck: DECK }, L > 30 ? 34 : 26);
+      const hull = loftedHull(sink, fr, local, stern as 1 | -1, L, W, WATERLINE, hullTop, { hull: hullHex, gunwale, deck: DECK }, L > 30 ? 34 : 26, shipCabins ? { bowSheer: rise } : {});
       sheer = (x: number, y: number) => hull.deckAt((x - cx) * ux + (y - cy) * uy, (x - cx) * vx + (y - cy) * vy);
       rudder(sink, fr, sternTip - stern * 0.3, stern as 1 | -1, hullTop + 0.1, WATERLINE, hullHex);
       for (const [d, sg] of [[1.0, 1], [1.0, -1]] as const) bollard(sink, fr, sternTip - stern * d, sg * Math.min(W / 2 - 0.45, 1.6), sheer(cx + ux * (sternTip - stern * d), cy + uy * (sternTip - stern * d)));
