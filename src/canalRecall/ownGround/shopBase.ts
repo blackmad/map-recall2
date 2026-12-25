@@ -77,13 +77,14 @@ export function shopFrontBase(ring: readonly Vec2[], fronts: readonly Vec2[], ba
 
 /**
  * Where a building's fronts are ([lng, lat] each): its shops' points (the template row, and every unit of a pand of
- * several), else the street walls of a house that stood too high (houseFronts.ts stamps `frontAt`); null for the rest.
+ * several), and the street walls of a house or shop that stood too high (houseFronts.ts stamps `frontAt`); null for the rest.
  */
 export function frontPointsOf(p: Record<string, unknown> | null | undefined): FrontPoints | null {
   if (!p) return null;
   const out: FrontPoints = [], row = p.shopTemplate;
   if (Array.isArray(row) && Number.isFinite(row[1]) && Number.isFinite(row[2])) { out.push([row[1], row[2]]); if (row[0] === 'bike') out.level = true; }
   if (Array.isArray(p.shopUnits)) for (const u of p.shopUnits) if (Array.isArray(u) && u.slice(1, 5).every(Number.isFinite)) out.push([(u[1] + u[3]) / 2, (u[2] + u[4]) / 2]);
-  if (!out.length && Array.isArray(p.frontAt)) { for (const q of p.frontAt) if (Array.isArray(q)) out.push([q[0], q[1]]); out.buryM = YARD_BURY_M; }
+  // A shop is only in that table when nothing but its yard held it up (122 of 11,109, 2026-12-25): all its street walls count.
+  if (Array.isArray(p.frontAt)) { for (const q of p.frontAt) if (Array.isArray(q)) out.push([q[0], q[1]]); out.buryM = YARD_BURY_M; }
   return out.length ? out : null;
 }

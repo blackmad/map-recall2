@@ -8,6 +8,7 @@
   `retailDoor` keeps 0.9 m, puts sliding doors in the middle of fronts of 8 m and more (the photo of Damrak 89 has its shutter there), and never drops a door for want of a share of the front.
 - Behind it the shop's own room runs on (it was a closet of its own with goods across the way in), and `layout.ts` keeps the floor behind the door free. A blind reviewer found the door on every front.
 - Goods deep in a hall took the plainest model from 9 m off, so the open door showed walls of colour blocks; from across the street they keep their labels up to 16 m (`DEEP_FROM_M`). Frame counts unchanged.
+- Doors on a tall step: a shop could go only 0.5 m under its other walls' ground (`shopBase.ts`), a house 1.5 m. 100 shops held up by a yard alone are now in `house-fronts.json` with all their street walls, and take the house limit.
 - `check:shop-doors` holds it: 6 buildings on two tiles still have none, and the list may only get shorter.
 
 ## Coffeeshop Rusland back on its own side of the street (2026-12-25)

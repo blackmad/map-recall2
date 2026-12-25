@@ -349,7 +349,7 @@ Free for Antigravity:
 
 ## Shop doors: what is left (P2, 2026-12-25) — HISTORY "Shop doors a rider can see"
 
-- Shops whose floor is drawn well above the pavement (Amsterdam Today, Damrak 88: about 0.8 m) have a block of a step under the door: bring the floor down to the street, or draw real steps.
+- A building that runs between two streets of different height stands on the higher one, so its front on the lower street has a block of a step under the door (Amsterdam Today, Damrak 88: 1 m, held up by the Nieuwendijk side). Each front needs its own floor.
 - Door places read from photos (the sign-reading lane is collecting them) should replace the guessed end or middle, chain by chain.
 - 10 small shops still have no door (narrow pieces beside homes' doors and at corners); `npm run check:shop-doors` lists the central ones.
 

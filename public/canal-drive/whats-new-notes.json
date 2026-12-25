@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shops step down to the pavement",
+      "text": "Some shops stood up to a metre too high, with a tall wall under the window and a door you could not reach, because a higher yard behind them held the building up. 100 of them now stand on their own pavement.",
+      "where": [4.90256, 52.36833],
+      "images": [
+        { "src": "whats-new/2026-12-26-shops-on-pavement-before.jpg", "alt": "Two shop fronts high above the pavement with a tall wall under their windows", "caption": "Waterlooplein — Before", "guard": { "target": [0.05, 0.1, 0.78, 0.5] } },
+        { "src": "whats-new/2026-12-26-shops-on-pavement-after.jpg", "alt": "The same two shops with their doors at the pavement", "caption": "Waterlooplein — After" }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "You can see where to walk in",
       "text": "Every kind of shop now has a door you can tell from its windows. Supermarkets and big chains have sliding glass doors that stand half open, in the middle of a wide front. Other shops have a solid framed door with a handle. Behind it you look straight into the shop, with the first steps kept free of tables and stands. In 156 shop buildings that had no door at all there is one now, and doors too narrow to walk through are gone. Shelves deep in a supermarket also show their real packs from across the street.",
       "where": [4.893913, 52.37386],
