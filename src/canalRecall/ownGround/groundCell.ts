@@ -443,6 +443,9 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
   return { ...deck, profile: { ...deck.profile, deck: core }, span: [Math.max(deck.span[0], core[0]), Math.min(deck.span[1], core[1])] };
 }
 
+/** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
+export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, 0.15) * Math.max(0, Math.min(1, (0.6 - under) / 0.3)));
+
 /** The footprints of the decks standing over streets (stackDecks.ts), as far as they stand off the ground: at a landing the street is the ground's. */
 const FOOT_CLEAR_M = 0.75;
 function standingFeet(surface: GroundSurface): Vec2[][] {
@@ -538,9 +541,11 @@ export function buildCell(input: CellInput): BuiltCell {
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
   // drawn on it shows through the road in slivers.
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => (nearFront?.(x, y) ? landGround(x, y) : nearEnd?.(x, y) ? Math.max(landGround(x, y), gridZ(x, y)) : gridZ(x, y)) : gridZ;
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y), w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? g + w * Math.max(0, landGround(x, y) - g) : g; } : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
+  /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */
+  const overGrid = !nearEnd ? (_x: number, _y: number, z: number) => z : (x: number, y: number, z: number) => { const w = nearEnd(x, y); return w > 0 ? z + w * liftToGrid(gridZ(x, y) - z) : z; };
   // On a deck the measured surface wins (blended over the deck's lateral blend).
   const onLand = (x: number, y: number) => {
     const w = surface.gridWeight(x, y);
@@ -548,7 +553,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // in a tunnel cut's strip, its floor.
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
     const h = surface.height(x, y);
-    return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
+    return overGrid(x, y, w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w));
   };
 
   // The ground under a way deck's hole ranges (lane F1b 2026-11-14, the Lelylaan cycle path 07ec0473): the survey's ground
@@ -563,7 +568,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const w = surface.streetGridWeight(x, y);
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
     const h = surface.streetHeight(x, y);
-    return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
+    return overGrid(x, y, w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w));
   };
   // The green beside a light bridge (wayDecks.ts LIGHT_DIP_M) lies on its bank. The bridge's lift reaches LIGHT_SIDE_M past
   // the footprint for the path running on to it, and took the grass there up as a berm (Jan Wilsbrug: 1 m; #523).
@@ -648,7 +653,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // the kerb rule on at the Haarlemmer Houttuinen viaduct, so the cell hung on the order of building (groundDeterminism.test.ts).
     const past = raisedPast(input.roads, rect), underRaised = (d: DeckSurface) => past.length > 0 && !!d.profile.heldEnds && standingReaches(d.profile, rect, past), otherDecks = surface.decks.filter(d => !d.profile.heldEnds), standing = surface.decks.some(d => d.profile.heldEnds && standingReaches(d.profile, rect, past));
     const calm = calmZones(surface.decks.filter(d => d.profile.family === DRY_WAY_DECK && reachesCell(d.profile.bbox)));
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(calm ? { calm } : {}), ...(input.drapeMiss === false ? { drapeMiss: false } : {}), ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand, ...(carryGreen ? { carryGreen } : {}) } : {}), ...(underBoxes.length ? { rounderNear: underBoxes } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand, undefined, underRaised), deckHeightFor: (flat: readonly number[], tris: readonly number[]) => { const without = (not: ReadonlySet<DeckSurface>) => deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, not.size ? landZ : onLand, not, underRaised), not = foreignDecks(surface.decks, flat, tris, without); return not.size ? without(not) : null; }, ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(surface.decks.some(d => d.profile.landing) ? { landedEnds: surface.decks.filter(d => d.profile.landing && standingReaches(d.profile, rect, past)).flatMap(d => landedStretches(d.profile).map(span => GroundSurface.footprint({ ...d, span }))) } : {}), ...(standing ? { standingFeet: standingFeet(surface), standingDeck: (x: number, y: number) => surface.deckWeight(x, y) > 0 && !otherDecks.some(d => { const at = GroundSurface.locate(d, x, y); return at.d !== Infinity && at.lateral <= at.halfWidth + deckPad(d.profile); }) } : {}), ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(calm ? { calm } : {}), ...(input.drapeMiss === false ? { drapeMiss: false } : {}), ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand, ...(carryGreen ? { carryGreen } : {}) } : {}), ...(underBoxes.length ? { rounderNear: underBoxes } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand, undefined, underRaised), deckHeightFor: (flat: readonly number[], tris: readonly number[]) => { const without = (not: ReadonlySet<DeckSurface>) => deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, not.size ? landZ : onLand, not, underRaised), not = foreignDecks(surface.decks, flat, tris, without); return not.size ? without(not) : null; }, ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(surface.decks.some(d => d.profile.landing) ? { measuredDeckWeight: surface.measuredDeckWeight, landedEnds: surface.decks.filter(d => d.profile.landing && standingReaches(d.profile, rect, past)).flatMap(d => landedStretches(d.profile).map(span => GroundSurface.footprint({ ...d, span }))) } : {}), ...(standing ? { standingFeet: standingFeet(surface), standingDeck: (x: number, y: number) => surface.deckWeight(x, y) > 0 && !otherDecks.some(d => { const at = GroundSurface.locate(d, x, y); return at.d !== Infinity && at.lateral <= at.halfWidth + deckPad(d.profile); }) } : {}), ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     addAll(built.layers, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -1023,7 +1028,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const w = surface.deckWeight(x, y);
       if (w <= 0) return landZ(x, y);
       const h = surface.height(x, y);
-      return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
+      return overGrid(x, y, w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w));
     };
     for (const sign of signs) drawMotorSign(m, sign, onMotor);
     for (const rail of rails) motorRailM += drawMotorRail(m, rail, onMotor);

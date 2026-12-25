@@ -58,18 +58,24 @@ export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLi
 }
 /** What drapes on the land asks the relief itself this near a declared line, metres: the land grid's quads are 5 m. */
 export const END_NEAR_M = 7.5;
-/** Is a point within END_NEAR_M of a declared end's line? */
-export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => boolean) | undefined {
+/** Past that the land grid takes over again over this length, metres: in one step the paving tore open along the edge (52.328616, 4.917091). */
+export const END_NEAR_FADE_M = 3;
+/** How near a declared end's line a point is: 1 within END_NEAR_M, 0 from END_NEAR_FADE_M past that. */
+export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
   if (!ends.length) return undefined;
-  const B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
+  const reach = END_NEAR_M + END_NEAR_FADE_M, B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
   for (const { line } of ends) {
     const a = project(line[0]), b = project(line[1]);
-    for (let i = Math.floor((Math.min(a[0], b[0]) - END_NEAR_M) / B); i <= Math.floor((Math.max(a[0], b[0]) + END_NEAR_M) / B); i++) for (let j = Math.floor((Math.min(a[1], b[1]) - END_NEAR_M) / B); j <= Math.floor((Math.max(a[1], b[1]) + END_NEAR_M) / B); j++) { const k = key(i, j), l = buckets.get(k); if (l) l.push([a, b]); else buckets.set(k, [[a, b]]); }
+    for (let i = Math.floor((Math.min(a[0], b[0]) - reach) / B); i <= Math.floor((Math.max(a[0], b[0]) + reach) / B); i++) for (let j = Math.floor((Math.min(a[1], b[1]) - reach) / B); j <= Math.floor((Math.max(a[1], b[1]) + reach) / B); j++) { const k = key(i, j), l = buckets.get(k); if (l) l.push([a, b]); else buckets.set(k, [[a, b]]); }
   }
-  return (x, y) => !!buckets.get(key(Math.floor(x / B), Math.floor(y / B)))?.some(([a, b]) => {
-    const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-    return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= END_NEAR_M;
-  });
+  return (x, y) => {
+    let d = Infinity;
+    for (const [a, b] of buckets.get(key(Math.floor(x / B), Math.floor(y / B))) ?? []) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      d = Math.min(d, Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y));
+    }
+    return Math.max(0, Math.min(1, (reach - d) / END_NEAR_FADE_M));
+  };
 }
 
 export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number]; /** Another piece carries on from its first, its last point. */ joined: [boolean, boolean]; /** DeckProfile.landing, of a piece with a declared end. */ landing?: [number, number]; /** Its side lines, scene coordinates. */ sides?: { pts: Vec2[]; z: number[] }[] }

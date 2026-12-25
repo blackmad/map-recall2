@@ -759,6 +759,8 @@ export interface RoadBuildInput {
   covers?: { rings: readonly Vec2[][]; floor: (x: number, y: number, reach?: number) => number };
   /** 1 on a measured deck, 0 off every deck (GroundSurface.deckWeight). */
   deckWeight: (x: number, y: number) => number;
+  /** deckWeight without the stretches to declared ends (GroundSurface.measuredDeckWeight): what decides whether a raised piece is drawn. Absent: deckWeight. */
+  measuredDeckWeight?: (x: number, y: number) => number;
   /** On a measured deck standing over a street, and on no other measured deck (CarryInput.standing). */
   standingDeck?: (x: number, y: number) => boolean;
   /** The footprints of the decks standing over streets: beside them no raised paving is drawn over a road on the ground. */
@@ -923,20 +925,22 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   };
   /** The surface a deck polygon (or a kerb on one) drapes on, or null when nothing carries it. */
   const deckSurface = (p: Vec2 | null): HeightFn | null => (p && (input.deckWeight(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
+  /** deckSurface by the decks as measured: whether a raised piece is drawn, and which of its triangles. */
+  const carrier = !input.measuredDeckWeight ? deckSurface : (p: Vec2 | null): HeightFn | null => (p && (input.measuredDeckWeight!(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
   /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
   const groundAt = (x: number, y: number) => index.findAll(x, y).some(j => index.records[j].h === 0);
   const deckBefore = (k: number): readonly number[] | null => {
     const { flat, tris } = index.flatOf(k);
     const p = interiorPoint(index.ringsOf(k));
     // On a deck standing over a street only the part near it: the rest of the polygon has no deck to lie on.
-    if (deckSurface(p) && !(p && input.bridgeGaps && index.records[k].c !== 'carriage' && input.standingDeck?.(p[0], p[1]))) return tris;
-    return input.bridgeGaps ? deckShare(flat, tris, (x, y) => !!deckSurface([x, y]), groundAt) : null;
+    if (carrier(p) && !(p && input.bridgeGaps && index.records[k].c !== 'carriage' && input.standingDeck?.(p[0], p[1]))) return tris;
+    return input.bridgeGaps ? deckShare(flat, tris, (x, y) => !!carrier([x, y]), groundAt) : null;
   };
   // bridgeCarry (deckCarry.ts): one decision per deck polygon of the index, the same in every cell that sees it.
   const carry = input.bridgeCarry === true && !far;
   /** redDedupe: the fietspad's bounded float, the pavement cut under it. */
   const redOwn = input.redDedupe === true;
-  const carryIn: CarryInput = { land: input.carryLand ?? landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]), ...(input.standingDeck ? { standing: (x: number, y: number) => input.standingDeck!(x, y) && !input.overWater(x, y) && !input.onFlatDeck?.(x, y) } : {}) };
+  const carryIn: CarryInput = { land: input.carryLand ?? landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!carrier([x, y]), ...(input.standingDeck ? { standing: (x: number, y: number) => input.standingDeck!(x, y) && !input.overWater(x, y) && !input.onFlatDeck?.(x, y) } : {}) };
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);
@@ -1053,9 +1057,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       height = ownDeck(k) ?? deckHeight;
       stats.onDeck++;
     } else if (rec.h >= 1) {
-      let on = deckSurface(interiorPoint(index.ringsOf(k)));
+      let on = carrier(interiorPoint(index.ringsOf(k)));
       if (!on && input.bridgeGaps) {
-        const kept = deckShare(flat, tris, (x, y) => !!deckSurface([x, y]), (x, y) => index.findAll(x, y).some(j => index.records[j].h === 0));
+        const kept = deckShare(flat, tris, (x, y) => !!carrier([x, y]), (x, y) => index.findAll(x, y).some(j => index.records[j].h === 0));
         if (kept) { tris = kept; on = deckHeight; }
       }
       if (!on) { stats.skippedHigh++; skipped.add(k); continue; }

@@ -6,6 +6,7 @@ import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
+import { liftToGrid } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
 
@@ -41,6 +42,8 @@ test('the street runs on over the hole behind the bridge, across its whole width
   assert.equal(after.p.heldEnds![1], false); assert.deepEqual(after.p.landing, [0, 3 + LANDING_TAIL_M]);
   assert.ok(Math.abs(after.p.core![1] - 63) < 1e-6, 'the bridge itself is drawn to the line');
   assert.ok(after.p.under!.every(([, b]) => b <= 63), 'the ground past the line is no street under the bridge');
+  // Whether a raised piece of the survey lies on a deck is asked of the deck as measured: the same with a line as without.
+  for (const x of [30, 59, 61, 62, 63.5, 65, 68, 75]) for (const y of [0, 7, 8.4, 12]) assert.ok(Math.abs(after.s.measuredDeckWeight(x, y) - before.s.deckWeight(x, y)) < 1e-9, `${x},${y}: ${after.s.measuredDeckWeight(x, y)} for ${before.s.deckWeight(x, y)}`);
 });
 
 test('the pavement and the cycle path beside the road are carried to the line with it', () => {
@@ -62,10 +65,12 @@ test('two decks side by side take one height where they touch, and none is given
   assert.deepEqual(sideLines(road, path, (_x, y) => y < 3 || y > 4.2), []);
   assert.deepEqual(sideLines(road, { ...path, z: [9, 9] }, () => true), [], 'a bridge over another is not beside it');
   const file = { decks: [road, path].map(d => ({ id: d.id, p: d.pts.map((q, i) => [q[0], q[1], d.z[i]]) })) }, side = { decks: ['r-0', 'p-0'] as [string, string], line: line.pts.map((q, i) => [q[0], q[1], line.z[i]] as [number, number, number]) };
-  const step = (sides: typeof side[]) => { const s = over(() => 0); for (const d of placeStackDecks(file, flat, 0, [], sides)) { const p = stackDeckProfile(d, s.relief)!; p.halfWidth.fill(4); p.bbox = [p.bbox[0], p.bbox[1] - 4, p.bbox[2], p.bbox[3] + 4]; s.addDeck(p, s.relief); } return s; };
+  const step = (sides: typeof side[], half = 4) => { const s = over(() => 0); for (const d of placeStackDecks(file, flat, 0, [], sides)) { const p = stackDeckProfile(d, s.relief)!; p.halfWidth.fill(half); p.bbox = [p.bbox[0], p.bbox[1] - 4, p.bbox[2], p.bbox[3] + 4]; s.addDeck(p, s.relief); } return s; };
   const before = step([]), after = step([side]), across = (s: GroundSurface) => steepest(y => s.height(30, y), 0, 7.75);
   assert.ok(across(before) > 0.07, `${across(before)}`); assert.ok(across(after) < 0.012, `${across(after)}`);
   assert.equal(after.height(30, 0), 6); assert.ok(Math.abs(after.height(30, 4) - 6.14) < 1e-9); assert.ok(Math.abs(after.height(30, -3.5) - 6) < 1e-9, 'its other side stays level');
+  // Surveyed 0.6 m apart: the road dipped into that strip; past 1 m between them it is a real opening.
+  assert.ok(across(step([], 3.7)) > 1); assert.ok(across(step([side], 3.7)) < 0.02, `${across(step([side], 3.7))}`); assert.ok(across(step([side], 3.4)) > 1);
 });
 
 test('the file: every line belongs to a deck, its levels run down to its pin at a road\'s grade', () => {
@@ -79,7 +84,7 @@ test('the file: every line belongs to a deck, its levels run down to its pin at 
   }
   for (const s of DECK_SIDES) assert.ok(s.decks.every(id => decks.has(id)) && s.line.length > 1);
   const near = deckEndsNear([{ line: [[0, 0], [0, 10]] }], flat)!;
-  assert.ok(near(7, 5) && near(-7, 5) && !near(8, 5) && !near(0, 18));
+  assert.equal(near(7, 5), 1); assert.equal(near(-7, 5), 1); assert.equal(near(9, 5), 0.5, 'the land grid takes over bit by bit'); assert.equal(near(11, 5), 0); assert.equal(near(0, 21), 0); assert.equal(near(300, 5), 0);
 });
 
 test('at a landed end the pavement of the street below is cut from under the bridge\'s road, and stays where the bridge stands clear', () => {
@@ -96,4 +101,9 @@ test('at a landed end the pavement of the street below is cut from under the bri
     return [Math.min(...x), Math.max(...x)].map(v => Math.round(v * 10) / 10);
   };
   assert.deepEqual(paving(false), [2, 58]); assert.deepEqual(paving(true), [2, 45]);
+});
+
+test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {
+  assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.6), 0); assert.equal(liftToGrid(3), 0);
+  for (let d = 0; d < 1; d += 0.01) assert.ok(Math.abs(liftToGrid(d + 0.01) - liftToGrid(d)) < 0.011, 'no step');
 });
