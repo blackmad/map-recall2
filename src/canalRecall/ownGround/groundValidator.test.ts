@@ -58,3 +58,12 @@ test('a triangle without width closes nothing: the step beside it is still told 
   assert.ok(steps(path) > 9);
   assert.equal(steps({ ...path, indices: [...path.indices, 0, 3, 0] }), steps(path));
 });
+
+test('two pieces folded over each other share an edge and close nothing', () => {
+  const lawn = { positions: [0, 0, 0, 5, 0, 0, 5, 10, 0, 0, 10, 0], indices: [0, 1, 2, 0, 2, 3] };
+  // The sliver 0-3-4 lies on the path's own side of its left edge.
+  const path = { positions: [5, 0, 0.11, 10, 0, 0.11, 10, 10, 0.11, 5, 10, 0.11, 5.01, 0, 0.11], indices: [0, 1, 2, 0, 2, 3] };
+  const step = (paving: typeof path) => validateGround({ lawn, paving }, [-20, -20, 20, 20]).pairs.step['paving>lawn'] ?? 0;
+  assert.ok(step(path) > 9);
+  assert.ok(step({ ...path, indices: [...path.indices, 0, 4, 3] }) > 9);
+});

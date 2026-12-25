@@ -247,11 +247,12 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   const posts = new BoxGrid(X0, Y0, W, H, G, postBox, postOf.n);
   const fT = new Ints(nM * 2), fP = new Ints(nM * 6), fZ = new Singles(nM * 6), fF = new Singles(nM * 6), fG = new Singles(nM * 6);
   type Corner = readonly [place: number, z: number, f: number, g: number];
-  // A piece without width would share its long edge with itself, and a real step there would pass for closed.
-  const face = (t: number, a: Corner, b: Corner, c: Corner): void => { if (a[0] === b[0] || b[0] === c[0] || c[0] === a[0]) return; fT.push(t); for (const q of [a, b, c]) { fP.push(q[0]); fZ.push(q[1]); fF.push(q[2]); fG.push(q[3]); } };
+  // A piece without width, or turned over where its points moved, lies on its neighbour and shares its edges: a real step there would pass for closed.
+  const folded = (a: number, b: number, c: number): boolean => a === b || b === c || c === a || (PX.a[b] - PX.a[a]) * (PY.a[c] - PY.a[a]) - (PY.a[b] - PY.a[a]) * (PX.a[c] - PX.a[a]) <= 0;
+  const face = (t: number, a: Corner, b: Corner, c: Corner): void => { if (folded(a[0], b[0], c[0])) return; fT.push(t); for (const q of [a, b, c]) { fP.push(q[0]); fZ.push(q[1]); fF.push(q[2]); fG.push(q[3]); } };
   for (let m = 0; m < nM; m++) {
     const t = mT.a[m], mask = open[m], A = m * 3;
-    if (mP.a[A] === mP.a[A + 1] || mP.a[A + 1] === mP.a[A + 2] || mP.a[A + 2] === mP.a[A]) continue;
+    if (folded(mP.a[A], mP.a[A + 1], mP.a[A + 2])) continue;
     if (!mask) { fT.push(t); for (let i = A; i < A + 3; i++) { fP.push(mP.a[i]); fZ.push(mZ.a[i]); fF.push(mF.a[i]); fG.push(mG.a[i]); } continue; }
     // Fans, one edge at a time: the first edge's pieces each keep one of the others whole.
     const corner = (i: number): Corner => [mP.a[i], mZ.a[i], mF.a[i], mG.a[i]], C = [corner(A), corner(A + 1), corner(A + 2)]; let queue: [Corner, Corner, Corner][] = [[C[0], C[1], C[2]]];
