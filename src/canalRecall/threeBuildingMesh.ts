@@ -1778,7 +1778,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       if (!layout) {
         // With the top owned here, a wall too short for a layout (a corner chamfer) is still walled, in bare wall.
         if (b.lid && b.plainLayer !== undefined && top > base + 0.01) for (const { e } of run) {
-          quads.push({ kind: 'wall-plain', e, ...(b.industrial ? { u0: 0, u1: Math.max(1, e.len / b.industrial.wallCellM), v1: 1 } : plainWallUv(e.len, base, top)), layer: b.plainLayer, accent, z0: base, z1: top, tint: [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), wallShade(e.nx, e.ny) * 255], along0: 0, along1: 1 });
+          quads.push({ kind: 'wall-plain', e, ...(b.industrial && b.industrial.kind !== 'utility' ? { u0: 0, u1: Math.max(1, e.len / b.industrial.wallCellM), v1: 1 } : plainWallUv(e.len, base, top)), layer: b.plainLayer, accent, z0: base, z1: top, tint: [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), wallShade(e.nx, e.ny) * 255], along0: 0, along1: 1 });
         }
         continue;
       }

@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Three faults the landing group's gate found in the random rides
+
+- Eleven mapped columns under a canopy stood as high as the building beside them (28 m through a deck at 4 m). A column
+  against a building now ends at the lowest raised part over it (`overM`, osmPieces.ts).
+- Transformer houses take the plain wall's own brick scale: on a wall under 5 m the brick was squeezed (check:facade-faults).
+- Pand 0363100012244416 keeps its measured dark brick; the photo read for it shows a tree, not the wall.
+
 ## Houseboats with their own cabins, roofs and heights (2026-12-24)
 
 - **Why:** David, 2026-12-24: "I'd like to get a better more realistic / varied houseboat generator". Beside photos of 64 boats taken from
