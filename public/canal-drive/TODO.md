@@ -17,7 +17,7 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The new shop interiors crash the page (P0, 2026-12-25) — HISTORY "The shared-goods shop interiors are off by default again"
 
-Off by default until rides on David's Mac finish with `?roomKit=1`. Cause unknown: log JS heap, `renderer.info.memory` and the layer's `stats` along a ride first.
+Off by default until repeated rides on David's Mac finish with `?roomKit=1`. The page runs out of its ~4 GB of JavaScript memory; the old interiors come nearly as close. The ground workers' share is cut since (HISTORY "Ground workers keep their triangles outside the JavaScript heap"); ride it again with that in.
 
 ## Street life: one street first (Claude, lane street-realism)
 

@@ -175,6 +175,7 @@ David: "don't need these controls", over the "Free ride" badge and the Exit butt
   building workers' heap 258 MB on average instead of 414. Their peak hardly moves (654 against 689 MB). Not measured on the Mac yet, so not
   a proven end to the crashes.
 - `scripts/perf/free-ride-hitches.mjs --mem` writes heaps, counts and every chunk job (key, sizes, a hash of its buildings) once a second.
+
 ## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
 
 - **Cause of the crashes on fast rides through the centre** ("V8 javascript OOM", always in a worker): all workers of a page share one heap of about
@@ -199,9 +200,10 @@ David: "don't need these controls", over the "Free ride" badge and the Exit butt
   skirts that hang down to them (`hash-cells.ts --compare`). The rest of the loss is new geometry (16 to 19 % more triangles than before 674).
 ## The shared-goods shop interiors are off by default again (2026-12-25)
 
-- **Why:** eight rides through the centre on David's Mac (M4 Pro, group 7's a7d66352aa, 117 and 88 m/s): 3 of 4 with the room kit ended in a crashed page ("Target crashed", the
-  page's own process), 0 of 4 with the triangle rooms of before. Likely, not proven, and the cause is not known: page memory was 6.5 GB before a crash while finished rides peaked at
-  7.0 and 7.3, the graphics process did not climb, the Mac was not swapping. JS heap and `renderer.info` were not sampled. Report: `room-kit/mac-crash-20261224.md` in the project files.
+- **Why:** on David's Mac (M4 Pro, group 7's a7d66352aa) 12 of 16 rides through the centre with the room kit ended in a crashed page, 0 of 6 with the triangle rooms of before.
+- **Cause:** all nine crashes that were logged are "V8 javascript OOM" in a background worker. The page and its workers share about 4 GB of JavaScript memory and peaked at 3.7 to
+  4.1 GB in every ride, old rooms included: the ground workers 2.5 to 2.9 GB, the building workers 0.8 to 1.1, the page 0.6, the shop rooms 21 MB at most. So off is a smaller
+  risk, not the cure; that is the entry on the ground workers above. Report: `room-kit/mac-crash-20261224.md` in the project files.
 - `?roomKit=1` (or `all`) turns them on; `roomKitOn()` in `roomKit/slots.ts` is the one default. The compiled cells are the same bytes either way, so no world compile is needed.
 - **Back on when** repeated rides on the Mac finish with `?roomKit=1`.
 
