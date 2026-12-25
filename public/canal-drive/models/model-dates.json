@@ -22792,8 +22792,18 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-105-115": {
-      "updatedAt": "2026-12-25T15:56:09.540Z",
-      "version": "72fcf520fd74c3e5",
+      "updatedAt": "2026-12-25T16:08:49.748Z",
+      "version": "dafe1b68cbc6b5fe",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-105-115.lod1": {
+      "updatedAt": "2026-12-25T16:07:14.940Z",
+      "version": "bc09eb307d5cd535",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-105-115.lod2": {
+      "updatedAt": "2026-12-25T16:07:17.824Z",
+      "version": "058a4124324de1f4",
       "dateSource": "asset-update"
     }
   }

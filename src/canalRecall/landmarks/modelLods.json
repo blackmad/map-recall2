@@ -20301,13 +20301,13 @@
   }
  },
  "kloveniersburgwal-105-115": {
-  "sourceHash": "72fcf520fd74c3e5",
+  "sourceHash": "dafe1b68cbc6b5fe",
   "buildVersion": 3,
   "bytes": 109496,
   "triangles": 5736,
   "far": true,
   "lod2": {
-   "sourceHash": "72fcf520fd74c3e5",
+   "sourceHash": "dafe1b68cbc6b5fe",
    "buildVersion": 6,
    "bytes": 17960,
    "triangles": 600,
