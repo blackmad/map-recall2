@@ -3,6 +3,78 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Ducks, pigeons, gulls and things on deck",
+      "text": "On a computer the canals have life on them: mallards and coots drift on the water, gulls circle over it and rest on houseboat roofs, and pigeons stand about on the squares. Houseboat decks and quays have planters, watering cans, lifebuoys and the odd garden gnome. They are free models by a dozen makers, all named on the credits page. Phones follow once we know they stay smooth.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-birds-square-before.jpg",
+          "alt": "Terrace tables on an empty square of brick",
+          "caption": "Square — Before",
+          "guard": {
+            "target": [
+              0.729,
+              0.6,
+              0.224,
+              0.151
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-square-after.jpg",
+          "alt": "The same square with a flock of pigeons on the brick",
+          "caption": "Square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-canal-before.jpg",
+          "alt": "A wide canal with a houseboat and empty water",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.309,
+              0.862,
+              0.066,
+              0.077
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-birds-canal-after.jpg",
+          "alt": "The same canal with three mallards on the water and gulls in the sky",
+          "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Hildo Krop's hands on the Joep Langebrug",
+      "text": "On the corner of the Joep Langebrug two great stone hands hold two figures: Hildo Krop's Hands of the creator, from 1940. It stands there now on its round brick base, taken from a photo scan that Kusjekusje shares on Sketchfab.",
+      "where": [
+        4.876288,
+        52.344789
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-krop-hands-before.jpg",
+          "alt": "A path beside a canal bush near the bridge, with nothing standing at the corner",
+          "caption": "Joep Langebrug — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.39,
+              0.09,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-krop-hands-after.jpg",
+          "alt": "The same path: a stone sculpture of hands holding two figures, on a round base of stone and brick",
+          "caption": "Joep Langebrug — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Trees with real branches and leaves",
       "text": "Most trees in the city have grown branches and small leaves instead of big folded green shapes. On a phone the old trees stay for now.",
       "where": [

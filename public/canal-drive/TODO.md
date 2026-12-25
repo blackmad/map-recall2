@@ -20,10 +20,15 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open `/phone-test` on a phone and press Compare (HISTORY "A speed test for a real phone"); if the ride with shop interiors holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
 ## Borrowed free models: clutter and birds (P3, 2026-12-25, thread free models)
-`?cityLife=1` (`=clutter`, `=birds`) draws free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
-and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Off until David has seen it. Re-run
+On computers; `?cityLife=1` (`=clutter`, `=birds`) elsewhere: free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
+and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Re-run
 `npm run city-life:place` after any change to the houseboats' shapes, then `cityLife.test.ts`.
-- Left: the birds (Sketchfab needs David's sign-in), frame time on a phone, David's yes or no.
+Birds, in the same list: ducks and coots drift on the water, pigeons stand on squares, gulls on houseboat roofs and circling. An animated
+file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000; at most 0.35 ms a frame on an M4 Pro.
+- Left: try it on a real phone, then turn it on there. All ducks are drakes, and nothing flaps or walks.
+- Ideas from Sketchfab's Amsterdam scenes: warm light behind only some of the windows, so that a row looks lived in; a snowy winter look
+  for the season. Neither is started.
+- The other Krop statue on the Joep Langebrug ("Nieuw leven", north-east corner) and the curved brick wall both stand on are not drawn.
 
 ## Speed (P1, 2026-12-25) — HISTORY "Shaders prepared ahead are the ones the frame draws with"
 
