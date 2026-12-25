@@ -17,7 +17,8 @@ David's ride notes 74f82954 ("what's this hanging in air?"), 96773f34, b5131096,
   the pavement the street really has. In 59 of the 291 squares 106 streets lose one, 1.5 ha. Tagged pavements stay.
 - **Streets in fuller triangles** (`fatTriangles.ts`). With the strips gone, the streets under the railway bridges are whole again, and seven of the 209 bridge
   records went over their edge ceiling on needles: earcut cuts a long street into a fan of them, and the drape only splits a needle along its length. The inside
-  edges are now flipped to the fullest triangles the corners allow, before the drape. Same outline, same corners. At the Houtmankade the needles in the asphalt went
+  edges are now flipped to the fullest triangles the corners allow, before the drape. Same outline, same corners. A road that climbs to a deck over dry land
+  keeps the old triangles, which run along the climb (fuller ones left an 11 cm step in the Gooiseweg). At the Houtmankade the needles in the asphalt went
   from 145 to 5 m²; four squares have 3 to 7 % fewer triangles.
 
 ## Slits between lawns, tooth-edged paths, and bridges in the wrong bricks (2026-12-25)
