@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Hand-read shop fronts draw as live fronts (2026-12-25)
+
+- **Why:** David on Brut de Mer: "looks weird". 291 fronts read by hand from photos (`storefrontSpecs.ts`) were drawn as a relief: flat boxes, block letters, painted glass.
+  Every other shop has had the live front (`retailFront.ts`) for months, with a lettered board, glass and a room.
+- 232 of them are live fronts now, with what the photo reading knew: frame and board colours, awning, the painted house wall (`facadeMappedColour`) and the doors to the homes
+  above (126 shops). `scripts/storefronts/build-live.ts --write` makes `storefrontLive.generated.ts`; run it after a change to the specs, the shop data or the names.
+- 59 stay a relief, each with its reason in the generated file. `?specLive=0` draws all 291 as before.
+- Changing a front changes the house around it too (window count above, bay width): the mesher lays out the wall from the front it is given.
+
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

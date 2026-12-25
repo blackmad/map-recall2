@@ -19,6 +19,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
+## Hand-read shop fronts still drawn as a relief (P2, 2026-12-25) — HISTORY "Hand-read shop fronts draw as live fronts"
+
+59 of 291, listed with their reasons at the end of `storefrontLive.generated.ts`. About 22 hang on a name: the reading and the shop data name different businesses (Mamas & Tapas against
+Viswinkel Tol), so look at the newest street photo and settle which one is there. The rest need something the live front can't draw yet: tile letters, arched signs, whole painted facades, patterns.
+An awning over one window only (NK Thai Noodles) is drawn over the whole front.
+
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).

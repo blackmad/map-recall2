@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "232 painted shop fronts became real ones",
+      "text": "Brut de Mer and 231 other shops and restaurants were flat painted boards with block letters, some without any window you could look into. They now have a proper sign, a glass door and a furnished room behind the glass, in the colours read from their street photos. Where the photo shows a door to the homes above, it stays.",
+      "where": [
+        4.892502,
+        52.355872
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-live-fronts-brut-de-mer-before.jpg",
+          "alt": "A flat cream board with blue block letters and dark painted windows",
+          "caption": "Brut de Mer, Gerard Douplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.24,
+              0.33,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-live-fronts-brut-de-mer-after.jpg",
+          "alt": "A cream house with a dark blue name board, a glass door and a lit dining room behind the window",
+          "caption": "Brut de Mer, Gerard Douplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-live-fronts-golden-thali-before.jpg",
+          "alt": "A dark red front with a green board, no name and nothing behind the glass",
+          "caption": "Golden Thali — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.33,
+              0.46,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-live-fronts-golden-thali-after.jpg",
+          "alt": "A cream front with the name Golden Thali and a lit restaurant behind the windows",
+          "caption": "Golden Thali — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
