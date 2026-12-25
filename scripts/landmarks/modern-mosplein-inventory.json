@@ -1,0 +1,246 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-mosplein",
+ "pand": "0363100012127780",
+ "brief": "scripts/landmarks/modern-mosplein-brief.md",
+ "signature": [
+  "bell-gable",
+  "porch",
+  "arched-windows",
+  "presbytery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 28.6,
+   "centre": [
+    4.9130345,
+    52.3930325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_02922",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "bell-gable",
+     "kind": "other",
+     "where": "bell gable on the roof edge",
+     "approxSizeM": [
+      2.5,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "closed bodies"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "porch on white columns with a red pediment",
+     "approxSizeM": [
+      4.95,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "closed bodies and pitched()"
+    },
+    {
+     "id": "arched-windows",
+     "kind": "other",
+     "where": "tall arched church windows",
+     "approxSizeM": [
+      1.6,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "openings with arched heads"
+    },
+    {
+     "id": "presbytery",
+     "kind": "other",
+     "where": "presbytery beside it with broad dormers",
+     "approxSizeM": [
+      12.8,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "pitched() and boxes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-3",
+   "bearing": 3,
+   "lengthM": 28.2,
+   "centre": [
+    4.913229,
+    52.3931995
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00384",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-3",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      28.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 23.1,
+   "centre": [
+    4.913232,
+    52.3930375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01037",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-93",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      23.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-182",
+   "bearing": 182,
+   "lengthM": 13.1,
+   "centre": [
+    4.9133355,
+    52.393139
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00406",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-182",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-183",
+   "bearing": 183,
+   "lengthM": 8.8,
+   "centre": [
+    4.9131605,
+    52.3929355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00410",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-183",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-273",
+   "bearing": 273,
+   "lengthM": 4.8,
+   "centre": [
+    4.9130205,
+    52.3931835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_02926",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-273",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-182",
+   "bearing": 182,
+   "lengthM": 4.6,
+   "centre": [
+    4.91306,
+    52.3929035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00411",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-182",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_06-27-54_02922",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

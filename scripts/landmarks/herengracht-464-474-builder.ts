@@ -52,6 +52,7 @@ import {stoop} from './canal-front-kit';
  */
 const C = {
   b474: 'bronze',
+  door: 'copper',
   b472: 'brick',
   b470: 'red',
   stucco: 'stone',
@@ -138,7 +139,9 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
         s: [0, 7.45],
         bands: [[99, C.b474]],
         wins: [
-          ...cells(ax474, 1.3, [[0.2, 1.45]], {...dark2(2, 1), back: C.dark}),
+          // the brown front door in the east bay, at street level (TMX7316010203-000714_pano_0001_001994)
+          {s: ax474[0], w: 1.25, y: [0.05, 1.75], o: {...DOOR(undefined, C.dark), back: C.door}},
+          ...cells(out(ax474, 0), 1.3, [[0.2, 1.45]], {...dark2(2, 1), back: C.dark}),
           ...cells(ax474, 1.3, [[2.25, 5.35], [6.65, 9.65], [10.85, 13.35]], dark2(2, 3)),
           ...cells(ax474, 1.3, [[14.75, 16.95]], dark2(2, 2)),
         ],

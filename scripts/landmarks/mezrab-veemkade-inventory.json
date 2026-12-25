@@ -4,13 +4,14 @@
  "signature": [
   "loading-bay",
   "scissor-gate",
-  "mezrab-signs"
+  "mezrab-signs",
+  "gables"
  ],
  "walls": [
   {
    "tag": "veemkade-16",
    "bearing": 16,
-   "lengthM": 10.5,
+   "lengthM": 100.2,
    "centre": [
     4.927747,
     52.375993
@@ -19,30 +20,30 @@
    "panoId": "recording_2025-06-16_08-26-12_01555",
    "capturedAt": "2025-06-16",
    "checked": true,
-   "note": "Front piece on the Veemkade wall of Pakhuis Wilhelmina (BAG 0363100012118320); the wall is the installed large recipe. Also read on recording_2025-06-16_08-26-12_01558 and the rectified wall w01-16.",
+   "note": "The whole Veemkade front of Pakhuis Wilhelmina (BAG 0363100012118320), a cut brick skin before the installed large recipe, read off one flat picture made from recording_2025-06-16_08-26-12_01545 to _01565.",
    "items": [
     {
      "id": "loading-bay",
      "kind": "window-shape",
-     "where": "576 loading bay, steel column 2 m wide from the perron to the top lintel at 9.75 m",
+     "where": "eight bays with a steel column of loading doors three storeys high, the one of Mezrab (576) among them",
      "approxSizeM": [
-      2,
-      8.7
+      2.05,
+      9.3
      ],
      "plan": "modelled",
-     "how": "buildMezrabVeemkade: steel jambs and lintel 16 cm proud, two french windows with balconets, two X-grille panels",
+     "how": "loading(): french windows with balconets, steel spandrels, lattice, glazed doors",
      "seenIn": "recording_2025-06-16_08-26-12_01555"
     },
     {
      "id": "scissor-gate",
      "kind": "balcony-ironwork",
-     "where": "folding scissor gate over glazed doors at perron level",
+     "where": "folding scissor gate over the doors of 576",
      "approxSizeM": [
-      1.76,
-      2.15
+      2.05,
+      2.7
      ],
      "plan": "modelled",
-     "how": "vertical bars and three rows of X lattice in front of recessed glass",
+     "how": "eleven bars and a row of crossed bars before the glass",
      "seenIn": "recording_2025-06-16_08-26-12_01555"
     },
     {
@@ -60,38 +61,86 @@
     {
      "id": "relieving-arch",
      "kind": "other",
-     "where": "orange brick segmental arch over the bay below the cornice",
+     "where": "orange segmental arch with brick teeth over each of the eighteen recessed bays",
      "approxSizeM": [
-      4.35,
+      4.4,
       0.9
      ],
      "plan": "modelled",
-     "how": "extruded arch band with a dark field",
+     "how": "header() in the pier sheet plus teeth on the recess",
      "seenIn": "recording_2025-06-16_08-26-12_01555"
     },
     {
      "id": "perron",
      "kind": "other",
-     "where": "raised loading quay with six steps, a glass balustrade in front of the bay and a basement light in its face",
+     "where": "loading quay 1.28 m high along two thirds of the front, steps and a glass rail at Mezrab, cellar lights in its face",
      "approxSizeM": [
-      9.7,
+      80,
       2
      ],
      "plan": "modelled",
-     "how": "concrete deck 1.1 m, steps to the east, rails",
+     "how": "concrete boxes with a stone edge, left out before 572-574",
      "seenIn": "recording_2025-06-16_08-26-12_01555"
     },
     {
      "id": "door-572-574",
      "kind": "other",
-     "where": "glazed black door right of the flag",
+     "where": "glazed black door right of the flag, at street level",
      "approxSizeM": [
-      1.6,
-      2.1
+      2.05,
+      3.5
      ],
      "plan": "modelled",
-     "how": "stone surround, black frames over glass",
+     "how": "hole with black frames",
      "seenIn": "recording_2025-06-16_08-26-12_01555"
+    },
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "two gables with a round-headed loading door, stepped corbels and stone coping",
+     "approxSizeM": [
+      5.65,
+      17.05
+     ],
+     "plan": "modelled",
+     "how": "gable()",
+     "seenIn": "recording_2025-06-16_08-26-12_01551"
+    },
+    {
+     "id": "warehouse-windows",
+     "kind": "window-shape",
+     "where": "seven bays of four small segmental-headed windows, five with a round light below",
+     "approxSizeM": [
+      0.78,
+      1.78
+     ],
+     "plan": "modelled",
+     "how": "windows()",
+     "seenIn": "recording_2025-06-16_08-26-12_01551"
+    },
+    {
+     "id": "glazed-bays",
+     "kind": "window-shape",
+     "where": "the five western bays glazed from top to bottom in white frames, reveals painted terracotta",
+     "approxSizeM": [
+      3.05,
+      9.4
+     ],
+     "plan": "modelled",
+     "how": "glassBay(), LOSDOK on the first",
+     "seenIn": "recording_2025-06-16_08-26-12_01551"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white cornice on blocks with a yellow line below",
+     "approxSizeM": [
+      80,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "three stretches between the gables",
+     "seenIn": "recording_2025-06-16_08-26-12_01551"
     }
    ]
   }

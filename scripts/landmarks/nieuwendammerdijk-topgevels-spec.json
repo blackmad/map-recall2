@@ -1,0 +1,35 @@
+{
+ "id": "nieuwendammerdijk-topgevels",
+ "name": "Nieuwendammerdijk: steep gables, 1888 to 2007",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1927,
+ "surveyedSource": "BAG pand 0363100012163347 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012163347, 0363100012220040, 0363100012158659, 0363100012163346, 0363100012097331, 0363100012113596, 0363100012166432 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6a5549",
+  "stone": "#e9e5da",
+  "sandstone": "#8b7c6c",
+  "bronze": "#33343a",
+  "frame": "#efece3",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "ochre": "#bd7b3c",
+  "green": "#3c4a43",
+  "greyBrick": "#6b6765",
+  "red": "#b0403c"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: steep gables, 1888 to 2007",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in separate volumes: a gap of 3 m between the houses of 2007 and the white front (097331) (footprints file; panoramas of 2025-09-24)."
+}

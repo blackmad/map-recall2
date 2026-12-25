@@ -116,16 +116,13 @@ a:focus-visible {
 
 .button-primary {
   color: #1f1c17;
-  background: linear-gradient(180deg, #e0ad6c, #c9844a 55%, #bd7a3c);
+  background: var(--enamel-copper-mid);
   border: 0;
-  border-radius: 8px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 12px rgba(138, 74, 24, 0.25);
-  font-family: var(--font-plaque);
+  border-radius: 6px;
+  font-family: var(--font-ui, system-ui, sans-serif);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
-.button-primary:hover { filter: brightness(1.04); }
+.button-primary:hover { background: var(--enamel-copper-hi); }
 .button-primary:active { transform: translateY(1px); }
 /* Disabled is "not yet", not "faded": full-contrast label on a dashed ghost. */
 .button-primary:disabled {
@@ -324,9 +321,9 @@ input {
 .review-plaque {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
   display: inline-flex; align-items: center; gap: 6px; max-width: 220px;
-  padding: 3px 9px 3px 3px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px;
-  background: #0b3a8c; color: #fff; white-space: nowrap; cursor: pointer;
-  font: 800 13px/1.1 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 9px 3px 3px; border-radius: 6px;
+  background: var(--enamel); color: #fff; white-space: nowrap; cursor: pointer;
+  font: 500 14px/1.1 var(--font-sign); font-stretch: condensed; letter-spacing: .04em; text-transform: uppercase;
   box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
 }
 .review-plaque-number {
@@ -356,9 +353,8 @@ input {
 }
 .area-plaque.is-above { transform: translate(-50%, calc(-100% - 6px)); }
 .area-plaque > span {
-  display: block; padding: 6px 10px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px;
-  background: #0b3a8c; color: #fff; font: 800 14px/1.1 'Barlow Condensed', sans-serif;
-  letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  display: block; padding: 6px 10px; border-radius: 6px;
+  background: var(--enamel); color: #fff; font: 500 15px/1.1 var(--font-sign); font-stretch: condensed; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
 }
 
 /* Paper tint: the CARTO light basemap is the greyest thing next to the paper chrome. Only the

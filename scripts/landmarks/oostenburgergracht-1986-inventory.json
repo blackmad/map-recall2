@@ -1,0 +1,281 @@
+{
+ "schemaVersion": 1,
+ "id": "oostenburgergracht-1986",
+ "pand": "0363100012169760",
+ "brief": "scripts/landmarks/oostenburgergracht-1986-brief.md",
+ "signature": [
+  "yellow-balconies",
+  "awning",
+  "cream-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-45",
+   "bearing": 45,
+   "lengthM": 14.5,
+   "centre": [
+    4.925471,
+    52.3680245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-315",
+   "bearing": 315,
+   "lengthM": 11.2,
+   "centre": [
+    4.925156,
+    52.3679235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-135",
+   "bearing": 135,
+   "lengthM": 9.9,
+   "centre": [
+    4.9256535,
+    52.3678905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-17-37_00024",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-135",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-315",
+   "bearing": 315,
+   "lengthM": 9.4,
+   "centre": [
+    4.925323,
+    52.367989
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-180",
+   "bearing": 180,
+   "lengthM": 8.8,
+   "centre": [
+    4.9254265,
+    52.367869
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01472",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-balconies",
+     "kind": "other",
+     "where": "wide balconies with yellow panels",
+     "approxSizeM": [
+      4.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "slabs"
+    },
+    {
+     "id": "awning",
+     "kind": "other",
+     "where": "yellow awning over the bistro",
+     "approxSizeM": [
+      8.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "closed shape"
+    },
+    {
+     "id": "cream-band",
+     "kind": "other",
+     "where": "cream band over the ground floor",
+     "approxSizeM": [
+      12,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "slab"
+    }
+   ]
+  },
+  {
+   "tag": "w06-180",
+   "bearing": 180,
+   "lengthM": 7.1,
+   "centre": [
+    4.925199,
+    52.367858
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01475",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-316",
+   "bearing": 316,
+   "lengthM": 5.1,
+   "centre": [
+    4.9253685,
+    52.368054
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-180",
+   "bearing": 180,
+   "lengthM": 4.8,
+   "centre": [
+    4.925327,
+    52.367879
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01473",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-180",
+   "bearing": 180,
+   "lengthM": 4.8,
+   "centre": [
+    4.925526,
+    52.36788
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00125",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w10-225",
+   "bearing": 225,
+   "lengthM": 4.7,
+   "centre": [
+    4.9251225,
+    52.367873
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00025",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-225",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01472",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w11-0",
+   "bearing": 0,
+   "lengthM": 4.1,
+   "centre": [
+    4.925244,
+    52.367959
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

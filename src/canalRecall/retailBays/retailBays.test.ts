@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { alongBay, bayEdge, bayLengthM, bayProblems, baysOf, clipUnitToBay, isProtectedName, modelVerdict, openBaysOf, retailBaysOn, setRetailBays, type RetailBay, type RetailBaysAllowList } from './index.js';
+import { bayFit, slipped } from './fit.js';
+import { MODEL_M_PER_DEG } from './frame.js';
 
 const origin = { lng: 4.87, lat: 52.36 }, kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
 const ll = (x: number, y: number): [number, number] => [origin.lng + x / kx, origin.lat + y / 110_540];
@@ -89,8 +91,14 @@ test('the build: anchors for hand-built models with a placement, none for chunk 
   const sc = (model: string) => ({ schema: 'retail-bays-sidecar-v1' as const, model, bays: [{ pandId: bay.pandId, a: bay.a, b: bay.b, y0: 0.35, y1: 3, depthM: 4 }] });
   const allow: RetailBaysAllowList = { models: { 'hand-row': { mode: 'open', kind: 'shop-row', why: 't' }, 'chunk-face-x': { mode: 'open', kind: 'shop-row', why: 't' } } };
   const catalogue = new Map([['hand-row', { id: 'hand-row', placement: { anchor: [4.9, 52.37] as [number, number] } }]]);
-  const { extract } = buildRetailBays([sc('hand-row'), sc('chunk-face-x')], allow, catalogue, 'x');
+  const { extract } = buildRetailBays([sc('hand-row'), sc('chunk-face-x')], allow, catalogue, 'x', [], new Map([['chunk-face-x', [4.9, 52.37] as const]]));
   assert.deepEqual(extract.anchors, { 'hand-row': [4.9, 52.37] });
+  // David 2026-12-22 (Taft): a bay is written with 110,540 m a degree, its model stands on a true metre and, for a chunk,
+  // on the tiles' datum.
+  const [hand, chunk] = extract.bays[bay.pandId];
+  assert.ok(Math.abs((hand.a[1] - 52.37) / (bay.a[1] - 52.37) - 110_540 / MODEL_M_PER_DEG) < 1e-4);
+  assert.ok(Math.abs((chunk.a[1] - hand.a[1]) * MODEL_M_PER_DEG - 0.234) < 0.01);
+  assert.deepEqual(buildRetailBays([sc('chunk-face-x')], allow, catalogue, 'x').problems.length, 1, 'no anchor: refused, not misplaced');
 });
 
 test('a bay pand with no live tenant still takes its bays, so it draws the vacant shell, not a black void (note 9990deb9)', async () => {
@@ -103,4 +111,14 @@ test('a bay pand with no live tenant still takes its bays, so it draws the vacan
     assert.equal(p.retailBays?.length, 1);
     assert.equal(p.shopTemplate, undefined);
   } finally { setRetailBays(null); setShopTemplates(null); }
+});
+
+test('a front beside its opening is a slip; a narrow or wide one, or a wall across it, is not', () => {
+  assert.ok(slipped(bayFit([[-1, -0.33], [4.29, 6]], 4.65)!), 'Taft: a gap left, wall over the right end');
+  assert.ok(!slipped(bayFit([[-1, 0], [4.65, 6]], 4.65)!));
+  assert.ok(!slipped(bayFit([[-1, -0.2], [4.85, 6]], 4.65)!), 'wider on both sides');
+  assert.equal(bayFit([[1, 3], [-1, 0], [4.65, 6]], 4.65), null);
+  assert.deepEqual(bayFit([[-1, 0], [2.28, 2.33], [2.33, 2.42], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'a post in the middle is no wall');
+  assert.deepEqual(bayFit([[-1, 0], [2.1, 2.6], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'nor is a pier between two jambs');
+  assert.ok(slipped(bayFit([[-1, -0.33], [2.28, 2.36], [4.29, 6]], 4.65)!), 'a post does not hide a slip');
 });

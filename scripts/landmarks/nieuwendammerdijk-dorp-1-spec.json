@@ -1,0 +1,32 @@
+{
+ "id": "nieuwendammerdijk-dorp-1",
+ "name": "Nieuwendammerdijk: black gable and low white houses",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1931,
+ "surveyedSource": "BAG pand 0363100012248854 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012248854, 0363100012167256, 0363100012159401, 0363100012157304, 0363100012120166 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a6452",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#56616d",
+  "green": "#36454a",
+  "red": "#9b3f35"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: black gable and low white houses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Five BAG panden in five separate volumes, 0.5 to 2 m apart (footprints file; panoramas of 2025-09-24)."
+}

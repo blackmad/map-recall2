@@ -131,8 +131,12 @@ function school(): Front {
     const p0 = PILASTERS[k] + 0.2, p1 = PILASTERS[k + 1] - 0.2, n = p1 - p0 > 5 ? 3 : 2;
     for (let j = 0; j < n; j++) { const s = p0 + (p1 - p0) * (j + 0.5) / n; for (const y of SCHOOL_FLOORS) wins.push(sash(s, 0.95, y, {depth: 0.2, frame: WFRAME, edge: 0.07, cols: 2, rows: 2})); }
   }
-  // the low hall at the north end
-  for (const s of [2.0, 4.0, 6.0, 8.0, 10.0]) wins.push(sash(s, 1.2, [1.8, 3.6], {depth: 0.18, frame: FRAME, edge: 0.06, cols: 3}));
+  // the low hall at the north end: two glazed double doors between rows of slit windows, a plain door by the school
+  // (TMX7316010203-001532_pano_0000_001619, January 2020)
+  for (const s of [0.4, 1.1, 2.4, 3.15, 3.9, 8.35, 9.05, 9.75, 11.05, 11.75]) wins.push(sash(s, 0.4, [2.2, 4.0], {depth: 0.18, frame: FRAME, edge: 0.05, cols: 1}));
+  for (const s of [5.35, 7.05]) wins.push({s, w: 1.35, y: [0.1, 3.95], o: {depth: 0.2, frame: FRAME, edge: 0.1, cols: 2, bars: [0.9, 1.7, 2.8]}});
+  wins.push({s: 12.55, w: 0.95, y: [0.1, 2.4], o: {depth: 0.12, frame: FRAME, edge: 0.06, back: FRAME}});
+  wins.push(sash(11.2, 0.9, [5.4, 7.0], {depth: 0.3, frame: FRAME, edge: 0.06, cols: 2}));
   return {
     tag: 'w02-155', a: [16.76, 27.37], b: [66.39, 3.91], n: [0.4272, 0.9042],
     segs: [{s: [0, 13.5], bands: [[99, HALL]], wins: wins.filter(w => w.s < 13.5)}, {s: [13.5, 54.9], bands: [[SCHOOL_BRICK_TOP, RED], [99, WHITE]], wins: wins.filter(w => w.s >= 13.5)}],
@@ -152,16 +156,23 @@ function school(): Front {
 // ---- w03: Gerard Doustraat ----
 function gerardDou(): Front {
   const wins: Win[] = [];
-  for (const y0 of [1.2, 4.05, 6.9, 9.75, 12.6]) for (const [s, w] of [[2.7, 1.0], [5.2, 1.1], [7.75, 0.9], [11.2, 1.8]] as Array<[number, number]>) wins.push(sash(s, w, [y0, y0 + 1.4], {depth: 0.15, frame: FRAME, edge: 0.05, cols: w > 1.5 ? 2 : 1}));
+  // a dark concrete ground storey with a garage door and two plain doors, a small window over it, then the flats
+  // (recording_2024-09-04_05-35-54_04992, 12 m off)
+  for (const y0 of [6.4, 9.45, 12.45]) for (const [s, w] of [[2.7, 1.0], [5.2, 1.1], [11.2, 1.8]] as Array<[number, number]>) wins.push(sash(s, w, [y0, y0 + 1.4], {depth: 0.15, frame: FRAME, edge: 0.05, cols: w > 1.5 ? 2 : 1}));
+  wins.push({s: 3.95, w: 3.8, y: [0.05, 4.2], o: {depth: 0.35, frame: FASCIA, edge: 0.08, cols: 2, bars: [3.3], back: DARKP}});
+  for (const [s, w] of [[8.15, 1.8], [12.2, 0.95]]) wins.push({s, w, y: [0.05, 2.5], o: {depth: 0.12, frame: FRAME, edge: 0.06, back: FRAME}});
+  // the stairwell's windows stand half a storey off the others
+  for (const y0 of [5.1, 8.15, 11.2]) wins.push(sash(8.1, 0.95, [y0, y0 + 1.2], {depth: 0.15, frame: FRAME, edge: 0.05}));
   wins.push({s: 17.0, w: 3.6, y: [0.1, 3.3], o: {depth: 0.6, frame: FASCIA, edge: 0.08, cols: 2, back: 'glass'}});
   wins.push({s: 14.4, w: 1.0, y: [0.4, 3.3], o: {...SHOP}}, {s: 19.6, w: 1.0, y: [0.4, 3.3], o: {...SHOP}});
-  for (let s = 24.5; s < 29.0; s += 1.4) wins.push({s, w: 1.1, y: [2.6, 3.4], o: {depth: 0.15, frame: WFRAME, edge: 0.05}});
+  for (const s of [24.5, 25.9]) wins.push({s, w: 1.1, y: [2.6, 3.4], o: {depth: 0.15, frame: WFRAME, edge: 0.05}});
+  for (const s of [27.45, 28.65]) wins.push({s, w: 1.05, y: [0.1, 3.3], o: {depth: 0.2, frame: WFRAME, edge: 0.1, cols: 2, bars: [0.9, 1.7, 2.5]}});
   return {
     tag: 'w03-186', a: [-13.6, 24.66], b: [15.8, 27.54], n: [-0.0975, 0.9952],
-    segs: [{s: [0, 12.8], bands: [[99, BUFF]], wins: wins.filter(w => w.s < 12.8)}, {s: [12.8, 23.1], bands: [[99, WHITE]], wins: wins.filter(w => w.s >= 12.8 && w.s < 23.1)},
+    segs: [{s: [0, 12.8], bands: [[4.6, PALE], [99, BUFF]], wins: wins.filter(w => w.s < 12.8)}, {s: [12.8, 23.1], bands: [[99, WHITE]], wins: wins.filter(w => w.s >= 12.8 && w.s < 23.1)},
       {s: [23.1, 29.54], bands: [[99, HALL]], wins: wins.filter(w => w.s >= 23.1)}],
     extra: (b: BuildingTools, F: FR) => {
-      for (const y of [5.45, 8.3, 11.15]) balcony(b, F, 10.2, 2.0, 0.8, y, {slab: WHITE, rail: IRON, slabT: 0.18, railH: 1.0, sides: true, barSpacing: 0.15});
+      for (const y of [6.3, 9.35, 12.35]) balcony(b, F, 10.9, 1.85, 0.8, y, {slab: WHITE, rail: IRON, slabT: 0.18, railH: 1.0, sides: true, barSpacing: 0.15});
       slab(b, F.f, 17.0, 3.6, 8.2, 0.35, 1.4, WHITE);                       // the supermarket canopy
       boxBand(b, F, 0.02, 12.78, 14.8, 15.0, 0.5, WHITE);                  // the flat eaves
     },

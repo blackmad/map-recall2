@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, poly, slab, type Frame} from './nearbar-kit';
-import {flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {addPolys, band, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, retailBay, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import type {Shell} from './harmoniehof-builder';
@@ -55,6 +55,7 @@ type Line = {tag: string; a: P2; b: P2; kind: Kind;
   /** row: door-group centres (four doors) */ doors?: number[];
   /** row: columns whose second floor is a canted oriel */ oriels?: number[];
   /** row: the stretch [s0, s1] the row's balcony, bands and eaves run along (absent: the whole line) */ span?: [number, number];
+  /** custom: stretches in another brick than the field ([s0, s1, colour]; default all brick) */ fields?: [number, number, Col][];
   /** custom: the openings and the trim (the southern block's fronts) */ wins?: Win[]; trim?: (b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) => void};
 
 /** Columns either side of party lines `p` (1.9 m off), in order. */
@@ -221,7 +222,8 @@ function makeFront(line: Line, surfaces: Surf[], src: Shell): Front {
   const pcs = piecesOn(line, surfaces), L = lenOf(line);
   const wins = line.kind === 'row' ? rowWins(line) : line.kind === 'tower' ? towerWins() : line.kind === 'side' ? sideWins(L) : line.wins ?? [];
   return {tag: line.tag, a: line.a, b: line.b, n: normalOf(line.a, line.b), ownEdge: true,
-    segs: [{s: [0, L], bands: [[99, C.brick]], wins}],
+    segs: line.fields ? line.fields.map(([s0, s1, c]) => ({s: [s0, s1] as [number, number], bands: [[99, c]] as [number, Col][], wins: wins.filter(w => w.s >= s0 && w.s < s1)}))
+      : [{s: [0, L], bands: [[99, C.brick]], wins}],
     extra: (bb, F0) => {
       const F = onLine(F0, line);
       if (line.kind === 'row') rowExtra(bb, F, line, pcs, src);
@@ -264,106 +266,187 @@ function mergeTowerWest(surfs: Surf[], pands: number[]): {surfaces: Surf[]; pand
  *  - Baarsjesweg 310-312 (BAG 1930): four storeys under a toothed parapet, canted three-storey oriels at both ends, window
  *    groups over shop windows, two round-arched portieken under ladder strips of proud brick courses, a row of small square
  *    attic lights, stone lintel blocks and banded jambs in the ground storey. */
-const R3: [number, number][] = [[5.5, 7.0], [8.5, 10.0], [11.3, 12.9]];
-const grp = (s: number, w: number, ys: [number, number][], cols = 3): Win[] => ys.map(y => ({s, w, y, o: TRIPLE(y[1] - y[0], cols)}));
-/** A shop window: an open retail bay (live retail, 2D sweep 2026-12-17) between the piers, its stone band and jambs kept. */
+/** The southern block's windows: thick white frames, no top lights; three lights with a wide middle one, or even lights. */
+const pane = (s: number, w: number, y: [number, number], cols = 3): Win => ({s, w, y, o: {depth: 0.14, edge: 0.11, bar: 0.1, frame: C.sash, cols,
+  ...(cols === 3 ? {colsAt: [w * 0.27, w * 0.73]} : cols === 4 ? {colsAt: [w * 0.17, w * 0.5, w * 0.83]} : {})}});
+const grp = (s: number, w: number, ys: [number, number][], cols = 3): Win[] => ys.map(y => pane(s, w, y, cols));
+/** A shop window: an open retail bay (live retail, 2D sweep 2026-12-17) between the piers. */
 const shopWin = (s: number, w: number, y: [number, number] = [0.35, 3.0]): Win => retailBay(s, w, y);
+/** Storey rows of the flat blocks and the canal front (measured on the 2021 canal panoramas against 3DBAG's roof edges) */
+const R4: [number, number][] = [[5.9, 7.5], [8.9, 10.5], [11.95, 13.55], [15.0, 16.6]], R3 = R4.slice(0, 3);
 /** The Surinamestraat row's columns (w02-207: 3.8 m pitch; s from the row's west end) */
 const STR_COLS = [1.92, 5.72, 9.52, 13.32, 17.12, 20.92, 24.72, 28.52];
-const STR_ROWS = {w1: [4.5, 7.0] as [number, number], w2: [8.6, 10.3] as [number, number], w3: [11.15, 12.8] as [number, number]};
-/** Baarsjesweg 310-312 (w03-117, s from the Surinamestraat corner; the pand from 20.45 m) */
-const B_GROUPS: [number, number][] = [[24.15, 1.4], [27.05, 2.8], [31.8, 2.7], [35.25, 2.6], [39.85, 2.6], [42.6, 1.3]];
-const B_PORTIEK = [29.45, 37.6], B_ORIEL = [21.95, 44.9];
-const B_ATTIC = [26.45, 27.65, 31.25, 32.35, 33.55, 34.69, 35.81, 39.25, 40.35];
+const STR_ROWS = {w1: [5.2, 7.0] as [number, number], w2: [8.4, 10.2] as [number, number], w3: [11.1, 12.95] as [number, number]};
+/** The canal front (s from the Surinamestraat corner; TMX7316010203-001969_pano_0000_000205 / _000207, 2021, and
+ *  -000199_pano_0002_000611, 2017): the corner block to 8.2 m with a stack of loggias at its end, the taller 1956 block to
+ *  20.45 m, then Baarsjesweg 310-312 (its two ends a little lower than the middle, B_RAISED). */
+const B_TALL = 8.23, B_OLD = 20.45, B_RAISED: [number, number] = [23.2, 44.9];
+const LOGGIA = {s: 6.98, w: 2.3, depth: 1.1, rows: [[6.0, 7.45], [9.0, 10.45], [12.05, 13.5]] as [number, number][]};
+const B_TALL_COLS = [10.2, 14.35, 18.5];
+/** window groups: centre, width, lights */
+const B_GROUPS: [number, number, number][] = [[24.75, 1.45, 2], [27.6, 2.75, 4], [32.3, 2.75, 4], [35.8, 2.75, 4], [40.5, 2.75, 4], [43.45, 1.45, 2]];
+const B_PORTIEK = [29.85, 38.1], B_ORIEL = [23.0, 45.2], B_SHOP = [25.75, 34.0, 42.2], B_SHOP_W = 4.0;
+/** the small square attic lights: a narrow pair on the low end, 2, 5 and 2 on the raised middle, one on the other low end */
+const B_ATTIC = [27.0, 28.25, 31.7, 32.9, 34.1, 35.25, 36.4, 40.0, 41.2], B_ATTIC_LOW = [21.35, 22.25, 45.75];
 
-function straatTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
-  const L = F.len;
-  // piers with stone caps between the columns, box balconies, the top-floor railing, the eaves
+/** A brick box balcony on a white slab, `w` wide at `t`, the slab's top at `y`. */
+function boxBalcony(b: BuildingTools, H: FR, t: number, w: number, y: number, out: number, brick: Col) {
+  slab(b, H.f, t, y - 0.2, w + 0.1, 0.2, out + 0.06, C.white, 0);
+  slab(b, H.f, t, y, w, 1.05, 0.22, brick, out - 0.22);
+  for (const e of [-1, 1]) slab(b, H.f, t + e * (w / 2 - 0.11), y, 0.22, 1.05, out - 0.22, brick, 0);
+  slab(b, H.f, t, y + 1.05, w + 0.1, 0.07, 0.32, C.stone, out - 0.27);
+}
+function straatTrim(b: BuildingTools, F: FR, G: (s: number) => FR) {
+  // brick piers on stone feet, under rounded stone caps, between the columns; the box balconies
   for (let i = 0; i + 1 < STR_COLS.length; i++) {
     const p = (STR_COLS[i] + STR_COLS[i + 1]) / 2, H = G(p);
-    slab(b, H.f, p, 0, 0.6, 7.2, 0.14, C.brick, 0);
-    slab(b, H.f, p, 7.2, 0.74, 0.25, 0.22, C.stone, 0);
-    slab(b, H.f, p, 7.45, 0.5, 0.2, 0.14, C.stone, 0);
+    band(b, H, p - 0.36, p + 0.36, 0, 0.7, 0.36, C.stone);
+    band(b, H, p - 0.3, p + 0.3, 0.7, 7.2, 0.28, C.brick);
+    band(b, H, p - 0.37, p + 0.37, 7.2, 7.45, 0.36, C.stone);
+    slab(b, H.f, p, 7.45, 0.56, 0.18, 0.28, C.stone, 0);
+    slab(b, H.f, p, 7.63, 0.36, 0.14, 0.2, C.stone, 0);
   }
-  for (const c of STR_COLS) {
-    const H = G(c);
-    slab(b, H.f, c, 4.05, 2.9, 0.22, 1.0, C.white, 0);
-    slab(b, H.f, c, 4.27, 2.8, 1.1, 0.22, C.brick, 0.76);
-    for (const e of [-1.29, 1.29]) slab(b, H.f, c + e, 4.27, 0.22, 1.1, 0.76, C.brick, 0);
-    slab(b, H.f, c, 5.37, 2.9, 0.07, 0.3, C.stone, 0.72);
-  }
+  for (const c of STR_COLS) boxBalcony(b, G(c), c, 2.9, 4.1, 0.95, C.brick);
+  // the top floor's terrace: a stepped brick ledge with a thin coping, its railing with brick posts, the white boxed eaves
   const R = G(15);
-  longBand(b, R, 0.2, L - 0.2, 3.6, 3.85, 0.08, C.stone);
-  longBand(b, R, 0.2, L - 0.2, 10.9, 11.08, 0.25, C.white);
-  railing(b, R, 0.3, L - 0.3, 11.08, 0.2);
-  const eaves = Math.min(...pcs.map(q => q.top));
-  longBand(b, R, 0.0, L, eaves - 0.3, eaves + 0.03, 0.55, C.white);
+  longBand(b, R, 0.1, 30.45, 10.55, 10.75, 0.2, C.brick);
+  longBand(b, R, 0.1, 30.45, 10.75, 11.0, 0.42, C.brick);
+  longBand(b, R, 0.1, 30.45, 11.0, 11.07, 0.48, C.stone);
+  railing(b, R, 0.2, 30.4, 11.07, 0.36);
+  for (const p of [0.25, 7.62, 15.22, 22.82, 30.3]) slab(b, R.f, p, 11.07, 0.3, 0.95, 0.4, C.brick, 0);
+  longBand(b, R, 0.0, 30.5, 13.32, 13.74, 0.6, C.white);
+  // the recessed stair bay beside the corner block: two box balconies, a small tiled lean-to over them
+  const S = G(31.2);
+  for (const y of [4.1, 7.6]) boxBalcony(b, S, 31.2, 1.3, y, 0.85, C.brick);
+  longBand(b, S, 30.56, 31.9, 10.75, 10.95, 0.7, C.white);
+  leanTo(b, S, 30.56, 31.9, 10.95, 11.85, 0.65);
 }
-/** The flat blocks at either end of the Surinamestraat: a stone band over the shops, a coping on the roof edge. */
-function blockTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
-  const top = Math.max(...pcs.map(q => q.top)), H = G(F.len / 2);
-  longBand(b, H, 0.1, F.len - 0.1, 3.6, 3.85, 0.08, C.stone);
-  longBand(b, H, 0.0, F.len, top - 0.12, top + 0.06, 0.1, C.stone);
+/** A small tiled slope against the wall between `y0` (the foot, `out` off it) and `y1`, with its brick cheeks. */
+function leanTo(b: BuildingTools, F: FR, s0: number, s1: number, y0: number, y1: number, out: number) {
+  addPolys(b, F.f, [{pts: [[s0, y0, out], [s1, y0, out], [s1, y1, 0], [s0, y1, 0]]}], C.roof);
+  addPolys(b, F.f, [{pts: [[s0, y0, 0], [s0, y0, out], [s0, y1, 0]]}, {pts: [[s1, y0, out], [s1, y0, 0], [s1, y1, 0]]}], C.brick);
 }
-/** A steel railing: top and bottom rails, bars every 0.12 m, `out` off the wall. */
+/** The flat blocks at either end of the Surinamestraat: a thin coping on the roof edge; the plein corner's stair bay beside the row. */
+function blockTrim(top: number, len: number, stair?: number) {
+  return (b: BuildingTools, F: FR) => {
+    longBand(b, F, 0.0, len, top - 0.1, top + 0.07, 0.08, C.stone);
+    if (stair === undefined) return;
+    for (const y of [4.1, 7.6]) boxBalcony(b, F, stair, 1.0, y, 0.7, C.brick);
+  };
+}
+/** A steel railing: top and bottom rails, bars every 0.25 m, `out` off the wall. */
 function railing(b: BuildingTools, F: FR, s0: number, s1: number, y: number, out: number, h = 0.95) {
   ledgeStrip(b, F.f, (s0 + s1) / 2, y + h - 0.05, s1 - s0, 0.05, 0.05, C.dark, out);
   ledgeStrip(b, F.f, (s0 + s1) / 2, y + 0.06, s1 - s0, 0.04, 0.04, C.dark, out);
   const n = Math.max(2, Math.round((s1 - s0) / 0.25));
-  for (let k = 0; k <= n; k++) ledgeStrip(b, F.f, s0 + (s1 - s0) * k / n, y + 0.1, 0.025, h - 0.15, 0.025, C.dark, out + 0.01);
+  for (let k = 0; k <= n; k++) ledgeStrip(b, F.f, s0 + (s1 - s0) * k / n, y + 0.1, 0.035, h - 0.15, 0.035, C.dark, out + 0.01);
 }
-function baarsTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
-  // the ground storey: stone lintel ledge with blocks, banded jambs, the portieken's brick rings
-  const H = G(33);
-  longBand(b, H, 20.5, 46.3, 3.15, 3.4, 0.1, C.stone);
-  courses(b, F, pcs, 20.5, 46.3, [...B_PORTIEK.map(p => [p - 1.3, p + 1.3] as [number, number]), [23.6, 27.3], [31.6, 35.2], [39.6, 42.7]], [0.4, 0.9, 1.4, 1.9, 2.4], 0.18, C.band);
-  // ladder strips of proud courses over the portieken
-  for (const p of B_PORTIEK) for (let y = 4.5; y < 12.1; y += 0.4) slab(b, G(p).f, p, y, 0.4, 0.2, 0.12, C.brick, 0);
-  // canted three-storey oriels at the pand's ends
+/** Proud headers (0.13 m, every 0.3 m) between two heights: the toothed course under a parapet's cap. */
+function teeth(b: BuildingTools, F: FR, s0: number, s1: number, y0: number, h: number, out: number) {
+  const n = Math.floor((s1 - s0) / 0.3), st = (s1 - s0) / n;
+  for (let k = 0; k < n; k++) slab(b, F.f, s0 + st * (k + 0.5), y0, 0.14, h, out, C.stone, 0);
+}
+function baarsTrim(b: BuildingTools, F: FR) {
+  const red: Col = 'red', at = (s: number): Frame => ({origin: ptAt(F, s), tangent: F.f.tangent, n: F.f.n});
+  // the corner block: its loggias (a glazed back wall, a brick parapet flush with the front, a thin slab edge), the roof
+  // terrace's railing; the coping at each block's own height; the rainwater pipes
+  for (const [y0, y1] of LOGGIA.rows) {
+    const f = F.f, back = -LOGGIA.depth, w = LOGGIA.w - 0.3;
+    slab(b, f, LOGGIA.s, y0 + 0.02, w, y1 - y0 - 0.12, 0.06, C.glass, back);
+    for (const t of [-w / 2 + 0.05, -w * 0.1, w * 0.22, w / 2 - 0.05]) slab(b, f, LOGGIA.s + t, y0 + 0.02, 0.1, y1 - y0 - 0.12, 0.14, C.sash, back);
+    slab(b, f, LOGGIA.s, y1 - 0.2, w, 0.1, 0.14, C.sash, back);
+    slab(b, f, LOGGIA.s, y1, LOGGIA.w + 0.1, 0.14, 0.12, C.stone, 0);
+    slab(b, f, LOGGIA.s, y0 - 0.1, LOGGIA.w + 0.1, 0.1, 0.1, C.stone, 0);
+  }
+  longBand(b, F, 0.0, B_TALL, 15.05, 15.25, 0.08, C.stone);
+  railing(b, F, 0.3, B_TALL - 0.2, 15.13, -0.02, 0.95);
+  longBand(b, F, B_TALL, B_OLD, 17.95, 18.19, 0.08, C.stone);
+  for (const s of [B_TALL + 0.22, B_OLD - 0.2]) slab(b, F.f, s, 0.3, 0.13, 17.0, 0.13, C.white, 0);
+  // the shopfronts' dark roller casing over the tall block's shops
+  slab(b, F.f, 18.5, 3.3, 3.1, 0.22, 0.2, C.dark, 0);
+  // Baarsjesweg 310-312: stone-capped toothed parapet, the middle raised over the two ends
+  const [r0, r1] = B_RAISED, end = 46.35;
+  for (const [a, e, top, o] of [[B_OLD + 0.05, r0, 17.38, 0], [r1, end, 17.38, 0], [r0, r1, 17.8, 0.14]] as [number, number, number, number][]) {
+    const K = o ? shifted(F, o) : F;
+    if (o) slab(b, F.f, (a + e) / 2, 17.0, e - a, top - 17.0, 0.14 + 0.3, red, -0.3);
+    teeth(b, K, a + 0.05, e - 0.05, top - 0.5, 0.32, 0.09);
+    longBand(b, K, a, e, top - 0.12, top + 0.06, 0.16, C.stone);
+  }
+  // the canted brick oriels at both ends: a curved stone foot, three rows of white windows, a stepped brick cap
   for (const s of B_ORIEL) {
-    const f: Frame = {origin: ptAt(G(s), s), tangent: F.f.tangent, n: F.f.n};
-    cantedBayOn(b, f, {plan: {t: 0, base: 3.0, front: 2.1, out: 0.6}, body: [4.6, 13.4],
-      windows: R3.map(([y0, y1]) => ({y0, y1, cols: 3, rows: 1, margin: 0.1, sideCols: 1, out: 0.02})),
-      bands: [{y: 4.57, h: 0.21, d: 0.04, colour: C.stone}, {y: 13.25, h: 0.18, d: 0.04, colour: C.stone}],
-      colours: {wall: C.brick, trim: C.stone, glass: C.glass, frame: C.sash}});
+    const plan = {t: 0, base: 2.1, front: 1.0, out: 0.75};
+    cantedBayOn(b, at(s), {plan, body: [5.3, 14.1],
+      windows: R3.map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.06, sideCols: 1, fw: 0.1, inset: 0.08})),
+      bands: [{y: 5.12, h: 0.2, d: 0.08, colour: C.stone}, {y: 14.1, h: 0.3, d: -0.12, colour: red}, {y: 14.4, h: 0.1, d: -0.06, colour: C.stone}],
+      corbel: {y0: 4.75, foot: 0.45, colour: C.stone},
+      colours: {wall: red, trim: C.stone, glass: C.glass, frame: C.sash}});
   }
-  // the toothed parapet: headers proud every 0.3 m under a stone cap
-  for (const q of pcs.filter(x => x.s0 > 19 && x.top > 16)) {
-    const a = Math.max(20.5, q.s0) + 0.1, e = Math.min(46.3, q.s1) - 0.1, K = shifted(F, q.off);
-    longBand(b, K, a, e, q.top - 0.12, q.top + 0.05, 0.1, C.stone);
-    for (let t = a + 0.15; t < e - 0.1; t += 0.3) slab(b, K.f, t, q.top - 0.75, 0.13, 0.4, 0.07, C.brick, 0);
+  // sill and lintel courses tying the window rows together
+  for (const [y0, y1] of R3) for (const y of [y0 - 0.16, y1 + 0.06]) for (const [s, w] of B_GROUPS) slab(b, F.f, s, y, w + 0.3, 0.1, 0.06, red, 0);
+  // the ladder strips over the portieken: a sunk dark ground read as proud headers, a brick stop at the top, the lattice at the foot
+  for (const p of B_PORTIEK) {
+    const foot = p === B_PORTIEK[1] ? 6.95 : 5.0;
+    slab(b, F.f, p, foot, 0.34, 12.1 - foot, 0.05, C.plinth, 0);
+    for (let y = foot + 0.05; y < 12.0; y += 0.3) slab(b, F.f, p, y, 0.42, 0.13, 0.15, red, 0);
+    slab(b, F.f, p, 12.1, 0.3, 0.4, 0.2, C.stone, 0);
+    slab(b, F.f, p, 4.75, 0.3, 0.25, 0.2, C.stone, 0);
   }
-  // the rounded corner and Baarsjesweg 313-314: stone band over the shops, a coping
-  const top = Math.max(...pcs.filter(q => q.s1 < 21).map(q => q.top));
-  longBand(b, G(10), 0.1, 20.4, 3.6, 3.85, 0.08, C.stone);
-  longBand(b, G(10), 0.0, 20.45, top - 0.12, top + 0.06, 0.1, C.stone);
+  lattice(b, F, B_PORTIEK[1], 0.75, 5.3, 6.9);
+  // the low left end: a brick lattice at the first floor and the louvred opening with brick fins beside the oriel's foot
+  lattice(b, F, 21.4, 1.1, 5.9, 7.3);
+  for (let k = 0; k < 4; k++) slab(b, F.f, 21.75, 2.3 + k * 0.42, 1.9, 0.16, 0.24, C.stone, 0);
+  // the ground storey: cream courses across the piers, brick rings round the portieken, flat brick arches with stone ends
+  const holes = [[20.6, 22.8] as [number, number], ...B_PORTIEK.map(p => [p - 1.12, p + 1.12] as [number, number]), ...B_SHOP.map(c => [c - B_SHOP_W / 2 - 0.05, c + B_SHOP_W / 2 + 0.05] as [number, number])];
+  courses(b, F, [], B_OLD + 0.2, end, holes, [0.45, 1.0, 1.55, 2.1], 0.26, C.band, 0.06);
+  courses(b, F, [], B_OLD + 0.2, 22.8, [], [0.45, 1.0, 1.55], 0.26, C.band, 0.06);
+  for (const c of B_SHOP) {
+    slab(b, F.f, c, 3.32, B_SHOP_W + 0.1, 0.42, 0.07, C.brick, 0);
+    for (const e of [-1, 1]) slab(b, F.f, c + e * (B_SHOP_W / 2 + 0.17), 2.75, 0.3, 1.25, 0.16, C.stone, 0);
+  }
+}
+/** A dark opening behind proud brick bars: the ventilation lattices. */
+function lattice(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number) {
+  slab(b, F.f, s, y0, w, y1 - y0, 0.06, C.dark, 0);
+  for (let y = y0 + 0.08; y < y1 - 0.1; y += 0.24) slab(b, F.f, s, y, w + 0.04, 0.11, 0.18, 'red', 0);
 }
 
 const STRAAT_LINES: Line[] = [
   // the plein end (faces W; a the north end): the curve's module (w07-276: columns 1.2 / 5.0 / 8.8 m)
   {tag: 'plein2', a: [-1.24, 39.97], b: [-2.36, 50.87], kind: 'row', cols: [1.2, 5.0, 8.8], oriels: []},
-  // the Surinamestraat (faces SSW): the five-storey 1956 block at the plein corner (0.7 m proud of the row), the row, the
-  // four-storey corner block at the Baarsjesweg (proud again)
-  {tag: 'straat-w', a: [-4.66, 55.88], b: [2.0, 59.24], kind: 'custom', trim: blockTrim, wins: [
-    ...[2.4, 4.9].flatMap(s => grp(s, 1.3, [[4.6, 6.2], [7.8, 9.3], [11.0, 12.5], [14.1, 15.6]], 2)), shopWin(3.7, 5.6)]},
+  // the Surinamestraat (faces SSW): the five-storey 1956 block at the plein corner (0.7 m proud of the row) with the recessed
+  // stair bay beside it, the row, the four-storey corner block at the Baarsjesweg (proud again)
+  {tag: 'straat-w', a: [-4.66, 55.88], b: [3.107, 59.798], kind: 'custom', trim: blockTrim(17.39, 7.46, 8.1), wins: [
+    ...[2.0, 5.2].flatMap(s => grp(s, 1.6, [[4.6, 6.2], [7.7, 9.3], [10.9, 12.5], [14.0, 15.6]], 2)), ...grp(8.1, 0.8, [[5.3, 6.9], [8.8, 10.3]], 1), shopWin(3.7, 5.6)]},
   {tag: 'straat', a: [3.34, 59.29], b: [32.19, 73.83], kind: 'custom', trim: straatTrim, wins: [
-    ...STR_COLS.flatMap(c => [...grp(c, 2.6, [STR_ROWS.w1, STR_ROWS.w2, STR_ROWS.w3]), shopWin(c, 3.0)]),
-    ...grp(31.1, 1.3, [[5.6, 7.2], [8.6, 10.0], [11.4, 12.7]], 2)]},
-  {tag: 'straat-e', a: [31.96, 74.34], b: [38.18, 77.48], kind: 'custom', trim: blockTrim, wins: [
-    ...[1.8, 4.3].flatMap(s => grp(s, 1.7, [[5.6, 7.2], [8.8, 10.2], [11.9, 13.4]], 2)), shopWin(3.0, 5.0)]},
+    ...STR_COLS.flatMap(c => [...grp(c, 2.95, [STR_ROWS.w1, STR_ROWS.w2, STR_ROWS.w3]), shopWin(c, 3.0)]),
+    ...grp(31.2, 1.0, [[5.3, 7.0], [8.8, 10.4], [12.2, 13.6]], 2)]},
+  {tag: 'straat-e', a: [31.96, 74.34], b: [38.18, 77.48], kind: 'custom', trim: blockTrim(15.16, 6.97), wins: [
+    ...[1.75, 4.45].flatMap(s => grp(s, 1.9, R3, 2)), shopWin(3.0, 5.0)]},
   // the Baarsjesweg (faces ESE; a the Surinamestraat corner)
-  {tag: 'baars', a: [38.18, 77.48], b: [59.1, 36.06], kind: 'custom', trim: baarsTrim, wins: [
-    shopWin(4.1, 5.4), ...grp(4.1, 3.0, R3), shopWin(13.0, 4.0), shopWin(18.0, 3.6), ...[11.4, 15.3, 19.0].flatMap(s => grp(s, 2.6, R3)),
-    ...B_GROUPS.flatMap(([s, w]) => grp(s, w, R3, w > 2 ? 4 : 2)),
-    ...B_ATTIC.map((s): Win => ({s, w: 0.45, y: [14.3, 14.85], o: WIN()})),
-    ...B_PORTIEK.map((s): Win => ({s, w: 2.0, y: [0.05, 3.5], o: {depth: 1.0, edge: 0, back: C.dark, reveal: C.brick}, head: {spring: 2.5, seg: 6, segmental: true, ring: {th: 0.24, out: 0.05, c: C.brick}}})),
-    shopWin(25.45, 3.4, [1.0, 3.0]), shopWin(33.4, 3.6, [1.0, 3.0]), shopWin(41.15, 3.0, [1.0, 3.0]),
+  {tag: 'baars', a: [38.18, 77.48], b: [59.1, 36.06], kind: 'custom', trim: baarsTrim, fields: [[0, B_OLD, C.brick], [B_OLD, 46.4, 'red']], wins: [
+    ...grp(2.85, 2.8, R3), {s: 3.0, w: 3.0, y: [0.05, 3.0], o: {depth: 1.2, edge: 0, back: C.dark, reveal: C.brick}},
+    ...LOGGIA.rows.map((y): Win => ({s: LOGGIA.s, w: LOGGIA.w, y, o: {depth: LOGGIA.depth, edge: 0, back: C.brick, reveal: C.brick}})),
+    pane(6.98, 2.1, [0.1, 2.9], 2),
+    ...B_TALL_COLS.flatMap(s => grp(s, 2.8, R4)),
+    shopWin(10.3, 3.0, [0.35, 3.3]), shopWin(13.8, 1.8, [0.35, 3.3]), {...pane(15.75, 1.0, [0.1, 3.3], 1)}, shopWin(18.5, 3.0, [0.35, 3.3]),
+    ...B_GROUPS.flatMap(([s, w, n]) => grp(s, w, R3, n)),
+    ...B_ATTIC.map((s): Win => ({s, w: 0.86, y: [14.75, 15.55], o: {depth: 0.14, edge: 0.17, frame: C.sash}})),
+    ...B_ATTIC_LOW.map((s): Win => ({s, w: 0.62, y: [14.65, 15.25], o: {depth: 0.14, edge: 0.13, frame: C.sash}})),
+    ...B_PORTIEK.map((s): Win => ({s, w: 1.5, y: [0.05, 3.5], o: {depth: 1.0, edge: 0, back: C.dark, reveal: 'red'}, head: {spring: 2.75, seg: 6, segmental: true, ring: {th: 0.36, out: 0.07, c: C.brick}}})),
+    ...B_SHOP.map(c => shopWin(c, B_SHOP_W, [0.35, 3.25])),
   ]},
 ];
 
 function build(b: BuildingTools, raw: Src, lines: Line[]) {
   const dd = dropDoubledWalls(raw.surfaces as Surf[], raw.surfacePand);
-  const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
+  // the register draws the Surinamestraat row's front up to 17 cm askew under uneven eaves; the windows are laid out on one line, so is the wall
+  const st = lines.find(l => l.tag === 'straat'), sn = st && normalOf(st.a, st.b), su = st && unitOf(st);
+  const straight = (p: number[]): number[] => {
+    if (!st || !sn || !su) return p;
+    const x = p[0] - st.a[0], z = p[2] - st.a[1], off = x * sn[0] + z * sn[1], s = x * su[0] + z * su[1];
+    return Math.abs(off) < 0.36 && s > -0.1 && s < 31 ? [p[0] - sn[0] * (off + 0.165), p[1] > 13 && p[1] < 13.8 ? 13.35 : p[1], p[2] - sn[1] * (off + 0.165)] : p;
+  };
+  const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)).map(straight))}));
   const split = feet.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => dd.pands[i]));
   const merged = mergeTowerWest(split.flat() as Surf[], pandOf);
   const src: Shell = {...raw, surfacePand: merged.pands, surfaces: weldTJunctions(snapAcrossPands(merged.surfaces as never, merged.pands) as never) as never};
@@ -373,8 +456,8 @@ function build(b: BuildingTools, raw: Src, lines: Line[]) {
     storey: 3.1, firstSill: 3.7, gridWin: 1.4,
     gridDefaults: {depth: 0.16, edge: 0.06, frame: C.sash},
     roofFor: () => C.roof,
-    // short pieces, step walls between roof shards, the north party wall against Hoofdweg 10
-    plain: w => w.len < 2.0 || w.yb > 2 || w.yt < 5 || (w.n[1] < -0.9 && w.cz < -67),
+    // short pieces, step walls between roof shards (not the southern block's long court wall over its low extension), the north party wall against Hoofdweg 10
+    plain: w => w.len < 2.0 || (w.yb > 2 && !(lines === STRAAT_LINES && w.len > 8 && w.yb < 6)) || w.yt < 5 || (w.n[1] < -0.9 && w.cz < -67),
   });
   flushFaces(b);
 }

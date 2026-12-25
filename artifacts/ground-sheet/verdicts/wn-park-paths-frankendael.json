@@ -1,0 +1,18 @@
+{
+ "pair": "wn-park-paths-frankendael",
+ "sheet": "/tmp/blind2-key",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "smooth grey seamless asphalt as in the photo, though drawn too dark; 2 shows cream paving slabs that are not there",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "127ef7847596cbc02da3aa69e58f7b95d512a579",
+   "after": "5015e4b89a1459f61ccf8786cd15e25ef65e93d4"
+  }
+ ],
+ "answer": "/tmp/blind2-key/answer.txt"
+}

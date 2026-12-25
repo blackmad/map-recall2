@@ -8,9 +8,9 @@ new Amsterdam residents learning the city by navigating and recalling names.
 Both surfaces (2026-09-26): **daylight paper, one copper accent, one enamel
 plaque.** The earlier all-cobalt chrome over a mostly-water map read as heavy
 blue-on-blue, so the owner retired it. Surfaces are warm paper with near-black
-ink; copper marks action and selection and nothing else; cobalt enamel stays
+ink; copper marks action and selection and nothing else; blue enamel stays
 only where it is literal — the title plaque, echoing Amsterdam's real street
-signs — and the copper Start stamp keeps its rim and rivets.
+signs, and place names.
 
 Map Quest followed the same day (TODO #28): paper dialogs, header and tiles,
 enamel kept for the Map Recall title plaque and the street plaques the map
@@ -46,14 +46,15 @@ plates at 90% over the map so the corridor stays legible.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| Enamel | `#0B3A8C` | Primary plaque fill |
-| Enamel bright | `#1450B8` | Selected / raised plaque |
-| Enamel deep | `#072861` | Shadowed plaque / shell |
+| Enamel | `#1D2877` | Primary plaque fill |
+| Enamel bright | `#2A378F` | Selected / raised plaque |
+| Enamel deep | `#151D59` | Shadowed plaque / shell |
 | Ink | `#FFFFFF` | Caps on enamel |
 | Muted ink | `rgba(255,255,255,0.72)` | Secondary copy |
 | Rivet | `#C4A35A` | Accents; tiny rivets on hero/Start only |
 | Copper | `#B87333` | Start route / primary CTA stamp |
-| Type | Barlow Condensed | Plaque titles and CTAs |
+| Sign type | Cabin, `condensed`, 420 to 500, capitals, .04em | Place names on enamel, the title plaque |
+| Type | Barlow Condensed | Other titles |
 | UI type | system / JetBrains Mono | Body and readouts |
 
 **Source of truth:** hex values live in `src/canalRecall/hudTheme.ts`
@@ -63,8 +64,8 @@ plaque/tile rules live in `src/theme/enamel-chrome.css`. Map Quest imports
 those via `src/index.css`; Canal links `css/enamel.css`. Product-local chrome
 (setup rail, quiz chips, dialogs) stays in each surface’s own sheet.
 
-**Hierarchy:** title plaque + Start stamp carry framed enamel (white rim,
-corner rivets). Choice options are paper `enamel-tile`s with a copper
+**Hierarchy:** title plaque + place names carry enamel: a plain plate, no rim
+line, no rivets. Choice options are paper `enamel-tile`s with a copper
 selected state, no rivet costume. Setup vista uses the CC0 canal photo; the legacy
 neon canvas attract screen stays hidden while setup is open.
 
@@ -74,11 +75,15 @@ plaque frames. Photographic backdrops are real CC0 (or the live map): see
 
 ## One language (rules, 2026-12-22)
 
-1. Blue enamel is a place name, and only that. Written as on the real signs: capitals and small letters, the neighbourhood small underneath.
+1. Blue enamel is a place name, and only that. Written as on the real signs (David's two photographs, 2026-12-24): open capitals at a regular weight on a plain deep-blue plate, no white line round it, the neighbourhood small at the lower right, a long name on two lines from the left.
 2. Copper is the one next thing to do (one stamp per screen) and the needle. Every other action is a quiet paper button.
 3. Barlow Condensed for names and stamps, the system sans for sentences, monospace only for numbers that tick.
 4. Text is 15 px (12 px only on a keycap); signs 22 and 28 px. Corners: 6 px controls and signs, 10 px cards. One shadow.
 5. One card, one message. A second message replaces the first.
+6. Nothing shouts: labels, buttons and tags are sentence case. No capitals, no letter-spacing, no emoji as an icon.
+
+The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` for the copper one), `.ui-numbers` and `.street-sign` in
+`css/ui.css`, and Storybook's "UI kit" shows them together. A tag on the map (dock, start) is `game/mapMarker.ts`. Use these before writing a style.
 
 ## Surfaces
 

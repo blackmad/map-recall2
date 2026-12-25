@@ -10,6 +10,55 @@
 import { hypot2 } from '../hypot2.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
+/**
+ * The feature whose footprint a building-tile feature stands on. A tower on a podium (`tower:<pand>`, towerPodium.ts)
+ * starts at the podium's roof, so it takes the podium's base: under its own outline 40 of the city's 105 stood more than
+ * 0.1 m off their building, five more than 1 m, the worst 4.3 m (pand 0363100012096613). Without its podium, its own.
+ */
+export function standsOn<F extends { properties?: Record<string, unknown> | null }>(feature: F, byId: (id: string) => F | undefined): F {
+  const p = feature.properties;
+  return typeof p?.pand === 'string' && String(p.id ?? '').startsWith('tower:') ? byId(p.pand) ?? feature : feature;
+}
+
+type Outline = { properties?: Record<string, unknown> | null; geometry?: unknown };
+/** A piece of a cut building smaller than this share of its ground pieces does not set the building's level (a sliver on a dike). */
+export const PIECE_LEVEL_SHARE = 0.1;
+/** Twice the area of an outline's outer rings, square degrees: only compared within one building. */
+function ringSizes(f: Outline): number {
+  const g = f.geometry as { type?: string; coordinates?: unknown } | null | undefined;
+  const polys = (g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : []) as Vec2[][][];
+  let total = 0;
+  for (const [ring] of polys) {
+    let twice = 0;
+    // From the first corner, so the small differences of degrees keep their digits.
+    for (let i = 1; i + 1 < (ring?.length ?? 0); i++) twice += (ring[i][0] - ring[0][0]) * (ring[i + 1][1] - ring[0][1]) - (ring[i + 1][0] - ring[0][0]) * (ring[i][1] - ring[0][1]);
+    total += Math.abs(twice);
+  }
+  return total;
+}
+
+/**
+ * The base of one piece of a building cut open for a street (`passage:<pand>:<n>`, buildingPassages.ts). Each piece on its
+ * own street level stepped the storeys and roof of 88 of the city's 457 by more than 0.3 m, the worst 3 m. The pieces
+ * standing on the ground share the highest base among those of some size, as the uncut building's front rule would
+ * (their feet drape down); a deck takes it too, but never less than its own street's, which keeps the headroom.
+ * `baseOf` is a piece's own base: undefined (relief not resident) waits, null (outside the relief) stays as it is.
+ */
+export function pieceBase<F extends Outline>(piece: F, pieces: readonly F[], baseOf: (f: F) => number | null | undefined): number | null | undefined {
+  const own = baseOf(piece);
+  if (own == null) return own;
+  const deck = (f: F): boolean => Number(f.properties?.minHeight) > 0;
+  const ground = pieces.filter(f => !deck(f)), sizes = ground.map(ringSizes), least = PIECE_LEVEL_SHARE * sizes.reduce((a, b) => a + b, 0);
+  let shared = -Infinity;
+  for (let i = 0; i < ground.length; i++) {
+    if (sizes[i] < least) continue;
+    const base = baseOf(ground[i]);
+    if (base === undefined) return undefined;
+    if (base !== null && base > shared) shared = base;
+  }
+  return shared === -Infinity ? own : deck(piece) ? Math.max(shared, own) : shared;
+}
+
 export interface BaseHeight { base: number; max: number; mean: number; samples: number }
 
 export function footprintBase(ring: readonly Vec2[], height: HeightFn): BaseHeight {

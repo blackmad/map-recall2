@@ -1,0 +1,943 @@
+{
+ "id": "waterlooplein-131",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panoramas recording_2025-06-19_03-28-47_04230, recording_2025-06-19_03-28-47_03765 (2025-06-19) and recording_2025-06-17_08-04-10_03554 (2025-06-17); not a blind count",
+ "facades": [
+  {
+   "name": "Waterlooplein (flats)",
+   "bearing": 214,
+   "photo": "recording_2025-06-19_03-28-47_04230, rectified (w03-214)",
+   "heightM": [
+    5.4,
+    16.9
+   ],
+   "rows": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "columns": 16,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_04230: casement and wide pane per flat in the grey frames; tall, boxed and square windows in the brick between them",
+     "openings": [
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 1.73
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.0
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_04230: casement and wide pane per flat in the grey frames; tall, boxed and square windows in the brick between them",
+     "openings": [
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 1.73
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.0
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_04230: casement and wide pane per flat in the grey frames; tall, boxed and square windows in the brick between them",
+     "openings": [
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 1.73
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.0
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_04230: casement and wide pane per flat in the grey frames; tall, boxed and square windows in the brick between them",
+     "openings": [
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 1.73
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.9
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.0
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The fifth storey at the west end stands above this window of the wall."
+  },
+  {
+   "name": "Houtkopersdwarsstraat (flats)",
+   "bearing": 305,
+   "photo": "recording_2025-06-19_03-28-47_03765, rectified (w01-305)",
+   "heightM": [
+    5.4,
+    16.9
+   ],
+   "rows": [
+    19,
+    19,
+    19,
+    19
+   ],
+   "columns": 19,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_03765: pairs of tall windows, one square window, four grey frames, six-sided windows at the square end",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.44
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.47
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.25
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.39
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_03765: pairs of tall windows, one square window, four grey frames, six-sided windows at the square end",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.44
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.47
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.25
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.39
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_03765: pairs of tall windows, one square window, four grey frames, six-sided windows at the square end",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.44
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.47
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.25
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.39
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_03-28-47_03765: pairs of tall windows, one square window, four grey frames, six-sided windows at the square end",
+     "openings": [
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 3.44
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.47
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "sash",
+       "w": 1.12
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.25
+      },
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.39
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The two brick towers go one storey higher than this window of the wall."
+  },
+  {
+   "name": "Jodenbreestraat (flats)",
+   "bearing": 34,
+   "photo": "recording_2025-06-17_08-04-10_03554, rectified (w02-34)",
+   "heightM": [
+    5.4,
+    16.9
+   ],
+   "rows": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "columns": 14,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03554: square, tall and boxed windows round one grey frame with two flats a storey; six-sided windows at the corner",
+     "openings": [
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.77
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.81
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03554: square, tall and boxed windows round one grey frame with two flats a storey; six-sided windows at the corner",
+     "openings": [
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.77
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.81
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03554: square, tall and boxed windows round one grey frame with two flats a storey; six-sided windows at the corner",
+     "openings": [
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.77
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.81
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03554: square, tall and boxed windows round one grey frame with two flats a storey; six-sided windows at the corner",
+     "openings": [
+      {
+       "kind": "square",
+       "w": 1.22
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.77
+      },
+      {
+       "kind": "casement",
+       "w": 0.84
+      },
+      {
+       "kind": "wide pane",
+       "w": 2.81
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "boxed window",
+       "w": 0.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "sash",
+       "w": 1.07
+      },
+      {
+       "kind": "six-sided",
+       "w": 1.0
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The studio over the middle and the fifth storey at the east end stand above this window of the wall."
+  }
+ ]
+}

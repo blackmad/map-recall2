@@ -20,21 +20,21 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ride Amsterdam — learn the city by name</title>
-<meta name="description" content="Ride Amsterdam's real canals and streets in 3D and name each one before the map gives it away. A free learning game built from open city data.">
+<meta name="description" content="Ride a bike or a boat through all of Amsterdam in 3D and name each street and canal before the map tells you. A free game that teaches you the city.">
 <link rel="canonical" href="https://rideamsterdam.nl/">
 <meta name="theme-color" content="#f4efe5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ride Amsterdam">
 <meta property="og:title" content="Ride Amsterdam — learn the city by name">
-<meta property="og:description" content="Ride a boat or a bike through a 3D Amsterdam built from open city data, and name each canal and street before the map gives it away.">
+<meta property="og:description" content="Ride a bike or a boat through all of Amsterdam in 3D and name each street and canal before the map tells you. A free game that teaches you the city.">
 <meta property="og:url" content="https://rideamsterdam.nl/">
 <meta property="og:image" content="https://rideamsterdam.nl/assets/landing/share-landing.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ride Amsterdam: a boat on the Prinsengracht beside the Westerkerk, under a blue enamel street-plaque title">
+<meta property="og:image:alt" content="Riding a bike over the Reguliersgracht in Ride Amsterdam">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ride Amsterdam — learn the city by name">
-<meta name="twitter:description" content="Ride a boat or a bike through a 3D Amsterdam built from open city data, and name each canal and street before the map gives it away.">
+<meta name="twitter:description" content="Ride a bike or a boat through all of Amsterdam in 3D and name each street and canal before the map tells you. A free game that teaches you the city.">
 <meta name="twitter:image" content="https://rideamsterdam.nl/assets/landing/share-landing.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/brand/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
@@ -44,8 +44,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="css/enamel.css" rel="stylesheet">
 <link href="css/landing-cards.css?v=20261109-g2" rel="stylesheet">
-<link rel="preload" as="image" href="assets/landing/ride-desktop.webp" type="image/webp" media="(min-width: 760px)">
-<link rel="preload" as="image" href="assets/landing/ride-phone.webp" type="image/webp" media="(max-width: 759px)">
+<link rel="preload" as="image" href="assets/landing/hero-desktop.webp" type="image/webp" media="(min-width: 760px)">
+<link rel="preload" as="image" href="assets/landing/hero-phone.webp" type="image/webp" media="(max-width: 759px)">
 <style>
 :root {
   --page: var(--day-paper);
@@ -79,45 +79,54 @@ a:hover { text-decoration-thickness: 2px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: 8px; }
 .wordmark { display: inline-flex; align-items: center; padding: calc(11.5px - .05em) calc(20px - .04em) calc(11.5px + .05em) calc(20px + .04em); font: 800 20px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-decoration: none; }
 .top nav { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 26px); }
-.top nav a { font: 700 15px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 10px 2px; }
+.top nav a { font: 700 15px/1 var(--display); color: var(--ink); text-decoration: none; padding: 10px 2px; }
 .top nav a:hover { color: var(--copper-ink); }
 
 /* Buttons: the copper Start stamp from the ride, and a quiet paper twin. */
 .stamp { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 30px 13px; border-radius: 6px;
-  font: 800 20px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: #2a1606;
-  background: linear-gradient(180deg, var(--enamel-copper-hi) 0%, var(--enamel-copper) 48%, var(--enamel-copper-deep) 100%);
-  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 20px rgba(138,85,36,.32); transition: transform 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms; }
-.stamp::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(255,244,222,.8); border-radius: 3px; pointer-events: none; }
-.stamp:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 12px 26px rgba(138,85,36,.38); text-decoration: none; }
+  font: 800 20px/1 var(--display); text-decoration: none; color: #2a1606;
+  background: var(--enamel-copper); transition: transform 160ms cubic-bezier(.2,.8,.2,1), background 160ms; }
+.stamp:hover { transform: translateY(-1px); background: var(--enamel-copper-hi); text-decoration: none; }
 .stamp svg, .quiet svg { width: 20px; height: 20px; flex: none; }
 .quiet { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 13px 24px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--raised);
-  font: 700 18px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; transition: border-color 140ms, background 140ms; }
+  font: 700 18px/1 var(--display); color: var(--ink); text-decoration: none; cursor: pointer; transition: border-color 140ms, background 140ms; }
 .quiet:hover { border-color: var(--copper); text-decoration: none; }
 button.quiet { font-family: var(--display); }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 5vw, 72px); padding-top: clamp(28px, 6vw, 76px); padding-bottom: clamp(48px, 8vw, 104px); }
-h1 { margin: 0; font: 800 clamp(3rem, 7.4vw, 5.9rem)/0.9 var(--display); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--enamel); }
-.lede { margin: 22px 0 0; max-width: var(--measure); font-size: clamp(18px, 1.6vw, 20px); color: var(--muted); text-wrap: pretty; }
-.lede strong { color: var(--ink); font-weight: 600; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.fine { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+/* Hero: the rider's own view, with the game's question asked over it. */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: end; gap: 28px clamp(28px, 5vw, 72px); min-height: min(86vh, 860px); padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(28px, 4vw, 52px); isolation: isolate; color: #fff; }
+.hero-view { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; background: #3f7cc4; }
+.hero-view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+/* The sky's own blue, deepened behind the words. */
+.hero-view::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,46,112,.72) 0%, rgba(8,46,112,.5) 28%, rgba(8,46,112,0) 56%); }
+.hero-words { align-self: center; text-shadow: 0 1px 14px rgba(6,30,76,.6); }
+.hero-words .stamp { text-shadow: none; }
+h1 { margin: 0; max-width: 9ch; font: 800 clamp(3.2rem, 8vw, 6.4rem)/0.88 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 20px 0 0; max-width: 30rem; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; text-wrap: pretty; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.fine { margin: 14px 0 0; font-size: 15px; }
+
+/* The question card, as the ride asks it. */
+.ask { padding: 20px 20px 18px; border-radius: 10px; background: var(--raised); color: var(--ink); box-shadow: 0 18px 44px rgba(12,24,48,.36); }
+.ask h2 { font-size: 27px; line-height: 1; letter-spacing: 0; }
+.ask-options { display: grid; gap: 8px; margin-top: 14px; }
+.ask-options button { min-height: 48px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--day-fill); color: var(--ink); text-align: left; font: 700 20px/1 var(--display); letter-spacing: .03em; cursor: pointer; transition: border-color 140ms, background 140ms; }
+.ask-options button:hover:not(:disabled) { border-color: var(--copper); background: var(--day-fill-hover); }
+.ask-options button:disabled { cursor: default; opacity: .55; }
+.ask-options button.right { opacity: 1; border-color: var(--copper); background: var(--day-accent-soft); }
+.ask-answer { display: grid; gap: 12px; justify-items: start; margin-top: 16px; }
+.ask-answer[hidden] { display: none; }
+.ask-answer p { margin: 0; font-size: 16px; line-height: 1.45; }
+.ask-sign { padding: 13px 24px; font: 800 26px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
 
 .shot { position: relative; }
-.frame { border-radius: 10px; overflow: hidden; background: var(--sunk); border: 1px solid var(--line-strong);
+.frame { position: relative; border-radius: 10px; overflow: hidden; background: var(--sunk); border: 1px solid var(--line-strong);
   box-shadow: 0 2px 4px rgba(31,28,23,.08), 0 24px 60px rgba(31,28,23,.22); }
-.hero .shot { padding-bottom: 7%; }
-.hero .desk { aspect-ratio: 1200 / 750; }
-.hero .desk img { width: 100%; height: 100%; object-fit: cover; }
-.hero .phone { position: absolute; right: -2%; bottom: 0; width: 25%; aspect-ratio: 390 / 844; border-radius: 18px; border: 5px solid #1f1c17; }
-.hero .phone img { width: 100%; height: 100%; object-fit: cover; }
-
 /* Sections */
 section { padding: clamp(56px, 8vw, 112px) 0; }
 .band { background: var(--raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-h2 { margin: 0; font: 800 clamp(2.1rem, 4.4vw, 3.4rem)/0.95 var(--display); letter-spacing: -0.005em; text-transform: uppercase; text-wrap: balance; }
-h3 { margin: 0; font: 800 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+h2 { margin: 0; font: 800 clamp(2.1rem, 4.4vw, 3.4rem)/0.95 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+h3 { margin: 0; font: 800 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--display); text-wrap: balance; }
 .prose { max-width: var(--measure); }
 .prose p { margin: 16px 0 0; color: var(--muted); text-wrap: pretty; }
 .prose p strong { color: var(--ink); font-weight: 600; }
@@ -130,13 +139,22 @@ h3 { margin: 0; font: 800 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--display); text-tr
 figure { margin: 0; }
 figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
-/* Ride and quiz side by side: two genuinely different ways in. */
-.ways { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); }
+/* Three ways to play. */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); }
 .way { display: flex; flex-direction: column; gap: 16px; }
 .way .frame { aspect-ratio: 16 / 10; }
 .way .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .way p { margin: 0; color: var(--muted); max-width: 32rem; }
 .way .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
+
+/* The city: one wide picture and two beside it. */
+.city { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: clamp(20px, 2.6vw, 36px); margin-top: clamp(28px, 4vw, 48px); }
+.city figure:first-child { grid-row: span 2; display: flex; flex-direction: column; }
+.city figure:first-child .frame { flex: 1; min-height: 0; }
+.city .frame { aspect-ratio: 16 / 10; }
+.city .frame img { width: 100%; height: 100%; object-fit: cover; }
+.city figcaption { font-size: 16px; line-height: 1.45; }
+.city figcaption strong { display: block; margin-bottom: 2px; font: 800 22px/1.1 var(--display); color: var(--ink); }
 
 .help { display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 24px 48px; align-items: end; }
 .help .row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -144,7 +162,7 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 footer { padding: 36px 0 max(36px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: baseline; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-footer nav a { font: 700 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 6px 0; }
+footer nav a { font: 700 15px/1 var(--display); color: var(--ink); text-decoration: none; padding: 6px 0; }
 footer nav a:hover { color: var(--copper-ink); }
 footer p { margin: 0; max-width: 46rem; }
 footer p a { color: var(--muted); }
@@ -153,27 +171,26 @@ footer p a { color: var(--muted); }
 .tours { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; }
 .tour { display: flex; flex-direction: column; gap: 6px; min-height: 76px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--raised); color: var(--ink); text-decoration: none; transition: border-color 140ms, transform 140ms; }
 .tour:hover { border-color: var(--copper); transform: translateY(-1px); text-decoration: none; }
-.tour strong { font: 800 20px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.tour strong { font: 800 20px/1 var(--display); }
 .tour small { font-size: 14px; color: var(--muted); }
 
 /* Stats strip: counted from the shipped data by scripts/landing/content-stats.ts. */
-section.stats { padding: 0 0 clamp(44px, 6vw, 80px); }
+section.stats { padding: clamp(24px, 3vw, 40px) 0 clamp(44px, 6vw, 80px); }
 .stats-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: clamp(20px, 2.6vw, 30px) 0 0; border-top: 2px solid var(--ink); }
 .stats-grid li { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0 clamp(10px, 1.4vw, 20px); border-left: 1px solid var(--line-strong); }
 .stats-grid li:first-child { border-left: 0; padding-left: 0; }
 .stat-n { font: 800 clamp(2.5rem, 4.2vw, 3.6rem)/0.9 var(--display); letter-spacing: -0.01em; color: var(--enamel); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stats-grid span { font: 700 15px/1.15 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-wrap: balance; }
+.stats-grid span { font: 700 15px/1.15 var(--display); color: var(--muted); text-wrap: balance; }
 
 /* Motion, only when the visitor allows it (the script adds .motion to <html>). */
 .motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms cubic-bezier(.2,.8,.2,1), transform 600ms cubic-bezier(.2,.8,.2,1); }
 .motion .reveal.in { opacity: 1; transform: none; }
-.stamp:active { transform: translateY(1px) scale(.985); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 3px 8px rgba(138,85,36,.3); transition-duration: 60ms; }
+.stamp:active { transform: translateY(1px) scale(.985); transition-duration: 60ms; }
 .quiet { transition: border-color 140ms, background 140ms, transform 160ms cubic-bezier(.2,.8,.2,1); }
 .quiet:hover { transform: translateY(-1px); }
 .quiet:active { transform: translateY(1px) scale(.985); background: var(--sunk); transition-duration: 60ms; }
 
 /* Video loops: laid over the still, shown only once frames are playing; the still is the poster and the fallback. */
-.hero .desk, .way .frame, .idea .frame { position: relative; } /* .hero .phone is already positioned */
 video.loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms; pointer-events: none; }
 .way video.loop { object-position: center top; }
 video.loop.on { opacity: 1; }
@@ -182,8 +199,8 @@ video.loop.on { opacity: 1; }
 .cf-launch { display: none !important; }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero .shot { max-width: 760px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+  .ways { grid-template-columns: 1fr; }
   .idea, .idea.flip { grid-template-columns: 1fr; }
   .idea.flip .prose { order: 0; }
   .help { grid-template-columns: 1fr; align-items: start; }
@@ -194,12 +211,11 @@ video.loop.on { opacity: 1; }
   body { font-size: 16px; }
   .top nav .hide-sm { display: none; }
   .wordmark { font-size: 17px; padding: calc(10.5px - .05em) calc(16px - .04em) calc(10.5px + .05em) calc(16px + .04em); }
-  .hero { padding-top: 20px; gap: 28px; }
-  .hero .shot { padding: 0; width: min(100%, 360px); margin: 0 auto; }
-  .hero .desk { display: none; }
-  .hero .phone { position: relative; right: auto; width: 100%; border-width: 6px; border-radius: 26px; box-shadow: 0 24px 60px rgba(31,28,23,.25); }
+  .hero { grid-template-columns: 1fr; align-items: start; align-content: space-between; min-height: 0; padding-top: 24px; padding-bottom: 20px; }
+  .hero-view::after { background: linear-gradient(180deg, rgba(8,46,112,.8) 0%, rgba(8,46,112,.6) 38%, rgba(8,46,112,0) 60%); }
+  .hero .ask { margin-top: 24vh; }
+  .city { grid-template-columns: 1fr; }
   .ctas > * { flex: 1 1 100%; }
-  .ways { grid-template-columns: 1fr; }
   .way .row > * { flex: 1 1 auto; }
   .help .row > * { flex: 1 1 100%; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
@@ -226,28 +242,30 @@ video.loop.on { opacity: 1; }
   <!-- A returning player's cards (G2): filled from localStorage by js/landing.bundle.js; ?landing=0 keeps it empty. -->
   <div class="wrap" id="landing-returning-slot" hidden></div>
   <div class="wrap hero">
-    <div>
-      <h1>Learn Amsterdam <em>by&nbsp;name</em></h1>
-      <p class="lede">Steer a boat or a bike through a 3D Amsterdam built from open city data. <strong>Every canal and street you pass is a question</strong>, and the map keeps the name to itself until you answer.</p>
+    <picture class="hero-view" data-loop="hero">
+      <source media="(max-width: 759px)" srcset="assets/landing/hero-phone.webp" type="image/webp">
+      <img src="assets/landing/hero-desktop.webp" width="1440" height="900" alt="The view over the handlebars of a bike on a bridge: a narrow canal between trees and old brick houses, with more bridges in the distance" fetchpriority="high">
+    </picture>
+    <div class="hero-words">
+      <h1>Learn Amsterdam by&nbsp;name</h1>
+      <p class="lede">Get on a bike or a boat and ride through the whole city in 3D. Turn into a street and the game asks which one it is. A few rides later, you know.</p>
       <div class="ctas">
-        <a class="stamp" href="/ride" data-dev-href="./">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
-          Start a ride
-        </a>
-        <a class="quiet" href="/ride?ride=free" data-dev-href="./?ride=free">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
-          Free ride
-        </a>
-        <a class="quiet" href="/quiz/" data-dev-href="../">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
-          Map quiz
-        </a>
+        <a class="stamp" href="/ride" data-dev-href="./">Start a ride</a>
       </div>
-      <p class="fine">Free, in the browser, on desktop or phone. No account needed.</p>
+      <p class="fine">Free, in your browser, on a computer or a phone. No account needed.</p>
     </div>
-    <div class="shot">
-      <div class="frame desk" data-loop="desk"><img src="assets/landing/ride-desktop.webp" width="1200" height="750" alt="Ride Amsterdam on a desktop: a boat on the Prinsengracht beside the Westerkerk tower, with a card about the Anne Frank House" fetchpriority="high"></div>
-      <div class="frame phone" data-loop="phone"><img src="assets/landing/ride-phone.webp" width="600" height="1298" alt="Ride Amsterdam on a phone: a boat on the Prinsengracht, with the on-screen steering pad"></div>
+    <!-- One question from the ride, answered here. Without JavaScript the card stays hidden. -->
+    <div class="ask" id="try" hidden>
+      <h2 id="try-title">Which canal is this?</h2>
+      <div class="ask-options" role="group" aria-labelledby="try-title">
+        <button type="button">Leidsegracht</button>
+        <button type="button" data-right>Reguliersgracht</button>
+        <button type="button">Brouwersgracht</button>
+      </div>
+      <div class="ask-answer" aria-live="polite" hidden>
+        <span class="ask-sign enamel-plaque enamel-framed">Reguliersgracht</span>
+        <p></p>
+      </div>
     </div>
   </div>
 
@@ -256,7 +274,7 @@ video.loop.on { opacity: 1; }
       <!-- content-stats:start -->
       <!-- Generated by scripts/landing/content-stats.ts from the shipped data; exact counts in data/content-stats.json. -->
       <ul class="stats-grid">
-        <li data-stat="buildingsModelled"><strong class="stat-n" data-count="1500" data-plus>1,500+</strong><span>individually modelled buildings</span></li>
+        <li data-stat="buildingsModelled"><strong class="stat-n" data-count="1800" data-plus>1,800+</strong><span>individually modelled buildings</span></li>
         <li data-stat="placesToVisit"><strong class="stat-n" data-count="430" data-plus>430+</strong><span>places to ride to</span></li>
         <li data-stat="factsToDiscover"><strong class="stat-n" data-count="8100" data-plus>8,100+</strong><span>facts to discover</span></li>
         <li data-stat="streetsAndCanals"><strong class="stat-n" data-count="5500" data-plus>5,500+</strong><span>canals and streets to name</span></li>
@@ -267,57 +285,72 @@ video.loop.on { opacity: 1; }
     </div>
   </section>
 
-  <section class="band" aria-labelledby="idea-title">
+  <section class="band" aria-labelledby="city-title">
     <div class="wrap">
-      <div class="idea reveal">
-        <div class="prose">
-          <h2 id="idea-title">Answer first. Then the map tells&nbsp;you.</h2>
-          <p>Ride along a real canal and a question card asks which one you are on. <strong>Nothing on screen gives it away:</strong> no labels on the water, no street names on the route. Pick from the choices, or type it on harder settings, and only then does the name appear.</p>
-          <p>Guessing wrong is part of it. The card tells you a little about the place, so the name has something to stick to.</p>
-        </div>
-        <figure>
-          <div class="frame"><img src="assets/landing/question-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="A question card asks which waterway the boat is on, with three choices and a no-idea button; the HUD shows only question marks"></div>
-        </figure>
+      <div class="prose">
+        <h2 id="city-title">The real city, at eye&nbsp;level</h2>
+        <p>Every street, canal and building in Amsterdam is here, built from the city’s own open data. You see it from the saddle, or from just behind the bike if you prefer.</p>
       </div>
-
-      <div class="idea flip reveal">
-        <div class="prose">
-          <h3>Wrong today, back tomorrow</h3>
-          <p>Every name you meet joins your knowledge. The ones you miss come back on a later ride, spaced out until you know them; the ones you know stop being asked.</p>
-          <p>Ride from your own address and the first routes stay close to home, then widen as the neighbourhood sticks.</p>
-        </div>
+      <div class="city reveal">
         <figure>
-          <div class="frame"><img src="assets/landing/knowledge.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The knowledge screen lists canals and streets by how well you know them"></div>
+          <div class="frame" data-loop="shops"><img src="assets/landing/shops.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Riding down the Haarlemmerdijk between rows of shops with their names over the windows"></div>
+          <figcaption><strong>Shops you’ll recognise</strong>Shopping streets show real shops under their own names, with something to see behind the glass.</figcaption>
         </figure>
-      </div>
-
-      <div class="idea reveal">
-        <div class="prose">
-          <h3>A city you will recognise</h3>
-          <p>The canals, streets and bridges come from OpenStreetMap; the buildings from the Dutch building registry and its 3D heights. Landmarks and canal houses are modelled from photographs, one by one, so the Westerkerk looks like the Westerkerk.</p>
-          <p><a href="explore.html">Explore the modelled buildings</a></p>
-        </div>
         <figure>
-          <div class="frame" data-loop="landmark"><img src="assets/landing/buildings.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Canal houses, houseboats and bridges along the Prinsengracht, seen from the boat"></div>
+          <div class="frame" data-loop="landmark"><img src="assets/landing/landmark.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Rijksmuseum with its two towers, seen from the bike across the Singelgracht"></div>
+          <figcaption><strong>Landmarks made by hand</strong>Churches, mills, museums and whole rows of houses are modelled from photographs. <a href="explore.html">See them all</a></figcaption>
+        </figure>
+        <figure>
+          <div class="frame" data-loop="boat"><img src="assets/landing/boat.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The view from behind the wheel of a small boat on the Prinsengracht, between houseboats and canal houses"></div>
+          <figcaption><strong>Boats and ferries too</strong>Swap the bike for a boat on the canals, or ride onto the ferry and cross the IJ.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="ways-title">
+  <section aria-labelledby="idea-title">
     <div class="wrap">
-      <h2 id="ways-title">Two ways in</h2>
+      <div class="idea reveal">
+        <div class="prose">
+          <h2 id="idea-title">You answer first</h2>
+          <p>When the ride asks for a name, the map keeps it to itself. Pick one of the answers, or type it once you are good at this. Then the name appears.</p>
+          <p>No idea? Say so. The game tells you, and adds a little about where the name comes from, so it has something to stick to.</p>
+        </div>
+        <figure>
+          <div class="frame"><img src="assets/landing/question.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The bike has stopped and a card asks for the name of the street, with answers to choose from"></div>
+        </figure>
+      </div>
+
+      <div class="idea flip reveal">
+        <div class="prose">
+          <h3>Missed today, back tomorrow</h3>
+          <p>Names you miss come back on a later ride, until they stick. Names you know are left alone for longer and longer.</p>
+          <p>Give your home address and the first rides stay in your own neighbourhood, then reach further as you learn it.</p>
+        </div>
+        <figure>
+          <div class="frame"><img src="assets/landing/knowledge.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The knowledge screen lists canals and streets by how well you know them"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title">Three ways to play</h2>
       <div class="ways reveal">
         <article class="way">
-          <div class="frame" data-loop="ride"><img src="assets/landing/ride-wide.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Cycling along the Prinsengracht quay in Ride Amsterdam"></div>
           <h3>Ride</h3>
-          <p>A boat on the canals or a bike on the streets, from a surprise start, your home, or wherever you are standing.</p>
-          <div class="row"><a class="stamp" href="/ride" data-dev-href="./">Start a ride</a> <a class="quiet" href="/ride?ride=free" data-dev-href="./?ride=free">Free ride</a></div>
+          <p>Go from one landmark to another, from home, or from wherever you are now, and name the streets and canals on the way.</p>
+          <div class="row"><a class="stamp" href="/ride" data-dev-href="./">Start a ride</a></div>
         </article>
         <article class="way">
-          <div class="frame"><img src="assets/landing/quiz.webp" width="1200" height="750" loading="lazy" decoding="async" alt="A map quiz round: one canal highlighted on the map of the canal ring, four names to choose from"></div>
-          <h3>Quiz</h3>
-          <p>The quick version on a flat map: one street, canal or neighbourhood at a time, name it or find it. What you learn in one counts in the other.</p>
+          <h3>Free ride</h3>
+          <p>No route and no questions. Go where you like and tap what you pass to find out what it is.</p>
+          <div class="row"><a class="quiet" href="/ride?ride=free" data-dev-href="./?ride=free">Ride freely</a></div>
+        </article>
+        <article class="way">
+          <h3>Map quiz</h3>
+          <p>The quick version, on a flat map: one street, canal or neighbourhood at a time. What you learn here counts in the ride.</p>
           <div class="row"><a class="quiet" href="/quiz/" data-dev-href="../">Open the quiz</a></div>
         </article>
       </div>
@@ -328,7 +361,7 @@ video.loop.on { opacity: 1; }
     <div class="wrap">
       <div class="prose">
         <h2 id="tours-title">Tours</h2>
-        <p>Ride a theme stop by stop, by bike. Each arrival says why the place is on the list, with its source; finish them all for a tour stamp. The stops stay a surprise until you reach them.</p>
+        <p>Follow a theme by bike, stop by stop. The stops stay a surprise until you get there, and each one tells you why it is on the list.</p>
       </div>
       <!-- Titles from public/data/extracts/amsterdam/tours.json; the ride reads ?tour=<id>. -->
       <ul class="tours reveal">
@@ -348,7 +381,7 @@ video.loop.on { opacity: 1; }
     <div class="wrap help reveal">
       <div class="prose">
         <h2 id="help-title">Spot something wrong?</h2>
-        <p>A canal with the wrong name, a bridge you can't cross, a building that doesn't look like itself, or one you'd like to see modelled next. Tell us: reports go straight to the people building it.</p>
+        <p>A wrong name, a shop that has moved, a building that doesn’t look like itself, or one you would like to see next. Reports go straight to the people building it.</p>
       </div>
       <div class="row">
         <button class="quiet" type="button" id="report-problem">Report a problem</button>
@@ -405,19 +438,31 @@ video.loop.on { opacity: 1; }
 })();
 </script>
 <script>
+// The hero's question: one answer, then the sign with the name, as in the ride.
+(function () {
+  var card = document.getElementById('try'), answer = card.querySelector('.ask-answer'), options = card.querySelectorAll('.ask-options button');
+  card.hidden = false;
+  options.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var right = button.hasAttribute('data-right');
+      options.forEach(function (b) { b.disabled = true; b.classList.toggle('right', b.hasAttribute('data-right')); });
+      answer.querySelector('p').textContent = (right ? 'Right. It' : 'This is the Reguliersgracht. It')
+        + ' is named after the Reguliers monastery, which stood close by until 1532.' + (right ? '' : ' In the game it would come back on a later ride.');
+      answer.hidden = false;
+    });
+  });
+})();
+</script>
+<script>
 // Motion: section reveals, the stats counting up, and video loops over the stills.
 // Without JS, with prefers-reduced-motion, or without IntersectionObserver the page
 // stays as authored: final numbers, every section visible, still images.
 (function () {
-  // Video loops, keyed by each frame's data-loop. Rename here at merge time.
+  // Video loops, keyed by each frame's data-loop: hero, shops, landmark, boat. Add a name here once its files are in
+  // the bucket (npm run film makes them); a frame without one keeps its still.
   // Each name is tried as <dir><name>.webm then .mp4; a missing file leaves the still.
   var LOOP_DIR = 'https://media.rideamsterdam.nl/loops/'; // R2 bucket; videos are not in git
-  var LOOPS = {
-    desk: 'ride-question',    // .hero .desk
-    phone: 'phone-ride',      // .hero .phone
-    ride: 'boat-bridge',      // "Two ways in": Ride card
-    landmark: 'intro-flight'  // "A city you will recognise"
-  };
+  var LOOPS = {};
   var FORMATS = [['webm', 'video/webm'], ['mp4', 'video/mp4']];
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');

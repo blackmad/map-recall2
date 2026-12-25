@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { cutClone, fadeClone, groundProgram, MASK_CHANNEL, NO_CUT, OPAQUE_FADE, type ShaderSource } from './groundMaterial.js';
+import { cutClone, fadeClone, groundProgram, MASK_CHANNEL, NO_CUT, OPAQUE_FADE, sinkInBoxes, SINK_BOXES, type ShaderSource } from './groundMaterial.js';
 
 /** Run a material's `onBeforeCompile` on the standard shader, as three.js does before linking. */
 function compiled(m: any): ShaderSource {
@@ -79,4 +79,18 @@ test('the flat tone and the vertex tone are one program; the choice is ownFlatFr
   assert.equal(a.uniforms.ownFlatFromVertex.value, 0);
   assert.equal(b.uniforms.ownFlatFromVertex.value, 1);
   assert.deepEqual(a.uniforms.ownFlat.value, [0.1, 0.2, 0.3]);
+});
+
+test('sinkInBoxes: keeps the ground edits, reads the shared boxes, a program of its own', () => {
+  const plain = new THREE.MeshStandardMaterial(), sunk = new THREE.MeshStandardMaterial();
+  groundProgram(plain, { ...blend, flat: 'vertex' });
+  groundProgram(sunk, { ...blend, flat: 'vertex' });
+  const boxes = { value: Array.from({ length: SINK_BOXES }, () => [1, 1, 0, 0]).flat() };
+  sinkInBoxes(sunk, boxes, 1.5);
+  const s = compiled(sunk);
+  assert.equal(s.uniforms.sinkBoxes, boxes);
+  assert.match(s.vertexShader, /transformed\.z -= 1\.50/);
+  assert.match(s.vertexShader, /vMaskUV = /);
+  assert.equal(s.fragmentShader, compiled(plain).fragmentShader);
+  assert.notEqual(sunk.customProgramCacheKey(), plain.customProgramCacheKey());
 });

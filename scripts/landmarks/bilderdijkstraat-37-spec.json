@@ -1,0 +1,25 @@
+{
+  "id": "bilderdijkstraat-37",
+  "pand": "0363100012236605",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Bilderdijkstraat 37 and on, De Clercqstraat; 38 verblijfsobjecten in the BAG",
+    "bouwjaar": 1902,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Albert Heijn store 1117 at 37H (ah.nl), Etos at 45-47 (openingstijden.nl, lettered 2025-07-31), Decathlon City at 49 (decathlon.nl); Casa has left"
+  },
+  "streetNAP": 0.5,
+  "partyWallBearings": [
+    178,
+    87,
+    176,
+    94,
+    53,
+    70
+  ],
+  "partyWallNote": "The south end and the De Clercqstraat end adjoin their neighbours; the walls of the low hall stand on the plot lines inside the block, no photo shows them.",
+  "zeroAt": [
+    4.87058,
+    52.37062
+  ]
+}

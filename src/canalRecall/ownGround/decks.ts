@@ -342,7 +342,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const humped = onSpan.filter(i => p.h[i] >= 0.25);
     if (humped.length > 2) spans = [[p.s[humped[0]], p.s[humped[humped.length - 1]]]];
   }
-  const roadWidths = onSpan.map(i => 2 * p.halfWidth[i]).sort((a, b) => a - b), width = roadWidths[roadWidths.length >> 1] ?? 2 * p.halfWidth[idx[0]];
+  const roadHalf = p.roadHalfWidth ?? p.halfWidth, roadWidths = onSpan.map(i => 2 * roadHalf[i]).sort((a, b) => a - b), width = roadWidths[roadWidths.length >> 1] ?? 2 * roadHalf[idx[0]];
   const hump = Math.max(0, ...onSpan.map(i => p.h[i])), waterM = spans.reduce((s, [a, b]) => s + Math.max(0, b - a), 0);
   const flush = isFlushDeck(deck, onSpan), material = materialOf(p.family, hint);
   const mouth = !isDryOverpass(p.id) && canalMouth(deck, flush, width, hint, widths);
@@ -375,7 +375,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
  * as grey wedges at both bridge ends (user 2026-10-16, Prinsengracht).
  */
 export function measuredDeckTop(deck: DeckSurface, height: HeightFn, across = 4, stride = 2, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, sinkPastSpan = 0): MeshArrays {
-  const m = emptyMesh(true), p = deck.profile, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
+  const m = emptyMesh(true), p = deck.profile, road = p.roadHalfWidth ?? p.halfWidth, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
   const all: number[] = [];
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) all.push(i);
   // Every `stride`-th station (1 m at 0.5 m stations): on a hump the coarser chords sag under the bands, never over them.
@@ -386,16 +386,16 @@ export function measuredDeckTop(deck: DeckSurface, height: HeightFn, across = 4,
   // Columns across, left to right: the road's half-width in `across` steps, then every ≤ 4 m out to a wider outline
   // (DeckProfile.sides, clipped by deckWidths; the same count on every row, so the grid stays regular).
   const W = (i: number): [number, number] => (widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i));
-  const sideMax = !widths ? (p.sides ? [Math.max(0, p.sides[0] - Math.max(...idx.map(i => p.halfWidth[i]))), Math.max(0, p.sides[1] - Math.max(...idx.map(i => p.halfWidth[i])))] : [0, 0])
-    : [0, 1].map(k => Math.max(0, ...idx.map(i => W(i)[k] - p.halfWidth[i])));
-  const maxRoadW = Math.max(...idx.map(i => { const [hl, hr] = W(i), hw = p.halfWidth[i]; return Math.min(hw, hl) + Math.min(hw, hr); }));
+  const sideMax = !widths ? (p.sides ? [Math.max(0, p.sides[0] - Math.max(...idx.map(i => road[i]))), Math.max(0, p.sides[1] - Math.max(...idx.map(i => road[i])))] : [0, 0])
+    : [0, 1].map(k => Math.max(0, ...idx.map(i => W(i)[k] - road[i])));
+  const maxRoadW = Math.max(...idx.map(i => { const [hl, hr] = W(i), hw = road[i]; return Math.min(hw, hl) + Math.min(hw, hr); }));
   const A = Math.max(2, across, across >= 4 ? Math.ceil(maxRoadW / FLAT_TOP_EDGE_M) : 0);
   const stepExtra = across >= 4 ? FLAT_TOP_EDGE_M / 2 : 4;
   const extra = sideMax.map(w => (w > 0.01 ? Math.ceil(w / stepExtra) : 0));
   const J = A + extra[0] + extra[1], base = m.positions.length / 3;
   for (const i of idx) {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
-    const nx = -dy / l, ny = dx / l, hw = p.halfWidth[i], [hl, hr] = W(i);
+    const nx = -dy / l, ny = dx / l, hw = road[i], [hl, hr] = W(i);
     // The road's part, clipped where deckWidths (with the street bands) draws narrower than the road's half-width.
     const cl = Math.min(hw, hl), cr = Math.min(hw, hr);
     for (let j = 0; j <= J; j++) {
@@ -740,7 +740,7 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
 /** An edge of a flat top's triangles at most, metres (flatDeckBody's drapeTriangles). */
 const FLAT_TOP_EDGE_M = 3;
 /** How far under the riding surface a top with paving on every side lies: out of sight, and under any chord of the road. */
-const COVERED_DEEP_M = 0.18;
+export const COVERED_DEEP_M = 0.18;
 /**
  * Decks whose top stays at its own level. OSM7377715 (Coentunnelcircuit): the paving on it is a raised pavement 14 cm over
  * the top, so nothing grey shows; sunk, the grass of the bank beside it came through the top (check:viaducts' edge faults).
@@ -749,8 +749,29 @@ export const TOP_KEPT: ReadonlySet<string> = new Set(['OSM7377715']);
 type CrossTest = (x: number, y: number) => boolean;
 /** A drawn street within this far under the riding surface lies on the deck (not in an underpass below it). */
 const DRAWN_STREET_M = 0.25;
-/** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink under STREET_OVER_TOP_M (0.25 m). */
+/** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink within STREET_OVER_TOP_M (0.33 m). */
 const MAX_DEFICIT_M = 0.15;
+/** The deepest a corner of a top goes under the riding surface: over STREET_OVER_TOP_M (0.25 m) the street reads as another level. */
+const MAX_TOP_SINK_M = 0.24;
+/**
+ * Between its corners a top's triangle is a straight chord, and the street on the side of a narrow hump is a hollow under
+ * it: the corners lay under the street, the grey between them up to 20 cm over the bricks (12.5 m² on OSM7039534,
+ * 52.351181, 4.999131). The corners of such a triangle go down by what its middle stands over the street.
+ */
+function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): void {
+  const P = top.positions, I = top.indices, down = new Map<number, number>();
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3];
+    let over = 0;
+    for (const [u, v] of [[1 / 3, 1 / 3], [0.5, 0], [0, 0.5], [0.5, 0.5]] as const) {
+      const w = 1 - u - v, x = P[a] * w + P[b] * u + P[c] * v, y = P[a + 1] * w + P[b + 1] * u + P[c + 1] * v, street = drawn(x, y);
+      if (street === -Infinity || street < height(x, y) - DRAWN_STREET_M) continue;
+      over = Math.max(over, P[a + 2] * w + P[b + 2] * u + P[c + 2] * v - street + 0.01);
+    }
+    if (over > 0.01) for (const v of [a, b, c]) down.set(v, Math.max(down.get(v) ?? 0, over));
+  }
+  for (const [v, d] of down) P[v + 2] = Math.min(P[v + 2], Math.max(P[v + 2] - d, height(P[v], P[v + 1]) - MAX_TOP_SINK_M));
+}
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
  * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
@@ -760,7 +781,7 @@ const MAX_DEFICIT_M = 0.15;
  * corner over it. Where paving lies on every side it goes COVERED_DEEP_M down, and where `drawn` shows the street itself
  * sits lower than the riding surface it sinks further by that deficit (up to MAX_DEFICIT_M).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn, /** Also under the street between the corners (sinkUnderChords): not on a deck over dry land, whose end it pulled 7 to 14 cm under the road that meets it (Overschiestraat 52.343444, 4.840884). */ chords = true): number {
   let n = 0;
   const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
@@ -797,6 +818,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
+  if (drawn && chords) sinkUnderChords(top, height, drawn);
   return n;
 }
 
@@ -1028,20 +1050,63 @@ const FLAT_FREEBOARD_M = 1.8;
  * e2e 2026-10-14). The quay walls skip shores in here.
  */
 export function underDeck(decks: readonly DeckSurface[], inset = 1.5, pad = 2): (x: number, y: number) => boolean {
+  const over = deckOver(decks, inset, pad);
+  return (x, y) => !!over(x, y);
+}
+
+/**
+ * Under a beam bridge's deck, a shore across the bridge's axis (n: its normal) is the bank the deck lands on: its wall is
+ * seen beside and under the slab (Prins Hendrikkade, BRU0486: 8 m of sky there). A shore along the axis is where the
+ * extract's water stops at the bridge's face, and an arch bridge's kit has its own abutments.
+ */
+export function bankUnderDeck(decks: readonly DeckSurface[]): (x: number, y: number, nx: number, ny: number) => boolean {
+  const over = deckOver(decks, 1.5, 2);
+  return (x, y, nx, ny) => { const o = over(x, y); return !!o && o.deck.profile.family !== 'masonry-arch' && Math.abs(nx * o.axis[0] + ny * o.axis[1]) > BANK_ACROSS_MIN; };
+}
+/** Within 45 degrees of square to the bridge. */
+const BANK_ACROSS_MIN = Math.SQRT1_2;
+
+/** The deck whose corridor over the water (see underDeck) holds a point, and its unit axis there. */
+function deckOver(decks: readonly DeckSurface[], inset: number, pad: number): (x: number, y: number) => { deck: DeckSurface; axis: Vec2 } | null {
   const boxes = decks.map(d => d.profile.bbox);
   return (x, y) => {
     for (let k = 0; k < decks.length; k++) {
       const b = boxes[k];
       if (x < b[0] - 30 || x > b[2] + 30 || y < b[1] - 30 || y > b[3] + 30) continue;
-      const p = decks[k].profile, ext = p.water ?? p.deck;
+      // The bridge itself: its ramps (surface.ts rampEnds) are ground, and the quay goes on beside them.
+      const p = decks[k].profile, core = p.ramped ? p.core : undefined, ext = p.water ?? core ?? p.deck;
       let best = -1, bd = Infinity;
       for (let i = 0; i < p.s.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < bd) { bd = d; best = i; } }
       if (best < 0 || p.s[best] < ext[0] + inset || p.s[best] > ext[1] - inset) continue;
       // Which side of the road line, and that side's half-width (DeckProfile.sides).
-      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [hl, hr] = sideWidths(p, best);
-      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return true;
+      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [wl, wr] = sideWidths(p, best);
+      // A ramp takes the bridge's surveyed width over its first station; the terrace beside it kept no quay (Doelensluis).
+      const ramp = core && (p.s[best] < core[0] || p.s[best] > core[1]), hl = ramp ? Math.min(wl, p.halfWidth[best]) : wl, hr = ramp ? Math.min(wr, p.halfWidth[best]) : wr;
+      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return { deck: decks[k], axis: [dx / l, dy / l] };
     }
-    return false;
+    return null;
+  };
+}
+
+/** The widest deck a canal is followed under, m (Torensluis is 42 m wide). */
+export const DECK_ACROSS_MAX_M = 60;
+
+/**
+ * What to do with a quay wall under a bridge: `false` draws it whole (not under a deck), `true` leaves it out (the
+ * canal goes on behind it: a shore the water polygons drew across the canal at the bridge's face), 'under' draws it up
+ * into the deck. `underDeck` alone left out every shore in the corridor, real banks too: where the bridge's own
+ * abutment stands further in, the sky showed under its edge (BRU0096, Prinsengracht at the Leidsegracht, 2026-12-23).
+ */
+export function quayUnderDeck(under: (x: number, y: number) => boolean, overWater: (x: number, y: number) => boolean): (x: number, y: number, nx: number, ny: number) => boolean | 'under' {
+  return (x, y, nx, ny) => {
+    if (!under(x, y)) return false;
+    // The first metre is the shore's own ragged line.
+    for (let d = 1.5; d <= DECK_ACROSS_MAX_M; d++) {
+      const px = x + nx * d, py = y + ny * d;
+      if (overWater(px, py)) return true;
+      if (!under(px, py)) return overWater(px + nx * 1.5, py + ny * 1.5) ? true : 'under';
+    }
+    return 'under';
   };
 }
 

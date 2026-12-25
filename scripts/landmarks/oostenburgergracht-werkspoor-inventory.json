@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "oostenburgergracht-werkspoor",
+ "pand": "0363100012253740",
+ "brief": "scripts/landmarks/oostenburgergracht-werkspoor-brief.md",
+ "signature": [
+  "stepped-gables",
+  "yellow-bands",
+  "company-name",
+  "wall-anchors",
+  "red-shutters",
+  "pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 49.7,
+   "centre": [
+    4.923711,
+    52.3682815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01437",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "stepped-gables",
+     "kind": "other",
+     "where": "three stepped gables with stone caps",
+     "approxSizeM": [
+      9.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "closed shapes"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "bands of yellow brick between the windows",
+     "approxSizeM": [
+      16.5,
+      0.18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "strips"
+    },
+    {
+     "id": "company-name",
+     "kind": "other",
+     "where": "the company name in dark letters on the white frieze",
+     "approxSizeM": [
+      13,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "wallLetters"
+    },
+    {
+     "id": "wall-anchors",
+     "kind": "other",
+     "where": "forked iron wall anchors",
+     "approxSizeM": [
+      0.5,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "closed strips"
+    },
+    {
+     "id": "red-shutters",
+     "kind": "other",
+     "where": "dark red shutters beside the windows of the long house",
+     "approxSizeM": [
+      0.5,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "slabs"
+    },
+    {
+     "id": "pediment",
+     "kind": "other",
+     "where": "white pediment over the arched door",
+     "approxSizeM": [
+      9.9,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "extrude"
+    }
+   ]
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 44.4,
+   "centre": [
+    4.9238245,
+    52.368361
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 11.7,
+   "centre": [
+    4.9233725,
+    52.368453
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_01257",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-314",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-315",
+   "bearing": 315,
+   "lengthM": 10.2,
+   "centre": [
+    4.924162,
+    52.3682965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_01347",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-29",
+   "bearing": 29,
+   "lengthM": 9,
+   "centre": [
+    4.9235,
+    52.3684965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-214",
+   "bearing": 214,
+   "lengthM": 5,
+   "centre": [
+    4.9233595,
+    52.3684005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00051",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-214",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01437",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

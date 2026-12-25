@@ -38,7 +38,8 @@ export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
   // Lane shop-bikes-perp (David 2026-11-16: "bikes should face perpendicular to the storefront"): the baked omafiets
   // parked nose to the wall at about 0.6 m, ~15 % backed in, yaw within 8 degrees, hoops across the pavement between
   // pairs, either side of the door; it needs 2.5 m of pavement (the bike's 2.06 m, the 0.15 m gap and 0.3 m to the
-  // kerb). On a narrower pavement (1-2.5 m) the a8fffae34 row: side-on, evenly along each run at about 0.65 m in two
+  // kerb). On a narrower pavement (1-2.5 m) side-on, evenly along each run at about 1.3 m (596f6b58 "too many bikes": at 0.65 m
+  // three 2 m bikes overlapped at any point and the row read as a heap), at most four, in two
   // staggered lines; under 1 m none. Behind each window one standing on the riser and, where it fits, one hung above
   // (side-on, as shops display them).
   // Lane retail-bays-e: the side-on row stands 0.47 m out (was 0.41), so a turned bike's bars clear the end posts and the
@@ -47,7 +48,7 @@ export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
   bike: {
     outside: [
       { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.14, stand: 'hoops', max: 6, minDepthM: 2.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3 } },
-      { props: [{ prop: 'bike', weight: 1 }], pitchM: 0.65, y: 0.47, yAlt: 0.12, yawJitter: 0.07, stand: 'hoops', max: 8, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 2.5 },
+      { props: [{ prop: 'bike', weight: 1 }], pitchM: 1.3, y: 0.47, yAlt: 0.12, yawJitter: 0.07, stand: 'hoops', max: 4, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 2.5 },
     ],
     inside: [
       { prop: 'windowBike', count: [1, 1], depth: [0.5, 1.4], yawJitter: 0.2, z: 0.25, mirror: 0.5 },

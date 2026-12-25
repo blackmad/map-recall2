@@ -2,8 +2,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { setHiddenSelect } from './helpers';
 
 // Free Ride (src/canalRecall/game/freeRide.ts, freeRideRuntime.ts): chosen on
-// the setup screen, no route and no questions, markers over nearby places, a
-// tap opens the card, Exit returns to setup.
+// the setup screen, no route and no questions, markers over nearby places, facts that open by themselves, a
+// tap opens the card, Route setup (pause card, or settings on a phone) ends it.
 
 type FreeRideGame = {
   state: number;
@@ -13,7 +13,6 @@ type FreeRideGame = {
   viewport: { width: number };
   canvas: HTMLCanvasElement;
   _landmarkNotice: { id: string; name: string } | null;
-  _landmarkCloseBounds: { x: number; y: number; w: number; h: number } | null;
   _freeRideNearby?: Array<{ key: string; name: string }>;
   _freeRideMarkers?: Array<{ key: string; box: { x: number; y: number; w: number; h: number } }>;
 };
@@ -37,8 +36,8 @@ async function pagePoint(page: Page, which: 'marker' | 'close'): Promise<{ x: nu
     const rect = g.canvas.getBoundingClientRect();
     const scale = rect.width / g.viewport.width;
     if (target === 'close') {
-      const b = g._landmarkCloseBounds;
-      return b ? { x: rect.left + (b.x + b.w / 2) * scale, y: rect.top + (b.y + b.h / 2) * scale } : null;
+      const b = document.querySelector('#notice-card .notice-close')?.getBoundingClientRect();
+      return b ? { x: b.left + b.width / 2, y: b.top + b.height / 2 } : null;
     }
     const marker = g._freeRideMarkers?.[0];
     if (!marker) return null;
@@ -48,7 +47,7 @@ async function pagePoint(page: Page, which: 'marker' | 'close'): Promise<{ x: nu
   }, which);
 }
 
-test('free ride: ride without questions, tap a marker for its card, close it, exit to setup', async ({ page }) => {
+test('free ride: ride without questions, tap a marker for its card, close it, leave from the pause card', async ({ page }) => {
   await page.addInitScript(() => {
     let seed = 0x5eed1234;
     Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; };
@@ -71,7 +70,7 @@ test('free ride: ride without questions, tap a marker for its card, close it, ex
   const started = await game(page);
   expect(started.freeRide).toBe(true);
   expect(started.route).toBe(0);
-  await expect(page.locator('#free-ride-bar')).toBeVisible();
+  await expect(page.locator('#free-ride-bar, #free-ride-exit')).toHaveCount(0);
 
   // Ride a few seconds. Nothing is asked, however many streets go by.
   await page.locator('#gameCanvas').focus();
@@ -101,9 +100,8 @@ test('free ride: ride without questions, tap a marker for its card, close it, ex
   let marker: Awaited<ReturnType<typeof pagePoint>> = null;
   await expect.poll(async () => (marker = await pagePoint(page, 'marker')) !== null, { timeout: 20_000 }).toBe(true);
   await page.mouse.click(marker!.x, marker!.y);
-  await expect.poll(async () => (await game(page)).notice, { timeout: 5_000 }).not.toBeNull();
-  const opened = (await game(page)).notice!;
-  expect(opened.toLowerCase()).toContain(marker!.name!.toLowerCase().slice(0, 6));
+  // A fact card may be up already by itself; the tapped place takes its spot.
+  await expect.poll(async () => (await game(page)).notice?.toLowerCase() ?? '', { timeout: 5_000 }).toContain(marker!.name!.toLowerCase().slice(0, 6));
 
   // Its close corner puts it away.
   await expect.poll(() => pagePoint(page, 'close')).not.toBeNull();
@@ -111,13 +109,81 @@ test('free ride: ride without questions, tap a marker for its card, close it, ex
   await page.mouse.click(close!.x, close!.y);
   await expect.poll(async () => (await game(page)).notice).toBeNull();
 
-  // Exit returns to the setup screen and ends the free ride.
-  await page.locator('#free-ride-exit').click();
+  // Two ways out, as on any ride. A phone has no P key: a tap on the map brings the gear, and settings has Route setup.
+  if (test.info().project.name === 'desktop') {
+    await page.keyboard.press('KeyP');
+    await page.locator('#pause-card [data-pause-action="route"]').click();
+  } else {
+    // The gear goes away again after a few seconds, which a loaded test machine can miss: then tap once more, as a rider would.
+    await expect(async () => {
+      await page.touchscreen.tap(page.viewportSize()!.width / 2, page.viewportSize()!.height * 0.35);
+      await page.locator('#open-settings').click({ timeout: 4_000 });
+    }).toPass({ timeout: 60_000 });
+    await page.locator('#settings-panel').getByRole('button', { name: 'Route setup' }).click();
+  }
   await expect(page.locator('#route-card')).toBeVisible();
   const after = await game(page);
   expect(after.freeRide).toBe(false);
-  await expect(page.locator('#free-ride-bar')).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+// David 2026-12-23: "free ride should show trivia". Facts, never questions; the clock is stepped because software
+// graphics ride at a crawl.
+test('free ride tells the street\'s name and the place ahead by itself, and lets a card go once left behind', async ({ page }) => {
+  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  await page.goto('/canal-drive/');
+  await page.waitForFunction(() => !!(window as any).canalRecallGame?._overlay && !!document.querySelector('#route-card'));
+  await page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    g._overlay.store.patchPrefs({ travelMode: 'car', viewMode: 'chase' }, g._overlayZoom());
+    g._jumpToPlace({ name: 'Prinsengracht', lat: 52.3741, lng: 4.8840 });
+  });
+  await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
+  const ride = (dx: number, dy: number) => page.evaluate(([x, y]) => {
+    const g = (window as any).canalRecallGame;
+    const road = g.track.getNearestRoad(g.player.x + x, g.player.y + y);
+    Object.assign(g.player, { x: road.x, y: road.y, speed: 0 });
+  }, [dx, dy]);
+  const pass = (seconds: number) => page.evaluate(limit => {
+    const g = (window as any).canalRecallGame, seen: Array<string | null> = [];
+    for (let t = 0; t < limit; t += 0.1) {
+      g.raceTime += 0.1; g._updateLandmarks(0.1);
+      const now = g._landmarkNotice ? `${g._landmarkNoticeSource}:${g._landmarkNotice.name}` : null;
+      if (seen.at(-1) !== now) seen.push(now);
+    }
+    return { seen, quiz: g.quizPromptName as string };
+  }, seconds);
+  // On the Prinsengracht, 50 m short of the Westerkerk.
+  await page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    const church = g.landmarks.find((l: { name: string }) => /^westerkerk$/i.test(l.name));
+    const road = g.track.getNearestRoad(church.x - 60, church.y + 200);
+    const ahead = Math.cos(road.angle) * (church.x - road.x) + Math.sin(road.angle) * (church.y - road.y) >= 0;
+    const angle = ahead ? road.angle : road.angle + Math.PI;
+    Object.assign(g.player, { x: road.x, y: road.y, speed: 0, angle, _headingTarget: angle });
+  });
+  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._lastPlaqueName)).toBe('Prinsengracht');
+  const street = await pass(6);
+  expect(street.seen).toContain('street:Prinsengracht');
+  const card = page.locator('#notice-card');
+  await expect(card).toContainText('Princes of Orange');
+  await expect(card.locator('[data-notice-action]')).toHaveCount(0);
+  if (test.info().project.name === 'iphone') expect((await card.boundingBox())!.height, 'a strip, clear of the bike').toBeLessThan(110);
+  await page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    Object.assign(g.player, { x: g.player.x + Math.cos(g.player.angle) * 60, y: g.player.y + Math.sin(g.player.angle) * 60 });
+  });
+  const place = await pass(20);
+  expect(place.seen).toContain('drive-by:Westerkerk');
+  expect(place.quiz).toBe('');
+  // Standing there keeps it; riding away closes it, and the next street has its turn.
+  await page.evaluate(() => { const g = (window as any).canalRecallGame; for (const l of g.landmarks) g._seenLandmarks.add(l.id); });
+  expect((await pass(60)).seen).toEqual([place.seen.at(-1)]);
+  await ride(-1500, 300);
+  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._lastPlaqueName)).not.toBe('Prinsengracht');
+  const next = (await pass(20)).seen;
+  expect(next).toContain(null);
+  expect(next.at(-1)).toMatch(/^street:(?!Prinsengracht)/);
 });
 
 test('the landing page Free ride link (?ride=free) starts Free Ride without the setup card', async ({ page }) => {
@@ -125,7 +191,6 @@ test('the landing page Free ride link (?ride=free) starts Free Ride without the 
   await page.goto('/canal-drive/?ride=free');
   await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
   expect((await game(page)).freeRide).toBe(true);
-  await expect(page.locator('#free-ride-bar')).toBeVisible();
 });
 
 // User 2026-12-12: Free Ride starts where the rider is when location is already shared (no prompt), and otherwise

@@ -1,0 +1,274 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-533-551",
+ "pand": "0363100012168874",
+ "brief": "scripts/landmarks/prinsengracht-533-551-brief.md",
+ "signature": [
+  "p533-gable",
+  "p543-oriel",
+  "p537-balconies",
+  "p535-arch",
+  "r33-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 37.3,
+   "centre": [
+    4.882909,
+    52.3685975
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0009_000022",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "r33-gable",
+     "kind": "crest",
+     "where": "Runstraat 33: neck gable with a round white head",
+     "approxSizeM": [
+      3.4,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0011_000003",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "r33-lijst",
+     "kind": "other",
+     "where": "Runstraat 33: long white cornice on the canal side",
+     "approxSizeM": [
+      7,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_000999",
+     "how": "lijst"
+    },
+    {
+     "id": "r33-porch",
+     "kind": "other",
+     "where": "Runstraat 33: raised glazed cellar lights and door steps",
+     "approxSizeM": [
+      6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_02262",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "p533-gable",
+     "kind": "crest",
+     "where": "533: small neck gable with scrolls and a crest",
+     "approxSizeM": [
+      4.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000762",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p533-pui",
+     "kind": "other",
+     "where": "533: cream wooden pui with two doors",
+     "approxSizeM": [
+      4.6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000762",
+     "how": "openings, puiPosts"
+    },
+    {
+     "id": "p535-arch",
+     "kind": "other",
+     "where": "535: broad white cornice arching over the attic light",
+     "approxSizeM": [
+      4.3,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000762",
+     "how": "lijst, polys"
+    },
+    {
+     "id": "p535-stoop",
+     "kind": "other",
+     "where": "535: hardstone stoop with iron rail",
+     "approxSizeM": [
+      1.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000762",
+     "how": "stoop"
+    },
+    {
+     "id": "p537-balconies",
+     "kind": "balcony-ironwork",
+     "where": "537: three canted white balconies with iron rails",
+     "approxSizeM": [
+      2.75,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001001",
+     "how": "cantedBalcony"
+    },
+    {
+     "id": "p537-turret",
+     "kind": "other",
+     "where": "537: stair turret above the eaves",
+     "approxSizeM": [
+      2.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001001",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "p543-oriel",
+     "kind": "other",
+     "where": "543: striped white oriel under a small tiled roof",
+     "approxSizeM": [
+      2.35,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001001",
+     "how": "oriel"
+    },
+    {
+     "id": "p543-balcony",
+     "kind": "balcony-ironwork",
+     "where": "543: balcony before the round-headed top window",
+     "approxSizeM": [
+      2.6,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001001",
+     "how": "cantedBalcony"
+    },
+    {
+     "id": "porches",
+     "kind": "other",
+     "where": "537 and 543: round brick porches with stone steps, three slits above",
+     "approxSizeM": [
+      1.6,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000205_pano_0000_001001",
+     "how": "archMouth: the steps drawn on the dark mouth"
+    },
+    {
+     "id": "p545-bands",
+     "kind": "other",
+     "where": "545: white bands, keystones and arched porch",
+     "approxSizeM": [
+      5.2,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000913",
+     "how": "longBand, slabs, polys"
+    },
+    {
+     "id": "p547-dormer",
+     "kind": "other",
+     "where": "547: three-part dormer with hoist beam",
+     "approxSizeM": [
+      4,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001008",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "p547-ivy",
+     "kind": "other",
+     "where": "547: ivy round the ground storey",
+     "approxSizeM": [
+      6.6,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000205_pano_0000_001008",
+     "how": "green clumps"
+    },
+    {
+     "id": "p551-lijst",
+     "kind": "other",
+     "where": "551: wide white cornice on a two-storey house",
+     "approxSizeM": [
+      4.3,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000917",
+     "how": "lijst"
+    }
+   ]
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 11,
+   "centre": [
+    4.88314,
+    52.3686677
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or roof wall; plain brick"
+  },
+  {
+   "tag": "w03-184",
+   "bearing": 184,
+   "lengthM": 6.5,
+   "centre": [
+    4.8829423,
+    52.368428
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or roof wall; plain brick"
+  },
+  {
+   "tag": "w04-271",
+   "bearing": 271,
+   "lengthM": 4.6,
+   "centre": [
+    4.8829246,
+    52.3687855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or roof wall; plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-boogbalkons-zuid",
+ "pand": "0363100012165002",
+ "brief": "scripts/landmarks/weteringschans-boogbalkons-zuid-brief.md",
+ "signature": [
+  "arched-balconies",
+  "side-lights",
+  "columns",
+  "attic",
+  "stair-glass",
+  "wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-22",
+   "bearing": 22,
+   "lengthM": 29.8,
+   "centre": [
+    4.8898265,
+    52.359668
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01189",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-balconies",
+     "kind": "other",
+     "where": "curved grey balconies set back under a white arch with black rods",
+     "approxSizeM": [
+      3,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "notch, balcony(), archHead() and struts"
+    },
+    {
+     "id": "side-lights",
+     "kind": "other",
+     "where": "windows with narrow side lights and white lintels",
+     "approxSizeM": [
+      1.8,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "columns",
+     "kind": "other",
+     "where": "round white columns at the entrances",
+     "approxSizeM": [
+      0.4,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "strut()"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "dark top floor standing back",
+     "approxSizeM": [
+      26,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "tier()"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "two strips of stair glass over the entrance",
+     "approxSizeM": [
+      0.55,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "slabs"
+    },
+    {
+     "id": "wing",
+     "kind": "other",
+     "where": "lower wing to the west",
+     "approxSizeM": [
+      11,
+      11.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "second block"
+    }
+   ]
+  },
+  {
+   "tag": "w02-91",
+   "bearing": 91,
+   "lengthM": 26.5,
+   "centre": [
+    4.8900275,
+    52.3595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01346",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-91",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      26.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-202",
+   "bearing": 202,
+   "lengthM": 21.8,
+   "centre": [
+    4.8897035,
+    52.359582
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-341",
+   "bearing": 341,
+   "lengthM": 21.3,
+   "centre": [
+    4.889703,
+    52.3594155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-161",
+   "bearing": 161,
+   "lengthM": 14.5,
+   "centre": [
+    4.889925,
+    52.359359
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00733",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-161",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-160",
+   "bearing": 160,
+   "lengthM": 11,
+   "centre": [
+    4.8896865,
+    52.359306
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00730",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-271",
+   "bearing": 271,
+   "lengthM": 10.9,
+   "centre": [
+    4.889851,
+    52.359497
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 4.4,
+   "centre": [
+    4.8897815,
+    52.359347
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00732",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-163",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01189",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

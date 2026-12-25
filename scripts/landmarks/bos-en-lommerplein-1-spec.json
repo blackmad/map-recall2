@@ -1,0 +1,23 @@
+{
+  "id": "bos-en-lommerplein-1",
+  "pand": "0363100012095582",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Bos en Lommerplein 1 and on, Bos en Lommerweg; 22 verblijfsobjecten in the BAG",
+    "bouwjaar": 1940,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Dirk van den Broek at Bos en Lommerplein 1 (openingstijden.nl, lettered on 2025-10-02)"
+  },
+  "streetNAP": 1.0,
+  "belowGroundMetres": -0.95,
+  "belowGroundEvidence": "The Bos en Lommerweg falls about 0.6 m from the shop's doors to the east end: window sills stand 0.63 m higher over the pavement there (recording_2025-06-17_08-04-10_01555 against 01548).",
+  "partyWallBearings": [
+    72,
+    162
+  ],
+  "partyWallNote": "The east side adjoins the next block. Bearing 162 above the hall is full of windows; only the step between the two roofs is blank.",
+  "zeroAt": [
+    4.84744,
+    52.37797
+  ]
+}

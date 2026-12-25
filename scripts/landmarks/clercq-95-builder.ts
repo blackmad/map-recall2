@@ -6,7 +6,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedDoor, archedLight, balcony, balconyDoors, bands, blockBody, brickEaves, brickFront, dormer, downpipe, flatDoor, gable, mansard, Pen, railing, rect, sashWindow,
+import {archedDoor, archedLight, balcony, balconyDoors, bands, blockBody, brickEaves, brickFront, dormer, downpipe, flatDoor, gable, liveBay, mansard, Pen, railing, rect, sashWindow,
   shopBay, springers, zigzag, type Col, type HouseFrame, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import source from './clercq-95-109-footprints.json';
 
@@ -68,21 +68,35 @@ export function ground(p: Pen, W: number, given: Ground, t0 = 0) {
   for (const w of g.windows ?? []) if (w.flat) { sashWindow(p, holes, K, {...w, rise: 0}); p.face(rect(w.t - w.w / 2 - 0.06, w.t + w.w / 2 + 0.06, w.head + 0.05, w.head + 0.27), [], 0.014, K.arch); } else { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
   const doorsAndWindows = [...holes];
   holes.push(...g.open ?? []);
-  for (const s of g.shops ?? []) holes.push(rect(s.t0, s.t1, s.y0, s.y1));
+  const lights = (g.windows ?? []).map(w => rect(w.t - w.w / 2, w.t + w.w / 2, w.sill, w.head)), doorways = (g.doors ?? []).map(d => rect(d.t0, d.t1, 0, d.h ?? 3.05));
+  // a board under 0.3 m on the photo means that something else starts there: an awning, a lid, a raised floor
+  const shops = (g.shops ?? []).map(s => ({...s, glass: s.y1, ...liveBay(s, (s.fascia ?? 0.35) < 0.3 ? s.y1 + s.fascia! : foot - 0.45, [...lights, ...doorways, ...g.open ?? []])}));
+  for (const s of shops) holes.push(rect(s.t0, s.t1, s.y0, s.y1));
   p.face(rect(t0, W, 0, foot), holes, 0, wall);
   for (const h of doorsAndWindows) cheeks(p, h, wall);
-  for (const [a, z] of g.paint ?? []) p.face(rect(a, z, 0, foot - 0.38), clip(holes, a, z, foot - 0.38), 0.012, g.col ?? PAINT);
+  // paint from behind the top of the plinth up, beside and over each shop
+  for (const [a, z] of g.paint ?? []) {
+    const low = 0.55, top = foot - 0.38, others = holes.slice(0, holes.length - shops.length), sheet = (l: number, r: number, y0: number, y1: number) => { if (r - l > 0.12 && y1 - y0 > 0.15) p.face(rect(l, r, y0, y1), y0 === low && y1 === top ? clip(others, l, r, top, low) : [], 0.012, g.col ?? PAINT); };
+    let at = a;
+    for (const s of shops.filter(q => q.t1 > a && q.t0 < z).sort((q, r) => q.t0 - r.t0)) {
+      const l = Math.max(a, s.t0 - 0.1), r = Math.min(z, s.t1 + 0.1); // the shop's own frame is 0.1 m wide
+      sheet(at, Math.max(at, l), low, top); sheet(l, r, low, s.y0); sheet(l, r, s.y1, top);
+      at = r;
+    }
+    sheet(at, z, low, top);
+  }
   plinth(p, t0, W, holes);
-  for (const s of g.shops ?? []) {
+  for (const s of shops) {
+    const board = s.glass + (s.fascia ?? 0.35);
     shopBay(p, s, s.y0, s.y1, g.street ?? MAIN, s.col);
     for (const [a, z] of [[s.t0 - 0.1, s.t0], [s.t1, s.t1 + 0.1]] as Pt[]) p.box(a, z, s.y0, s.y1, 0, 0.05, s.col);
-    p.box(s.t0 - 0.1, s.t1 + 0.1, s.y0 - 0.1, s.y0, 0, 0.09, s.col);
-    p.box(s.t0 - 0.1, s.t1 + 0.1, s.y1, s.y1 + (s.fascia ?? 0.35), 0, 0.07, s.col);
-    if (s.blocks) for (const x of [s.t0 - 0.24, s.t1 + 0.02]) p.box(x, x + 0.22, s.y1 + 0.02, s.y1 + 0.5, 0, 0.16, STONE);
+    if (s.y0 > 0.2) p.box(s.t0 - 0.1, s.t1 + 0.1, s.y0 - 0.1, s.y0, 0, 0.09, s.col);
+    p.box(s.t0 - 0.1, s.t1 + 0.1, s.y1, Math.max(board, s.y1 + 0.1), 0, 0.07, s.col);
+    if (s.blocks) for (const x of [s.t0 - 0.24, s.t1 + 0.02]) p.box(x, x + 0.22, s.glass + 0.02, s.glass + 0.5, 0, 0.16, STONE);
   }
 }
 /** Holes that fall inside a painted panel; the panels are drawn between openings or right round them. */
-export const clip = (holes: Pt[][], a: number, z: number, top: number) => holes.filter(h => h.some(q => q[0] > a) && h.some(q => q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(0.001, Math.min(top - 0.001, y))] as Pt));
+export const clip = (holes: Pt[][], a: number, z: number, top: number, low = 0) => holes.filter(h => h.some(q => q[0] > a) && h.some(q => q[0] < z)).map(h => h.map(([t, y]) => [Math.max(a + 0.001, Math.min(z - 0.001, t)), Math.max(low + 0.001, Math.min(top - 0.001, y))] as Pt));
 /** The dark foot of the wall, broken at the doors only. */
 export const plinth = (p: Pen, t0: number, t1: number, holes: Pt[][]) => bands(p, 'concrete', [0], t0, t1, holes.filter(h => Math.min(...h.map(q => q[1])) < 0.4), 0.58, 0.04);
 export const cheeks = (p: Pen, ring: Pt[], wall: Col = K.wall) => ring.forEach((q, i) => { const r = ring[(i + 1) % ring.length]; p.quad([q[0], q[1], 0], [q[0], q[1], -0.24], [r[0], r[1], -0.24], [r[0], r[1], 0], wall); });

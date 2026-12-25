@@ -1,5 +1,5 @@
 /**
- * Weteringschans 113-147 (1865-1879), one line per house in the words of amsterdam-1910-row.ts and amsterdam-1870-row.ts: brown brick,
+ * Weteringschans 115-147 (1865-1879), one line per house in the words of amsterdam-1910-row.ts and amsterdam-1870-row.ts: brown brick,
  * two or three tall windows a floor, a white cornice, one hoist dormer. No. 117 has a front of about 1900 with a stone bay, no. 133-137 is
  * one front of 1879 in three parts.
  *
@@ -25,11 +25,8 @@ const flat = (t: number, h = 1.35, w = 1.4) => ({t, w, h, flat: true});
 const parted: Piece = all(course([11.45], STONE, 0.2, 0.1), course([12.1], STONE, 0.24, 0.16));
 
 export function buildWeteringschans113Row(_w: number, _d: number, b: BuildingTools) {
-  row(b, [[-15.37, 7.95], [-5.68, 15.63], [-0.32, 19.92], [5.0, 24.17], [10.38, 28.47], [16.07, 32.53], [21.17, 36.7], [25.77, 40.76], [30.79, 44.72]], [
-    {k: BLACK, S: S3([4.85, 8.4, 11.75], [7.15, 10.45, 13.7]), e: 16.2, bays: [{t: 1.4, floors: [1, 2]}, {t: 3.3}, ...[5.25, 7.2].flatMap((t): Bay[] => [{t, w: 1.2, floors: [0, 1], head: 'white'}, {t, w: 1.2, floors: [2]}]), {t: 9.15}, {t: 11.1}], oriels: [{t: 0.8, w: 1.4, on: [0], depth: 0.6, white: true}],
-      tops: [{m: 6.25, half: [[1.95, 19.1], [0, 20.1]], w: 2.7, n: 2, y: [16.6, 18.0], coping: TRIM, hoist: false}], pipe: 12.2,
-      more: all(cornice(16.2, 1.45, 0), course([4.05]), course([18.6], TRIM, 0.3, 0.3, [4.15, 8.35]), course([19.05], TRIM, 0.16, 0.35, [4.0, 8.5]), juliet([5.25, 7.2], 4.3, 1.45), p => p.box(4.4, 8.1, 14.95, 15.85, 0.05, 0.13, PAINT)),
-      g: {shops: [shop(0.8, 3.9, BAND, 0.6, 3.25, 0.1), shop(4.75, 7.85, BAND, 0.6, 3.25, 0.1), shop(8.65, 11.8, BAND, 0.6, 3.25, 0.1)]}},
+  row(b, [[-5.68, 15.63], [-0.32, 19.92], [5.0, 24.17], [10.38, 28.47], [16.07, 32.53], [21.17, 36.7], [25.77, 40.76], [30.79, 44.72]], [
+    // no. 113 on the corner is weteringschans-113
     {k: RED, S: S3([4.95, 8.45, 11.85], [7.4, 11.0, 14.1]), e: 15.7, heads: ['lintel', 'lintel', 'lintel'], bays: [{t: 5.6, w: 1.3}, {t: 1.5, w: 1.25, floors: [2]}, {t: 3.25, w: 1.25, floors: [2]}], oriels: [{t: 2.35, w: 3.6, on: [0, 1], depth: 0.8, white: true}],
       tops: [{m: 2.4, half: [[2.2, 15.9], [0, 18.7]], w: 1.1, y: [15.1, 16.75], round: true, barge: true}], pipe: 6.75, more: course([15.35], TRIM, 0.2, 0.35, [4.7, 6.87]),
       g: {windows: [win(1.5, 1.25, 1.25, 3.55), win(3.25, 1.25, 1.25, 3.55)], doors: doors(4.75, 2, WOOD, 0.8)}},

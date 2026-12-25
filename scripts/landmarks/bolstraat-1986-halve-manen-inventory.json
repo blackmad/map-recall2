@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-halve-manen",
+ "pand": "0363100012101514",
+ "brief": "scripts/landmarks/bolstraat-1986-halve-manen-brief.md",
+ "signature": [
+  "half-round-balconies",
+  "saw-teeth",
+  "round-corners"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 14.8,
+   "centre": [
+    4.8931545,
+    52.3504385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00060",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-4",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00066",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 6.7,
+   "centre": [
+    4.893184,
+    52.350309
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-275",
+   "bearing": 275,
+   "lengthM": 6.6,
+   "centre": [
+    4.893027,
+    52.3503835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00066",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "half-round-balconies",
+     "kind": "other",
+     "where": "half-round concrete balconies, wide and narrow in turn",
+     "approxSizeM": [
+      3.9,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00066",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "saw-teeth",
+     "kind": "other",
+     "where": "front in saw teeth with corner windows",
+     "approxSizeM": [
+      4.6,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00066",
+     "how": "corner added to the outline"
+    },
+    {
+     "id": "round-corners",
+     "kind": "other",
+     "where": "rounded corners with a window on every face",
+     "approxSizeM": [
+      4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00066",
+     "how": "outline and openings"
+    }
+   ]
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 4.2,
+   "centre": [
+    4.8932185,
+    52.3503375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00072",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-185",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00066",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

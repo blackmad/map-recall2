@@ -1,0 +1,31 @@
+{
+ "id": "modern-amsteldijk-35",
+ "name": "De Pijp: brown brick flats of 1988 with a round corner, terraces and a red wing of French windows",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012100150 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012100150 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#80695c",
+  "stone": "#dcdad1",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "red": "#8d4a3a"
+ },
+ "attribution": {
+  "title": "De Pijp: brown brick flats of 1988 with a round corner, terraces and a red wing of French windows",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

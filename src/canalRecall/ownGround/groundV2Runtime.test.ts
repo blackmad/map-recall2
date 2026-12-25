@@ -133,9 +133,10 @@ test('G2b: bakedSurface skips only surface passes; every overlay layer is byte-i
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
   await store.init();
   const input = await store.cellInput('-1_1', 0, 'full');
+  // A quay's coping lies on the pavement as drawn (quayCap.ts), and the skipping build has none: both leave it on the relief.
   setSourceTracing(true);
   let full: BuiltCell, skip: BuiltCell;
-  try { full = buildCell(input); skip = buildCell({ ...input, bakedSurface: true }); } finally { setSourceTracing(false); }
+  try { full = buildCell({ ...input, copingOnPaving: false }); skip = buildCell({ ...input, bakedSurface: true }); } finally { setSourceTracing(false); }
   const same = (a?: PackedMesh, b?: PackedMesh) => !!a && !!b && Buffer.from(a.positions.buffer, a.positions.byteOffset, a.positions.byteLength).equals(Buffer.from(b.positions.buffer, b.positions.byteOffset, b.positions.byteLength)) && Buffer.from(a.indices.buffer, a.indices.byteOffset, a.indices.byteLength).equals(Buffer.from(b.indices.buffer, b.indices.byteOffset, b.indices.byteLength));
   let overlays = 0;
   for (const [layer, m] of Object.entries(full.layers) as [string, PackedMesh][]) {

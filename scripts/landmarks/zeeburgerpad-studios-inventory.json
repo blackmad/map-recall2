@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-studios",
+ "pand": "0363100012240312",
+ "brief": "scripts/landmarks/zeeburgerpad-studios-brief.md",
+ "signature": [
+  "number-54",
+  "white-box",
+  "white-panels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-90",
+   "bearing": 90,
+   "lengthM": 22.3,
+   "centre": [
+    4.939271,
+    52.367082
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_11-43-26_00598",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-90",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01701",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 20,
+   "centre": [
+    4.9391255,
+    52.366979
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_01701",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "number-54",
+     "kind": "other",
+     "where": "board with the number 54 over the entrance",
+     "approxSizeM": [
+      2.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01701",
+     "how": "slab and raised numerals"
+    },
+    {
+     "id": "white-box",
+     "kind": "other",
+     "where": "white box leaning open over the brick house of 2022",
+     "approxSizeM": [
+      9.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01701",
+     "how": "closed bodies round a glazed wall"
+    },
+    {
+     "id": "white-panels",
+     "kind": "other",
+     "where": "white panels between dark posts",
+     "approxSizeM": [
+      16,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01701",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-0",
+   "bearing": 0,
+   "lengthM": 14.2,
+   "centre": [
+    4.9391655,
+    52.3671815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-0",
+   "bearing": 0,
+   "lengthM": 5.7,
+   "centre": [
+    4.939019,
+    52.367163
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

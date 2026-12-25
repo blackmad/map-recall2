@@ -7,20 +7,20 @@
   "spatialSuppression": false,
   "footprint": {
     "centre": [
-      4.9222558,
-      52.3595317
+      4.922262,
+      52.3595227
     ],
     "headingDegrees": 0,
-    "lengthMetres": 3.4,
-    "widthMetres": 2.4
+    "lengthMetres": 4.4,
+    "widthMetres": 3.2
   },
   "surveyed": {
     "anchor": [
-      4.9222558,
-      52.3595317
+      4.922262,
+      52.3595227
     ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination \"De Schreeuw\" (extract_landmarks_889547307, 52.35959 N 4.92236 E); the statue itself stands 10 m SW of that point at 52.35953 N 4.92226 E (three panoramas of 2016 and 2020, ray intersection, +-4 m, so the anchor is the intersection); the seven stainless blades and the plate read from Wikimedia Commons photographs (Ceescamel CC BY-SA 4.0; De schreeuw - oosterpark CC BY-SA 3.0); the facing (110 degrees, +-30) and the 3.7 m height are estimates"
+    "source": "Foot, plane and height sighted from four panoramas of the City of Amsterdam at once (TMX7316010203-001184_pano_0000_004111 and 004112, 2019; TMX7316010203-002468_pano_0001_000775, 2022; recording_2025-06-20_10-43-25_02992), 0.1 to 0.35 m apart"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -33,7 +33,7 @@
     "title": "De Schreeuw (Oosterpark) - original low-poly reconstruction",
     "author": "Map Recall; after De Schreeuw by Jeroen Henneman (2007)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_De_Schreeuw_(08).jpg",
-    "modifications": "Original texture-free low-poly blades and plate built from Commons photographs: 2020 De Schreeuw 01, 03, 06, 08 (Ceescamel, CC BY-SA 4.0) and De schreeuw - oosterpark (CC BY-SA 3.0). No pixels or third-party meshes imported.",
+    "modifications": "Original texture-free reconstruction. The outline of the six ribs was traced on a panorama of the City of Amsterdam (May 2019, CC BY 4.0) and laid on the measured plane; the plate in the grass from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0). No pixels or third-party meshes imported.",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
   }

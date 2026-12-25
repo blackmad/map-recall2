@@ -17,8 +17,14 @@ export type NoticeHold =
   /** Opened by a deliberate click, possibly on something far away or with no
    *  position at all, so proximity says nothing. Held for a fixed time. */
   | { kind: 'timed'; seconds: number }
-  /** Held until something replaces it — the arrival card on the finish screen. */
-  | { kind: 'sticky' };
+  /** Held until something replaces it, however long the rider stands and reads; the arrival card on the finish screen
+   *  for good. With `leave`, also until the rider is far from where the card opened: nothing replaced a Nieuwe
+   *  Vijzelstraat card in Free Ride for five minutes (David, 2026-12-23: "some auto-cycle based on time/distance"). */
+  | { kind: 'sticky'; leave?: { from: WorldPoint; radius: number } };
+
+/** How far a rider goes from a card before it closes, and how long it is up at the least: never mid-sentence. */
+export const LEAVE_METRES = 250;
+export const LEAVE_SECONDS = 20;
 
 export interface NoticeState {
   /** Seconds since the card opened. */
@@ -82,7 +88,8 @@ export function advanceNotice(
   let held: boolean;
   switch (hold.kind) {
     case 'sticky':
-      held = true;
+      held = !hold.leave || !playerPosition || elapsed < LEAVE_SECONDS
+        || Math.hypot(hold.leave.from.x - playerPosition.x, hold.leave.from.y - playerPosition.y) <= hold.leave.radius;
       break;
     case 'timed':
       held = elapsed < hold.seconds;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { hudLayout } from '../hudLayout.ts';
 import { resolveViewport } from '../viewport.ts';
-import { needleDegrees, rideHudModel, type RideHudInput } from './rideHud.ts';
+import { longestWord, needleDegrees, rideHudModel, signLines, type RideHudInput } from './rideHud.ts';
 
 const input: RideHudInput = {
   compact: false, stacked: false, street: 'Spui', hidden: false, neighborhood: 'Centrum', reveal: false,
@@ -40,4 +40,31 @@ test('on a portrait phone the minimap sits under the cards, however tall they ar
     const layout = hudLayout({ viewport, tripWidth: 180, rideCards });
     assert.ok(layout.minimap.y >= layout.recall.y + rideCards.here + rideCards.goal, JSON.stringify(rideCards));
   }
+});
+
+test('the turn to find is said above the sign, and never over a withheld name', () => {
+  assert.equal(rideHudModel({ ...input, neighborhood: '', lead: 'Your next turn' }).lead, 'Your next turn');
+  assert.equal(rideHudModel({ ...input, hidden: true, lead: 'Your next turn' }).lead, undefined);
+  assert.equal('lead' in rideHudModel(input), false);
+});
+
+test('a street named like its neighbourhood is said once; a real neighbourhood stays', () => {
+  assert.equal(rideHudModel({ ...input, street: 'Narva-eiland', neighborhood: 'Narva-eiland' }).here?.sub, undefined);
+  assert.equal(rideHudModel({ ...input, street: 'Narva-eiland', neighborhood: 'Narva Eiland' }).here?.sub, undefined);
+  assert.equal(rideHudModel({ ...input, street: 'Spui', neighborhood: 'Centrum' }).here?.sub, 'Centrum');
+});
+
+test('a sign sizes its type by the longest word, not the whole name', () => {
+  assert.equal(longestWord('Utrechtsestraat'), 15);
+  assert.equal(longestWord('Eerste Weteringdwarsstraat'), 19);
+  assert.equal(longestWord('Narva-eiland'), 6);
+  assert.equal(longestWord(''), 1);
+});
+
+test('a long name goes on two lines, broken where the longer line is shortest', () => {
+  assert.deepEqual(signLines('Nieuwe Keizersgracht'), ['Nieuwe', 'Keizersgracht']);
+  assert.deepEqual(signLines('Eerste Weteringdwarsstraat'), ['Eerste', 'Weteringdwarsstraat']);
+  assert.deepEqual(signLines('Burgemeester de Vlugtlaan'), ['Burgemeester', 'de Vlugtlaan']);
+  assert.deepEqual(signLines('Van Baerlestraat'), ['Van Baerlestraat']);
+  assert.deepEqual(signLines('Commandeursdwarsstraat'), ['Commandeursdwarsstraat']);
 });

@@ -47,6 +47,9 @@ export interface RetailBay {
   /** The bay stands this far behind the pand's outline (an arcade). Units, which lie on the outline, reach it from there,
    *  and a bay only one unit reaches is that unit's shop. */
   setbackM?: number;
+  /** The pavement before this bay, metres over the model's zero: the streets round one building can lie at different heights
+   *  (the Jodenbreestraat side of Waterlooplein 131 is 1.5 m above the square). Absent: 0. */
+  pavementM?: number;
   /** `false`: the photos show glass here and no way in, so the live front draws none. Absent: the front decides. */
   door?: false;
 }
@@ -114,6 +117,8 @@ export interface RetailBaysAllowList {
     why: string;
     /** David's (or an independent reader's) approval of the frame pair, ISO date; absent = pilot only. */
     approved?: string;
+    /** Aperture mode: the model carries the shops' own photographed name boards, so no live name is drawn on the glass. */
+    hostSigns?: boolean;
     /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
     nameCleared?: string;
   }>;

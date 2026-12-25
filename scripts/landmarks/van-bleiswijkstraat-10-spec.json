@@ -1,0 +1,19 @@
+{
+  "id": "van-bleiswijkstraat-10",
+  "pand": "0363100012110408",
+  "replaces": "the large recipe of October 2026 (ordinary-0363100012110408)",
+  "identity": {
+    "addresses": "Van Bleiswijkstraat 10 and Haarlemmerweg 325; 3 verblijfsobjecten in the BAG",
+    "bouwjaar": 1913,
+    "architect": "not named by the BAG, whose year 1913 does not fit this car park; unconfirmed",
+    "tenantsChecked": "23 December 2026: JYSK at Bleiswijkstraat 10 (jysk.nl), taken over from Leen Bakker; Sanidirect at Haarlemmerweg 325 (openingstijden.nl)"
+  },
+  "streetNAP": 0.48,
+  "partyWallBearings": [
+    78
+  ],
+  "zeroAt": [
+    4.8658,
+    52.38455
+  ]
+}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fromLocal, toLocal } from './groundStore.js';
-import { beforeWalls, fillOnFloor, floorsOffRecords, planUnderRailRuns, underRailRelief, underRailWalls, WALL_DEPTH_M, WALL_PAD_M, type UnderRailFloor } from './underRail.js';
+import { beforeWalls, fillOnFloor, floorsOffRecords, joinFloorEnds, planUnderRailRuns, underRailRelief, underRailWalls, WALL_DEPTH_M, WALL_PAD_M, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -197,4 +197,16 @@ test('a floor without bl/br smoothly ramps out past its ends over FLOOR_BLEND_M 
   // Beyond FLOOR_BLEND_M, relief is untouched.
   assert.equal(z(x0 - 3, y0), 3);
   assert.equal(z(x1 + 3, y0), 3);
+});
+
+test('a floor that ends on another floor of its street ends at that floor\'s level', () => {
+  const mid: [number, number] = [4.8903, 52.38];
+  const low: UnderRailFloor = { ...floor, id: 'w1@a', nap: [1, 0] }, high: UnderRailFloor = { ...floor, id: 'w1@b', pts: [[4.8897, 52.38], mid], nap: [1, 2], walls: [{ pts: [[4.8897, 52.38], mid], lo: [1, 2], hi: [5, 5] }] };
+  const [a, b] = joinFloorEnds([low, high]);
+  assert.equal(a, low, 'the lower one stays');
+  assert.deepEqual(b.nap, [1, 0.5]);
+  assert.deepEqual(b.walls![0].lo, [1, 0.5], 'its wall stands on the lowered ground');
+  assert.equal(joinFloorEnds([low, { ...high, id: 'w2@b' }])[1].nap[1], 2, 'another street is left alone');
+  const all = FLOORS as unknown as UnderRailFloor[];
+  joinFloorEnds(all).forEach((f, i) => assert.equal(f, all[i], `${f.id} ends up the hump`));
 });

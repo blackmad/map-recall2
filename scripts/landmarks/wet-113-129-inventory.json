@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "wet-113-129",
- "pand": "0363100012177023",
+ "pand": "0363100012177024",
  "brief": "scripts/landmarks/weteringschans-builder.ts",
  "signature": [
   "white-cornices",
@@ -15,7 +15,7 @@
   {
    "tag": "w01-front",
    "bearing": 218,
-   "lengthM": 59.0,
+   "lengthM": 46.6,
    "centre": [
     4.888694,
     52.3603434

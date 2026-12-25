@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-82-86",
+ "pand": "0363100012179930",
+ "brief": "scripts/landmarks/brouwersgracht-82-86-brief.md",
+ "signature": [
+  "h86",
+  "h84",
+  "h82"
+ ],
+ "walls": [
+  {
+   "tag": "w01-201",
+   "bearing": 201,
+   "lengthM": 6.3,
+   "centre": [
+    4.8904315,
+    52.37976
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02085",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h86",
+     "kind": "other",
+     "where": "86: black neck gable with white carved wings, a tall wooden front, round windows and a porch on the side street",
+     "approxSizeM": [
+      3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h84",
+     "kind": "other",
+     "where": "84: black brick of four floors under a tall cornice, light blue sills",
+     "approxSizeM": [
+      7.4,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "entablature"
+    },
+    {
+     "id": "h82",
+     "kind": "other",
+     "where": "82: white front with masks over the windows and a cornice on consoles",
+     "approxSizeM": [
+      12,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 5.9,
+   "centre": [
+    4.890409,
+    52.379793
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 5,
+   "centre": [
+    4.890464,
+    52.3798305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

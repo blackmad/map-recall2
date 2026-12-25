@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './kloveniersburgwal-39-45-footprints.json';
 
@@ -101,20 +101,22 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
   const NN: P2 = [-NU[1], NU[0]];
   const nh = {a: NA, n: NN};
   const rings = raw0.nativeRings.map((r, i) => (i === 0 || i === 2 || i === 3 ? cutStoops(r, A, N) : r));
+  // the gables stand on their houses' cut-down fronts, 0.3 m past the party lines; their roofs run back from them
+  const seat = (o: P2, u: P2, s0: number, s1: number, y: number) => ({across: true, steps: [gableSeat([o[0] + u[0] * (s0 - 0.3), o[1] + u[1] * (s0 - 0.3)], [o[0] + u[0] * (s1 + 0.3), o[1] + u[1] * (s1 + 0.3)], y)]});
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     1: {depth: 99, eaves: 14.5, ridge: 16.6, run: 0.8},
-    0: {depth: 9.2, eaves: 14.4, ridge: 17.8, rear: 8.7},
-    2: {depth: 9.2, eaves: 14.4, ridge: 17.8, rear: 8.8},
+    0: {depth: 9.2, eaves: 14.45, ridge: 17.3, rear: 8.7, ...seat(A, U, 4.62, 10.85, 14.1)},
+    2: {depth: 9.2, eaves: 14.45, ridge: 17.1, rear: 8.8, ...seat(A, U, 10.85, 17.29, 14.1)},
     3: {depth: 10, eaves: 12.7, ridge: 16.7, run: 1.6, rear: 12.6},
-    4: {depth: 99, eaves: 12.4, ridge: 15.6, street: nh},
+    4: {depth: 99, eaves: 12.6, ridge: 14.7, street: nh, ...seat(NA, NU, 0, 4.25, 12.35)},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
 
   // K39 storeys (both fronts) and the canal houses' rows, read on the leaf-off crops
   const k39Rows: [number, number][] = [[4.25, 6.4], [7.6, 9.65], [11.0, 12.95]];
-  const neckRows41: [number, number][] = [[5.2, 7.7], [8.8, 10.8], [11.7, 13.5]];
-  const neckRows43: [number, number][] = [[5.3, 7.9], [8.8, 10.8], [11.6, 13.4]];
+  const neckRows41: [number, number][] = [[5.6, 8.1], [9.2, 11.15], [12.05, 13.75]];
+  const neckRows43: [number, number][] = [[5.6, 8.1], [9.2, 11.15], [12.05, 13.75]];
   const k45Rows: [number, number][] = [[5.4, 8.0], [9.0, 11.2]];
   const k39Bands: [number, Col][] = [[3.9, C.shop], [13.95, C.red], [14.5, C.stone], [99, C.slate]];
   /** K39's white sill and springing courses, in the piers between its window columns (t0..t1 the front's run) */
@@ -132,7 +134,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
     a: A,
     b: [A[0] + U[0] * 23.6, A[1] + U[1] * 23.6],
     n: N,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // K39: the shopfront, two window columns
         s: [0, 4.62],
@@ -150,11 +152,11 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         // other bays; the door stands on the landing at the plinth top (recording_2025-07-03_03-29-47_03177, July 2025)
         bands: [[1.4, C.plinth], [99, C.brick]],
         wins: [
-          {s: 5.93, w: 1.1, y: [1.45, 3.95], o: DOOR(C.dark, 2.55)},
+          {s: 5.93, w: 1.1, y: [1.45, 4.4], o: DOOR(C.dark, 2.0)},
           {s: 5.93, w: 0.75, y: [0.05, 1.2], o: {...BARS, cols: 3, back: C.dark}},
           ...cells([7.87, 9.63], 1.05, [[0.3, 1.2]], BARS),
-          ...cells([7.87, 9.63], 1.22, [[1.5, 4.0]], SASH(2, 2)),
-          ...cells([5.93, 7.87, 9.63], 1.25, neckRows41, SASH(2, 2)),
+          ...cells([7.87, 9.75], 1.25, [[1.5, 4.5]], SASH(2, 2)),
+          ...cells([5.93, 7.87, 9.75], 1.25, neckRows41, SASH(2, 2)),
         ],
       },
       { // K43: tall ground windows, the door in the third bay over the stoop
@@ -163,12 +165,12 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         // second, a four-pane cellar light under the landing (recording_2025-07-03_03-29-47_03178, July 2025)
         bands: [[1.4, C.plinth], [99, C.brick]],
         wins: [
-          {s: 15.85, w: 1.1, y: [1.45, 3.95], o: DOOR(C.dark, 2.55)},
+          {s: 15.95, w: 1.1, y: [1.45, 4.4], o: DOOR(C.dark, 2.0)},
           {s: 12.55, w: 1.05, y: [0.05, 1.3], o: DOOR(C.dark, 0.75, 2)},
           {s: 13.9, w: 1.05, y: [0.3, 1.2], o: BARS},
           {s: 16.3, w: 0.95, y: [0.15, 1.1], o: SASH(2, 2)},
-          ...cells([12.0, 13.9], 1.25, [[1.5, 4.2]], SASH(2, 2)),
-          ...cells([12.0, 13.9, 15.85], 1.3, neckRows43, SASH(2, 2)),
+          ...cells([12.15, 14.05], 1.25, [[1.5, 4.5]], SASH(2, 3)),
+          ...cells([12.15, 14.05, 15.95], 1.3, neckRows43, SASH(2, 2)),
         ],
       },
       { // K45: three bays on the raised ground floor and two storeys, the door in the third bay
@@ -194,21 +196,21 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
       slab(tools, F.f, 1.8, 14.5, 1.8, 1.4, 0.9, C.stone, -0.3);
       gableLight(tools, F, 1.8, 1.4, 14.65, 15.75, 0.6, 1);
       // K41: door surround, the stoop, the neck gable with white claws, the attic light
-      doorSurround(tools, F, 5.93, 1.1, 1.45, 3.95);
+      doorSurround(tools, F, 5.93, 1.1, 1.45, 4.4);
       // the landing with its flight down south along the front, black iron rails (03177)
       stoop(tools, F.f, {t0: 5.15, t1: 6.65, top: 1.4, depth: 1.3, flights: [{t: 6.65, dir: 1, n: 4}], stone: C.plinth, rail: C.slate});
-      neckGable(tools, F.f, {x0: 4.65, x1: 10.82, axis: 7.85, neckHalf: 1.35, shoulderY: 14.4, clawTopY: 15.6, corniceY: 17.2, corniceH: 0.18,
-        corniceHalf: 1.55, apexY: 18.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      for (const s of [4.95, 10.55]) slab(tools, F.f, s, 14.3, 0.6, 0.45, 0.3, C.stone, -0.15);
-      gableLight(tools, F, 7.87, 1.25, 14.0, 15.3, 0, 1);
+      const dress = {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 14.1, band: 0.22, feet: {kind: 'carved' as const, w: 1.65, h: 1.0}, crest: {kind: 'palmette' as const, h: 0.8}};
+      const hoist = (s: number, y: number) => drawHoistBeam(tools, F, s, y, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      bellGable(tools, F.f, {x0: 4.64, x1: 10.83, axis: 7.87, neckHalf: 1.22, shoulderY: 14.45, clawTopY: 16.9, corniceY: 17.4, corniceH: 0.24, corniceHalf: 1.54, apexY: 18.35, thick: 0.45},
+        {...dress, lights: [{s: 7.87, w: 1.25, y: [14.3, 15.55], cols: 3, rows: 2, sill: C.stone}]});
+      hoist(7.87, 16.75);
       // K43: the same, door in the third bay
-      doorSurround(tools, F, 15.85, 1.1, 1.45, 3.95);
+      doorSurround(tools, F, 15.95, 1.1, 1.45, 4.4);
       // the landing with its flight down north along the front, black iron rails (03178)
       stoop(tools, F.f, {t0: 15.2, t1: 17.2, top: 1.4, depth: 1.3, flights: [{t: 15.2, dir: -1, n: 4}], stone: C.plinth, rail: C.slate});
-      neckGable(tools, F.f, {x0: 10.88, x1: 17.26, axis: 13.9, neckHalf: 1.35, shoulderY: 14.4, clawTopY: 15.5, corniceY: 16.9, corniceH: 0.18,
-        corniceHalf: 1.55, apexY: 18.2, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      for (const s of [11.18, 16.96]) slab(tools, F.f, s, 14.3, 0.6, 0.45, 0.3, C.stone, -0.15);
-      gableLight(tools, F, 13.9, 1.25, 14.0, 15.1, 0, 1);
+      bellGable(tools, F.f, {x0: 10.87, x1: 17.27, axis: 14.05, neckHalf: 1.22, shoulderY: 14.45, clawTopY: 16.65, corniceY: 17.15, corniceH: 0.24, corniceHalf: 1.54, apexY: 18.1, thick: 0.45},
+        {...dress, lights: [{s: 14.05, w: 1.25, y: [14.3, 15.55], cols: 3, rows: 2, sill: C.stone}]});
+      hoist(14.05, 16.5);
       // K45: the stoop, the straight white cornice, the dormer
       // the landing with its flight down north along the front, black iron rails (03179)
       stoop(tools, F.f, {t0: 21.85, t1: 23.5, top: 1.2, depth: 1.3, flights: [{t: 21.85, dir: -1, n: 4}], stone: C.plinth, rail: C.slate});
@@ -224,7 +226,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
   const fCorner: Front = {
     tag: 'chamfer-336',
     a: CA, b: CB, n: [CU[1], -CU[0]],
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     facing: 0.9,
     segs: [{s: [0, 1.5], bands: k39Bands, wins: [retailBay(0.75, 1.1, [0.5, 3.3])]}],
     extra: (tools, F) => {
@@ -245,7 +247,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
     a: NA,
     b: [NA[0] + NU[0] * 16.81, NA[1] + NU[1] * 16.81],
     n: NN,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // NH 2A: shopfront, three narrow bays on three storeys
         s: [0, 4.25],
@@ -277,9 +279,9 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
       poly(tools, F.f, 10.0, 16.0, [[-0.95, 0], [0.95, 0], [0, 0.6]], 0.9, C.stone, -0.3);
       // NH 2A: the shop fascia, the small neck gable and its light
       slab(tools, F.f, 2.12, 3.95, 4.2, 0.5, 0.12, C.dark, 0);
-      neckGable(tools, F.f, {x0: 0.05, x1: 4.2, axis: 2.15, neckHalf: 0.95, shoulderY: 12.4, clawTopY: 13.1, corniceY: 14.1, corniceH: 0.15,
-        corniceHalf: 1.1, apexY: 14.7, crown: 'triangle', thick: 0.4, footScroll: false}, {wall: C.grey, trim: C.stone});
-      gableLight(tools, F, 2.15, 0.8, 12.45, 13.35, 0, 1);
+      scrollNeckGable(tools, F.f, {x0: 0.02, x1: 4.23, axis: 2.15, neckHalf: 1.02, shoulderY: 12.65, clawTopY: 14.7, corniceY: 14.8, corniceH: 0.22, corniceHalf: 1.26, apexY: 15.75, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.grey, stone: C.stone, frame: C.frame, footY: 12.35, scroll: 0.22, wingTop: 0.24, crownHalf: 0.8, shell: true, lights: [{s: 2.15, w: 0.9, y: [12.5, 13.7], cols: 1, glass: C.stone, sill: C.stone}]});
+      drawHoistBeam(tools, F, 2.15, 14.2, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
     },
   };
 
@@ -293,6 +295,8 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
     return {bands: [[99, C.pink]], rows: ys.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2), depth: 0.15}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fCanal, fNH]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal, fCorner, fNH],

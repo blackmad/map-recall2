@@ -118,26 +118,13 @@ export function buildClercq29Row(_w: number, _d: number, b: BuildingTools) {
     house(b, F[3], F[4], {S: HIGH, slope: hi, lip: band(hi.eaves), heads: 'ears', cols: [{t: 1.12, w: 1.15}, {t: m, door: 0}, {t: 4.62, w: 1.15}], gables: gab(b, F[3], F[4], hi.eaves, RED, [g]), g: grey({paint: [[0, 5.73]], shops: [shop(1.6, 4.4)], doors: [at(0.5), at(4.7)]})}, (p, W) => { for (const s of HIGH) { p.box(0, W, s.sill - 0.42, s.sill - 0.28, 0, 0.02, TRIM); for (const t of [1.12, 4.62]) p.face([[t - 0.12, s.head + 0.18], [t + 0.12, s.head + 0.18], [t + 0.16, s.head + 0.58], [t - 0.16, s.head + 0.58]], [], 0.035, TRIM); } }); }
 }
 
-/** Nos. 43 to 51 and the pand's run down the Bilderdijkstraat, in no. 43's own frame. */
+/** Nos. 43 to 47, in no. 43's own frame. */
 export function buildClercq43Row(_w: number, _d: number, b: BuildingTools) {
-  const {lo, LOW, band, F: G, grey, col, one} = common(b), F = G.map(([x, z]): P2 => [x + 33.758, z - 24.08]);
+  const {F: G, grey, one} = common(b), F = G.map(([x, z]): P2 => [x + 33.758, z - 24.08]);
   one(F[4], F[5], [1.25, 3.05, 4.8], false, grey({shops: [shop(1.7, 5.3)], doors: [at(0.5)]}));
   one(F[5], F[6], [1.5, 3.3, 5.05], false, grey({shops: [shop(0.7, 4.6)], doors: [at(4.8)]}), {pipe: 5.6});
   one(F[6], F[7], [1.7, 3.45, 5.12], false, grey({shops: [shop(1.9, 4.9)], doors: [at(0.2), at(1.0, undefined, 0.7)]}));
-  // nos. 49 and 51, the corner of the Bilderdijkstraat, and three more houses of the same design down that street
-  {
-    const c0: P2 = [-28.88, -4.14], c1: P2 = [-30.36, -2.41], s1: P2 = [-32.01, 11.96], s2: P2 = [-32.88, 24.03], s3: P2 = [-33.39, 39.35], s4: P2 = [-33.18, 57.47], side = 'Bilderdijkstraat', c = length({a: c0, b: c1}), lip = band(lo.eaves);
-    house(b, F[7], c0, {S: LOW, slope: lo, lip, heads: 'plain', bare: true, ends: [0, lo.lean], cols: [{t: 1.9, w: 1.12}, {t: 3.72, door: 1}, {t: 5.5, w: 1.12}, {t: 7.7, w: 0.95}, {t: 9.1, w: 0.95}, {t: 10.45, w: 0.95}], gables: gab(b, F[7], c0, lo.eaves, RED, [col(3.72, false)]), dormers: [{t: 9.1, w: 1.15}], g: grey({paint: [[0, 11.4]], shops: [shop(1.1, 4.9), shop(7.8, 10.8)], doors: [at(5.35), at(6.75)]})});
-    house(b, c0, c1, {k: {...RED, iron: 'green', sill: 'green'}, S: LOW, slope: lo, heads: 'plain', bare: true, cols: [{t: c / 2, door: 1, wide: c - 0.2}], gables: [{l: 0, r: c, shoulder: 16.2, line: [[0, lo.eaves], [0, 16.2], [c, 16.2], [c, lo.eaves]], coping: 'stone', hoist: 15.8, lights: round(c / 2, 1.05, 13.0, 14.6)(new Pen(b, {a: c0, b: c1}), RED)}], g: grey({paint: [[0, c]], shops: [shop(0.3, c - 0.3)]})});
-    const run = (a: P2, z: P2, cols: Column[], tops: Top[], g: Partial<Ground>, o: Partial<House> = {}) => house(b, a, z, {S: LOW, slope: lo, lip, heads: 'plain', bare: true, bars: 0.3, cols, gables: gab(b, a, z, lo.eaves, RED, tops), g: grey({street: side, paint: [[0, length({a, b: z})]], ...g}), ...o});
-    run(c1, s1, [{t: 4.1, w: 0.95}, {t: 5.42, w: 0.95}, {t: 7.3, w: 1.12}, {t: 9.05, door: 1}, {t: 10.9, w: 1.12}, {t: 13.25, w: 1.12}], [col(9.05, false)], {shops: [shop(0.8, 5.8), shop(6.6, 10.6)], doors: [at(10.85), at(12.45)]}, {ends: [lo.lean, 0], pipe: 12.05});
-    run(s1, s2, [{t: 0.62, door: 1, w: 1.05, wide: 1.2}, {t: 2.35, w: 1.12}, {t: 4.75, w: 1.12}, {t: 6.55, door: 1}, {t: 8.4, w: 1.12}, {t: 10.75, w: 1.12}], [{l: 0.02, r: 1.65, top: 15.35, shape: 'column', lights: flat(0.82, 0.95, 12.9, 14.4)}, {l: 4.0, r: 9.1, sh: 14.5, top: 16.6, shape: 'crown', lights: round(6.55, 1.05, 13.0, 14.3)}], {shops: [shop(0.4, 2.9), shop(5.0, 8.9), shop(9.6, 11.9)], doors: [at(3.95)]});
-    run(s2, s3, [{t: 0.62, door: 1, w: 1.05, wide: 1.2}, {t: 2.25, w: 1.12}, {t: 4.65, w: 1.12}, {t: 6.42, door: 1}, {t: 8.3, w: 1.12}, {t: 10.65, w: 1.12}, {t: 12.45, door: 1}, {t: 14.25, w: 1.12}], [col(6.42, false)], {shops: [shop(4.7, 9.0), shop(9.8, 13.8)], doors: [at(2.1), at(3.7), at(14.2)]}, {dormers: [{t: 0.95, w: 1.15}, {t: 12.45, w: 1.15}], pipe: 3.35});
-    run(s3, s4, [{t: 1.25, w: 1.12}, {t: 3.05, door: 1}, {t: 4.85, w: 1.12}, {t: 7.3, w: 1.12}, {t: 9.15, door: 1}, {t: 11.0, w: 1.12}, {t: 13.3, w: 1.12}, {t: 15.2, door: 1}, {t: 17.0, w: 1.12}], [col(3.05, false), col(9.15, false)], {shops: [shop(1.4, 5.6), shop(6.6, 11.2), shop(13.7, 17.6)], doors: [at(0.4), at(12.6)]}, {dormers: [{t: 15.2, w: 1.15}], pipe: 12.1});
-    const roof = {eaves: lo.eaves, roof: lo.roof, lean: lo.lean};
-    blockBody(b, [F[7], c0, c1, s1, s2, s3, s4, [-21.24, 56.97], [-19.84, 23.92], [-18.24, 10.52], [-11.72, 9.69]], [0, 1, 2, 3, 4, 5], roof, 'brick', 'copper');
-    blockBody(b, [[-19.84, 23.92], [-21.24, 56.97], [-4.08, 55.9], [8.92, 53.77], [9.09, 34.34], [0.57, 34.08], [-1.74, 27.99], [-1.29, 13.53], [-11.72, 9.82], [-18.24, 10.62]], [], {eaves: 4, roof: 4, lean: 0.01}, 'brick', 'copper');
-  }
+  // the corner of the Bilderdijkstraat (nos. 49 and 51) is bilderdijkstraat-37
 }
 
 /** Nos. 17 to 27. */

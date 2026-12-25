@@ -1,23 +1,126 @@
 {
   "id": "in-t-aepjen",
-  "countedBy": "lane landmarks-r19-e-20261127 from the 2025-06-30 panorama recording_2025-06-30_05-16-46_01845 (rectified grid crop of lane lm-wallen-more and the aimed views) and the side-on view b_20250114_1026_Track08_Sphere_00164; glazed openings bottom row first.",
+  "countedBy": "batch 5 lane 2026-12-23 from b_20250114_1026_Track08_Sphere_00126 (square on) with recording_2025-06-30_05-16-46_01845 and TMX7316010203-001177_pano_0000_000216, straightened on the BAG line.",
   "facades": [
     {
       "name": "Zeedijk front",
       "bearing": 232,
       "photo": "artifacts/landmark-briefs/in-t-aepjen/w01-232.jpg",
       "rows": [
+        3,
+        5,
         4,
-        4,
-        2,
-        1
+        6,
+        2
       ],
-      "columns": 4,
+      "columns": 6,
       "symmetric": false,
       "openings": [
         "glass"
       ],
-      "note": "Counted by the ribbon convention (lights split by posts narrower than 0.3 m are one opening). Shopfront: four glazed bays between five cream posts (0.34 m), each with a transom light over it (two rows). Tarred storey: two groups of two small-paned casements, the lights in each group split by a slim post, the groups by a heavy central post: 2. Blue-grey storey: three casements split by slim posts (about 0.1-0.15 m in the grid crop) on the right two thirds, boards on the left third: 1 ribbon, asymmetric. The pointed top has no window in any crop."
+      "note": "Shopfront: cellar windows, four windows and the double door between six cream posts. Tarred storey: two narrow and two wide sashes. Blue-grey storey: six small openings with six paned lights over them. The loft has only its hoisting hatch.",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "b_20250114_1026_Track08_Sphere_00126 (square on) with recording_2025-06-30_05-16-46_01845: three grated cellar windows of different widths, none under the door",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.95
+            },
+            {
+              "kind": "window",
+              "w": 0.8
+            },
+            {
+              "kind": "window",
+              "w": 1.1
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "b_20250114_1026_Track08_Sphere_00126 (square on) with recording_2025-06-30_05-16-46_01845: two windows, the double door, two windows",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.08
+            },
+            {
+              "kind": "window",
+              "w": 1.12
+            },
+            {
+              "kind": "door",
+              "w": 1.12
+            },
+            {
+              "kind": "window",
+              "w": 1.1
+            },
+            {
+              "kind": "window",
+              "w": 1.0
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "b_20250114_1026_Track08_Sphere_00126 (square on) with recording_2025-06-30_05-16-46_01845: two narrow sashes left of the first post, then two wide ones",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.8
+            },
+            {
+              "kind": "window",
+              "w": 0.8
+            },
+            {
+              "kind": "window",
+              "w": 1.5
+            },
+            {
+              "kind": "window",
+              "w": 1.5
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-30_05-16-46_01845: six small openings in groups of two, three and one between the posts, each group read as one ribbon, with a row of paned lights 0.8 m above it (listed left to right, opening then the light over it)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.1
+            },
+            {
+              "kind": "upper-light",
+              "w": 1.1
+            },
+            {
+              "kind": "window",
+              "w": 1.9
+            },
+            {
+              "kind": "upper-light",
+              "w": 1.9
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "upper-light",
+              "w": 0.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

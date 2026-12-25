@@ -51,3 +51,20 @@ export function clipUnitToBay(bay: Pick<RetailBay, 'a' | 'b'>, s: readonly [numb
   const A = pointOnBay(bay, lo), B = pointOnBay(bay, hi);
   return [A[0], A[1], B[0], B[1]];
 }
+
+/** Metres per degree on the sphere the game places its models by (MapLibre's mean radius; nodeFrame/models.ts modelMatrix). */
+export const MODEL_M_PER_DEG = Math.PI * 6_371_008.8 / 180;
+/**
+ * A sidecar's point, moved to where the game draws the model. Two slips, both applied here, once, by
+ * scripts/retail-bays/build.ts (the sidecars keep the frame they were written in):
+ *  - both sidecar writers (blockFace/retailBays.ts, scripts/landmarks/retail-bay-sidecar.ts) turn the model's metres into
+ *    degrees with this file's 110,540 m, while a model is placed by a true metre (111,195 m a degree), 0.6 % off in the
+ *    north: a bay 50 m from its anchor stood 0.3 m beside its opening;
+ *  - the game moves a street chunk's anchor 0.3 m onto the building tiles' datum (streetChunks/chunkDatum.ts): `placed`
+ *    is that anchor, `written` the one the sidecar was made with.
+ * Taft, Kalverstraat 109, had a black gap left of both shopfronts from it.
+ */
+export function placedPoint(p: LngLat, written: readonly [number, number], placed: readonly [number, number] = written): LngLat {
+  const r8 = (v: number) => Math.round(v * 1e8) / 1e8;
+  return [r8(placed[0] + (p[0] - written[0]) * 111_320 / MODEL_M_PER_DEG), r8(placed[1] + (p[1] - written[1]) * M_PER_DEG_LAT / MODEL_M_PER_DEG)];
+}

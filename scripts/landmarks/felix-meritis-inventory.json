@@ -33,8 +33,8 @@
       0.9,
       11
      ],
-     "plan": "simplified",
-     "how": "12-sided half-cylinders on the stone face with white bases and capitals; the Corinthian leaves are not carved",
+     "plan": "modelled",
+     "how": "column(): tapering three-quarter columns on pedestals with moulded bases and Corinthian capitals of two leaf rows and corner scrolls",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -45,8 +45,8 @@
       13,
       2.8
      ],
-     "plan": "simplified",
-     "how": "stone gable 13.0 x 2.8 m with a white tympanum and a stone cartouche; the carved group in the tympanum is a flat panel",
+     "plan": "modelled",
+     "how": "temple(): sloping cornices on brackets round a set-back field with a crowned oval shield between branches",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -57,8 +57,8 @@
       6,
       0.6
      ],
-     "plan": "simplified",
-     "how": "block letters from boxes in the frieze band",
+     "plan": "modelled",
+     "how": "solid letters on the frieze",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -70,7 +70,7 @@
       1.0
      ],
      "plan": "modelled",
-     "how": "kit balustrade (stone) over t 0-2.8 and 15.8-18.63",
+     "how": "attic(): pedestals, rails and turned balusters on both sides of the pediment",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -82,7 +82,7 @@
       0.8
      ],
      "plan": "simplified",
-     "how": "flat white panels; the carved reliefs are not modelled",
+     "how": "relief(): sunk panels with crossed attributes, a globe or wreath and leaves",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -94,7 +94,7 @@
       4.3
      ],
      "plan": "modelled",
-     "how": "archOpeningWall arched openings cut into the stone face, stone sills",
+     "how": "arched openings with many-paned sashes, fan bars and iron rails",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     },
     {
@@ -106,7 +106,7 @@
       4.3
      ],
      "plan": "modelled",
-     "how": "arched opening to the ground with a white keystone",
+     "how": "entrance(): panelled doors under a fanlight in a moulded surround, a cartouche and garlands above",
      "seenIn": "TMX7316010203-001975_pano_0000_000177"
     }
    ]
@@ -132,8 +132,8 @@
       5.7,
       17.8
      ],
-     "plan": "simplified",
-     "how": "flat white wall with two lights per storey, a blue column and two dark balconies; the curved bay is drawn flat",
+     "plan": "modelled",
+     "how": "prinsengracht471(): concrete panel front, the deep two-storey opening with corner room, balcony and blue column, roof terrace",
      "seenIn": "recording_2025-06-16_04-42-37_02288"
     },
     {
@@ -144,8 +144,8 @@
       5.7,
       17.8
      ],
-     "plan": "simplified",
-     "how": "greyBrick wall with three window bays, white shop band, pilaster and cornice",
+     "plan": "modelled",
+     "how": "prinsengracht473(): brick front with twelve framed windows, white shopfront with doorway, panelled cornice",
      "seenIn": "recording_2025-06-16_04-42-37_02288"
     }
    ]

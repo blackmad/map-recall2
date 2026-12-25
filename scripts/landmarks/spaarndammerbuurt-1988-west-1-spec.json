@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1988-west-1",
+ "name": "Spaarndammerbuurt: the corner of 1988, a balcony front and two old houses",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012100994 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012100994, 0363100012103342, 0363100012158703, 0363100012097326, 0363100012099135 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a7767",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#aebab4",
+  "ochre": "#d8cba2",
+  "pink": "#d9b23c",
+  "blue": "#5f4d86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: the corner of 1988, a balcony front and two old houses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "5 BAG panden of the same rebuilt streets"
+}

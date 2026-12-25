@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-120-122",
+ "pand": "0363100012176654",
+ "brief": "scripts/landmarks/haarlemmerdijk-120-122-brief.md",
+ "signature": [
+  "h122-canopy",
+  "h122-dormer",
+  "h120-1999"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 16.4,
+   "centre": [
+    4.8862115,
+    52.3834025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-221",
+   "bearing": 221,
+   "lengthM": 3.6,
+   "centre": [
+    4.886151,
+    52.3833235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00015",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h122-canopy",
+     "kind": "other",
+     "where": "122: green wooden canopy round the corner over a white shop front",
+     "approxSizeM": [
+      4.7,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_06-23-16_00012",
+     "how": "longBand, shopBay"
+    },
+    {
+     "id": "h122-dormer",
+     "kind": "other",
+     "where": "122: white cornice on carved brackets with a pedimented dormer, continued on the Buiten Dommersstraat",
+     "approxSizeM": [
+      4.7,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_06-23-16_00012",
+     "how": "entablature, dormer"
+    },
+    {
+     "id": "h120-1999",
+     "kind": "other",
+     "where": "120: yellow tile frieze with the year 1999 over french windows with rails",
+     "approxSizeM": [
+      4,
+      11.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_06-23-16_00012",
+     "how": "slab, ironRail"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

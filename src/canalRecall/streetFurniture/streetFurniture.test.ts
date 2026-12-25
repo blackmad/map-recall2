@@ -7,6 +7,7 @@ import { STREET_FURNITURE_TONES } from '../look/palette.ts';
 import { CONTAINER_DRUM_SHARE, HOOPS_PER_RACK, URINAL_PAIR_M, containerModelId, containerYaw, instancesOf } from './placement.ts';
 import { BGT_KIND, URINAL_SUBTYPE, containerSubtype, lampStyle, polygonTest, tileKeyOf, urinalCount } from './extract.ts';
 import { StreetIndex } from './streetIndex.ts';
+import { facing } from './frontReading.ts';
 import type { FurnitureRecord } from './extract.ts';
 
 /** Triangle counts per model: a change here is a deliberate geometry change (update with the reason). */
@@ -145,13 +146,16 @@ test('container clusters stand in one straight row, plates apart, fronts one way
 });
 
 test('furniture stands on the pavement planes, not under them (user 2026-11-07: plates "still sunk a bit")', async () => {
-  const { RIDE_BASE_LIFT_M, RIDE_PLATE_SKIRT_M, rideModel } = await import('./models.ts');
+  const { RIDE_BASE_LIFT_M, RIDE_FOOT_M, RIDE_PLATE_SKIRT_M, rideModel } = await import('./models.ts');
   const { SIDEWALK_TOP, DRAPE_TOL, ROAD_LIFT } = await import('../ownGround/roadSurfaces.ts');
   const plateTop = RIDE_BASE_LIFT_M + DIMENSIONS.container.plateH;
   assert.ok(plateTop > SIDEWALK_TOP + DRAPE_TOL.foot.float, `plate top ${plateTop} over the highest pavement plane`);
   assert.ok(RIDE_BASE_LIFT_M - RIDE_PLATE_SKIRT_M < ROAD_LIFT.parking, 'the skirt reaches below a parking-strip plane');
   for (const id of ['container', 'container-rest', 'container-glas', 'container-papier'] as const) assert.equal(rideModel(id).triangles, FURNITURE_MODELS[id]().triangles + 8, id);
   assert.equal(rideModel('lamp-pole').triangles, FURNITURE_MODELS['lamp-pole']().triangles);
+  const foot = rideModel('lamp-pole').positions.filter((_, k) => k % 3 === 2).reduce((a, b) => Math.min(a, b));
+  assert.ok(RIDE_BASE_LIFT_M + foot < ROAD_LIFT.carriage, 'a lamp post on a flush verge stands in the grass');
+  assert.equal(+foot.toFixed(3), -RIDE_FOOT_M);
 });
 
 test('krul urinal: sheet half a metre off the floor to 2.03 m, end posts 0.22 m proud, footprint inside its pad', () => {
@@ -237,4 +241,14 @@ test('abri posters stand clear of the ad panel (feedback 35fab1ea)', () => {
   }
   assert.equal(near.length, 12, 'two posters, two triangles each');
   assert.ok(near.every(g => g >= 0.015), `poster offsets ${[...new Set(near.map(g => g.toFixed(3)))].join(', ')}`);
+});
+
+test('a container opens where the photos show it, square to its row, and keeps the guess when they disagree', () => {
+  const at = (back: number, turned: number, there = 0.9) => ({ back: back * Math.PI / 180, cos: Math.cos(turned * Math.PI / 180), sin: Math.sin(turned * Math.PI / 180), there });
+  // Seen from the east and the north-east, the opening to the camera's left and right: it looks north-east, the row runs 10 degrees off east.
+  const a = facing(10 * Math.PI / 180, [at(0, 80), at(120, -25)])!;
+  assert.ok(Math.abs(a * 180 / Math.PI - 100) < 0.01, String(a));
+  assert.equal(facing(0, [at(0, 0), at(0, 180)]), null);
+  assert.equal(facing(0, [at(0, 0, 0.1)]), null);
+  assert.equal(containerYaw({ id: 'a', kind: 'container', subtype: 'rest', lng: 4.9, lat: 52.37, heading: 20, facing: 110, front: 110 }), -110 * Math.PI / 180);
 });

@@ -57,6 +57,7 @@
  },
  "shellRepair": true,
  "closedBands": true,
+ "retailBays": true,
  "walls": [
   {
    "wallSurfaces": [

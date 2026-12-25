@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-weesperstraat-105",
+ "pand": "0363100012165761",
+ "brief": "scripts/landmarks/modern-weesperstraat-105-brief.md",
+ "signature": [
+  "round-window",
+  "glass-floors",
+  "window-bands",
+  "dark-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 39,
+   "centre": [
+    4.9070565,
+    52.3638045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000968",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-window",
+     "kind": "other",
+     "where": "round window over the entrance",
+     "approxSizeM": [
+      4.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "extrude() disc with bars"
+    },
+    {
+     "id": "glass-floors",
+     "kind": "other",
+     "where": "two glass floors set back on top",
+     "approxSizeM": [
+      24,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "box with openings"
+    },
+    {
+     "id": "window-bands",
+     "kind": "other",
+     "where": "wide windows in grey metal bands",
+     "approxSizeM": [
+      3.6,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "openings"
+    },
+    {
+     "id": "dark-tower",
+     "kind": "other",
+     "where": "dark brown brick tower at the side",
+     "approxSizeM": [
+      7,
+      22
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "tier()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 24.9,
+   "centre": [
+    4.9070385,
+    52.364061
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 7.4,
+   "centre": [
+    4.9072285,
+    52.364062
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000070_pano_0017_000188",
+   "capturedAt": "2016-06-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-74",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-251",
+   "bearing": 251,
+   "lengthM": 7.3,
+   "centre": [
+    4.906713,
+    52.363855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03584",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-251",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 6.9,
+   "centre": [
+    4.9072235,
+    52.3639945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00123",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-74",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-253",
+   "bearing": 253,
+   "lengthM": 5.6,
+   "centre": [
+    4.9067265,
+    52.363777
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03582",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-253",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000968",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

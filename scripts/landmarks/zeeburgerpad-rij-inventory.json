@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-rij",
+ "pand": "0363100012180830",
+ "brief": "scripts/landmarks/zeeburgerpad-rij-brief.md",
+ "signature": [
+  "bay-house",
+  "gates",
+  "sign-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 20.6,
+   "centre": [
+    4.9303415,
+    52.36706
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 20.6,
+   "centre": [
+    4.930347,
+    52.3668755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00315",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "bay-house",
+     "kind": "other",
+     "where": "brown brick house with a slanted bay over its garage and deep eaves",
+     "approxSizeM": [
+      6.4,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00315",
+     "how": "openings in three bay faces, closed eaves"
+    },
+    {
+     "id": "gates",
+     "kind": "other",
+     "where": "pale and dark roller gates in painted brick walls",
+     "approxSizeM": [
+      6.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00315",
+     "how": "openings"
+    },
+    {
+     "id": "sign-band",
+     "kind": "other",
+     "where": "blue band across the front",
+     "approxSizeM": [
+      12.8,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00315",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
