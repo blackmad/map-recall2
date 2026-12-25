@@ -22905,6 +22905,21 @@
       "updatedAt": "2026-12-25T16:48:24.528Z",
       "version": "6c81a3b3763024ca",
       "dateSource": "asset-update"
+    },
+    "purmerweg-116": {
+      "updatedAt": "2026-12-25T18:06:36.195Z",
+      "version": "0e1334a8538437f8",
+      "dateSource": "asset-update"
+    },
+    "purmerweg-116.lod1": {
+      "updatedAt": "2026-12-25T18:06:40.231Z",
+      "version": "0d8c89e516b821a9",
+      "dateSource": "asset-update"
+    },
+    "purmerweg-116.lod2": {
+      "updatedAt": "2026-12-25T18:06:41.255Z",
+      "version": "450fa4d96545aeca",
+      "dateSource": "asset-update"
     }
   }
 }

@@ -578,6 +578,7 @@ import {SET_IN_BITS, SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './
 import {buildHeinekenExperience} from './heineken-builder';
 import {buildKleineKomedie} from './kleine-komedie-builder';
 import {buildHuisMarseille} from './huis-marseille-builder';
+import {buildPurmerweg116} from './purmerweg-116-builder';
 import {buildHaarlemmerpoort} from './haarlemmerpoort-builder';
 import {buildTheMovies} from './the-movies-builder';
 import {buildRembrandtHouse} from './rembrandt-house-builder';
@@ -1667,6 +1668,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='stadhuis')buildStadhuis(w,d,helpers);
     else if(id==='kleine-komedie')buildKleineKomedie(helpers);
     else if(id==='huis-marseille')buildHuisMarseille(helpers);
+    else if(id==='purmerweg-116')buildPurmerweg116(helpers);
     else if(id==='haarlemmerpoort')buildHaarlemmerpoort(helpers);
     else if(id==='rembrandt-house')buildRembrandtHouse(helpers);
     else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(helpers);
