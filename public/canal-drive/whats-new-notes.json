@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Hildo Krop's hands on the Joep Langebrug",
+      "text": "On the corner of the Joep Langebrug two great stone hands hold two figures: Hildo Krop's Hands of the creator, from 1940. It stands there now on its round brick base, taken from a photo scan that Kusjekusje shares on Sketchfab.",
+      "where": [
+        4.876288,
+        52.344789
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-krop-hands-before.jpg",
+          "alt": "A path beside a canal bush near the bridge, with nothing standing at the corner",
+          "caption": "Joep Langebrug — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.39,
+              0.55,
+              0.71
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-krop-hands-after.jpg",
+          "alt": "The same path: a stone sculpture of hands holding two figures, on a round base of stone and brick",
+          "caption": "Joep Langebrug — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [

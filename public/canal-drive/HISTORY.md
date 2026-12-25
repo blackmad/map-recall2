@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The first scanned statue, Hildo Krop's "Hands of the creator"
+
+- Found while going through Sketchfab's Amsterdam models: Kusjekusje's CC BY 4.0 photo scan of the 1940 sculpture on the Joep Langebrug (bridge
+  417), which the game only had as a click card.
+- **Place:** nine city panoramas (2017-2024) meet within 0.2 m, 2.7 m west of the OpenStreetMap node; slab top 1.39 m, statue top 2.28 m.
+- **The scan** leaned 4.4 degrees, stopped 0.7 m under the slab and had the day's light baked in. `scripts/city-life/krop-hands.ts` levels it on the
+  joint between stone and brick, evens the light out by the way each face looks, and carries the brick down with the scan's own bricks.
+- It rides on the borrowed-model layer (`STATUES` in `cityLife/models.ts`), so the credit is written and checked with the others. Always drawn,
+  phones too: 114 kB, fetched within 250 m (150 m on a phone). `?cityLife=0` takes it away.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

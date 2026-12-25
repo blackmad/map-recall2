@@ -26,8 +26,10 @@ and lifebuoys on houseboat decks and quays, blackboards at a third of the café 
 Birds, in the same list: ducks and coots drift on the water, pigeons stand on squares, gulls on houseboat roofs and circling. An animated
 file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000 (counted, not timed).
 - Left: frame time on a phone, David's yes or no. All ducks are drakes, and nothing flaps or walks.
-- A photo scan of Hildo Krop's "Hands of the Creator" on the Joep Langebrug (bridge 417), CC BY 4.0, is not in the game yet:
-  https://sketchfab.com/3d-models/c53918c8cf5e4055ab673d51ccd44e00
+- On for computers by default once `scripts/perf/city-life-ab.mjs` on David's Mac shows at most 0.5 ms a frame; phones stay off until a real one was tried.
+- Ideas from Sketchfab's Amsterdam scenes: warm light behind only some of the windows, so that a row looks lived in; a snowy winter look
+  for the season. Neither is started.
+- The other Krop statue on the Joep Langebrug ("Nieuw leven", north-east corner) and the curved brick wall both stand on are not drawn.
 
 ## Street life: one street first (Claude, lane street-realism)
 
