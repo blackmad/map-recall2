@@ -89,7 +89,7 @@ test('Waterlooplein: tables and rails under the open sky; no rail stands on a ta
 /** Stalls and wagons on each traced market: the canvas counted on its aerial, less what stands in a rider's way. */
 const COUNTS: Record<string, [number, number]> = {
   'plein-40-45': [125, 155], 'anton-de-komplein': [42, 60], buikslotermeerplein: [9, 18], waterlooplein: [38, 60], nieuwmarkt: [4, 9], 'van-der-pek': [42, 65],
-  spui: [18, 28], haarlemmerplein: [12, 22], 'van-eesterenlaan': [11, 20], kraaiennest: [19, 34], noordermarkt: [32, 50], amstelveld: [9, 20], 'lambertus-zijlplein': [36, 58], reigersbos: [62, 90], 'tussen-meer': [24, 40], weesp: [3, 6],
+  spui: [18, 28], haarlemmerplein: [24, 32], 'van-eesterenlaan': [11, 20], kraaiennest: [19, 34], noordermarkt: [32, 50], amstelveld: [9, 20], 'lambertus-zijlplein': [36, 58], reigersbos: [62, 90], 'tussen-meer': [24, 40], weesp: [3, 6],
 };
 for (const m of traced.markets) test(`traced market ${m.id}: published from its trace, right number of stalls, none on another`, () => {
   const line = lines.markets.find(x => x.id === m.id)!, [lo, hi] = COUNTS[m.id], n = of(m.id).length;

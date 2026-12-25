@@ -3,6 +3,57 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Five more markets on their real pitches",
+      "text": "The Dappermarkt, the Monday market on the Westerstraat, the Saturday market on the Lindengracht, the Haarlemmerplein and Plein '40-'45 now follow the city's own numbered pitches too, with fish, fries, bread, cheese and flowers where the city keeps a pitch for them. On the Westerstraat the stalls face each other across a walkway down the middle. The Lindengracht market is an unbroken double row behind the trees, and the Dappermarkt stands as close around you as the real one.",
+      "where": [
+        4.92736,
+        52.36283
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-pitches2-dapper-before.jpg",
+          "alt": "Market stalls set back behind the kerbs of a wide street",
+          "caption": "Dappermarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-dapper-after.jpg",
+          "alt": "Market stalls close on both sides of a narrow aisle",
+          "caption": "Dappermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-westerstraat-before.jpg",
+          "alt": "The backs of two rows of stalls under one canvas",
+          "caption": "Westerstraat, in the middle of the market — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-westerstraat-after.jpg",
+          "alt": "Two rows of stalls facing each other across a walkway",
+          "caption": "Westerstraat, in the middle of the market — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-lindengracht-before.jpg",
+          "alt": "A street with trees and no stalls",
+          "caption": "Lindengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-lindengracht-after.jpg",
+          "alt": "A long row of stalls behind the trees",
+          "caption": "Lindengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-haarlemmerplein-before.jpg",
+          "alt": "A few stalls on a square",
+          "caption": "Haarlemmerplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-pitches2-haarlemmerplein-after.jpg",
+          "alt": "A cheese stall and a greengrocer on their pitches",
+          "caption": "Haarlemmerplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Canal cruise boats at their real landings",
       "text": "The canal cruise companies now have their landings on the Damrak, the Rokin, the Prins Hendrikkade and the Stadhouderskade, with ticket huts, signs, terraces and some thirty boats. Before, a few brick houses stood in the water there.",
       "where": [

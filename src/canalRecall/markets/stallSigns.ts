@@ -8,7 +8,7 @@
  */
 import { Soup, STALL, type GoodsKind, type MarketMesh } from './stallKit.js';
 
-export const ATLAS_W = 1024, ATLAS_H = 2432;
+export const ATLAS_W = 1024, ATLAS_H = 2656;
 const CELL_W = 512, CELL_H = 80;
 export type SignCell = { text: string; bg: string; ink: string; font: string };
 export const SIGN_CELLS: readonly SignCell[] = [
@@ -64,6 +64,11 @@ export const SIGN_CELLS: readonly SignCell[] = [
   { text: 'Gebakken vis', bg: '#2c86a8', ink: '#ffffff', font: 'italic 700 58px Georgia, serif' },
   { text: 'SOUVENIRS', bg: '#e07a2c', ink: '#ffffff', font: '700 58px "Trebuchet MS", Arial, sans-serif' },
   { text: 'Churros & oliebollen', bg: '#d8437a', ink: '#fff3da', font: 'italic 700 46px Georgia, serif' },
+  { text: 'SURINAAMSE SNACKS', bg: '#2f7a45', ink: '#ffe45a', font: '700 42px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'Hotellinnen', bg: '#ffffff', ink: '#24365c', font: 'italic 700 58px Georgia, serif' },
+  { text: 'BEDDENGOED', bg: '#6d86b8', ink: '#ffffff', font: '700 56px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'Honing', bg: '#e9a52a', ink: '#4a2a14', font: 'italic 700 62px Georgia, serif' },
+  { text: 'BIOLOGISCH', bg: '#4f7f3a', ink: '#fdf6dc', font: '700 56px "Trebuchet MS", Arial, sans-serif' },
 ];
 export const POFFERTJES_CELL = 11;
 export const SIGN_OF_GOODS: Readonly<Record<GoodsKind, readonly number[]>> = {
@@ -81,7 +86,7 @@ export const signsFor = (goods: GoodsKind, look: number): readonly number[] => S
 export const signOffset = (cell: number): [number, number] => [(cell % 2) * CELL_W / ATLAS_W, Math.floor(cell / 2) * CELL_H / ATLAS_H];
 
 /** The De Hallen board and the yellow bicycle-parking sign beside it (2018-07-29 panorama), below the stall boards. */
-const HALLEN = { x: 0, y: 2016, w: 640, h: 400 }, BIKES = { x: 672, y: 2016, w: 320, h: 320 };
+const HALLEN = { x: 0, y: 2240, w: 640, h: 400 }, BIKES = { x: 672, y: 2240, w: 320, h: 320 };
 
 export type SignMesh = MarketMesh & { uvs: Float32Array };
 /** Upright rectangle facing +y (its left edge, seen from the front, at the larger x) with an atlas rectangle on it. */

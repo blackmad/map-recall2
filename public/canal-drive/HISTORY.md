@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Five more markets on their numbered pitches (2026-12-25)
+
+David's rule is to apply a fix citywide, so the markets with the same kind of decision got the same treatment.
+
+- **Built:** Dappermarkt (175 pitches, Gemeenteblad 2025 nr. 446390), Westerstraat on Monday (139, 2026 nr. 209909), Lindengracht on Saturday (224, 2025 nr. 420920),
+  Haarlemmerplein (32, 2026 nr. 213624) and Plein '40-'45 (150, 2024 nr. 286837). Plans in `pitchPlan.ts`, middles in `pitches.json`.
+- **Left alone,** because the photos show another market than the map: Tussen Meer (2023 nr. 443010 draws rows on both sides of the street; the panoramas of 2019 and
+  2025 have one, along the arcade) and Lambertus Zijlplein (2024 nr. 420745 is for a temporary place on Plein '40-'45).
+- **Westerstraat stood the wrong way round.** The aerial of 2022 was flown on a Monday: the canvas edges and the shoppers are in the middle, the vans outside. The
+  rows now face each other over that walkway.
+- **Dappermarkt:** the aerial of September 2024 shows the canvases up to 3 m further into the street than ours; the rows went 2 m forward.
+- **Lindengracht:** the map draws the house blocks as plain rectangles, so the order and the gaps are the map's and the places lie between the real side streets (1.5 m at worst).
+  The rows stand behind the trees instead of breaking at each one: 217 stalls and wagons where there were 83.
+- **Squares:** numbers from the map, places from the canvas on the 2026 aerial (`traced-rows.json`, republish that first, then `real-pitches.ts --only=…`).
+- **One wagon over pitches let together** (`wagons` in the plan): fish, fries and chicken on the Dappermarkt, the four on the Haarlemmerplein's aerial, three on the Lindengracht.
+- **Empty pitches** (`blocked`): six where the way round the Dapperplein crosses the market, two at the Brouwersgracht corner of the Lindengracht.
+- Long blocks have no room for our 4.3 m frame step: `GROW` lets the canvases overlap a little, and every other stall stands 5 cm back so that two never share a plane.
+
 ## Vijzelgracht, Kloveniersburgwal 77–103, Kattenburgergracht and Nieuwe Herengracht, house by house (2026-12-23)
 
 - **19 models, 62 buildings:** both sides of the Vijzelgracht (1–63 and 2–26), Kloveniersburgwal 77–103, Kattenburgergracht 3–17 and Nieuwe Herengracht 14–20.

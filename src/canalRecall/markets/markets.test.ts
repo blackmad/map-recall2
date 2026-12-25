@@ -242,7 +242,7 @@ test('each market has a mix of its own', () => {
 });
 
 test('named place: a poffertjes stand still stands within 5 m of its 2021-04-23 spot, now the city\'s pitch 93', () => {
-  const stands = placed.instances.filter(i => i.part === 'poffertjes');
+  const stands = placed.instances.filter(i => i.part === 'poffertjes' && i.stall.startsWith('albert-cuyp/'));
   assert.deepEqual(stands.map(i => nrOf(i.stall)).sort((a, b) => a - b), [64, 93, 272]);
   const old = stands.find(i => nrOf(i.stall) === 93)!;
   assert.ok(old.stall.startsWith('albert-cuyp/left/') && metres([old.lng, old.lat], [4.89378, 52.355655]) < 5, old.stall);
