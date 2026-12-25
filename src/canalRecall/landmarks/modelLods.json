@@ -3372,12 +3372,6 @@
    "triangles": 37
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "e7bde303cd31c3cf",
-  "buildVersion": 2,
-  "bytes": 48852,
-  "triangles": 953
- },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -20305,6 +20299,12 @@
    "triangles": 405
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "e7bde303cd31c3cf",
+  "buildVersion": 2,
+  "bytes": 48852,
+  "triangles": 953
+ },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20398,6 +20398,20 @@
    "buildVersion": 6,
    "bytes": 14456,
    "triangles": 453
+  }
+ },
+ "laurenskerk-weesp": {
+  "sourceHash": "82e684db412db83b",
+  "buildVersion": 2,
+  "bytes": 34408,
+  "triangles": 1069,
+  "lod1SourceHash": "91242fbe63d1dacb",
+  "lod2": {
+   "sourceHash": "82e684db412db83b",
+   "buildVersion": 6,
+   "bytes": 19124,
+   "triangles": 709,
+   "lod1SourceHash": "91242fbe63d1dacb"
   }
  }
 }
