@@ -77,8 +77,9 @@ void main() {
   float dist = length(c);
   if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 n = facing(p, c);
-  int wide = int(min(uPxPerM * ${RELIEF_REACH_M.toFixed(2)} / dist, uSize.y * 0.05));
-  if (wide > 2) {
+  // Nearer than about 3 m a rib is many pixels wide and the pixels beside this one are right.
+  int wide = int(uPxPerM * ${RELIEF_REACH_M.toFixed(2)} / dist);
+  if (wide > 2 && float(wide) < uSize.y * 0.12) {
     vec3 r = worldAt(p + ivec2(wide, 0)) - c, l = worldAt(p - ivec2(wide, 0)) - c, u = worldAt(p + ivec2(0, wide)) - c, b = worldAt(p - ivec2(0, wide)) - c;
     vec3 m = normalize(cross(r - l, u - b));
     vec4 off = abs(vec4(dot(r, m), dot(l, m), dot(u, m), dot(b, m)));

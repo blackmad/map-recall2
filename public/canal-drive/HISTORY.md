@@ -6,7 +6,7 @@
   shadow. The pass reads the depth of every second or third pixel. The hall's ribs are 2.6 cm wide, 20 cm apart and 5 cm proud, so from the street a pixel's
   neighbours fell now on a rib and now beside it. The surface seemed to tilt by up to 30 degrees and was shaded as a corner, in rings that moved with the rider.
 - **Fix:** where the surface 30 cm to every side lies within 8 cm of one plane, the pass takes that plane's normal (`RELIEF_M`, `RELIEF_REACH_M`). Real corners, ledges
-  and the foot of a wall keep their shade. It holds for every wall with fine relief, with no list: a search through all 2,264 model files found
+  and the foot of a wall keep their shade. Nearer than about 3 m nothing changes: there it put a bright streak on a window sill. It holds for every wall with fine relief, with no list: a search through all 2,264 model files found
   about 76 with rows of bars up to 5.5 cm wide on a wall.
 - **Tried first and dropped:** fading the ribs out below two pixels. It hid the rings, and the ribs with them; on a sharp screen the half-faded ribs turned to dots.
 - **Test:** `contact-ao-ribs.spec.ts` draws an all-white ribbed hall at three distances and two sharpnesses. Its darkest patch was 87 to 95 % bright, now 98.7 % or more. It
