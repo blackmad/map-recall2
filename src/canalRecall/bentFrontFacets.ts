@@ -289,6 +289,11 @@ export function straightPieces(edges: readonly { x0: number; y0: number; x1: num
 export const NARROW_FACET_WINDOWS_DEFAULT = true;
 export const NARROW_FACET_MIN_M = 1.2;
 export const NARROW_FACET_MIN_SQUEEZE = 0.7;
+/**
+ * The same two limits for the measured windows of 1945-2004 homes (look/postwarWindows.ts), 1.1 to 1.6 m of two lights: on a
+ * bent front half that width is still an ordinary window 0.6 m wide, where the older upright presets would be slits.
+ */
+export const WIDE_WINDOW_FACET = { minM: 0.9, squeeze: 0.55 } as const;
 export function narrowFacetWindowsEnabled(search?: string | null, env?: string | null): boolean {
   const g = globalThis as { __canalRecallNarrowFacetWindows?: boolean };
   if (search === undefined && typeof g.__canalRecallNarrowFacetWindows === 'boolean') return g.__canalRecallNarrowFacetWindows;
@@ -314,8 +319,8 @@ export type NarrowFacetFit = { branch: 'natural' | 'squeeze'; layer: number; u0:
  * row `row`; `narrower` lists cells of the same family with narrower windows (their layer and row). Null: plain wall.
  * u0..u1 is the cell span (1 = one cell) the facet samples left to right.
  */
-export function narrowFacetFit(lenM: number, bayM: number, layer: number, row: OpeningRow | undefined, narrower: ReadonlyArray<{ layer: number; row: OpeningRow }> = []): NarrowFacetFit | null {
-  if (!row?.axes.length || !(bayM > 0) || !(lenM >= NARROW_FACET_MIN_M)) return null;
+export function narrowFacetFit(lenM: number, bayM: number, layer: number, row: OpeningRow | undefined, narrower: ReadonlyArray<{ layer: number; row: OpeningRow }> = [], limits: { minM: number; squeeze: number } = { minM: NARROW_FACET_MIN_M, squeeze: NARROW_FACET_MIN_SQUEEZE }): NarrowFacetFit | null {
+  if (!row?.axes.length || !(bayM > 0) || !(lenM >= limits.minM)) return null;
   // The span round window k of `r` that shows it `scale` of its natural width, clipped clear of every other window.
   const span = (r: OpeningRow, k: number, scale: number): { u0: number; u1: number } | null => {
     const widthOf = (i: number) => r.widths?.[i] ?? r.width, a = r.axes[k], w = widthOf(k);
@@ -337,7 +342,7 @@ export function narrowFacetFit(lenM: number, bayM: number, layer: number, row: O
   // Squeezed: the run's own window that keeps the most of its width.
   const [best] = windows(row).slice().sort((p, q) => p.w - q.w);
   const scale = (lenM - 2 * FACET_PIER_M) / (best.w * bayM);
-  if (!(scale >= NARROW_FACET_MIN_SQUEEZE)) return null;
+  if (!(scale >= limits.squeeze)) return null;
   const s = span(row, best.i, scale);
   return s ? { branch: 'squeeze', layer, ...s, scale, windowM: best.w * bayM * scale } : null;
 }

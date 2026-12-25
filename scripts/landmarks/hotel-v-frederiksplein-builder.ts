@@ -1,7 +1,8 @@
 import type {BuildingTools} from './cultural-builders';
-import {addShell, type Surface} from './worship-shell';
+import {addShell, planarPolygon, type Surface} from './worship-shell';
 import {disc, getSink, ledgeStrip, letters, poly, ringSlab, segBand, setSink, slab, ringFrame, type Frame} from './nearbar-kit';
 import {scrollDormer} from '../../src/canalRecall/landmarks/scrollDormer';
+import {declareRetailBay} from './hand-block-kit';
 import source from './hotel-v-frederiksplein-footprints.json';
 
 /**
@@ -55,7 +56,7 @@ export function buildHotelVFrederiksplein(_w: number, _d: number, b: BuildingToo
   // Huidekoperstraat 19 and the courtyard walls south of the corner house are the redder brick of no. 19 (w02-255 2016);
   // shell walls standing wholly above the cornice line (the dormer bumps' cheeks and the steps in the roof behind them) are
   // roof cladding, not brick: the photos show no brick above the cornice
-  addShell(b, src as never, {wall: 'brick', roof: 'slate', wallFor: s => (minY(s) > EAVES + 0.05 ? 'slate' : centroidZ(s) > 4.6 ? 'greyBrick' : 'brick')});
+  addShell(b, cutShell(src as never) as never, {wall: 'brick', roof: 'slate', wallFor: s => (minY(s) > EAVES + 0.05 ? 'slate' : centroidZ(s) > 4.6 ? 'greyBrick' : 'brick')});
   const sink0 = getSink();
   setSink(0.12, true);
   weteringschans(b);
@@ -136,14 +137,51 @@ function rusticPier(b: BuildingTools, f: Frame, t0: number, t1: number, y0: numb
   for (let y = y0 + 0.02; y < y1 - 0.2; y += 0.46) slab(b, f, c, y, w - 0.02, Math.min(0.42, y1 - y - 0.02), 0.06, 'sandstone', 0.1);
 }
 
-/** Shopfront glazing between piers: dark plinth, glass recessed behind the stone, slim light frames and mullions. */
-function shop(b: BuildingTools, f: Frame, t0: number, t1: number, mullions: number[], top = GF.glassTop) {
-  const c = (t0 + t1) / 2, w = t1 - t0;
-  slab(b, f, c, 0, w, GF.plinth, 0.12, 'dark');
-  slab(b, f, c, GF.plinth, w, top - GF.plinth, 0.06, 'glass');
-  for (const t of [t0 + 0.04, t1 - 0.04, ...mullions]) slab(b, f, t, GF.plinth, 0.08, top - GF.plinth, 0.12, 'white');
-  slab(b, f, c, GF.plinth, w, 0.08, 0.12, 'white');
-  slab(b, f, c, top - 0.08, w, 0.08, 0.12, 'white');
+/** A lamp on a pier, standing on the stone rather than sunk through it. */
+function wallLamp(b: BuildingTools, f: Frame, t: number) { const sink = getSink(); setSink(0); slab(b, f, t, 3.0, 0.16, 0.22, 0.22, 'dark', 0.16); setSink(sink, true); }
+
+/** The hotel's four windows onto its lobby, [from, to] along the fronts (the Weteringschans from the houses' east end). */
+const LOBBY = {front: [[3.9, 7.26], [8.04, 14.39], [15.08, 21.07]], side: [[0.85, 6.91]]} as const;
+const BAY_FOOT = 0.05, LOBBY_DEPTH = 4;
+/**
+ * An open bay onto the lobby (David 2026-12-23, note b155bb16: "why flat windows, do we have a hotel lobby storefront"): the
+ * wall behind it is cut out of the shell (cutShell) and the live shop layer draws glass, frames and the room. The void is
+ * lined on its own; at the corner the two voids are one space, so `back` and `ends` say which parts of the lining stand.
+ */
+function lobby(b: BuildingTools, f: Frame, front: string, t0: number, t1: number, o: {back?: [number, number]; ends?: [number, number]} = {}) {
+  const P = (t: number, d: number, y: number) => [f.origin[0] + f.tangent[0] * t - f.n[0] * d, y, f.origin[1] + f.tangent[1] * t - f.n[1] * d];
+  const quad = (...ring: number[][]) => { const g = planarPolygon([ring]); if (g) b.add(g, 'voidLining' as never); };
+  const y0 = BAY_FOOT, y1 = GF.glassTop, D = LOBBY_DEPTH, [b0, b1] = o.back ?? [t0, t1], [e0, e1] = o.ends ?? [D, D];
+  quad(P(b0, D, y0), P(b1, D, y0), P(b1, D, y1), P(b0, D, y1));
+  quad(P(t0, 0, y0), P(t1, 0, y0), P(t1, D, y0), P(t0, D, y0));
+  quad(P(t0, D, y1), P(t1, D, y1), P(t1, 0, y1), P(t0, 0, y1));
+  if (e0 > 0) quad(P(t0, 0, y0), P(t0, e0, y0), P(t0, e0, y1), P(t0, 0, y1));
+  if (e1 > 0) quad(P(t1, e1, y0), P(t1, 0, y0), P(t1, 0, y1), P(t1, e1, y1));
+  const A = P(t0, 0, 0), B = P(t1, 0, 0);
+  declareRetailBay({front, s: [t0, t1], a: [A[0], A[2]], b: [B[0], B[2]], n: [f.n[0], f.n[1]], y0, y1, depthM: D, askedDepthM: D, wallCol: 'white', signs: []});
+}
+/** The shell with the walls behind the lobby windows cut away: every wall piece on those fronts starts over the windows, and what stands between them stays. */
+function cutShell(shell: {surfaces: Surface[]}): {surfaces: Surface[]} {
+  const {f} = edge(FRONT), fronts: {f: Frame; open: [number, number][]}[] = [
+    {f, open: LOBBY.front.map(([a, c]) => [T0 + a, T0 + c])}, {f: WEST_A, open: LOBBY.side.map(([a, c]) => [a, c])}];
+  return {...shell, surfaces: shell.surfaces.flatMap(s => {
+    if (s.type !== 'WallSurface' || minY(s) > 0.01) return [s];
+    for (const {f: F, open} of fronts) {
+      const r = s.rings[0], rel = r.map(p => [p[0] - F.origin[0], p[2] - F.origin[1]]);
+      if (rel.some(([x, z]) => Math.abs(x * F.n[0] + z * F.n[1]) > 0.12)) continue;
+      const t = rel.map(([x, z]) => x * F.tangent[0] + z * F.tangent[1]), lo = Math.min(...t), hi = Math.max(...t), i0 = t.indexOf(lo), i1 = t.indexOf(hi);
+      const cuts = open.map(([a, c]) => [Math.max(a, lo), Math.min(c, hi)]).filter(([a, c]) => c - a > 0.01); if (!cuts.length) continue;
+      const at = (q: number, y: number) => { const k = (q - lo) / (hi - lo); return [r[i0][0] + (r[i1][0] - r[i0][0]) * k, y, r[i0][2] + (r[i1][2] - r[i0][2]) * k]; };
+      // The same winding as the piece it is cut from: its foot runs from its second vertex to its third, or back.
+      const foot = r.map((p, i) => [p, r[(i + 1) % r.length]]).find(([p, q]) => p[1] < 0.01 && q[1] < 0.01)!, along = (foot[1][0] - foot[0][0]) * F.tangent[0] + (foot[1][2] - foot[0][2]) * F.tangent[1] > 0;
+      const rect = (a: number, c: number, y0: number, y1: number): Surface => { const q = [at(a, y0), at(c, y0), at(c, y1), at(a, y1)]; return {type: s.type, rings: [along ? q : q.reverse()]}; };
+      const out: Surface[] = [{...s, rings: [r.map(p => (p[1] < 0.01 ? [p[0], GF.glassTop, p[2]] : p))]}]; let from = lo;
+      for (const [a, c] of cuts.sort((p, q) => p[0] - q[0])) { if (a - from > 0.01) out.push(rect(from, a, 0, GF.glassTop)); out.push(rect(a, c, 0, BAY_FOOT)); from = c; }
+      if (hi - from > 0.01) out.push(rect(from, hi, 0, GF.glassTop));
+      return out;
+    }
+    return [s];
+  })};
 }
 
 /**
@@ -183,14 +221,15 @@ function weteringschans(b: BuildingTools) {
   slab(b, f, t(2.635), 2.53, 1.93, 0.87, 0.06, 'dark');
   for (let y = 2.6; y < 3.35; y += 0.11) slab(b, f, t(2.635), y, 1.85, 0.04, 0.05, 'dark', 0.06);
   rusticPier(b, f, t(3.6), t(3.9), 0, GF.fascia[0]);
-  shop(b, f, t(3.9), t(7.26), []);
+  lobby(b, f, 'weteringschans', t(LOBBY.front[0][0]), t(LOBBY.front[0][1]));
   rusticPier(b, f, t(7.26), t(8.04), 0, GF.fascia[0]);
-  shop(b, f, t(8.04), t(14.39), [t(9.16), t(13.23)]);
+  lobby(b, f, 'weteringschans', t(LOBBY.front[1][0]), t(LOBBY.front[1][1]));
   rusticPier(b, f, t(14.39), t(15.08), 0, GF.fascia[0]);
-  shop(b, f, t(15.08), t(21.07), [t(16.18), t(19.95)]);
+  // the corner: this void and the Huidekoperstraat's meet, so neither lines the other's space
+  lobby(b, f, 'weteringschans', t(LOBBY.front[2][0]), t(LOBBY.front[2][1]), {back: [t(LOBBY.front[2][0]), t(FRONT_W) - LOBBY_DEPTH], ends: [LOBBY_DEPTH, LOBBY.side[0][0]]});
   rusticPier(b, f, t(21.07), t(FRONT_W) + 0.16, 0, GF.fascia[0]);
   // wall lamps on the piers
-  for (const th of [0.84, 7.65, 14.73]) slab(b, f, t(th), 3.0, 0.16, 0.22, 0.22, 'dark', 0.16);
+  for (const th of [0.84, 7.65, 14.73]) wallLamp(b, f, t(th));
   fascia(b, f, t(0), t(FRONT_W), 1);
   // HOTEL V: black letters on the fascia over the middle house, the V in a ring (w01-346 2022: 0.5 m tall, 9.9-12.3 m)
   hotelV(b, f, t(10.95), t(12.25));
@@ -263,7 +302,7 @@ function huidekoperstraat(b: BuildingTools) {
   const END = 10.7;
   // ground storey (2024 rectification: t = (x - 20) * 10.7 / 565)
   rusticPier(b, f, 0, 0.85, 0, GF.fascia[0]);
-  shop(b, f, 0.85, 6.91, [1.93, 5.78]);
+  lobby(b, f, 'huidekoperstraat', LOBBY.side[0][0], LOBBY.side[0][1], {back: [LOBBY_DEPTH, LOBBY.side[0][1]], ends: [0, LOBBY_DEPTH]});
   rusticPier(b, f, 6.91, 7.58, 0, GF.fascia[0]);
   // the white triple door with its three-light fanlight
   const dc = 8.76, dw = 2.36;
@@ -274,7 +313,7 @@ function huidekoperstraat(b: BuildingTools) {
   for (const k of [-1, 0, 1]) slab(b, f, dc + k * 0.74, 2.95, 0.6, 0.36, 0.06, 'glass', 0.06);
   rusticPier(b, f, 9.94, END, 0, GF.fascia[0]);
   fascia(b, f, 0, END);
-  slab(b, f, 7.24, 3.0, 0.16, 0.22, 0.22, 'dark', 0.16);
+  wallLamp(b, f, 7.24);
   hotelV(b, f, 3.55, 4.95);
   // upper storeys: corner pilaster (wrapping the corner), the end pilaster, the three bays
   pilaster(b, f, 0.26, 0.76, GF.cornice[1], FRIEZE[0]);

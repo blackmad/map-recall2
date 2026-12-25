@@ -131,7 +131,8 @@ test('a chain front in the game: its frame, a board flush with the posts, its ri
   const top = 3.6 - FRONT.fasciaGapM;
   assert.ok(!gg.some(t => t.p.every(p => p[2] >= top - 1e-6 && p[2] <= top + FRONT.capM + 1e-6) && t.p.some(p => p[1] > FRONT.frameOutM + 1e-6)), 'a cap out of the pier line');
   const kv = retailFrontTris({ template: 'kruidvat', seed: 'k' }, e, 0, 6, 0, 3.6);
-  assert.ok(kv.some(t => t.hex === CHAIN_FRONTS.kruidvat.vinyl[0].hex), 'Kruidvat posters on the glass');
+  assert.ok(gg.some(t => t.hex === CHAIN_FRONTS.gallgall.vinyl[0].hex), 'Gall & Gall posters on the glass');
+  assert.ok(!CHAIN_FRONTS.kruidvat.vinyl[0].words && !kv.some(t => t.hex === CHAIN_FRONTS.kruidvat.vinyl[0].hex), 'no blank sheet on the glass (note 650f2ad0)');
   g.__canalRecallChainFronts = false;
   try {
     const off = retailFrontTris({ template: 'gallgall', seed: 'g' }, e, 0, 6, 0, 3.6);

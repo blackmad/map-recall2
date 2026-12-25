@@ -860,6 +860,58 @@ export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth' | 'r
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */
 export const DRY_WAY_DECK = 'dry-way-deck';
+const squareKey = (x: number, y: number): number => (Math.floor(x) + 32768) * 65536 + Math.floor(y) + 32768;
+/** The road at a dry deck's end: this far before the deck and this far on it, metres. */
+const DRY_END_BEFORE_M = 3, DRY_END_ON_M = 15;
+/** How far on it for a square: its end only (at 15 m the slope beside Ringweg-Noord 940-5321 came through the deck's edge). */
+const DRY_END_SQUARE_M = 8;
+/**
+ * Is a point on the road at the end of one of these decks? There the measured relief is a guess (the survey has no ground
+ * under the abutment) and the deck's end climbs up to 25 cm in 2.5 m: what follows it closely gets a sill across the road
+ * (roadSurfaces.ts DRAPE_CALM_EDGE_M). Not beside the deck: on the embankment's side the long triangles cut the slope and
+ * came through the deck's edge (Ringweg-Noord, 15 to 113 m² on one viaduct, 2026-12-24). `onM`: this far on the deck.
+ * Null without decks.
+ */
+export function nearDryDecks(decks: readonly { profile: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck'> }[], onM = DRY_END_ON_M): ((x: number, y: number) => boolean) | null {
+  if (!decks.length) return null;
+  const near = new Set<number>(), key = squareKey;
+  for (const { profile: p } of decks) for (const e of [0, 1] as const) {
+    // The last station on the deck at this end, and the one behind it: the way out over the road.
+    let at = -1;
+    for (let k = 0; k < p.s.length; k++) if (e ? p.s[k] <= p.deck[1] : at < 0 && p.s[k] >= p.deck[0]) at = k;
+    if (at < 0) continue;
+    const back = e ? Math.max(0, at - 1) : Math.min(p.s.length - 1, at + 1), dx = p.x[at] - p.x[back], dy = p.y[at] - p.y[back], l = Math.hypot(dx, dy);
+    if (!(l > 1e-6)) continue;
+    for (let a = -onM; a <= DRY_END_BEFORE_M; a += 0.5) for (let b = -p.halfWidth[at]; b <= p.halfWidth[at]; b += 0.5) near.add(key(p.x[at] + (dx * a - dy * b) / l, p.y[at] + (dy * a + dx * b) / l));
+  }
+  return (x, y) => near.has(key(x, y));
+}
+/** On one of these decks or this far beside it: the pavement there has its edge on the deck (at 2 m Henk Sneevlietweg north kept a 9 cm step). */
+const DRY_WALK_BESIDE_M = 3;
+/** Is a point on one of these decks or just beside it, anywhere along it (1 m squares)? With the road just before its ends. Null without decks. */
+export function onDryDecks(decks: Parameters<typeof nearDryDecks>[0]): ((x: number, y: number) => boolean) | null {
+  if (!decks.length) return null;
+  const on = new Set<number>();
+  for (const { profile: p } of decks) for (let i = 1; i < p.s.length; i++) {
+    if (p.s[i] < p.deck[0] - DRY_END_BEFORE_M || p.s[i - 1] > p.deck[1] + DRY_END_BEFORE_M) continue;
+    const dx = p.x[i] - p.x[i - 1], dy = p.y[i] - p.y[i - 1], l = Math.hypot(dx, dy);
+    if (!(l > 1e-6)) continue;
+    const half = Math.max(p.halfWidth[i - 1], p.halfWidth[i]) + DRY_WALK_BESIDE_M;
+    for (let a = 0; a <= l; a += 0.5) for (let b = -half; b <= half; b += 0.5) on.add(squareKey(p.x[i - 1] + (dx * a - dy * b) / l, p.y[i - 1] + (dy * a + dx * b) / l));
+  }
+  return (x, y) => on.has(squareKey(x, y));
+}
+/**
+ * Where the ground is cut less fine at dry decks: the roads at a deck's end, the pavements along the whole deck, the squares close to
+ * its end. A pavement of the street below that runs in under a deck takes the deck's height at its edge and dives from
+ * there: cut finer, that edge stood 8 to 10 cm out of the road above (the footbridge OSM31738550 22 m from its end,
+ * Hoogoorddreef 3562-6365 6 m, 2026-12-24).
+ */
+export function calmZones(decks: Parameters<typeof nearDryDecks>[0]): CalmZones | null {
+  const road = nearDryDecks(decks), walk = onDryDecks(decks), square = nearDryDecks(decks, DRY_END_SQUARE_M);
+  return road && walk && square ? { road, walk, square } : null;
+}
+export interface CalmZones { road: (x: number, y: number) => boolean; walk: (x: number, y: number) => boolean; square: (x: number, y: number) => boolean }
 /** A way deck of either kind (over water, or dry). */
 export const isWayDeckFamily = (f: string): boolean => f === 'way-deck' || f === DRY_WAY_DECK;
 

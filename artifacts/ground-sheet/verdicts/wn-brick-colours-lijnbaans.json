@@ -1,0 +1,18 @@
+{
+ "pair": "wn-brick-colours-lijnbaans",
+ "sheet": "/tmp/blind11-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the pavement and quay paving are greyer as in the photo; in 2 they are pinker",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "a654a6d0ebae4eb64dde02e5951fa166f4172dba",
+   "after": "0a2a1b71d2cc72b08319b90b359dbdc7769f0e6d"
+  }
+ ],
+ "answer": "/tmp/blind11-key/answer.txt"
+}

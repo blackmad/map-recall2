@@ -1,0 +1,377 @@
+{
+ "_note": "Metres, read by eye off rectified.ts grids (about +-0.15 m). main = commonest or widest living-room window [width,height]; small = second size; pitch = centre to centre where even.",
+ "fronts": [
+  {
+   "n": 5,
+   "id": "0363100012094912",
+   "stratum": "flat-1945",
+   "year": 1950,
+   "main": [
+    2.3,
+    1.8
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 8,
+   "id": "0363100012104496",
+   "stratum": "flat-1945",
+   "year": 1954,
+   "main": [
+    2.2,
+    1.7
+   ],
+   "small": [
+    1.25,
+    1.4
+   ],
+   "pitch": null
+  },
+  {
+   "n": 18,
+   "id": "0363100012131163",
+   "stratum": "flat-1945",
+   "year": 1950,
+   "main": [
+    2.2,
+    1.65
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 27,
+   "id": "0363100012073963",
+   "stratum": "flat-1955",
+   "year": 1957,
+   "main": [
+    1.45,
+    1.6
+   ],
+   "small": null,
+   "pitch": 1.85
+  },
+  {
+   "n": 28,
+   "id": "0363100012075931",
+   "stratum": "flat-1955",
+   "year": 1955,
+   "main": [
+    2,
+    1.65
+   ],
+   "small": null,
+   "pitch": 3.2
+  },
+  {
+   "n": 35,
+   "id": "0363100012094067",
+   "stratum": "flat-1955",
+   "year": 1964,
+   "main": [
+    1.95,
+    1.3
+   ],
+   "small": [
+    1.15,
+    1.1
+   ],
+   "pitch": null
+  },
+  {
+   "n": 36,
+   "id": "0363100012104066",
+   "stratum": "flat-1955",
+   "year": 1959,
+   "main": [
+    2.2,
+    1.6
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 42,
+   "id": "0363100012115906",
+   "stratum": "flat-1955",
+   "year": 1955,
+   "main": [
+    2.65,
+    1.8
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 45,
+   "id": "0363100012128992",
+   "stratum": "flat-1955",
+   "year": 1963,
+   "main": [
+    2.7,
+    1.4
+   ],
+   "small": [
+    1.95,
+    1.4
+   ],
+   "pitch": 3.2
+  },
+  {
+   "n": 48,
+   "id": "0363100012141478",
+   "stratum": "flat-1955",
+   "year": 1960,
+   "main": [
+    3.2,
+    1.6
+   ],
+   "small": null,
+   "pitch": 3.9
+  },
+  {
+   "n": 51,
+   "id": "0363100012144181",
+   "stratum": "flat-1955",
+   "year": 1958,
+   "main": [
+    3.05,
+    1.45
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 54,
+   "id": "0363100012150039",
+   "stratum": "flat-1955",
+   "year": 1961,
+   "main": [
+    1.4,
+    1.35
+   ],
+   "small": null,
+   "pitch": 1.9
+  },
+  {
+   "n": 73,
+   "id": "0363100012135927",
+   "stratum": "flat-1965",
+   "year": 1967,
+   "main": [
+    2.6,
+    1.35
+   ],
+   "small": null,
+   "pitch": 3.7
+  },
+  {
+   "n": 76,
+   "id": "0363100012138671",
+   "stratum": "flat-1965",
+   "year": 1967,
+   "main": [
+    1.75,
+    1.45
+   ],
+   "small": [
+    1,
+    0.45
+   ],
+   "pitch": null
+  },
+  {
+   "n": 79,
+   "id": "0363100012153890",
+   "stratum": "flat-1965",
+   "year": 1965,
+   "main": [
+    1.45,
+    1.45
+   ],
+   "small": null,
+   "pitch": 2.35
+  },
+  {
+   "n": 80,
+   "id": "0363100012154808",
+   "stratum": "flat-1965",
+   "year": 1966,
+   "main": [
+    2.4,
+    1.5
+   ],
+   "small": [
+    1.4,
+    1.5
+   ],
+   "pitch": null
+  },
+  {
+   "n": 90,
+   "id": "0363100012082197",
+   "stratum": "flat-1975",
+   "year": 1977,
+   "main": [
+    2.7,
+    1.7
+   ],
+   "small": [
+    1.15,
+    1.7
+   ],
+   "pitch": 3.2
+  },
+  {
+   "n": 94,
+   "id": "0363100012090159",
+   "stratum": "flat-1975",
+   "year": 1977,
+   "main": [
+    2.7,
+    1.6
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 97,
+   "id": "0363100012099692",
+   "stratum": "flat-1975",
+   "year": 1976,
+   "main": [
+    3.25,
+    1.45
+   ],
+   "small": [
+    2.05,
+    1.45
+   ],
+   "pitch": null
+  },
+  {
+   "n": 98,
+   "id": "0363100012100797",
+   "stratum": "flat-1975",
+   "year": 1984,
+   "main": [
+    1.45,
+    1.45
+   ],
+   "small": [
+    3.75,
+    1.45
+   ],
+   "pitch": 2.6
+  },
+  {
+   "n": 101,
+   "id": "0363100012136927",
+   "stratum": "flat-1975",
+   "year": 1977,
+   "main": [
+    2.7,
+    1.65
+   ],
+   "small": [
+    1.1,
+    1.65
+   ],
+   "pitch": 3.2
+  },
+  {
+   "n": 103,
+   "id": "0363100012140509",
+   "stratum": "flat-1975",
+   "year": 1984,
+   "main": [
+    1.55,
+    1.65
+   ],
+   "small": null,
+   "pitch": 2.1
+  },
+  {
+   "n": 109,
+   "id": "0363100012062897",
+   "stratum": "row-1945",
+   "year": 1951,
+   "main": [
+    1.95,
+    1.3
+   ],
+   "small": [
+    0.9,
+    1.3
+   ],
+   "pitch": 3
+  },
+  {
+   "n": 114,
+   "id": "0363100012078158",
+   "stratum": "row-1945",
+   "year": 1954,
+   "main": [
+    2.35,
+    1.8
+   ],
+   "small": [
+    1.05,
+    1.45
+   ],
+   "pitch": 3.4
+  },
+  {
+   "n": 116,
+   "id": "0363100012102803",
+   "stratum": "row-1945",
+   "year": 1958,
+   "main": [
+    1.3,
+    1.2
+   ],
+   "small": null,
+   "pitch": 2.25
+  },
+  {
+   "n": 121,
+   "id": "0363100012114611",
+   "stratum": "row-1945",
+   "year": 1955,
+   "main": [
+    1.4,
+    1.35
+   ],
+   "small": [
+    1.7,
+    1.4
+   ],
+   "pitch": 2.7
+  },
+  {
+   "n": 125,
+   "id": "0363100012128623",
+   "stratum": "row-1945",
+   "year": 1958,
+   "main": [
+    1.6,
+    1.5
+   ],
+   "small": null,
+   "pitch": null
+  },
+  {
+   "n": 128,
+   "id": "0363100012143799",
+   "stratum": "row-1945",
+   "year": 1963,
+   "main": [
+    1.55,
+    1.6
+   ],
+   "small": null,
+   "pitch": null
+  }
+ ]
+}

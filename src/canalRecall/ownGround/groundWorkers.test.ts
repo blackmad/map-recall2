@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { defaultGroundWorkers, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, sharedNeighbours } from './groundWorkers';
+import { defaultGroundWorkers, dispatchTier, groundWorkersFlag, inFocusBlock, isRepeatedLoad, nextDispatch, sharedNeighbours } from './groundWorkers';
 
 test('groundWorkersFlag reads 1–4 from the query, else the fallback', () => {
   assert.equal(groundWorkersFlag(1, '?groundWorkers=3'), 3);
@@ -21,6 +21,16 @@ test('inFocusBlock: the focus cell and its 8 neighbours', () => {
 test('defaults: three workers on desktop, one on touch', () => {
   assert.equal(defaultGroundWorkers('full'), 3);
   assert.equal(defaultGroundWorkers('touch'), 1);
+});
+
+test('a second load in the same tab within a minute builds with two workers, on touch with one', () => {
+  assert.equal(isRepeatedLoad(null, 100_000), false);
+  assert.equal(isRepeatedLoad('99000', 100_000), true);
+  assert.equal(isRepeatedLoad('30000', 100_000), false, 'left over a minute ago');
+  assert.equal(isRepeatedLoad('200000', 100_000), false, 'the clock went back');
+  assert.equal(isRepeatedLoad('x', 100_000), false);
+  assert.equal(defaultGroundWorkers('full', true), 2);
+  assert.equal(defaultGroundWorkers('touch', true), 1);
 });
 
 test('nextDispatch fills each worker up to the depth, best-ranked first, least-held worker first', () => {

@@ -133,7 +133,8 @@ export interface AdmissionResult {
 export function admitRideableWays(
   routing: readonly RoutingFeatureOut[],
   osm: readonly OsmWay[],
-  options: { cityId?: string; inside?: (point: LatLon) => boolean; inPark?: (point: LatLon) => boolean; /** Named public alleys (alleys.ts `isAlleyCandidate`), as class `alley`. */ alley?: (way: OsmWay) => boolean } = {},
+  options: { cityId?: string; inside?: (point: LatLon) => boolean; inPark?: (point: LatLon) => boolean; /** Named public alleys (alleys.ts `isAlleyCandidate`), as class `alley`. */ alley?: (way: OsmWay) => boolean;
+    /** Keep a way that ends nowhere when it starts on the published graph (redPaths.ts: a path drawn as a cycle path is worth riding to its end). */ keepStubs?: boolean } = {},
 ): AdmissionResult {
   const cityId = options.cityId ?? 'amsterdam';
   // The park class is counted only when asked for, so the D2 report keeps its shape.
@@ -188,7 +189,7 @@ export function admitRideableWays(
   for (const [index, way] of pending.entries()) if (!attached.has(index)) unconnected[way.klass]++;
 
   const features: RoutingFeatureOut[] = routing.map((feature) => ({ ...feature }));
-  const added: AdmissionResult['added'] = [];
+  const added: AdmissionResult['added'] = [], stubs = new Set<string>();
   keep.forEach((way, n) => {
     const line = simplifyKeeping(way.line, isJunction).map(([lat, lon]) => [round6(lat), round6(lon)] as LatLon)
       .filter((point, i, all) => i === 0 || point[0] !== all[i - 1][0] || point[1] !== all[i - 1][1]);
@@ -200,6 +201,7 @@ export function admitRideableWays(
     };
     if (way.tags.bridge === 'yes') feature.bridge = true;
     features.push(feature);
+    if (options.keepStubs && [line[0], line[line.length - 1]].some((point) => carried.near(point, STITCH_METERS).length)) stubs.add(feature.id);
     added.push({ id: feature.id, osm: way.id, klass: way.klass, name });
   });
 
@@ -212,7 +214,7 @@ export function admitRideableWays(
     const deadOwners = new Set(deadEndNodes(bikeLoadedFeatures(features)).map((end) => end.featureId));
     const before = features.length;
     for (let i = features.length - 1; i >= firstAdded; i--) {
-      if (deadOwners.has(features[i].id)) features.splice(i, 1);
+      if (deadOwners.has(features[i].id) && !stubs.has(features[i].id)) features.splice(i, 1);
     }
     if (features.length === before) break;
     pruned += before - features.length;
