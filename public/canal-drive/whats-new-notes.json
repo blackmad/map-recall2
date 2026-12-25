@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-25-spui-front-before.jpg",
           "alt": "Terrace chairs in front of a tall, plain brick wall between two houses on the Spui",
-          "caption": "Spui — Before"
+          "caption": "Spui — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.0,
+              0.38,
+              0.83
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-25-spui-front-after.jpg",
