@@ -24,6 +24,14 @@ test('a shop on the high side, a kerb of difference and unknown relief change no
   assert.equal(shopFrontBase(HOUSE, SHOP, 0.1, slope(0.1)), 0.1);
   assert.equal(shopFrontBase(HOUSE, SHOP, 0.7, () => NaN), 0.7);
 });
+test('a shop with bikes before it stands on its own pavement to a few centimetres, up as well as down (note 3f050446)', () => {
+  assert.equal(shopFrontBase(HOUSE, SHOP, 0.1, slope(0.1), true), 0);
+  assert.equal(shopFrontBase(HOUSE, SHOP, -0.15, slope(0), true), 0);
+  assert.equal(shopFrontBase(HOUSE, SHOP, 0.02, slope(0), true), 0.02);
+  assert.equal(shopFrontBase(HOUSE, SHOP, -1, slope(0), true), -0.6, 'no more than the limit');
+  assert.equal(frontPointsOf({ shopTemplate: ['bike', 4, 52] })?.level, true);
+  assert.equal(frontPointsOf({ shopTemplate: ['eatery', 4, 52] })?.level, undefined);
+});
 test('the ring may run either way round', () => {
   assert.equal(shopFrontBase([...HOUSE].reverse(), SHOP, 0.45, slope(0.45)), 0);
 });

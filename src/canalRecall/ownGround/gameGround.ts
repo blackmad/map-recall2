@@ -1855,7 +1855,7 @@ export class OwnGround {
   }
   private readonly stampRd = new Float64Array(2);
 
-  footprintBase(ring: readonly LngLat[], fronts0: readonly LngLat[] | null = null): number | null | undefined {
+  footprintBase(ring: readonly LngLat[], fronts0: (readonly LngLat[] & { level?: boolean }) | null = null): number | null | undefined {
     if (!this.ready || ring.length < 3) return undefined;
     // Lane r24-c (note c361c847): a booth on or beside a bridge deck sits on the deck top (bridgeHouses.ts).
     if (bridgeHousesOn()) { const seat = this.bridgeHouse(ring); if (seat) return seat.base; }
@@ -1951,7 +1951,7 @@ export class OwnGround {
   /** footprintBase memo hits and misses (diagnostics, the desktop-power probe). */
   readonly baseMemoStats = { hits: 0, misses: 0 };
   /** `box` (when given) gets the RD extent the base read: the footprint's, widened past the outside samples. */
-  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null, at: readonly LngLat[] | null): number | null | undefined {
+  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null, at: (readonly LngLat[] & { level?: boolean }) | null): number | null | undefined {
     const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (box) {
       const rd = new Float64Array(2), m = this.store.surface.localToRd;
@@ -1969,7 +1969,7 @@ export class OwnGround {
     if (!local.every(p => this.store.hasRelief(p[0], p[1]))) return undefined;
     if (!groundFrontsOn()) return footprintBase(local, this.store.surface.ground).base;
     const base = frontBase(local, this.store.surface.ground).base;
-    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground) : base;
+    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground, at.level) : base;
   }
 
   /**

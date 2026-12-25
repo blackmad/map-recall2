@@ -147,7 +147,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     if (!local.every(p => ground.store.hasRelief(p[0], p[1]))) return null;
     const base = frontBase(local, height).base;
     const fronts = shopBaseOn() ? frontPointsOf(props) : null;
-    return fronts ? shopFrontBase(local, fronts.map(p => toLocal(p[0], p[1]) as [number, number]), base, height) : base;
+    return fronts ? shopFrontBase(local, fronts.map(p => toLocal(p[0], p[1]) as [number, number]), base, height, fronts.level) : base;
   };
 
   // ---- world cells ------------------------------------------------------------------------------------------------

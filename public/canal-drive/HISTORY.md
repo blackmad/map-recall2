@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## One or two bikes at a bike shop, nose to the wall, on round wheels (2026-12-25)
+
+- **David:** "bike wheels aren't hexes" (554fe5dc, 4656f826), "bikes intersecting with ground" (3f050446), "this is a jumble" (a13394c1) and, on 2026-12-23,
+  "still too many bikes, going kinda the wrong way ... can we really not model circles in GLBs?". All 263 bike shops changed.
+- **How many, which way:** up to six bikes across the pavement, or four along the wall on one narrower than 2.5 m, are now one or two, square to the wall. On a
+  pavement shorter than a bike they slant just enough to stay off the kerb (`parkingSlant`, `shopProps/layout.ts`); one lies along the wall on 1 to 1.5 m; under 1 m none.
+- **Wheels:** `cityBike('show')` has 24 sides before a shop (was 14), `'window'` 20 behind its glass (was 9). Rack bikes keep 14 (up to 150 at once). Two bikes
+  cost less than the four they replace; a whole 6 m front went from 1,944 to about 2,100 triangles because of the window bikes.
+- **In the ground, in the air:** a building stands on the high ground round all its walls, so 78 of the 263 bike shops had their bikes more than 5 cm up in
+  the air and 10 as deep in the pavement. A shop with bikes before it now stands on its own pavement (`ownGround/shopBase.ts`, `level`), and the props' lift is 0.15 m again.
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut
