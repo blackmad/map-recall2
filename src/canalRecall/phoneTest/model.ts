@@ -27,7 +27,8 @@ export const VARIANTS: readonly Variant[] = [
 ];
 
 /** Every load crashed on David's iPhone (2026-12-25), and no simulator does that: the same ride with parts off, the barest first. */
-const PICTURES_LATE = { earlyLoad: '0', atlasWorker: '0', texCompress: '0' };
+// Not texCompress=0: in the iPhone simulator that takes the page from 1.4 to 2.5 GB.
+const PICTURES_LATE = { earlyLoad: '0', atlasWorker: '0' };
 export const SEARCH: readonly Variant[] = [
   { id: 'bare', name: 'Almost everything off', flags: { ...PICTURES_LATE, tier: 'low', cityLook: '0', freePlants: '0', markets: '0', parkedBikes: '0', terraces: '0', startHold: '0' }, rideS: 15 },
   { id: 'plain-walls', name: 'Walls without pictures', flags: { cityLook: '0' }, rideS: 15 },

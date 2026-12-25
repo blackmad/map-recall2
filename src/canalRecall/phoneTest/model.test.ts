@@ -17,6 +17,7 @@ test('looking for a crash: the barest ride first, the ordinary one last, each id
   assert.equal(plan[0], 'bare');
   assert.equal(plan.at(-1), 'short');
   for (const id of plan) { assert.ok(id.length <= 20); assert.equal(variantOf(id)?.rideS, 15); }
+  for (const id of plan) assert.doesNotMatch(rideQuery(id), /texCompress/);
   assert.match(rideQuery('bare'), /phoneTest=bare.*tier=low/);
   assert.doesNotMatch(rideQuery('short'), /tier/);
 });
