@@ -16,6 +16,8 @@ export interface Variant {
   flags: Record<string, string>;
   /** Text the drawing bundles (engine, three-buildings) hold once the feature is on this site; the ride is left out until then. */
   needs?: string;
+  /** How long to ride, seconds (RIDE_S). */
+  rideS?: number;
 }
 export const VARIANTS: readonly Variant[] = [
   { id: 'now', name: 'As phones get it now', flags: {} },
@@ -24,15 +26,28 @@ export const VARIANTS: readonly Variant[] = [
   { id: 'birds', name: 'With birds', flags: { cityLife: 'birds' }, needs: 'city-life-v1' },
 ];
 
+/** Every load crashed on David's iPhone (2026-12-25), and no simulator does that: the same ride with parts off, the barest first. */
+const PICTURES_LATE = { earlyLoad: '0', atlasWorker: '0', texCompress: '0' };
+export const SEARCH: readonly Variant[] = [
+  { id: 'bare', name: 'Almost everything off', flags: { ...PICTURES_LATE, tier: 'low', cityLook: '0', freePlants: '0', markets: '0', parkedBikes: '0', terraces: '0', startHold: '0' }, rideS: 15 },
+  { id: 'plain-walls', name: 'Walls without pictures', flags: { cityLook: '0' }, rideS: 15 },
+  { id: 'pictures-late', name: 'Wall pictures painted later', flags: PICTURES_LATE, rideS: 15 },
+  { id: 'low', name: 'Low quality', flags: { tier: 'low' }, rideS: 15 },
+  { id: 'short', name: 'As phones get it now, short', flags: {}, rideS: 15 },
+];
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search';
+
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
-export function planRides(kind: 'quick' | 'compare', engineText: string): string[] {
+export function planRides(kind: TestKind, engineText: string): string[] {
+  if (kind === 'search') return SEARCH.map(v => v.id);
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
 }
 
 export function rideQuery(variantId: string): string {
-  const v = VARIANTS.find(x => x.id === variantId) ?? VARIANTS[0];
+  const v = variantOf(variantId) ?? VARIANTS[0];
   return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...v.flags }).toString();
 }
 
@@ -61,7 +76,7 @@ export type Outcome = { variant: string } & (
 
 export interface TestState {
   v: 1;
-  kind: 'quick' | 'compare';
+  kind: TestKind;
   plan: string[];
   results: Outcome[];
   startedAt: number;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, settleUnfinished, verdict, withOutcome } from './model.ts';
+import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, settleUnfinished, variantOf, verdict, withOutcome } from './model.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
 
@@ -10,6 +10,15 @@ test('a comparison rides what this site has, and the plain ride again at the end
   assert.deepEqual(planRides('compare', 'roomKit homeRooms city-life-v1'), ['now', 'shops', 'homes', 'birds', 'now']);
   assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops&roomKit=1/);
   assert.doesNotMatch(rideQuery('now'), /roomKit/);
+});
+
+test('looking for a crash: the barest ride first, the ordinary one last, each id short enough to send', () => {
+  const plan = planRides('search', '');
+  assert.equal(plan[0], 'bare');
+  assert.equal(plan.at(-1), 'short');
+  for (const id of plan) { assert.ok(id.length <= 20); assert.equal(variantOf(id)?.rideS, 15); }
+  assert.match(rideQuery('bare'), /phoneTest=bare.*tier=low/);
+  assert.doesNotMatch(rideQuery('short'), /tier/);
 });
 
 test('a page that died without a goodbye is a crash, with where it was', () => {

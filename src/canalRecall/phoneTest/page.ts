@@ -1,11 +1,11 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, type TestState, VARIANTS, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
 const read = () => parseState(localStorage.getItem(STATE_KEY));
 const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s));
-const nameOf = (id: string) => VARIANTS.find(v => v.id === id)?.name ?? id;
+const nameOf = (id: string) => variantOf(id)?.name ?? id;
 /** Between two rides, so the last page's memory is really gone. */
 const BREAK_S = 5;
 
@@ -81,6 +81,7 @@ async function show(s: TestState): Promise<void> {
 
 $('quick').addEventListener('click', () => void start('quick'));
 $('compare').addEventListener('click', () => void start('compare'));
+$('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
 
 const found = read();
