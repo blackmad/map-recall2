@@ -1638,7 +1638,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // The chain's window vinyl on this bay's glass, in front of the goods and behind the mullions.
     // Panes count across the bays (vinyl `panes` index them modulo the chain's pane count).
     if (cf && !far) for (let k = 0; k < panes; k++, paneAt++) for (const v of cf.vinyl) {
-      if (!v.panes.includes(paneAt % Math.max(1, cf.glazing.panes))) continue;
+      if (!v.words || !v.panes.includes(paneAt % Math.max(1, cf.glazing.panes))) continue;
       const w = pw * v.cover, mid = c0 + (k + 0.5) * pw, y0 = Math.max(zr + 0.02, floor + v.y0), y1 = Math.min(head - 0.02, floor + v.y1);
       if (y1 - y0 > 0.05) b.panel(mid - w / 2, mid + w / 2, FRONT.contentOutM + 0.03, y0, y1, v.hex);
       // `?vinylWords=0` off: the poster's words in its ink (ACTIE, 2e HALVE PRIJS), not a plain coloured sheet.

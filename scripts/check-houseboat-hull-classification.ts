@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { HOUSEBOAT_KIND_OVERRIDES, classifyHouseboatHull, houseboatFrame, houseboatGeometry, houseboatKind, type Houseboat, type HouseboatKind } from '../src/canalRecall/houseboats.ts';
+import { withLooks } from '../src/canalRecall/houseboatLook.ts';
 import { ROOF_CLASS_HEX, roofClass } from './houseboat-kinds/roofClass.ts';
 
 const rectangle: [number, number][] = [[-10, -2], [10, -2], [10, 2], [-10, 2]];
@@ -102,13 +103,17 @@ for (const boat of boats) {
 assert(counts.barge < 450 && counts.hullbox > counts.barge && counts.ark > 1800 && counts.hidden > 150 && counts.hidden < 260, `kinds ${JSON.stringify(counts)}`);
 
 // Geometry per kind: a hullbox has no flag and keeps its cabin inside the hull; a barge flies the flag.
-const flagRed = '#ae1c28';
-for (const id of ['w266555535', 'w266604450']) {
-  const boat = byId.get(id)!, f = frameOf(id);
+// Each as the game draws it, with its measured cabins, and as a boat without a measured shape is drawn.
+const flagRed = '#ae1c28', roofUnderside = '#4a4640';
+const looks = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/houseboat-looks.json', 'utf8'));
+for (const id of ['w266555535', 'w266604450']) for (const boat of [byId.get(id)!, ...withLooks([byId.get(id)!], looks)]) {
+  const f = frameOf(id);
   const g = houseboatGeometry(boat, { lng: boat.ring[0][0], lat: boat.ring[0][1] })!;
   assert(!g.tris.some(t => t.hex === flagRed), `${id}: hullbox flies no flag`);
   const inside = ([x, y]: readonly number[]) => { let c = false; for (let i = 0, j = f.pts.length - 1; i < f.pts.length; j = i++) { const [xi, yi] = f.pts[i], [xj, yj] = f.pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  const cabin = g.tris.filter(t => t.p.every(p => p[2] > 1.2 && p[2] < 3.5)).flatMap(t => t.p);
+  // Walls, windows and doors: the roof's edge stands out over them, over the water at the ends (houseboatLook.ts, 2026-12-23).
+  const eaves = Math.min(3.5, ...g.tris.filter(t => t.hex === roofUnderside).flatMap(t => t.p.map(p => p[2]))) - 1e-6;
+  const cabin = g.tris.filter(t => Math.max(...t.p.map(p => p[2])) > 1.2 && Math.min(...t.p.map(p => p[2])) < eaves).flatMap(t => t.p);
   assert(cabin.length > 0 && cabin.filter(p => inside(p)).length / cabin.length > 0.97, `${id}: cabin stands inside the hull outline`);
 }
 {

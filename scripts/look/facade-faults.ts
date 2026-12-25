@@ -4,7 +4,8 @@
  *    pillars at Zeekr, no. 219: one cell drawn over 0.3 m of width and the whole height);
  *  - paintedPiers: a strip of ground-floor wall beside a shopfront in the shop's paint, not the wall's colour (the green
  *    strip at Van Holland, no. 11);
- *  - looseTrims: a sill or lintel on a wall with no window beside it (the white lines on brick at Timberland, no. 113).
+ *  - looseTrims: a sill or lintel on a wall with no window beside it (the white lines on brick at Timberland, no. 113). The
+ *    grooves of a closed garage door lie on its leaf and do not count.
  * The counts may only fall: `facade-faults.known.json` holds them, `--update` writes lower ones.
  *
  *   npm run check:facade-faults                      the gate's sample
@@ -18,7 +19,7 @@ import { asPolygons, buildFeatureChunk } from '../../src/canalRecall/threeBuildi
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { ExtraSink } from '../../src/canalRecall/facadeExtras.ts';
-import { looseTrim, paintedPier, smearedWall, type Trim, type WallTri } from './facadeFaults.ts';
+import { looseTrim, onPanel, paintedPier, smearedWall, type Strip, type Trim, type WallTri } from './facadeFaults.ts';
 
 const ROOT = new URL('../../', import.meta.url).pathname, KNOWN = new URL('./facade-faults.known.json', import.meta.url);
 const arg = (name: string) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1];
@@ -31,9 +32,10 @@ const box = (f: { geometry: any }): any => {
 };
 
 // Every thin horizontal strip the extras draw is a sill, a lintel or a band.
-let trims: Trim[] = [];
+let trims: Trim[] = [], strips: Strip[] = [];
 const sink = ExtraSink.prototype as any, strip = sink.strip;
 sink.strip = function (f: Trim['frame'], x0: number, x1: number, out: number, z0: number, z1: number, ...rest: unknown[]) {
+  strips.push({ frame: f, x0, x1, z0, z1 });
   if (Math.abs(x1 - x0) > 0.5 && Math.abs(x1 - x0) < 4 && Math.abs(z1 - z0) <= 0.1) trims.push({ frame: f, x: (x0 + x1) / 2, z0, z1 });
   return strip.call(this, f, x0, x1, out, z0, z1, ...rest);
 };
@@ -48,7 +50,7 @@ for (let i = 0; i < houses.length; i += STEP) {
   let ch: any;
   try {
     ch = buildFeatureChunk([f], 'photo', 'walls', streets, profiles, near);
-    trims = [];
+    trims = []; strips = [];
     buildFeatureChunk([f], 'photo', 'extras', streets, profiles, near);
   } catch { skipped++; continue; }
   read++;
@@ -58,7 +60,7 @@ for (let i = 0; i < houses.length; i += STEP) {
     tris.push({ kind: kindOf(ch.layers[v[0]]), p: v.map(a => [...ch.positions.subarray(a * 3, a * 3 + 3)]), uv: v.map(a => [...ch.uvs.subarray(a * 2, a * 2 + 2)]), tint: [...ch.tints.subarray(v[0] * 4, v[0] * 4 + 3)] });
   }
   const base = Math.min(...tris.flatMap(t => t.p.map(p => p[2])));
-  const got = { smeared: tris.filter(t => smearedWall(t, base)).length, paintedPiers: tris.filter(t => paintedPier(t, tris, base)).length, looseTrims: trims.filter(t => looseTrim(t, tris)).length };
+  const got = { smeared: tris.filter(t => smearedWall(t, base)).length, paintedPiers: tris.filter(t => paintedPier(t, tris, base)).length, looseTrims: trims.filter(t => looseTrim(t, tris) && !onPanel(t, strips)).length };
   for (const k of Object.keys(counts) as Array<keyof typeof counts>) counts[k] += got[k];
   if (list && (got.smeared || got.paintedPiers || got.looseTrims)) console.log(id, JSON.stringify(got));
 }

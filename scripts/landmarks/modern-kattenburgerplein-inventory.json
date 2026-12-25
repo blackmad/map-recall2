@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-kattenburgerplein",
+ "pand": "0363100012181328",
+ "brief": "scripts/landmarks/modern-kattenburgerplein-brief.md",
+ "signature": [
+  "blue-windows",
+  "old-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-243",
+   "bearing": 243,
+   "lengthM": 11.2,
+   "centre": [
+    4.916298,
+    52.3709135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01618",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "blue-windows",
+     "kind": "other",
+     "where": "blue French windows",
+     "approxSizeM": [
+      1.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01618",
+     "how": "openings"
+    },
+    {
+     "id": "old-house",
+     "kind": "other",
+     "where": "old cornice house beside the corner",
+     "approxSizeM": [
+      7,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01618",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-153",
+   "bearing": 153,
+   "lengthM": 10.1,
+   "centre": [
+    4.916324,
+    52.370979
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01612",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-153",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01618",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-333",
+   "bearing": 333,
+   "lengthM": 10,
+   "centre": [
+    4.916325,
+    52.370979
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-63",
+   "bearing": 63,
+   "lengthM": 5.9,
+   "centre": [
+    4.916484,
+    52.3709465
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-63",
+   "bearing": 63,
+   "lengthM": 5.4,
+   "centre": [
+    4.916427,
+    52.3709855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-242",
+   "bearing": 242,
+   "lengthM": 4.9,
+   "centre": [
+    4.916241,
+    52.3709775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01620",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-242",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01618",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-63",
+   "bearing": 63,
+   "lengthM": 4.8,
+   "centre": [
+    4.916373,
+    52.37102
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

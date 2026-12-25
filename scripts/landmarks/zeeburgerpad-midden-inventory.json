@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-midden",
+ "pand": "0363100012137509",
+ "brief": "scripts/landmarks/zeeburgerpad-midden-brief.md",
+ "signature": [
+  "fins",
+  "tower",
+  "canopy",
+  "pontmeyer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-0",
+   "bearing": 0,
+   "lengthM": 36.5,
+   "centre": [
+    4.933336,
+    52.367107
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 34.7,
+   "centre": [
+    4.9333245,
+    52.366919
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00274",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "fins",
+     "kind": "other",
+     "where": "glass bands with a dark red fin every 0.65 m",
+     "approxSizeM": [
+      20,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00274",
+     "how": "openings with bars"
+    },
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "red-brown panelled tower beside a lower part",
+     "approxSizeM": [
+      14.2,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00274",
+     "how": "two closed blocks"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "cream canopy leaning out over the top balcony",
+     "approxSizeM": [
+      14.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00274",
+     "how": "closed slab"
+    },
+    {
+     "id": "pontmeyer",
+     "kind": "other",
+     "where": "white board lettered PontMeyer over the drive-in gate",
+     "approxSizeM": [
+      6.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00274",
+     "how": "slab and raised letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 21,
+   "centre": [
+    4.9335915,
+    52.367014
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00734",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-95",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      21,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00274",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

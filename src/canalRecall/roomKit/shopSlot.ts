@@ -6,7 +6,8 @@ import { CHAIN_ROOMS } from './chainRooms.js';
 import { MIN_DEPTH_M, STEP_M, fitRoom, type DepthSpan } from './fit.js';
 import type { Kind } from './plans.js';
 import { LISTED_ROOMS } from './listedRooms.gen.js';
-import { KIT_DEPTH_M, bayScope, collecting, recordSlot, roomKitAll, roomKitOn, tradeOfArchetype } from './slots.js';
+import { KIT_DEPTH_M, bayScope, collecting, recordSlot, roomKitAll, tradeOfArchetype } from './slots.js';
+import { roomKitOn } from './roomKitOn.js';
 
 type Frame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 const STAND_INS = ['shoes', 'sports', 'candy', 'cafe'] as const;

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-118-132",
+ "pand": "0363100012164801",
+ "brief": "scripts/landmarks/admiraal-north-builder.ts",
+ "signature": [
+  "street-gables",
+  "round-porches",
+  "pointed-dormers",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 260,
+   "lengthM": 66.6,
+   "centre": [
+    4.8592023,
+    52.3732266
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002849_pano_0004_000272",
+   "capturedAt": "2022-12-12T10:17:38.121800Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "neck gables with quarter-round shoulders",
+     "approxSizeM": [
+      4.7,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000272",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "round-porches",
+     "kind": "other",
+     "where": "round arches over the pairs of front doors",
+     "approxSizeM": [
+      1.5,
+      3.8
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000272",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "pointed-dormers",
+     "kind": "other",
+     "where": "white dormers with a small pointed roof",
+     "approxSizeM": [
+      1.3,
+      2.0
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000272",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000272",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000272",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

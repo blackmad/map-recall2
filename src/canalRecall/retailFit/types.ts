@@ -50,6 +50,8 @@ export interface HostOpening {
   hasHostMullions?: boolean;
   /** True when the GLB builder explicitly tagged this glass as tenant/shop glass (`materialSlot: 'shop-glass'` or `canalhouseSurface: 'shop'`). */
   isShopGlass?: boolean;
+  /** True when the host building already carries the tenant's photographed name board: the live room is drawn, no second name. */
+  hostSign?: boolean;
 }
 
 /** Universal Storefronts 2.0 custom-window aperture contract (aliases extended HostOpening). */

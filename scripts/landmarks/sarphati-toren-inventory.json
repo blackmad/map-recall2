@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-toren",
+ "pand": "0363100012164968",
+ "brief": "scripts/landmarks/sarphati-toren-brief.md",
+ "signature": [
+  "window-boxes",
+  "orange-blinds",
+  "slanting-boards",
+  "tower",
+  "low-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 56.5,
+   "centre": [
+    4.912859,
+    52.3623305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03218",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-boxes",
+     "kind": "other",
+     "where": "deep white window boxes that shift from floor to floor",
+     "approxSizeM": [
+      3.15,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "openings with white reveals and a splayed side"
+    },
+    {
+     "id": "orange-blinds",
+     "kind": "other",
+     "where": "orange blinds over some windows",
+     "approxSizeM": [
+      3.1,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "slabs"
+    },
+    {
+     "id": "slanting-boards",
+     "kind": "other",
+     "where": "white slanting boards on the east end",
+     "approxSizeM": [
+      10.6,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "extrude()"
+    },
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "brown tower with a narrow window every 1.8 m",
+     "approxSizeM": [
+      42.5,
+      44.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "tier() with ribbons"
+    },
+    {
+     "id": "low-wing",
+     "kind": "other",
+     "where": "low brick wing with tall slots along the side street",
+     "approxSizeM": [
+      17,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "tier()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 27.5,
+   "centre": [
+    4.913191,
+    52.36253
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00107",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-73",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      27.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03218",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "zeeburgerdijk-terras-west",
+ "name": "Zeeburgerdijk: Terrace of 1927, west half",
+ "heightMetres": 14.1,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1927,
+ "surveyedSource": "BAG pand 0363100012107029 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012107029, 0363100012100806, 0363100012090264, 0363100012103933, 0363100012125663, 0363100012136055 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d655a",
+  "stone": "#dcd8cb",
+  "blue": "#2f4450",
+  "copper": "#94533f",
+  "frame": "#e4e0d4",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: Terrace of 1927, west half",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

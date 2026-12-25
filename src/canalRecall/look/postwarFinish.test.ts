@@ -87,6 +87,20 @@ test('a run moves a front toward brick, never to smooth', () => {
   assert.ok(toBrick > 10 && keptBrick > 10, `${toBrick} ${keptBrick}`);
 });
 
+const grey = (hex: string) => chromaOf(hex) < BRICK_MIN_CHROMA;
+
+test('contemporary: a home nobody looked at never draws a neutral grey brick, whatever its area or windows (Saltetstraat, 2026-12-23)', () => {
+  const styles = new Set<string>();
+  // The Houthavens, IJburg, Overhoeks, the Sluisbuurt and a place with no measured area.
+  for (const at of [[4.8775, 52.3935], [4.99, 52.356], [4.9, 52.386], [4.956, 52.373], [4.869, 52.3]] as const) for (const id of ids) {
+    const l = contemporaryLookFor({ id, year: 2012, heightM: 12, use: 'housing', at }, true);
+    if (!l || l.wallSource === 'own' || l.painted) continue;
+    styles.add(l.style);
+    assert.ok(!grey(l.wall), `${id} at ${at}: ${l.wall}`);
+  }
+  assert.ok(styles.has('tall') && styles.size >= 3, [...styles].join());
+});
+
 test('contemporary: a painted run is no run; a brick run moves a painted draw to brick', () => {
   const [paintSeed] = Object.entries(TABLE as Record<string, string>).find(([, c]) => c[0] === 'p')!;
   const [brickSeed] = Object.entries(TABLE as Record<string, string>).find(([, c]) => c[0] === 'b')!;
@@ -114,7 +128,7 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
     const off = contemporaryLookFor(f, false), on = contemporaryLookFor(f, true);
     assert.deepEqual(contemporaryLookFor(f), on, 'default on (owner approved 2026-12-12)');
     if (!off || !on) continue;
-    if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); assert.equal(on.style, off.style === 'smoothDark' ? 'brickDark' : 'brick', 'the twin: same openings'); }
+    if (!off.painted && grey(off.wall)) assert.deepEqual({ ...on, wall: '' }, { ...off, wall: '' }, 'only the grey goes'); else if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); assert.equal(on.style, off.style === 'smoothDark' ? 'brickDark' : 'brick', 'the twin: same openings'); }
   }
   assert.ok(changed > 10, `${changed}`);
 });

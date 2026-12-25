@@ -60,7 +60,10 @@ test('aab904f3: dark-room windows keep 3D depth close up and lift reflection at 
   const near = [0, 0, 0], mid = [0, 0, 0];
   glassViewCoherentInto(n, v, darkHash, darkHash, near, pane(0, 0, 0.004, 80));
   glassViewCoherentInto(n, v, darkHash, darkHash, mid, pane(0, 0, 0.03, 10));
-  assert.ok(luma(mid) > luma(near) * 1.5, `expected mid-distance dark window (${luma(mid).toFixed(4)}) to reflect more than close-up dark room (${luma(near).toFixed(4)})`);
+  // Clear windows (David's yes, 2026-12-23) mirror more sky close up, so the near pane is itself lighter (0.066) and the lift with
+  // distance is smaller than the 1.5 times it was. Neither may be black: both ends have a floor of their own.
+  assert.ok(luma(near) > 0.05, `close-up dark window should not be near-black (luma=${luma(near).toFixed(4)})`);
+  assert.ok(luma(mid) > luma(near) * 1.2, `expected mid-distance dark window (${luma(mid).toFixed(4)}) to reflect more than close-up dark room (${luma(near).toFixed(4)})`);
   assert.ok(luma(mid) > 0.08, `mid-distance dark window should not collapse to near-black (luma=${luma(mid).toFixed(4)})`);
 });
 

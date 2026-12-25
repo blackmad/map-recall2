@@ -32,8 +32,34 @@ export function inFocusBlock(key: string, focus: string | null): boolean {
 /** Ranks below every ring rank (metres or the look-ahead's score) for a focus-block cell: its look-at distance first. */
 export const FOCUS_RANK_BASE = -1e9;
 
-/** Default ground workers: 3 on a desktop (the ring in about half the time, measured), 1 on a touch device (unmeasured). */
-export function defaultGroundWorkers(detail: 'full' | 'touch'): number { return detail === 'touch' ? 1 : 3; }
+/** Default ground workers: 3 on a desktop (the ring in about half the time, measured), 2 there for a repeated load, 1 on a touch device (unmeasured). */
+export function defaultGroundWorkers(detail: 'full' | 'touch', repeated = false): number { return detail === 'touch' ? 1 : repeated ? 2 : 3; }
+
+/**
+ * A repeated load: the game was left in this tab less than REPEAT_MS ago (a reload, or another link to it). Chrome gives a page and its workers one
+ * JavaScript heap of about 4 GB, and what the page before left behind (600-770 MB on David's Mac) stays in it until the next full collection, which a
+ * page can't ask for. With three workers building, the second load then peaked at 4.1 GB and could crash; two keep it to 3.8 (2026-12-25).
+ */
+export const REPEAT_MS = 60_000;
+const LEFT_KEY = 'canalGroundLeftAt';
+
+export function isRepeatedLoad(leftAt: string | null | undefined, now: number): boolean {
+  const age = now - Number(leftAt);
+  return !!leftAt && age >= 0 && age < REPEAT_MS;
+}
+
+let repeated: boolean | null = null;
+/** Whether this page is a repeated load, asked once per page; from then on the page notes when it is left. */
+export function repeatedLoad(): boolean {
+  if (repeated !== null) return repeated;
+  repeated = false;
+  try {
+    const storage = window.sessionStorage;
+    repeated = isRepeatedLoad(storage.getItem(LEFT_KEY), Date.now());
+    window.addEventListener('pagehide', () => { try { storage.setItem(LEFT_KEY, String(Date.now())); } catch { /* full or blocked */ } });
+  } catch { /* no window, or storage blocked: a first load */ }
+  return repeated;
+}
 
 /**
  * Cells handed to the workers as they free up (lane R5-A #260 step 2). Measured 2026-11-08 (quiet machine, 3 cold

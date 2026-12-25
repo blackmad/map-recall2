@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-geuzenkade",
+ "pand": "0363100012099815",
+ "brief": "scripts/landmarks/modern-geuzenkade-brief.md",
+ "signature": [
+  "white-bays",
+  "loggias",
+  "white-hall",
+  "open-foot"
+ ],
+ "walls": [
+  {
+   "tag": "w01-258",
+   "bearing": 258,
+   "lengthM": 15.9,
+   "centre": [
+    4.8639355,
+    52.3749725
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00518",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "four tall white bays along the top of the tower",
+     "approxSizeM": [
+      2.65,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "closed bodies"
+    },
+    {
+     "id": "loggias",
+     "kind": "other",
+     "where": "recessed balconies with pale rails",
+     "approxSizeM": [
+      1.75,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "white-hall",
+     "kind": "other",
+     "where": "white hall with narrow lights round the back tower",
+     "approxSizeM": [
+      14,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "closed bodies"
+    },
+    {
+     "id": "open-foot",
+     "kind": "other",
+     "where": "brick posts along the ground floor",
+     "approxSizeM": [
+      0.8,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-78",
+   "bearing": 78,
+   "lengthM": 15,
+   "centre": [
+    4.8641945,
+    52.3750955
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001952_pano_0000_000606",
+   "capturedAt": "2021-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-78",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-168",
+   "bearing": 168,
+   "lengthM": 14,
+   "centre": [
+    4.8640615,
+    52.374917
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00512",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-168",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-347",
+   "bearing": 347,
+   "lengthM": 13.9,
+   "centre": [
+    4.8640455,
+    52.375209
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_01647",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-347",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-348",
+   "bearing": 348,
+   "lengthM": 10.6,
+   "centre": [
+    4.863879,
+    52.3751585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_01649",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-348",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-77",
+   "bearing": 77,
+   "lengthM": 7.2,
+   "centre": [
+    4.864176,
+    52.3749905
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001952_pano_0000_000608",
+   "capturedAt": "2021-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-77",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-78",
+   "bearing": 78,
+   "lengthM": 7.2,
+   "centre": [
+    4.8641565,
+    52.3751915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-37-16_00248",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-78",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-167",
+   "bearing": 167,
+   "lengthM": 4.5,
+   "centre": [
+    4.863878,
+    52.3750375
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00515",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-167",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00518",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

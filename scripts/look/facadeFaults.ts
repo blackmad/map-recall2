@@ -51,3 +51,9 @@ export function looseTrim(t: Trim, tris: readonly WallTri[]): boolean {
   const { frame: f } = t, x = f.x0 + f.ux * t.x, y = f.y0 + f.uy * t.x, at = [t.z1 + 0.3, t.z0 - 0.3].map(z => tris.filter(o => covers(o, x, y, z, [f.nx, f.ny])));
   return at.every(hit => hit.every(o => o.kind === 'plain')) && at.some(hit => hit.length > 0);
 }
+
+/** A strip the extras drew: its wall, its ends along the wall, and its heights. */
+export interface Strip { frame: Trim['frame']; x0: number; x1: number; z0: number; z1: number }
+/** Whether a trim lies on a panel the same component drew (the grooves of a closed garage door): a line on a door is no loose sill. */
+export const onPanel = (t: Trim, strips: readonly Strip[]): boolean =>
+  strips.some(s => s.frame === t.frame && s.z1 - s.z0 > 1 && t.z0 >= s.z0 && t.z1 <= s.z1 && t.x >= Math.min(s.x0, s.x1) && t.x <= Math.max(s.x0, s.x1));

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-bedrijven",
+ "pand": "0363100012093735",
+ "brief": "scripts/landmarks/zeeburgerpad-bedrijven-brief.md",
+ "signature": [
+  "window-row",
+  "roller-gates",
+  "blue-fascia",
+  "green-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 99.8,
+   "centre": [
+    4.9438865,
+    52.367213
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 96.7,
+   "centre": [
+    4.9439135,
+    52.366994
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_00981",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-row",
+     "kind": "other",
+     "where": "row of white two-light windows along the upper storey",
+     "approxSizeM": [
+      62,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00981",
+     "how": "openings"
+    },
+    {
+     "id": "roller-gates",
+     "kind": "other",
+     "where": "steel roller gates in dark painted block walls",
+     "approxSizeM": [
+      3.5,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00981",
+     "how": "openings"
+    },
+    {
+     "id": "blue-fascia",
+     "kind": "other",
+     "where": "deep blue fascia over glazed workshop bays",
+     "approxSizeM": [
+      31.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00981",
+     "how": "slab and openings"
+    },
+    {
+     "id": "green-gable",
+     "kind": "other",
+     "where": "pale steel gable with green edges",
+     "approxSizeM": [
+      8.1,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00981",
+     "how": "pitched()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

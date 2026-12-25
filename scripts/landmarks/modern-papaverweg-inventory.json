@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-papaverweg",
+ "pand": "0363100012245809",
+ "brief": "scripts/landmarks/modern-papaverweg-brief.md",
+ "signature": [
+  "jumping-posts",
+  "end-balconies",
+  "shop-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-32",
+   "bearing": 32,
+   "lengthM": 43.6,
+   "centre": [
+    4.9055295,
+    52.396644
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-53-44_00051",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "jumping-posts",
+     "kind": "other",
+     "where": "posts that jump from floor to floor before the loggias",
+     "approxSizeM": [
+      22.7,
+      24
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00051",
+     "how": "closed bodies"
+    },
+    {
+     "id": "end-balconies",
+     "kind": "other",
+     "where": "deep balconies on the short ends",
+     "approxSizeM": [
+      12.8,
+      24
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00051",
+     "how": "closed bodies"
+    },
+    {
+     "id": "shop-floor",
+     "kind": "other",
+     "where": "shops in pale render",
+     "approxSizeM": [
+      43.6,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00051",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-123",
+   "bearing": 123,
+   "lengthM": 22.5,
+   "centre": [
+    4.905713,
+    52.3964545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-34-18_00033",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-123",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00051",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-303",
+   "bearing": 303,
+   "lengthM": 22.5,
+   "centre": [
+    4.90517,
+    52.3966625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_12-53-56_01022",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-303",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-53-44_00051",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

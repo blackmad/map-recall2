@@ -1,0 +1,32 @@
+{
+ "id": "modern-wibautstraat-noord",
+ "name": "Oost and Centre: long brown block of 1983 with galleries on pale posts and a red sign",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012101665 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012101665 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#705f55",
+  "stone": "#dedcd4",
+  "bronze": "#7e6552",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4a4a4b",
+  "concrete": "#c2c2bb",
+  "red": "#a83a35"
+ },
+ "attribution": {
+  "title": "Oost and Centre: long brown block of 1983 with galleries on pale posts and a red sign",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

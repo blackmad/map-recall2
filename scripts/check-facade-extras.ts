@@ -3,6 +3,7 @@
 // ornaments are all-or-nothing; generic components turn up in a sample city and explicit assemblies
 // require their recipe; extras only exist in the near chunk.
 import { DOOR_FOOT } from '../src/canalRecall/doorFoot.js';
+import type { PostwarFront } from '../src/canalRecall/postwarKit/fronts.js';
 import assert from 'node:assert/strict';
 import { ExtraSink, EXTRA_BUDGET, ORNAMENT_COMPONENTS, ROOF_COMPONENTS, WALL_COMPONENTS, COMPONENT_COUNT, chanceFor, wallExtras, extraUsage, type ExtraContext } from '../src/canalRecall/facadeExtras.ts';
 import { buildFeatureChunk, ORIGIN } from '../src/canalRecall/threeBuildingFeatures.ts';
@@ -34,6 +35,8 @@ const EXPLICIT_COMPONENTS: Partial<Record<string, NonNullable<ExtraContext['reci
 const FORCED_ONLY = new Set(['read-bay', 'vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
   // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
   'row-warehouse-bay',
+  // Generated housing of 1945-1984 (2026-12-22): the block's own draw in postwarKit/fronts.ts, never generic probability.
+  'postwar-balcony-stacks', 'postwar-floor-bands', 'postwar-window-panels', 'postwar-closed-ground',
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
@@ -61,13 +64,16 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
     { x0: L / 2, x1: L, shape: 'round', dressing: 'arch-ring', storeys: [2] },
   ], warehouseBays: [{ x0: L * 0.3, x1: L * 0.7, shutterHex: '#2f4a3a', quoins: true, hoist: true, sideBays: 1 }], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
 };
+const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' }, 'postwar-closed-ground': { ground: 'garages', groundHex: '#2f5f93' } };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
   // Shutters need the shuttered design's piers (look/eraWindows.ts): the fixture is a house that draws it.
   const house = id === 'shutters-3d' ? Array.from({ length: 256 }, (_, i) => `h${i}`).find(h => Math.abs(bayLookOpenings(h, 'canal').upper.width - SHUTTERED_OCCUPANCY / 2) < 1e-9)! : 'h1';
   const c = wall(style, house, recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});
   // Post-war colour kit components draw only with a pand's read (postwarKit/kit.ts); give them a measured-looking one.
-  if (id.startsWith('postwar-')) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
+  if (id.startsWith('postwar-') && !STATED_FRONT[id]) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
+  // Generated housing's own fronts (postwarKit/fronts.ts) draw only what the block's draw states.
+  if (STATED_FRONT[id]) return { ...c, streetSide: true, f: { ...c.f, len: 15 }, layout: { ...c.layout, bays: 5, bayWidthM: 3 }, postwarFront: STATED_FRONT[id] };
   // Corner pieces stand only at a street corner (cornerFit, lane feedback-late-20261211): the fixture wall ends on one.
   if (id === 'corner-sculpture' || id === 'school-tower') return { ...c, streetCornerEnds: { start: false, end: true } };
   // A read bay stands only where a photograph of the row shows one (houseLine/readFronts.ts).
@@ -167,8 +173,8 @@ for (const comp of WALL_COMPONENTS) {
     }
     if (forced) {
       const stated = { ...c, registerForce: [comp.id] };
-      // A row street wall's budget is raised by buildingWallExtras (EXTRA_BUDGET.rowWall); the check's sink mirrors it.
-      const budget = comp.id.startsWith('row-') ? EXTRA_BUDGET.building + 2 * EXTRA_BUDGET.rowWall : EXTRA_BUDGET.building;
+      // A row street wall's budget is raised by buildingWallExtras (EXTRA_BUDGET.rowWall), and so is a stated post-war front's; the check's sink mirrors it.
+      const budget = comp.id.startsWith('row-') || STATED_FRONT[comp.id] ? EXTRA_BUDGET.building + 2 * EXTRA_BUDGET.rowWall : EXTRA_BUDGET.building;
       assert.ok(wallExtras(stated, new ExtraSink(budget)).includes(comp.id), `${comp.id}/${style}: a stated force draws it`);
       assert.ok(!wallExtras(c, new ExtraSink(EXTRA_BUDGET.building)).includes(comp.id), `${comp.id}/${style}: unstated, never drawn`);
     }

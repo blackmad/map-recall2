@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "marnixstraat-1998-hoek",
+ "pand": "0363100012173503",
+ "brief": "scripts/landmarks/marnixstraat-1998-hoek-brief.md",
+ "signature": [
+  "glass-stair",
+  "balcony-pairs",
+  "striped-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-112",
+   "bearing": 112,
+   "lengthM": 56.9,
+   "centre": [
+    4.8796105,
+    52.3786585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_07-31-54_00017",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-112",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      56.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02379",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-292",
+   "bearing": 292,
+   "lengthM": 30.6,
+   "centre": [
+    4.8793725,
+    52.378588
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_02379",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-stair",
+     "kind": "other",
+     "where": "glass stair through all floors in the middle",
+     "approxSizeM": [
+      2.15,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02379",
+     "how": "slice() with one tall opening"
+    },
+    {
+     "id": "balcony-pairs",
+     "kind": "other",
+     "where": "sunken balconies between pairs of windows",
+     "approxSizeM": [
+      2.4,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02379",
+     "how": "loggia and rails"
+    },
+    {
+     "id": "striped-attic",
+     "kind": "other",
+     "where": "striped attic under a tipping roof",
+     "approxSizeM": [
+      57,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02379",
+     "how": "attic98()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-292",
+   "bearing": 292,
+   "lengthM": 22.1,
+   "centre": [
+    4.879535,
+    52.3788445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00142",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-292",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02379",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

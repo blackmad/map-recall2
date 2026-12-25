@@ -1,0 +1,38 @@
+{
+ "id": "zeeburgerpad-midden",
+ "name": "Zeeburgerpad office tower and timber yard",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012137509 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012137509, 0363100012079539, 0363100012145112, 0363100012180827 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "red": "#94685f",
+  "pink": "#76494a",
+  "brick": "#8a6a5e",
+  "stone": "#e3e2dc",
+  "sandstone": "#c9c4b2",
+  "concrete": "#9da199",
+  "bronze": "#403f42",
+  "blue": "#2f6a93",
+  "green": "#4f9c8c",
+  "ochre": "#cf8442",
+  "frame": "#dedcd4",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerpad office tower and timber yard",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

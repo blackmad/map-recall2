@@ -1,0 +1,40 @@
+{
+ "id": "zeeburgerpad-oost",
+ "name": "Zeeburgerpad office tower and workshops, east",
+ "heightMetres": 20.7,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1998,
+ "surveyedSource": "BAG pand 0363100012145071 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012145071, 0363100012135252, 0363100012223443, 0363100012145195, 0363100012100086, 0363100012078338 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "red": "#94685f",
+  "pink": "#76494a",
+  "stone": "#d9d7cd",
+  "ochre": "#86705f",
+  "bronze": "#44474a",
+  "gold": "#cfa94c",
+  "greyBrick": "#5c6b72",
+  "blue": "#93b6c8",
+  "green": "#46699a",
+  "brick": "#8d5350",
+  "concrete": "#a9adab",
+  "sandstone": "#c3c9c7",
+  "frame": "#e4e3dc",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerpad office tower and workshops, east",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

@@ -34,6 +34,7 @@ var CanalRecallRoadSurface = (() => {
     NAME_WIDTH_SLACK: () => NAME_WIDTH_SLACK,
     PARK_PATHS_DEFAULT: () => PARK_PATHS_DEFAULT,
     PARK_PATHS_EXTRACT: () => PARK_PATHS_EXTRACT,
+    RED_PATHS_EXTRACT: () => RED_PATHS_EXTRACT,
     ROAD_GRID_CELL: () => ROAD_GRID_CELL,
     RoadQueryScratch: () => RoadQueryScratch,
     WALK_BIKE_NOTICE: () => WALK_BIKE_NOTICE,
@@ -66,6 +67,8 @@ var CanalRecallRoadSurface = (() => {
     plazaAt: () => plazaAt,
     plazaGuardContact: () => plazaGuardContact,
     plazaSurface: () => plazaSurface,
+    redPathWays: () => redPathWays,
+    redPathsEnabled: () => redPathsEnabled,
     roadNameAt: () => roadNameAt,
     roadQueryMemoOn: () => roadQueryMemoOn,
     roadsNear: () => roadsNear,
@@ -401,6 +404,11 @@ var CanalRecallRoadSurface = (() => {
       highway: ALLEY_HIGHWAY
     }));
   }
+
+  // src/canalRecall/routing/redPaths.ts
+  var RED_PATHS_EXTRACT = "red-paths-v1.json";
+  var redPathsEnabled = (search) => !/[?&]redPaths=(0|false|off)\b/i.test(search || "");
+  var redPathWays = (extract) => parkPathWays(extract).map((w) => ({ ...w, tags: { ...w.tags, highway: "cycleway" }, highway: "cycleway" }));
 
   // src/canalRecall/routing/roadSurface.ts
   var ROAD_GRID_CELL = 100;

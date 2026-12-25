@@ -1,0 +1,33 @@
+{
+ "id": "marnixstraat-1998-hoek",
+ "name": "Marnixstraat: the long red block with sunken balconies and a glass stair",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1998,
+ "surveyedSource": "BAG pand 0363100012173503 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012173503 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6b6f70",
+  "concrete": "#b9b8b3",
+  "red": "#82493b",
+  "blue": "#27407a"
+ },
+ "attribution": {
+  "title": "Marnixstraat: the long red block with sunken balconies and a glass stair",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed row"
+}

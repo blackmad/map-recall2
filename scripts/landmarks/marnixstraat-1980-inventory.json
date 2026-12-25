@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "marnixstraat-1980",
+ "pand": "0363100012168725",
+ "brief": "scripts/landmarks/marnixstraat-1980-brief.md",
+ "signature": [
+  "white-arches",
+  "green-stairs",
+  "slate-roofs",
+  "sunken-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-112",
+   "bearing": 112,
+   "lengthM": 15.2,
+   "centre": [
+    4.8827325,
+    52.3835865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_02673",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-112",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-292",
+   "bearing": 292,
+   "lengthM": 15.2,
+   "centre": [
+    4.8825595,
+    52.3836275
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_00388",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-arches",
+     "kind": "other",
+     "where": "white field with two arches over the doors",
+     "approxSizeM": [
+      4.2,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "slabs and archHead()"
+    },
+    {
+     "id": "green-stairs",
+     "kind": "other",
+     "where": "green stair fronts with blue frames between the brick towers",
+     "approxSizeM": [
+      2,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "slice() with a slab"
+    },
+    {
+     "id": "slate-roofs",
+     "kind": "other",
+     "where": "low slate roofs over the stairs and the ends",
+     "approxSizeM": [
+      2.1,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "extrude()"
+    },
+    {
+     "id": "sunken-balconies",
+     "kind": "other",
+     "where": "sunken balconies at both ends of the garden side",
+     "approxSizeM": [
+      1.75,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "loggia and rails"
+    }
+   ]
+  },
+  {
+   "tag": "w03-22",
+   "bearing": 22,
+   "lengthM": 12.6,
+   "centre": [
+    4.8826865,
+    52.3836705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_00393",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-22",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00388",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-1961-boog",
+ "pand": "0363100012140795",
+ "brief": "scripts/landmarks/beethovenstraat-1961-boog-brief.md",
+ "signature": [
+  "ribbon",
+  "garage-doors",
+  "curve"
+ ],
+ "walls": [
+  {
+   "tag": "w01-267",
+   "bearing": 267,
+   "lengthM": 16.1,
+   "centre": [
+    4.8773075,
+    52.342397
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00971",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ribbon",
+     "kind": "other",
+     "where": "row of wide windows over five garages",
+     "approxSizeM": [
+      14.5,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00971",
+     "how": "openings"
+    },
+    {
+     "id": "garage-doors",
+     "kind": "other",
+     "where": "red-brown garage doors",
+     "approxSizeM": [
+      2.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00971",
+     "how": "openings with a coloured back"
+    },
+    {
+     "id": "curve",
+     "kind": "other",
+     "where": "twelve garages in a curve",
+     "approxSizeM": [
+      33,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00971",
+     "how": "one block per garage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-87",
+   "bearing": 87,
+   "lengthM": 15.5,
+   "centre": [
+    4.8774315,
+    52.3424015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-175",
+   "bearing": 175,
+   "lengthM": 8.5,
+   "centre": [
+    4.877377,
+    52.3423285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 7,
+   "centre": [
+    4.8773725,
+    52.342469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01239",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-357",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00971",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -76,10 +76,10 @@
   }
   var rgbToHex = (c2) => "#" + c2.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0")).join("");
   function rgbToHsl([r, g3, b]) {
-    const R = r / 255, G = g3 / 255, B = b / 255, max = Math.max(R, G, B), min = Math.min(R, G, B), l = (max + min) / 2;
+    const R = r / 255, G = g3 / 255, B2 = b / 255, max = Math.max(R, G, B2), min = Math.min(R, G, B2), l = (max + min) / 2;
     if (max === min) return [0, 0, l];
     const d = max - min, s2 = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    const h = max === R ? (G - B) / d + (G < B ? 6 : 0) : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    const h = max === R ? (G - B2) / d + (G < B2 ? 6 : 0) : max === G ? (B2 - R) / d + 2 : (R - G) / d + 4;
     return [h * 60, s2, l];
   }
   function hslToRgb([h, s2, l]) {
@@ -479,16 +479,16 @@
       let n = cross2(sub2(b, a), sub2(c2, a));
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-7) return;
-      let B = b, C = c2, UB = ub, UC = uc;
+      let B2 = b, C = c2, UB = ub, UC = uc;
       if (dot2(n, hint) < 0) {
-        B = c2;
+        B2 = c2;
         C = b;
         UB = uc;
         UC = ub;
         n = [-n[0], -n[1], -n[2]];
       }
       const w = this.dir([n[0] / l, n[1] / l, n[2] / l]);
-      const t = { p: [this.world(a), this.world(B), this.world(C)], uv: [ua, UB, UC], part, n: w };
+      const t = { p: [this.world(a), this.world(B2), this.world(C)], uv: [ua, UB, UC], part, n: w };
       if (hex) t.hex = hex;
       this.out.push(t);
     }
@@ -698,8 +698,8 @@
       const fw = Math.max(0.6, Math.min(c1 - c0, k.faceM || c1 - c0));
       const canted = fw < c1 - c0 - 0.15;
       const openL = k.a0 <= 5e-3 && !k.corner, openR = k.a1 >= 0.995 && !k.corner;
-      const fl = openL ? c0 : canted ? openR ? c1 - fw : cm - fw / 2 : c0, frr = openR ? c1 : canted ? openL ? c0 + fw : cm + fw / 2 : c1;
-      const plan = [[c0, 0], [fl, d], [frr, d], [c1, 0]];
+      const fl2 = openL ? c0 : canted ? openR ? c1 - fw : cm - fw / 2 : c0, frr = openR ? c1 : canted ? openL ? c0 + fw : cm + fw / 2 : c1;
+      const plan = [[c0, 0], [fl2, d], [frr, d], [c1, 0]];
       for (let i = 0; i < 3; i++) {
         if (i === 0 && openL || i === 2 && openR) continue;
         const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
@@ -869,9 +869,9 @@
     const disc2 = (rr, z, part, up, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
-        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
-        if (up) s2.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
-        else s2.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
+        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B2 = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
+        if (up) s2.tri(O, A, B2, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
+        else s2.tri(O, B2, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
       }
     };
     ring(rad, foot, r.riseM, "plate");
@@ -1033,31 +1033,31 @@
   }
   var BALCONY_LOOK = { depthM: 1, slabM: 0.2, railM: 1, barM: 0.025, barGapM: 0.11, railBarM: 0.05, slab: "#c9c4b8", dark: "#262828" };
   function drawBalconies(s2, kit, L, W3, e) {
-    const B = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    const B2 = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     for (const b of kit.balconies ?? []) {
-      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
+      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B2.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B2.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
       for (let r = r0; r < r1; r++) {
-        const zf = kit.z0 + r * kit.storeyM, zr = zf + B.railM;
-        frontBox(s2, L, e, c0, c1, PLATE_O - 0.02, d, zf - B.slabM, zf, "trim", B.slab);
+        const zf = kit.z0 + r * kit.storeyM, zr = zf + B2.railM;
+        frontBox(s2, L, e, c0, c1, PLATE_O - 0.02, d, zf - B2.slabM, zf, "trim", B2.slab);
         if (b.rail === "solid") {
           frontBox(s2, L, e, c0, c1, d - 0.12, d, zf, zr, "trim", wh);
           continue;
         }
-        frontBox(s2, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex);
-        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex);
-        const n = Math.max(2, Math.round((c1 - c0) / B.barGapM));
+        frontBox(s2, L, e, c0, c1, d - B2.railBarM, d, zr - B2.railBarM, zr, "trim", hex);
+        q2(c0, c1, zf + 0.08, zf + 0.08 + B2.railBarM, d - B2.railBarM / 2, "trim", hex);
+        const n = Math.max(2, Math.round((c1 - c0) / B2.barGapM));
         for (let i = 0; i <= n; i++) {
-          const x = c0 + (c1 - c0) * i / n, h = B.barM / 2;
-          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex);
+          const x = c0 + (c1 - c0) * i / n, h = B2.barM / 2;
+          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B2.railBarM / 2, "trim", hex);
         }
-        const m = Math.max(2, Math.round((d - PLATE_O) / B.barGapM));
+        const m = Math.max(2, Math.round((d - PLATE_O) / B2.barGapM));
         for (const [c2, sg] of [[c0, -1], [c1, 1]]) {
           const hint = [0, e * sg, 0];
-          s2.quad(P2(c2, PLATE_O, zr - B.railBarM), P2(c2, d, zr - B.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
+          s2.quad(P2(c2, PLATE_O, zr - B2.railBarM), P2(c2, d, zr - B2.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           for (let i = 0; i < m; i++) {
-            const o = PLATE_O + (d - PLATE_O) * i / m, h = B.barM / 2;
+            const o = PLATE_O + (d - PLATE_O) * i / m, h = B2.barM / 2;
             s2.quad(P2(c2, o - h, zf), P2(c2, o + h, zf), P2(c2, o + h, zr), P2(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           }
         }
@@ -1718,9 +1718,9 @@
     const belt = c2.dress === "belt" && (c2.shape === "neck" || c2.shape === "bell");
     const neck = clamp3((c2.neckW ?? (belt ? 2 * foot * (c2.shape === "bell" ? 0.46 : 0.5) : defaultNeck)) / 2, 0.45, foot * 0.8);
     const kitCap = c2.shape === "neck" || c2.shape === "bell" ? capRiseOf({ gable: c2.shape, ...c2.cap ? { crownCap: c2.cap } : {} }, T, 2 * foot) : 0;
-    const B = BELT_GABLE;
-    const cap = belt ? c2.shape === "bell" ? clamp3(T * B.bellCap[0], 0.3, B.bellCap[1]) : clamp3(T * B.neckCap[0], 0.3, B.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
-    const steps = c2.shape === "step" ? c2.steps && c2.steps >= 1 ? clamp3(Math.round(c2.steps), 1, 8) : c2.dress === "belt" ? clamp3(Math.round(T / B.tread), B.steps[0], B.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
+    const B2 = BELT_GABLE;
+    const cap = belt ? c2.shape === "bell" ? clamp3(T * B2.bellCap[0], 0.3, B2.bellCap[1]) : clamp3(T * B2.neckCap[0], 0.3, B2.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
+    const steps = c2.shape === "step" ? c2.steps && c2.steps >= 1 ? clamp3(Math.round(c2.steps), 1, 8) : c2.dress === "belt" ? clamp3(Math.round(T / B2.tread), B2.steps[0], B2.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
     return { half, T, foot, neck, cap, steps };
   }
   var KIT_Z = 10;
@@ -2673,9 +2673,9 @@
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
     if (!ds.length) return;
-    const ends = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
+    const ends2 = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
     const dw = Math.max(0.7, Math.min(1, W3 / ds.length - 1.1));
-    for (const e of ends) for (const dm2 of ds) {
+    for (const e of ends2) for (const dm2 of ds) {
       const ornate = dm2.kind === "ornate-pinnacle", from = s2.out.length;
       const kd = plan.buurtKit?.dormer;
       dormer(s2, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W3, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W3 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
@@ -2904,15 +2904,15 @@
   }
   function earcut(pts) {
     const idx = pts.map((_, i) => i), tris = [];
-    const cross4 = (a, b, c2) => (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]);
-    const inside = (p, a, b, c2) => cross4(a, b, p) > 1e-9 && cross4(b, c2, p) > 1e-9 && cross4(c2, a, p) > 1e-9;
+    const cross6 = (a, b, c2) => (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]);
+    const inside = (p, a, b, c2) => cross6(a, b, p) > 1e-9 && cross6(b, c2, p) > 1e-9 && cross6(c2, a, p) > 1e-9;
     let guard = pts.length * pts.length + 10;
     while (idx.length > 3 && guard-- > 0) {
       let clipped = false;
       for (let k = 0; k < idx.length; k++) {
         const i0 = idx[(k + idx.length - 1) % idx.length], i1 = idx[k], i2 = idx[(k + 1) % idx.length];
         const a = pts[i0], b = pts[i1], c2 = pts[i2];
-        const turn = cross4(a, b, c2);
+        const turn = cross6(a, b, c2);
         if (turn <= 1e-9) {
           if (Math.abs(turn) <= 1e-9) {
             idx.splice(k, 1);
@@ -2935,9 +2935,9 @@
   var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   var crossV = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   function tri(out, a, b, c2, ua, ub, uc, layer, hex, hint) {
-    let n = crossV(sub3(b, a), sub3(c2, a)), B = b, C = c2, UB = ub, UC = uc;
+    let n = crossV(sub3(b, a), sub3(c2, a)), B2 = b, C = c2, UB = ub, UC = uc;
     if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) {
-      B = c2;
+      B2 = c2;
       C = b;
       UB = uc;
       UC = ub;
@@ -2945,7 +2945,7 @@
     }
     const l = Math.hypot(n[0], n[1], n[2]);
     if (l < 1e-9) return;
-    out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
+    out.push({ p: [a, B2, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
   }
   function formTriangles(form, ring, toLocal2) {
     let pts = cleanRing(ring);
@@ -5311,12 +5311,15 @@
     if (facts?.pitch === void 0 || facts.pitch === null) return schoolHipRoof(facts, heightM);
     return pitchedHip(facts, heightM, (facts.year ?? 0) < SCHOOL_HIP_BEFORE ? SCHOOL_HIP_MIN_EAVES_M : SCHOOL_PITCHED_MIN_EAVES_M);
   }
+  var SCHOOL_FRAME = "#f1efe9";
+  var SCHOOL_WINDOW_M = 1.6;
   var SCHOOL_PITCHED_MIN_EAVES_M = 3;
   function cinemaKit(name, id, eavesM, era, facts) {
     const hex = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : PUBLIC_WALL.c[era];
     const hip = era !== "m" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, 4) : null;
     const eaves = hip?.eavesM ?? eavesM, windows = measuredOpenings(eaves, era, facts, "#3a434c");
     if (!hip && !windows) return { name, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (windows && !windows.sash && facts?.glazing !== "ribbon") windows.sash = { hex: SCHOOL_FRAME, ...SASH, barM: 0.11 };
     if (windows && era !== "m") windows.plinth = { z1: 0.6, hex: "#8c877d" };
     return {
       name,
@@ -5338,8 +5341,10 @@
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
     const ribbon2 = facts?.glazing === "ribbon", frame = measuredFrame(facts);
     const rows = measuredRows(ribbon2 ? schoolWindows(eaves, era).map((r) => ({ ...r, ribbon: true, bayM: SCHOOL_RIBBON_MULLION_M })) : schoolWindows(eaves, era), facts);
-    const windows = { rows, glassHex: "#3a4650", frameHex: ribbon2 ? SCHOOL_RIBBON_FRAME : frame ?? (era === "m" ? void 0 : "#d8d2c4"), plinth: era === "m" ? void 0 : { z1: 0.8, hex: "#8c877d" } };
+    const plain = !frame && !ribbon2;
+    const windows = { rows: plain && era !== "m" ? rows.map((r) => ({ ...r, widthM: Math.min(r.widthM, SCHOOL_WINDOW_M) })) : rows, glassHex: plain ? "#333c45" : "#3a4650", frameHex: ribbon2 ? SCHOOL_RIBBON_FRAME : frame ?? void 0, plinth: era === "m" ? void 0 : { z1: 0.8, hex: "#8c877d" } };
     if (frame && !ribbon2) windows.sash = { hex: frame, ...SASH };
+    else if (plain) windows.sash = { hex: SCHOOL_FRAME, ...SASH, barM: 0.11 };
     if (facts?.topBandHex && !hip && mode === "f") {
       const m = era === "o" ? SCHOOL_TOP_BAND_M.o : SCHOOL_TOP_BAND_M.m, top = round12(eaves - m - 0.2);
       windows.topBand = { m, hex: cityStuccoTint(facts.topBandHex) };
@@ -5926,9 +5931,9 @@
   var TriSink = class {
     out = [];
     tri(a, b, c2, ua, ub, uc, layer, hex, hint) {
-      let n = cross3(sub4(b, a), sub4(c2, a)), B = b, C = c2, UB = ub, UC = uc;
+      let n = cross3(sub4(b, a), sub4(c2, a)), B2 = b, C = c2, UB = ub, UC = uc;
       if (dot3(n, hint) < 0) {
-        B = c2;
+        B2 = c2;
         C = b;
         UB = uc;
         UC = ub;
@@ -5936,7 +5941,7 @@
       }
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-9) return;
-      this.out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
+      this.out.push({ p: [a, B2, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
     }
   };
   function stage(sink, cx, cy, ang, shape, w0, w1, z0, z1, mat, hexOverride) {
@@ -6079,7 +6084,7 @@
   var SASH_BAR_M = 0.08;
   function sashBars(sink, o, t, n, s0, s1, z0, z1, sash) {
     if (z1 - z0 < 0.3 || s1 - s0 < 0.3) return;
-    const b = SASH_BAR_M, bar = (a0, a1, b0, b1) => wallPolygon(sink, o, t, n, OFF.tracery, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], sash.hex);
+    const b = sash.barM ?? SASH_BAR_M, bar = (a0, a1, b0, b1) => wallPolygon(sink, o, t, n, OFF.tracery, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], sash.hex);
     bar(s0, s1, z0, z0 + b);
     bar(s0, s1, z1 - b, z1);
     bar(s0, s0 + b, z0 + b, z1 - b);
@@ -6512,23 +6517,74 @@
     return out;
   }
 
+  // src/canalRecall/look/boards.ts
+  var BOARDS_ACCENT = [255, 0, 255];
+  var BOARD_M = 0.19;
+  var EAVES_SHADE = { reach: 0.42, dark: 0.42 };
+  var GREEN_STEP = 10;
+  var boardingGreen = (b) => (b - 1) * GREEN_STEP;
+  var BOARDS_VERTEX = (
+    /* glsl */
+    `
+vGrid = step(distance(accent.rb, vec2(1.0)), 0.003) * step(accent.g, 0.22) * (1.0 + floor(accent.g * 255.0 / ${GREEN_STEP.toFixed(1)} + 0.5));`
+  );
+  var BOARDS_FRAGMENT = (
+    /* glsl */
+    `
+if (vGrid > 1.5) {
+  vec2 wallPx = max(fwidth(vFacUv), vec2(1e-5));
+  float wallK = 1.0, wallMean = 1.0;
+  // Each course or strip: its place across, a tone of its own, and a line at its edge that fades out far off.
+  bool tiles = vGrid > 4.5 && vGrid < 5.5, brick = vGrid > 3.5 && vGrid < 4.5, panels = vGrid > 5.5, seams = vGrid > 2.5 && vGrid < 3.5;
+  vec2 cell = brick ? vec2(0.22, 0.075) : tiles ? vec2(0.24, 0.32) : panels ? vec2(1.25, 2.6) : seams ? vec2(0.5, 60.0) : vec2(0.17, 60.0);
+  vec2 wallAt = vFacUv / cell;
+  float course = floor(wallAt.y);
+  if (brick) wallAt.x += 0.5 * mod(course, 2.0);
+  vec2 wallF = fract(wallAt), px = wallPx / cell;
+  float seenX = 1.0 - smoothstep(0.16, 0.45, px.x), seenY = 1.0 - smoothstep(0.16, 0.45, px.y);
+  float tone = fract(sin(dot(vec2(floor(wallAt.x), course), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  vec2 line = max(brick ? vec2(0.05, 0.14) : tiles ? vec2(0.10, 0.12) : panels ? vec2(0.012, 0.006) : seams ? vec2(0.06, 0.0) : vec2(0.10, 0.0), 1.3 * px);
+  float lineX = 1.0 - smoothstep(0.4 * line.x, line.x, min(wallF.x, 1.0 - wallF.x) * 2.0), lineY = smoothstep(1.0 - line.y, 1.0 - 0.4 * line.y, wallF.y);
+  if (brick) { wallK = 1.0 + 0.16 * tone; wallK = mix(wallK, 1.22, max(lineX * seenX, lineY * seenY)); }
+  else if (tiles) { wallK = 1.0 + 0.12 * tone + 0.14 * (cos(wallF.x * 6.2832) * 0.5) * seenX - 0.40 * lineY * seenY; wallMean = 0.95; }
+  else if (panels) wallK = 1.0 + 0.04 * tone - 0.30 * max(lineX, lineY);
+  else if (seams) wallK = 1.0 + 0.05 * tone + 0.16 * smoothstep(0.86, 0.94, wallF.x) * seenX - 0.34 * lineX;
+  else { wallK = 1.0 + 0.13 * tone - 0.42 * lineX; wallMean = 0.96; }
+  cityC *= mix(wallMean, wallK, min(seenX, brick || tiles ? seenY : 1.0));
+  if (!tiles) cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+} else if (vGrid > 0.5) {
+  float boardPx = max(fwidth(vFacUv.y), 1e-5), boardAt = vFacUv.y / ${BOARD_M.toFixed(2)};
+  float boardI = floor(boardAt), boardF = boardAt - boardI;
+  float boardSeen = 1.0 - smoothstep(0.16, 0.42, boardPx / ${BOARD_M.toFixed(2)});
+  float boardLen = 3.1, boardU = vFacUv.x / boardLen + fract(sin(boardI * 12.9898) * 43758.547);
+  float boardTone = fract(sin(dot(vec2(boardI, floor(boardU)), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  float boardW = max(0.09, 1.3 * boardPx / ${BOARD_M.toFixed(2)});
+  // The dark gap under each board, and the board's face leaning out to catch a little more light at its foot.
+  float boardGap = smoothstep(1.0 - boardW, 1.0 - 0.45 * boardW, boardF);
+  float boardButt = 1.0 - smoothstep(0.004, 0.004 + max(0.006, fwidth(vFacUv.x)), min(fract(boardU), 1.0 - fract(boardU)) * boardLen);
+  float boardK = 1.0 + 0.07 * boardTone + 0.07 * (boardF - 0.5) - 0.42 * boardGap - 0.09 * boardButt;
+  cityC *= mix(1.0 - 0.42 * 0.07, boardK, boardSeen);
+  cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+}`
+  );
+
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
   function guardRun(box, r, y, top, kind, guardM) {
-    const B = BALUSTER;
+    const B2 = BALUSTER;
     const rail3 = (ya, yb, w) => r.along === "x" ? box(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
-    rail3(top - B.railHM, top, B.railDM);
-    rail3(y, y + B.baseHM, B.railDM * 0.8);
-    const pitch = kind === "iron" ? B.ironPitchM : B.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
+    rail3(top - B2.railHM, top, B2.railDM);
+    rail3(y, y + B2.baseHM, B2.railDM * 0.8);
+    const pitch = kind === "iron" ? B2.ironPitchM : B2.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
     let balusters = 0;
     for (let k = 1; k < count; k++) {
       const t = r.a + (r.c - r.a) * k / count;
       const post = (w, ya, yb, skip) => r.along === "x" ? box(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
-      if (kind === "iron") post(B.ironBarM, y + B.baseHM, top - B.railHM, ["top", "bottom", "back"]);
+      if (kind === "iron") post(B2.ironBarM, y + B2.baseHM, top - B2.railHM, ["top", "bottom", "back"]);
       else {
-        const span = guardM - B.railHM - B.baseHM, mid = y + B.baseHM + span * B.bulbAtK;
-        post(B.shaftM, y + B.baseHM, top - B.railHM, ["top", "bottom", "back"]);
-        post(B.bulbM, mid - B.bulbHM / 2, mid + B.bulbHM / 2, ["top", "bottom", "back"]);
+        const span = guardM - B2.railHM - B2.baseHM, mid = y + B2.baseHM + span * B2.bulbAtK;
+        post(B2.shaftM, y + B2.baseHM, top - B2.railHM, ["top", "bottom", "back"]);
+        post(B2.bulbM, mid - B2.bulbHM / 2, mid + B2.bulbHM / 2, ["top", "bottom", "back"]);
       }
       balusters++;
     }
@@ -7374,6 +7430,67 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
   var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
 
+  // src/canalRecall/shopProps/kit.ts
+  var sub5 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var cross4 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var unit = (v) => {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  };
+  function shade2(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
+  var Mesh = class {
+    tris = [];
+    tri(a, b, c2, hex, n, lit) {
+      const fn = unit(cross4(sub5(b, a), sub5(c2, a)));
+      const nn = n ? unit(n) : fn;
+      const t = dot4(fn, nn) < 0 ? { p: [a, c2, b], n: nn, hex } : { p: [a, b, c2], n: nn, hex };
+      if (lit) t.lit = true;
+      this.tris.push(t);
+    }
+    quad(a, b, c2, d, hex, n, lit) {
+      this.tri(a, b, c2, hex, n, lit);
+      this.tri(a, c2, d, hex, n, lit);
+    }
+    /** A box's faces: front (+y), top, the two ends (+-x); `back` and `bottom` only when asked. 8 tris by default. */
+    box(x0, x1, y0, y1, z0, z1, hex, o = {}) {
+      const { ends: ends2 = true, top = true, back = false } = o;
+      this.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], hex, [0, 1, 0]);
+      if (top) this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], shade2(hex, 1.08), [0, 0, 1]);
+      if (ends2) {
+        this.quad([x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], shade2(hex, 0.86), [-1, 0, 0]);
+        this.quad([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], shade2(hex, 0.86), [1, 0, 0]);
+      }
+      if (back) this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], hex, [0, -1, 0]);
+    }
+    /** A flat strip of width `w` from `a` to `b` lying in the plane whose normal is `n` (a tube seen from its side). */
+    strip(a, b, w, hex, n) {
+      const side = unit(cross4(n, sub5(b, a))), h = w / 2;
+      const off = (p, s2) => [p[0] + side[0] * h * s2, p[1] + side[1] * h * s2, p[2] + side[2] * h * s2];
+      this.quad(off(a, -1), off(b, -1), off(b, 1), off(a, 1), hex, n);
+    }
+    /** A ring (tyre) of `sides` strips round (cx, cz) in the x-z plane at y, facing +y: 2 x sides tris. */
+    ring(cx, cz, y, r, w, sides, hex) {
+      for (let k = 0; k < sides; k++) {
+        const a0 = k / sides * Math.PI * 2, a1 = (k + 1) / sides * Math.PI * 2;
+        const P2 = (a, rr) => [cx + rr * Math.cos(a), y, cz + rr * Math.sin(a)];
+        this.quad(P2(a0, r - w / 2), P2(a1, r - w / 2), P2(a1, r + w / 2), P2(a0, r + w / 2), hex, [0, 1, 0]);
+      }
+    }
+    /** A four-sided bump (a low pyramid) over the rectangle at height z, apex `h` up: 4 tris, each face its own light. */
+    bump(x0, x1, y0, y1, z, h, hex, hex2 = hex) {
+      const c2 = [(x0 + x1) / 2, (y0 + y1) / 2, z + h];
+      const A = [x0, y0, z], B2 = [x1, y0, z], C = [x1, y1, z], D2 = [x0, y1, z];
+      this.tri(A, B2, c2, shade2(hex, 0.82), [0, -1, 1]);
+      this.tri(B2, C, c2, hex2, [1, 0, 1]);
+      this.tri(C, D2, c2, hex, [0, 1, 1]);
+      this.tri(D2, A, c2, shade2(hex2, 0.9), [-1, 0, 1]);
+    }
+  };
+
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
     const re = new RegExp(`[?&]${param2}=([01])\\b`);
@@ -7818,7 +7935,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     vgrad(p, 0, 0, W, 40, [[0, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
     if (o) {
       rect2(p, 0, DADO_Y, W, H - 26 - DADO_Y, o.dado);
-      rect2(p, 0, DADO_Y - 3, W, 3, shade2(o.dado, 0.8));
+      rect2(p, 0, DADO_Y - 3, W, 3, shade3(o.dado, 0.8));
     }
     rect2(p, 0, H - 26, W, 26, floor);
     vgrad(p, 0, H - 26, W, 26, [[0, "rgba(0,0,0,0.25)"], [1, "rgba(0,0,0,0)"]]);
@@ -7892,7 +8009,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   }
   var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
   var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
-  function shade2(hex, k) {
+  function shade3(hex, k) {
     const n = parseInt(hex.slice(1), 16);
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
   }
@@ -8089,7 +8206,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     cheese: { fascia: "#f2c230", letters: "#3b2a12", word: "KAAS", content: "cheese", lit: true },
     waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
     pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
-    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
+    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", ownName: true, content: "souvenirs", lit: true, pavement: "racks" },
     books: { fascia: "#1e382e", letters: "#f4ede0", word: "name", content: "books", lit: true, frame: "#22362e", pavement: "boards" },
     tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
     phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },
@@ -8286,6 +8403,60 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     }
   }
 
+  // src/canalRecall/look/clearWindows.ts
+  var CLEAR_WINDOWS_DEFAULT = true;
+  function clearWindowsOn(search) {
+    try {
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("clearWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallClearWindows === "boolean") return g3.__canalRecallClearWindows;
+      const e = search === void 0 ? g3.process?.env?.CLEAR_WINDOWS : void 0;
+      return e === void 0 || e === "" ? CLEAR_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return CLEAR_WINDOWS_DEFAULT;
+    }
+  }
+  var CLEAR_WINDOWS = clearWindowsOn();
+  var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
+  var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+  var CLEAR_GLASS = {
+    interior: "#1d2126",
+    rowTone: "#5a5e63",
+    reflMin: 0.36,
+    reflVar: 0.1,
+    lift: 0.36,
+    liftJitter: 0.06,
+    skyBlend: 0.16,
+    rowAmp: 0.55,
+    curtain: "#bdb9b1",
+    roller: "#c0bcb4",
+    net: "#c4c1ba",
+    netCover: 0.58,
+    depart: 0.2,
+    fullVenetian: 0.1,
+    fullRoller: 0,
+    parted: 1,
+    kindsPlain: [0.5, 0.62],
+    kindsMuntin: [0.35, 0.5],
+    foldDepth: [0.12, 0.26]
+  };
+  var ROW_CLEAR = { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"], cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
+  function rowClearGlass(x0, x1, z0, split, z1, t, t2) {
+    const w = x1 - x0, h = z1 - z0, tone2 = Math.min(2, Math.floor(t2 * 3)), pane = ROW_CLEAR.pane[tone2], light2 = ROW_CLEAR.light[tone2];
+    if (t < ROW_CLEAR.curtained) {
+      const a = x0 + w * (0.12 + 0.16 * t2), b = x1 - w * (0.28 - 0.14 * t2), hex = ROW_CLEAR.cloth;
+      return [{ x0, x1: a, z0, z1, hex }, { x0: b, x1, z0, z1, hex }, { x0: a, x1: b, z0, z1: split, hex: pane }, { x0: a, x1: b, z0: split, z1, hex: light2 }];
+    }
+    if (t < ROW_CLEAR.blinded) {
+      const zb = z1 - h * (0.3 + 0.35 * t2);
+      return [{ x0, x1, z0: zb, z1, hex: ROW_CLEAR.blind }, { x0, x1, z0, z1: Math.min(zb, split), hex: pane }, ...zb > split ? [{ x0, x1, z0: split, z1: zb, hex: light2 }] : []];
+    }
+    return [{ x0, x1, z0, z1: split, hex: pane }, { x0, x1, z0: split, z1, hex: light2 }];
+  }
+
   // src/canalRecall/look/windowSdf.ts
   var CELL_DEBUG_CLASSES = [
     { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
@@ -8345,6 +8516,8 @@ vec3 cellDebugColour(float layer) {
   var GLASS_STOPS = glassStops();
   var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
   var WINDOW_RECESS = windowRecessOn();
+  var fl = (n) => n.toFixed(1);
+  var B = { bar: fl(BAR_HALF.bar), bar2: fl(2 * BAR_HALF.bar), rail: fl(BAR_HALF.rail), rail2: fl(2 * BAR_HALF.rail), pane: fl(BAR_HALF.pane), pane4: fl(4 * BAR_HALF.pane) };
   var WINDOW_SDF_GLSL = windowSdfGlsl(false);
   function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
     const fc = recess ? "fc" : "frame.rgb";
@@ -8426,12 +8599,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     if (outer <= 0.0) continue;${recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
-    float rvx = min(10.0, 0.10 * (r.y - r.x)), rvy = min(14.0, 0.10 * (r.w - r.z));
+    float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
     r = vec4(r.x + rvx, r.y - rvx, r.z, r.w - rvy);
     float inner = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
     float reveal = max(outer - inner, 0.0);
     float soffit = smoothstep(r.w - fw.y, r.w + fw.y, p.y);
-    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? 0.58 : 0.82, 0.40, soffit);
+    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? ${REVEAL.near.toFixed(2)} : ${REVEAL.far.toFixed(2)}, ${REVEAL.soffit.toFixed(2)}, soffit);
     c = mix(c, vec3(revealShade * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), reveal * wk); m = mix(m, vec2(1.0, 0.0), reveal * wk);
     outer = inner;
     if (outer <= 0.0) continue;` : ""}
@@ -8455,30 +8628,41 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float bh = 1.0, bv = 1.0;
     float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
     if (muntin > 0.5 && muntin < 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
-      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); barMean = (1.0 - bh) * ${B.bar2} / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, ${B.bar});
     } else if (muntin < 2.5 && muntin > 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
-      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, ${B.bar}), bv * wsBarV(p, fw, py0, py1, xm, ${B.bar}));
     } else if (muntin < 3.5 && muntin > 2.5) {
       if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
       bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
     } else if (muntin < 4.5 && muntin > 3.5) {
       float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
-      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
-      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      if (band) { bh3 = wsBarFade(${B.rail}, fpx.y); bh15 = wsBarFade(${B.pane}, fpx.y); bv15 = wsBarFade(${B.pane}, fpx.x); barMean = ((1.0 - bh3) * ${B.rail2} + (1.0 - bh15) * ${B.pane4}) / hp + (1.0 - bv15) * ${B.pane4} / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, ${B.rail}), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, ${B.pane}), wsBarH(p, fw, px0, px1, top - 0.75 * h, ${B.pane})));
       float third = (px1 - px0) / 3.0;
-      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, ${B.pane}), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, ${B.pane})));
     } else if (muntin > 4.5 && muntin < 5.5) {
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 6.5) {
+      // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
+      // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
+      float xb = muntin > 8.5 ? xm : r.x + (r.y - r.x) * (muntin < 7.5 ? 0.66 : 0.34);
+      if (band) { bv = wsBarFade(5.0, fpx.x); barMean = (1.0 - bv) * 10.0 / wp; }
+      bars = bv * wsBarV(p, fw, py0, py1, xb, 5.0);
+      if (muntin < 8.5) {
+        float ca = muntin < 7.5 ? xb : px0, cb = muntin < 7.5 ? px1 : xb;
+        if (band) { bh = wsBarFade(3.0, fpx.y); barMean += (1.0 - bh) * 6.0 * (cb - ca) / (hp * wp); }
+        bars = max(bars, bh * wsBarH(p, fw, ca, cb, top - 0.3 * h, 3.0));
+      }
     } else if (muntin > 5.5) {
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
       float tb = top - 0.27 * h;
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
-      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, ${B.bar}), bv * wsBarV(p, fw, py0, tb, xm, ${B.bar}));
     }
     float glass = pane * (1.0 - bars);${recess ? `
     // Window recess (look/windowRecess.ts): the head's shadow down the top of the pane (following an arched or segmental
@@ -8493,7 +8677,7 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
     float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
     float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
-    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || (muntin > 5.5 && muntin < 6.5) ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
     float recessShade = headShade * jambShade * barShade;
     float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
     float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
@@ -13133,46 +13317,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var C19_SMALL_BASE = 6;
 
-  // src/canalRecall/look/c19Windows.ts
-  var C19_WINDOWS_DEFAULT = true;
-  function c19WindowsOn(search) {
-    try {
-      const g3 = globalThis;
-      const q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("c19Windows");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallC19Windows === "boolean") return g3.__canalRecallC19Windows;
-      const e = search === void 0 ? g3.process?.env?.C19_WINDOWS : void 0;
-      return e === void 0 || e === "" ? C19_WINDOWS_DEFAULT : e !== "0";
-    } catch {
-      return C19_WINDOWS_DEFAULT;
-    }
-  }
-  var BASE = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", openingOccupancy: 0.66, openingHeight: 0.69, sash: "transom", trimDensity: "restrained", lintel: "none", frameCm: 9 };
-  var C19_CORRECTED = {
-    // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
-    5: { ...BASE, sash: "t-window", head: "brick-arch" },
-    // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
-    6: { ...BASE, head: "brick-flat" },
-    // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
-    // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
-    7: { ...BASE, sash: "t-window", head: "brick-arch", keystone: true },
-    // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
-    8: { ...BASE, proportions: "balanced", openingHeight: 0.66, head: "stone-flat", paleAccents: true },
-    // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
-    9: { ...BASE, sash: "t-window", frameTone: "dark", head: "brick-flat" }
-  };
-  var C19_KEYSTONE_OF_ARCH = 18 / 48;
-  var BRICK_TONE = {
-    "red-brick": { hueTarget: 49, chromaKeep: 0.42 },
-    "brown-brick": { hueTarget: 62, chromaKeep: 0.66 },
-    "dark-brick": { hueTarget: 60, chromaKeep: 0.8 },
-    "buff-brick": { hueTarget: 69, chromaKeep: 0.56 }
-  };
-  var BRICK_TONE_FAMILIES = Object.keys(BRICK_TONE);
-
   // src/canalRecall/look/modern-frame-readings.json
   var modern_frame_readings_default = {
     v: 1,
@@ -13314,16 +13458,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
   }
   var MODERN_DARK_FRAME = "#56626c";
-  var BASE2 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: "restrained", lintel: "none", frameCm: 11, sill: "board" };
+  var BASE = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: "restrained", lintel: "none", frameCm: 11, sill: "board" };
   var MODERN_CORRECTED = {
     // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
-    0: { ...BASE2, sash: "transom", wallMaterial: "brick" },
+    0: { ...BASE, sash: "transom", wallMaterial: "brick" },
     // brick, dark frames: the same window in the grey-blue frame.
-    1: { ...BASE2, sash: "transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME, wallMaterial: "brick" },
+    1: { ...BASE, sash: "transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME, wallMaterial: "brick" },
     // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
-    2: { ...BASE2, sash: "paired-transom" },
+    2: { ...BASE, sash: "paired-transom" },
     // smooth, dark frames: three lights in grey-blue.
-    3: { ...BASE2, sash: "paired-transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
+    3: { ...BASE, sash: "paired-transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
   };
   var MODERN_DARK_STREETS = 0.2;
   var MODERN_DARK_DRAWN = 0.4;
@@ -13331,6 +13475,74 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var MODERN_FRAME_READINGS = new Map(
     modern_frame_readings_default.blocks.flatMap((b) => b.pands.map((id) => [id, b.tone === "grey-blue" ? "grey-blue" : "white"]))
   );
+
+  // src/canalRecall/look/postwarWindows.ts
+  var POSTWAR_WINDOWS_DEFAULT = true;
+  function postwarWindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("postwarWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallPostwarWindows === "boolean") return g3.__canalRecallPostwarWindows;
+      const e = search === void 0 ? g3.process?.env?.POSTWAR_WINDOWS : void 0;
+      return e === void 0 || e === "" ? POSTWAR_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return POSTWAR_WINDOWS_DEFAULT;
+    }
+  }
+  var POSTWAR_FRAME = "#f4f3ee";
+  var BASE2 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.7, openingHeight: 0.5, trimDensity: "restrained", lintel: "none", frameCm: 9, frameHex: POSTWAR_FRAME, sill: "board", wallMaterial: "brick" };
+  var LATE_DARK_STYLE = 11;
+  var POSTWAR_PRESETS = {
+    4: { ...BASE2, sash: "wide-narrow" },
+    5: { ...BASE2, sash: "two-lights" },
+    // The same wide window in a dark frame (82 of the 473 complexes of 1985-2004 read), a preset of its own after the new-build ones.
+    [LATE_DARK_STYLE]: { ...BASE2, sash: "wide-narrow", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
+  };
+  var WIDE_NARROW_SHARE = 37 / 70;
+
+  // src/canalRecall/look/c19Windows.ts
+  var C19_WINDOWS_DEFAULT = true;
+  function c19WindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("c19Windows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallC19Windows === "boolean") return g3.__canalRecallC19Windows;
+      const e = search === void 0 ? g3.process?.env?.C19_WINDOWS : void 0;
+      return e === void 0 || e === "" ? C19_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return C19_WINDOWS_DEFAULT;
+    }
+  }
+  var BASE3 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", openingOccupancy: 0.66, openingHeight: 0.69, sash: "transom", trimDensity: "restrained", lintel: "none", frameCm: 9 };
+  var C19_CORRECTED = {
+    // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
+    5: { ...BASE3, sash: "t-window", head: "brick-arch" },
+    // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
+    6: { ...BASE3, head: "brick-flat" },
+    // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
+    // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
+    7: { ...BASE3, sash: "t-window", head: "brick-arch", keystone: true },
+    // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
+    8: { ...BASE3, proportions: "balanced", openingHeight: 0.66, head: "stone-flat", paleAccents: true },
+    // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
+    9: { ...BASE3, sash: "t-window", frameTone: "dark", head: "brick-flat" }
+  };
+  var C19_KEYSTONE_OF_ARCH = 18 / 48;
+  var BRICK_TONE = {
+    "red-brick": { hueTarget: 49, chromaKeep: 0.42 },
+    "brown-brick": { hueTarget: 62, chromaKeep: 0.66 },
+    "dark-brick": { hueTarget: 60, chromaKeep: 0.8 },
+    "buff-brick": { hueTarget: 69, chromaKeep: 0.56 }
+  };
+  var BRICK_TONE_FAMILIES = Object.keys(BRICK_TONE);
 
   // src/canalRecall/bayLook.ts
   var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
@@ -13399,22 +13611,25 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       { windows: 1, shape: "rect", shutters: false, paintedFrames: false, family: "ribbon" },
       { windows: 1, shape: "rect", shutters: false, paintedFrames: false, family: "curtain" },
       { windows: 3, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.57, openingHeight: 0.7, sash: "paired-transom", trimDensity: "restrained", lintel: "none", wallMaterial: "smooth", facadeAssembly: "stacked-open-balcony" },
-      ...newbuildFamilyEnabled() ? [TALL_FRENCH_BALCONY, BALCONY_BAND] : []
+      ...newbuildFamilyEnabled() ? [TALL_FRENCH_BALCONY, BALCONY_BAND, POSTWAR_PRESETS[LATE_DARK_STYLE]] : []
     ]
   };
   var ARCHETYPES = Object.keys(BAY_STYLES);
   var C19_FIX = c19WindowsOn();
   var MODERN_FIX = modernWindowsOn();
   var ERA_FIX = eraWindowsOn();
-  var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
+  var POSTWAR_FIX = postwarWindowsOn();
+  var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || POSTWAR_FIX && archetype === "modern" && POSTWAR_PRESETS[style] || BAY_STYLES[archetype][style];
   var PANES_FIX = smallPanesOn();
   var panedPreset = (archetype, style) => PANES_FIX ? panePreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
   var bayPreset = (archetype, style) => ERA_FIX ? eraPreset(archetype, style, panedPreset(archetype, style)) : panedPreset(archetype, style);
   var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
   var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
   var KIT_GROUND_SHARED = /* @__PURE__ */ new Set([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
+  var groundStyle = (archetype, style, kind) => archetype !== "modern" || style < 10 ? style : kind === "groundDoor" ? 1 : kind === "ground" ? LATE_DARK_STYLE : style;
   function cellKey(archetype, style, kind, restrainedShop = false) {
     if ((kind === "ground" || kind === "groundDoor") && style !== 0 && KIT_GROUND_SHARED.has(BAY_STYLES[archetype][style])) return cellKey(archetype, 0, kind, restrainedShop);
+    style = groundStyle(archetype, style, kind);
     const variant = { ...bayPreset(archetype, style) };
     if (kind === "plain") return `${archetype}|plain|${variant.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")}`;
     if (isShopKind(kind)) return `${archetype}|${restrainedShop && sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind}|${restrainedShop}`;
@@ -13436,7 +13651,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (!cellLayers.has(key)) {
       cellLayers.set(key, entries.length);
-      entries.push({ archetype, style, kind });
+      entries.push({ archetype, style: groundStyle(archetype, style, kind), kind });
     }
   }
   for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
@@ -13473,13 +13688,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
     const cached10 = recipeStyles.get(key);
     if (cached10) return cached10[(h >>> 4) % cached10.length];
-    const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
+    const scored = styles.filter((_, i) => archetype !== "modern" || i !== LATE_DARK_STYLE).map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
     recipeStyles.set(key, indices);
     return indices[(h >>> 4) % indices.length];
   }
-  var PROFILE_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => !v.openingGroup && !v.groundAssembly && !v.entranceAssembly && !v.facadeAssembly && (archetype === "modern" ? v.family === "punched" : !v.family || v.family === "masonry") ? [i] : [])]));
+  var PROFILE_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => !(archetype === "modern" && i === LATE_DARK_STYLE) && !v.openingGroup && !v.groundAssembly && !v.entranceAssembly && !v.facadeAssembly && (archetype === "modern" ? v.family === "punched" : !v.family || v.family === "masonry") ? [i] : [])]));
 
   // src/canalRecall/facadeOpenings.ts
   var BAY_W = 520;
@@ -14077,7 +14292,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const o = openingsOf(c2), l = c2.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
     for (let i = 0; i < l.bays; i++) {
-      const row = s2 >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c2.shopfront ? null : o.ground;
+      const row = s2 >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c2.shopfront || c2.postwarFront?.ground && c2.streetSide ? null : o.ground;
       if (!row) continue;
       const z = s2 >= 0 ? storeyZ(c2, s2) : c2.base, h = s2 >= 0 ? l.storeyM : l.groundM;
       const share = s2 >= 0 ? c2.rowDress?.windowShare : void 0;
@@ -14087,6 +14302,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var PILASTER_M = 0.42;
   var PILASTER_MIN_M = 0.2;
+  var PILASTER_MIN_STATED_M = 0.11;
   var PILASTER_CAP_M = 0.05;
   var PILASTER_CLEAR_M = 0.03;
   function pilasterFit(c2, x) {
@@ -14098,7 +14314,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
     const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
-    return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+    return b1 - b0 >= (c2.registerForce?.includes("corner-pilasters") ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
   }
   var ROW_FRAME_M = 0.07;
   function doorSpan(c2) {
@@ -14209,13 +14425,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return top;
   }
   function blockCourse(c2, s2, row) {
-    const B = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
+    const B2 = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
     const xs = row.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
     for (const [x0, x1] of xs) {
-      const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B.w + B.gap))), step = (x1 - x0 + 0.2) / n;
+      const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B2.w + B2.gap))), step = (x1 - x0 + 0.2) / n;
       for (let i = 0; i < n; i++) {
-        const a = x0 - 0.1 + i * step + (step - B.w) / 2, h = i % 2 ? B.short : B.tall;
-        s2.strip(c2.f, a, a + B.w, B.out, z, Math.min(c2.top, z + h), white);
+        const a = x0 - 0.1 + i * step + (step - B2.w) / 2, h = i % 2 ? B2.short : B2.tall;
+        s2.strip(c2.f, a, a + B2.w, B2.out, z, Math.min(c2.top, z + h), white);
       }
     }
     const gaps = [];
@@ -14226,21 +14442,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     gaps.push([at, c2.f.len]);
     for (const [g0, g1] of gaps) {
-      const n = Math.floor((g1 - g0) / B.pier);
+      const n = Math.floor((g1 - g0) / B2.pier);
       for (let i = 0; i < n; i++) {
-        const a = g0 + (g1 - g0) * (i + 0.5) / n - B.w / 2;
-        s2.strip(c2.f, a, a + B.w, B.out, z, Math.min(c2.top, z + (i % 2 ? B.short : B.tall)), white);
+        const a = g0 + (g1 - g0) * (i + 0.5) / n - B2.w / 2;
+        s2.strip(c2.f, a, a + B2.w, B2.out, z, Math.min(c2.top, z + (i % 2 ? B2.short : B2.tall)), white);
       }
     }
   }
   function brickBand(c2, s2, row) {
-    const B = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c2.top, z + B.h);
+    const B2 = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c2.top, z + B2.h);
     if (zt - z < 0.1) return;
-    s2.strip(c2.f, 0, c2.f.len, B.out, z, zt, shadeHex2(c2.wallHex, B.band));
-    const n = Math.max(1, Math.floor(c2.f.len / B.pitch)), zm = (z + zt) / 2;
+    s2.strip(c2.f, 0, c2.f.len, B2.out, z, zt, shadeHex2(c2.wallHex, B2.band));
+    const n = Math.max(1, Math.floor(c2.f.len / B2.pitch)), zm = (z + zt) / 2;
     for (let i = 0; i < n; i++) {
       const x = (i + 0.5) * c2.f.len / n;
-      s2.strip(c2.f, x - B.block / 2, x + B.block / 2, B.blockOut, zm - B.block / 2, zm + B.block / 2, shadeHex2(c2.wallHex, B.dark));
+      s2.strip(c2.f, x - B2.block / 2, x + B2.block / 2, B2.blockOut, zm - B2.block / 2, zm + B2.block / 2, shadeHex2(c2.wallHex, B2.dark));
     }
   }
   var ARCH_GLASS = "#3d4955";
@@ -14261,17 +14477,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     return best;
   }
-  function rowSashPieces(g3, x0, x1, z0, z1) {
-    const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B = g3.barM;
+  var windowDice = (c2, row, x) => [hash012(`${c2.id}:hang:${row}:${x.toFixed(1)}`), hash012(`${c2.id}:hang2:${row}:${x.toFixed(1)}`)];
+  function rowSashPieces(g3, x0, x1, z0, z1, dice) {
+    const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B2 = g3.barM;
     if (w < 0.3 || h < 0.4) return [];
     const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out = [];
     const glass = (a, b, hex) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex });
     const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE });
-    const vbar = (x, b0, b1) => piece(x - B / 2, x + B / 2, b0, b1);
-    const hbar = (z, wide = 1) => piece(gx0, gx1, z - B * wide / 2, z + B * wide / 2);
+    const vbar = (x, b0, b1) => piece(x - B2 / 2, x + B2 / 2, b0, b1);
+    const hbar = (z, wide = 1) => piece(gx0, gx1, z - B2 * wide / 2, z + B2 * wide / 2);
     const split = gz1 - (gz1 - gz0) * 0.29;
-    glass(split, gz1, ROW_GLASS.light);
-    glass(gz0, split, ROW_GLASS.pane);
+    if (dice) out.push(...rowClearGlass(gx0, gx1, gz0, split, gz1, ...dice).map((p) => ({ ...p, out: ROW_SASH_OUT.glass })));
+    else {
+      glass(split, gz1, ROW_GLASS.light);
+      glass(gz0, split, ROW_GLASS.pane);
+    }
     piece(x0, x1, gz1, z1);
     piece(x0, x1, z0, gz0);
     piece(x0, gx0, gz0, gz1);
@@ -14288,8 +14508,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const zt = gz1 - gh * 0.36;
       hbar(zt, 1.8);
       vbar(mid, gz0, gz1);
-      out[out.length - 1].x0 = mid - B * 0.9;
-      out[out.length - 1].x1 = mid + B * 0.9;
+      out[out.length - 1].x0 = mid - B2 * 0.9;
+      out[out.length - 1].x1 = mid + B2 * 0.9;
     } else {
       const zt = g3.kind === "casement-toplight" ? gz1 - gh * 0.25 : split;
       hbar(zt, 1.4);
@@ -14420,9 +14640,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     for (let i = 0; i + 1 < cuts.length; i++) {
       const za = cuts[i], zb = cuts[i + 1];
       if (zb - za < 0.02) continue;
-      const cross4 = holes.filter((h) => h[2] < zb - 1e-6 && h[3] > za + 1e-6 && h[1] > x0 && h[0] < x1).sort((a, b) => a[0] - b[0]), xs = [];
+      const cross6 = holes.filter((h) => h[2] < zb - 1e-6 && h[3] > za + 1e-6 && h[1] > x0 && h[0] < x1).sort((a, b) => a[0] - b[0]), xs = [];
       let x = x0;
-      for (const h of cross4) {
+      for (const h of cross6) {
         if (h[0] - x > 0.05) xs.push([x, h[0]]);
         x = Math.max(x, h[1]);
       }
@@ -14469,8 +14689,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const P2 = STOOP_PARALLEL, plan = stoopFlights(c2.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
-    const ends = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
-    let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
+    const ends2 = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
+    let lo = Math.min(lx0, ...ends2), hi = Math.max(lx1, ...ends2);
     for (const w of windowSpans(c2, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
       lo = Math.min(lo, w.x - w.hw);
       hi = Math.max(hi, w.x + w.hw);
@@ -14661,13 +14881,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     s2.box(c2.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
     s2.box(c2.f, 0, L, 0, K2.coronaOut, zc, t, P2, true);
     if (dr.centre === "pediment" || dr.centre === "segmental") {
-      const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B = K2.pediment.band;
+      const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B2 = K2.pediment.band;
       if (dr.centre === "pediment") {
         s2.wallQuad(c2.f, [[a, t], [b, t], [mid, t + rise], [mid, t + rise]], 0.04, shadeHex2(P2, 0.9));
         for (const [p0, p1] of [[[a - 0.04, t], [mid, t + rise]], [[mid, t + rise], [b + 0.04, t]]]) {
-          wallBar(c2, s2, [p0[0], p0[1] - B * 0.35], [p1[0], p1[1] - B * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
-          wallBar(c2, s2, [p0[0], p0[1] + B * 0.15], [p1[0], p1[1] + B * 0.15], B * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
-          wallBar(c2, s2, [p0[0], p0[1] + B * 0.6], [p1[0], p1[1] + B * 0.6], B * 0.55, K2.bedOut, P2);
+          wallBar(c2, s2, [p0[0], p0[1] - B2 * 0.35], [p1[0], p1[1] - B2 * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
+          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.15], [p1[0], p1[1] + B2 * 0.15], B2 * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
+          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.6], [p1[0], p1[1] + B2 * 0.6], B2 * 0.55, K2.bedOut, P2);
         }
         s2.box(c2.f, a, b, 0, K2.bedOut - 0.08, t, t + 0.08, shadeHex2(P2, 0.86));
       } else {
@@ -14675,7 +14895,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         for (let i = 0; i < n; i++) {
           const u0 = i / n, u1 = (i + 1) / n, x0 = a + w * u0, x1 = a + w * u1;
           s2.wallQuad(c2.f, [[x0, t], [x1, t], [x1, t + h(u1)], [x0, t + h(u0)]], 0.06, P2);
-          wallBar(c2, s2, [x0, t + h(u0) + B / 2], [x1, t + h(u1) + B / 2], B, K2.bedOut, P2);
+          wallBar(c2, s2, [x0, t + h(u0) + B2 / 2], [x1, t + h(u1) + B2 / 2], B2, K2.bedOut, P2);
         }
       }
     } else if (dr.centre === "balustrade") {
@@ -14819,8 +15039,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return [a0, a0 + h];
   }
   var runFloorZ = (c2, k) => c2.base + c2.bandRun.groundM + k * c2.bandRun.storeyM;
+  var underWall = (c2, z1) => c2.wallFootZ !== void 0 && z1 <= c2.wallFootZ;
   function runBand(c2, s2, z0, z1, out, hex) {
-    if (z1 > c2.top - 0.3 || z0 < c2.base + c2.layout.groundM - 0.5) return;
+    if (z1 > c2.top - 0.3 || z0 < c2.base + c2.layout.groundM - 0.5 || underWall(c2, z1)) return;
     const m = 0.02, holes = [];
     for (const o of wallOpeningRects(c2)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
     if (!holes.length) s2.strip(c2.f, 0, c2.f.len, out, z0, z1, hex);
@@ -14831,6 +15052,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const fit = fitBandToSpandrel(c2, k, z0, z1, minH, openings);
     if (!fit) return;
     const [bz0, bz1] = fit, m = 0.02;
+    if (underWall(c2, bz1)) return;
     const cutHoles = [];
     for (const o of openings) {
       if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
@@ -14936,8 +15158,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (!c2.rowDress?.windowShare) return;
       for (let k = 0; k < Math.min(6, c2.layout.storeys); k++) for (const w of windowSpans(c2, k)) {
         const l = w.x - w.hw, r = w.x + w.hw, zt = w.z1 - (w.z1 - w.z0) * 0.29, F = ROW_TYPE_GLASS.frame;
-        s2.wallQuad(c2.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
-        s2.wallQuad(c2.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
+        if (CLEAR_WINDOWS) for (const g3 of rowClearGlass(l, r, w.z0, zt, w.z1, ...windowDice(c2, k, w.x))) s2.strip(c2.f, g3.x0, g3.x1, 0.012, g3.z0, g3.z1, g3.hex);
+        else {
+          s2.wallQuad(c2.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
+          s2.wallQuad(c2.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
+        }
         const fo = F - ROW_FRAME_M;
         s2.strip(c2.f, l - ROW_FRAME_M, l + fo, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE);
         s2.strip(c2.f, r - fo, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE);
@@ -14950,9 +15175,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c2, s2) => {
-      const fl = c2.rowDress?.floorsM, top = c2.top - (c2.rowDress?.cornice ? 0.95 : 0.3);
-      if (!fl) return;
-      for (const f7 of fl) {
+      const fl2 = c2.rowDress?.floorsM, top = c2.top - (c2.rowDress?.cornice ? 0.95 : 0.3);
+      if (!fl2) return;
+      for (const f7 of fl2) {
         const z = c2.base + f7;
         if (z > c2.base + 0.5 && z + ROW_BANDS.floor < top) rowBand(c2, s2, [], z - ROW_BANDS.floor / 2, z + ROW_BANDS.floor / 2, ROW_BANDS.floorOut, ROW_BANDS.floorHex);
       }
@@ -15017,7 +15242,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "row-sash", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-sash", build: (c2, s2) => {
       const g3 = c2.rowDress?.glazing;
       if (!g3) return;
-      for (const w of rowWindowsOf(c2)) for (const p of rowSashPieces(g3, w.x0, w.x1, w.z0, w.z1)) s2.wallQuad(c2.f, [[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1]], p.out, p.hex);
+      for (const w of rowWindowsOf(c2)) for (const p of rowSashPieces(g3, w.x0, w.x1, w.z0, w.z1, CLEAR_WINDOWS ? windowDice(c2, Math.round(w.z0 * 10), w.x0) : void 0)) s2.wallQuad(c2.f, [[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1]], p.out, p.hex);
     } },
     { id: "row-shopfront", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "shopfront", build: (c2, s2) => {
       const sf = c2.rowDress?.shopFront;
@@ -15155,8 +15380,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s2.strip(c2.f, 0, c2.f.len, 0.04, t - 0.52, t - 0.26, CREAM);
       s2.box(c2.f, 0, c2.f.len, 0, 0.28, t - 0.26, t - 0.1, CREAM, true);
       s2.box(c2.f, 0, c2.f.len, 0, 0.38, t - 0.1, t, WHITE, true);
-      const piers = pierXs(c2), ends = piers.length > 2 ? [piers[0], piers[Math.floor(piers.length / 2)], piers[piers.length - 1]] : piers;
-      for (const x of ends) for (const dx of [-0.14, 0.07]) s2.box(c2.f, Math.max(0, x + dx), Math.min(c2.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM);
+      const piers = pierXs(c2), ends2 = piers.length > 2 ? [piers[0], piers[Math.floor(piers.length / 2)], piers[piers.length - 1]] : piers;
+      for (const x of ends2) for (const dx of [-0.14, 0.07]) s2.box(c2.f, Math.max(0, x + dx), Math.min(c2.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM);
     } },
     { id: "corbel-roofline", styles: ["school"], p: 0.45, wide: true, street: true, group: "crown", build: (c2, s2) => {
       const t = c2.top, brick = shadeHex2(c2.wallHex, 0.82);
@@ -15420,7 +15645,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     // --- Projections --------------------------------------------------------------------------
     { id: "read-bay", styles: ["school", "c19", "canal"], p: 0, street: true, group: "oriel", build: (c2, s2) => {
-      const brick = (c2.period ?? c2.style) === "school", B = READ_BAY;
+      const brick = (c2.period ?? c2.style) === "school", B2 = READ_BAY;
       for (const p of readBays(c2)) {
         const face = (a, b, u0, u1, out, z0, z1, hex) => {
           const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, no = dx / l, f7 = c2.f;
@@ -15430,17 +15655,17 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           };
           s2.quad(at2(u0, z0), at2(u1, z0), at2(u1, z1), at2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
         };
-        const cant = B.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B.depth], [p.x + p.hw - cant, B.depth], [p.x + p.hw, 0]];
+        const cant = B2.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B2.depth], [p.x + p.hw - cant, B2.depth], [p.x + p.hw, 0]];
         const sides = [0, 1, 2].map((i) => [corners[i], corners[i + 1]]);
         const at = ([x, o], z) => [c2.f.x0 + c2.f.ux * x + c2.f.nx * o, c2.f.y0 + c2.f.uy * x + c2.f.ny * o, z];
         for (const [a, b] of sides) face(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
         s2.quad(at(corners[0], p.z0 - 0.14), at(corners[3], p.z0 - 0.14), at(corners[2], p.z0 - 0.14), at(corners[1], p.z0 - 0.14), [0, 0, -1], brick ? CREAM : WHITE);
-        s2.box(c2.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
+        s2.box(c2.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B2.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
         for (const [a, b] of sides) face(a, b, 0, 1, 0, p.z0, p.z1, brick ? c2.wallHex : WHITE);
         for (const { z0, z1 } of p.rows) for (const [i, [a, b]] of sides.entries()) {
-          const edge = B.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
-          face(a, b, 0.02, 0.98, 0.012, z0 - B.rail, z1 + B.rail, WHITE);
-          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B.glass);
+          const edge = B2.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
+          face(a, b, 0.02, 0.98, 0.012, z0 - B2.rail, z1 + B2.rail, WHITE);
+          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B2.glass);
         }
       }
     } },
@@ -15880,9 +16105,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       let right = r < 0.5, z = storeyZ(c2, 0) - 0.2;
       const L = c2.f.len;
       if (cornerFitOn()) {
-        const ends = c2.streetCornerEnds;
-        if (!ends || !ends.start && !ends.end) return;
-        if (ends.start !== ends.end) right = ends.end;
+        const ends2 = c2.streetCornerEnds;
+        if (!ends2 || !ends2.start && !ends2.end) return;
+        if (ends2.start !== ends2.end) right = ends2.end;
         if (c2.shopfront) z = storeyZ(c2, 0) + 0.4;
       }
       const at = (a0, a1) => right ? [L - a1, L - a0] : [a0, a1];
@@ -15895,9 +16120,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (c2.f.len < 8 || c2.layout.storeys < 2) return;
       let right = r >= 0.5;
       if (cornerFitOn()) {
-        const ends = c2.streetCornerEnds;
-        if (!ends || !ends.start && !ends.end) return;
-        if (ends.start !== ends.end) right = ends.end;
+        const ends2 = c2.streetCornerEnds;
+        if (!ends2 || !ends2.start && !ends2.end) return;
+        if (ends2.start !== ends2.end) right = ends2.end;
       }
       const L = c2.f.len, w = 1.6, a0 = right ? L - w : 0, brick = shadeHex2(c2.wallHex, 0.86);
       s2.box(c2.f, a0, a0 + w, 0, 0.4, storeyZ(c2, 0), c2.top + 2, brick, true, true);
@@ -16210,6 +16435,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_FADE_EXTRAS_FROM_PX = 0.5;
+  var THIN_FADE_EXTRAS_TO_PX = 1;
   var THIN_SMOOTH_FROM_PX = 0.375;
   var THIN_SMOOTH_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
@@ -16243,7 +16470,10 @@ float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f4(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f4(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f4(THIN_FADE_EXTRAS_FROM_PX)}) / ${f4(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
 #if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
   thinCover = clamp((thinPx - ${f4(THIN_SMOOTH_FROM_PX)}) / ${f4(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
 #endif
@@ -16802,6 +17032,7 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
   var FOOT_FADE_M = [70, 120];
   var FOOT_ZERO_M = 20;
   var FOOT_PER_M = 200;
+  var ends = new Float64Array(4);
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
@@ -17201,6 +17432,10 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
     foldPitch: [0.06, 0.2],
     foldDepth: [0.05, 0.15],
     head: 0.25,
+    /** Shares of Venetian and roller blinds let down to the sill, and of drawn curtains standing apart. */
+    fullVenetian: 0.3,
+    fullRoller: 0.2,
+    parted: 0.5,
     hemBar: 0.4,
     hemShadow: 0.3,
     fadePx: [8, 16],
@@ -17254,7 +17489,8 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
     roomDepth: 1.35,
     roomShift: 0.35,
     venetianShare: 0.25,
-    lampWarmth: 0.35
+    lampWarmth: 0.35,
+    ...CLEAR_WINDOWS ? CLEAR_GLASS : {}
   };
   var GLASS_HOUSE_GRID_M = 2;
   var GLASS_VIEW_INTERIOR_LINEAR = linHex(GLASS_VIEW.interior);
@@ -17355,7 +17591,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     if (k >= kinds.x && k < kinds.y) {
       o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f6(P2.netCover)});
     } else if (isVenetian) {
-      float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+      float hem = e < ${f6(P2.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
       float slatPitch = 0.85 / slatFreq;
@@ -17366,13 +17602,13 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
-      float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
+      float hem = e < ${f6(P2.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f6(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
-      float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
+      float cover = (fract(hash * 19.3) < ${f6(P2.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f6(P2.foldPitch[0])} + ${f6(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f6(P2.foldDepth[0])} + ${f6(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
       o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f6(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
@@ -17624,7 +17860,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   var GLASS_VIEW_SLOT_SHARE = (
     /* glsl */
     `
-cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ""}0.0;`
   );
   var glassViewEmissive = (coherent) => (
     /* glsl */
@@ -17796,7 +18032,7 @@ vFoot = foot;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
 #endif
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
@@ -17977,6 +18213,8 @@ if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.0
 cityG = cityGrain(cityC);
 ${glassCutGlsl("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`
   );
   var UNLIT_VERTEX = (
@@ -18112,14 +18350,110 @@ ${HIGHLIGHT_GLSL}`
     Object.entries(BRAND_STYLES_GEN).map(([k, s2]) => [k, { ...s2, ...BRAND_RULINGS[k] }])
   );
 
-  // src/canalRecall/shopProps/bikeMeshes.generated.ts
-  var OMAFIETS_LOW = {
-    frame: [0.653, 0.106, 0.347, 0.021, -4e-3, 0.222, 9e-3, 0.067, 0.232, 0.653, 0.106, 0.347, 9e-3, 0.067, 0.232, 0.633, 0.161, 0.39, 0.633, 0.161, 0.39, 9e-3, 0.067, 0.232, 0.021, -4e-3, 0.222, 0.633, 0.161, 0.39, 0.021, -4e-3, 0.222, 0.635, 0.093, 0.416, 0.653, 0.106, 0.347, 0.633, 0.161, 0.39, 0.635, 0.093, 0.416, 0.645, -0.147, 0.352, 0.03, -0.042, 0.167, 0.021, 4e-3, 0.222, 0.645, -0.147, 0.352, 0.021, 4e-3, 0.222, 0.647, -0.079, 0.379, 0.647, -0.079, 0.379, 0.021, 4e-3, 0.222, 9e-3, -0.067, 0.232, 0.647, -0.079, 0.379, 9e-3, -0.067, 0.232, 0.627, -0.134, 0.422, 9e-3, -0.067, 0.232, 0.021, 4e-3, 0.222, 0.03, -0.042, 0.167, 0.645, -0.147, 0.352, 0.647, -0.079, 0.379, 0.627, -0.134, 0.422, 0.639, 0.08, 0.384, 0.358, 0.157, 0.686, 0.665, 0.144, 0.404, 0.665, 0.144, 0.404, 0.358, 0.157, 0.686, 0.462, 0.18, 0.667, 0.358, 0.157, 0.686, 0.265, 0.06, 0.871, 0.462, 0.18, 0.667, 0.265, 0.06, 0.871, 0.308, 0.036, 0.877, 0.462, 0.18, 0.667, 0.264, 0.012, 0.818, 0.265, 0.06, 0.871, 0.358, 0.157, 0.686, 0.625, -0.085, 0.374, 0.339, -0.122, 0.825, 0.641, -0.16, 0.384, 0.625, -0.085, 0.374, 0.308, -0.036, 0.877, 0.339, -0.122, 0.825, 0.625, -0.085, 0.374, 0.375, -0.176, 0.677, 0.308, -0.036, 0.877, 0.375, -0.176, 0.677, 0.295, 0, 0.828, 0.308, -0.036, 0.877, -0.017, -0.023, 0.222, 0.237, 0, 0.867, 0.301, 0.04, 0.841, -0.017, -0.023, 0.222, 0.301, 0.04, 0.841, 0.02, 0.046, 0.207, 0.02, 0.046, 0.207, 0.301, 0.04, 0.841, 0.301, -0.04, 0.841, 0.02, 0.046, 0.207, 0.301, -0.04, 0.841, 0.057, -0.023, 0.192, 0.301, -0.04, 0.841, 0.301, 0.04, 0.841, 0.237, 0, 0.867, -0.017, -0.023, 0.222, 0.02, 0.046, 0.207, 0.057, -0.023, 0.192, -0.026, 0.055, 0.17, -0.026, -0.055, 0.244, -6e-3, 0.055, 0.26, -6e-3, 0.055, 0.26, -0.026, -0.055, 0.244, 0.066, -0.055, 0.244, -6e-3, 0.055, 0.26, 0.066, -0.055, 0.244, 0.077, 0.055, 0.22, 0.077, 0.055, 0.22, 0.066, -0.055, 0.244, 0.046, -0.055, 0.154, 0.077, 0.055, 0.22, 0.046, -0.055, 0.154, -0.026, 0.055, 0.17, -0.026, 0.055, 0.17, -6e-3, 0.055, 0.26, 0.077, 0.055, 0.22, 0.02, 0.044, 0.207, -0.068, -0.038, 0.288, -0.068, 0.038, 0.288, 0.02, 0.044, 0.207, -0.068, 0.038, 0.288, -0.068, -0.038, 0.288, 0.02, 0.044, 0.207, -0.068, -0.038, 0.288, 0.04, -0.022, 0.239, -0.465, -0.026, 0.839, -0.473, 0, 0.959, -0.394, 0.045, 0.959, -0.465, -0.026, 0.839, -0.394, 0.045, 0.959, -0.42, 0.052, 0.839, -0.42, 0.052, 0.839, -0.394, 0.045, 0.959, -0.394, -0.045, 0.959, -0.42, 0.052, 0.839, -0.394, -0.045, 0.959, -0.375, -0.026, 0.839, -0.394, -0.045, 0.959, -0.394, 0.045, 0.959, -0.473, 0, 0.959, -0.465, -0.026, 0.839, -0.42, 0.052, 0.839, -0.375, -0.026, 0.839, 0.16, 9e-3, 0.447, -0.118, 0.037, 0.271, 0.108, 0.037, 0.472, 0.16, 9e-3, 0.447, 0.021, 9e-3, 0.247, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.195, -9e-3, 0.387, 0.021, 9e-3, 0.247, 0.124, -0.041, 0.464, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.195, -9e-3, 0.387, -0.336, 9e-3, 0.852, -0.118, 0.037, 0.271, -0.195, -9e-3, 0.387, -0.336, -9e-3, 0.852, -0.336, 9e-3, 0.852, -0.336, 9e-3, 0.852, -0.074, 9e-3, 0.31, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.265, 0.026, 0.893, -0.265, -9e-3, 0.904, -0.336, 9e-3, 0.852, -0.265, 0.026, 0.893, -0.074, 9e-3, 0.31, -0.336, 9e-3, 0.852, -0.41, 9e-3, 0.908, -0.265, 0.026, 0.893, -0.265, 0.026, 0.893, -0.41, 9e-3, 0.908, -0.265, -9e-3, 0.904, -0.336, -9e-3, 0.852, -0.396, -0.037, 0.852, -0.336, 9e-3, 0.852, -0.336, 9e-3, 0.852, -0.396, -0.037, 0.852, -0.41, 9e-3, 0.908, -0.427, 0.113, 0.847, -0.654, 0.155, 0.374, -0.676, 0.097, 0.379, -0.427, 0.113, 0.847, -0.676, 0.097, 0.379, -0.472, 0.074, 0.863, -0.46, -0.108, 0.86, -0.654, -0.155, 0.374, -0.453, -0.047, 0.852, -0.453, -0.047, 0.852, -0.654, -0.155, 0.374, -0.676, -0.097, 0.379, -0.453, -0.047, 0.852, -0.654, -0.155, 0.374, -0.46, -0.108, 0.86, -0.466, 0.05, 0.854, -0.42, -0.05, 0.918, -0.392, 0.05, 0.908, -0.392, 0.05, 0.908, -0.392, -0.05, 0.83, -0.466, 0.05, 0.854],
-    dark: [0.584, 0.169, 0.331, 4e-3, 0.191, 0.173, 0.575, 0.184, 0.361, 0.575, 0.184, 0.361, 4e-3, 0.191, 0.173, -2e-3, 0.164, 0.194, 0.517, 0.176, 0.457, 0.68, 0.194, 0.484, 0.522, 0.191, 0.436, 0.522, 0.191, 0.436, 0.68, 0.194, 0.484, 0.682, 0.169, 0.476, -0.143, 0.299, 1.161, -0.28, 0.325, 1.209, -0.137, 0.281, 1.238, -0.28, 0.325, 1.209, -0.436, 0.225, 1.22, -0.137, 0.281, 1.238, -0.143, 0.299, 1.161, -0.436, 0.225, 1.22, -0.28, 0.325, 1.209, -0.339, 0.23, 1.177, -0.436, 0.225, 1.22, -0.143, 0.299, 1.161, -0.339, 0.23, 1.177, -0.415, -0.12, 1.214, -0.436, 0.225, 1.22, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.339, 0.23, 1.177, -0.488, 0.119, 1.171, -0.492, -0.114, 1.205, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.488, 0.119, 1.171, -0.436, 0.225, 1.22, -0.492, -0.114, 1.205, -0.415, -0.12, 1.214, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.492, -0.114, 1.205, -0.488, 0.119, 1.171, -0.415, -0.12, 1.214, -0.444, -0.213, 1.184, -0.492, -0.114, 1.205, -0.492, -0.114, 1.205, -0.268, -0.312, 1.24, -0.415, -0.12, 1.214, -0.415, -0.12, 1.214, -0.136, -0.254, 1.217, -0.444, -0.213, 1.184, -0.268, -0.312, 1.24, -0.136, -0.254, 1.217, -0.415, -0.12, 1.214, -0.136, -0.254, 1.217, -0.144, -0.326, 1.182, -0.444, -0.213, 1.184, -0.136, 0.278, 1.248, -0.089, 0.251, 1.169, -0.145, 0.328, 1.167, -0.138, -0.309, 1.246, -0.095, -0.332, 1.164, -0.139, -0.247, 1.173, 0.56, 0.11, 0.868, 0.568, -0.11, 0.872, 0.552, -0.11, 0.887, 0.56, 0.11, 0.868, 0.552, -0.11, 0.887, 0.56, 0.11, 0.89, 0.56, 0.11, 0.89, 0.552, -0.11, 0.887, 0.568, -0.11, 0.872, 0.56, 0.11, 0.89, 0.568, -0.11, 0.872, 0.56, 0.11, 0.868, 0.82, 0.102, 0.872, 0.812, -0.11, 0.872, 0.828, -0.11, 0.887, 0.82, 0.102, 0.872, 0.828, -0.11, 0.887, 0.82, 0.118, 0.887, 0.82, 0.118, 0.887, 0.828, -0.11, 0.887, 0.812, -0.11, 0.872, 0.82, 0.118, 0.887, 0.812, -0.11, 0.872, 0.82, 0.102, 0.872, 0.56, 0.11, 0.89, 0.82, 0.118, 0.887, 0.82, 0.102, 0.872, 0.56, 0.11, 0.89, 0.82, 0.102, 0.872, 0.56, 0.11, 0.868, 0.552, -0.11, 0.887, 0.828, -0.11, 0.887, 0.812, -0.11, 0.872, 0.552, -0.11, 0.887, 0.812, -0.11, 0.872, 0.568, -0.11, 0.872, -0.335, 0, 0.638, -0.472, 0, 0.743, -0.456, 0, 0.778, -0.335, 0, 0.638, -0.456, 0, 0.778, -0.306, 0, 0.662, -0.472, 0, 0.743, -0.64, 0, 0.781, -0.64, 0, 0.819, -0.472, 0, 0.743, -0.64, 0, 0.819, -0.456, 0, 0.778, -0.64, 0, 0.781, -0.808, 0, 0.743, -0.824, 0, 0.778, -0.64, 0, 0.781, -0.824, 0, 0.778, -0.64, 0, 0.819, -0.808, 0, 0.743, -0.945, 0, 0.638, -0.974, 0, 0.662, -0.808, 0, 0.743, -0.974, 0, 0.662, -0.824, 0, 0.778, 1, 0, 0.55, 0.89, 0, 0.692, 0.914, 0, 0.721, 1, 0, 0.55, 0.914, 0, 0.721, 1.035, 0, 0.566, 0.89, 0, 0.692, 0.73, 0, 0.771, 0.738, 0, 0.808, 0.89, 0, 0.692, 0.738, 0, 0.808, 0.914, 0, 0.721, 0.73, 0, 0.771, 0.55, 0, 0.771, 0.542, 0, 0.808, 0.73, 0, 0.771, 0.542, 0, 0.808, 0.738, 0, 0.808, 0.55, 0, 0.771, 0.39, 0, 0.692, 0.366, 0, 0.721, 0.55, 0, 0.771, 0.366, 0, 0.721, 0.542, 0, 0.808, 0.39, 0, 0.692, 0.28, 0, 0.55, 0.245, 0, 0.566, 0.39, 0, 0.692, 0.245, 0, 0.566, 0.366, 0, 0.721],
-    saddle: [0.19, 0, 0.937, 0.282, 0.09, 0.92, 0.45, 0, 0.937, 0.19, 0, 0.937, 0.344, 0.056, 0.982, 0.282, 0.09, 0.92, 0.282, 0.09, 0.92, 0.344, 0.056, 0.982, 0.45, 0, 0.937, 0.45, 0, 0.937, 0.344, 0.056, 0.982, 0.396, -0.081, 0.937, 0.19, 0, 0.937, 0.45, 0, 0.937, 0.282, -0.09, 0.92, 0.282, -0.09, 0.92, 0.45, 0, 0.937, 0.396, -0.081, 0.937, 0.13, 0, 0.929, 0.2, -0.046, 0.944, 0.265, 0.019, 0.929],
-    tyre: [-0.301, 0, 0.384, -0.346, 0, 0.554, -0.307, 0, 0.577, -0.301, 0, 0.384, -0.307, 0, 0.577, -0.256, 0, 0.384, -0.346, 0, 0.554, -0.47, 0, 0.678, -0.448, 0, 0.717, -0.346, 0, 0.554, -0.448, 0, 0.717, -0.307, 0, 0.577, -0.47, 0, 0.678, -0.64, 0, 0.724, -0.64, 0, 0.769, -0.47, 0, 0.678, -0.64, 0, 0.769, -0.448, 0, 0.717, -0.64, 0, 0.724, -0.81, 0, 0.678, -0.832, 0, 0.717, -0.64, 0, 0.724, -0.832, 0, 0.717, -0.64, 0, 0.769, -0.81, 0, 0.678, -0.934, 0, 0.554, -0.973, 0, 0.577, -0.81, 0, 0.678, -0.973, 0, 0.577, -0.832, 0, 0.717, -0.934, 0, 0.554, -0.979, 0, 0.384, -1.024, 0, 0.384, -0.934, 0, 0.554, -1.024, 0, 0.384, -0.973, 0, 0.577, -0.979, 0, 0.384, -0.934, 0, 0.215, -0.973, 0, 0.192, -0.979, 0, 0.384, -0.973, 0, 0.192, -1.024, 0, 0.384, -0.934, 0, 0.215, -0.81, 0, 0.09, -0.832, 0, 0.051, -0.934, 0, 0.215, -0.832, 0, 0.051, -0.973, 0, 0.192, -0.81, 0, 0.09, -0.64, 0, 0.045, -0.64, 0, 0, -0.81, 0, 0.09, -0.64, 0, 0, -0.832, 0, 0.051, -0.64, 0, 0.045, -0.47, 0, 0.09, -0.448, 0, 0.051, -0.64, 0, 0.045, -0.448, 0, 0.051, -0.64, 0, 0, -0.47, 0, 0.09, -0.346, 0, 0.215, -0.307, 0, 0.192, -0.47, 0, 0.09, -0.307, 0, 0.192, -0.448, 0, 0.051, -0.346, 0, 0.215, -0.301, 0, 0.384, -0.256, 0, 0.384, -0.346, 0, 0.215, -0.256, 0, 0.384, -0.307, 0, 0.192, 0.979, 0, 0.384, 0.934, 0, 0.554, 0.973, 0, 0.577, 0.979, 0, 0.384, 0.973, 0, 0.577, 1.024, 0, 0.384, 0.934, 0, 0.554, 0.81, 0, 0.678, 0.832, 0, 0.717, 0.934, 0, 0.554, 0.832, 0, 0.717, 0.973, 0, 0.577, 0.81, 0, 0.678, 0.64, 0, 0.724, 0.64, 0, 0.769, 0.81, 0, 0.678, 0.64, 0, 0.769, 0.832, 0, 0.717, 0.64, 0, 0.724, 0.47, 0, 0.678, 0.448, 0, 0.717, 0.64, 0, 0.724, 0.448, 0, 0.717, 0.64, 0, 0.769, 0.47, 0, 0.678, 0.346, 0, 0.554, 0.307, 0, 0.577, 0.47, 0, 0.678, 0.307, 0, 0.577, 0.448, 0, 0.717, 0.346, 0, 0.554, 0.301, 0, 0.384, 0.256, 0, 0.384, 0.346, 0, 0.554, 0.256, 0, 0.384, 0.307, 0, 0.577, 0.301, 0, 0.384, 0.346, 0, 0.215, 0.307, 0, 0.192, 0.301, 0, 0.384, 0.307, 0, 0.192, 0.256, 0, 0.384, 0.346, 0, 0.215, 0.47, 0, 0.09, 0.448, 0, 0.051, 0.346, 0, 0.215, 0.448, 0, 0.051, 0.307, 0, 0.192, 0.47, 0, 0.09, 0.64, 0, 0.045, 0.64, 0, 0, 0.47, 0, 0.09, 0.64, 0, 0, 0.448, 0, 0.051, 0.64, 0, 0.045, 0.81, 0, 0.09, 0.832, 0, 0.051, 0.64, 0, 0.045, 0.832, 0, 0.051, 0.64, 0, 0, 0.81, 0, 0.09, 0.934, 0, 0.215, 0.973, 0, 0.192, 0.81, 0, 0.09, 0.973, 0, 0.192, 0.832, 0, 0.051, 0.934, 0, 0.215, 0.979, 0, 0.384, 1.024, 0, 0.384, 0.934, 0, 0.215, 1.024, 0, 0.384, 0.973, 0, 0.192],
-    chrome: [-0.547, 0, 0.909, -0.512, 0, 0.929, -0.5, 0, 0.862, -0.342, 0, 0.384, -0.382, 0, 0.533, -0.346, 0, 0.554, -0.342, 0, 0.384, -0.346, 0, 0.554, -0.301, 0, 0.384, -0.382, 0, 0.533, -0.491, 0, 0.642, -0.47, 0, 0.678, -0.382, 0, 0.533, -0.47, 0, 0.678, -0.346, 0, 0.554, -0.491, 0, 0.642, -0.64, 0, 0.682, -0.64, 0, 0.724, -0.491, 0, 0.642, -0.64, 0, 0.724, -0.47, 0, 0.678, -0.64, 0, 0.682, -0.789, 0, 0.642, -0.81, 0, 0.678, -0.64, 0, 0.682, -0.81, 0, 0.678, -0.64, 0, 0.724, -0.789, 0, 0.642, -0.898, 0, 0.533, -0.934, 0, 0.554, -0.789, 0, 0.642, -0.934, 0, 0.554, -0.81, 0, 0.678, -0.898, 0, 0.533, -0.938, 0, 0.384, -0.979, 0, 0.384, -0.898, 0, 0.533, -0.979, 0, 0.384, -0.934, 0, 0.554, -0.938, 0, 0.384, -0.898, 0, 0.236, -0.934, 0, 0.215, -0.938, 0, 0.384, -0.934, 0, 0.215, -0.979, 0, 0.384, -0.898, 0, 0.236, -0.789, 0, 0.127, -0.81, 0, 0.09, -0.898, 0, 0.236, -0.81, 0, 0.09, -0.934, 0, 0.215, -0.789, 0, 0.127, -0.64, 0, 0.087, -0.64, 0, 0.045, -0.789, 0, 0.127, -0.64, 0, 0.045, -0.81, 0, 0.09, -0.64, 0, 0.087, -0.491, 0, 0.127, -0.47, 0, 0.09, -0.64, 0, 0.087, -0.47, 0, 0.09, -0.64, 0, 0.045, -0.491, 0, 0.127, -0.382, 0, 0.236, -0.346, 0, 0.215, -0.491, 0, 0.127, -0.346, 0, 0.215, -0.47, 0, 0.09, -0.382, 0, 0.236, -0.342, 0, 0.384, -0.301, 0, 0.384, -0.382, 0, 0.236, -0.301, 0, 0.384, -0.346, 0, 0.215, 0.938, 0, 0.384, 0.898, 0, 0.533, 0.934, 0, 0.554, 0.938, 0, 0.384, 0.934, 0, 0.554, 0.979, 0, 0.384, 0.898, 0, 0.533, 0.789, 0, 0.642, 0.81, 0, 0.678, 0.898, 0, 0.533, 0.81, 0, 0.678, 0.934, 0, 0.554, 0.789, 0, 0.642, 0.64, 0, 0.682, 0.64, 0, 0.724, 0.789, 0, 0.642, 0.64, 0, 0.724, 0.81, 0, 0.678, 0.64, 0, 0.682, 0.491, 0, 0.642, 0.47, 0, 0.678, 0.64, 0, 0.682, 0.47, 0, 0.678, 0.64, 0, 0.724, 0.491, 0, 0.642, 0.382, 0, 0.533, 0.346, 0, 0.554, 0.491, 0, 0.642, 0.346, 0, 0.554, 0.47, 0, 0.678, 0.382, 0, 0.533, 0.342, 0, 0.384, 0.301, 0, 0.384, 0.382, 0, 0.533, 0.301, 0, 0.384, 0.346, 0, 0.554, 0.342, 0, 0.384, 0.382, 0, 0.236, 0.346, 0, 0.215, 0.342, 0, 0.384, 0.346, 0, 0.215, 0.301, 0, 0.384, 0.382, 0, 0.236, 0.491, 0, 0.127, 0.47, 0, 0.09, 0.382, 0, 0.236, 0.47, 0, 0.09, 0.346, 0, 0.215, 0.491, 0, 0.127, 0.64, 0, 0.087, 0.64, 0, 0.045, 0.491, 0, 0.127, 0.64, 0, 0.045, 0.47, 0, 0.09, 0.64, 0, 0.087, 0.789, 0, 0.127, 0.81, 0, 0.09, 0.64, 0, 0.087, 0.81, 0, 0.09, 0.64, 0, 0.045, 0.789, 0, 0.127, 0.898, 0, 0.236, 0.934, 0, 0.215, 0.789, 0, 0.127, 0.934, 0, 0.215, 0.81, 0, 0.09, 0.898, 0, 0.236, 0.938, 0, 0.384, 0.979, 0, 0.384, 0.898, 0, 0.236, 0.979, 0, 0.384, 0.934, 0, 0.215, -0.402, 0, 0.849, -0.429, 0.016, 0.849, -0.429, 0.016, 1.089, -0.402, 0, 0.849, -0.429, 0.016, 1.089, -0.402, 0, 1.089, -0.429, 0.016, 0.849, -0.429, -0.016, 0.849, -0.429, -0.016, 1.089, -0.429, 0.016, 0.849, -0.429, -0.016, 1.089, -0.429, 0.016, 1.089]
+  // src/canalRecall/bikes/cityBike.ts
+  var CITY_BIKE = { r: 0.36, axle: 0.58, tyreW: 0.07, tyreD: 0.055, bars: 0.56 };
+  var sub6 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var cross5 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var unit2 = (v) => {
+    const l = Math.hypot(...v) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
   };
+  var Parts = class {
+    tris = [];
+    quad(a, b, c2, d, part) {
+      this.tris.push({ part, p: [a, b, c2] }, { part, p: [a, c2, d] });
+    }
+    sheet(a, b, c2, d, part) {
+      this.quad(a, b, c2, d, part);
+      this.quad(a, d, c2, b, part);
+    }
+    box(x0, x1, y0, y1, z0, z1, part) {
+      this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], part);
+      this.quad([x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0], part);
+      this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], part);
+      this.quad([x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], part);
+      this.quad([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], part);
+      this.quad([x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], part);
+    }
+    /** A three-sided tube, open at its ends. */
+    tube(a, b, w, part) {
+      const n = unit2(sub6(b, a)), u = unit2(cross5(Math.abs(n[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0], n)), v = cross5(n, u), r = w / 2 / Math.cos(Math.PI / 3) * 0.62;
+      const at = (o, k) => {
+        const t = (k + 0.25) / 3 * Math.PI * 2, c2 = Math.cos(t) * r, s2 = Math.sin(t) * r;
+        return [o[0] + u[0] * c2 + v[0] * s2, o[1] + u[1] * c2 + v[1] * s2, o[2] + u[2] * c2 + v[2] * s2];
+      };
+      for (let k = 0; k < 3; k++) this.quad(at(a, k), at(a, k + 1), at(b, k + 1), at(b, k), part);
+    }
+    /** A strip in the bike's own plane, seen from both sides. */
+    flat(a, b, w, part) {
+      const l = Math.hypot(b[0] - a[0], b[2] - a[2]), x = -(b[2] - a[2]) / l * w / 2, z = (b[0] - a[0]) / l * w / 2;
+      this.sheet([a[0] - x, a[1], a[2] - z], [b[0] - x, b[1], b[2] - z], [b[0] + x, b[1], b[2] + z], [a[0] + x, a[1], a[2] + z], part);
+    }
+    /** A solid of revolution about the axle at (cx, cz): its section as [radius, y] points, in order round the section. */
+    turned(cx, cz, section, sides, from = 0, to = Math.PI * 2) {
+      const at = (k, i) => {
+        const a = from + (to - from) * k / sides, [r, y] = section[i % section.length];
+        return [cx + Math.cos(a) * r, y, cz + Math.sin(a) * r];
+      };
+      for (let k = 0; k < sides; k++) for (let i = 0; i < section.length; i++) this.quad(at(k, i), at(k, i + 1), at(k + 1, i + 1), at(k + 1, i), section[i][2]);
+    }
+  };
+  function wheel(out, cx, cz, r, sides, near, w = CITY_BIKE.tyreW, d = CITY_BIKE.tyreD) {
+    const h = w / 2;
+    out.turned(cx, cz, near ? [[r, -h * 0.85, "tyre"], [r, h * 0.85, "tyre"], [r - d, h * 0.75, "chrome"], [r - d - 0.022, 0, "chrome"], [r - d, -h * 0.75, "tyre"]] : [[r, -h, "tyre"], [r, h, "tyre"], [r - d, 0, "tyre"]], sides);
+  }
+  var cache = /* @__PURE__ */ new Map();
+  function cityBike(level, crate2 = false) {
+    const key = level + crate2, had = cache.get(key);
+    if (had) return had;
+    const s2 = new Parts(), near = level === "near", { r: R, axle: A, bars } = CITY_BIKE;
+    for (const x of [-A, A]) {
+      wheel(s2, x, R, R, near ? 14 : 9, near);
+      if (near) for (let k = 0; k < 4; k++) {
+        const a = (k + 0.5) / 4 * Math.PI, c2 = Math.cos(a) * 0.29, z = Math.sin(a) * 0.29;
+        s2.flat([x - c2, 0, R - z], [x + c2, 0, R + z], 7e-3, "chrome");
+      }
+    }
+    const tube = (a, b, w, part) => near ? s2.tube(a, b, w, part) : s2.flat(a, b, w, part);
+    const legs = (a, b, w, part) => {
+      for (const y of [-1, 1]) tube([a[0], y * 0.05, a[2]], [b[0], y * 0.055, b[2]], w, part);
+    };
+    const crank = [-0.1, 0, 0.31], seat = [-0.29, 0, 0.84], head = [0.35, 0, 0.97], neck = [0.425, 0, 0.77];
+    tube(crank, seat, 0.045, "frame");
+    tube(crank, neck, 0.052, "frame");
+    tube([-0.21, 0, 0.62], [0.4, 0, 0.85], 0.045, "frame");
+    tube(neck, head, 0.055, "frame");
+    legs(neck, [A, 0, R], 0.034, "frame");
+    legs([-0.26, 0, 0.76], [-A, 0, R], 0.028, "frame");
+    if (near) legs(crank, [-A, 0, R], 0.03, "dark");
+    if (near) s2.box(-0.62, -0.04, -0.085, -0.06, 0.26, 0.4, "dark");
+    else s2.flat([-0.62, -0.06, 0.33], [-0.04, -0.06, 0.33], 0.14, "dark");
+    const guard = (x, from, to, n) => s2.turned(x, R, [[R + 0.025, -0.036, "dark"], [R + 0.025, 0.036, "dark"]], n, from, to);
+    guard(-A, 0.15, 2.95, near ? 6 : 3);
+    guard(A, 0.75, 2.55, near ? 4 : 2);
+    if (near) {
+      s2.box(-0.9, -0.36, -0.065, 0.065, 0.775, 0.795, "dark");
+      legs([-0.8, 0, 0.775], [-A, 0, R], 0.02, "dark");
+    } else s2.sheet([-0.9, -0.065, 0.785], [-0.36, -0.065, 0.785], [-0.36, 0.065, 0.785], [-0.9, 0.065, 0.785], "dark");
+    tube(seat, [-0.32, 0, 0.94], 0.03, "chrome");
+    s2.box(-0.46, -0.19, -0.08, 0.08, 0.93, 0.985, "saddle");
+    tube(head, [0.32, 0, 1.1], 0.032, "chrome");
+    s2.box(0.305, 0.335, -bars / 2, bars / 2, 1.09, 1.12, "dark");
+    if (near) {
+      for (const y of [-1, 1]) s2.tube([0.32, y * bars / 2, 1.105], [0.13, y * (bars / 2 + 0.01), 1.07], 0.036, "dark");
+      s2.box(0.42, 0.49, -0.035, 0.035, 0.89, 0.96, "chrome");
+    }
+    if (crate2) {
+      const [x0, x1, y, z0, z1] = [0.44, 0.82, 0.2, 0.82, 1.06];
+      s2.sheet([x0, -y, z0], [x1, -y, z0], [x1, y, z0], [x0, y, z0], "crate");
+      s2.sheet([x0, -y, z0], [x1, -y, z0], [x1, -y, z1], [x0, -y, z1], "crate");
+      s2.sheet([x1, y, z0], [x0, y, z0], [x0, y, z1], [x1, y, z1], "crate");
+      s2.sheet([x1, -y, z0], [x1, y, z0], [x1, y, z1], [x1, -y, z1], "crate");
+      s2.sheet([x0, y, z0], [x0, -y, z0], [x0, -y, z1], [x0, y, z1], "crate");
+    }
+    cache.set(key, s2.tris);
+    return s2.tris;
+  }
 
   // src/canalRecall/shopProps/props.ts
   var BIKE_PALETTE = [
@@ -18134,8 +18468,14 @@ ${HIGHLIGHT_GLSL}`
     { hex: "#b8c8e0", w: 0.4 }
   ];
   var BIKE_HEXES = BIKE_PALETTE.map((c2) => c2.hex);
+  var GROUP_HEX = { dark: "#222222", saddle: "#2e241c", tyre: "#141414", chrome: "#a9b0b4", crate: "#8a6a44" };
+  function omafiets(frameHex, lod = "shop") {
+    const m = new Mesh(), at = (p) => [-p[0], -p[1], p[2]];
+    for (const t of cityBike(lod === "window" ? "far" : "near")) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === "frame" ? frameHex : GROUP_HEX[t.part]);
+    return lod === "perp" ? m.tris : m.tris.filter((t) => t.n[1] >= -0.2);
+  }
   var OMAFIETS_SIZE = (() => {
-    const all = Object.values(OMAFIETS_LOW).flatMap((a) => [...a]), xs = all.filter((_, i) => i % 3 === 0), ys = all.filter((_, i) => i % 3 === 1);
+    const all = cityBike("near").flatMap((t) => t.p), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     return { lengthM: Math.max(...xs) - Math.min(...xs), widthM: Math.max(...ys) - Math.min(...ys) };
   })();
   var PRODUCE = {
@@ -18149,6 +18489,7 @@ ${HIGHLIGHT_GLSL}`
     potatoes: { hex: "#b8955f", hex2: "#a07f4c", h: 0.04 }
   };
   var POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
+  var [PERP_BIKE_TRIS, SHOP_BIKE_TRIS, WINDOW_BIKE_TRIS] = ["perp", "shop", "window"].map((lod) => omafiets("#000000", lod).length);
 
   // src/canalRecall/shopProps/layout.ts
   var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, leatherFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
@@ -18280,7 +18621,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.1, riserHex: "#2b2b2b", panes: 3, transom: false },
       door: { kind: "sliding", side: "start", widthM: 1.8 },
-      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT" }],
+      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [1], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT", words: true }],
       interior: { light: "bright", goods: "grocery" },
       notes: "Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.",
       source: { panos: ["recording_2025-07-03_03-29-47_02508", "recording_2025-06-16_04-42-37_00912", "recording_2025-07-03_06-23-16_01921"], pands: ["0363100012178236", "0363100012169023", "0363100012173580"] }
@@ -18325,7 +18666,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.12, riserHex: "#2b2d31", panes: 3, transom: false },
       door: { kind: "sliding", side: "centre", widthM: 1.8 },
-      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS" }],
+      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS", words: true }],
       interior: { light: "bright", goods: "grocery" },
       notes: 'The red band with white "Dirk van den Broek" flush over the opening, a red-framed glass entrance with sliding doors in the middle, price posters on the glass, a red DIRK flag (Bilderdijkstraat, Kinkerstraat).',
       source: { panos: ["recording_2025-06-18_07-44-47_01675", "recording_2025-07-31_08-46-40_01984"], pands: ["0363100012140258", "0363100012156286"] }
@@ -18356,8 +18697,8 @@ ${HIGHLIGHT_GLSL}`
       glazing: { riserM: 0.15, riserHex: "#e6e6e2", panes: 2, transom: true },
       door: { kind: "swing", side: "end", widthM: 1 },
       vinyl: [
-        { kind: "sticker", hex: "#ffd200", ink: "#1e3c96", panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: "plain", text: "ATM" },
-        { kind: "poster", hex: "#f4f4f2", ink: "#1e3c96", panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: "tile", text: "PASFOTO'S" }
+        { kind: "sticker", hex: "#ffd200", ink: "#1e3c96", panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: "plain", text: "ATM", words: true },
+        { kind: "poster", hex: "#f4f4f2", ink: "#1e3c96", panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: "tile", text: "PASFOTO'S", words: true }
       ],
       interior: { light: "bright", goods: "tobacco" },
       notes: "White aluminium pui, the royal-blue Primera panel standing behind the upper glass, a yellow ATM and PostNL point in the window, stickers and posters on the lower glass, a bright shop of magazines and cards (Nieuwmarkt, Kinkerstraat).",
@@ -18447,7 +18788,7 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/roomKit/listedRooms.gen.ts
   var LISTED_ROOMS = {
     beautySalon: {
-      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood firm-sport firm-sport-massage-gallery fit-well five-city-spa floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch silkthai siya-lymfe solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
+      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood energy-revival-health firm-sport firm-sport-massage-gallery fit-well floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch silkthai siya-lymfe slikthai solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
       tanning: "clubtan sun-city sunday-s sundays sunfit sunfit-beauty sunfit-beauty-care the-sunflower tropics zonnestudio zonnestudio-spring"
     },
     boutique: {
@@ -18457,8 +18798,8 @@ ${HIGHLIGHT_GLSL}`
       coffeeBar: "bica blend-coffee-and-wine caf-bica caf-koffiebar-osdorp cafe-bloemenmarkt koffie koffie-academie koffiebar"
     },
     coffeeBar: {
-      coffeeBar: "4850 30ml akhi-n-friends al-ponte at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee pancakehouse pancakehouse-upstairs panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
-      roastery: "bocca-coffee-roasters bocca-roasters bunca coffeeroastery coffeeroastery-dacosta darras-coffee-roasters elevate-coffee-lab elevate-lab espressofabrie espressofabriek lot61-coffee-roasters lot61-roasters sango stooker stooker-roasting-company",
+      coffeeBar: "4850 30ml akhi-n-friends al-ponte at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-bar-prut koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee louffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee pancakehouse pancakehouse-upstairs panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina social stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo virus wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
+      roastery: "bocca-coffee-roasters bocca-roasters bunca coffeeroastery coffeeroastery-dacosta darras-coffee-roasters elevate-coffee-lab elevate-lab elk-roasters espressofabrie espressofabriek lot61-coffee-roasters lot61-roasters sango stooker stooker-roasting-company",
       warung: "eethuis-warung eethuis-warung-switie"
     },
     deli: {
@@ -18468,7 +18809,11 @@ ${HIGHLIGHT_GLSL}`
       cheeseShop: "sjoerds-loekie"
     },
     eatery: {
-      warung: "50-limapuluh benteng chinese chinese-indonesian-restaurant de-indo-van-jan-eef eethuis-frimangron eethuis-sie eethuis-sie-joe indo-van-jan queen-d sital-sranang waroeng waroeng-soerabaja warung-celebes warung-padi warung-redjo warung-redjo-kim-jane"
+      warung: "50-limapuluh benteng chinese chinese-indonesian-restaurant de-indo-van-jan-eef eethuis-frimangron eethuis-sie eethuis-sie-joe indo-van-jan queen-d sital-sranang waroeng waroeng-soerabaja warung-celebes warung-padi warung-redjo warung-redjo-kim-jane warung-swietie"
+    },
+    electronics: {
+      phone: "aria-mobile b-kes-phonefix bekes-phonefix casa-repair easytell gsm-020 gsm-king hodo-mobile king-mobile phone-master phone-repair rns-telecom",
+      telecom: "odido vodafone-ziggo vodafoneziggo"
     },
     famServices: {
       warung: "moksi roti-roti toko-bersama"
@@ -18480,31 +18825,39 @@ ${HIGHLIGHT_GLSL}`
       butcher: "het-lange-mes lange-mes rief sara-supermarket-slagerij slagerij-rief slagerij-zagora zagora",
       cheeseShop: "willicroft willicroft-vegan-kaaswinkel"
     },
+    musicStore: {
+      pianos: "bart-boogaard bart-boogaard-piano-services"
+    },
     nuts: {
-      candy: "alsham-delights candy-corner candy-lab candy-pirates captain-candy het-oud-hollandsch junior-s kingdom-of-candy kingdom-of-sweets l-amor leonidas life-is-so life-is-so-sweet oud-hollandsch papabubble-ii snoop sugar-shack sum-sum sweet-tree sweets-city the-candy-corner the-candy-lab the-junior-s",
+      candy: "alsham-delights candy-corner candy-lab candy-pirates captain-candy het-oud-hollandsch junior-s kingdom-of-candy kingdom-of-sweets l-amor leonidas life-is-so life-is-so-sweet magic-mushroom oud-hollandsch papabubble-ii snoop sugar-shack sum-sum sweet-tree sweets-city the-candy-corner the-candy-lab the-junior-s",
       bakery: "andere-koek bakkerij-andere-koek koekemannetje",
       pastryShop: "arti-choc cup-a-la-cake martinez martinez-chocolade mr-nata polaberry puccini puccini-bomboni sea-salt sea-salt-chocolate sweet-atelier",
       iceCream: "delicious dolce-gelato ice-4-you"
+    },
+    recordShop: {
+      guitars: "axe-palace casa-guitarra de-plug dijkman fern-s-guitars la-guitarra la-guitarra-buena lidah-drums midi plug sacksioni sacksioni-guitarshop sound-plaza string terpstra terpstra-muziek-drumland the-string",
+      instruments: "bas-maas bas-maas-vioolbouw bol-sanders broekmans-van-poppel hampe het-strijkkwartet r-sonance resonance saxomania strijkkwartet",
+      pianos: "bockting-piano clavis van-kerkwijk van-kerkwijk-piano-s"
     },
     souvenir: {
       candy: "kruithof-souvenirs"
     },
     stationery: {
       yarnShop: "afstap breihoek de-afstap de-breihoek stephen stephen-penelope",
-      boutique: "antonia-z everyday-hero gekaapt maison-rika margareth-m popcult",
+      boutique: "antonia-z everyday-hero gekaapt maison-rika margareth-m popcult stradivarius",
       souvenir: "christmas christmas-palace",
       jeweller: "dsign het-stenen-tijdperk stenen",
       housewares: "e-kramer",
       toys: "louis louis-wittenburg witbaard witbaard-feestartikelen",
       discount: "miniso sea-shepherd",
       variety: "poppo",
-      artSupplies: "rip-van-winkel rip-van-winkel-s van-beek-art van-beek-art-supplies van-der-linde vlieger"
+      artSupplies: "rip-van-winkel rip-van-winkel-s ru van-beek-art van-beek-art-supplies van-der-linde vlieger"
     },
     takeaway: {
       warung: "t-saotohuisje warung-baru warung-swietie warung-swietie-lelydorp"
     },
     toko: {
-      warung: "aarti2 afhaalcentrum afhaalcentrum-terang-boelan albina amoi aneka-rasa aries-noodles ayo-makan bali-brunch-82 bayu-jordaan blauw blue-pepper bojo bromo-indah cafe-amoi cafe-kadijk chicken chicken-rotisserie-restaurant d-sa desa eethuis-parie exotique fook-long hap-li iboenda india-roti india-roti-room indonesia indonesia-indah indonesisch indonesisch-restaurant-betawi indrapura itu-indonesian-snacks jun kaf-kontrast kafe-kontrast kamasutra kartika koeah lalla-rookh long-pura made-s-warung makachi mama-makan mari-rasa my-surinaamse-broodjes new-china-town new-draver old-soul omahe papa-aswa paranam proper proper-indofood puri-mas-indonesisch puspita ram-s-roti ricardo-s ron-gastrobar ron-gastrobar-indonesia roopram-roti rotishop-gieta sama-sebo sampurna sarinah-java sarinah-java-kitchen selera-anda senayan seth-takeout shanta-s-roti simran-s simran-s-afhaalhuis smeltkroes-2-0 smeltkroes-20 soenda-kelapa soenes-roti soenes-roti-bar-grill spang-makandra srikandi stick-up surikitchen surinaams surinaams-buffet tashi-deleg tastoeamsterda tastoeamsterdam the-old-soul tjon-express toko-bali toko-bayu toko-bersama toko-jai-mata toko-radja toko-restu toko-sinar-mas toko-sumatra toko-sumatra-deli tujuh-maret wan-pipel waroeng-adji warung-celebes warung-kamal warung-kamal-afhaalcentrum warung-marlon warung-mini warung-mini-van-wou warungrahayu wenbo willie-wong yemaya-s-vegan yemaya-s-vegan-corner yogya yu-fung"
+      warung: "aarti2 afhaalcentrum afhaalcentrum-terang-boelan albina amoi aneka-rasa aries-noodles ayo-makan bali-brunch-82 bayu-jordaan blauw blue-pepper bojo bromo-indah cafe-amoi cafe-kadijk chicken chicken-rotisserie-restaurant d-sa desa eethuis-parie exotique fook-long hap-li iboenda india-roti india-roti-room indonesia indonesia-indah indonesisch indonesisch-restaurant-betawi indrapura itu-indonesian-snacks jun kaf-kontrast kafe-kontrast kamasutra kartika koeah lalla-rookh long-pura made-s-warung makachi mama-makan manu-asian mari-rasa my-surinaamse-broodjes new-china-town new-draver old-soul omahe papa-aswa paranam proper proper-indofood puri-mas-indonesisch puspita ram-s-roti ricardo-s ron-gastrobar ron-gastrobar-indonesia roopram-roti roti rotishop-gieta sama-sebo sampurna sarinah-java sarinah-java-kitchen selera-anda senayan seth-takeout shanta-s-roti simran-s simran-s-afhaalhuis smeltkroes-2-0 smeltkroes-20 soenda-kelapa soenes-roti soenes-roti-bar-grill spang-makandra srikandi stick-up surikitchen surinaams surinaams-buffet tashi-deleg tastoeamsterda tastoeamsterdam the-old-soul tjon-express toko-bali toko-bayu toko-bersama toko-jai-mata toko-radja toko-restu toko-sinar-mas toko-sumatra toko-sumatra-deli tujuh-maret wan-pipel waroeng-adji warung-celebes warung-kamal warung-kamal-afhaalcentrum warung-marlon warung-mini warung-mini-van-wou warung-spang warungrahayu wenbo willie-wong yemaya-s-vegan yemaya-s-vegan-corner yogya yu-fung"
     }
   };
 
@@ -19471,7 +19824,191 @@ ${HIGHLIGHT_GLSL}`
   ];
   var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c2) => c2.id));
 
+  // src/canalRecall/postwarKit/fronts.ts
+  var POSTWAR_FRONTS_DEFAULT = true;
+  function postwarFrontsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("postwarFronts");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallPostwarFronts === "boolean") return g3.__canalRecallPostwarFronts;
+      const e = search === void 0 ? g3.process?.env?.POSTWAR_FRONTS : void 0;
+      return e === void 0 || e === "" ? POSTWAR_FRONTS_DEFAULT : e !== "0";
+    } catch {
+      return POSTWAR_FRONTS_DEFAULT;
+    }
+  }
+  var FRONT_SHARES = {
+    "flat-1945": { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
+    "flat-1965": { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
+    "flat-1975": { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
+    row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 },
+    // 2026-12-23: 28 flats and 31 low houses of 1985-2004 whose front could be read, sampled the same way.
+    "flat-1985": { balcony: 10 / 28, panelFront: 3 / 10, bands: 1 / 28, panels: 4 / 28 },
+    "row-1985": { balcony: 0, panelFront: 0, bands: 2 / 31, panels: 1 / 31 }
+  };
+  var GROUND_SHARES = {
+    "flat-1945": { garages: 0, stores: 5 / 19, lights: 5 / 19 },
+    "flat-1955": { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
+    "flat-1965": { garages: 5 / 11, stores: 0, lights: 2 / 11 },
+    "flat-1975": { garages: 0, stores: 0, lights: 3 / 20 },
+    "flat-1985": { garages: 3 / 28, stores: 1 / 28, lights: 2 / 28 }
+  };
+  var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
+  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 };
+  var SLAB_HEX = "#cfccc3";
+  var FRAME_HEX = "#efece4";
+  var GLASS_HEX2 = "#3b444a";
+  function stackAxes(count, doorAxis, most = STACK.maxStacks) {
+    if (count < 3) return [];
+    const door = doorAxis ?? Math.floor(count / 2), inner = (i) => i > 0 && i < count - 1;
+    if (count < 5) return [[door + 1, door - 1, 1].find(inner) ?? 1];
+    for (let every = 5; ; every += 5) {
+      const out = [];
+      for (let i = 1; i < count - 1; i++) {
+        const m = ((i - door) % every + every) % every;
+        if (m === 1 || m === every - 1) out.push(i);
+      }
+      if (out.length <= Math.max(2, most)) return out;
+    }
+  }
+  function balconyStacks(c2, s2) {
+    const front = c2.postwarFront;
+    if (!front?.balcony || !front.frontHex || c2.readBalconies || c2.layout.storeys < 2) return;
+    const row = windowSpans(c2, 0).sort((a, b) => a.x - b.x), door = doorSpan(c2);
+    const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
+    const floors = Math.min(STACK.maxStoreys, c2.layout.storeys);
+    if (front.balcony === "deck" && c2.f.len >= DECK.lengthM) {
+      for (let k = 0; k < c2.layout.storeys; k++) {
+        const z = storeyZ(c2, k);
+        if (z + STACK.rail > c2.top - 0.2 || s2.room() < 24) break;
+        s2.box(c2.f, 0.15, c2.f.len - 0.15, 0, DECK.depth, z - STACK.slab, z, SLAB_HEX, true);
+        s2.box(c2.f, 0.15, c2.f.len - 0.15, DECK.depth - 0.06, DECK.depth, z + 0.06, z + STACK.rail, front.frontHex, true, true);
+      }
+      return;
+    }
+    const most = Math.min(STACK.maxStacks, Math.floor(s2.room() / (floors * STACK.trisPerFloor + 40)));
+    if (most < 1) return;
+    const framed = front.balcony === "framed", depth = framed ? STACK.framedDepth : STACK.depth;
+    const back = shadeHex2(c2.wallHex, 0.62);
+    for (const axis of stackAxes(row.length, doorAxis, most)) {
+      const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
+      const half = Math.min(STACK.halfW, gap - 0.08);
+      if (half < row[axis].hw + 0.1) continue;
+      const a0 = x - half, a1 = x + half;
+      if (a0 < 0.1 || a1 > c2.f.len - 0.1) continue;
+      if (s2.room() < floors * STACK.trisPerFloor + 40) return;
+      let topZ = 0;
+      for (let k = 0; k < floors; k++) {
+        const w = windowSpans(c2, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c2, k) + 0.04, rail3 = deck + STACK.rail;
+        const ceiling = Math.min(deck + c2.layout.storeyM - STACK.slab, c2.top - 0.25);
+        if (!w || rail3 + 0.3 > ceiling) break;
+        s2.begin();
+        s2.box(c2.f, a0, a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+        if (framed) {
+          s2.strip(c2.f, a0, w.x - w.hw, 0.012, deck, ceiling, back, 4e-3);
+          s2.strip(c2.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 4e-3);
+          if (ceiling > w.z1 + 0.02) s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 4e-3);
+        }
+        const l = w.x - w.hw, r = w.x + w.hw, sill = Math.min(w.z0 + 0.03, w.z1 - 0.04);
+        if (sill > deck + 0.1) {
+          s2.strip(c2.f, l, r, 0.014, deck + 0.02, sill, FRAME_HEX, 6e-3);
+          s2.strip(c2.f, l + 0.08, w.x - 0.04, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
+          s2.strip(c2.f, w.x + 0.04, r - 0.08, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX2, 6e-3);
+        }
+        const side = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
+        if (front.front === "panel") s2.box(c2.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, front.frontHex, true, true);
+        else {
+          s2.box(c2.f, a0, a1, depth - 0.05, depth, rail3 - 0.06, rail3, front.frontHex, true, true);
+          for (let i = 0; i <= STACK.bars; i++) {
+            const b = a0 + 0.04 + (a1 - a0 - 0.08) * i / STACK.bars;
+            s2.slope(c2.f, b - 0.018, b + 0.018, depth - 0.02, depth - 0.02, rail3 - 0.05, deck, front.frontHex);
+          }
+        }
+        if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
+          const z0 = front.front === "panel" ? deck + 0.06 : rail3 - 0.06;
+          s2.strip(side(at, sign), 0, depth - 0.02, 0.01, z0, rail3, front.frontHex, 0.01);
+        }
+        if (!s2.commit()) break;
+        topZ = ceiling;
+      }
+      if (framed && topZ > 0) {
+        const z0 = storeyZ(c2, 0) + 0.04 - STACK.slab, cap = topZ + STACK.slab;
+        s2.begin();
+        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap, SLAB_HEX, true, true);
+        s2.box(c2.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
+        s2.commit();
+      }
+    }
+  }
+  var STYLES2 = ["postwar", "modern"];
+  function floorBands(c2, s2) {
+    if (!c2.postwarFront?.bands) return;
+    const pitch = c2.postwarFront.bandPitchM;
+    for (let k = 0; k < Math.min(10, c2.layout.storeys); k++) {
+      const z = pitch ? c2.base + (k + 1) * pitch : storeyZ(c2, k);
+      drawClearBand(c2, s2, k, z - 0.11, z + 0.07, 0.06, "#dedbd2");
+    }
+  }
+  function windowPanels(c2, s2) {
+    const hex = c2.postwarFront?.panelHex;
+    if (!hex) return;
+    for (let k = 0; k < Math.min(8, c2.layout.storeys); k++) {
+      const below = k > 0 ? windowSpans(c2, k - 1) : [];
+      for (const w of windowSpans(c2, k)) {
+        const under = below.find((q2) => Math.abs(q2.x - w.x) < 1e-3), z0 = under ? under.z1 + 0.08 : storeyZ(c2, k) + 0.05, z1 = w.z0 - 0.06;
+        if (z1 - z0 < 0.3 || w.x - w.hw < 0.05 || w.x + w.hw > c2.f.len - 0.05) continue;
+        s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 8e-3, z0, z1, hex, 4e-3);
+      }
+    }
+  }
+  function closedGround(c2, s2) {
+    const front = c2.postwarFront, l = c2.layout;
+    if (!front?.ground || !front.groundHex || !c2.groundLevel || c2.shopfront) return;
+    const doors = new Set(l.doorBays), start = l.gridStartM ?? 0, axes2 = c2.openings?.upper.axes ?? [0.5], hex = front.groundHex, line = shadeHex2(hex, 0.8);
+    const spots = [];
+    for (let i = 0; i < l.bays; i++) if (!doors.has(i)) for (const a of axes2) spots.push(start + (i + a) * l.bayWidthM);
+    const pitch = l.bayWidthM / axes2.length, door = doorSpan(c2);
+    const leaf = (x, half, top2, grooves) => {
+      if (x - half < 0.12 || x + half > c2.f.len - 0.12 || door && Math.abs(x - door.x) < half + door.hw + 0.15 || s2.room() < 12 + grooves * 2) return;
+      s2.begin();
+      s2.strip(c2.f, x - half - 0.07, x + half + 0.07, 0.012, c2.base + 0.02, c2.base + top2 + 0.07, FRAME_HEX, 6e-3);
+      s2.strip(c2.f, x - half, x + half, 0.022, c2.base + 0.02, c2.base + top2, hex, 6e-3);
+      for (let g3 = 1; g3 <= grooves; g3++) {
+        const z = c2.base + top2 * g3 / (grooves + 1);
+        s2.strip(c2.f, x - half, x + half, 0.03, z - 0.012, z + 0.012, line, 4e-3);
+      }
+      s2.commit();
+    };
+    const light2 = (x) => {
+      const top2 = Math.min(2.1, l.groundM - 0.45), half = 0.32;
+      if (top2 < 1.5 || x - half < 0.12 || x + half > c2.f.len - 0.12 || s2.room() < 12) return;
+      s2.begin();
+      s2.strip(c2.f, x - half, x + half, 0.012, c2.base + top2 - 0.62, c2.base + top2, FRAME_HEX, 6e-3);
+      s2.strip(c2.f, x - half + 0.07, x + half - 0.07, 0.022, c2.base + top2 - 0.55, c2.base + top2 - 0.07, GLASS_HEX2, 6e-3);
+      s2.commit();
+    };
+    const top = Math.min(2.15, l.groundM - 0.35);
+    spots.forEach((x, i) => {
+      if (front.ground === "garages") {
+        if (pitch >= 2.5) leaf(x, Math.min(1.15, pitch * 0.4), top, 4);
+        else if (i % 2 === 0) leaf(x, 1, top, 4);
+      } else if (front.ground === "stores" && i % 2 === 0) leaf(x, 0.45, top, 0);
+      else light2(x);
+    });
+  }
+  var POSTWAR_FRONT_COMPONENTS = [
+    { id: "postwar-balcony-stacks", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyStacks(c2, s2) },
+    { id: "postwar-floor-bands", styles: STYLES2, p: 0, wide: true, build: (c2, s2) => floorBands(c2, s2) },
+    { id: "postwar-window-panels", styles: STYLES2, p: 0, wide: true, build: (c2, s2) => windowPanels(c2, s2) },
+    { id: "postwar-closed-ground", styles: STYLES2, p: 0, wide: true, street: true, build: (c2, s2) => closedGround(c2, s2) }
+  ];
+
   // src/canalRecall/facadeExtras.ts
+  var BAR = 0.04;
   function openBalconyStack(c2, s2, depth = 0.85) {
     if (!c2.layout.storeys || c2.recipe?.facadeAssembly && c2.assemblyOwner === false) return;
     const joint = c2.recipe?.facadeAssembly === "stacked-open-balcony";
@@ -19520,19 +20057,21 @@ ${HIGHLIGHT_GLSL}`
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
         const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c2.recipe?.frameHex ?? WHITE2;
-        s2.strip(c2.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
-        s2.strip(c2.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        s2.strip(c2.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        if (divided) s2.strip(c2.f, opening2.x - 0.015, opening2.x + 0.015, 0.02, deck + 0.035, glass, frame, 0.01);
+        const flat = (from, to, out, z0, hex) => s2.slope(c2.f, from, to, out, out, glass, z0, hex);
+        const sides = c2.recipe?.frameHex ? BAR / 2 : 0;
+        flat(l + sides, right - sides, 0.012, deck + 0.035, GLASS3);
+        if (sides) for (const x of [l, right]) flat(x - sides, x + sides, 0.018, deck + 0.025, frame);
+        if (divided) flat(opening2.x - BAR / 2, opening2.x + BAR / 2, 0.02, deck + 0.035, frame);
       }
-      s2.strip(c2.f, a0, a1, depth - 0.02, rail3, rail3 + 0.04, railHex, 0.025);
+      s2.strip(c2.f, a0, a1, depth - 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
       for (let i = 0; i < 8; i++) {
-        const x = a0 + 0.035 + (a1 - a0 - 0.07) * i / 7;
-        s2.slope(c2.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
+        const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+        s2.slope(c2.f, x - BAR / 2, x + BAR / 2, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
         const side = { x0: c2.f.x0 + c2.f.ux * x, y0: c2.f.y0 + c2.f.uy * x, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth };
-        s2.strip(side, 0.02, depth - 0.02, 0.015, rail3, rail3 + 0.04, railHex, 0.025);
+        s2.strip(side, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
+        for (const t of [1 / 3, 2 / 3]) s2.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
       }
       s2.commit();
     }
@@ -19986,6 +20525,7 @@ ${HIGHLIGHT_GLSL}`
       for (let z = 2; z < h; z += 2) s2.box(c2.f, 0, L, 0.3, 1, c2.base + z, c2.base + z + 0.05, "#c9a76a", true);
     } }
   ];
+  var LIFT_FROM_M = 14;
   var ROOF_COMPONENTS = [
     { id: "roof-terrace", styles: ["canal", "c19", "school", "postwar"], p: 0.18, build: (c2, s2, r) => {
       const { len, wid } = c2.rect, u = len * 0.25, v = wid * 0.25;
@@ -20000,6 +20540,7 @@ ${HIGHLIGHT_GLSL}`
       roofBox(c2, s2, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c2.z + 0.3, c2.z + 2.2, GLASS3);
     } },
     { id: "ac-units", styles: ["postwar", "modern", "tower", "school"], p: 0.35, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M && !c2.notHome) return;
       for (let k = 0; k < 3; k++) {
         const u = (hash012(`${c2.id}:ac${k}`) - 0.5) * c2.rect.len * 0.7, v = (hash012(`${c2.id}:av${k}`) - 0.5) * c2.rect.wid * 0.7;
         roofBox(c2, s2, u - 0.5, u + 0.5, v - 0.4, v + 0.4, c2.z, c2.z + 0.9, "#c9cbcd");
@@ -20012,9 +20553,9 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "solar-panels", styles: ["c19", "school", "postwar", "modern"], p: 0.25, build: (c2, s2) => {
-      const { len, wid } = c2.rect;
-      for (let k = 0; k < Math.min(5, Math.floor(len / 2.2)); k++) {
-        const u = -len * 0.35 + k * 2.2;
+      const { len, wid } = c2.rect, n = Math.min(5, Math.floor((len - 0.5) / 2.2));
+      for (let k = 0; k < n; k++) {
+        const u = -(n * 2.2 - 0.5) / 2 + k * 2.2;
         roofBox(c2, s2, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1, c2.z + 0.2, c2.z + 0.45, "#2b3a55");
       }
     } },
@@ -20025,9 +20566,9 @@ ${HIGHLIGHT_GLSL}`
     { id: "roof-garden", styles: ["postwar", "modern", "school"], p: 0.15, build: (c2, s2) => {
       const { len, wid } = c2.rect;
       roofBox(c2, s2, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c2.z, c2.z + 0.08, "#5f8a4a");
-      roofBox(c2, s2, -0.6, 0.6, -0.6, 0.6, c2.z + 0.08, c2.z + 1.4, GREEN);
     } },
     { id: "lift-housing", styles: ["postwar", "modern", "tower"], p: 0.4, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M) return;
       const u = c2.rect.len * 0.2;
       roofBox(c2, s2, u - 1.2, u + 1.2, -1.2, 1.2, c2.z, c2.z + 2.4, "#a7a49c");
     } },
@@ -20037,7 +20578,8 @@ ${HIGHLIGHT_GLSL}`
         roofBox(c2, s2, u - 0.1, u + 0.1, -0.1 + k * 0.4, 0.1 + k * 0.4, c2.z, c2.z + 0.9, "#6a6d70");
       }
     } },
-    { id: "water-tank", styles: ["school", "postwar"], p: 0.06, build: (c2, s2) => {
+    // Never dice (p 0): a tank on legs is a New York roof. Register-stated only.
+    { id: "water-tank", styles: ["school", "postwar"], p: 0, build: (c2, s2) => {
       roofBox(c2, s2, -1.2, 1.2, -1.2, 1.2, c2.z + 1.6, c2.z + 3.6, "#7c6a58");
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c2, s2, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c2.z, c2.z + 1.6, IRON2);
     } }
@@ -20061,7 +20603,7 @@ ${HIGHLIGHT_GLSL}`
     "iron-balconies",
     "brick-fins"
   ];
-  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...postwarKitEnabled() ? POSTWAR_COMPONENTS : []];
+  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...postwarKitEnabled() ? POSTWAR_COMPONENTS : [], ...postwarFrontsOn() ? POSTWAR_FRONT_COMPONENTS : []];
   var WALL_COMPONENTS = [...FIRST.map((id) => ALL_WALL.find((c2) => c2.id === id)), ...ALL_WALL.filter((c2) => !FIRST.includes(c2.id))];
   var DEFINING_TRIM = /* @__PURE__ */ new Set(["white-window-frames", "white-lintels", "string-courses"]);
   var PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter((comp) => comp.id === "door-surround"), ...WALL_COMPONENTS.filter((comp) => DEFINING_TRIM.has(comp.id)), ...WALL_COMPONENTS.filter((comp) => comp.id !== "door-surround" && !DEFINING_TRIM.has(comp.id))];
@@ -20233,6 +20775,11 @@ ${HIGHLIGHT_GLSL}`
           tints[v * 4 + 1] = g3;
           tints[v * 4 + 2] = b;
           tints[v * 4 + 3] = shade4 * 255;
+          if (t.boards) {
+            accents[v * 4] = BOARDS_ACCENT[0];
+            accents[v * 4 + 1] = boardingGreen(t.boards);
+            accents[v * 4 + 2] = BOARDS_ACCENT[2];
+          }
           indices[v] = v;
           v++;
         }

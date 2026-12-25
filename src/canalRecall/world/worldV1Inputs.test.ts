@@ -18,6 +18,7 @@ const index = JSON.parse(fs.readFileSync(path.join(ROOT, EXTRACT, 'world-v1/inde
 /** Extracts ownWorldView fetches that the cells need not bake, and why. */
 const RUNTIME_ONLY: Record<string, string> = {
   'houseboats.json': 'boats, not buildings',
+  'houseboat-looks.json': 'boats, not buildings: colours and shapes laid over houseboats.json in the game',
   'model-fronts.json': '?modelFronts=1 only (off by default)',
   'ground-floors.json': '?groundFloor=1 only (off by default)',
   'shop-anchors.json': '?shopRun=1 only (off by default)',

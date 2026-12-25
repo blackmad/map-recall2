@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-1956-raster",
+ "pand": "0363100012109401",
+ "brief": "scripts/landmarks/beethovenstraat-1956-raster-brief.md",
+ "signature": [
+  "grid",
+  "pointed-balconies",
+  "corner-balconies",
+  "blue-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 22.3,
+   "centre": [
+    4.8774175,
+    52.342681
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01127",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 22.3,
+   "centre": [
+    4.877407,
+    52.3427865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01149",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "grid",
+     "kind": "other",
+     "where": "white concrete grid of balconies on the garden side",
+     "approxSizeM": [
+      19.4,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "slabs before deep openings"
+    },
+    {
+     "id": "pointed-balconies",
+     "kind": "other",
+     "where": "grey balconies with cut corners at the stairs",
+     "approxSizeM": [
+      2.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "balcony() with one step"
+    },
+    {
+     "id": "corner-balconies",
+     "kind": "other",
+     "where": "wide grey balconies on the street end",
+     "approxSizeM": [
+      4.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "balcony()"
+    },
+    {
+     "id": "blue-doors",
+     "kind": "other",
+     "where": "grey-blue garage doors",
+     "approxSizeM": [
+      3.2,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "openings with a coloured back"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 11.7,
+   "centre": [
+    4.877249,
+    52.3427275
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00979",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01149",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

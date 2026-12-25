@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-houtrij",
+ "pand": "0363100012087457",
+ "brief": "scripts/landmarks/nieuwendammerdijk-houtrij-brief.md",
+ "signature": [
+  "clock-gable",
+  "chimney-piece",
+  "gabled-dormer",
+  "wall-anchors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-216",
+   "bearing": 216,
+   "lengthM": 6.1,
+   "centre": [
+    4.9430575,
+    52.390002
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00504",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "clock-gable",
+     "kind": "other",
+     "where": "blue-grey boarded clock gable with a round top",
+     "approxSizeM": [
+      6.1,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00504",
+     "how": "clock()"
+    },
+    {
+     "id": "chimney-piece",
+     "kind": "other",
+     "where": "square white piece on the point of the timber gables",
+     "approxSizeM": [
+      1,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00504",
+     "how": "extrude"
+    },
+    {
+     "id": "gabled-dormer",
+     "kind": "other",
+     "where": "brick dormer with a curved cream lid and two windows",
+     "approxSizeM": [
+      2.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00504",
+     "how": "tier and extrude"
+    },
+    {
+     "id": "wall-anchors",
+     "kind": "other",
+     "where": "rows of pale brick marks under the first-floor windows",
+     "approxSizeM": [
+      2.8,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00504",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-36",
+   "bearing": 36,
+   "lengthM": 6.1,
+   "centre": [
+    4.943134,
+    52.390066
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

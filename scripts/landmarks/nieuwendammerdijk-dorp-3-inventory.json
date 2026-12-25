@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dorp-3",
+ "pand": "0363100012152858",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dorp-3-brief.md",
+ "signature": [
+  "white-mansard",
+  "cream-gables",
+  "raised-dormer",
+  "brick-mansards"
+ ],
+ "walls": [
+  {
+   "tag": "w01-51",
+   "bearing": 51,
+   "lengthM": 10.9,
+   "centre": [
+    4.9462385,
+    52.387913
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-231",
+   "bearing": 231,
+   "lengthM": 9.8,
+   "centre": [
+    4.9461655,
+    52.387883
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_04098",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-mansard",
+     "kind": "other",
+     "where": "white timber mansard gable",
+     "approxSizeM": [
+      6.1,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "mansard()"
+    },
+    {
+     "id": "cream-gables",
+     "kind": "other",
+     "where": "pair of cream steep gables with orange tile edges",
+     "approxSizeM": [
+      11.5,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "tier and extrude"
+    },
+    {
+     "id": "raised-dormer",
+     "kind": "other",
+     "where": "white dormer with a gabled middle",
+     "approxSizeM": [
+      3.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "crown()"
+    },
+    {
+     "id": "brick-mansards",
+     "kind": "other",
+     "where": "pair of dark brick mansard gables with finials",
+     "approxSizeM": [
+      11.5,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "mansard()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-321",
+   "bearing": 321,
+   "lengthM": 6,
+   "centre": [
+    4.946154,
+    52.387934
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00351",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-321",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-141",
+   "bearing": 141,
+   "lengthM": 4.2,
+   "centre": [
+    4.9462655,
+    52.387863
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00340",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-141",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04098",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

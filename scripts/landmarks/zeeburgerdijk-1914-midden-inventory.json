@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-1914-midden",
+ "pand": "0363100012107958",
+ "brief": "scripts/landmarks/zeeburgerdijk-1914-midden-brief.md",
+ "signature": [
+  "french-balconies",
+  "stair-windows",
+  "varied-tops",
+  "cream-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 8.3,
+   "centre": [
+    4.929932,
+    52.3662
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 8.3,
+   "centre": [
+    4.929938,
+    52.3661145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01124",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "french-balconies",
+     "kind": "other",
+     "where": "balconies with black rails on brackets in the middle of each house",
+     "approxSizeM": [
+      1.7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01124",
+     "how": "balcony"
+    },
+    {
+     "id": "stair-windows",
+     "kind": "other",
+     "where": "pairs of narrow stair windows with cream blocks",
+     "approxSizeM": [
+      1.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01124",
+     "how": "openings with trim"
+    },
+    {
+     "id": "varied-tops",
+     "kind": "other",
+     "where": "cornices with dormers, raised walls and a pointed gable",
+     "approxSizeM": [
+      5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01124",
+     "how": "one table row per house"
+    },
+    {
+     "id": "cream-blocks",
+     "kind": "other",
+     "where": "cream blocks at the corners of every window",
+     "approxSizeM": [
+      0.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01124",
+     "how": "closed trim"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "zeeburgerdijk-106205",
+ "name": "Zeeburgerdijk: cream block of 1926 and wooden hall",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1926,
+ "surveyedSource": "BAG pand 0363100012106205 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012106205, 0363100012154823 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7b7064",
+  "stone": "#d6d5c9",
+  "greyBrick": "#9a9d9c",
+  "bronze": "#34332f",
+  "frame": "#ebe7dc",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "sandstone": "#d8d2c2",
+  "red": "#8a5a48",
+  "ochre": "#6b4a38",
+  "copper": "#8a5745"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: cream block of 1926 and wooden hall",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

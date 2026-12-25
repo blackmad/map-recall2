@@ -1,0 +1,39 @@
+{
+ "id": "bee-105-119",
+ "name": "Beethovenstraat 105-119",
+ "heightMetres": 18.8,
+ "bagYear": 1930,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#8c746a",
+  "greyBrick": "#6a5a55",
+  "sandstone": "#dfdccf",
+  "red": "#9a5844",
+  "slate": "#4d4b4c",
+  "ochre": "#dfdccf",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a5136",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#9a9890",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#a48a5c",
+  "glass": "#3b4448",
+  "blue": "#4b413f"
+ },
+ "attribution": {
+  "title": "Beethovenstraat 105-119 (1930)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

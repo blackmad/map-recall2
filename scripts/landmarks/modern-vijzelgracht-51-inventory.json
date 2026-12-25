@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-vijzelgracht-51",
+ "pand": "0363100012168285",
+ "brief": "scripts/landmarks/modern-vijzelgracht-51-brief.md",
+ "signature": [
+  "slab-grid",
+  "shop-floor",
+  "awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 17.4,
+   "centre": [
+    4.891298,
+    52.3603785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00619",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "slab-grid",
+     "kind": "other",
+     "where": "pale slabs with joints and small deep windows",
+     "approxSizeM": [
+      17.5,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00619",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "shop-floor",
+     "kind": "other",
+     "where": "tall dark shop floor between steel posts",
+     "approxSizeM": [
+      17.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00619",
+     "how": "openings"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "red awnings",
+     "approxSizeM": [
+      2.3,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00619",
+     "how": "extrude()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 11.2,
+   "centre": [
+    4.89147,
+    52.360333
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00847",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-96",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00619",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-9",
+   "bearing": 9,
+   "lengthM": 8.7,
+   "centre": [
+    4.891397,
+    52.360453
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00128",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-9",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00619",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

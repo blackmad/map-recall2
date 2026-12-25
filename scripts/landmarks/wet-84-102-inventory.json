@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "wet-84-102",
+ "pand": "0363100012179800",
+ "brief": "scripts/landmarks/weteringschans-2-builder.ts",
+ "signature": [
+  "white-cornices",
+  "white-courses",
+  "white-bays",
+  "street-gables",
+  "stone-frame",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 6,
+   "lengthM": 37.4,
+   "centre": [
+    4.8949985,
+    52.3593096
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00627",
+   "capturedAt": "2025-07-14T07:52:14Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white wooden bays",
+     "approxSizeM": [
+      2.3,
+      3.4
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "brick attic fronts: one with a curled top, one round-headed, one square",
+     "approxSizeM": [
+      2.8,
+      4
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "stone-frame",
+     "kind": "other",
+     "where": "pale stone posts and courses framing the front of no. 98",
+     "approxSizeM": [
+      8,
+      14
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00627",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

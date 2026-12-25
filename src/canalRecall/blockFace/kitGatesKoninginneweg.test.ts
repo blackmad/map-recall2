@@ -64,3 +64,16 @@ test('chord-squared attics: PC Hooftstraat 158320 (facade 1-1.7 cm out of the ch
   const s = schuyt.gates.find(x => x.pand === '155519' && x.id === 'roof-under-crown')!;
   assert.ok(s.pass, JSON.stringify(s.value));
 });
+
+test('PC Hooftstraat 67-99: Louis Vuitton (254583) flat behind its cornice; the pui end on the slit-closed corner 166585|160724 is not inside the neighbour', async () => {
+  // 2026-12-22 (PR 621 follow-up): 254583's 3DBAG front roof stood 6 cm over the cornice (the strip shows a flat roof
+  // behind it); 160724's pui end faces lay on the corner closeFrontSlits built both houses to, inside a 25 x 20 cm BAG lip
+  // of 166585's ring, and read as 0.4 m2 of penetration. Both failed the face's install gate.
+  const r = await compileTracked('hooft-67-99');
+  const crown = r.gates.find(g => g.pand === '254583' && g.id === 'roof-under-crown')!;
+  assert.ok(crown.pass, JSON.stringify(crown.value));
+  const pair = r.interference.find(x => x.left.endsWith('166585') && x.right.endsWith('160724'))!;
+  assert.ok(r.slitsClosed.some(x => x.left.endsWith('166585') && x.right.endsWith('160724')), 'the slit is closed');
+  assert.equal(pair.penetrationM2.rightIntoLeft, 0);
+  assert.ok(pair.pass);
+});

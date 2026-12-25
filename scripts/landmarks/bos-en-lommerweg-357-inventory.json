@@ -1,0 +1,321 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerweg-357",
+ "pand": "0363100012078174",
+ "brief": "scripts/landmarks/bos-en-lommerweg-357-brief.md",
+ "signature": [
+  "strips",
+  "clinic",
+  "passage",
+  "balconies",
+  "yellow-stairs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-15",
+   "bearing": 15,
+   "lengthM": 105.46,
+   "centre": [
+    4.84131,
+    52.37812
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01466",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall",
+     "kind": "window-shape",
+     "where": "three floors of tall windows of two lights in white frames with a deeper head",
+     "approxSizeM": [
+      2.3,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01466",
+     "how": "stack()"
+    },
+    {
+     "id": "strips",
+     "kind": "window-shape",
+     "where": "strips of six panes in two halves before the stairs",
+     "approxSizeM": [
+      6.75,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01466",
+     "how": "stack()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "white eave half a metre out, hoisting beams under it",
+     "approxSizeM": [
+      104,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01466",
+     "how": "buildRow()"
+    },
+    {
+     "id": "band",
+     "kind": "other",
+     "where": "white band between the shops and the homes",
+     "approxSizeM": [
+      104,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01466",
+     "how": "buildRow()"
+    },
+    {
+     "id": "clinic",
+     "kind": "other",
+     "where": "health centre: white frames, white boards, an orange strip across the glass",
+     "approxSizeM": [
+      44,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01468",
+     "how": "clinicWindows()"
+    },
+    {
+     "id": "sanitas",
+     "kind": "lettering",
+     "where": "SANITAS in dark blue on some of the boards",
+     "approxSizeM": [
+      1.5,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01468",
+     "how": "letters()"
+    },
+    {
+     "id": "passage",
+     "kind": "other",
+     "where": "open passage under three glazed floors that stand a metre back",
+     "approxSizeM": [
+      7,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00180",
+     "how": "link in buildRow()"
+    },
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "patisserie, chemist, Turkish restaurant and travel agent",
+     "approxSizeM": [
+      38,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01450",
+     "how": "live bays"
+    },
+    {
+     "id": "boards",
+     "kind": "other",
+     "where": "plywood with photographs over two shopfronts",
+     "approxSizeM": [
+      12,
+      3.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_01458",
+     "skip": {
+      "reason": "temporary",
+      "note": "a closed shop"
+     }
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "festival flags on two masts",
+     "approxSizeM": [
+      1.3,
+      4.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_01452",
+     "skip": {
+      "reason": "temporary",
+      "note": "not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-105",
+   "bearing": 105,
+   "lengthM": 15.97,
+   "centre": [
+    4.84203,
+    52.37793
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_10-16-10_01027",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies-e",
+     "kind": "balcony-ironwork",
+     "where": "two stacks of three balconies with dark panels",
+     "approxSizeM": [
+      3.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01027",
+     "how": "porch()"
+    },
+    {
+     "id": "small-e",
+     "kind": "window-shape",
+     "where": "small windows of one light",
+     "approxSizeM": [
+      1.2,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01027",
+     "how": "stack()"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glazed entrance of the health centre",
+     "approxSizeM": [
+      4.7,
+      2.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01027",
+     "how": "extras"
+    }
+   ]
+  },
+  {
+   "tag": "w03-195",
+   "bearing": 195,
+   "lengthM": 105.46,
+   "centre": [
+    4.84125,
+    52.37798
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_10-16-10_01046",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "two floors of small concrete balconies with a dark panel, white doors behind",
+     "approxSizeM": [
+      1.66,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01046",
+     "how": "porch()"
+    },
+    {
+     "id": "stair-windows",
+     "kind": "window-shape",
+     "where": "narrow stair windows between two white rainwater pipes",
+     "approxSizeM": [
+      0.66,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01046",
+     "how": "homes()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "terrace of the homes on the low shop backs behind an iron railing",
+     "approxSizeM": [
+      95,
+      0.92
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01046",
+     "how": "rail()"
+    },
+    {
+     "id": "yellow-stairs",
+     "kind": "other",
+     "where": "outside stairs in a coat of yellow metal strips, a landing that swings out of the wall",
+     "approxSizeM": [
+      6.1,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01046",
+     "how": "stairs()"
+    },
+    {
+     "id": "backs",
+     "kind": "other",
+     "where": "shop backs of red-brown brick and white boards between white posts",
+     "approxSizeM": [
+      88,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01086",
+     "how": "backWall()"
+    },
+    {
+     "id": "padded",
+     "kind": "other",
+     "where": "grey padded wall round a window",
+     "approxSizeM": [
+      4.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01050",
+     "how": "extras"
+    },
+    {
+     "id": "coolers",
+     "kind": "other",
+     "where": "cooling units on brackets",
+     "approxSizeM": [
+      0.84,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_01038",
+     "how": "boxes with a round face"
+    },
+    {
+     "id": "bikes",
+     "kind": "other",
+     "where": "bicycles, bins and hedges",
+     "approxSizeM": [
+      60,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-02_10-16-10_01038",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  }
+ ]
+}

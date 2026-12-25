@@ -2,7 +2,7 @@
 // draws one window that fits. node --import tsx --test <this file>
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FACET_PIER_M, NARROW_FACET_WINDOWS_DEFAULT, NARROW_FACET_MIN_SQUEEZE, narrowFacetFit, narrowFacetWindowsEnabled, narrowFacetWindowsOn, resetNarrowFacetWindows, windowlessFacet } from './bentFrontFacets.js';
+import { WIDE_WINDOW_FACET, FACET_PIER_M, NARROW_FACET_WINDOWS_DEFAULT, NARROW_FACET_MIN_SQUEEZE, narrowFacetFit, narrowFacetWindowsEnabled, narrowFacetWindowsOn, resetNarrowFacetWindows, windowlessFacet } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { buildFeatureChunk, ORIGIN } from './threeBuildingFeatures.js';
 import { narrowFacetProbe, windowlessProbe } from './threeBuildingMesh.js';
@@ -93,4 +93,14 @@ test('mesh: a described house (a HouseSpec recipe) is identical on and off', () 
   assert.ok(off.plain.length >= 1, 'it has a blanked facet the rule would take');
   assert.equal(on.fits.length, 0);
   assert.deepEqual(on.arrays, off.arrays);
+});
+
+test('a bent front of 1945-2004 homes keeps a window on its narrow facets (pands 12174432 and 12174382, group 9)', () => {
+  const late = { axes: [0.25, 0.75], width: 0.35, sill: 0.25, head: 0.75, arch: false }, low = { ...late, width: 0.26 };
+  assert.equal(narrowFacetFit(1.22, 4.49, 152, late), null, 'the limits of the upright presets');
+  for (const [lenM, bayM, row] of [[1.22, 4.49, late], [0.94, 4.09, low]] as const) {
+    const fit = narrowFacetFit(lenM, bayM, 152, row, [], WIDE_WINDOW_FACET);
+    assert.ok(fit && fit.windowM >= 0.6 && fit.windowM <= lenM - 0.29, JSON.stringify(fit));
+  }
+  assert.equal(narrowFacetFit(0.75, 4.49, 152, late, [], WIDE_WINDOW_FACET), null, 'a sliver stays brick');
 });

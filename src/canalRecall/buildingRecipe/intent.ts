@@ -2055,6 +2055,12 @@ export interface LargeBuildingIntent {
    * 40,000 for a tall block whose facade rhythm, loggias and crown the 12k kit cannot draw). It only raises the budget:
    * the validator accepts 12,000..40,000, and every house without the field keeps the default and byte-identical output.
    */
+  /**
+   * Open retail bays (largeRetailBays.ts, lane large-bays-20261222): ground windows of shopfront and glazed grounds that
+   * reach a live shop unit (the shop extract, read at install) become lined voids the live retail layer fills, and the
+   * install writes their sidecar. Absent: byte-identical.
+   */
+  retailBays?: true;
   budgetTriangles?: number;
   /**
    * The intent carries values measured from the rectified photos (`measure.ts --write`, the evidence in
