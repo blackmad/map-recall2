@@ -340911,7 +340911,6 @@
       "NL.IMBAG.Pand.0363100012106273",
       "NL.IMBAG.Pand.0363100012122848",
       "NL.IMBAG.Pand.0363100012062709",
-      "NL.IMBAG.Pand.0363100012145763",
       "NL.IMBAG.Pand.0363100012156667"
     ],
     "spatialSuppression": false,
@@ -340944,7 +340943,6 @@
       "bronze": "#4a484d",
       "greyBrick": "#77797b",
       "concrete": "#9ba09f",
-      "pink": "#5d6064",
       "stone": "#dcdbd5",
       "sandstone": "#c9c3b3",
       "blue": "#4b6380",

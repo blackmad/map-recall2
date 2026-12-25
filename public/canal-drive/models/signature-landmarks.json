@@ -392157,7 +392157,6 @@
         "NL.IMBAG.Pand.0363100012106273",
         "NL.IMBAG.Pand.0363100012122848",
         "NL.IMBAG.Pand.0363100012062709",
-        "NL.IMBAG.Pand.0363100012145763",
         "NL.IMBAG.Pand.0363100012156667"
       ],
       "spatialSuppression": false,
@@ -392190,7 +392189,6 @@
         "bronze": "#4a484d",
         "greyBrick": "#77797b",
         "concrete": "#9ba09f",
-        "pink": "#5d6064",
         "stone": "#dcdbd5",
         "sandstone": "#c9c3b3",
         "blue": "#4b6380",
@@ -392561,18 +392559,18 @@
         "depthMetres": 26.126391887664795,
         "depthCoverage": 0.10685640853850632
       },
-      "triangles": 4668,
-      "bytes": 60972,
+      "triangles": 4744,
+      "bytes": 61692,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0a16be3767dc5cc9",
+        "sourceHash": "09bdf96e5c85e67d",
         "buildVersion": 2,
         "bytes": 42216,
         "triangles": 2173,
         "lod1SourceHash": "1b30750453ee45b5"
       },
       "lod2": {
-        "sourceHash": "0a16be3767dc5cc9",
+        "sourceHash": "09bdf96e5c85e67d",
         "buildVersion": 6,
         "bytes": 13656,
         "triangles": 600,

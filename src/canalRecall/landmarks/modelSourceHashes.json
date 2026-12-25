@@ -1,5 +1,5 @@
 {
-  "toolchain": "6d60a13ddb58b3e64c0d7bfcd68b5e5560b64eda685334df6a9d7f9e13dd9b06",
+  "toolchain": "a6aaf2339a431e1fab5df8087e4df6c817f5eb002ff7b67ec21a6b189809ff1a",
   "models": {
     "abn-amro-hoofdkantoor": "514be0b876e6626956a5626e4167f02be4e08c9d032bcbb4612e5cda98730e58",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1329,7 +1329,7 @@
     "zeeburgerdijk-zuid-oost": "4aab9993976e2ccc3504d6d6172e401c0b589ecbf1caa740efdc00c4215e31b8",
     "zeeburgerdijk-zuid-west": "75a81e025502db0d793b5c4fa6f7c4f44f16a259ee3982ec6538d97c6241eeb8",
     "zeeburgerpad-94": "ae3549aefec598adc2da7cf91554d5e51c0afd790c4350f88e5532b003ac6655",
-    "zeeburgerpad-bedrijven": "ef6768be37ea671ebb685b911b250efba089bfa544e8ae0964fbe0e3f4ad2bde",
+    "zeeburgerpad-bedrijven": "1078f250196374e7b6bf5a967ccb3e243a3c3483c79c2010a1c9d7d8ed26f367",
     "zeeburgerpad-hallen": "f4820f660383615293d92fb5b64611dcd491ff0723a9d6e13cced3da06918619",
     "zeeburgerpad-midden": "afb34a5d63ac6b65fb5f08a0a5c8052e9150852a96876d585e0c0196bdcd5c8f",
     "zeeburgerpad-oost": "09a0af6e40772aeafafd1a743a256a99eaf451a466b431c25b938d9e87ee9f56",
