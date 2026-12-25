@@ -295,7 +295,7 @@
           "caption": "Central library, the entrance — After"
         },
         {
-          "src": "whats-new/2026-12-23-conservatorium-before.jpg",
+          "src": "whats-new/2026-12-23-conservatorium-monuments-before.jpg",
           "alt": "A flat black grid of windows beside an orange wall",
           "caption": "Conservatorium — Before",
           "guard": {
@@ -308,7 +308,7 @@
           }
         },
         {
-          "src": "whats-new/2026-12-23-conservatorium-after.jpg",
+          "src": "whats-new/2026-12-23-conservatorium-monuments-after.jpg",
           "alt": "A glass front that leans out over the entrance, with orange fins along it",
           "caption": "Conservatorium — After"
         },
@@ -1468,51 +1468,9 @@
           }
         },
         {
-<<<<<<< HEAD
           "src": "whats-new/2026-12-23-felix-meritis-after.jpg",
           "alt": "The same front with columns, paned windows, balconies and a carved pediment",
           "caption": "Keizersgracht — After"
-=======
-          "src": "whats-new/2026-12-23-central-library-after.jpg",
-          "alt": "A glass entrance with steps, columns and the red letters oba, under rows of wooden window frames",
-          "caption": "Central library, the entrance — After"
-        },
-        {
-          "src": "whats-new/2026-12-23-conservatorium-monuments-before.jpg",
-          "alt": "A flat black grid of windows beside an orange wall",
-          "caption": "Conservatorium — Before",
-          "guard": {
-            "target": [
-              0.2,
-              0,
-              0.55,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-23-conservatorium-monuments-after.jpg",
-          "alt": "A glass front that leans out over the entrance, with orange fins along it",
-          "caption": "Conservatorium — After"
-        },
-        {
-          "src": "whats-new/2026-12-23-library-and-conservatorium-before.jpg",
-          "alt": "A smooth library and a black glass box with thin letters",
-          "caption": "Both from the Oosterdokskade — Before",
-          "guard": {
-            "target": [
-              0.15,
-              0,
-              0.55,
-              0.45
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-23-library-and-conservatorium-after.jpg",
-          "alt": "The library with wooden windows, and the grey glass Conservatorium with large white letters",
-          "caption": "Both from the Oosterdokskade — After"
->>>>>>> f1e318c6bf6d3aa913d1f7dca7dc0055944b7c3e
         }
       ]
     },
