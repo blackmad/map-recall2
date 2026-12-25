@@ -191,7 +191,8 @@ export function extraUndersidesOn(): boolean {
   if (/[?&]extraUndersides=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
   return g.process?.env?.EXTRA_UNDERSIDES !== '0';
 }
-const BLOSSOMS = 4, LEAVES = '#47743a';
+/** `ExtraSink.flowers`; freePlants/housePlants.ts finds the boxes of a chunk by them. */
+export const BLOSSOMS = 4, FLOWER_LEAVES = '#47743a';
 export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
@@ -340,8 +341,8 @@ export class ExtraSink {
     /** A point `t` of the way up the leaves, lifted a finger off them. */
     const on = (a: number, t: number): V3 => P(a, lip + (back - lip) * t + 0.012, low + (ridge - low) * t + 0.008);
     const n: V3 = [f.nx * (ridge - low), f.ny * (ridge - low), lip - back];
-    this.face([P(a0, lip, low), P(a1, lip, low), P(a1, back, ridge), P(a0, back, ridge)], n, LEAVES);
-    for (const [a, side] of [[a0, -1], [a1, 1]] as const) this.face([P(a, o0, z0), P(a, lip, low), P(a, back, ridge)], [f.ux * side, f.uy * side, 0], LEAVES);
+    this.face([P(a0, lip, low), P(a1, lip, low), P(a1, back, ridge), P(a0, back, ridge)], n, FLOWER_LEAVES);
+    for (const [a, side] of [[a0, -1], [a1, 1]] as const) this.face([P(a, o0, z0), P(a, lip, low), P(a, back, ridge)], [f.ux * side, f.uy * side, 0], FLOWER_LEAVES);
     for (let i = 0; i < BLOSSOMS; i++) {
       // Wide end up, then wide end down, so that the leaves show between them.
       const l = a0 + (i - 0.08) * step + (i ? 0 : 0.08 * step), r = a0 + (i + 1.08) * step - (i === BLOSSOMS - 1 ? 0.08 * step : 0), m = (l + r) / 2;

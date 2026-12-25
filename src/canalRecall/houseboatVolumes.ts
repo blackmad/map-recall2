@@ -125,11 +125,18 @@ export function drawGlazing(s: TriSink, w: Wall, g: Glazing, tier: Tier, frame: 
   s.quad(p(t0 - fr - 0.04, 0.02, g.z0), p(t1 + fr + 0.04, 0.02, g.z0), p(t1 + fr + 0.04, o + 0.05, g.z0), p(t0 - fr - 0.04, o + 0.05, g.z0), frame, [0, 0, 1]);
 }
 
-/** A shrub in its pot: a six-sided bush that swells and closes at the top, not a cube. */
-export function shrub(s: TriSink, f: BoatXY, a: number, b: number, z: number, r: number, h: number, pot: string, leaf: string, bloom: string) {
+/** A bush's leaves, and the tops of one without flowers: freePlants/housePlants.ts finds the bushes of a chunk by them. */
+export const BUSH_LEAF = '#4f8a3c', BUSH_PLAIN = '#6a9f4c';
+/** A shrub in its pot. */
+export function shrub(s: TriSink, f: BoatXY, a: number, b: number, z: number, r: number, h: number, pot: string, bloom: string) {
   box(s, f, a - r, a + r, b - r, b + r, z, z + 0.33, null, pot);
+  bush(s, f, a, b, z + 0.33, r, h, bloom);
+}
+/** A six-sided bush that swells and closes at the top, not a cube. */
+function bush(s: TriSink, f: BoatXY, a: number, b: number, z: number, r: number, h: number, bloom: string) {
+  const leaf = BUSH_LEAF;
   const ring = (q: number, zq: number, turn: number) => Array.from({ length: 6 }, (_, k) => { const t = (k + turn) * Math.PI / 3; return f.at(a + Math.cos(t) * q, b + Math.sin(t) * q, zq); });
-  const low = ring(r * 0.95, z + 0.33, 0), mid = ring(r * 1.55, z + 0.33 + h * 0.5, 0.5), top = f.at(a, b, z + 0.33 + h);
+  const low = ring(r * 0.95, z, 0), mid = ring(r * 1.55, z + h * 0.5, 0.5), top = f.at(a, b, z + h);
   for (let k = 0; k < 6; k++) {
     const n = (k + 1) % 6, t = (k + 0.5) * Math.PI / 3, t2 = (k + 1) * Math.PI / 3;
     s.tri(low[k], low[n], mid[k], leaf, f.dir(Math.cos(t), Math.sin(t), -0.3)); s.tri(mid[k], mid[n], low[n], leaf, f.dir(Math.cos(t2), Math.sin(t2), 0.1));
@@ -324,7 +331,12 @@ function roofLife(s: TriSink, boat: VolumeBoat, v: Placed, w0: number, w1: numbe
   if (main && rnd('boxes') < 0.2) {
     // A row of flower boxes along the water side, as many boats keep them.
     const n = Math.min(tier === 'near' ? 9 : 3, Math.floor(len / 1.5)), b = boat.waterSide * (half - 0.35) + c;
-    for (let k = 0; k < n; k++) { const m = w0 + len * (k + 0.5) / n; box(s, f, m - 0.42, m + 0.42, b - 0.13, b + 0.13, z, z + 0.2, null, '#7a5a40'); box(s, f, m - 0.45, m + 0.45, b - 0.2, b + 0.2, z + 0.2, z + 0.42 + 0.25 * rnd(`grow${k}`), k % 3 ? '#4f8a3c' : of(['#e0475a', '#f08a3c', '#f4d54a', '#6f9a4a'], rnd(`bloom${k}`)), '#4f8a3c'); }
+    for (let k = 0; k < n; k++) {
+      const m = w0 + len * (k + 0.5) / n; box(s, f, m - 0.42, m + 0.42, b - 0.13, b + 0.13, z, z + 0.2, null, '#7a5a40');
+      const top = z + 0.42 + 0.25 * rnd(`grow${k}`), bloom = k % 3 ? BUSH_PLAIN : of(['#e0475a', '#f08a3c', '#f4d54a', BUSH_PLAIN], rnd(`bloom${k}`));
+      if (tier === 'near') for (const e of [-0.22, 0.22]) bush(s, f, m + e, b, z + 0.16, 0.16, top - z - 0.16, bloom);
+      else box(s, f, m - 0.45, m + 0.45, b - 0.2, b + 0.2, z + 0.2, top, k % 3 ? BUSH_LEAF : bloom, BUSH_LEAF);
+    }
   }
 }
 

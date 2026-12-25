@@ -3,6 +3,205 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Trees with real branches and leaves",
+      "text": "Most trees in the city have grown branches and small leaves instead of big folded green shapes. On a phone the old trees stay for now.",
+      "where": [
+        4.859067,
+        52.355178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-park-trees-before.jpg",
+          "alt": "Park avenue with trees of large folded green shapes",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-park-trees-after.jpg",
+          "alt": "The same avenue with branching trees in small leaves",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Leafy trees in pots at shop doors",
+      "text": "The little trees in pots beside shop and restaurant doors, some twelve thousand of them across the city, have crowns of real leaves instead of a few flat green faces.",
+      "where": [
+        4.896268,
+        52.371727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-trees-before.jpg",
+          "alt": "Potted trees with angular green crowns",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.42,
+              0.36,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-trees-after.jpg",
+          "alt": "The same potted trees covered in leaves",
+          "caption": "Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-pots-before.jpg",
+          "alt": "Three pots with small faceted balls",
+          "caption": "Oudezijds Voorburgwal, the corner shop — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.5,
+              0.08,
+              0.09
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-pots-after.jpg",
+          "alt": "The same pots with small leafy trees",
+          "caption": "Oudezijds Voorburgwal, the corner shop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Flowers on landmarks and famous houseboats",
+      "text": "The Bulldog, the Hans en Grietje café, Hannekes Boom and the house at Oudezijds Voorburgwal 181 have real leaves and flowers in their window boxes instead of coloured blocks. So do the Poezenboot, the Houseboat Museum and thirteen other houseboats, in their pots and window boxes. The planters round café terraces are leafy hedges now.",
+      "where": [
+        4.88724,
+        52.361708
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hans-en-grietje-before.jpg",
+          "alt": "Window boxes with a flat red strip for flowers",
+          "caption": "Hans en Grietje, Spiegelgracht — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.38,
+              0.56,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hans-en-grietje-after.jpg",
+          "alt": "The same window boxes full of leaves and flowers",
+          "caption": "Hans en Grietje, Spiegelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-poezenboot-before.jpg",
+          "alt": "A window box with red and yellow balls on green ones",
+          "caption": "De Poezenboot, Singel — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.43,
+              0.16,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-poezenboot-after.jpg",
+          "alt": "The same window box with leaves and red flowers",
+          "caption": "De Poezenboot, Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bulldog-before.jpg",
+          "alt": "Red blocks in the window boxes and green blocks in the terrace planters",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.61,
+              0.44,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bulldog-after.jpg",
+          "alt": "Geraniums in the window boxes and leafy hedges in the terrace planters",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Real flowers in the window boxes",
+      "text": "Window boxes on houses all over the city now hold leaves and five-petalled flowers instead of flat coloured triangles. The pots and flower boxes on most houseboats got the same plants.",
+      "where": [
+        4.903436,
+        52.372439
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-window-boxes-before.jpg",
+          "alt": "A window box with flat orange triangles for flowers",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.56,
+              0.18,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-window-boxes-after.jpg",
+          "alt": "The same window box full of leaves and orange flowers",
+          "caption": "Nieuwe Ridderstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Fuller hedges and bushes",
+      "text": "Clipped hedges, bushes and climbers have new shapes across the whole city on computers: hedges that are leafy all round, and rounder bushes.",
+      "where": [
+        4.9617227,
+        52.3844274
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hedges-before.jpg",
+          "alt": "A dark box hedge with loose square leaves",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hedges-after.jpg",
+          "alt": "A hedge covered in small leaves, with leafy bushes opposite",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Mister B and its neighbours open on the Prinsengracht",
       "text": "Four hand-built canal rows hid their shops behind dark glass. Mister B, Amigo and the pizza places on the Prinsengracht, the Old Amsterdam Cheese Store and Starbucks on the Singel, and shops on two Keizersgracht rows now show their rooms and names. Each was checked against a street photo: Mister B's blue garage doors stay doors.",
       "where": [

@@ -1,5 +1,49 @@
 # Canal Recall — what is built
 
+## The free trees and bushes, made cheaper (2026-12-25)
+
+- **Why:** beside the Sarphatipark on David's Mac the free bushes cost 0.9 ms a frame and the free trees 2.4 ms. Timed again: trees 0.1 ms and small plants 0.7 ms, so the trees are on, except on a touch device
+  (no phone has been timed).
+- **What it was:** not triangles but pixels. A leaf card is paid for whole, its empty part too, and EZ-Tree's pictures fill 16 % (ash) and 26 % (oak) of their card; an oak-leaved
+  tree filled 1.6 times the pixels of our own model near and 1.9 times far off. The bushes filled 2 to 3 times those of our own.
+- **Trees:** the picture is now a sprig that fills half its card (`scripts/free-plants/build-leaves.ts`), and `DETAIL.cards` in `grownTrees.ts` holds a crown to so many layers of cards:
+  17 to 53 % of our own model's pixels near, 26 to 80 % far. Triangles on the two fixed computer rides: 261,000 and 163,000 a frame (our own 288,000 and 164,000). A crown is lit
+  as one round shape, with each card a little lighter or darker than the next.
+- **Bushes, hedges, climbers, window boxes:** the leaf cards lost their empty margin (`trimmed` in `build-fronts.ts`), and bushes have a quarter fewer cards near. A bush fills
+  what our own did; it filled more than twice that. Then the same again: only the front of each leaf is drawn (`put` turns it to its light normal), which halves the pixels once more;
+  the leaves on the far side of a bush were paid for and hardly seen. Grass blades keep both sides.
+- To try a change: `area` in `freePlants/pack.test.ts` holds the trees to this; judge the look at 52.35437,4.8990 heading 270, against `--query 'freePlants=0'`.
+
+## Real plants on hand-made models (2026-12-25)
+
+- **Why:** David on the flowers in window boxes: "still terrible". The generated houses were done first; four hand-made buildings (`bulldog-first`, `hans-en-grietje-spiegelgracht`,
+  `oudezijds-voorburgwal-181`, `hannekes-boom`) and fifteen boats (`houseboat-museum`, fourteen of `iconic-houseboats-builder.ts`) had flowers of blocks and balls in their GLB.
+- A builder now draws only the trough or the pot and marks where its flowers stand (`scripts/landmarks/plant-marks.ts`: `markWindowBox`, `markPlant`). The build writes the marks to
+  `src/canalRecall/landmarks/modelPlants.json`, and `freePlants/modelPlants.ts` puts the same leaves and flowers there as on the generated houses, beside the model in its holder,
+  so highlights, levels of detail and batches never touch them. They are not drawn at lod2 (the view from the air). A new builder with flowers does the same: never blocks.
+- The nineteen GLBs got 3 to 29 % smaller. The flowers' colours are those the builders already had.
+- Café terraces (`engine/terraceLayer.ts`): the 461 planters, green blocks until now, wear the pack's box hedge within 60 m (not on a touch device).
+- **Potted trees at shop doors:** the 11,986 small ones beside generated shop fronts (`shopProps/props.ts` `planterBox`) and the 248 larger ones of 62 storefronts read from photos
+  (`storefrontPlanter.ts`) had crowns of a few flat facets. `housePlants.ts` `findPottedTrees` knows them by the two browns of their stem, folds the crown and puts leaves there; pot
+  and stem stay. The small ones take the light shape (106 triangles, not 348): the busiest tile (14/8414/5384) has 2,687 of them. No world recompile is needed.
+
+## Free plant models across the city (2026-12-25)
+
+- **Why:** David on hedges and climbers: "plants still look bad"; on window boxes: "those triangle flower windowboxes are still terrible". He chose trees, hedges and
+  bushes for the whole city after a one-street trial. `?freePlants=0` draws our own models again, `=all` adds the trees, `=trees`, `=boxes` or `=beds` draws one part (`freePlants/pack.ts`).
+- **The trees are off by default.** With everything on, a standing frame on David's Mac (M4 Pro) took 3.2 ms more graphics time beside the Sarphatipark (12.7 to 15.9 ms) and
+  0.5 ms more on the Geldersekade, with about 10 % more triangles in the park. David asked for speed the same day, so the small plants go first and the trees wait until they are cheaper.
+  Timed apart at the same spot: small plants 0.9 ms (7 %), trees 2.4 ms (18 %). On a touch device only window boxes and pots are new: no phone has been timed.
+- **Trees are grown, not downloaded:** EZ-Tree (MIT, `src/vendor/ez-tree`, only its leaf picture is sent, 94 kB) grows 13 shapes for ten kinds while the tree lists load,
+  about 0.2 s in Node (`grownTrees.ts`). The trial's file was 1.4 MB. Each is 1 high and as wide as our own model of its kind, so measured sizes hold.
+- **Fewer triangles than the trial:** every third leaf and half the trunk's sides near, the 36 thickest branches far. On the three fixed rides trees draw 22 to 45 % more
+  triangles a frame than ours did (rider 288,000 to 353,000, behind 164,000 to 239,000, phone 95,000 to 117,000), and none pops (`npm run check:tree-pops -- --query 'freePlants=all'`).
+- **Bushes, hedges, climbers, flower beds, pots:** leaves of Quaternius' Stylized Nature MegaKit (CC0), 0.5 MB, built by `scripts/free-plants/build-fronts.ts`. It has no hedge
+  and no climber; those are its leaves over a clipped box and a thin dark body. Without that body the wall showed through a climber seen from the road.
+- **Window boxes (`housePlants.ts`):** the mesher gives a box eight flat triangles, too few for a flower. They stay in the mesh as a marker: where a chunk of facade parts is
+  installed they are found by colour and shape, folded away, and one instanced draw puts leaves and five-petalled flowers in every box. The plants follow their house when it is
+  lifted or hidden. In the tile round the Amstel (14/8415/5384) 533 of 2,918 buildings have boxes, 1,192 in all. No world recompile is needed. Pots and roof boxes of 1,240
+  generated houseboats go the same way.
 ## Kloveniersburgwal 105-115, six canal houses (2026-12-25)
 
 - **Found by the landmark ranking:** four of these fronts were generated from a description that had the storeys, windows, doors and colours wrong (107 was a cream
