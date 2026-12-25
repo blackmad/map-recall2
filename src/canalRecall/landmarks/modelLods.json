@@ -3372,6 +3372,12 @@
    "triangles": 37
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "e7bde303cd31c3cf",
+  "buildVersion": 2,
+  "bytes": 48852,
+  "triangles": 953
+ },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -20299,12 +20305,6 @@
    "triangles": 405
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "e7bde303cd31c3cf",
-  "buildVersion": 2,
-  "bytes": 48852,
-  "triangles": 953
- },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20376,15 +20376,15 @@
   }
  },
  "fons-vitae-lyceum": {
-  "sourceHash": "99ddf5d11f60939f",
+  "sourceHash": "fe1ed2b1f1a40cda",
   "buildVersion": 3,
-  "bytes": 165280,
-  "triangles": 9912,
+  "bytes": 170128,
+  "triangles": 10254,
   "far": true,
   "lod2": {
-   "sourceHash": "99ddf5d11f60939f",
+   "sourceHash": "fe1ed2b1f1a40cda",
    "buildVersion": 6,
-   "bytes": 30740,
+   "bytes": 30460,
    "triangles": 1500
   }
  },

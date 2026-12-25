@@ -111,7 +111,13 @@ export function buildFonsVitaeLyceum(_w: number, _d: number, tools: BuildingTool
   const end = (a: P2, b: P2, h: number, n: number, c: Col = C.new) => { const f = wall(a, b), s = f.len / n; return face(f, Array.from({length: n}, (_, k) => [[1.3, 2.9], [5, 6.6], ...(h > 10 ? [[8.4, 9.7]] : [])].map(([y0, y1]): Win => ({t: (k + 0.5) * s, w: Math.min(1.5, s * 0.6), y0, y1}))).flat(), h, 0, c); };
   end([15.1, 55.2], [28.2, 71.1], H, 7); end([13.2, 53.2], [15.1, 55.2], H, 1); end([13.2, 48.5], [13.2, 53.2], H, 1); end([-0.4, 61.4], [3.7, 55.6], H, 2); face(wall([3.7, 55.6], [10.5, 55.5]), [{t: 3.4, w: 2, y0: 8.5, y1: 9.7}], H, 7.4, C.new); face(wall([10.5, 55.5], [10.5, 48.5]), [], H, 7.4, C.new); face(wall([10.5, 48.5], [13.2, 48.5]), [], H, 0, C.new);
   lid(H, GS, G1, [3.7, 55.6], [10.5, 55.5], [10.5, 48.5], [13.2, 48.5], [13.2, 53.2], [15.1, 55.2], [28.2, 71.1]);
-  end([3.7, 55.6], [1.6, 54.2], 7.4, 1); end([1.6, 54.2], [1.6, 48.5], 7.4, 2); lid(7.4, [3.7, 55.6], [10.5, 55.5], [10.5, 48.5], [1.6, 48.5], [1.6, 54.2]);
+  // glass entrance hall between the old school and the new wing
+  for (const [p, q, n] of [[[3.7, 55.6], [1.6, 54.2], 3], [[1.6, 54.2], [1.6, 48.5], 6]] as [P2, P2, number][]) {
+    const f = wall(p, q), w = (f.len - 0.12) / n, way = n > 3 ? [opening(2.5, 4.1, 0.05, 2.55)] : [];
+    const panes = Array.from({length: n}, (_, k) => [[0.35, 3.05], [3.15, 6.3], [6.4, 7.05]].map(([y0, y1]) => opening(0.12 + k * w, (k + 1) * w, y0, y1))).flat().filter(h => !way.some(d => h.y0 < 1 && Math.abs(h.t - d.t) < 1.05 + h.w / 2));
+    f.wall(rect(0, f.len, 0, 7.4), panes, C.cheek, 0, 0.1); panes.forEach(h => f.glaze(h, {frame: C.white, glass: C.glass, depth: 0.1, lights: 1, bar: 0.03}));
+    for (const h of way) { f.slab([[h.t - 1.05, 0], [h.t + 1.05, 0], [h.t + 1.05, 2.95], [h.t - 1.05, 2.95]], -0.1, 0.12, C.base); f.box(h.t - 0.8, h.t + 0.8, 0.05, 2.55, 0.12, 0.17, C.lead); for (const x of [-0.4, 0.4]) f.box(h.t + x - 0.33, h.t + x + 0.33, 0.35, 2.4, 0.17, 0.22, C.glass); }
+  } lid(7.4, [3.7, 55.6], [10.5, 55.5], [10.5, 48.5], [1.6, 48.5], [1.6, 54.2]);
   end([28.2, 71.1], [30, 69.6], L, 1); end([30, 69.6], [34.3, 69], L, 1); end([34.3, 69], [48.2, 86.1], L, 8); end([48.2, 86.1], [31.2, 100.1], L, 5); face(wall([28.2, 71.1], GS), [], H, L, C.new); lid(L, G0, GS, [28.2, 71.1], [30, 69.6], [34.3, 69], [48.2, 86.1]);
   const X = (a: P2, b: P2, k: number, y: number): [number, number, number] => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, y], g0: P2 = [31.2, 100.1], g1: P2 = [48.2, 86.1], h0: P2 = [16.75, 82.15], h1: P2 = [34.4, 69.15];
   const ra = X(g0, g1, 0.5, 9.1), rb = X(h0, h1, 0.5, 9.1); sheet([X(g0, g1, 0, L + 0.15), ra, rb, X(h0, h1, 0, L + 0.15)], C.lead, 0.12); sheet([ra, X(g0, g1, 1, L + 0.15), X(h0, h1, 1, L + 0.15), rb], C.lead, 0.12); const gf = wall(g1, g0); gf.tris([[0.1, L - 0.02, -0.12], [gf.len - 0.1, L - 0.02, -0.12], [gf.len / 2, 9.02, -0.12]], C.new);

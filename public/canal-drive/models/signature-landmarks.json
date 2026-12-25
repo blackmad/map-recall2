@@ -190807,9 +190807,9 @@
       "lod2": {
         "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
-        "bytes": 18624,
-        "triangles": 661,
-        "cap": 600
+        "bytes": 18988,
+        "triangles": 695,
+        "cap": 700
       }
     },
     "sportstraat-gratama-oost": {
@@ -521554,20 +521554,20 @@
         "depthMetres": 71.91887283325195,
         "depthCoverage": 1.0143705618230177
       },
-      "triangles": 22156,
-      "bytes": 294636,
+      "triangles": 22434,
+      "bytes": 296652,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "99ddf5d11f60939f",
+        "sourceHash": "fe1ed2b1f1a40cda",
         "buildVersion": 3,
-        "bytes": 165280,
-        "triangles": 9912,
+        "bytes": 170128,
+        "triangles": 10254,
         "far": true
       },
       "lod2": {
-        "sourceHash": "99ddf5d11f60939f",
+        "sourceHash": "fe1ed2b1f1a40cda",
         "buildVersion": 6,
-        "bytes": 30740,
+        "bytes": 30460,
         "triangles": 1500
       }
     },
