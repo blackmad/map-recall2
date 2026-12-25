@@ -18014,32 +18014,6 @@
       "cap": 320
     }
   },
-  "zee-56-68": {
-    "sourceHash": "c56113f2ce6246c3",
-    "buildVersion": 2,
-    "bytes": 93592,
-    "triangles": 4764,
-    "lod2": {
-      "sourceHash": "c56113f2ce6246c3",
-      "buildVersion": 6,
-      "bytes": 12092,
-      "triangles": 295,
-      "cap": 320
-    }
-  },
-  "zee-72-82": {
-    "sourceHash": "ee0381d6bc80c90b",
-    "buildVersion": 2,
-    "bytes": 91596,
-    "triangles": 4554,
-    "lod2": {
-      "sourceHash": "ee0381d6bc80c90b",
-      "buildVersion": 6,
-      "bytes": 10424,
-      "triangles": 249,
-      "cap": 320
-    }
-  },
   "dac-53-65": {
     "sourceHash": "e2ba23f35065d489",
     "buildVersion": 2,
@@ -18267,17 +18241,17 @@
     }
   },
   "sar-56-68": {
-    "sourceHash": "a46b08e9bdc90441",
+    "sourceHash": "d18610a36e27f668",
     "buildVersion": 2,
-    "bytes": 93080,
-    "triangles": 4372,
-    "lod1SourceHash": "8795aed7afa1fcf0",
+    "bytes": 65888,
+    "triangles": 2682,
+    "lod1SourceHash": "0c54c042d5375284",
     "lod2": {
-      "sourceHash": "a46b08e9bdc90441",
+      "sourceHash": "d18610a36e27f668",
       "buildVersion": 6,
-      "bytes": 11792,
-      "triangles": 304,
-      "lod1SourceHash": "8795aed7afa1fcf0",
+      "bytes": 12284,
+      "triangles": 287,
+      "lod1SourceHash": "0c54c042d5375284",
       "cap": 320
     }
   },

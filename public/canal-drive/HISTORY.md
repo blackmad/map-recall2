@@ -10,8 +10,8 @@
 
 ## Ten streets of repeated houses, front by front (2026-12-23)
 
-136 models, about 610 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
-Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 4, Da Costakade 4.
+134 models, about 595 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
+Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 2, Da Costakade 4.
 
 - **Method:** the De Clercqstraat one. A row is measured on its rectified panorama and written one line per house. `amsterdam-1910-row.ts` holds the
   words for 1890-1915, `amsterdam-1930-row.ts` adds the Amsterdam School's (bays, loggias, corner bodies, awnings). No generated description.
@@ -27,6 +27,10 @@ Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, 
 - **Corner houses:** a row's last house got a side wall square to its front. No. 81 Da Costakade really turns 24 degrees more: give a corner its own
   fronts and one `cornerBody`.
 
+- **Fifteen more houses left to main's models, eleven taken over (2026-12-25):** Zeeburgerdijk 56-68 and 72-82 and Sarphatistraat 60-64 were built on
+  main the same week (`zeeburgerdijk-zuid-west`/`-oost`, which also hold the schools, `sarphati-dubbelgevel`, `sarphati-grachtenpand`). Beside the
+  photo they are as close or closer, so the rows here are gone. On Zeeburgerdijk 27-49 the measured rows are closer (slate roofs, the twin gable, live
+  shops): `zeeburgerdijk-1914-west`/`-midden`/`-oost` are held. The four models that stay stood 0.8 to 1.4 m deep in the pavement; they have a lift now.
 - **Two corners left out (2026-12-25):** De Clercqstraat 49-51 and Weteringschans 113 were also built on main as `bilderdijkstraat-37` and
   `weteringschans-113`, with their own shops. The rows now stop beside them.
 

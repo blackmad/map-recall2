@@ -5,7 +5,6 @@
  "brief": "scripts/landmarks/sarphatistraat-builder.ts",
  "signature": [
   "white-cornices",
-  "street-gables",
   "hood-moulds",
   "white-balconies",
   "basement-windows",
@@ -36,18 +35,6 @@
      "seenIn": "recording_2025-06-19_04-38-42_03106",
      "plan": "modelled",
      "how": "amsterdam-1910-row.ts"
-    },
-    {
-     "id": "street-gables",
-     "kind": "other",
-     "where": "two attic fronts with white curled shoulders",
-     "approxSizeM": [
-      7.4,
-      4.3
-     ],
-     "seenIn": "recording_2025-06-19_04-38-42_03106",
-     "plan": "modelled",
-     "how": "amsterdam-1910-row.ts tops"
     },
     {
      "id": "hood-moulds",
