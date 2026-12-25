@@ -31,8 +31,9 @@ export async function loadPano(pick: PanoPick): Promise<{ img: Decoded; resoluti
     if (!href) continue;
     try {
       const bytes = await cachedBytes(href, '.jpg');
-      const d = jpeg.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 1536 });
-      const img = { width: d.width, height: d.height, data: d.data as Uint8Array };
+      // sharp, not jpeg-js: a panorama of 8000 by 4000 took seconds in plain JavaScript.
+      const { data, info } = await sharp(bytes, { limitInputPixels: false }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const img = { width: info.width, height: info.height, data: new Uint8Array(data.buffer, data.byteOffset, data.length) };
       lru.unshift({ id: pick.panoId, img }); lru.length = Math.min(lru.length, 2);
       return { img, resolution: key };
     } catch { /* try the next size */ }

@@ -17,13 +17,31 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 
-On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
+On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open `/phone-test` on a phone and press Compare (HISTORY "A speed test for a real phone"); if the ride with shop interiors holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
 ## Borrowed free models: clutter and birds (P3, 2026-12-25, thread free models)
-`?cityLife=1` (`=clutter`, `=birds`) draws free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
-and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Off until David has seen it. Re-run
+On computers; `?cityLife=1` (`=clutter`, `=birds`) elsewhere: free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
+and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Re-run
 `npm run city-life:place` after any change to the houseboats' shapes, then `cityLife.test.ts`.
-- Left: the birds (Sketchfab needs David's sign-in), frame time on a phone, David's yes or no.
+Birds, in the same list: ducks and coots drift on the water, pigeons stand on squares, gulls on houseboat roofs and circling. An animated
+file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000; at most 0.35 ms a frame on an M4 Pro.
+- Left: try it on a real phone, then turn it on there. All ducks are drakes, and nothing flaps or walks.
+- Ideas from Sketchfab's Amsterdam scenes: warm light behind only some of the windows, so that a row looks lived in; a snowy winter look
+  for the season. Neither is started.
+- The other Krop statue on the Joep Langebrug ("Nieuw leven", north-east corner) and the curved brick wall both stand on are not drawn.
+
+## Speed (P1, 2026-12-25) — HISTORY "Shaders prepared ahead are the ones the frame draws with"
+
+- Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
+- 39 programs are still built inside a frame on desktop, nearly all behind the loading screen; the late ones are shadow variants and the landmark batch.
+- The first full nightly run in 16 jobs will show failures nobody has seen, because the old run never got that far. Sort them: broken test or broken game.
+- No real phone has been measured.
+
+## Free plant models: what is left (P2, 2026-12-25)
+
+Trees, hedges, bushes, climbers and window boxes are on (HISTORY); on a phone only the window boxes and pots, until a real phone is timed (`?freePlants=all` against `=boxes`). Beside the Sarphatipark (52.35437,4.8990 heading 270) on David's Mac the trees cost 0.1 ms a frame more than our own. The small plants cost 0.7 ms, before their pixels were halved; time them again (default against `?freePlants=trees`).
+The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
+The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 
 ## Street life: one street first (Claude, lane street-realism)
 
@@ -39,6 +57,12 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 - **Buildings under 250 m2** were not read. `scripts/roof-parts/read-3dbag.ts` takes them from the same 3DBAG tiles (on David's Mac; `data.3dbag.nl` is not
   reachable from the cloud).
 - **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
+## Ornate gables and small panes (Claude, lane ornate-gables)
+
+- Read the panes of the other houses from before 1860 without a model (canal belt and Jordaan, about 3,000) from street photos, and which of the
+  82 houses with a cornice and register-named carving have a carved attic. Results go in `scripts/look/build-read-fronts.ts` (`w`, `carving`).
+- 16 stepped fronts are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+
 ## Canal houses from photos (Claude, lane canal-gables)
 
 136 plain houses are done (HISTORY 2026-12-22). Left of block D, about 470 most-seen houses, list in the project's `coverage/block-D.json`: first Prinsengracht
@@ -81,6 +105,9 @@ Rules for every packet:
   Repair: a crossing record that draws Ringweg-Zuid (OSM 1549883472, `bridge=yes`) as a deck, with the street's level under it. Then lower -3_-4 `steep`.
 - **Decks stick out past the asphalt at two bridge ends in 3_-7** (52.313624, 4.957533 and 52.311769, 4.95007; Claude, PR 689): up to 2 m of bare deck top, 5 m of hanging edge. The ceiling went 0 to 5, David approved once, 25 Dec;
   mend how a measured deck's end is drawn, then lower `hanging` in 3_-7 to 0 again, and `cut` and `shard` with it where they fall.
+- **Motorway pieces drawn down a smeared bank** (`steep` in -8_3, 8_-5, 8_2, 10_-5, -3_4, 10_-6): streets that were missing before the border cuts, on relief that
+  falls several metres across the lanes (52.403621, 4.796821: 0.7 to 7.7 m in 15 m). They need a deck or a level of their own (HISTORY "No grass under the sand").
+- **6_-10 `cut` is 56 m² over its ceiling**: slivers of grass under the edge of bare ground, out of sight. The repair pass (one owner per point) takes them.
 - **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
   or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
 
@@ -212,6 +239,11 @@ Free for Antigravity:
 - **`test:baked-fabric`** needs a real graphics card, so the `rest` part cannot pass on a cloud machine.
 
 ### P1 bridges
+- **Bridge ends, what the bridge pass of 2026-12-25 leaves** (counts: `node --import tsx scripts/own-ground/bridge-join-faults.ts`, reasons in HISTORY):
+  - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
+  - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
+  - Reguliersgracht at the Keizersgracht BRU0039 (note 8aaf01b7): two stubs of quay stand before the south arch, their coping in lumps.
+  - Atlas Maiorbrug BRU0120 (52.37454,4.87933): the last metre of coping beside the bridge folds back on itself. It did so before the bridge change too.
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
@@ -221,10 +253,16 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
-11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 613 on 2026-12-25, may only fall; David said yes to
-    cutting them all). Left: 60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b,
-    14 with no intent), 26 block faces, 530 in 431 hand-made models. The hand-made ones wait for David's yes on the plan
-    (groups: ordinary shop floor, careful opening, inside a landmark, own interior; Stedelijk pilot).
+11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 530 on 2026-12-25 with merge group 13, may only fall; David said yes to
+    cutting them all and approved the plan, 2026-12-25 14:44 UTC). Done: group A, 72 ordinary shop floors (allGlass); group B batch 1, 4 rows (HISTORY). Left:
+    60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b, 14 with no intent), 26 block
+    faces, 447 in hand-made models: group B row by row with photo pairs (8 held from batch 1, reasons in HISTORY), group D own
+    rooms (Stedelijk pilot branch claude/stedelijk-rooms-179820375831881 waits for David), group C name on the building's card,
+    42 records that are not shops to drop (groups in /mnt/project-files/retail-bays/tenants-20261225/handmade-groups.json).
+    Group A models that matched no tenant: byzantium, europarking-marnixstraat, haarlemmerdijk-139, haarlemmerplein-2,
+    oba-reigersbos, republica, sameplace, snackbar-constantijn, tweede-atjehstraat-2, tweede-hugo-de-grootstraat-43,
+    voc-kade-600, wet-91-99, xavier-zuidas (check on photos where the shop's glass is). Refused for open mode (needs a
+    builder void): adr-98-116, haarlemmerdijk-163-175, kinkerstraat-386-392, ove-558-576.
 
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
@@ -491,7 +529,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) stood too high (HISTORY 2026-12-22); what else was
   fixed on main. AH Karel du Jardinstraat (536f9c62), Carletto planters (ca3b5a57) and the cut windows beside fronts
   (615d5496, ab7186f3, db34cca0) fixed 2026-12-22 (HISTORY). Still open:
-  Also open: bike shop out-front bikes,
+  Also open: a bike before a bike shop stands at a slant where the pavement has room for it square to the wall (Rijwielhandel Oud West): the pavement's
+  width is guessed from the nearest centre line, there the cycle path's (`pavementM`, threeBuildingMesh.ts); measure it to the kerb. Also open: the
   Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
   every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
@@ -522,6 +561,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
 ## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit: every shop, on by default"
 
+- Seen on the Shopfronts page (2026-12-25): the logos of Printerette, D-reizen, Mr Sushi and Doppio Espresso are too small to read; the generic hotel is an empty dark window.
+- Chain records for the chains with most shops that have none: New York Pizza, IJscuypje, Benu, Coffee Company, Lidl, Action, Bruna. Only supermarkets have one room behind windows and
+  doors together; other shops still show a separate aisle through the door.
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
 - A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
@@ -631,6 +673,11 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).
 - About 900 mapped play pieces are still drawn in generic shapes.
 
+## Canal water: what is left (P3, 2026-12-25) — HISTORY "Livelier canal water"
+
+- Not timed on a real phone (there it draws without the copied house colours, which should cost less than the water before it).
+- Once it has been live a while: remove `?water=0` and the water shader of `canalSurfaces.ts` it replaced.
+
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
 - David said no to street organs, herons and opening drawbridges. Canal cruise landings are built at Leidseplein, Damrak, Rokin, Prins Hendrikkade and
@@ -692,10 +739,8 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   chunk-face-overtoom-73-87.
 ## Waiting on David (2026-12-18)
 
-- **Desktop frame budget red since 8 Dec** (`docs/perf/frame-budget-overrun-20261218.md`): every pose is 56–132 MB over
-  on resident GPU MB, mostly crisp letters levels 1+2 (~49 MB), houseboats (~17 MB) and retail/landmark wiring. No
-  content cut closes it without undoing those. Options: re-pin at main + 5 % after the PR wave, gate on decoded bytes,
-  or cut features. Only David raises a ceiling.
+- **What a frame may cost** (HISTORY 2026-12-25, `tests/perf/quick-counts.json`): the old ceilings (`frame-budget.json`) are from November and every pose is over
+  them. The gate now holds the counts of 25 December. Only David lowers or raises the aim.
 
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
@@ -1002,8 +1047,10 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 
-- Read per boat from the photos from the water what is still chosen by its id (`houseboatVolumes.ts`): the wall's make, the kind and place of
-  windows. Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
+- **Houseboats, what the photos still do not decide:** the wall's make and roof plants. The 25 December reading of roof plants is no use (of 24 boats it said yes
+  to, some 5 to 8 have them). 1,060 boats keep made-up windows: 930 without a clear photo from the water, the rest half hidden, seen from an end or without a
+  window read. Missed colour: w266604419 on the Prinsengracht (the long glass strip) is white in the photo, grey-brown in the game.
+- Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
@@ -1013,7 +1060,7 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
   (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
   hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
   AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
-- After the stained boards (2026-12-23): 1,109 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
+- After the stained boards (2026-12-23): about 1,000 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
   a boat repainted since shows its old colour. Small private boats along the quays are not drawn yet (reading them from the 2026 aerial).
 - Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
@@ -1123,6 +1170,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
   ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
   colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
+  End walls (HISTORY 2026-12-25) are a draw per block, not read per building: the few with a front door, stair glazing or a brick chimney breast are plain, and the ends of flats that stand alone keep a full front.
   Which flat has balconies is still drawn by share, except on the 100 or so fronts read by eye: reading them per building from photos is the next real gain.
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a
   photo. Next: large ordinary buildings held in `held-installs.json` with a plain wall (halls and car parks need their own wall type, not the
@@ -1763,7 +1811,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **CI allocation test:** the `contactsInto` allocation guard (roadSurfaceScratch.test.ts) needs V8's `total_allocated_bytes`, which CI's Node 24 lacks. It returned NaN and failed main's Canal CI from 9d1e8c28a4 to 33999be021, and it now skips there. Give it a Node 24 measurement (for example `--expose-gc` plus `used_heap_size`) or move CI to Node 26.
 - **Render-note leftovers (r23-a):** the till screen (5 mm off its box) and other parallel faces under 2 mm on shopfronts (wall window cells vs boards, the Etos glass layer, boards vs letters). The bigger lever is the aerial near plane (`distance / 50`), engine-wide and unmeasured.
 - **Building-note leftovers (r23-b):** one-storey shopfronts of 3+ bays keep a house door bay city-wide (try `layout.storeys === 0` → no door, with a sweep and a blind). Overhanging roof plates for pavilions and shops are missing. Glass draws opaque. The retail templates need a `word: 'name'` option (Museumshop). The Rijksmuseum's fourth passage arch and its remaining audit holes are open.
+- **Ordinary models whose doors and windows do not match the photo:** the triage of 2026-12-22 names 58 with a missing door. Four are replaced (Kloveniersburgwal 105-115). Next by rides: Haarlemmerweg 63-109 (six blocks), Louise Wentstraat 230, Van Beuningenstraat 48, Nieuwmarkt 14, Herengracht 245A.
 - **Landmark leftovers (r22):** Eden Hotel kit gaps (segmental or pointed arches, flush quoins, a curved copper oriel cap, multi-pane glazing). Reguliersdwarsstraat 108–114 (pand 185850) was not started; its brief is parked in the r22-c worktree under `artifacts/r22c/held-reguliersdwarsstraat-108/`. Still missing: a taller Ooievaar spire, a deliberate mass for the lodge's hall roof (kit gap: a large rear hall roof behind a front gable), compare:facades elevations for the four new fronts, and the source archive for r22-c. The rider's heading snaps to the road, so What's New shots cannot face a front across a street.
+- **Landmark leftovers (r22):** Eden Hotel: the Amstelstraat wing is rebuilt (2026-12-25); the Rembrandtplein side still has painted windows. Reguliersdwarsstraat 108–114 (pand 185850) was not started; its brief is parked in the r22-c worktree under `artifacts/r22c/held-reguliersdwarsstraat-108/`. Still missing: a taller Ooievaar spire, a deliberate mass for the lodge's hall roof (kit gap: a large rear hall roof behind a front gable), compare:facades elevations for the four new fronts, and the source archive for r22-c. The rider's heading snaps to the road, so What's New shots cannot face a front across a street.
 - **Shopfront coverage plan (`docs/handoffs/shopfront-coverage-plan-20261129.md`):** goal ~0 blank fronts; pilot Jan Pieter Heijestraat (10 generic left of 50).
   - Steps 2–3 (looks): rounds 4 and 4b merged. 71 % of the known-trade fronts on the 15 streets are cleared; 257 generic fronts remain there. JPH is at 10: 4 join failures (Arzu, Warung Celebes, Wiel tot Wiel, Night Kitchen) and 6 with no trade in OSM. pipoos was never held: the census skipped the own-front chain bypass the game applies (fixed 2026-11-29).
   - **r25-d merged 2026-11-29** (BAG-unit hosting, spans `?shopSpan`, fill and vacant `?shopFill`): JPH 0 generic of 50; 15 streets 238 → 54 generic. Open:

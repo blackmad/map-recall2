@@ -36,6 +36,7 @@
   .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
   .stat b{display:block;font:700 clamp(24px,4.5vw,34px)/1.1 var(--display);font-variant-numeric:tabular-nums}
   .stat span{font-size:12.5px;color:var(--mut)}
+  .stat.total{background:var(--chip)}
   .stat.fresh{border-color:var(--accent)}
   .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   @media (max-width:699px){.bar{position:static}}
@@ -132,7 +133,7 @@
   <nav class="top" aria-label="Galleries">
     <a href="manual-landmarks.html">Landmark models</a>
     <a href="manual-ordinary-buildings.html">Ordinary buildings</a>
-    <a href="street-surveys.html">Kit rows</a>
+    <a href="street-surveys.html">House rows</a>
     <a href="street-furniture.html">Street furniture</a>
     <a href="shopfronts.html">Shopfronts</a>
     <a href="coverage.html">Buurt coverage</a>
@@ -147,14 +148,15 @@
     <h1>What's new in Amsterdam</h1>
     <p class="lede">Buildings finished and placed in the game, newest first. Drag any model to turn it, or jump straight to it on the map.</p>
     <div class="stats" id="stats" aria-live="polite">
-      <div class="stat"><b data-k="landmarks">&ndash;</b><span>landmarks modelled</span></div>
-      <div class="stat"><b data-k="ordinary">&ndash;</b><span>ordinary buildings</span></div>
-      <div class="stat"><b data-k="survey">&ndash;</b><span>houses in kit rows</span></div>
-      <a class="stat" href="designs.html"><b data-k="designs">&ndash;</b><span>houses from repeated designs</span></a>
-      <div class="stat"><b data-k="kits">&ndash;</b><span>landmark kits</span></div>
+      <a class="stat total" href="coverage.html"><b data-k="covered">&ndash;</b><span data-note="covered">real buildings copied from what stands there</span></a>
+      <a class="stat" href="manual-landmarks.html"><b data-k="landmarks">&ndash;</b><span data-note="landmarks">landmark buildings</span></a>
+      <a class="stat" href="manual-ordinary-buildings.html"><b data-k="ordinary">&ndash;</b><span data-note="ordinary">other buildings, modelled by hand</span></a>
+      <a class="stat" href="street-surveys.html"><b data-k="rows">&ndash;</b><span data-note="rows">houses in shopping streets and rows</span></a>
+      <a class="stat" href="designs.html"><b data-k="designs">&ndash;</b><span>houses that share a repeated design, modelled once per design</span></a>
+      <div class="stat"><b data-k="fronts">&ndash;</b><span>houses with only the front copied from photos</span></div>
       <a class="stat" href="street-furniture.html"><b data-k="furniture">&ndash;</b><span id="furnitureNote">street furniture models</span></a>
-      <div class="stat"><b data-k="tris">&ndash;</b><span>triangles in total</span></div>
-      <div class="stat fresh"><b data-k="week">&ndash;</b><span id="weekNote">new this week</span></div>
+      <div class="stat"><b data-k="tris">&ndash;</b><span>triangles in all models together</span></div>
+      <div class="stat fresh"><b data-k="week">&ndash;</b><span id="weekNote">models new this week</span></div>
     </div>
   </header>
 </div>
@@ -164,7 +166,7 @@
       <button type="button" data-kind="all" aria-pressed="true">All</button>
       <button type="button" data-kind="landmark" aria-pressed="false">Landmarks</button>
       <button type="button" data-kind="ordinary" aria-pressed="false">Ordinary</button>
-      <button type="button" data-kind="street-survey" aria-pressed="false">Kit rows</button>
+      <button type="button" data-kind="street-survey" aria-pressed="false">House rows</button>
       <button type="button" data-kind="street-furniture" aria-pressed="false">Street furniture</button>
       <button type="button" data-kind="houseboat" aria-pressed="false">Houseboats</button>
       <button type="button" data-kind="shopfronts" aria-pressed="false">Shopfronts</button>
@@ -361,8 +363,8 @@ function feedbackButton(label, target, cls) {
 
 // ---------- DOM
 // Taxonomy: src/canalRecall/buildingCategory.ts. Only `landmark` counts as a landmark.
-const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'Kit row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
-const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'Kit row (block face)', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
+const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'House row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
+const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'House row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
 function makeCard(item, isNew) {
   const art = document.createElement('article');
   art.className = 'card'; art.dataset.noNote = ''; // its own Feedback button stands in the links row
@@ -586,6 +588,12 @@ function showMoreChanges() {
   more.hidden = left <= 0;
   more.textContent = `Show older changes (${fmt(left)} more)`;
 }
+function renderCounts({ city, covered, kinds }) {
+  const set = (k, n, note) => { $(`[data-k="${k}"]`).textContent = fmt(n); if (note) $(`[data-note="${k}"]`).textContent += note; };
+  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city`);
+  for (const k of ['landmarks', 'ordinary', 'rows']) set(k, kinds[k].buildings, `, in ${fmt(kinds[k].models)} models`);
+  set('designs', kinds.designs.buildings); set('fronts', kinds.fronts.buildings);
+}
 async function init() {
   fetchJson('./whats-new-notes.json').then(j => renderChanges(j.notes)).catch(() => {});
   const planReady = fetchJson('./coverage-plan.json').then(renderPlan).catch(err => { window.whatsNew.errors.push({ error: `coverage-plan: ${err}` }); });
@@ -596,8 +604,8 @@ async function init() {
     fetchJson('./ordinary-buildings-data/chunks.json').catch(() => ({ chunks: [] })),
     fetchJson('./street-furniture/catalogue.json').catch(() => ({ models: [] })),
   ]);
-  fetchJson('./data/content-stats.json').then(j => { const n = j.stats?.kitBuildings?.count; if (n) $('[data-k="designs"]').textContent = fmt(n); }).catch(() => {});
-  fetchJson('./landmark-census.json').then(j => { const n = j.byTier?.landmarkKit?.models; if (n) $('[data-k="kits"]').textContent = fmt(n); }).catch(() => {});
+  // Buildings, not files: each real building once (scripts/coverage/evidence.ts --update writes the totals).
+  fetchJson('./data/building-count.json').then(renderCounts).catch(err => { window.whatsNew.errors.push({ error: `building-count: ${err}` }); });
   const dm = dates.models || {};
   // First install date (scripts/build-model-first-added.ts); model-dates only
   // records the latest re-export, which every rebuild touches.
@@ -652,19 +660,15 @@ async function init() {
   items.sort((a, b) => (b.date ? b.date.getTime() : -Infinity) - (a.date ? a.date.getTime() : -Infinity) || a.name.localeCompare(b.name));
   state.items = items;
 
-  const landmarks = items.filter(i => i.kind === 'landmark').length;
   const week = items.filter(i => i.date && i.date.getTime() >= Date.now() - 7 * 864e5).length;
   const set = (k, v) => { $(`[data-k="${k}"]`).textContent = v; };
-  const surveys = items.filter(i => i.kind === 'street-survey').length;
-  const surveyHouses = items.filter(i => i.kind === 'street-survey').reduce((s, i) => s + (i.houses || 1), 0);
   const furniture = items.filter(i => i.kind === 'street-furniture');
-  set('landmarks', fmt(landmarks)); set('ordinary', fmt(items.length - landmarks - surveys - furniture.length)); set('survey', fmt(surveyHouses));
   set('furniture', fmt(furniture.length));
   if (furniture.length) $('#furnitureNote').textContent = `street furniture models \u00b7 ${fmt(furniture.reduce((s, i) => s + i.instances, 0))} placed`;
   set('tris', fmt(items.reduce((s, i) => s + i.triangles, 0))); set('week', fmt(week));
   const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
   const today = items.filter(i => i.date && i.date >= midnight).length;
-  $('#weekNote').textContent = today ? `new this week \u00b7 ${fmt(today)} today` : 'new this week';
+  $('#weekNote').textContent = today ? `models new this week \u00b7 ${fmt(today)} today` : 'models new this week';
   await planReady;
   render();
   window.whatsNew.ready = true;

@@ -29,6 +29,7 @@ import { RoofSink, type V2, type V3 } from './roofSink.js';
 import { buurtRoofKitOf, drawKitFront, kitDrawsFront, pitchBandM, type BuurtRoofKit } from './buurtGenerator/kit/roofKit.js';
 import { findChamfer, inscribedRects, insetRing, openRing, parapetRingOk, perimeterRoofInset, rectHangM, ringAreaM2, signedArea, uncoveredShare } from './roofFootprint.js';
 import { gableAccents, outlineBand, vergeBoards } from './gableTrim.js';
+import { carveGable, carvingOf, type GableCarvingKind } from './gableCarving.js';
 import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
 import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
@@ -85,6 +86,8 @@ export type RoofPlan = {
   accents?: boolean;
   /** The accent colour (white sandstone, cream, aluminium...). */
   trimHex?: string;
+  /** Sandstone scrolls, cap and crest on a described gable (gableCarving.ts). */
+  carving?: GableCarvingKind;
   /** Painted loading-door shutters in a spout gable. */
   shutters?: boolean;
   shutterHex?: string;
@@ -941,6 +944,7 @@ function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], p
       const prof = gableProfile(plan.gable, c.len, plan.riseM), trim = plan.trimHex ?? TRIM_WHITE;
       gableSlab(s, prof, 1, 0.32, 'trim', trim);
       gableAccents(s, { shape: plan.gable, prof, f: 0.16, e: 1, W: c.len, R: plan.riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(c.len, plan.riseM) : undefined, crownBase: crownBaseOf(plan.gable, c.len, plan.riseM) });
+      if (plan.carving) carveGable(s, { shape: plan.gable, prof, f: 0.16, e: 1, hex: trim, kind: plan.carving });
       out = [...out.filter(t => !atEnd(t)), ...s.out];
       crowned.push(c);
     }
@@ -1030,6 +1034,7 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
     }
     const prof = gableProfile(plan.gable, W, R);
     gableSlab(s, prof, e, L, accents && plan.gable !== 'plain' ? 'trim' : 'plate', trim);
+    if (accents && plan.carving) carveGable(s, { shape: plan.gable, prof, f, e, hex: trim, kind: plan.carving });
     if (accents) gableAccents(s, { shape: plan.gable, prof, f, e, W, R, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(W, R) : undefined, crownBase: crownBaseOf(plan.gable, W, R) });
   }
   if (plan.dormers) {
@@ -1352,6 +1357,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
         band(-half,half,top-.34,top-.24);
         for(const side of [-1,1])band(side<0?-half:half-.16,side<0?-half+.16:half,-1.6,top-.24);
       } else gableAccents(sink,{shape:front.shape,prof,f,e:1,W:width,R:plan.riseM,trimHex:plan.trimHex??TRIM_WHITE,shutterHex:'',shutters:false,claws:front.shape==='raisedNeck'?clawArcs(width,plan.riseM):undefined,crownBase:crownBaseOf(front.shape,width,plan.riseM)});
+      if(plan.carving)carveGable(sink,{shape:front.shape,prof,f,e:1,hex:plan.trimHex??TRIM_WHITE,kind:plan.carving});
     }
     const top=Math.max(...sink.out.flatMap(t=>t.p.map(p=>p[2]-h0)));
     // Cornices sit below the hidden rear ridge; raised silhouettes own the full envelope.
@@ -1385,6 +1391,19 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   return out;
 }
 void outlineBand;
+
+/** A plan made on the filed outline, for a building drawn with another outline of the same walls (drawnOutline): its pieces
+ *  and turret are metres about the ring's first vertex, and a straightened front can lose that vertex. Without this the
+ *  roof stands beside the house and is cut away at the walls (Prinsengracht 126). */
+export function planOnOutline(plan: RoofPlan, filed: readonly number[] | undefined, drawn: readonly number[] | undefined): RoofPlan {
+  if (!filed || !drawn || filed[0] === drawn[0] && filed[1] === drawn[1]) return plan;
+  const dx = (filed[0] - drawn[0]) * 111_320 * Math.cos(filed[1] * Math.PI / 180), dy = (filed[1] - drawn[1]) * M_PER_DEG_LAT;
+  const moved = (p: readonly number[]): Vec2 => [p[0] + dx, p[1] + dy], front = plan.sourceCrownFront;
+  return { ...plan,
+    ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ ...pc, rect: { ...pc.rect, cx: pc.rect.cx + dx, cy: pc.rect.cy + dy } })) } : {}),
+    ...(plan.turret ? { turret: { ...plan.turret, x: plan.turret.x + dx, y: plan.turret.y + dy } } : {}),
+    ...(front ? { sourceCrownFront: { ...front, start: moved(front.start), end: moved(front.end) } } : {}) };
+}
 
 /** The footprint frame (`localOuterRing`, metres about the ring's first vertex) carried into the mesh frame. */
 function footprintToMesh(outer: readonly number[][], mesh: readonly Vec2[], kx: number): { at: (x: number, y: number) => Vec2; mapRect: (r: Rect) => Rect; sx: number } {
@@ -1603,6 +1622,11 @@ export function roofPlanForFeature(feature: GeoFeature): RoofPlan | null {
     const rk = rowKitOf(p.rowKit);
     const crowned = (q: RoofPlan): RoofPlan => ({ ...q, rowCrown: p.rowCrown as RowCrown, riseM: Number(p.rowCrownRoofRiseM), chimney: false, dormers: false, accents: true, trimHex: q.trimHex ?? TRIM_WHITE, shutters: false, ...(rk ? { buurtKit: rk.kit, rowFrontN: rk.frontN } : {}) });
     return { ...crowned(plan), ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ rect: pc.rect, plan: crowned(pc.plan) })) } : {}) };
+  }
+  const carving = plan ? carvingOf(p) : undefined;
+  if (plan && carving) {
+    const carved = (q: RoofPlan): RoofPlan => ({ ...q, carving });
+    return { ...carved(plan), ...(plan.pieces ? { pieces: plan.pieces.map(pc => ({ ...pc, plan: carved(pc.plan) })) } : {}) };
   }
   return plan;
 }

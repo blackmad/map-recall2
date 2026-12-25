@@ -53,9 +53,14 @@ jobs:
   # Every ground cell against the city survey: the counters that may only fall (scripts/own-ground/ground-survey.ts). Pull
   # requests check the panel cells only (check:canal:joins). The maps and the worst spots are in the artifact.
   ground-counters:
-    name: ground against the city survey
+    name: ground against the city survey (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    # One machine took 77 of its 90 minutes on 2026-12-25, before the neighbours' bridges were built too.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,11 +68,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check:ground-counters -- --all --maps --worst=20 | tee "$GITHUB_STEP_SUMMARY"
+      - run: npm run check:ground-counters -- --all --shard=${{ matrix.shard }}/3 --maps --worst=20 | tee "$GITHUB_STEP_SUMMARY"
         shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ground-survey
+          name: ground-survey-${{ matrix.shard }}
           path: artifacts/ground-survey/
           retention-days: 14
