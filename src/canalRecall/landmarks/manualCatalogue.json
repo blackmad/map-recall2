@@ -448173,10 +448173,11 @@
       "pitchDeg": 16
     },
     "materialOverrides": {
-      "brick": "#5d4a42",
-      "greyBrick": "#4c403b",
+      "brick": "#75635b",
+      "greyBrick": "#645650",
       "white": "#e9e5da",
-      "stone": "#dcd7ca",
+      "stone": "#e4e0d6",
+      "concrete": "#8f8a80",
       "red": "#5a2320",
       "copper": "#8f9496",
       "ochre": "#8a5140",
@@ -448281,10 +448282,10 @@
       "pitchDeg": 16
     },
     "materialOverrides": {
-      "brick": "#83725a",
+      "brick": "#8a7866",
       "greyBrick": "#55504a",
       "white": "#ebe8de",
-      "stone": "#c9c0ab",
+      "stone": "#d6d0c2",
       "bronze": "#6b3f25",
       "red": "#cf6a3c",
       "copper": "#7f8482",
