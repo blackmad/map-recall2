@@ -70,14 +70,17 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
     // passage to the yard, open for 5 m to a paler wall with a door (panorama 2025; feedback c0c2f0d0 "what's this black?")
     {
       const DEEP = GIN + 5, x0 = 4.45, x1 = 8.05, mid = (x0 + x1) / 2;
+      // The model stands 0.28 m under the pavement here: the floor lies just over it, or the street's paving covers half of it
+      // and stops in the middle of the passage (David, 2026-12-25).
+      const FLOOR = 0.34;
       slab(b, f, x0 / 2 + 0.1, 0, x0 - 0.1, 3.85, 0.05, 'bronze', -GIN - 0.05);
       for (let y = 0.3; y < 3; y += 0.3) slab(b, f, 2.3, y, 3.3, 0.05, 0.04, 'dark', -GIN);
       slab(b, f, 2.3, 3.05, 3.5, 0.12, 0.08, 'dark', -GIN);
       for (const t of [x0, x1 + 0.1]) slab(b, f, t, 0, 0.2, 3.85, DEEP - GIN, 'bronze', -DEEP);
       slab(b, f, mid, 0, x1 - x0, 3.85, 0.05, 'concrete', -DEEP - 0.05);
-      slab(b, f, mid + 0.6, 0, 1.1, 2.3, 0.06, 'frame', -DEEP);
+      slab(b, f, mid + 0.6, FLOOR, 1.1, 2.1, 0.06, 'frame', -DEEP);
       slab(b, f, mid, 3.6, x1 - x0, 0.25, DEEP - GIN, 'concrete', -DEEP);
-      slab(b, f, mid, 0, x1 - x0, 0.04, DEEP - GIN, 'concrete', -DEEP);
+      slab(b, f, mid, 0, x1 - x0, FLOOR, DEEP - GIN, 'concrete', -DEEP);
       for (const t of [1.7, 4.2, 6.7]) slab(b, f, t, 3.81, 0.22, 0.05, 0.22, 'white', -1.2);
       slab(b, f, x1 + 0.22, 0, 0.12, 3.85, 0.12, 'sandstone', -GIN);
     }
