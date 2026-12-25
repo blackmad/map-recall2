@@ -8732,15 +8732,38 @@
   var BOARDS_ACCENT = [255, 0, 255];
   var BOARD_M = 0.19;
   var EAVES_SHADE = { reach: 0.42, dark: 0.42 };
+  var GREEN_STEP = 10;
+  var boardingGreen = (b) => (b - 1) * GREEN_STEP;
   var BOARDS_VERTEX = (
     /* glsl */
     `
-vGrid = step(distance(accent.rgb, vec3(1.0, 0.0, 1.0)), 0.004);`
+vGrid = step(distance(accent.rb, vec2(1.0)), 0.003) * step(accent.g, 0.22) * (1.0 + floor(accent.g * 255.0 / ${GREEN_STEP.toFixed(1)} + 0.5));`
   );
   var BOARDS_FRAGMENT = (
     /* glsl */
     `
-if (vGrid > 0.5) {
+if (vGrid > 1.5) {
+  vec2 wallPx = max(fwidth(vFacUv), vec2(1e-5));
+  float wallK = 1.0, wallMean = 1.0;
+  // Each course or strip: its place across, a tone of its own, and a line at its edge that fades out far off.
+  bool tiles = vGrid > 4.5 && vGrid < 5.5, brick = vGrid > 3.5 && vGrid < 4.5, panels = vGrid > 5.5, seams = vGrid > 2.5 && vGrid < 3.5;
+  vec2 cell = brick ? vec2(0.22, 0.075) : tiles ? vec2(0.24, 0.32) : panels ? vec2(1.25, 2.6) : seams ? vec2(0.5, 60.0) : vec2(0.17, 60.0);
+  vec2 wallAt = vFacUv / cell;
+  float course = floor(wallAt.y);
+  if (brick) wallAt.x += 0.5 * mod(course, 2.0);
+  vec2 wallF = fract(wallAt), px = wallPx / cell;
+  float seenX = 1.0 - smoothstep(0.16, 0.45, px.x), seenY = 1.0 - smoothstep(0.16, 0.45, px.y);
+  float tone = fract(sin(dot(vec2(floor(wallAt.x), course), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  vec2 line = max(brick ? vec2(0.05, 0.14) : tiles ? vec2(0.10, 0.12) : panels ? vec2(0.012, 0.006) : seams ? vec2(0.06, 0.0) : vec2(0.10, 0.0), 1.3 * px);
+  float lineX = 1.0 - smoothstep(0.4 * line.x, line.x, min(wallF.x, 1.0 - wallF.x) * 2.0), lineY = smoothstep(1.0 - line.y, 1.0 - 0.4 * line.y, wallF.y);
+  if (brick) { wallK = 1.0 + 0.16 * tone; wallK = mix(wallK, 1.22, max(lineX * seenX, lineY * seenY)); }
+  else if (tiles) { wallK = 1.0 + 0.12 * tone + 0.14 * (cos(wallF.x * 6.2832) * 0.5) * seenX - 0.40 * lineY * seenY; wallMean = 0.95; }
+  else if (panels) wallK = 1.0 + 0.04 * tone - 0.30 * max(lineX, lineY);
+  else if (seams) wallK = 1.0 + 0.05 * tone + 0.16 * smoothstep(0.86, 0.94, wallF.x) * seenX - 0.34 * lineX;
+  else { wallK = 1.0 + 0.13 * tone - 0.42 * lineX; wallMean = 0.96; }
+  cityC *= mix(wallMean, wallK, min(seenX, brick || tiles ? seenY : 1.0));
+  if (!tiles) cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+} else if (vGrid > 0.5) {
   float boardPx = max(fwidth(vFacUv.y), 1e-5), boardAt = vFacUv.y / ${BOARD_M.toFixed(2)};
   float boardI = floor(boardAt), boardF = boardAt - boardI;
   float boardSeen = 1.0 - smoothstep(0.16, 0.42, boardPx / ${BOARD_M.toFixed(2)});
@@ -21782,7 +21805,7 @@ ${HIGHLIGHT_GLSL}`
           tints[v * 4 + 3] = shade4 * 255;
           if (t.boards) {
             accents[v * 4] = BOARDS_ACCENT[0];
-            accents[v * 4 + 1] = BOARDS_ACCENT[1];
+            accents[v * 4 + 1] = boardingGreen(t.boards);
             accents[v * 4 + 2] = BOARDS_ACCENT[2];
           }
           indices[v] = v;

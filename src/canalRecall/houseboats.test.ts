@@ -266,8 +266,9 @@ test('note 57ac4371: the row takes its photographed colours, boards and a deep r
   const sat = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return (Math.max(...c) - Math.min(...c)) / Math.max(...c); };
   for (const boat of row) {
     assert.ok(boat.colours?.wall, `${boat.id}: its wall was read from the water`);
-    const now = houseboatGeometry(boat, at0, { parts: true, look: true })!, was = houseboatGeometry(boat, at0, { parts: true, look: false })!;
+    const now = houseboatGeometry(boat, at0, { parts: true, look: true, forms: false })!, was = houseboatGeometry(boat, at0, { parts: true, look: false })!;
     assert.ok(now.tris.some((t) => t.hex === drawnWall(boat.colours!.wall!)), `${boat.id}: drawn in it`);
+    assert.ok(houseboatGeometry(boat, at0, { look: true })!.tris.some((t) => t.hex === drawnWall(boat.colours!.wall!)), `${boat.id}: and on its measured cabin`);
     assert.ok(sat(drawnWall(boat.colours!.wall!)) < 0.45, `${boat.id}: no candy colour (${drawnWall(boat.colours!.wall!)})`);
     // The roof edge: upright faces standing out over the wall, 36 cm deep where it was 20.
     const f = houseboatFrame(boat, at0)!, side = (g: typeof now) => { const e = g.tris.filter((t) => Math.abs(t.n[2]) < 0.01 && Math.min(...t.p.map((p) => p[2])) > 2.4 && Math.abs(t.n[0] * f.vx + t.n[1] * f.vy) > 0.9 && Math.hypot(t.p[1][0] - t.p[0][0], t.p[1][1] - t.p[0][1]) > f.length * 0.5); return Math.max(...e.map((t) => Math.max(...t.p.map((p) => p[2])) - Math.min(...t.p.map((p) => p[2])))); };

@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Houseboats with their own cabins, roofs and heights (2026-12-24)
+
+- **Why:** David, 2026-12-24: "I'd like to get a better more realistic / varied houseboat generator". Beside photos of 64 boats taken from
+  the water, every generated ark was one box of one height with a flat roof, and every ship one hold and one wheelhouse at a fixed place.
+- **Shape (`houseboatShape.ts`, `scripts/houseboat-kinds/shapes.ts`, `houseboat-looks.json` `shapes`):** read off the national height model
+  (AHN4, half-metre cells) for each outline: which stretches carry a cabin, how high, how wide, and a flat, pitched or sloping roof. 2,573
+  of 2,857 boats are measured; 284 the model cannot show (a tree over them, a boat that came later) take the shape of a measured boat of
+  their kind and size, marked as such. 1,502 have more than one roof height, 629 a pitched roof (about 15 were drawn before), 180 a sloping one.
+- **Drawing (`houseboatVolumes.ts`):** cabins with side decks, upper floors with a terrace on the roof beside them, basements with small
+  windows, tiled roofs with dormers; a ship's wheelhouse where it stands (it also says which end is the stern), its hold with portholes,
+  small windows or hatch battens. Six wall makes drawn by the city shader (`look/boards.ts` `Boarding`): lying boards, standing boards,
+  metal sheet, brick, roof tiles, panels, told apart by the accent's green byte. Five kinds of windows in uneven groups.
+- **What is chosen, not read:** the wall's make, the kind and place of windows, plants, railings, painted bands and masts come from the
+  boat's id, in roughly the shares of the 64 photographed boats. No photo reading says them per boat yet.
+- **Cost:** far mesh 203 to 238 triangles a boat, near mesh 919 to 1,030 (largest 2,919); the looks file 16 to 70 kB compressed. Limits in
+  `check-houseboats.ts` raised to match. Frame time on a real graphics card or phone not measured.
+- **Off:** `?boatForms=0` (`HOUSEBOAT_FORMS=0`) draws one box a boat again. Barrel roofs and the rigged Museumhaven barges kept their drawing.
+
 ## Houseboats of stained boards, canal water and brick quays (2026-12-23)
 
 - **Why:** David on a row on the Singelgracht (note 57ac4371, 52.358025, 4.892945): "boats look a bit ... flat? heavy? not sure". Beside

@@ -7,6 +7,7 @@
 // Flat colours only: no textures, no UVs beyond the kit's flat layer.
 
 import earcut from 'earcut';
+import type { Boarding } from './look/boards.js';
 import type { KitTri } from './landmarkKits.js';
 import { camberY, hullLoft, railingBays, smoothHullOutline, solarFit, solarLayout, type Pt2 } from './houseboatKit.js';
 
@@ -16,22 +17,22 @@ export type Tier = 'far' | 'near';
 /** Triangle sink that orients each face by a hint and drops degenerate ones. */
 export class TriSink {
   readonly tris: KitTri[] = [];
-  /** `boards`: metres (along the wall, down from its top) of each corner, for the shader's boarding (look/boards.ts). */
-  tri(a: V3, b: V3, c: V3, hex: string, hint: V3, boards?: readonly [Pt2, Pt2, Pt2]) {
+  /** `boards`: metres (along the wall, down from its top) of each corner, for the shader's wall `style` (look/boards.ts). */
+  tri(a: V3, b: V3, c: V3, hex: string, hint: V3, boards?: readonly [Pt2, Pt2, Pt2], style: Boarding = 1) {
     let uv: [Pt2, Pt2, Pt2] = boards ? [...boards] : [[0, 0], [1, 0], [1, 1]];
     const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     let n: V3 = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
     if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) { [b, c] = [c, b]; if (boards) uv = [uv[0], uv[2], uv[1]]; n = [-n[0], -n[1], -n[2]]; }
     const l = Math.hypot(...n);
     if (l < 1e-9) return;
-    this.tris.push({ p: [a, b, c], uv, layer: 'flat', hex, n: [n[0] / l, n[1] / l, n[2] / l], ...(boards ? { boards: true as const } : {}) });
+    this.tris.push({ p: [a, b, c], uv, layer: 'flat', hex, n: [n[0] / l, n[1] / l, n[2] / l], ...(boards ? { boards: style } : {}) });
   }
   quad(a: V3, b: V3, c: V3, d: V3, hex: string, hint: V3) { this.tri(a, b, c, hex, hint); this.tri(a, c, d, hex, hint); }
   /** An upright boarded wall from p to q (its foot), z0 to z1; `along` is where p lies along the run, m. */
-  boarded(p: V3, q: V3, z0: number, z1: number, hex: string, hint: V3, along = 0) {
+  boarded(p: V3, q: V3, z0: number, z1: number, hex: string, hint: V3, along = 0, style: Boarding = 1) {
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]), h = z1 - z0, u0 = along, u1 = along + l;
     const a: V3 = [p[0], p[1], z0], b: V3 = [q[0], q[1], z0], c: V3 = [q[0], q[1], z1], d: V3 = [p[0], p[1], z1];
-    this.tri(a, b, c, hex, hint, [[u0, h], [u1, h], [u1, 0]]); this.tri(a, c, d, hex, hint, [[u0, h], [u1, 0], [u0, 0]]);
+    this.tri(a, b, c, hex, hint, [[u0, h], [u1, h], [u1, 0]], style); this.tri(a, c, d, hex, hint, [[u0, h], [u1, 0], [u0, 0]], style);
   }
 }
 

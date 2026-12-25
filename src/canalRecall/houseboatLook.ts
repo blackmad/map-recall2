@@ -11,13 +11,14 @@
  * were, in the shares they have, so an unread row looks like a read one. `?boatLook=0` draws the boats of before.
  */
 import type { Houseboat, HouseboatKind } from './houseboats.js';
+import type { PackedShape } from './houseboatShape.js';
 
 export interface HouseboatColours { /** Cabin wall, as photographed (sRGB, brought to a common white). */ wall?: string; /** A ship's hull side. */ hull?: string }
-export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>> }
+export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>>; /** Measured shapes (scripts/houseboat-kinds/shapes.ts, houseboatShape.ts). */ shapes?: Readonly<Record<string, PackedShape>> }
 
-/** The boats with the colours read for them. */
+/** The boats with the colours and the shape read for them. */
 export function withLooks<B extends Houseboat>(boats: readonly B[], looks: HouseboatLooks | null | undefined): B[] {
-  return boats.map(b => { const c = looks?.looks?.[b.id]; return c ? { ...b, colours: c } : b; });
+  return boats.map(b => { const colours = looks?.looks?.[b.id], shape = looks?.shapes?.[b.id]; return colours || shape ? { ...b, ...(colours ? { colours } : {}), ...(shape ? { shape } : {}) } : b; });
 }
 
 let cached: boolean | undefined;
@@ -26,6 +27,14 @@ export function houseboatLookOn(): boolean {
   const g = globalThis as { __canalRecallBoatLook?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallBoatLook === 'boolean') return g.__canalRecallBoatLook;
   return (cached ??= !/[?&]boatLook=0\b/.test(g.location?.search ?? '') && g.process?.env?.HOUSEBOAT_LOOK !== '0');
+}
+
+let formsCached: boolean | undefined;
+/** Default on; `?boatForms=0` (HOUSEBOAT_FORMS=0, or the global `__canalRecallBoatForms` false) draws one box a boat again. */
+export function houseboatFormsOn(): boolean {
+  const g = globalThis as { __canalRecallBoatForms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallBoatForms === 'boolean') return g.__canalRecallBoatForms;
+  return (formsCached ??= !/[?&]boatForms=0\b/.test(g.location?.search ?? '') && g.process?.env?.HOUSEBOAT_FORMS !== '0');
 }
 
 type Shares = readonly (readonly [hex: string, boats: number])[];
