@@ -1,6 +1,6 @@
-"""Join the pictured pack fronts into the sheet the game loads: python3 -I scripts/room-kit/pack-art.py <dir with sheet-1..7.png>.
+"""Join the pictured pack fronts into the sheet the game loads: python3 -I scripts/room-kit/pack-art.py <dir with sheet-1..7.jpg or .png>.
 
-Each sheet is 4 x 2 fronts of invented products (Antigravity's image model, 2026-12-25; prompts in docs/pack-art-prompts.md).
+Each sheet is 4 x 2 fronts of invented products (Antigravity's image model, 2026-12-25; sheets and prompts in blackmad/map-recall2-screenshots, sources/pack-art).
 Order here is the order of LABEL in src/canalRecall/roomKit/labels.ts.
 """
 import sys
@@ -13,7 +13,7 @@ out = Image.new('RGB', (W * COLS, H * 7))
 for row, sheet in enumerate([4, 5, 6, 7, 1, 2, 3]):
     # Sheet 5 has a strip of another shade along the top of every pack.
     top = 0.03 if sheet == 5 else 0.008
-    im = Image.open(src / f'sheet-{sheet}.png').convert('RGB')
+    im = Image.open(next(src.glob(f'sheet-{sheet}.*'))).convert('RGB')
     cw, ch = im.width / 4, im.height / 2
     for i in range(8):
         x, y = (i % 4) * cw, (i // 4) * ch

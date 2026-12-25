@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Supermarkets look like supermarkets",
+      "text": "Every supermarket had the corner shop's room. Now you look down long aisles to the milk and cheese at the back, past crates of fruit, a beer wall and the Bonus stands. Albert Heijn, Jumbo and Dirk, Lidl and Aldi, and Ekoplaza and Odin are each laid out their own way. It shows at 287 supermarkets. Albert Heijn, Jumbo, Dirk, Etos, Kruidvat and other chains also got their own doors and full-height glass.",
+      "where": [
+        4.893913,
+        52.37386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-supermarkets-ah-before.jpg",
+          "alt": "An Albert Heijn window with a shallow white room, a counter and plain coloured boxes above a black strip",
+          "caption": "Albert Heijn, Damrak 89 — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.36,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-supermarkets-ah-after.jpg",
+          "alt": "The same window with banks of bananas and apples, three orange Bonus stands and long aisles to the dairy fridges",
+          "caption": "Albert Heijn, Damrak 89 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Shopfronts page shows the shops as they are in the game",
       "text": "The Shopfronts page had its own drawings, and they had drifted away from the shops you pass on a ride. Every front there now comes from the game itself: the sign, the windows, the door and the room behind. Open a 3D preview to see it on a narrow house, an ordinary one or a wide building. It lists 353 fronts, and the building counts are up to date.",
       "images": [

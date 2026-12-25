@@ -7,6 +7,8 @@
 export const LABEL_COLS = 8, LABEL_ROWS = 8, CELL_W = 128, CELL_H = 256;
 /** Pictures of the packs' fronts, drawn by an image model for invented products (scripts/room-kit/pack-art.py), one per label in the order below. */
 export const PACK_ART = 'pack-art.webp', PACK_ART_ROWS = 7;
+/** False until the pictures are in the repository: the painted labels show and nothing is fetched. */
+export const PACK_ART_READY: boolean = false;
 
 type Art = 'box' | 'bag' | 'carton' | 'bottle' | 'can' | 'tube' | 'pack' | 'jar' | 'crate';
 /** `white`: a pale pack with a coloured band; else a coloured pack with a pale panel. `dot`: what is pictured on it. */

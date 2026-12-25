@@ -3016,7 +3016,7 @@ export class ThreeBuildings {
     if (roomKitOn() && !this.roomKit) {
       // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws (a hand-made building's bay: while its model does).
       this.roomKit = new RoomKitLayer(THREE, {
-        base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
+        base: 'room-kit', groundAt: (x, y) => this.groundFoot?.(x, y) ?? NaN, nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
         liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
       });
       this.roomKit.warm(renderer, camera);

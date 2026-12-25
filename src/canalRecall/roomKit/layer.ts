@@ -8,9 +8,10 @@
  */
 import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
 import type { Trade } from './common.js';
-import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, PACK_ART, PACK_ART_ROWS, paintLabels } from './labels.js';
+import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, PACK_ART, PACK_ART_READY, PACK_ART_ROWS, paintLabels } from './labels.js';
 import { PLANS } from './plans.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
+import { floorClimb } from './floorClimb.js';
 import type { KitRoom } from './slots.js';
 
 export const NEAR_M = 9, MID_M = 22, FAR_M = 140;
@@ -110,7 +111,7 @@ void main() {
 }`;
 
 const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, board: 4, panels: 1 } as const;
-type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; level: number; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
+type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
 type Batch = { mesh: any; row: any; module: PackModule; level: number; used: number };
 
 /** The five inside faces of a unit room, gently lit: brighter under the lamps and by the window, soft in the corners. */
@@ -163,7 +164,7 @@ export class RoomKitLayer {
   private rows = 0; private readonly rowOf = new Map<string, number>(); private dirty = true; private shown = '';
   readonly stats = { rooms: 0, drawnRooms: 0, instances: 0, draws: 0, triangles: 0, bytes: 0, packKB: 0, packMs: 0, fillMs: 0, levels: [0, 0, 0] };
 
-  constructor(private readonly THREE: any, private readonly opts: { base: string; liftOf: (chunk: string, id: string) => number | undefined; repaint: () => void; exposure?: number; /** Full detail within this of the rider (NEAR_M). */ nearM?: number }) {
+  constructor(private readonly THREE: any, private readonly opts: { base: string; liftOf: (chunk: string, id: string) => number | undefined; /** The ground's height at a layer point (metres), NaN while unknown. */ groundAt?: (x: number, y: number) => number; repaint: () => void; exposure?: number; /** Full detail within this of the rider (NEAR_M). */ nearM?: number }) {
     this.root = new THREE.Group(); this.root.name = 'room-kit';
     this.palette = new THREE.DataTexture(new Uint8Array(16 * PALETTE_ROWS * 4), 16, PALETTE_ROWS); this.palette.needsUpdate = true;
     this.uniforms = { palette: { value: this.palette }, labels: { value: labelTexture(THREE) }, eye: { value: new THREE.Vector3() }, exposure: { value: opts.exposure ?? 1 }, unitM: { value: 1 / UNITS_PER_M } };
@@ -205,7 +206,7 @@ export class RoomKitLayer {
   want(trade: Trade | 'any'): void {
     if (this.packs.has(trade)) return;
     this.packs.set(trade, 'loading');
-    if (!this.artAsked) { this.artAsked = true; packArt(this.uniforms.labels.value, `${this.opts.base}/${PACK_ART}`, () => { this.dirty = true; this.opts.repaint(); }); }
+    if (PACK_ART_READY && !this.artAsked) { this.artAsked = true; packArt(this.uniforms.labels.value, `${this.opts.base}/${PACK_ART}`, () => { this.dirty = true; this.opts.repaint(); }); }
     const t0 = performance.now();
     void fetch(`${this.opts.base}/${trade}.bin`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); }).then(b => {
       const pack = decodePack(b); this.packs.set(trade, pack); for (const m of pack.modules) this.module.set(m.id, { pack, m });
@@ -245,8 +246,9 @@ export class RoomKitLayer {
     for (const [chunk, rooms] of this.rooms) for (const [i, p] of rooms.entries()) {
       const dx = eye.x - p.cx, dy = eye.y - p.cy, d = Math.hypot(dx, dy), out = dx * p.room.ay[0] + dy * p.room.ay[1];
       const z = this.opts.liftOf(chunk, p.room.id); if (z === undefined) continue;
-      if (z !== p.z) { p.z = z; this.dirty = true; }
+      if (z !== p.z) { p.z = z; p.climb = undefined; this.dirty = true; }
       if (d > FAR_M || out < -0.1) continue;
+      if (p.climb === undefined && this.opts.groundAt) { p.climb = floorClimb(p.room, p.room.z0 + z, this.opts.groundAt); if (p.climb) this.dirty = true; }
       // In view: the front's sphere against the four side planes of the clip box.
       const cz = p.room.z0 + p.z + p.room.H / 2, w = m[3] * p.cx + m[7] * p.cy + m[11] * cz + m[15]; let seen = true;
       for (const [a, s] of [[0, 1], [0, -1], [1, 1], [1, -1]] as const) { const A = m[3] + s * m[a], B = m[7] + s * m[4 + a], C = m[11] + s * m[8 + a], e = w + s * (m[a] * p.cx + m[4 + a] * p.cy + m[8 + a] * cz + m[12 + a]); if (e < -(p.r + 0.5) * Math.hypot(A, B, C)) { seen = false; break; } }
@@ -271,15 +273,16 @@ export class RoomKitLayer {
       b.mesh.instanceMatrix.array.set(e, b.used * 16); if (b.row) b.row.array[b.used] = row; b.used++;
     };
     for (const p of list) {
-      const { room } = p, [ax, bx] = [room.ax, room.ay], z = room.z0 + p.z; levels[p.level]++;
+      const { room } = p, [ax, bx] = [room.ax, room.ay], climb = p.climb ?? 0, z = room.z0 + p.z; levels[p.level]++;
       // Room frame to layer metres: x along ax, y along ay.
       const mat = (x: number, y: number, zz: number, yaw: number, sx: number, sy: number, sz: number): number[] => { const c = Math.cos(yaw), s = Math.sin(yaw); return [(ax[0] * c + bx[0] * s) * sx, (ax[1] * c + bx[1] * s) * sx, 0, 0, (-ax[0] * s + bx[0] * c) * sy, (-ax[1] * s + bx[1] * c) * sy, 0, 0, 0, 0, sz, 0, room.at[0] - ox + ax[0] * x + bx[0] * y, room.at[1] - oy + ax[1] * x + bx[1] * y, z + zz, 1]; };
-      const box = mat(0, 0, 0, 0, room.W, room.D, room.H); box[3] = (room.tl ?? 0) / room.W; box[7] = (room.tr ?? 0) / room.W; add(this.shell, p.row, box);
+      const box = mat(0, 0, climb * room.D, 0, room.W, room.D, room.H); box[6] = -climb * room.D; box[3] = (room.tl ?? 0) / room.W; box[7] = (room.tr ?? 0) / room.W; add(this.shell, p.row, box);
       for (const it of p.items) {
+        const up = climb * (room.D - it.y);
         // Deep in a hall the shelves are as far off as a shop across the street.
         const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M ? 1 : 0))); if (!b) continue;
-        add(b, p.row, mat(it.x, it.y, it.z, it.yaw, it.sx, it.sy, it.sz));
-        if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
+        add(b, p.row, mat(it.x, it.y, it.z + up, it.yaw, it.sx, it.sy, it.sz));
+        if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004 + up, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }
       if (p.level < 2) for (const [x0, x1] of room.bays) add(this.glass, 0, mat((x0 + x1) / 2, room.D - 0.02, 0, 0, x1 - x0, 1, room.H));
     }
