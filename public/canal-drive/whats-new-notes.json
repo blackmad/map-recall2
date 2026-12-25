@@ -27,24 +27,6 @@
           "src": "whats-new/2026-12-25-end-walls-flat-after.jpg",
           "alt": "The same end in plain brick with one small window on each floor",
           "caption": "Archimedesplantsoen — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-end-walls-row-before.jpg",
-          "alt": "The end of a row of houses with a front door and three wide windows",
-          "caption": "Diemen — Before",
-          "guard": {
-            "target": [
-              0.42,
-              0.1,
-              0.28,
-              0.45
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-end-walls-row-after.jpg",
-          "alt": "The same end in plain brick with two small windows",
-          "caption": "Diemen — After"
         }
       ]
     },
