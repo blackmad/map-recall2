@@ -15427,13 +15427,13 @@
       "dateSource": "asset-update"
     },
     "ove-109-121.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.442Z",
-      "version": "2cd0597c7a5da5cc",
+      "updatedAt": "2026-12-25T21:17:39.346Z",
+      "version": "286cb471a873844c",
       "dateSource": "asset-update"
     },
     "ove-109-121.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.442Z",
-      "version": "af278badaa3b0a67",
+      "updatedAt": "2026-12-25T21:17:42.462Z",
+      "version": "aa2447d065bb8c5b",
       "dateSource": "asset-update"
     },
     "ove-112-146": {
@@ -15482,18 +15482,18 @@
       "dateSource": "asset-update"
     },
     "ove-148-176": {
-      "updatedAt": "2026-12-25T21:17:19.354Z",
-      "version": "53e126ebb3a0c948",
+      "updatedAt": "2026-12-25T21:46:46.438Z",
+      "version": "a8c2ff9c10ee0fe7",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.454Z",
-      "version": "836f1335baf61dd8",
+      "updatedAt": "2026-12-25T21:17:39.154Z",
+      "version": "45a83d65757b67b1",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.454Z",
-      "version": "03ae80cbc43461cd",
+      "updatedAt": "2026-12-25T21:17:41.862Z",
+      "version": "ea981f8751917c86",
       "dateSource": "asset-update"
     },
     "ove-182-198": {
@@ -15712,13 +15712,13 @@
       "dateSource": "asset-update"
     },
     "ove-337-355.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.470Z",
-      "version": "4e5050f1d2ec5460",
+      "updatedAt": "2026-12-25T21:17:39.558Z",
+      "version": "c7d15d31f13bd8b0",
       "dateSource": "asset-update"
     },
     "ove-337-355.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.470Z",
-      "version": "10bc8179aabfc98c",
+      "updatedAt": "2026-12-25T21:17:43.942Z",
+      "version": "57329460d080fc44",
       "dateSource": "asset-update"
     },
     "ove-346-356": {
@@ -15862,13 +15862,13 @@
       "dateSource": "asset-update"
     },
     "ove-429-439.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.482Z",
-      "version": "518e6304bbe05aba",
+      "updatedAt": "2026-12-25T21:17:39.746Z",
+      "version": "4b8520501595cb81",
       "dateSource": "asset-update"
     },
     "ove-429-439.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.482Z",
-      "version": "1af504f25e1ea23c",
+      "updatedAt": "2026-12-25T21:17:44.938Z",
+      "version": "2f9ebf00c5616ad9",
       "dateSource": "asset-update"
     },
     "ove-441-447": {
@@ -15997,13 +15997,13 @@
       "dateSource": "asset-update"
     },
     "ove-491-499.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.494Z",
-      "version": "73cc210ef9a938d7",
+      "updatedAt": "2026-12-25T21:17:39.922Z",
+      "version": "2a7ab1495c5f0e12",
       "dateSource": "asset-update"
     },
     "ove-491-499.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.494Z",
-      "version": "b5039804299a700c",
+      "updatedAt": "2026-12-25T21:17:45.670Z",
+      "version": "09b2d5288995cc6a",
       "dateSource": "asset-update"
     },
     "ove-496-498": {
@@ -16022,8 +16022,8 @@
       "dateSource": "asset-update"
     },
     "ove-5-35": {
-      "updatedAt": "2026-12-25T20:52:39.801Z",
-      "version": "735b81537cf4c77e",
+      "updatedAt": "2026-12-25T21:46:54.046Z",
+      "version": "35df3e7e30ad67d9",
       "dateSource": "asset-update"
     },
     "ove-5-35.lod1": {
@@ -16372,8 +16372,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt.lod1": {
-      "updatedAt": "2026-12-25T17:34:40.044Z",
-      "version": "17b1f02fb717d929",
+      "updatedAt": "2026-12-25T21:35:39.726Z",
+      "version": "1e90a1a46143f4be",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -23452,13 +23452,13 @@
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod1": {
-      "updatedAt": "2026-12-25T19:17:35.330Z",
-      "version": "799238b9003adeee",
+      "updatedAt": "2026-12-25T21:35:39.786Z",
+      "version": "f7d00cc3a801b8ca",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod2": {
-      "updatedAt": "2026-12-25T19:17:44.950Z",
-      "version": "1e56decacbf4fd07",
+      "updatedAt": "2026-12-25T21:35:39.790Z",
+      "version": "c024fd292d99042f",
       "dateSource": "asset-update"
     },
     "ziggo-dome": {
@@ -23564,6 +23564,11 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod2": {
+      "updatedAt": "2026-12-25T21:35:39.726Z",
+      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     }
   }

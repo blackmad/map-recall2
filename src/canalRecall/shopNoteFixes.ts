@@ -280,6 +280,13 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     ] },
   { note: 'ten-streets', place: 'Spaarndammerstraat 85-111 (Jelle)', pand: P('012138368'), why: 'panorama 2025-09 and FSQ "Snackbar Jelle" 2026-09', row: { template: 'frites', word: 'JELLE', at: [4.8787981, 52.3899525] } },
   // The rest of the Overtoom, read beside the street photo of every shop bay on 2026-12-25.
+  { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Stepngo)', pand: P('012160072'), why: 'panorama 2025-07: a scooter rental, Meijer Antieke is gone', row: { template: 'bike', word: 'STEPNGO', at: [4.873115, 52.362354] }, refine: 'bike' },
+  { note: 'overtoom-rows', place: 'Overtoom, row 5-35 (Galerie Metamorphose)', pand: P('012153462'), why: 'panorama 2025-07: Galerie Metamorphose on the arch', row: { template: 'gallery', word: 'METAMORPHOSE', at: [4.878226, 52.363424] }, refine: 'gallery' },
+  { note: 'overtoom-rows', place: 'Overtoom, row 10-36 (vacant)', pand: P('012236942'), why: 'newest street panorama (2024 or 2025): an office behind school windows, no shop front', row: { template: 'vacant', word: '', at: [4.8775, 52.363571] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 219-227 (vacant)', pand: P('012236910'), why: 'newest street panorama (2024 or 2025): boarded windows, empty', row: { template: 'vacant', word: '', at: [4.869277, 52.361042] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 337-355 (vacant)', pand: P('012236734'), why: 'newest street panorama (2024 or 2025): a care office, no shop front', row: { template: 'vacant', word: '', at: [4.863244, 52.359591] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 415-427 (vacant)', pand: P('012153712'), why: 'newest street panorama (2024 or 2025): curtains, a home', row: { template: 'vacant', word: '', at: [4.861066, 52.35905] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 558-576 (vacant)', pand: P('012111473'), why: 'panorama 2025-07: curtains, a home', row: { template: 'vacant', word: '', at: [4.856531, 52.358184] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 10-36 (Kwikfit)', pand: P('012233649'), why: 'panorama 2025-07', row: { template: 'garage', word: 'KWIKFIT', at: [4.8767403, 52.3633171] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 10-36 (Kartel)', pand: P('012236248'), why: 'panorama 2025-07', row: { template: 'brownBar', word: 'KARTEL', at: [4.8771051, 52.3634300] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 109-121 (Personal Protein)', pand: P('012152643'), why: 'panorama 2025-07', row: { template: 'drugstore', word: 'PERSONAL PROTEIN', at: [4.8741062, 52.3622914] }, refine: 'drugstore' },

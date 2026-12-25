@@ -525980,21 +525980,21 @@
         "depthMetres": 38.79286241531372,
         "depthCoverage": 0.5486967809803921
       },
-      "triangles": 20752,
-      "bytes": 269444,
+      "triangles": 20657,
+      "bytes": 268524,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "53e126ebb3a0c948",
+        "sourceHash": "a8c2ff9c10ee0fe7",
         "buildVersion": 3,
-        "bytes": 149220,
-        "triangles": 8465,
+        "bytes": 148660,
+        "triangles": 8423,
         "far": true
       },
       "lod2": {
-        "sourceHash": "53e126ebb3a0c948",
+        "sourceHash": "a8c2ff9c10ee0fe7",
         "buildVersion": 6,
-        "bytes": 14472,
-        "triangles": 377,
+        "bytes": 14644,
+        "triangles": 383,
         "cap": 320
       }
     },
@@ -526976,21 +526976,21 @@
         "depthMetres": 58.636091232299805,
         "depthCoverage": 0.5268292114312652
       },
-      "triangles": 24397,
-      "bytes": 308612,
+      "triangles": 28345,
+      "bytes": 356388,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "735b81537cf4c77e",
+        "sourceHash": "35df3e7e30ad67d9",
         "buildVersion": 3,
-        "bytes": 157640,
-        "triangles": 9102,
+        "bytes": 181564,
+        "triangles": 10743,
         "far": true
       },
       "lod2": {
-        "sourceHash": "735b81537cf4c77e",
+        "sourceHash": "35df3e7e30ad67d9",
         "buildVersion": 6,
-        "bytes": 18096,
-        "triangles": 532,
+        "bytes": 20116,
+        "triangles": 630,
         "cap": 320
       }
     },
