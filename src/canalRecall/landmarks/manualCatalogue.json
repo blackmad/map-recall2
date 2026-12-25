@@ -450509,7 +450509,8 @@
   "modelUrl": "./models/ransdorp-church.glb",
   "suppressOsmIds": [
    "NL.IMBAG.Pand.0363100012161358",
-   "w57860431"
+   "w57860431",
+   "w489622487"
   ],
   "spatialSuppression": false,
   "footprint": {

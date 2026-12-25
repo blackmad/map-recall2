@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {turned} from './flat-block-kit';
+import {deepFoot, turned} from './flat-block-kit';
 import {deck, opening, outline, rect, round, solidBox, type Col, type Front, type Hole, type P2} from './masonry-front-kit';
 import source from './ransdorp-church-footprints.json';
 
@@ -17,7 +17,7 @@ const LOW = 13, GAL = 22.1, RAIL = 23.25, TOP = 33.9;
 const point = (t: number, w: number, y0: number, y1: number, rise: number): Hole => ({t, w, y0, y1, rise, pointed: true, seg: 8});
 
 export function buildRansdorpChurch(_w: number, _d: number, tools: BuildingTools) {
-  const {wall, sheet, b, at: xy} = turned(tools, source.anchorRD, [128195.921, 489522.854], -16.9);
+  const {wall, sheet, b, at: xy} = turned(deepFoot(tools), source.anchorRD, [128195.921, 489522.854], -16.9);
   const lid = (y: number, c: Col, ...p: P2[]) => deck(b, p.map(q => xy(...q)), y, c);
 
   // ==== Tower

@@ -20326,15 +20326,15 @@
   }
  },
  "nieuwendammerdijk-437": {
-  "sourceHash": "f1e9793481d1c05e",
+  "sourceHash": "f81449e86f00405a",
   "buildVersion": 2,
-  "bytes": 40540,
-  "triangles": 1592,
+  "bytes": 40580,
+  "triangles": 1597,
   "lod2": {
-   "sourceHash": "f1e9793481d1c05e",
+   "sourceHash": "f81449e86f00405a",
    "buildVersion": 6,
-   "bytes": 20240,
-   "triangles": 812
+   "bytes": 20116,
+   "triangles": 807
   }
  },
  "montessori-lyceum-hobbemakade": {
@@ -20389,15 +20389,15 @@
   }
  },
  "ransdorp-church": {
-  "sourceHash": "a19d7c6d78b492a8",
+  "sourceHash": "8bf01934fb07cc39",
   "buildVersion": 2,
-  "bytes": 64764,
-  "triangles": 2850,
+  "bytes": 64432,
+  "triangles": 2833,
   "lod2": {
-   "sourceHash": "a19d7c6d78b492a8",
+   "sourceHash": "8bf01934fb07cc39",
    "buildVersion": 6,
-   "bytes": 14456,
-   "triangles": 453
+   "bytes": 15632,
+   "triangles": 506
   }
  },
  "laurenskerk-weesp": {

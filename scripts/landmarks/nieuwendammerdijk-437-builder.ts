@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {turned} from './flat-block-kit';
+import {deepFoot, turned} from './flat-block-kit';
 import {opening, solidBox, type Front, type Hole, type P2} from './masonry-front-kit';
 import source from './nieuwendammerdijk-437-footprints.json';
 
@@ -16,7 +16,7 @@ const C = {brick: 'brick', tile: 'copper', frame: 'frame', glass: 'glass', dark:
 const RIDGE = 16.6, MID = 0.1, CROSS = 14.8, VX = 3.2;
 
 export function buildNieuwendammerdijk437(_w: number, _d: number, tools: BuildingTools) {
-  const {b, at, wall, sheet} = turned(tools, source.anchorRD, [124878.5, 489123], 52.5);
+  const {b, at, wall, sheet} = turned(deepFoot(tools), source.anchorRD, [124878.5, 489123], 52.5);
   const slot = (f: Front, holes: Hole[], transoms: number, lights = 1) => { for (const h of holes) f.glaze(h, {frame: C.frame, glass: C.glass, depth: 0.22, bar: 0.05, lights, rail: true, transoms: Array.from({length: transoms}, (_, i) => h.y0 + (h.y1 - h.y0) * (i + 1) / (transoms + 1))}); };
   /** Brick set on edge under the point of a gable, in rows that follow its slope. */
   const lattice = (f: Front, c: number, y0: number, y1: number, half: number) => { for (let k = 0; k < 7; k++) { const y = y0 + (y1 - y0) * k / 7, w = half * (1 - k / 7.6), n = Math.max(2, Math.round(w / 0.17)); for (let i = 0; i < n; i++) { const t = c - w + (i + 0.5) * 2 * w / n; f.box(t - 0.045, t + 0.045, y, y + 0.17, 0, 0.05, C.coping); } } };

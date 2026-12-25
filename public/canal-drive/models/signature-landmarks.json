@@ -519537,7 +519537,7 @@
       "bounds": {
         "min": [
           -18.518260955810547,
-          -4.7683716530855236e-8,
+          -0.46000003814697266,
           -9.217268943786621
         ],
         "max": [
@@ -519551,31 +519551,31 @@
           4.94481786,
           52.38916901
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -0.46000003814697266,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 26.729724884033203,
-        "heightMetres": 26.500000047683717,
+        "heightMetres": 26.960000038146973,
         "depthMetres": 24.58288288116455,
         "depthCoverage": 0.9276559577797944
       },
       "triangles": 4372,
-      "bytes": 67148,
+      "bytes": 66900,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f1e9793481d1c05e",
+        "sourceHash": "f81449e86f00405a",
         "buildVersion": 2,
-        "bytes": 40540,
-        "triangles": 1592
+        "bytes": 40580,
+        "triangles": 1597
       },
       "lod2": {
-        "sourceHash": "f1e9793481d1c05e",
+        "sourceHash": "f81449e86f00405a",
         "buildVersion": 6,
-        "bytes": 20240,
-        "triangles": 812
+        "bytes": 20116,
+        "triangles": 807
       }
     },
     "montessori-lyceum-hobbemakade": {
@@ -521577,7 +521577,8 @@
       "modelUrl": "./models/ransdorp-church.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012161358",
-        "w57860431"
+        "w57860431",
+        "w489622487"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -521924,7 +521925,7 @@
       "bounds": {
         "min": [
           -18.41505241394043,
-          -4.7683716530855236e-8,
+          -0.46000003814697266,
           -10.120171546936035
         ],
         "max": [
@@ -521938,31 +521939,31 @@
           4.99364731,
           52.39297517
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -0.46000003814697266,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 34.38137435913086,
-        "heightMetres": 33.90000157356262,
+        "heightMetres": 34.36000156402588,
         "depthMetres": 20.842334747314453,
         "depthCoverage": 0.6112121626778432
       },
       "triangles": 14620,
-      "bytes": 200036,
+      "bytes": 200204,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a19d7c6d78b492a8",
+        "sourceHash": "8bf01934fb07cc39",
         "buildVersion": 2,
-        "bytes": 64764,
-        "triangles": 2850
+        "bytes": 64432,
+        "triangles": 2833
       },
       "lod2": {
-        "sourceHash": "a19d7c6d78b492a8",
+        "sourceHash": "8bf01934fb07cc39",
         "buildVersion": 6,
-        "bytes": 14456,
-        "triangles": 453
+        "bytes": 15632,
+        "triangles": 506
       }
     },
     "laurenskerk-weesp": {
