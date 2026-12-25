@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerbocht-45",
+ "pand": "0363100012249737",
+ "brief": "scripts/landmarks/danzigerbocht-45-brief.md",
+ "signature": [
+  "db45-towers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-142",
+   "bearing": 142,
+   "lengthM": 54.7,
+   "centre": [
+    4.8748545,
+    52.39621
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-52",
+   "bearing": 52,
+   "lengthM": 43.9,
+   "centre": [
+    4.874966,
+    52.396518
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00033",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "db45-towers",
+     "kind": "other",
+     "where": "stepped white glass floors with balconies on a dark brick plinth",
+     "approxSizeM": [
+      23,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-09_07-28-34_00445",
+     "how": "glazed() floors between deck() slabs with rails"
+    }
+   ]
+  },
+  {
+   "tag": "w03-232",
+   "bearing": 232,
+   "lengthM": 27.8,
+   "centre": [
+    4.874413,
+    52.3961535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-321",
+   "bearing": 321,
+   "lengthM": 25.2,
+   "centre": [
+    4.8746215,
+    52.3966
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-230",
+   "bearing": 230,
+   "lengthM": 16.1,
+   "centre": [
+    4.874213,
+    52.3963085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

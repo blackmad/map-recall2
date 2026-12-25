@@ -1,0 +1,42 @@
+{
+ "id": "kattenburgergracht-3-9",
+ "name": "Kattenburgergracht 3-9",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 210,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012164986 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012164986 Kattenburgergracht 3; 0363100012170346 Kattenburgergracht 5; 0363100012180987 Kattenburgergracht 7; 0363100012180988 Kattenburgergracht 9 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "sandstone": "#e4e4e0",
+  "greyBrick": "#2f2c2b",
+  "bronze": "#5a4940",
+  "ochre": "#e6e2d6",
+  "blue": "#2f5f8f",
+  "gold": "#d8c98f",
+  "green": "#1c2523",
+  "pink": "#5b5f63",
+  "red": "#4f7a45"
+ },
+ "attribution": {
+  "title": "Kattenburgergracht 3-9",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  300,
+  120
+ ]
+}

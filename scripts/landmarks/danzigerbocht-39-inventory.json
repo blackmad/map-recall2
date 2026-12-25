@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerbocht-39",
+ "pand": "0363100012250251",
+ "brief": "scripts/landmarks/danzigerbocht-39-brief.md",
+ "signature": [
+  "salt-frames"
+ ],
+ "walls": [
+  {
+   "tag": "w01-248",
+   "bearing": 248,
+   "lengthM": 30,
+   "centre": [
+    4.873817,
+    52.3972915
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00584",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-158",
+   "bearing": 158,
+   "lengthM": 29.9,
+   "centre": [
+    4.874105,
+    52.3972185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-338",
+   "bearing": 338,
+   "lengthM": 29.9,
+   "centre": [
+    4.8739365,
+    52.3974675
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00592",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-68",
+   "bearing": 68,
+   "lengthM": 24.9,
+   "centre": [
+    4.8742385,
+    52.3973735
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00012",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "salt-frames",
+     "kind": "other",
+     "where": "six concrete bays a storey, a few of them blank panels, one with the letters SALT",
+     "approxSizeM": [
+      30,
+      21.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002026_pano_0000_002242",
+     "how": "frames() on buildMass with sunk panels and spacedLetters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

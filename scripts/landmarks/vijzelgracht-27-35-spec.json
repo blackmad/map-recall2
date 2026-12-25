@@ -1,0 +1,41 @@
+{
+ "id": "vijzelgracht-27-35",
+ "name": "Vijzelgracht 27-35",
+ "heightMetres": 17.7,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012168500 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012168500 Vijzelgracht 27; 0363100012168501 Vijzelgracht 29; 0363100012175542 Vijzelgracht 31; 0363100012175482 Vijzelgracht 33; 0363100012175481 Vijzelgracht 35 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#cdb067",
+  "red": "#b0593a",
+  "sandstone": "#c9b687",
+  "brick": "#ab7350",
+  "pink": "#9b6a4a",
+  "bronze": "#2b2a2b",
+  "gold": "#a8571f",
+  "greyBrick": "#a5a7a2",
+  "copper": "#b0613f"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 27-35",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  193
+ ]
+}

@@ -32,6 +32,16 @@ export const FPS_ZOOM_FOV_PER_LOG = 10;
 export const FPS_LOOK_DOWN_DEG = 5;
 /** Near plane = eye-to-centre distance / this (the chase view's is 50: 0.37 m here, which clips a wall at arm's length). */
 export const FPS_NEAR_DIVISOR = 120;
+/**
+ * The near plane with no wall at arm's length: four times as far, 0.69 m. The depth buffer's steps grow with
+ * distance^2 / near, so this is what tells a window frame from the pane a millimetre behind it: 1.2 mm a step at 60 m
+ * with the near plane at 0.17 m, 0.3 mm at 0.69 m (feedback d8fff53b, 7fae2c25: walls that flicker).
+ */
+export const FPS_NEAR_DIVISOR_OPEN = 30;
+/** The divisor for a frame: `wallWithin(reachM)` says whether a building stands that close to the eye. `?fpsNear=1`: always the close one. */
+export function fpsNearDivisor(distanceM: number, reachM: (nearM: number) => number, wallWithin: (reachM: number) => boolean, open = true): number {
+  return open && !wallWithin(0.2 + reachM(distanceM / FPS_NEAR_DIVISOR_OPEN)) ? FPS_NEAR_DIVISOR_OPEN : FPS_NEAR_DIVISOR;
+}
 /** The far plane never passes this many metres: a level view's horizon would otherwise ask for kilometres of depth range. */
 export const FPS_FAR_CAP_M = 2500;
 /** Yaw smoothing time constant, seconds (a light low-pass on the heading; the chase view's dead band would lag a steer). */
@@ -63,7 +73,7 @@ export interface FpsPose {
   bearing: number;
   pitch: number;
   fovDeg: number;
-  /** The pose's eye-to-centre distance, metres (near plane = distance / FPS_NEAR_DIVISOR). */
+  /** The pose's eye-to-centre distance, metres (near plane = distance / fpsNearDivisor). */
   distanceM: number;
   /** The eye's position and height over the rider's ground, for the clearance probe. */
   eye: { lngLat: [number, number]; heightM: number };

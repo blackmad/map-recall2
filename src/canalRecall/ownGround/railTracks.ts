@@ -260,6 +260,8 @@ export interface RailBuildInput {
   height: HeightFn;
   /** The land the tracks stand on where it differs from `height`: a street's floor under a rail bridge lowers the land, not the bed (underRail.ts). */
   bedLand?: HeightFn;
+  /** In a tunnel's bore (tunnels.ts slots). A slab's piece over one keeps the deck's depth: between a station over the bore and one beside it, whose foot stands in the ground, it hung through the passage (Cuyperspassage 313016874). */
+  inBore?: (x: number, y: number) => boolean;
   /** On the street's side of a drawn wall under a rail bridge (underRail.ts beforeWalls). A raised track's side ends at its deck's depth there, as the bridge beside it does; down to the street it slanted across the Bijlmerdreef's wall. */
   beforeWall?: (x: number, y: number) => boolean;
   /** Is this point a bridge way's end (a deck meets the track there)? A flat end there keeps the bed's lift. */
@@ -742,10 +744,19 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
       // the wall, it came out through the wall's top.
       const level = (k: number, s: number[]) => {
         if (!s.length || decked(k) || onStreetSide.has(k)) return s;
+        if (slab.positions[s[1] * 3 + 2] >= slab.positions[s[0] * 3 + 2] - S.slabDepth - 0.2) return s;
         const P = slab.positions, z = P[s[0] * 3 + 2] - S.slabDepth - 0.2, low = (q: number, c: [number, number, number]) => v(slab, P[q * 3], P[q * 3 + 1], z, 0, along[k], c), c = k % 2 ? RAIL_COLOURS.rib : RAIL_COLOURS.soffit;
         return [s[0], low(s[1], RAIL_COLOURS.foot), s[2], low(s[3], RAIL_COLOURS.foot), low(s[4], c), low(s[5], c), ...s.slice(6)];
       };
-      const crosses = onStreetSide.has(i) !== onStreetSide.has(i + 1), sa = crosses ? level(i, slabIdx[i]) : slabIdx[i], sb = crosses ? level(i + 1, slabIdx[i + 1]) : slabIdx[i + 1];
+      const overBore = (): boolean => {
+        const P = slab.positions, [p, q] = [slabIdx[i], slabIdx[i + 1]], m = Math.max(2, Math.ceil(len));
+        for (let j = 0; j <= m; j++) for (const c of [0, 0.5, 1]) {
+          const f = j / m, xy = [0, 1].map(e => { const at = (w: number[]) => P[w[0] * 3 + e] * (1 - c) + P[w[2] * 3 + e] * c; return at(p) * (1 - f) + at(q) * f; });
+          if (input.inBore!(xy[0], xy[1])) return true;
+        }
+        return false;
+      };
+      const crosses = onStreetSide.has(i) !== onStreetSide.has(i + 1) || (!!input.inBore && !!slabIdx[i].length && !!slabIdx[i + 1].length && overBore()), sa = crosses ? level(i, slabIdx[i]) : slabIdx[i], sb = crosses ? level(i + 1, slabIdx[i + 1]) : slabIdx[i + 1];
       if (sa.length && sb.length && !onDeck[i]) {
         quad(slab, sa[0], sa[1], sb[1], sb[0]); // left side (faces +normal)
         quad(slab, sa[3], sa[2], sb[2], sb[3]); // right side

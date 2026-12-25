@@ -1,0 +1,62 @@
+{
+ "id": "haparanda",
+ "name": "Haparanda, Haparandaweg and Houthavenkade",
+ "heightMetres": 28.4,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2017,
+ "surveyedSource": "BAG pand 0363100012247438 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00183 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012247438 Haparandaweg / Houthavenkade, 47 homes (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#7f4d41",
+  "concrete": "#96807a",
+  "stone": "#cfc6b6",
+  "green": "#66724f"
+ },
+ "attribution": {
+  "title": "Haparanda, Haparandaweg and Houthavenkade",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00183/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  50,
+  49
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 140,
+   "corridor": [
+    [
+     -17.36,
+     -5.31
+    ],
+    [
+     -29.92,
+     5.09
+    ],
+    [
+     -15.55,
+     21.89
+    ],
+    [
+     -3.12,
+     11.31
+    ]
+   ],
+   "evidence": "Panorama 2025_09_29_07_54_42_00183 and neighbours (CC BY 4.0), straightened: daylight, the plaza and its trees under a 3.75 m soffit between t 31 and 46 m of the street front, and the street from the plaza side."
+  }
+ ]
+}

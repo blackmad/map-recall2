@@ -23,7 +23,10 @@ export function sinkFoot(three: FootThree, root: Object3D, deepM: number = FOOT.
   const toRoot = root.matrixWorld.clone().invert(), at = new three.Vector3(), n = new three.Vector3(), done = new Set<unknown>();
   let lowest = Infinity;
   root.traverse(o => { const mesh = o as Mesh; if (!mesh.isMesh || !mesh.geometry?.attributes.position) return; mesh.geometry.boundingBox ?? mesh.geometry.computeBoundingBox(); const b = mesh.geometry.boundingBox!.clone().applyMatrix4(toRoot.clone().multiply(mesh.matrixWorld)); lowest = Math.min(lowest, b.min.y); });
-  if (lowest < -FOOT.ownFootM || lowest > FOOT.floorM) return 0;
+  if (lowest > FOOT.floorM) return 0;
+  // A foundation of its own stays as built, unless the model was set to its street and must reach a lower yard: then its bottom does.
+  const founded = lowest < -FOOT.ownFootM;
+  if (founded && deepM <= FOOT.deepM) return 0;
   root.traverse(o => {
     const mesh = o as Mesh, geometry = mesh.isMesh ? mesh.geometry : null, p = geometry?.attributes.position as BufferAttribute | InterleavedBufferAttribute | undefined, normal = geometry?.attributes.normal;
     // A geometry two meshes share stands at two heights; an instanced or skinned one is no wall.
@@ -33,10 +36,11 @@ export function sinkFoot(three: FootThree, root: Object3D, deepM: number = FOOT.
     let out: Float32Array | null = null;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if (e[1] * x + e[5] * y + e[9] * z + e[13] > FOOT.floorM) continue;
+      const up = e[1] * x + e[5] * y + e[9] * z + e[13], down = founded ? up + deepM : deepM;
+      if (up > FOOT.floorM || down <= 0 || (founded && up < -FOOT.floorM && up > lowest + FOOT.floorM)) continue;
       if (normal) { n.set(normal.getX(i), normal.getY(i), normal.getZ(i)); n.transformDirection(m); if (n.y > FOOT.upMin) continue; }
       if (!out) { out = new Float32Array(p.count * 3); for (let k = 0; k < p.count; k++) { out[k * 3] = p.getX(k); out[k * 3 + 1] = p.getY(k); out[k * 3 + 2] = p.getZ(k); } }
-      at.set(x, y, z); at.applyMatrix4(m); at.y -= deepM; at.applyMatrix4(back);
+      at.set(x, y, z); at.applyMatrix4(m); at.y -= down; at.applyMatrix4(back);
       out[i * 3] = at.x; out[i * 3 + 1] = at.y; out[i * 3 + 2] = at.z; moved++;
     }
     if (!out) return;

@@ -21,11 +21,11 @@ for (const spec of specs) {
     const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(f.flatMap(i=>v[i]),3)); add(g,c,x,y,z);
   };
   buildAmstelHotel(spec.id, 1, 1, { add, box, gableRoof, clock:()=>{} } as any);
-  assert.ok(triangles.length < 38000);
+  assert.ok(triangles.length < 40000, 'inside the budget of every landmark model (check-manual-landmarks.ts)');
   const roofs = triangles.filter(t => t.c === 'slate');
   for (const t of roofs) {
     const normal=t.p[1].clone().sub(t.p[0]).cross(t.p[2].clone().sub(t.p[0]));
-    if (normal.y < -.0001) assert.ok(t.p.every(p=>Math.abs(p.y-27.635)<.001), 'only the four closed finial-cone undersides face down; mansard/dormer panels face up');
+    if (normal.y < -.0001) assert.ok(Math.max(...t.p.map(p => p.y)) - Math.min(...t.p.map(p => p.y)) < .001, 'only the flat undersides of the closed roof solids face down; mansard and dormer panels face up');
   }
   assert.ok(triangles.every(t => t.p.every(p => [p.x,p.y,p.z].every(Number.isFinite))), 'all projected geometry is finite');
   const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3();

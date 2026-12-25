@@ -8,6 +8,7 @@ const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {bellGable, gableSeat} from './canal-gables';
+import {cornerHouse, CORNER_PAND} from './spiegelgracht-6-20-corner';
 import source from './spiegelgracht-6-20-footprints.json';
 
 /**
@@ -17,8 +18,8 @@ import source from './spiegelgracht-6-20-footprints.json';
  * panoramas (CC BY 4.0) b_20241203_1333_Track19_Sphere_00192 / _00194 / _00197 (December 2024, leaf-off; the July 2025 crops
  * are behind the canal trees), read on a metre grid. s runs along the front from its SW end; y from the pavement. Seven houses
  * on their BAG lots:
- *  - pand 6 (s 0..4.1) and pand 5 (4.1..7.4): brown brick over white timber shopfronts, three and two bays on three storeys,
- *    one white crowning cornice at 11.5..12.3 with a small brick hoist cap over each house;
+ *  - pand 6 (s 0..4.1), the corner house, in spiegelgracht-6-20-corner.ts, and pand 5 (4.1..7.4): brown brick over white timber shopfronts, three and two bays on three storeys,
+ *    one deep white cornice at 11.0..12.3 with a small brick hoist cap over each house;
  *  - pand 3 (7.5..15.5, Dols & Co): brown brick, three wide bays on four storeys, a deep white cornice to 15.3, the dark
  *    lettered fascia over a white ground floor (two shop windows and the door);
  *  - pand 1 (15.5..20.1, Art-Elier 12): brown brick, three bays (the middle one wide) on four storeys, white cornice to 15.0,
@@ -33,6 +34,7 @@ import source from './spiegelgracht-6-20-footprints.json';
  * shopfront grid on the courtyard wall (w05) are gone; its fronts were one house off from #26.6 on. The short side crops
  * (w04, w05, w06) show other buildings or a contractor's hoarding (Bouwcon, temporary): the row's end walls and the walls behind
  * it stand against neighbours or courtyards, so the end walls are plain and the rear walls take an inferred grid.
+ * Panden 6, 5 and 3 re-read 2026-12-23 on recording_2025-07-14_05-25-22_00410 and _00411 (window columns up to 0.5 m off, shop storey 4.1 not 4.5).
  * Roofs: each house redrawn whole from its BAG footprint (`houseShells`): a saddle behind each cornice, flat decks on pand 1
  * and the black house, pantiles; rear wings flat. Not drawn: the shop lettering, the bay's balcony railing (a solid parapet).
  */
@@ -66,7 +68,10 @@ function hoistCap(b: BuildingTools, F: FR, s: number, y: number, w: number, h: n
 }
 
 export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) {
-  const raw0 = source as unknown as Src;
+  // the corner house at the south end has a second street front: drawn on its own
+  const all = source as unknown as Src, keep = all.surfacePand.map(p => p !== CORNER_PAND);
+  const raw0: Src = {...all, surfaces: all.surfaces.filter((_, i) => keep[i]), surfacePand: all.surfacePand.filter((_, i) => keep[i])};
+  cornerHouse(b);
   const feet = raw0.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const street = {a: [-3.42, 18.27] as P2, n: norm2(0.87, 0.50)};
   // each house whole from its BAG footprint: a saddle behind its cornice (flat decks where the photo shows a flat top)
@@ -74,7 +79,6 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
   // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
   const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([SO[0] + SU[0] * (s0 - 0.3), SO[1] + SU[1] * (s0 - 0.3)], [SO[0] + SU[0] * (s1 + 0.3), SO[1] + SU[1] * (s1 + 0.3)], y)]});
   const roofs = houseShells(feet, raw0.surfacePand, raw0.nativeRings, street, {
-    6: {depth: 7, eaves: 12.3, ridge: 13.6},
     5: {depth: 7, eaves: 12.3, ridge: 14.4},
     3: {depth: 12, eaves: 15.3, ridge: 16.6, rear: 12.0},
     1: {depth: 99, eaves: 15.0, ridge: 15.0},
@@ -92,22 +96,13 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
     n: norm2(0.87, 0.50),
     ownEdge: true, joinSplit: true,
     segs: [
-      { // pand 6: white timber shopfront (door, two windows), three bays on three storeys
-        s: [0, 4.1],
-        bands: [[4.5, C.stone], [99, C.brick]],
-        wins: [
-          {s: 1.0, w: 0.85, y: [0.25, 3.5], o: DOOR(C.dark, 2.6)},
-          bay(1.75, 3.725, 3.6),
-          ...cells([0.95, 2.1, 3.35], 0.9, [[4.7, 6.5], [7.0, 8.9], [9.4, 10.9]], SASH(2, 2)),
-        ],
-      },
-      { // pand 5: white timber shopfront, two bays on three storeys
+      { // pand 5: white timber front, the window over a dark panel, the door up its steps; two wide bays on three storeys
         s: [4.1, 7.4],
-        bands: [[4.5, C.stone], [99, C.brick]],
+        bands: [[4.1, C.stone], [99, C.brick]],
         wins: [
-          {s: 5.15, w: 1.3, y: [0.6, 3.7], o: SHOP(2, 2.3)},
-          {s: 6.6, w: 0.85, y: [0.25, 3.5], o: DOOR(C.dark, 2.6)},
-          ...cells([5.1, 6.5], 1.1, [[4.7, 6.5], [7.0, 8.9], [9.4, 10.9]], SASH(2, 2)),
+          {s: 5.35, w: 1.2, y: [1.95, 3.7], o: SHOP(2, 1.05)},
+          {s: 6.7, w: 0.9, y: [1.2, 3.7], o: DOOR(C.dark, 1.95)},
+          ...cells([5.1, 6.45], 1.2, [[4.25, 6.05], [6.75, 8.5], [9.25, 10.4]], SASH(2, 2)),
         ],
       },
       { // pand 3, Dols & Co: white ground floor under a dark fascia, three wide bays on four storeys
@@ -115,8 +110,8 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         bands: [[3.0, C.stone], [3.6, C.charcoal], [99, C.brick]],
         wins: [
           bay(8.525, 14.575, 3.55), // up to the dark fascia, where Dols & Co's board hangs: the two windows and the shop door between them
-          ...cells([9.0, 11.3, 13.6], 1.35, [[4.0, 5.9], [6.8, 8.8], [9.8, 11.7]], SASH(2, 2)),
-          ...cells([9.0, 11.3, 13.6], 1.35, [[12.6, 13.9]], SASH(2, 1)),
+          ...cells([9.45, 11.65, 13.95], 1.25, [[4.0, 5.9], [6.9, 8.8], [9.85, 11.75]], SASH(2, 2)),
+          ...cells([9.45, 11.65, 13.95], 1.25, [[12.8, 14.0]], SASH(2, 1)),
         ],
       },
       { // pand 1, Art-Elier 12: white pilaster shopfront with transom lights, bays 0.75 / 1.3 / 0.8 on four storeys
@@ -162,8 +157,11 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
     ],
     extra: (tools, F) => {
       // panden 6 and 5: one white crowning cornice, a hoist cap over each house, white fascias over the shopfronts
-      longBand(tools, F, 0, 7.4, 11.5, 12.3, 0.3, C.stone);
-      longBand(tools, F, 0, 7.4, 4.2, 4.5, 0.12, C.stone);
+      longBand(tools, F, 0, 7.4, 11.0, 11.8, 0.12, C.stone);
+      longBand(tools, F, 0, 7.4, 11.8, 12.3, 0.38, C.stone);
+      longBand(tools, F, 0, 7.4, 3.88, 4.1, 0.14, C.stone);
+      slab(tools, F.f, 5.35, 1.0, 1.2, 0.8, 0.2, C.dark, -0.15);
+      for (const [h, d] of [[1.15, 0.8], [0.8, 1.1], [0.42, 1.4]]) slab(tools, F.f, 6.7, 0, 1.15, h, d, C.plinth, 0);
       hoistCap(tools, F, 2.1, 12.3, 1.4, 1.2);
       hoistCap(tools, F, 5.6, 12.3, 1.4, 1.2);
       // pand 3: deep white cornice; pand 1: white cornice and the shopfront's white entablature

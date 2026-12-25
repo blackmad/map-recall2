@@ -27,14 +27,14 @@
     {
      "id": "w-cantilever-balconies",
      "kind": "balcony-ironwork",
-     "where": "the staggered lattice of 15 deep cantilevered balconies over the long Westerdok front: timber soffits, steel and glass rails, a dark brick-clad box at each outer end, about 6 m out",
+     "where": "the staggered lattice of 15 cantilevered balconies over the long Westerdok front: timber soffits, steel and glass rails, a dark brick-clad box at each outer end, about 2.3 m out",
      "approxSizeM": [
       22,
       13
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00155",
-     "how": "timber deck slabs 6.4 m out, glass side rails, a dark box at the end, on the measured lattice (three columns per row, alternate rows offset)"
+     "how": "decks 2.3 m deep with timber undersides, bar rails and a slatted dark box across the end, in two staggered sets (15)"
     },
     {
      "id": "w-white-frames",
@@ -46,7 +46,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00155",
-     "how": "openings with a 24 cm white frame and a white mullion"
+     "how": "white frames standing 8 cm proud with white piers between the windows"
     },
     {
      "id": "w-punched-front",
@@ -58,7 +58,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00155",
-     "how": "one opening per column and storey with a white sill"
+     "how": "cut openings 30 cm deep with a pale glass panel at the foot of each window"
     },
     {
      "id": "w-ground",
@@ -70,7 +70,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00155",
-     "how": "recesses, a column and door openings"
+     "how": "lobby recess with a round column, garage recess, two white-framed pairs of light panels"
     },
     {
      "id": "w-tower-north",
@@ -82,7 +82,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00155",
-     "how": "openings with mullions"
+     "how": "timber lights behind bar rails, white shop windows below"
     }
    ]
   },
@@ -119,9 +119,9 @@
       22,
       14
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-17_10-16-05_00135",
-     "how": "the 3DBAG shell massing with the inferred grid; the soffit in the roof colour"
+     "how": "zinc-coloured box with cut windows, underside at 26.8 m, its east part standing on the ground"
     }
    ]
   },
@@ -176,7 +176,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001899_pano_0000_000350",
-     "how": "a dark slab and a solid brick parapet box 1.8 m out per balcony"
+     "how": "seven stacks of brick trays 1.75 m deep"
     },
     {
      "id": "s-void",
@@ -188,7 +188,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001899_pano_0000_000350",
-     "how": "a 6 m deep dark recess and two white columns"
+     "how": "terrace recess 7 m deep with a white house and three round columns"
     }
    ]
   },
@@ -208,14 +208,14 @@
     {
      "id": "s-awning",
      "kind": "canopy",
-     "where": "a long black caf\u00e9 awning along the ground of the south-west tower",
+     "where": "a long black café awning along the ground of the south-west tower",
      "approxSizeM": [
       36,
       0.6
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001074_pano_0000_000426",
-     "how": "a boxed band 1.8 m out"
+     "how": "sloping awning 2.6 m out"
     },
     {
      "id": "s-windows",
@@ -227,7 +227,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001074_pano_0000_000426",
-     "how": "openings with a bar at the panel line"
+     "how": "cut openings with a pale panel at the foot"
     },
     {
      "id": "s-steel-balconies",
@@ -237,12 +237,13 @@
       3,
       9
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001074_pano_0000_000426",
      "skip": {
       "reason": "not-visible",
       "note": "on the set-back side wall, hidden from the quay at ride height by the tower"
-     }
+     },
+     "how": "three open decks with bar rails beside a white wall"
     }
    ]
   },

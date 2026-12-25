@@ -42,3 +42,14 @@ test('a model with a longer foot still stands at the height it stood at', () => 
   assert.ok(minY() < before - 0.5);
   assert.ok(Math.abs(standingMinY(root.clone(true), minY()) - before) < 1e-6);
 });
+
+test('a model with a foundation of its own reaches a lower yard once it is set to its street, and a rider sees no gap', async () => {
+  const { afterFoot } = await import('./modelEdge.js');
+  const box = new THREE.BoxGeometry(1, 1, 1), root = new THREE.Group(); root.add(new THREE.Mesh(box)); // from -0.5 to 0.5
+  assert.ok(sinkFoot(THREE, root, 1.3) > 0);
+  assert.ok(Math.abs(new THREE.Box3().setFromObject(root).min.y + 1.3) < 1e-6);
+  assert.equal(afterFoot(-0.5, -0.5, 1.3), -1.3);
+  assert.equal(afterFoot(-0.5, -0.5), -0.5);
+  assert.equal(afterFoot(0.2, -0.5, 1.3), 0.2, 'a part that starts over the floor stays');
+  assert.equal(afterFoot(0, 0, 1.3), -1.3);
+});

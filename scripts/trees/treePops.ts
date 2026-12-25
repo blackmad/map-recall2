@@ -47,7 +47,7 @@ export async function ridePops(o: PopRide): Promise<PopReport> {
   g.fetch = (url: URL | string) => new Promise(done => {
     const name = String(url).split('/municipal-trees/')[1];
     const answer = () => { try { const b = readFileSync(`${DATA}/${name}`); done({ ok: true, json: async () => JSON.parse(b.toString()), arrayBuffer: async () => { const t = b[0] === 0x1f ? gunzipSync(b) : b; return t.buffer.slice(t.byteOffset, t.byteOffset + t.length); } }); } catch { done({ ok: false }); } };
-    if (name?.endsWith('index.json') || !name?.startsWith('tiles')) answer(); else arriving.push({ at: clock + 120, go: answer });
+    if (name?.endsWith('index.json') || !name?.startsWith('bundles')) answer(); else arriving.push({ at: clock + 120, go: answer });
   });
   try {
     const { InventoryTrees } = await import(LAYER);
