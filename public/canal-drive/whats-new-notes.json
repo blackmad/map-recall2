@@ -4,7 +4,7 @@
     {
       "date": "2026-12-25",
       "title": "The Allard Pierson gets its doors",
-      "text": "The museum door on the Oude Turfmarkt was a black hole. It is now a pair of glass doors up a stone step under the museum's name, and every other door of the row has its panels, fanlight and steps. The black basement windows have glass behind grey bars. The brick front beside it and the five canal houses got their windows in the measured places. Eight more buildings got proper street doors or window bars, among them the Jewish Museum and De Balie.",
+      "text": "The museum door on the Oude Turfmarkt was a black hole. It is now a pair of glass doors under the museum's name, and every other door of the row has its panels, fanlight and steps. The black basement windows have glass behind grey bars. The brick front beside it and the five canal houses got their windows in the measured places. Eight more buildings got proper street doors or window bars, among them the Jewish Museum and De Balie.",
       "where": [
         4.8932,
         52.36841
@@ -13,11 +13,19 @@
         {
           "src": "whats-new/2026-12-25-allard-doors-before.jpg",
           "alt": "The south door of the Allard Pierson as a flat black opening",
-          "caption": "The museum door — Before"
+          "caption": "The museum door — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.14,
+              0.17,
+              0.44
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-25-allard-doors-after.jpg",
-          "alt": "The same door with glass doors, a name board and a stone step",
+          "alt": "The same door with glass doors in pale steel under a dark name board",
           "caption": "The museum door — After"
         },
         {
