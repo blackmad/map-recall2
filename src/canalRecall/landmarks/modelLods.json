@@ -1084,17 +1084,17 @@
   }
  },
  "nieuwe-kerk": {
-  "sourceHash": "ad1279b0567652f0",
+  "sourceHash": "6d18ad038fc7fb04",
   "buildVersion": 2,
-  "bytes": 116652,
-  "triangles": 6411,
-  "lod1SourceHash": "c1d8ac22a33bef06",
+  "bytes": 121652,
+  "triangles": 6749,
+  "lod1SourceHash": "46ab6041763458d3",
   "lod2": {
-   "sourceHash": "ad1279b0567652f0",
+   "sourceHash": "6d18ad038fc7fb04",
    "buildVersion": 6,
-   "bytes": 22204,
-   "triangles": 939,
-   "lod1SourceHash": "c1d8ac22a33bef06"
+   "bytes": 23368,
+   "triangles": 995,
+   "lod1SourceHash": "46ab6041763458d3"
   }
  },
  "buiksloterkerk": {

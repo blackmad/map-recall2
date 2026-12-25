@@ -7454,6 +7454,7 @@
         "w747924617",
         "w747924618",
         "w747924619",
+        "w747924620",
         "w747924621",
         "w747924622",
         "w747924623",
@@ -7462,8 +7463,7 @@
         "w747924626",
         "w748997143",
         "w748997144",
-        "w748997142",
-        "w747924620"
+        "w748997142"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -7496,7 +7496,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -49.69304656982422,
+          -50.65168762207031,
           -9.536743306171047e-8,
           -32.15048599243164
         ],
@@ -7517,27 +7517,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 95.453125,
+        "widthMetres": 96.4117660522461,
         "heightMetres": 46.00000009536743,
         "depthMetres": 66.21959686279297,
         "depthCoverage": 1.0016131312579593
       },
-      "triangles": 35245,
-      "bytes": 356660,
+      "triangles": 37011,
+      "bytes": 378556,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ad1279b0567652f0",
+        "sourceHash": "6d18ad038fc7fb04",
         "buildVersion": 2,
-        "bytes": 116652,
-        "triangles": 6411,
-        "lod1SourceHash": "c1d8ac22a33bef06"
+        "bytes": 121652,
+        "triangles": 6749,
+        "lod1SourceHash": "46ab6041763458d3"
       },
       "lod2": {
-        "sourceHash": "ad1279b0567652f0",
+        "sourceHash": "6d18ad038fc7fb04",
         "buildVersion": 6,
-        "bytes": 22204,
-        "triangles": 939,
-        "lod1SourceHash": "c1d8ac22a33bef06"
+        "bytes": 23368,
+        "triangles": 995,
+        "lod1SourceHash": "46ab6041763458d3"
       }
     },
     "buiksloterkerk": {
