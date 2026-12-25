@@ -29,7 +29,7 @@ const EXTRACT = '../data/extracts/amsterdam';
 const STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const AMSTERDAM: [number, number, number, number] = [4.80, 52.33, 4.97, 52.41];
 const LIST_PAGE = 60;
-export const PIN_COLOUR: Readonly<Record<ExplorerKind, string>> = { landmark: '#0b3a8c', ordinary: '#b4682c', block: '#6f6657', house: '#6f6657' };
+export const PIN_COLOUR: Readonly<Record<ExplorerKind, string>> = { landmark: '#1d2877', ordinary: '#b4682c', block: '#6f6657', house: '#6f6657' };
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string)[]) => {

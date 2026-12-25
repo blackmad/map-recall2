@@ -60,6 +60,69 @@
       ]
     },
     {
+      "date": "2026-12-24",
+      "title": "Street signs like the real ones",
+      "text": "The blue signs with street names now look like the ones on Amsterdam's walls: a plain deep blue plate without a white line, open capitals, the neighbourhood small at the lower right. A long name such as Nieuwe Keizersgracht takes two lines.",
+      "where": [
+        4.90515,
+        52.36455
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-street-signs-before.jpg",
+          "alt": "The sign of the Nieuwe Keizersgracht on a computer and a phone: bright blue, heavy narrow letters, a white line round it",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-street-signs-after.jpg",
+          "alt": "The same sign in deep blue, in open capitals on two lines, with Weesperbuurt small at the lower right",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Free ride tells you things",
+      "text": "Ride past a church, a museum or another known place in free ride and its card opens by itself, with a fact and a photo. Turn into a street and you read where its name comes from. Nothing is asked. On a phone the card is a small strip; tap it for the whole story. On every ride, a card now makes way for the next one, or closes once you have ridden well away from it.",
+      "where": [
+        4.884,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-before.jpg",
+          "alt": "Free ride on the Prinsengracht by the Westerkerk, without a card, on a computer and a phone",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-after.jpg",
+          "alt": "The same spot with the Westerkerk card open: a photo and three facts on a computer, a two-line strip on a phone",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A clear view in free ride",
+      "text": "The \"Free ride\" badge and the Exit button are gone. To stop, press P and choose Route setup; on a phone, tap the map, then the gear. A street with the same name as its neighbourhood, such as Narva-eiland, is named once on the sign. In a narrow window a long name gets smaller letters, so the sign no longer breaks it in the middle of a word.",
+      "where": [
+        4.8814,
+        52.39315
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-before.jpg",
+          "alt": "The top corners of the screen at Narva-eiland, on a computer and a phone: the sign says the name twice, with a Free ride badge and an Exit button",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-after.jpg",
+          "alt": "The same corners with one name on the sign and no badge or button",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "The RAI's white halls",
       "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
