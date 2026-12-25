@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { buildCell, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { STACK_DECKS } from '../../src/canalRecall/ownGround/stackDecks.ts';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { insideA10 } from '../ground-sheet/poses.ts';
 import { RiderLevel } from '../../src/canalRecall/ownGround/riderLevel.ts';
@@ -14,6 +15,12 @@ import { acrossRider } from './ride-clear.ts';
 
 type V = [number, number];
 interface Way { id: number; tags: Record<string, string>; g: V[] }
+/** The middle 8 m of a measured deck as a ring, 2 m short of its ends: the same strip whether the deck is drawn or not (VIADUCT_OPTS='{"stackDecks":false}' for the before). */
+function band(p: readonly (readonly number[])[]): V[] {
+  const q = p.map(v => [v[0] * 68000, v[1] * 111000]), l: V[] = [], r: V[] = [], n = q.length;
+  q.forEach((v, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(n - 1, i + 1)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / m, (b[1] - a[1]) / m], e = i === 0 ? 2 : i === n - 1 ? -2 : 0, x = v[0] + u[0] * e, y = v[1] + u[1] * e; l.push([(x - u[1] * 4) / 68000, (y + u[0] * 4) / 111000]); r.push([(x + u[1] * 4) / 68000, (y - u[0] * 4) / 111000]); });
+  return [...l, ...r.reverse()];
+}
 export interface UnderDeck { way: number; name: string; highway: string; deck: string; kind: 'rail' | 'road'; at: V; ring: boolean; m: number; /** The most the game lifts him over the ground there, metres (over LIFT_M: onto the road above). */ lift: number; across: Record<string, { from: number; m: number }> }
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const LEAD_M = 20, LIFT_M = 2;
@@ -49,6 +56,7 @@ export async function underDeckPieces(store: GroundStore, read: (p: string) => P
   const every = [
     ...(JSON.parse(readFileSync('src/canalRecall/ownGround/railDeckRings.json', 'utf8')) as { id: string; ring: V[] }[]).map(d => ({ id: d.id, kind: 'rail' as const, geo: d.ring })),
     ...records.filter(r => r.reviewed).flatMap(r => r.plan.decks.filter(d => !/rail|metro|subway|tram/.test(d.carries)).map(d => ({ id: r.id, kind: 'road' as const, geo: d.ring }))),
+    ...STACK_DECKS.decks.map(d => ({ id: `measured-${d.id}`, kind: 'road' as const, geo: band(d.p) })),
   ].map(d => { const ring = d.geo.map(p => toLocal(p[0], p[1]) as V), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); return { ...d, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const }; });
   const cellsOf = (d: { box: readonly [number, number, number, number] }) => { const out: string[] = []; for (let x = d.box[0]; ; x = Math.min(x + 200, d.box[2])) { for (let y = d.box[1]; ; y = Math.min(y + 200, d.box[3])) { out.push(store.cellAt(x, y)); if (y >= d.box[3]) break; } if (x >= d.box[2]) break; } return out; };
   const decks = within ? every.filter(d => cellsOf(d).some(k => within.has(k))) : every, keys = new Set(decks.flatMap(cellsOf));

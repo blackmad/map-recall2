@@ -80,132 +80,31 @@
       ]
     },
     {
-      "date": "2026-12-23",
-      "title": "Ten more streets with their own houses",
-      "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
+      "date": "2026-12-25",
+      "title": "The Spui gets its missing front",
+      "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
-        4.858364,
-        52.375379
+        4.888735,
+        52.368699
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-23-admiraal-before.jpg",
-          "alt": "Plain red houses with small windows and no shops",
-          "caption": "Admiraal de Ruijterweg 179–189 — Before",
+          "src": "whats-new/2026-12-25-spui-front-before.jpg",
+          "alt": "Terrace chairs in front of a tall, plain brick wall between two houses on the Spui",
+          "caption": "Spui — Before",
           "guard": {
             "target": [
-              0,
-              0,
-              1,
-              0.65
+              0.25,
+              0.0,
+              0.38,
+              0.83
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-23-admiraal-after.jpg",
-          "alt": "Brown and red houses with wide balconies above a row of shops",
-          "caption": "Admiraal de Ruijterweg 179–189 — After"
-        },
-        {
-          "src": "whats-new/2026-12-23-overtoom-before.jpg",
-          "alt": "Plain brown houses with loose white lines",
-          "caption": "Overtoom 346–356 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.65
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-23-overtoom-after.jpg",
-          "alt": "Red brick houses with black balconies and painted shop fronts",
-          "caption": "Overtoom 346–356 — After"
-        },
-        {
-          "src": "whats-new/2026-12-23-bolstraat-fronts-before.jpg",
-          "alt": "A dark row of evenly spaced windows",
-          "caption": "Ferdinand Bolstraat 28–38 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.65
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-23-bolstraat-fronts-after.jpg",
-          "alt": "Brown brick houses with their windows grouped as in real life",
-          "caption": "Ferdinand Bolstraat 28–38 — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "The whole of De Clercqstraat, house by house",
-      "text": "Ride De Clercqstraat from the Singelgracht to the Kostverlorenvaart and nearly every house is now its own: stepped and pointed gables, arched balcony doors, open stair porches, the white corner house at Bilderdijkstraat and the brick blocks of 1931 at the far end. About ninety houses join the ten that came first, with live shop fronts below.",
-      "where": [
-        4.86853,
-        52.37048
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-clercq-95-109-before.jpg",
-          "alt": "Plain brown houses with loose white lines",
-          "caption": "De Clercqstraat 95–109 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.65
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-clercq-95-109-after.jpg",
-          "alt": "Houses with yellow brick arches, balconies and painted shop fronts",
-          "caption": "De Clercqstraat 95–109 — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-clercq-59-69-before.jpg",
-          "alt": "Plain brown houses, one window drawn as an empty outline",
-          "caption": "De Clercqstraat 59–69 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.65
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-clercq-59-69-after.jpg",
-          "alt": "Houses with wide balcony doors, orange brick blocks and black railings",
-          "caption": "De Clercqstraat 59–69 — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-clercq-98-108-before.jpg",
-          "alt": "Orange-brown houses with wide plain windows",
-          "caption": "De Clercqstraat 98–108 — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.65
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-clercq-98-108-after.jpg",
-          "alt": "Houses with arched balcony doors and open stair porches",
-          "caption": "De Clercqstraat 98–108 — After"
+          "src": "whats-new/2026-12-25-spui-front-after.jpg",
+          "alt": "The same place: a red brick house with white cross windows, a dark awning and a glazed cafe front",
+          "caption": "Spui — After"
         }
       ]
     },
@@ -253,6 +152,32 @@
           "src": "whats-new/2026-12-25-shop-interiors-back-bikes-after.jpg",
           "alt": "The same shop, brightly lit: bikes in the window, wheels and helmets on the walls, the shop seen through its glass door",
           "caption": "Het Zwarte Fietsenplan, Nieuwezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Say what you think of each change",
+      "text": "Every entry on this page now has a Feedback button, and so does every photo and every 3D model. On a photo you can tap the spot you mean. It works on photos opened large too.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-before.jpg",
+          "alt": "An entry on this page on a phone: text and two photos, no buttons",
+          "caption": "This page on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-after.jpg",
+          "alt": "The same entry with a Feedback button under each photo and one under the entry",
+          "caption": "This page on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-form.jpg",
+          "alt": "The feedback form with the chosen photo in it",
+          "caption": "The form for one photo",
+          "guard": {
+            "kind": "single",
+            "reason": "the feedback form itself, which this page did not have before"
+          }
         }
       ]
     },
@@ -342,6 +267,71 @@
           "src": "whats-new/2026-12-24-clear-windows-after.jpg",
           "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
           "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Ten more streets with their own houses",
+      "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
+      "where": [
+        4.858364,
+        52.375379
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-admiraal-before.jpg",
+          "alt": "Plain red houses with small windows and no shops",
+          "caption": "Admiraal de Ruijterweg 179–189 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-admiraal-after.jpg",
+          "alt": "Brown and red houses with wide balconies above a row of shops",
+          "caption": "Admiraal de Ruijterweg 179–189 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom-before.jpg",
+          "alt": "Plain brown houses with loose white lines",
+          "caption": "Overtoom 346–356 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom-after.jpg",
+          "alt": "Red brick houses with black balconies and painted shop fronts",
+          "caption": "Overtoom 346–356 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-bolstraat-fronts-before.jpg",
+          "alt": "A dark row of evenly spaced windows",
+          "caption": "Ferdinand Bolstraat 28–38 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bolstraat-fronts-after.jpg",
+          "alt": "Brown brick houses with their windows grouped as in real life",
+          "caption": "Ferdinand Bolstraat 28–38 — After"
         }
       ]
     },
@@ -3623,6 +3613,37 @@
     },
     {
       "date": "2026-12-23",
+      "title": "The cycle tunnel under Central Station is open",
+      "text": "In the Cuyperspassage, grey walls stood across the cycle path, one after another, and the footpath beside it was missing. You can now ride and walk right through, from the city side to the water. The tiles on the wall are still plain, and the foot of one wall is still ragged at the end by the water.",
+      "where": [
+        4.89833,
+        52.37945
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-before.jpg",
+          "alt": "The tunnel mouth ends in a grey wall, with paving heaped up beside it",
+          "caption": "City side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-after.jpg",
+          "alt": "The tunnel is open to the water at the far end, with a footpath beside the road",
+          "caption": "City side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-before.jpg",
+          "alt": "A grey wall right across the tunnel",
+          "caption": "Inside the tunnel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-after.jpg",
+          "alt": "A clear road and a footpath, with daylight at the far end",
+          "caption": "Inside the tunnel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [
@@ -4022,6 +4043,71 @@
     },
     {
       "date": "2026-12-22",
+      "title": "The whole of De Clercqstraat, house by house",
+      "text": "Ride De Clercqstraat from the Singelgracht to the Kostverlorenvaart and nearly every house is now its own: stepped and pointed gables, arched balcony doors, open stair porches, the white corner house at Bilderdijkstraat and the brick blocks of 1931 at the far end. About ninety houses join the ten that came first, with live shop fronts below.",
+      "where": [
+        4.86853,
+        52.37048
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-95-109-before.jpg",
+          "alt": "Plain brown houses with loose white lines",
+          "caption": "De Clercqstraat 95–109 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-95-109-after.jpg",
+          "alt": "Houses with yellow brick arches, balconies and painted shop fronts",
+          "caption": "De Clercqstraat 95–109 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-59-69-before.jpg",
+          "alt": "Plain brown houses, one window drawn as an empty outline",
+          "caption": "De Clercqstraat 59–69 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-59-69-after.jpg",
+          "alt": "Houses with wide balcony doors, orange brick blocks and black railings",
+          "caption": "De Clercqstraat 59–69 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-98-108-before.jpg",
+          "alt": "Orange-brown houses with wide plain windows",
+          "caption": "De Clercqstraat 98–108 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-98-108-after.jpg",
+          "alt": "Houses with arched balcony doors and open stair porches",
+          "caption": "De Clercqstraat 98–108 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Bikes in the bike racks",
       "text": "The city's outdoor bike racks are full of bikes: about 74,000 places on the map, three in four taken. Most bikes are black, some have a crate on the front. Look at the long rows on the Rokin, or the bike deck on the water at Koningsplein.",
       "where": [
@@ -4216,6 +4302,63 @@
           "src": "whats-new/2026-12-22-armani-piers-after.jpg",
           "alt": "Emporio Armani after: the shop room is clear",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Missing viaducts all over the city are back",
+      "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
+      "where": [
+        5.013084,
+        52.332365
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-before.jpg",
+          "alt": "The motorway lies across the street like a field of asphalt",
+          "caption": "Kanaaldijk, under the motorway — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-after.jpg",
+          "alt": "The motorway crosses overhead on piers and the street runs on under it",
+          "caption": "Kanaaldijk, under the motorway — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-before.jpg",
+          "alt": "The Stellingweg lies across the cycle path at street level, with no bridge",
+          "caption": "Molenwijk, under the Stellingweg — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.34,
+              0.5,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-after.jpg",
+          "alt": "The Stellingweg crosses over the cycle path and the street on a bridge with railings",
+          "caption": "Molenwijk, under the Stellingweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-before.jpg",
+          "alt": "The cycle path climbs over a hump with no bridge in sight",
+          "caption": "Abcouderpad, under the Karspeldreef — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.6,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-after.jpg",
+          "alt": "The Karspeldreef crosses over the level cycle path on a bridge",
+          "caption": "Abcouderpad, under the Karspeldreef — After"
         }
       ]
     },
