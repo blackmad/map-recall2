@@ -3650,16 +3650,16 @@
   }
  },
  "zevenlandenhuizen": {
-  "sourceHash": "a0904ad19d3c88f8",
+  "sourceHash": "ea10c9ab39f2d0e2",
   "buildVersion": 3,
-  "bytes": 166912,
-  "triangles": 8168,
+  "bytes": 169000,
+  "triangles": 8312,
   "far": true,
   "lod2": {
-   "sourceHash": "a0904ad19d3c88f8",
+   "sourceHash": "ea10c9ab39f2d0e2",
    "buildVersion": 6,
-   "bytes": 13804,
-   "triangles": 445,
+   "bytes": 14880,
+   "triangles": 503,
    "cap": 600
   }
  },
