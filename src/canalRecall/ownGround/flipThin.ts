@@ -32,11 +32,16 @@ function slope(p: ArrayLike<number>, z: ArrayLike<number>, a: number, b: number,
 }
 /** The steepest triangle a turn may make, rise over run: on a bank's side a rounder one carries the slope on over the paving beside it (three cells, 4 to 5 m2 steeper each). The old two are not asked: one 30 cm high reads as steep from 3 cm of relief. */
 const LEVEL = 0.15;
+/** What a turn may do to the ground: FLAT_M, FIT_M and LEVEL. */
+export interface FlipLimits { flat: number; fit: number; level: number }
+const STRICT: FlipLimits = { flat: FLAT_M, fit: FIT_M, level: LEVEL };
+/** Under a railway bridge the whole street dips between its banks, so with the strict limits most needles stayed (the Houtmankade 169 m2 of edge faults, 107 with these). */
+export const RAIL_FLIPS: FlipLimits = { flat: 0.6, fit: 0.05, level: 0.3 };
 /** Flips a triangle at most this often on average: the flips end by themselves, this only bounds a numerical tie. */
 const FLIPS_PER_TRIANGLE = 30;
 
 /** The triangles of `tris` (index triples into the flat 2D `coords`), counter-clockwise, their shared edges flipped; with `height`, only where the ground is flat (FLAT_M) and stays level (LEVEL), and the new edge follows it as well (FIT_M). A new array; `tris` stays. */
-export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, height?: (x: number, y: number) => number): number[] {
+export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, height?: (x: number, y: number) => number, limits: FlipLimits = STRICT): number[] {
   const out: number[] = [], n = coords.length >> 1;
   for (let t = 0; t < tris.length; t += 3) {
     const c = cross(coords, tris[t], tris[t + 1], tris[t + 2]);
@@ -58,8 +63,8 @@ export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, hei
     if (h === undefined || g === undefined) continue;
     const c = out[next(next(h))], d = out[next(next(g))];
     // Turned, the quad a d b c must keep two proper triangles: a→d→c and d→b→c.
-    if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !inCircle(coords, a, b, c, d) || (z && (twist(coords, z, a, b, c, d) > FLAT_M || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + FIT_M
-      || Math.max(slope(coords, z, a, d, c), slope(coords, z, d, b, c)) > LEVEL))) continue;
+    if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !inCircle(coords, a, b, c, d) || (z && (twist(coords, z, a, b, c, d) > limits.flat || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + limits.fit
+      || Math.max(slope(coords, z, a, d, c), slope(coords, z, d, b, c)) > limits.level))) continue;
     const s = h - h % 3, t = g - g % 3;
     at.delete(ab); at.delete(ba);
     out[s] = a; out[s + 1] = d; out[s + 2] = c; out[t] = d; out[t + 1] = b; out[t + 2] = c;

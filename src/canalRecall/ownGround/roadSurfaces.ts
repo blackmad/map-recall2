@@ -26,7 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
-import { flipThin } from './flipThin.js';
+import { flipThin, RAIL_FLIPS } from './flipThin.js';
 import { darkLanePieces, type DarkLane } from './darkLanes.js';
 import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
@@ -1136,7 +1136,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // The street under a canal bridge (rounderNear) or a railway's (underRail) and the ground beside it.
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && (atBridge(flat) || !far && !!input.underRail && alongEdges(c, q, input.underRail)) ? flipThin(c, q, height) : q);
+    const byCanal = rec.h === 0 && atBridge(flat), byRail = rec.h === 0 && !far && !byCanal && !!input.underRail && alongEdges(flat, tris, input.underRail);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (byCanal ? flipThin(c, q, height) : byRail ? flipThin(c, q, height, RAIL_FLIPS) : q);
     const walked = cls === 'foot' || cls === 'pedestrian', calmHere = walked ? input.calm?.walk : cls === 'square' ? input.calm?.square : input.calm?.road;
     const calmEdge = walked || cls === 'square' ? DRAPE_CALM_WALK_EDGE_M : DRAPE_CALM_EDGE_M;
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).

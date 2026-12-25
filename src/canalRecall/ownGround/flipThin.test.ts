@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import earcut from 'earcut';
-import { flipThin } from './flipThin.js';
+import { flipThin, RAIL_FLIPS } from './flipThin.js';
 
 const area = (p: number[], a: number, b: number, c: number) => ((p[b * 2] - p[a * 2]) * (p[c * 2 + 1] - p[a * 2 + 1]) - (p[b * 2 + 1] - p[a * 2 + 1]) * (p[c * 2] - p[a * 2])) / 2;
 const total = (p: number[], t: ArrayLike<number>) => { let s = 0; for (let i = 0; i < t.length; i += 3) s += Math.abs(area(p, t[i], t[i + 1], t[i + 2])); return s; };
@@ -48,4 +48,11 @@ test('no turn makes a triangle steeper than LEVEL', () => {
   // The bend as a bank: 1 in 3 across it. Nothing may turn.
   const before = earcut(bend), bank = (x: number, y: number) => (Math.hypot(x, y) - 33) / 3, tri = (t: ArrayLike<number>) => Array.from({ length: t.length / 3 }, (_, i) => [t[i * 3], t[i * 3 + 1], t[i * 3 + 2]].sort((a, b) => a - b).join()).sort();
   assert.deepEqual(tri(flipThin(bend, before, bank)), tri(before));
+});
+
+test('a street that dips under a railway is still turned with its own limits', () => {
+  // The bend climbs 1 in 5 along x: past LEVEL, within RAIL_FLIPS.
+  const before = earcut(bend), climb = (x: number, _y: number) => x / 5;
+  assert.ok(Math.abs(thin(bend, flipThin(bend, before, climb)) - thin(bend, before)) < 1e-9);
+  assert.ok(thin(bend, flipThin(bend, before, climb, RAIL_FLIPS)) < thin(bend, before) / 2);
 });
