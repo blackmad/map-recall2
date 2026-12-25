@@ -67,7 +67,7 @@ import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
 import { clampStretch, fillRunMaxM, maxFrontageM } from './shopExtent.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
-import { HOME_DOOR, layHomeDoors, placeShopDoor, type HomeBay, type HomeDoorAt } from './homeDoors.js';
+import { HOME_DOOR, doorsInWall, layHomeDoors, placeShopDoor, type HomeBay, type HomeDoorAt } from './homeDoors.js';
 import { retailFrontTris, retailDoor, homeDoorOpenings, wallDoorOpenings, wallDoorTris, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, frontFaceTop, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, archRoomTris, type RetailFrontInput } from './retailFront.js';
 import { blankChain } from './retailChainFront.js';
 import { cellUnitsOn, unitOfCell } from './cellUnits.js';
@@ -465,7 +465,7 @@ export const stoneAccentProbe: { sink?: (id: string, tris: number, changed: numb
 export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void; /** shopCellRooms.ts cellCutPanes census: per ground quad, whole panes, panes drawn, metres of glass the cut panes add. */ cells?: (id: string, whole: number, drawn: number, addedM: number) => void } = {};
 /** Lane storefront-20261217 audit hook (scripts/storefronts/front-fit-audit.ts): each front a pand draws, with the run
  *  frame it was built on, its stretch [s0, s1] of the run (run length L), the face it must cover (z0..z1) and its tris. */
-export type FrontProbeRec = { /** homeDoors.ts: the homes' doors the data holds, those on this wall, and the bays drawn (scripts/retail-ground/home-door-fit.ts). */ home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]>; wrapOk: boolean; corner: boolean }; id: string; path: 'template' | 'groundFloor'; template?: string; /** Window bays with a 3D room. */ rooms?: number; /** The near-room tier it was built for. */ tier?: 'walls' | 'rooms'; e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }; L: number; s0: number; s1: number; z0: number; z1: number; tris: readonly SignTri[]; /** The wall cut behind it, in the run's metres. */ cuts: Array<{ a0: number; a1: number; z0: number; z1: number }>; /** The run's pieces: metres along it and how far each stands back of the front line. */ parts: Array<{ t0: number; t1: number; backM: number }>; /** Jogs of a stepped room bay cut away with it. */ jogsCut?: number; /** A span member's ends joined to the next member's front (its board runs on). */ joins?: [boolean, boolean] };
+export type FrontProbeRec = { /** homeDoors.ts: the homes' doors the data holds, those on this wall, and the bays drawn (scripts/retail-ground/home-door-fit.ts). */ home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]>; /** Drawn in a wall without a front. */ alone?: number; wrapOk: boolean; corner: boolean }; id: string; path: 'template' | 'groundFloor'; template?: string; /** Window bays with a 3D room. */ rooms?: number; /** The near-room tier it was built for. */ tier?: 'walls' | 'rooms'; e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }; L: number; s0: number; s1: number; z0: number; z1: number; tris: readonly SignTri[]; /** The wall cut behind it, in the run's metres. */ cuts: Array<{ a0: number; a1: number; z0: number; z1: number }>; /** The run's pieces: metres along it and how far each stands back of the front line. */ parts: Array<{ t0: number; t1: number; backM: number }>; /** Jogs of a stepped room bay cut away with it. */ jogsCut?: number; /** A span member's ends joined to the next member's front (its board runs on). */ joins?: [boolean, boolean] };
 function probeCuts(parts: ReadonlyArray<{ e: Edge; t0: number }>, cuts: ReadonlyArray<{ e: Edge; cut: { a0: number; a1: number; z0: number; z1: number } }>): FrontProbeRec['cuts'] {
   return cuts.flatMap(({ e, cut }) => { const p = parts.find(q => q.e === e); return p ? [{ a0: p.t0 + cut.a0 * e.len, a1: p.t0 + cut.a1 * e.len, z0: cut.z0, z1: cut.z1 }] : []; });
 }
@@ -711,6 +711,32 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
     if (at >= c1 - 1e-6) break;
   }
   return at >= c1 - 0.05 && out.length ? out : null;
+}
+
+/** The homes' doors no shopfront holds, each in the street wall it stands on: leaves, surround and the wall's cut. */
+function homeDoorsAlone(doors: readonly HomeDoorAt[], id: string, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, far: boolean): { count: number; tris: SignTri[]; cuts: Array<{ e: Edge; cut: WallCut }> } {
+  const kx = mPerDegLng(origin.lat), walls = new Map<string, { run: ReturnType<typeof steppedRun<Edge>>; doors: Array<{ along: number; leaves?: 2; hex?: string; porch?: HomeDoorAt['porch'] }> }>();
+  for (const d of doors) {
+    const x = (d.at[0] - origin.lng) * kx, y = (d.at[1] - origin.lat) * M_PER_DEG_LAT;
+    const off = (e: Edge) => { const dx = e.x1 - e.x0, dy = e.y1 - e.y0, t = Math.max(0, Math.min(1, ((x - e.x0) * dx + (y - e.y0) * dy) / (e.len * e.len))); return Math.hypot(x - e.x0 - dx * t, y - e.y0 - dy * t); };
+    const wall = candidates.filter(e => !e.hole && off(e) <= HOME_DOOR.offM).sort((p, q) => off(p) - off(q))[0];
+    if (!wall) continue;
+    const run = steppedRun(wall, ring), key = [run.x0, run.y0, run.ux, run.uy].map(v => v.toFixed(2)).join();
+    const held = walls.get(key) ?? { run, doors: [] };
+    walls.set(key, held);
+    held.doors.push({ along: (x - run.x0) * run.ux + (y - run.y0) * run.uy, ...(d.leaves ? { leaves: d.leaves } : {}), ...(d.hex ? { hex: d.hex } : {}), ...(d.porch ? { porch: d.porch } : {}) });
+  }
+  const tris: SignTri[] = [], cuts: Array<{ e: Edge; cut: WallCut }> = [];
+  let count = 0;
+  for (const [w, { run, doors: here }] of [...walls.values()].entries()) {
+    const bays = doorsInWall(run.len, here);
+    count += bays.length;
+    tris.push(...wallDoorTris(bays, run, base, groundM, `${id}:alone${w}`, far));
+    for (const [i, h] of wallDoorOpenings(bays, base, groundM).entries()) (roomPieces(run.parts, h.a0, h.a1) ?? []).forEach(([q, a, z], k) => {
+      if (q.backM < h.depthM) cuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0: base - 1, z1: h.z1, other: `${id}:home-door${w}w${i}${k ? `-${k}` : ''}` } });
+    });
+  }
+  return { count, tris, cuts };
 }
 
 /** businessRooms.ts: whether a same-business shop window starts within BUSINESS_JOIN_M of `a` on `e` (dir +1 after it, -1
@@ -1041,19 +1067,28 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const p = fparts.find(q => q.t0 <= h.a0 + 1e-6 && q.t1 >= h.a1 - 1e-6), pieces = p ? [[p, h.a0, h.a1] as const] : roomPieces(fparts, h.a0, h.a1) ?? [];
     pieces.forEach(([q, a, z], k) => { if (q.backM < h.depthM) roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0: base - 1, z1: h.z1, other: `${b.id}:home-door${i}${k ? `-${k}` : ''}` } }); });
   }
-  if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'template', template: front.template, ...(front.homeDoors ? { home: { want: front.homeDoors.length, here: homesHere, bays: homeBays.map(h => [h.a0, h.a1] as [number, number]), wall: wallDoors.map(h => [h.a0, h.a1] as [number, number]), wrapOk, corner: !!meetWrap } } : {}), rooms: rooms.length, ...(roomTier ? { tier: roomTier } : {}), ...(spanRun?.joinStart || spanRun?.joinEnd ? { joins: [!!spanRun.joinStart, !!spanRun.joinEnd] as [boolean, boolean] } : {}), e, L, s0, s1, z0: base, z1: frontFaceTop(input, base, groundM), tris, parts: fparts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), jogsCut: new Set(roomCuts.filter(c => /-jog\d+-\d+$/.test(c.cut.other ?? '')).map(c => c.cut.other!.replace(/-\d+$/, ''))).size, cuts: probeCuts(fparts, [...roomCuts, ...(opening && part ? [{ e: part.e, cut: { a0: (opening.a0 - part.t0) / part.e.len, a1: (opening.a1 - part.t0) / part.e.len, z0: base - 1, z1: doorHead(base, groundM) } }] : [])]) });
+  const homeProbe: FrontProbeRec['home'] = front.homeDoors ? { want: front.homeDoors.length, here: homesHere, bays: homeBays.map(h => [h.a0, h.a1] as [number, number]), wall: wallDoors.map(h => [h.a0, h.a1] as [number, number]), wrapOk, corner: !!meetWrap } : undefined;
+  if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'template', template: front.template, ...(homeProbe ? { home: homeProbe } : {}), rooms: rooms.length, ...(roomTier ? { tier: roomTier } : {}), ...(spanRun?.joinStart || spanRun?.joinEnd ? { joins: [!!spanRun.joinStart, !!spanRun.joinEnd] as [boolean, boolean] } : {}), e, L, s0, s1, z0: base, z1: frontFaceTop(input, base, groundM), tris, parts: fparts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), jogsCut: new Set(roomCuts.filter(c => /-jog\d+-\d+$/.test(c.cut.other ?? '')).map(c => c.cut.other!.replace(/-\d+$/, ''))).size, cuts: probeCuts(fparts, [...roomCuts, ...(opening && part ? [{ e: part.e, cut: { a0: (opening.a0 - part.t0) / part.e.len, a1: (opening.a1 - part.t0) / part.e.len, z0: base - 1, z1: doorHead(base, groundM) } }] : [])]) });
   const roomed = roomCuts.length ? { cuts: roomCuts } : {};
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
   // front reaching its run's end at a corner fronts the other street's run from the corner too.
   const spans = frontGroundOn() && (!input.host || input.host.mode === 'kit') ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
+  // homeDoors.ts: no front turns the corner onto the wall the homes' doors stand in (The Health House, Ferdinand Bolstraat 90:
+  // a shop of 9 m on the long wall, the stairs in the side wall): they stand there on their own.
+  const withHomes = <R extends { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }> }>(r: R): R => {
+    if (!homesElsewhere.length || front.unitOwn || front.units?.length) return r;
+    const alone = homeDoorsAlone(homesElsewhere, b.id, candidates, ring, base, groundM, origin, !!front.far);
+    if (homeProbe && alone.count) homeProbe.alone = alone.count;
+    return alone.count ? { ...r, tris: [...r.tris, ...alone.tris], cuts: [...(r.cuts ?? []), ...alone.cuts] } : r;
+  };
   const wrapped = (r0: { tris: SignTri[]; placed?: boolean; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
     const r = { ...r0, placed: true, ...(spans ? { spans } : {}), ...(storeSpans ? { storeSpans } : {}) };
-    if (!wrapOk || !shopCornerWrapOn() || front.span || front.redLight || input.host) return r;
+    if (!wrapOk || !shopCornerWrapOn() || front.span || front.redLight || input.host) return withHomes(r);
     const w = meetWrap ?? cornerWrap(run, s0, s1, filledRun && Math.min(along, L - along) <= WRAP_POINT_M + CORNER_SNAP_M ? (along <= L / 2 ? Math.min(along, WRAP_POINT_M) : Math.max(along, L - WRAP_POINT_M)) : wrapAlong, candidates, ring, filledRun);
-    if (!w || unitOnWrap(w.e)) return r;
+    if (!w || unitOnWrap(w.e)) return withHomes(r);
     const at: [number, number] = [origin.lng + w.at[0] / kx, origin.lat + w.at[1] / M_PER_DEG_LAT];
     const r2 = retailFrontOn({ ...front, at, homeDoors: homesElsewhere.length ? homesElsewhere : undefined, ...(meetWrap ? { meet: 'near' as const } : {}) }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false, wallCuts);
-    if (!r2.placed && !r2.tris.length) return r;
+    if (!r2.placed && !r2.tris.length) return withHomes(r);
     if (meetWrap) {
       // The chamfer pieces: a narrow front each, unlettered, over the whole piece; their cells are its backing.
       // A chamfer edge already on the main or the wrapped front's run is fronted by that front.
