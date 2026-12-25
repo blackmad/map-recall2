@@ -355,9 +355,12 @@ export const SET_IN_JOIN = { stepM: 0.12, grade: 0.05, reachM: 20, leastM: 6 } a
  */
 export function railMeshes(input: RailBuildInput): RailMeshes {
   const keepBed = new Map<string, number>(), closed = new Set<string>(), endKey = tramEndKeys(input.ways);
+  const meets = !!(input.paved || input.pavedDeck) && input.ways.some(w => w.kind === 'tram' && w.bridge);
   for (let pass = 0; ; pass++) {
-    const ends = new Map<string, TramEnd[]>(), built = buildRailMeshes(input, keepBed, closed, ends, endKey), before = keepBed.size + closed.size;
-    if (pass < 5) for (const [k, list] of ends) {
+    // Only the tram ways' ends are looked at until nothing changes any more; the meshes are built once, last.
+    const ends = new Map<string, TramEnd[]>(), before = keepBed.size + closed.size;
+    if (pass < 5 && meets) buildRailMeshes(input, keepBed, closed, endKey, ends);
+    for (const [k, list] of ends) {
       if (list.length < 2 || !list.some(e => e.bridge)) continue;
       const apart = list.some(e => e.setIn.some(q => list.some(o => o !== e && Math.abs(q.head - o.head) > SET_IN_JOIN.stepM + SET_IN_JOIN.grade * q.d)))
         || (list.some(e => e.setIn.length) && Math.max(...list.map(e => e.head)) - Math.min(...list.map(e => e.head)) > SET_IN_JOIN.stepM);
@@ -368,11 +371,12 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         keepBed.set(k, Math.min(SET_IN_JOIN.reachM, Math.max(SET_IN_JOIN.leastM, (Math.max(...heads) - Math.min(...heads)) / RAIL_GRADE.tram)));
       }
     }
-    if (keepBed.size + closed.size === before) return built;
+    if (keepBed.size + closed.size === before) return buildRailMeshes(input, keepBed, closed, endKey);
   }
 }
 
-function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, number>, closed: ReadonlySet<string>, ends: Map<string, TramEnd[]>, endKey: (p: Vec2) => string): RailMeshes {
+/** The meshes; with `ends` only the tram ways' ends are worked out, into it, and nothing is drawn. */
+function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, number>, closed: ReadonlySet<string>, endKey: (p: Vec2) => string, ends?: Map<string, TramEnd[]>): RailMeshes {
   const S = RAIL_SECTION;
   const ballast = emptyMesh(), track = emptyMesh(), slab = emptyMesh(true), structure = emptyMesh(true);
   const stats: RailBuildStats = { ways: 0, metres: 0, bridgeMetres: 0, levelCrossingMetres: 0, byKind: {} };
@@ -380,6 +384,7 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
   const segs = railSegIndex(input.ways), deckRuns: RailDeckStation[][] = [];
   for (let wi = 0; wi < input.ways.length; wi++) {
     const way = input.ways[wi];
+    if (ends && way.kind !== 'tram') continue;
     const coarse = densifyEven(way.points, input.far ? RAIL_STEP_M.far : input.legacy ? RAIL_STEP_V1_M : RAIL_STEP_M.fine);
     // Which pieces are the cell's own (by the even piece's middle); nothing to do when none is.
     const coarseOwn: boolean[] = [];
@@ -542,11 +547,12 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
     // Never under the ground: each piece's chord (centre and both top edges) stays over the land sampled along it,
     // both its stations raised by the piece's worst deficit; each toe over the highest land along its edge.
     // Read after the ramps above: a set-in stretch a few metres off pulls the bed at the deck down with it.
-    if (way.kind === 'tram' && (input.paved || input.pavedDeck)) for (const e of [0, n - 1]) {
+    if (ends) for (const e of [0, n - 1]) {
       const k = endKey(pts[e]), headAt = (i: number) => (sunk(i) ? (way.bridge ? z[i] : flatZ[i]) + PAVED_RAIL.head : z[i] + S.topLift + S.railHeight);
       const setIn = pts.map((_, i) => ({ i, d: Math.abs(along[i] - along[e]) })).filter(q => sunk(q.i) && q.d < SET_IN_JOIN.reachM).map(q => ({ d: q.d, head: headAt(q.i) }));
       ends.set(k, [...(ends.get(k) ?? []), { head: headAt(e), sunk: sunk(e), setIn, bridge: way.bridge }]);
     }
+    if (ends) continue;
     const needed = (i: number) => (i > 0 && own[i - 1]) || (i < n - 1 && own[i]);
     const raise = new Float64Array(n), toeL = new Float64Array(n - 1).fill(-Infinity), toeR = new Float64Array(n - 1).fill(-Infinity);
     const zb = (i: number) => (flat[i] ? flatZ[i] : z[i]);
