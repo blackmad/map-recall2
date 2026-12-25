@@ -73,7 +73,7 @@ export class CityExtras {
   icons: StreetIconLayer | null = null;
   /** The bikes in the city's racks (parkedBikeLayer.ts); `?parkedBikes=0` never builds it. */
   bikes: ParkedBikeLayer | null = null;
-  /** Borrowed free models: clutter on decks and quays, birds (cityLifeLayer.ts); only with `?cityLife=1`. */
+  /** Borrowed free models: scanned statues, and with `?cityLife=1` clutter on decks and quays, birds (cityLifeLayer.ts). */
   cityLife: CityLifeLayer | null = null;
   /** Cars in the real parking bays, plants and benches along the fronts, posts along the kerbs, waste bins (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0` or `?frontLeaves=0`. */
   streetLife: StreetLifeLayer[] = [];

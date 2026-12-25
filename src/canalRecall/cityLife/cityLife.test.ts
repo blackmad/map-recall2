@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 import * as THREE from 'three';
-import { BORROWED, LICENCE_URL } from './models';
+import { BORROWED, LICENCE_URL, STATUES } from './models';
 import { CITY_LIFE_DEFAULT, decodeLife, lifeParts, type CityLifeExtract } from './extract';
 import { deckMap, floorUnder, wallSpots } from './deckRoom';
 import { SOAR_R, SWIM_R, soar, swim } from './motion';
@@ -19,10 +19,11 @@ test('every borrowed file is on the list, every one on the list is there, small,
     for (const part of [m.source, m.maker, m.changes, LICENCE_URL[m.licence]]) assert.ok(page.includes(part), `credits.html lacks "${part}" for ${m.id}: npx tsx scripts/city-life/credits.ts`);
   }
 });
-test('off unless the address asks, and by halves', () => {
+test('statues always, the rest only when the address asks, and by halves', () => {
   assert.equal(CITY_LIFE_DEFAULT, false);
-  assert.equal(lifeParts('').size, 0); assert.equal(lifeParts('?cityLife=0', true).size, 0);
-  assert.deepEqual([...lifeParts('?cityLife=1')], ['clutter', 'bird']); assert.deepEqual([...lifeParts('?a=1&cityLife=birds')], ['bird']);
+  assert.deepEqual([...lifeParts('')], ['statue']); assert.equal(lifeParts('?cityLife=0', true).size, 0);
+  assert.deepEqual([...lifeParts('?cityLife=1')], ['clutter', 'bird', 'statue']); assert.deepEqual([...lifeParts('?a=1&cityLife=birds')], ['bird', 'statue']);
+  assert.deepEqual(STATUES.map(s => s.model).sort(), BORROWED.filter(m => m.kind === 'statue').map(m => m.id).sort());
 });
 test('the places: known models, in the city, nothing on top of anything else', () => {
   const items = decodeLife(ex), ids = new Set(BORROWED.map(m => m.id));

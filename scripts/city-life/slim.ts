@@ -20,7 +20,7 @@ const triangles = (d: Document) => d.getRoot().listMeshes().flatMap(m => m.listP
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 const doc = await io.read(input), px = arg('--px', 256);
-for (const m of doc.getRoot().listMaterials()) m.setNormalTexture(null).setMetallicRoughnessTexture(null).setOcclusionTexture(null).setMetallicFactor(0).setRoughnessFactor(0.8);
+for (const m of doc.getRoot().listMaterials()) m.setNormalTexture(null).setMetallicRoughnessTexture(null).setOcclusionTexture(null).setMetallicFactor(0).setRoughnessFactor(0.8).setExtension('KHR_materials_unlit', null);
 if (process.argv.includes('--still')) freeze(doc, arg('--still', 0));
 await doc.transform(dedup(), prune(), weld());
 const before = triangles(doc);

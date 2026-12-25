@@ -3,13 +3,13 @@
 // fails when a file has no entry, an entry no file, or the page misses a maker. Only CC0 and CC BY, because the files
 // are shared again in this public repository.
 export type Licence = 'CC0 1.0' | 'CC BY 4.0';
-export type LifeKind = 'clutter' | 'bird';
+export type LifeKind = 'clutter' | 'bird' | 'statue';
 export interface BorrowedModel {
   id: string; title: string; maker: string; source: string; licence: Licence;
   /** What was done to the maker's file. */
   changes: string;
   kind: LifeKind;
-  /** Metres the drawn model stands high; absent: the maker's own size is right. */
+  /** Metres the drawn model stands high, from its lowest point; absent: the maker's own size is right. */
   height?: number;
   /** Turns the model about its upright so that its face looks along +x, degrees. */
   turn?: number;
@@ -37,4 +37,11 @@ export const BORROWED: readonly BorrowedModel[] = [
   bird('pigeon', '640af0b61ea9454da08d4b75cb6bb6ae', 'Pigeon #1', '₦₥₵ ฿₵ (nmcbc)', 0.27, 32, 0),
   bird('gull', 'dd79fddb754f47caa3145e7d184e3e58', 'Seagull', 'Bwinji Shamutete (MangyMedusa)', 0.45, 90, 0),
   bird('gull_flying', 'dc42ffc81c86480e9e7f7752fa134174', 'Seagull, flying', 'Dayvable', 0.165, 180, undefined, true),
+  { id: 'krop_hands', title: 'Handen van de schepper / Hands of the creator', maker: 'Kusjekusje (photo scan; sculpture by Hildo Krop, 1940)', source: 'https://sketchfab.com/3d-models/c53918c8cf5e4055ab673d51ccd44e00', licence: 'CC BY 4.0', changes: 'stood upright, daylight evened out, the brick base carried down to the pavement, fewer triangles, smaller colour pictures', kind: 'statue', height: 2.377, sink: 0.098 },
+];
+/** Real statues at their real places, always drawn. `yaw` turns the scan, radians ccw. */
+export const STATUES: readonly { model: string; lng: number; lat: number; yaw: number }[] = [
+  // Joep Langebrug, north-west corner: nine panoramas of 2017-2024 meet within 0.2 m, 2.7 m west of OSM node 4370482884;
+  // the seam and the number plates on its slab give the way it faces from three sides, within 5 degrees.
+  { model: 'krop_hands', lng: 4.8762877, lat: 52.3447891, yaw: 184 * Math.PI / 180 },
 ];

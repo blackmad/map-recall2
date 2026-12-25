@@ -1,23 +1,23 @@
 // The free models borrowed from others (cityLife/models.ts): clutter on houseboat decks, quays and terraces, and birds on
-// the water and the squares. Off unless `?cityLife=1` (`=clutter`, `=birds` for one half): off, nothing is fetched,
-// registered or drawn. One InstancedMesh a part of a model, the lists rebuilt when the rider has moved MOVE_M; a model's
+// the water and the squares, both only with `?cityLife=1` (`=clutter`, `=birds` for one half), and scanned statues at
+// their real places, always. One InstancedMesh a part of a model, the lists rebuilt when the rider has moved MOVE_M; a model's
 // file is asked for when the first of its kind comes near. Birds move on the frame's own clock, as the flags do: a still
 // frame costs nothing and nothing asks for repaints.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { tuftModel } from '../frontGreens/tuft';
-import { BORROWED, BORROWED_DIR, type BorrowedModel } from '../cityLife/models';
+import { BORROWED, BORROWED_DIR, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
 import { CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
 import { soar, swim } from '../cityLife/motion';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often things still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
 /** Metres round the rider that a thing is drawn at, and the most of them. */
-export const REACH = { desk: { clutter: 75, bird: 110, most: 220 }, touch: { clutter: 45, bird: 70, most: 110 } } as const;
+export const REACH = { desk: { clutter: 75, bird: 110, statue: 250, most: 220 }, touch: { clutter: 45, bird: 70, statue: 150, most: 110 } } as const;
 export const cityLifeParts = (): Set<LifePart> => lifeParts(W().location?.search);
 const touch = (): boolean => { try { return !!W().matchMedia?.('(pointer: coarse)')?.matches; } catch { return false; } };
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
-interface Thing { item: LifeItem; x: number; y: number; bird: boolean }
+interface Thing { item: LifeItem; x: number; y: number; kind: LifeKind }
 interface Part { geometry: any; material: any; triangles: number }
 interface Shown { t: Thing; z: number }
 const moves = (s: Shown): boolean => s.t.item.level === 'water' || s.t.item.level === 'air';
@@ -54,7 +54,7 @@ export class CityLifeLayer {
   private unregister: (() => void) | null;
   private readonly cells = new Map<string, Thing[]>(); private readonly models = new Map<string, Part[] | null>(); private readonly meshes = new Map<string, any[]>();
   private readonly swimming = new Map<string, Shown[]>(); private shade: any = null; private loader: any = null;
-  private at: [number, number] | null = null; private waiting = false; private triedAt = 0; private suspended = false; private groundBase: GroundBase | null = null; private waterBase: GroundBase | null = null;
+  private at: [number, number] | null = null; private waiting = false; private farthest = 0; private triedAt = 0; private suspended = false; private groundBase: GroundBase | null = null; private waterBase: GroundBase | null = null;
   private readonly reach = touch() ? REACH.touch : REACH.desk;
 
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
@@ -69,18 +69,21 @@ export class CityLifeLayer {
   }
   async load(extractPath: string): Promise<void> {
     if (!extractPath.endsWith('/amsterdam')) return;
+    const parts = cityLifeParts(); if (parts.has('statue')) this.add(STATUES.map(s => ({ ...s, level: 'ground', z: 0, lean: 0 })), parts);
+    if (!parts.has('clutter') && !parts.has('bird')) return;
     try {
       const res = await fetch(new URL(`${extractPath}/${CITY_LIFE_EXTRACT}`, location.href));
       if (res.ok) this.take(await res.json() as CityLifeExtract);
     } catch (error) { console.warn('City life unavailable.', error); }
   }
-  take(ex: CityLifeExtract, parts = cityLifeParts()): void {
+  take(ex: CityLifeExtract, parts = cityLifeParts()): void { this.add(decodeLife(ex), parts); }
+  private add(items: readonly LifeItem[], parts: ReadonlySet<LifePart>): void {
     const kinds = new Map(BORROWED.map(m => [m.id, m.kind]));
-    for (const item of decodeLife(ex)) {
+    for (const item of items) {
       const kind = kinds.get(item.model); if (!kind || !parts.has(kind)) continue;
-      const [x, y] = this.local(item.lng, item.lat), key = `${Math.floor(x / CELL_M)},${Math.floor(y / CELL_M)}`, cell = this.cells.get(key), t = { item, x, y, bird: kind === 'bird' };
+      const [x, y] = this.local(item.lng, item.lat), key = `${Math.floor(x / CELL_M)},${Math.floor(y / CELL_M)}`, cell = this.cells.get(key), t = { item, x, y, kind };
       if (cell) cell.push(t); else this.cells.set(key, [t]);
-      this.debug.things++;
+      this.farthest = Math.max(this.farthest, this.reach[kind]); this.debug.things++;
     }
     this.debug.ready = true; this.at = null; this.cameraMap.triggerRepaint?.();
   }
@@ -116,11 +119,11 @@ export class CityLifeLayer {
     return Number.isFinite(water) ? water + item.z : null;
   }
   private rebuild(x: number, y: number): void {
-    const t0 = performance.now(), { clutter, bird, most } = this.reach, far = Math.max(clutter, bird), n = Math.ceil(far / CELL_M), found: [number, Shown][] = [];
+    const t0 = performance.now(), { most } = this.reach, far = this.farthest, n = Math.ceil(far / CELL_M), found: [number, Shown][] = [];
     this.at = [x, y]; this.waiting = false; this.triedAt = t0;
     const cx = Math.floor(x / CELL_M), cy = Math.floor(y / CELL_M);
     for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const t of this.cells.get(`${i},${j}`) ?? []) {
-      const d = Math.hypot(t.x - x, t.y - y); if (d > (t.bird ? bird : clutter)) continue;
+      const d = Math.hypot(t.x - x, t.y - y); if (d > this.reach[t.kind]) continue;
       const z = this.foot(t); if (z === null) { this.waiting = true; continue; }
       found.push([d, { t, z }]);
     }
@@ -159,7 +162,7 @@ export class CityLifeLayer {
     shown.forEach((s, i) => { this.pose(at, s, s.t.x, s.t.y, s.t.item.yaw); for (const m of meshes!) m.setMatrixAt(i, at); });
     for (const m of meshes) { m.count = shown.length; m.visible = shown.length > 0; m.instanceMatrix.needsUpdate = true; }
     if (shown.some(moves)) this.swimming.set(id, shown);
-    this.debug.drawn += shown.length; if (shown[0]?.t.bird) this.debug.birds += shown.length;
+    this.debug.drawn += shown.length; if (shown[0]?.t.kind === 'bird') this.debug.birds += shown.length;
     this.debug.triangles += shown.length * parts.reduce((n, p) => n + p.triangles, 0);
   }
   private pose(into: any, s: Shown, x: number, y: number, yaw: number, bank = 0): void {
