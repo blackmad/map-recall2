@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Haarlemmerweg 63 to 109 are two real models (2026-12-25)
+
+- **Models:** `haarlemmerweg-63-89` (1983, five register buildings, 27,400 triangles) and `haarlemmerweg-91-109` (1992, four, 13,900). They replace eight installed
+  ordinary models without doors and one generated front; those eight are on hold (`ordinary-buildings-data/held.json`). Fronts and side streets measured on panoramas of 2021 and
+  2022, roofs on the national height scan.
+- **Said once:** both blocks repeat and mirror. 63-89 is written by distance from its middle, 91-109 by distance from its east corner with four stairwells in lists.
+- **Doors and the audit:** a door box in front of a white back counts as a wall that buries the frame (`opening-buried`). A door that fills its own opening, with its light as a second
+  opening above it, reads the same and passes.
+- **Inferred:** the yard of 91-109 is closed on all sides and on no photo; its windows are plain. Three blind walls of 63-89 were checked on photos (`blank-walls-confirmed.json`).
+
 ## Four more buildings that had only a rule-made kit are real models (2026-12-25)
 
 - **Models:** `varenweg-schools` (Varenweg 2-6), `fons-vitae-lyceum` (Reijnier Vinkeleskade 53), `ransdorp-church`, `laurenskerk-weesp`. Ten of the 392 are done.
