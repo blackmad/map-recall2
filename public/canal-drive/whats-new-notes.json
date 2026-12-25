@@ -6,29 +6,45 @@
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 116 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
       "where": [
-        4.90186,
-        52.37618
+        4.88594,
+        52.3739
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-25-thin-bars-geldersekade-before.jpg",
-          "alt": "A dark warehouse front with thick bars in its small-paned windows",
-          "caption": "Geldersekade 2-16 — Before"
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
+          "alt": "A brick front whose small-paned window has thick white bars",
+          "caption": "Raadhuisstraat 38-50 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.12,
+              0.68,
+              0.75
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-geldersekade-after.jpg",
-          "alt": "The same front with thin bars and one stronger rail in the middle of each window",
-          "caption": "Geldersekade 2-16 — After"
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
+          "alt": "The same window with thin bars and one stronger rail in the middle",
+          "caption": "Raadhuisstraat 38-50 — After"
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-prinsengracht-before.jpg",
-          "alt": "Two brick canal houses with thick bars in their windows",
-          "caption": "Prinsengracht 230-246 — Before"
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
+          "alt": "A canal house window with many small panes and thick bars",
+          "caption": "Brouwersgracht 88-98 — Before",
+          "guard": {
+            "target": [
+              0.76,
+              0.46,
+              0.24,
+              0.53
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-prinsengracht-after.jpg",
-          "alt": "The same houses with thinner window bars",
-          "caption": "Prinsengracht 230-246 — After"
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
+          "alt": "The same window with thin bars",
+          "caption": "Brouwersgracht 88-98 — After"
         }
       ]
     },
