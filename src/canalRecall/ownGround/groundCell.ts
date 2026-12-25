@@ -525,8 +525,10 @@ export function buildCell(input: CellInput): BuiltCell {
   })() : null;
   const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
-  const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront: front, nearEnd } = surface, nearFront = front && nearEnd ? (x: number, y: number) => front(x, y) || nearEnd(x, y) : front ?? nearEnd;
-  const landZ: HeightFn = nearFront ? (x, y) => (nearFront(x, y) ? landGround(x, y) : gridZ(x, y)) : gridZ;
+  const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
+  // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
+  // drawn on it shows through the road in slivers.
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => (nearFront?.(x, y) ? landGround(x, y) : nearEnd?.(x, y) ? Math.max(landGround(x, y), gridZ(x, y)) : gridZ(x, y)) : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   // On a deck the measured surface wins (blended over the deck's lateral blend).
