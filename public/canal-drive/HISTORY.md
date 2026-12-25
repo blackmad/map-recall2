@@ -30,6 +30,13 @@
 - **Tram joins:** the passes that look for steps no longer build the meshes each time. **Bridges:** beside or on a deck the weight needs no relief.
 - Build time in Node, far squares 16 to 29 % less, near ones 2 to 14 %. Cells 0_0, -3_-4, 3_-7 and -4_1 are byte-identical but for the quays and a few
   skirts that hang down to them (`hash-cells.ts --compare`). The rest of the loss is new geometry (16 to 19 % more triangles than before 674).
+## The shared-goods shop interiors are off by default again (2026-12-25)
+
+- **Why:** eight rides through the centre on David's Mac (M4 Pro, group 7's a7d66352aa, 117 and 88 m/s): 3 of 4 with the room kit ended in a crashed page ("Target crashed", the
+  page's own process), 0 of 4 with the triangle rooms of before. Likely, not proven, and the cause is not known: page memory was 6.5 GB before a crash while finished rides peaked at
+  7.0 and 7.3, the graphics process did not climb, the Mac was not swapping. JS heap and `renderer.info` were not sampled. Report: `room-kit/mac-crash-20261224.md` in the project files.
+- `?roomKit=1` (or `all`) turns them on; `roomKitOn()` in `roomKit/slots.ts` is the one default. The compiled cells are the same bytes either way, so no world compile is needed.
+- **Back on when** repeated rides on the Mac finish with `?roomKit=1`.
 
 ## Pavement edges through the road on two decks (2026-12-24)
 
