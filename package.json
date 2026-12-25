@@ -292,7 +292,7 @@
     "ground:sheet-detectors": "node --import tsx scripts/ground-sheet/detectors.ts",
     "check:whats-new-ground": "node --import tsx scripts/whats-new/check-ground-verdicts.ts",
     "check:tree-pops": "node --import tsx scripts/trees/tree-pops.ts",
-    "test:trees": "node --import tsx --test src/canalRecall/trees/treeShape.test.ts src/canalRecall/trees/treeModels.test.ts src/canalRecall/planting/planting.test.ts src/canalRecall/engine/plantingLayer.test.ts src/canalRecall/rendererShared/treeGround.test.ts src/canalRecall/trees/treeReach.test.ts scripts/trees/treePops.test.ts && node --import tsx scripts/check-palm-tree-allocation.mjs && node --import tsx scripts/check-tree-crown-orientation.mjs",
+    "test:trees": "node --import tsx --test src/canalRecall/trees/treeShape.test.ts src/canalRecall/trees/treeModels.test.ts src/canalRecall/trees/treeSize.test.ts src/canalRecall/trees/crownMeasure.test.ts src/canalRecall/planting/planting.test.ts src/canalRecall/engine/plantingLayer.test.ts src/canalRecall/rendererShared/treeGround.test.ts src/canalRecall/trees/treeReach.test.ts scripts/trees/treePops.test.ts && node --import tsx scripts/check-palm-tree-allocation.mjs && node --import tsx scripts/check-tree-crown-orientation.mjs",
     "check:free-ride": "S2_GATE=1 S5_GATE=1 npx playwright test tests/e2e/free-ride-water-taps.spec.ts tests/e2e/free-ride-pin-snap.spec.ts --project=desktop --project=iphone --workers=1 --reporter=line",
     "check:building-projection-scale": "tsx scripts/check-building-projection-scale.ts",
     "test:plot-true": "playwright test tests/e2e/plot-true.spec.ts --project=desktop",

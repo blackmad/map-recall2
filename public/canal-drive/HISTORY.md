@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Every tree at its own height and width (2026-12-25)
+
+The inventory gives a height class, often 3 m wide, and no crown width; 54,000 of 311,500 trees have no height and were all drawn 9 m tall, 15,400 of them
+saplings planted since 2020.
+
+- **Source.** The national laser survey (AHN, 0.5 m, CC0). `scripts/trees/measure-crowns.ts` measures each stem's top and its crown's reach in 16
+  directions, roofs masked out, neighbours sharing the gap (`src/canalRecall/trees/crownMeasure.ts`); about 20 minutes for the city, verdicts in
+  `.cache/tree-crowns`. `scripts/trees/size-trees.ts` writes `h` and `w` into the inventory tiles; run it again after an inventory import.
+- **Rules** (`trees/treeSize.ts`). Measured tops lie under the middle of the city's classes in every class, 1.7 m for small trees to 3.3 m for tall ones (bare
+  twigs, growth since 2020). That is taken out, and a tree stays within 1.5 m of its class. A top far above the class is a neighbour's crown: the class wins. A tree planted since 2020 is sized by its age.
+- **Widths** are the leafless reach times the species' measured width in leaf over its leafless median.
+- **Result.** 220,500 trees measured, 67,200 by class, 15,400 by age, 8,250 not seen by the survey (4.5 m). 52,300 trees change height by more than 3 m.
+- **Palms, trained rows, allotments.** The 37 windmill palms are pointed fan leaves on stalks with a skirt of dead ones (`palmLeaves`; made of the usual
+  leaf clumps they read as ordinary trees). Trained (leiboom) trees have their own leafy model; a trained tree lies along its row
+  (`trees/trainedRows.ts`). Allotment trees are round and wide. No faceted crown is left with `?treeStyle` on.
 ## Street signs drawn after the real ones (2026-12-24)
 
 David, with photographs of KEIZERSGRACHT / CENTRUM and a two-line NIEUWE KEIZERSGRACHT: "they're still slightly off from the font and colors and look gauche".
@@ -1263,7 +1278,7 @@ second, no browser) a rider saw 894 trees appear and 251 change shape, each in o
   at 500 m). PR 631 (trees not tested every frame) had no part in it: the counts are the same with it off.
 - **By distance, not by clock** (`trees/treeReach.ts`). Round each line both models are drawn and share the pixels between them, more of the next with
   every metre, tree by tree. The last model thins out the same way at 900 m (650 m on a phone), where a tree is under 2 % of the screen.
-- **A third model.** Past 190 m (120 on a phone; farther behind a longer lens) a tree is a `speck`: one closed crown of about 70 triangles, against 300
+- **A third model.** Past 180 m (120 on a phone; farther behind a longer lens) a tree is a `speck`: one closed crown with 15 large leaf cards, about 70 triangles, against 300
   to 820, in the far model's mean colour. It pays for the longer reach.
 - **Measured**, same ride, before and after: pops 1,158 to 0; triangles a frame 423,000 to 289,000 (at most 789,000 to 416,000); trees drawn 558 to
   1,858. From behind 283,000 to 172,000 triangles, on a phone 136,000 to 91,000 with 510 pops to 0. The tree step of a frame costs 0.3 ms more on the
