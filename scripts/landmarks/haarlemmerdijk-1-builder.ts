@@ -51,7 +51,7 @@ function dike(b: BuildingTools, decal: Decal) {
   // Albert Heijn: a long window, then the entrance beside the window with the logo
   slab(b, N.f, 13.68, 3.1, 7.8, 1.02, 0.05, WHITE); slab(b, N.f, 22.16, 3.14, 7.7, 0.98, 0.05, WHITE); storeSign(decal, 'albert-heijn', '#9aa3ab', N.f, 20.3, 3.42, 2.75, 0.05, 0.12);
   faceRetailBay(b, G, 9.86, 17.5, [0.45, 3.05], {front: 'ah', paint: '#3b3f42', signs: {}, door: false}); faceRetailBay(b, G, 18.38, 23.95, [0.06, 3.05], {front: 'ah', paint: '#3b3f42', signs: {}}); slab(b, N.f, 13.68, 0, 7.7, 0.43, 0.04, DARK); for (const t of [9.84, 11.35, 12.9, 14.45, 16, 17.52]) slab(b, N.f, t, 0.43, 0.07, 2.65, 0.05, DARK); slab(b, N.f, 20.88, 0.02, 0.1, 3.05, 0.06, DARK);
-  slab(b, N.f, 22.95, 1.25, 0.9, 0.85, 0.03, 'canopyGlass', 0.02); storeSign(decal, 'ah', '#ffffff', N.f, 22.95, 1.52, 0.55, 0.055, 0.02);
+  slab(b, N.f, 22.95, 1.25, 0.9, 0.85, 0.03, 'canopyGlass', 0.11); storeSign(decal, 'ah', '#ffffff', N.f, 22.95, 1.44, 0.55, 0.145, 0.02);
   opening(b, G, 25.05, 0.04, 1.6, 2.3, {depth: 0.3, edge: 0.08, frame: WHITE, back: RED, cols: 2, bar: 0.1}); opening(b, G, 25.05, 2.42, 1.6, 0.6, {depth: 0.3, edge: 0.08, frame: DARK});
 }
 function awning(b: BuildingTools, F: FR, t0: number, w: number) { fabricAwning(b, F, t0, w, 3.2, 1.35, 0.42, YELLOW, WHITE); const V = sub(F, t0, w, 1.36); slab(b, V.f, w / 2, 2.45, w, 0.33, 0.03, SHOP); }
@@ -75,7 +75,7 @@ function side(b: BuildingTools, decal: Decal) {
   opening(b, G, 13.95, g(13.9) + 0.1, 1.6, 1.95, {depth: 0.25, edge: 0.08, frame: WHITE, back: GREY, rows: 6, bar: 0.03}); slab(b, E.f, 15.8, g(15.8) + 0.6, 0.55, 0.65, 0.2, GREY); opening(b, G, 24.4, 0.1, 1.55, 1.1, {depth: 0.15, edge: 0.07, frame: WHITE});
   slab(b, E.f, 16.72, 2.1, 0.12, 0.72, 0.5, 'canopyGlass', 0.16);
   // the office with its steps
-  opening(b, G, 26.72, 2.02, 1.75, 1.95, {depth: 0.15, edge: 0.08, frame: WHITE}); slab(b, E.f, 26.72, 1.05, 1.75, 0.8, 0.04, DARK); opening(b, G, 28.4, 1.52, 1.1, 2.4, {depth: 0.2, edge: 0.08, frame: WHITE, back: RED, bars: [1.95]}); storeSign(decal, 'lemon-scented-tea', '#f3f3ee', E.f, 26.72, 3.3, 1.2, -0.03, 0.02);
+  opening(b, G, 26.72, 2.02, 1.75, 1.95, {depth: 0.15, edge: 0.08, frame: WHITE}); slab(b, E.f, 26.72, 1.05, 1.75, 0.8, 0.04, DARK); opening(b, G, 28.4, 1.52, 1.1, 2.4, {depth: 0.2, edge: 0.08, frame: WHITE, back: RED, bars: [1.95]}); storeSign(decal, 'lemon-scented-tea', '#f3f3ee', E.f, 26.72, 3.3, 1.45, -0.03, 0.02);
   { const top = 1.48, d = 1.15; box(b, E, 27.65, 29.5, 0.14, d, g(28), top, FLAT); for (let k = 0; k < 9; k++) box(b, E, 27.65 - 0.26 * (k + 1), 27.65 - 0.26 * k, 0.14, d, LOW, top - 0.2 * (k + 1), FLAT); const V = (t: number, y: number): [number, number, number] => { const q = at(E, t, d - 0.05); return [q[0], y, -q[1]]; }; for (const h of [0.5, 0.95]) { strut(b, V(27.65, top + h), V(25.3, g(25) + h), 0.022, DARK, 5); strut(b, V(27.65, top + h), V(29.48, top + h), 0.022, DARK, 5); } for (const [t, y] of [[25.3, g(25)], [26.5, 0.55], [27.65, top], [29.48, top]]) strut(b, V(t, y), V(t, y + 0.95), 0.022, DARK, 5); }
   opening(b, G, 30.75, 2.05, 1.5, 1.2, {depth: 0.15, edge: 0.07, frame: WHITE}); opening(b, G, 30.95, g(31) + 0.08, 1.55, 1.95, {depth: 0.2, edge: 0.07, frame: WHITE, back: RED, cols: 2, bar: 0.1}); opening(b, G, 32.85, 0.1, 1.7, 2.75, {depth: 0.15, edge: 0.1, frame: SHOP, back: 'glass', bars: [2.25], bar: 0.1}); for (const [t, y] of [[2.2, 1.72], [36.4, 4.6]]) slab(b, E.f, t, y, 0.95, 0.18, 0.05, DARK, y > 4 ? 0 : 0.06);
   // Kaasland round the corner

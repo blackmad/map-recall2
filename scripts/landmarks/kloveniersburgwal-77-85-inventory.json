@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-77-85",
+ "pand": "0363100012171199",
+ "brief": "scripts/landmarks/kloveniersburgwal-77-85-brief.md",
+ "signature": [
+  "h77",
+  "h81",
+  "h85"
+ ],
+ "walls": [
+  {
+   "tag": "w01-118",
+   "bearing": 118,
+   "lengthM": 8.7,
+   "centre": [
+    4.8981665,
+    52.3694035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-120",
+   "bearing": 120,
+   "lengthM": 8.1,
+   "centre": [
+    4.8981945,
+    52.3694795
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-299",
+   "bearing": 299,
+   "lengthM": 5.2,
+   "centre": [
+    4.897826,
+    52.3696165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 3.3,
+   "centre": [
+    4.897779,
+    52.369589
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003024_pano_0000_000048",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h77",
+     "kind": "other",
+     "where": "77: brick pilasters under a white cornice and a blue pediment, hipped roof with two chimneys",
+     "approxSizeM": [
+      11.4,
+      19.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "hipBoxes, entablature"
+    },
+    {
+     "id": "h81",
+     "kind": "other",
+     "where": "81: neck gable with a round top over three tall windows a floor",
+     "approxSizeM": [
+      5.4,
+      16.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "gableFace"
+    },
+    {
+     "id": "h85",
+     "kind": "other",
+     "where": "85: white plaster with a dark red strip of glass and panels, set-back top floor",
+     "approxSizeM": [
+      6.5,
+      17.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

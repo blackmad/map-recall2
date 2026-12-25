@@ -175,7 +175,7 @@ function plotLineRules(e: { x0: number; y0: number; ux: number; uy: number; nx: 
       // inside the door's recess.
       const inDoor = !!door && x >= door.a0 - 1e-6 && x <= door.a1 + 1e-6;
       // Lane shop-bikes-perp: a bike shop's bikes park across the pavement, out to 2.3 m (where the mesher finds the
-      // pavement narrower than 2.5 m they stand side-on within 1 m, or not at all; retailFront pavementM).
+      // pavement narrower than a bike they slant, or lie side-on within 1 m, or not at all; retailFront pavementM).
       // Lane shop-interiors-20261211 (`?queerFlags`): a queer bar's rainbow flag reaches 1.4 m out, above the door at 3.4 m.
       assert.ok(-y >= (inDoor ? -door.depthM - 1e-6 : -0.01) && -y <= (t === 'bike' ? 2.3 : t === 'queerBar' ? 1.4 : 1.11), `${t}: out ${-y}`);
       assert.ok(z >= 0 && z <= 4.6, `${t}: up ${z}`);
@@ -429,9 +429,9 @@ test('round 3c cost: panes are one interior quad of the shop cell; every templat
     // (220 tris each, 3-4 on the pavement at about 0.65 m), hoop racks and 1-2 outline bikes behind each window within
     // 1250 on 6 m (measured 913-1202); the 800 asked for would allow two pavement bikes. Lane shop-bikes-perp: three
     // perpendicular bikes (325 tris, both flanks) and a hoop on 6 m, 1188-1293 measured: within 1300. One city bike with real tyres
-    // (bikes/cityBike.ts, 508 tris; 2026-12-23): 1944 measured, within 2000.
+    // (bikes/cityBike.ts, 508 tris; 2026-12-23): 1944 measured, within 2000. Two bikes, not four, with wheels no corner shows in (2026-12-25): within 2200.
     if (t === 'hairdresser') assert.ok(tris.length <= 320, `${t}: ${tris.length} tris`);
-    if (t === 'bike') assert.ok(tris.length <= 2000, `${t}: ${tris.length} tris`);
+    if (t === 'bike') assert.ok(tris.length <= 2200, `${t}: ${tris.length} tris`);
     if (t === 'greengrocer') assert.ok(tris.length <= 712, `${t}: ${tris.length} tris`);
     // Lane retail-real: tattoo and the snackbar exist only under ?retailReal (REAL_ONLY_TEMPLATES), where panes show goods.
     if (!props && !REAL_ONLY_TEMPLATES.includes(t)) assert.ok(tris.some(tri => tri.layer === 7) && !tris.some(tri => /^#7d878e$/i.test(tri.hex)), `${t}: the shop cell's interior, not flat goods`);
@@ -561,7 +561,7 @@ test('round 6: bike shop classes from OSM tags (the panorama spot check of 2026-
   assert.equal(bikeFromCode(undefined), null);
 });
 
-test('round 6: bikes stand on the pavement beside the door, perpendicular (side-on on a narrow pavement), and cost what the receipt says', async () => {
+test('round 6: bikes stand on the pavement beside the door, perpendicular (at a slant on a narrow pavement), and cost what the receipt says', async () => {
   const { bikeQuads } = await import('./retailBikes.js');
   assert.equal(bikeQuads().length, 29);
   // Lane shop-bikes-perp: the bikes are the baked omafiets parked perpendicular (shopProps PROP_COST.omafietsPerp), nose
@@ -576,11 +576,11 @@ test('round 6: bikes stand on the pavement beside the door, perpendicular (side-
     // Pavement props (more than 0.1 m out, below the fascia) stand at least 0.3 m either side of the door.
     const outside = on.filter(t => t.p.every(p => -p[1] > 0.1 && p[2] < 1.3));
     const bikes = outside.filter(t => t.hex === '#141414').length / omafiets('#161616', 'perp').filter(t => t.hex === '#141414').length;
-    assert.ok(Number.isInteger(bikes) && bikes >= 2 && bikes <= 4, `${cls}: ${bikes} perpendicular bikes`);
+    assert.ok(Number.isInteger(bikes) && bikes >= 1 && bikes <= 2, `${cls}: ${bikes} perpendicular bikes`);
     for (const t of outside) for (const [x] of t.p) assert.ok(x <= door.a0 - 0.3 + 1e-6 || x >= door.a1 + 0.3 - 1e-6, `${cls}: within 0.3 m of the door at ${x}`);
-    // A 2 m pavement: side-on bikes within 0.95 m of the wall; 0.8 m: none.
-    const narrow = retailFrontTris({ ...input, pavementM: 2 }, e, 0.3, 6.3, 0, 3.6).filter(t => t.p.every(p => -p[1] > 0.25 && p[2] < 1.2));
-    assert.ok(narrow.filter(t => t.hex === '#141414').length >= 2 * omafiets('#161616', 'shop').filter(t => t.hex === '#141414').length && narrow.every(t => t.p.every(p => -p[1] <= 0.95)), `${cls}: side-on on a 2 m pavement`);
+    // A 1.7 m pavement: the bikes slant and stay on it; 0.8 m: none.
+    const narrow = retailFrontTris({ ...input, pavementM: 1.7 }, e, 0.3, 6.3, 0, 3.6).filter(t => t.p.every(p => -p[1] > 0.1 && p[2] < 1.2));
+    assert.ok(narrow.some(t => t.hex === '#141414') && narrow.every(t => t.p.every(p => -p[1] <= 1.65)), `${cls}: on a 1.7 m pavement`);
     assert.equal(retailFrontTris({ ...input, pavementM: 0.8 }, e, 0.3, 6.3, 0, 3.6).filter(t => t.hex === '#141414' && t.p.every(p => -p[1] > 0.1)).length, 0);
     if (cls === 'rental') assert.ok(outside.some(t => t.hex === '#f2c21b'));
   }

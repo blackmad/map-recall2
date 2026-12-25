@@ -23,7 +23,7 @@
       52.4013
     ],
     "northOffsetDegrees": 0,
-    "source": "Current BAG Pand0363100012062886 and OSMw44824309;AHN5 native roof layout,2024 municipal facade evidence"
+    "source": "BAG and 3DBAG LoD2.2; heights and openings from municipal panoramas of 2021, 2022, 2024 and 2025"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -33,6 +33,27 @@
     "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/528251",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original flat-color native shipbuilding warehouse; survey-derived six-bay rooflights, high transverse mallenzolder and low attached halls. Brick/steel grid, tall glazed groups and blue doors, physical open entry. Independent shipyard buildings and existing Faralda/Treehouse retained; no downloaded mesh or photo pixels."
+    "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 roofs; all four sides, the yard office and the transformer house measured on straightened 2021-2025 municipal panoramas; graffiti invented; no pixels or meshes imported."
+  },
+  "materialOverrides": {
+    "greyBrick": "#6c5850",
+    "brick": "#5e4642",
+    "pink": "#e6e4dc",
+    "frame": "#a8a69a",
+    "glass": "#535f67",
+    "blue": "#2f76b0",
+    "sandstone": "#5b9ccc",
+    "stone": "#a18d82",
+    "white": "#ecebe4",
+    "concrete": "#aeb2b3",
+    "ochre": "#a1987f",
+    "copper": "#d3793b",
+    "bronze": "#3d3f42",
+    "red": "#c2463d",
+    "green": "#4f9a69",
+    "gold": "#e2b33a",
+    "slate": "#4d4f52",
+    "canopyGlass": "#a5b1b5",
+    "voidLining": "#1d1f22"
   }
 }

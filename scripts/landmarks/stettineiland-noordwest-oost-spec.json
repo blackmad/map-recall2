@@ -1,0 +1,37 @@
+{
+ "id": "stettineiland-noordwest-oost",
+ "name": "Stettineiland, the north-western row towards the IJ",
+ "heightMetres": 13.5,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2020,
+ "surveyedSource": "BAG pand 0363100012249554 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 29 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012249554 Stettineiland, water houses; 0363100012249555 Stettineiland, water houses; 0363100012249556 Stettineiland, water houses; 0363100012249557 Stettineiland, water houses; 0363100012249558 Stettineiland, water houses; 0363100012249559 Stettineiland, water houses; 0363100012249560 Stettineiland, water houses; 0363100012249561 Stettineiland, water houses; 0363100012249562 Stettineiland, water houses; 0363100012249563 Stettineiland, water houses; 0363100012249564 Stettineiland, water houses; 0363100012249565 Stettineiland, water houses; 0363100012249566 Stettineiland, water houses; 0363100012249567 Stettineiland, water houses; 0363100012249568 Stettineiland, water houses; 0363100012249569 Stettineiland, water houses; 0363100012249570 Stettineiland, water houses; 0363100012249571 Stettineiland, water houses; 0363100012249572 Stettineiland, water houses; 0363100012249573 Stettineiland, water houses; 0363100012249574 Stettineiland, water houses; 0363100012249575 Stettineiland, water houses; 0363100012249576 Stettineiland, water houses; 0363100012249577 Stettineiland, water houses; 0363100012249578 Stettineiland, water houses; 0363100012249579 Stettineiland, water houses; 0363100012249580 Stettineiland, water houses; 0363100012249581 Stettineiland, water houses; 0363100012249582 Stettineiland, water houses (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#7d8482",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#45454a",
+  "bronze": "#7b858a",
+  "canopyGlass": "#b7c8cb",
+  "brick": "#a9543c",
+  "concrete": "#dfdbcf",
+  "white": "#ece8dd",
+  "red": "#a83029",
+  "blue": "#2b3850",
+  "stone": "#a9a59b",
+  "greyBrick": "#6e4a47"
+ },
+ "attribution": {
+  "title": "Stettineiland, the north-western row towards the IJ",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

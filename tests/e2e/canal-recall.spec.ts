@@ -1,3 +1,4 @@
+// no-draw: the one pixel read is of the 2D game canvas, so the gate runs this file with WebGL drawing off (pixelSpecs.ts).
 import { expect, Page, test } from '@playwright/test';
 import { openRoute } from './helpers';
 

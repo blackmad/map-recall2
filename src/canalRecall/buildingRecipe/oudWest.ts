@@ -79,7 +79,7 @@ export function timberBalconyGeometry(b: Balcony): {platform: number[]; guard: n
       if (i === pts.length - 1) continue; // the wall side (z = 0) is hidden
       if (p[1] === q[1] && p[1] === under) continue; // the top lies under the platform
       const nz = q[1] - p[1], ny = -(q[0] - p[0]), out = nz * ((p[0] + q[0]) / 2 - cz) + ny * ((p[1] + q[1]) / 2 - cy) >= 0;
-      const quad = out ? [[xa, p[1], p[0]], [xa, q[1], q[0]], [xb, q[1], q[0]], [xb, p[1], p[0]]] : [[xb, p[1], p[0]], [xb, q[1], q[0]], [xa, q[1], q[0]], [xa, p[1], p[0]]];
+      const quad = out ? [[xb, p[1], p[0]], [xb, q[1], q[0]], [xa, q[1], q[0]], [xa, p[1], p[0]]] : [[xa, p[1], p[0]], [xa, q[1], q[0]], [xb, q[1], q[0]], [xb, p[1], p[0]]];
       platform.push(...quad[0], ...quad[1], ...quad[2], ...quad[0], ...quad[2], ...quad[3]);
     }
     for (const [x, sgn] of [[xa, -1], [xb, 1]] as const) for (let i = 1; i + 1 < pts.length; i++) {

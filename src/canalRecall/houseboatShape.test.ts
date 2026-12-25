@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { boardingGreen } from './look/boards.js';
 import { withLooks } from './houseboatLook.js';
-import { packShape, readShape, unpackShape, volumesIn, type BoatShape } from './houseboatShape.js';
+import { packShape, readShape, settleVolumes, unpackShape, volumesIn, type BoatShape, type BoatVolume } from './houseboatShape.js';
 import { houseboatFrame, houseboatGeometry, houseboatReceipt, type Houseboat } from './houseboats.js';
 import { planGlazing, storeysOf } from './houseboatVolumes.js';
 
@@ -43,6 +43,40 @@ test('floors follow the wall, and openings stay on it without touching', () => {
   }
 });
 
+const flat = (a0: number, a1: number, h: number): BoatVolume => ({ a0, a1, b0: -1.8, b1: 1.8, eaves: h, ridge: h, roof: 'flat' });
+const said = (v: readonly BoatVolume[]) => v.map(x => [x.role, x.ridge]);
+
+test('David 2026-12-25, "are there that many two-story houseboats?": a raised part stands only where the photo shows one', () => {
+  // w266604419 on the Prinsengracht: a low boat with branches over it, drawn 5.5 m high.
+  const tree = [flat(-7.8, -5.5, 2.4), flat(-5.5, -0.3, 5.5), flat(-0.3, 4.3, 4.3), flat(4.3, 7.8, 2.3)];
+  const one = settleVolumes(tree, 15.5, 3.7, { hull: 'ship', top: 'none', end: null });
+  assert.equal(one.length, 1); assert.equal(one[0].role, 'cabin'); assert.ok(one[0].ridge < 2.6 && one[0].a1 - one[0].a0 > 15);
+  // No photo: a hump too high for a steering house stays off as well.
+  assert.ok(settleVolumes(tree, 15.5, 3.7, { hull: 'ship', top: null, end: null }).every(v => v.role === 'cabin' && v.ridge < 2.6));
+  // A steering house stands about a metre over the roof, at the end the photo shows, also where the heights missed it.
+  for (const end of [-1, 1] as const) {
+    const [cabin, helm] = settleVolumes([flat(-9, 9, 2.1)], 20, 4, { hull: 'ship', top: 'wheelhouse', end });
+    assert.equal(cabin.role, 'cabin'); assert.equal(helm.role, 'wheelhouse');
+    assert.ok(helm.ridge - cabin.ridge >= 0.9 && helm.ridge - cabin.ridge <= 1.35 && helm.a1 - helm.a0 <= 4.4 && (helm.a0 + helm.a1) * end > 0);
+  }
+  // Two floors where the photo shows them, and only there; a tall ark with a cellar keeps its height and its one floor.
+  assert.deepEqual(said(settleVolumes([flat(-7, 0, 2.8), flat(0, 7, 5.4)], 15, 5, { hull: 'flat', top: 'upper', end: 1 })), [['cabin', 2.8], ['upper', 5.4]]);
+  assert.deepEqual(said(settleVolumes([flat(-7, 0, 2.8), flat(0, 7, 5.4)], 15, 5, { hull: 'flat', top: 'none', end: null })), [['cabin', 2.8]]);
+  assert.deepEqual(said(settleVolumes([flat(-7, 7, 4.5)], 15, 5, { hull: 'flat', top: 'none', end: null })), [['cabin', 4.5]]);
+});
+
+test('what is drawn agrees with the photos from the water, boat by boat', () => {
+  const water: Record<string, { hull?: string; top?: string }> = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/water-read.json', 'utf8')).boats;
+  const n = { hull: 0, hullSame: 0, top: 0, topSame: 0 };
+  for (const b of boats) {
+    const w = water[b.id], draw = houseboatReceipt(b).draw, s = unpackShape(b.shape);
+    if (!w || !s || draw === 'hidden' || draw === 'pontoon') continue;
+    if (w.hull) { n.hull++; if ((w.hull === 'ship') === (draw !== 'ark')) n.hullSame++; }
+    if (w.top) { n.top++; const has = (r: string) => s.volumes.some(v => v.role === r); if ((has('upper') ? 'upper' : has('wheelhouse') ? 'wheelhouse' : 'none') === (w.top === 'open' ? 'none' : w.top)) n.topSame++; }
+  }
+  assert.ok(n.hull > 1850 && n.hullSame / n.hull > 0.98 && n.topSame / n.top > 0.98, JSON.stringify(n));
+});
+
 const read = (f: string) => JSON.parse(fs.readFileSync(`public/data/extracts/amsterdam/${f}`, 'utf8'));
 const boats: Houseboat[] = withLooks(read('houseboats.json').boats, read('houseboat-looks.json')), byId = new Map(boats.map(b => [b.id, b]));
 const draw = (b: Houseboat, forms = true) => houseboatGeometry(b, { lng: b.ring[0][0], lat: b.ring[0][1] }, { parts: true, look: true, forms })!;
@@ -51,11 +85,12 @@ test('David 2026-12-24, "more realistic / varied": every drawn boat has a shape,
   const drawn = boats.filter(b => !['hidden', 'pontoon'].includes(houseboatReceipt(b).draw)), shapes = drawn.map(b => unpackShape(b.shape));
   assert.ok(shapes.every(Boolean), 'a shape for each');
   assert.ok(shapes.filter(s => s!.from === 'height').length > 2500, 'nearly all measured');
-  assert.ok(shapes.filter(s => s!.volumes.length > 1).length > 1400 && shapes.filter(s => s!.volumes.some(v => v.roof === 'gable')).length > 550);
+  assert.ok(shapes.filter(s => s!.volumes.length > 1).length > 700 && shapes.filter(s => s!.volumes.some(v => v.roof === 'gable')).length > 270);
+  assert.ok(shapes.every(s => s!.volumes.every(v => v.role)), 'each settled against the photos');
   // The ten boats on the water round note 57ac4371 stand at different heights: they were 3.3 m each.
   const near = drawn.filter(b => Math.abs(b.ring[0][0] - 4.8932) < 0.002 && Math.abs(b.ring[0][1] - 52.3583) < 0.001);
   const tops = new Set(near.map(b => Math.round(Math.max(...draw(b).tris.filter(t => t.n[2] > 0.5 && t.p.some((p, k) => Math.hypot(p[0] - t.p[(k + 1) % 3][0], p[1] - t.p[(k + 1) % 3][1]) > 3)).flatMap(t => t.p.map(p => p[2]))) * 5)));
-  assert.ok(near.length >= 6 && tops.size >= near.length / 2, `${tops.size} roof heights on ${near.length} boats`);
+  assert.ok(near.length >= 6 && tops.size >= 6, `${tops.size} roof heights on ${near.length} boats`);
 });
 
 test('a drawn roof stands where it was measured; the walls use all their makes', () => {

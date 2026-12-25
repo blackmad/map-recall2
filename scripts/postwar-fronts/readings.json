@@ -151,5 +151,6 @@
   {"id":"0363100012144035","stratum":"row-1965","year":1970,"heightM":8.1,"wallM":5,"at":[4.944039,52.402716],"panoId":"recording_2025-09-24_07-56-56_00322","panoDate":"2025-09-24","usable":false},
   {"id":"0363100012146293","stratum":"row-1965","year":1979,"heightM":8,"wallM":3,"at":[4.920489,52.412825],"panoId":"recording_2025-09-15_07-36-45_00243","panoDate":"2025-09-15","face":"front","wall":"grey","balcony":"none","window":"three","band":false,"panels":true,"stairGlazing":false,"ground":"homes"},
   {"id":"0363100012163992","stratum":"row-1965","year":1977,"heightM":6.6,"wallM":7,"at":[4.99343,52.378778],"panoId":"recording_2025-09-04_10-15-58_01874","panoDate":"2025-09-04","usable":false}
- ]
+ ],
+ "alsoNone": {"note":"The neighbours of 0363100012104496 in the same block (Burgemeester De Vlugtlaan, 2025-07-02 panorama): no balcony on the street side. Outside the sample, so not in the shares.","ids":["0363100012138413","0363100012118201"]}
 }

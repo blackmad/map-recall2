@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-herengracht-14",
+ "pand": "0363100012171827",
+ "brief": "scripts/landmarks/nieuwe-herengracht-14-brief.md",
+ "signature": [
+  "entrance",
+  "roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 10.7,
+   "centre": [
+    4.903538,
+    52.365953
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 9.5,
+   "centre": [
+    4.90341,
+    52.3658245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 8.5,
+   "centre": [
+    4.9032285,
+    52.365944
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 8.4,
+   "centre": [
+    4.90345,
+    52.365986
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00143",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "stone entrance and a framed window over it, between two grooved brick strips",
+     "approxSizeM": [
+      7,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "rusticated, ribbon"
+    },
+    {
+     "id": "roof",
+     "kind": "other",
+     "where": "mansard roof with six dormers either side of a low pediment",
+     "approxSizeM": [
+      25,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track34",
+     "how": "dormer, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 7.8,
+   "centre": [
+    4.9035065,
+    52.3658965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-164",
+   "bearing": 164,
+   "lengthM": 7.8,
+   "centre": [
+    4.9032635,
+    52.365851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-343",
+   "bearing": 343,
+   "lengthM": 6.3,
+   "centre": [
+    4.903342,
+    52.3659665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-253",
+   "bearing": 253,
+   "lengthM": 5.7,
+   "centre": [
+    4.9033305,
+    52.3658365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-73",
+   "bearing": 73,
+   "lengthM": 5.7,
+   "centre": [
+    4.9034645,
+    52.3658615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-344",
+   "bearing": 344,
+   "lengthM": 4.8,
+   "centre": [
+    4.9031335,
+    52.365918
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-163",
+   "bearing": 163,
+   "lengthM": 4.7,
+   "centre": [
+    4.90317,
+    52.3658455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

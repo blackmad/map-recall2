@@ -1,7 +1,6 @@
 {
  "note": "Models with parts that hang in the air (check-floating-parts.ts): how many, and their surface. They only fall: --update lowers them. Measured 2026-12-22.",
  "models": {
-  "amsterdam-in-motion": {"parts":2,"m2":18},
   "bloemgracht-121-129": {"parts":1,"m2":47},
   "burgerziekenhuis": {"parts":2,"m2":3},
   "conservatorium": {"parts":1,"m2":4},

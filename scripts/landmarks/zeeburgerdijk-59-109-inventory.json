@@ -45,9 +45,9 @@
       2.3,
       1.2
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-16_08-26-12_00776",
-     "how": "cream slab, panel and cheeks, two dark bracket blocks; the boarding's slats not drawn"
+     "how": "cream floor on stepped brick consoles, railing of upright boards between rails"
     },
     {
      "id": "b-entrances",
@@ -69,12 +69,9 @@
       3.5,
       1.5
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-16_08-26-12_00776",
-     "skip": {
-      "reason": "temporary",
-      "note": "added in the 2023-24 renovation, flat on the roof plane"
-     }
+     "how": "dark blue panels on the free stretches of the street slopes"
     },
     {
      "id": "b-tableau",
@@ -154,9 +151,9 @@
       3,
       1.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-26_08-46-58_00224",
-     "how": "cream dormer body with a light; its four-light window as one"
+     "how": "cream dormer with a four-light window under a flat lid"
     }
    ]
   },
@@ -224,7 +221,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_08-26-12_00770",
-     "how": "pointed gable from the eaves with a brick coping and two lights cut in it"
+     "how": "shouldered brick gable with a coping and two lights cut in it"
     },
     {
      "id": "a-dormers",
@@ -234,9 +231,9 @@
       1.9,
       1.3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-16_08-26-12_00770",
-     "how": "cream dormer body with its light and a low pointed cap"
+     "how": "cream dormer with a two-light window under a flat lid"
     }
    ]
   },
@@ -359,7 +356,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_08-26-12_00791",
-     "how": "two pointed gables with brick copings and their lights, the stack 0.5 m proud rising to 13.4 m, balconies under the gables, entrance bays at each end"
+     "how": "one brick front with two shouldered gables and their lights, the stack 0.35 m proud rising to 13.7 m, balconies, entrance bays at each end"
     }
    ]
   },
