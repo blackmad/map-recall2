@@ -1,5 +1,5 @@
 {
-  "toolchain": "a542837892e023c542764225d8060f433df89b9cb3182fa0d2e44762fc699dab",
+  "toolchain": "10ee1b5a8002cdd9a5bc6a348782f6fa65e6422186e9b2f46e33d40c62e20429",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -900,6 +900,7 @@
     "montessori-lyceum-hobbemakade": "9d8470dd193df82a63771619910a771d8fb6615cc98cbc42fb71283b39e80eb2",
     "montessorischool-de-eilanden": "998cf1a0fb43c6f4c61ae6938a43d7e84c049c05a5ac75e9310d4498791f46ef",
     "monument-indie-nederland": "8379e01f07037c3236cb9e6625094d7c524b41feb7eaac75e361aaa8366db330",
+    "mor-sharbil-church": "31f210f7c67afec587a0d33bda9015078cf22712ed2bf4e46a28886582199a18",
     "morgan-mees": "66094026e3955ea9cd37cc2529e61a44ed58f392672af609347abbfaae085724",
     "motorkade-1": "bc2967e76151b984f19ea02bfcc71d3befc0aca9b26965564ec584efcc9265e2",
     "moulin-rouge-amsterdam": "d1e61d5a7d295b0cc924e1d76ac910ddbc59eb1ba393334fb1f1692804ca9c1a",
