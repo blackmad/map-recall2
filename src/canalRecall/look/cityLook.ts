@@ -509,7 +509,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
-    // A model's own panes (landmarks/modelPanes.ts, `?softGlass`): glass without the `pane` attribute reads width 0.
+    // A model's own panes (landmarks/modelPanes.ts, `?softGlass=0` off): glass without the `pane` attribute reads width 0.
     if (SOFT_GLASS && v.kind === 'slot' && glassCoherentOn(v)) d.CITY_PANES = '';
     return { ...d, ...highlightDefines() };
   }
@@ -569,7 +569,7 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * PANE_NONE). The derivatives are taken before the glass branch, in uniform control flow (inside a non-uniform branch
  * they are undefined by spec).
  */
-/** A model's own panes: the pixel's place on its pane, with the window's hash for both the window and the house (`?softGlass`; off, no text). */
+/** A model's own panes: the pixel's place on its pane, with the window's hash for both the window and the house (`?softGlass=0`: no text). */
 const PANES_FRAGMENT = SOFT_GLASS ? /* glsl */ `
 #ifdef CITY_PANES
   if (vPane.z > 0.004) {
@@ -662,7 +662,7 @@ float cityGrain(vec3 cell) {
  * materials of the `swap` variant (CITY_SWAP) carry it; every other program is byte-identical.
  */
 export const SWAP_SLOTS = 32;
-/** A model's own panes (landmarks/modelPanes.ts), `?softGlass` only: off, no text. */
+/** A model's own panes (landmarks/modelPanes.ts); `?softGlass=0`: no text. */
 const PANES_VERTEX_DECLS = SOFT_GLASS ? '\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif' : '';
 const PANES_VERTEX = SOFT_GLASS ? '\n#ifdef CITY_PANES\n  vPane = pane;\n#endif' : '';
 const SWAP_VERTEX_DECLS = /* glsl */ `

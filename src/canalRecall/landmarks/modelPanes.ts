@@ -1,5 +1,5 @@
 /**
- * Panes on hand-made models (trial `?softGlass`, look/clearWindows.ts). A model's glass has no window table, so the glass view
+ * Panes on hand-made models (`?softGlass=0` off, look/clearWindows.ts). A model's glass has no window table, so the glass view
  * drew every window of a house as the same flat dark sheet: no blind, no curtain, no difference between two panes. Here each
  * opening gets its own place in the shader: a connected piece of flat upright glass is one pane, and its vertices carry where
  * on the pane they stand, how wide it is and a hash of its own. The bars stand before the glass, so one opening is one piece.
@@ -55,7 +55,7 @@ export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>
   return out;
 }
 
-/** Give a dressed model's glass its `pane` attribute (glTF: y up, metres); off the trial nothing changes. */
+/** Give a dressed model's glass its `pane` attribute (glTF: y up, metres); with the darker glass nothing changes. */
 export function preparePanes(THREE: any, root: any): number {
   if (!SOFT_GLASS || !root.userData.recipeLook) return 0;
   root.updateWorldMatrix(true, true);

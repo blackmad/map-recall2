@@ -40,25 +40,21 @@ export const REVEAL = CLEAR_WINDOWS
   : { shareX: 0.10, maxX: 10, shareY: 0.10, maxY: 14, near: 0.58, far: 0.82, soffit: 0.40 };
 
 /**
- * Lighter glass on trial (2026-12-25, David on four fronts: "looks a bit heavy"). Beside the street photos the clear panes went
- * too far: nearly black, where the photos show a pale grey-blue with the sky in it. `?softGlass=1` goes part of the way back,
- * `?softGlass=2` further; frames, blinds and curtains stay, and a hand-made model's panes get them too (landmarks/modelPanes.ts). Off by default: David picks from the pictures.
+ * Lighter glass (2026-12-25, David on four fronts: "looks a bit heavy"). Beside the street photos the clear panes went too far:
+ * nearly black, where the photos show a grey-blue with the sky in it. This goes part of the way back; frames, blinds and
+ * curtains stay, and a hand-made model's panes get them too (landmarks/modelPanes.ts). David picked this level from pictures
+ * of all four; a lighter one turned foggy on ordinary streets. `?softGlass=0` draws the darker glass; off with the clear windows.
  */
-export type SoftGlass = 0 | 1 | 2;
-export function softGlassLevel(search?: string): SoftGlass {
+export function softGlassOn(search?: string): boolean {
   try {
-    const q = search ?? (globalThis as FlagGlobals).location?.search, v = q ? new URLSearchParams(q).get('softGlass') : null;
-    return v === '1' ? 1 : v === '2' ? 2 : 0;
-  } catch { return 0; }
+    const q = search ?? (globalThis as FlagGlobals).location?.search;
+    return clearWindowsOn(search) && (q ? new URLSearchParams(q).get('softGlass') : null) !== '0';
+  } catch { return true; }
 }
-export const SOFT_GLASS = softGlassLevel();
+export const SOFT_GLASS = softGlassOn();
 /** The widest pane a model's `pane` attribute can say (landmarks/modelPanes.ts), metres; a wider sheet keeps the plain view. */
 export const PANE_MAX_M = 6;
-const SOFT_VIEW = [
-  {},
-  { interior: '#2a3037', rowTone: '#767d85', reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 },
-  { interior: '#343b43', rowTone: '#8a9199', reflMin: 0.5, lift: 0.3, coveredUpper: 0.45, coveredGround: 0.45 },
-] as const;
+const SOFT_VIEW = { interior: '#2a3037', rowTone: '#767d85', reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 } as const;
 
 /** What changes in the coherent glass (glassReflect.ts GLASS_VIEW_COHERENT). */
 export const CLEAR_GLASS = {
@@ -66,17 +62,15 @@ export const CLEAR_GLASS = {
   lift: 0.36, liftJitter: 0.06, skyBlend: 0.16, rowAmp: 0.55,
   curtain: '#bdb9b1', roller: '#c0bcb4', net: '#c4c1ba', netCover: 0.58,
   depart: 0.2, fullVenetian: 0.1, fullRoller: 0, parted: 1, kindsPlain: [0.5, 0.62], kindsMuntin: [0.35, 0.5], foldDepth: [0.12, 0.26],
-  ...(SOFT_VIEW[SOFT_GLASS] as object),
+  ...(SOFT_GLASS ? SOFT_VIEW as object : {}),
 } as const;
 
 export type GlassPiece = { x0: number; x1: number; z0: number; z1: number; hex: string };
 /** The flat glass of a described row's own windows (row-glazing, row-sash): one teal for a whole street before. */
-const ROW_PANES = [
-  { pane: ['#262d36', '#2c3540', '#343f4b'], light: ['#3d4a59', '#4a5a6b', '#5b6d80'] },
-  { pane: ['#465059', '#4e5964', '#58646f'], light: ['#66737f', '#73818e', '#82919f'] },
-  { pane: ['#66717b', '#707c87', '#7b8893'], light: ['#8794a0', '#93a1ad', '#a0aebb'] },
-] as const;
-const ROW_CLEAR = { ...ROW_PANES[SOFT_GLASS], cloth: '#dad6cc', blind: '#d3cfc5', curtained: 0.34, blinded: 0.52 } as const;
+const ROW_PANES = SOFT_GLASS
+  ? { pane: ['#465059', '#4e5964', '#58646f'], light: ['#66737f', '#73818e', '#82919f'] } as const
+  : { pane: ['#262d36', '#2c3540', '#343f4b'], light: ['#3d4a59', '#4a5a6b', '#5b6d80'] } as const;
+const ROW_CLEAR = { ...ROW_PANES, cloth: '#dad6cc', blind: '#d3cfc5', curtained: 0.34, blinded: 0.52 } as const;
 /**
  * One window's glass as side-by-side pieces: dark panes under a lighter top light, and behind one window in two a pair of
  * drawn-back curtains or a half-lowered blind. `t`, `t2` in [0, 1) are the window's own; `split` is the foot of the top light.
