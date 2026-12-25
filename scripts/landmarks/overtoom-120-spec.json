@@ -1,0 +1,22 @@
+{
+  "id": "overtoom-120",
+  "pand": "0363100012089314",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Overtoom 120 and on; 16 verblijfsobjecten in the BAG",
+    "bouwjaar": 1927,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Hotel Abba and Albert Heijn lettered on the panoramas of 2025-07-31"
+  },
+  "streetNAP": -0.1,
+  "partyWallBearings": [
+    248,
+    68,
+    338
+  ],
+  "partyWallNote": "Both ends of the Overtoom front and both sides of the house behind adjoin their neighbours. 338 is the back wall of the low supermarket hall, on the plot line inside the closed block: no photo shows it, so it is left plain rather than given invented windows.",
+  "zeroAt": [
+    4.87462,
+    52.3627
+  ]
+}

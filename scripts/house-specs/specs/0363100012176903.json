@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "pandId": "0363100012176903",
+ "design": {
+  "fronts": [
+   {
+    "storeys": 5,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   }
+  ],
+  "palette": {
+   "wallMaterial": "brick",
+   "brick": "#4d3d34"
+  },
+  "notes": [
+   "house-rows prinseneiland-5-25: series prinseneiland-5-25/s1"
+  ]
+ },
+ "provenance": {
+  "fronts/0/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama recording_2025-06-17_11-17-15_00653 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/wallMaterial": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/brick": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallFamily": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallJudged": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "notes": {
+   "source": "default",
+   "confidence": 0.3,
+   "ref": "house-rows prinseneiland-5-25",
+   "at": "2026-12-22"
+  }
+ },
+ "address": "Prinseneiland 5",
+ "facts": {
+  "wallFamily": "brown",
+  "wallJudged": {
+   "v": 1,
+   "source": "judged",
+   "family": "dark-brown-brick",
+   "hex": "#4d3d34",
+   "by": "neighbours",
+   "why": "house-rows series prinseneiland-5-25/s1: reviewed (Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0) (2026-12-19))",
+   "ruling": "user 2026-11-14: judge colour from neighbours and brick knowledge, not exact samples",
+   "year": 1851
+  }
+ },
+ "schemaLimits": [
+  {
+   "component": "gable",
+   "what": "small round oculus in the spout gable above the top loading door; crownProfile draws rectangular or arched attic lights only"
+  }
+ ]
+}

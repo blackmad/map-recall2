@@ -1,0 +1,22 @@
+{
+  "id": "willem-de-zwijgerlaan-17",
+  "pand": "0363100012104696",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Willem de Zwijgerlaan 17 and on, Admiraal de Ruijterweg; 23 verblijfsobjecten in the BAG",
+    "bouwjaar": 1926,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "Cafe Treffers is lettered and the supermarket open on the panoramas of 2025-07-31; both are in the shop list (Himalaya, Treffers); no newer proof found"
+  },
+  "streetNAP": 0.9,
+  "partyWallBearings": [
+    1,
+    288,
+    272
+  ],
+  "partyWallNote": "The north end adjoins the next block and the west side the neighbour on the Willem de Zwijgerlaan.",
+  "zeroAt": [
+    4.86305,
+    52.37098
+  ]
+}

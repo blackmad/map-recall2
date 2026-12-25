@@ -56,6 +56,7 @@ import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRange
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
+import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
@@ -1004,7 +1005,7 @@ export class SignatureLandmarks {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
+      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed, spec)), onError); else onLoaded(this._shade(gltf, spec)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
     }
   }
 
@@ -1135,8 +1136,10 @@ export class SignatureLandmarks {
    * was a hotspot computed for an eye inside the building. Runs once per
    * decoded GLB (a shared mesh's master, before it is cloned).
    */
-  _shade(gltf) {
+  /** `spec`: a hand-built model of its own (not a street chunk, whose houses are placed one by one): its walls run on into the ground (modelFoot.ts). */
+  _shade(gltf, spec) {
     normaliseLandmarkMaterials(THREE, gltf.scene);
+    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
     return gltf;
   }
 
@@ -1474,6 +1477,8 @@ export class SignatureLandmarks {
   _add(spec, imported, map, url, level = 'full') {
     (this._arrivedAt ??= new Map()).set(spec.id, performance.now());
     const bounds = new THREE.Box3().setFromObject(imported);
+    // It stands by its floor, not by the end of the foot that runs on into the ground (modelFoot.ts).
+    bounds.min.y = standingMinY(imported, bounds.min.y);
     const min = bounds.min;
     const max = bounds.max;
     const placement = placementFor(spec, {
@@ -2005,7 +2010,7 @@ export class SignatureLandmarks {
     const done = () => { if (generation === this._generation) { entry.levelLoading = false; this._lodLoads--; } };
     this._loader.load(url, gltf => {
       if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(gltf.scene); done(); return; }
-      const scene = this._shade(this._dressLevel(gltf, spec)).scene;
+      const scene = this._shade(this._dressLevel(gltf, spec), spec).scene;
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);

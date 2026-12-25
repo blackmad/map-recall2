@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "binnenkant-43-50",
+ "pand": "0363100012181921",
+ "brief": "scripts/landmarks/binnenkant-43-50-brief.md",
+ "signature": [
+  "bell",
+  "timber",
+  "consoles",
+  "stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 4.5,
+   "centre": [
+    4.906063,
+    52.3729905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-311",
+   "bearing": 311,
+   "lengthM": 3.4,
+   "centre": [
+    4.905965,
+    52.3729265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 3.1,
+   "centre": [
+    4.905818,
+    52.3728325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03968",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "bell",
+     "kind": "other",
+     "where": "48: slate-grey bell gable over an old wooden front with two doors",
+     "approxSizeM": [
+      6.3,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track09",
+     "how": "bellGable"
+    },
+    {
+     "id": "timber",
+     "kind": "other",
+     "where": "49: black brick with white bands under a wide timber gable on brackets",
+     "approxSizeM": [
+      6.3,
+      17.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track09",
+     "how": "ribbon, poly, archBand"
+    },
+    {
+     "id": "consoles",
+     "kind": "other",
+     "where": "47: dark brick over a cream rusticated ground floor, a high cornice on consoles",
+     "approxSizeM": [
+      6.3,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track09",
+     "how": "entablature"
+    },
+    {
+     "id": "stoops",
+     "kind": "other",
+     "where": "stoops with iron rails before the doors",
+     "approxSizeM": [
+      44,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track09",
+     "how": "stoop"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

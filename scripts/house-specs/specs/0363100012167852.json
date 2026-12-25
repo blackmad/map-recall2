@@ -1,0 +1,322 @@
+{
+ "schemaVersion": 1,
+ "pandId": "0363100012167852",
+ "design": {
+  "fronts": [
+   {
+    "share": 0.2,
+    "storeys": 4,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   },
+   {
+    "share": 0.2,
+    "storeys": 4,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   },
+   {
+    "share": 0.2,
+    "storeys": 4,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   },
+   {
+    "share": 0.2,
+    "storeys": 4,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   },
+   {
+    "share": 0.2,
+    "storeys": 4,
+    "bays": 3,
+    "gable": "spout",
+    "windows": "casement",
+    "windowSurround": "sill",
+    "roofStorey": "none"
+   }
+  ],
+  "palette": {
+   "wallMaterial": "brick",
+   "brick": "#362a24"
+  },
+  "notes": [
+   "house-rows prinseneiland-63-83: series prinseneiland-63-83/s1, prinseneiland-63-83/s2, prinseneiland-63-83/s3, prinseneiland-63-83/s4, prinseneiland-63-83/s5"
+  ]
+ },
+ "provenance": {
+  "fronts/0/share": {
+   "source": "vision-judge",
+   "confidence": 0.6,
+   "ref": "house-rows: 0363100012167852: the front's span of the pand wall (0-0.2)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0) (2026-12-20)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/0/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/share": {
+   "source": "vision-judge",
+   "confidence": 0.6,
+   "ref": "house-rows: 0363100012167852: the front's span of the pand wall (0.2-0.4)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0) (2026-12-20)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/1/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/share": {
+   "source": "vision-judge",
+   "confidence": 0.6,
+   "ref": "house-rows: 0363100012167852: the front's span of the pand wall (0.4-0.6)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0) (2026-12-20)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/2/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/share": {
+   "source": "vision-judge",
+   "confidence": 0.6,
+   "ref": "house-rows: 0363100012167852: the front's span of the pand wall (0.6-0.8)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0) (2026-12-20)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/3/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/share": {
+   "source": "vision-judge",
+   "confidence": 0.6,
+   "ref": "house-rows: 0363100012167852: the front's span of the pand wall (0.8-1)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/storeys": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas TMX7316010203-001182_pano_0000_001038 (2019-05-14) & b_20241216_0911_Track50_Sphere_00006 (2024-12-16, CC BY 4.0) (2026-12-20)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/bays": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/gable": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/windows": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/windowSurround": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "fronts/4/roofStorey": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panoramas b_20241216_0911_Track50_Sphere_00006 (2024-12-16) & recording_2025-06-17_11-17-15_00699 (2025-06-17, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/wallMaterial": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "palette/brick": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallFamily": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "facts/wallJudged": {
+   "source": "reviewed",
+   "confidence": 0.9,
+   "ref": "house-rows: Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19)",
+   "at": "2026-12-22"
+  },
+  "notes": {
+   "source": "default",
+   "confidence": 0.3,
+   "ref": "house-rows prinseneiland-63-83",
+   "at": "2026-12-22"
+  }
+ },
+ "address": "Prinseneiland 63-69",
+ "facts": {
+  "wallFamily": "brown",
+  "wallJudged": {
+   "v": 1,
+   "source": "judged",
+   "family": "dark-brown-brick",
+   "hex": "#362a24",
+   "by": "neighbours",
+   "why": "house-rows series prinseneiland-63-83/s1: reviewed (Gemeente Amsterdam panorama TMX7316010203-001182_pano_0000_001038 (2019-05-14, CC BY 4.0) (2026-12-19))",
+   "ruling": "user 2026-11-14: judge colour from neighbours and brick knowledge, not exact samples",
+   "year": 1650
+  }
+ },
+ "schemaLimits": [
+  {
+   "component": "signage",
+   "what": "painted white warehouse names on shutters and lintels (MARS, BROEK IN WATERLAND, VIS, VREDE); house rows do not draw per-warehouse lettering"
+  }
+ ]
+}

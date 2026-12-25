@@ -145,13 +145,16 @@ test('container clusters stand in one straight row, plates apart, fronts one way
 });
 
 test('furniture stands on the pavement planes, not under them (user 2026-11-07: plates "still sunk a bit")', async () => {
-  const { RIDE_BASE_LIFT_M, RIDE_PLATE_SKIRT_M, rideModel } = await import('./models.ts');
+  const { RIDE_BASE_LIFT_M, RIDE_FOOT_M, RIDE_PLATE_SKIRT_M, rideModel } = await import('./models.ts');
   const { SIDEWALK_TOP, DRAPE_TOL, ROAD_LIFT } = await import('../ownGround/roadSurfaces.ts');
   const plateTop = RIDE_BASE_LIFT_M + DIMENSIONS.container.plateH;
   assert.ok(plateTop > SIDEWALK_TOP + DRAPE_TOL.foot.float, `plate top ${plateTop} over the highest pavement plane`);
   assert.ok(RIDE_BASE_LIFT_M - RIDE_PLATE_SKIRT_M < ROAD_LIFT.parking, 'the skirt reaches below a parking-strip plane');
   for (const id of ['container', 'container-rest', 'container-glas', 'container-papier'] as const) assert.equal(rideModel(id).triangles, FURNITURE_MODELS[id]().triangles + 8, id);
   assert.equal(rideModel('lamp-pole').triangles, FURNITURE_MODELS['lamp-pole']().triangles);
+  const foot = rideModel('lamp-pole').positions.filter((_, k) => k % 3 === 2).reduce((a, b) => Math.min(a, b));
+  assert.ok(RIDE_BASE_LIFT_M + foot < ROAD_LIFT.carriage, 'a lamp post on a flush verge stands in the grass');
+  assert.equal(+foot.toFixed(3), -RIDE_FOOT_M);
 });
 
 test('krul urinal: sheet half a metre off the floor to 2.03 m, end posts 0.22 m proud, footprint inside its pad', () => {

@@ -6,4 +6,5 @@ export interface SeamTearSpot { id: string; what: string; notes: string[]; lng: 
 
 export const SEAM_TEAR_SPOTS: readonly SeamTearSpot[] = [
   { id: 'vossiusstraat-vondelpark', what: 'Vossiusstraat by the Vondelpark: pale slivers along the seam of a lamp-post slab and the brick road, white wedges across the grass ("so many little tears in the ground")', notes: ['0497d907'], lng: 4.87576, lat: 52.35952, r: 60, maxM2: 0.11 },
+  { id: 'dickenslaan-crossing-strip', what: 'Dickenslaan (Gein): a sky-blue band under the pavement where a crossing strip is drawn as clinkers; a seam that starts and ends at a kerb was read as closed (2026-12-22, 2.38 m2 before)', notes: [], lng: 4.94575, lat: 52.32378, r: 60, maxM2: 0.05 },
 ];

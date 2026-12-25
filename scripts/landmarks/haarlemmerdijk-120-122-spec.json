@@ -1,0 +1,37 @@
+{
+ "id": "haarlemmerdijk-120-122",
+ "name": "Haarlemmerdijk 120-122",
+ "heightMetres": 13,
+ "galleryView": {
+  "yawDeg": 250,
+  "pitchDeg": 10
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012176654 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176654 Haarlemmerdijk 122; 0363100012176569 Haarlemmerdijk 120 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6a4b3f",
+  "pink": "#5f463c",
+  "green": "#2f5a3c",
+  "ochre": "#d9b876",
+  "greyBrick": "#6d6c6a"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 120-122",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-55-61",
+ "pand": "0363100012177587",
+ "brief": "scripts/landmarks/haarlemmerdijk-55-61-brief.md",
+ "signature": [
+  "h59-gable",
+  "h61-gable",
+  "h57-window"
+ ],
+ "walls": [
+  {
+   "tag": "w01-314",
+   "bearing": 314,
+   "lengthM": 6,
+   "centre": [
+    4.8875175,
+    52.3822155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_02380",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "h61-side",
+     "kind": "other",
+     "where": "61: white plaster side wall with six windows, two stoops and the oak front round the corner",
+     "approxSizeM": [
+      14.5,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_02380",
+     "how": "front n313, stoop"
+    }
+   ],
+   "note": "the white side of 61 on the side street; the rear courts are inferred"
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 5.6,
+   "centre": [
+    4.887517,
+    52.3821785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 5.6,
+   "centre": [
+    4.8877135,
+    52.382305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00691",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h59-gable",
+     "kind": "other",
+     "where": "59: bell gable painted dark grey, scrolled feet, loft light and hoist beam",
+     "approxSizeM": [
+      2.8,
+      12.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00639",
+     "how": "bellGable"
+    },
+    {
+     "id": "h61-gable",
+     "kind": "other",
+     "where": "61: black spout gable over an oak cafe front",
+     "approxSizeM": [
+      7.1,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00639",
+     "how": "gableFace"
+    },
+    {
+     "id": "h57-window",
+     "kind": "other",
+     "where": "57: one white window wall over two floors in orange brick",
+     "approxSizeM": [
+      4.3,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00639",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

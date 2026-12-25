@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "dam-15",
+ "pand": "0363100012179138",
+ "brief": "scripts/landmarks/dam-15-brief.md",
+ "signature": [
+  "corner",
+  "heads",
+  "cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 7,
+   "centre": [
+    4.894145,
+    52.372498
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01111",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "rounded corner with bent windows on every floor",
+     "approxSizeM": [
+      1.4,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track26_Sphere_00003",
+     "how": "roundCorner"
+    },
+    {
+     "id": "heads",
+     "kind": "other",
+     "where": "tall windows under moulded heads with a carved leaf, dark sills, two iron balconies",
+     "approxSizeM": [
+      7,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track26_Sphere_00003",
+     "how": "slab, leafOver, ironRail"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep moulded cornice over a row of low attic windows",
+     "approxSizeM": [
+      11.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track26_Sphere_00003",
+     "how": "entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w02-296",
+   "bearing": 296,
+   "lengthM": 3.1,
+   "centre": [
+    4.894107,
+    52.3725395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

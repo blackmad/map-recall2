@@ -79,6 +79,7 @@ class GameRouteRuntime {
     };
     this._overlay.callbacks.onPauseAction = (id) => { if (this.state === GameState.PAUSED) this._runPauseAction(id); };
     this._overlay.callbacks.onDeliveryHelp = () => { if (this._delivery) this._deliveryHelp(); };
+    this._overlay.callbacks.onShopClose = () => this._clearLandmarkNotice();
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';

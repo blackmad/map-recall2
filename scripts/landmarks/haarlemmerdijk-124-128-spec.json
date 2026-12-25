@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerdijk-124-128",
+ "name": "Haarlemmerdijk 124-128",
+ "heightMetres": 16.4,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 10
+ },
+ "bagYear": 1913,
+ "surveyedSource": "BAG pand 0363100012176572 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012176572 Haarlemmerdijk 128; 0363100012176573 Haarlemmerdijk 126; 0363100012176574 Haarlemmerdijk 124 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#a07f52",
+  "pink": "#5d4a42",
+  "red": "#75483a",
+  "brick": "#8b2027",
+  "sandstone": "#e4e1d8",
+  "blue": "#76869a"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 124-128",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313
+ ]
+}

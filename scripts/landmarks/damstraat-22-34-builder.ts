@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
-import {cells, faceWindow, front, pair, windowKinds} from './canal-monument-row-kit';
+import {cells, faceWindow, front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {corniceRun, garland, gableFace} from './canal-gables';
 import {cantedBayOn, facetFrame} from './canted-bay-kit';
 import {cantedBayFacets} from '../../src/canalRecall/landmarks/cantedBay';
@@ -114,9 +114,16 @@ export function buildDamstraat2234(_w: number, _d: number, b: BuildingTools) {
     longBand(t, F, 0, F.len, 14.35, 14.55, 0.72, C.iron); corniceRun(t, F.f, 0.0, F.len, 14.55, 0.5, 0.92, C.iron); dormer(t, F, 2.88, 15.05, 1.5, 0.95, {trim: C.iron, frame: C.white, dark: C.dark}, {flat: true, out: 0.0}); drawHoistBeam(t, F, 2.88, 15.75, {c: C.iron, reach: 1.7, out: 0.14});
   });
 
+  // ---- 22 on the Pieter Jacobszdwarsstraat: white painted brick, one row of windows behind the black shop door, the low rear wing
+  const S = line(q.P(37.9, 0), q.P(37.9, -20)), side22: [number, [number, number]][] = [...[pair(4.6, 6.4), pair(7.8, 9.6), pair(11.0, 12.7)].map((y): [number, [number, number]] => [7.2, y]), ...[10.2, 12.6, 15.0, 17.4].flatMap(s => [pair(4.6, 6.3), pair(7.4, 9.0)].map((y): [number, [number, number]] => [s, y]))];
+  const f22s = front('w297', S, [[99, C.paint]], [...side22.map(([s, y]) => at(s, 0.95, y, SASHD(2, 2))), at(1.9, 1.6, [0.14, 3.0], SASHD(2, 1)), ...[4.7, 11.6, 15.4, 18.0].map(s => at(s, 1.5, [0.9, 3.0], SASHD(2, 1)))], (t, F) => {
+    for (const [s, y] of side22) slab(t, F.f, s, y[0] - 0.12, 1.12, 0.1, 0.12, C.iron, 0); for (const s of [1.9, 4.7, 11.6, 15.4, 18.0]) slab(t, F.f, s, 3.06, 1.76, 0.2, 0.1, C.iron, 0);
+    longBand(t, F, 0, F.len, 4.1, 4.24, 0.1, C.white); longBand(t, F, 0, 8.6, 14.5, 14.9, 0.4, C.iron); slab(t, F.f, 0.24, 0.02, 0.46, 4.0, 0.12, C.iron, 0);
+  });
+
   // the pand of 22 and 24 splits where the fronts meet
   const all = rings[5]; rings[5] = q.settle([all[0], cut, back, ...all.slice(-3)]); rings.push(q.settle([cut, all[1], ...all.slice(2, -3), back]));
   raiseRow(b, raw, q, rings, {
-    0: {depth: 9, eaves: 13.1, ridge: 13.7, run: 3}, 1: {depth: 9, eaves: 14.1, ridge: 16.8, run: 4}, 2: {depth: 8, eaves: 14.6, ridge: 16.9, run: 4}, 3: {depth: 11, eaves: 14.75, ridge: 16.4, run: 4}, 4: {depth: 8, eaves: 11.65, ridge: 13.4, run: 3.5}, 5: {depth: 8.5, eaves: 15.9, ridge: 16.4, run: 3}, 6: {depth: 9, eaves: 14.95, ridge: 16.2, run: 3.5},
-  }, {walls: [C.b34, C.b32, C.b30, C.b28, C.b26, C.glazed, C.paint], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.iron, 'gold', 'gold', C.b34, C.iron, C.iron, C.iron]}, [f34, f32, f30, f28, f26, f24, f22], [L0]);
+    0: {depth: 9, eaves: 13.1, ridge: 13.7, run: 3}, 1: {depth: 9, eaves: 14.1, ridge: 16.8, run: 4}, 2: {depth: 8, eaves: 14.6, ridge: 16.9, run: 4}, 3: {depth: 11, eaves: 14.75, ridge: 16.4, run: 4}, 4: {depth: 8, eaves: 11.65, ridge: 13.4, run: 3.5}, 5: {depth: 8.5, eaves: 15.9, ridge: 16.4, run: 3}, 6: {depth: 9, eaves: 14.95, ridge: 16.2, run: 3.5, rear: 10.4},
+  }, {walls: [C.b34, C.b32, C.b30, C.b28, C.b26, C.glazed, C.paint], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.iron, 'gold', 'gold', C.b34, C.iron, C.iron, C.iron, null]}, [f34, f32, f30, f28, f26, f24, f22, f22s], [L0, S]);
 }
