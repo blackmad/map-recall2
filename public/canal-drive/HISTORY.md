@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## HEMA on the Ferdinand Bolstraat, two blocks on the Bos en Lommerweg (2026-12-23)
+
+- **Ferdinand Bolstraat 93** (0363100012233666, 1938, `ferdinand-bolstraat-93-builder.ts`): the canopy curves round the cut-off corner. Its depth comes
+  from two panoramas, 8 and 11 m away.
+- **Bos en Lommerweg 357 and 369** (0363100012078174 and 0363100012130909, 1956): one design, drawn once in `bos-en-lommerweg-kit.ts`. Block 357 has the
+  health centre and an open passage under a glazed link that stands a metre back.
+- **A shop's room stopped floating in its porch.** One shared room behind all windows also spanned entrances that stand more than a metre back, so
+  its goods hung in the porch. `roomsOfSlots` leaves such entrances out of the span, for every shop in the city.
+- **An empty shop took its neighbour's goods.** A unit without a word counted as the building's own business, so an empty front beside a bakery drew the
+  bakery again. A unit of type `vacant` never does now: it shows an empty room and TE HUUR.
+- **Blank wall count.** The lining behind a live shopfront counted as a blank wall. `findBlankWalls` skips a wall that is mostly such lining.
+- Inferred: the court side of the HEMA; windows behind trees on the car park side of the Bos en Lommerweg, the inside of the passage. Shops as lettered in
+  June 2025.
 ## Windows that belong to their house (2026-12-23)
 
 - **David on the Potvisstraat: "windows weird here".** Three causes. Homes of 1985-2004 took their design per house, so one

@@ -351,6 +351,106 @@
     },
     {
       "date": "2026-12-23",
+      "title": "Two shop blocks on the Bos en Lommerweg",
+      "text": "Two long blocks from 1956 on the Bos en Lommerweg now have their real buildings: shops in dark brick, wide strips of windows above them, small balconies and yellow stairs at the back, and an open passage between the shops and the health centre.",
+      "where": [
+        4.84153,
+        52.37795
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-lommerweg-east-before.jpg",
+          "alt": "A plain brown brick block",
+          "caption": "The east end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-east-after.jpg",
+          "alt": "Black balconies over a white street floor with orange strips",
+          "caption": "The east end — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-passage-before.jpg",
+          "alt": "A brown brick wall with house doors",
+          "caption": "By the passage — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.14,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-passage-after.jpg",
+          "alt": "An open passage under glazed floors, a chemist beside it",
+          "caption": "By the passage — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-west-before.jpg",
+          "alt": "Brown brick with a red shopfront",
+          "caption": "The west end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-west-after.jpg",
+          "alt": "Wide windows over dark brick shops",
+          "caption": "The west end — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-back-before.jpg",
+          "alt": "Shop windows on a brown brick wall",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-back-after.jpg",
+          "alt": "White shop backs with yellow stairs and small balconies",
+          "caption": "The back — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The HEMA on the Ferdinand Bolstraat",
+      "text": "The HEMA on the corner of the Eerste Jan van der Heijdenstraat has its real building from 1938: grey brick, white panels, windows that turn the corner and a white canopy that curves round it, with the red letters above.",
+      "where": [
+        4.89114,
+        52.35369
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-corner-before.jpg",
+          "alt": "A plain brick corner",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-corner-after.jpg",
+          "alt": "Grey brick, a curved white canopy and red HEMA letters",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-street-before.jpg",
+          "alt": "A plain brick front",
+          "caption": "Ferdinand Bolstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-street-after.jpg",
+          "alt": "White panels between bands of grey brick over the shop windows",
+          "caption": "Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-side-before.jpg",
+          "alt": "A plain brick side",
+          "caption": "Eerste Jan van der Heijdenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-side-after.jpg",
+          "alt": "The canopy and the shop windows going on into the side street",
+          "caption": "Eerste Jan van der Heijdenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The RAI's white halls",
       "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
       "where": [

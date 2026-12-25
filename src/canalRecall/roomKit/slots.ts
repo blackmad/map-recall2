@@ -119,7 +119,10 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
       const from = last ? Math.max(...run.map(q => q.c[1])) : 0, gap = last ? b.c[0] - from : 0;
       if (gap > ROOM_MERGE_GAP_M && !(gap <= BAY_MERGE_GAP_M && b.s.id.endsWith(':bay') && oneShopOn() && !slots.some(o => {
         // Another shop's bay between the two: the room can't run past it.
-        if (o.id !== b.s.id || o.key === b.s.key || o.e.nx * e.nx + o.e.ny * e.ny < 0.9 || Math.abs((o.e.x0 - e.x0) * e.nx + (o.e.y0 - e.y0) * e.ny) > 1) return false;
+        if (o.id !== b.s.id || o.e.nx * e.nx + o.e.ny * e.ny < 0.9) return false;
+        // ...nor through its own entrances where they stand further back than a step (HEMA, Ferdinand Bolstraat 93: 1.5 m).
+        const out = (o.e.x0 - e.x0) * e.nx + (o.e.y0 - e.y0) * e.ny;
+        if (o.key === b.s.key ? out >= -BAY_STEP_M : Math.abs(out) > 1) return false;
         const m = along(o, (o.c0 + o.c1) / 2); return m > from && m < b.c[0];
       }))) flush();
       run.push(b);

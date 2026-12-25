@@ -7,13 +7,13 @@
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
-      "updatedAt": "2026-12-22T22:22:51.131Z",
-      "version": "a33a3d7d69096002",
+      "updatedAt": "2026-12-25T01:03:23.480Z",
+      "version": "0a96106df36ba5d5",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod2": {
-      "updatedAt": "2026-12-22T22:23:11.115Z",
-      "version": "08c075edcbd3aa2f",
+      "updatedAt": "2026-12-25T01:03:23.480Z",
+      "version": "97dfb17dfe13cb57",
       "dateSource": "asset-update"
     },
     "academie-theater-dans": {
@@ -47,13 +47,13 @@
       "dateSource": "asset-update"
     },
     "adam-tower": {
-      "updatedAt": "2026-12-23T02:44:56.390Z",
-      "version": "0e77da7e3af53a3a",
+      "updatedAt": "2026-12-25T01:03:23.532Z",
+      "version": "fefecb273b40499b",
       "dateSource": "asset-update"
     },
     "adam-tower.lod1": {
-      "updatedAt": "2026-12-23T03:08:14.344Z",
-      "version": "fd726b2caed66b79",
+      "updatedAt": "2026-12-25T01:03:23.532Z",
+      "version": "7868e08b4a3c7b2a",
       "dateSource": "asset-update"
     },
     "adam-tower.lod2": {
@@ -1374,6 +1374,36 @@
     "bos-en-lommerplein-kantoor.lod2": {
       "updatedAt": "2026-12-06T17:54:53.956Z",
       "version": "42608b592d1f1915",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-357": {
+      "updatedAt": "2026-12-23T06:58:52.299Z",
+      "version": "4518d133d8c7e827",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-357.lod1": {
+      "updatedAt": "2026-12-25T01:02:52.304Z",
+      "version": "338a734f492dd558",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-357.lod2": {
+      "updatedAt": "2026-12-25T01:02:52.304Z",
+      "version": "8acb54f96d264819",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369": {
+      "updatedAt": "2026-12-23T06:46:28.239Z",
+      "version": "8571d70dc2458bc1",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369.lod1": {
+      "updatedAt": "2026-12-23T06:48:11.335Z",
+      "version": "53a4fefe49c96221",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369.lod2": {
+      "updatedAt": "2026-12-23T06:48:13.359Z",
+      "version": "cce9fb6c9ebc709e",
       "dateSource": "asset-update"
     },
     "brakke-grond": {
@@ -3152,13 +3182,13 @@
       "dateSource": "asset-update"
     },
     "draaierweg-9.lod1": {
-      "updatedAt": "2026-12-23T03:09:39.866Z",
-      "version": "bb4409a2830d0111",
+      "updatedAt": "2026-12-25T01:03:24.188Z",
+      "version": "8e7414d153620068",
       "dateSource": "asset-update"
     },
     "draaierweg-9.lod2": {
-      "updatedAt": "2026-12-23T03:09:40.314Z",
-      "version": "0ab17c92ca887b15",
+      "updatedAt": "2026-12-25T01:03:24.188Z",
+      "version": "95527570c9cd80ad",
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17": {
@@ -3764,6 +3794,21 @@
     "felix-meritis.lod2": {
       "updatedAt": "2026-12-22T15:52:06.597Z",
       "version": "0ffd32a136c7d592",
+      "dateSource": "asset-update"
+    },
+    "ferdinand-bolstraat-93": {
+      "updatedAt": "2026-12-23T06:38:31.699Z",
+      "version": "4d056afeb550c8c6",
+      "dateSource": "asset-update"
+    },
+    "ferdinand-bolstraat-93.lod1": {
+      "updatedAt": "2026-12-23T06:38:39.839Z",
+      "version": "b7830947fa7d055c",
+      "dateSource": "asset-update"
+    },
+    "ferdinand-bolstraat-93.lod2": {
+      "updatedAt": "2026-12-23T06:38:40.359Z",
+      "version": "c56d55e3669afc0e",
       "dateSource": "asset-update"
     },
     "figure-decoupee": {
@@ -4667,13 +4712,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-145": {
-      "updatedAt": "2026-12-23T01:15:17.003Z",
-      "version": "edb82d67c45b4adb",
+      "updatedAt": "2026-12-25T01:03:24.652Z",
+      "version": "a1873943777667ea",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-145.lod2": {
-      "updatedAt": "2026-12-23T01:19:30.615Z",
-      "version": "01644356957def92",
+      "updatedAt": "2026-12-25T01:03:24.652Z",
+      "version": "4cfa98575fa97b48",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-147-155": {
@@ -4722,18 +4767,18 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-164-168": {
-      "updatedAt": "2026-12-23T01:14:28.031Z",
-      "version": "c40410e76d31a6f8",
+      "updatedAt": "2026-12-25T01:03:24.656Z",
+      "version": "7018a8c64ef25172",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-164-168.lod1": {
-      "updatedAt": "2026-12-23T01:19:18.599Z",
-      "version": "1b85856310d751b4",
+      "updatedAt": "2026-12-25T01:03:24.656Z",
+      "version": "650dace6b520654b",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-164-168.lod2": {
-      "updatedAt": "2026-12-23T01:19:29.355Z",
-      "version": "ba1339fd4a0e0355",
+      "updatedAt": "2026-12-25T01:03:24.656Z",
+      "version": "04e7d9d117e3e123",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-172-180": {
@@ -10067,13 +10112,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod1": {
-      "updatedAt": "2026-12-23T01:31:10.540Z",
-      "version": "d986c97a8d241083",
+      "updatedAt": "2026-12-25T01:03:24.964Z",
+      "version": "1f9b1d7f594f6727",
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod2": {
-      "updatedAt": "2026-12-23T01:32:10.808Z",
-      "version": "ac3a8423afe856a8",
+      "updatedAt": "2026-12-25T01:03:24.964Z",
+      "version": "b78077f071cc875b",
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12": {
@@ -15377,18 +15422,18 @@
       "dateSource": "asset-update"
     },
     "walloon-church": {
-      "updatedAt": "2026-12-23T01:44:27.766Z",
-      "version": "4bb2fadd4ea6ab87",
+      "updatedAt": "2026-12-25T01:03:25.360Z",
+      "version": "d9a5f7bf71785412",
       "dateSource": "asset-update"
     },
     "walloon-church.lod1": {
-      "updatedAt": "2026-12-23T01:44:53.610Z",
-      "version": "21257de52190448c",
+      "updatedAt": "2026-12-25T01:03:25.360Z",
+      "version": "5dfb583516487650",
       "dateSource": "asset-update"
     },
     "walloon-church.lod2": {
-      "updatedAt": "2026-12-23T01:44:54.178Z",
-      "version": "32b5df2084074b3e",
+      "updatedAt": "2026-12-25T01:03:25.360Z",
+      "version": "9fe5b602a1270f1e",
       "dateSource": "asset-update"
     },
     "walraven-van-hall": {
@@ -16447,13 +16492,13 @@
       "dateSource": "asset-update"
     },
     "zuiderkerk": {
-      "updatedAt": "2026-12-23T01:30:18.794Z",
-      "version": "37e8ba8770a448cc",
+      "updatedAt": "2026-12-25T01:03:25.392Z",
+      "version": "5b5ce246b856805e",
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod1": {
-      "updatedAt": "2026-12-23T01:30:45.502Z",
-      "version": "5fd9204c1e15303f",
+      "updatedAt": "2026-12-25T01:03:25.392Z",
+      "version": "2c0626ec00bb4a88",
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod2": {
