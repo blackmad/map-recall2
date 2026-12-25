@@ -502,6 +502,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
 - A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
+- 73 shop windows stay flat (HISTORY "Shop windows that stayed flat"). Most stand over a wall with a 0.35 to 0.9 m gap between two pieces, where the wall turns inward: Nudie Jeans, DC Store, Ernos, Simply Fish. `roomPieces`
+  could cross such a gap where `jogEdges` finds the wall between the two pieces.
+- Kinderboekwinkel, Rozengracht (0363100012167939, David's note 1bf13ccb): about 1 m of a painted cell stands beside the front, a window without a frame, and its cream name is hard to read before the lit shelves.
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 

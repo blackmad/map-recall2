@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
+
+- **Why:** David on Thaise Afhaal Dong Son: "can we get rid of these flat blurry ones entirely?". With the shared-goods rooms on, 617 shop windows in 508 buildings still fell back to the flat picture; 73 do now. Counted by meshing
+  every tile with a shop and noting each bay that asks for a room and gets none. Three causes:
+  - **A shallow end.** The painted cells and the hand-read glass gave the kit one depth for the whole pane, the shallowest. They pass `roomDepthM` now, so a side wall follows the slant (`roomKit/fit.ts`), and a cell is opened
+    when a slanted room fits, not only when its shallowest end is deep enough (267 cells in the tile of the centre alone).
+  - **A stepped wall.** A bay over a wall more than 0.3 m back got no room (LOS, Reguliersbreestraat, 0363100012179632: 0.51 m). The kit's rooms close their own sides, so `KIT_ROOM_STEP_MAX_M` is 1.3 m.
+  - **Its own wall.** The depth of such a room was measured to the front's own stepped wall. Those pieces and their jogs are cut open, so they no longer count as the back wall.
+- **Black gap above a front in a custom building.** A live front was at most 4.6 m high; 19 open bays are taller (Cartier, P.C. Hooftstraat, 5.44 m). A bay's front may be 9 m now (`tall`: a second row of lights), and in a lower bay a
+  strip closes what is left under the lintel (`bayHead`; Gallery 3, Bilderdijkstraat).
+- No world recompile: rooms and bay fronts are made at run time.
+
 ## Hand-read shop fronts draw as live fronts (2026-12-25)
 
 - **Why:** David on Brut de Mer: "looks weird". 291 fronts read by hand from photos (`storefrontSpecs.ts`) were drawn as a relief: flat boxes, block letters, painted glass.

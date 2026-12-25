@@ -94,6 +94,7 @@ import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRul
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { ROOM, roomTemplate } from './shopProps/interiors.js';
 import { KIT_DEPTH_M, inBay } from './roomKit/slots.js';
+import { depthSpans, fitRoom } from './roomKit/fit.js';
 import { roomKitOn } from './roomKit/roomKitOn.js';
 import { tradeScheme } from './tradeSchemes.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
@@ -677,6 +678,9 @@ export function chainFrontTris(chain: NonNullable<MeshBuilding['chain']>, candid
 /** Lane shop-interiors-20261211: the pieces of a stepped run under the bay [c0, c1], each clipped to it, when they cover
  *  it without a gap and none is set back more than ROOM_STEP_MAX_M; otherwise null (the bay keeps its goods). */
 export const ROOM_STEP_MAX_M = 0.3;
+/** The same with the shared kit's rooms (roomKit/): they stand behind the front's own line and close their sides, so the
+ *  wall may lie further back than the old rooms allowed (LOS, Reguliersbreestraat, 0363100012179632: 0.51 m at its end). */
+export const KIT_ROOM_STEP_MAX_M = 1.3;
 /** The widest gap along the run between two pieces of a bay or door that a jog between them closes (m). */
 export const ROOM_JOG_GAP_M = 0.3;
 /** Lane storefront-20261217: the fit fixes' switch lives in frontFit.ts (retailFront.ts reads it too). */
@@ -696,7 +700,7 @@ export function jogEdges<E extends { x0: number; y0: number; x1: number; y1: num
   }
   return [];
 }
-export function roomPieces<P extends { t0: number; t1: number; backM: number }>(parts: readonly P[], c0: number, c1: number): Array<[P, number, number]> | null {
+export function roomPieces<P extends { t0: number; t1: number; backM: number }>(parts: readonly P[], c0: number, c1: number, stepMaxM = ROOM_STEP_MAX_M): Array<[P, number, number]> | null {
   const out: Array<[P, number, number]> = [];
   // Lane storefront-20261217 (front-fit audit: Kinkerstraat-area doors 0363100012158391, 0363100012165322): two pieces
   // a short jog apart (3DBAG's 8 to 11 cm diagonal between them) still hold a door or a bay; the jog is cut with them.
@@ -704,7 +708,7 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
   let at = c0;
   for (const q of [...parts].sort((x, y) => x.t0 - y.t0)) {
     if (q.t1 <= at + 1e-6 || q.t0 >= c1 - 1e-6) continue;
-    if (q.t0 > at + gapM || q.backM >= ROOM_STEP_MAX_M) return null;
+    if (q.t0 > at + gapM || q.backM >= stepMaxM) return null;
     // Lane storefront-20261217: a piece is cut over all of its share of the bay, also where it starts behind the end of
     // the piece before it (two pieces of a 3DBAG pui overlap a few cm; the 5 cm left uncut drew a dark bar in the glass).
     const a = Math.max(at, q.t0), z = Math.min(c1, q.t1);
@@ -1018,7 +1022,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       // Lane shop-interiors-20261211 (`?shop3dInteriors`, Coolblue Bilderdijkstraat, note 8318be3f): a bay over a stepped
       // wall (pieces set back a few cm, as 3DBAG traces a pui) is cut piece by piece, each within ROOM_STEP_MAX_M of the
       // front line, so the room shows through the whole glass. A bay on one flush piece is cut as before.
-      const pieces = !p && c1 - c0 >= 0.6 && shop3dInteriorsOn() ? roomPieces(fparts, c0, c1) : null;
+      const pieces = !p && c1 - c0 >= 0.6 && shop3dInteriorsOn() ? roomPieces(fparts, c0, c1, roomKitOn() ? KIT_ROOM_STEP_MAX_M : ROOM_STEP_MAX_M) : null;
       if (!p && !pieces) return;
       rooms.push(bay);
       const z0 = base + RETAIL_FRONT.riserM, z1 = doorHead(base, groundM);
@@ -1038,7 +1042,10 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const end = (bay: number, side: 0 | 1) => { const c = bays[bay][side]; const p = fparts.find(q => q.t0 <= c + 1e-6 && q.t1 >= c - 1e-6); return !!p && frontRoomJoin!(p.e, c - p.t0, side ? 1 : -1, key); };
     return [end(rooms[0], 0), end(rooms[rooms.length - 1], 1)] as [boolean, boolean];
   })() : undefined;
-  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
+  // The pieces of this front's own wall, and the jogs between them, are cut open: a room is measured past them.
+  const own = new Set<Edge>(roomKitOn() && rooms.length ? run.parts.flatMap((q, k) => q.backM < KIT_ROOM_STEP_MAX_M ? [q.e, ...(k ? jogEdges(ring, run.parts[k - 1].e, q.e) : [])] : []) : []);
+  const behind = own.size ? ring.filter(q => !own.has(q)) : ring;
+  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, behind, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
   const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex, ...(front.minSpanM !== undefined ? { bandInFrame: true as const } : {}) } : placed, e, s0, s1, base, groundM);
   // Lane storefront-20261217 (frontFit.ts clipTrisAlong): nothing of the front past its run's ends, but where a span
@@ -2170,7 +2177,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
         const spans0 = clearOfDoors(cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, undefined, minM), homeDoorsOn, minM).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05) && !specPanes.some(g => g.e === q.e && g.a1 > a0 && g.a0 < a1));
         // `?roomClip`: a cell whose room the footprint leaves under ROOM_MIN_DEPTH_M deep keeps its painted cell.
-        const spans = depthClip ? spans0.filter(([a0, a1]) => roomDepthIn(fr, a0, a1, ringAll, ROOM.depthM, q.e) >= ROOM_MIN_DEPTH_M) : spans0;
+        // The shared kit's room needs that depth only over part of the glass: a side wall follows a slanted end (roomKit/fit.ts;
+        // The Big Apple, Leidseplein, 0363100012168331: half its corner window stayed painted).
+        const deep = (a0: number, a1: number): boolean => roomDepthIn(fr, a0, a1, ringAll, ROOM.depthM, q.e) >= ROOM_MIN_DEPTH_M;
+        const kitFits = (a0: number, a1: number): boolean => roomKitOn() && !!fitRoom(depthSpans(a0, a1, (r0, r1) => roomDepthIn(fr, r0, r1, ringAll, KIT_DEPTH_M, q.e)), a0, a1, KIT_DEPTH_M);
+        const spans = depthClip ? spans0.filter(([a0, a1]) => deep(a0, a1) || kitFits(a0, a1)) : spans0;
         if (frontGroundProbe.cells && mode === 'walls') { const whole = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, false).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05)); frontGroundProbe.cells(b.id, whole.length, spans.length, spans.reduce((m, [a0, a1]) => m + a1 - a0, 0) - whole.reduce((m, [a0, a1]) => m + a1 - a0, 0)); }
         if (!spans.length) continue;
         plan.push({ q, fr, spans, minM });

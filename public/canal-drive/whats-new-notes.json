@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "No more flat, blurry shop windows",
+      "text": "More than 500 shop windows still showed a flat, blurry picture instead of a shop, like Café Los on Reguliersbreestraat, because the plot behind them is slanted or its wall steps back. They have a furnished room now. Very tall shop fronts, like Cartier on P.C. Hooftstraat, no longer have a black hole above the name.",
+      "where": [
+        4.895775,
+        52.3664
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-flat-rooms-los-before.jpg",
+          "alt": "Dark windows with the same blurry shelves of bottles repeated four times",
+          "caption": "Café Los, Reguliersbreestraat — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.36,
+              0.55,
+              0.23
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-rooms-los-after.jpg",
+          "alt": "The same windows with a lit café behind them: a bar, laid tables, chairs and pictures on the wall",
+          "caption": "Café Los, Reguliersbreestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-rooms-cartier-before.jpg",
+          "alt": "A black hole above the name board, with bits of the building behind showing through",
+          "caption": "Cartier, P.C. Hooftstraat — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.03,
+              0.84,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-rooms-cartier-after.jpg",
+          "alt": "The front reaches up to the stone band, with an extra row of glass under the name",
+          "caption": "Cartier, P.C. Hooftstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "232 painted shop fronts became real ones",
       "text": "Brut de Mer and 231 other shops and restaurants were flat painted boards with block letters, some without any window you could look into. They now have a proper sign, a glass door and a furnished room behind the glass, in the colours read from their street photos. Where the photo shows a door to the homes above, it stays.",
       "where": [
