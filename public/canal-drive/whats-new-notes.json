@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "One or two bikes at the bike shop",
+      "text": "Bike shops now have one or two bikes outside, with the front wheel to the wall, and the wheels are round. The bikes stand on the pavement instead of just above it or in it.",
+      "where": [
+        4.874081,
+        52.37594
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-bikes-before.jpg",
+          "alt": "Two bikes along the window of a bike shop",
+          "caption": "Rijwielhandel Oud West — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.45,
+              0.4,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-bikes-after.jpg",
+          "alt": "One red bike with its wheel to the wall of the same shop",
+          "caption": "Rijwielhandel Oud West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Canal bridges look like bridges",
       "text": "Brick bridges all over the city now show real brick, round stone arches and fuller railings, in the red-brown of the real ones instead of flat orange. Most quay walls now run right up to the bridge, the water carries on underneath, and far fewer railings climb in steps. Steel bridges that were drawn as brick arches are steel again, like the Atlas Maiorbrug.",
       "where": [

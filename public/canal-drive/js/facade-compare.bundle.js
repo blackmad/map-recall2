@@ -18414,9 +18414,9 @@ ${HIGHLIGHT_GLSL}`
   function cityBike(level, crate2 = false) {
     const key = level + crate2, had = cache.get(key);
     if (had) return had;
-    const s2 = new Parts(), near = level === "near", { r: R, axle: A, bars } = CITY_BIKE;
+    const s2 = new Parts(), near = level === "show" || level === "near", show = level === "show", { r: R, axle: A, bars } = CITY_BIKE;
     for (const x of [-A, A]) {
-      wheel(s2, x, R, R, near ? 14 : 9, near);
+      wheel(s2, x, R, R, show ? 24 : level === "window" ? 20 : near ? 14 : 9, near);
       if (near) for (let k = 0; k < 4; k++) {
         const a = (k + 0.5) / 4 * Math.PI, c2 = Math.cos(a) * 0.29, z = Math.sin(a) * 0.29;
         s2.flat([x - c2, 0, R - z], [x + c2, 0, R + z], 7e-3, "chrome");
@@ -18437,8 +18437,8 @@ ${HIGHLIGHT_GLSL}`
     if (near) s2.box(-0.62, -0.04, -0.085, -0.06, 0.26, 0.4, "dark");
     else s2.flat([-0.62, -0.06, 0.33], [-0.04, -0.06, 0.33], 0.14, "dark");
     const guard = (x, from, to, n) => s2.turned(x, R, [[R + 0.025, -0.036, "dark"], [R + 0.025, 0.036, "dark"]], n, from, to);
-    guard(-A, 0.15, 2.95, near ? 6 : 3);
-    guard(A, 0.75, 2.55, near ? 4 : 2);
+    guard(-A, 0.15, 2.95, show ? 14 : near ? 6 : 3);
+    guard(A, 0.75, 2.55, show ? 9 : near ? 4 : 2);
     if (near) {
       s2.box(-0.9, -0.36, -0.065, 0.065, 0.775, 0.795, "dark");
       legs([-0.8, 0, 0.775], [-A, 0, R], 0.02, "dark");
@@ -18479,7 +18479,7 @@ ${HIGHLIGHT_GLSL}`
   var GROUP_HEX = { dark: "#222222", saddle: "#2e241c", tyre: "#141414", chrome: "#a9b0b4", crate: "#8a6a44" };
   function omafiets(frameHex, lod = "shop") {
     const m = new Mesh(), at = (p) => [-p[0], -p[1], p[2]];
-    for (const t of cityBike(lod === "window" ? "far" : "near")) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === "frame" ? frameHex : GROUP_HEX[t.part]);
+    for (const t of cityBike(lod === "window" ? "window" : "show")) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === "frame" ? frameHex : GROUP_HEX[t.part]);
     return lod === "perp" ? m.tris : m.tris.filter((t) => t.n[1] >= -0.2);
   }
   var OMAFIETS_SIZE = (() => {
