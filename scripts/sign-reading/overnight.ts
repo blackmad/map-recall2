@@ -29,7 +29,7 @@ const dir = home(arg('dir')!), ready = home(arg('photos') ?? dir), FLOOR = Numbe
 const model = arg('model') ?? 'gemini-4-neon-low', read = (f: string) => fs.readFileSync(path.join(here, f), 'utf8');
 const asked = (kind: string) => { const pre = kind === 'front' ? '' : `${kind}-`; return {model, brief: read(`${pre}brief.md`), schema: path.join(here, `${pre}schema.json`)}; };
 http.userAgent = 'street-photo-reader/1.0';
-os.setPriority(19);
+try { os.setPriority(19); } catch { /* already lower (started under nice) */ }
 fs.mkdirSync(dir, {recursive: true});
 const at = (f: string) => path.join(dir, f), idOf = (i: Item) => 'cut' in i ? i.cut.key : i.key;
 const say = (s: string) => fs.appendFileSync(at('log.txt'), `${new Date().toISOString().slice(0, 19)} ${s}\n`), sleep = (s: number) => new Promise(r => setTimeout(r, s * 1000));
