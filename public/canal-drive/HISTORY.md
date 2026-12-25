@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Gunters & Meuser on the Egelantiersgracht (2026-12-25)
+
+- **Why:** David asked for this building. The game drew a generated red brick house with a gabled roof where the ironmongers' shop of 1917 stands (Vorkink and Wormser,
+  rijksmonument 518321).
+- `scripts/landmarks/gunters-meuser-builder.ts`, measured on city panoramas of 16 June 2025: dark brick with a stepped top, 25 white windows that come to a point, folded
+  brick under them, a strip of loading doors with iron rods on either side, black beam houses, and the white shop with its long window. 8,918 triangles.
+- New piece: `scripts/landmarks/iron-letters.ts` draws words bent from iron rod (one rod or two side by side). It holds only the capitals used here; add others as a building needs them.
+- Not seen on any photo: the two walls to the courtyard, which got plain windows. The shop windows are glass with the open grille of the photo; no live room stands behind them.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

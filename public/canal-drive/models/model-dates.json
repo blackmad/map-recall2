@@ -21807,8 +21807,18 @@
       "dateSource": "asset-update"
     },
     "gunters-meuser": {
-      "updatedAt": "2026-12-25T14:49:33.811Z",
-      "version": "0577c093ef395ac1",
+      "updatedAt": "2026-12-25T14:59:31.527Z",
+      "version": "e7d3b8d5b4d07a04",
+      "dateSource": "asset-update"
+    },
+    "gunters-meuser.lod1": {
+      "updatedAt": "2026-12-25T14:49:37.843Z",
+      "version": "1f5d8a33f56800c6",
+      "dateSource": "asset-update"
+    },
+    "gunters-meuser.lod2": {
+      "updatedAt": "2026-12-25T14:49:39.591Z",
+      "version": "5b5f9165f333f22c",
       "dateSource": "asset-update"
     }
   }

@@ -495532,8 +495532,8 @@
       "spatialSuppression": false,
       "footprint": {
         "centre": [
-          4.88449924,
-          52.37688487
+          4.88450218,
+          52.37688685
         ],
         "headingDegrees": 0,
         "lengthMetres": 20.7,
@@ -495541,19 +495541,19 @@
       },
       "surveyed": {
         "anchor": [
-          4.88449924,
-          52.37688487
+          4.88450218,
+          52.37688685
         ],
         "northOffsetDegrees": -0.399,
-        "source": "Vertex average of the BAG 0363100012172993 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 1.15 m NAP (scripts/landmarks/gunters-meuser-footprints.json). Pavement and roof from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas of 16 June 2025 (CC BY 4.0), listed in scripts/landmarks/gunters-meuser-inventory.json. North offset -0.40: RD grid north against true north here."
+        "source": "Vertex average of the BAG 0363100012172993 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 1.15 m NAP (scripts/landmarks/gunters-meuser-footprints.json). Pavement and roof from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas of 16 June 2025 (CC BY 4.0), listed in scripts/landmarks/gunters-meuser-inventory.json. Moved 0.3 m north-east, on to the outline the game's own neighbours were cut from, so no slit opens beside them. North offset -0.40: RD grid north against true north here."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "heightMetres": 16.3,
       "bagYear": 1918,
       "materialOverrides": {
-        "brick": "#55403c",
-        "greyBrick": "#463633",
+        "brick": "#4f4749",
+        "greyBrick": "#413a3b",
         "frame": "#e6e8e4",
         "stone": "#e9ebe7",
         "slate": "#23272a",
@@ -495638,8 +495638,8 @@
       },
       "placement": {
         "anchor": [
-          4.88449924,
-          52.37688487
+          4.88450218,
+          52.37688685
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 89.601,
@@ -495653,16 +495653,16 @@
         "depthCoverage": 1.000591717409284
       },
       "triangles": 8922,
-      "bytes": 141380,
+      "bytes": 141376,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0577c093ef395ac1",
+        "sourceHash": "e7d3b8d5b4d07a04",
         "buildVersion": 2,
-        "bytes": 58700,
+        "bytes": 58696,
         "triangles": 2532
       },
       "lod2": {
-        "sourceHash": "0577c093ef395ac1",
+        "sourceHash": "e7d3b8d5b4d07a04",
         "buildVersion": 6,
         "bytes": 30180,
         "triangles": 1342
