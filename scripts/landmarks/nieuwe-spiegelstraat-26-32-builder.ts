@@ -51,7 +51,7 @@ export function buildNieuweSpiegelstraat2632(_w: number, _d: number, b: Building
 
   // ---- 30: broad white sashes over a black shop front
   const w0 = grid([1.2, 3.1, 5.06], 1.44, [[5.0, 6.9], [7.72, 9.62]], SASHD(2, 1)), d0 = at(5.5, 0.86, [0.22, 2.76], DOORD(2.2));
-  const f0 = front('s300b', L(1), [[4.56, C.shop], [99, N.b30]], [...w0, d0, shopBay(0.5, 2.16, [0.84, 2.84]), shopBay(3.16, 4.8, [0.84, 2.84]), at(2.65, 4.3, [3.02, 3.94], {...SASHD(3, 1), frame: C.shop})], (t, F) => {
+  const f0 = front('s300b', L(1), [[4.56, C.shop], [99, N.b30]], [...w0, d0, shopBay(0.5, 2.16, [0.84, 2.84], 'model'), shopBay(3.16, 4.8, [0.84, 2.84], 'model'), at(2.65, 4.3, [3.02, 3.94], {...SASHD(3, 1), frame: C.shop})], (t, F) => {
     const s = S(t, F); sash(t, F, w0); for (const w of w0) fan(t, F, w.s, w.y[1] + 0.12, w.w + 0.2, N.arch, 0.28);
     s(1.33, 0.03, 1.86, 0.74, 0.08, C.shop); s(3.98, 0.03, 1.86, 0.74, 0.08, C.shop); for (const q of [0.2, 5.0, 6.28]) s(q, 0.03, 0.3, 3.96, 0.14, C.shop); s(2.66, 2.86, 4.6, 0.1, 0.09, C.shop); longBand(t, F, 0, F.len, 4.0, 4.4, 0.14, C.shop); longBand(t, F, 0, F.len, 4.4, 4.58, 0.36, C.shop); lightRow(t, F, 5.1, 5.92, 2.92, 3.8, 1, {frame: C.shop, light: 'glass'}, 0.02); s(2.66, 0.2, 0.74, 2.6, 0.05, C.shop); s(2.66, 0.46, 0.5, 2.1, 0.05, C.iron, 0.05); doorLeaf(t, F, d0, C.shop, 0.045);
     longBand(t, F, 0, F.len, 10.4, 10.56, 0.12, C.white); longBand(t, F, 0, F.len, 10.56, 11.3, 0.06, C.white); longBand(t, F, 0, F.len, 11.3, 11.5, 0.3, C.white); longBand(t, F, 0, F.len, 11.5, 11.74, 0.52, C.white); longBand(t, F, 0, F.len, 11.74, 11.94, 0.64, C.white);
