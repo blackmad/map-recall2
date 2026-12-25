@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, door, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {boxDormer, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-120-138-footprints.json';
 
@@ -30,11 +30,13 @@ const W01_WINS: Win[] = [
   retailBay(9.65, 8.4, [0.1, 3.35]),
   // 126-132 Pets Place (16.97..31.31)
   retailBay(24.15, 12.4, [0.1, 3.4]),
-  // 124 (35.25..37.74) & 120-122 (37.74..42.68): the twin shop windows open; the 1.2 m pane at the east end is door-width
-  // (the upper floors' entrance, by its size) and keeps its glass
-  retailBay(36.5, 1.8, [0.1, 3.25]),
-  retailBay(38.7, 1.4, [0.1, 3.25]),
-  shop(41.8, 1.2, [0.1, 3.25], C.dark),
+  // 124 (32.80..37.74) & 120-122 (37.74..42.72), read off the 2025-06-30 panorama (sign-reading thread, narrow fronts
+  // 2026-12-25): 124's shop glass runs 0.18..3.65 m with the white stair door east of it; 120-122 has the stair door at
+  // its west end and the shop over the rest. The old bays sat at the door spots, 1.4 and 1.8 m wide.
+  retailBay(34.715, 3.47, [0.1, 3.25]),
+  door(36.865, 0.69, C.dark, 3.15),
+  door(38.485, 0.83, C.dark, 3.15),
+  retailBay(40.68, 3.14, [0.1, 3.25]),
 ];
 
 const AXES = [
