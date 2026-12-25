@@ -13,6 +13,23 @@
   }
   var cachedOn = null;
 
+  // src/canalRecall/game/noticeCard.ts
+  var PRONUNCIATION = /\s*\((?=[^()]*(?:\[[^\]]*[^\x00-\x7f][^\]]*\]|\bpronounced\b|\bpronunciation\b|\buitspraak\b|\/[^/()]*[ˈˌːəɛɔɑɪʊ][^/()]*\/))[^()]*\)/g;
+  function withoutPronunciation(text) {
+    return text.replace(PRONUNCIATION, "");
+  }
+  function noticeOpacity(alpha) {
+    return Math.max(0, Math.min(1, Math.ceil(alpha * 4) / 4));
+  }
+  function noticePlace(rect, canvas, units, pageHeight) {
+    const kx = canvas.width / units.width, ky = canvas.height / units.height;
+    return {
+      left: Math.round(canvas.left + rect.x * kx),
+      bottom: Math.round(pageHeight - canvas.top - (rect.y + rect.height) * ky),
+      maxWidth: Math.round(rect.width * kx)
+    };
+  }
+
   // src/canalRecall/featureFlags.ts
   var FREE_RIDE_LANDMARK_QUIZ_DEFAULT = false;
   function queryFlag(search2, name, fallback) {
@@ -434,8 +451,8 @@
     "stamps.new": "New stamp",
     "stamps.stamped": "Stamped",
     "stamps.notYet": "Not yet",
-    "stamps.cardLabel": "NEW PASSPORT STAMP",
-    "stamps.cardLabelAgain": "PASSPORT STAMP",
+    "stamps.cardLabel": "New passport stamp",
+    "stamps.cardLabelAgain": "Passport stamp",
     "stamps.more": "+{count} more",
     "stamps.held.one": "{count} stamp in the passport",
     "stamps.held.other": "{count} stamps in the passport",
@@ -494,14 +511,14 @@
     "hud.rideToDue": "Ride to a street you have met",
     "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
-    "hud.lap": "LAP {current} / {total}",
-    "hud.complete": "{percent}% COMPLETE",
+    "hud.lap": "Lap {current} / {total}",
+    "hud.complete": "{percent}% complete",
     "hud.ordinal.one": "{position}st",
     "hud.ordinal.two": "{position}nd",
     "hud.ordinal.three": "{position}rd",
     "hud.ordinal.other": "{position}th",
-    "hud.recall": "RECALL",
-    "hud.street": "STREET",
+    "hud.recall": "Recall",
+    "hud.street": "Street",
     // --- Quiz card ------------------------------------------------------------
     "card.noIdea": "No idea",
     "card.submit": "Check",
@@ -924,14 +941,14 @@
     "ride.linkCopied": "Link copied",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} of {total} buurt stamps",
-    "ride.arrival.placeNew": "FIRST VISIT",
-    "ride.arrival.placeAgain": "VISITED AGAIN",
+    "ride.arrival.placeNew": "First visit",
+    "ride.arrival.placeAgain": "Visited again",
     "ride.arrival.placeTally": "{earned} of {total} places",
-    "ride.arrival.tourDone": "TOUR COMPLETE",
-    "ride.arrival.tourAgain": "TOUR AGAIN",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} OF {count}",
-    "ride.arrival.run": "RUN",
-    "ride.arrival.cityKnowledge": "CITY KNOWLEDGE",
+    "ride.arrival.tourDone": "Tour complete",
+    "ride.arrival.tourAgain": "Tour again",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} of {count}",
+    "ride.arrival.run": "Run",
+    "ride.arrival.cityKnowledge": "City knowledge",
     "ride.arrival.firstTime": "+{bits} first-time",
     "ride.endRun": "End run",
     "ride.endRunShort": "End run",
@@ -953,9 +970,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} points",
     "run.chain": "chain +{percent} %",
-    "run.complete": "RUN COMPLETE",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAST {shown} OF {count}",
+    "run.complete": "Run complete",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Last {shown} of {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " from {name}",
     "run.storyTo": " to {name}",
@@ -1017,54 +1034,84 @@
     "finish.streakFirst": "First new place today",
     "finish.streakDays": "{count}-day place streak",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOLD RIBBON",
-    "ribbon.silver": "SILVER RIBBON",
-    "ribbon.bronze": "BRONZE RIBBON",
-    "ribbon.none": "ROUTE COMPLETE",
+    "ribbon.gold": "Gold ribbon",
+    "ribbon.silver": "Silver ribbon",
+    "ribbon.bronze": "Bronze ribbon",
+    "ribbon.none": "Route complete",
     "ribbon.axis.recall": "Recall",
     "ribbon.axis.aids": "Unaided",
     "ribbon.axis.efficiency": "Efficiency",
-    "ride.arrival.header": "ARRIVED",
+    "ride.arrival.header": "Arrived",
     "ride.personalBest.new": "\u2605  New personal best",
     "ride.personalBest.old": "Personal best  {time}",
-    "ride.arrival.neighborhoodWiki": "NEIGHBOURHOOD  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUSED",
+    "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
+    "ride.paused": "Paused",
+    "ferry.docked": "Docked",
+    "ferry.boatFrom": "Canal boat from {name}",
+    "ferry.ferryFrom": "Ferry from {name}",
+    "ferry.pier": "the pier",
+    "ferry.boatDock": "dock",
+    "ferry.otherSide": "the other side",
+    "ferry.steerIn": "{name}, {metres} m: steer in to get back on your bike",
+    "ferry.anyDock": "Steer to any canal dock or ferry pier to get back on your bike",
+    "ferry.dockAt": "Dock at {name} or any ferry pier",
+    "ferry.boat": "Boat",
+    "ferry.bike": "Bike",
+    "ride.recenter": "Re-center",
+    "ride.you": "You",
+    "ride.tapToStart": "Tap to start riding",
+    "ride.keyToStart": "Press any key to start",
+    "ride.startTag": "Start",
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
-    "hud.destination": "DESTINATION",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  SOURCE",
-    "card.more": "MORE \u203A",
-    "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
-    "postcard.entering": "ENTERING {kind}",
+    "hud.destination": "Destination",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Source",
+    "card.more": "Read more",
+    "card.notTranslated": "{lang}, not translated yet",
+    "postcard.stamp": "Passport stamp",
+    "postcard.enteringNeighborhood": "Entering neighbourhood",
+    "postcard.entering": "Entering {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
-    "kind.landmark": "LANDMARK",
-    "kind.museum": "MUSEUM",
-    "kind.library": "LIBRARY",
-    "kind.university": "UNIVERSITY",
-    "kind.cinema": "CINEMA",
-    "kind.musicVenue": "MUSIC VENUE",
-    "kind.bridge": "BRIDGE",
-    "kind.church": "CHURCH",
+    "kind.landmark": "Landmark",
+    "kind.museum": "Museum",
+    "kind.library": "Library",
+    "kind.university": "University",
+    "kind.cinema": "Cinema",
+    "kind.musicVenue": "Music venue",
+    "kind.bridge": "Bridge",
+    "kind.church": "Church",
     // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
     // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
-    "kind.neighborhood": "NEIGHBOURHOOD",
-    "kind.neighbourhood": "NEIGHBOURHOOD",
-    "kind.quarter": "NEIGHBOURHOOD",
-    "kind.cityBlock": "NEIGHBOURHOOD",
-    "kind.locality": "NEIGHBOURHOOD",
-    "kind.suburb": "DISTRICT",
+    "kind.neighborhood": "Neighbourhood",
+    "kind.neighbourhood": "Neighbourhood",
+    "kind.quarter": "Neighbourhood",
+    "kind.cityBlock": "Neighbourhood",
+    "kind.locality": "Neighbourhood",
+    "kind.suburb": "District",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
-    "arrival.signsEarned": "SIGNS YOU EARNED",
-    "arrival.streetsMet": "STREETS YOU MET",
+    "arrival.signsEarned": "Signs you earned",
+    "arrival.streetsMet": "Streets you met",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -1110,9 +1157,9 @@
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
     "delivery.door.sign": "On your sign wall",
-    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
-    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.kicker": "Your shift",
     "delivery.shift.story": "From the stand on {stand} to {streets}.",
     "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
     "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
@@ -1301,8 +1348,8 @@
     "stamps.new": "Nieuwe stempel",
     "stamps.stamped": "Gestempeld",
     "stamps.notYet": "Nog niet",
-    "stamps.cardLabel": "NIEUWE PASPOORTSTEMPEL",
-    "stamps.cardLabelAgain": "PASPOORTSTEMPEL",
+    "stamps.cardLabel": "Nieuwe paspoortstempel",
+    "stamps.cardLabelAgain": "Paspoortstempel",
     "stamps.more": "+{count} meer",
     "stamps.held.one": "{count} stempel in het paspoort",
     "stamps.held.other": "{count} stempels in het paspoort",
@@ -1361,14 +1408,14 @@
     "hud.rideToDue": "Rijd naar een straat die je al kent",
     "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
-    "hud.lap": "RONDE {current} / {total}",
-    "hud.complete": "{percent}% VOLTOOID",
+    "hud.lap": "Ronde {current} / {total}",
+    "hud.complete": "{percent}% voltooid",
     "hud.ordinal.one": "{position}e",
     "hud.ordinal.two": "{position}e",
     "hud.ordinal.three": "{position}e",
     "hud.ordinal.other": "{position}e",
-    "hud.recall": "NOEM",
-    "hud.street": "STRAAT",
+    "hud.recall": "Noem",
+    "hud.street": "Straat",
     // --- Vraagkaart -----------------------------------------------------------
     "card.noIdea": "Geen idee",
     "card.submit": "Controleer",
@@ -1791,14 +1838,14 @@
     "ride.linkCopied": "Link gekopieerd",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} van {total} buurtstempels",
-    "ride.arrival.placeNew": "EERSTE BEZOEK",
-    "ride.arrival.placeAgain": "WEER BEZOCHT",
+    "ride.arrival.placeNew": "Eerste bezoek",
+    "ride.arrival.placeAgain": "Weer bezocht",
     "ride.arrival.placeTally": "{earned} van {total} plekken",
-    "ride.arrival.tourDone": "TOCHT VOLTOOID",
-    "ride.arrival.tourAgain": "TOCHT OPNIEUW",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} VAN {count}",
-    "ride.arrival.run": "REEKS",
-    "ride.arrival.cityKnowledge": "KENNIS VAN DE STAD",
+    "ride.arrival.tourDone": "Tocht voltooid",
+    "ride.arrival.tourAgain": "Tocht opnieuw",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} van {count}",
+    "ride.arrival.run": "Reeks",
+    "ride.arrival.cityKnowledge": "Kennis van de stad",
     "ride.arrival.firstTime": "+{bits} voor het eerst",
     "ride.endRun": "Reeks be\xEBindigen",
     "ride.endRunShort": "Stop reeks",
@@ -1820,9 +1867,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} punten",
     "run.chain": "keten +{percent} %",
-    "run.complete": "REEKS VOLTOOID",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAATSTE {shown} VAN {count}",
+    "run.complete": "Reeks voltooid",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Laatste {shown} van {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " van {name}",
     "run.storyTo": " naar {name}",
@@ -1884,52 +1931,82 @@
     "finish.streakFirst": "Eerste nieuwe plek vandaag",
     "finish.streakDays": "{count} dagen op rij nieuwe plekken",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOUDEN LINT",
-    "ribbon.silver": "ZILVEREN LINT",
-    "ribbon.bronze": "BRONZEN LINT",
-    "ribbon.none": "ROUTE VOLTOOID",
+    "ribbon.gold": "Gouden lint",
+    "ribbon.silver": "Zilveren lint",
+    "ribbon.bronze": "Bronzen lint",
+    "ribbon.none": "Route voltooid",
     "ribbon.axis.recall": "Herinnering",
     "ribbon.axis.aids": "Zonder hulp",
     "ribbon.axis.efficiency": "Effici\xEBntie",
-    "ride.arrival.header": "AANGEKOMEN",
+    "ride.arrival.header": "Aangekomen",
     "ride.personalBest.new": "\u2605  Nieuw persoonlijk record",
     "ride.personalBest.old": "Persoonlijk record  {time}",
-    "ride.arrival.neighborhoodWiki": "BUURT  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUZE",
+    "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
+    "ride.paused": "Pauze",
+    "ferry.docked": "Aangemeerd",
+    "ferry.boatFrom": "Grachtenboot vanaf {name}",
+    "ferry.ferryFrom": "Pont vanaf {name}",
+    "ferry.pier": "de steiger",
+    "ferry.boatDock": "aanlegplaats",
+    "ferry.otherSide": "de overkant",
+    "ferry.steerIn": "{name}, {metres} m: stuur ernaartoe en je fietst weer",
+    "ferry.anyDock": "Vaar naar een aanlegplaats of pontsteiger om weer te fietsen",
+    "ferry.dockAt": "Meer aan bij {name} of een andere pontsteiger",
+    "ferry.boat": "Boot",
+    "ferry.bike": "Fiets",
+    "ride.recenter": "Centreer",
+    "ride.you": "Jij",
+    "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.keyToStart": "Druk op een toets om te beginnen",
+    "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
-    "hud.destination": "BESTEMMING",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  BRON",
-    "card.more": "MEER \u203A",
-    "postcard.stamp": "PASPOORTSTEMPEL",
-    "postcard.enteringNeighborhood": "JE BETREEDT DE BUURT",
-    "postcard.entering": "JE BETREEDT: {kind}",
+    "hud.destination": "Bestemming",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Bron",
+    "card.more": "Lees meer",
+    "card.notTranslated": "{lang}, nog niet vertaald",
+    "postcard.stamp": "Paspoortstempel",
+    "postcard.enteringNeighborhood": "Je betreedt de buurt",
+    "postcard.entering": "Je betreedt: {kind}",
     "postcard.photo": "Foto: {area} \xB7 {city}",
-    "kind.landmark": "BEZIENSWAARDIGHEID",
-    "kind.museum": "MUSEUM",
-    "kind.library": "BIBLIOTHEEK",
-    "kind.university": "UNIVERSITEIT",
-    "kind.cinema": "BIOSCOOP",
-    "kind.musicVenue": "MUZIEKPODIUM",
-    "kind.bridge": "BRUG",
-    "kind.church": "KERK",
-    "kind.neighborhood": "BUURT",
-    "kind.neighbourhood": "BUURT",
-    "kind.quarter": "BUURT",
-    "kind.cityBlock": "BUURT",
-    "kind.locality": "BUURT",
-    "kind.suburb": "STADSDEEL",
+    "kind.landmark": "Bezienswaardigheid",
+    "kind.museum": "Museum",
+    "kind.library": "Bibliotheek",
+    "kind.university": "Universiteit",
+    "kind.cinema": "Bioscoop",
+    "kind.musicVenue": "Muziekpodium",
+    "kind.bridge": "Brug",
+    "kind.church": "Kerk",
+    "kind.neighborhood": "Buurt",
+    "kind.neighbourhood": "Buurt",
+    "kind.quarter": "Buurt",
+    "kind.cityBlock": "Buurt",
+    "kind.locality": "Buurt",
+    "kind.suburb": "Stadsdeel",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
-    "arrival.signsEarned": "VERDIENDE BORDJES",
-    "arrival.streetsMet": "NIEUWE STRATEN",
+    "arrival.signsEarned": "Verdiende bordjes",
+    "arrival.streetsMet": "Nieuwe straten",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -1975,9 +2052,9 @@
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
     "delivery.door.sign": "Aan je bordenmuur",
-    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
-    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.kicker": "Je ronde",
     "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
     "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
     "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
@@ -2526,12 +2603,12 @@
     const lines = [];
     const mLat = 111320;
     const mLng = 111320 * Math.cos(center[0] * Math.PI / 180);
-    const local = ([lat, lng]) => ({ x: (lng - center[1]) * mLng, y: (lat - center[0]) * mLat });
+    const local2 = ([lat, lng]) => ({ x: (lng - center[1]) * mLng, y: (lat - center[0]) * mLat });
     for (const water of waters) {
       if (water.name !== waterway) continue;
       for (const path of water.paths || (water.path ? [water.path] : [])) {
         for (let i = 1; i < (path || []).length; i++) {
-          const a = local(path[i - 1]), b = local(path[i]);
+          const a = local2(path[i - 1]), b = local2(path[i]);
           const dx = b.x - a.x, dy = b.y - a.y;
           const len2 = dx * dx + dy * dy;
           const t2 = len2 ? Math.max(0, Math.min(1, -(a.x * dx + a.y * dy) / len2)) : 0;
@@ -7854,6 +7931,21 @@ ${register}` : detail,
     }
   };
 
+  // src/canalRecall/game/modelCentre.ts
+  var BESIDE_M = 3;
+  var CAMPUS_M = 40;
+  function metresBeside(center, f) {
+    const north = (center[0] - f.centre[1]) * 111195, east = (center[1] - f.centre[0]) * 111320 * Math.cos(f.centre[1] * Math.PI / 180);
+    const th = f.headingDegrees * Math.PI / 180, along = Math.abs(east * Math.sin(th) + north * Math.cos(th)), across = Math.abs(east * Math.cos(th) - north * Math.sin(th));
+    const out = (length, width) => Math.hypot(Math.max(0, along - length / 2), Math.max(0, across - width / 2));
+    return Math.min(out(f.lengthMetres, f.widthMetres), out(f.widthMetres, f.lengthMetres));
+  }
+  function onModel(center, footprint) {
+    if (!footprint) return center;
+    const off = metresBeside(center, footprint);
+    return off > BESIDE_M && off <= CAMPUS_M ? [footprint.centre[1], footprint.centre[0]] : center;
+  }
+
   // src/canalRecall/game/manualPoiCatalog.ts
   var supplemental = new Map(manual_poi_data_default.map((fact) => [fact.modelId, fact]));
   var additiveHostsByPoi = /* @__PURE__ */ new Map();
@@ -7890,7 +7982,7 @@ ${register}` : detail,
           id,
           name: existing?.name || specific?.name || model.name,
           // Explicit sourced corrections fix mislabeled neighbors or use a public entrance.
-          center: specific?.destinationOverride?.center ?? existing?.center ?? specific?.center ?? [anchor[1], anchor[0]],
+          center: specific?.destinationOverride?.center ?? (existing?.center && (id === model.landmarkId ? onModel(existing.center, model.footprint) : existing.center)) ?? specific?.center ?? [anchor[1], anchor[0]],
           routeCenter: venue?.routeDestination?.center ?? (id === model.landmarkId ? fallback?.routeDestination?.center : void 0) ?? existing?.routeCenter,
           type: existing?.type || "landmark",
           // Opt-in researched descriptions can improve generic address summaries while retaining extract history.
@@ -8030,7 +8122,7 @@ ${register}` : detail,
     const text = String(raw || "").trim();
     if (!text) return "";
     const key = `kind.${camel(text)}`;
-    return key in CATALOGS.en ? t(key) : text.toUpperCase();
+    return key in CATALOGS.en ? t(key) : text.charAt(0).toUpperCase() + text.slice(1);
   }
 
   // src/canalRecall/noticeCards.ts
@@ -8905,6 +8997,536 @@ ${register}` : detail,
     }
   }
 
+  // src/canalRecall/shopDirectory/hours.ts
+  var DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  var SPEC = /^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)*)(.*)$/;
+  var minutes = (h, m) => {
+    const v = Number(h) * 60 + Number(m);
+    return Number(h) <= 28 && Number(m) < 60 ? v : NaN;
+  };
+  function parseHours(value) {
+    const text = (value ?? "").replace(/"[^"]*"/g, "").replace(/[–—]/g, "-").trim();
+    if (!text) return null;
+    if (/^24\/7$/.test(text)) return DAYS.map(() => [[0, 1440]]);
+    const week = DAYS.map(() => null);
+    let said = false;
+    const rules = text.split(/;|\|\|/).flatMap((rule) => rule.split(/(?<=\d|off|closed|\+)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/));
+    for (const raw of rules) {
+      const rule = raw.trim().replace(/:\s+(?=\d)/, " ");
+      if (!rule) continue;
+      const [, dayText, rest] = SPEC.exec(rule), days = /* @__PURE__ */ new Set();
+      let holidayOnly = !!dayText.trim();
+      for (const part of dayText.split(",").map((d) => d.replace(/\s/g, "")).filter(Boolean)) {
+        const [a, b] = part.split("-");
+        if (a === "PH" || a === "SH") continue;
+        holidayOnly = false;
+        const i = DAYS.indexOf(a), j = b ? DAYS.indexOf(b) : i;
+        if (i < 0 || j < 0) return null;
+        for (let d = i; ; d = (d + 1) % 7) {
+          days.add(d);
+          if (d === j) break;
+        }
+      }
+      if (holidayOnly) continue;
+      if (!dayText.trim()) for (let d = 0; d < 7; d++) days.add(d);
+      const times = rest.trim(), spans = [];
+      if (!times) continue;
+      if (!/^(off|closed)$/i.test(times)) for (const t2 of times.split(",").map((v) => v.trim()).filter(Boolean)) {
+        const m = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\+?$/.exec(t2);
+        if (!m) return null;
+        const from = minutes(m[1], m[2]);
+        let to = minutes(m[3], m[4]);
+        if (!Number.isFinite(from) || !Number.isFinite(to)) return null;
+        if (to <= from) to += 1440;
+        spans.push([from, to]);
+      }
+      for (const d of days) week[d] = spans;
+      said = true;
+    }
+    return said ? week : null;
+  }
+  var clock = (m) => `${String(Math.floor(m % 1440 / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  var spansText = (s) => s.map(([a, b]) => `${clock(a)}\u2013${b === 1440 && a === 0 ? "24:00" : clock(b)}`).join(", ");
+  function amsterdamNow(now) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now).map((x) => [x.type, x.value]));
+    return { day: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p.weekday), minute: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  function hoursToday(value, now) {
+    const week = parseHours(value);
+    if (!week) return null;
+    const { day, minute } = amsterdamNow(now), today = week[day], before = week[(day + 6) % 7];
+    const late = (before ?? []).some(([, b]) => b > 1440 && minute < b - 1440);
+    if (!today) return late ? { state: "open", today: "" } : null;
+    return { state: late || today.some(([a, b]) => minute >= a && minute < b) ? "open" : "closed", today: spansText(today) };
+  }
+
+  // src/canalRecall/shopDirectory/card.ts
+  var SOCIAL = [[/(^|\.)(facebook\.com|fb\.com)$/, "Facebook"], [/(^|\.)instagram\.com$/, "Instagram"], [/(^|\.)linktr\.ee$/, "Linktree"]];
+  function siteName(href) {
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    return SOCIAL.find(([re]) => re.test(host))?.[1] ?? host;
+  }
+  function googleMapsUrl(shop) {
+    if (shop.address && shop.key.startsWith("0363")) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${shop.address}, Amsterdam`)}`;
+    return `https://www.google.com/maps/search/${encodeURIComponent(shop.name)}/@${shop.at[1]},${shop.at[0]},19z`;
+  }
+  var OSM_TYPES = { n: "node", w: "way", r: "relation" };
+  function osmPage(id) {
+    const m = /^([nwr])(\d+)$/.exec(id ?? "");
+    return m ? `https://www.openstreetmap.org/${OSM_TYPES[m[1]]}/${m[2]}` : "";
+  }
+  function shopCardModel(shop, o) {
+    const name = o.mask(shop.name), spoilt = name !== shop.name, links = [];
+    if (shop.website && !spoilt) links.push({ id: "website", href: shop.website, site: siteName(shop.website), ...shop.chainSite ? { chain: true } : {} });
+    if (shop.wikipedia && !spoilt) links.push({ id: "wikipedia", href: shop.wikipedia, ...shop.chainArticle ? { chain: true } : {} });
+    if (!o.held) {
+      links.push({ id: "maps", href: googleMapsUrl(shop) });
+      const osm = osmPage(shop.osm);
+      if (osm) links.push({ id: "osm", href: osm });
+    }
+    return {
+      key: shop.key,
+      name,
+      kind: shop.kind.replace(/^an? /, ""),
+      address: o.held ? "" : shop.address,
+      line: o.mask(shop.line ?? ""),
+      hours: hoursToday(shop.hours, o.now),
+      links,
+      held: o.held,
+      compact: o.compact,
+      building: o.building?.text ? { text: o.mask(o.building.text), href: o.held ? "" : o.building.href } : null
+    };
+  }
+
+  // src/canalRecall/shopDirectory/dutch.ts
+  var KINDS = {
+    restaurant: "restaurant",
+    "clothing shop": "kledingwinkel",
+    "fast-food restaurant": "snelle hap",
+    caf\u00E9: "caf\xE9",
+    hairdresser: "kapper",
+    "place to eat": "eetgelegenheid",
+    pub: "kroeg",
+    "beauty salon": "schoonheidssalon",
+    supermarket: "supermarkt",
+    hotel: "hotel",
+    "bicycle shop": "fietsenwinkel",
+    bakery: "bakkerij",
+    "convenience store": "buurtwinkel",
+    bar: "bar",
+    coffeeshop: "coffeeshop",
+    "brown caf\xE9": "bruin caf\xE9",
+    "coffee bar": "koffiebar",
+    "coffee shop": "koffiezaak",
+    jeweller: "juwelier",
+    "gift shop": "cadeauwinkel",
+    chemist: "drogist",
+    gym: "sportschool",
+    boutique: "boetiek",
+    bookshop: "boekwinkel",
+    florist: "bloemist",
+    optician: "opticien",
+    "homeware shop": "woonwinkel",
+    dentist: "tandarts",
+    "shoe shop": "schoenenwinkel",
+    "furniture shop": "meubelzaak",
+    gallery: "galerie",
+    "art gallery": "galerie",
+    garage: "garage",
+    laundry: "wasserette",
+    "off-licence": "slijterij",
+    "wine shop": "wijnwinkel",
+    "doctors\u2019 practice": "huisartsenpraktijk",
+    deli: "delicatessenzaak",
+    "massage salon": "massagesalon",
+    butcher: "slagerij",
+    "tattoo studio": "tattooshop",
+    patisserie: "patisserie",
+    "second-hand shop": "tweedehandswinkel",
+    pharmacy: "apotheek",
+    tailor: "kleermaker",
+    "DIY store": "bouwmarkt",
+    fishmonger: "viswinkel",
+    physiotherapist: "fysiotherapeut",
+    "sports shop": "sportwinkel",
+    takeaway: "afhaalzaak",
+    "ice-cream shop": "ijssalon",
+    "estate agent": "makelaar",
+    newsagent: "tijdschriftenwinkel",
+    "cosmetics shop": "cosmeticawinkel",
+    "sweet shop": "snoepwinkel",
+    "childcare centre": "kinderopvang",
+    "phone shop": "telefoonwinkel",
+    "dry cleaner": "stomerij",
+    "antiques shop": "antiekwinkel",
+    "pet shop": "dierenwinkel",
+    "toy shop": "speelgoedwinkel",
+    "cheese shop": "kaaswinkel",
+    greengrocer: "groentewinkel",
+    "hardware shop": "ijzerwarenwinkel",
+    "bicycle rental": "fietsverhuur",
+    "travel agency": "reisbureau",
+    "bag shop": "tassenwinkel",
+    tobacconist: "tabakswinkel",
+    "erotic shop": "erotiekwinkel",
+    "electronics shop": "elektronicawinkel",
+    "kitchen shop": "keukenwinkel",
+    "record shop": "platenwinkel",
+    "music shop": "muziekwinkel",
+    "department store": "warenhuis",
+    nightclub: "nachtclub",
+    "kebab shop": "kebabzaak",
+    "snack bar": "snackbar",
+    toko: "toko",
+    "chocolate shop": "chocolaterie",
+    smartshop: "smartshop",
+    bank: "bank",
+    cinema: "bioscoop",
+    theatre: "theater",
+    museum: "museum",
+    hostel: "hostel",
+    casino: "casino",
+    "cocktail bar": "cocktailbar"
+  };
+  var BITS = {
+    "seats outside": "terras",
+    takeaway: "afhalen",
+    "takeaway only": "alleen afhalen",
+    "vegetarian options": "vegetarische keuze",
+    "vegan options": "veganistische keuze",
+    "fully vegan": "helemaal veganistisch",
+    "fully vegetarian": "helemaal vegetarisch",
+    "second-hand only": "alleen tweedehands",
+    "organic only": "alleen biologisch",
+    coffee: "koffie",
+    pizza: "pizza",
+    burger: "burgers",
+    italian: "Italiaans",
+    indian: "Indiaas",
+    chinese: "Chinees",
+    turkish: "Turks",
+    dutch: "Nederlands",
+    french: "Frans",
+    asian: "Aziatisch",
+    indonesian: "Indonesisch",
+    japanese: "Japans",
+    thai: "Thais",
+    mexican: "Mexicaans",
+    greek: "Grieks",
+    spanish: "Spaans",
+    surinamese: "Surinaams",
+    korean: "Koreaans",
+    vietnamese: "Vietnamees",
+    moroccan: "Marokkaans",
+    lebanese: "Libanees",
+    sandwich: "broodjes",
+    chips: "friet",
+    kebab: "kebab",
+    sushi: "sushi",
+    ramen: "ramen",
+    steak: "steak",
+    fish: "vis",
+    seafood: "vis en schelpdieren",
+    breakfast: "ontbijt",
+    pancake: "pannenkoeken",
+    "ice cream": "ijs",
+    tapas: "tapas"
+  };
+  function inDutch(shop) {
+    const line = (shop.line ?? "").split(/ · |, /).map((b) => BITS[b.toLowerCase()]).filter(Boolean).join(" \xB7 ");
+    return { ...shop, kind: KINDS[shop.kind.replace(/^an? /, "")] ?? "", line: line && line[0].toUpperCase() + line.slice(1) };
+  }
+
+  // src/canalRecall/shopDirectory/format.ts
+  var SHOP_TILE_Z = 15;
+  var shopTilePath = (x, y) => `shops/${SHOP_TILE_Z}/${x}/${y}.json`;
+  var pandDigits = (id) => /(\d{16})/.exec(String(id ?? ""))?.[1] ?? "";
+  function shopTileOf(lng, lat) {
+    const n = 2 ** SHOP_TILE_Z;
+    return [Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n)];
+  }
+
+  // src/canalRecall/shopDirectory/pick.ts
+  var SHOP_FLOOR_M = 4.2;
+  var FRONT_HEIGHT_M = 3.85;
+  var FRONT_REACH_M = 2.5;
+  var OTHER_PAND_REACH_M = 1.5;
+  var SPAN_SLACK_M = 0.3;
+  var ARCADE_M = 8;
+  var local = (o, lng, lat) => [(lng - o[0]) * 111320 * Math.cos(o[1] * Math.PI / 180), (lat - o[1]) * 111320];
+  function offWall(p, w) {
+    const [ax, ay] = local(p, w[0], w[1]), [bx, by] = local(p, w[2], w[3]), dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1e-6;
+    const along = -(ax * dx + ay * dy) / len;
+    return { across: Math.abs(ax * dy - ay * dx) / len, past: Math.max(0, -along, along - len) };
+  }
+  function through(from, at, w) {
+    const [ax, ay] = local(from, w[0], w[1]), [bx, by] = local(from, w[2], w[3]), [px, py] = local(from, at[0], at[1]);
+    const cross = (x, y) => px * y - py * x, side = (x, y) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+    return cross(ax, ay) * cross(bx, by) < 0 && side(0, 0) * side(px, py) < 0;
+  }
+  function shopAt(shops, click) {
+    if (!(click.heightM <= SHOP_FLOOR_M)) return null;
+    const pand = pandDigits(click.buildingId), best = (rows) => rows.sort((a, b) => a.m - b.m)[0]?.shop ?? null;
+    const onWall = (rows, reach) => best(rows.flatMap(({ shop }) => {
+      const off = shop.wall && offWall(click.at, shop.wall);
+      if (off && off.across <= reach && off.past <= SPAN_SLACK_M) return [{ shop, m: off.across + off.past }];
+      return off && click.from && off.across <= ARCADE_M && through(click.from, click.at, shop.wall) ? [{ shop, m: ARCADE_M + off.across }] : [];
+    }));
+    const here = pand ? shops.filter((s) => s.pand === pand) : [];
+    if (here.length) {
+      return onWall(here, FRONT_REACH_M) ?? best(here.filter((s) => !s.shop.shared).map(({ shop }) => ({ shop, m: Math.hypot(...local(click.at, ...shop.at)) })));
+    }
+    return onWall(shops, OTHER_PAND_REACH_M);
+  }
+  var plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  function shopForLabel(shops, label) {
+    const byId = label.osm ? shops.find((s) => s.shop.osm === label.osm) : void 0;
+    if (byId) return byId.shop;
+    const name = plain(label.name);
+    if (!name) return null;
+    return shops.map(({ shop }) => ({ shop, m: Math.hypot(...local(label.at, ...shop.at)) })).filter((s) => s.m <= 25 && plain(s.shop.name) === name).sort((a, b) => a.m - b.m)[0]?.shop ?? null;
+  }
+  function wholeFront(shops, shop) {
+    const w = shop.wall, pand = pandDigits(shop.key);
+    if (!w) return void 0;
+    const o = [w[0], w[1]], [bx, by] = local(o, w[2], w[3]), len = Math.hypot(bx, by) || 1e-6;
+    const span = (v) => [[v[0], v[1]], [v[2], v[3]]].map(([lng, lat]) => {
+      const [x, y] = local(o, lng, lat);
+      return { s: (x * bx + y * by) / len, off: Math.abs(x * by - y * bx) / len, at: [lng, lat] };
+    });
+    const ends = shops.filter((r) => r.pand === pand && r.shop.wall && r.shop.name === shop.name).map((r) => span(r.shop.wall)).filter((e) => e.every((p) => p.off <= 0.6));
+    const all = [...span(w), ...ends.flat()].sort((a2, b2) => a2.s - b2.s), a = all[0], b = all[all.length - 1];
+    const between = shops.some((r) => r.pand === pand && r.shop.wall && r.shop.name !== shop.name && span(r.shop.wall).every((p) => p.off <= 0.6 && p.s > a.s + 0.1 && p.s < b.s - 0.1));
+    return between ? w : [a.at[0], a.at[1], b.at[0], b.at[1]];
+  }
+  function frontWall(shop, at, footprint) {
+    if (shop.wall) return shop.wall;
+    const rings = footprint?.type === "Polygon" ? [footprint.coordinates[0]] : footprint?.type === "MultiPolygon" ? footprint.coordinates.map((p) => p[0]) : [];
+    let hit = null;
+    for (const closed of rings) {
+      const ring2 = closed.slice(0, -1);
+      ring2.forEach((a2, i2) => {
+        const b2 = ring2[(i2 + 1) % ring2.length], off = offWall(at, [a2[0], a2[1], b2[0], b2[1]]), m = Math.hypot(off.across, off.past);
+        if (!hit || m < hit.m) hit = { ring: ring2, i: i2, m };
+      });
+    }
+    const found = hit;
+    if (!found || found.m > 6) return null;
+    const { ring, i } = found, n = ring.length, turn = (j) => {
+      const p = ring[(j + n) % n], q = ring[(j + 1 + n) % n], [x, y] = local([p[0], p[1]], q[0], q[1]);
+      return Math.atan2(y, x);
+    };
+    const straight = (j) => Math.abs(Math.atan2(Math.sin(turn(j) - turn(i)), Math.cos(turn(j) - turn(i)))) < 0.14;
+    let from = i, to = i;
+    while (i - from < n - 2 && straight(from - 1)) from--;
+    while (to - i < n - 2 && straight(to + 1)) to++;
+    const a = ring[(from + n) % n], b = ring[(to + 1) % n];
+    return [a[0], a[1], b[0], b[1]];
+  }
+
+  // src/canalRecall/game/shopRuntime.ts
+  var CARD_W = 480;
+  var REFRESH_MS = 1e3;
+  var GameShopRuntime = class {
+    /** Opens the card of the shop under a click. False when there is none, or its tile is still to come: the card then opens when it lands. */
+    _openShopUnder(building) {
+      const ask = this._shopAsk = {}, tiles = this._shopTiles;
+      const at = building?.poi ? building.lngLat : building?.surface?.lngLat;
+      if (!tiles || !building || !at || !building.poi && !(building.surface.heightM <= SHOP_FLOOR_M)) return false;
+      const find = () => {
+        const shops = tiles.near(at[0], at[1]);
+        if (!shops) return null;
+        if (!building.poi) return shopAt(shops, { at, heightM: building.surface.heightM, from: building.surface.from, buildingId: building.id });
+        const row = this._clickPoiInfo?.named?.(building.name || "", building.lngLat);
+        return shopForLabel(shops, { name: building.name || "", at, osm: row?.[0] });
+      };
+      if (tiles.near(at[0], at[1])) {
+        const shop = find();
+        if (shop) this._showShop(shop, building);
+        return !!shop;
+      }
+      const wait = Promise.resolve().then(() => {
+        const open = this._landmarkNotice?.id;
+        return tiles.ensure(at[0], at[1]).then(() => {
+          if (this._shopAsk !== ask || this._landmarkNotice?.id !== open || this.quizPromptName || this._utilityOpen) return;
+          const shop = find();
+          if (shop) this._showShop(shop, building);
+        });
+      });
+      void wait;
+      return false;
+    }
+    _showShop(entry, building) {
+      const pand = building?.poi ? building.pand : building, footprint = pand?.footprint;
+      const wall = wholeFront(this._shopTiles?.near(entry.at[0], entry.at[1]) ?? [], entry) ?? frontWall(entry, building?.surface?.lngLat ?? entry.at, footprint);
+      const notice = {
+        id: `shop:${entry.key}`,
+        name: entry.name,
+        type: "shop",
+        lngLat: entry.at,
+        wikipediaUrl: entry.wikipedia ?? "",
+        sourceUrl: entry.website ?? "",
+        shop: { entry, building },
+        ...wall ? { front: { wall, heightM: FRONT_HEIGHT_M } } : { featureTarget: pand?.featureTarget ?? null }
+      };
+      this.quizFeedback = "";
+      if (this._prompt) this._prompt.style.display = "none";
+      this._showLandmarkNotice(notice, { kind: "sticky" }, "click");
+      this.vectorMap.setActiveLandmark(notice);
+      this._shopCardAt = 0;
+      const id = pand?.id;
+      if (id != null) void this._buildingFacts?.ensureAt?.(entry.at[0], entry.at[1])?.then(() => {
+        this._shopCardAt = 0;
+      });
+    }
+    /**
+     * Whether the card may say where the shop is, by the map labels' own rule: on a ride with questions only a street
+     * the player has been told or knows here is named. Free Ride asks nothing.
+     */
+    _shopHeld(entry, withheld) {
+      if (this._delivery) return "delivery";
+      if (this.freeRide) return "";
+      const street = entry.address.replace(/\s+\d.*$/, ""), at = this.osmLoader?.latLngToWorld?.(entry.at[1], entry.at[0]);
+      if (!street || textSpoils(street, withheld)) return "street";
+      const onPlaque = this._lastPlaqueName === street;
+      return onPlaque || this._mapLabelNames?.has(street) || at && this._isPlaceKnown?.(street, at.x, at.y) ? "" : "street";
+    }
+    /** Opens a shop's card by its directory key (shops/index.json), e.g. on arriving at a searched shop. False when it is not there. */
+    async _openShopByKey(key, lng, lat) {
+      const ask = this._shopAsk = {};
+      await this._shopTiles?.ensure(lng, lat);
+      const found = this._shopTiles?.near(lng, lat)?.find((s) => s.shop.key === key);
+      if (!found || this._shopAsk !== ask || this.quizPromptName || this._utilityOpen) return false;
+      this._showShop(found.shop, { id: `NL.IMBAG.Pand.${found.pand}`, lngLat: found.shop.at, featureTarget: null });
+      return true;
+    }
+    /** The building's own story, for the card's second part; null when nothing is known. */
+    _shopBuildingStory(building) {
+      const pand = building?.poi ? building.pand : building;
+      if (!pand || pand.id == null) return null;
+      const id = String(pand.id), mark = this.landmarks.find((l) => l.id === id || l.id === building.landmarkId || manualPoiBuildingIds(l.id, l.buildingIds ?? []).includes(id));
+      const facts = describeBuilding(this._buildingFacts?.lookup(factsIdOf(building)) ?? null, pand.height);
+      const own = saysNothingKnown(facts.detail) ? "" : facts.detail;
+      if (mark?.detail) return { text: `${mark.name}. ${mark.detail}`, href: mark.wikipediaUrl || "" };
+      const article = this._buildingFacts?.article?.(pand.id);
+      if (article) {
+        const card = articleCard(article, facts);
+        return { text: `${card.name}. ${card.detail}`, href: article.u };
+      }
+      return own ? { text: own, href: "" } : null;
+    }
+    /** Puts the open shop's card on the overlay, or takes it down. Called every frame; does work only when something may have changed. */
+    _syncShopCard() {
+      const store = this._overlay?.store;
+      if (!store?.setShop) return;
+      const notice = this._landmarkNotice, shop = notice?.shop;
+      if (!shop || !canShowTeachingCard(this._teachingGate())) {
+        if (this._shopCardKey) {
+          this._shopCardKey = "";
+          store.setShop(null);
+        }
+        return;
+      }
+      const now = performance.now();
+      if (this._shopCardKey && this._shopCardAt && now - this._shopCardAt < REFRESH_MS) return;
+      this._shopCardAt = now;
+      const withheld = cardWithheldNames(this);
+      const model = shopCardModel(language() === "nl" ? inDutch(shop.entry) : shop.entry, {
+        now: /* @__PURE__ */ new Date(),
+        compact: this.viewport?.mode === "compact",
+        held: this._shopHeld(shop.entry, withheld),
+        mask: (text) => screenCardText({ name: text }, withheld).name ?? "",
+        building: this._shopBuildingStory(shop.building)
+      });
+      const box = this._shopCardBox();
+      const key = JSON.stringify([model, box]);
+      if (key === this._shopCardKey) return;
+      this._shopCardKey = key;
+      store.setShop({ model, box });
+    }
+    /** The bottom card's slot (hudLayout), in CSS px. */
+    _shopCardBox() {
+      const ui = window.CanalRecallUi, compact = this.viewport?.mode === "compact", wantedWidth = ui.landmarkCardWidth(this.viewport, CARD_W);
+      const { landmark } = ui.hudLayout({
+        viewport: this.viewport,
+        tripWidth: 180,
+        landmarkWidth: wantedWidth,
+        landmarkHeight: compact ? 2e3 : 220,
+        neighborhoodVisible: !!this.currentNeighborhood,
+        touchHintVisible: false
+      });
+      const rect = this.canvas.getBoundingClientRect(), k = rect.width / (this.viewport?.width || rect.width);
+      return {
+        left: Math.round(rect.left + landmark.x * k),
+        width: Math.round(landmark.width * k),
+        bottom: Math.round(window.innerHeight - (rect.top + (landmark.y + landmark.height) * k)),
+        maxHeight: Math.round(compact ? landmark.height * k : rect.height * 0.6)
+      };
+    }
+  };
+  function installShops(target) {
+    for (const name of Object.getOwnPropertyNames(GameShopRuntime.prototype)) {
+      if (name !== "constructor") Object.defineProperty(target.prototype, name, Object.getOwnPropertyDescriptor(GameShopRuntime.prototype, name));
+    }
+  }
+
+  // src/canalRecall/shopDirectory/tiles.ts
+  var EDGE_M = 25;
+  var ShopTiles = class {
+    constructor(base, fetchImpl = (...args) => fetch(...args)) {
+      this.base = base;
+      this.fetchImpl = fetchImpl;
+    }
+    tiles = /* @__PURE__ */ new Map();
+    loads = /* @__PURE__ */ new Map();
+    engaged = false;
+    centre = "";
+    setBase(base) {
+      if (base === this.base) return;
+      this.base = base;
+      this.tiles.clear();
+      this.loads.clear();
+      this.engaged = false;
+      this.centre = "";
+    }
+    /** Once a click has asked, keep the tile under the rider warm. Free before that. */
+    follow(lng, lat) {
+      if (!this.engaged) return;
+      const centre = shopTileOf(lng, lat).join("/");
+      if (centre === this.centre) return;
+      this.centre = centre;
+      void this.ensure(lng, lat);
+    }
+    /** Every shop on the tiles at a point, or null while one is still to come. */
+    near(lng, lat) {
+      const paths = this.paths(lng, lat);
+      return paths.every((p) => this.tiles.has(p)) ? paths.flatMap((p) => this.tiles.get(p)) : null;
+    }
+    async ensure(lng, lat) {
+      this.engaged = true;
+      await Promise.all(this.paths(lng, lat).map((p) => {
+        let load = this.loads.get(p);
+        if (!load) this.loads.set(p, load = this.load(p));
+        return load;
+      }));
+    }
+    paths(lng, lat) {
+      const dy = EDGE_M / 111320, dx = dy / Math.cos(lat * Math.PI / 180);
+      return [...new Set([[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]].map(([x, y]) => shopTilePath(...shopTileOf(lng + x, lat + y))))];
+    }
+    async load(path) {
+      const base = this.base;
+      let rows = [];
+      try {
+        const response = await this.fetchImpl(new URL(path, base).href);
+        const file = response.ok ? await response.json() : null;
+        rows = Object.entries(file?.shops ?? {}).flatMap(([pand, shops]) => shops.map((shop) => ({ pand, shop })));
+      } catch {
+      }
+      if (base === this.base) this.tiles.set(path, rows);
+    }
+  };
+
   // src/canalRecall/transit/corridorStreets.ts
   function pointToSegDist(px, py, ax, ay, bx, by) {
     const dx = bx - ax;
@@ -8992,6 +9614,7 @@ ${register}` : detail,
       if (!this.player || this.quizPromptName || this._utilityOpen) return;
       const rect = this.canvas.getBoundingClientRect();
       const building = this.vectorMap.inspectBuilding(clientX - rect.left, clientY - rect.top, rect);
+      if (this._openShopUnder?.(building)) return;
       let nearest = building?.landmarkId ? this.landmarks.find((landmark) => landmark.id === building.landmarkId) ?? null : null;
       const owner = building && building.id != null ? this.landmarks.find((landmark) => manualPoiBuildingIds(landmark.id, landmark.buildingIds ?? []).includes(String(building.id))) : void 0;
       if (owner && !nearest) nearest = owner;
@@ -9075,6 +9698,7 @@ ${register}` : detail,
       this._landmarkNoticeAlpha = 0;
       this._landmarkCardBounds = null;
       this._landmarkCloseBounds = null;
+      this._syncShopCard?.();
     }
     /** The piece of street art under a ground click, as a card; null when none is near. */
     _streetArtAt(cssX, cssY, rect) {
@@ -9271,6 +9895,8 @@ ${register}` : detail,
         this._streetArt = null;
         if (this._buildingFacts) this._buildingFacts.setBase(factBase);
         else this._buildingFacts = new BuildingFactStore(factBase);
+        if (this._shopTiles) this._shopTiles.setBase(factBase);
+        else this._shopTiles = new ShopTiles(factBase);
         const [
           landmarkResponse,
           boundaryResponse,
@@ -9399,7 +10025,10 @@ ${register}` : detail,
     _updateLandmarks(dt) {
       if (this._buildingFacts && this.player && this._toLatLon) {
         const at = this._toLatLon(this.player.x, this.player.y);
-        if (at) this._buildingFacts.prefetchAround(at[1], at[0]);
+        if (at) {
+          this._buildingFacts.prefetchAround(at[1], at[0]);
+          this._shopTiles?.follow(at[1], at[0]);
+        }
       }
       if (this._neighborhoodNoticeTimer > 0) this._neighborhoodNoticeTimer -= dt;
       if (this._landmarkNotice) {
@@ -9555,7 +10184,9 @@ ${register}` : detail,
       this._landmarkCardBounds = null;
       this._landmarkCloseBounds = null;
       this._landmarkActionBounds = null;
-      if (!lm) return;
+      this._noticeModel = null;
+      this._syncShopCard?.();
+      if (!lm || lm.shop) return;
       if (!canShowTeachingCard(this._teachingGate())) return;
       const ctx = this.ctx;
       const alpha = this._landmarkNoticeAlpha;
@@ -9565,6 +10196,29 @@ ${register}` : detail,
       const img = collapsed || shortPhone ? null : this._landmarkImages && this._landmarkImages.get(lm.id);
       const hasImage = !!(img && img.complete && img.naturalWidth > 0);
       const cards = window.CanalRecallCards;
+      if (rideHudOn()) {
+        const action2 = this._landmarkCardAction();
+        const full = withoutPronunciation(lm.longDetail || lm.detail || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || "");
+        const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+        const foreign = lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : "";
+        const compact = this.viewport.mode === "compact";
+        const lines = collapsed ? FOLDED_BODY_LINES : compact ? action2 ? 2 : 3 : hasImage ? 4 : 3;
+        this._noticeModel = {
+          kind: "landmark",
+          label: [lm.type ? kindLabel(lm.type) : "", foreign].filter(Boolean).join("  \xB7  "),
+          name: placeName(lm.name || ""),
+          body,
+          lines,
+          photoUrl: hasImage && img ? img.currentSrc || img.src : "",
+          more: lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55 ? t("card.more") : "",
+          action: action2,
+          inline: shortPhone,
+          stamped: false,
+          opacity: noticeOpacity(alpha),
+          place: this._noticePlace()
+        };
+        return;
+      }
       const measure = (text, font) => {
         ctx.font = font;
         return ctx.measureText(text).width;
@@ -9641,12 +10295,11 @@ ${lm.researchDetail}` : originalBody;
         badges.appendChild(chip);
       };
       if (lm.typeLabel) pushBadge(lm.typeLabel, "category");
-      else if (lm.type) pushBadge(lm.type.toUpperCase().replace(/_/g, " "), "category");
-      if (lm.factKind) pushBadge(lm.factKind.toUpperCase(), "fact");
+      else if (lm.type) pushBadge(kindLabel(lm.type), "category");
       if (lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language()) {
-        pushBadge(`${lm.extractLang.toUpperCase()} \u2014 NOT TRANSLATED YET`, "lang");
+        pushBadge(t("card.notTranslated", { lang: lm.extractLang.toUpperCase() }), "lang");
       }
-      const screened = screenCardText({ name: lm.name || "", detail: body }, cardWithheldNames(this));
+      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, cardWithheldNames(this));
       panel.querySelector("#landmark-panel-title").textContent = placeName(screened.name || "");
       panel.querySelector("#landmark-panel-body").textContent = screened.detail || "";
       const image = panel.querySelector("#landmark-panel-image");
@@ -9685,7 +10338,72 @@ ${lm.researchDetail}` : originalBody;
       this._toggleUtilityPanel(panel);
       return true;
     }
+    _noticeModel;
+    _noticeKey;
+    _noticeMeasureAt;
+    _noticeRect;
+    /** One place for both cards, whichever is up. */
+    _noticePlace() {
+      const layout = window.CanalRecallUi.hudLayout({
+        viewport: this.viewport,
+        tripWidth: 180,
+        landmarkWidth: window.CanalRecallUi.landmarkCardWidth(this.viewport),
+        landmarkHeight: 100,
+        neighborhoodVisible: !!this.currentNeighborhood,
+        minimapVisible: canShowMiniMap(this.showMiniMap, this._teachingGate()),
+        touchHintVisible: !!this._touchHintShowing?.()
+      });
+      return noticePlace(layout.landmark, this.canvas.getBoundingClientRect(), { width: CANVAS_W, height: CANVAS_H }, window.innerHeight);
+    }
+    /** Hand the card to the overlay when its words change, and keep its rectangle for whatever has to stay clear of it. */
+    _syncNotice(model) {
+      const key = model ? JSON.stringify(model) : "";
+      const now = performance.now();
+      if (key !== (this._noticeKey || "")) {
+        this._noticeKey = key;
+        this._overlay?.store?.setNotice?.(model);
+        this._noticeMeasureAt = 0;
+      }
+      if (!model) {
+        this._noticeRect = null;
+        return;
+      }
+      if (now >= (this._noticeMeasureAt ?? 0)) {
+        this._noticeMeasureAt = this._noticeMeasureAt === 0 ? now + 60 : now + 500;
+        const card = document.getElementById("notice-card")?.getBoundingClientRect();
+        const canvas = this.canvas.getBoundingClientRect();
+        const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
+        this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+      }
+      this._landmarkCardBounds = this._noticeRect ?? null;
+      if (this._noticeRect) this.hud.noteCard?.(this._noticeRect);
+    }
     _renderNeighborhoodNotice() {
+      if (!rideHudOn()) {
+        this._drawNeighborhoodNotice();
+        return;
+      }
+      const hood = this._neighborhoodNotice;
+      if (!this._noticeModel && hood && this._neighborhoodNoticeTimer > 0 && canShowPostcard(this.viewport?.mode, this._teachingGate())) {
+        const img = this._neighborhoodImages?.get(hood.name);
+        this._noticeModel = {
+          kind: "neighbourhood",
+          label: hood.stamped ? t("postcard.stamp") : hood.kind ? t("postcard.entering", { kind: kindLabel(hood.kind).toLowerCase() }) : t("postcard.enteringNeighborhood"),
+          name: hood.name,
+          body: this._freeRideChecklistCaption?.(hood.name) || "",
+          lines: 2,
+          photoUrl: img?.complete && img.naturalWidth > 0 ? img.currentSrc || img.src : "",
+          more: "",
+          action: null,
+          inline: false,
+          stamped: !!hood.stamped,
+          opacity: noticeOpacity(Math.min(1, this._neighborhoodNoticeTimer * 2.5, (NEIGHBORHOOD_NOTICE_SECONDS - this._neighborhoodNoticeTimer) * 2.5)),
+          place: this._noticePlace()
+        };
+      }
+      this._syncNotice(this._noticeModel ?? null);
+    }
+    _drawNeighborhoodNotice() {
       const hood = this._neighborhoodNotice;
       if (!hood || this._neighborhoodNoticeTimer <= 0) return;
       if (!canShowPostcard(this.viewport?.mode, this._teachingGate())) return;
@@ -9746,6 +10464,7 @@ ${lm.researchDetail}` : originalBody;
     }
   };
   installLandmarkQuestion(GameLandmarkRuntime);
+  installShops(GameLandmarkRuntime);
   window.CanalRecallGameModules = window.CanalRecallGameModules || [];
   window.CanalRecallGameModules.push(GameLandmarkRuntime);
 })();

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-pavement-side",
+ "sheet": "two frames shuffled, no street photo; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the raised paved strip has a visible grey stone kerb face down to the asphalt; in the other the paving meets the asphalt in a bare line, like a flat cut-out",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "3ee62634789167f3f425186d1248999dd9652836",
+   "after": "141c583dd35f862ea68e48c90da316f3d4e359e6"
+  }
+ ],
+ "answer": "sheet 2: 2 - the raised paved strip has a visible grey stone kerb face down to the asphalt; in the other the paving meets the asphalt in a bare line, like a flat cut-out"
+}

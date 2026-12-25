@@ -1,0 +1,189 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-186-192",
+ "pand": "0363100012173981",
+ "brief": "scripts/landmarks/prinsengracht-186-192-brief.md",
+ "signature": [
+  "p190-points",
+  "p186-point",
+  "r1-point",
+  "p186-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 23.7,
+   "centre": [
+    4.882708,
+    52.3736555
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0007_000128",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p190-points",
+     "kind": "crest",
+     "where": "190-192: two pointed brick gables with small lights",
+     "approxSizeM": [
+      5.4,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000278",
+     "how": "point()"
+    },
+    {
+     "id": "p190-balconies",
+     "kind": "balcony-ironwork",
+     "where": "190-192: two concrete balconies with iron rails",
+     "approxSizeM": [
+      3.7,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000278",
+     "how": "slabs, windowRail"
+    },
+    {
+     "id": "p190-doors",
+     "kind": "other",
+     "where": "190: blue garage doors",
+     "approxSizeM": [
+      3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_000328",
+     "how": "panels on a double door"
+    },
+    {
+     "id": "p188-bay",
+     "kind": "other",
+     "where": "188: four-light windows with leaded tops in white boxes, pointed top",
+     "approxSizeM": [
+      3.6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000279",
+     "how": "openings, slabs, point()"
+    },
+    {
+     "id": "p188-sign",
+     "kind": "lettering",
+     "where": "188: restaurant name over the shop",
+     "approxSizeM": [
+      2.4,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001979_pano_0001_000279",
+     "skip": {
+      "reason": "temporary",
+      "note": "the tenant's name; may change"
+     }
+    },
+    {
+     "id": "p186-point",
+     "kind": "crest",
+     "where": "186: tall pointed gable on corbelled shoulders",
+     "approxSizeM": [
+      6.1,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000280",
+     "how": "swept step gable, corbels"
+    },
+    {
+     "id": "p186-oriel",
+     "kind": "other",
+     "where": "186: glazed oriel at the corner of the front",
+     "approxSizeM": [
+      1.3,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000280",
+     "how": "a square oriel; the real one has canted sides"
+    },
+    {
+     "id": "p186-awning",
+     "kind": "canopy",
+     "where": "186: red awnings round the corner under a brick balcony",
+     "approxSizeM": [
+      13,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000280",
+     "how": "awning, bands; without the name"
+    },
+    {
+     "id": "r1-point",
+     "kind": "crest",
+     "where": "Rozengracht 1: red boarded point with a finial",
+     "approxSizeM": [
+      3.5,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001551_pano_0000_000790",
+     "how": "poly, teeth"
+    },
+    {
+     "id": "r1-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Rozengracht 1: red little balconies",
+     "approxSizeM": [
+      1.5,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001551_pano_0000_000790",
+     "how": "windowRail"
+    },
+    {
+     "id": "r1-pui",
+     "kind": "sign",
+     "where": "Rozengracht 1: flag-coloured shop sign",
+     "approxSizeM": [
+      2,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001551_pano_0000_000790",
+     "skip": {
+      "reason": "temporary",
+      "note": "the tenant's sign; may change"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-339",
+   "bearing": 339,
+   "lengthM": 13,
+   "centre": [
+    4.882608,
+    52.3737485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "the Rozengracht fronts are drawn from TMX7316010203-001551_pano_0000_000789 and 790"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

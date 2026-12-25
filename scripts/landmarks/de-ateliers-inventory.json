@@ -191,7 +191,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2024-09-04_05-35-54_03349",
-     "how": "white surround, round-headed glass with bars, hood and scroll blocks (head simplified to a round arch)"
+     "how": "opening cut into the wall, segment arch, plaster jambs and hood with scroll ends"
     },
     {
      "id": "relief-aprons",
@@ -247,9 +247,9 @@
       1.1,
       3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2024-09-04_05-35-54_03349",
-     "how": "darker brick panels laid on the wall"
+     "how": "panels cut 7 cm into the wall"
     },
     {
      "id": "stone-entablature",
@@ -299,19 +299,19 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-14_06-43-08_00935",
-     "how": "stone base, entablature, panels and crown on the 1.2 m shell edges"
+     "how": "piers in front of the wall with stone foot, bands, belt and crown"
     },
     {
      "id": "ball-finials",
      "kind": "sculpture",
-     "where": "stone ball finials on the pavilion corners above the cornice",
+     "where": "stone vases on the corner piers above the cornice",
      "approxSizeM": [
       0.8,
       1.0
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-14_06-43-08_00935",
-     "how": "cylinder base and sphere"
+     "how": "turned vase on a block"
     }
    ]
   },
@@ -331,13 +331,14 @@
     {
      "id": "entrance-glazing",
      "kind": "other",
-     "where": "dark modern glazed entrance range between brick piers",
+     "where": "recessed entrance between two brick piers: a dark green metal double door with a strip of small panes in each leaf, closed panels beside it, windows over the sign; a tall metal window on either side",
      "approxSizeM": [
-      4,
-      5.6
+      7.9,
+      6.6
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002548_pano_0000_000152"
+     "seenIn": "b_20241121_0951_Track23_Sphere_00057",
+     "how": "door leaves, panels, bars and handles drawn"
     },
     {
      "id": "ateliers-sign",
@@ -347,9 +348,9 @@
       1.8,
       0.25
      ],
-     "plan": "simplified",
-     "seenIn": "TMX7316010203-002548_pano_0000_000152",
-     "how": "gold 5x7 capitals DE ATELIERS (approximate: the real sign is lower-case)"
+     "plan": "modelled",
+     "seenIn": "b_20241121_0951_Track23_Sphere_00057",
+     "how": "solid lower-case letters, \"de\" small above the start of \"ateliers\""
     }
    ]
   },

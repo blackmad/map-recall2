@@ -1,0 +1,18 @@
+{
+ "pair": "wn-road-edges-buikslotermeerdijk",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the path runs straight into the grass verge in 2 as in the photo; 1 has raised pale kerb slabs that do not exist and stop abruptly",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "e478b01232fce2c3bc9a9d8d5a6282d8a91891ce",
+   "after": "4266ef7a5759e52d2ccb81e0e0d0778c6bd04b36"
+  }
+ ],
+ "answer": "04 2 broken: 1 the path runs straight into the grass verge in 2 as in the photo; 1 has raised pale kerb slabs that do not exist and stop abruptly"
+}

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-88-98",
+ "pand": "0363100012168270",
+ "brief": "scripts/landmarks/brouwersgracht-88-98-brief.md",
+ "signature": [
+  "h98",
+  "h94",
+  "h88"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 23.4,
+   "centre": [
+    4.890003,
+    52.380047
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-132",
+   "bearing": 132,
+   "lengthM": 7.4,
+   "centre": [
+    4.890143,
+    52.380079
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-131",
+   "bearing": 131,
+   "lengthM": 6.5,
+   "centre": [
+    4.890044,
+    52.380046
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-224",
+   "bearing": 224,
+   "lengthM": 5.2,
+   "centre": [
+    4.8899155,
+    52.379953
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02095",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h98",
+     "kind": "other",
+     "where": "98: neck gable with tall carved wings and two round windows",
+     "approxSizeM": [
+      2.5,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h94",
+     "kind": "other",
+     "where": "94: black brick under a deep white cornice, a white wooden front with a carved stone over it",
+     "approxSizeM": [
+      12.5,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "entablature"
+    },
+    {
+     "id": "h88",
+     "kind": "other",
+     "where": "88: bell gable over a cream corner shop with pilasters, the side street in brown brick on a blue-grey foot",
+     "approxSizeM": [
+      29,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "bellGable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

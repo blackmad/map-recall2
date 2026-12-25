@@ -1,9 +1,219 @@
 {
   "id": "waag",
+  "countedBy": "read beside the four panoramas named here (22 Dec 2026)",
   "facades": [
-    {"name": "SSE front (Nieuwmarkt terrace)", "bearing": 152.5, "photo": "artifacts/landmark-lanes/waag/ref-sse.jpg"},
-    {"name": "NNW gate (Kloveniersburgwal side)", "bearing": 332.5, "photo": "artifacts/landmark-lanes/waag/ref-nnw.jpg"},
-    {"name": "ENE long side", "bearing": 62.5, "photo": "artifacts/landmark-lanes/waag/ref-ene.jpg"},
-    {"name": "WSW long side", "bearing": 242.5, "photo": "artifacts/landmark-lanes/waag/ref-wsw.jpg"}
+    {
+      "name": "terrace front, first floor",
+      "bearing": 154,
+      "heightM": [
+        6.2,
+        9.4
+      ],
+      "openings": [
+        "glass"
+      ],
+      "depthBand": 3,
+      "photo": "TMX7316010203-001660_pano_0000_002065"
+    },
+    {
+      "name": "gate front, windows left and right",
+      "bearing": 334,
+      "heightM": [
+        0.5,
+        11.2
+      ],
+      "openings": [
+        "glass"
+      ],
+      "depthBand": 2.5,
+      "photo": "TMX7316010203-002031_pano_0000_000026",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-002031_pano_0000_000026: cross window, the arched gate front, cross window",
+          "openings": [
+            {
+              "kind": "side",
+              "w": 1.3
+            },
+            {
+              "kind": "gate",
+              "w": 2.5
+            },
+            {
+              "kind": "side",
+              "w": 1.3
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-002031_pano_0000_000026: cross windows left and right of the gate arch, a small light in the west turret",
+          "openings": [
+            {
+              "kind": "side",
+              "w": 1.3
+            },
+            {
+              "kind": "side",
+              "w": 1.3
+            },
+            {
+              "kind": "turret",
+              "w": 0.5
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-002031_pano_0000_000026: the wide four-light window between two cross windows",
+          "openings": [
+            {
+              "kind": "side",
+              "w": 1.3
+            },
+            {
+              "kind": "wide",
+              "w": 2.8
+            },
+            {
+              "kind": "side",
+              "w": 1.3
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-002031_pano_0000_000026: the foot of the four-light attic window between two low windows",
+          "openings": [
+            {
+              "kind": "side",
+              "w": 1.3
+            },
+            {
+              "kind": "wide",
+              "w": 2.8
+            },
+            {
+              "kind": "side",
+              "w": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "east side, first floor",
+      "bearing": 64,
+      "heightM": [
+        6.8,
+        9.6
+      ],
+      "openings": [
+        "glass"
+      ],
+      "photo": "recording_2025-06-17_08-04-10_03657",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-17_08-04-10_03657: three arched tower windows (two seen at an angle), two cross windows over the gate, two round lights",
+          "openings": [
+            {
+              "kind": "tower",
+              "w": 0.5
+            },
+            {
+              "kind": "tower",
+              "w": 0.5
+            },
+            {
+              "kind": "tower",
+              "w": 0.5
+            },
+            {
+              "kind": "cross",
+              "w": 1.15
+            },
+            {
+              "kind": "cross",
+              "w": 1.15
+            },
+            {
+              "kind": "round",
+              "w": 0.4
+            },
+            {
+              "kind": "round",
+              "w": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "west side, weigh house and gate house",
+      "bearing": 244,
+      "heightM": [
+        4.2,
+        9.8
+      ],
+      "openings": [
+        "glass"
+      ],
+      "photo": "recording_2025-07-03_03-29-47_02928",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02928: the glazed head of the gate, two cross windows on the weigh house",
+          "openings": [
+            {
+              "kind": "gate",
+              "w": 2.3
+            },
+            {
+              "kind": "cross",
+              "w": 1.15
+            },
+            {
+              "kind": "cross",
+              "w": 1.15
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02928: two cross windows over the gate, three tower windows (two seen at an angle)",
+          "openings": [
+            {
+              "kind": "cross",
+              "w": 1.15
+            },
+            {
+              "kind": "cross",
+              "w": 1.15
+            },
+            {
+              "kind": "tower",
+              "w": 0.8
+            },
+            {
+              "kind": "tower",
+              "w": 1.05
+            },
+            {
+              "kind": "tower",
+              "w": 0.8
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

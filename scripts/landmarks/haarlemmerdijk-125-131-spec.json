@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-125-131",
+ "name": "Haarlemmerdijk 125-131",
+ "heightMetres": 16.6,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1850,
+ "surveyedSource": "BAG pand 0363100012171347 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012171347 Haarlemmerdijk 125; 0363100012171346 Haarlemmerdijk 127; 0363100012173469 Haarlemmerdijk 129; 0363100012173479 Haarlemmerdijk 131 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8a5745",
+  "pink": "#e2c2c6",
+  "greyBrick": "#3c3d41",
+  "gold": "#dcc68c",
+  "brick": "#6f2c27",
+  "green": "#33453d",
+  "ochre": "#e3dbc6"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 125-131",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

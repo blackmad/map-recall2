@@ -26,18 +26,21 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
-import { densify, densifyOnRelief, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
+import { darkLanePieces, type DarkLane } from './darkLanes.js';
+import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
 import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
 import { ANCILLARY_CLASSES, KERB_LOW_CLASSES, type RoadCell, type RoadClass, type RoadMesh, type RoadSurface } from './roadCells.js';
-import { GroundSurface, type HeightFn, type Vec2 } from './surface.js';
+import { GroundSurface, type DeckSurface, type HeightFn, type Vec2 } from './surface.js';
 import { traceMark, type GroundSource } from './sourceTrace.js';
 import type { DrapeSealCtx } from './drapeSeal.js';
+import type { CalmZones } from './wayDecks.js';
 import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
 import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
+import { SURVEYED_STREETS } from './surveyedUnder.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
-import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
+import { litCycle, ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
 
 /** The trace source of a polygon by class (sourceTrace.ts; a red rijbaan section is 'fietsstraat'). */
 const BGT_SOURCE: Record<RoadClass, GroundSource> = { carriage: 'bgtCarriage', parking: 'bgtParking', foot: 'bgtFoot', pedestrian: 'bgtPedestrian', cycle: 'bgtCycle', driveway: 'bgtDriveway', island: 'bgtIsland', berm: 'bgtBerm', verge: 'bgtVerge', square: 'bgtSquare' };
@@ -50,8 +53,14 @@ export const ROAD_LIFT: Record<RoadClass, number> = {
   // Version-2 classes (roads lane R1): at pavement level, the kerb against the carriageway as the footway has it.
   island: SIDEWALK_TOP, berm: SIDEWALK_TOP, verge: SIDEWALK_TOP, square: SIDEWALK_TOP,
 };
-/** The kerb face runs from the sidewalk top down to just under the carriageway plane. */
-export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.01;
+/** The lift of a polygon: its class's, or the carriageway's for one drawn flush with the road (roadVerges.ts, RoadSurface.f). */
+export const surfaceLift = (cls: RoadClass, flush: boolean): number => (flush && ROAD_LIFT[cls] > LIFT.carriageway ? LIFT.carriageway : ROAD_LIFT[cls]);
+/**
+ * The kerb face runs from the sidewalk top down into the ground: 10 cm under the carriageway's lift, on a bridge 1 cm (its
+ * deck is thin). It was 1 cm everywhere until 2026-12-23, but the street's triangles lie up to 5 cm under the relief
+ * (DRAPE_MISS_M), so in one kilometre square 3.7 of 60 km of kerb stood over a thin line of sky (Erasmusgracht 52.37534, 4.84756).
+ */
+export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.1, BRIDGE_KERB_BOTTOM = LIFT.carriageway - 0.01;
 /** Granite kerb line width (as streets.ts draws along raised bands). */
 export const KERB_LINE_M = 0.25;
 /** Either side of a kerb line the class is read this far off it. */
@@ -66,18 +75,22 @@ export const FAST_RES_M = 0.5;
  * Ground polygons (h = 0): a triangle is split while the land at an edge midpoint or the centroid lies more than
  * `sag` under its plane (the land would show through: the lift minus a margin) or more than `float` over it (a plane
  * over a hollow would swallow the markings the band model lays on the land surface). Only the carriageway carries
- * paint, lane ribbons and rails, which in roads mode take ROAD_MARK_LIFT above its plane's float; the fietspad and the
- * parkeervlak carry none and float freely; the pavements carry the kerb lines (KERB_TOP), so theirs is bounded.
+ * paint, lane ribbons and rails, which in roads mode take ROAD_MARK_LIFT above its plane's float; the pavements carry the
+ * kerb lines (KERB_TOP). The fietspad and the parkeervlak carry neither and floated freely until 2026-12-23: beside a
+ * ramp a bay stood 15 cm over the asphalt (Wielingenstraat 52.344544, 4.885958) and on an embankment an 80 m bay tore
+ * by 37 cm between two of its own triangles (Erasmusgracht 52.375707, 4.843696). Bounding both costs 0.5 % triangles.
  * DRAPE_MAX_EDGE caps the chord, DRAPE_MIN_EDGE is the finest split. Measured on -3_-1 against the cell without
  * roads (lane roads-runtime 2026-10-16): every class two-sided at 0.012 1.30×; carriageway 0.02, fietspad and
  * parkeervlak free 1.15× (1.10× with the land culled under several polygons and no pockets on the survey); earlier,
  * cutting the polygons along the land grid's facets (exact) 2.2–2.7×, earcut's slivers crossing many facets each.
  */
 export const DRAPE_TOL: Record<RoadClass, { sag: number; float: number }> = {
-  carriage: { sag: ROAD_LIFT.carriage - 0.008, float: 0.02 }, parking: { sag: ROAD_LIFT.parking - 0.008, float: Infinity }, cycle: { sag: ROAD_LIFT.cycle - 0.008, float: Infinity },
+  carriage: { sag: ROAD_LIFT.carriage - 0.008, float: 0.02 }, parking: { sag: ROAD_LIFT.parking - 0.008, float: 0.03 }, cycle: { sag: ROAD_LIFT.cycle - 0.008, float: 0.03 },
   foot: { sag: 0.1, float: 0.03 }, pedestrian: { sag: 0.1, float: 0.03 }, driveway: { sag: 0.1, float: 0.03 },
   island: { sag: 0.1, float: 0.03 }, berm: { sag: 0.1, float: 0.03 }, verge: { sag: 0.1, float: 0.03 }, square: { sag: 0.1, float: 0.03 },
 };
+/** A flush polygon (surfaceLift) lies as low over the land as the carriageway: its sag tolerance, the pavement's float. */
+const FLUSH_TOL = { sag: ROAD_LIFT.carriage - 0.008, float: 0.03 } as const;
 export const DRAPE_MAX_EDGE_M = 24, DRAPE_MIN_EDGE_M = 3;
 /**
  * redDedupe: the fietspad polygon's drape float bounded like the carriageway's (was free: over a hollow its plane rose
@@ -142,9 +155,11 @@ export function kerbShadowEnds(palette: GroundPalette = groundPalette(GROUND_LOO
   const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const kerb = rgb(palette.street.kerb), over = (c: readonly number[]): Tint => [0, 1, 2].map(i => Math.min(1, c[i] / Math.max(1, kerb[i]))) as Tint;
   const t = roadLookTones(palette.street, look);
-  return { asphalt: over(t.asphalt), klinker: over(t.klinker), cycle: over(palette.street.cycle.base), gravel: over(palette.tones.gravel), paving: over(t.pavement) };
+  return { asphalt: over(t.asphalt), klinker: over(t.klinker), cycle: over(litCycle(palette.street.cycle.base)), gravel: over(palette.tones.gravel), paving: over(t.pavement) };
 }
 let KERB_SHADOW_ENDS = kerbShadowEnds();
+/** The ends in use and the kerb's own tone, for the paving looks (paving/applyLooks.ts KerbEnds). */
+export const kerbEndTones = () => ({ ends: KERB_SHADOW_ENDS as Partial<Record<string, readonly number[]>>, kerb: [1, 3, 5].map(i => parseInt(groundPalette(GROUND_LOOK_DEFAULT).street.kerb.slice(i, i + 2), 16)) });
 /** The worker's road look option (groundWorker init `roadLook`): the shadow ramps end in that option's tones. */
 export function setKerbShadowRoadLook(look: RoadLookId | null): void {
   KERB_SHADOW_ENDS = kerbShadowEnds(groundPalette(GROUND_LOOK_DEFAULT), look); KERB_SHADOW_TINT = kerbShadowTint(groundPalette(GROUND_LOOK_DEFAULT), look);
@@ -204,6 +219,18 @@ export interface DeckSideFine { minEdge: number; at: (x: number, y: number) => n
 export const DECK_SIDE_MIN_EDGE_M = 0.15;
 
 /**
+ * Under the finest split, or the coarse relief's area gate, a triangle is still halved, down to DRAPE_MISS_EDGE_M, but
+ * only while it misses the surface by more than this (m): on a bend in a steep slope 3 m triangles cut the corner by 11 cm, and the red lane strip over them, one row a
+ * metre, showed the sky under its edge (Erasmusgracht 52.37512, 4.84325). On the road at the end of a deck over dry land (`calm`) only down to DRAPE_CALM_EDGE_M: its end
+ * climbs 25 cm in 2.5 m, which the long triangles lay over as a slope and the short ones as a sill (Gooiseweg 52.316807, 4.9633).
+ */
+export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75, DRAPE_CALM_EDGE_M = 4;
+/** The same for a pavement or a square there: a piece of it under the deck shows its edge through the road above when it is cut finer (wayDecks.ts calmZones). */
+export const DRAPE_CALM_WALK_EDGE_M = 8;
+/** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
+export const KERB_MISS_STEP_M = 0.5;
+
+/**
  * Earcut triangles draped where the relief needs it: a triangle is split at its longest edge while that edge is
  * longer than `maxEdge`, or longer than `minEdge` with the surface at any edge's midpoint or the centroid more than
  * `tol` off the triangle's plane (`sagOnly`: only a surface rising over the plane counts, the land showing through;
@@ -213,7 +240,7 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
  * left the Kinkerstraat asphalt 2.3 cm under the land at a quay mouth. A triangle under `minArea` m² splits by
  * `maxEdge` alone. Winding CCW from above, as drapeBisect.
  */
-export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx): void {
+export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx, missEdge = Infinity, calm?: (x: number, y: number) => boolean, calmEdge = DRAPE_CALM_EDGE_M): void {
   const max2 = maxEdge * maxEdge, min2 = minEdge * minEdge, area2 = 2 * minArea, gate2 = gateEdge * gateEdge, fine2 = fine ? fine.minEdge * fine.minEdge : Infinity;
   /** deckSideFine: the triangle (its corners or the longest edge's midpoint) touches a deck's lateral blend (0 < w < 1, or a corner on and a corner off). */
   const blend = (x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, mx: number, my: number): boolean => {
@@ -226,7 +253,7 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
   const nv = coords.length >> 1, zs = new Float64Array(nv), ids = new Int32Array(nv).fill(-1);
   for (let v = 0; v < nv; v++) zs[v] = height(coords[v * 2], coords[v * 2 + 1]);
   const stack: number[] = [];
-  const bad = (d: number) => d > tol || -d > floatTol;
+  const miss2 = missEdge * missEdge, calm2 = calmEdge * calmEdge, off = (d: number, missed: boolean) => (missed ? Math.abs(d) > DRAPE_MISS_M : d > tol || -d > floatTol);
   // drapeSeal.ts (a `sealCtx`): the split points (x,y → z) and the leaves (12 numbers each), sealed after the build.
   const seal = !!sealCtx, splitAt = sealCtx ? sealCtx.splitAt : null, leaves: number[] = [];
   for (let t = 0; t < tris.length; t += 3) {
@@ -245,8 +272,9 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
       const longest = Math.max(e1, e2, e3), edge = longest === e1 ? 1 : longest === e2 ? 2 : 3;
       // The longest edge's midpoint first: its height is the split vertex's if the triangle splits.
       const mx = edge === 1 ? (x1 + x2) / 2 : edge === 2 ? (x2 + x3) / 2 : (x3 + x1) / 2, my = edge === 1 ? (y1 + y2) / 2 : edge === 2 ? (y2 + y3) / 2 : (y3 + y1) / 2;
-      let mz = NaN, split = longest > max2;
-      if (!split && (longest > min2 ? (!area2 || longest > gate2 || Math.abs((x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)) > area2) : longest > fine2 && blend(x1, y1, x2, y2, x3, y3, mx, my))) {
+      let mz = NaN, split = longest > max2, missed = false;
+      if (!split && ((longest > min2 ? (!area2 || longest > gate2 || Math.abs((x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)) > area2) : longest > fine2 && blend(x1, y1, x2, y2, x3, y3, mx, my)) || (missed = longest > miss2 && (longest > calm2 || !(calm && (calm(mx, my) || calm(x1, y1) || calm(x2, y2) || calm(x3, y3))))))) {
+        const bad = (d: number) => off(d, missed);
         mz = height(mx, my);
         split = bad(mz - (edge === 1 ? (z1 + z2) : edge === 2 ? (z2 + z3) : (z3 + z1)) / 2)
           || (edge !== 1 && bad(height((x1 + x2) / 2, (y1 + y2) / 2) - (z1 + z2) / 2))
@@ -377,6 +405,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   get hasClassOverrides(): boolean { return this.classOver.size > 0; }
   /** The class polygon `k` is drawn and probed as (the extract's, unless overridden). */
   drawClass(k: number): RoadClass { return this.classOver.get(k) ?? this.records[k].c; }
+  /** Is polygon `k` drawn at the sidewalk top (a pavement-level class that is not flush with the road)? */
+  raised(k: number): boolean { return surfaceLift(this.drawClass(k), this.records[k].f === 1) === SIDEWALK_TOP; }
   /** zonePlateaus.ts (GROUND_TRIALS `zonePlateaus`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
   private readonly plateauLayer = new Map<number, RoadLayer>();
   /** The layer a plateau keeps (its road-level surface), or undefined for any other polygon. */
@@ -457,6 +487,17 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
       this.meshOver.set(k, 'asphalt'); n++;
     }
     return n;
+  }
+
+  /** Fietspad polygons along a lane OSM calls black or grey (darkLanes.ts) draw as the street beside them, on a bridge too (the lane turned red halfway, Jan van Galenstraat 52.37541, 4.84760). Returns the polygons changed. */
+  greyLanes(lanes: readonly DarkLane[]): number {
+    if (!lanes.length) return 0;
+    const cycleAt = (x: number, y: number) => { const k = this.findAtLevel(x, y, false); return k >= 0 && this.records[k].c === 'cycle' && this.mesh(k) === 'cycle' ? k : -1; };
+    const lengthOf = (k: number) => { const r = this.ringsOf(k)[0]; let m = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; m += Math.hypot(q[0] - r[i][0], q[1] - r[i][1]); } return m / 2; };
+    const streetAt = (x: number, y: number) => { const k = this.findAtLevel(x, y, false); return k >= 0 && this.records[k].c === 'carriage' && this.mesh(k) !== 'cycle' ? this.mesh(k) : null; };
+    const pieces = darkLanePieces(lanes, cycleAt, streetAt, lengthOf);
+    for (const { piece, surface } of pieces) this.meshOver.set(piece, surface);
+    return pieces.length;
   }
 
   /**
@@ -590,6 +631,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   classAt(x: number, y: number, bridge = false): RoadClass | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.drawClass(k); }
   heightAt(x: number, y: number, bridge = false): number | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.records[k].h; }
   meshAt(x: number, y: number, bridge = false): RoadMesh | null { const k = this.findAtLevel(x, y, bridge); return k < 0 ? null : this.mesh(k); }
+  /** A fietspad drawn grey here (pavingRegister.ts). */
+  greyCycleAt(x: number, y: number): boolean { const k = this.find(x, y); return k >= 0 && this.drawClass(k) === 'cycle' && this.mesh(k) !== 'cycle'; }
   /** May road paint, a rail or a lane ribbon lie here: a carriageway or parking polygon, or no survey at all (the bands' fallback). */
   onRoad(x: number, y: number, bridge = false): boolean { const c = this.classAt(x, y, bridge); return c === null || c === 'carriage' || c === 'parking'; }
   /** Is any deck polygon (h ≥ 1) under the point? */
@@ -654,7 +697,8 @@ export function surfaceLayer(cls: RoadClass, mesh: RoadMesh): RoadLayer {
   // inritten drew asphalt, brick and paving at the sidewalk top, and the joins between them read as pale wedges at
   // every corner. The kerb (the level step) is the edge the rider reads; the survey's surface under a pavement is not.
   // Issue #52's island rule (asphalt islands as raised paving) is the special case of this one.
-  if (PAVEMENT_LEVEL.has(cls)) return 'paving';
+  // A footpath through the green touches no other paving, and roads-v1 gives it a material of its own (build-road-paving.ts).
+  if (PAVEMENT_LEVEL.has(cls)) return cls === 'foot' && (mesh === 'asphalt' || mesh === 'gravel') ? mesh : 'paving';
   // Carriage level: asphalt or klinker by surface alone, parking bays included (no separate brick, which drew a third
   // grey beside the road and the pavement); a fietsstraat section stays red, gravel stays gravel.
   return mesh === 'paving' ? 'asphalt' : mesh;
@@ -681,6 +725,10 @@ export const PAVEMENT_LEVEL: ReadonlySet<RoadClass> = new Set<RoadClass>(['foot'
 const COVER_EDGE_REACH_M = 0.5;
 
 export interface RoadBuildInput {
+  /** Where a ground triangle is split for DRAPE_MISS_M only down to DRAPE_CALM_EDGE_M, and a kerb not at all: the road at the ends of decks over dry land; a pavement or a square down to DRAPE_CALM_WALK_EDGE_M (wayDecks.ts calmZones). */
+  calm?: CalmZones;
+  /** false: nothing is split for DRAPE_MISS_M (groundFixes.ts `drapeMiss`). */
+  drapeMiss?: boolean;
   /** The land surface the h = 0 polygons drape on (groundCell `onLand`). */
   height: HeightFn;
   /** Ground polygons (h 0) and their kerbs drape on this when given (groundCell onStreet: no lift under a way deck's hole ranges, lane F1b); absent: `height`. */
@@ -692,8 +740,12 @@ export interface RoadBuildInput {
    * So does a cell with a dry way deck streets pass under (wayDecks.ts passesUnder; the Europaboulevard under the A10 was cut away).
    */
   carryLand?: HeightFn;
+  /** The same for cutting ground polygons that are no street (verges, berms); absent: as `carryLand`. */
+  carryGreen?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
   deckHeight: HeightFn;
+  /** The height of one deck polygon where that differs: another bridge lies over a part of it (ownDeck.ts). Null: `deckHeight`. */
+  deckHeightFor?: (flat: readonly number[], tris: readonly number[]) => HeightFn | null;
   /**
    * Covered passages near the cell (tunnels.ts Cut.cover; lane covered-passages-20261218): `rings` the strips under the
    * roofs, `floor` the passage floor there (GroundSurface.coverFloor, NaN off every roof). The survey maps the passage
@@ -763,8 +815,8 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height): HeightFn {
-  const decks = surface.decks.filter(d => { const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>): HeightFn {
+  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
   const P = 15;
   return (x, y) => {
     let z = baseHeight(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;
@@ -778,9 +830,9 @@ export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, 
       // polygons seamlessly at abutments instead of holding full un-eased deck height into a vertical cliff.
       const e = GroundSurface.easeWeight(at.s, d.span, d.ease);
       let top = at.z;
-      if (e < 1) {
+      if (e < 1 || at.own > 0) {
         if (g !== g) g = surface.ground(x, y);
-        top = g + e * (GroundSurface.deckZ(d.profile, d.ends, at.s) - g);
+        top = surface.topAt(d, at, x, y, g);
       }
       // A way deck's bank climb (DeckProfile.banks, lane crossing-grade 2026-11-14) lifts it to the bank tops: a point
       // inside another deck and off this one keeps its own deck's level. The Lelylaan slip (OSM 7382983) stood 0.4 m
@@ -835,6 +887,20 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   // The drape carries each corner's height and asks once per corner and tested point (drapeAdaptive); a 1 cm memo
   // of the heights on top cost more in Map lookups than the land grid's own lookup (the deck surface keeps it).
   const landHeight = input.height, deckHeight = memoHeight(input.deckHeight), streetHeight = input.streetHeight ?? landHeight;
+  /** Deck polygons that keep to their own deck under or over another bridge (ownDeck.ts), and their height. */
+  const ownDecks = new Map<number, HeightFn | null>();
+  const ownDeck = (k: number): HeightFn | null => {
+    if (!input.deckHeightFor || index.records[k].h < 1) return null;
+    let f = ownDecks.get(k);
+    if (f === undefined) { const { flat, tris } = index.flatOf(k), own = input.deckHeightFor(flat, tris); ownDecks.set(k, f = own && memoHeight(own)); }
+    return f;
+  };
+  /** A bridge kerb's: its polygons' own deck where every deck polygon beside it has one. */
+  const ownDeckAt = (x: number, y: number): HeightFn | null => {
+    if (!input.deckHeightFor) return null;
+    const on = KERB_LEVEL_PROBES.flatMap(([dx, dy]) => index.findAll(x + dx, y + dy)).filter(j => index.records[j].h >= 1).map(ownDeck);
+    return on.length && on.every(f => f) ? on[0] : null;
+  };
   /** The surface a deck polygon (or a kerb on one) drapes on, or null when nothing carries it. */
   const deckSurface = (p: Vec2 | null): HeightFn | null => (p && (input.deckWeight(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
   /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
@@ -852,11 +918,11 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);
-    if (!e) { const before = deckBefore(k); e = { d: deckDecision(index, k, carryIn, !!before), before }; decisions.set(k, e); }
+    if (!e) { const before = deckBefore(k); e = { d: deckDecision(index, k, ownDeck(k) ? { ...carryIn, deck: ownDeck(k)! } : carryIn, !!before), before }; decisions.set(k, e); }
     return e;
   };
   /** Deck polygons (any cell) drawn low over the ground, with their boxes: the ground under them is cut. */
-  const lowDecks: { k: number; box: [number, number, number, number] }[] = [];
+  const lowDecks: { k: number; box: [number, number, number, number] }[] = [], deckBoxes: typeof lowDecks = [];
   if (carry) for (let k = 0; k < index.records.length; k++) {
     if (index.records[k].h < 1) continue;
     const ring = index.ringsOf(k)[0];
@@ -865,13 +931,16 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     for (const p of ring) { box[0] = Math.min(box[0], p[0]); box[1] = Math.min(box[1], p[1]); box[2] = Math.max(box[2], p[0]); box[3] = Math.max(box[3], p[1]); }
     // Only a deck polygon that overlaps a ground polygon can be low; the decision walks its triangles.
     const d = decide(k).d;
+    deckBoxes.push({ k, box });
     if (d.draw && d.low) lowDecks.push({ k, box });
   }
   const lowDeckSet = new Set(lowDecks.map(l => l.k));
-  /** redDedupe: the red fietspad polygons' boxes by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
+  /** carryGreen: the deck polygons the green under them is cut for: also those drawn that are low over that land alone. */
+  const greenDecks = !carry || !input.carryGreen ? lowDecks : deckBoxes.filter(({ k }) => lowDeckSet.has(k) || (decide(k).d.draw && deckDecision(index, k, { ...carryIn, land: input.carryGreen! }, true).low));
+  /** redDedupe: the fietspad polygons' boxes, red or grey, by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
   const redBoxes: { h: number; box: [number, number, number, number] }[] = [];
   if (redOwn) for (let j = 0; j < index.records.length; j++) {
-    if (index.drawClass(j) !== 'cycle' || index.mesh(j) !== 'cycle') continue;
+    if (index.drawClass(j) !== 'cycle') continue;
     const ring = index.ringsOf(j)[0];
     if (!ring || ring.length < 3) continue;
     const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -940,7 +1009,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       if (!d.draw) { stats.skippedHigh++; skipped.add(k); continue; }
       tris = d.whole || !before ? tris0 : before;
       if (d.carriedOnly) stats.carried = (stats.carried ?? 0) + 1;
-      height = deckHeight;
+      height = ownDeck(k) ?? deckHeight;
       stats.onDeck++;
     } else if (rec.h >= 1) {
       let on = deckSurface(interiorPoint(index.ringsOf(k)));
@@ -949,7 +1018,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         if (kept) { tris = kept; on = deckHeight; }
       }
       if (!on) { stats.skippedHigh++; skipped.add(k); continue; }
-      height = on;
+      height = ownDeck(k) ?? on;
       stats.onDeck++;
     }
     // redDedupe: a pavement-level polygon the survey overlaps with a red fietspad of its own level (the Beltbrug's berm
@@ -967,7 +1036,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         const probes: Vec2[] = [[cx, cy], [(flat[a] + flat[b]) / 2, (flat[a + 1] + flat[b + 1]) / 2], [(flat[b] + flat[c]) / 2, (flat[b + 1] + flat[c + 1]) / 2], [(flat[c] + flat[a]) / 2, (flat[c + 1] + flat[a + 1]) / 2],
           [(cx + flat[a]) / 2, (cy + flat[a + 1]) / 2], [(cx + flat[b]) / 2, (cy + flat[b + 1]) / 2], [(cx + flat[c]) / 2, (cy + flat[c + 1]) / 2]];
         for (const [px, py] of probes) for (const j of index.findAll(px, py)) {
-          if (j === k || seen.has(j) || index.records[j].h !== rec.h || index.drawClass(j) !== 'cycle' || index.mesh(j) !== 'cycle') continue;
+          if (j === k || seen.has(j) || index.records[j].h !== rec.h || index.drawClass(j) !== 'cycle') continue;
           // On the shared edge of two neighbours (no overlap): not a cutter (the polygon difference would change nothing).
           if (ringDistance(index.ringsOf(j), px, py) <= RED_OVERLAP_MIN_M || ringDistance(index.ringsOf(k), px, py) <= RED_OVERLAP_MIN_M) continue;
           seen.add(j); redCutters.push(j);
@@ -986,7 +1055,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const coverCutters = inStrips.length || coverDeckBoxes.some(c => hits(c.box)) ? [...inStrips, ...coverDeckBoxes.filter(c => hits(c.box)).map(c => index.ringsOf(c.k))] : [];
       if (inStrips.length) floorPieces = clipToRings(rings, inStrips);
       if (floorPieces.length) stats.coverFloor = (stats.coverFloor ?? 0) + 1;
-      const cutters = [...lowDecks.filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
+      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
       pieces = cutters.length ? cutUnderDecks(rings, cutters) : null;
       if (pieces && redCutters.length) stats.redCut = (stats.redCut ?? 0) + 1;
       if (pieces) {
@@ -997,11 +1066,13 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     const cls = index.drawClass(k);
     const layer = get(index.plateauLayerOf(k) ?? (cls === 'square' && index.mesh(k) === 'asphalt' && ringAreaM2(index.ringsOf(k)[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(cls, index.mesh(k))));
-    // redDedupe: the red fietspad's float bounded (RED_CYCLE_TOL).
-    const redPlane = redOwn && cls === 'cycle' && index.mesh(k) === 'cycle';
-    const lift = ROAD_LIFT[cls];
+    // redDedupe: the fietspad's float bounded (RED_CYCLE_TOL), whatever its colour: a path that turned grey lay loose again.
+    const redPlane = redOwn && cls === 'cycle';
+    const flush = rec.f === 1 && !isLow(cls), lift = surfaceLift(cls, flush);
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
+    const walked = cls === 'foot' || cls === 'pedestrian', calmHere = walked ? input.calm?.walk : cls === 'square' ? input.calm?.square : input.calm?.road;
+    const calmEdge = walked || cls === 'square' ? DRAPE_CALM_WALK_EDGE_M : DRAPE_CALM_EDGE_M;
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
     let fine: DeckSideFine | undefined;
     if (rec.h === 0 && !far && input.decksNear) {
@@ -1011,28 +1082,28 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     if (rec.h >= 1) drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DECK_DRAPE_MAX_EDGE_M : DECK_DRAPE_MAX_EDGE_M, DECK_DRAPE_TOL_M, 1.5, DECK_DRAPE_TOL_M, 0, Infinity, undefined, sealCtx);
     else if (pieces) {
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
       for (const piece of pieces) {
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
         const step = input.dataStep?.(f.flat[0], f.flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
-        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
       }
     } else {
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
       // Where the relief was measured coarser than the drape's own minimum (the 4 m ring), no triangle splits finer
       // than a data sample: not by edge, and not by area, which on a verge strip's slivers is what the edge test misses.
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
-      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
     for (const piece of floorPieces) {
       const f = flatten(piece);
       if (f.flat.length < 6) continue;
-      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls];
+      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls];
       drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), floorHeight, lift, DRAPE_MAX_EDGE_M, tol.sag * tolScale, minEdgeM, tol.float * tolScale, 0, Infinity, undefined, sealCtx);
     }
     stats.drawn[cls]++;
@@ -1099,47 +1170,53 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     let height = bridge ? streetHeight : groundHeight;
     if (bridge) {
-      const on = deckSurface([cx, cy]) ?? (onCoverDeck(cx, cy) ? landHeight : null) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
+      let on = deckSurface([cx, cy]) ?? (onCoverDeck(cx, cy) ? landHeight : null) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
       if (!on) return;
+      on = ownDeckAt(cx, cy) ?? on;
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
-    const line = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
+    // Near the rider a kerb that still misses the ground by DRAPE_MISS_M goes finer, as the street's triangles do: with a
+    // station every 4 m it stood 17 cm over the road at the foot of a ramp (Erasmusgracht 52.375372, 4.847540).
+    let whole = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
       : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
+    if (!bridge && !far && !touch && input.drapeMiss !== false) whole = densifyOnRelief(whole, height, DRAPE_MISS_M, KERB_MISS_STEP_M, DRAPE_MAX_EDGE_M, input.calm?.road);
     stats.kerbs++; stats.kerbM += total;
-    if (!lowLeft && !lowRight) {
-      // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
-      stats.kerbUnsided++;
-      ribbon(kerb, line, 0, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-      return;
-    }
-    const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
-    edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
-    ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-    // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
-    // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
-    // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
-    // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
-    // the face (and the dark end) is the ramp's left edge.
-    const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
-    const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-    // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
-    const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
-    for (const { pts, end } of pieces) {
-      if (input.kerbGutter) {
-        // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
-        const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
-        ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-      } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-    }
-    // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
-    // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
-    const upper = lowLeft ? right : left;
-    if (input.canalSide && input.lod === 0 && !(upper && ANCILLARY_CLASSES.includes(upper))) {
-      const before = get('bollard').positions.length;
-      traceMark(get('bollard'), 'bgtKerb');
-      bollards(get('bollard'), line, into * 0.3, height, KERB_TOP, input.canalSide);
-      stats.bollards += (get('bollard').positions.length - before) / 27;
+    if (!lowLeft && !lowRight) stats.kerbUnsided++;
+    for (const line of withoutJumps(whole, height)) {
+      if (!lowLeft && !lowRight) {
+        // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
+        ribbon(kerb, line, 0, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
+        continue;
+      }
+      const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
+      edgeWall(kerb, line, 0, height, KERB_TOP, bridge ? BRIDGE_KERB_BOTTOM : KERB_FACE_BOTTOM, facing, { step: Infinity });
+      ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
+      // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
+      // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
+      // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
+      // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
+      // the face (and the dark end) is the ramp's left edge.
+      const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
+      const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
+      // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+      const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+      for (const { pts, end } of pieces) {
+        if (input.kerbGutter) {
+          // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
+          const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
+          ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+        } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+      }
+      // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
+      // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
+      const upper = lowLeft ? right : left;
+      if (input.canalSide && input.lod === 0 && !(upper && ANCILLARY_CLASSES.includes(upper))) {
+        const before = get('bollard').positions.length;
+        traceMark(get('bollard'), 'bgtKerb');
+        bollards(get('bollard'), line, into * 0.3, height, KERB_TOP, input.canalSide);
+        stats.bollards += (get('bollard').positions.length - before) / 27;
+      }
     }
   };
   for (const e of cell.kerbs) for (const run of kerbRuns(e)) drawKerb(run);

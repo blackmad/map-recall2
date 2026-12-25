@@ -1,38 +1,38 @@
 {
   "city": "amsterdam",
-  "source": "public/data/extracts/amsterdam/staging/d2-routing/streets-routing.json",
-  "sourceSha256": "f903dcd7006c68ca652e778b8afacb64cc79d98a10dc67eaeaab222fb30f6db3",
-  "output": "public/data/extracts/amsterdam/staging/d2-routing/roads-v2/amsterdam/streets-routing.bin",
-  "publish": "public/data/extracts/amsterdam/staging/d2-routing/roads-v2/amsterdam/streets-routing.bin.gz",
+  "source": "public/data/extracts/amsterdam/streets-routing.json",
+  "sourceSha256": "ed3685ae61979232e2fb29ae0ed5265de95c728329f087963a46b1a46b799f6a",
+  "output": "artifacts/roads/staging/amsterdam/streets-routing.bin",
+  "publish": "artifacts/roads/staging/amsterdam/streets-routing.bin.gz",
   "header": {
     "version": 1,
-    "byteLength": 1990928,
-    "featureCount": 47532,
-    "pathCount": 72603,
-    "pointCount": 382941,
-    "stringCount": 5481,
+    "byteLength": 1991616,
+    "featureCount": 47543,
+    "pathCount": 72614,
+    "pointCount": 383021,
+    "stringCount": 5492,
     "exactCount": 282,
     "stringsOffset": 88,
-    "stringsLength": 86992,
-    "featuresOffset": 87080,
-    "featuresLength": 1901590,
-    "exactOffset": 1988672,
+    "stringsLength": 87255,
+    "featuresOffset": 87343,
+    "featuresLength": 1902011,
+    "exactOffset": 1989360,
     "exactLength": 2256,
-    "sourceSha256": "f903dcd7006c68ca652e778b8afacb64cc79d98a10dc67eaeaab222fb30f6db3"
+    "sourceSha256": "ed3685ae61979232e2fb29ae0ed5265de95c728329f087963a46b1a46b799f6a"
   },
   "bytes": {
     "json": {
-      "raw": 15198293,
-      "gzip": 2854250,
-      "brotli": 1812442
+      "raw": 15202120,
+      "gzip": 2840089,
+      "brotli": 1813249
     },
     "binary": {
-      "raw": 1990928,
-      "gzip": 1478838,
-      "brotli": 1170650
+      "raw": 1991616,
+      "gzip": 1481009,
+      "brotli": 1171320
     }
   },
-  "encodeMs": 69,
-  "nodeDecodeMs": 24,
+  "encodeMs": 152,
+  "nodeDecodeMs": 78,
   "roundTrip": "JSON.stringify(decoded) === source"
 }

@@ -20,20 +20,21 @@
   ],
   "pandId": "0363100012171850",
   "materialOverrides": {
-    "brick": "#8a4a39",
-    "greyBrick": "#6c3d30",
-    "stone": "#d9cfae",
-    "sandstone": "#c9bd98",
-    "slate": "#4a5058",
+    "brick": "#7d5a49",
+    "greyBrick": "#6d655c",
+    "stone": "#d8d0b4",
+    "sandstone": "#c9c2b2",
+    "slate": "#666a6e",
     "glass": "#566672",
     "frame": "#ece6d2",
     "dark": "#2a2d30",
     "white": "#eee9d9",
-    "red": "#a2362b",
+    "red": "#9c2f2b",
     "gold": "#c9a24a",
-    "copper": "#6d9a86",
-    "concrete": "#8e8f8c"
+    "copper": "#a3adb0",
+    "concrete": "#8e8f8c",
+    "green": "#5d7f70"
   },
   "surveySource": "Current BAG 0363100012171850 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint centroid.",
-  "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the two stone-banded round towers with corbelled arcades, the four conical caps, the central gate arch, mullioned windows with red shutters and the roof dormers measured by eye from the 2020-2025 municipal panoramas, no pixels or meshes imported."
+  "modifications": "Original texture-free geometry on the BAG footprint: every wall, tower, turret, window, roof and dormer read off the 2020-2025 municipal panoramas laid on a metre grid, tower and spire heights from 3DBAG; no pixels or meshes imported."
 }

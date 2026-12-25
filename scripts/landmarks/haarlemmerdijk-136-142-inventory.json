@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-136-142",
+ "pand": "0363100012171357",
+ "brief": "scripts/landmarks/haarlemmerdijk-136-142-brief.md",
+ "signature": [
+  "h140-front",
+  "h142-gable",
+  "h136-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 4.8,
+   "centre": [
+    4.8857625,
+    52.383737
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 4.1,
+   "centre": [
+    4.885601,
+    52.3836335
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00598",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h140-front",
+     "kind": "other",
+     "where": "140: Art Nouveau front of orange-brown wood between dark brick piers with stone blocks: a canted bay with arched lights, two floors of arched windows with iron rails, painted tile panels, curved boards at the top",
+     "approxSizeM": [
+      4.4,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00599",
+     "how": "cantedBayOn, archBand, ribbon"
+    },
+    {
+     "id": "h142-gable",
+     "kind": "other",
+     "where": "142: white scrolled neck gable with an arched crown over red-brown brick",
+     "approxSizeM": [
+      4.1,
+      15.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00599",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h136-cornice",
+     "kind": "other",
+     "where": "136: white cornice on brackets that runs into white window arches, dormer above",
+     "approxSizeM": [
+      4.2,
+      12.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00599",
+     "how": "entablature, archBand"
+    }
+   ]
+  },
+  {
+   "tag": "w03-132",
+   "bearing": 132,
+   "lengthM": 3.1,
+   "centre": [
+    4.885717,
+    52.3837145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

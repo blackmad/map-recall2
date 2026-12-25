@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {put, roofHeightAt, slab, type Frame} from './nearbar-kit';
+import {poly, put, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
 import {cutGable, type GableOpening} from './shell-gable-fit';
@@ -78,6 +78,14 @@ export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out
   /** A segmental head (one centre below the apex, the arcs meeting level at the apex) instead of the two-centred point (lane
    * blocks-eldering-dacosta-20261209: Eldering's 1905 Da Costaplein windows under shallow brick arches). Absent: pointed as before. */
   segmental?: boolean;
+  /** An arched window's own woodwork (2026-12-22): a frame `w` wide (default 7 cm) following the arch inside the reveal, and
+   * `fan` bars fanning out from the middle of the spring line. Absent: the rectangular frame alone, its corners hidden behind
+   * the spandrels, as before. */
+  sash?: {c: Col; w?: number; fan?: number};
+  /** An oval light (oeil-de-boeuf, 2026-12-22): the opening closed down to the ellipse that fills it, a `frame` round the
+   * glass and, with `ring`, a flat surround that wide in `ringC` (default the frame's colour). `spring` is not read; give
+   * the opening `edge: 0`. */
+  oval?: {frame: Col; ring?: number; ringC?: Col};
   /** Set by the kit when a wall piece's end splits the opening: the whole opening's centre (in the piece's t) and width; the
    * head is drawn for the whole opening and clipped to this piece's part. */
   whole?: {t: number; w: number}};
@@ -93,7 +101,10 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
   /** Measured openings crossing a band line are cut through every band face they cross (`facesCrossed`, lane
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
    * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
-  bandCut?: boolean};
+  bandCut?: boolean;
+  /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places.
+   * Absent: each piece draws its own frame, two jambs side by side at the split, as before. */
+  joinSplit?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]; /** building index of every surface, in a block of several */ surfacePand?: number[]};
 
 export const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
@@ -303,7 +314,8 @@ export type ZoneRow = {y: [number, number]; pitch: number; w?: number; gap?: num
 export type Zone = {bands: [number, Col][]; rows: ZoneRow[]; wins?: Win[]; extra?: (b: BuildingTools, F: FR, w: WallGeom) => void};
 
 export type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean; stepTop?: number; stepped?: boolean};
-export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
+/** `measured`: a wall a measured front claims may lean 8 cm at its ends (5 otherwise) and carry a vertex part-way up an end. */
+export function wallInfo(src: Src, s: Surface, i: number, measured = false): WallInfo | null {
   const r = s.rings[0], ys = r.map(p => p[1]), yt = Math.max(...ys), yb = Math.min(...ys);
   let nx = 0, nz = 0;
   for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
@@ -319,14 +331,17 @@ export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
   const f: Frame = {origin: [tangent[0] * t0 + n[0] * off, tangent[1] * t0 + n[1] * off], tangent, n};
   let area = 0;
   for (let k = 0; k < r.length; k++) { const c = (k + 1) % r.length; area += ts[k] * r[c][1] - ts[c] * r[k][1]; }
-  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05)
+  const lean = measured ? 0.08 : 0.05;
+  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < lean || Math.abs(ts[k] - t1) < lean)
     && Math.abs(area / 2) > 0.985 * len * (yt - yb) && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08);
   // a stepped or sloped top over a flat foot spanning the whole wall: the rectangle up to the lowest top vertex is rebuilt,
   // the rest of the ring above it is drawn as shell (the Valkenburgerstraat fix, generalised)
   let stepTop: number | undefined;
   if (!rect && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08)) {
     const foot = r.map((p, k) => (p[1] < yb + 0.05 ? ts[k] : null)).filter((t): t is number => t !== null);
-    const tops = r.filter(p => p[1] >= yb + 0.05).map(p => p[1]);
+    // a vertex part-way up a wall's end (a lower neighbour's roof meets it there) is no top: only the end's highest counts
+    const partWay = (k: number) => measured && r.some((q, j) => Math.abs(ts[j] - ts[k]) < 0.05 && q[1] > r[k][1] + 0.05) && (Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05);
+    const tops = r.filter((p, k) => p[1] >= yb + 0.05 && !partWay(k)).map(p => p[1]);
     if (foot.length >= 2 && Math.min(...foot) < t0 + 0.05 && Math.max(...foot) > t1 - 0.05 && tops.length && Math.min(...tops) - yb > 2.5
       && risesAtBothEnds(r.map((p, k): P2 => [ts[k], p[1]]), t0, t1, yb)) stepTop = Math.min(...tops);
   }
@@ -401,8 +416,19 @@ export function facesCrossed<Fc extends {y0: number; y1: number}>(faceAt: (y: nu
   }
   return out;
 }
+/**
+ * A measured opening standing on its band's own line (a stoop door on the plinth, a sash on a string course), lifted the
+ * 5 cm a hole needs off the face's foot. It was dropped without a word: 48 openings in 13 blocks, among them the front door
+ * of singel-20-34's side front w05-123. Pure.
+ */
+export function clearOfFoot<W extends Pick<Win, 'y'>>(win: W, foot: number): W {
+  const y0 = foot + 0.05;
+  return win.y[0] < y0 && win.y[0] > foot - 0.02 && win.y[1] - y0 >= 0.6 ? {...win, y: [y0, win.y[1]]} : win;
+}
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts, straddle = false): boolean {
-  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
+  const F = faceAt(win.y[0] + 0.01);
+  if (straddle) win = clearOfFoot(win, F.y0);
+  const w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
   if (win.y[0] < F.y0 + 0.05 - 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return false;
   // an opening over its foot face's top: a gable window (the gable carries the rest), a measured opening crossing a band line
   // (cut through every face it crosses), or dropped (a grid or zoned row)
@@ -419,7 +445,8 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   if (span.length > 1 && process.env.HAND_BLOCK_STRADDLE_LOG) console.log(`hand-block straddle: opening t ${t.toFixed(2)} w ${w.toFixed(2)} y ${win.y[0]}-${win.y[1]} across ${span.length} band faces (${span.map(G => `${G.y0.toFixed(2)}-${G.y1.toFixed(2)}`).join(" ")}, face len ${F.len.toFixed(2)}, at ${[0, 1].map(k => (F.f.origin[k] + F.f.tangent[k] * t).toFixed(2))}, n ${F.f.n.map(v => v.toFixed(3))})`);
   if (win.head) {
     const whole = win.head.whole ?? {t, w};
-    pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
+    if (win.head.oval) ovalHead(b, F, t, w, win.y, o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head.oval);
+    else pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
   }
   if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
   return true;
@@ -469,7 +496,7 @@ export function pointedArc(w: number, spring: number, apex: number, seg = 6, gro
  * crown to foot; the halves meet level at the crown.
  */
 export function segmentalArc(w: number, spring: number, apex: number, seg = 6, grow = 0): {left: P2[]; right: P2[]} {
-  const hw = w / 2, h = Math.min(hw, Math.max(1e-3, apex - spring)), R = (h * h + hw * hw) / (2 * h), cy = spring + h - R, a0 = Math.atan2(spring - cy, -hw);
+  const hw = w / 2, h = Math.min(hw, Math.max(1e-3, apex - spring)), R = (h * h + hw * hw) / (2 * h), cy = spring + h - R, a0 = Math.atan2(spring - cy || 0, -hw); // a half-round's -0 would turn the arc over
   const left: P2[] = Array.from({length: seg + 1}, (_, k) => { const a = a0 + (Math.PI / 2 - a0) * k / seg; return [(R + grow) * Math.cos(a), cy + (R + grow) * Math.sin(a)]; });
   left[seg][0] = 0;
   return {left, right: left.map(([x, y]) => [-x, y] as P2).reverse()};
@@ -517,6 +544,20 @@ export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, sprin
     return {pts: out ? quad : quad.reverse()};
   });
   addPolys(b, F.f, strip(arch, 0.002, -depth, false), reveal);
+  if (head.sash) {
+    const {c, w: fw = 0.07, fan = 0} = head.sash, o1 = -depth + Math.min(0.1, depth - 0.02), cy = Math.min(spring, apex - 0.1);
+    const inner = arch.map(([x, y]): P2 => { const L = Math.hypot(x, y - cy) || 1; return [x * (1 - fw / L), cy + (y - cy) * (1 - fw / L)]; });
+    addPolys(b, F.f, [...arch.slice(1).map((q, i) => ({pts: [P(inner[i], o1), P(inner[i + 1], o1), P(q, o1), P(arch[i], o1)]})), ...strip(inner, o1, -depth, false)], c);
+    for (let k = 1; k <= (clip && (clip[0] > t || clip[1] <= t) ? 0 : fan); k++) {
+      // a bar from the middle of the spring line to the frame, stopping at the arch
+      const a = Math.PI * k / (fan + 1), d: P2 = [Math.cos(a), Math.sin(a)], n: P2 = [-d[1] * 0.02, d[0] * 0.02];
+      let r = 0;
+      for (let i = 0; i + 1 < inner.length; i++) { const e: P2 = [inner[i + 1][0] - inner[i][0], inner[i + 1][1] - inner[i][1]], q: P2 = [inner[i][0], inner[i][1] - spring], den = d[0] * e[1] - d[1] * e[0]; if (Math.abs(den) < 1e-9) continue; const m = (q[0] * e[1] - q[1] * e[0]) / den, v = (q[0] * d[1] - q[1] * d[0]) / den; if (m > 0 && v >= -1e-6 && v <= 1 + 1e-6) r = Math.max(r, m); }
+      if (r < 0.1) continue;
+      const bar: P2[] = [[n[0], spring + n[1]], [-n[0], spring - n[1]], [d[0] * r - n[0], spring + d[1] * r - n[1]], [d[0] * r + n[0], spring + d[1] * r + n[1]]];
+      poly(b, F.f, t, 0, bar, 0.07, c, -depth);
+    }
+  }
   if (head.ring) {
     const {th, out, c} = head.ring, ext = pointedArc(w, spring, apex, seg, th, head.segmental), extA = [...ext.left, ...ext.right.slice(1)], fr: {pts: [number, number, number][]}[] = [];
     for (let i = 0; i + 1 < arch.length; i++) fr.push({pts: [P(arch[i], out), P(arch[i + 1], out), P(extA[i + 1], out), P(extA[i], out)]});
@@ -528,6 +569,16 @@ export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, sprin
         ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
     } else addPolys(b, F.f, [...fr, ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false), ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
   }
+}
+/** Closes a rectangular opening down to the ellipse that fills it, with its soffit, a frame round the glass and a surround (`PointedHead.oval`). */
+export function ovalHead(b: BuildingTools, F: FR, t: number, w: number, y: [number, number], depth: number, wall: Col, reveal: Col, o: NonNullable<PointedHead['oval']>, n = 20) {
+  const cy = (y[0] + y[1]) / 2, hh = (y[1] - y[0]) / 2, hw = w / 2;
+  const ell = (g: number): P2[] => Array.from({length: n}, (_, i) => { const a = 2 * Math.PI * i / n; return [(hw + g) * Math.cos(a), cy + (hh + g) * Math.sin(a)]; });
+  const E = ell(0), P = (q: P2, d: number): [number, number, number] => [t + q[0], q[1], d];
+  addPolys(b, F.f, E.map((q, i) => { const r = E[(i + 1) % n], c: P2 = [Math.sign(q[0] + r[0]) * hw, cy + Math.sign(q[1] + r[1] - 2 * cy) * hh]; return {pts: [P(c, 0.002), P(r, 0.002), P(q, 0.002)]}; }), wall);
+  addPolys(b, F.f, E.map((q, i) => { const r = E[(i + 1) % n]; return {pts: [P(q, -depth), P(r, -depth), P(r, 0.002), P(q, 0.002)]}; }), reveal);
+  poly(b, F.f, t, 0, E, 0.1, o.frame, -depth, [ell(-0.06)]);
+  if (o.ring) poly(b, F.f, t, 0, ell(o.ring), 0.08, o.ringC ?? o.frame, -0.03, [ell(0.005)]);
 }
 /**
  * An elongated hexagon W wide and H tall, centred, its pointed ends tapering over H/2 (Van Epen's landing lights in the
@@ -646,6 +697,8 @@ const coping = (b: BuildingTools, w: WallInfo, c: Col) => { if (!w.stepped && w.
 
 /** A cut opening a rider could walk through: foot under 1.8 m (a stoop's top), at least 1.9 m tall (a door, a portiek, a shop pui). */
 export const isEntrance = (win: Pick<Win, 'y'>) => win.y[0] <= 1.8 && win.y[1] - win.y[0] >= 1.9;
+/** A door at the top of a stoop: a narrow, tall opening on a door's own colour, its foot above `isEntrance`'s 1.8 m. */
+export const isStoopDoor = (win: Pick<Win, 'y' | 'w' | 'o'>) => win.y[0] > 1.8 && win.y[0] <= 3.3 && win.y[1] - win.y[0] >= 1.9 && win.w <= 1.7 && ['dark', 'bronze', 'green'].includes(win.o?.back as string);
 /** Front segments that got an entrance in this build (HAND_BLOCK_DOORLESS_LOG audit, lane model-fixes-20261212). */
 const ENTERED = new Set<Seg>();
 function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: BlockOpts) {
@@ -665,8 +718,9 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
       // middle hangs both leaves at the whole opening's jambs, the other pieces none
       const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
-      const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
-      if (made && isEntrance(win)) ENTERED.add(seg);
+      const part = F.joinSplit && c - a < win.w - 1e-6 ? {part: {ends: [a > win.s - win.w / 2 + 1e-6, c < win.s + win.w / 2 - 1e-6] as [boolean, boolean], t: win.s - s0 - p0, w: win.w}} : undefined;
+      const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(part ?? (cols ? {cols} : {}))}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
+      if (made && (isEntrance(win) || isStoopDoor(win))) ENTERED.add(seg);
       if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);
     }
   }
@@ -768,6 +822,15 @@ export function notchShellRing(ring: number[][], w: WallInfo, own: {F: Front; s0
 }
 
 /**
+ * A front whose a and b run against its walls. Seen from the street the walls run left to right (a front's `s` does too),
+ * so its ends are swapped and its `s` kept. Two blocks (Kloveniersburgwal 29-39, Bloemgracht 63-87) had all their 23 fronts
+ * this way round: the wall started at `s` = its own length, so the kit dropped every window and door past its end unsaid.
+ */
+export function turnedFront(F: Front): Front {
+  // a wall's own direction is (n.z, -n.x): wallInfo
+  return (F.b[0] - F.a[0]) * F.n[1] - (F.b[1] - F.a[1]) * F.n[0] < 0 ? {...F, a: F.b, b: F.a} : F;
+}
+/**
  * The colour of a building's own front for each of its side walls (`BlockOpts.sidesFollowFront`), by surface index. Starts at
  * the building's measured front walls and walks along its walls from corner to corner; a wall that looks away from the front
  * (a rear wall) is left out and ends the walk. The front's colour is the one its bands have at 6 m, by length.
@@ -801,8 +864,12 @@ export function sideColours(infos: (WallInfo | null)[], owner: Map<number, {F: F
 }
 
 export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
-  const {fronts} = o;
-  const raw = o.src.surfaces.map((s, i) => (s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null));
+  const fronts = o.fronts.map(turnedFront);
+  const raw = o.src.surfaces.map((s, i) => {
+    const w = s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null;
+    // a measured front's wall that is no rectangle and no step was left as blank shell, its openings dropped
+    return w && !w.rect && w.stepTop === undefined && frontOf(fronts, w) ? wallInfo(o.src, s, i, true) : w;
+  });
   // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt (and, under a gable
   // opening running on through its top, notched: notchShellRing)
   const surfaces = o.src.surfaces.map((s, i) => {

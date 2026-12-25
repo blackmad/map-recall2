@@ -6,7 +6,7 @@
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } } & Record<string, unknown>;
 
 /** A fix turned on by default after its A/B: `?name=0` (ENV=0) turns it off, `?name=1` or nothing leaves it on. */
-function flagDefaultOn(global: string, name: string, env: string): () => boolean {
+export function flagDefaultOn(global: string, name: string, env: string): () => boolean {
   const query = new RegExp(`[?&]${name}=0\\b`);
   let cached: boolean | undefined;
   return () => {

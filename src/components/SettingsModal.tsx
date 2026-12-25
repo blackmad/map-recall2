@@ -135,7 +135,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <Compass className="w-4 h-4 text-[#8a4a18]" />
                 <span>{t('settings.locationScope')}</span>
               </div>
-              <span className="text-xs text-[#8a4a18] font-semibold uppercase tracking-wider">
+              <span className="text-xs text-[#8a4a18] font-semibold">
                 {locationScope === 'neighborhood' ? '🏘️ Neighborhood' : locationScope === 'region' ? '🗺️ Region' : '🏙️ City'}
               </span>
             </div>

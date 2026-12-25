@@ -67,7 +67,9 @@ const N: Front = {
       ...rows(44.45, 1.5, [[9.3, 11.0], [3.5, 5.3]], {depth: 1.0, back: DARK, edge: 0}),
       // the 3.5 m 3DBAG strip at s 55.7-59.4 turns off the front and its openings read past its silhouette (openings
       // gate), so it stays blank brick
-      ...scatter(38.6, 64.4, E_SILLS, 1.8, 1.72, [1.0, 0.35, 1.0, 0.8, 0.35, 0, 1.0, 0.35], {depth: 0.2}).filter(w => w.s < 55.4 || w.s > 59.7),
+      ...scatter(38.6, 64.4, E_SILLS, 1.8, 1.72, [1.0, 0.35, 1.0, 0.8, 0.35, 0, 1.0, 0.35], {depth: 0.2}).filter(w => (w.s < 55.4 || w.s > 59.7) && !(w.y[0] < 2 && w.s > 51.9 && w.s < 55.6)),
+      // the entrance on the quay's raised pavement: a glazed screen with the doors (TMX7316010203-002533_pano_0000_000479, 2022)
+      {s: 53.85, w: 2.7, y: [0.06, 2.3], o: {depth: 0.6, cols: 3, bars: [1.9], frame: DARK}},
     ]},
   ],
   extra: (b, F) => {
@@ -88,10 +90,15 @@ const LOGGIAS: [number, number][] = [[6.5, 8.3], [9.4, 11.2], [12.3, 14.1], [15.
 const loggiaFrame = (s0: number, s1: number, l0: number, l1: number, ground: Win): Seg => ({s: [s0, s1], bands: [[99, GREYB]], wins: [
   ...rows((l0 + l1) / 2, l1 - l0, LOGGIAS, {depth: 1.4, cols: 2}), ground,
 ]});
+/** The red house at the west end: its front door, a slit beside it, a second door and the glazed recess under the loggias
+ *  (TMX7316010203-002533_pano_0002_000403, 2022). */
+const ground196: Win[] = [
+  door(0.6, 0.9, METAL, 2.5), {s: 1.4, w: 0.35, y: [1.0, 2.6]}, door(3.75, 0.75, METAL, 2.6), {s: 5.55, w: 2.3, y: [0.06, 2.6], o: {depth: 0.9, cols: 3}},
+];
 const S: Front = {
   tag: 'w02-196', a: [-27.79, -3.07], b: [6.19, 6.82], n: [-0.2796, 0.9601],
   segs: [
-    {s: [0, 6.9], bands: [[99, BRICK]], wins: [...rows(5.25, 2.6, [[3.6, 5.4], ...LOGGIAS], {depth: 1.0}), ...grid([2.65], 0.8, [[1.0, 2.6], [3.6, 5.3], [6.5, 8.2], [9.4, 11.1], [12.3, 14.0], [15.2, 16.9], [18.0, 19.7], [21.1, 22.7]])]},
+    {s: [0, 6.9], bands: [[99, BRICK]], wins: [...rows(5.25, 2.6, [[3.6, 5.4], ...LOGGIAS], {depth: 1.0}), ...ground196, ...grid([2.65], 0.8, [[1.0, 2.6], [3.6, 5.3], [6.5, 8.2], [9.4, 11.1], [12.3, 14.0], [15.2, 16.9], [18.0, 19.7], [21.1, 22.7]])]},
     loggiaFrame(6.9, 13.5, 8.3, 12.1, {s: 10.2, w: 3.8, y: [0.06, 5.2], o: {depth: 4.0, back: BRICK, edge: 0}}),
     colourStack(13.5, 17.9, [PINK, YELLOW, PURPLE, ORANGE, BLUE, RED, TEAL], 15.7),
     loggiaFrame(17.9, 24.1, 19.1, 22.9, {s: 21.05, w: 3.7, y: [0.06, 5.0], o: {depth: 0.3, cols: 3, rows: 4}}),

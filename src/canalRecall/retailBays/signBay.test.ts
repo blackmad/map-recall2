@@ -33,6 +33,14 @@ test('a front with a sign slot letters the slot and not its own fascia; a quiet 
   assert.equal(lettered(quiet).length, 0);
 });
 
+test('a narrow fascia of an old shop front keeps its name (Haarlemmerdijk 136-142, 22 cm): the lettering takes the whole board', () => {
+  for (const h of [0.16, 0.22, 0.26, 0.3]) {
+    const main: SignSlot = { ...board, y0: 3, y1: 3 + h, outM: 0.12 }, ts = front({ word: 'DEKSELS', signBay: { main } }).filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 2.8));
+    assert.ok(ts.length > 0, `${h} m`);
+    assert.ok(ts.every(t => t.p.every(p => p[2] > 3 + h / 2 - 0.16 && p[2] < 3 + h / 2 + 0.16)), 'on its own fascia');
+  }
+});
+
 test('Volendam and Hoogstins (Kinkerstraat): a name the template\'s face cannot set in the slot falls back to the bold sans', () => {
   for (const [template, word] of [['fishmonger', 'VOLENDAM'], ['books', 'HOOGSTINS']] as const)
     assert.ok(front({ template, word, signBay: { main: board } }).some(t => t.layer !== undefined && out(t) > 2), word);

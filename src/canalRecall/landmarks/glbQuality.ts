@@ -1169,7 +1169,7 @@ export interface SlotCoverage {
   /** Total triangle area, m^2 (double-sided surfaces once). */
   area: number;
   slottedArea: number;
-  /** Unlit (KHR_materials_unlit) decals and printed signs: deliberately outside the lit look, not counted either way. */
+  /** Unlit (KHR_materials_unlit) decals, printed signs and sign lettering: deliberately outside the lit look, not counted either way. */
   exemptArea: number;
   /** Slotted area whose slot was inferred (`materialSlotSource: 'inferred'`), not authored by a recipe pipeline. */
   inferredArea: number;
@@ -1199,9 +1199,10 @@ export function materialSlotCoverage(soup: MaterialSoup): SlotCoverage {
     area += a;
     const slotted = !!m.materialSlot && SLOT_NAMES.has(m.materialSlot) && typeof m.tint === 'string';
     const inferred = slotted && m.materialSlotSource === 'inferred';
-    if (m.unlit) exemptArea += a;
+    const exempt = m.unlit || m.signLabel;
+    if (exempt) exemptArea += a;
     else if (slotted) { slottedArea += a; if (inferred) inferredArea += a; }
-    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(m.unlit ? {exempt: true} : {})});
+    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(exempt ? {exempt: true} : {})});
   });
   for (const m of materials) m.share = area ? +(m.area / area).toFixed(4) : 0;
   materials.sort((x, y) => y.area - x.area);

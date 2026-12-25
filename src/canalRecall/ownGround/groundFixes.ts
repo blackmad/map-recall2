@@ -62,6 +62,10 @@ export const GROUND_FIXES = [
   'seamSkirts',
   /** Lane green-beds-20261219: a green bed enclosed by paving lies level with it, not at the road's height in a pit (greenBeds.ts): the Haarlemmer Houttuinen. */
   'greenBeds',
+  /** Small broken road pieces, 2026-12-23: a street triangle or kerb that misses the ground by DRAPE_MISS_M is halved near the rider (roadSurfaces.ts): the Erasmusgracht's red lane. */
+  'drapeMiss',
+  /** Small broken road pieces, 2026-12-22: land kept, as grass, in a narrow strip between two greens (greenStrips.ts), where the sky showed: 52.400182, 4.809922. */
+  'greenStrips',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;

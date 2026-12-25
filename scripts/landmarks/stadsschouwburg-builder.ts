@@ -238,10 +238,21 @@ export function buildStadsschouwburg(b: BuildingTools) {
   const ribs = (f: Front, y0: number, y1: number, pitch = 1.15) => f.dentils(0, f.len, y0, y1, pitch, 0.16, 0.12, 'copper');
   const R0 = 0.2, R1 = 34.9, H = 35.6;
   for (const [f, y0] of [[F([R0, 57], [R1, 57]), 16], [F([R1, 57], [R1, 81.4]), 13], [F([R1, 81.4], [9.7, 81.4]), 0], [F([9.7, 81.4], [9.7, 65.1]), 0], [F([9.7, 65.1], [R0, 65.1]), 0], [F([R0, 65.1], [R0, 57]), 0]] as [Front, number][]) {
-    const rear = f.len > 25 && f.len < 25.3, row: Hole[] = rear ? Array.from({length: 11}, (_, i) => ({t: 5 + i * 1.5, w: 0.95, y0: 30, y1: 32})) : [];
-    f.wall(rect(0, f.len, y0, H), row, 'copper', 0, 0.2); row.forEach(h => f.glaze(h, {lights: 1, depth: 0.2})); if (rear) { ribs(f, y0, 29.6); ribs(f, 32.4, H); } else ribs(f, y0, H);
+    f.face(rect(0, f.len, y0, H), [], 0, 'copper'); ribs(f, y0, H);
   }
   roof(b, [P3(R0, H, 57), P3(R1, H, 57), P3(R1, H, 81.4), P3(9.7, H, 81.4), P3(9.7, H, 65.1), P3(R0, H, 65.1)], 'slate');
+  // front stage over the Melkweg's corner (3DBAG: 31 m, lower than the tower), with six pairs of windows under its edge
+  {
+    const S = 31.3, K = 20.4, f = F([31.1, 95.4], [6.8, 95.4]), row: Hole[] = Array.from({length: 12}, (_, i) => ({t: 5.05 + Math.floor(i / 2) * 2.75 + (i % 2) * 1.2, w: 0.8, y0: 26.6, y1: 29.1}));
+    f.wall([[0, K], [9.8, K], [9.8, 0], [f.len, 0], [f.len, S], [0, S]], row, 'copper', 0, 0.2); row.forEach(h => f.glaze(h, {lights: 1, depth: 0.2}));
+    ribs(f, K, 26.2); ribs(f, 29.5, S); { const g = F([21.3, 95.4], [6.8, 95.4]); ribs(g, 0, K - 0.2); }
+    for (const [g, y0] of [[F([31.1, 81.4], [31.1, 95.4]), K], [F([6.8, 95.4], [6.8, 81.4]), 0]] as [Front, number][]) { g.face(rect(0, g.len, y0, S), [], 0, 'copper'); if (y0) ribs(g, y0, S); }
+    F([21.3, 81.4], [21.3, 95.4]).face(rect(0, 14, 0, K), [], 0, 'copper');  F([6.8, 81.4], [9.7, 81.4]).face(rect(0, 2.9, 0, S), [], 0, 'copper');
+    roof(b, [P3(6.8, S, 81.4), P3(31.1, S, 81.4), P3(31.1, S, 95.4), P3(6.8, S, 95.4)], 'slate');
+    roof(b, [P3(21.3, K, 81.4), P3(21.3, K, 95.4), P3(31.1, K, 95.4), P3(31.1, K, 81.4)], 'slate'); roof(b, [P3(6.8, 0, 81.4), P3(6.8, 0, 95.4), P3(21.3, 0, 95.4), P3(21.3, 0, 81.4)], 'slate');
+    // the lower stage beside it, its top floor glazed towards the Melkweg roofs
+    block(2.7, 6.8, 82.3, 94.2, 0, 28.3, 'copper', 'slate'); const w = F([6.8, 94.2], [2.7, 94.2]); w.slab(rect(0.4, 3.7, 24.6, 27.1), 0, 0.06, 'dark'); w.face(rect(0.5, 3.6, 24.7, 27.0), [], 0.1, 'glass');
+  }
   // left service tower beside the slot
   block(-2.4, 8.4, 65.1, 82.3, 0, 29, 'greyBrick', 'slate'); { const g = F([-2.4, 82.3], [-2.4, 65.1]); g.dentils(0, g.len, 20, 28.6, 1.3, 0.12, 0.08, 'dark'); const h = F([8.4, 82.3], [-2.4, 82.3]); for (let y = 2.4; y < 27; y += 3.4) for (const t of [2, 5.4, 8.8]) h.box(t - 0.55, t + 0.55, y, y + 1.6, 0, 0.08, 'dark'); }
   // street base: tall black-framed glazing set back under a white-edged foyer

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, isSlot, roofZ } from './stallKit.ts';
+import { MARKET_TRI_BUDGET, MARKET_TRI_CAPS, STALL, STAND_PARTS, isSlot, roofZ } from './stallKit.ts';
 import { marketState, parseMarketDay, placeAll, placeMarket, stallFootprint, SETUP_HOURS, type LngLat, type MarketLinesFile } from './placer.ts';
 import { MARKET_MODELS } from './marketModels.ts';
 import { distToLine, routeConflicts, routedLinesNear, ROUTE_CLEAR_M, type RoutingStreet } from './clearance.ts';
@@ -15,7 +15,7 @@ const metres = (a: LngLat, b: LngLat) => Math.hypot((a[0] - b[0]) * KX(a[1]), (a
 const DATA = 'scripts/data/markets/market-lines.json';
 const file = JSON.parse(fs.readFileSync(DATA, 'utf8')) as MarketLinesFile;
 const placed = placeAll(file);
-const STANDS = new Set(['stall-frame', 'stall-table', 'stall-bare']);
+const STANDS = new Set<string>([...STAND_PARTS, 'stall-bare']);
 const frames = (market: string, inst = placed.instances) => inst.filter(i => STANDS.has(i.part) && i.stall.startsWith(`${market}/`));
 const byId = (id: string) => file.markets.find(m => m.id === id)!;
 
@@ -66,12 +66,12 @@ test('schedule in placeAll: no schedule = every market open (Cuyp and Ten Kate u
   for (const id of ['albert-cuyp', 'ten-kate']) assert.deepEqual(placeMarket(byId(id)).instances, placed.instances.filter(i => i.stall.startsWith(`${id}/`)));
   assert.equal(placeAll(file, { day: 'Su' }).instances.length, 0);
   const sat = placeAll(file, { day: 'Sa' }), satMarkets = new Set(sat.stalls.map(s => s.market));
-  assert.deepEqual([...satMarkets].sort(), ['albert-cuyp', 'dapper', 'lindengracht', 'noordermarkt', 'ten-kate']);
+  assert.deepEqual([...satMarkets].sort(), ['albert-cuyp', 'buikslotermeerplein', 'dapper', 'lindengracht', 'nieuwmarkt', 'noordermarkt', 'plein-40-45', 'ten-kate', 'van-der-pek', 'waterlooplein']);
   const early = placeAll(file, { day: 'Mo', hour: 8.5 });
   assert.ok(early.instances.length > 0);
   for (const i of early.instances) assert.ok(i.part === 'stall-bare' || i.part === 'van', i.part);
   // Bare frames stand exactly where the dressed ones do.
-  const open = new Map(placed.instances.filter(i => i.part === 'stall-frame' || i.part === 'stall-table' || i.part === 'poffertjes').map(i => [i.stall, i]));
+  const open = new Map(placed.instances.filter(i => STAND_PARTS.has(i.part) || i.part === 'poffertjes').map(i => [i.stall, i]));
   for (const i of early.instances.filter(x => x.part === 'stall-bare')) {
     const o = open.get(i.stall)!;
     assert.ok(o && o.lng === i.lng && o.lat === i.lat && o.yaw === i.yaw, i.stall);
@@ -91,7 +91,7 @@ test('triangle budget: every market under MARKET_TRI_BUDGET (all instances, befo
  * slack; the register gives standplaatsen only for the Cuyp.
  */
 const COUNTS: Record<string, [number, number]> = {
-  dapper: [150, 260], westerstraat: [70, 170], noordermarkt: [8, 30], lindengracht: [40, 120],
+  dapper: [150, 260], westerstraat: [70, 170], noordermarkt: [30, 50], lindengracht: [40, 120],
 };
 for (const [id, [lo, hi]] of Object.entries(COUNTS)) test(`measured lines: ${id} places ${lo}-${hi} stalls`, () => {
   const n = frames(id).length;

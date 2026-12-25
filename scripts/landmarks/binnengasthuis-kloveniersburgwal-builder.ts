@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, poly, slab, type Frame} from './nearbar-kit';
 import {flushCutFaces, hole, type CutFace} from './cut-face';
-import {neckGable} from './neck-gable';
+import {bellGable, crest, scrollNeckGable} from './canal-gables';
 import {roofPrism} from './roof-prism-kit';
 import {capRoofsUnderFronts, frontCoords, type FrontZone, type Ring3} from '../../src/canalRecall/landmarks/frontZones';
 import {roundedBandOutline} from '../../src/canalRecall/landmarks/roundedBand';
@@ -198,12 +198,12 @@ function kloveniersburgwal(b: BuildingTools) {
 
   // three neck-gabled canal houses (s 45.6-61.25), brown-grey brick, white sandstone gables
   const houses = [
-    {s0: 45.6, s1: 52.0, wall: 15.2, ax: [46.8, 48.7, 50.6], w: 1.2, door: 50.6, rows: [[2.6, 2.2], [5.9, 2.8], [9.9, 1.6], [12.5, 1.7]],
-      gable: {axis: 48.7, neckHalf: 1.5, clawTopY: 16.9, corniceY: 18.3, corniceHalf: 1.75, apexY: 19.3}, neckWin: [15.4, 1.2]},
-    {s0: 52.0, s1: 57.0, wall: 12.0, ax: [52.85, 54.4, 55.9], w: 1.0, door: null, rows: [[2.5, 2.6], [6.3, 2.3], [9.9, 1.5]],
-      gable: {axis: 54.35, neckHalf: 1.2, clawTopY: 13.4, corniceY: 14.7, corniceHalf: 1.4, apexY: 15.4}, neckWin: [12.1, 1.1]},
-    {s0: 57.0, s1: 61.25, wall: 12.0, ax: [57.65, 59.1, 60.5], w: 0.95, door: 57.65, rows: [[2.5, 2.6], [6.3, 2.3], [9.9, 1.5]],
-      gable: {axis: 59.1, neckHalf: 1.0, clawTopY: 13.4, corniceY: 14.7, corniceHalf: 1.2, apexY: 15.4}, neckWin: [12.1, 1.1]},
+    {s0: 45.6, s1: 52.0, wall: 14.4, ax: [46.8, 48.7, 50.6], w: 1.2, door: 50.6, rows: [[2.3, 2.1], [5.5, 2.6], [9.25, 1.65], [11.8, 1.6]],
+gable: 'neck'},
+    {s0: 52.0, s1: 57.0, wall: 11.9, ax: [52.85, 54.4, 55.9], w: 1.0, door: null, rows: [[2.5, 2.6], [6.3, 2.3], [9.9, 1.5]],
+gable: 'bell'},
+    {s0: 57.0, s1: 61.25, wall: 11.9, ax: [57.65, 59.1, 60.5], w: 0.95, door: 57.65, rows: [[2.5, 2.6], [6.3, 2.3], [9.9, 1.5]],
+gable: 'bell'},
   ];
   for (const h of houses) {
     const S = sec(KBW, h.s0, h.s1, 0, h.wall, 'ochre');
@@ -215,11 +215,17 @@ function kloveniersburgwal(b: BuildingTools) {
       opening(b, S, h.door, 1.0, h.w, h.rows[0][0] + h.rows[0][1] - 1.0, {back: 'dark', bars: [h.rows[0][0] + h.rows[0][1] - 1.6]});
       slab(b, fK, h.door, 0, h.w + 1.4, 1.0, 1.4, 'stone');    // stoop: five steps up to the raised ground floor
     }
-    const g = h.gable;
-    neckGable(b, frameAt(KBW, 0), {x0: h.s0 + 0.05, x1: h.s1 - 0.05, axis: g.axis, neckHalf: g.neckHalf, shoulderY: h.wall, clawTopY: g.clawTopY,
-      corniceY: g.corniceY, corniceH: 0.28, corniceHalf: g.corniceHalf, apexY: g.apexY, thick: 0.45, crown: 'segment', footScroll: false}, {wall: 'ochre', trim: 'gold', neck: 'ochre'});
-    slab(b, frameAt(KBW, 0), g.axis, h.neckWin[0], 1.05, h.neckWin[1], 0.06, 'dark');
-    slab(b, frameAt(KBW, 0), (h.s0 + h.s1) / 2, h.wall - 0.25, h.s1 - h.s0 - 0.1, 0.25, 0.14, 'gold');
+    // read off the panoramas of 22 January 2021 (TMX7316010203-001975_pano_0000_001196, 001256 and 001197)
+    const f = frameAt(KBW, 0), x0 = h.s0 + 0.03, x1 = h.s1 - 0.03, thick = 0.45;
+    if (h.gable === 'neck') {
+      scrollNeckGable(b, f, {x0, x1, axis: 48.7, neckHalf: 1.2, shoulderY: h.wall, clawTopY: 16.4, corniceY: 17.45, corniceH: 0.32, corniceHalf: 1.42, apexY: 18.4, crown: 'segment', thick},
+        {flush: true, brick: 'ochre', stone: 'gold', frame: 'white', scroll: 0.3, wingTop: 0.24, crownHalf: 0.95, shell: true, ledge: true, lights: [{s: 48.7, w: 1.1, y: [h.wall + 0.12, 15.7], cols: 2, sill: 'gold'}]});
+      for (const s of [x0 + 0.25, x1 - 0.25]) crest(b, f, s, h.wall + 0.1, 1.1, 'vase', 'gold', 0.05);
+    } else {
+      const axis = h.ax[1], first = axis < 57;
+      bellGable(b, f, {x0, x1, axis, neckHalf: first ? 1.08 : 1.02, shoulderY: 11.9, clawTopY: 13.2, corniceY: 13.4, corniceH: 0.16, corniceHalf: first ? 1.25 : 1.2, apexY: 14.3, thick},
+        {flush: true, brick: 'ochre', stone: 'gold', frame: 'white', feet: {kind: 'carved', w: 0.95, h: 0.75}, crest: {kind: 'palmette', h: first ? 0.75 : 0.45}, lights: [{s: axis, w: first ? 1.05 : 0.95, y: [12.02, 13.1], cols: 2, sill: 'gold'}]});
+    }
   }
   slab(b, fK, 52.95, 10.0, 1.9, 8.4, 1.6, 'brick', -3.6);              // stack behind the second house
   // Rusland corner post closes the two street walls

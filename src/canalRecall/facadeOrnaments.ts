@@ -80,6 +80,11 @@ export function readBays(c: ExtraContext): ReadBay[] {
   return out;
 }
 export function windowSpans(c: ExtraContext, s: number): Span[] {
+  const all = gridSpans(c, s), cells = c.glassCells;
+  return cells ? all.filter(w => { const z = (w.z0 + w.z1) / 2; return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1); }) : all;
+}
+/** The bay grid's windows, drawn on the wall or not. */
+function gridSpans(c: ExtraContext, s: number): Span[] {
   const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
   for (let i = 0; i < l.bays; i++) {
@@ -92,6 +97,25 @@ export function windowSpans(c: ExtraContext, s: number): Span[] {
     for (const [index,axis] of row.axes.entries()) out.push({ x: g + (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : ((row.widths?.[index] ?? row.width) * bw) / 2, z0: z + row.sill * h, z1: z + row.head * h });
   }
   return out;
+}
+/** A pilaster's width, the least it narrows to, how far its capital stands out each side, and its distance to a window (m). */
+const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_MIN_STATED_M = 0.11, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
+/**
+ * The pilaster at `x` along the wall: 0.42 m wide, narrowed to the brick the upper windows leave beside it. Its full
+ * width reached their glass on 32 of 445 walls of four centre tiles and the whole pilaster was dropped, one end of the
+ * front without its partner. Null under 0.2 m of brick; one the monument register states stands down to 0.11 m, the
+ * width of one brick's head, because a slim one is nearer the truth than none (six windows on a 6.4 m front leave 0.18 m
+ * beside the last; the Schatkamer on the Haarlemmerdijk has 0.145 m of brick before its first window).
+ */
+export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: number; cap: number } | null {
+  const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
+  let lo = -Infinity, hi = Infinity;
+  for (let k = 0; k < c.layout.storeys; k++) for (const w of windowSpans(c, k)) {
+    if (w.x < mid) lo = Math.max(lo, w.x + w.hw); else hi = Math.min(hi, w.x - w.hw);
+  }
+  if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
+  const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
+  return b1 - b0 >= (c.registerForce?.includes('corner-pilasters') ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
 }
 /** The frame width a widened row window keeps inside its share (m). */
 const ROW_FRAME_M = 0.07;
@@ -108,7 +132,7 @@ export function doorSpans(c: ExtraContext): Span[] {
 }
 /** Piers: the wall between window columns (and near each end), where consoles and fins stand. */
 export function pierXs(c: ExtraContext): number[] {
-  const xs = windowSpans(c, 0).map(w => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
+  const xs = gridSpans(c, 0).map(w => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
   for (let i = 1; i < xs.length; i++) out.push((xs[i - 1] + xs[i]) / 2);
   out.push(c.f.len - Math.min(0.2, c.f.len / 4));
   return out;
@@ -541,6 +565,8 @@ const RUSTIC = { course: 0.34, joint: 0.06, block: 0.95, stone: '#a3a199', joint
  *  shared components' courses. */
 const ROW_BANDS = { spek: 0.1, spekLines: [0.04, 0.5, 0.96], spekOut: 0.03, course: 0.2, courseOut: 0.08, margin: 0.06, floor: 0.1, floorOut: 0.05, floorHex: '#a9a193' } as const;
 /** The stoop: steps and cheek walls up to the bel-etage door over a souterrain (Weteringschans 169016, 171218). */
+/** How far a warehouse shutter stands off the wall (radians), and the strip over its curved head. */
+const SHUTTER_AJAR = 0.24, SHUTTER_ZINC = '#5d6163';
 const STOOP = { rise: 0.19, tread: 0.3, landing: 0.85, reach: 1.75, cheek: 0.22, side: 0.12, rail: 0.75, hex: '#a3a199', door: '#3b2f27', shutters: 0.4, maxRise: 3, lowRise: 0.95 } as const;
 /** The bel-etage street door over a stated stoop: the bel-etage window at the stated end, from the floor up. */
 /** The souterrain windows a stoop flight over [x0, x1] stands in front of, with their shutters' margin: [x0, x1, z0, z1]. */
@@ -956,11 +982,14 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
 /** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
 /** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
 const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
+/** Whether a band up to z1 lies under the drawn wall, inside the lower building against it (Moychay, pand 12174079: a sill
+ *  course at 4.0 m on walls that start at 4.3 m). */
+const underWall = (c: ExtraContext, z1: number) => c.wallFootZ !== undefined && z1 <= c.wallFootZ;
 /** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
  *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor:
  *  none, so callers count floors on the run, never this house's own storeys (one fewer dropped the top band). */
 function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
-  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5 || underWall(c, z1)) return;
   const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
   for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
@@ -971,6 +1000,7 @@ function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1:
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;
   const [bz0, bz1] = fit, m = 0.02;
+  if (underWall(c, bz1)) return;
   const cutHoles: Array<readonly [number, number, number, number]> = [];
   for (const o of openings) {
     if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
@@ -1574,9 +1604,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // pilasterRunEnds (shopVerticals.ts, note efe909ed): none at a facet joint in mid-run.
     const xs = pilasterRunXs(c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len], c.runStart, c.runEnd);
     for (const x of xs.slice(0, 6)) {
-      const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
+      const fit = pilasterFit(c, x); if (!fit) continue;
+      const { a0, a1, cap } = fit;
       s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex, true);
-      s.box(c.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex, true);
+      s.box(c.f, a0 - cap, a1 + cap, 0, 0.16, z1, z1 + 0.18, hex, true);
     }
   } },
   { id: 'brick-fins', styles: ['school'], p: 0.35, wide: true, street: true, build: (c, s) => {
@@ -1859,56 +1890,44 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       }
     };
 
-    // Real 3D open wooden shutter leaf (0.06 m thick!) with extruded quarter-arch top, framed panel relief,
-    // and 2 proud 3D black iron strap hinges + jamb pintles.
+    // An open wooden shutter (luik) as Prinseneiland 63-83 has them (panoramas recording_2025-06-17_11-17-15_00688 and
+    // _00691): horizontal boards with dark joints, a zinc strip over the curved top, which is low at the hinge and high at
+    // the free edge, two strap hinges on white hinge stones, and the leaf standing a little open, so it catches the light
+    // differently from the wall. `u` runs from the hinge (0) to the free edge (1).
     const shutterLeaf = (side: 'L' | 'R', sa: number, sb: number, z0: number, zArch: number, z1: number, hex: string) => {
-      const wLeaf = sb - sa;
-      if (wLeaf < 0.22 || sb <= 0 || sa >= c.f.len) return;
-      const o0 = 0.015, o1 = 0.075; // 6 cm thick solid wooden shutter standing 1.5 cm off brick
-      // 1. Main 3D shutter leaf box with visible side edges and underside
-      cBox(sa, sb, o0, o1, z0, zArch, hex, true);
-      // 2. 3D framed panel moulding (proud perimeter rails/stiles & darker recessed inner panel)
-      const panelHex = shadeHex(hex, 0.84);
-      const inset = Math.min(0.08, wLeaf * 0.16);
-      if (wLeaf > 0.30 && zArch - z0 > 0.55) {
-        cBox(sa + inset, sb - inset, o1, o1 + 0.008, z0 + 0.10, zArch - 0.10, panelHex);
-        // Proud horizontal mid-rail dividing upper and lower shutter panels
-        const midZ = (z0 + zArch) / 2;
-        cBox(sa + 0.01, sb - 0.01, o1, o1 + 0.012, midZ - 0.04, midZ + 0.04, hex, true);
+      const dir = side === 'L' ? -1 : 1, hinge = side === 'L' ? sb : sa;
+      if (hinge < 0.05 || hinge > c.f.len - 0.05) return;
+      const wLeaf = Math.min(sb - sa, (side === 'L' ? hinge : c.f.len - hinge) - 0.01);
+      if (wLeaf < 0.22) return;
+      const cos = Math.cos(SHUTTER_AJAR), sin = Math.sin(SHUTTER_AJAR), thick = 0.05, oHinge = 0.02;
+      const at = (u: number, z: number, d: number): [number, number, number] => pt(hinge + dir * (u * wLeaf * cos - d * sin), oHinge + u * wLeaf * sin + d * cos, z);
+      const nAt = (along: number, out: number): [number, number, number] => [c.f.ux * along + c.f.nx * out, c.f.uy * along + c.f.ny * out, 0];
+      const front = nAt(-dir * sin, cos), back = nAt(dir * sin, -cos), free = nAt(dir * cos, sin);
+      const rise = Math.max(0, z1 - zArch), zm = zArch + rise * 0.62;
+      /** Where the curved head starts at height z. */
+      const uAt = (z: number) => rise < 0.03 || z <= zArch ? 0 : z <= zm ? 0.2 * (z - zArch) / (zm - zArch) : 0.2 + 0.44 * (z - zm) / (z1 - zm);
+      const sheet = (za: number, zb: number, d: number, n: [number, number, number], h: string) => s.quad(at(uAt(za), za, d), at(1, za, d), at(1, zb, d), at(uAt(zb), zb, d), n, h);
+      const levels = rise < 0.03 ? [z0, z1] : [z0, zArch, zm, z1], joint = shadeHex(hex, 0.42), side3 = shadeHex(hex, 0.78);
+      for (let i = 0; i + 1 < levels.length; i++) { sheet(levels[i], levels[i + 1], thick, front, joint); sheet(levels[i], levels[i + 1], 0, back, joint); }
+      s.quad(at(1, z0, 0), at(1, z0, thick), at(1, z1, thick), at(1, z1, 0), free, side3);
+      s.quad(at(0, z0, 0), at(1, z0, 0), at(1, z0, thick), at(0, z0, thick), [0, 0, -1], joint);
+      // the boards, each one trapezoid under the head
+      const n = Math.max(3, Math.round((z1 - z0) / 0.2)), cuts = [...Array.from({ length: n + 1 }, (_, i) => z0 + (z1 - z0) * i / n)];
+      for (let i = 0; i < n; i++) sheet(cuts[i] + (i ? 0.011 : 0), cuts[i + 1] - (i < n - 1 ? 0.011 : 0), thick + 0.012, front, shadeHex(hex, [1, 0.93, 1.05][(i * 2 + (side === 'L' ? 1 : 0)) % 3]));
+      // zinc over the head
+      const head: [number, number][] = rise < 0.03 ? [[0, z1], [1, z1]] : [[0, zArch], [0.2, zm], [0.64, z1], [1, z1]];
+      for (let i = 0; i + 1 < head.length; i++) {
+        const [u0, a0] = head[i], [u1, a1] = head[i + 1], run = (u1 - u0) * wLeaf, up = a1 - a0;
+        const nn = nAt(-dir * up, 0);
+        s.quad(at(u0, a0, -0.01), at(u1, a1, -0.01), at(u1, a1, thick + 0.026), at(u0, a0, thick + 0.026), [nn[0], nn[1], run], SHUTTER_ZINC);
       }
-      // 3. 3D extruded quarter-arch top (front curved face + curved 3D outer edge + inner hinge edge)
-      const rise = z1 - zArch;
-      if (rise > 0.03) {
-        const zm = zArch + rise * 0.62;
-        const sideHex = shadeHex(hex, 0.78);
-        if (side === 'L') {
-          const xM = sb - wLeaf * 0.80, xT = sb - wLeaf * 0.36;
-          cTrap(sa, sb, xM, sb, zArch, zm, o1, hex);
-          cTrap(xM, sb, xT, sb, zm, z1, o1, hex);
-          edgeRibbon(sa, zArch, xM, zm, o0, o1, 1, sideHex);
-          edgeRibbon(xM, zm, xT, z1, o0, o1, 1, sideHex);
-          edgeRibbon(xT, z1, sb, z1, o0, o1, 1, sideHex);
-          edgeRibbon(sb, zArch, sb, z1, o0, o1, 1, sideHex);
-        } else {
-          const xM = sa + wLeaf * 0.80, xT = sa + wLeaf * 0.36;
-          cTrap(sa, sb, sa, xM, zArch, zm, o1, hex);
-          cTrap(sa, xM, sa, xT, zm, z1, o1, hex);
-          edgeRibbon(sb, zArch, xM, zm, o0, o1, -1, sideHex);
-          edgeRibbon(xM, zm, xT, z1, o0, o1, -1, sideHex);
-          edgeRibbon(xT, z1, sa, z1, o0, o1, -1, sideHex);
-          edgeRibbon(sa, zArch, sa, z1, o0, o1, -1, sideHex);
-        }
-      }
-      // 4. Two 3D proud black iron strap hinges + jamb pintle blocks
-      for (const fz of [0.22, 0.78]) {
-        const hz = z0 + (zArch - z0) * fz;
-        const h0 = side === 'L' ? sa + wLeaf * 0.14 : sa + 0.01;
-        const h1 = side === 'L' ? sb - 0.01 : sb - wLeaf * 0.14;
-        cBox(h0, h1, o1, o1 + 0.018, hz - 0.03, hz + 0.03, IRON, true);
-        // Hinge pintle standing proud of the brick face (clear of brick reveal edge)
-        const px0 = side === 'L' ? sb - 0.02 : sa - 0.03;
-        const px1 = side === 'L' ? sb + 0.03 : sa + 0.02;
-        cBox(px0, px1, 0.006, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
+      // strap hinges, their pins, and the white stone each turns on
+      for (const fz of [0.16, 0.84]) {
+        const hz = z0 + (zArch - z0) * fz, d = thick + 0.03;
+        s.quad(at(0, hz - 0.032, d), at(0.72, hz - 0.024, d), at(0.72, hz + 0.024, d), at(0, hz + 0.032, d), front, IRON);
+        s.quad(at(0, hz + 0.032, thick), at(0.72, hz + 0.024, thick), at(0.72, hz + 0.024, d), at(0, hz + 0.032, d), [0, 0, 1], IRON);
+        cBox(hinge - 0.03, hinge + 0.03, 0.006, oHinge + thick + 0.02, hz - 0.05, hz + 0.05, IRON, true);
+        const st = hinge - dir * 0.01; cBox(Math.min(st, st + dir * 0.17), Math.max(st, st + dir * 0.17), 0.004, 0.03, hz - 0.2, hz - 0.05, WHITE, true);
       }
     };
 
@@ -2142,6 +2161,11 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       const z0 = storeyZ(c, k) + 0.25, z1 = storeyZ(c, k) + c.layout.storeyM * 0.82;
       s.strip(c.f, x - hw - 0.08, x + hw + 0.08, 0.03, z0 - 0.08, z1 + 0.08, WHITE);
       s.box(c.f, x - hw, x + hw, 0, 0.08, z0, z1, hex);
+      // Two board leaves: the joints between the boards, the meeting line and two strap hinges across.
+      const boards = 4, dark = shadeHex(hex, 0.45);
+      for (let b = 1; b < boards; b++) { const z = z0 + (z1 - z0) * b / boards; s.strip(c.f, x - hw, x + hw, 0.085, z - 0.011, z + 0.011, dark); }
+      s.strip(c.f, x - 0.013, x + 0.013, 0.09, z0, z1, dark);
+      for (const z of [z0 + 0.3, z1 - 0.3]) s.strip(c.f, x - hw, x + hw, 0.095, z - 0.03, z + 0.03, IRON);
     }
   } },
   { id: 'cornice-vases', styles: CANAL, p: { canal: 0.25, c19: 0.1 }, wide: true, street: true, atomic: true, rise: 1.0, build: (c, s) => {

@@ -63,6 +63,18 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  // The 2026-12-17 corrections were staged and never published; each checked against newer listings on 2026-12-22.
+  { note: '91bd835d', place: 'Jan van Galenstraat 169 (Meneer van Galen)', pand: P('012143309'), why: 'café licence granted 2026-08-26 and FSQ 2026-08-13 both say Meneer van Galen; the staged Jantje van Galen was the café before it',
+    row: { template: 'brownBar', word: 'MENEER VAN GALEN', at: [4.856069, 52.374244] } },
+  { note: '62dfcbce', place: 'Prinseneiland 20G (Balanzs)', pand: P('012177384'), why: 'David: a yoga studio; FSQ "Balanzs", refreshed 2026-02-18, pilates and yoga; it was drawn as a gym lettered BALANZ S',
+    row: { template: 'fitness', word: 'BALANZS' }, refine: 'yoga' },
+  { note: 'ab430234', place: 'Postjesweg 103 (Simit Paleis)', pand: P('012130557'), why: 'David: simit, Turkish bakery; FSQ "Simit Paleis", refreshed 2026-10-26', refine: 'turkishBakery' },
+  { note: '78ec4674', place: 'Runstraat 26 (Nortvi)', pand: P('012173548'), why: 'David: luggage; FSQ "Nortvi", Luggage Store, refreshed 2026-11-11', refine: 'bags' },
+  { note: '6bc0a2d5', place: 'Runstraat 24 (Freitag)', pand: P('012174854'), why: 'David: bags; FSQ "Freitag", refreshed 2026-11-11', refine: 'bags' },
+  { note: '79b34597', place: 'Jan van Galenstraat / Mercatorstraat 87 (Helal Lokma)', pand: P('012104782'), why: 'the 2025 street photo letters HELAL LOKMA in red across this front, and FSQ has "Helal Lokma" at that point; the pand had no row and drew a house',
+    row: { template: 'takeaway', word: 'HELAL LOKMA', at: [4.849761, 52.372785] } },
+  { note: 'd9f1a280', place: 'Revaleiland 1 (Bar Hout)', pand: P('012246062'), why: 'FSQ "Bar Hout", refreshed 2026-11-01, at the south corner, where the street photo has its sign and terrace; the OSM point put the front round the back',
+    row: { template: 'coffeeBar', word: 'BAR HOUT', at: [4.87859, 52.39248] } },
   // De Clercqstraat 24-40 (David 2026-12-22 on the clercq-24-40 block: "a bunch of those businesses are gone"). Read from the
   // 2025-07-03 panoramas and David's December 2026 photo (/mnt/project-files/de-clercqstraat-rows/shops-on-davids-photo.jpg);
   // Le Smash (34), Stacks Diner (32), Froda's at 40 (FSQ "Froda's - Sourdough Focaccia", 40H, 2026-11-13; Pasta Bros on the
@@ -79,6 +91,46 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'takeaway', word: 'SUNNY BITES', at: [4.871627, 52.371352] } },
   { note: 'clercq-24-40', place: 'De Clercqstraat 24 (Stacks Deli)', pand: P('012156758'), why: 'panorama 2025-07-03: brown awning, Stacks DELI on the glass (Overture Stacks Deli, 24H); Flowers & Powers is gone',
     row: { template: 'deli', word: 'STACKS DELI' } },
+  // Kalverstraat (David 2026-12-22, a ride from the Dam to the Munt: "why no name?"). Read from the 2025-06-30 panoramas
+  // recording_2025-06-30_05-16-46_01066 to _01307.
+  { note: 'kalverstraat', place: 'Kalverstraat 109 / Watersteeg (Taft Shoes)', pand: P('012176771'), why: 'the corner front is Taft\'s, its name on the black band; the pand has only Watersteeg home addresses, so no listing reached it',
+    row: { template: 'shoes', word: 'TAFT', at: [4.891222, 52.369572] } },
+  { note: 'kalverstraat', place: 'Kalverstraat 109 (Taft Shoes)', pand: P('012176770'), why: 'Taft sells shoes; the row said boutique', row: { template: 'shoes', word: 'TAFT' } },
+  { note: 'kalverstraat', place: 'Kalverstraat 219-223 (Zeekr)', pand: P('012165110'), why: 'the car maker\'s showroom fills the ground floor of this pand; its name was filed on the pand across the street',
+    row: { template: 'gallery', word: 'ZEEKR', at: [4.892674, 52.367457] } },
+  { note: 'kalverstraat', place: 'Kalverstraat 226-230 (Kruidvat, Xenos, Intertoys)', pand: P('012175221'), why: 'the middle shop is Xenos; Zeekr is across the street', units: { 1: { template: 'variety', word: 'XENOS' } } },
+  { note: 'kalverstraat', place: 'Kalverstraat (Gymshark)', pand: P('012175485'), why: 'a gym clothing shop, its name in big solid letters over the door (panorama 2025); the row said boutique', row: { template: 'sportsShop', word: 'GYMSHARK' } },
+  { note: 'kalverstraat', place: 'Kalverstraat 107 (Miniso)', pand: P('012175463'), why: 'red Miniso front; the row was an unnamed souvenir shop', row: { template: 'variety', word: 'MINISO' } },
+  { note: 'kalverstraat', place: 'Kalverstraat 147 (Miracle Cash & More)', pand: P('012175744'), why: 'black front lettered Miracle Cash & More, a currency exchange; the row was an unnamed goods shop', row: { template: 'exchange', word: 'MIRACLE CASH MORE' } },
+  { note: 'kalverstraat', place: 'Kalverstraat 27 (no shop)', pand: P('012175349'), why: 'a grey stone front of five frosted windows, no trade and no name; the wine bar came from the register\'s "bijeenkomstfunctie" (a meeting room)', row: { template: 'office', word: '' } },
+  { note: 'kalverstraat', place: 'Kalverstraat 11-17 (Uniqlo, Pull & Bear)', pand: P('012165126'), why: 'Pull & Bear also fronts the Kalverstraat, south of the alley; no unit reached that window',
+    layout: [
+      { template: 'clothes', word: '@uniqlo', s: [4.892083, 52.372314, 4.892082, 52.372172] },
+      { template: 'clothes', word: 'PULL BEAR', s: [4.8920724, 52.372079, 4.8920693, 52.3720397] },
+      { template: 'clothes', word: '@uniqlo', s: [4.8926815, 52.3721719, 4.8926926, 52.3722339] },
+      { template: 'clothes', word: 'PULL BEAR', s: [4.892669, 52.37198, 4.892675, 52.3721364] },
+      { template: 'famServices', word: 'EFFECTORY', s: [4.892668, 52.37195, 4.892669, 52.371978] },
+    ] },
+  { note: 'kalverstraat', place: 'Kalverstraat 200-222 (The Sting, HEMA, Fashion Deal in the Kalverpassage)', pand: P('012165086'), why: 'The Sting in 200-202 and in the window north of the passage, HEMA behind the passage columns, Fashion Deal in the two windows south of it; the whole block was one STING and HEMA stood in The Sting\'s houses',
+    layout: [
+      { template: 'clothes', word: 'THE STING', s: [4.8919585, 52.3677264, 4.8918645, 52.3677848] },
+      { template: 'clothes', word: 'THE STING', s: [4.8921935, 52.3675809, 4.8921629, 52.3676005] },
+      { template: 'hema', word: '', s: [4.89235, 52.367482, 4.89222, 52.367565] },
+      { template: 'clothes', word: 'FASHION DEAL', s: [4.8925033, 52.3673943, 4.8923678, 52.3674694] },
+      { template: 'boutique', word: 'KOSIUKO', s: [4.891085, 52.367753, 4.891027, 52.367733] },
+      { template: 'boutique', word: 'REPLAY', s: [4.891435, 52.367179, 4.8915458, 52.3671665] },
+      { template: 'eatery', word: 'CALF BLOOM', s: [4.8915458, 52.3671665, 4.891684, 52.367151] },
+      { template: 'boutique', word: 'STING', s: [4.890921, 52.367243, 4.8912342, 52.3672035] },
+      { template: 'coffeeBar', word: 'BLUE', s: [4.8912342, 52.3672035, 4.891405, 52.367182] },
+    ] },
+  { note: 'kalverstraat', place: 'Kalverstraat 141-145 and Spui 3-5 (Rancho, Holland & Barrett)', pand: P('012165109'), why: 'Rancho steakhouse at 141 and in two houses on the Spui, Holland & Barrett over 143-145; Chatime (Spui 5) is the corner house, another pand',
+    layout: [
+      { template: 'restaurant', word: 'RANCHO STEAKHOUSE', s: [4.8911026, 52.3688928, 4.8911157, 52.368869] },
+      { template: 'chemist', word: '@holland-and-barrett', s: [4.8911188, 52.3688633, 4.8911554, 52.3687968] },
+      { template: 'boutique', word: 'BOAS VINTAGE', s: [4.891798, 52.368955, 4.891787, 52.36898] },
+      { template: 'boutique', word: 'G STAR RAW', s: [4.891847, 52.368854, 4.891835, 52.368878] },
+      { template: 'restaurant', word: 'RANCHO', s: [4.8913853, 52.3689618, 4.8912318, 52.3689433] },
+    ] },
   // De Clercqstraat 79-109 (2026-12-22, for the block thread modelling these rows): its reads of the July 2025 panoramas and
   // FSQ, checked by date. 87 Freddy Fryday, 95 Van 't Spit and 107 Aquarium Vintage were already right; 109 not checked.
   { note: 'clercq-79-109', place: 'De Clercqstraat 79 (Jinja Asian)', pand: P('012086076'), why: 'FSQ "Jinja Asian", De Clercqstraat 79, 2026-11-06; one business over 79 and 81, keyed before to an old OSM outline (w276302812) the new model removes',
