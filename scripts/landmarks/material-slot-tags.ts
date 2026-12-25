@@ -7310,7 +7310,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     copper: {slot: 'paint', measured: '#8d9193', why: 'palette name only: grey metal roof edge, rails and sunscreens'},
   },
   'cornelis-krusemanstraat-10': {
-    brick: {slot: 'brick', measured: '#7f725f', why: 'the yellow-brown brick of Cornelis Krusemanstraat 10'},
+    brick: {slot: 'brick', measured: '#6d6053', why: 'the yellow-brown brick of Cornelis Krusemanstraat 10'},
     greyBrick: {slot: 'stone', measured: '#55504a', why: 'the dark grey foot'},
     stone: {slot: 'stone', measured: '#d6d0c2', why: 'the pale arch and sills'},
     bronze: {slot: 'paint', measured: '#6b3f25', why: 'the brown entrance doors'},

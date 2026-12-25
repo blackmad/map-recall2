@@ -519307,7 +519307,7 @@
         "pitchDeg": 16
       },
       "materialOverrides": {
-        "brick": "#7f725f",
+        "brick": "#6d6053",
         "greyBrick": "#55504a",
         "white": "#ebe8de",
         "stone": "#d6d0c2",
@@ -519351,14 +519351,14 @@
       "bytes": 280288,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8b93d9ea95b8c10f",
+        "sourceHash": "d74eaf9966c5eedd",
         "buildVersion": 3,
         "bytes": 80692,
         "triangles": 4105,
         "far": true
       },
       "lod2": {
-        "sourceHash": "8b93d9ea95b8c10f",
+        "sourceHash": "d74eaf9966c5eedd",
         "buildVersion": 6,
         "bytes": 15832,
         "triangles": 561
