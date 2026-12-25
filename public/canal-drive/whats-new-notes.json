@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Canal cruise boats at their real landings",
+      "text": "The canal cruise companies now have their landings on the Damrak, the Rokin, the Prins Hendrikkade and the Stadhouderskade, with ticket huts, signs, terraces and some thirty boats. Before, a few brick houses stood in the water there.",
+      "where": [
+        4.89776,
+        52.37646
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-cruise-damrak-before.jpg",
+          "alt": "A narrow brick house standing on a bare pier",
+          "caption": "Damrak — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.8,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-damrak-after.jpg",
+          "alt": "A yellow gate, a terrace and glass-roofed boats at the pier",
+          "caption": "Damrak — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-rokin-before.jpg",
+          "alt": "A small brick house at the water's edge",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-rokin-after.jpg",
+          "alt": "The cream landing house with a red awning and a boat beside it",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Flevoparkbad opens its gate",
       "text": "The Flevoparkbad has its white walls, turquoise band, open entrance and big roof letters. The old gymnasium on the Nieuwe Passeerdersstraat and the Atrium on the Zuidas are drawn again from street photos too.",
       "where": [

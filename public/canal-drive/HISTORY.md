@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Canal cruise landings at Damrak, Rokin, Prins Hendrikkade and Stadhouderskade (2026-12-25)
+
+- **Asked by David on 2026-12-25** ("Moorings yes") after the one at Leidseplein. 13 landings with some 30 boats: six piers of three companies on the Damrak,
+  the landing house on the Rokin, four on the Prins Hendrikkade, and on the Stadhouderskade the ones by the Max Euweplein and before the Rijksmuseum.
+- **Only what is there:** every pier, hut, pontoon and boat was read off the 2026 aerial photo and then on street and canal panoramas.
+- **Three-storey houses in the water:** the city's building register holds the ticket houses as buildings, so the game drew brick houses on the piers.
+  `pands` on each landing (`streetIcons/cruiseDocks.ts`) hides those boxes; the landing draws the real hut in their place.
+- **How they are written:** one icon per landing, in metres over the water, from parts (deck, ramp, rail, cabin, parasol, boat). Lettering is one painted
+  sheet per company (`engine/dockSigns.ts`), without prices. About 55,000 triangles in all, drawn within 500 m. `?cruiseMoorings=0` turns all off.
 ## Nine more weak landmarks rebuilt, round 10 (2026-12-23)
 
 - `flevoparkbad`, `krakeling-passeerdersstraat`, `atrium-zuidas`, `noorlander-bellamystraat`, `jan-swammerdam-complex`, `oude-turfmarkt-139`,
