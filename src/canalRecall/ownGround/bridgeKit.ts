@@ -257,6 +257,8 @@ export interface KitInput {
   dry?: { columns: readonly [number, number][] };
   /** The slab alone: no bay piers, its ends closed to its own thickness only (a dry way deck over streets: where its columns stand is not known, and a guessed pier stood across the Europaboulevard). */
   slabOnly?: boolean;
+  /** The underside stays however coarse the body gets (two triangles a station): a measured deck's railings took the whole budget, and twelve of 56 motorway decks had only sky under their road (2026-12-23). */
+  keepSoffit?: boolean;
   id: string;
   kind: BridgeKind;
   material: BridgeMaterial;
@@ -518,7 +520,7 @@ export function buildKit(raw: KitInput): { mesh: MeshArrays; info: KitInfo } {
   const levels = input.lod === 0 ? NEAR_LEVELS : FAR_LEVELS, budget = kitAllowance(input) + (input.budget ?? (input.lod === 0 ? (named ? KIT_BUDGET.named : KIT_BUDGET.near) : (named ? KIT_BUDGET.namedFar : KIT_BUDGET.far)));
   let last: { mesh: MeshArrays; info: KitInfo } | null = null;
   for (let k = 0; k < levels.length; k++) {
-    last = buildAt(input, levels[k], k, sideSpans);
+    last = buildAt(input, input.keepSoffit ? { ...levels[k], soffit: true } : levels[k], k, sideSpans);
     if (last.info.triangles <= budget) break;
   }
   return last!;

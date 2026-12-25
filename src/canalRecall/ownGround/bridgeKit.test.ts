@@ -41,6 +41,17 @@ test('bridge kit: the type follows the register and the measured shape', () => {
   assert.equal(flatHintAt(x / 10 + 5, y / 10), null);
 });
 
+test('keepSoffit: a deck cut down to its last level still has an underside (measured decks, Ringweg-Oost 7039977)', () => {
+  const down = (m: { positions: ArrayLike<number>; indices: ArrayLike<number> }) => { let n = 0; for (let t = 0; t < m.indices.length; t += 3) { const [a, b, c] = [0, 1, 2].map(k => m.indices[t + k] * 3), p = m.positions; if ((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a]) < -1e-3) n++; } return n; };
+  for (const lod of [0, 1] as const) {
+    // A budget nothing fits in: the builder ends on its last level.
+    const plain = input('footbridge', lod), rows = plain.rows.map(r => ({ ...r, water: true })), tight = { ...plain, rows, spans: [[rows[0].s, rows[rows.length - 1].s]] as [number, number][], slabOnly: true, budget: 1 }, bare = buildKit(tight), kept = buildKit({ ...tight, keepSoffit: true });
+    assert.equal(down(bare.mesh), 0, 'without it the underside goes first');
+    assert.ok(down(kept.mesh) >= 2, 'with it the underside stays');
+    assert.ok(kept.info.triangles <= bare.info.triangles + 2 * input('footbridge', lod).rows.length);
+  }
+});
+
 test('bridge kit: every type fits the budget at both rings, coarsening as it must', () => {
   for (const kind of ['arch', 'girder', 'footbridge', 'bascule'] as const) for (const water of [9, 16, 23]) {
     const near = buildKit(input(kind, 0, water)).info, far = buildKit(input(kind, 1, water)).info;
