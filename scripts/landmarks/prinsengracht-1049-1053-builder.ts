@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {canalRow, doorSteps, leafDoor, oriel, paneKinds, photoGrid, puiPosts, rowParts, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-1049-1053-footprints.json';
@@ -34,7 +34,7 @@ export function buildPrinsengracht10491053(_w: number, _d: number, b: BuildingTo
   { // ---- 1051: the bell gable over the studio window
     const F = AT[1], L = F.L, c = [0.92, 3.0, 5.1], w = 1.35, m = 3.1;
     houses.push({k: 2, tag, at: F, wall: C.brown, pui: [2.4, C.hard],
-      wins: [...cells(c, w, [g.p(5.85, 7.6)], SASH(2, 2, S)), ...cells(c, w, [g.p(8.35, 10.0)], SASH(2, 2, S)), ...cells([c[0], c[2]], w, [g.p(10.75, 12.1)], SASH(3, 2, S)), at(c[1], w, g.p(10.55, 12.1), SASH(2, 2, S)), at(1.85, 3.3, [2.55, 4.9], SASH(4, 1, {...DF, bars: [1.6]})), at(4.95, 1.15, [1.8, 3.75], DOOR()), at(4.95, 1.15, [3.9, 4.8], SASH(1, 1, S)), ...cells([1.05, 2.65], 1.2, [[0.25, 1.75]], SASH(2, 1, DF))],
+      wins: [...cells(c, w, [g.p(5.85, 7.6)], SASH(2, 2, S)), ...cells(c, w, [g.p(8.35, 10.0)], SASH(2, 2, S)), ...cells([c[0], c[2]], w, [g.p(10.75, 12.1)], SASH(3, 2, S)), at(c[1], w, g.p(10.55, 12.1), SASH(2, 2, S)), retailBay(1.85, 3.3, [2.55, 4.9], {pavementM: 2.4, door: false, signs: {}}), at(4.95, 1.15, [1.8, 3.75], DOOR()), at(4.95, 1.15, [3.9, 4.8], SASH(1, 1, S)), ...cells([1.05, 2.65], 1.2, [[0.25, 1.75]], SASH(2, 1, DF))],
       shell: {ridge: g.y(14.0), depth: 11.4},
       gable: {axis: m, neckHalf: 1.05, shoulderY: g.y(12.5), footY: g.y(12.2), clawTopY: g.y(13.85), corniceY: g.y(14.1), corniceH: 0.16, corniceHalf: 1.3, apexY: g.y(14.75), crown: 'segment', hoist: g.y(14.2), bell: {feet: {kind: 'vase', h: 0.55}, band: 0.2, headIn: 0.2, crest: {kind: 'palmette', h: 0.4}, lights: [{s: m - 0.05, w: 1.2, y: g.p(12.55, 13.8), cols: 2, rows: 2, depth: 0.06, sill: C.stone}]}},
       extra: (t, f) => { sill(t, f, c, w, [5.85, 8.35]); sill(t, f, [c[0], c[2]], w, [10.75]); sill(t, f, [c[1]], w, [10.55]); longBand(t, f, 0.1, 3.6, 4.92, 5.04, 0.12, C.stone); longBand(t, f, 0.1, 3.6, 2.4, 2.54, 0.12, C.hard); letters(t, f.f, 'N.V. ABAS', 1.9, 2.0, 0.03, 0.04, 0.02, C.iron); doorcase(t, f, 4.95, 1.15, 1.8, 3.75, 4.95, 0); }});

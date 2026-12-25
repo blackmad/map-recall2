@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps, urn} from './canal-front-kit';
 import {anchors, canalRow, dome, leafDoor, oriel, paneKinds, photoGrid, rowParts, sweptEdge, weldCorners, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -59,12 +59,12 @@ export function buildPrinsengracht652670(_w: number, _d: number, b: BuildingTool
       shell: {ridge: g.y(12.0), eaves: y[2] - 0.05, run: 1.4, depth: 10.8}, cornice: {y, proj: 0.4},
       extra: (t, f) => { slab(t, f.f, 2.12, g.y(10.02), 0.58, 0.85, 0.08, C.dark, 0.07); cased(t, f, c, w, [g.p(5.15, 6.95), g.p(7.55, 9.2)]); cased(t, f, [1.32], 1.95, [g.p(2.25, 4.45)]); cased(t, f, [1.25], 1.6, [[1.0, 2.35]]); sill(t, f, c, w, [5.15, 7.55]); sill(t, f, [1.32], 1.95, [2.25]); doorcase(t, f, 3.35, 0.72, 2.4, 4.3, 5.15, -1); leafDoor(t, f, 3.4, 0.95, [0.1, 1.95], C.door, 0.22); anchors(t, f, [0.2, 2.2, L - 0.15].map((s): P2 => [s, g.y(7.25)]), C.iron); }});
   }
-  { // ---- 662: oak doors in a grey pui
+  { // ---- 662: glazed double doors of the practice and an oak door, in a grey pui
     const {g, sill} = house(0.9), F = AT[4], L = F.L, c = [1.2, 3.02], w = 1.35, y: [number, number, number] = [g.y(9.15), g.y(10.05), g.y(10.32)];
     houses.push({k: 4, tag, at: F, wall: C.brown, pui: [3.65, C.hard],
-      wins: [...cells(c, w, [g.p(3.45, 5.25), g.p(6.4, 8.2)], SASH(3, 3, S)), ...cells([0.95, 1.85], 0.82, [[0.75, 3.2]], DOOR()), at(3.22, 0.85, [0.85, 3.2], DOOR())],
+      wins: [...cells(c, w, [g.p(3.45, 5.25), g.p(6.4, 8.2)], SASH(3, 3, S)), retailBay(1.4, 1.72, [0.75, 3.2], {pavementM: 0.7, signs: {}}), at(3.22, 0.85, [0.85, 3.2], DOOR())],
       shell: {ridge: g.y(10.7), eaves: y[2] - 0.05, run: 1.4, depth: 11.4}, cornice: {y, proj: 0.35},
-      extra: (t, f) => { sill(t, f, c, w, [3.45, 6.4]); longBand(t, f, 0, L, 3.65, 3.8, 0.2, C.dark); for (const [s, foot] of [[0.95, 0.75], [1.85, 0.75], [3.22, 0.85]] as P2[]) { slab(t, f.f, s, foot + 0.05, 0.66, 2.3, 0.04, C.oak, -0.13); for (let k = 0; k < 3; k++) slab(t, f.f, s, foot + 0.72 + k * 0.52, 0.42, 0.46, 0.05, C.glass, -0.09); } slab(t, f.f, 1.4, 0, 2.0, 0.7, 0.35, C.hard, 0); slab(t, f.f, 3.22, 0, 1.2, 0.8, 0.35, C.hard, 0); for (const [x, q] of [[1.4, 2.2], [3.22, 1.3]] as P2[]) slab(t, f.f, x, 0, q, 0.38, 0.65, C.hard, 0); slab(t, f.f, 2.1, g.y(9.45), 0.12, 0.14, 0.8, C.iron, 0.1); for (const v of [5.65, 8.6]) slab(t, f.f, 2.1, g.y(v), 0.16, 0.24, 0.05, C.wine, 0); }});
+      extra: (t, f) => { sill(t, f, c, w, [3.45, 6.4]); longBand(t, f, 0, L, 3.65, 3.8, 0.2, C.dark); for (const [s, foot] of [[3.22, 0.85]] as P2[]) { slab(t, f.f, s, foot + 0.05, 0.66, 2.3, 0.04, C.oak, -0.13); for (let k = 0; k < 3; k++) slab(t, f.f, s, foot + 0.72 + k * 0.52, 0.42, 0.46, 0.05, C.glass, -0.09); } slab(t, f.f, 1.4, 0, 2.0, 0.7, 0.35, C.hard, 0); slab(t, f.f, 3.22, 0, 1.2, 0.8, 0.35, C.hard, 0); for (const [x, q] of [[1.4, 2.2], [3.22, 1.3]] as P2[]) slab(t, f.f, x, 0, q, 0.38, 0.65, C.hard, 0); slab(t, f.f, 2.1, g.y(9.45), 0.12, 0.14, 0.8, C.iron, 0.1); for (const v of [5.65, 8.6]) slab(t, f.f, 2.1, g.y(v), 0.16, 0.24, 0.05, C.wine, 0); }});
   }
   { // ---- 660: cream boards, an arched door, a zinc dormer
     const {g, sill} = house(0.9), F = AT[5], L = F.L, c = [1.15, 3.02], w = 1.25, y: [number, number, number] = [g.y(9.35), g.y(9.72), g.y(9.98)], A = y[2];

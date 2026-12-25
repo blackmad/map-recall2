@@ -13488,14 +13488,14 @@
   }
  },
  "prinsengracht-186-192": {
-  "sourceHash": "0a7310bb881f0cfd",
+  "sourceHash": "d15eb08e97abcc54",
   "buildVersion": 2,
-  "bytes": 42756,
-  "triangles": 1629,
+  "bytes": 43040,
+  "triangles": 1645,
   "lod2": {
-   "sourceHash": "0a7310bb881f0cfd",
+   "sourceHash": "d15eb08e97abcc54",
    "buildVersion": 6,
-   "bytes": 12132,
+   "bytes": 12612,
    "triangles": 320,
    "cap": 320
   }
@@ -21196,14 +21196,14 @@
   }
  },
  "prinsengracht-1049-1053": {
-  "sourceHash": "277d73005e4f9b88",
+  "sourceHash": "bed71c6e55e79716",
   "buildVersion": 2,
-  "bytes": 56996,
-  "triangles": 1555,
+  "bytes": 58204,
+  "triangles": 1548,
   "lod2": {
-   "sourceHash": "277d73005e4f9b88",
+   "sourceHash": "bed71c6e55e79716",
    "buildVersion": 6,
-   "bytes": 12148,
+   "bytes": 12504,
    "triangles": 320,
    "cap": 320
   }
@@ -21262,14 +21262,14 @@
   }
  },
  "prinsengracht-652-670": {
-  "sourceHash": "d3d4dcca6eb9d550",
+  "sourceHash": "a8ae8682a917aec4",
   "buildVersion": 2,
-  "bytes": 67208,
-  "triangles": 3297,
+  "bytes": 67996,
+  "triangles": 3269,
   "lod2": {
-   "sourceHash": "d3d4dcca6eb9d550",
+   "sourceHash": "a8ae8682a917aec4",
    "buildVersion": 6,
-   "bytes": 11164,
+   "bytes": 11168,
    "triangles": 319,
    "cap": 320
   }

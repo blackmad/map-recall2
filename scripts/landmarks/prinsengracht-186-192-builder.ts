@@ -84,17 +84,17 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
         slab(t, F.f, 6.5, 4.75, 0.09, 8.0, 0.09, C.hard, 0);
       }});
   }
-  // ---- Rozengracht 1: the narrow white house, its red-boarded point, red doors behind little balconies, the red coffee-shop front
+  // ---- Rozengracht 1: the narrow white house, its red-boarded point, red doors behind little balconies, the black coffee-shop front of 2025
   const R1 = [pair(4.2, 5.85), pair(7.1, 8.55)];
-  houses.push({k: 1, tag: 'w01-93', at: line([-1.2, -8.91], [-4.68, -7.52]), wall: C.cream, pui: [3.5, C.paint],
-    wins: [...cells([1.05], 0.5, R1, SASH(1, 2)), ...cells([2.95], 0.5, R1, SASH(1, 2)), at(2.0, 1.1, [3.85, 5.85], SASH(2, 2, {frame: C.paint, depth: 0.13})), at(2.0, 1.1, [6.75, 8.55], SASH(2, 2, {frame: C.paint})), at(0.85, 0.75, [0.1, 2.3], DOOR()), at(2.35, 1.9, [0.95, 2.35], SHOP(2, {frame: C.paint}))],
+  houses.push({k: 1, tag: 'w01-93', at: line([-1.2, -8.91], [-4.68, -7.52]), wall: C.cream, pui: [3.5, C.iron],
+    wins: [...cells([1.05], 0.5, R1, SASH(1, 2)), ...cells([2.95], 0.5, R1, SASH(1, 2)), at(2.0, 1.1, [3.85, 5.85], SASH(2, 2, {frame: C.paint, depth: 0.13})), at(2.0, 1.1, [6.75, 8.55], SASH(2, 2, {frame: C.paint})), at(0.85, 0.75, [0.1, 2.3], DOOR()), retailBay(2.35, 1.9, [0.95, 2.82], {door: false, signs: {main: {y0: 3.02, y1: 3.45, outM: 0.1}}})],
     shell: {ridge: 12.1, eaves: 11.9, run: 3, rear: 11.7},
     extra: (t, F) => {
       const s = F.len / 2; poly(t, F.f, s, 10.05, [[-1.72, 0], [1.72, 0], [1.72, 0.25], [0.05, 2.4], [-0.05, 2.4], [-1.72, 0.25]], 0.24, C.paint, 0); slab(t, F.f, s, 12.4, 0.08, 1.0, 0.08, C.paint, 0.08);
       for (let k = 0; k < 13; k++) slab(t, F.f, 0.2 + k * 0.255, 9.93, 0.13, 0.14, 0.2, C.paint, 0); faceWindow(t, F, 2.0, 9.95, 0.75, 1.0, 0.24, FD);
       for (const y of [6.05, 8.75]) { longBand(t, F, 0.75, 3.25, y, y + 0.14, 0.05, C.brown); longBand(t, F, 1.25, 2.75, y + 0.14, y + 0.3, 0.05, C.brown); longBand(t, F, 1.75, 2.25, y + 0.3, y + 0.42, 0.05, C.brown); }
       slab(t, F.f, 2.0, 6.55, 1.5, 0.12, 0.45, C.paint, 0); windowRail(t, F, 2.0, 1.45, 6.67, 0.75, C.paint, {out: 0.38, bars: 11}); windowRail(t, F, 2.0, 1.15, 3.95, 0.75, C.paint, {bars: 8});
-      longBand(t, F, 0, F.len, 2.5, 2.75, 0.35, C.paint); longBand(t, F, 0, F.len, 3.35, 3.5, 0.3, C.stone); puiPosts(t, F, [[0.2, 0.22], [1.3, 0.16], [F.len - 0.2, 0.22]], 0.06, 2.5, C.paint, 0.08);
+      longBand(t, F, 0, F.len, 2.86, 2.98, 0.22, C.iron); longBand(t, F, 0, F.len, 3.5, 3.62, 0.14, C.stone); puiPosts(t, F, [[0.2, 0.22], [1.3, 0.16], [F.len - 0.2, 0.22]], 0.06, 2.8, C.iron, 0.08);
     }});
   canalRow(b, source as unknown as RowSource, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.tile});
 }

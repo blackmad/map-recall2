@@ -9,8 +9,10 @@ over 25 ms. In the profile no single part stood out; the draw count did.
   16-bit. `mergeSiblingsByMaterial` (`landmarkBatch.ts`) joins only equal layouts, so nearly every hand-made building in the city cost two draws
   of one material instead of one.
 - Now positions that read as floats join whatever they are stored in; the joined mesh is Float32, the same numbers the shader read before.
-- Four shops that went live the same day through panes in the old models (Keizersgracht 449, 453 and 502, Singel 486) have a cut bay in the
-  rebuilt ones. Rozengracht 1 has not: its glass is 1.4 m high, a bay needs 1.8 m.
+- Five shops that went live the same day through panes in the old models (Keizersgracht 449, 453 and 502, Singel 486, Rozengracht 1) have a cut
+  bay in the rebuilt ones. Rozengracht 1 took its black front of 2025 (African Black Star; the glass runs up to 2.8 m, the older photo's awning hid it).
+- Prinsengracht 662 and 1051 got a bay too. Eight offices on record in these rows (`canal-offices-20261226` in `shopNoteFixes.ts`) have no shop window
+  on the newest usable street photo and count as no shop. Hotels and restaurants without one stay on record. `check:hidden-shops`: 529 of 530.
 - Draws in two canal views with the new houses: 333 to 308 (Prinsengracht) and 291 to 254 (Keizersgracht); without the new houses and without this
   they were 304 and 245. Graphics memory 1 to 4 MB up.
 
