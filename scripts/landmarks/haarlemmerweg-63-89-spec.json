@@ -13,7 +13,7 @@
   "monuments": "see monument-facts.json"
  },
  "materialOverrides": {
-  "brick": "#a98f6c",
+  "brick": "#94826c",
   "pink": "#cfccc2",
   "white": "#ecebe5",
   "glass": "#56636b",

@@ -22822,8 +22822,33 @@
       "dateSource": "asset-update"
     },
     "haarlemmerweg-63-89": {
-      "updatedAt": "2026-12-25T19:42:17.856Z",
-      "version": "ccc39d183ca63690",
+      "updatedAt": "2026-12-25T20:03:13.244Z",
+      "version": "fdef16095cf05ab3",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-63-89.lod1": {
+      "updatedAt": "2026-12-25T19:47:25.904Z",
+      "version": "bf5b570b434e8803",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-63-89.lod2": {
+      "updatedAt": "2026-12-25T19:47:31.352Z",
+      "version": "b38b9ff1c1a65593",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109": {
+      "updatedAt": "2026-12-25T20:03:32.784Z",
+      "version": "38930248a8f8fda9",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109.lod1": {
+      "updatedAt": "2026-12-25T20:00:50.860Z",
+      "version": "35f62d5a64108f1f",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109.lod2": {
+      "updatedAt": "2026-12-25T20:00:54.672Z",
+      "version": "e1a165519947ee1e",
       "dateSource": "asset-update"
     },
     "laurenskerk-weesp": {

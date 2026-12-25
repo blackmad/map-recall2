@@ -304,6 +304,26 @@
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012091729": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012111773": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012131644": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012100677": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
     }
   }
 }

@@ -451443,7 +451443,7 @@
   },
   "bagYear": 1983,
   "materialOverrides": {
-   "brick": "#a98f6c",
+   "brick": "#94826c",
    "pink": "#cfccc2",
    "white": "#ecebe5",
    "glass": "#56636b",
@@ -451747,6 +451747,172 @@
       [
        4.8765775,
        52.3852867
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "haarlemmerweg-91-109",
+  "name": "Haarlemmerweg 91-109, housing block",
+  "modelUrl": "./models/haarlemmerweg-91-109.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012111773",
+   "NL.IMBAG.Pand.0363100012091729",
+   "NL.IMBAG.Pand.0363100012131644",
+   "NL.IMBAG.Pand.0363100012100677"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87451592,
+    52.38531308
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 20,
+   "widthMetres": 70.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.87451592,
+    52.38531308
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012111773 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.4,
+  "galleryView": {
+   "yawDeg": 0,
+   "pitchDeg": 10
+  },
+  "bagYear": 1992,
+  "materialOverrides": {
+   "brick": "#a2907a",
+   "red": "#7a4038",
+   "pink": "#d6cfb8",
+   "white": "#ecebe5",
+   "glass": "#56636b",
+   "dark": "#26282b",
+   "bronze": "#2b2c30",
+   "concrete": "#8f949a",
+   "stone": "#85837d",
+   "slate": "#4b4c4e"
+  },
+  "attribution": {
+   "title": "Haarlemmerweg 91-109, housing block",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8746392,
+       52.3853632
+      ],
+      [
+       4.8743822,
+       52.3853583
+      ],
+      [
+       4.8743873,
+       52.3852588
+      ],
+      [
+       4.8746442,
+       52.3852637
+      ],
+      [
+       4.8746392,
+       52.3853632
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8746392,
+       52.3853632
+      ],
+      [
+       4.8746442,
+       52.3852637
+      ],
+      [
+       4.8747478,
+       52.3852656
+      ],
+      [
+       4.8747517,
+       52.3851873
+      ],
+      [
+       4.8749052,
+       52.3851902
+      ],
+      [
+       4.8749007,
+       52.3852782
+      ],
+      [
+       4.874896,
+       52.385368
+      ],
+      [
+       4.8746392,
+       52.3853632
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8743822,
+       52.3853583
+      ],
+      [
+       4.8741356,
+       52.3853536
+      ],
+      [
+       4.8741406,
+       52.3852541
+      ],
+      [
+       4.8743873,
+       52.3852588
+      ],
+      [
+       4.8743822,
+       52.3853583
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8741356,
+       52.3853536
+      ],
+      [
+       4.8738712,
+       52.3853486
+      ],
+      [
+       4.8738762,
+       52.3852491
+      ],
+      [
+       4.8741406,
+       52.3852541
+      ],
+      [
+       4.8741356,
+       52.3853536
       ]
      ]
     ]
