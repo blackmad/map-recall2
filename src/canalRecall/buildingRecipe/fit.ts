@@ -7,6 +7,7 @@
  * width and the 3DBAG front eaves/top profile with fixed proportion rules,
  * so the same intent always fits the same geometry.
  */
+import {countedBars} from './paneBars.ts';
 import type {CanalHouseRecipe, CanalhouseDoorPanel, CanalhouseDressing, CanalhouseElevation, CanalhouseFacadeBlock, CanalhouseOpening, CanalhousePoint} from '../canalhouseRecipes.ts';
 import type {CanalhouseGlazedBay} from '../canalhouseGlazedBay.ts';
 import {brickStripeBlocks} from './brickStripes.ts';
@@ -352,7 +353,7 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
   if (souterrain) basement = unit * souterrainWeight;
   const heights = factors.map(x => x * unit);
   const bays = Array.isArray(f.bays) ? f.bays : Array(n).fill(f.bays);
-  const bars = WINDOW_BARS[f.windows], segmental = f.windows === 'arched' ? {head: 'segmental' as const, headRiseM: 0.18, headSegments: 4} : {};
+  const bars = f.panes ? countedBars(...f.panes) : WINDOW_BARS[f.windows], segmental = f.windows === 'arched' ? {head: 'segmental' as const, headRiseM: 0.18, headSegments: 4} : {};
   // Per-storey pane layout (`storeyWindows`), else the front's.
   const barsFor = (s: number, axis?: number | null) => {
     const b0 = barsOf(s, axis), b = kitFrame && (b0.verticalBars?.length || b0.horizontalBars?.length) && b0.mullionWidthM === undefined ? {...b0, mullionWidthM: PREWAR_JOINERY.barM} : b0;
