@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The tree hand-off test no longer fails on a busy machine
+
+- `treeLayerHandoff.test.ts` gave each crossing 40 frames of 8 ms. Beside other checks the whole rebuild from the air took
+  longer, so it failed about one run in three on unchanged code. It now rides on until the rebuild is in and the old set is
+  released (20 s at most), and those extra frames must draw crowns too. Nine runs, three at a time, all passed.
+
 ## 2026-12-25: Seven buildings with a bare wall on a street
 
 - **Why:** `check:blank-walls` was the last check red on main: rows built while the check was being written landed after it, without entries.
