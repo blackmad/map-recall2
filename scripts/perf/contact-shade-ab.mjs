@@ -1,17 +1,20 @@
 // What the ribbed-wall rule costs the contact shade (rendererShared/contactAo.ts RELIEF_M): one standing view, redrawn as
 // before / fixed / fixed / before over and over in one page, so that whatever else the machine does falls on both.
 //
-//   npx vite --port 4633 &   ORIGIN=http://127.0.0.1:4633 node scripts/perf/contact-shade-ab.mjs [out.json] [--at lat,lng,heading]... [--n 480] [--dpr 2] [--warm 45]
+//   node --import tsx scripts/perf/contact-shade-ab.mjs [out.json] [--at lat,lng,heading]... [--n 480] [--dpr 2] [--warm 45]
 //
+// It serves this checkout itself (ORIGIN=<url>: another server).
 // passGpuMs is the shade's own time on the graphics card, frameMs a whole frame until its picture is read back. On David's
 // Mac: pause our other jobs first; about 1.5 minutes a place. A software renderer (the cloud) only shows that it works.
 import { existsSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { serveSite } from '../frame/site.ts';
 
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
 const out = argv[0]?.startsWith('--') ? null : argv[0], n = Number(opt('n', '480')), given = argv.flatMap((a, i) => a === '--at' ? [argv[i + 1]] : []);
 // The ribbed hall, a wide brick front (Jan Evertsenstraat) and a canal street full of detail.
-const places = given.length ? given : ['52.394578,4.876535,358', '52.370339,4.852393,0.5', '52.36028,4.88865,308'], origin = process.env.ORIGIN ?? 'http://127.0.0.1:4633';
+const places = given.length ? given : ['52.394578,4.876535,358', '52.370339,4.852393,0.5', '52.36028,4.88865,308'];
+const site = process.env.ORIGIN ? null : await serveSite(process.cwd()), origin = process.env.ORIGIN ?? site.url;
 const MAC = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', mac = existsSync(MAC), exe = mac ? MAC : process.env.PW_CHROME;
 const browser = await chromium.launch({ headless: true, ...(exe ? { executablePath: exe } : {}), args: mac ? ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const results = [];
@@ -53,3 +56,4 @@ for (const at of places) {
 }
 if (out) writeFileSync(out, `${JSON.stringify(results, null, 1)}\n`);
 await browser.close();
+site?.close();
