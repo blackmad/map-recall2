@@ -124,6 +124,7 @@ Free for Antigravity:
    the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
    from a water polygon that stops at the bridge's face.
+   **P1, buildings with daylight under a wall** (`npm run check:hovering-models`, 203 models, not one a monument): re-measure with `-- --update` once PR 687 gives walls over a yard or quay a longer foot, then look at the rest.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
