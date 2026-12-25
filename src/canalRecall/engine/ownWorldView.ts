@@ -89,7 +89,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1759,7 +1759,7 @@ export class OwnWorldView implements WorldViewOracles {
     // The game caps the chase camera (pitch 75, zoom 22); a 1.6 m eye needs pitch 85 and ~zoom 22.4, lifted while it is on.
     const cam = this.cameraMap.camera;
     if (fps && !this.fpsLensSet) this.fpsSaved = { maxPitch: cam.maxPitch, maxZoom: cam.maxZoom };
-    const lens = fps ? { fovDeg: fps.fovDeg, nearDivisor: FPS_NEAR_DIVISOR, farCapM: FPS_FAR_CAP_M, maxPitch: MAX_PITCH_DEG, maxZoom: Math.max(cam.maxZoom, 24) }
+    const lens = fps ? { fovDeg: fps.fovDeg, nearDivisor: this.fpsNearDivisor, farCapM: FPS_FAR_CAP_M, maxPitch: MAX_PITCH_DEG, maxZoom: Math.max(cam.maxZoom, 24) }
       : this.fpsLensSet ? { fovDeg: DEFAULT_FOV_DEG, nearDivisor: 50, farCapM: Infinity, maxPitch: this.fpsSaved?.maxPitch, maxZoom: this.fpsSaved?.maxZoom } : {};
     this.fpsLensSet = !!fps;
     this.cameraMap.jumpTo({ center: view.lngLat, zoom: drawZoom, bearing: view.bearing, pitch, elevation, ...lens });
@@ -1967,6 +1967,9 @@ export class OwnWorldView implements WorldViewOracles {
     this.fpsYaw = null; this.fpsBack = null;
     if (this.fpsStuckId) { this.fpsStuckId = null; this._threeBuildings?.setGhosted?.('eye', []); }
   }
+  /** This frame's near plane (fpsCamera.ts fpsNearDivisor); `?fpsNear=1` keeps the close one. */
+  private fpsNearDivisor = FPS_NEAR_DIVISOR;
+  private readonly fpsNearOpen = new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('fpsNear') !== '1';
   private solveFps(view: { subject: [number, number] }, elevation: number): FpsPose {
     const now = performance.now(), dt = this.fpsAt ? (now - this.fpsAt) / 1000 : 0;
     this.fpsAt = now;
@@ -1981,6 +1984,7 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const base = { rider: view.subject, bearingDeg: this.fpsYaw + this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg, viewportHeightPx: vp.height, bobM, maxPitchDeg, eyeHeightM: this.fpsLens.eyeHeightM, fovDeg: this.fpsFov ?? this.fpsLens.fovDeg };
     let backM = 0, stuckId: string | null = null;
+    this.fpsNearDivisor = FPS_NEAR_DIVISOR;
     const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
     if (city?.sampleFeatures) {
       const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] });
@@ -2005,6 +2009,8 @@ export class OwnWorldView implements WorldViewOracles {
       // In at once, out eased and held where the eased eye would be in a wall.
       if (wanted != null && this.fpsBack != null && wanted < this.fpsBack) { next = Math.max(wanted, this.fpsBack - 0.04); if (blockerAt(next)) next = this.fpsBack; }
       backM = next; this.fpsBack = backM > 0 ? backM : null;
+      const at = fpsPose({ ...base, backM });
+      this.fpsNearDivisor = fpsNearDivisor(at.distanceM, near => nearPlaneReachM(near, at.fovDeg, aspect), r => !!eyeInsideBuilding({ lngLat: at.eye.lngLat, altitude: elevation + at.eye.heightM }, resident, r), this.fpsNearOpen);
       if (wanted == null) {
         // The rider is inside a footprint (a covered passage): ghost it rather than lose the view.
         const f = blockerAt(0) as { properties?: Record<string, unknown>; id?: unknown } | null;

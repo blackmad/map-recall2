@@ -1091,17 +1091,17 @@
     "triangles": 2130
   },
   "nieuwe-kerk": {
-    "sourceHash": "ad1279b0567652f0",
+    "sourceHash": "6d18ad038fc7fb04",
     "buildVersion": 2,
-    "bytes": 116652,
-    "triangles": 6411,
-    "lod1SourceHash": "c1d8ac22a33bef06",
+    "bytes": 121652,
+    "triangles": 6749,
+    "lod1SourceHash": "46ab6041763458d3",
     "lod2": {
-      "sourceHash": "ad1279b0567652f0",
+      "sourceHash": "6d18ad038fc7fb04",
       "buildVersion": 6,
-      "bytes": 22204,
-      "triangles": 939,
-      "lod1SourceHash": "c1d8ac22a33bef06"
+      "bytes": 23368,
+      "triangles": 995,
+      "lod1SourceHash": "46ab6041763458d3"
     }
   },
   "buiksloterkerk": {
@@ -5179,10 +5179,10 @@
   },
   "kiosk-stubbes-haring": {
     "lod2": {
-      "sourceHash": "f7641ba65c951e28",
+      "sourceHash": "0f7af4d506517bbc",
       "buildVersion": 6,
-      "bytes": 3292,
-      "triangles": 30
+      "bytes": 4116,
+      "triangles": 34
     }
   },
   "kiosk-haringhandel-jonk": {
@@ -6913,17 +6913,17 @@
     }
   },
   "park-centraal-stadhouderskade": {
-    "sourceHash": "6eb623a7a59dfa11",
+    "sourceHash": "32627f78d3bde686",
     "buildVersion": 2,
-    "bytes": 148372,
-    "triangles": 7389,
-    "lod1SourceHash": "8ad5ebcba5f90106",
+    "bytes": 149336,
+    "triangles": 7415,
+    "lod1SourceHash": "62d3d151f99b0a49",
     "lod2": {
-      "sourceHash": "6eb623a7a59dfa11",
+      "sourceHash": "32627f78d3bde686",
       "buildVersion": 6,
-      "bytes": 16220,
-      "triangles": 461,
-      "lod1SourceHash": "8ad5ebcba5f90106"
+      "bytes": 16336,
+      "triangles": 465,
+      "lod1SourceHash": "62d3d151f99b0a49"
     }
   },
   "de-ateliers": {
@@ -11964,15 +11964,15 @@
     }
   },
   "kinkerstraat-31-49": {
-    "sourceHash": "b750ef638337337b",
+    "sourceHash": "42b42e86a4a0b20a",
     "buildVersion": 2,
-    "bytes": 65276,
-    "triangles": 3731,
+    "bytes": 68092,
+    "triangles": 3855,
     "lod2": {
-      "sourceHash": "b750ef638337337b",
+      "sourceHash": "42b42e86a4a0b20a",
       "buildVersion": 6,
-      "bytes": 11964,
-      "triangles": 400,
+      "bytes": 12380,
+      "triangles": 399,
       "cap": 400
     }
   },
@@ -12184,15 +12184,15 @@
     }
   },
   "kinkerstraat-206-242": {
-    "sourceHash": "7e89941e2d81740c",
+    "sourceHash": "a56a48fb89b6bbb5",
     "buildVersion": 2,
-    "bytes": 81856,
-    "triangles": 5170,
+    "bytes": 85476,
+    "triangles": 5236,
     "lod2": {
-      "sourceHash": "7e89941e2d81740c",
+      "sourceHash": "a56a48fb89b6bbb5",
       "buildVersion": 6,
-      "bytes": 12424,
-      "triangles": 399,
+      "bytes": 12840,
+      "triangles": 400,
       "cap": 400
     }
   },

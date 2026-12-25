@@ -2722,7 +2722,7 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-25T10:52:30.174Z",
+      "updatedAt": "2026-12-25T11:10:56.286Z",
       "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
@@ -9427,18 +9427,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242": {
-      "updatedAt": "2026-12-22T15:03:28.789Z",
-      "version": "7e89941e2d81740c",
+      "updatedAt": "2026-12-23T02:24:43.822Z",
+      "version": "a56a48fb89b6bbb5",
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242.lod1": {
-      "updatedAt": "2026-12-22T15:04:06.733Z",
-      "version": "3897f0cdda44a2d3",
+      "updatedAt": "2026-12-23T07:54:49.974Z",
+      "version": "574bc4b88f1c1096",
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242.lod2": {
-      "updatedAt": "2026-12-22T15:04:17.005Z",
-      "version": "eefc3e2e6c4dc71b",
+      "updatedAt": "2026-12-23T07:54:49.974Z",
+      "version": "faf0d372760126b1",
       "dateSource": "asset-update"
     },
     "kinkerstraat-227": {
@@ -9502,18 +9502,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49": {
-      "updatedAt": "2026-12-22T15:03:27.497Z",
-      "version": "b750ef638337337b",
+      "updatedAt": "2026-12-23T02:24:43.752Z",
+      "version": "42b42e86a4a0b20a",
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49.lod1": {
-      "updatedAt": "2026-12-22T15:04:05.489Z",
-      "version": "1e68cd80cb029ff6",
+      "updatedAt": "2026-12-23T07:54:49.976Z",
+      "version": "c0a6f5008cfc257b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49.lod2": {
-      "updatedAt": "2026-12-22T15:04:11.181Z",
-      "version": "22d445fdd41c8f15",
+      "updatedAt": "2026-12-23T07:54:49.976Z",
+      "version": "fefc3b25454e42f4",
       "dateSource": "asset-update"
     },
     "kinkerstraat-315-359": {
@@ -9772,13 +9772,13 @@
       "dateSource": "asset-update"
     },
     "kiosk-stubbes-haring": {
-      "updatedAt": "2026-12-17T22:53:42.890Z",
-      "version": "f7641ba65c951e28",
+      "updatedAt": "2026-12-22T22:26:27.949Z",
+      "version": "0f7af4d506517bbc",
       "dateSource": "asset-update"
     },
     "kiosk-stubbes-haring.lod2": {
-      "updatedAt": "2026-12-17T20:27:44.613Z",
-      "version": "1948216f134026cc",
+      "updatedAt": "2026-12-23T07:54:49.977Z",
+      "version": "5054241620f77e5e",
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30": {
@@ -12962,18 +12962,18 @@
       "dateSource": "asset-update"
     },
     "nieuwe-kerk": {
-      "updatedAt": "2026-12-22T22:39:50.223Z",
-      "version": "ad1279b0567652f0",
+      "updatedAt": "2026-12-25T12:28:06.572Z",
+      "version": "6d18ad038fc7fb04",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod1": {
-      "updatedAt": "2026-12-22T22:22:50.187Z",
-      "version": "bf1f732ef99b7847",
+      "updatedAt": "2026-12-25T12:29:11.918Z",
+      "version": "9aca1a1cd0f2092c",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk.lod2": {
-      "updatedAt": "2026-12-22T22:23:01.135Z",
-      "version": "34f5afb351743eeb",
+      "updatedAt": "2026-12-25T12:29:13.066Z",
+      "version": "d09c9a5236d502a0",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-2-18": {
@@ -14952,8 +14952,8 @@
       "dateSource": "asset-update"
     },
     "park-centraal-stadhouderskade": {
-      "updatedAt": "2026-12-23T06:58:06.580Z",
-      "version": "6eb623a7a59dfa11",
+      "updatedAt": "2026-12-25T12:31:49.345Z",
+      "version": "32627f78d3bde686",
       "dateSource": "asset-update"
     },
     "park-centraal-stadhouderskade.lod1": {

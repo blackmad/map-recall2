@@ -1,5 +1,109 @@
 # Canal Recall — what is built
 
+## Gates across alleys, the Nieuwe Kerk's porch, a black slab on the Stadhouderskade (2026-12-25)
+
+- **"is there really an alley here?" (0019fa3d, Lauriergracht):** no, a wall with a green double door closes it. The game drew every gap between two houses as an
+  open passage to the yards. The city's base map (BGT `scheiding`, muur or hek) has the wall as a line from the corner of one house to the next.
+  `scripts/own-ground/build-alley-gates.ts` takes a line 0.6 to 5 m long that ends at two different houses, opens on a street within 18 m on one side only,
+  and that no mapped way crosses: 602 in the city, 343 walls and 259 iron gates (`alley-gates.json`, drawn by `alleyGates.ts` with the ground extras).
+  - **Checked:** 20 of them against street photos. A wall or gate shows in 10, one is open in real life, the rest are hidden or unclear.
+  - **Not known:** height and door. They are defaults read off those photos: a wall of 2.5 m, one door or two leaves by width, door paint by the line's id.
+  - **Not covered:** gaps under 0.6 m, and closed alleys the base map has no line for (6f5ad74e, at 52.38079,4.88268).
+- **"brick walls cutting off the arch" (c8ad4d7a, Nieuwe Kerk):** the west porch was a 13 m brick block with a notch open to the sky and two church windows on it.
+  It is one sandstone front in three bays now: the middle an open pointed arch, the outer two blind niches between stepped buttresses, a balustrade with pinnacles on
+  top. Beside it the end window of the aisle, the small white-fronted room under it, and stone courses in the brick of the aisles and nave (panorama
+  recording_2025-06-16_06-42-40_02393). The exhibition posters in the niches are not drawn.
+- **"what's this black?" (c0c2f0d0, Park Centraal):** a 8 m black slab stood for a roller shutter and an open passage. Both are built. The sky line in the corner
+  beside it (fe988c08) was a 1 cm gap between the shell and the first pier.
+- **The Node renderer** (`node-frame.ts`) failed on every pose since the paving became a data texture; it reads those pixels now.
+
+## Walls that flicker, containers in the road, brick kiosks, a bench like a crate (2026-12-23)
+
+- **Flicker on walls (d8fff53b, 7fae2c25, e9563738, b5cc9728):** two causes. In the first-person view the near plane stood 17 cm
+  before the eye, so at 60 m the depth buffer could not tell surfaces 1.2 mm apart. It stands at 69 cm now unless a building is at
+  arm's length (`fpsNearDivisor`, `?fpsNear=1`: as before). And surfaces in exactly one plane had no order: each lit material
+  now comes forward by a tiny share of its distance, wall, stone, glass, door, frame (`SLOT_RANK`, `?slotRank=0`).
+  Pixels that change with depth alone: Rijksmuseum 2,125 to 207, Haparandaweg 1,656 to 427 and 1,208 to 575, 57 stays (468 to
+  433: a line where the canopy top meets the wall). A larger share was tried and dropped: many models have the frame a
+  millimetre behind the pane.
+- **Containers in the road (b82e5627, De Tabakshoek):** the register gives a point, and 2,045 of 14,149 containers had a corner of
+  their plate over a carriageway, bay or cycle path. `scripts/street-furniture/off-road.ts` moves each row sideways off it, at most
+  2 m (3 m for one alone), and turns it along its kerb where that helps: 352 are left. Run it once after a new publish.
+- **"this probably doesn't look like this" (3307ab81, Ferdinand Bolstraat):** a kiosk drawn as a brick house. About 2,000 small huts that
+  stand alone by a street are painted boxes with a pale flat roof that sticks out and one door (`utilityKiosk.ts`, on by default,
+  `?utilityKiosk=0`). Their paint is a guess from a few street photos; posters are not drawn.
+- **A brown block before a house (d4525726):** a bench drawn as one lump; it has a seat, a back and legs.
+
+## Doors stand on the street (2026-12-23)
+
+- **Why:** three ride notes on one morning (e98847fd Weteringschans "door not at street levle", 3aa19bd8 and 16d61410 "not on ground").
+- **Whole blocks held up by their yard:** a house comes down to the pavement at its street walls, but no other wall was let more than 0.5 m under its
+  ground, so a garage deck behind kept the block at the Weteringschans 1.2 m up. A yard wall may go 1.5 m under now (`ownGround/shopBase.ts YARD_BURY_M`);
+  shops keep the half metre, because their other walls can stand on a street. `house-fronts.json` rebuilt: 8,882 houses.
+- **Bare wall under every door:** a wall reaches down to a falling pavement and its door does not, and the plain painted door stands 24 cm up its cell.
+  Every street door of a generated house has a stone step whose foot reaches down with the wall (`doorFoot.ts`), on its own allowance, so no house changes
+  its other parts. Stoops, raised entrances, porches and shops bring their own.
+- **Counted** on the 171,805 doors near a cafe table: more than 15 cm up 14,567 to 13,526, more than half a metre 3,833 to 3,173; those stand on their step.
+  What is left lies between two streets at different levels, which one storey line cannot both meet.
+
+## Balcony brackets, corner sign boards, a panelled block and black corners (2026-12-23)
+
+- **"supports too narrow" (bf9e3654, Nassaukade 145):** an earlier pass made the brackets 16 cm wide and the picture did not change. Every face across
+  that width was wound inside out (`buildingRecipe/oudWest.ts`), so the game drew only the thin sides, for timber, stone and iron brackets alike.
+  Twelve installed blocks have such balconies and are exported again; a test now checks that every bracket face points outward.
+  Damrak 31-32, Helmersstraat 79-97, Ten Katestraat 25-31, Ruyschstraat, Ruysdaelkade and Schuytstraat also took small kit changes made since
+  their last export. In Schuytstraat a flat canopy over Gall & Gall is gone and the balcony shows, as on the photo.
+- **"blank brown boxes" (886a199c, Jan van Galenstraat 173):** two rules worked against each other. The corner rule gives the wall between a shop's two
+  faces the shop's board without letters; the rule against empty boards then painted that board out in flat wall colour. A shop with a name keeps
+  its board there now (`cornerBoardOf`). Counted over
+  every shop tile: 258 corner shops had such a painted-out board.
+- **Kinkerstraat 31 and 242 (Sun City):** main already took the front's colour round the corner (`sidesFollowFront`), so an own version of that was
+  dropped. Added on top: the measured black instead of the roof's blue-grey, and the white blind windows (`blindCorner`).
+
+## Café tables clear of doors and steps (2026-12-23)
+
+- **"floating tables, blocked doors" (3fee40d1, Beursplein):** the permits do not say where the doors are. `npm run terraces:doors` now lists every
+  street door the game draws near a terrace (`doorProbe` in `threeBuildingMesh.ts` for drawn houses and live shops, the `door` material of a placed
+  model) and `npm run terraces:clear` keeps the way out free: 1.6 m deep, measured from the end of a model's steps.
+- **Citywide:** 280 of 18,983 pieces stood before a door and 56 sets inside a model's steps or deck, on 221 terraces. 143 slid aside within their own
+  permit, 193 had no room and are gone; 21 small terraces (most of them one table before the door) are left without furniture. Run again on the
+  shop doors of 23 December: those had moved, and 154 pieces cleared for the old doors stood before a new one.
+- **It cannot come back unseen:** `npm run check:terrace-doors` (gate, part rest, about 4 minutes) lists the doors afresh and counts the pieces in
+  the way. The counts are pinned in `scripts/terraces/in-the-way.json`, both at 0, and may only fall.
+- **What went wrong on the way:** the first step rule used a half-metre grid and any low surface, so it took good tables from under flower boxes
+  (Hans en Grietje) and from a wall's foot (Apollo hotel). Only level parts that rest on the ground count now.
+- The six tables on the Beurs landing are part of the model; the landmarks lane moved those (PR 655).
+
+## The empty column on the Nieuwezijds Voorburgwal (2026-12-23)
+
+- **"looks stretched also why empty column?" (f46f3753):** PR 605 fixed a neighbour, not the house David marked; checking the live game against
+  the mark in his note showed it. The red house (0363100012171028) has a 9.2 m front that BAG traces as 0.9 + 1.1 + 7.2 m, the middle piece 13 cm
+  back. Pieces that short hold no window, so 2 m stood bare.
+- **Now** a short piece up to 25 cm behind a front that is level at both its ends is drawn flush, as one wall (`flattenRecesses`). On the
+  footprints alone that is 160 buildings. Joining every stepped front (`?steppedFronts=1`) lost its blind earlier and stays off.
+- **What went wrong on the way:** a wall cut by a neighbour must stay as traced, because the cut is measured from the wall's own start
+  (0363100012237728 opened by 0.9 m). The seam check now also counts a piece as closed when a wall of up to 25 cm before it covers it.
+  Open seams on eight tiles, 45,063 buildings: 254 before, the same 254 after.
+- **Live look at PR 604 and 605:** 474a38e2, 7bc94695, 1e6caf10 and 9f736f75 closed. 3fee40d1 stays open: the tables stand on the ground, but before the doors.
+
+## Paint on the herring stall, and what does not help flicker (2026-12-22)
+
+- **Stubbe's Haring needed detail (2203c245):** its bare back wall has the red word and tags of the 2025 photo, the seam at counter height and a darker
+  roof. An earlier pass left the paint out because it changes between photos; the stall is painted over in every one, so blank was the wrong pick.
+- **New in the kiosk kit:** decal shape `outline` (any closed line with holes), for painted walls on any stall.
+- **`?thinFade=pixel` does not help** (aabfa8b4, 7f9ec75c; `scripts/frame/crawl.ts`): 4.26 to 4.18 % and 2.23 to 2.25 % of the pixels beyond 40 m
+  flicker, so it stays off and is not worth timing.
+
+## Eendrachtstraat 10-24: a whole block, not a gym (2026-12-22)
+
+- **"Does Happy Bodies really take up the entire street?" (f80c544f):** no, about 28 m of a 95 m building from 1993. It is a large recipe now
+  (`eendrachtstraat-gym`), read off leaf-off 2017 crops, with the tenants from 2025. The two street walls and the towers' street sides pass the
+  likeness check. Three groups are installed as inferred, each with its reason in the catalogue entry: a 2.4 m bay of loggias, the east tower's side
+  and the west wing (a tree trunk stands in front of it).
+- **New in the large kit, for any building (absent = the same bytes):** `bowBalconies` (a stack of round balconies with canopy, column and brick
+  skirt, `blockBuilding/bowBalcony.ts`); `hallDoors.w / at / frame` (a glazed arch wider than its bay); a ground `ribbonStoreys` band beside
+  hall doors; `bayWindows` on storeys that also hold loggias or balconies in other bays (their pattern entry is `w: 0`); `groundPiers.h`.
+- Not drawn: the dark entrance recess under the round balconies, the concrete corner columns and the bow windows on the towers' top storeys.
 ## Shops hidden by custom models (2026-12-25)
 
 David's notes on Mister B, Soundgarden and the Haarlemmerplein: a model that replaces a generated building takes its shop

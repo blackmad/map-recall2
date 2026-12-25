@@ -53388,9 +53388,12 @@
     "heightMetres": 3.45,
     "assetKind": "building",
     "materialOverrides": {
+      "pink": "#d05a5c",
+      "copper": "#6f7a80",
+      "dark": "#33363b",
       "stone": "#e8e6df",
       "bronze": "#6b5137",
-      "slate": "#8e9396",
+      "slate": "#6f7a80",
       "gold": "#2a2a2a",
       "blue": "#3c6fa8",
       "glass": "#3d4549"

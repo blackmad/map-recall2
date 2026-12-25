@@ -8336,6 +8336,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark void soffits, window frames of the scattered front and doors'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  // Black-painted corner houses, Kinkerstraat 31 and 242 (Sun City): paint over brick, not the roof's slate (2026-12-23).
+  'kinkerstraat-31-49': {blue: {slot: 'brick', measured: '#282a29', why: 'black-painted brick corner house (strip 2024-12-11 pand 1 #282b24, balanced on its white point #a1a698)'}},
+  'kinkerstraat-206-242': {blue: {slot: 'brick', measured: '#1f2222', why: 'black-painted brick corner house (strip 2024-12-11 pand 1 #1f2420, balanced on the same strip white)'}},
   'rapenburgerstraat-220': {
     brick: {slot: 'brick', measured: '#8d6a5e', why: 'the red-brown brick of the Rapenburgerstraat fronts and the south-west side'},
     pink: {slot: 'stucco', measured: '#d3b8a9', why: 'palette name only: the pale pink-beige rendered proud panel on Rapenburgerstraat (2025 panorama), its red-brown doors'},
