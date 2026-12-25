@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Homepage pictures on the city of 25 December (2026-12-25)
+
+- Three days after the new homepage its pictures were out of date: the water, trees, shop fronts and the Rijksmuseum had all changed. All six and the
+  two cards for shared links are retaken; the Rijksmuseum from the bridge, because a tree now hides its towers from the old spot.
+- Buttons are set like those of `css/ui.css` (system font, one copper shade). The Free ride text says what it does now: no questions, facts as you pass.
+- `teaser:loops` takes shots of any size; the upright CD-ROM teaser has a narrower window, so the question card is no longer cut off.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
