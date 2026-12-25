@@ -23,6 +23,8 @@ const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, H
 const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
 /** Rows set by the ground along their front, not by the walls all round: the street climbs, but under BURIED_SHARE of the walls drown. */
 const SET: Record<string, { lift: number; gx: number; gy: number }> = {
+  // the lawn behind its brick wall lies 0.5 m higher than the survey's smoothed ground says: his foot is level with the wall's top on the photos
+  'man-with-violin-case': { lift: 0.73, gx: 0, gy: 0 },
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'adr-111-125': { lift: 0.23, gx: -0.0007, gy: 0.0003 },
   'adr-118-132': { lift: 0.04, gx: 0.0006, gy: 0.0003 },

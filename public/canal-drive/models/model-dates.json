@@ -2767,7 +2767,7 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-25T10:53:55.696Z",
+      "updatedAt": "2026-12-25T10:50:26.999Z",
       "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
@@ -23059,6 +23059,16 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
+      "dateSource": "asset-update"
+    },
+    "man-with-violin-case": {
+      "updatedAt": "2026-12-25T12:33:46.699Z",
+      "version": "779b8110797138f3",
+      "dateSource": "asset-update"
+    },
+    "man-with-violin-case.lod2": {
+      "updatedAt": "2026-12-25T12:33:54.967Z",
+      "version": "ce088d92a938d8de",
       "dateSource": "asset-update"
     }
   }

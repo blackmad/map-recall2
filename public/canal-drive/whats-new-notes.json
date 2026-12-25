@@ -198,6 +198,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The man with the violin case",
+      "text": "The little blue bronze man who hurries along with his violin case now runs across the lawn by the Marnixstraat.",
+      "where": [
+        4.876106,
+        52.37419
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-violin-before.jpg",
+          "alt": "A lawn behind a low brick wall, without the statue",
+          "caption": "Marnixstraat — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.35,
+              0.11,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-violin-after.jpg",
+          "alt": "A blue bronze man in coat and hat, running with a violin case",
+          "caption": "Marnixstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "95 buildings stop flickering",
       "text": "On many building models two surfaces lay almost on top of each other, so walls and windows flipped between two colours as you rode past. On 95 of them, such as the Royal Palace, Symphony, the Zevenlandenhuizen and the climbing hall by Central Station, every surface now has its own place. On the Overtoom the arched windows above three shops, lost behind the dark front before, show again. More buildings follow.",
       "where": [
@@ -1277,12 +1306,47 @@
       "date": "2026-12-25",
       "title": "Shop fronts run the width of their house",
       "text": "Shop windows sat in a hole the size of one house window, with plain brick on both sides. On 89 houses with their own model they now run from party wall to party wall, as the street photos show, like Gems by Shy on the Haarlemmerdijk. On the Kinkerstraat, the Salumeria Italiana's window now fills its house, with the stair door to the homes beside it. More streets follow.",
-      "where": [4.888204, 52.381986],
+      "where": [
+        4.888204,
+        52.381986
+      ],
       "images": [
-        { "src": "whats-new/2026-12-25-wide-fronts-hdijk-before.jpg", "guard": { "target": [0.27, 0.28, 0.46, 0.32] }, "alt": "Haarlemmerdijk 31-33 with shop windows narrower than their houses", "caption": "Haarlemmerdijk 31-33 — Before" },
-        { "src": "whats-new/2026-12-25-wide-fronts-hdijk-after.jpg", "alt": "The same fronts running wall to wall", "caption": "Haarlemmerdijk 31-33 — After" },
-        { "src": "whats-new/2026-12-25-wide-fronts-kinker-before.jpg", "guard": { "target": [0.26, 0.28, 0.4, 0.4] }, "alt": "Kinkerstraat 21's narrow Salumeria window in a cream wall", "caption": "Kinkerstraat 21 — Before" },
-        { "src": "whats-new/2026-12-25-wide-fronts-kinker-after.jpg", "alt": "The Salumeria Italiana's window across its house with a stair door beside it", "caption": "Kinkerstraat 21 — After" }
+        {
+          "src": "whats-new/2026-12-25-wide-fronts-hdijk-before.jpg",
+          "guard": {
+            "target": [
+              0.27,
+              0.28,
+              0.46,
+              0.32
+            ]
+          },
+          "alt": "Haarlemmerdijk 31-33 with shop windows narrower than their houses",
+          "caption": "Haarlemmerdijk 31-33 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-wide-fronts-hdijk-after.jpg",
+          "alt": "The same fronts running wall to wall",
+          "caption": "Haarlemmerdijk 31-33 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-wide-fronts-kinker-before.jpg",
+          "guard": {
+            "target": [
+              0.26,
+              0.28,
+              0.4,
+              0.4
+            ]
+          },
+          "alt": "Kinkerstraat 21's narrow Salumeria window in a cream wall",
+          "caption": "Kinkerstraat 21 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-wide-fronts-kinker-after.jpg",
+          "alt": "The Salumeria Italiana's window across its house with a stair door beside it",
+          "caption": "Kinkerstraat 21 — After"
+        }
       ]
     },
     {

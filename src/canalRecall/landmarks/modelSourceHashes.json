@@ -1,5 +1,5 @@
 {
-  "toolchain": "9899223dc51d6ea85c734175b5aefcf6d0d7c531096759ec18acdbda898a1fc5",
+  "toolchain": "2e0c8c51e1343a964b06d716e8e04ece3a5ba2e8aaf45ebe6db9f2d93cde1397",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1579,6 +1579,7 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "man-with-violin-case": "ed1c40f8b1d4b63a42cedcc74e1bcca1de485be3b69aba0f86eaab250e466697"
   }
 }

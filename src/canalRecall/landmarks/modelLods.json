@@ -20536,5 +20536,13 @@
       "triangles": 300,
       "cap": 300
     }
+  },
+  "man-with-violin-case": {
+    "lod2": {
+      "sourceHash": "779b8110797138f3",
+      "buildVersion": 6,
+      "bytes": 3368,
+      "triangles": 30
+    }
   }
 }
