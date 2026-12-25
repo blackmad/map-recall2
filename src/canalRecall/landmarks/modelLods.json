@@ -20362,5 +20362,17 @@
    "bytes": 33712,
    "triangles": 1499
   }
+ },
+ "varenweg-schools": {
+  "sourceHash": "01d431a74e72e067",
+  "buildVersion": 2,
+  "bytes": 44032,
+  "triangles": 1791,
+  "lod2": {
+   "sourceHash": "01d431a74e72e067",
+   "buildVersion": 6,
+   "bytes": 16780,
+   "triangles": 609
+  }
  }
 }
