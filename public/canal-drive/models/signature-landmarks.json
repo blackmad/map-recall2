@@ -508837,7 +508837,6 @@
     },
     "danzigerbocht-39": {
       "id": "danzigerbocht-39",
-      "category": "ordinary",
       "name": "Salt, Danzigerbocht 39",
       "modelUrl": "./models/danzigerbocht-39.glb",
       "suppressOsmIds": [
@@ -508876,8 +508875,8 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#c9c5bb",
-        "stone": "#d3cfc6"
+        "concrete": "#aeaca6",
+        "stone": "#b8b6b0"
       },
       "attribution": {
         "title": "Salt, Danzigerbocht 39",
@@ -508940,7 +508939,7 @@
           ]
         ]
       },
-      "buildingCategory": "ordinary",
+      "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -20.616212844848633,
@@ -508970,21 +508969,22 @@
         "depthCoverage": 1.007090299557417
       },
       "triangles": 3194,
-      "bytes": 47652,
+      "bytes": 47656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fedcf659daf64db6",
+        "sourceHash": "9c39043f9bd89f6b",
         "buildVersion": 2,
-        "bytes": 31020,
+        "bytes": 31028,
         "triangles": 1644
       },
       "lod2": {
-        "sourceHash": "fedcf659daf64db6",
+        "sourceHash": "9c39043f9bd89f6b",
         "buildVersion": 6,
         "bytes": 7552,
         "triangles": 231,
         "cap": 420
-      }
+      },
+      "category": "ordinary"
     },
     "danzigerbocht-41": {
       "id": "danzigerbocht-41",
@@ -509026,9 +509026,9 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "brick": "#3d3d40",
-        "blue": "#48484b",
-        "stone": "#e2e4e2",
+        "brick": "#2d2e31",
+        "blue": "#38393c",
+        "stone": "#d3d8da",
         "white": "#dfe2e1",
         "gold": "#e3c63a"
       },
@@ -509190,22 +509190,23 @@
         "depthMetres": 55.40238380432129,
         "depthCoverage": 0.9486709555534467
       },
-      "triangles": 7662,
-      "bytes": 105752,
+      "triangles": 7754,
+      "bytes": 106948,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "84ff56f0b1dafcf4",
+        "sourceHash": "f6eb0d98d9752dc2",
         "buildVersion": 2,
-        "bytes": 37600,
-        "triangles": 1720
+        "bytes": 38068,
+        "triangles": 1756
       },
       "lod2": {
-        "sourceHash": "84ff56f0b1dafcf4",
+        "sourceHash": "f6eb0d98d9752dc2",
         "buildVersion": 6,
-        "bytes": 8372,
-        "triangles": 255,
+        "bytes": 8572,
+        "triangles": 268,
         "cap": 420
-      }
+      },
+      "category": "ordinary"
     },
     "danzigerbocht-45": {
       "id": "danzigerbocht-45",
@@ -509247,9 +509248,9 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "brick": "#3d3d40",
-        "blue": "#48484b",
-        "stone": "#e2e4e2",
+        "brick": "#2d2e31",
+        "blue": "#38393c",
+        "stone": "#d3d8da",
         "white": "#dfe2e1",
         "gold": "#e3c63a",
         "greyBrick": "#8b8c8a",
@@ -509549,22 +509550,23 @@
         "depthMetres": 68.96481132507324,
         "depthCoverage": 0.982404719730388
       },
-      "triangles": 16104,
-      "bytes": 216736,
+      "triangles": 16374,
+      "bytes": 220040,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "727a905c4b99cacf",
+        "sourceHash": "679625f67bfff11d",
         "buildVersion": 2,
-        "bytes": 64912,
-        "triangles": 3224
+        "bytes": 66080,
+        "triangles": 3301
       },
       "lod2": {
-        "sourceHash": "727a905c4b99cacf",
+        "sourceHash": "679625f67bfff11d",
         "buildVersion": 6,
-        "bytes": 10344,
-        "triangles": 355,
+        "bytes": 10624,
+        "triangles": 373,
         "cap": 560
-      }
+      },
+      "category": "ordinary"
     },
     "rigakade-20": {
       "id": "rigakade-20",
@@ -509606,8 +509608,8 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#77706a",
-        "stone": "#c3beb4",
+        "concrete": "#6c6661",
+        "stone": "#aaa7a0",
         "green": "#6f8050"
       },
       "attribution": {
@@ -509789,21 +509791,22 @@
         "depthCoverage": 1.1595405381301354
       },
       "triangles": 7496,
-      "bytes": 103120,
+      "bytes": 103144,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e993a244f1bd4727",
+        "sourceHash": "2878146014bff302",
         "buildVersion": 2,
-        "bytes": 44956,
-        "triangles": 2228
+        "bytes": 44988,
+        "triangles": 2229
       },
       "lod2": {
-        "sourceHash": "e993a244f1bd4727",
+        "sourceHash": "2878146014bff302",
         "buildVersion": 6,
-        "bytes": 9576,
+        "bytes": 9572,
         "triangles": 328,
         "cap": 420
-      }
+      },
+      "category": "ordinary"
     },
     "koivistokade-60": {
       "id": "koivistokade-60",
@@ -509979,25 +509982,27 @@
         "depthMetres": 50.09903144836426,
         "depthCoverage": 1.0750865117674733
       },
-      "triangles": 7044,
-      "bytes": 88984,
+      "triangles": 7026,
+      "bytes": 88920,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "376b97ef13cd3eda",
+        "sourceHash": "27c68c3e06de2761",
         "buildVersion": 2,
-        "bytes": 36104,
-        "triangles": 1651
+        "bytes": 36076,
+        "triangles": 1649
       },
       "lod2": {
-        "sourceHash": "376b97ef13cd3eda",
+        "sourceHash": "27c68c3e06de2761",
         "buildVersion": 6,
         "bytes": 7576,
         "triangles": 168,
         "cap": 420
-      }
+      },
+      "category": "ordinary"
     },
     "archangelkade-20": {
       "id": "archangelkade-20",
+      "category": "ordinary",
       "name": "The student hotel, Archangelkade 20",
       "modelUrl": "./models/archangelkade-20.glb",
       "suppressOsmIds": [
@@ -510039,9 +510044,9 @@
         "brick": "#565c63",
         "greyBrick": "#7a8188",
         "blue": "#3a3e44",
-        "stone": "#cbc8bf",
+        "stone": "#a9a7a1",
         "concrete": "#8f8f8b",
-        "pink": "#7b5b48",
+        "pink": "#665650",
         "white": "#e6e6e2",
         "green": "#7a7d74"
       },
@@ -510078,7 +510083,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -47.68430709838867,
@@ -510111,14 +510116,14 @@
       "bytes": 316964,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b7aacf5c006cd955",
+        "sourceHash": "a5d9122b65ceaa41",
         "buildVersion": 3,
         "bytes": 195188,
         "triangles": 13657,
         "far": true
       },
       "lod2": {
-        "sourceHash": "b7aacf5c006cd955",
+        "sourceHash": "a5d9122b65ceaa41",
         "buildVersion": 6,
         "bytes": 16592,
         "triangles": 683,

@@ -20,8 +20,8 @@ const YARD: Design = (() => { const d = plinth(BASE, [], [], [...[4, 11, 18, 25,
 export function buildDanzigerbocht45(_w: number, _d: number, b: BuildingTools) {
   const at = placer(source.anchor); beginParts();
   buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: BASE, c: 'brick', walls: [
-    plinth(BASE, [[9.25, 3.8], [34.6, 3.5]], [[13.3, 3.7], [30.8, 3.7]], [{t: 24.65, w: 1.5, y: [6.2, 7.6]}]), plinth(BASE, [[6, 8], [22, 5], [38, 5]], [[13.5, 4], [30, 4], [46, 4]]),
-    plinth(BASE, [[8, 5], [30, 5]], [[15, 4], [22, 4], [38, 4]]), YARD]});
+    plinth(BASE, [[9.25, 3.8], [34.6, 3.5]], [[13.3, 3.7], [30.8, 3.7]], [{t: 24.65, w: 1.5, y: [6.2, 7.6]}]), plinth(BASE, [[6, 8], [22, 5], [38, 5], [51, 5]], [[13.5, 4], [30, 4], [44.8, 4]]),
+    plinth(BASE, [[4, 5], [18, 5], [30, 5], [41, 4]], [[10.5, 4], [24, 4], [36, 4]]), YARD]});
   const S = front(at, Q(0, V), Q(0, 0)), R = {rail: 'bars' as const, railC: 'stone' as const, h: 1, step: 0.3};
   box(b, S, 21, 53.6, 4.75, 5, 0, 1.7, 'bronze');
   deck(b, at, slab(Q, -1.7, -0.02, V - 53.6, V - 21), 4.98, 5.04, 'bronze', {rail: 'bars', edges: [0, 2, 3], step: 0.3});

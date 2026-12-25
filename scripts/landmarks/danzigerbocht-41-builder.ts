@@ -25,7 +25,7 @@ export function buildDanzigerbocht41(_w: number, _d: number, b: BuildingTools) {
   const at = placer(source.anchor); beginParts();
   buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: BASE, c: 'brick', walls: [
     plinth(BASE, [[7.4, 3.2]], [[3.6, 3.9], [21.6, 3.9]]), plinth(BASE, [[6, 5], [19, 5], [32, 5], [45, 5]], [[12.5, 3.9], [25.5, 3.9], [38.5, 3.9]]),
-    plinth(BASE, [[7, 5], [17, 3.2]], [[12.3, 3.9], [23.5, 3.9]]), plinth(BASE, [[7.5, 5], [25.5, 7], [43, 5]], [[14, 3.9], [36.5, 3.9]])]});
+    plinth(BASE, [[7, 5], [17, 3.2]], [[12.3, 3.9], [23.5, 3.9]]), plinth(BASE, [[4, 5.5], [19.5, 5], [31, 5], [47, 5.5]], [[11.5, 3.9], [25.3, 3.9], [39, 3.9]])]});
   const floor = (t0: number, t1: number, v0: number, v1: number, y0: number, y1: number, inner = false) => { const r = slab(Q, t0, t1, v0, v1); buildMass(b, at, {ring: r, y0: y0 - 0.02, top: y1, c: 'stone', roof: 'stone', walls: [glazed(t1 - t0, y0, y1), inner ? 'none' : glazed(v1 - v0, y0, y1), glazed(t1 - t0, y0, y1), glazed(v1 - v0, y0, y1)]}); };
   floor(3.4, 12.4, 1.5, 19, BASE, 10.25, true); floor(3.4, 12.4, 32.7, V - 1.5, BASE, 10.25, true); floor(12.4, T - 1.3, 1.5, V - 1.5, BASE, 10.25); floor(13.9, T - 1.3, 1.5, V - 1.5, 10.85, 14.15);
   const R = {rail: 'bars' as const, railC: 'stone' as const, h: 1, step: 0.3};

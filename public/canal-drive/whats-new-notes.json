@@ -2,6 +2,69 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The student hotel on the Archangelkade",
+      "text": "The hotel now steps up a storey at a time, in dark panels of three greys, and hangs over a tall glass ground floor. A steel frame stands on the roof at the far corner.",
+      "where": [
+        4.872841,
+        52.397757
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-hotel-before.jpg",
+          "alt": "Student hotel, Archangelkade: a blue block with the same small windows down to the pavement",
+          "caption": "Student hotel, Archangelkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-hotel-after.jpg",
+          "alt": "Student hotel, Archangelkade: grey panels in three tones over a glass ground floor, stepping up to the left",
+          "caption": "Student hotel, Archangelkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Rigakade 20 on its grass bank",
+      "text": "The open floors with their deep concrete edges stand on a grass bank, with light columns, dark glass and steps up beside the number.",
+      "where": [
+        4.87393,
+        52.395465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-rigakade-before.jpg",
+          "alt": "Rigakade 20: a brown block standing flat on the street",
+          "caption": "Rigakade 20 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-rigakade-after.jpg",
+          "alt": "Rigakade 20: light columns and concrete floor edges on a grass bank, a wall with the number 20",
+          "caption": "Rigakade 20 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Salt and the two dark workshops beside it",
+      "text": "Salt has its square concrete frames, every window divided its own way, and blank panels where the real building has them. Danzigerbocht 41 and 45 next door have ribbed dark brick below and white glass floors above, and Koivistokade 60 has its three black balconies all round.",
+      "where": [
+        4.874519,
+        52.39738
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houthavens-salt-before.jpg",
+          "alt": "Salt, Danzigerbocht: Salt with one row of identical shop windows",
+          "caption": "Salt, Danzigerbocht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houthavens-salt-after.jpg",
+          "alt": "Salt, Danzigerbocht: Salt with square concrete frames, windows divided in different ways and the four letters on a blank panel",
+          "caption": "Salt, Danzigerbocht — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Stettineiland: the inner street with its red doors",
       "text": "All 120 houses of the four long rows on Stettineiland are new models. The street between them has the tall red houses and the low purple ones in their real groups, each with its own door and windows.",

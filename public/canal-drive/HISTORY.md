@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 25 December 2026: the Houthavens' west side
+
+Six blocks by the Danzigerbocht and the Rigakade replaced: Salt (Danzigerbocht 39), Danzigerbocht 41 and 45, Rigakade 20, Koivistokade 60-82 and the
+student hotel (Archangelkade 20). They were `recipe-large` models described from one photographed front, with 18 blank street walls between them. Every wall on a
+public street is now read from straightened Gemeente Amsterdam panoramas, the massing from 3DBAG; walls no public camera sees repeat the design of the ones it does.
+`newbuild-kit.ts` got `offset()` (an outline pushed out, corners mitred) and `deck()` (a slab right round a building with its rail). Rigakade 20 carries its own
+grass bank: 3DBAG puts its ground 1.3 m over the street, the game's ground there is flat. Tenants' names are left out, house numbers stay.
+
 ## Stettineiland: 120 houses in four rows (2026-12-23)
 
 David: "some of the islands of houthavens have a repeated look, maybe will help you model the whole thing".

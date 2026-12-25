@@ -439707,8 +439707,8 @@
    "slate": "#4a4b4d",
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#c9c5bb",
-   "stone": "#d3cfc6"
+   "concrete": "#aeaca6",
+   "stone": "#b8b6b0"
   },
   "attribution": {
    "title": "Salt, Danzigerbocht 39",
@@ -439774,6 +439774,7 @@
  },
  {
   "id": "danzigerbocht-41",
+  "category": "ordinary",
   "name": "Danzigerbocht 41, workshops with glass floors",
   "modelUrl": "./models/danzigerbocht-41.glb",
   "suppressOsmIds": [
@@ -439812,9 +439813,9 @@
    "slate": "#4a4b4d",
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
-   "brick": "#3d3d40",
-   "blue": "#48484b",
-   "stone": "#e2e4e2",
+   "brick": "#2d2e31",
+   "blue": "#38393c",
+   "stone": "#d3d8da",
    "white": "#dfe2e1",
    "gold": "#e3c63a"
   },
@@ -439950,6 +439951,7 @@
  },
  {
   "id": "danzigerbocht-45",
+  "category": "ordinary",
   "name": "Danzigerbocht 45, workshops with glass towers",
   "modelUrl": "./models/danzigerbocht-45.glb",
   "suppressOsmIds": [
@@ -439988,9 +439990,9 @@
    "slate": "#4a4b4d",
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
-   "brick": "#3d3d40",
-   "blue": "#48484b",
-   "stone": "#e2e4e2",
+   "brick": "#2d2e31",
+   "blue": "#38393c",
+   "stone": "#d3d8da",
    "white": "#dfe2e1",
    "gold": "#e3c63a",
    "greyBrick": "#8b8c8a",
@@ -440264,6 +440266,7 @@
  },
  {
   "id": "rigakade-20",
+  "category": "ordinary",
   "name": "Rigakade 20, open floors with concrete edges",
   "modelUrl": "./models/rigakade-20.glb",
   "suppressOsmIds": [
@@ -440302,8 +440305,8 @@
    "slate": "#4a4b4d",
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#77706a",
-   "stone": "#c3beb4",
+   "concrete": "#6c6661",
+   "stone": "#aaa7a0",
    "green": "#6f8050"
   },
   "attribution": {
@@ -440458,6 +440461,7 @@
  },
  {
   "id": "koivistokade-60",
+  "category": "ordinary",
   "name": "Koivistokade 60-82, offices with black decks",
   "modelUrl": "./models/koivistokade-60.glb",
   "suppressOsmIds": [
@@ -440604,6 +440608,7 @@
  },
  {
   "id": "archangelkade-20",
+  "category": "ordinary",
   "name": "The student hotel, Archangelkade 20",
   "modelUrl": "./models/archangelkade-20.glb",
   "suppressOsmIds": [
@@ -440645,9 +440650,9 @@
    "brick": "#565c63",
    "greyBrick": "#7a8188",
    "blue": "#3a3e44",
-   "stone": "#cbc8bf",
+   "stone": "#a9a7a1",
    "concrete": "#8f8f8b",
-   "pink": "#7b5b48",
+   "pink": "#665650",
    "white": "#e6e6e2",
    "green": "#7a7d74"
   },

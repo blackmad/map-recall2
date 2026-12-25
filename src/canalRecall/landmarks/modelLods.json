@@ -19831,12 +19831,12 @@
   }
  },
  "danzigerbocht-39": {
-  "sourceHash": "fedcf659daf64db6",
+  "sourceHash": "9c39043f9bd89f6b",
   "buildVersion": 2,
-  "bytes": 31020,
+  "bytes": 31028,
   "triangles": 1644,
   "lod2": {
-   "sourceHash": "fedcf659daf64db6",
+   "sourceHash": "9c39043f9bd89f6b",
    "buildVersion": 6,
    "bytes": 7552,
    "triangles": 231,
@@ -19844,51 +19844,51 @@
   }
  },
  "danzigerbocht-41": {
-  "sourceHash": "84ff56f0b1dafcf4",
+  "sourceHash": "f6eb0d98d9752dc2",
   "buildVersion": 2,
-  "bytes": 37600,
-  "triangles": 1720,
+  "bytes": 38068,
+  "triangles": 1756,
   "lod2": {
-   "sourceHash": "84ff56f0b1dafcf4",
+   "sourceHash": "f6eb0d98d9752dc2",
    "buildVersion": 6,
-   "bytes": 8372,
-   "triangles": 255,
+   "bytes": 8572,
+   "triangles": 268,
    "cap": 420
   }
  },
  "danzigerbocht-45": {
-  "sourceHash": "727a905c4b99cacf",
+  "sourceHash": "679625f67bfff11d",
   "buildVersion": 2,
-  "bytes": 64912,
-  "triangles": 3224,
+  "bytes": 66080,
+  "triangles": 3301,
   "lod2": {
-   "sourceHash": "727a905c4b99cacf",
+   "sourceHash": "679625f67bfff11d",
    "buildVersion": 6,
-   "bytes": 10344,
-   "triangles": 355,
+   "bytes": 10624,
+   "triangles": 373,
    "cap": 560
   }
  },
  "rigakade-20": {
-  "sourceHash": "e993a244f1bd4727",
+  "sourceHash": "2878146014bff302",
   "buildVersion": 2,
-  "bytes": 44956,
-  "triangles": 2228,
+  "bytes": 44988,
+  "triangles": 2229,
   "lod2": {
-   "sourceHash": "e993a244f1bd4727",
+   "sourceHash": "2878146014bff302",
    "buildVersion": 6,
-   "bytes": 9576,
+   "bytes": 9572,
    "triangles": 328,
    "cap": 420
   }
  },
  "koivistokade-60": {
-  "sourceHash": "376b97ef13cd3eda",
+  "sourceHash": "27c68c3e06de2761",
   "buildVersion": 2,
-  "bytes": 36104,
-  "triangles": 1651,
+  "bytes": 36076,
+  "triangles": 1649,
   "lod2": {
-   "sourceHash": "376b97ef13cd3eda",
+   "sourceHash": "27c68c3e06de2761",
    "buildVersion": 6,
    "bytes": 7576,
    "triangles": 168,
@@ -19896,13 +19896,13 @@
   }
  },
  "archangelkade-20": {
-  "sourceHash": "b7aacf5c006cd955",
+  "sourceHash": "a5d9122b65ceaa41",
   "buildVersion": 3,
   "bytes": 195188,
   "triangles": 13657,
   "far": true,
   "lod2": {
-   "sourceHash": "b7aacf5c006cd955",
+   "sourceHash": "a5d9122b65ceaa41",
    "buildVersion": 6,
    "bytes": 16592,
    "triangles": 683,
