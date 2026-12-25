@@ -9,8 +9,9 @@
  * Every stall's front posts stand FRONT_SETBACK_M behind the kerb, so the roof's overhang (STALL.overhang) still ends
  * ROOF_CLEAR_M short of it: the carriageway, bike lane and aisle stay clear and the rider passes.
  */
-import { GOODS_KINDS, STALL, VAN, WAGON, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
-import { LOOKS } from './marketModels.js';
+import { GOODS_KINDS, STALL, VAN, WAGON, WAGON_GOODS_M, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
+import { CHANCE_LOOKS } from './marketModels.js';
+import { PITCH_PLANS, bakesLikely, mayTrade, ownStandAt, tradeOf, type NamedTrade } from './pitchPlan.js';
 import { POFFERTJES_CELL, signsFor } from './stallSigns.js';
 
 export type LngLat = [number, number];
@@ -32,6 +33,8 @@ export type MarketSide = {
   vans?: ('start' | 'end')[];
   /** Absent: canvas stalls. */
   fill?: RowFill;
+  /** The city's own pitches where a decision numbers them: [number, metres along the kerb of its middle]. They replace the runs' spacing. */
+  pitches?: [number, number][];
 };
 /** What a row holds besides stalls: sales wagons end to end, or a flea market's bare tables and clothes rails. */
 export type RowFill = 'wagon' | 'flea';
@@ -237,19 +240,13 @@ export const CHALK_SHARE = 0.3;
 const COUNTER_CLOTHS = ['#3f5a49', '#b33a32', '#2b4f7c', '#e9e2d0', '#2f7a45', '#d9a433', '#4a3f5e'] as const;
 /** The cloths the close-up goods bring themselves, by look, so a counter keeps its colour as the rider nears it. */
 const OWN_CLOTH: Readonly<Partial<Record<GoodsKind, readonly (string | null)[]>>> = {
-  bread: ['#5a4030'], nuts: ['#26242a'], olives: ['#2f4a35'], waffles: ['#c22a30'], phones: ['#d84a86'], sausage: ['#f1ead8'], hotfood: ['#26282c'], wool: ['#efc33a'],
-  produce: [null, '#2f6b3a'], fish: [null, '#1f5a94'], cheese: [null, '#24365c'], general: [null, '#d9a433', '#2f7fd0'], books: [null, '#5a1f28'],
+  bread: ['#5a4030'], nuts: ['#26242a'], olives: ['#2f4a35'], waffles: ['#c22a30', '#d8437a'], phones: ['#d84a86'], sausage: ['#f1ead8'], hotfood: ['#26282c'], wool: ['#efc33a'],
+  produce: [null, '#2f6b3a'], fish: [null, '#1f5a94', '#2c86a8'], cheese: [null, '#24365c'], general: [null, '#d9a433', '#2f7fd0', '#e07a2c'], books: [null, '#5a1f28'],
 };
 /** Trades with goods hung along the canvas edge: lamps or bulbs above them, no bunting or lanterns in front. */
 const HANGS: ReadonlySet<GoodsKind> = new Set(['fabric', 'rack', 'bags', 'jewels', 'phones', 'socks', 'sausage', 'general', 'books']);
 /** Share of stalls with a lettered trade board (stallSigns.ts). */
 export const SIGN_SHARE = 0.62;
-/**
- * Stands with a place of their own. The Cuyp's poffertjes stand: red canopy, brick-pattern sides and a red-white-blue
- * skirt on the north row just east of the Eerste van der Helststraat, in every market-day capture from 2020 to 2022.
- */
-export const LANDMARK_STANDS: readonly { market: string; side: string; at: LngLat }[] = [{ market: 'albert-cuyp', side: 'left', at: [4.89378, 52.355655] }];
-
 const CART_TONES = ['#2f6b3a', '#c22a30', '#25304a', '#e9a53a'] as const;
 const SKIRTS = ['#a8322c', '#23324d', '#2a2a2c', '#8a2f3c', '#3a4f6b'] as const;
 
@@ -330,21 +327,27 @@ export function wagonSlots(s0: number, s1: number): number[] {
 export const VAN_SLOT_M = VAN.length + 0.8;
 
 type Choice = { roof: RoofSwatch; goods: GoodsKind; look: number };
+/** What the city's decision asks of a pitch: its named trade, the trades it may hold, the trade standing after it. */
+type Rule = { named: NamedTrade | null; may: (g: GoodsKind) => number; barred: (g: GoodsKind) => readonly number[]; next: GoodsKind | 'poffertjes' | null; own: boolean };
+/** On an unnamed baking pitch a trade that bakes is this much likelier: the pitch has the power point for it. */
+const BAKES_MORE = 6;
 type Seen = { lng: number; lat: number; goods: GoodsKind; look: number; hex: string };
 /**
  * What the next stall sells and how it looks. Never its neighbour's trade while the market has another, seldom one that
  * already stands within SEEN_TOGETHER_M; a trade that must repeat takes the look and the canvas used least nearby. A
  * coloured canvas never hangs beside its own colour; white ones do, as on the streets.
  */
-function chooseStall(P: (typeof MARKET_PALETTES)[MarketPaletteId], id: string, at: { lng: number; lat: number }, prev: Choice | null, seen: readonly Seen[], canvas: boolean): Choice {
+function chooseStall(P: (typeof MARKET_PALETTES)[MarketPaletteId], id: string, at: { lng: number; lat: number }, prev: Choice | null, seen: readonly Seen[], canvas: boolean, rule: Rule | null = null): Choice {
   const kx = KX(at.lat), near = seen.filter(x => Math.hypot((x.lng - at.lng) * kx, (x.lat - at.lat) * KY) < SEEN_TOGETHER_M);
   // Under canvas the second-hand clothes hang on the stall's own rails: `rack`, not the free-standing `rails`.
-  const share = (g: GoodsKind): number => !canvas ? P.goods[g] ?? 0 : g === 'rails' ? 0 : (P.goods[g] ?? 0) + (g === 'rack' ? P.goods.rails ?? 0 : 0);
+  const own = (g: GoodsKind): number => !canvas ? P.goods[g] ?? 0 : g === 'rails' ? 0 : (P.goods[g] ?? 0) + (g === 'rack' ? P.goods.rails ?? 0 : 0);
+  const named = rule?.named && rule.named.goods !== 'poffertjes' ? rule.named.goods : null, share = (g: GoodsKind): number => named ? +(g === named) : own(g) * (rule ? rule.may(g) : 1);
   const trades = GOODS_KINDS.filter(g => share(g) > 0);
-  const weight = (g: GoodsKind): number => g === prev?.goods && trades.length > 1 ? 0 : share(g) * (near.some(x => x.goods === g) ? SAME_IN_VIEW : 1);
+  const weight = (g: GoodsKind): number => (g === prev?.goods || g === rule?.next) && trades.length > 1 ? 0 : share(g) * (near.some(x => x.goods === g) ? SAME_IN_VIEW : 1);
   const goods = weighted(trades, weight, hash01(`${id}:goods`));
-  const looks = LOOKS[goods], used = Array.from({ length: looks }, (_, k) => near.filter(x => x.goods === goods && x.look === k).length + (prev?.goods === goods && prev.look === k ? 9 : 0)), least = Math.min(...used);
-  const free = used.flatMap((n, k) => n === least ? [k] : []), look = free[Math.floor(hash01(`${id}:look`) * free.length)];
+  const looks = CHANCE_LOOKS[goods], used = Array.from({ length: looks }, (_, k) => near.filter(x => x.goods === goods && x.look === k).length + (prev?.goods === goods && prev.look === k ? 9 : 0));
+  const barred = rule?.barred(goods) ?? [], least = Math.min(...used.filter((_, k) => !barred.includes(k)));
+  const free = used.flatMap((n, k) => n === least && !barred.includes(k) ? [k] : []), look = rule?.named?.look ?? free[Math.floor(hash01(`${id}:look`) * free.length)];
   const colourful = (r: RoofSwatch): boolean => { const n = parseInt(r.hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255]; return Math.max(...c) - Math.min(...c) > 60 || Math.max(...c) < 100; };
   const roofs = P.roofs.filter(r => r.kind === 'parasol' || !colourful(r) || r.hex !== prev?.roof.hex);
   return { goods, look, roof: weighted(roofs, r => r.weight, hash01(id)) };
@@ -369,14 +372,13 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
       const bearing = Math.atan2(nx, ny); // compass bearing (rad) of the aisle direction
       return { lng, lat, yaw: -bearing };
     };
-    const special = LANDMARK_STANDS.find(x => x.market === m.id && x.side === side.side);
-    const specialS = special ? nearestS(line, special.at) : NaN;
+    const plan = PITCH_PLANS[m.id];
     let prev: Choice | null = null;
     const placeWagon = (s: number): void => {
       const id = `${m.id}/${side.side}/wagon@${s.toFixed(1)}`, look = (P.wagons ?? WAGONS)[Math.floor(hash01(id) * (P.wagons ?? WAGONS).length)], f = frameAt(s, FRONT_SETBACK_M), words = signsFor(look.goods, 0);
       instances.push({ ...f, part: 'wagon', colour: look.hex, stall: id }, { ...f, part: 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)], stall: id });
       // The counter is nearly two stalls long.
-      for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON.length / 4, FRONT_SETBACK_M), part: goodsPart(look.goods), colour: null, stall: id });
+      for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON_GOODS_M, FRONT_SETBACK_M), part: goodsPart(look.goods), colour: null, stall: id });
       stalls.push({ id, market: m.id, side: side.side, s, goods: look.goods, roof: null, colour: look.hex });
     };
     side.runs.forEach(([s0, s1], ri) => {
@@ -394,12 +396,29 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
         instances.push({ part: 'van', lng: f.lng, lat: f.lat, yaw: f.yaw, colour, stall: id });
         stalls.push({ id, market: m.id, side: side.side, s: at, goods: 'van', roof: null, colour });
       }
-      const slots = stallSlots(s0, s1, vanStart && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0, vanEnd && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0);
-      for (const s of slots) {
-        const id = `${m.id}/${side.side}/${s.toFixed(1)}`;
+      const numbered = side.pitches?.filter(([, s]) => s > s0 && s < s1);
+      const slots: { s: number; nr?: number }[] = numbered?.map(([nr, s]) => ({ s, nr }))
+        ?? stallSlots(s0, s1, vanStart && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0, vanEnd && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0).map(s => ({ s }));
+      const ruleOf = (k: number): Rule | null => {
+        const nr = slots[k].nr;
+        if (nr === undefined || !plan) return null;
+        const after = slots[k + 1]?.nr;
+        return {
+          named: tradeOf(plan, nr), own: ownStandAt(plan, nr), next: after === undefined ? null : tradeOf(plan, after)?.goods ?? null,
+          barred: g => plan.onlyLooks?.[g] ?? [],
+          may: g => !mayTrade(plan, nr, g) ? 0 : bakesLikely(g) && (plan.bakeHeavy.includes(nr) || plan.bakeLight.includes(nr)) ? BAKES_MORE : 1,
+        };
+      };
+      let before: NamedTrade | null = null;
+      for (const [k, { s, nr }] of slots.entries()) {
+        // Benches on the city's map.
+        if (nr !== undefined && plan?.seating.includes(nr)) { prev = null; before = null; continue; }
+        const id = `${m.id}/${side.side}/${nr === undefined ? s.toFixed(1) : `nr${nr}`}`, rule = ruleOf(k);
         const f = frameAt(s, FRONT_SETBACK_M);
-        const pick = chooseStall(P, id, f, prev, seen, side.fill !== 'flea');
-        prev = pick;
+        // Pitches side by side kept for one trade read as one trader: one canvas, one cloth, one board.
+        const same: boolean = !!rule?.named && rule.named === before && !!prev;
+        const pick: Choice = same ? prev! : chooseStall(P, id, f, prev, seen, side.fill !== 'flea', rule);
+        prev = pick; before = rule?.named ?? null;
         seen.push({ lng: f.lng, lat: f.lat, goods: pick.goods, look: pick.look, hex: pick.roof.hex });
         // The flea market has no frames to stand empty: its traders bring their own tables.
         if (state === 'setup' && side.fill === 'flea') continue;
@@ -411,7 +430,7 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           continue;
         }
         const on = { lng: f.lng, lat: f.lat, yaw: f.yaw, stall: id };
-        if (state === 'open' && Math.abs(s - specialS) <= (STALL.length + STALL_GAP_M) / 2) {
+        if (state === 'open' && rule?.named?.goods === 'poffertjes') {
           instances.push({ ...on, part: 'poffertjes', colour: null }, { ...on, part: 'sign-top', colour: null, sign: POFFERTJES_CELL });
           stalls.push({ id, market: m.id, side: side.side, s, goods: 'poffertjes', roof: null, colour: '#c22a30' });
           prev = null;
@@ -432,22 +451,24 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           stalls.push({ id, market: m.id, side: side.side, s, goods, roof: null, colour: tone, look });
           continue;
         }
-        const words = signsFor(goods, look), cell = words[Math.floor(hash01(`${id}:words`) * words.length)];
-        if (P.trailers && TRAILER_TRADES.has(goods) && hash01(`${id}:trailer`) < P.trailers.share) {
+        const words = signsFor(goods, look).filter(w => !rule || !plan?.onlySigns?.includes(w)), cell = rule?.named?.sign ?? words[Math.floor(hash01(`${id}:words`) * words.length)];
+        if (P.trailers && (!rule || (rule.own && !same && !(rule.named && rule.next === goods))) && TRAILER_TRADES.has(goods) && hash01(`${id}:trailer`) < P.trailers.share) {
           const tone = P.trailers.tones[Math.floor(hash01(`${id}:paint`) * P.trailers.tones.length)];
           instances.push({ ...on, part: 'trailer', colour: tone }, { ...on, part: 'sign-top', colour: null, sign: cell }, { ...on, part: goodsPart(goods), colour: null, look });
           stalls.push({ id, market: m.id, side: side.side, s, goods, roof: null, colour: tone, look });
           continue;
         }
-        instances.push({ ...on, part: parasol || pick.roof.kind === 'tent' ? 'stall-table' : 'stall-frame', colour: OWN_CLOTH[goods]?.[look] ?? COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
+        // The counter's cloth takes the skirt's colour: another one showed as a line at the corner.
+        const skirtTone = goods === 'rack' || goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
+        instances.push({ ...on, part: parasol || pick.roof.kind === 'tent' ? 'stall-table' : 'stall-frame', colour: OWN_CLOTH[goods]?.[look] ?? skirtTone ?? COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
         instances.push({ ...on, part: 'stall-dress', colour: null, look: (HANGS.has(goods) ? [0, 2] : [0, 0, 1, 2, 3])[Math.floor(hash01(`${id}:dress`) * (HANGS.has(goods) ? 2 : 5))] });
         if (!GROUND_BEFORE.has(goods) && hash01(`${id}:chalk`) < CHALK_SHARE) instances.push({ ...on, part: 'chalk-board', colour: null, look: Math.floor(hash01(`${id}:chalkLook`) * 3) });
         // Flower stalls keep their front for the buckets: no board on a parasol's counter there.
-        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: cell });
+        if (!same && (rule?.named || hash01(`${id}:sign`) < SIGN_SHARE) && !(parasol && goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: cell });
         instances.push({ part: ROOF_PART[pick.roof.kind], lng: f.lng, lat: f.lat, yaw: f.yaw, colour: pick.roof.hex, stall: id });
         const goodsTone = goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
           // The table skirt under racks and fabric piles (2022-06-13: red; 2019-05-13: dark blue, black, red).
-          : goods === 'rack' || goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
+          : skirtTone;
         instances.push({ part: goodsPart(goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id, look });
         if (P.extras) {
           if (hash01(`${id}:crates`) < P.extras.crates) instances.push({ part: 'stall-crates', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: null, stall: id });

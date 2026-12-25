@@ -8,7 +8,7 @@ import { wagonFootprint } from './clearance.ts';
 import { MARKET_MODELS } from './marketModels.ts';
 import { overlaps } from './overlap.ts';
 import { MARKET_PALETTES, placeAll, placeMarket, stallFootprint, wagonSlots, type LngLat, type MarketInstance, type MarketLinesFile } from './placer.ts';
-import { MARKET_TRI_CAPS, STALL, STAND_PARTS, WAGON } from './stallKit.ts';
+import { MARKET_TRI_CAPS, STALL, STAND_PARTS, WAGON, WAGON_GOODS_M, SKIRT_X } from './stallKit.ts';
 import { NUDGE_MAX_M, imagePixel, pixelLngLat, tracedLine, tracedSide, type TraceImage, type TracedFile } from './tracedRows.ts';
 
 const KY = 110540, KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180);
@@ -63,11 +63,11 @@ test('wagons stand end to end inside their run and carry their goods inside the 
   assert.equal(two.length, 2);
   assert.ok(two[0] - WAGON.length / 2 >= 5 && two[1] + WAGON.length / 2 <= 25 && two[1] - two[0] > WAGON.length);
   const p = MARKET_MODELS.wagon().positions;
-  for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i]) <= WAGON.length / 2 + 1e-6 && p[i + 1] <= STALL.overhang + 1e-6 && p[i + 1] >= 0.06 - WAGON.width - 1e-6);
+  for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i]) <= (p[i + 2] < 1 ? WAGON_GOODS_M + SKIRT_X + 0.01 : WAGON.length / 2) + 1e-6 && p[i + 1] <= STALL.overhang + 1e-6 && p[i + 1] >= 0.075 - WAGON.width - 1e-6);
   // The aisle side is open over the counter: no face stands in it where the goods show.
   for (let i = 0; i < p.length; i += 9) {
     const ys = [p[i + 1], p[i + 4], p[i + 7]], zs = [p[i + 2], p[i + 5], p[i + 8]], xs = [p[i], p[i + 3], p[i + 6]];
-    const upright = ys.every(y => Math.abs(y - 0.06) < 0.02), wide = Math.max(...xs) - Math.min(...xs) > 1;
+    const upright = ys.every(y => Math.abs(y - 0.075) < 0.02), wide = Math.max(...xs) - Math.min(...xs) > 1;
     if (upright && wide) assert.ok(Math.max(...zs) <= 0.95 || Math.min(...zs) >= 2.4, `${zs}`);
   }
   for (const w of placed.instances.filter(i => i.part === 'wagon')) {
