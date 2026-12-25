@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "id": "oostenburgergracht-1984",
+ "pand": "0363100012170525",
+ "brief": "scripts/landmarks/oostenburgergracht-1984-brief.md",
+ "signature": [
+  "curved-parapets",
+  "french-balconies",
+  "set-back-links",
+  "bay-window",
+  "pointed-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 9.1,
+   "centre": [
+    4.9223425,
+    52.3688095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_01229",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-300",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 5.9,
+   "centre": [
+    4.922355,
+    52.368745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01416",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "curved-parapets",
+     "kind": "other",
+     "where": "low curved brick parapet over each home, with a hoisting beam",
+     "approxSizeM": [
+      5.2,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "closed shape"
+    },
+    {
+     "id": "french-balconies",
+     "kind": "other",
+     "where": "double doors with small iron balconies in the middle of each home",
+     "approxSizeM": [
+      1.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "balcony()"
+    },
+    {
+     "id": "set-back-links",
+     "kind": "other",
+     "where": "set-back links with open balconies",
+     "approxSizeM": [
+      2.1,
+      12.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "second block and slabs"
+    },
+    {
+     "id": "bay-window",
+     "kind": "other",
+     "where": "white bay window on the narrow house",
+     "approxSizeM": [
+      3.5,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "tier"
+    },
+    {
+     "id": "pointed-dormer",
+     "kind": "other",
+     "where": "pointed grey hoist dormer",
+     "approxSizeM": [
+      2.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "extrude"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 5.5,
+   "centre": [
+    4.922457,
+    52.36871
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00065",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_07-14-50_01416",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

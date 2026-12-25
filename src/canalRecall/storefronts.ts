@@ -137,6 +137,9 @@ const contrast = (hex: string) => (luma(hex) < 120 ? WHITE : INK);
 type Bay = { kind: 'W' | 'D' | 'C' | 'd' | 'P' | 'B' | 'O'; x0: number; x1: number };
 const BAY_W: Record<string, number> = { D: 1.05, C: 1.8, d: 1.0, P: 0.35 };
 
+/** The strip of house left beside a shop (m): under `doorM` the shop runs on to the corner, up to `maxM` it holds one door of `leafM`. */
+export const STRIP = { doorM: 0.8, maxM: 1.7, leafM: 0.95 };
+
 /** Lay bays across [x0, x1]: doors and pilasters keep their widths, windows and blanks share the rest. */
 export function layoutBays(tokens: string[], x0: number, x1: number): Bay[] {
   const parsed = tokens.map(t => { const [k, w] = t.split(':'); return { k, w: w ? Number(w) : BAY_W[k] }; });
@@ -159,8 +162,9 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   const L = wall.lengthM, h = spec.heightM ?? 3.6;
   const half = Math.min(3.5, L / 2);
   // Photo metres to wall metres, then clamp to the wall and snap ends that registration error left
-  // just short of a corner (a 0.4 m sliver of plain building beside a shop is always wrong).
-  const sh = spec.shift ?? 0, SNAP = 0.6;
+  // just short of a corner. A strip too narrow for a door only ever shows a slice of the house's own window behind the
+  // shop (David's note e5fc0d82, "half-window", 0.7 m beside Brut de Mer).
+  const sh = spec.shift ?? 0, SNAP = STRIP.doorM;
   const [px0, px1] = spec.span ? [spec.span[0] + sh, spec.span[1] + sh] : [Math.max(0, Math.min(L - 2 * half, wall.alongM - half)), Math.min(L, Math.max(2 * half, wall.alongM + half))];
   const x0 = Math.max(0, px0) < SNAP ? 0 : Math.max(0, px0), x1 = L - Math.min(L, px1) < SNAP ? L : Math.min(L, px1);
   const frame = spec.frame, wallHex = spec.wall ?? frame, plinth = spec.plinth ?? frame;
@@ -177,6 +181,15 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   const fascia = spec.fascia === false ? null : (spec.fascia ?? frame);
   const signText = spec.text ?? spec.name, letters = spec.letters ?? contrast(fascia ?? wallHex);
   const pad = 0.15;
+  // A strip a door does fit in is the way up to the homes above: the shop's timber runs on over it with one whole door,
+  // where the house's own window grid was cut off by the shop's edge.
+  for (const [a, b] of [[0, x0], [x1, L]] as const) {
+    const w = b - a, mid = (a + b) / 2, half = Math.min(STRIP.leafM, w - 0.16) / 2, top = Math.min(2.3, h - 0.5);
+    if (w < STRIP.doorM || w > STRIP.maxM || spec.facade) continue;
+    boxes.push({ x0: a, x1: b, z0: 0, z1: h, out0: 0, out1: WALL, hex: wallHex },
+      { x0: mid - half, x1: mid + half, z0: 0, z1: top, out0: WALL, out1: WALL + 0.03, hex: INK },
+      { x0: mid - half, x1: mid + half, z0: top + 0.08, z1: Math.min(h - 0.12, top + 0.55), out0: WALL, out1: WALL + 0.01, hex: GLASS });
+  }
   if (fascia) boxes.push({ x0: x0 + 0.05, x1: x1 - 0.05, z0: fz0, z1: h - 0.05, out0: WALL, out1: OUT + 0.06, hex: fascia });
   const signOut = fascia ? OUT + 0.06 : WALL;
   const logoR = spec.logo ? fasciaH * 0.48 : 0, logoAt = spec.logo?.at ?? 'left';
@@ -344,8 +357,9 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   const aHex = spec.awningHex ?? frame, aZ = openTop + 0.05, aLetters = spec.awningText?.letters ?? contrast(aHex);
   const awningAt = (ax0: number, ax1: number, label?: string) => { switch (spec.awning ?? 'none') {
     case 'flat':
-      extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.5, aZ - 0.5], [1.5, aZ - 0.75]], hex: aHex });
-      if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.72, aZ - 0.53).map(r => ({ ...r, out0: 1.5, out1: 1.515, hex: aLetters, face: true })));
+      // Kept shallow, so the glass under it still shows (note 9d50c356: "awning too low, heavy, no name").
+      extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.15, aZ - 0.3], [1.15, aZ - 0.56]], hex: aHex });
+      if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.52, aZ - 0.34).map(r => ({ ...r, out0: 1.15, out1: 1.165, hex: aLetters, face: true })));
       break;
     case 'box':
       // A shallow box with a lettered front face, level with the wall line above the glass.
@@ -372,8 +386,10 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
       break;
     }
   } };
+  // The name on the glass hangs behind the awning's drop: a front with no board says it on the drop instead.
+  const mute = !signText && !spec.awningText && !spec.banner?.text && !(spec.signs ?? []).some(q => q.z[1] > aZ + 0.1) ? spec.name.toUpperCase() : undefined;
   if (spec.awningSegments) for (const seg of spec.awningSegments) awningAt(Math.max(x0, seg.x[0] + sh), Math.min(x1, seg.x[1] + sh), seg.text);
-  else awningAt(...(spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] as const : [x0 + 0.1, x1 - 0.1] as const), spec.awningText?.text);
+  else awningAt(...(spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] as const : [x0 + 0.1, x1 - 0.1] as const), spec.awningText?.text ?? mute);
   // Projecting sign at the end away from the door.
   const sAt = (spec.signAt ?? (door === 'right' ? 'left' : 'right')) === 'left' ? x0 + 0.25 : x1 - 0.25, sHex = spec.signHex ?? (fascia ?? frame);
   switch (spec.sign ?? 'none') {

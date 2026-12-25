@@ -49,8 +49,8 @@ function word(f: Front, s: string, t: number, y: number, h: number, w: number, o
 function south(b: BuildingTools) {
   const f = new Front(b, TIP, SE), L = f.len, rooms: {h: Hole; open: 0 | 1 | 2}[] = [], opened: Record<string, 1 | 2> = {'4-7': 2, '1-6': 1, '3-6': 1, '0-7': 2, '6-7': 2, '6-6': 1, '3-2': 2, '5-2': 2, '6-2': 1, '2-2': 1, '9-2': 1, '14-2': 1, '15-2': 1, '11-1': 1, '16-1': 2, '11-3': 2, '12-3': 1, '8-0': 2};
   for (let k = 0; k < 8; k++) for (let n = 0; n < 21; n++) { const t = 22.7 + n * PITCH + stepOf(n, k); if (k > 3 && n > 6 || n === 7 && k > 2 || k === 0 && n > 16) continue; if (t < SOUTH_STEP && t + ROOM > SOUTH_STEP) continue; rooms.push({h: room(t, k), open: opened[`${n}-${k}`] ?? 0}); }
-  const west = [0, 1, 2, 3, 4, 5].flatMap(k => curtain(0.3, 22.2, F(k) + 0.1, F(k + 1) - 0.1)), high = [span(0.3, 7.9, F(6) + 0.1, 31.75), ...curtain(8.1, 10.7, F(6) + 0.1, F(7) - 0.1)], strips = curtain(81.2, L - 0.3, F(0) + 0.1, F(1) - 0.1, 7), low = curtain(0.3, 66.2, 0.9, 7.2, 8.4), shop = curtain(66.4, L - 0.3, 4.1, 7.2, 7.5), deck = span(19.1, 22.2, F(6) + 0.1, 30.5);
-  slabWall(f, [[0, 0], [L, 0], [L, LOW], [SOUTH_STEP, LOW], [SOUTH_STEP, TALL], [0, TALL]], [...rooms.map(r => r.h), ...west, ...high, ...strips, ...low, ...shop, deck], GREY, 0.28);
+  const west = [0, 1, 2, 3, 4, 5].flatMap(k => curtain(0.3, 22.2, F(k) + 0.1, F(k + 1) - 0.1)), high = [span(0.3, 7.9, F(6) + 0.1, 31.75), ...curtain(8.1, 10.7, F(6) + 0.1, F(7) - 0.1)], strips = curtain(81.2, L - 0.3, F(0) + 0.1, F(1) - 0.1, 7), low = curtain(0.3, 66.2, 0.9, 7.2, 8.4), shop = curtain(66.4, L - 0.3, 4.1, 7.2, 7.5), deck = span(19.1, 22.2, F(6) + 0.1, 30.5), gates = [span(70.2, 74.9, 0.3, 3.2), span(80.3, 85, 0.3, 3.2)];
+  slabWall(f, [[0, 0], [L, 0], [L, LOW], [SOUTH_STEP, LOW], [SOUTH_STEP, TALL], [0, TALL]], [...rooms.map(r => r.h), ...west, ...high, ...strips, ...low, ...shop, deck, ...gates], GREY, 0.28);
   for (const r of rooms) roomWindow(f, r.h, r.open); glazed(f, west, 1.02); glazed(f, high.slice(1), 1.02); glazed(f, strips, 0.86); glazed(f, low, 1.53, [4.05], 0.08); glazed(f, shop, 1.53);
   floors(f, 0, SOUTH_STEP, [0, 1, 2, 3, 4, 5, 6], SASH); floors(f, 8, SOUTH_STEP, [7, 8], SASH); floors(f, SOUTH_STEP + 0.02, L, [0, 1, 2, 3, 4], SASH); cap(f, 0, SOUTH_STEP, TALL, GREY); cap(f, SOUTH_STEP, L, LOW, GREY);
   // glass corner of the garden under the roof, its timber trusses close behind the panes
@@ -59,7 +59,7 @@ function south(b: BuildingTools) {
   vent(f, 3.6, 6); vent(f, 10.05, 6); for (const [a, e] of [[15.4, 17.1]]) f.box(a, e, F(6) + 0.2, 30.6, 0, 0.05, PALE);
   // the open deck: a pale frame with timber inside
   f.surround(deck, SIGN, 0.16, 0.12); f.face(rect(19.1, 22.2, F(6) + 0.1, 30.5), [], -0.27, 'dark'); f.box(19.1, 19.9, F(6) + 0.1, 30.5, -0.27, -0.06, TIMBER); f.box(19.9, 22.2, 28.9, 30.5, -0.27, -0.1, TIMBER); f.box(20.2, 22.1, F(6) + 0.1, 26.1, -0.1, -0.05, PALE);
-  for (const [a, e] of [[83.4, 84.3], [86.0, 87.0], [89.4, 91.2]]) panel(f, a, e, 0, GREY); for (const [a, e, y] of [[70.2, 74.9, 3.2], [80.3, 85, 3.2], [86.8, 87.9, 3.0], [89.4, 90.5, 3.0]]) { f.box(a, e, 0.4, y, 0, 0.06, SASH); if (e - a > 2) for (let t = a + 0.15; t < e - 1; t += 1.12) f.box(t, t + 1.02, 0.6, y - 0.1, 0.06, 0.12, a > 80 ? 'glass' : 'dark'); }
+  for (const [a, e] of [[83.4, 84.3], [86.0, 87.0], [89.4, 91.2]]) panel(f, a, e, 0, GREY); for (const [a, e, y] of [[86.8, 87.9, 3.0], [89.4, 90.5, 3.0]]) f.box(a, e, 0.4, y, 0, 0.06, SASH); gates.forEach((h, i) => f.glaze(h, {frame: SASH, glass: i ? 'glass' : 'dark', depth: 0.2, lights: 4, bar: 0.08, rail: true}));
   strip(f, 66.3, L, 3.85, 4.0, 0, 0.12, SASH, true); word(f, 'HOTEL JAKARTA', 89.6, 5.9, 0.75, 9, -0.16);
 }
 /** Diagonal timbers of the garden roof, seen through the glass corner. */

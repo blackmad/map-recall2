@@ -17,13 +17,7 @@ export type RoomSlot = {
   /** The shop's door: its leaf's distance behind the front, and the slant of the building's walls beside it (fit.ts). */ door?: { recess: number; tl: number; tr: number };
 };
 
-type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-/** On for everyone since 2026-12-22 (David: every shop); `?roomKit=0` (ROOM_KIT=0) draws the triangle rooms of before. */
-export function roomKitOn(): boolean {
-  const g = globalThis as G;
-  if (typeof g.__canalRecallRoomKit === 'boolean') return g.__canalRecallRoomKit;
-  return !/[?&]roomKit=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_KIT !== '0';
-}
+type G = { location?: { search?: string } };
 /**
  * `?roomKit=all` (measuring, scripts/room-kit/cost.mjs): every shop takes one of the kit's trades, whatever it sells, and no
  * rooms chunk is built: the load and the drawing of a city whose trades are all in the kit, before they are made.
@@ -38,7 +32,7 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   brownBar: 'brownBar', cocktailBar: 'cocktailBar', queerBar: 'queerBar',
   boutique: 'boutique', clothes: 'boutique', thrift: 'secondHand', lingerie: 'lingerie', kidsClothes: 'kids', bestseller: 'boutique', zeeman: 'discount', episode: 'boutique', simonMeijssen: 'bakery', leather: 'boutique',
   hairdresser: 'hairdresser', kinki: 'hairdresser', beautySalon: 'beautySalon', cosmetics: 'beautySalon', rituals: 'beautySalon',
-  office: 'office', telecom: 'office', practice: 'practice', famHealth: 'practice', dentalClinic: 'dental', hotel: 'hotel',
+  office: 'office', telecom: 'telecom', practice: 'practice', famHealth: 'practice', dentalClinic: 'dental', hotel: 'hotel',
   bakery: 'bakery', bbrood: 'bakery', vlaamschBrood: 'bakery', simonLevelt: 'deli', turkishBakery: 'pastryShop', chocolatier: 'pastryShop', donuts: 'pastryShop', cheese: 'cheeseShop', henriWillig: 'cheeseShop', amsterdamCheese: 'cheeseShop', zuivelhoeve: 'cheeseShop',
   butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'nutShop', stach: 'deli', wineShop: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
   minimarket: 'grocery', ah: 'grocery', jumbo: 'grocery', dirk: 'grocery', lidl: 'grocery', aldi: 'grocery', vomar: 'grocery', spar: 'grocery', supermarket: 'grocery', organic: 'grocery', toko: 'toko', greengrocer: 'greengrocer',
@@ -47,7 +41,7 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   souvenir: 'souvenir', toyShop: 'toys', toys: 'toys', daycare: 'daycare', books: 'books', stationery: 'cards', bruna: 'cards', primera: 'cards', recordShop: 'records', musicStore: 'records',
   famGoods: 'variety', variety: 'variety', hema: 'department', action: 'discount', blokker: 'housewares',
   furnishing: 'furniture', homeShop: 'furniture', leenBakker: 'furniture', jysk: 'furniture', kwantum: 'furniture', carpet: 'furniture', bedroom: 'bedroom', lighting: 'lighting', hardware: 'hardware', locksmith: 'hardware', heating: 'hardware', laundry: 'laundry',
-  jeweller: 'jeweller', luggage: 'bags', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'phone', odido: 'phone', electronics: 'electronics', appliance: 'electronics', gallery: 'gallery', casino: 'arcade',
+  jeweller: 'jeweller', luggage: 'bags', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'telecom', odido: 'telecom', electronics: 'electronics', appliance: 'electronics', gallery: 'gallery', casino: 'arcade',
   bike: 'bikes', garage: 'garage', fitness: 'gym', yoga: 'gym', florist: 'florist', petShop: 'petShop', petshop: 'petShop', veterinary: 'practice', exchange: 'office', moneyTransfer: 'office',
   apotheek: 'pharmacy', benu: 'pharmacy', serviceApotheek: 'pharmacy', drugstore: 'drugstore', kruidvat: 'drugstore', etos: 'drugstore', hb: 'drugstore', vanharen: 'shoes', tailor: 'tailor', tattoo: 'tattoo',
   coffeeshop: 'coffeeshop', smartshop: 'smartshop', tobacco: 'tobacco', cigo: 'tobacco', vape: 'tobacco', redLight: 'redLight', erotic: 'boutique', vacant: 'vacant',
@@ -116,7 +110,10 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
       const from = last ? Math.max(...run.map(q => q.c[1])) : 0, gap = last ? b.c[0] - from : 0;
       if (gap > ROOM_MERGE_GAP_M && !(gap <= BAY_MERGE_GAP_M && b.s.id.endsWith(':bay') && oneShopOn() && !slots.some(o => {
         // Another shop's bay between the two: the room can't run past it.
-        if (o.id !== b.s.id || o.key === b.s.key || o.e.nx * e.nx + o.e.ny * e.ny < 0.9 || Math.abs((o.e.x0 - e.x0) * e.nx + (o.e.y0 - e.y0) * e.ny) > 1) return false;
+        if (o.id !== b.s.id || o.e.nx * e.nx + o.e.ny * e.ny < 0.9) return false;
+        // ...nor through its own entrances where they stand further back than a step (HEMA, Ferdinand Bolstraat 93: 1.5 m).
+        const out = (o.e.x0 - e.x0) * e.nx + (o.e.y0 - e.y0) * e.ny;
+        if (o.key === b.s.key ? out >= -BAY_STEP_M : Math.abs(out) > 1) return false;
         const m = along(o, (o.c0 + o.c1) / 2); return m > from && m < b.c[0];
       }))) flush();
       run.push(b);

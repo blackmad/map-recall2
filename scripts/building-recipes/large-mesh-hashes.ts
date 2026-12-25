@@ -9,6 +9,7 @@
  *
  * Compares against scripts/building-recipes/large-mesh-golden.json (--write records it).
  */
+import {largeRetailHooks} from './large-retail-shops.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import {validateLargeIntent} from '../../src/canalRecall/buildingRecipe/largeIntent.ts';
@@ -26,7 +27,7 @@ const hashes: Record<string, string> = {};
 for (const id of ids) {
   const intent = validateLargeIntent(JSON.parse(fs.readFileSync(path.join(HOUSES, id, 'intent.json'), 'utf8')));
   const facts = JSON.parse(fs.readFileSync(path.join(HOUSES, id, 'facts.json'), 'utf8'));
-  const built = compileLargeBuilding(intent, facts, {budget: 1e9});
+  const built = compileLargeBuilding(intent, facts, {budget: 1e9, ...largeRetailHooks(intent)});
   hashes[id] = meshHashOf(built.group);
 }
 const golden: Record<string, string> = fs.existsSync(GOLDEN) ? JSON.parse(fs.readFileSync(GOLDEN, 'utf8')) : {};

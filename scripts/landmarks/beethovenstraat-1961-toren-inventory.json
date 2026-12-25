@@ -1,0 +1,303 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-1961-toren",
+ "pand": "0363100012110980",
+ "brief": "scripts/landmarks/beethovenstraat-1961-toren-brief.md",
+ "signature": [
+  "wings",
+  "white-lines",
+  "white-balconies",
+  "corner-loggias"
+ ],
+ "walls": [
+  {
+   "tag": "w01-250",
+   "bearing": 250,
+   "lengthM": 14.9,
+   "centre": [
+    4.8775625,
+    52.3419755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01111",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "wings",
+     "kind": "other",
+     "where": "three wings, one lower than the others",
+     "approxSizeM": [
+      13.3,
+      28
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "two blocks"
+    },
+    {
+     "id": "white-lines",
+     "kind": "other",
+     "where": "white line over every floor",
+     "approxSizeM": [
+      13,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "slabs"
+    },
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies near the corners",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "balcony()"
+    },
+    {
+     "id": "corner-loggias",
+     "kind": "other",
+     "where": "sunken balconies with bar rails",
+     "approxSizeM": [
+      3.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "openings 1.1 m deep"
+    }
+   ]
+  },
+  {
+   "tag": "w02-70",
+   "bearing": 70,
+   "lengthM": 14.6,
+   "centre": [
+    4.877746,
+    52.3420155
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001163_pano_0000_002276",
+   "capturedAt": "2019-05-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-70",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-323",
+   "bearing": 323,
+   "lengthM": 14.4,
+   "centre": [
+    4.877678,
+    52.342174
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01120",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-323",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-160",
+   "bearing": 160,
+   "lengthM": 13.2,
+   "centre": [
+    4.877692,
+    52.3419335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01103",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-143",
+   "bearing": 143,
+   "lengthM": 12.1,
+   "centre": [
+    4.8777795,
+    52.34211
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01098",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-143",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-176",
+   "bearing": 176,
+   "lengthM": 11.9,
+   "centre": [
+    4.877437,
+    52.3420335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01106",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-176",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-53",
+   "bearing": 53,
+   "lengthM": 9.8,
+   "centre": [
+    4.877806,
+    52.342178
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001163_pano_0000_002280",
+   "capturedAt": "2019-05-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-53",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-267",
+   "bearing": 267,
+   "lengthM": 9.8,
+   "centre": [
+    4.8773455,
+    52.342073
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01116",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-357",
+   "bearing": 357,
+   "lengthM": 8.3,
+   "centre": [
+    4.87749,
+    52.3421215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w10-356",
+   "bearing": 356,
+   "lengthM": 6,
+   "centre": [
+    4.877385,
+    52.342119
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

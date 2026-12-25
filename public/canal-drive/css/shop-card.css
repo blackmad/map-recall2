@@ -47,7 +47,7 @@
 .shop-card-links a:hover { background: rgba(31, 28, 23, .085); }
 .shop-card-links a.primary { background: #e39a5c; border-color: #b96f33; }
 .shop-card-links a.primary:hover { background: #eaa76d; }
-.shop-card a:focus-visible, .shop-card button:focus-visible { outline: 2px solid #0b3a8c; outline-offset: 2px; }
+.shop-card a:focus-visible, .shop-card button:focus-visible { outline: 2px solid var(--enamel); outline-offset: 2px; }
 .shop-card-held { margin-top: 8px !important; font-size: 12px; color: var(--day-ink-muted, #5f584d); }
 .shop-card-building { margin-top: 10px; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
 .shop-card-building button {
@@ -60,7 +60,7 @@
 .shop-card-building.open button { display: block; }
 .shop-card-building.open .shop-card-building-label::after { content: ' ▾'; }
 .shop-card-building.open .shop-card-building-text { display: block; margin-top: 4px; white-space: normal; }
-.shop-card-building a { display: inline-flex; align-items: center; min-height: 36px; color: #0b3a8c; font-size: 13px; }
+.shop-card-building a { display: inline-flex; align-items: center; min-height: 36px; color: var(--enamel); font-size: 13px; }
 /* A phone: every target 44 px, links two to a row. */
 .shop-card.compact { padding: 12px 14px 8px; }
 .shop-card.compact .shop-card-name { font-size: 20px; }

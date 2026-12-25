@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-boogtrappen",
+ "pand": "0363100012144661",
+ "brief": "scripts/landmarks/bolstraat-1986-boogtrappen-brief.md",
+ "signature": [
+  "arched-stairs",
+  "two-bricks",
+  "long-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-169",
+   "bearing": 169,
+   "lengthM": 17.6,
+   "centre": [
+    4.8921205,
+    52.3495155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-349",
+   "bearing": 349,
+   "lengthM": 6.9,
+   "centre": [
+    4.892158,
+    52.349641
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00089",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-stairs",
+     "kind": "other",
+     "where": "tall stair glass under a round arched cap",
+     "approxSizeM": [
+      2.1,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "opening and extrude()"
+    },
+    {
+     "id": "two-bricks",
+     "kind": "other",
+     "where": "darker brick on the lower floors",
+     "approxSizeM": [
+      17,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "second wall colour"
+    },
+    {
+     "id": "long-windows",
+     "kind": "other",
+     "where": "rows of wide windows on the second floor",
+     "approxSizeM": [
+      6.8,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00089",
+     "how": "openings"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

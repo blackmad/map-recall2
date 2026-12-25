@@ -19,6 +19,7 @@ import { presetOpenings, type OpeningRow, type Openings } from './facadeOpenings
 import { C19_HEAD } from './bayTextures.js';
 import type { FacadeStyle } from './genericFacades.js';
 import { pilasterHex } from './look/pilasterTone.js';
+import { CLEAR_WINDOWS, rowClearGlass } from './look/clearWindows.js';
 import { pilasterRunXs } from './shopVerticals.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { HEAD, headGrammarOf, headPieces, headRise, type HeadGrammar } from './houseLine/headGrammar.js';
@@ -88,7 +89,7 @@ function gridSpans(c: ExtraContext, s: number): Span[] {
   const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
   for (let i = 0; i < l.bays; i++) {
-    const row: OpeningRow | null = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
+    const row: OpeningRow | null = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront || (c.postwarFront?.ground && c.streetSide) ? null : o.ground;
     if (!row) continue;
     const z = s >= 0 ? storeyZ(c, s) : c.base, h = s >= 0 ? l.storeyM : l.groundM;
     // House rows: a stated window share (houseLine/rowSeries.ts ROW_TYPE_LOOK) widens the upper windows to that share of
@@ -99,11 +100,13 @@ function gridSpans(c: ExtraContext, s: number): Span[] {
   return out;
 }
 /** A pilaster's width, the least it narrows to, how far its capital stands out each side, and its distance to a window (m). */
-const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
+const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_MIN_STATED_M = 0.11, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
 /**
  * The pilaster at `x` along the wall: 0.42 m wide, narrowed to the brick the upper windows leave beside it. Its full
  * width reached their glass on 32 of 445 walls of four centre tiles and the whole pilaster was dropped, one end of the
- * front without its partner. Null under 0.2 m of brick.
+ * front without its partner. Null under 0.2 m of brick; one the monument register states stands down to 0.11 m, the
+ * width of one brick's head, because a slim one is nearer the truth than none (six windows on a 6.4 m front leave 0.18 m
+ * beside the last; the Schatkamer on the Haarlemmerdijk has 0.145 m of brick before its first window).
  */
 export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: number; cap: number } | null {
   const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
@@ -113,7 +116,7 @@ export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: numbe
   }
   if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
   const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
-  return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+  return b1 - b0 >= (c.registerForce?.includes('corner-pilasters') ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
 }
 /** The frame width a widened row window keeps inside its share (m). */
 const ROW_FRAME_M = 0.07;
@@ -388,9 +391,11 @@ export function sashGrid(n: number, w: number, h: number): [number, number] {
   }
   return best;
 }
+/** What hangs behind one window of a house: two numbers that stay with it. */
+const windowDice = (c: ExtraContext, row: number, x: number): [number, number] => [hash01(`${c.id}:hang:${row}:${x.toFixed(1)}`), hash01(`${c.id}:hang2:${row}:${x.toFixed(1)}`)];
 type SashPiece = { x0: number; x1: number; z0: number; z1: number; out: number; hex: string };
 /** One window's joinery as flat pieces (wall metres): glass, the white frame ring, then the kind's bars. */
-export function rowSashPieces(g: { kind: string; frameM: number; barM: number; panes?: number }, x0: number, x1: number, z0: number, z1: number): SashPiece[] {
+export function rowSashPieces(g: { kind: string; frameM: number; barM: number; panes?: number }, x0: number, x1: number, z0: number, z1: number, dice?: readonly [number, number]): SashPiece[] {
   const w = x1 - x0, h = z1 - z0, F = Math.min(g.frameM, w * 0.2, h * 0.12), B = g.barM;
   if (w < 0.3 || h < 0.4) return [];
   const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out: SashPiece[] = [];
@@ -399,7 +404,8 @@ export function rowSashPieces(g: { kind: string; frameM: number; barM: number; p
   const vbar = (x: number, b0: number, b1: number) => piece(x - B / 2, x + B / 2, b0, b1);
   const hbar = (z: number, wide = 1) => piece(gx0, gx1, z - B * wide / 2, z + B * wide / 2);
   const split = gz1 - (gz1 - gz0) * 0.29;
-  glass(split, gz1, ROW_GLASS.light); glass(gz0, split, ROW_GLASS.pane);
+  if (dice) out.push(...rowClearGlass(gx0, gx1, gz0, split, gz1, ...dice).map(p => ({ ...p, out: ROW_SASH_OUT.glass })));
+  else { glass(split, gz1, ROW_GLASS.light); glass(gz0, split, ROW_GLASS.pane); }
   // The frame ring: head, sill rail, jambs.
   piece(x0, x1, gz1, z1); piece(x0, x1, z0, gz0); piece(x0, gx0, gz0, gz1); piece(gx1, x1, gz0, gz1);
   const gw = gx1 - gx0, gh = gz1 - gz0, mid = (gx0 + gx1) / 2;
@@ -980,21 +986,25 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
 /** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
 /** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
 const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
+/** Whether a band up to z1 lies under the drawn wall, inside the lower building against it (Moychay, pand 12174079: a sill
+ *  course at 4.0 m on walls that start at 4.3 m). */
+const underWall = (c: ExtraContext, z1: number) => c.wallFootZ !== undefined && z1 <= c.wallFootZ;
 /** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
  *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor:
  *  none, so callers count floors on the run, never this house's own storeys (one fewer dropped the top band). */
 function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
-  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5 || underWall(c, z1)) return;
   const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
   for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
   else rowBand(c, s, holes, z0, z1, out, hex);
 }
-function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
+export function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
   const openings = wallOpeningRects(c);
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;
   const [bz0, bz1] = fit, m = 0.02;
+  if (underWall(c, bz1)) return;
   const cutHoles: Array<readonly [number, number, number, number]> = [];
   for (const o of openings) {
     if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
@@ -1115,8 +1125,11 @@ export const ROW_COMPONENTS: readonly WallComponent[] = [
     if (!c.rowDress?.windowShare) return;
     for (let k = 0; k < Math.min(6, c.layout.storeys); k++) for (const w of windowSpans(c, k)) {
       const l = w.x - w.hw, r = w.x + w.hw, zt = w.z1 - (w.z1 - w.z0) * 0.29, F = ROW_TYPE_GLASS.frame;
-      s.wallQuad(c.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
-      s.wallQuad(c.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
+      if (CLEAR_WINDOWS) for (const g of rowClearGlass(l, r, w.z0, zt, w.z1, ...windowDice(c, k, w.x))) s.strip(c.f, g.x0, g.x1, 0.012, g.z0, g.z1, g.hex);
+      else {
+        s.wallQuad(c.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
+        s.wallQuad(c.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
+      }
       // The frame: jambs and head round the opening (the frame share of the type's window width), the sill below.
       const fo = F - ROW_FRAME_M;
       s.strip(c.f, l - ROW_FRAME_M, l + fo, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE);
@@ -1199,7 +1212,7 @@ export const ROW_COMPONENTS: readonly WallComponent[] = [
     // painted cell's dark glass and thin outline.
     const g = c.rowDress?.glazing;
     if (!g) return;
-    for (const w of rowWindowsOf(c)) for (const p of rowSashPieces(g, w.x0, w.x1, w.z0, w.z1)) s.wallQuad(c.f, [[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1]], p.out, p.hex);
+    for (const w of rowWindowsOf(c)) for (const p of rowSashPieces(g, w.x0, w.x1, w.z0, w.z1, CLEAR_WINDOWS ? windowDice(c, Math.round(w.z0 * 10), w.x0) : undefined)) s.wallQuad(c.f, [[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1]], p.out, p.hex);
   } },
   { id: 'row-shopfront', styles: ['canal', 'c19', 'school'], p: 0, wide: true, street: true, group: 'shopfront', build: (c, s) => {
     // A stated single shopfront (ground.shopUnits 1; Weteringschans 168042 "a black-framed shopfront with a patterned glass

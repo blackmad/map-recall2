@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-irenestraat",
+ "pand": "0363100012092384",
+ "brief": "scripts/landmarks/modern-irenestraat-brief.md",
+ "signature": [
+  "leaf-roof",
+  "glass-wall",
+  "slatted-hall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 79.8,
+   "centre": [
+    4.8756641,
+    52.3416353
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00516",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "leaf-roof",
+     "kind": "other",
+     "where": "roof edge of bent metal leaves",
+     "approxSizeM": [
+      80,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "solid()"
+    },
+    {
+     "id": "glass-wall",
+     "kind": "other",
+     "where": "glass walls of three floors",
+     "approxSizeM": [
+      42,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "openings"
+    },
+    {
+     "id": "slatted-hall",
+     "kind": "other",
+     "where": "brown slatted hall over the entrance",
+     "approxSizeM": [
+      16.7,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 59,
+   "centre": [
+    4.8755563,
+    52.3411929
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00138",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      59,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 36.8,
+   "centre": [
+    4.8750965,
+    52.3414478
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 33.9,
+   "centre": [
+    4.8759735,
+    52.3413613
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00446",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      33.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-177",
+   "bearing": 177,
+   "lengthM": 20.8,
+   "centre": [
+    4.8761107,
+    52.3415192
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002918_pano_0013_000117",
+   "capturedAt": "2023-01-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      20.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 14.8,
+   "centre": [
+    4.8762559,
+    52.3415913
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00439",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-267",
+   "bearing": 267,
+   "lengthM": 8.1,
+   "centre": [
+    4.8751204,
+    52.3412128
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_01158",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00516",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

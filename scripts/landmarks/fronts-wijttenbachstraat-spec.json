@@ -1,0 +1,32 @@
+{
+ "id": "fronts-wijttenbachstraat",
+ "name": "Oost and Centre: flats of 1978 with white window strips, half-round balconies and brick stair towers",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1978,
+ "surveyedSource": "BAG pand 0363100012143012 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012143012 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d5f54",
+  "stone": "#e2dfd7",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "concrete": "#b9bab6",
+  "red": "#8c3a34"
+ },
+ "attribution": {
+  "title": "Oost and Centre: flats of 1978 with white window strips, half-round balconies and brick stair towers",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

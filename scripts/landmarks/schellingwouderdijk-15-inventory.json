@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-15",
+ "pand": "0363100012165252",
+ "brief": "scripts/landmarks/schellingwouderdijk-15-brief.md",
+ "signature": [
+  "white-brick-row",
+  "pyramid-roof",
+  "black-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 10,
+   "centre": [
+    4.9646225,
+    52.383127
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00084",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-138",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00088",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-318",
+   "bearing": 318,
+   "lengthM": 10,
+   "centre": [
+    4.9645625,
+    52.383167
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00093",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-318",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00088",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-228",
+   "bearing": 228,
+   "lengthM": 6,
+   "centre": [
+    4.964538,
+    52.383117
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00088",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-brick-row",
+     "kind": "other",
+     "where": "three white-brick fronts between brown piers with balconies",
+     "approxSizeM": [
+      19.7,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00088",
+     "how": "body(), extrudes and balcony()"
+    },
+    {
+     "id": "pyramid-roof",
+     "kind": "other",
+     "where": "small brick shop house under a pyramid roof",
+     "approxSizeM": [
+      6.6,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00088",
+     "how": "pitched() across"
+    },
+    {
+     "id": "black-gable",
+     "kind": "other",
+     "where": "black shingled gable with a square top",
+     "approxSizeM": [
+      6.2,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00088",
+     "how": "steep() and extrudes"
+    }
+   ]
+  },
+  {
+   "tag": "w04-48",
+   "bearing": 48,
+   "lengthM": 6,
+   "centre": [
+    4.964647,
+    52.383177
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

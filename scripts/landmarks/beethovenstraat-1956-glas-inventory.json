@@ -1,0 +1,234 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-1956-glas",
+ "pand": "0363100012076754",
+ "brief": "scripts/landmarks/beethovenstraat-1956-glas-brief.md",
+ "signature": [
+  "bays",
+  "rail-balconies",
+  "cream-panel",
+  "copper-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 39.1,
+   "centre": [
+    4.8775805,
+    52.343023
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01146",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      39.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 15.6,
+   "centre": [
+    4.8777445,
+    52.34316
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01168",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays",
+     "kind": "other",
+     "where": "glass bays with grey panels between white posts",
+     "approxSizeM": [
+      3.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "openings, panels and slabs"
+    },
+    {
+     "id": "rail-balconies",
+     "kind": "other",
+     "where": "balconies with dark bars and a roof on top",
+     "approxSizeM": [
+      2.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "balcony() and slab"
+    },
+    {
+     "id": "cream-panel",
+     "kind": "other",
+     "where": "cream plaster on the street end",
+     "approxSizeM": [
+      5,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "boards"
+    },
+    {
+     "id": "copper-doors",
+     "kind": "other",
+     "where": "red-brown garage doors",
+     "approxSizeM": [
+      3.5,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "openings with a coloured back"
+    }
+   ]
+  },
+  {
+   "tag": "w03-357",
+   "bearing": 357,
+   "lengthM": 15.4,
+   "centre": [
+    4.877485,
+    52.34315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01163",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-357",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 11.9,
+   "centre": [
+    4.8772135,
+    52.3430855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00987",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 11.9,
+   "centre": [
+    4.8778645,
+    52.3431105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-357",
+   "bearing": 357,
+   "lengthM": 9,
+   "centre": [
+    4.877274,
+    52.3431415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01161",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-357",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-178",
+   "bearing": 178,
+   "lengthM": 4.7,
+   "centre": [
+    4.8772535,
+    52.343033
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_14-53-32_01151",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-178",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_14-53-32_01168",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

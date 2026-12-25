@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-west-trappen",
+ "pand": "0363100012132645",
+ "brief": "scripts/landmarks/beethovenstraat-west-trappen-brief.md",
+ "signature": [
+  "stair-glass",
+  "white-balconies",
+  "ribbons",
+  "eave",
+  "deck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 44.4,
+   "centre": [
+    4.8759015,
+    52.3438095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00764",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      1.9,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "one tall opening with bars"
+    },
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies either side of the stairs",
+     "approxSizeM": [
+      2.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "balcony()"
+    },
+    {
+     "id": "ribbons",
+     "kind": "other",
+     "where": "wide windows in rows",
+     "approxSizeM": [
+      3.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "openings"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "flat roof standing far out",
+     "approxSizeM": [
+      45,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "slabs"
+    },
+    {
+     "id": "deck",
+     "kind": "other",
+     "where": "low deck of garages along the garden",
+     "approxSizeM": [
+      55,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "separate low block"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 44.2,
+   "centre": [
+    4.875913,
+    52.3436745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00693",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      44.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-88",
+   "bearing": 88,
+   "lengthM": 15,
+   "centre": [
+    4.876232,
+    52.3437545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00823",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-88",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00764",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

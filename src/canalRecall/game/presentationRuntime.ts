@@ -1310,10 +1310,7 @@ export class GamePresentationRuntime {
     if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
-    if (free) {
-      this._renderFreeRideMarkers();
-      this._placeFreeRideBar();
-    }
+    if (free) this._renderFreeRideMarkers();
     this._renderLandmarkNotice();
     this._renderNeighborhoodNotice();
     this._renderZoomBadge();

@@ -1,0 +1,32 @@
+{
+ "id": "nieuwendammerdijk-begin-zuid-4",
+ "name": "Nieuwendammerdijk: the grey barn and two low houses",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1930,
+ "surveyedSource": "BAG pand 0363100012153733 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012153733, 0363100012158838, 0363100012159673 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#5b4e47",
+  "pink": "#a9acab",
+  "blue": "#8794a0"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: the grey barn and two low houses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Three BAG panden in three separate volumes, 0.8 to 33 m apart (footprints file; panoramas of 2025-09-24)."
+}

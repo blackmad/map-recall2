@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-grachtenpand",
+ "pand": "0363100012181694",
+ "brief": "scripts/landmarks/sarphati-grachtenpand-brief.md",
+ "signature": [
+  "sash-windows",
+  "hoisting-dormer",
+  "mansard",
+  "door",
+  "white-rear"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 7.8,
+   "centre": [
+    4.9089445,
+    52.361082
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03497",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-162",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 7.5,
+   "centre": [
+    4.9088755,
+    52.3612105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02778",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sash-windows",
+     "kind": "other",
+     "where": "three bays of white sash windows",
+     "approxSizeM": [
+      1.44,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "openings"
+    },
+    {
+     "id": "hoisting-dormer",
+     "kind": "other",
+     "where": "white dormer with a hoisting beam between two round windows",
+     "approxSizeM": [
+      1.64,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "tier() and extrude()"
+    },
+    {
+     "id": "mansard",
+     "kind": "other",
+     "where": "slate mansard over a white cornice",
+     "approxSizeM": [
+      7.8,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "pitched()"
+    },
+    {
+     "id": "door",
+     "kind": "other",
+     "where": "tall entrance with a light over it",
+     "approxSizeM": [
+      1.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "opening"
+    },
+    {
+     "id": "white-rear",
+     "kind": "other",
+     "where": "white rear with sunken balconies",
+     "approxSizeM": [
+      7.8,
+      17.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02778",
+     "how": "tier() and balcony()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

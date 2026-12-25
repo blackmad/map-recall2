@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-14-12",
+ "pand": "0363100012233615",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "iron-balconies",
+  "french-windows",
+  "street-gables",
+  "white-hoist-dormers",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 209,
+   "lengthM": 18.0,
+   "centre": [
+    4.88208,
+    52.38675
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00087",
+   "capturedAt": "2025-09-29T07:28:20Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_09_29_07_20_07_00087",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "french-windows",
+     "kind": "other",
+     "where": "French windows left and right of the stair on every floor",
+     "approxSizeM": [
+      1.7,
+      2.4
+     ],
+     "seenIn": "2025_09_29_07_20_07_00087",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "curled brick gable with a round-headed window",
+     "approxSizeM": [
+      3.1,
+      3.0
+     ],
+     "seenIn": "2025_09_29_07_20_07_00087",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "2025_09_29_07_20_07_00087",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_29_07_20_07_00087",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

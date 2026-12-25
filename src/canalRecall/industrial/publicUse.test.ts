@@ -7,7 +7,7 @@ import path from 'node:path';
 import { isPublicUse, type PublicUseFacts } from './publicUse.ts';
 import type { IndustrialTable } from './industrialTable.ts';
 import { ORIGIN, meshBuildingFor, type Feature } from '../threeBuildingFeatures.ts';
-import { HOME_EXTRAS, roofExtras, wallExtras } from '../facadeExtras.ts';
+import { HOME_EXTRAS, ROOF_COMPONENTS, roofExtras, wallExtras } from '../facadeExtras.ts';
 import { ExtraSink, type ExtraContext } from '../facadeExtraCore.ts';
 
 const office: PublicUseFacts = { year: 1975, heightM: 14, minHeightM: 0, areaM2: 900, uses: { kantoorfunctie: 4000 }, dwelling: false };
@@ -64,6 +64,25 @@ test('no flower box, balcony or roof garden on an office, whatever its dice; a h
   assert.ok(house.has('flower-boxes') && house.has('roof-garden'), [...house].join());
   assert.deepEqual([...work].filter(id => HOME_EXTRAS.has(id)), []);
   assert.ok(work.has('ac-units'), 'the plant on the roof stays');
+});
+
+test('no lift shaft or air conditioning on a low house, whatever its dice, and a water tank on nothing', () => {
+  const on = (z: number, notHome = false) => new Set(Array.from({ length: 300 }, (_, i) => roofExtras({ id: `roof-${i}`, style: 'postwar', rect: { cx: 0, cy: 0, ux: 1, uy: 0, len: 9, wid: 7 }, z, wallHex: '#999999', ...(notHome ? { notHome: true } : {}) }, new ExtraSink(5000))).flat());
+  const low = on(8), tall = on(20);
+  assert.ok(!low.has('lift-housing') && !low.has('ac-units') && !low.has('water-tank'), [...low].join());
+  assert.ok(low.has('solar-panels') && low.has('skylights'), 'what a house does have stays');
+  assert.ok(tall.has('lift-housing') && tall.has('ac-units') && !tall.has('water-tank'));
+  assert.ok(on(8, true).has('ac-units') && !on(8, true).has('lift-housing'), 'an office of two storeys has plant but no lift shaft');
+});
+
+test('nothing on a roof sticks out over its edge, however small the roof', () => {
+  const out = new Set<string>();
+  for (const comp of ROOF_COMPONENTS) for (const [len, wid] of [[4.1, 4.1], [5, 9], [7, 4.5], [9, 7], [12, 30]]) for (let i = 0; i < 20; i++) {
+    const sink = new ExtraSink(5000);
+    comp.build({ id: `edge-${i}`, style: 'postwar', rect: { cx: 0, cy: 0, ux: 1, uy: 0, len, wid }, z: 20, wallHex: '#999999' }, sink, .5);
+    if (sink.tris.some(t => t.p.some(p => Math.abs(p[0]) > len / 2 + 1e-9 || Math.abs(p[1]) > wid / 2 + 1e-9))) out.add(comp.id);
+  }
+  assert.deepEqual([...out], []);
 });
 
 // Random ride of 2026-12-22, Ankerweg: the pieces of one office (`part:`, `passage:`, `tower:`) that start above the

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-huis-weteringplein",
+ "pand": "0363100012178427",
+ "brief": "scripts/landmarks/weteringschans-huis-weteringplein-brief.md",
+ "signature": [
+  "dark-shop",
+  "cornice",
+  "dormer",
+  "balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-166",
+   "bearing": 166,
+   "lengthM": 7,
+   "centre": [
+    4.8978675,
+    52.359567
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00415",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dark-shop",
+     "kind": "other",
+     "where": "dark painted shop front",
+     "approxSizeM": [
+      6.9,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00415",
+     "how": "tier()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white cornice",
+     "approxSizeM": [
+      7.2,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00415",
+     "how": "slabs"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "white dormer in the hipped roof",
+     "approxSizeM": [
+      1.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00415",
+     "how": "lidDormer()"
+    },
+    {
+     "id": "balcony",
+     "kind": "other",
+     "where": "small balcony over the door",
+     "approxSizeM": [
+      1.9,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00415",
+     "how": "balcony()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-345",
+   "bearing": 345,
+   "lengthM": 6.8,
+   "centre": [
+    4.8978355,
+    52.35964
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

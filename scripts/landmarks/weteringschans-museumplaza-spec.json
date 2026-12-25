@@ -1,0 +1,31 @@
+{
+ "id": "weteringschans-museumplaza",
+ "name": "Weteringschans: Museum Plaza, grey glass bays and a tower with a curved lid",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012171823 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171823 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8f7560",
+  "stone": "#7c837f",
+  "bronze": "#2b2d31",
+  "slate": "#5b5f60",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#8a918d",
+  "concrete": "#d9d7ce"
+ },
+ "attribution": {
+  "title": "Weteringschans: Museum Plaza, grey glass bays and a tower with a curved lid",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}
