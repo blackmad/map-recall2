@@ -12,13 +12,14 @@
  */
 import type { Houseboat, HouseboatKind } from './houseboats.js';
 import type { PackedShape } from './houseboatShape.js';
+import type { PackedWindows } from './houseboatWindows.js';
 
 export interface HouseboatColours { /** Cabin wall, as photographed (sRGB, brought to a common white). */ wall?: string; /** A ship's hull side. */ hull?: string }
-export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>>; /** Measured shapes (scripts/houseboat-kinds/shapes.ts, houseboatShape.ts). */ shapes?: Readonly<Record<string, PackedShape>>; /** The hull the photo from the water shows, where the aerial photo or the outline said another. */ forms?: Readonly<Record<string, HouseboatKind>> }
+export interface HouseboatLooks { looks: Readonly<Record<string, HouseboatColours>>; /** Measured shapes (scripts/houseboat-kinds/shapes.ts, houseboatShape.ts). */ shapes?: Readonly<Record<string, PackedShape>>; /** The hull the photo from the water shows, where the aerial photo or the outline said another. */ forms?: Readonly<Record<string, HouseboatKind>>; /** The openings a photo shows (scripts/houseboat-kinds/windows/, houseboatWindows.ts). */ windows?: Readonly<Record<string, PackedWindows>> }
 
 /** The boats with the colours and the shape read for them. */
 export function withLooks<B extends Houseboat>(boats: readonly B[], looks: HouseboatLooks | null | undefined): B[] {
-  return boats.map(b => { const colours = looks?.looks?.[b.id], shape = looks?.shapes?.[b.id], form = looks?.forms?.[b.id]; return colours || shape || form ? { ...b, ...(colours ? { colours } : {}), ...(shape ? { shape } : {}), ...(form ? { form } : {}) } : b; });
+  return boats.map(b => { const colours = looks?.looks?.[b.id], shape = looks?.shapes?.[b.id], form = looks?.forms?.[b.id], windows = looks?.windows?.[b.id]; return colours || shape || form || windows ? { ...b, ...(colours ? { colours } : {}), ...(shape ? { shape } : {}), ...(form ? { form } : {}), ...(windows ? { windows } : {}) } : b; });
 }
 
 let cached: boolean | undefined;

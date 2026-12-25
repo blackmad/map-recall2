@@ -20,6 +20,7 @@ from read import lab, lin, srgb, hexof
 V = {o['id']: o for o in json.load(open('.cache/houseboat-looks/views.json')) if o['views']}
 OUT, PHOTOS = '.cache/houseboat-looks/colours', '.cache/houseboat-looks/tops/photos'
 LOOKS = 'public/data/extracts/amsterdam/houseboat-looks.json'
+PARTS = ('looks', 'shapes', 'forms', 'windows')
 os.makedirs(OUT, exist_ok=True)
 
 def cropped(i):
@@ -90,8 +91,8 @@ def apply():
             if hexes and np.linalg.norm(lab_of(hexes) - lab_of(drawn[i][part])) >= (10 if w in ('red', 'green', 'blue') else 14): changed.append((i, part, w, drawn[i][part], hexes, bool(new), part in (looks.get(i) or {})))
     for i, part, w, old, new, *_ in changed: looks.setdefault(i, {})[part] = new
     row = lambda d: '{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, separators=(',', ':')) for k, v in sorted(d.items())) + '\n}'
-    head = {k: v for k, v in data.items() if k not in ('looks', 'shapes', 'forms')}
-    open(LOOKS, 'w').write(json.dumps(head, separators=(',', ':'))[:-1] + ''.join(f',\n"{k}":' + row(data[k]) for k in ('looks', 'shapes', 'forms')) + '}\n')
+    head = {k: v for k, v in data.items() if k not in PARTS}
+    open(LOOKS, 'w').write(json.dumps(head, separators=(',', ':'))[:-1] + ''.join(f',\n"{k}":' + row(data[k]) for k in PARTS if k in data) + '}\n')
     json.dump(changed, open(OUT + '/changed.json', 'w'))
     from collections import Counter
     print(len(rows), 'sure readings;', len({c[0] for c in changed}), 'boats changed;', Counter((c[1], c[2]) for c in changed), 'from the photo', sum(c[5] for c in changed), 'had a reading', sum(c[6] for c in changed))

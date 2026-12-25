@@ -4,7 +4,7 @@
  * way such a boat is finished (thread houseboats, 2026-12-24).
  *
  * Measured per boat: every volume's place, size, height and roof form. Read off photos where there is one: the wall
- * colour and the roof colour. Not known, and chosen by a hash of the id in the shares 64 photographed boats have:
+ * colour, the roof colour and, on the side the photo shows, the windows (houseboatWindows.ts). Not known, and chosen by a hash of the id in the shares 64 photographed boats have:
  * what the wall is made of, the kind of windows and where they sit, railings, plants.
  */
 import earcut from 'earcut';
@@ -12,6 +12,7 @@ import type { Boarding } from './look/boards.js';
 import type { HouseboatDress } from './houseboatLook.js';
 import { luma, paneTone } from './houseboatLook.js';
 import type { BoatVolume } from './houseboatShape.js';
+import { openingsOn, type BoatWindows, type ReadKind } from './houseboatWindows.js';
 import type { Pt2 } from './houseboatKit.js';
 import { box, camberedRoof, clipPlan, prism, railing, sedum, solarPanels, strut, PART_COLOURS, type BoatXY, type Tier, type TriSink, type V3 } from './houseboatParts.js';
 
@@ -65,7 +66,7 @@ export interface Wall { p(t: number, out: number, z: number): V3; n: V3; along: 
 export const sideWall = (f: BoatXY, a0: number, a1: number, b: number, sg: 1 | -1): Wall => ({ p: (t, o, z) => f.at(a0 + t, b + sg * o, z), n: f.dir(0, sg, 0), along: f.dir(1, 0, 0), len: a1 - a0 });
 export const endWall = (f: BoatXY, a: number, b0: number, b1: number, e: 1 | -1): Wall => ({ p: (t, o, z) => f.at(a + e * o, b0 + t, z), n: f.dir(e, 0, 0), along: f.dir(0, 1, 0), len: b1 - b0 });
 
-export interface Glazing { t: number; w: number; z0: number; z1: number; /** Panes side by side. */ lights: number; /** Rows a glazing bar cuts them in. */ rows: number; door?: string; shutters?: string }
+export interface Glazing { /** A round light. */ round?: boolean; t: number; w: number; z0: number; z1: number; /** Panes side by side. */ lights: number; /** Rows a glazing bar cuts them in. */ rows: number; door?: string; shutters?: string }
 
 /** The openings of one storey's wall, a few unlike ones with the blank stretches between them that real boats have. */
 export function planGlazing(len: number, floor: number, head: number, style: WindowStyle, side: 'water' | 'quay' | 'end', rnd: Rnd, shutters: string | null = null): Glazing[] {
@@ -98,8 +99,20 @@ export function planGlazing(len: number, floor: number, head: number, style: Win
   return side === 'end' ? out.slice(0, 2) : out;
 }
 
+/** Openings read off a photo, at their own place and width; how high they sit and how they are divided is the boat's style. */
+export function readGlazing(read: readonly { t: number; w: number; kind: ReadKind }[], floor: number, head: number, style: WindowStyle): Glazing[] {
+  const top = Math.min(floor + 2.08, head - 0.16), room = top - floor, wide = style === 'modern' ? 2.2 : 1.15;
+  if (room < 0.3) return [];
+  return read.map(({ t, w, kind }) => {
+    if (kind === 'porthole') { const r = Math.min(0.24, w / 2, room * 0.4), z = floor + room * 0.62; return { t, w: 2 * r, z0: z - r, z1: z + r, lights: 1, rows: 1, round: true }; }
+    const door = kind === 'door', low = room < 1.45, sill = door ? 0.06 : low ? 0.24 * room : (style === 'modern' && w > 1.6) || (style === 'slits' && w < 0.7) ? 0.35 : w > 2 ? 0.72 : w < 0.7 ? 1.0 : 0.82;
+    return { t, w, z0: Math.min(top - 0.35, floor + sill * (low ? 1 : Math.min(1, room / 2.08))), z1: top, lights: w > 2 * wide ? 3 : w > wide ? 2 : 1, rows: style === 'bars' && !low ? 3 : 1 };
+  });
+}
+
 /** Far: a frame, a pane and its uprights. Near: a frame that stands off the wall with the panes back in it, sill, bars, blinds and curtains. */
 export function drawGlazing(s: TriSink, w: Wall, g: Glazing, tier: Tier, frame: string, rnd: Rnd) {
+  if (g.round) { porthole(s, w, g.t, (g.z0 + g.z1) / 2, g.w / 2, tier === 'near'); return; }
   const near = tier === 'near', { p, n } = w, t0 = g.t - g.w / 2, t1 = g.t + g.w / 2, fr = g.lights > 1 ? 0.08 : 0.07, minus = (v: V3): V3 => [-v[0], -v[1], -v[2]];
   const plate = (a: number, b: number, z0: number, z1: number, o: number, hex: string) => s.quad(p(a, o, z0), p(b, o, z0), p(b, o, z1), p(a, o, z1), hex, n);
   plate(t0 - fr, t1 + fr, g.z0 - fr, g.z1 + fr, 0.025, frame);
@@ -159,6 +172,8 @@ export interface VolumeBoat {
   /** The roof's colour on the aerial photo. */
   roofHex: string | undefined; doorHex: string;
   cover: 'solar' | 'sedum' | null;
+  /** The openings read off the photo, on the side it shows (houseboatWindows.ts). */
+  windows?: BoatWindows | null;
   rnd: Rnd;
   plant(a: number, b: number, z: number, salt: string): void;
   pipe(a: number, b: number, z: number): void;
@@ -204,6 +219,20 @@ function walls(s: TriSink, f: BoatXY, plan: readonly Pt2[], z0: number, topAt: (
 }
 const lidOf = (s: TriSink, f: BoatXY, plan: readonly Pt2[], z: (b: number) => number, hex: string, up: 1 | -1) => { const ix = earcut(plan.flat()); for (let i = 0; i < ix.length; i += 3) s.tri(...ix.slice(i, i + 3).map(k => f.at(plan[k][0], plan[k][1], z(plan[k][1]))) as [V3, V3, V3], hex, [0, 0, up]); };
 
+/** What the photo shows of one floor of a cabin, or null where it has nothing to say: the other side, or an upper floor nobody read a window on. */
+function seen(boat: VolumeBoat, sg: 1 | -1, a0: number, a1: number, level: number, floors: number) {
+  if (boat.windows?.side !== sg || Math.min(a1, boat.windows.to) - Math.max(a0, boat.windows.from) < 0.5) return null;
+  const here = boat.windows.openings.filter(o => o.a0 + o.a1 > 2 * a0 && o.a0 + o.a1 < 2 * a1), row = here.filter(o => o.upper === level > 0);
+  if (row.length) return row;
+  // A cabin of one floor whose windows were read as the upper row, over a hold beside it.
+  if (floors === 1) return here;
+  return level ? null : row;
+}
+
+/** Whether the photo stops short of a wall, and whether an opening lies past where it stops. */
+const unseen = ({ windows: w }: VolumeBoat, w0: number, w1: number) => !!w && (w.from > w0 + 1 || w.to < w1 - 1);
+const beyond = ({ windows: w }: VolumeBoat, w0: number, o: Glazing) => !!w && (w0 + o.t + o.w / 2 < w.from - 0.3 || w0 + o.t - o.w / 2 > w.to + 0.3);
+
 export function drawVolumes(s: TriSink, given: VolumeBoat, volumes: readonly BoatVolume[]): Placed[] {
   const boat = { ...given, rnd: stirred(given.rnd) };
   const { f, tier, hullTop, dress, finish, rnd, waterSide } = boat, near = tier === 'near', placed = placeVolumes(boat, volumes), ark = boat.kind === 'ark';
@@ -228,9 +257,12 @@ export function drawVolumes(s: TriSink, given: VolumeBoat, volumes: readonly Boa
       const b = sg > 0 ? v.b1 : v.b0, wall = sideWall(f, w0, w1, b, sg), water = sg === waterSide, head = Math.min(wallTop(b), low + 0.6);
       if (w1 - w0 < 1) continue;
       floors.forEach((fl, level) => {
-        const next = floors[level + 1], z = hullTop + fl, top = next ? hullTop + next : Math.min(head, z + 2.9), g = planGlazing(wall.len, z, top, finish.windows, water ? 'water' : 'quay', k => sub(`${sg}${level}${k}`), finish.shutters);
-        // The front door is on the quay side of the longest cabin.
-        if (!doored && !water && !level && v === main && fl < 0.5 && top - z > 1.9) {
+        const next = floors[level + 1], z = hullTop + fl, top = next ? hullTop + next : Math.min(head, z + 2.9), read = seen(boat, sg, v.a0, v.a1, level, floors.length);
+        const g = read ? readGlazing(openingsOn(read, w0, w1), z, top, finish.windows) : [];
+        const plan = !read || unseen(boat, w0, w1) ? planGlazing(wall.len, z, top, finish.windows, water ? 'water' : 'quay', k => sub(`${sg}${level}${k}`), read ? null : finish.shutters) : [];
+        g.push(...(read ? plan.filter(o => beyond(boat, w0, o)) : plan));
+        // The front door is on the quay side of the longest cabin; a photographed side has the doors the photo shows.
+        if (!doored && !read && !water && !level && v === main && fl < 0.5 && top - z > 1.9) {
           doored = true;
           const at = g.findIndex(o => o.w < 1.7); const t = at >= 0 ? g.splice(at, 1)[0].t : 0.8;
           if (g.every(o => Math.abs(o.t - t) > o.w / 2 + 0.6)) g.push({ t, w: 0.9, z0: z + 0.06, z1: z + 2.0, lights: 1, rows: 1, door: boat.doorHex });
@@ -345,7 +377,7 @@ function terrace(s: TriSink, boat: VolumeBoat, v: BoatVolume, a: number, e: 1 | 
 
 /** A barge's hold under its low roof: coamings with portholes or small windows, hatches or skylights on the crown. */
 function hold(s: TriSink, boat: VolumeBoat, v: Placed, rnd: Rnd, main: boolean) {
-  const { f, tier, hullTop, dress } = boat, near = tier === 'near', c = (v.b0 + v.b1) / 2, half = (v.b1 - v.b0) / 2, rise = Math.min(0.5, Math.max(0.16, v.ridge - v.eaves)), zE = Math.max(hullTop + 0.3, v.ridge - rise), len = v.a1 - v.a0, hatched = boat.cover !== 'solar' && rnd('hatched') < 0.35;
+  const { f, tier, hullTop, dress, finish } = boat, near = tier === 'near', c = (v.b0 + v.b1) / 2, half = (v.b1 - v.b0) / 2, rise = Math.min(0.5, Math.max(0.16, v.ridge - v.eaves)), zE = Math.max(hullTop + 0.3, v.ridge - rise), len = v.a1 - v.a0, hatched = boat.cover !== 'solar' && rnd('hatched') < 0.35;
   const plan = v.plan.map(([a, b]) => [a, b - c] as Pt2), g: BoatXY = { at: (a, b, z) => f.at(a, b + c, z), dir: f.dir }, top = boat.cover === 'solar' ? '#55595d' : hatched ? of(['#5a4a3c', '#6d6a63', '#4c5a50'], rnd('hatch')) : boat.roofHex ?? '#8a8e91';
   prism(s, g, plan, hullTop, zE, null, dress.wall);
   const roofAt = camberedRoof(s, g, plan, half, zE, rise, top, near ? 4 : 2);
@@ -353,10 +385,14 @@ function hold(s: TriSink, boat: VolumeBoat, v: Placed, rnd: Rnd, main: boolean) 
   while (w0 < w1 && !ok(w0)) w0 += 0.25; while (w1 > w0 && !ok(w1)) w1 -= 0.25;
   const h = zE - hullTop, round = rnd('round') < 0.5, pitch = round ? 1.7 + 0.8 * rnd('pitch') : 2.2 + 1.2 * rnd('pitch'), n = Math.min(16, Math.floor((w1 - w0) / pitch));
   if (h > 0.45) for (const sg of [1, -1] as const) for (let k = 0; k < n; k++) {
-    if (rnd(`skip${sg}${k}`) < 0.15) continue;
+    if (rnd(`skip${sg}${k}`) < 0.15 || (seen(boat, sg, v.a0, v.a1, 0, 1) && !beyond(boat, w0, { t: (w1 - w0) * (k + 0.5) / n, w: 0.85, z0: 0, z1: 0, lights: 1, rows: 1 }))) continue;
     const wall = sideWall(f, w0, w1, sg > 0 ? v.b1 : v.b0, sg), t = (w1 - w0) * (k + 0.5) / n, z = hullTop + h * 0.56, r = Math.min(0.2, h * 0.3);
     if (!round) { drawGlazing(s, wall, { t, w: 0.85, z0: z - Math.min(0.24, h * 0.3), z1: z + Math.min(0.24, h * 0.3), lights: 1, rows: 1 }, tier, dress.frame, x => rnd(`p${k}${sg}${x}`)); continue; }
     porthole(s, wall, t, z, r, near);
+  }
+  if (h > 0.45 && w1 - w0 > 0.6) for (const sg of [1, -1] as const) {
+    const read = seen(boat, sg, v.a0, v.a1, 0, 1), wall = sideWall(f, w0, w1, sg > 0 ? v.b1 : v.b0, sg);
+    if (read) readGlazing(openingsOn(read, w0, w1), hullTop, zE + 0.08, finish.windows).forEach((o, k) => drawGlazing(s, wall, o, tier, dress.frame, x => rnd(`p${k}${sg}${x}`)));
   }
   if (boat.cover === 'solar') solarPanels(s, g, w0 + 1.2, w1, -half * 0.75, half * 0.75, roofAt(0) - 0.05, tier);
   else if (boat.cover === 'sedum') sedum(s, g, w0, w1, -half * 0.5, half * 0.5, roofAt(0) - 0.04, tier, rnd);

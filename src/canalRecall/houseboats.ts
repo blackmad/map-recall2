@@ -24,6 +24,7 @@ import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry } from './landmarkKits.js';
 import { houseboatDress, houseboatFormsOn, houseboatLookOn, luma, paneTone, type HouseboatColours } from './houseboatLook.js';
 import { unpackShape, volumesIn, type PackedShape } from './houseboatShape.js';
+import { houseboatWindowsOn, windowsIn, type PackedWindows } from './houseboatWindows.js';
 import { boatFinish, drawVolumes, placeVolumes, porthole, shrub, sideWall, type VolumeBoat } from './houseboatVolumes.js';
 import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
 import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, strut, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
@@ -45,6 +46,8 @@ export type Houseboat = {
   colours?: HouseboatColours;
   /** Cabins, roofs and heights read off the height model (houseboat-looks.json `shapes`, houseboatShape.ts). */
   shape?: PackedShape;
+  /** The openings on the side a photo shows (houseboat-looks.json `windows`, houseboatWindows.ts). */
+  windows?: PackedWindows;
 };
 type V3 = [number, number, number];
 
@@ -256,6 +259,8 @@ export type HouseboatGeometryOptions = {
   look?: boolean;
   /** Cabins drawn from the measured shape (houseboatVolumes.ts); needs `look`. Default: `houseboatFormsOn()`. */
   forms?: boolean;
+  /** Windows where the photo shows them; needs `forms`. Default: `houseboatWindowsOn()`. */
+  windows?: boolean;
 };
 
 let partsCached: boolean | undefined;
@@ -431,7 +436,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   /** The measured cabins on a deck at `hullTop`, or null for a boat without a shape. */
   const measured = (kind: HouseboatKind, hullTop: number, plan: readonly [number, number][]) => {
     if (!volumes || !dress) return null;
-    const ctx: VolumeBoat = { f: fr, tier, kind, L, W, hullTop, plan, waterSide, dress, finish: boatFinish(kind, dress, rnd), roofHex: boat.roofHex, doorHex, cover: receipt.roofCover === 'solar' || receipt.roofCover === 'sedum' ? receipt.roofCover : null, rnd, plant, pipe };
+    const ctx: VolumeBoat = { f: fr, tier, kind, L, W, hullTop, plan, waterSide, dress, finish: boatFinish(kind, dress, rnd), roofHex: boat.roofHex, doorHex, cover: receipt.roofCover === 'solar' || receipt.roofCover === 'sedum' ? receipt.roofCover : null, windows: options.windows ?? houseboatWindowsOn() ? windowsIn(boat.windows, ux, uy) : null, rnd, plant, pipe };
     return placeVolumes(ctx, volumes).length ? () => drawVolumes(sink, ctx, volumes) : null;
   };
   const arkTop = 0.4 + 0.3 * rnd('pontoon-top'), arkCabins = form === 'ark' ? measured('ark', arkTop, local) : null;

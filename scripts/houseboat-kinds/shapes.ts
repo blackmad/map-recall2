@@ -85,7 +85,7 @@ console.log(tally, `${forms.size} hulls changed`);
 const count = (test: (s: BoatShape) => boolean) => [...shapes.values()].filter(test).length;
 console.log(`${jobs.length} boats: ${count(s => s.from === 'height')} measured, ${count(s => s.from === 'like')} like another; ${count(s => s.volumes.length > 1)} with more than one roof; ${count(s => s.volumes.some(v => v.roof === 'gable'))} pitched, ${count(s => s.volumes.some(v => v.roof === 'lean'))} sloping`);
 if (!process.argv.includes('--dry')) {
-  const { version, source, looks } = JSON.parse(fs.readFileSync(LOOKS, 'utf8'));
+  const { version, source, looks, windows } = JSON.parse(fs.readFileSync(LOOKS, 'utf8'));
   const lines = (o: object) => `{\n${Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}`;
-  fs.writeFileSync(LOOKS, `{"version":${version},"source":${JSON.stringify(source)},\n"looks":${lines(looks)},\n"shapes":${lines(Object.fromEntries([...shapes].sort(([a], [b]) => a < b ? -1 : 1).map(([id, s]) => [id, packShape(s)])))},\n"forms":${lines(Object.fromEntries([...forms].sort(([a], [b]) => a < b ? -1 : 1)))}}\n`);
+  fs.writeFileSync(LOOKS, `{"version":${version},"source":${JSON.stringify(source)},\n"looks":${lines(looks)},\n"shapes":${lines(Object.fromEntries([...shapes].sort(([a], [b]) => a < b ? -1 : 1).map(([id, s]) => [id, packShape(s)])))},\n"forms":${lines(Object.fromEntries([...forms].sort(([a], [b]) => a < b ? -1 : 1)))}${windows ? `,\n"windows":${lines(windows)}` : ''}}\n`);
 }
