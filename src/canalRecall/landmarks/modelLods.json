@@ -19665,81 +19665,81 @@
   }
  },
  "narva-247036": {
-  "sourceHash": "07059a90da8326bd",
+  "sourceHash": "a5b353c3562781ef",
   "buildVersion": 2,
-  "bytes": 66400,
-  "triangles": 3563,
+  "bytes": 66748,
+  "triangles": 3582,
   "lod2": {
-   "sourceHash": "07059a90da8326bd",
+   "sourceHash": "a5b353c3562781ef",
    "buildVersion": 6,
-   "bytes": 13280,
+   "bytes": 13372,
    "triangles": 420,
    "cap": 420
   }
  },
  "narva-247037": {
-  "sourceHash": "5e877b945d352be5",
+  "sourceHash": "830449339c510b1c",
   "buildVersion": 2,
-  "bytes": 85856,
-  "triangles": 4840,
+  "bytes": 86320,
+  "triangles": 4875,
   "lod2": {
-   "sourceHash": "5e877b945d352be5",
+   "sourceHash": "830449339c510b1c",
    "buildVersion": 6,
-   "bytes": 13268,
-   "triangles": 400,
+   "bytes": 13472,
+   "triangles": 401,
    "cap": 420
   }
  },
  "narva-247038": {
-  "sourceHash": "8e2422e92dbb96a9",
+  "sourceHash": "047599bf5a458ba0",
   "buildVersion": 2,
-  "bytes": 66924,
-  "triangles": 3424,
+  "bytes": 67216,
+  "triangles": 3443,
   "lod2": {
-   "sourceHash": "8e2422e92dbb96a9",
+   "sourceHash": "047599bf5a458ba0",
    "buildVersion": 6,
-   "bytes": 13368,
+   "bytes": 13540,
    "triangles": 419,
    "cap": 420
   }
  },
  "narva-250155": {
-  "sourceHash": "20684a12f2e9c609",
+  "sourceHash": "53265feea0899656",
   "buildVersion": 2,
-  "bytes": 119616,
-  "triangles": 7256,
+  "bytes": 120380,
+  "triangles": 7314,
   "lod2": {
-   "sourceHash": "20684a12f2e9c609",
+   "sourceHash": "53265feea0899656",
    "buildVersion": 6,
-   "bytes": 22848,
-   "triangles": 935,
+   "bytes": 23208,
+   "triangles": 924,
    "cap": 1000
   }
  },
  "narva-250156": {
-  "sourceHash": "921661d36d629d50",
+  "sourceHash": "78f8eab174d09505",
   "buildVersion": 2,
-  "bytes": 90412,
-  "triangles": 4880,
+  "bytes": 90900,
+  "triangles": 4914,
   "lod2": {
-   "sourceHash": "921661d36d629d50",
+   "sourceHash": "78f8eab174d09505",
    "buildVersion": 6,
-   "bytes": 24072,
-   "triangles": 1000,
+   "bytes": 24256,
+   "triangles": 999,
    "cap": 1000
   }
  },
  "narva-252366": {
-  "sourceHash": "9d97e692b379ceab",
+  "sourceHash": "591ab0070c384727",
   "buildVersion": 3,
-  "bytes": 263244,
-  "triangles": 18109,
+  "bytes": 265028,
+  "triangles": 18229,
   "far": true,
   "lod2": {
-   "sourceHash": "9d97e692b379ceab",
+   "sourceHash": "591ab0070c384727",
    "buildVersion": 6,
-   "bytes": 20840,
-   "triangles": 653,
+   "bytes": 21296,
+   "triangles": 673,
    "cap": 420
   }
  },

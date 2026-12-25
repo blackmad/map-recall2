@@ -179,6 +179,8 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'sarphati-dubbelgevel': { lift: 0.92, gx: 0, gy: 0 }, 'sarphati-grachtenpand': { lift: 0.83, gx: 0, gy: 0 },
   // wide flat monuments on a foot of their own (onFoot in scripts/landmarks/memorial-frame.ts): the foot goes into the ground, the floor lies just over it
   'rembrandtmonument': { lift: -0.12, gx: 0, gy: 0 }, 'slavernijmonument': { lift: -0.15, gx: 0, gy: 0 }, 'spanjemonument': { lift: -0.18, gx: 0, gy: 0 }, 'walraven-van-hall': { lift: -0.2, gx: 0, gy: 0 },
+  // Houthavens: the student hotel's anchor lies on its raised court, 0.7 m over the streets round it; Narva-eiland's floors belong to the low inner street, not to the road
+  'archangelkade-20': { lift: -0.65, gx: 0, gy: 0 }, 'narva-252366': { lift: 0.15, gx: -0.0032, gy: -0.0021 },
   'rijksmuseum': { lift: -1.3, gx: 0, gy: 0 }, 'de-schreeuw-oosterpark': { lift: 0.12, gx: 0, gy: 0 },
 };
 /** A hand-built model on a slope says where its y = 0 is (`zeroAt` in its spec: a point on the pavement it was measured from). */

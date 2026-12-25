@@ -22,7 +22,8 @@ type Loc = (t: number, d: number) => P2;
 const line = (A: P2, B: P2): Loc => { const L = Math.hypot(B[0] - A[0], B[1] - A[1]), u: P2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L]; return (t, d) => [A[0] + u[0] * t - u[1] * d, A[1] + u[1] * t + u[0] * d]; };
 /** t from the north-eastern road, d from the north-west face. */
 const N = line([-243.69, -64.04], [-373.33, -174.21]), S = line([-225.31, -85.86], [-347.28, -189.53]);
-const FOOT = -2.1;
+/** Foot of the quay walls in the water, and how far the street walls run on under the floor. */
+const FOOT = -2.1, SINK = 0.6;
 
 /* ---- the quay houses ---- */
 const plain = (wall: Col, items: Item[], o: Partial<Design> = {}): Design => ({wall, floors: [0], cols: [], frame: 'frame', coping: [0.2, 0.06, 'bronze'], items, ...o});
@@ -82,7 +83,7 @@ function run(c: Ctx, t0: number, plots: Plot[], d0: number, d1: number, quay: 'f
   const W = plots.reduce((m, p) => m + p.w, 0), roof = o.top ?? 13.35;
   const street = (p: Plot): Design => { const d = p.make(p.w, p.wall, true), n = Math.max(2, Math.round(p.w / 2)); return p.ax || d.items?.some(i => i.y[0] < 1) ? d : {...d, items: [...(d.items ?? []), ...Array.from({length: n}, (_, i): Item => ({t: p.w * (i + 0.5) / n, w: 1.05, y: i === 0 ? [0.08, 2.55] : [0.12, 2.6], ...(i === 0 ? {kind: 'door' as const, c: 'bronze' as const} : {bars: [0.3]})}))]}; };
   endParts(c.b); // buildRow starts a new set of walls
-  buildRow(c.b, c.at, {front: [c.L(t0, d0), c.L(t0 + W, d0)], rear: [c.L(t0, d1), c.L(t0 + W, d1)], left: 'plain', right: 'plain', ...(quay === 'front' ? {frontFoot: FOOT} : {rearFoot: FOOT}),
+  buildRow(c.b, c.at, {front: [c.L(t0, d0), c.L(t0 + W, d0)], rear: [c.L(t0, d1), c.L(t0 + W, d1)], left: 'plain', right: 'plain', sink: SINK, ...(quay === 'front' ? {frontFoot: FOOT} : {rearFoot: FOOT}),
     houses: plots.map((p, i): House => { const top = roof - (plots.length > 4 && i === plots.length >> 1 ? 0.08 : 0), q = flipIf(p.make(p.w, p.wall), p.w, p.flip), s = flipIf(street(p), p.w, p.flip);
       return {w: p.w, top, front: quay === 'front' ? q : s, rear: quay === 'front' ? mirror(s, p.w) : mirror(q, p.w), pent: pent(o.pf ?? (quay === 'front' ? 4 : 2), o.pr ?? (quay === 'front' ? 2 : 4), top, p.pw ?? p.wall, p.make === broad ? {rail: 'bars'} : {})}; })});
   beginParts();
@@ -92,9 +93,9 @@ function annex(c: Ctx, t0: number, t1: number, d0: number, d1: number, wall: Col
   const n = Math.max(2, Math.round((t1 - t0) / 2.4)), W = t1 - t0, d = plain(wall, garage ? [{t: W * 0.62, w: Math.min(5, W * 0.6), y: [0.08, 2.6], kind: 'gate'}, {t: W * 0.16, w: 1.1, y: [0.08, 2.5], kind: 'door'}] : Array.from({length: n}, (_, i): Item => ({t: W * (i + 0.5) / n, w: 1.15, y: [0.1, 2.9], bars: [0.3], ...(i % 2 ? {kind: 'door' as const, c: 'bronze' as const} : {})})), {coping: [0.18, 0.06, 'stone']});
   const o = 0.02, walls: MassWall[] = street === 'front' ? [d, 'plain', 'none', 'plain'] : ['none', 'plain', d, 'plain'];
   if (street === 'front') walls[0] = {d: {...d, extra: (b, F) => rail(b, F, 0.1, F.len - 0.1, 3.72, -0.16, 'glass', 'bronze', false, 0.95)}, from: 0}; else walls[2] = {d: {...d, extra: (b, F) => rail(b, F, 0.1, F.len - 0.1, 3.72, -0.16, 'glass', 'bronze', false, 0.95)}, from: 0};
-  buildMass(c.b, c.at, {ring: [c.L(t0 + o, d0), c.L(t1 - o, d0), c.L(t1 - o, d1), c.L(t0 + o, d1)], top: 3.75, c: wall, walls, roof: 'concrete'});
+  buildMass(c.b, c.at, {ring: [c.L(t0 + o, d0), c.L(t1 - o, d0), c.L(t1 - o, d1), c.L(t0 + o, d1)], top: 3.75, c: wall, walls, roof: 'concrete', sink: SINK});
 }
-const mass = (c: Ctx, m: Omit<Mass, 'ring'> & {ring: [number, number][]}) => buildMass(c.b, c.at, {...m, ring: m.ring.map(([t, d]) => c.L(t, d))});
+const mass = (c: Ctx, m: Omit<Mass, 'ring'> & {ring: [number, number][]}) => buildMass(c.b, c.at, {sink: m.y0 === undefined ? SINK : m.y0 > 0 ? undefined : 0, ...m, ring: m.ring.map(([t, d]) => c.L(t, d))});
 
 /* ---- the north-west row ---- */
 export function buildNarva250155(_w: number, _d: number, b: BuildingTools) {
