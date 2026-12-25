@@ -1902,15 +1902,15 @@
   }
  },
  "amsterdam-dungeon": {
-  "sourceHash": "42b8a0fb8095d823",
+  "sourceHash": "43f0aa59e55eafbc",
   "buildVersion": 2,
-  "bytes": 54440,
-  "triangles": 1977,
+  "bytes": 54244,
+  "triangles": 1966,
   "lod2": {
-   "sourceHash": "42b8a0fb8095d823",
+   "sourceHash": "43f0aa59e55eafbc",
    "buildVersion": 6,
-   "bytes": 12476,
-   "triangles": 684
+   "bytes": 12364,
+   "triangles": 674
   }
  },
  "sint-jorishof": {

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 50 more building models without flicker (2026-12-25)
+
+- The next 50 by area that no open pull request changes: 2,893 m2 of flicker to 0, 820,712 to 829,532 triangles (1.1 % more), 13.12 to 13.23 MB. The known list goes from 423 models and 12,733 m2 to 373
+  and 9,840 m2.
+- **A roof slab's end no longer wins from the wall.** On the Amsterdam Dungeon the slate end of a low roof lies exactly in the plane of a brick wall. The smaller face stayed, so a wedge of slate showed
+  across the bricks. When both lie on one plane, a material that mostly covers slopes now gives way to one that mostly stands upright. Slate ornaments a few millimetres before a front still win
+  (Overtoom 250-262).
+
 ## The first 45 building models without flicker (2026-12-25)
 
 - The resolver ran on 45 heavily flickering models that no open pull request changes: 6,308 m2 of flicker to 0, 783,454 to 810,913 triangles, 12.55 to 12.94 MB. The known list goes from 468 models and
