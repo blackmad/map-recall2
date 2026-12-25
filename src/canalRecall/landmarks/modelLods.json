@@ -3868,18 +3868,18 @@
   }
  },
  "american-hotel": {
-  "sourceHash": "4af794b308f749c5",
+  "sourceHash": "53ff22b960490047",
   "buildVersion": 2,
   "bytes": 221724,
   "triangles": 12565,
   "lod2": {
-   "sourceHash": "4af794b308f749c5",
+   "sourceHash": "53ff22b960490047",
    "buildVersion": 6,
    "bytes": 21700,
    "triangles": 922,
-   "lod1SourceHash": "10d5a4396d4e184d"
+   "lod1SourceHash": "40bf19699eb2d15b"
   },
-  "lod1SourceHash": "10d5a4396d4e184d"
+  "lod1SourceHash": "40bf19699eb2d15b"
  },
  "hotel-de-l-europe": {
   "sourceHash": "fb06c81254ad60b8",
@@ -4433,19 +4433,19 @@
   }
  },
  "hoofdbureau-elandsgracht": {
-  "sourceHash": "f95bc1019e5c83e6",
+  "sourceHash": "253d6124b7a9b57b",
   "buildVersion": 2,
   "bytes": 170036,
   "triangles": 10870,
   "lod2": {
-   "sourceHash": "f95bc1019e5c83e6",
+   "sourceHash": "253d6124b7a9b57b",
    "buildVersion": 6,
-   "bytes": 22904,
-   "triangles": 897,
+   "bytes": 22880,
+   "triangles": 898,
    "cap": 900,
-   "lod1SourceHash": "fd3c3fec7ffd4c32"
+   "lod1SourceHash": "9bbdfe57f33cc0fd"
   },
-  "lod1SourceHash": "fd3c3fec7ffd4c32"
+  "lod1SourceHash": "9bbdfe57f33cc0fd"
  },
  "max-euwe-centrum": {
   "sourceHash": "9ad6641533f310c2",
@@ -5010,18 +5010,18 @@
   }
  },
  "olympisch-stadion": {
-  "sourceHash": "a4c2163d4d81b102",
+  "sourceHash": "b56b983c7eeb06bb",
   "buildVersion": 2,
   "bytes": 151936,
   "triangles": 10069,
   "lod2": {
-   "sourceHash": "a4c2163d4d81b102",
+   "sourceHash": "b56b983c7eeb06bb",
    "buildVersion": 6,
    "bytes": 27552,
    "triangles": 1394,
-   "lod1SourceHash": "50857d135a09eb54"
+   "lod1SourceHash": "bf6fc69fd0b00e4c"
   },
-  "lod1SourceHash": "50857d135a09eb54"
+  "lod1SourceHash": "bf6fc69fd0b00e4c"
  },
  "het-nieuwe-huis": {
   "sourceHash": "133542f1d1bcf101",
@@ -7344,18 +7344,18 @@
   }
  },
  "westerdoksdijk-215": {
-  "sourceHash": "fa76fa360908afec",
+  "sourceHash": "aa777d8d7df6f5e0",
   "buildVersion": 2,
   "bytes": 336396,
   "triangles": 23980,
   "lod2": {
-   "sourceHash": "fa76fa360908afec",
+   "sourceHash": "aa777d8d7df6f5e0",
    "buildVersion": 6,
    "bytes": 34036,
    "triangles": 1492,
-   "lod1SourceHash": "247e7fdc0fa3d603"
+   "lod1SourceHash": "704799f59ff5648a"
   },
-  "lod1SourceHash": "247e7fdc0fa3d603"
+  "lod1SourceHash": "704799f59ff5648a"
  },
  "sumatrakade-1101": {
   "sourceHash": "440ab35276ea3617",
@@ -8910,41 +8910,41 @@
   }
  },
  "harmoniehof-noord": {
-  "sourceHash": "8d28d2c06a3a9974",
+  "sourceHash": "994395fc46606e69",
   "buildVersion": 3,
-  "bytes": 223912,
-  "triangles": 16639,
+  "bytes": 218296,
+  "triangles": 16145,
   "far": true,
   "lod2": {
-   "sourceHash": "8d28d2c06a3a9974",
+   "sourceHash": "994395fc46606e69",
    "buildVersion": 6,
-   "bytes": 20024,
-   "triangles": 739,
+   "bytes": 19868,
+   "triangles": 734,
    "cap": 600
   }
  },
  "harmoniehof-zuid": {
-  "sourceHash": "bd1f6611123f18db",
+  "sourceHash": "4e55f0595b03f516",
   "buildVersion": 3,
-  "bytes": 228600,
-  "triangles": 16951,
+  "bytes": 222664,
+  "triangles": 16450,
   "far": true,
   "lod2": {
-   "sourceHash": "bd1f6611123f18db",
+   "sourceHash": "4e55f0595b03f516",
    "buildVersion": 6,
-   "bytes": 19164,
-   "triangles": 722,
+   "bytes": 19172,
+   "triangles": 723,
    "cap": 600
   }
  },
  "harmoniehof-west": {
-  "sourceHash": "ac280d03c5a64b2a",
+  "sourceHash": "dbf79f0fb411f081",
   "buildVersion": 3,
   "bytes": 216408,
   "triangles": 15562,
   "far": true,
   "lod2": {
-   "sourceHash": "ac280d03c5a64b2a",
+   "sourceHash": "dbf79f0fb411f081",
    "buildVersion": 6,
    "bytes": 19748,
    "triangles": 813,
@@ -9064,19 +9064,19 @@
   "far": true
  },
  "diamantbuurt-amsteldijk": {
-  "sourceHash": "98dca1f5dfd40c63",
+  "sourceHash": "c3762ac44fac7fe5",
   "buildVersion": 2,
-  "bytes": 198620,
-  "triangles": 14668,
+  "bytes": 190364,
+  "triangles": 14037,
   "lod2": {
-   "sourceHash": "98dca1f5dfd40c63",
+   "sourceHash": "c3762ac44fac7fe5",
    "buildVersion": 6,
-   "bytes": 17936,
-   "triangles": 719,
+   "bytes": 17772,
+   "triangles": 705,
    "cap": 600,
-   "lod1SourceHash": "d73088d66c3fb480"
+   "lod1SourceHash": "341ee1fc57b490d0"
   },
-  "lod1SourceHash": "d73088d66c3fb480"
+  "lod1SourceHash": "341ee1fc57b490d0"
  },
  "diamantbuurt-smaragdstraat": {
   "sourceHash": "770329374df9399c",
