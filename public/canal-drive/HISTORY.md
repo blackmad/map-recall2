@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Carved gables, read panes and upstairs windows on old canal houses
+
+- **Why:** David, with a photo of Prinsengracht 128-116: "have we properly captured the very ornamented gables and also the windows with lots of panes?"
+  We had not. He chose to fix it on all old houses without a model of their own.
+- **Blank fronts:** Prinsengracht 126 and 114 had no upstairs window. The register files their flat fronts as pieces of 0.4 to 1.9 m with
+  13 cm steps, and each piece was judged too narrow for a window. `joggedFronts.ts` draws such a front as one line (about 500 walls in the six
+  central tiles, some at the back). A piece wide enough for its own window, and any point a neighbour stands on, stays as filed.
+- **Roof on the house:** a roof plan is placed from the outline's first point. A redrawn outline can lose that point, and the roof then stood beside
+  the house and was cut away. `planOnOutline` (roofMesh.ts) moves the plan along.
+- **Carving:** `gableCarving.ts` adds scrolls, a cap and an attic light to every gable the monuments register calls neck or bell; a crest and vases
+  where the register names carving (254 houses); a carved attic over a cornice only where a photo showed it (Prinsengracht 126). `?carvedGables=0` turns it off.
+- **Panes:** answers already read from photos now reach the windows (`w` in read-fronts.json: 71 houses with small panes, 473 with large).
+- **Cost:** 6,600 triangles more (8 %) on the 508 houses round the Leliegracht, near the rider only; the far and middle models are unchanged.
+- `check:bare-fronts` also counts stepped fronts and roofs cut away, and covers tile 8414/5383. No roof is lost in its three tiles.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

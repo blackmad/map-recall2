@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { straightenJoggedPolygons, straightenJoggedRing } from './joggedFronts.ts';
+import { fitRect, planOnOutline, roofTrianglesForOutline, type RoofPlan } from './roofMesh.ts';
 
 type P = [number, number];
 /** A 5.5 x 12 m house whose front (y = 0) is filed as pieces that step 13 cm out and back, as Prinsengracht 126's is. */
@@ -36,4 +37,16 @@ test('a front a neighbour stands against stays as filed; untouched points are th
   const out = straightenJoggedPolygons(a, () => [beside]);
   assert.equal(out[0][0].length, 5);
   assert.ok(out[0][0].every(p => a[0][0].includes(p)));
+});
+
+test('the roof stays on the house whichever point of the front the outline starts at', () => {
+  const kx = 111_320 * Math.cos(52.376 * Math.PI / 180), origin = { lng: 4.88, lat: 52.376 }, dims = { bayM: 2, storeyM: 3, cellM: 4 };
+  const open = jogged.slice(0, -1);
+  for (let s = 0; s < open.length; s++) {
+    const turned = [...open.slice(s), ...open.slice(0, s), open[s]], filed = [[turned.map(([x, y]) => [4.88 + x / kx, 52.376 + y / 110_540])]];
+    const drawn = straightenJoggedPolygons(filed), base: RoofPlan = { kind: 'gable', gable: 'cornice', riseM: 2, dormers: false, material: 'slate', tone: 0.3, seed: 'x', accents: true };
+    const plan: RoofPlan = { ...base, clipToOutline: true, pieces: [{ rect: fitRect(turned.map(([x, y]): P => [x - turned[0][0], y - turned[0][1]]))!, plan: base }] };
+    const xs = roofTrianglesForOutline(drawn[0][0], origin, planOnOutline(plan, filed[0][0][0], drawn[0][0][0]), 10, dims, kx).flatMap(t => t.p.map(q => q[1]));
+    assert.ok(xs.length && Math.min(...xs) < 0.2 && Math.max(...xs) > 11.8, `start ${s}: the roof runs from ${Math.min(...xs)} to ${Math.max(...xs)}`);
+  }
 });

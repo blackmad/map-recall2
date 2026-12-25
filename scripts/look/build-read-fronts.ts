@@ -5,6 +5,8 @@
 // table has keeps them, so a machine with only some of the answer folders cannot shrink it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { packIds } from '../../src/canalRecall/look/packedIds.ts';
+import { statedPanes } from '../../src/canalRecall/look/smallPanes.ts';
 import { READ_FRONTS_FILE, isReadFrontsTable, type ReadFront, type ReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
 
 const DIRS = ['answers-v43-crop', 'ring-20261114/answers'].map(d => path.join('artifacts/describer-d1', d));
@@ -22,9 +24,32 @@ for (const dir of DIRS) for (const file of fs.existsSync(dir) ? fs.readdirSync(d
     if (b || d !== null) ids[`NL.IMBAG.Pand.${a.pandId}`] = { b, d };
   }
 }
+// The panes: every read that says, and the measured specs over them (look/smallPanes.ts statedPanes).
+const SPEC_DIRS = fs.readdirSync('scripts/house-specs').map(d => path.join('scripts/house-specs', d, 'specs')).filter(d => fs.existsSync(d));
+const panes = (pand: string, windows: unknown) => {
+  const w = typeof windows === 'string' ? statedPanes(windows) : null, id = `NL.IMBAG.Pand.${pand}`;
+  if (w) ids[id] = { ...(ids[id] ?? { b: null, d: null }), w };
+};
+for (const dir of ['answers-ah07', 'answers-v43-crop', 'answers'].map(d => path.join('artifacts/describer-d1', d))) for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : []) {
+  const a = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as { pandId?: string; readable?: boolean; windows?: string };
+  if (a.pandId && a.readable === true) panes(a.pandId.slice(-16), a.windows);
+}
+for (const dir of SPEC_DIRS) for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+  const s = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as { pandId?: string; design?: { fronts?: Array<{ windows?: string }> } };
+  if (s.pandId) panes(s.pandId.slice(-16), s.design?.fronts?.[0]?.windows);
+}
+// Carving: houses with a neck or bell gable whose register text names it, and the attics seen on a photo.
+const facts = (JSON.parse(fs.readFileSync(path.join('public/data/extracts/amsterdam', 'monument-facts.json'), 'utf8')) as { buildings: Record<string, { gable?: string; elements?: Array<{ key: string }> }> }).buildings;
+const CARVED = new Set(['sculpture', 'claws', 'festoons', 'crownCornice']);
+/** Prinsengracht 126: David's photo of 25 December 2026. */
+const CREST_SEEN = ['0363100012174969'];
+const rich = Object.entries(facts).filter(([, f]) => ['neck', 'bell', 'raisedNeck'].includes(f.gable ?? '') && f.elements?.some(e => CARVED.has(e.key))).map(([id]) => id.slice(-16)).filter(id => id.startsWith('0363'));
+/** Neck and bell gables whose crest a photo shows and the register leaves out: Prinsengracht 122. */
+const RICH_SEEN = ['0363100012174776'];
+const carving = { rich: packIds([...new Set([...rich, ...RICH_SEEN])]), crest: packIds(CREST_SEEN) };
 // The rows read by eye (prewar-fronts.ts) share the table and pass through.
 const rows = isReadFrontsTable(old) ? old.rows : undefined;
-const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));
