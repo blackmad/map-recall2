@@ -10,7 +10,7 @@
 //   deckless   a raised survey surface over a street or water-free ground-level one, with nothing raised drawn there
 //   steep      paving on a sustained slope of STEEP_DEG or more, outside mapped steps
 //   cut        a layer showing through one that belongs over it (SURFACE_RANK), 2 cm to 1 m apart: two layers crossing
-import { CUT_CHANNEL, DRAW_RANK, GROUND_LAYERS, maskChannelAt, type BuiltCell, type CellInput, type GroundLayer } from './groundCell.js';
+import { CUT_CHANNEL, DRAW_RANK, GROUND_LAYERS, maskChannelAt, type BuiltCell, type CellInput, type GroundLayer, type PackedMesh } from './groundCell.js';
 import { RAIL_ON_DECK, STREET_OVER_TOP_M, SURFACE_RANK } from './groundAudit.js';
 import { decodeLine, SURFACE_LAYER } from './parks.js';
 import { OPEN_GROUND_LAYER } from './groundSurface.js';
@@ -137,7 +137,12 @@ function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: 
   }
 }
 
-export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster): DrawnRaster {
+/**
+ * What the cell draws, from above. `neighbourDecks`: the deck tops the cells round it draw (a bridge is built whole by one cell). They
+ * count only where they pass RAISED_M or more over this cell's own ground. Where such a deck lies level with this cell's street the two
+ * can cross at the cells' edge; that is a fault of its own, which these counters do not hold.
+ */
+export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster, neighbourDecks: readonly PackedMesh[] = []): DrawnRaster {
   const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255), gaps = new Float32Array(n);
   // The water cut per channel, as the shader discards it: read where a layer it cuts is drawn, once a sample (1 kept, 2 cut).
   const mask = cell.mask, cut = [new Uint8Array(n), new Uint8Array(n)];
@@ -161,6 +166,9 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster)
       if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) { under[k] = li; gaps[k] = gap; } else if (under[k] === li && gap < gaps[k]) gaps[k] = gap;
     });
   }
+  // A bridge passing well over what this cell draws is what is seen from above.
+  const deckTop = GROUND_LAYERS.indexOf('deckTop');
+  for (const m of neighbourDecks) eachSample(r, m.positions, m.indices, (k, h) => { if (layer[k] !== 255 && h >= z[k] + RAISED_M) { layer[k] = deckTop; z[k] = h; under[k] = 255; } });
   return { layer, z, low, under, gap: gaps };
 }
 
