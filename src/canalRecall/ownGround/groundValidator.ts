@@ -21,6 +21,8 @@ import { CUT_CHANNEL, maskChannelAt, type GroundLayer, type GroundMask } from '.
 
 /** Surfaces this much apart or more are two levels (a deck and the street under it), metres. */
 export const LEVEL_M = 0.5;
+/** Under a surface lower than this over it nobody rides or looks: a floor's edge there is not asked, metres. */
+export const CRAWL_M = 2;
 /** Neighbours further apart in height than this need an upright face between them, metres (rule 3). */
 export const STEP_M = 0.03;
 /** Two edges side by side closer in height than this show nothing between them, metres. */
@@ -209,7 +211,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     const name = names[li], X = x + ox * EDGE_OUT_M, Y = y + oy * EDGE_OUT_M, ix = x - ox * EDGE_OUT_M, iy = y - oy * EDGE_OUT_M;
     if (!inside(x, y) || cut(name, ix, iy)) return;
     // Under another surface: not seen.
-    for (const i of flat.at(ix, iy)) { if (flat.layer[i] === li) continue; const q = flat.z(i, ix, iy); if (q > z + 0.001 && (name === 'water' || q < z + LEVEL_M) && !cut(names[flat.layer[i]], ix, iy)) return; }
+    for (const i of flat.at(ix, iy)) { if (flat.layer[i] === li) continue; const q = flat.z(i, ix, iy); if (q > z + 0.001 && (name === 'water' || q < z + CRAWL_M) && !cut(names[flat.layer[i]], ix, iy)) return; }
     let near = NaN, below = -Infinity, bl = -1, nl = -1, over = false;
     for (const i of flat.at(X, Y)) {
       const q = flat.z(i, X, Y); if (q !== q || cut(names[flat.layer[i]], X, Y)) continue;
@@ -226,7 +228,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     }
     if (near === near) { report(Math.abs(near - z) >= SEAM_M ? 'seam' : 'weld', len, Math.abs(near - z), x, y, name < names[nl] ? `${name}/${names[nl]}` : `${names[nl]}/${name}`); return; }
     if (over) return; // The low side of a step: asked from above.
-    if (below === -Infinity) { if (inside(x, y, BORDER_M) && facesAt(x, y, ox, oy, z - 3 * STEP_M, z) !== 'closed') report('hole', len, 0, x, y, name); return; }
+    if (below === -Infinity) { if (inside(x, y, BORDER_M) && facesAt(x, y, ox, oy, z - 3 * STEP_M, z) !== 'closed') { open(NaN); report('hole', len, 0, x, y, name); } return; }
     const face = facesAt(x, y, ox, oy, below, z);
     if (face !== 'closed') open(below);
     if (face !== 'closed') report('step', len, z - below, x, y, `${name}>${names[bl]}${face === 'turned' ? ' (face turned away)' : ''}`);

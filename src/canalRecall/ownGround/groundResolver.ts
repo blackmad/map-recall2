@@ -252,19 +252,30 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 
 /** A face hangs this far below what it stands on, metres: relief between two asked places does not open its foot. */
 const FACE_FOOT_M = 0.04;
-/** Rule 3: a face of the upper surface's own material under every edge that stands open over its neighbour. */
-export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
-  const by = new Map<GroundLayer, OpenStep[]>(); let faces = 0;
-  validateGround(layers, rect, { mask: o.mask, onStep: s => { const l = by.get(s.layer); if (l) l.push(s); else by.set(s.layer, [s]); faces++; } });
+/** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
+const SLIT_M = 0.3;
+/** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */
+const SLIT_LAP_M = 0.03;
+/** Rules 2 and 3: a strip over every slit, and a face of the upper surface's own material under every edge that stands open over its neighbour. */
+export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'steps' = 'steps'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
+  const by = new Map<GroundLayer, (OpenStep & { d: number })[]>(); let faces = 0;
+  /** How far past the edge the next surface starts, and its height there. */
+  const across = slitFinder(layers);
+  validateGround(layers, rect, { mask: o.mask, onStep: s => {
+    let d = 0, below = s.below;
+    if ((below !== below) !== (what === 'slits')) return;
+    if (below !== below) { const q = across((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s.ox, s.oy); if (!q) return; d = q.d + SLIT_LAP_M; below = q.z; }
+    const l = by.get(s.layer), t = { ...s, d, below }; if (l) l.push(t); else by.set(s.layer, [t]); faces++;
+  } });
   const out = { ...layers };
   for (const [name, list] of by) {
     const m = layers[name]!, n = m.positions.length / 3, add = list.length * 4, grow = <T extends Float32Array | Uint8Array>(a: T, size: number): T => { const b = new (a.constructor as new (n: number) => T)(a.length + add * size); b.set(a); return b; };
     const positions = grow(m.positions, 3), normals = grow(m.normals, 3), uvs = grow(m.uvs, 2), colors = m.colors && grow(m.colors, 3), lookN = m.look ? m.look.length / n : 0, look = m.look && grow(m.look, lookN), indices = new Uint32Array(m.indices.length + list.length * 6); indices.set(m.indices);
     list.forEach((s, i) => {
-      const v = n + i * 4, foot = s.below - FACE_FOOT_M, len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
-      positions.set([s.ax, s.ay, s.az, s.bx, s.by, s.bz, s.bx, s.by, foot, s.ax, s.ay, foot], v * 3);
+      const v = n + i * 4, foot = s.d ? s.below : s.below - FACE_FOOT_M, ux = s.ox * s.d, uy = s.oy * s.d, len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
+      positions.set([s.ax, s.ay, s.az, s.bx, s.by, s.bz, s.bx + ux, s.by + uy, foot, s.ax + ux, s.ay + uy, foot], v * 3);
       for (let k = 0; k < 4; k++) {
-        normals.set([s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? s.az - foot : 0)], (v + k) * 2);
+        normals.set(s.d ? [0, 0, 1] : [s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? s.az - foot : 0)], (v + k) * 2);
         if (colors) for (let q = 0; q < 3; q++) colors[(v + k) * 3 + q] = m.colors![c * 3 + q];
         if (look) for (let q = 0; q < lookN; q++) look[(v + k) * lookN + q] = m.look![c * lookN + q];
       }
@@ -275,4 +286,27 @@ export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rec
     out[name] = { positions, normals, uvs, indices, ...(colors ? { colors } : {}), ...(look ? { look } : {}) };
   }
   return { layers: out, faces };
+}
+
+function slitFinder(layers: Partial<Record<GroundLayer, PackedMesh>>): (x: number, y: number, z: number, ox: number, oy: number) => { d: number; z: number } | null {
+  const S = 2, cells = new Map<number, number[]>(), T: number[] = [], key = (i: number, j: number) => (i + 2 ** 20) * 2 ** 21 + j + 2 ** 20;
+  for (const l of [...GROUND_SURFACES, 'kerb', 'quay'] as GroundLayer[]) {
+    const m = l === 'water' ? undefined : layers[l]; if (!m) continue; const p = m.positions, ix = m.indices;
+    for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3, s = cross(p[a], p[a + 1], p[b], p[b + 1], p[c], p[c + 1]); if (Math.abs(s) < 1e-7) continue;
+      const n = T.length; T.push(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2]);
+      for (let i = Math.floor(Math.min(p[a], p[b], p[c]) / S), i1 = Math.floor(Math.max(p[a], p[b], p[c]) / S); i <= i1; i++) for (let j = Math.floor(Math.min(p[a + 1], p[b + 1], p[c + 1]) / S), j1 = Math.floor(Math.max(p[a + 1], p[b + 1], p[c + 1]) / S); j <= j1; j++) { const k = key(i, j), q = cells.get(k); if (q) q.push(n); else cells.set(k, [n]); }
+    }
+  }
+  return (x, y, z, ox, oy) => {
+    for (let d = 0.02; d <= SLIT_M; d += 0.02) {
+      const X = x + ox * d, Y = y + oy * d; let best = NaN;
+      for (const n of cells.get(key(Math.floor(X / S), Math.floor(Y / S))) ?? []) {
+        const s = cross(T[n], T[n + 1], T[n + 3], T[n + 4], T[n + 6], T[n + 7]), u = cross(X, Y, T[n + 3], T[n + 4], T[n + 6], T[n + 7]) / s, v = cross(X, Y, T[n + 6], T[n + 7], T[n], T[n + 1]) / s; if (u < 0 || v < 0 || u + v > 1) continue;
+        const q = u * T[n + 2] + v * T[n + 5] + (1 - u - v) * T[n + 8]; if (Math.abs(q - z) < LEVEL_M && !(Math.abs(q - z) >= Math.abs(best - z))) best = q;
+      }
+      if (best === best) return { d, z: best };
+    }
+    return null;
+  };
 }
