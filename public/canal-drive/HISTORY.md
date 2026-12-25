@@ -2,7 +2,7 @@
 
 ## No two faces of a building on one plane (2026-12-25)
 
-- **Why:** two faces a hair apart flip in the picture as you ride past. 961 of 1,907 building models had some, 20,462 m2 in all (20,059 m2 in 477 models once measured exactly, over the 0.5 m2 limit); the list of known cases named models that were long fixed.
+- **Why:** two faces a hair apart flip in the picture as you ride past. 961 of 1,907 building models had some, 20,462 m2 in all (20,059 m2 in 477 models once measured exactly, over the 0.5 m2 limit; 19,042 m2 in 468 after group 13); the list of known cases named models that were long fixed.
 - Every model export now ends with a resolver (`scripts/landmarks/resolve-file.ts`): fronts of small parts move out until they stand 3 cm clear, what still overlaps is cut away
   behind the face in front, and the result counts only when no flicker, no hole and no worse window reading is left. 3 cm is what holds at 200 m with today's camera
   (`scripts/landmarks/depth-probe.ts`).

@@ -10,6 +10,8 @@ card, so the picture flips between them as you ride past. `auditZFight` in `src/
 The count of 15,511 m2 in 253 models in `geometry-audit-baseline.json` is out of date: the models that led that list measure zero today. Measured
 again on 1,907 models (1,496 landmarks, 411 ordinary buildings): 20,462 m2 in 961 models, 476 of them over the 0.5 m2 limit. The worst 100 hold 80 %.
 
+After landing group 13 the list was measured again, before the check was on main: 468 of 1,973 models over the limit, 19,042 m2.
+
 Two faults in the measure itself were fixed on the way:
 
 - a patch could mix pairs of one material (which cannot show) with pairs of two; they are now counted apart;
@@ -42,7 +44,8 @@ It runs last on an export, on the corners as they are stored (`scripts/landmarks
    stays, and an open slot is closed with a strip.
 3. **It is proven.** A result counts only when the audit reads at most 0.5 m2 of flicker, a depth picture from 13 sides finds no hole, a look
    straight at each of the eight largest walls finds nothing painted over (a material that stood behind another and now shows), and no opening count of `check-glb-openings.ts`
-   is higher than before. If the first attempt fails, three others are tried. A result that fails is not kept.
+   is higher than before. An installed landmark also has to stay within its size budget (`model-budget.ts`) and its share of sticker
+   windows (`check-window-stickers.ts`). If the first attempt fails, three others are tried. A result that fails is not kept.
 
 Which of two faces on one plane stays is decided over the whole surface, not triangle by triangle. Painted letters stand 3 to 5 mm in front of their
 board, and rounding tilts and shifts their small triangles by as much; the sign of the Kesbeke shop lost parts of its letters that way, in a result
