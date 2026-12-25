@@ -51,3 +51,10 @@ test('what the water mask leaves out is not drawn, and its line is an edge', () 
   assert.ok(Math.abs(size({ land, water }, { mask }).step! - 19) <= 1, 'land falls to the water without a wall');
   assert.equal(size({ land, water, quay: face(9.5, -1, 0) }, { mask }).step, undefined);
 });
+
+test('a triangle without width closes nothing: the step beside it is still told (Museumplein side path 52.357501, 4.883096)', () => {
+  const flat = (x0: number, x1: number, z: number) => ({ positions: [x0, 0, z, x1, 0, z, x1, 10, z, x0, 10, z], indices: [0, 1, 2, 0, 2, 3] });
+  const path = flat(5, 10, 0.11), steps = (paving: typeof path) => validateGround({ lawn: flat(0, 5, 0), paving }, [-20, -20, 20, 20]).total.step;
+  assert.ok(steps(path) > 9);
+  assert.equal(steps({ ...path, indices: [...path.indices, 0, 3, 0] }), steps(path));
+});

@@ -247,16 +247,18 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
   const place = (p: ArrayLike<number>, v: number): number => (Math.round((p[v * 3] - rect[0] + 500) * 1000) * 2 ** 21 + Math.round((p[v * 3 + 1] - rect[1] + 500) * 1000)) * 2 ** 11 + (Math.round(p[v * 3 + 2] * 500) & 2047);
   const ids = new Keys(1 << 18), points = names.map(name => { const p = layers[name]!.positions, id = new Int32Array(p.length / 3); for (let v = 0; v < id.length; v++) id[v] = ids.id(place(p, v)); return id; }), shared = new Pairs(ids.size, names.reduce((s, l) => s + layers[l]!.indices.length, 0));
   const edgeAt = (a: number, b: number): number => (a < b ? shared.at(a, b) : shared.at(b, a));
-  names.forEach((name, li) => { const ix = layers[name]!.indices, id = points[li]; for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) shared.value[edgeAt(id[ix[t + e]], id[ix[t + (e + 1) % 3]])]++; });
+  names.forEach((name, li) => { const ix = layers[name]!.indices, id = points[li]; for (let t = 0; t < ix.length; t += 3) { const a = id[ix[t]], b = id[ix[t + 1]], c = id[ix[t + 2]]; if (a === b || b === c || c === a) continue; /* No width: it closes nothing. */ shared.value[edgeAt(a, b)]++; shared.value[edgeAt(b, c)]++; shared.value[edgeAt(c, a)]++; } });
   names.forEach((name, li) => {
     const m = layers[name]!, p = m.positions, ix = m.indices, id = points[li];
     for (let te = 0; te < ix.length; te++) {
+      const u = te - te % 3; if (id[ix[u]] === id[ix[u + 1]] || id[ix[u + 1]] === id[ix[u + 2]] || id[ix[u + 2]] === id[ix[u]]) continue;
       if (shared.value[edgeAt(id[ix[te]], id[ix[te % 3 === 2 ? te - 2 : te + 1]])] !== 1) continue;
       const t = te - te % 3, e = te % 3, a = ix[t + e] * 3, b = ix[t + (e + 1) % 3] * 3, c = ix[t + (e + 2) % 3] * 3, dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], l = Math.hypot(dx, dy);
       if (l < 0.01) continue;
       // An upright face's own edge is no end of the ground: it only closes the edge of the flat piece it shares it with.
-      const area2 = Math.abs(dx * (p[c + 1] - p[a + 1]) - dy * (p[c] - p[a])), rise = Math.max(p[a + 2], p[b + 2], p[c + 2]) - Math.min(p[a + 2], p[b + 2], p[c + 2]);
-      if (area2 < 0.2 * l * rise) continue;
+      const ex = p[c] - p[a], ey = p[c + 1] - p[a + 1], ez = p[c + 2] - p[a + 2], dz3 = p[b + 2] - p[a + 2], area2 = Math.abs(dx * ey - dy * ex);
+      // By its slope, not its width: a flat sliver a few millimetres wide has an edge like any other.
+      if (area2 < 0.2 * Math.hypot(area2, dy * ez - dz3 * ey, dz3 * ex - dx * ez)) continue;
       // Outside is the side the third corner is not on.
       const side = Math.sign(dx * (p[c + 1] - p[a + 1]) - dy * (p[c] - p[a])) || 1, ox = side * dy / l, oy = -side * dx / l, n = Math.max(1, Math.round(l / EDGE_STEP_M)), len = l / n;
       for (let k = 0; k < n; k++) { const f = (k + 0.5) / n; const dz = (p[b + 2] - p[a + 2]) / n / 2 * -side; askEdge(li, p[a] + dx * f, p[a + 1] + dy * f, p[a + 2] + (p[b + 2] - p[a + 2]) * f, ox, oy, len, a / 3, p[a + 2] + (p[b + 2] - p[a + 2]) * f - dz, p[a + 2] + (p[b + 2] - p[a + 2]) * f + dz); }
