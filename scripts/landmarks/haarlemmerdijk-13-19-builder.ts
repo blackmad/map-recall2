@@ -59,7 +59,7 @@ export function buildHaarlemmerdijk1319(_w: number, _d: number, b: BuildingTools
 
   // ---- 19: the locksmith
   const H19 = q.house(rings[2], X[2], X[3]), b19 = [1.1, 2.94], y19 = [pair(4.62, 6.04), pair(7.38, 8.88)];
-  const f19 = front('n43', H19.L, [[4.28, C.iron], [99, C.b19]], [at(b19[0], 1.02, y19[0], SASH(2, 2)), at(b19[0], 1.02, y19[1], SASH(2, 2)), at(b19[1], 1.3, y19[0], SASH(3, 2)), at(b19[1], 1.3, y19[1], SASH(3, 2)), shopBay(0.35, 3.86, [0.5, 2.88])], (t, F) => {
+  const f19 = front('n43', H19.L, [[4.28, C.iron], [99, C.b19]], [at(b19[0], 1.02, y19[0], SASH(2, 2)), at(b19[0], 1.02, y19[1], SASH(2, 2)), at(b19[1], 1.3, y19[0], SASH(3, 2)), at(b19[1], 1.3, y19[1], SASH(3, 2)), shopBay(0.35, 3.86, [0.5, 2.88], 'model')], (t, F) => {
     longBand(t, F, 0, F.len, 3.02, 4.2, 0.12, C.iron); longBand(t, F, 0, F.len, 4.2, 4.3, 0.26, C.iron); letters(t, F.f, 'DE SLEUTELKONING', F.len / 2, 3.42, 0.12, 0.046, 0.03, C.gold); for (const s of [0.14, F.len - 0.15]) slab(t, F.f, s, 0.02, 0.26, 3.0, 0.1, C.wood, 0); slab(t, F.f, 1.45, 0.04, 2.2, 0.42, 0.09, C.wood, 0); for (const s of [2.6, 3.62]) slab(t, F.f, s, 0.46, 0.08, 2.5, 0.09, C.wood, 0); slab(t, F.f, 2.1, 2.9, 3.6, 0.1, 0.09, C.wood, 0);
     for (const [k, s] of b19.entries()) for (const [n, y] of y19.entries()) { slab(t, F.f, s, y[1], (k ? 1.3 : 1.02) + 0.16, 0.09, 0.06, C.white, 0); fan(t, F, s, y[1] + 0.12, k ? 1.3 : 1.02, C.b19, 0.22); slab(t, F.f, s, y[0] - 0.12, (k ? 1.3 : 1.02) + 0.18, 0.12, 0.13, n ? C.b19 : C.white, 0); for (const sg of [-1, 1]) slab(t, F.f, s + sg * ((k ? 0.65 : 0.51) + 0.04), y[0], 0.08, y[1] - y[0], 0.05, C.white, 0); }
     entablature(t, F, [9.22, 9.5, 9.96], C.white, {proj: 0.52}); drawHoistBeam(t, F, 2.16, 9.55, {c: C.hard, reach: 1.1, out: 0.52});

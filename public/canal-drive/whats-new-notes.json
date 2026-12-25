@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Shop names you can read",
+      "text": "Coolblue and Cane & Grain on the Bilderdijkstraat, Carl Denig on the Weteringschans and the Albert Heijn corner of the Beethovenstraat have their real signs, copied from the street photos. On 18 other buildings, names no longer sit behind a canopy, a beam or a window bar.",
+      "where": [
+        4.870941,
+        52.369376
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-signs-coolblue-before.jpg",
+          "alt": "Shop fronts with plain, badly placed names",
+          "caption": "Coolblue and Cane & Grain — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.35,
+              0.9,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-coolblue-after.jpg",
+          "alt": "Coolblue in blue and orange, Cane & Grain in gold letters on dark glass",
+          "caption": "Coolblue and Cane & Grain — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-denig-before.jpg",
+          "alt": "Dark brick shop with a badly placed name",
+          "caption": "Carl Denig — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.4,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-denig-after.jpg",
+          "alt": "Carl Denig in light neon letters behind dark glass",
+          "caption": "Carl Denig — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-ah-before.jpg",
+          "alt": "The name of the supermarket cut by its canopy",
+          "caption": "Albert Heijn on the Beethovenstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.38,
+              0.35,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-ah-after.jpg",
+          "alt": "The Albert Heijn logo and name on a board under the canopy",
+          "caption": "Albert Heijn on the Beethovenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-vis-before.jpg",
+          "alt": "Shop names half behind the canopy",
+          "caption": "The shops round the corner — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.48,
+              0.75,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-vis-after.jpg",
+          "alt": "Four shops, each with its name on its own board",
+          "caption": "The shops round the corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Front doors for 44 buildings that had none",
       "text": "You could ride past whole blocks without seeing a way in. We looked up the street photos of 44 well-known buildings and housing blocks and gave each its real doors, 126 in all: the right place, size and colour, set back in the wall. See the green doors of the Eosstraat, the big red ones on the Da Costaplein and the arched entrance of Studio K.",
       "where": [

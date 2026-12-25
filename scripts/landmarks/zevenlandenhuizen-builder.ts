@@ -97,7 +97,7 @@ export function buildZevenlandenhuizen(_w: number, _d: number, b: BuildingTools 
     // Narrow west column (t 0-2.25): door under a pointed hood lettered DUITSCHLAND, two tall windows, the oriel turret.
     g.arched('round', 1.0, 0, 0.95, 2.45, {frame: 'dark', glass: 'dark', bars: 0, rows: 0, out: 0.04});
     g.pointed(1.0, 2.55, 1.6, 1.0, 0.1, 'stone');
-    g.carve('DUITSCHLAND', 1.0, 2.95, 0.017, 'dark', 0.1);
+    g.carve('DUITSCHLAND', 0.94, 2.95, 0.0145, 'dark', 0.1);
     g.ring('pointed', 1.0, 0.0, 1.55, 3.6, 0.17, 0.12, 'stone');
     for (const [y, hh] of [[4.3, 3.3], [9.5, 2.5]] as [number, number][]) {
       g.sash(1.05, y, 0.95, hh, {cols: 1, rows: 3, frame: 'frame', sill: 'stone', lintel: 'stone'});
@@ -218,7 +218,7 @@ export function buildZevenlandenhuizen(_w: number, _d: number, b: BuildingTools 
     g.horseshoe(4.75, 0, 1.5, 3.0, 0.06, 'dark', 0.1);
     g.ring('horseshoe', 4.75, 0, 1.9, 3.3, 0.22, 0.12, 'stone', 0.08);
     g.slab(4.9, 3.45, 1.7, 0.45, 0.08, 'stone', 0.08);
-    g.carve('SPANJE', 4.9, 3.55, 0.026, 'dark', 0.14);
+    g.carve('SPANJE', 5.25, 3.55, 0.026, 'dark', 0.14);
     g.slab(4.85, 4.8, 1.9, 3.2, 0.05, 'stone', 0.05);
     g.arched('horseshoe', 4.85, 4.95, 1.25, 2.9, {frame: 'stone', glass: 'glass', ring: 'pink', ringTh: 0.18, bars: 1, rows: 0, out: 0.08});
     g.slab(4.9, 8.05, 2.1, 0.7, 0.06, 'stone', 0.05);

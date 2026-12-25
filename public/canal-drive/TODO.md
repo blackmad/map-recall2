@@ -518,6 +518,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 
+- **33 live name boards behind an awning the model draws** (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): De Clercqstraat 8, six Overtoom rows 13,
+  Ferdinand Bolstraat 4, 8 on six other models. Put the name on the awning's front edge, or above it.
 - **Cornelis Schuytstraat 8-10**: the brasserie's one red awning is drawn 0.25 m lower on no. 8 than on no. 10 (`npm run check:row-steps -- --list`, the one step left; lower `scripts/row-levels/steps.json` when it is fixed).
 - **Jan Evertsenstraat 52-56**: the stair window on the row's end wall and the french windows on the quay side are not drawn.
 - House doors baked into a row model keep the row's level, so on the high side (Jan Evertsenstraat 33, 41, 43-45) their foot is up to 0.4 m under the pavement.

@@ -44,6 +44,7 @@ import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
 import { kitDoor, kitFront, kitSlot } from './roomKit/shopSlot.js';
+import type { BayGlass } from './retailBays/types.js';
 import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
 export type V3 = [number, number, number];
@@ -646,6 +647,8 @@ export type RetailFrontInput = {
    *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
    *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
   sillM?: number;
+  /** Live retail: how the photo divides this bay's glass (retailBays/types.ts BayGlass). Absent: as before. */
+  glass?: BayGlass;
   /** Live retail beside a sign bay (retailBays/signBay.ts): the sign stands in the building's own slot (heights over this
    *  front's base), so the front draws no fascia board, awning or blade and its glass runs up to a plain head. */
   signBay?: SignBayIn;
@@ -1245,6 +1248,8 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  quad is its whole row: caps about 0.27 m, the bold sans's at MIN_LETTER_H), else (a name no pane holds at the
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
+/** The widest pane between two upright bars: the photo's (BayGlass), the template's, the kit's. */
+const paneMax = (look: TemplateLook, input: Pick<RetailFrontInput, 'glass'>) => input.glass?.paneM ?? look.paneM ?? FRONT.paneMaxM;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
   // Over a furnished room the letters stand on the glass itself, without their plate.
   const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
@@ -1256,7 +1261,7 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
   const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
-  const panes = Math.max(1, Math.ceil((best[1] - best[0]) / (look.paneM ?? FRONT.paneMaxM)));
+  const panes = Math.max(1, Math.ceil((best[1] - best[0]) / paneMax(look, input)));
   const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
   if (panes > 1 && paneClear >= 0.4) {
     // 1. Prefer fitting the whole name inside a single central pane.
@@ -1443,8 +1448,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const floor = base + (input.sillM ?? 0);
   // Lane storefront-20261217 (frontTone.ts, class c): an unmeasured front whose template states no frame draws the
   // panorama-measured mix of pui paints, not one near-black timber; a chain keeps its own.
-  const frame = input.frameHex ?? input.paint ?? cf?.frame.hex ?? look.frame ?? (frontToneOn() && !input.chain && !brand ? measuredDefaultFrame(input.seed) : '#2b2724'), head = input.sillM ? Math.max(floor + RAISED_FRONT.riserM + 0.3, Math.min(base + FRONT.doorHeadM, bottom - 0.15)) : doorHead(base, groundM), puiTop = bottom - FRONT.beadM;
-  const timber = input.frameHex ?? (cf ? frame : look.surround ?? frame), riser = input.frameHex ? shadeHex(input.frameHex, 0.92) : cf?.glazing.riserHex ?? look.surround ?? shadeHex(frame, 1.12);
+  const headAt = input.glass?.headM !== undefined ? base + input.glass.headM : undefined;
+  const ownFrame = input.glass?.frame ?? input.frameHex, frame = ownFrame ?? input.paint ?? cf?.frame.hex ?? look.frame ?? (frontToneOn() && !input.chain && !brand ? measuredDefaultFrame(input.seed) : '#2b2724'), head = headAt ?? (input.sillM ? Math.max(floor + RAISED_FRONT.riserM + 0.3, Math.min(base + FRONT.doorHeadM, bottom - 0.15)) : doorHead(base, groundM)), puiTop = bottom - FRONT.beadM;
+  const timber = ownFrame ?? (cf ? frame : look.surround ?? frame), riser = ownFrame ? shadeHex(ownFrame, 0.92) : cf?.glazing.riserHex ?? look.surround ?? shadeHex(frame, 1.12);
   const flush = cf?.fascia.mount === 'flush', boardOut = flush ? FRONT.frameOutM : FRONT.fasciaOutM;
   // Fascia board, a cornice cap over it (a step darker, standing further out) and a bead under it.
   // Round 3c (cost): each member draws the faces a rider sees (Builder.slab): the board and cap their front, underside
@@ -1557,10 +1563,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
   }
   // The glass either side of the door: riser, sill, glass to the transom bar, mullions, the transom lights above.
-  const zr = input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
+  const zr = input.glass?.riserM !== undefined ? floor + input.glass.riserM : input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
   // With the kit's lit rooms under them the transom lights are day glass: the street's pale sky in them, not a dark shop.
-  const lightHex = kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65);
+  const lightHex = input.glass?.lights ?? (kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65));
   if (door && puiTop - head > 0.25) {
     b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
@@ -1576,7 +1582,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Lane shop-goods: every bay its own seed (pand and bay index), so no two windows of a front draw the same goods.
     const seed = baySeed(input.seed, bay);
     if (windows) { content(b, look, c0, c1, zr, puiTop - FRONT.headGapM, seed); continue; }
-    const panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
+    const panes = Math.max(1, Math.ceil((c1 - c0) / paneMax(look, input))), pw = (c1 - c0) / panes;
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
     const riserOut = props?.inside && !room ? INSIDE.riserOutM : 0.04;
     if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, floor, zr, riserOut, input.seed)) {
@@ -1882,7 +1888,7 @@ export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: numb
     else if (cellPaneGoodsOn()) {
       // Lane shop-glass-20261212 (`?cellPaneGoods`, note bdf1d78b "why black?"): beyond the room tier the cell shows the
       // store's own painted goods, as its template bays do (fillPanes), on a lit glass where the store has none.
-      const look = frontLook(input), from = b.out.length, panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM)));
+      const look = frontLook(input), from = b.out.length, panes = Math.max(1, Math.ceil((c1 - c0) / paneMax(look, input)));
       fillPanes(b, look, input, c0, c1, z0, z1, 100 + cell, panes, (c1 - c0) / panes, baySeed(input.seed, 100 + cell), undefined, true);
       // A look with no painted goods (a plate-glass chain, HEMA) fills the pane flat and dark: lit glass instead.
       const drawn = b.out.slice(from), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
@@ -2049,7 +2055,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     || (named && (gf.sign.kind === 'fascia' || gf.sign.kind === 'wall-letters' || gf.sign.kind === 'lightbox')));
   let drewInOpeningSign = false;
   const hasDoorOpening = ops.some(o => o.kind === 'door');
-  const lightHex = glassTone('#7f8b93', 0.5);
+  const lightHex = input.glass?.lights ?? glassTone('#7f8b93', 0.5);
   // Lane shop-variety: the goods tiles of every shop opening, planned together with the front's doors.
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   const doors: Array<[number, number]> = ops.filter(o => o.kind === 'door').map(o => [o.a0, o.a1]);
@@ -2084,7 +2090,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
       bb.fin(o.a1 - 0.04, o.a1, 0, FRONT.frameOutM, o.z0, o.spring, frame);
       for (const [bay, [c0, c1]] of segs.entries()) {
         if (c1 - c0 < 0.4) continue;
-        const seed = baySeed(`${input.seed}:${i}`, bay), panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
+        const seed = baySeed(`${input.seed}:${i}`, bay), panes = Math.max(1, Math.ceil((c1 - c0) / paneMax(look, input))), pw = (c1 - c0) / panes;
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
         const kitShell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;

@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Shop names on hand-made buildings can be read again (2026-12-25)
+
+David, on the What's New pictures: "cool blue looks bad, cane and grain sign looks bad", "bad sign" (Carl Denig), "signs look a little off" (the Albert
+Heijn corner on the Beethovenstraat). The three buildings redrawn from the 2025 street photos, and the causes looked for in all 382 models that carry a
+name: about 27 had one that was hidden, cut, too small or drawn twice. 18 more were corrected.
+
+- **`storeSign`'s y is the foot of the letters**, and builders used it as the middle: names rose over their board and under the canopy. `boardSign`
+  (`store-sign-kit.ts`) centres a name on its board and stops the build when it does not fit.
+- **Names in plain type where the chain's drawing was there** (`data/retail-ground/chain-logos`): Albert Heijn on eight buildings, Coolblue, Pearle.
+- **The live shop drew its own window bars through a name on the glass.** A bay may now say its own `glass`: pane width, crossbar height, foot, frame
+  colour and dark top lights (`BayGlass`, `retailBays/types.ts`). A bay without it draws as before.
+- **`npm run check:shop-signs`** (23 s, part of the gate) counts names hidden by another part of the building, cut by window bars, too small, or lettered
+  twice. `scripts/shop-signs/known.json` may only shrink. It holds graffiti strokes and the like, and 33 live name boards behind an awning of the model (TODO).
 ## Real doors on 44 landmarks that had none (2026-12-25)
 
 David's ride note "doors look weird" at De Ateliers. The triage of 22 December names a missing door on 189 of 1,562 custom models: 120 landmarks, 58 large

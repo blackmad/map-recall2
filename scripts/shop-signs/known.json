@@ -1,0 +1,40 @@
+{
+ "why": {
+  "canopy": "a sun awning or canopy of the model hangs before the live name board; owned by the thread for overhangs and sign bays",
+  "skatecafe hidden": "graffiti strokes, not a name",
+  "garage-noord hidden": "graffiti strokes, not a name",
+  "w139 hidden": "graffiti strokes, not a name",
+  "pathe-de-munt hidden": "the dot pattern of the big sign, not letters",
+  "hotel-jakarta hidden": "the old model; PR 709 replaces it",
+  "d-admiraal hidden": "the mill's sails pass before its name",
+  "haarlemmerstraat-100-122 double": "ANNO 2000 on the gable, not the shop's name",
+  "brouwersgracht-104-120 tiny": "a house name in small letters, as on the photo"
+ },
+ "faults": {
+  "adr-57-63 canopy": 2,
+  "bol-13-19 canopy": 2,
+  "bol-58-60 canopy": 2,
+  "brouwersgracht-104-120 tiny": 1,
+  "clercq-24-40 canopy": 1,
+  "clercq-42-50 canopy": 5,
+  "clercq-79-93 canopy": 2,
+  "d-admiraal hidden": 1,
+  "garage-noord hidden": 6,
+  "haarlemmerstraat-100-122 double": 1,
+  "hotel-jakarta hidden": 7,
+  "kloveniersburgwal-117-143 canopy": 1,
+  "korte-prinsengracht-97-101 canopy": 1,
+  "loogman-maasstraat canopy": 1,
+  "ove-278-298 canopy": 1,
+  "ove-390-398 canopy": 1,
+  "ove-400-412 canopy": 1,
+  "ove-428-442 canopy": 2,
+  "ove-460-474 canopy": 7,
+  "ove-496-498 canopy": 1,
+  "pathe-de-munt hidden": 1,
+  "singel-162-182 canopy": 1,
+  "skatecafe hidden": 16,
+  "stadhouderskade-105-114 canopy": 2,
+  "w139 hidden": 2
+ }
+}
