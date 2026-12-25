@@ -57,6 +57,7 @@ import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/dept
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
 import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
+import { FetchAhead, connectionAllows, fetchAheadCap, rankAhead } from '../../../src/canalRecall/engine/fetchAhead.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
@@ -163,12 +164,18 @@ export class SignatureLandmarks {
     this._pending = this._tracked(new Map());
     this._installQueue = [];
     this._maxFetchPending = (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches) ? 4 : 8;
+    // A timing switch: how many models may be on their way at once (`?landmarkSlots=16`).
+    this._maxFetchPending = Math.min(64, Number(new URLSearchParams(window.location?.search ?? '').get('landmarkSlots')) || this._maxFetchPending);
     this._failed = this._tracked(new Set());
     /** One decoded GLB per shared-mesh URL (recipe-pipeline houses); instances clone it and share geometry and materials. */
     this._sharedAssets = new window.CanalRecallSignatureLandmarks.SharedAssetCache();
     this._generation = 0;
     this._removed = false;
-    this._onMove = () => { this._evictFar(); this._requestModels(); this._updateLevels(); };
+    this._onMove = () => { this._evictFar(); this._requestModels(); this._updateLevels(); this._fetchAhead(); };
+    /** Files of the next models into the browser's disk cache (engine/fetchAhead.ts, `?fetchAhead=1`; off by default). */
+    const aheadCap = fetchAheadCap(window.location?.search ?? ''), coarse = !!window.matchMedia?.('(pointer: coarse)')?.matches;
+    this._ahead = aheadCap ? new FetchAhead(aheadCap, () => connectionAllows(navigator.connection, coarse)) : null;
+    this._aheadAt = 0;
     /**
      * Residency (landmarks/landmarkResidency.ts): by GPU bytes of the resident levels with a keep radius (lane
      * landmark-residency 2026-11-27), or the fixed model count before (`?landmarkBudgetMB=0`, `?landmarkBudget=N`, or a
@@ -866,6 +873,21 @@ export class SignatureLandmarks {
     if (found.length) (check.misses ||= []).push({ t: performance.now(), ids: found.map(spec => spec.id) });
   }
 
+  /** Offer the files of models not on screen yet, twice a second, while the game's own requests leave half their slots free. */
+  _fetchAhead() {
+    if (!this._ahead || !this.loadVisibleOnly || this._suspended || this._removed || !this.enabled || this.camera.zoom() < this.minLoadZoom) return;
+    const now = performance.now();
+    if (now - this._aheadAt < 500) return;
+    this._aheadAt = now;
+    const c = this.camera.center(), b = this.camera.bearing() * Math.PI / 180, items = [];
+    for (const spec of this.models) {
+      if (spec.sceneFactory || this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
+      const at = spec.surveyed?.anchor || spec.footprint?.centre;
+      if (at && Math.abs(at[0] - c.lng) < 0.016 && Math.abs(at[1] - c.lat) < 0.01) items.push({ at, url: levelUrl(spec, this._startLevel(spec)) });
+    }
+    this._ahead.offer(rankAhead(items, [c.lng, c.lat], [Math.sin(b), Math.cos(b)]), this._pending.size > this._maxFetchPending / 2);
+  }
+
   /** Requests in order, when asked (`window.__canalRecallLandmarkRequests = []`): id and time (the gate's A/B). */
   _logRequest(spec) {
     const log = window.__canalRecallLandmarkRequests;
@@ -943,6 +965,7 @@ export class SignatureLandmarks {
       };
       const level = spec.sceneFactory ? 'full' : this._startLevel(spec);
       const url = spec.sceneFactory ? spec.id : levelUrl(spec, level), loader = this._loader;
+      this._ahead?.claim(url);
       const onLoaded = gltf => {
         if (level === 'lod1' && gltf.scene) this._mergeLevel(gltf.scene);
         if (this._removed || generation !== this._generation) {

@@ -47,7 +47,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { poseIsReal, placeOfMark, reachSummary, aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
+import { modelArrivals, poseIsReal, placeOfMark, reachSummary, aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -125,17 +125,22 @@ const TILTS = optR('tilt', '15', null)?.split(',').map(Number) ?? null, TILT_PER
 const log = { at: new Date().toISOString(), aerialZoom: AERIAL, tilt: TILTS, tiltPeriodS: TILTS && TILTS.length > 1 ? TILT_PERIOD_S : null, origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, real: REAL, fromSpawn: FROM_SPAWN, stops: STOPS, camZoom: CAM_ZOOM, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
 
 // PW_CHROME=<path> PW_ANGLE=null: a machine without a graphics card (drawing costs nothing; only the main thread's own work is real).
-const args = [`--use-angle=${process.env.PW_ANGLE || 'metal'}`, ...(process.env.PW_ANGLE ? ['--use-gl=angle', '--no-sandbox', '--ignore-certificate-errors'] : []), '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
+const args = [`--use-angle=${process.env.PW_ANGLE || 'metal'}`, ...(process.env.PW_ANGLE ? ['--use-gl=angle', '--no-sandbox', ...(process.env.LAB === '1' ? [] : ['--ignore-certificate-errors'])] : []), '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
+// LAB=1: ORIGIN is load-lab/server.mjs, and the browser keeps files as a player's does (a bypassed certificate or a routed page keeps none).
+const LAB = process.env.LAB === '1';
+if (LAB) args.push(`--ignore-certificate-errors-spki-list=${fs.readFileSync(path.join(os.tmpdir(), 'load-lab/spki'), 'utf8')}`, '--host-resolver-rules=MAP *.sentry.io ~NOTFOUND,MAP *.google-analytics.com ~NOTFOUND,MAP *.googletagmanager.com ~NOTFOUND');
 if (HZ > 0) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args });
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
-await context.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, r => r.fulfill({ status: 200, body: '{}' }));
+if (!LAB) await context.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, r => r.fulfill({ status: 200, body: '{}' }));
 if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/js\/([\w-]+\.bundle\.js)(\?.*)?$/, route => {
   const file = path.join(process.env.BUNDLES_DIR, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
   return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: 'application/javascript' }) : route.continue();
 });
 // The roads sampler (roads-sampler.js, freeRideHitches.ts roadsSummary): page-clock rows from navigation.
 await context.addInitScript({ path: new URL('./roads-sampler.js', import.meta.url).pathname });
+// NO_DRAW=1: draws do nothing (no-draw.js), so a machine without a graphics card streams and builds at a fair speed; frame times mean nothing then.
+if (process.env.NO_DRAW === '1') await context.addInitScript({ path: new URL('./no-draw.js', import.meta.url).pathname });
 await context.addInitScript(({ hz }) => {
   let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
   try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car' })); } catch { /* storage off */ }
@@ -686,6 +691,7 @@ if (recorder.marks.length && log.reachSamples?.length) {
       ...reachSummary(recorder.marks, eyes, (k, id) => placeOfMark(k, id, anchors), { from: raw.t0, to: end, kinds, resources: raw.res, requests: cat.requests, resourceId }),
       glbKbRide: Math.round(raw.res.filter(r => r.t >= raw.t0 && /\.glb(\?|$)/.test(r.name)).reduce((a, r) => a + r.kb, 0)),
       gpuMBEnd: cat.gl?.residentMB ?? null, glByOwner: cat.gl?.byOwner ?? null };
+    log.modelArrivals = modelArrivals(cat.requests, raw.res, recorder.marks, eyes, anchors, resourceId, new Map(cat.models.map(m => [m.id, m.chunk])), raw.t0);
     const rs = log.reachSamples.filter(r => r.t >= raw.t0), med = a => { const x = a.filter(v => v != null).sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : null; };
     // Triangles a frame: the cumulative GL counter's step between samples over the frames between them (glCounters only).
     const perFrame = []; for (let i = 1; i < rs.length; i++) { const a = rs[i - 1], b = rs[i]; if (a.tris != null && b.tris != null && b.frames > a.frames) perFrame.push((b.tris - a.tris) / (b.frames - a.frames)); }

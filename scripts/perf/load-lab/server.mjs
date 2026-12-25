@@ -76,7 +76,7 @@ const server = http2.createSecureServer({ cert: fs.readFileSync(certFile), key: 
       const f = resolveFile(p);
       if (!f) { e.status = 404; e.end = Math.round(performance.now() - t0); res.writeHead(404, { 'content-type': 'text/html' }); res.end('not found'); return; }
       const v = load(f), immutable = /-h[0-9a-f]{10}/.test(p);
-      const head = { etag: v.etag, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate' };
+      const head = { etag: v.etag, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : /^\/(models|data|room-kit)\//.test(p) ? 'public, max-age=600' : 'public, max-age=0, must-revalidate' };
       if (req.headers['if-none-match'] === v.etag) { e.status = 304; e.end = Math.round(performance.now() - t0); res.writeHead(304, head); res.end(); return; }
       e.bytes = v.body.length; e.raw = v.raw;
       res.writeHead(200, { ...head, 'content-type': v.type, 'content-length': v.body.length, ...(v.enc ? { 'content-encoding': v.enc } : {}) });

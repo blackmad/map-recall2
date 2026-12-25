@@ -380,6 +380,33 @@ export function reachSummary(
   return out;
 }
 
+/** One hand-made model's way onto the screen: when it was asked for, downloaded and drawn (ms after the ride began), and how far off the rider was. */
+export interface ModelArrival { id: string; chunk: string | null; askedMs: number | null; fetchMs: number | null; gotMs: number | null; drawnMs: number; kb: number; askedM: number | null; drawnM: number | null }
+
+/** Every model drawn for the first time during the ride: waiting for the download, or for its turn to be unpacked and added? */
+export function modelArrivals(
+  requests: readonly { t: number; id: string }[],
+  resources: readonly { t: number; start: number; name: string; kb: number }[],
+  marks: readonly { t: number; ms: number; kind: string; id?: string | null }[],
+  eyes: readonly EyeSample[],
+  anchors: ReadonlyMap<string, readonly [number, number]>,
+  resourceId: (name: string) => string | null,
+  chunks: ReadonlyMap<string, string | null>,
+  t0: number,
+): ModelArrival[] {
+  const asked = new Map<string, number>(), files = new Map<string, { t: number; start: number; kb: number }>(), out = new Map<string, ModelArrival>();
+  for (const q of requests) if (!asked.has(q.id)) asked.set(q.id, q.t);
+  for (const r of resources) { const id = resourceId(r.name); if (id && !files.has(id)) files.set(id, r); }
+  const at = (t: number | undefined) => t === undefined ? null : Math.round(t - t0);
+  const away = (id: string, t: number | undefined) => { const a = anchors.get(id), eye = t === undefined ? null : eyeAt(eyes, t); return a && eye ? Math.round(placeDistanceM([eye.lng, eye.lat], { at: a as LngLat })) : null; };
+  for (const m of marks) {
+    if (m.kind !== 'landmark-add' || !m.id || m.t < t0 || out.has(m.id)) continue;
+    const f = files.get(m.id), q = asked.get(m.id);
+    out.set(m.id, { id: m.id, chunk: chunks.get(m.id) ?? null, askedMs: at(q), fetchMs: at(f?.start), gotMs: at(f?.t), drawnMs: Math.round(m.t + m.ms - t0), kb: f?.kb ?? 0, askedM: away(m.id, q), drawnM: away(m.id, m.t) });
+  }
+  return [...out.values()];
+}
+
 // The harness runs under plain node (type stripping, no tsx resolver), so coarseSplit.ts (its `./world/cellGrid.js`
 // import) cannot be loaded here: its two key readers are restated, tested against it in freeRideHitches.test.ts.
 /** [west, south, east, north] of tile `x/y` at `zoom` (coarseSplit.ts tileBoxOf). */
