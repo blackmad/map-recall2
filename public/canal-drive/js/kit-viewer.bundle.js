@@ -15433,6 +15433,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s2.box(c2.f, rr, rr + 0.22, 0, 0.14, c2.base, top, STONE);
       s2.box(c2.f, l - 0.26, rr + 0.26, 0, 0.18, top - 0.3, top + 0.12, STONE, true);
       s2.box(c2.f, d.x - 0.12, d.x + 0.12, 0, 0.22, top - 0.32, top + 0.16, WHITE, true);
+      if (c2.doorAt) return;
       if (stoopDoorOn()) {
         const h = d.z0 - c2.base, n = h >= DOOR_STEP.minM ? Math.max(1, Math.round(h / DOOR_STEP.riseM)) : 0;
         for (let k = 0; k < n; k++) s2.box(c2.f, l + 0.02, rr - 0.02, 0, DOOR_STEP.topM + (n - 1 - k) * DOOR_STEP.treadM, c2.base + k * h / n, c2.base + (k + 1) * h / n, STONE);
@@ -20214,7 +20215,10 @@ ${HIGHLIGHT_GLSL}`
       if (c2.stoop && specStoopExtra(c2, s2)) {
         if (stoopDoorOn()) {
           const g3 = genericStoopPlan(c2);
-          if (g3) (stoopsOn() ? raisedDoorDesigned : raisedDoor)(c2, s2, c2.base + g3.plan.landing.top);
+          if (g3) {
+            if (stoopsOn()) raisedDoorDesigned(c2, s2, c2.base + g3.plan.landing.top);
+            else if (raisedDoor(c2, s2, c2.base + g3.plan.landing.top)) plainlyRaised.add(c2);
+          }
         }
         return;
       }
@@ -20743,6 +20747,7 @@ ${HIGHLIGHT_GLSL}`
     void _head;
     return { ...c2, openings: zeros ?? own };
   }
+  var plainlyRaised = /* @__PURE__ */ new WeakSet();
   var STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
   var COMPONENT_COUNT = WALL_COMPONENTS.length + ROOF_COMPONENTS.length;
 
