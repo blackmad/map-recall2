@@ -3372,12 +3372,6 @@
    "triangles": 37
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "e7bde303cd31c3cf",
-  "buildVersion": 2,
-  "bytes": 48852,
-  "triangles": 953
- },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -8917,8 +8911,8 @@
    "sourceHash": "7b8605618d57056f",
    "buildVersion": 6,
    "bytes": 18624,
-   "triangles": 695,
-   "cap": 700
+   "triangles": 661,
+   "cap": 600
   }
  },
  "sportstraat-gratama-oost": {
@@ -20305,6 +20299,12 @@
    "triangles": 405
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "e7bde303cd31c3cf",
+  "buildVersion": 2,
+  "bytes": 48852,
+  "triangles": 953
+ },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20538,6 +20538,58 @@
    "buildVersion": 6,
    "bytes": 17928,
    "triangles": 1500
+  }
+ },
+ "nieuwe-augustinus": {
+  "sourceHash": "7c1c2e444913c19a",
+  "buildVersion": 2,
+  "bytes": 42832,
+  "triangles": 1649,
+  "lod2": {
+   "sourceHash": "7c1c2e444913c19a",
+   "buildVersion": 6,
+   "bytes": 20264,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "el-hijra-mosque": {
+  "sourceHash": "1eb8519672c0bdea",
+  "buildVersion": 2,
+  "bytes": 50480,
+  "triangles": 2027,
+  "lod2": {
+   "sourceHash": "1eb8519672c0bdea",
+   "buildVersion": 6,
+   "bytes": 18620,
+   "triangles": 667,
+   "cap": 800
+  }
+ },
+ "mor-sharbil-church": {
+  "sourceHash": "887ec1840b620e2d",
+  "buildVersion": 2,
+  "bytes": 55140,
+  "triangles": 2441,
+  "lod2": {
+   "sourceHash": "887ec1840b620e2d",
+   "buildVersion": 6,
+   "bytes": 19608,
+   "triangles": 796,
+   "cap": 800
+  }
+ },
+ "heilige-familiekerk": {
+  "sourceHash": "9e2fbeb0fc4d4679",
+  "buildVersion": 2,
+  "bytes": 46372,
+  "triangles": 1810,
+  "lod2": {
+   "sourceHash": "9e2fbeb0fc4d4679",
+   "buildVersion": 6,
+   "bytes": 19976,
+   "triangles": 800,
+   "cap": 800
   }
  }
 }
