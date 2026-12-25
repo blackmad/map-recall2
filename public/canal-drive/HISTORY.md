@@ -8,6 +8,8 @@
 - **Fix:** a wide monument is measured along its edge (`landmarks/modelEdge.ts`) and comes down when half its edge hangs over 0.3 m, onto the
   pavement, which is drawn 0.14 m over the survey (0.80 m down here). Of 15 wide ones two
   move: this one, and the Holocaust Names Monument by 0.1 m, whose foot ended just over the pavement at one end.
+- **Its name** was printed on the paving 19 m before the pillar, where its map point lies. That name and two others (Slavernijmonument, Mama Baranka) now stand on
+  their monument (`labels/monumentLabelPoints.ts`); the other 15 modelled monuments with a name were within 5 m or, the Homomonument, among its parts.
 - **Why no check caught it:** `check:floating-parts` looks at a model alone and calls whatever touches its lowest 1.2 m grounded; it never sees the game's ground.
   `check:hovering-models` lays every model's foot on that ground. 203 of 1,488 have daylight under some wall, all buildings, most between a street and a lower yard
   or quay; the list may only shrink, and a monument may not be on it. Longer feet for buildings are in PR 687.
