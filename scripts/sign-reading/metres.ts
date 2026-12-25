@@ -31,7 +31,7 @@ export function joined(pieces: {cut: Cut; openings: Opening[]}[]): Opening[] {
   for (const {cut, openings} of [...pieces].sort((p, q) => p.cut.s0 - q.cut.s0)) {
     const [lo, hi] = own(cut);
     for (const o of openings) {
-      const cutLeft = o.x[0] < cut.s0 + 0.3 && cut.s0 > 0, last = out.findLast(p => p.what === o.what && p.x[1] > o.x[0] + 0.2);
+      const cutLeft = o.x[0] < cut.s0 + 0.3 && cut.s0 > 0, last = [...out].reverse().find(p => p.what === o.what && p.x[1] > o.x[0] + 0.2);
       if (last && cut.s0 > 0 && last.x[1] >= cut.s0) { last.x = [Math.min(last.x[0], cutLeft ? last.x[0] : o.x[0]), Math.max(last.x[1], o.x[1])]; continue; }
       const mid = (o.x[0] + o.x[1]) / 2, touchesSeam = o.x[1] > cut.s1 - 0.3 && cut.s1 < cut.front;
       if ((mid >= lo && mid < hi) || touchesSeam) out.push({...o});
