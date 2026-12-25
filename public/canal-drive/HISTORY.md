@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Hand-made buildings stand on their ground as soon as its height is known (2026-12-25)
+
+- **Found on a test picture:** the fire station of Driemond (52.307042,5.019929) hung 2.6 m over its street. The height under it was known 5 seconds after the page opened,
+  and it still hung there when the watch ended at 89 seconds. Every hand-made model that loads before its ground waits at street level zero; five of the six more
+  that did in the same ride were less than 0.2 m off, The Curve stood 6.6 m too high.
+- **Cause:** models were moved only when a whole 1 km ground cell was finished (`surfaceRevision`). Ordinary houses have moved with each arriving height tile since
+  `liftArrivedRelief`; the models had been left out of it.
+- **Fix:** a model remembers that it waits (`waitsForGround`), and `standArrived` moves the waiting ones with each new batch of heights. Models that stand are not measured again.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door

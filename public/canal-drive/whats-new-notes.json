@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Buildings no longer hang in the air while the ground loads",
+      "text": "Hand-made buildings waited for a whole square kilometre of ground to finish before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own ground is known.",
+      "where": [
+        5.019412,
+        52.307
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-before.jpg",
+          "alt": "The fire station of Driemond hanging above the bank with daylight under it",
+          "caption": "Fire station, Driemond — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.2,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
+          "alt": "The same fire station standing on the ground",
+          "caption": "Fire station, Driemond — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
