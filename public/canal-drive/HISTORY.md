@@ -1,5 +1,53 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Scanned bread
+
+- **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.
+- "Baked goods" by Rigsters (CC BY 4.0, on `credits.html`): `scripts/room-kit/scan-bread.ts` puts each loaf's photo on its corners as colour, thins it to three levels and writes `breadScans.json`. The kit keeps its one
+  drawing per module without a texture. At 380 triangles a loaf still shows its flour and cuts; at 150, in a bakery's baskets, its crust.
+- The scan has no baguettes and no sliced tin loaves: `bread.ts` models those. The fruit at the supermarket's glass went from five sides to eight.
+
+## 2026-12-25: Supermarkets that look like supermarkets
+
+- **Why:** David of the calmer Albert Heijn: "it's just a grocery store", with some thirty photos of real ones. The room was the corner shop's: pale shelves, low steps of packets at the glass.
+- New pack `trades/super.ts` for 287 shops, 149 of them Albert Heijn, in four plans (`plans.ts`): `albertHeijn` (dark shelves, Bonus ends), `supermarket` (Jumbo, Dirk, Vomar, Plus, Spar, Deka:
+  Actie on a white card in their own colour), `discounter` (Lidl, Aldi: cartons on pallets, bread by the door), `organicShop` (Ekoplaza, Odin: wood, crates of greens). Night shops, corner shops and
+  tokos keep the grocer's room.
+- David of the first version: "somewhat better". A supermarket's room is a hall now: up to 11 m deep where the building leaves 4.5 m behind it (`roomDepthOf`), one room behind windows and doors
+  together (`KitRoom.doors`), with a lane kept open from the door to the back wall. A room round a corner makes it stop short. Goods more than 4.5 m behind the glass take the next plainer model.
+- The ground is one sheet that also fills in under buildings; at Damrak 89 it stood 0.2 m over the floor 9 m in, and the back of the shop had grey street for a floor. A room's floor now climbs just enough
+  to stay over it, at most 5 cm a metre (`floorClimb.ts`). This holds for every furnished shop.
+- The label sheet is 1024 x 2048 now, 8 x 8 cells: 56 packs and seven signs, which lie on their side (`KitMesh.sign`). More rows change every baked label, so all packs with labels were baked again.
+- The packs' fronts are pictures of invented products made with Antigravity's image model (`pack-art.webp`; prompts in `sources/pack-art/prompts.md` of the screenshots repository, cut by `scripts/room-kit/pack-art.py`). Until they
+  arrive (253 KB, once, with the first shop's room) the painted labels show.
+
+## 2026-12-25: Real doors and glass on the chains' fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The chain records (`retailChainFront.ts`, 13 chains) said what door and glass a chain has, and the game ignored it.
+- `retailDoor` takes the record's kind, width and side where no photo traced a door: sliding glass leaves on the glass line at Albert Heijn, Jumbo, Etos, Kruidvat, Dirk and others. Panes follow the record's count.
+- The black strip under those windows was the wall: it was cut at the plain front's 0.45 m riser while the chain's glass starts at 0.12 m. `retailGlassSpan` gives both the same lines.
+- Racks, stands and boards on the pavement keep off the door (`standsClearOf`): Kruidvat's stood before its own. This one holds for every shop.
+- Jumbo's "Supermarkt" strip and Dirk's price poster are off the glass: they hid the shop and looked stuck on.
+- Shows in the streets after a world recompile.
+
+## 2026-12-25: The Shopfronts page draws the game's own fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The page had 1,600 lines of its own 3D shopfront, so work on the game's fronts never showed there.
+- `shopfrontScene.ts` builds one house between two neighbours with the front in its shop row, through the game's decoration and chunk builder; `shopfrontGallery.ts`
+  draws it with the game's materials and room kit. On a computer the cards in view are redrawn live; phones show the stored pictures.
+- `npm run shopfronts:gallery` writes the index (353 fronts; the counts were a week old), `npm run shopfronts:thumbs3d` the pictures. A full set takes about 4 minutes.
+- The pages that share `galleryGl.ts` (building and landmark galleries, house playground) did not set six of the wall shader's newer uniforms, and walls without them are not drawn. It sets them now.
+- Found by looking at all fronts together, and fixed: Claudia Straeter's logo was white on white; Dirck III had no room. A test now asks for a room behind every chain's own front.
+
+## 2026-12-25: Labels on the packs, and calmer shelves
+
+- **Why:** David of the Albert Heijn: "the boxes don't have labels? looks a little too chaotic". Shelves drew four random kinds of pack in eight bright colours.
+- One 1024 x 1024 sheet of 32 labels (`roomKit/labels.ts`, painted at run time) is shared by every room. A vertex with slot bit 64 keeps its place on the sheet in
+  two of its colour bytes, so a label adds no draw call; the Albert Heijn's room still has 13 and about as many triangles. Where the sheet is clear the shop's own colour shows.
+- `roomKit/stock.ts` fills a shelf with whole blocks of one product. Used by the grocer, care, salon and dept packs: about 2,290 shops, 860 of them supermarkets,
+  night shops, tokos and drugstores. The drugstore no longer borrows the grocer's shelves.
+- No interior photo of an Albert Heijn could be had, so its look is a judgement, not a likeness. The tobacconist's cigarette wall is still busy.
+
 ## Monk's factory rebuilt, with its wall on the square (2026-12-25)
 
 - `monk-amsterdam` (Aambeeldstraat 10-26, one factory shared by Monk, FC Hyena, PLAAT and the Skatecafe) has the fronts of its panoramas in place of a black box.

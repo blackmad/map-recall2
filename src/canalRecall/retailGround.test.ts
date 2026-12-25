@@ -384,7 +384,7 @@ test('retail look: every template front has a cornice cap, end posts, a recessed
     } else assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.capOutM - 1e-6)), `${t}: cornice cap`);
     if (TEMPLATE_LOOKS[t].content === 'redGlow') continue;
     assert.ok(tris.some(tri => tri.p.every(p => p[0] <= FRONT.postM + 1e-6) && tri.p.some(p => out(p) >= FRONT.frameOutM - 1e-6)), `${t}: end post`);
-    assert.ok(tris.some(tri => tri.p.some(p => out(p) <= -FRONT.recessM + 1e-6)), `${t}: recessed door`);
+    assert.ok(tris.some(tri => tri.p.some(p => out(p) <= -(retailDoor({ template: t, seed: 's' }, 0, 6)?.depthM ?? FRONT.recessM) + 1e-6)), `${t}: recessed door`);
     assert.ok(!tris.some(tri => /^#7d878e$/i.test(tri.hex)), `${t}: no opaque grey REFLECT duct-tape bar`);
   }
   // Round 2 drew 13,020 triangles for the 35 templates on a 9 m front; round 3 stays within 20 % of it.
@@ -418,7 +418,8 @@ test('round 3c cost: panes are one interior quad of the shop cell; every templat
     // Lane postcard-spinner: racks fronts carry up to two 3D spinners (PROP_COST.postcardSpinner each) on a 160-tri front.
     if (TEMPLATE_LOOKS[t].pavement === 'racks') assert.ok(tris.length <= 160 + 2 * PROP_COST.postcardSpinner, `${t}: ${tris.length} tris`);
     // Lane retail-bays-e: a chain front's window vinyl (retailChainFront.ts) is one quad a piece, on top.
-    else if (racks) assert.ok(tris.length <= (shopPropsFor(t) ? 360 : 220) + 2 * (chainFrontStyle(chainFrontKey({ template: t }))?.vinyl.length ?? 0), `${t}: ${tris.length} tris`);
+    // A chain's own door in the middle (Kruidvat, 2026-12-25) makes two windows of one: 20 more.
+    else if (racks) assert.ok(tris.length <= (shopPropsFor(t) ? 360 : 240) + 2 * (chainFrontStyle(chainFrontKey({ template: t }))?.vinyl.length ?? 0), `${t}: ${tris.length} tris`);
     else if (!props) assert.ok(tris.length <= 160, `${t}: ${tris.length} tris`);
     else if (!['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) assert.ok(tris.length <= 420, `${t}: ${tris.length} tris`);
     // Lane shop-goods: two stepped stands of zinc buckets (3D blooms) and potted plants behind the glass: within 420.

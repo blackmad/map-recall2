@@ -3,6 +3,106 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Bread that looks like bread",
+      "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-bread-bakery-before.jpg",
+          "alt": "A bakery with baskets of smooth brown loaves with pale bars across them",
+          "caption": "A bakery — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.42,
+              0.53,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bread-bakery-after.jpg",
+          "alt": "The same baskets with floury round loaves, dark poppy-seed bread and crusty farmhouse loaves",
+          "caption": "A bakery — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Supermarkets look like supermarkets",
+      "text": "Every supermarket had the corner shop's room. Now you look down long aisles to the milk and cheese at the back, past crates of fruit, a beer wall and the Bonus stands. Albert Heijn, Jumbo and Dirk, Lidl and Aldi, and Ekoplaza and Odin are each laid out their own way. The packs have pictures on them, of made-up products, in drugstores, night shops and hairdressers too. It shows at 287 supermarkets. Albert Heijn, Jumbo, Dirk, Etos, Kruidvat and other chains also got their own doors and full-height glass.",
+      "where": [
+        4.893913,
+        52.37386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-supermarkets-ah-before.jpg",
+          "alt": "An Albert Heijn window with a shallow white room, a counter and plain coloured boxes above a black strip",
+          "caption": "Albert Heijn, Damrak 89 — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.36,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-supermarkets-ah-after.jpg",
+          "alt": "The same window with banks of bananas and apples, three orange Bonus stands and long aisles to the dairy fridges",
+          "caption": "Albert Heijn, Damrak 89 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Shopfronts page shows the shops as they are in the game",
+      "text": "The Shopfronts page had its own drawings, and they had drifted away from the shops you pass on a ride. Every front there now comes from the game itself: the sign, the windows, the door and the room behind. Open a 3D preview to see it on a narrow house, an ordinary one or a wide building. It lists 353 fronts, and the building counts are up to date.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shopfront-gallery-before.jpg",
+          "alt": "Four shopfront drawings on plain brick walls: Albert Heijn, Kruidvat, a florist and a brown cafe",
+          "caption": "Shopfronts page — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-shopfront-gallery-after.jpg",
+          "alt": "The same four fronts as the game draws them, in a row of houses with furnished rooms behind the glass",
+          "caption": "Shopfronts page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Calmer shelves with labels in supermarkets and drugstores",
+      "text": "Packs in shops were plain boxes in loud colours. They have labels now, koffie, thee and shampoo among them, and each shelf holds whole blocks of one product in fewer colours. It shows at about 2,300 shops: supermarkets, night shops, tokos, drugstores, pharmacies, hairdressers and discount shops.",
+      "where": [
+        4.893913,
+        52.37386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-calm-shelves-ah-before.jpg",
+          "alt": "An Albert Heijn window full of plain boxes in red, blue, green, orange and purple",
+          "caption": "Albert Heijn, Damrak 89 — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.36,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-calm-shelves-ah-after.jpg",
+          "alt": "The same window with rows of labelled packs, one product to a block",
+          "caption": "Albert Heijn, Damrak 89 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Monk's factory in Noord gets its real walls",
       "text": "The shared factory of Monk, FC Hyena and the Skatecafe was a plain black box. It has its real fronts now, from street photos: long window bands, roller doors and signs. On the square behind it are the brown brick offices with their outside stair, and the Skatecafe's glass front.",
       "where": [
