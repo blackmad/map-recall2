@@ -1388,7 +1388,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const noted = (x: number, y: number) => underDeckQuads.has(x, y);
   // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
   const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
-  if (sealDecks && !tracing) { dropCliffs(built, noted); dropSlots(built, noted, lowUnderDeck, onDeck); }
+  if (sealDecks && !tracing) { dropCliffs(built, noted, lowUnderDeck); dropSlots(built, noted, lowUnderDeck, onDeck); }
   dropCoveredLand(built, underDeckQuads, lowUnderDeck);
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
   if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);

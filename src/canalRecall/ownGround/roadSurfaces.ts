@@ -879,6 +879,8 @@ export function deckShare(flat: readonly number[], tris: readonly number[], onDe
   return total > 0 && on >= DECK_SHARE_MIN * total && kept.length ? kept : null;
 }
 
+/** A deck this far or more over the street has kerbs of its own, whatever the survey has under it, metres. */
+const KERB_CLEAR_M = 0.75;
 /** How near a `rounderNear` box a ground polygon's own box comes, metres. */
 const AT_BRIDGE_M = 10;
 const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
@@ -1140,6 +1142,17 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   // Kerbs: the face toward the lower side, the granite line on the upper edge, posts along canal-side pavements.
   const kerb = get('kerb');
   traceMark(kerb, 'bgtKerb');
+  /**
+   * The classes either side of a kerb of a standing deck (left, right), or null: a road and a pavement that both lie on the deck.
+   * The index answers with the street under such a deck first, so its kerb read as one between two halves of the path below
+   * and was left out (Flierbosdreef 52.313692, 4.957426), or was drawn down there.
+   */
+  const deckKerb = (x: number, y: number, nx: number, ny: number): [RoadClass, RoadClass] | null => {
+    if (!input.standingDeck || !(input.deckWeight(x, y) > 0) || deckHeight(x, y) - streetHeight(x, y) < KERB_CLEAR_M) return null;
+    const side = (s: number): RoadClass | null => { const k = index.findAll(x + s * nx * KERB_PROBE_M, y + s * ny * KERB_PROBE_M).find(j => index.records[j].h >= 1); return k === undefined ? null : index.drawClass(k); };
+    const left = side(1), right = side(-1);
+    return left && right && isLow(left) !== isLow(right) ? [left, right] : null;
+  };
   const kerbRuns = (e: readonly number[]): Vec2[][] => {
     const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_SIMPLIFY_M);
     let parts: Vec2[][];
@@ -1163,7 +1176,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         let drop = false;
         if (l > 1e-4) {
           const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = -dy / l, ny = dx / l;
-          if ((index.heightAt(mx, my) ?? 0) === 0) {
+          if ((index.heightAt(mx, my) ?? 0) === 0 && !deckKerb(mx, my, nx, ny)) {
             const lc = index.classAt(mx + nx * KERB_PROBE_M, my + ny * KERB_PROBE_M, false);
             const rc = index.classAt(mx - nx * KERB_PROBE_M, my - ny * KERB_PROBE_M, false);
             if (isLow(lc) && isLow(rc)) drop = true;
@@ -1181,10 +1194,18 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const st = stations(run), total = st[st.length - 1];
     if (total < 0.3) return;
     // The sides are probed at the middle 4 m station, as before the relief-adaptive stations.
-    const probe = densify(run, KERB_PROBE_STEP_M), mid = Math.floor(probe.length / 2), a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
+    const probe = densify(run, KERB_PROBE_STEP_M), middle = Math.floor(probe.length / 2);
+    // A standing deck's own kerb: along half its stations or more. It is read at the one nearest its middle.
+    const onDeckAt: number[] = [];
+    if (input.standingDeck) for (let i = 1; i < probe.length; i++) {
+      const p = probe[i - 1], q = probe[i], len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      if (deckKerb((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, -(q[1] - p[1]) / len, (q[0] - p[0]) / len)) onDeckAt.push(i);
+    }
+    const ofDeck = onDeckAt.length * 2 >= probe.length - 1 && onDeckAt.length > 0;
+    const mid = ofDeck ? onDeckAt.reduce((m, i) => (Math.abs(i - middle) < Math.abs(m - middle) ? i : m)) : middle, a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
     const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-    const h = index.heightAt(cx, cy) ?? 0, bridge = h >= 1;
-    const left = index.classAt(cx + nx * KERB_PROBE_M, cy + ny * KERB_PROBE_M, bridge), right = index.classAt(cx - nx * KERB_PROBE_M, cy - ny * KERB_PROBE_M, bridge);
+    const h = index.heightAt(cx, cy) ?? 0, bridge = ofDeck || h >= 1, own = ofDeck ? deckKerb(cx, cy, nx, ny) : null;
+    const left = own ? own[0] : index.classAt(cx + nx * KERB_PROBE_M, cy + ny * KERB_PROBE_M, bridge), right = own ? own[1] : index.classAt(cx - nx * KERB_PROBE_M, cy - ny * KERB_PROBE_M, bridge);
     // Both sides low: a kerb of a footway island drawn as street (parkingIslands); the street has none there.
     if (isLow(left) && isLow(right)) return;
     // zonePlateaus.ts: no kerb line between a plateau and the zone or a footway (one flush surface).

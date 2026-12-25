@@ -2320,6 +2320,7 @@ E Goli. They look like water but are the sky, seen through a gap in the ground. 
 
 ## Decks for bridges that lay on the street they cross (2026-12-22)
 - **No raised paving on the car park beside a deck (2026-12-25).** Where a deck stands over a street, paving of the raised level was drawn whole, also past the deck: 376 m² on a car park in cell 3_-7 (52.31512, 4.95628). Over roads on the ground it is now cut away outside the deck's footprint (`standingFeet`), and such a deck never makes a polygon low (`CarryInput.standing`).
+- **Kerbs on decks that stand over a street (2026-12-25).** The kerb's two sides were read from the street under the deck first, so a kerb between road and island up there was left out (`deckKerb`, Flierbosdreef 52.31369, 4.95743). And `dropCliffs` ran from a wall under the deck's end along the deck's own kerb and took it all (Bijlmerdreef 52.31487, 4.95071). In 3_-7 steps without a face: 35 to 7 m.
 
 ## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
 
