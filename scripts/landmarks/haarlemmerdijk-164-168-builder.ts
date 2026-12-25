@@ -17,7 +17,7 @@ import source from './haarlemmerdijk-164-168-footprints.json';
  * The upper block behind the terrace is drawn as a plain box with the windows the photo shows. Rear walls are inferred.
  */
 const C = {brick: 'red', plaster: 'ochre', teal: 'green', awning: 'blue', sign: 'gold', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark), {DOOR: DOORW} = windowKinds(C.frame, C.dark);
+const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD} = windowKinds(C.dark, C.dark), {DOOR: DOORW} = windowKinds(C.frame, C.dark);
 
 export function buildHaarlemmerdijk164168(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow(raw, [-14.315, -1.401], [6.43, 18.16]), {L0, P, settle} = q;
@@ -31,10 +31,9 @@ export function buildHaarlemmerdijk164168(_w: number, _d: number, b: BuildingToo
   // ---- 168
   const H168 = q.house(rings[0], X[0], X[1]);
   const f168 = front('n223', H168.L, [[99, C.plaster]], [at(2.96, 4.0, [5.5, 7.15], SASH(4, 1)), at(6.6, 2.3, [6.2, 7.2], {...SASHD(1, 1), depth: 0.6, back: C.dark}), at(6.85, 1.6, [3.42, 5.92], {...SASHD(5, 6), back: C.dark}), at(9.0, 1.96, [4.3, 7.15], {...SASHD(1, 1), depth: 0.9, back: C.dark}),
-    shopBay(1.72, 5.04, [0.3, 3.0], [3.12, 3.62], 0.06), at(6.1, 1.06, [0.1, 3.0], DOORD(2.4)), at(7.24, 0.9, [0.3, 3.0], SASHD(1, 1)), at(8.94, 1.9, [0.3, 3.0], SASHD(3, 1))], (t, F) => {
+    shopBay(0.75, 7.8, [0.3, 3.0], [3.12, 3.62], 0.06), shopBay(8.53, 9.75, [0.3, 3.0])], (t, F) => {
     // awning, cash machine, the sign over the door
-    for (let k = 0; k < 4; k++) slab(t, F.f, 2.86, 4.3 - k * 0.2, 5.3, 0.22, 0.24 + k * 0.26, C.awning, 0); slab(t, F.f, 1.24, 0.1, 0.68, 2.9, 0.07, C.iron, 0); slab(t, F.f, 1.24, 0.34, 0.6, 0.6, 0.12, C.sign, 0); slab(t, F.f, 1.24, 1.0, 0.6, 0.86, 0.12, C.awning, 0); slab(t, F.f, 1.24, 1.16, 0.36, 0.44, 0.16, C.dark, 0); slab(t, F.f, 1.24, 1.92, 0.62, 0.18, 0.2, C.white, 0);
-    slab(t, F.f, 6.54, 2.44, 0.9, 0.78, 0.2, C.awning, 0); slab(t, F.f, 6.54, 2.92, 0.36, 0.2, 0.24, C.sign, 0); slab(t, F.f, 2.96, 5.36, 4.16, 0.1, 0.09, C.white, 0); for (const s of [0.84, 2.94, 5.06]) slab(t, F.f, s, 4.6, 0.04, 0.74, 0.04, C.hard, 0);
+    for (let k = 0; k < 4; k++) slab(t, F.f, 2.86, 4.3 - k * 0.2, 5.3, 0.22, 0.24 + k * 0.26, C.awning, 0);     slab(t, F.f, 2.96, 5.36, 4.16, 0.1, 0.09, C.white, 0); for (const s of [0.84, 2.94, 5.06]) slab(t, F.f, s, 4.6, 0.04, 0.74, 0.04, C.hard, 0);
     slab(t, F.f, 9.0, 3.06, 2.1, 1.14, 0.34, C.plaster, 0); slab(t, F.f, 9.0, 4.2, 2.06, 0.06, 0.38, C.hard, 0); for (const y of [4.46, 4.76]) slab(t, F.f, 9.0, y, 2.0, 0.03, 0.03, C.iron, 0.3); slab(t, F.f, 9.95, 0.03, 0.42, 4.5, 0.24, C.teal, 0);
     longBand(t, F, 0, F.len, TERRACE - 0.04, TERRACE + 0.1, 0.1, C.white);
     // the steel frame on the terrace: leaning posts and rails

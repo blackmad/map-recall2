@@ -70,7 +70,7 @@ export function buildHaarlemmerdijk4048(_w: number, _d: number, b: BuildingTools
 
   // ---- 42: triple arched windows
   const H42 = q.house(rings[4], X[3], X[4]), a42 = 2.3, y42 = [[3.72, 5.42], [6.45, 7.92]] as V2[];
-  const f42 = front('n223', H42.L, [[3.12, C.cream], [99, C.b42]], [...y42.flatMap(y => [at(a42, 1.3, y, SASHN(2, 1), {head: {spring: y[1] - 0.12, segmental: true}}), at(a42 - 1.06, 0.6, [y[0], y[1] - 0.1], SASHD(1, 1)), at(a42 + 1.06, 0.6, [y[0], y[1] - 0.1], SASHD(1, 1))]), at(0.92, 0.9, [0.1, 2.5], DOOR(2.1)), shopBay(2.12, 3.72, [0.62, 2.56], [2.64, 2.96])], (t, F) => {
+  const f42 = front('n223', H42.L, [[3.12, C.cream], [99, C.b42]], [...y42.flatMap(y => [at(a42, 1.3, y, SASHN(2, 1), {head: {spring: y[1] - 0.12, segmental: true}}), at(a42 - 1.06, 0.6, [y[0], y[1] - 0.1], SASHD(1, 1)), at(a42 + 1.06, 0.6, [y[0], y[1] - 0.1], SASHD(1, 1))]), at(0.92, 0.9, [0.1, 2.5], DOOR(2.1)), shopBay(2.05, 3.82, [0.62, 2.56], [2.64, 2.96])], (t, F) => {
     shopFrame(t, F, [2.6, 2.98, 3.12], [[0.18, 0.28], [1.66, 0.4], [F.len - 0.14, 0.24]], {pier: C.cream, fascia: C.cream, cornice: C.hard}, {proj: 0.16}); slab(t, F.f, 2.92, 0.04, 1.75, 0.52, 0.1, C.hard, 0);
     for (const [y0, y1] of y42) { slab(t, F.f, a42, y0 - 0.12, 2.92, 0.11, 0.15, C.white, 0); for (const s of [a42 - 1.42, a42 - 0.7, a42 + 0.7, a42 + 1.42]) slab(t, F.f, s, y0, 0.09, y1 - y0 - 0.02, 0.07, C.white, 0); ribbon(t, F, [[a42 - 1.45, y1 - 0.02], [a42 - 0.7, y1 + 0.06], [a42, y1 + 0.1], [a42 + 0.7, y1 + 0.06], [a42 + 1.45, y1 - 0.02]], 0.1, 0.08, C.white); fan(t, F, a42, y1 + 0.26, 2.95, C.head, 0.3); } ironRail(t, F, a42, 1.24, 6.52, 0.26, C.iron, 0.04); pins(t, F, [0.4, 3.9], [5.7, 8.35]);
     entablature(t, F, [8.88, 9.72, 10.2], C.white, {proj: 0.5}); for (let k = 0; k < 7; k++) slab(t, F.f, 0.35 + k * (F.len - 0.7) / 6, 9.3, 0.1, 0.42, 0.34, C.white, 0); slab(t, F.f, F.len / 2 - 0.1, 10.21, 2.3, 0.4, 1.0, C.white, -1.08);
@@ -78,8 +78,8 @@ export function buildHaarlemmerdijk4048(_w: number, _d: number, b: BuildingTools
 
   // ---- 40
   const H40 = q.house(rings[0], X[4], X[5]), b40 = [0.76, 1.94, 3.06], y40 = [[4.02, 5.52, 2], [6.6, 7.92, 2], [8.82, 9.74, 1]] as [number, number, number][];
-  const f40 = front('n223', H40.L, [[3.12, C.cream], [99, C.b42]], [...y40.flatMap(([y0, y1, n]) => b40.map((s, k) => at(s, k ? 0.68 : 0.82, [y0, y1], SASH(k ? 1 : 2, n)))), at(0.78, 0.8, [0.1, 2.5], DOORD(2.1)), shopBay(1.52, 3.36, [0.62, 2.56], [2.64, 2.96])], (t, F) => {
-    shopFrame(t, F, [2.6, 2.98, 3.12], [[0.18, 0.24], [1.34, 0.22], [F.len - 0.16, 0.26]], {pier: C.cream, fascia: C.cream, cornice: C.hard}, {proj: 0.16}); slab(t, F.f, 2.44, 0.04, 1.95, 0.52, 0.1, C.hard, 0);
+  const f40 = front('n223', H40.L, [[3.12, C.cream], [99, C.b42]], [...y40.flatMap(([y0, y1, n]) => b40.map((s, k) => at(s, k ? 0.68 : 0.82, [y0, y1], SASH(k ? 1 : 2, n)))), shopBay(0.32, 3.43, [0.62, 2.56], [2.64, 2.96])], (t, F) => {
+    shopFrame(t, F, [2.6, 2.98, 3.12], [[0.18, 0.24], [F.len - 0.16, 0.26]], {pier: C.cream, fascia: C.cream, cornice: C.hard}, {proj: 0.16}); slab(t, F.f, 1.87, 0.04, 3.1, 0.52, 0.1, C.hard, 0);
     for (const [y0, y1] of y40) for (let k = 0; k < 3; k++) { const w = k ? 0.68 : 0.82; for (const sg of [-1, 1]) slab(t, F.f, b40[k] + sg * (w / 2 + 0.05), y0, 0.08, y1 - y0, 0.05, C.white, 0); slab(t, F.f, b40[k], y0 - 0.12, w + 0.3, 0.11, 0.13, C.white, 0); slab(t, F.f, b40[k], y1 + 0.02, w + 0.18, 0.07, 0.05, C.white, 0); fan(t, F, b40[k], y1 + 0.16, w + 0.1, C.head, 0.24); } pins(t, F, [0.16, 1.36, 2.5], [5.82, 8.15]);
     entablature(t, F, [10.12, 10.62, 11.2], C.cream, {proj: 0.6});
   });

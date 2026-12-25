@@ -34,8 +34,8 @@ export function buildHaarlemmerdijk147155(_w: number, _d: number, b: BuildingToo
 
   // ---- 147
   const H147 = q.house(rings[0], X[0], X[1]), b147 = [0.93, 2.66, 4.42], y147 = [pair(4.34, 5.86), pair(6.86, 8.44), pair(9.36, 10.62)];
-  const f147 = front('n43', H147.L, [[3.86, C.white], [99, C.b147]], [...cells(b147, 1.08, y147, SASH(3, 4)), shopBay(0.52, 3.02, [0.94, 2.98], [3.34, 3.72], 0.08), at(3.76, 0.94, [0.1, 3.22], DOORD(2.35)), at(4.96, 0.72, [0.94, 3.2], SASH(2, 4))], (t, F) => {
-    longBand(t, F, 0, F.len, 0.03, 0.8, 0.06, C.b151); longBand(t, F, 0.44, 3.1, 0.8, 0.9, 0.12, C.white); lightRow(t, F, 0.5, 3.04, 3.02, 3.26, 6, {frame: C.white, light: C.dark}, 0.02); for (const s of [0.24, 3.18, 4.42, F.len - 0.22]) slab(t, F.f, s, 0.44, 0.24, 2.84, 0.1, C.white, 0); longBand(t, F, 0, F.len, 3.76, 3.92, 0.26, C.white);
+  const f147 = front('n43', H147.L, [[3.86, C.white], [99, C.b147]], [...cells(b147, 1.08, y147, SASH(3, 4)), shopBay(0.52, 5.35, [0.94, 2.98], [3.34, 3.72], 0.08)], (t, F) => {
+    longBand(t, F, 0, F.len, 0.03, 0.8, 0.06, C.b151); longBand(t, F, 0.44, 5.42, 0.8, 0.9, 0.12, C.white); lightRow(t, F, 0.5, 5.36, 3.02, 3.26, 11, {frame: C.white, light: C.dark}, 0.02); for (const s of [0.24, F.len - 0.22]) slab(t, F.f, s, 0.44, 0.24, 2.84, 0.1, C.white, 0); longBand(t, F, 0, F.len, 3.76, 3.92, 0.26, C.white);
     for (const s of b147) for (const y of y147) { surround(t, F, s, 1.08, y, C.white); fan(t, F, s, y[1] + 0.12, 1.24, C.b147, 0.24); } ties(t, F, [1.78, 3.54, F.len - 0.14], [6.1, 8.7]); slab(t, F.f, 0.6, 4.0, 0.84, 0.18, 0.04, C.shop, 0); slab(t, F.f, F.len - 0.04, 3.96, 0.08, 7.3, 0.1, C.white, 0); neck(t, F, 2.6, C.b147, [11.66, 12.62], C.frame);
   });
   const LS = line(back, foot), ys = [pair(0.52, 2.5), pair(3.76, 5.26), pair(6.46, 7.96)];
@@ -43,15 +43,15 @@ export function buildHaarlemmerdijk147155(_w: number, _d: number, b: BuildingToo
 
   // ---- 149
   const H149 = q.house(rings[1], X[1], X[2]), b149 = [0.94, 2.7, 4.46], y149 = [pair(4.32, 5.92), pair(6.9, 8.46), pair(9.5, 10.7)];
-  const f149 = front('n43', H149.L, [[3.8, C.cream], [99, C.b149]], [...cells(b149, 1.08, y149, SASHD(2, 2)), shopBay(0.3, 2.78, [0.94, 2.98], [3.34, 3.66], 0.08), at(3.7, 0.86, [0.1, 3.3], DOORD(2.6)), at(4.86, 0.78, [0.1, 3.3], DOORD(2.6))], (t, F) => {
-    longBand(t, F, 0, 3.1, 0.03, 0.86, 0.06, C.green); slab(t, F.f, 1.54, 0.86, 2.6, 0.07, 0.12, C.cream, 0); for (const s of [0.12, 3.02, 4.3, F.len - 0.14]) slab(t, F.f, s, 0.4, 0.2, 2.96, 0.1, C.cream, 0); slab(t, F.f, 1.54, 0.94, 0.09, 2.06, 0.06, C.cream, 0); longBand(t, F, 0, F.len, 3.7, 3.86, 0.24, C.cream); slab(t, F.f, 4.06, 3.12, 0.16, 0.5, 0.5, C.green, 0.12);
+  const f149 = front('n43', H149.L, [[3.8, C.cream], [99, C.b149]], [...cells(b149, 1.08, y149, SASHD(2, 2)), shopBay(0.3, 4.2, [0.94, 2.98], [3.34, 3.66], 0.08), at(4.86, 0.78, [0.1, 3.3], DOORD(2.6))], (t, F) => {
+    longBand(t, F, 0, 4.3, 0.03, 0.86, 0.06, C.green); slab(t, F.f, 2.25, 0.86, 4.0, 0.07, 0.12, C.cream, 0); for (const s of [0.12, 4.32, F.len - 0.14]) slab(t, F.f, s, 0.4, 0.2, 2.96, 0.1, C.cream, 0); slab(t, F.f, 1.54, 0.94, 0.09, 2.06, 0.06, C.cream, 0); longBand(t, F, 0, F.len, 3.7, 3.86, 0.24, C.cream); slab(t, F.f, 4.06, 3.12, 0.16, 0.5, 0.5, C.green, 0.12);
     for (const s of b149) for (const y of y149) { surround(t, F, s, 1.08, y, C.cream); fan(t, F, s, y[1] + 0.12, 1.24, C.b149, 0.24); } ties(t, F, [0.16, 1.84, 3.56], [10.86]); neck(t, F, 2.72, C.b149, [11.74, 12.7], C.dark);
   });
 
   // ---- 151-155
   const H151 = q.house(rings[2], X[2], X[3]), small = [1.15, 4.68, 6.64, 10.17], tall = [2.92, 8.48], pipes = [0.1, 5.52, 10.97];
-  const f151 = front('n43', H151.L, [[3.24, C.shop], [99, C.b151]], [...cells(small, 1.14, [pair(4.6, 6.08), pair(7.56, 9.06)], SASHD(2, 4)), ...cells(tall, 1.46, [pair(3.86, 6.08), pair(6.84, 9.06)], SASHD(2, 6)), shopBay(1.66, 4.14, [0.4, 2.88], [2.96, 3.22], 0.12), shopBay(7.16, 9.6, [0.4, 2.88], [2.96, 3.22], 0.12), at(1.02, 0.84, [0.1, 2.88], DOORD(2.4)), at(4.74, 0.84, [0.1, 2.88], SASHD(1, 1)), at(6.5, 0.8, [0.1, 2.88], SASHD(1, 1)), at(10.26, 0.8, [0.1, 2.88], DOORD(2.4))], (t, F) => {
-    longBand(t, F, 0.05, F.len - 0.05, 3.22, 3.32, 0.12, C.iron); for (const s of [2.9, 8.38]) slab(t, F.f, s, 0.32, 2.5, 0.07, 0.12, C.hard, 0); for (const s of [1.5, 4.24, 7.04, 9.72]) slab(t, F.f, s, 0.03, 0.12, 2.9, 0.07, C.shop, 0); for (const s of pipes) slab(t, F.f, s, 0.03, 0.09, 10.2, 0.12, C.hard, 0); longBand(t, F, 0, F.len, 10.3, 10.42, 0.1, C.iron);
+  const f151 = front('n43', H151.L, [[3.24, C.shop], [99, C.b151]], [...cells(small, 1.14, [pair(4.6, 6.08), pair(7.56, 9.06)], SASHD(2, 4)), ...cells(tall, 1.46, [pair(3.86, 6.08), pair(6.84, 9.06)], SASHD(2, 6)), shopBay(2.0, 5.34, [0.4, 2.88], [2.96, 3.22], 0.12), shopBay(6.2, 9.62, [0.4, 2.88], [2.96, 3.22], 0.12), at(1.42, 0.88, [0.1, 2.88], DOORD(2.4)), at(10.26, 0.8, [0.1, 2.88], DOORD(2.4))], (t, F) => {
+    longBand(t, F, 0.05, F.len - 0.05, 3.22, 3.32, 0.12, C.iron); for (const s of [3.67, 7.91]) slab(t, F.f, s, 0.32, 3.38, 0.07, 0.12, C.hard, 0); for (const s of [9.74]) slab(t, F.f, s, 0.03, 0.12, 2.9, 0.07, C.shop, 0); for (const s of pipes) slab(t, F.f, s, 0.03, 0.09, 10.2, 0.12, C.hard, 0); longBand(t, F, 0, F.len, 10.3, 10.42, 0.1, C.iron);
     for (const s of small) for (const y of [pair(4.6, 6.08), pair(7.56, 9.06)]) { slab(t, F.f, s, y[0] - 0.09, 1.24, 0.08, 0.08, C.iron, 0); fan(t, F, s, y[1] + 0.02, 1.16, C.b151, 0.2); }
     for (const s of tall) {
       for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.83, 3.34, 0.1, 6.9, 0.07, C.hard, 0);

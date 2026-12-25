@@ -23,8 +23,8 @@ const TERRACE = 11.32, TOP = 14.3, BACK = 1.4;
 
 export function buildHaarlemmerdijk145(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow(raw, [6.382, -3.185], [2.158, -7.188]), {L0, P, rings} = q, W = 5.82, H = q.house(rings[0], 0, W), narrow = [pair(4.42, 6.02), pair(6.94, 8.56), pair(9.48, 11.0)], wide = [pair(3.84, 5.98), pair(6.34, 8.48), pair(8.84, 10.98)];
-  const f = front('n43', H.L, [[99, C.panel]], [...cells([2.98], 0.86, narrow, SASHD(1, 1)), ...cells([4.54], 1.86, wide, SASHD(2, 1)), at(1.0, 0.86, [0.22, 2.56], DOORD(2.3)), at(1.86, 0.62, [0.22, 2.56], SASHD(1, 1)), shopBay(2.58, 5.3, [0.96, 3.0], [3.06, 3.24], 0.06)], (t, F) => {
-    slab(t, F.f, 1.21, 3.5, 2.42, TERRACE - 3.52, 0.08, C.brick, 0); longBand(t, F, 0, F.len, 3.28, 3.48, 0.12, C.orange); for (const s of [0.36, 2.34]) slab(t, F.f, s, 0.08, 0.16, 2.54, 0.12, C.orange, 0); slab(t, F.f, 1.35, 2.62, 2.14, 0.14, 0.12, C.orange, 0);
+  const f = front('n43', H.L, [[99, C.panel]], [...cells([2.98], 0.86, narrow, SASHD(1, 1)), ...cells([4.54], 1.86, wide, SASHD(2, 1)), shopBay(0.63, 5.35, [0.96, 3.0], [3.06, 3.24], 0.06)], (t, F) => {
+    slab(t, F.f, 1.21, 3.5, 2.42, TERRACE - 3.52, 0.08, C.brick, 0); longBand(t, F, 0, F.len, 3.28, 3.48, 0.12, C.orange); for (const s of [0.5, 5.47]) slab(t, F.f, s, 0.08, 0.16, 2.94, 0.12, C.orange, 0);
     for (const [y0] of wide) { ironRail(t, F, 4.54, 1.96, y0 + 0.02, 0.96, C.hard, 0.1); slab(t, F.f, 4.54, y0 + 0.98, 1.98, 0.05, 0.13, C.hard, 0); } for (const y of [3.7, 6.2, 8.7]) slab(t, F.f, 4.1, y, 3.36, 0.03, 0.04, C.iron, 0);
     longBand(t, F, 0, F.len, TERRACE - 0.08, TERRACE + 0.22, 0.1, C.hard); slab(t, F.f, 1.2, TERRACE + 0.26, 2.2, 0.72, 0.03, 'glass', -0.04); slab(t, F.f, 4.1, TERRACE + 0.26, 3.2, 0.72, 0.03, 'glass', -0.04); longBand(t, F, 0, F.len, TERRACE + 0.98, TERRACE + 1.05, 0.06, C.hard);
     // the open steel frame
