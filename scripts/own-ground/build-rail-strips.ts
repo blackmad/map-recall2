@@ -24,8 +24,8 @@ import { surfaceLayer } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 
 type P = readonly [number, number];
 const RAIL_NEAR_M = 5, UNDER_M = 3, LOW_M = 2;
-/** A crossing piece of the same strip, found by eye: it touches a footpath's end, and the tracks part round it. */
-const BY_EYE: readonly { cell: string; box: string }[] = [{ cell: '-1_1', box: '-659.0,1391.4,-593.9,1415.8' }];
+/** Pieces of the same strips found by eye at the Westerdokskade: they lie between the tracks' spans, not along one. */
+const BY_EYE: readonly { cell: string; box: string }[] = [{ cell: '-1_1', box: '-659.0,1391.4,-593.9,1415.8' }, { cell: '-1_1', box: '-658.6,1392.2,-593.6,1416.6' }];
 
 const HERE = dirname(fileURLToPath(import.meta.url)), EXTRACT = join(HERE, '../../public/data/extracts/amsterdam'), DIR = join(EXTRACT, 'roads-v1/cells-v3'), LIST = join(HERE, 'rail-strips.json');
 /** Cell → its strips, each by its box in the game frame, metres to the decimetre. */

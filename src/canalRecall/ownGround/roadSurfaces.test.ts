@@ -431,11 +431,11 @@ test('at a deck over dry land the ground is cut less fine: roads at its end, pav
 
 // Ride note 365ab938, Prinseneiland (52.38516, 4.88652): the open map's street line ran 2.8 m beside the surveyed street, on
 // its pavement, and the line's own pavement came out past the survey as a second path into a workshop's wall.
-test('a street line that runs on the survey draws no pavement of its own beside it; one off the survey keeps its own', () => {
+test('a street line that runs on the survey draws no guessed pavement beside it; a mapped one, or one off the survey, stays', () => {
   const survey: Poly[] = [{ c: 'carriage', k: 'klinker', ring: [[1, -45], [5, -45], [5, 45], [1, 45]] }, { c: 'foot', k: 'paving', ring: [[-2, -45], [1, -45], [1, 45], [-2, 45]] }];
-  const ways = prepareWays([{ id: 1, tags: { highway: 'residential', sidewalk: 'both' }, g: [[0, -40], [0, 40]] }], p => ll(p as Vec2)) as LocalWay[];
-  const paving = (polys: Poly[]) => centroids(buildStreets(ways, flat, { roads: { index: new RoadIndex([cellOf(polys)]), covered: new Set() } }).paving).length;
+  const paving = (polys: Poly[], tags = {}) => centroids(buildStreets(prepareWays([{ id: 1, tags: { highway: 'residential', ...tags }, g: [[0, -40], [0, 40]] }], p => ll(p as Vec2)) as LocalWay[], flat, { roads: { index: new RoadIndex([cellOf(polys)]), covered: new Set() } }).paving).length;
   assert.equal(paving(survey), 0);
+  assert.ok(paving(survey, { sidewalk: 'both' }) > 0);
   assert.ok(paving(survey.map(p => ({ ...p, ring: p.ring.map(([x, y]) => [x + 60, y] as Vec2) }))) > 0);
 });
 
