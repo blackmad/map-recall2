@@ -104,7 +104,7 @@ export class PlantParts {
   }
   leaves(): any {
     if (this.material) return this.material;
-    const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4, side: THREE.DoubleSide });
+    const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4 });
     m.onBeforeCompile = (shader: any) => {
       shader.vertexShader = 'attribute float bark;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));

@@ -76,12 +76,20 @@ function trimmed(p: V3[], uv: [number, number][]): { p: V3[]; uv: [number, numbe
 }
 
 const unit = (v: number[]): V3 => { const l = Math.hypot(...v) || 1; return v.map(q => q / l) as V3; };
+const turned = (tris: number[]) => tris.map((_, i) => tris[i % 3 === 0 ? i : i % 3 === 1 ? i + 1 : i - 1]);
+/** Above 0 where a triangle's front lies on the side its normals point to. */
+function facing([a, b, c]: V3[], n: V3[]): number {
+  const e = b.map((v, k) => v - a[k]), f = c.map((v, k) => v - a[k]), out = [0, 1, 2].map(k => n[0][k] + n[1][k] + n[2][k]);
+  return (e[1] * f[2] - e[2] * f[1]) * out[0] + (e[2] * f[0] - e[0] * f[2]) * out[1] + (e[0] * f[1] - e[1] * f[0]) * out[2];
+}
 class Bed {
   /** `bark` 0: the leaves take the colour of the plant they are drawn for. */
   constructor(private readonly bark = 1) {}
   readonly m: IndexedMesh = { positions: [], normals: [], colours: [], bark: [], uvs: [], index: [] };
-  private put(p: V3[], n: V3[], c: V3[], uv: [number, number][], tris: number[]): void {
+  /** `both`: seen from either side. Everything else is drawn from the side its light normal points to, so the back of a bush costs nothing. */
+  private put(p: V3[], n: V3[], c: V3[], uv: [number, number][], tris: number[], both = false): void {
     ({ p, uv } = trimmed(p, uv));
+    tris = both ? [...tris, ...turned(tris)] : tris.flatMap((_, i) => { if (i % 3) return []; const t = tris.slice(i, i + 3); return facing(t.map(k => p[k]), t.map(k => n[k])) < 0 ? turned(t) : t; });
     const at = this.m.positions.length / 3; p.forEach((q, i) => { this.m.positions.push(...q); this.m.normals.push(...unit(n[i])); this.m.colours.push(...c[i]); this.m.bark.push(this.bark); this.m.uvs.push(...uv[i]); });
     for (const t of tris) this.m.index.push(at + t);
   }
@@ -161,7 +169,7 @@ class Bed {
   blades(src: Plant, at: V3, wide: number, high: number, keep = 1): this {
     const foot = src.mid[2] - src.half[2];
     src.cards.forEach((c, i) => { if (i % keep) return; const p = c.p.map(v => [at[0] + (v[0] - src.mid[0]) / src.half[0] * wide, at[1] + (v[1] - src.mid[1]) / src.half[1] * wide, at[2] + (v[2] - foot) / (2 * src.half[2]) * high] as V3);
-      this.put(p, p.map(() => [0, 0.3, 1]), p.map(v => (c.colour ?? [0.3, 0.5, 0.1]).map(q => q * (0.6 + 0.6 * Math.min(1, (v[2] - at[2]) / high))) as V3), c.uv, c.tris); });
+      this.put(p, p.map(() => [0, 0.3, 1]), p.map(v => (c.colour ?? [0.3, 0.5, 0.1]).map(q => q * (0.6 + 0.6 * Math.min(1, (v[2] - at[2]) / high))) as V3), c.uv, c.tris, true); });
     return this;
   }
 }
@@ -239,7 +247,7 @@ for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (c
   // The leaves of a flowering mound are always green: its colour is the flowers'.
   const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
-  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 12 : 4, card: far ? 2.2 : 1.55, turn: t });
+  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t });
   if (id === 'flower') b.faces(lod);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
 }

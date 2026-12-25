@@ -30,6 +30,17 @@ test('the extract: every shape is known, stands on the ground and stays inside i
     if (id !== 'window-box' && !(TUFTS as readonly string[]).includes(id)) for (let i = 2; i < m.positions.length; i += 3) assert.ok(m.positions[i] > -0.05, name);
   }
 });
+test('the extract: every leaf faces the side its light comes from, as only fronts are drawn; grass blades have both', () => {
+  const pack = decodePack(new Uint8Array(fs.readFileSync(new URL(`../../../public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}/fronts.bin`, import.meta.url))));
+  for (const [name, m] of pack) {
+    let away = 0;
+    for (let t = 0; t < m.triangles; t++) {
+      const p = (k: number, q: number) => m.positions[9 * t + 3 * k + q], n = [0, 1, 2].map(q => m.normals[9 * t + q] + m.normals[9 * t + 3 + q] + m.normals[9 * t + 6 + q]), e = [0, 1, 2].map(q => p(1, q) - p(0, q)), f = [0, 1, 2].map(q => p(2, q) - p(0, q));
+      if ((e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2] < -1e-5) away++;
+    }
+    const blades = /^(grass-plume|pot-bamboo)/.test(name); assert.ok(blades ? away <= m.triangles / 2 : away <= m.triangles * 0.02, `${name}: ${away} of ${m.triangles} face away`);
+  }
+});
 test('the grown trees: 1 high, as wide as our own model, with its bark, and the same tree every time', () => {
   for (const shape of GROWN) {
     const [kind, v] = shape.split('-'), both = grow(shape); assert.equal(grownTree(`tree-${kind}-${v}`, 'near'), both.near);

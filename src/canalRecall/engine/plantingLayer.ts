@@ -332,7 +332,7 @@ export class PlantingLayer {
     return (this.material = this.leafMaterial(map, false));
   }
   private leafMaterial(map: any, kit: boolean): any {
-    const { THREE } = W().CanalRecallThree, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: kit ? 0.4 : LEAF_ALPHA_TEST, ...(kit ? { side: THREE.DoubleSide } : {}) });
+    const { THREE } = W().CanalRecallThree, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: kit ? 0.4 : LEAF_ALPHA_TEST });
     m.onBeforeCompile = (shader: any) => { if (kit) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin)); shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
     m.customProgramCacheKey = () => (kit ? 'canal-planting-kit' : 'canal-planting');
     return m;

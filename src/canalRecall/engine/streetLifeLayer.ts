@@ -245,7 +245,7 @@ export class StreetLifeLayer {
       m.customProgramCacheKey = () => key;
       return m;
     };
-    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: packTexture(THREE, pack), alphaTest: 0.4, side: THREE.DoubleSide } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-kit' : ''}`, true);
+    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: packTexture(THREE, pack), alphaTest: 0.4 } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-kit' : ''}`, true);
     this.patchMaterial = dither(new THREE.MeshBasicMaterial({ color: '#0c0d10', transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), `canal-street-life-patch-${radius}-${fade}`, false);
     // The patch: dark under the body, gone a hand's breadth outside it (alpha in the vertex colour).
     const inner = 0.40, outer = 0.60, pos: number[] = [], col: number[] = [], ring = (s: number): [number, number][] => [[-s, -s], [s, -s], [s, s], [-s, s]];
