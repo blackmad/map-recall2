@@ -27,7 +27,7 @@ export class ModelPlants {
 
   /** A group with the model's plants in the model's own metres, or null when it has none; filled once the shapes are here. */
   group(id: string): any {
-    const plants = this.all[id]; if (!plants?.length || !freePlantsOn('fronts')) return null;
+    const plants = this.all[id]; if (!plants?.length || !freePlantsOn('boxes')) return null;
     const { THREE } = this, group = new THREE.Group(); group.name = 'model-plants'; group.matrixAutoUpdate = false;
     void this.parts.ready().then(ok => {
       if (!ok || group.userData.gone) return;
