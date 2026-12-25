@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-85-91",
+ "pand": "0363100012157646",
+ "brief": "scripts/landmarks/admiraal-west-builder.ts",
+ "signature": [
+  "brick-top-floor",
+  "blind-arches",
+  "iron-balconies",
+  "mint-corner-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 79,
+   "lengthM": 23.2,
+   "centre": [
+    4.8593186,
+    52.3716797
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002849_pano_0004_000306",
+   "capturedAt": "2022-12-12T10:18:23.586300Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-top-floor",
+     "kind": "other",
+     "where": "top floor half brick front, half roof",
+     "approxSizeM": [
+      3.6,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000306",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "blind-arches",
+     "kind": "other",
+     "where": "tall blind arches in the brick of the side wall",
+     "approxSizeM": [
+      1.5,
+      5
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000306",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000306",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "mint-corner-shop",
+     "kind": "other",
+     "where": "corner shop painted mint green",
+     "approxSizeM": [
+      12,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000306",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000306",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

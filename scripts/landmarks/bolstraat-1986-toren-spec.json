@@ -1,0 +1,32 @@
+{
+ "id": "bolstraat-1986-toren",
+ "name": "Ferdinand Bolstraat: the tall corner block of 1985 with small bays and balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1985,
+ "surveyedSource": "BAG pand 0363100012150195 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012150195 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#84776c",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#8f9a96",
+  "concrete": "#b5b0a4",
+  "ochre": "#d8b94a"
+ },
+ "attribution": {
+  "title": "Ferdinand Bolstraat: the tall corner block of 1985 with small bays and balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

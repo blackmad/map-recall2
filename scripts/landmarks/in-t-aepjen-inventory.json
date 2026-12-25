@@ -35,7 +35,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_01845",
-     "how": "jettied storey sections in tar ('dark') and blue-grey ('copper'), lap boards (clapboards wedges, every third board 'green' a shade darker); shell party walls brick"
+     "how": "four board walls of their own, each hanging further out: tarred storey, blue-grey lap boards, upright-boarded loft"
     },
     {
      "id": "s-jetties",
@@ -47,7 +47,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20250114_1026_Track08_Sphere_00164",
-     "how": "jettySections (src/canalRecall/landmarks/jettyProfile.ts) extruded along the front with sectionAlong; the hood's carved brackets not drawn"
+     "how": "storey(): the tarred storey 0.45 m out, the boarded one 0.95 m, the gutter 1.3 m, with carved braces and stepped brick side walls"
     },
     {
      "id": "s-window-bands",
@@ -59,7 +59,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_01845",
-     "how": "timberWindow per casement on the jetty faces, posts as slabs"
+     "how": "small-paned sashes cut into the tarred storey, two rows of six small lights in the boarded one"
     },
     {
      "id": "s-shopfront",
@@ -71,7 +71,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20250114_1026_Track08_Sphere_00126",
-     "how": "pilaster slabs and timberWindow bays"
+     "how": "shopfront(): cream posts with caps, four windows with half shutters, double door, grated cellar windows"
     },
     {
      "id": "s-name",
@@ -83,7 +83,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20250114_1026_Track08_Sphere_00126",
-     "how": "Pacifico (SIL OFL 1.1) relief, 1.9 m wide"
+     "how": "Pacifico (SIL OFL 1.1) script on the glass"
     },
     {
      "id": "s-gulpener",
@@ -130,14 +130,14 @@
     {
      "id": "s-top",
      "kind": "other",
-     "where": "the pointed planked top under a deep projecting hood at 14-15.6 m (the top's shape is inferred: not visible from the narrow street in any 2024-25 panorama; the 2022/2025 crops show the hood's projection)",
+     "where": "upright boards under a deep black gutter at 12 m, broken in the middle by a hoisting hatch between two side boards; two dormers on the roof",
      "approxSizeM": [
       7.0,
       1.6
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_01845",
-     "how": "planked triangle with three board lines, a tarred hood slab and rakes 1.6 m deep"
+     "how": "loft() and dormers(): gutter on brackets, the hoisting hatch between two black side boards with roof, beam and hook, two dormers; corrects the earlier reading of a pointed top"
     }
    ]
   }

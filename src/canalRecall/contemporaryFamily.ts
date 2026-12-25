@@ -142,9 +142,6 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
       const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
       if ((code[0] === 'p') !== painted && same.length) {
         code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];
-        // Moved to brick: a neutral grey pool wall is not a brick colour; a post-war brick swatch instead (modernFacades.ts
-        // postwarBrickSwatch, contemporary era, seeded on the run, else the pand).
-        if (!painted && chromaOf(`#${code.slice(1)}`) < BRICK_MIN_CHROMA) code = `b${postwarBrickSwatch(f.run ?? f.id, 'contemporary').wall.slice(1)}`;
       }
     }
     if ((code[0] === 'p') !== (drawn[0] === 'p')) style = ({ brick: 'smooth', brickDark: 'smoothDark', smooth: 'brick', smoothDark: 'brickDark' } as const)[drawnStyle];
@@ -156,6 +153,9 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
     const run = finishRule ? f.run : null, runWall = postwarRunBrick(run), runCode = runWall ? `b${runWall.hex.slice(1)}` : null;
     code = runCode && !greenBrick(runCode) ? runCode : `b${postwarBrickSwatch(run ?? f.id, 'contemporary').wall.slice(1)}`;
   }
+  // Nor when the draw itself was brick, whatever the windows (2026-12-23, Saltetstraat): the pools' neutral greys are
+  // mostly brown brick in open shade, and 13,579 homes drew one. Homes that are grey have a reading (look/postwarWalls.ts).
+  if (finishRule && !own && code[0] === 'b' && chromaOf(`#${code.slice(1)}`) < BRICK_MIN_CHROMA) code = `b${postwarBrickSwatch(f.run ?? f.id, 'contemporary').wall.slice(1)}`;
   const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const setback = f.heightM >= SETBACK_MIN_HEIGHT_M && SETBACK.has(shortId(f.id));
   return { area, style, styleIndex: STYLE_INDEX[style], wall, painted, setback, wallSource: own ? 'own' : areaWalls ? 'area' : 'pooled', ...(style !== drawnStyle ? { finishFrom: STYLE_INDEX[drawnStyle] } : {}) };

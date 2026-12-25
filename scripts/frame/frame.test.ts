@@ -10,7 +10,7 @@ import { findHoles, holesNote, rowBelowHorizon } from './holes.ts';
 import { horizontalFov } from './photo.ts';
 import { randomPoses } from './random.ts';
 import { changedShare } from './ride.ts';
-import { changedFiles, fileAt, resolveRef, serveSite } from './site.ts';
+import { changedFiles, filesAt, resolveRef, serveSite } from './site.ts';
 
 const none = (): unknown => { throw new Error('no file expected'); };
 
@@ -65,7 +65,7 @@ test('the before site serves the old bytes of changed files, 404 for new ones, a
     write('public/a.js', 'new'); write('public/new.js', 'new'); fs.rmSync(path.join(root, 'public/gone.js'));
     const sha = resolveRef(root, 'HEAD'), changed = changedFiles(root, sha, ['public']);
     assert.deepEqual(changed, ['public/a.js', 'public/gone.js', 'public/new.js']);
-    const site = await serveSite(root, new Map(changed.map(f => [f, fileAt(root, sha, f)])));
+    const site = await serveSite(root, filesAt(root, sha, changed));
     try {
       const get = async (p: string): Promise<string> => { const r = await fetch(site.url + p); const text = await r.text(); return r.ok ? text : String(r.status); };
       assert.deepEqual(await Promise.all(['/a.js?v=2', '/same.json', '/gone.js', '/new.js', '/..%2f..%2fetc/passwd'].map(get)), ['old', '{}', 'gone', '404', '404']);

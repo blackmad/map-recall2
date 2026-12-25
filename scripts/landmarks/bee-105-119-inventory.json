@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-105-119",
+ "pand": "0363100012151953",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "white-top-floor",
+  "triangular-roof-windows",
+  "pointed-bays",
+  "street-gables",
+  "broad-windows",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 276,
+   "lengthM": 60.6,
+   "centre": [
+    4.8768437,
+    52.3452477
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_01806",
+   "capturedAt": "2025-07-29T12:44:32Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-top-floor",
+     "kind": "other",
+     "where": "top floor plastered white with red tile fields",
+     "approxSizeM": [
+      11.2,
+      2.5
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "triangular-roof-windows",
+     "kind": "other",
+     "where": "small three-cornered roof windows on the gutter",
+     "approxSizeM": [
+      1.15,
+      1.05
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "pointed-bays",
+     "kind": "other",
+     "where": "white corner bays that meet in a point",
+     "approxSizeM": [
+      1.9,
+      2.0
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "tall pointed brick gable, scaffolded on the photos",
+     "approxSizeM": [
+      5.9,
+      8.5
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in three lights with white frames",
+     "approxSizeM": [
+      3.0,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-29_12-06-07_01806",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

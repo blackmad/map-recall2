@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-pannen",
+ "pand": "0363100012181883",
+ "brief": "scripts/landmarks/plein-pannen-brief.md",
+ "signature": [
+  "tile-chequer",
+  "white-strips",
+  "glass-foot"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 40.6,
+   "centre": [
+    4.9057805,
+    52.3679885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00611",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "tile-chequer",
+     "kind": "other",
+     "where": "dark roof tiles hung on the wall in a chequered pattern",
+     "approxSizeM": [
+      0.9,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00611",
+     "how": "slabs per course"
+    },
+    {
+     "id": "white-strips",
+     "kind": "other",
+     "where": "white window strips that jump sideways every floor",
+     "approxSizeM": [
+      0.8,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00611",
+     "how": "openings and panels"
+    },
+    {
+     "id": "glass-foot",
+     "kind": "other",
+     "where": "high strip of glass over the dark plinth",
+     "approxSizeM": [
+      40.6,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00611",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-327",
+   "bearing": 327,
+   "lengthM": 10.1,
+   "centre": [
+    4.9055825,
+    52.368103
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00725",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-327",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00611",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

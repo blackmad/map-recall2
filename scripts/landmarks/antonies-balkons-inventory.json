@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "antonies-balkons",
+ "pand": "0363100012171626",
+ "brief": "scripts/landmarks/antonies-balkons-brief.md",
+ "signature": [
+  "round-balconies",
+  "blue-attic",
+  "cream-lines",
+  "deep-balconies",
+  "hoisting-beams",
+  "corner-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-265",
+   "bearing": 265,
+   "lengthM": 34.2,
+   "centre": [
+    4.900761,
+    52.370308
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03596",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "cream half-round balconies",
+     "approxSizeM": [
+      3.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "balcony() with cut corners"
+    },
+    {
+     "id": "blue-attic",
+     "kind": "other",
+     "where": "blue attic with red windows",
+     "approxSizeM": [
+      19.5,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "tier() with openings"
+    },
+    {
+     "id": "cream-lines",
+     "kind": "other",
+     "where": "cream lines between the floors",
+     "approxSizeM": [
+      8.9,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "slabs"
+    },
+    {
+     "id": "deep-balconies",
+     "kind": "other",
+     "where": "deep balconies cut into the first floor with a cream column",
+     "approxSizeM": [
+      4.2,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "polygon tier() and slab"
+    },
+    {
+     "id": "hoisting-beams",
+     "kind": "other",
+     "where": "slanting hoisting beams",
+     "approxSizeM": [
+      0.16,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "extrude()"
+    },
+    {
+     "id": "corner-balconies",
+     "kind": "other",
+     "where": "balcony on every floor of the north corner",
+     "approxSizeM": [
+      2.9,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "balcony()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-85",
+   "bearing": 85,
+   "lengthM": 20.2,
+   "centre": [
+    4.900931,
+    52.3703165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-355",
+   "bearing": 355,
+   "lengthM": 14.2,
+   "centre": [
+    4.9008445,
+    52.370468
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03603",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-355",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03596",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-85",
+   "bearing": 85,
+   "lengthM": 4.2,
+   "centre": [
+    4.90096,
+    52.370203
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

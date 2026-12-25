@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-west",
+ "pand": "0363100012160527",
+ "brief": "scripts/landmarks/nieuwendammerdijk-west-brief.md",
+ "signature": [
+  "clock-gables",
+  "pediment-front",
+  "oriel-villa",
+  "chimney-piece",
+  "arched-porch",
+  "wide-window"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 17.2,
+   "centre": [
+    4.9396255,
+    52.3912185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00687",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-283",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      17.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 16.4,
+   "centre": [
+    4.9397295,
+    52.391208
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00671",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-103",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      16.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-187",
+   "bearing": 187,
+   "lengthM": 7.3,
+   "centre": [
+    4.939651,
+    52.3911395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001254_pano_0002_001565",
+   "capturedAt": "2019-06-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "clock-gables",
+     "kind": "other",
+     "where": "two timber clock gables under round hoods, black-green and white",
+     "approxSizeM": [
+      6.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "clock()"
+    },
+    {
+     "id": "pediment-front",
+     "kind": "other",
+     "where": "yellow timber front with a pediment, balustrades and white pilasters",
+     "approxSizeM": [
+      9.7,
+      9.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "tier, slabs and extrude"
+    },
+    {
+     "id": "oriel-villa",
+     "kind": "other",
+     "where": "brick corner villa with a three-sided oriel on corbels under a wide eave",
+     "approxSizeM": [
+      4.5,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "tier and prisms"
+    },
+    {
+     "id": "chimney-piece",
+     "kind": "other",
+     "where": "white boarded gable with shoulder blocks and a square top piece",
+     "approxSizeM": [
+      7.2,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "wallGable and slabs"
+    },
+    {
+     "id": "arched-porch",
+     "kind": "other",
+     "where": "low brick house with an arched porch and a broken pediment on the dormer",
+     "approxSizeM": [
+      8.5,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "openings and extrude"
+    },
+    {
+     "id": "wide-window",
+     "kind": "other",
+     "where": "boarded house with one wide window under small lights",
+     "approxSizeM": [
+      7,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "steep()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 7.1,
+   "centre": [
+    4.939704,
+    52.391287
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-41-27_00187",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-13",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001254_pano_0002_001565",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

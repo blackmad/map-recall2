@@ -63,6 +63,10 @@ export interface LandmarkNotice {
   lngLat?: LngLat;
   geojson?: GeoJsonFeatureCollection;
   featureTarget?: FeatureTarget | null;
+  /** A shop's card (overlay/ShopCard.tsx), drawn by the overlay instead of the canvas; the notice around it keeps the one-card rules. */
+  shop?: { entry: import('../shopDirectory/format').ShopEntry; building: BuildingHit | null };
+  /** What the highlight outlines for a shop: its own front, not the building. */
+  front?: { wall: readonly [number, number, number, number]; heightM: number };
 }
 
 /** A landmark placed in the current route's world. */
@@ -154,6 +158,8 @@ export interface BuildingHit {
   /** For a label hit: the building under the label (engine/labelPand.ts), whose id keys the facts register. */
   pand?: import('../engine/labelPand').LabelPand;
   lngLat: LngLat;
+  /** Where the pointer met the drawn surface: on the wall, metres above the street, seen from `from`. */
+  surface?: { lngLat: LngLat; heightM: number; from?: LngLat };
   geojson?: GeoJsonFeatureCollection;
   featureTarget: FeatureTarget | null;
 }

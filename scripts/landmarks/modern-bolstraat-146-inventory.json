@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-bolstraat-146",
+ "pand": "0363100012130876",
+ "brief": "scripts/landmarks/modern-bolstraat-146-brief.md",
+ "signature": [
+  "green-panels",
+  "curling-roof",
+  "shop-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-77",
+   "bearing": 77,
+   "lengthM": 31.6,
+   "centre": [
+    4.891165,
+    52.3523155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01882",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "green-panels",
+     "kind": "other",
+     "where": "green panels beside the windows",
+     "approxSizeM": [
+      0.52,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01882",
+     "how": "slabs"
+    },
+    {
+     "id": "curling-roof",
+     "kind": "other",
+     "where": "metal roof that curls out over the street",
+     "approxSizeM": [
+      31.6,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01882",
+     "how": "extrude()"
+    },
+    {
+     "id": "shop-roof",
+     "kind": "other",
+     "where": "lower roof over the shops",
+     "approxSizeM": [
+      31.6,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01882",
+     "how": "extrude()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-258",
+   "bearing": 258,
+   "lengthM": 21.5,
+   "centre": [
+    4.8909215,
+    52.3523305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-168",
+   "bearing": 168,
+   "lengthM": 15.8,
+   "centre": [
+    4.891086,
+    52.3521435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01594",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-168",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01882",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-349",
+   "bearing": 349,
+   "lengthM": 15.7,
+   "centre": [
+    4.891,
+    52.3524395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00602",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-349",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01882",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

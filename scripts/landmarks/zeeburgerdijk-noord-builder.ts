@@ -58,7 +58,7 @@ export function buildZeeburgerdijkBlauweHuis(tools: BuildingTools) {
   const red: Omit<Light, 't' | 'y'> = {w: 4.6, h: 1.28, cols: 4, frame: 'red', edge: 0.12, bar: 0.1};
   const v = plain(b, {a: [-18.58, 13.12], c: [11.47, 13.06], depth: 20.2, top: 7.5, wall: 'ochre', roofing: 'slate', roof: {kind: 'flat', edge: 'concrete', edgeH: 0.18}, foot: {h: 3.85, c: 'bronze'},
     front: [{t: 1.3, y: 0.78, w: 2.0, h: 2.45, cols: 2, frame: 'red', back: 'red', edge: 0.08}, {...red, t: 7.35, y: 1.74}, {...red, t: 12.25, y: 1.74}, {...red, t: 17.15, y: 1.74},
-      ...each([14.12, 15.45], [5.05], {w: 0.95, h: 1.5, edge: 0.12, sill: 'stone'}), {t: 27.25, y: 5.1, w: 4.75, h: 1.22, cols: 4, bar: 0.1, sill: 'stone'}, {t: 27.35, y: 0.78, w: 4.7, h: 2.4, cols: 5, depth: 0.9, frame: 'bronze'}],
+      ...each([14.12, 15.45], [5.05], {w: 0.95, h: 1.5, edge: 0.12, sill: 'stone'}), {t: 27.25, y: 5.1, w: 4.75, h: 1.22, cols: 4, bar: 0.1, sill: 'stone'}, {t: 27.35, y: 0.78, w: 4.7, h: 2.4, cols: 5, depth: 0.9, frame: 'bronze', shop: true}],
     back: row(3, 4.7, 6, [2.2], {w: 3.2, h: 1.3, cols: 3}), slabs: [[27.45, 3.25, 5.0, 0.6, 0.28, 'sandstone']]});
   // the sheets' ribs, every 0.9 m between the openings, and the painted name
   for (let t = 0.9; t < 29.6; t += 0.95) if (!((t > 13.3 && t < 16.2) || (t > 24.6 && t < 29.8))) slab(b, v.F.f, t, 3.9, 0.07, 3.35, 0.045, 'ochre');
@@ -66,7 +66,7 @@ export function buildZeeburgerdijkBlauweHuis(tools: BuildingTools) {
   const P = at(25.64, 7.02);
   const w = plain(b, {a: P([-9.16, 6]), c: P([6.89, 5.96]), depth: 14, top: 7.8, wall: 'brick', roofing: 'slate', roof: {kind: 'flat', edge: 'stone', edgeH: 0.16},
     front: [{t: 5.9, y: 5.2, w: 10.25, h: 1.72, at: [0.55, 1.2, 1.75, 3.1, 3.7, 4.3, 4.85, 5.7, 6.9, 7.7, 8.3, 9.55], sill: 'stone'}, {t: 12.75, y: 5.2, w: 1.4, h: 1.72, sill: 'stone'},
-      ...each([2.25, 5.5], [0.8], {w: 2.9, h: 3.15, cols: 5, bars: [0.75, 1.35, 1.95, 2.55], frame: 'concrete'}), {t: 9.85, y: 1.4, w: 2.45, h: 2.0, sill: 'stone'}, {t: 12.6, y: 0.8, w: 1.4, h: 2.55, at: [0.95], bars: [2.0], frame: 'concrete'}],
+      ...each([2.25, 5.5], [0.8], {shop: true, w: 2.9, h: 3.15, cols: 5, bars: [0.75, 1.35, 1.95, 2.55], frame: 'concrete'}), {t: 9.85, y: 1.4, w: 2.45, h: 2.0, sill: 'stone'}, {t: 12.6, y: 0.8, w: 1.4, h: 2.55, at: [0.95], bars: [2.0], frame: 'concrete'}],
     back: row(2, 3, 5, [1.6, 5.2], {w: 1.8, h: 1.5, cols: 2}), slabs: [[5.9, 6.98, 10.3, 0.72, 0.05, 'concrete'], [5.5, 4.25, 2.0, 0.62, 0.08, 'stone']]});
   wallLetters(b, w.F.f, 'baltus', 4.62, 4.4, 0.36, 1.75, 'red', 0.08, 0.04, false);
 }

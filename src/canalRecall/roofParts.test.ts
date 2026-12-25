@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { packRoofParts, splitRoofParts, unpackRoofParts } from './roofParts.ts';
+import { closeCorners, packRoofParts, splitRoofParts, unpackRoofParts } from './roofParts.ts';
 import { rdToLngLat } from './rdCoordinates.ts';
 import { buildFeatureChunk, meshBuildingFor } from './threeBuildingFeatures.ts';
 import { withRoofParts } from './roofPartsMesh.ts';
@@ -94,4 +94,13 @@ test('a main piece in two halves is roofed on both, and a pitched roof read off 
   assert.deepEqual(halves.map(p => p.heightM), [9, 9, 18]);
   assert.deepEqual(flat.map(p => !!p.roof), [false, false, false]);
   assert.deepEqual(flat.map(p => p.heightM), [12, 12, 18]);
+});
+
+test('a wedge the cut left along a wall goes back to the piece beside it, so its wall reaches the corner', () => {
+  const outline = [[ring([0, 0, 30, 0, 30, 12, 0, 12, 0, 0])]];
+  const short = [{ heightM: null, polygons: [[ring([0, 0, 18, 0, 18, 12, 0, 12, 0, 0])]] }, { heightM: 5, polygons: [[ring([18, 0, 29.5, 0, 30, 12, 18, 12, 18, 0])]] }];
+  const closed = closeCorners(outline, short)!;
+  assert.ok(Math.abs(outerM2(closed.flatMap(p => p.polygons)) - outerM2(outline)) < 0.2);
+  assert.deepEqual(closed.map(p => p.heightM), [null, 5]);
+  assert.equal(closeCorners(outline, closed), null);
 });

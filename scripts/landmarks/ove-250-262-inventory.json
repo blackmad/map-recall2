@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-250-262",
+ "pand": "0363100012163573",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "arched-shop-fronts",
+  "street-gables",
+  "white-stripes",
+  "hoist-dormers",
+  "iron-balconies",
+  "raised-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 44.3,
+   "centre": [
+    4.8696401,
+    52.3614084
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00093",
+   "capturedAt": "2025-07-31T07:50:14Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-shop-fronts",
+     "kind": "other",
+     "where": "black shop fronts under one wide glazed arch",
+     "approxSizeM": [
+      5.1,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed yellow brick gable",
+     "approxSizeM": [
+      4.8,
+      4.3
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "white stripes and lintels in red brick",
+     "approxSizeM": [
+      10.2,
+      0.2
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "raised-doors",
+     "kind": "other",
+     "where": "front doors up a stone stair",
+     "approxSizeM": [
+      1.2,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00093",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

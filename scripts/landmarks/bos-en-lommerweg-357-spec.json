@@ -1,0 +1,39 @@
+{
+  "id": "bos-en-lommerweg-357",
+  "pand": "0363100012078174",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Bos en Lommerweg 357 and on, with homes above it; 68 verblijfsobjecten in the BAG",
+    "bouwjaar": 1956,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Sanitas (openingstijden.nl); the shops west of the passage are lettered on the panoramas of 17 June 2025"
+  },
+  "streetNAP": 0.65,
+  "partyWallBearings": [
+    285
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 195,
+      "corridor": [
+        [
+          -29.049,
+          -21.839
+        ],
+        [
+          -35.819,
+          -23.619
+        ],
+        [
+          -39.867,
+          -8.17
+        ],
+        [
+          -33.097,
+          -6.389
+        ]
+      ],
+      "evidence": "Panoramas 2025_09_25_11_23_59_00180 and recording_2025-07-02_10-16-10_01050 (2025, CC BY 4.0): between 67 and 74 m from the east end the car park shows through under the homes, a white pillar half way."
+    }
+  ]
+}

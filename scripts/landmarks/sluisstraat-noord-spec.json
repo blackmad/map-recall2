@@ -1,0 +1,54 @@
+{
+ "id": "sluisstraat-noord",
+ "name": "Mary van der Sluisstraat: flats of 2015, north",
+ "heightMetres": 22.3,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "bagYear": 2015,
+ "surveyedSource": "BAG pand 0363100012243732 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012243732, 0363100012244665 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a7f74",
+  "stone": "#c9cbc9",
+  "concrete": "#c2c0b9",
+  "greyBrick": "#5b5c5c",
+  "frame": "#dcdad3",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "bronze": "#4b4844",
+  "blue": "#a8bac2"
+ },
+ "attribution": {
+  "title": "Mary van der Sluisstraat: flats of 2015, north",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "throughPassages": [
+  {
+   "axisBearing": 116.3,
+   "corridor": [
+    [
+     -19.76,
+     12.0
+    ],
+    [
+     -1.96,
+     23.1
+    ],
+    [
+     -10.26,
+     33.1
+    ],
+    [
+     -26.76,
+     24.9
+    ]
+   ],
+   "evidence": "Panorama run recording_2025-09-25_09-56-37 (2025-09-25, CC BY 4.0), rectified front: between the two houses the street sees through under the steel gallery to the trees and houses of the next court, 8 m high."
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "marnixstraat-1996-zuid",
+ "pand": "0363100012173372",
+ "brief": "scripts/landmarks/marnixstraat-1996-zuid-brief.md",
+ "signature": [
+  "grey-bays",
+  "tipped-roofs",
+  "sunken-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-291",
+   "bearing": 291,
+   "lengthM": 15.1,
+   "centre": [
+    4.880492,
+    52.3803565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00177",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "grey-bays",
+     "kind": "other",
+     "where": "shallow grey bays that come to a point over the red doors",
+     "approxSizeM": [
+      6.9,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00177",
+     "how": "tier()"
+    },
+    {
+     "id": "tipped-roofs",
+     "kind": "other",
+     "where": "roofs tipping up over the round gutter",
+     "approxSizeM": [
+      8.7,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00177",
+     "how": "attic96()"
+    },
+    {
+     "id": "sunken-balconies",
+     "kind": "other",
+     "where": "sunken balconies with concrete panels on the garden side",
+     "approxSizeM": [
+      2.15,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00177",
+     "how": "loggia and rails"
+    }
+   ]
+  },
+  {
+   "tag": "w02-111",
+   "bearing": 111,
+   "lengthM": 15,
+   "centre": [
+    4.8806765,
+    52.380313
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_01289",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-111",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00177",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

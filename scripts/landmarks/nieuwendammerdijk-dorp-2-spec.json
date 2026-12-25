@@ -1,0 +1,32 @@
+{
+ "id": "nieuwendammerdijk-dorp-2",
+ "name": "Nieuwendammerdijk: black steep gable and a terrace with bays",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1932,
+ "surveyedSource": "BAG pand 0363100012161565 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012161565, 0363100012101486, 0363100012242472, 0363100012109727, 0363100012133288, 0363100012118007, 0363100012142453 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5344",
+  "stone": "#e9e5da",
+  "bronze": "#3a3b3f",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4c5055",
+  "sandstone": "#94806a",
+  "ochre": "#b98a50"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: black steep gable and a terrace with bays",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four separate volumes, 2 to 5 m apart (footprints file; panoramas of 2025-09-24)."
+}

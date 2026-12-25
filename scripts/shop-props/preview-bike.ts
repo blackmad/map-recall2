@@ -1,35 +1,28 @@
 /**
- * Preview the shop-props bikes (lane shop-bikes-20261116): the baked omafiets and the procedural bike side by side, side-on
- * and three-quarter, painted flat-shaded in Node. Writes a PNG.
+ * Draw the parked bike (src/canalRecall/bikes/cityBike.ts) flat-shaded in Node, near and far, from the side, three-quarter,
+ * nearly from the front and from the front. Writes a PNG.
  *
  *   node --import tsx scripts/shop-props/preview-bike.ts <out.png>
  */
 import fs from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
-import { posed, type PropTri } from '../../src/canalRecall/shopProps/kit.ts';
-import { bike, omafiets, bikeRack } from '../../src/canalRecall/shopProps/props.ts';
+import { cityBike, type BikeV } from '../../src/canalRecall/bikes/cityBike.ts';
 
-const out = process.argv[2] ?? 'bike-preview.png';
-const W = 1400, H = 700, c = createCanvas(W, H), ctx = c.getContext('2d');
-ctx.fillStyle = '#d8dde2'; ctx.fillRect(0, 0, W, H);
-const rgb = (h: string) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-function draw(tris: PropTri[], cx: number, cy: number, s: number, yaw: number): void {
-  const t = posed(tris, { x: 0, y: 0, z: 0, yaw });
-  const L = [0.35, 0.75, 0.55], ln = Math.hypot(...L);
-  t.sort((a, b) => a.p.reduce((q, p) => q + p[1], 0) - b.p.reduce((q, p) => q + p[1], 0));
-  for (const tr of t) {
-    const k = 0.55 + 0.5 * Math.max(0, (tr.n[0] * L[0] + tr.n[1] * L[1] + tr.n[2] * L[2]) / ln);
-    ctx.fillStyle = `rgb(${rgb(tr.hex).map(v => Math.min(255, Math.round(v * k))).join(',')})`;
-    const q = tr.p.map(p => [cx + p[0] * s, cy - (p[2] - p[1] * 0.25) * s]);
-    ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[2][0], q[2][1]); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.6; ctx.stroke();
-  }
-}
-const ob = omafiets('#2f4a36'), pb = bike('#2f4a36');
-draw(pb, 200, 300, 160, 0); draw(pb, 200, 640, 160, 0.6);
-draw(ob, 600, 300, 160, 0); draw(ob, 600, 640, 160, 0.6);
-draw(omafiets('#d9cfb4'), 1000, 300, 160, -0.4); draw(bikeRack(), 1000, 640, 160, 0.6); draw(omafiets('#1a2a44'), 1000, 640, 160, 0.6 + Math.PI / 2 * 0);
-ctx.fillStyle = '#222'; ctx.font = '22px sans-serif';
-ctx.fillText(`procedural ${pb.length} tris`, 60, 40); ctx.fillText(`omafiets low ${ob.length} tris`, 460, 40);
+const out = process.argv[2] ?? 'bike-preview.png', S = 210, HEX = { frame: [47, 104, 120], dark: [44, 46, 50], saddle: [90, 62, 44], tyre: [24, 25, 27], chrome: [190, 196, 200], crate: [150, 114, 76] };
+const c = createCanvas(1700, 760), ctx = c.getContext('2d');
+ctx.fillStyle = '#d8dde2'; ctx.fillRect(0, 0, c.width, c.height);
+(['near', 'far'] as const).forEach((level, row) => [0, 0.7, 1.25, Math.PI / 2].forEach((yaw, col) => {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(0.2), sp = Math.sin(0.2);
+  // To the screen: x right, y into it, z up; the eye looks along +y and a little down.
+  const at = (p: BikeV): BikeV => { const x = p[0] * cy - p[1] * sy, y = p[0] * sy + p[1] * cy; return [x, y * cp - p[2] * sp, p[2] * cp + y * sp]; };
+  cityBike(level, col === 1).map(t => ({ t, q: t.p.map(at) })).sort((a, b) => b.q.reduce((n, p) => n + p[1], 0) - a.q.reduce((n, p) => n + p[1], 0)).forEach(({ t, q }) => {
+    const u = q[1].map((v, i) => v - q[0][i]), v = q[2].map((w, i) => w - q[0][i]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
+    if (n[1] >= 0) return;
+    const k = 0.6 + 0.5 * Math.max(0, (n[0] * 0.3 - n[1] * 0.5 + n[2] * 0.8) / l);
+    ctx.fillStyle = ctx.strokeStyle = `rgb(${HEX[t.part].map(w => Math.round(w * k)).join(',')})`; ctx.lineWidth = 0.5; ctx.beginPath();
+    for (const p of q) ctx.lineTo(230 + col * 420 + p[0] * S, 330 + row * 370 - p[2] * S);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+}));
 fs.writeFileSync(out, c.toBuffer('image/png'));
-console.log(out);
+console.log(`near ${cityBike('near').length}, far ${cityBike('far').length} triangles -> ${out}`);

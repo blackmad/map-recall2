@@ -1,0 +1,84 @@
+{"street": "Tichelstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_07-31-54_00281", "at": [4.8808626, 52.3788417], "items": [
+  [104,"climber-up"],
+  [107,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00278", "at": [4.8808099, 52.3789579], "items": [
+  [64,"climber-rose",{"scale":1.1}],
+  [114,"climber-up",{"scale":0.8}],
+  [233,"shrub-wall",{"scale":1.1}],
+  [281,"shrub-wall",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00276", "at": [4.8807695, 52.3790438], "items": [
+  [34,"shrub-wall",{"scale":0.5}],
+  [225,"shrub-wall",{"scale":1.1}],
+  [250,"shrub-wall",{"scale":1.1}],
+  [275,"shrub-wall",{"scale":1.1}],
+  [297,"shrub-wall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00273", "at": [4.8807065, 52.3791706], "items": [
+  [112,"shrub-tall",{"scale":0.9}],
+  [216,"shrub-wall",{"scale":1.1}],
+  [240,"shrub-wall",{"scale":1.1}],
+  [264,"shrub-wall",{"scale":1.1}],
+  [288,"shrub-wall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00271", "at": [4.8806655, 52.3792565], "items": [
+  [56,"pot-flowers"],
+  [113,"climber-up",{"scale":1.2}],
+  [214,"shrub-wall",{"scale":1.1}],
+  [230,"shrub-wall"],
+  [281,"pot-flowers",{"scale":0.7}],
+  [284,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00268", "at": [4.8806012, 52.3793849], "items": [
+  [67,"climber-up",{"scale":1.2}],
+  [92,"shrub-tall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00266", "at": [4.8805599, 52.3794711], "items": [
+  [248,"pot-tree"],
+  [256,"pot-tree"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00223", "at": [4.8809173, 52.3787362], "items": [
+  [72,"shrub-tall",{"scale":0.8}],
+  [101,"shrub-tall",{"scale":0.8}],
+  [253,"pot-flowers"],
+  [268,"bench"],
+  [284,"climber-up",{"scale":1.2}],
+  [291,"pot-flowers"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00221", "at": [4.8809685, 52.3786483], "items": [
+  [67,"bench"],
+  [210,"shrub-tall",{"scale":0.7}],
+  [279,"shrub-wall",{"scale":0.4}],
+  [292,"pot-conifer",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00219", "at": [4.8810207, 52.3785603], "items": [
+  [48,"climber-up",{"scale":1.2}],
+  [55,"shrub-wall",{"scale":0.8}],
+  [101,"shrub-wall",{"scale":0.6}],
+  [259,"pot-tree",{"scale":1.2}],
+  [296,"pot-flowers",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00216", "at": [4.8810955, 52.3784322], "items": [
+  [30,"shrub-wall",{"scale":0.4}],
+  [45,"shrub-tall",{"scale":0.6}],
+  [59,"shrub-wall",{"scale":0.5}],
+  [229,"climber-rose",{"scale":1.4}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00214", "at": [4.8811473, 52.3783476], "items": [
+  [212,"shrub-wall",{"scale":0.4}],
+  [249,"shrub-tall",{"scale":1.1}],
+  [268,"climber-up"],
+  [276,"shrub-wall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00212", "at": [4.881199, 52.3782633], "items": [
+  [220,"shrub-wall",{"scale":0.4}],
+  [228,"climber-up",{"scale":0.8}],
+  [268,"shrub-wall",{"scale":0.6}],
+  [284,"shrub-wall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00209", "at": [4.8812685, 52.3781356], "items": [
+  [62,"pot-bamboo",{"scale":1.3}]
+ ]}
+]}

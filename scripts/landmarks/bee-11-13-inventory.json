@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-11-13",
+ "pand": "0363100012097214",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "white-bays",
+  "broad-windows",
+  "stone-slits",
+  "tiled-roofs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 305,
+   "lengthM": 11.5,
+   "centre": [
+    4.8779325,
+    52.3494697
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_11-16-59_01166",
+   "capturedAt": "2025-07-15T11:54:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "brick bays with white windows on every side",
+     "approxSizeM": [
+      2.9,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01166",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in three lights with white frames",
+     "approxSizeM": [
+      3.0,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01166",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-slits",
+     "kind": "other",
+     "where": "row of narrow stone slits over the shop",
+     "approxSizeM": [
+      2,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01166",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tiled-roofs",
+     "kind": "other",
+     "where": "dark tiled roofs over a deep white gutter",
+     "approxSizeM": [
+      8.5,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01166",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01166",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

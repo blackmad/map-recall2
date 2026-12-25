@@ -1,0 +1,31 @@
+{
+ "id": "modern-vermeerstraat",
+ "name": "Zuid: red brick offices with grey courses under a wide low roof",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1965,
+ "surveyedSource": "BAG pand 0363100012093534 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012093534 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a5044",
+  "stone": "#e2ded3",
+  "bronze": "#2b2d31",
+  "slate": "#6c6763",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#a6a097"
+ },
+ "attribution": {
+  "title": "Zuid: red brick offices with grey courses under a wide low roof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-nescio",
+ "pand": "0363100012170679",
+ "brief": "scripts/landmarks/sarphati-nescio-brief.md",
+ "signature": [
+  "rounded-windows",
+  "portals",
+  "attic-band",
+  "pavilions",
+  "banner",
+  "white-rear"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 23,
+   "centre": [
+    4.913968,
+    52.362112
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03595",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-162",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      23,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 23,
+   "centre": [
+    4.9139,
+    52.362235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03231",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rounded-windows",
+     "kind": "other",
+     "where": "white window surrounds with rounded heads",
+     "approxSizeM": [
+      1.26,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "openings and archHead()"
+    },
+    {
+     "id": "portals",
+     "kind": "other",
+     "where": "white round portals with a shell over dark green doors",
+     "approxSizeM": [
+      2.1,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "extrude() and slabs"
+    },
+    {
+     "id": "attic-band",
+     "kind": "other",
+     "where": "white attic band with small windows under a heavy cornice",
+     "approxSizeM": [
+      30,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "tier() and slabs"
+    },
+    {
+     "id": "pavilions",
+     "kind": "other",
+     "where": "three pavilions with hipped roofs, wings set back between them",
+     "approxSizeM": [
+      16,
+      19.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "tier() and pitched()"
+    },
+    {
+     "id": "banner",
+     "kind": "other",
+     "where": "white banner on the middle pavilion",
+     "approxSizeM": [
+      4.4,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "slabs"
+    },
+    {
+     "id": "white-rear",
+     "kind": "other",
+     "where": "white rear with balconies",
+     "approxSizeM": [
+      30,
+      15.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03231",
+     "how": "tier() and balcony()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

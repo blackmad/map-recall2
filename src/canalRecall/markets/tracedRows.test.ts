@@ -8,7 +8,7 @@ import { wagonFootprint } from './clearance.ts';
 import { MARKET_MODELS } from './marketModels.ts';
 import { overlaps } from './overlap.ts';
 import { MARKET_PALETTES, placeAll, placeMarket, stallFootprint, wagonSlots, type LngLat, type MarketInstance, type MarketLinesFile } from './placer.ts';
-import { MARKET_TRI_CAPS, STALL, WAGON } from './stallKit.ts';
+import { MARKET_TRI_CAPS, STALL, STAND_PARTS, WAGON } from './stallKit.ts';
 import { NUDGE_MAX_M, imagePixel, pixelLngLat, tracedLine, tracedSide, type TraceImage, type TracedFile } from './tracedRows.ts';
 
 const KY = 110540, KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180);
@@ -100,7 +100,7 @@ for (const m of traced.markets) test(`traced market ${m.id}: published from its 
   const again = tracedLine(m, empty).line;
   line.sides.forEach((s, k) => { for (const e of [0, 1]) assert.ok(metres(s.kerb[e], again.sides[k].kerb[e]) <= NUDGE_MAX_M + 0.05, `${m.id} ${s.side}`); });
   const foot = (i: MarketInstance) => i.part === 'wagon' ? wagonFootprint(i) : stallFootprint(i);
-  const stands = placed.instances.filter(i => i.stall.startsWith(`${m.id}/`) && ['stall-frame', 'stall-table', 'goods-rails', 'wagon'].includes(i.part));
+  const stands = placed.instances.filter(i => i.stall.startsWith(`${m.id}/`) && (STAND_PARTS.has(i.part) || i.part === 'goods-rails' || i.part === 'wagon'));
   assert.equal(stands.length, n);
   stands.forEach((a, k) => { for (const b of stands.slice(k + 1)) assert.ok(!overlaps(foot(a), foot(b), 0.1), `${a.stall} / ${b.stall}`); });
 });

@@ -13,6 +13,8 @@ test('brick down to the street takes the foot; a base of its own keeps it off', 
   assert.equal(measureFoot([wall('base', 10, 0, 0.6), wall('brick', 10, 0, 12)]).foot, false, 'a stone base in front of the brick');
   assert.equal(measureFoot([wall('brick', 10, 0, 0.7), wall('brick', 10, 0, 12)]).foot, false, 'a low brick course is a base too');
   assert.equal(measureFoot([wall('brick', 10, 0, 12), wall('base', 1, 0, 2.4)]).foot, true, 'one stone door frame is not a base');
+  const away: FootPart = { ...wall('base', 10, 0, 12), z: [30, 30, 30, 30] };
+  assert.equal(measureFoot([wall('brick', 10, 0, 12), away]).foot, true, 'a stone part elsewhere (Nieuwe Kerk, Eggertstraat annexe)');
   assert.equal(measureFoot([wall('base', 10, 0, 12)]).foot, false, 'a rendered house');
   assert.equal(measureFoot([wall('brick', 10, 3, 12)]).foot, false, 'brick over an open ground floor');
 });

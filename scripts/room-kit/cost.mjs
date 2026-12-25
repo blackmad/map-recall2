@@ -17,7 +17,7 @@ await new Promise(r => setTimeout(r, 1200));
 const browser = await chromium.launch({ headless: !headed, ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}), args: headed ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(2) : null; };
 
-const MODES = { today: '&roomKit=0', kit: '', all: '&roomKit=all' };
+const MODES = { today: '&roomKit=0', kit: '&roomKit=1', all: '&roomKit=all' };
 async function measure(mode) {
   const kit = mode !== 'today';
   const shape = device === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined, deviceScaleFactor: headed ? 3 : 1 } : { viewport: headed ? { width: 1440, height: 900 } : { width: 640, height: 400 } };

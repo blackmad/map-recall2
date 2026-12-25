@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-wibautstraat-198",
+ "pand": "0363100012241501",
+ "brief": "scripts/landmarks/modern-wibautstraat-198-brief.md",
+ "signature": [
+  "tall-windows",
+  "white-attic",
+  "pale-shops",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-70",
+   "bearing": 70,
+   "lengthM": 68.5,
+   "centre": [
+    4.9129955,
+    52.3521715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00459",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-windows",
+     "kind": "other",
+     "where": "pairs of tall dark windows",
+     "approxSizeM": [
+      1.45,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "openings"
+    },
+    {
+     "id": "white-attic",
+     "kind": "other",
+     "where": "white attic of two low rows under a long roof",
+     "approxSizeM": [
+      68,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "closed bodies"
+    },
+    {
+     "id": "pale-shops",
+     "kind": "other",
+     "where": "pale shop floor with broad piers",
+     "approxSizeM": [
+      68,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "openings"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "square brick dormers on the side street",
+     "approxSizeM": [
+      3.5,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-149",
+   "bearing": 149,
+   "lengthM": 34.9,
+   "centre": [
+    4.9128745,
+    52.351773
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00681",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-149",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      34.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-250",
+   "bearing": 250,
+   "lengthM": 31.5,
+   "centre": [
+    4.9126745,
+    52.3520605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-329",
+   "bearing": 329,
+   "lengthM": 19.5,
+   "centre": [
+    4.9126325,
+    52.3518825
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-330",
+   "bearing": 330,
+   "lengthM": 16.6,
+   "centre": [
+    4.912699,
+    52.352231
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00741",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-330",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      16.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-250",
+   "bearing": 250,
+   "lengthM": 7.5,
+   "centre": [
+    4.912785,
+    52.3523005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00738",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-250",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-330",
+   "bearing": 330,
+   "lengthM": 7.3,
+   "centre": [
+    4.9127175,
+    52.3524435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00745",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-330",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-160",
+   "bearing": 160,
+   "lengthM": 6,
+   "centre": [
+    4.913129,
+    52.3518735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00471",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00459",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

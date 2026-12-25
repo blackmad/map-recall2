@@ -27,6 +27,7 @@ export {
 } from './walkBridges.ts';
 export { PARK_PATHS_EXTRACT, PARK_PATHS_DEFAULT, parkPathsEnabled, parkPathWays } from './parkPaths.ts';
 export { ALLEYS_EXTRACT, alleysEnabled, alleyWays } from './alleys.ts';
+export { RED_PATHS_EXTRACT, redPathsEnabled, redPathWays } from './redPaths.ts';
 
 export interface RoadPoint { x: number; y: number }
 

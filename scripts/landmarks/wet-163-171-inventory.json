@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "wet-163-171",
+ "pand": "0363100012175477",
+ "brief": "scripts/landmarks/weteringschans-2-builder.ts",
+ "signature": [
+  "dark-frames",
+  "white-cornices",
+  "plastered-fronts",
+  "wide-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 186,
+   "lengthM": 24.8,
+   "centre": [
+    4.8918758,
+    52.3596678
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01393",
+   "capturedAt": "2025-09-29T09:53:31Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "dark-frames",
+     "kind": "other",
+     "where": "dark window frames in a brown front with pale posts",
+     "approxSizeM": [
+      7.6,
+      8
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01393",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01393",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "plastered-fronts",
+     "kind": "other",
+     "where": "plain white plastered fronts",
+     "approxSizeM": [
+      6,
+      7
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01393",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "wide-dormer",
+     "kind": "other",
+     "where": "one long dormer with seven panes",
+     "approxSizeM": [
+      5.2,
+      1.6
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01393",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01393",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

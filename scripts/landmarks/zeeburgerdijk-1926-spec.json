@@ -1,0 +1,31 @@
+{
+ "id": "zeeburgerdijk-1926",
+ "name": "Zeeburgerdijk: block of 1926 and school of 1914",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 1926,
+ "surveyedSource": "BAG pand 0363100012081365 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012081365, 0363100012081366, 0363100012107948, 0363100012236071 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7b7064",
+  "stone": "#e6e1d5",
+  "greyBrick": "#9a9d9c",
+  "bronze": "#34332f",
+  "frame": "#ebe7dc",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "ochre": "#96634a",
+  "green": "#a3b3a6",
+  "sandstone": "#b0a68f"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: block of 1926 and school of 1914",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

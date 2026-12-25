@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-168-152",
+ "pand": "0363100012145103",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "white-bays",
+  "box-dormers",
+  "hipped-roofs",
+  "stair-porticos",
+  "street-gables",
+  "arched-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 96,
+   "lengthM": 55.4,
+   "centre": [
+    4.8763941,
+    52.3452069
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02478",
+   "capturedAt": "2025-07-15T10:50:44Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "brick bays with white windows on every side",
+     "approxSizeM": [
+      2.9,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "box-dormers",
+     "kind": "other",
+     "where": "white box dormers in the tiled roof",
+     "approxSizeM": [
+      3.0,
+      1.2
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hipped-roofs",
+     "kind": "other",
+     "where": "tall hipped tile roofs over every pair of houses",
+     "approxSizeM": [
+      15.4,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-porticos",
+     "kind": "other",
+     "where": "stone portico with stairs from both sides, shared by two houses",
+     "approxSizeM": [
+      6,
+      6.4
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "steep brick gable over a bay at the corner",
+     "approxSizeM": [
+      4.6,
+      5
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "arched-doors",
+     "kind": "other",
+     "where": "narrow round-headed doors",
+     "approxSizeM": [
+      1.0,
+      2.9
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-stripes",
+     "kind": "other",
+     "where": "stone stripes in the brick of the ground floor",
+     "approxSizeM": [
+      2,
+      0.14
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02478",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

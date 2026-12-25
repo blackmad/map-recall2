@@ -1,0 +1,31 @@
+{
+ "id": "sluisstraat-zuid",
+ "name": "Mary van der Sluisstraat: flats of 2016, south",
+ "heightMetres": 22.3,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "bagYear": 2016,
+ "surveyedSource": "BAG pand 0363100012244666 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012244666, 0363100012244667 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a7f74",
+  "stone": "#c9cbc9",
+  "concrete": "#c2c0b9",
+  "greyBrick": "#5b5c5c",
+  "frame": "#dcdad3",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "bronze": "#4b4844",
+  "blue": "#a8bac2",
+  "sandstone": "#c0b7a5"
+ },
+ "attribution": {
+  "title": "Mary van der Sluisstraat: flats of 2016, south",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
