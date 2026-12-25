@@ -1,0 +1,32 @@
+{
+ "id": "schellingwouderdijk-13",
+ "name": "Schellingwouderdijk: the white villa and the flat-topped terrace of 1927",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1927,
+ "surveyedSource": "BAG pand 0363100012065694 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012065694, 0363100012156207, 0363100012158101, 0363100012166048, 0363100012160229, 0363100012165468, 0363100012157990 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#76604f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#6c6f6e",
+  "pink": "#8c3038",
+  "blue": "#39536f"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: the white villa and the flat-topped terrace of 1927",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in three volumes (footprints file; panoramas of 2016 to 2025)."
+}

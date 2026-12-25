@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-jodenbreestraat",
+ "pand": "0363100012182518",
+ "brief": "scripts/landmarks/modern-jodenbreestraat-brief.md",
+ "signature": [
+  "tall-dormers",
+  "grey-foot"
+ ],
+ "walls": [
+  {
+   "tag": "w01-215",
+   "bearing": 215,
+   "lengthM": 14.2,
+   "centre": [
+    4.9027545,
+    52.368637
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-35",
+   "bearing": 35,
+   "lengthM": 14.2,
+   "centre": [
+    4.9028555,
+    52.368729
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03548",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-dormers",
+     "kind": "other",
+     "where": "tall dormers above the edge of the roof",
+     "approxSizeM": [
+      2.4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03548",
+     "how": "closed bodies"
+    },
+    {
+     "id": "grey-foot",
+     "kind": "other",
+     "where": "grey foot with shop windows",
+     "approxSizeM": [
+      40,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03548",
+     "how": "openings"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

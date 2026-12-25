@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-6",
+ "pand": "0363100012158111",
+ "brief": "scripts/landmarks/schellingwouderdijk-6-brief.md",
+ "signature": [
+  "yellow-frieze",
+  "white-timber-gable",
+  "red-roofs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-297",
+   "bearing": 297,
+   "lengthM": 5.9,
+   "centre": [
+    4.9580815,
+    52.3859375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00159",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-297",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00154",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-27",
+   "bearing": 27,
+   "lengthM": 5.7,
+   "centre": [
+    4.958138,
+    52.3859495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-206",
+   "bearing": 206,
+   "lengthM": 5.6,
+   "centre": [
+    4.958099,
+    52.385903
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00154",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-frieze",
+     "kind": "other",
+     "where": "brick pair with white bands and a yellow brick frieze",
+     "approxSizeM": [
+      11.2,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00154",
+     "how": "row(), banded() and painted strips"
+    },
+    {
+     "id": "white-timber-gable",
+     "kind": "other",
+     "where": "white lapped timber gable with a salmon door",
+     "approxSizeM": [
+      5.4,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00154",
+     "how": "steep(), laps() and deep()"
+    },
+    {
+     "id": "red-roofs",
+     "kind": "other",
+     "where": "low houses under wide red roofs with small dormers",
+     "approxSizeM": [
+      14.3,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00154",
+     "how": "row() and dormer()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

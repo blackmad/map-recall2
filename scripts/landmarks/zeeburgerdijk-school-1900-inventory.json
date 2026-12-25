@@ -1,0 +1,222 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-school-1900",
+ "pand": "0363100012155632",
+ "brief": "scripts/landmarks/zeeburgerdijk-school-1900-brief.md",
+ "signature": [
+  "end-gables",
+  "red-arches",
+  "arcaded-parapet",
+  "school-tiles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-178",
+   "bearing": 178,
+   "lengthM": 17.3,
+   "centre": [
+    4.928883,
+    52.3660855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01110",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-gables",
+     "kind": "other",
+     "where": "tall gabled wing at each end with a yellow boarded point",
+     "approxSizeM": [
+      7.1,
+      22
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "pitched() with verge"
+    },
+    {
+     "id": "red-arches",
+     "kind": "other",
+     "where": "red brick arches over tall windows",
+     "approxSizeM": [
+      2.1,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "closed trim"
+    },
+    {
+     "id": "arcaded-parapet",
+     "kind": "other",
+     "where": "row of small dark arches under the parapet",
+     "approxSizeM": [
+      10,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "closed trim"
+    },
+    {
+     "id": "school-tiles",
+     "kind": "other",
+     "where": "yellow tiles OPENBARE LAGERE SCHOOL over the west door",
+     "approxSizeM": [
+      1.5,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "raised letters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-358",
+   "bearing": 358,
+   "lengthM": 6.7,
+   "centre": [
+    4.9287965,
+    52.36622
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-268",
+   "bearing": 268,
+   "lengthM": 5.7,
+   "centre": [
+    4.9287485,
+    52.3661935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00134",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-268",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-268",
+   "bearing": 268,
+   "lengthM": 5.6,
+   "centre": [
+    4.9287545,
+    52.366107
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00133",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-268",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 5.2,
+   "centre": [
+    4.928902,
+    52.3662045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000191_pano_0001_000884",
+   "capturedAt": "2016-11-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-358",
+   "bearing": 358,
+   "lengthM": 4.6,
+   "centre": [
+    4.928938,
+    52.366182
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w07-268",
+   "bearing": 268,
+   "lengthM": 4.1,
+   "centre": [
+    4.928719,
+    52.3661495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00135",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-268",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_01110",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

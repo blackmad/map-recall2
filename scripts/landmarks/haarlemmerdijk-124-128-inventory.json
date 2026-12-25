@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-124-128",
+ "pand": "0363100012176572",
+ "brief": "scripts/landmarks/haarlemmerdijk-124-128-brief.md",
+ "signature": [
+  "h128-balconies",
+  "h124-stepgable",
+  "h124-side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 3.9,
+   "centre": [
+    4.886037,
+    52.3835315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 3.8,
+   "centre": [
+    4.885919,
+    52.3834545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00016",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h128-balconies",
+     "kind": "other",
+     "where": "128: ochre brick of 1913, three iron balconies one over another, a stair tower beside a bracketed cornice",
+     "approxSizeM": [
+      3.9,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00613",
+     "how": "ironRail, entablature"
+    },
+    {
+     "id": "h124-stepgable",
+     "kind": "other",
+     "where": "124: red-brown stepped gable with white copings, relieving arches with white keys and bands",
+     "approxSizeM": [
+      6.2,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00613",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "h124-side",
+     "kind": "other",
+     "where": "124: white plaster side with a stoop, wall anchors and a low eaves line",
+     "approxSizeM": [
+      13.4,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00613",
+     "how": "stoop, wallAnchors"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

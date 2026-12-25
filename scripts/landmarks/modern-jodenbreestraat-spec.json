@@ -1,0 +1,31 @@
+{
+ "id": "modern-jodenbreestraat",
+ "name": "Centre: brown brick shops and flats of 2002 on a grey foot with tall dormers",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012182518 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012182518 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6e4d45",
+  "stone": "#d3d0c6",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "blue": "#33416b"
+ },
+ "attribution": {
+  "title": "Centre: brown brick shops and flats of 2002 on a grey foot with tall dormers",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

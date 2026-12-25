@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-525-531",
+ "pand": "0363100012173563",
+ "brief": "scripts/landmarks/prinsengracht-525-531-brief.md",
+ "signature": [
+  "k531-gable",
+  "k527-dormer",
+  "k525-lintels",
+  "k529-shop",
+  "k531-side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 16.4,
+   "centre": [
+    4.883077,
+    52.369146
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall, or the Runstraat side with its three bays, shop and white door (TMX7316010203-001530_pano_0003_000209)"
+  },
+  {
+   "tag": "w02-184",
+   "bearing": 184,
+   "lengthM": 11.5,
+   "centre": [
+    4.883035,
+    52.369056
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall, or the Runstraat side with its three bays, shop and white door (TMX7316010203-001530_pano_0003_000209)"
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 10.2,
+   "centre": [
+    4.882954,
+    52.369105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02268",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k525-lintels",
+     "kind": "other",
+     "where": "525: keyed brick lintels with white blocks over the windows",
+     "approxSizeM": [
+      4.6,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000126",
+     "how": "slabs"
+    },
+    {
+     "id": "k525-lijst",
+     "kind": "other",
+     "where": "525: white cornice on three brackets, slate mansard with a white dormer",
+     "approxSizeM": [
+      4.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000126",
+     "how": "lijst, slab, faceWindow"
+    },
+    {
+     "id": "k527-dormer",
+     "kind": "crest",
+     "where": "527: carved white dormer with a pediment and hoist beam",
+     "approxSizeM": [
+      1.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000128",
+     "how": "slab, poly, drawHoistBeam"
+    },
+    {
+     "id": "k527-door",
+     "kind": "other",
+     "where": "527: door in a white frame on a hardstone stoop, balcony rail on the third storey",
+     "approxSizeM": [
+      2.1,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000128",
+     "how": "puiPosts, stoop, windowRail"
+    },
+    {
+     "id": "k529-shop",
+     "kind": "other",
+     "where": "529: cream shop front with arched lights",
+     "approxSizeM": [
+      5.1,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000130",
+     "how": "segmental heads, longBand"
+    },
+    {
+     "id": "k529-dormer",
+     "kind": "crest",
+     "where": "529: wide white dormer with three lights",
+     "approxSizeM": [
+      3.5,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000130",
+     "how": "slab, faceWindow"
+    },
+    {
+     "id": "k531-gable",
+     "kind": "crest",
+     "where": "531: neck gable between white wings with vases, segment head",
+     "approxSizeM": [
+      5.3,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000132",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k531-side",
+     "kind": "other",
+     "where": "531: shop on both streets under one hardstone band",
+     "approxSizeM": [
+      7.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001530_pano_0003_000209",
+     "how": "longBand, SHOP"
+    }
+   ]
+  },
+  {
+   "tag": "w04-183",
+   "bearing": 183,
+   "lengthM": 4.4,
+   "centre": [
+    4.8831545,
+    52.369078
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall, or the Runstraat side with its three bays, shop and white door (TMX7316010203-001530_pano_0003_000209)"
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 4.2,
+   "centre": [
+    4.883194,
+    52.369122
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall, or the Runstraat side with its three bays, shop and white door (TMX7316010203-001530_pano_0003_000209)"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

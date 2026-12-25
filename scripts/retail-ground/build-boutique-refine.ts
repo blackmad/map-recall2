@@ -4,6 +4,7 @@
  * opticien, drugstore, etc.) following PR 440's `build-generic-refine.ts` pattern.
  *
  *   node --import tsx scripts/retail-ground/build-boutique-refine.ts            # stage data/retail-ground/boutique-refine.json, print counts
+ *   node --import tsx scripts/retail-ground/build-boutique-refine.ts --publish-staged  # merge the staged file as it is
  *   node --import tsx scripts/retail-ground/build-boutique-refine.ts --publish  # (integrator) merge into shop-templates.json
  */
 import fs from 'node:fs';
@@ -30,6 +31,20 @@ type Place = { name: string | null; addr?: string | null; cat: string | null; co
 type El = { id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
 
 const ext = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8')) as Ext;
+// --publish-staged: merge the staged file as it is (no caches needed), on rows that are still a plain boutique. The staged
+// list of 2026-12-20 was never merged, so none of its 305 shops had reached the game by 12-22 (notes 78ec4674, 6bc0a2d5).
+if (process.argv.includes('--publish-staged')) {
+  const staged = (JSON.parse(fs.readFileSync(STAGING, 'utf8')) as { refine: Record<string, string> }).refine;
+  let n = 0;
+  for (const [id, t] of Object.entries(staged)) {
+    const r = ext.buildings[id], drawn = ext.refine?.[id] ?? ext.trade?.[id] ?? (r && ext.templates[r[0]]);
+    if (drawn !== 'boutique') continue;
+    (ext.refine ??= {})[id] = t; n++;
+  }
+  fs.writeFileSync(PUBLISHED, JSON.stringify(ext));
+  console.log(`${n} of ${Object.keys(staged).length} staged boutique refinements merged into ${PUBLISHED}`);
+  process.exit(0);
+}
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '');
 const metres = (lon0: number, lat0: number, lon1: number, lat1: number) => Math.hypot((lon0 - lon1) * 67800, (lat0 - lat1) * 111320);
 

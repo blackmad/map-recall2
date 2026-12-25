@@ -1,0 +1,39 @@
+{
+ "id": "clercq-111-129",
+ "name": "De Clercqstraat 111-129",
+ "heightMetres": 18.2,
+ "bagYear": 1911,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 to 2025-07-31 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#77655c",
+  "greyBrick": "#66564f",
+  "red": "#94413d",
+  "slate": "#4a4a4b",
+  "sandstone": "#8a5f45",
+  "gold": "#a08d68",
+  "white": "#e4e1d6",
+  "frame": "#e2e0d4",
+  "green": "#2b3230",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#4a4e52",
+  "dark": "#1f2422",
+  "glass": "#3b4448",
+  "pink": "#938974",
+  "ochre": "#dfdccf",
+  "blue": "#3f7a5c",
+  "bronze": "#7b5549"
+ },
+ "attribution": {
+  "title": "De Clercqstraat 111-129 (1911)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

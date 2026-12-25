@@ -1,0 +1,35 @@
+{
+ "id": "nieuwendammerdijk-dijkeind-2",
+ "name": "Nieuwendammerdijk: black gables under white boards",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1935,
+ "surveyedSource": "BAG pand 0363100012153752 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012153752, 0363100012101964, 0363100012061461, 0363100012161944, 0363100012129177, 0363100012104232, 0363100012100347 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6858",
+  "stone": "#e9e5da",
+  "bronze": "#3b3a3d",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#b0714f",
+  "greyBrick": "#594d47",
+  "green": "#33493f",
+  "ochre": "#ad6f36",
+  "pink": "#a9bfa6",
+  "sandstone": "#c0a877",
+  "red": "#923c38"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: black gables under white boards",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in five separate volumes, 0.5 to 2 m apart (footprints file; panoramas of 2025-09-24)."
+}

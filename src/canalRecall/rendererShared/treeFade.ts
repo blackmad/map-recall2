@@ -12,6 +12,7 @@
 //
 // `?treeFade=0` (or `window.__canalRecallTreeFade = false`) restores the one-frame rebuild; off with `?popFade=0`.
 import { popFadeFlag } from '../engine/popFade.js';
+import { BAND_DISCARD, BAND_FRAG_DECL, BAND_VERT, BAND_VERT_DECL } from '../trees/treeReach.ts';
 
 export const TREE_FADE_DEFAULT = true;
 export const TREE_FADE_MS = 600;
@@ -176,20 +177,35 @@ export function injectTreeFade(vertexShader: string, fragmentShader: string, ms 
 
 type Mat = { onBeforeCompile?: (shader: any, renderer?: any) => void; customProgramCacheKey?: () => string; userData: Record<string, unknown>; needsUpdate?: boolean };
 
+/** Draw `material` only between the distances of `band` (trees/treeReach.ts), blended at both ends. Before patchTreeFadeMaterial. */
+export function patchTreeBandMaterial<M extends Mat>(material: M, band: { value: unknown }): M {
+  return patchMaterial(material, '|treeBand', shader => {
+    shader.uniforms.treeBand = band;
+    shader.vertexShader = inject(shader.vertexShader, BAND_VERT_DECL, BAND_VERT);
+    shader.fragmentShader = inject(shader.fragmentShader, BAND_FRAG_DECL, BAND_DISCARD);
+  });
+}
+
 /** Add the fade to `material` (chains its own hooks; idempotent). `now` is the shared clock uniform. */
 export function patchTreeFadeMaterial<M extends Mat>(material: M, now: { value: number }, ms = TREE_FADE_MS): M {
   if (material.userData.treeFade) return material;
   material.userData.treeFade = true;
+  return patchMaterial(material, '|treeFade', shader => {
+    shader.uniforms.treeFadeNow = now;
+    const s = injectTreeFade(shader.vertexShader, shader.fragmentShader, ms);
+    shader.vertexShader = s.vertexShader; shader.fragmentShader = s.fragmentShader;
+  });
+}
+
+function patchMaterial<M extends Mat>(material: M, name: string, patch: (shader: any) => void): M {
   const before = material.onBeforeCompile;
   // three's default key is onBeforeCompile's source; only a key the material set itself is kept.
   const key = Object.prototype.hasOwnProperty.call(material, 'customProgramCacheKey') ? material.customProgramCacheKey : undefined;
   material.onBeforeCompile = function (this: unknown, shader: any, renderer?: any) {
     before?.call(this, shader, renderer);
-    shader.uniforms.treeFadeNow = now;
-    const s = injectTreeFade(shader.vertexShader, shader.fragmentShader, ms);
-    shader.vertexShader = s.vertexShader; shader.fragmentShader = s.fragmentShader;
+    patch(shader);
   };
-  material.customProgramCacheKey = function (this: unknown) { return `${key ? key.call(this) : ''}|treeFade`; };
+  material.customProgramCacheKey = function (this: unknown) { return `${key ? key.call(this) : ''}${name}`; };
   material.needsUpdate = true;
   return material;
 }

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-106205",
+ "pand": "0363100012106205",
+ "brief": "scripts/landmarks/zeeburgerdijk-106205-brief.md",
+ "signature": [
+  "pointed-windows",
+  "glazed-gate",
+  "round-corner",
+  "boarded-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 16.8,
+   "centre": [
+    4.9347965,
+    52.3662085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00766",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-windows",
+     "kind": "other",
+     "where": "three pointed stair windows in white surrounds",
+     "approxSizeM": [
+      1.05,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00766",
+     "how": "closed shapes"
+    },
+    {
+     "id": "glazed-gate",
+     "kind": "other",
+     "where": "wide glazed gate under a grey lintel",
+     "approxSizeM": [
+      4.25,
+      3.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00766",
+     "how": "opening with bars"
+    },
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "cream brick with a rounded corner",
+     "approxSizeM": [
+      9.5,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00766",
+     "how": "tier"
+    },
+    {
+     "id": "boarded-gable",
+     "kind": "other",
+     "where": "cream boarded gable with a row of windows",
+     "approxSizeM": [
+      5.9,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00766",
+     "how": "pitched() with strips"
+    }
+   ]
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 16.8,
+   "centre": [
+    4.934793,
+    52.366355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

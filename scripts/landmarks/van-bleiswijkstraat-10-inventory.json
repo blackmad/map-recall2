@@ -1,0 +1,396 @@
+{
+ "schemaVersion": 1,
+ "id": "van-bleiswijkstraat-10",
+ "pand": "0363100012110408",
+ "brief": "scripts/landmarks/van-bleiswijkstraat-10-brief.md",
+ "signature": [
+  "screens",
+  "drum-s",
+  "glass-stair",
+  "fascia",
+  "shop-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 51.44,
+   "centre": [
+    4.86587,
+    52.38513
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-11_07-28-02_01415",
+   "capturedAt": "2024-09-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-panels",
+     "kind": "other",
+     "where": "rows of frosted glass panels with dark gaps before four parking decks, in a brick frame",
+     "approxSizeM": [
+      2.05,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "screens()"
+    },
+    {
+     "id": "drum",
+     "kind": "other",
+     "where": "round concrete drum in the front, rising above the roof",
+     "approxSizeM": [
+      2.8,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "drum()"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "window-shape",
+     "where": "glazed stair beside it",
+     "approxSizeM": [
+      2.4,
+      8.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "north()"
+    },
+    {
+     "id": "covered",
+     "kind": "other",
+     "where": "five white covered windows",
+     "approxSizeM": [
+      2.35,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "north()"
+    },
+    {
+     "id": "clay",
+     "kind": "other",
+     "where": "terracotta slabs between brick piers",
+     "approxSizeM": [
+      2.7,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "clay()"
+    },
+    {
+     "id": "boards",
+     "kind": "lettering",
+     "where": "a board over the covered windows and SANIDIRECT on blue",
+     "approxSizeM": [
+      8.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "board(); the first now reads JYSK, inferred"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glazed entrance for pedestrians",
+     "approxSizeM": [
+      3.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "how": "north()"
+    },
+    {
+     "id": "drawings",
+     "kind": "other",
+     "where": "line drawings of houses on the covers",
+     "approxSizeM": [
+      1.2,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "skip": {
+      "reason": "gone",
+      "note": "Leen Bakker decoration"
+     }
+    },
+    {
+     "id": "lamps",
+     "kind": "other",
+     "where": "small lamps on arms over the boards",
+     "approxSizeM": [
+      0.4,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2024-09-11_07-28-02_01415",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin arms of a few centimetres"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 57.96,
+   "centre": [
+    4.86549,
+    52.38487
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_06_52_49_00700",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "screens",
+     "kind": "other",
+     "where": "printed glass in upright strips before four parking decks, rails and posts",
+     "approxSizeM": [
+      2.05,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "screens()"
+    },
+    {
+     "id": "stair-corner",
+     "kind": "other",
+     "where": "brick stair corner with one tall narrow window and a concrete post in it",
+     "approxSizeM": [
+      2.2,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "west()"
+    },
+    {
+     "id": "shop-windows",
+     "kind": "other",
+     "where": "five wide shop windows with a blue band above",
+     "approxSizeM": [
+      5.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "west(), live bays"
+    },
+    {
+     "id": "film",
+     "kind": "other",
+     "where": "a window filmed in blue",
+     "approxSizeM": [
+      5.5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "west()"
+    },
+    {
+     "id": "bands",
+     "kind": "lettering",
+     "where": "TEGELS, BADKAMERS, TOILETTEN, BADMEUBELS and KRANEN on the bands",
+     "approxSizeM": [
+      1.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "skip": {
+      "reason": "too-small",
+      "note": "letters of 15 cm, not legible from the bike"
+     }
+    },
+    {
+     "id": "signs",
+     "kind": "lettering",
+     "where": "two boards, one above the other",
+     "approxSizeM": [
+      6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "board()"
+    },
+    {
+     "id": "lift-house",
+     "kind": "other",
+     "where": "lift house with louvres on the roof",
+     "approxSizeM": [
+      2.1,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00700",
+     "how": "the box over the stair corner"
+    }
+   ]
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 39.93,
+   "centre": [
+    4.86579,
+    52.38461
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_06_52_49_00770",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "screens-s",
+     "kind": "other",
+     "where": "the same printed glass screens",
+     "approxSizeM": [
+      2.05,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00770",
+     "how": "screens()"
+    },
+    {
+     "id": "sanidirect",
+     "kind": "lettering",
+     "where": "SANIDIRECT in raised white letters",
+     "approxSizeM": [
+      4.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00770",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "fronts",
+     "kind": "other",
+     "where": "two shop entrances and a window",
+     "approxSizeM": [
+      4.9,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00770",
+     "how": "south(), live bays"
+    },
+    {
+     "id": "roller",
+     "kind": "other",
+     "where": "white roller door for deliveries",
+     "approxSizeM": [
+      4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00770",
+     "how": "south()"
+    },
+    {
+     "id": "glass-stair",
+     "kind": "other",
+     "where": "glass stair between concrete fins, higher than the roof",
+     "approxSizeM": [
+      2,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00770",
+     "how": "south()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-168",
+   "bearing": 168,
+   "lengthM": 15.05,
+   "centre": [
+    4.86629,
+    52.38463
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_06_52_49_00776",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "gates",
+     "kind": "other",
+     "where": "barred gates and the way in for cars",
+     "approxSizeM": [
+      7,
+      2.75
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00776",
+     "how": "carPark()"
+    },
+    {
+     "id": "fascia",
+     "kind": "lettering",
+     "where": "Q-PARK WESTERGASFABRIEK on a black board",
+     "approxSizeM": [
+      15,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00776",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "mesh",
+     "kind": "other",
+     "where": "wire screens",
+     "approxSizeM": [
+      15,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00776",
+     "how": "carPark()"
+    },
+    {
+     "id": "decks",
+     "kind": "other",
+     "where": "three open concrete decks with glass rails",
+     "approxSizeM": [
+      15,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00776",
+     "how": "carPark()"
+    },
+    {
+     "id": "drum-s",
+     "kind": "other",
+     "where": "round concrete drum",
+     "approxSizeM": [
+      2.95,
+      17.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00776",
+     "how": "drum()"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-raster",
+ "pand": "0363100012181831",
+ "brief": "scripts/landmarks/plein-raster-brief.md",
+ "signature": [
+  "frame",
+  "open-frame",
+  "tilted-roofs",
+  "brick-slab"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 48.8,
+   "centre": [
+    4.905978,
+    52.3636065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000961",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "frame",
+     "kind": "other",
+     "where": "concrete frame in front of the homes",
+     "approxSizeM": [
+      32.6,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000961",
+     "how": "slabs"
+    },
+    {
+     "id": "open-frame",
+     "kind": "other",
+     "where": "frame that runs on in the open before the stair court",
+     "approxSizeM": [
+      8.7,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000961",
+     "how": "closed boxes"
+    },
+    {
+     "id": "tilted-roofs",
+     "kind": "other",
+     "where": "small tilted roof on every home",
+     "approxSizeM": [
+      4,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000961",
+     "how": "extrude()"
+    },
+    {
+     "id": "brick-slab",
+     "kind": "other",
+     "where": "tall dark brick slab with few small windows on piers",
+     "approxSizeM": [
+      36,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000961",
+     "how": "tier() with openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 42.1,
+   "centre": [
+    4.9058405,
+    52.363777
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-70",
+   "bearing": 70,
+   "lengthM": 36.1,
+   "centre": [
+    4.9062285,
+    52.363822
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03313",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-70",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      36.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000961",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-329",
+   "bearing": 329,
+   "lengthM": 9.5,
+   "centre": [
+    4.906068,
+    52.363948
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-225",
+   "bearing": 225,
+   "lengthM": 4.6,
+   "centre": [
+    4.906122,
+    52.3638565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

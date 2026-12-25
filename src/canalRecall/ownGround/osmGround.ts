@@ -5,6 +5,8 @@
 // we use Amsterdam priors and say so (`source: 'prior'`), because a confident
 // drawing of a guessed width teaches the wrong thing just as well as a right one.
 
+import { isDarkLane } from './darkLanes.js';
+
 export type LngLat = [number, number];
 
 /**
@@ -293,7 +295,7 @@ export function crossSection(tags: Record<string, string>, bw?: BgtWidthDm): Cro
   for (const side of ['left', 'right'] as const) {
     const s = side === 'left' ? 1 : -1, kind = cyc[side];
     if (kind === 'lane') {
-      bands.push({ kind: 'cycle_lane', surface: 'cycle', offset: s * (edge[side] + LANE_M / 2), width: LANE_M, raised: 0, kerb: 'none' });
+      bands.push({ kind: 'cycle_lane', surface: isDarkLane(tags, side) ? 'asphalt' : 'cycle', offset: s * (edge[side] + LANE_M / 2), width: LANE_M, raised: 0, kerb: 'none' });
       paint.push({ offset: s * edge[side], width: PAINT_LINE_M, dash: [1, 1] });
       edge[side] += LANE_M;
     } else if (kind === 'track') {

@@ -1,0 +1,32 @@
+{
+ "id": "nieuwendammerdijk-dijkeind-1",
+ "name": "Nieuwendammerdijk: low pairs under a gabled dormer",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1931,
+ "surveyedSource": "BAG pand 0363100012156216 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012156216, 0363100012160496, 0363100012162734, 0363100012160271, 0363100012090537, 0363100012087674 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5a4c",
+  "stone": "#e9e5da",
+  "bronze": "#33343a",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#b0714f",
+  "greyBrick": "#39434f",
+  "sandstone": "#b39580",
+  "green": "#2f3a3b"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: low pairs under a gabled dormer",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Six BAG panden in three separate volumes, 1.5 to 2 m apart (footprints file; panoramas of 2025-09-24)."
+}

@@ -23,6 +23,13 @@ export type SinkContact = { rects: ShadeRect[]; faces: FlatTri[]; base: number; 
 /** Wall frame: origin at the wall's start (ground of this building), x along, y outward. */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number; len: number };
 export type ExtraContext = {
+  /** Where the wall mesh really draws window cells on this wall (metres along `f`, height): [a0, a1, z0, z1]. A window of
+   *  the bay grid whose middle lies outside them is not drawn (the facet stays plain, a neighbour or a shopfront's end cut
+   *  the column, or the grid runs past the wall), so it gets no sill, head, frame or balcony. Absent: not checked. */
+  glassCells?: ReadonlyArray<readonly [number, number, number, number]>;
+  /** The lowest wall drawn on this frame: above `base` where a lower neighbour or wing stands against it. No band hangs
+   *  under it. Absent: not checked. */
+  wallFootZ?: number;
   recipe?: ArchitecturalRecipe;
   runStart?: boolean; runEnd?: boolean;
   /** cornerFit (feedbackLateFlags.ts, default on): which ends of this facet are a street corner (the ring turns onto another
@@ -68,6 +75,9 @@ export type ExtraContext = {
   stoop?: StoopIntent;
   /** `?stoops=1` (canalStoops.ts): a panorama read says this house has no stoop; the dice stoops draw nothing. */
   noStoop?: true;
+  /** Generated flats of 1945-1984 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels, which
+   *  replace the dice's. Absent: as before. */
+  postwarFront?: import('./postwarKit/fronts.js').PostwarFront;
   /** Upper storeys a street photo shows balconies on (houseLine/readFronts.ts; [] = seen, none). Absent: the dice. */
   readBalconies?: readonly number[];
   /** Whether a street photo of the row shows bay windows (houseLine/readFronts.ts). Absent: the dice. */
@@ -181,6 +191,7 @@ export function extraUndersidesOn(): boolean {
   if (/[?&]extraUndersides=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
   return g.process?.env?.EXTRA_UNDERSIDES !== '0';
 }
+const BLOSSOMS = 4, LEAVES = '#47743a';
 export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
@@ -314,6 +325,28 @@ export class ExtraSink {
     const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];
     const n: V3 = [f.nx * (zWall - zOut), f.ny * (zWall - zOut), o1 - o0];
     this.face([P(a0, o0, zWall), P(a1, o0, zWall), P(a1, o1, zOut), P(a0, o1, zOut)], n, hex);
+    return true;
+  }
+  /**
+   * Flowers in a window box, for the eight triangles of a plain box (so no other part of the house loses its room): leaves
+   * hanging over its edge, closed at the ends, and four blossoms on them, one of them in the second colour.
+   */
+  flowers(f: WallFrame, a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, [main, second]: readonly [string, string]): boolean {
+    if (this.mark?.failed || !this.fits(BOX_TRIS)) return false;
+    this.boxes++;
+    const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];
+    // The rider looks up at a box, so the plants hang a hand's breadth over its front edge: standing in it only their tips showed.
+    const lip = o1 + 0.07, low = z0 - 0.1, back = (o0 + o1) / 2, ridge = z0 + (z1 - z0) * 0.8, step = (a1 - a0) / BLOSSOMS;
+    /** A point `t` of the way up the leaves, lifted a finger off them. */
+    const on = (a: number, t: number): V3 => P(a, lip + (back - lip) * t + 0.012, low + (ridge - low) * t + 0.008);
+    const n: V3 = [f.nx * (ridge - low), f.ny * (ridge - low), lip - back];
+    this.face([P(a0, lip, low), P(a1, lip, low), P(a1, back, ridge), P(a0, back, ridge)], n, LEAVES);
+    for (const [a, side] of [[a0, -1], [a1, 1]] as const) this.face([P(a, o0, z0), P(a, lip, low), P(a, back, ridge)], [f.ux * side, f.uy * side, 0], LEAVES);
+    for (let i = 0; i < BLOSSOMS; i++) {
+      // Wide end up, then wide end down, so that the leaves show between them.
+      const l = a0 + (i - 0.08) * step + (i ? 0 : 0.08 * step), r = a0 + (i + 1.08) * step - (i === BLOSSOMS - 1 ? 0.08 * step : 0), m = (l + r) / 2;
+      this.face(i % 2 ? [on(l, 0.12), on(r, 0.12), on(m, 0.92)] : [on(l, 0.98), on(m, 0.18), on(r, 0.98)], n, i % 3 === 1 ? second : main);
+    }
     return true;
   }
   /** Extrude a convex outward/up cross-section along a wall, including both end caps. */

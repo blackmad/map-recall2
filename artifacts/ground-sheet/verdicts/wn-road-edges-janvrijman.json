@@ -1,0 +1,18 @@
+{
+ "pair": "wn-road-edges-janvrijman",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the photo shows no centre line; 2 paints a kinked white dashed line down the brick road, otherwise the same ground",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "543d7844a5783df474020befc5f80b3cf79bb829",
+   "after": "b4bd3746a18808cda6fc09f8ab4726f7ac5bbe0c"
+  }
+ ],
+ "answer": "03 1 broken: 2 the photo shows no centre line; 2 paints a kinked white dashed line down the brick road, otherwise the same ground"
+}

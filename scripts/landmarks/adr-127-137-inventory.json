@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-127-137",
+ "pand": "0363100012157177",
+ "brief": "scripts/landmarks/admiraal-north-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-lintels",
+  "white-hoist-dormers",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 80,
+   "lengthM": 51.4,
+   "centre": [
+    4.8587937,
+    52.3733778
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002849_pano_0004_000267",
+   "capturedAt": "2022-12-12T10:17:33.551840Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad brick gables on every third house",
+     "approxSizeM": [
+      5.3,
+      2.5
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000267",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-lintels",
+     "kind": "other",
+     "where": "heavy white lintels over every window",
+     "approxSizeM": [
+      1.5,
+      0.5
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000267",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "tall white dormers with a hoist beam",
+     "approxSizeM": [
+      1.4,
+      2.0
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000267",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000267",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002849_pano_0004_000267",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

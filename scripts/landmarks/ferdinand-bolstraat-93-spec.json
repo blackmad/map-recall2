@@ -1,0 +1,16 @@
+{
+  "id": "ferdinand-bolstraat-93",
+  "pand": "0363100012233666",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Ferdinand Bolstraat 93 and homes above it, Eerste Jan van der Heijdenstraat; 28 verblijfsobjecten in the BAG",
+    "bouwjaar": 1938,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: HEMA, Ferdinand Bolstraat 93-93A (openingstijden.nl)"
+  },
+  "streetNAP": 0.4,
+  "partyWallBearings": [
+    78,
+    348
+  ]
+}

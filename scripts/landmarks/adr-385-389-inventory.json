@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-385-389",
+ "pand": "0363100012156071",
+ "brief": "scripts/landmarks/admiraal-west-builder.ts",
+ "signature": [
+  "white-box-bay",
+  "pointed-dormers",
+  "chimney-breast",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 43,
+   "lengthM": 24.8,
+   "centre": [
+    4.8515272,
+    52.3823287
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_10_24_49_00106",
+   "capturedAt": "2025-09-25T10:33:25Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-box-bay",
+     "kind": "other",
+     "where": "three-storey white bay window",
+     "approxSizeM": [
+      4.0,
+      9
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "pointed-dormers",
+     "kind": "other",
+     "where": "white dormers with a small pointed roof",
+     "approxSizeM": [
+      1.3,
+      2.0
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "chimney-breast",
+     "kind": "other",
+     "where": "brick chimney running up the side wall",
+     "approxSizeM": [
+      1.1,
+      16.3
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "2025_09_25_10_24_49_00106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

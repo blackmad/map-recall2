@@ -4,6 +4,7 @@
  "pand": "0363100012243823",
  "brief": "scripts/landmarks/volewijkshof-brief.md",
  "signature": [
+  "vw-passage",
   "vw-tower",
   "vw-brick",
   "vw-curved-shopfront",
@@ -37,7 +38,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00471",
-     "how": "shell walls in the measured brick tint"
+     "how": "brick walls on the BAG lines with every opening cut in"
     },
     {
      "id": "vw-shop-plinth",
@@ -49,7 +50,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00471",
-     "how": "one framed opening per ~5.4 m bay, 0.3 m deep, mullions every 1.5 m"
+     "how": "one shopfront per unit: mullions, transom, door, fascia panel, pale posts between units"
     },
     {
      "id": "vw-windows",
@@ -61,7 +62,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00471",
-     "how": "cut into the shell with reveals, glass 0.2 m back, frame; seeded column layout"
+     "how": "one- and two-leaf windows at their photographed places, 0.2 m reveals, dark frames, frosted lower light"
     },
     {
      "id": "vw-loggias",
@@ -73,7 +74,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00471",
-     "how": "1.4 m deep dark recesses with a top and bottom rail"
+     "how": "1.6 m deep brick recesses with pale ceilings, glazed back walls and bar, slatted or reed railings"
     },
     {
      "id": "vw-shop-signs",
@@ -83,12 +84,9 @@
       3,
       0.6
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00471",
-     "skip": {
-      "reason": "temporary",
-      "note": "tenant signage changes"
-     }
+     "how": "cut-out capitals for the names readable in the 2025 photos"
     }
    ]
   },
@@ -115,7 +113,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-30_07-34-08_00596",
-     "how": "the BAG/3DBAG outline draws the front as straight chords; the plinth glass is cut along those chords, not a true curve"
+     "how": "straight chords from the BAG outline; the corner at the passage is a true curve"
     },
     {
      "id": "vw-w02-front",
@@ -127,7 +125,19 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_07-34-08_00596",
-     "how": "housing front system over the shop plinth"
+     "how": "every bay placed from the photos"
+    },
+    {
+     "id": "vw-passage",
+     "kind": "other",
+     "where": "the open passage under the housing bridge: timber ceiling, two escalators and a stair up to the parking deck, rounded brick corner with a terrace, lift",
+     "approxSizeM": [
+      7.3,
+      7.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_10-32-24_00481",
+     "how": "open right through; boarded ceiling with battens, stepped stair, raking escalators, curved corner"
     }
    ]
   },
@@ -152,9 +162,9 @@
       59.1,
       7.8
      ],
-     "plan": "modelled",
+     "plan": "simplified",
      "seenIn": "recording_2025-10-01_11-02-55_00245",
-     "how": "parapet walls left plain brick; the housing walls behind get the housing front system"
+     "how": "the parking deck itself is outside the 3DBAG shell and not drawn; a hedge hides the foot of the wall"
     }
    ]
   },
@@ -181,7 +191,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01500",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -201,14 +211,14 @@
     {
      "id": "vw-tower",
      "kind": "tower",
-     "where": "the chimney-like brick tower at the north-west corner, about 21 m (half again the 14 m block), plumb on the north-east edge, leaning out on the south-west, sloping top",
+     "where": "the brick tower at the north-west corner, plumb to 12.6 m and leaning out over the square above that",
      "approxSizeM": [
-      4.6,
-      21
+      6.1,
+      18.7
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_10-32-24_00388",
-     "how": "a bespoke brick slab, 4.6 m at the base flaring to 6.5 m from 12 m up, 2.6 m thick, top falling from 21 to 19 m; replaces the 3DBAG tower pieces above 14.5 m"
+     "how": "6.1 x 2.7 m brick slab, plumb to 12.6 m, then leaning 1.5 m out over the square to its flat top at 18.7 m"
     },
     {
      "id": "vw-tower-holes",
@@ -220,7 +230,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-30_10-32-24_00388",
-     "how": "three oval holes (0.8 x 1.1 m) cut right through the slab near the top, lined with brick"
+     "how": "three oval recesses lined in dark metal, 0.55 m deep"
     },
     {
      "id": "vw-nw-shops",
@@ -259,7 +269,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_07-34-08_00492",
-     "how": "housing front system (or plain brick where the wall is a parapet)"
+     "how": "brick end wall with a meshed garage front and one wide meshed opening at the top"
     }
    ]
   },
@@ -286,7 +296,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_07-34-08_00607",
-     "how": "one framed opening 0.3 m deep, mullions every 1.5 m"
+     "how": "glass wall with blue film and printed fruit, set back under a brick band that carries a terrace"
     }
    ]
   },
@@ -367,7 +377,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01494",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -394,7 +404,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01822",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -421,7 +431,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01828",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -448,7 +458,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_07-34-08_00438",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -475,7 +485,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01477",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -502,7 +512,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01491",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },
@@ -529,7 +539,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_11-38-09_01474",
-     "how": "housing front system without the plinth"
+     "how": "windows placed one by one from the rectified 2025 panoramas; the garden storey behind the hedge partly inferred from the storeys above"
     }
    ]
   },

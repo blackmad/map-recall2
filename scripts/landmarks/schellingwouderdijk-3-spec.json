@@ -1,0 +1,33 @@
+{
+ "id": "schellingwouderdijk-3",
+ "name": "Schellingwouderdijk: a white gable and low brick pairs",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1933,
+ "surveyedSource": "BAG pand 0363100012159655 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012159655, 0363100012162523, 0363100012164415, 0363100012158818, 0363100012162491, 0363100012159435, 0363100012158165 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75635a",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "pink": "#6e2f35",
+  "blue": "#a9bdc6",
+  "green": "#2c3533"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: a white gable and low brick pairs",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in four separate volumes, 2 to 5 m apart (footprints file; panoramas of 2025-10-01)."
+}

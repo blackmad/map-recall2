@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-zuid-1",
+ "pand": "0363100012160680",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-zuid-1-brief.md",
+ "signature": [
+  "cream-mansard",
+  "white-middle",
+  "steep-dormer",
+  "four-lights"
+ ],
+ "walls": [
+  {
+   "tag": "w01-9",
+   "bearing": 9,
+   "lengthM": 7.4,
+   "centre": [
+    4.9356745,
+    52.391326
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00735",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-mansard",
+     "kind": "other",
+     "where": "cream boarded mansard gable on grey brick",
+     "approxSizeM": [
+      5.9,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00735",
+     "how": "mansard() and boards"
+    },
+    {
+     "id": "white-middle",
+     "kind": "other",
+     "where": "low brick house with a white middle and a fretted dormer",
+     "approxSizeM": [
+      10,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00735",
+     "how": "low1888()"
+    },
+    {
+     "id": "steep-dormer",
+     "kind": "other",
+     "where": "orange brick house with a steep fretted dormer",
+     "approxSizeM": [
+      7.4,
+      9.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00735",
+     "how": "low1888() and extrude"
+    },
+    {
+     "id": "four-lights",
+     "kind": "other",
+     "where": "grey plastered house with a dormer of four lights",
+     "approxSizeM": [
+      8.7,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00735",
+     "how": "low1888() and tier"
+    }
+   ]
+  },
+  {
+   "tag": "w02-189",
+   "bearing": 189,
+   "lengthM": 5,
+   "centre": [
+    4.9356715,
+    52.3912255
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000354_pano_0006_000334",
+   "capturedAt": "2017-07-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-189",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00735",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

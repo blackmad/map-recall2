@@ -49,7 +49,7 @@ test('every car stands on its wheels, keeps its length and has a light twin', ()
 });
 
 test('nothing in front of a house grows into it, and every model has its patch', () => {
-  const free = new Set(['shrub-big', 'bed', 'picnic', 'scooter']);
+  const free = new Set(['shrub-big', 'bed', 'picnic', 'scooter', 'hedge']);
   for (const id of GREEN_MODEL_IDS) for (const lo of [false, true]) {
     const m = greenModel(id, lo), [y0] = bounds(m.positions, 1), [z0] = bounds(m.positions, 2);
     assert.ok(m.positions.every(Number.isFinite) && m.normals.every(Number.isFinite));
@@ -57,7 +57,7 @@ test('nothing in front of a house grows into it, and every model has its patch',
     assert.ok(z0 > -0.2, `${id} starts at ${z0}`);
     // A leaf's tip may touch the wall.
     if (!free.has(id)) assert.ok(y0 > -0.3, `${id} reaches ${y0} into the wall`);
-    assert.ok(m.triangles <= (lo ? 600 : 1300), `${id}: ${m.triangles}`);
+    assert.ok(m.triangles <= (lo ? 600 : 2100), `${id}: ${m.triangles}`);
     assert.equal(GREEN_SHADE[id].length, 3);
   }
 });

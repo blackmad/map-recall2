@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-141",
+ "pand": "0363100012170471",
+ "brief": "scripts/landmarks/sarphatistraat-141-brief.md",
+ "signature": [
+  "long-windows",
+  "window-rings",
+  "panel-joints",
+  "glass-ground-floor",
+  "ah-entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 54.7,
+   "centre": [
+    4.9120855,
+    52.36217
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002371_pano_0007_000145",
+   "capturedAt": "2021-12-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "long-windows",
+     "kind": "window-shape",
+     "where": "five rows of seven long windows with half-round ends",
+     "approxSizeM": [
+      5.7,
+      1.56
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002371_pano_0007_000145",
+     "how": "longWindow(): stadium(), wall fills the corners"
+    },
+    {
+     "id": "window-rings",
+     "kind": "other",
+     "where": "dark ring round each window, standing out a little",
+     "approxSizeM": [
+      0.11,
+      0.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03646",
+     "how": "longWindow(): ring"
+    },
+    {
+     "id": "casements",
+     "kind": "other",
+     "where": "two casements behind a glass balustrade, left and right on alternate storeys",
+     "approxSizeM": [
+      1.9,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03646",
+     "how": "longWindow(): mullions, balustrade"
+    },
+    {
+     "id": "panel-joints",
+     "kind": "other",
+     "where": "thin upright joints between the seven panels",
+     "approxSizeM": [
+      0.035,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03203",
+     "how": "ledge strips on BAY"
+    },
+    {
+     "id": "glass-ground-floor",
+     "kind": "other",
+     "where": "glass from the pavement to the concrete, thin dark mullions, a white post at each end of StudiJob's second room",
+     "approxSizeM": [
+      54.7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03203",
+     "how": "open live bays"
+    },
+    {
+     "id": "flats-hall",
+     "kind": "other",
+     "where": "glass hall with letter boxes on both sides and lines of light",
+     "approxSizeM": [
+      3.55,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03646",
+     "how": "hole 1.8 m deep, boxes, light lines; the glass in front is left out"
+    },
+    {
+     "id": "bicycle-doors",
+     "kind": "other",
+     "where": "black glass doors with a red notice",
+     "approxSizeM": [
+      2.8,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03646",
+     "how": "two dark openings"
+    },
+    {
+     "id": "ah-entrance",
+     "kind": "sign",
+     "where": "Albert Heijn in blue letters on a dark beam over sliding doors, small panes above",
+     "approxSizeM": [
+      2.9,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track02_Sphere_00212",
+     "how": "storeSign() solid letters; panes in the builder"
+    },
+    {
+     "id": "ah-blade",
+     "kind": "sign",
+     "where": "blue blade sign at the east corner",
+     "approxSizeM": [
+      0.62,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track02_Sphere_00212",
+     "how": "plain blue panel"
+    },
+    {
+     "id": "side-doors",
+     "kind": "other",
+     "where": "set-back double doors with bar handles left of the entrance",
+     "approxSizeM": [
+      1.95,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03641",
+     "how": "recess 0.7 m deep"
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "shop posters on the glass",
+     "approxSizeM": [
+      4,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_04-38-42_03641",
+     "skip": {
+      "reason": "temporary",
+      "note": "of the season"
+     }
+    },
+    {
+     "id": "neon-marks",
+     "kind": "sign",
+     "where": "StudiJob's neon S and Career Pilots' neon rings inside the glass",
+     "approxSizeM": [
+      0.6,
+      0.9
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_04-38-42_03203",
+     "skip": {
+      "reason": "too-small",
+      "note": "behind the glass; the shop's own room is drawn there"
+     }
+    }
+   ]
+  }
+ ]
+}

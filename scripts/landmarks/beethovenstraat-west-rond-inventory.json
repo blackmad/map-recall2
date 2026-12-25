@@ -1,0 +1,220 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-west-rond",
+ "pand": "0363100012102017",
+ "brief": "scripts/landmarks/beethovenstraat-west-rond-brief.md",
+ "signature": [
+  "round-balconies",
+  "white-frames",
+  "red-doors",
+  "eave",
+  "shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 55.4,
+   "centre": [
+    4.87593,
+    52.3427305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00606",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "half-round balconies with black bar rails",
+     "approxSizeM": [
+      2.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "balcony() with rounded corners and rail"
+    },
+    {
+     "id": "white-frames",
+     "kind": "other",
+     "where": "white posts and head round every stack of balconies",
+     "approxSizeM": [
+      3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "slabs"
+    },
+    {
+     "id": "red-doors",
+     "kind": "other",
+     "where": "dark red entrance doors",
+     "approxSizeM": [
+      1.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "openings with a coloured back"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "flat roof standing far out",
+     "approxSizeM": [
+      45,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "slabs"
+    },
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "low strip of shops along the side street",
+     "approxSizeM": [
+      55,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "separate low block"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 43.6,
+   "centre": [
+    4.875851,
+    52.3425745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00628",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      43.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-269",
+   "bearing": 269,
+   "lengthM": 17,
+   "centre": [
+    4.875528,
+    52.3426385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 11.5,
+   "centre": [
+    4.8763415,
+    52.3426945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00846",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-175",
+   "bearing": 175,
+   "lengthM": 10.9,
+   "centre": [
+    4.876251,
+    52.3425825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00634",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-175",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 6.1,
+   "centre": [
+    4.8763285,
+    52.3426145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00667",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00606",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

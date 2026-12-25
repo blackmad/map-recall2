@@ -9,6 +9,7 @@
     "scripts/facade-eval/panos/fetch-oudzuid-crops.ts": { "rules": ["api"], "why": "frozen Oud-Zuid facade-eval benchmark inputs (Task 2); re-picking would change the benchmark" },
     "scripts/facade-eval/panos/fetch-oudzuid-elevation-crops.ts": { "rules": ["api"], "why": "frozen Oud-Zuid facade-eval benchmark inputs (A5); re-picking would change the benchmark" },
     "scripts/facade-rebuild/migrate-allowlisted-cache.ts": { "rules": ["api"], "why": "provenance string (the endpoint a cached file came from) in a cache migration table; no request" },
+    "scripts/houseboat-kinds/looks/list.py": { "rules": ["api"], "why": "lists EVERY capture the city took from the water (tag surface-water) with its date; picks none, the reading steps compare all views of a boat" },
     "scripts/landmarks/big-pano-around.mjs": { "rules": ["api"], "why": "landmark hand tool: newest-date shots at distinct bearings around a target (already newest first); one-off per landmark" },
     "scripts/landmarks/build-candidates.mjs": { "rules": ["api"], "why": "generated esbuild bundle of the landmark builders; the URLs are provenance strings inside bundled catalogue data" },
     "scripts/landmarks/facade-pano.mjs": { "rules": ["api"], "why": "landmark hand tool; newest_in_range=true makes the API return only the newest captures, and the caller chooses by index" },

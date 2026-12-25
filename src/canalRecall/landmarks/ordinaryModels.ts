@@ -52,9 +52,18 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   'ordinary-0363100012247551': 'houthavenweg-gables',
   // Afzelia, five gables between two brick blocks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
   'ordinary-0363100012253602': 'afzelia-houthavens',
+  // Van Bleiswijkstraat 10 (large recipe): the hand landmark draws its shops, printed glass screens and concrete drums.
+  'ordinary-0363100012110408': 'van-bleiswijkstraat-10',
+  // Het Funen, Cruquiuskade 45-309 (large recipe, ribbon windows): the hand landmark draws its shutters, shopfronts and toothed glass screen.
+  'ordinary-0363100012184743': 'funenpark-427',
+  // Haarlemmerdijk 1 (simple block of October): the hand landmark draws its three street sides with the shops of Albert Heijn and Kaasland.
+  'ordinary-0363100012165204': 'haarlemmerdijk-1',
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',
+  // Hyatt Regency, Sarphatistraat / Spinozastraat 51 (large recipe): one yellow box with plain windows and a blank west end; the hand model
+  // (2026-12-23) draws the splayed brick bays and the three old fronts beside them.
+  'ordinary-0363100012243487': 'sarphati-hyatt',
   // Hotel Arena, 's-Gravesandestraat 51 (large recipe): the hand landmark (lane landmarks-east-20261206) draws the former
   // Sint Elisabeth Gesticht on the same 3DBAG shell with its gables, ridge turret and set-in cross windows.
   'ordinary-0363100012236788': 'hotel-arena',

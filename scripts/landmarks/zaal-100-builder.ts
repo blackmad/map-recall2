@@ -2,7 +2,8 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {poly, setSink, slab} from './nearbar-kit';
 import {frameAt, makeFrontKit, type Chord, type FrontKit, type Sec} from './street-front-kit';
-import {cutFrontWalls, lettering, profileAlong, TriSink, verticalLettering, type XZ} from './venue-kit';
+import {cutFrontWalls, lettering, profileAlong, TriSink, type XZ} from './venue-kit';
+import {uprightLetters} from './upright-letters';
 import source from './zaal-100-footprints.json' with {type: 'json'};
 
 /**
@@ -80,8 +81,8 @@ function front(c: Ctx) {
   const bTop = Y(385), bFoot = Y(470), bOut = 0.25;
   slab(b, f, 7.73, bFoot, 0.85, bTop - bFoot, 0.05, 'dark', bOut);
   slab(b, f, 7.73, bTop, 1.0, 0.06, bOut + 0.12, 'dark');                           // bracket arm
-  const zw = verticalLettering(b, f, 'ZAAL', 7.73 - 0.12, bTop - 0.12, 0.045, 0.03, 'ochre', bOut + 0.05, 'down');
-  verticalLettering(b, f, '100', 7.73 - 0.02, bTop - 0.12 - zw - 0.18, 0.085, 0.03, 'concrete', bOut + 0.05, 'down');
+  const zw = uprightLetters(b, f, 'ZAAL', 7.73 - 0.12, bTop - 0.12, 0.33, 1.15, 0.03, 'ochre', bOut + 0.05, 'down');
+  uprightLetters(b, f, '100', 7.73 - 0.02, bTop - 0.12 - zw - 0.16, 0.55, 1.28, 0.03, 'concrete', bOut + 0.05, 'down');
   // lesenes up into consoles under the cornice; plinth course
   for (const s of [0.2, ...LESENES, L - 0.2]) {
     const w = s < 1 || s > L - 1 ? 0.38 : 0.5;

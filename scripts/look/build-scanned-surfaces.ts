@@ -20,11 +20,12 @@ const PREP: Record<ScannedSurfaceId, { contrast: number; floor: number; ao: numb
   // Van Houweningenstraat in the city panorama of 2024: hardly a joint to see, and no two bricks the same tone. The scan
   // has it the other way round, so its joints go nearly flat and every brick (`mix`) gets a tone and a warmth of its own.
   klinker: { contrast: 0.5, floor: 0.94, ao: 0, mix: { joint: 0.86, tone: 0.09, warmth: 0.05 } },
+  klinkerRun: { contrast: 0.5, floor: 0.94, ao: 0, mix: { joint: 0.95, tone: 0.09, warmth: 0.05 } },
   brick: { contrast: 0.7, floor: 0.72, ao: 0.25 },
 };
 
-const from = process.argv[2];
-if (!from) throw new Error('usage: build-scanned-surfaces.ts <folder>');
+const from = process.argv[2], only = process.argv[3];
+if (!from) throw new Error('usage: build-scanned-surfaces.ts <folder> [surface]');
 
 async function planes(file: string, px: number, channels: number): Promise<Float32Array> {
   const { data, info } = await sharp(file).removeAlpha().toColourspace(channels === 1 ? 'b-w' : 'srgb').resize(px, px, { kernel: 'lanczos3' }).raw({ depth: 'uchar' }).toBuffer({ resolveWithObject: true });
@@ -69,6 +70,7 @@ function perBrick(level: Float32Array, px: number, joint: number): { value: Floa
 }
 
 for (const [id, s] of Object.entries(SCANNED_SURFACES) as [ScannedSurfaceId, (typeof SCANNED_SURFACES)[ScannedSurfaceId]][]) {
+  if (only && only !== id) continue;
   const n = s.px, prep = PREP[id], file = (m: string) => path.join(from, `${s.source}_${m}.png`);
   const [diff, nor, ao] = await Promise.all([planes(file('diff'), n, 3), planes(file('nor_gl'), n, 3), planes(file('ao'), n, 1)]);
   const lum = new Float32Array(n * n), warm = new Float32Array(n * n);

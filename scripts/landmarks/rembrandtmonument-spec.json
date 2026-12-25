@@ -8,20 +8,20 @@
   "spatialSuppression": false,
   "footprint": {
     "centre": [
-      4.8965948,
-      52.3660041
+      4.8965882,
+      52.3660005
     ],
     "headingDegrees": 0,
-    "lengthMetres": 11.3,
-    "widthMetres": 6.8
+    "lengthMetres": 14,
+    "widthMetres": 16.4
   },
   "surveyed": {
     "anchor": [
-      4.8965948,
-      52.3660041
+      4.8965882,
+      52.3660005
     ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination point (OSM memorial); statue position and facing read from Gemeente Amsterdam panoramas (2025-06-19); the facing is a visual estimate, not a surveyed bearing"
+    "source": "Middle of the pedestal, sighted from four panoramas of the City of Amsterdam at once (recording_2025-06-19_03-28-47_01666 to 01668 and TMX7316010203-001900_pano_0005_000734), 0.1 to 0.4 m apart; the terrace from the aerial photo (PDOK)"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -38,6 +38,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandtplein_(11).jpg",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Rembrandtplein (11).jpg\" by Elekes Andor (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rembrandtplein_(11).jpg); \"Louis Royer-Rembrandt-Amsterdam.jpg\" by Yair Haklai (CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Louis_Royer-Rembrandt-Amsterdam.jpg); \"Rembrandt.JPG\" by Владимир Шеляпин (CC0, https://commons.wikimedia.org/wiki/File:Rembrandt.JPG); \"Rembrandt (42707741651).jpg\" by Julien Chatelain from Paris, France (CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Rembrandt_(42707741651).jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/rembrandtmonument.json."
+    "modifications": "Original texture-free reconstruction. Statue, pedestal, walls and terrace measured on 23 December 2026 from panoramas of the City of Amsterdam (2020 and 2025, CC BY 4.0) and the PDOK aerial photo (CC BY 4.0); the north side of the statue is hidden by trees and kept plain. The Night Watch group is left out: it left the square in 2020. No pixels or third-party meshes imported."
   }
 }

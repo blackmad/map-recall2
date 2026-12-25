@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cycle-paths-diemerzeedijk",
+ "sheet": "/tmp/blind4-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The photo's path is plain grey, which the grey asphalt in 1 matches far better than the salmon-red path in 2, though both lack the reeds and shrubs and add a pale paved strip by the water.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "17909326a9084c9bcb0a8c1f4860e7cbbfd24d2c",
+   "after": "b340ad5de953b360ff3e27be7e2526f80c24ce30"
+  }
+ ],
+ "answer": "/tmp/blind4-key/answer.txt"
+}

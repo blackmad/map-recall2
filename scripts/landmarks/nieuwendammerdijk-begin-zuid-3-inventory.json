@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-zuid-3",
+ "pand": "0363100012073183",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-zuid-3-brief.md",
+ "signature": [
+  "red-balcony",
+  "oak-doors",
+  "flared-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-99",
+   "bearing": 99,
+   "lengthM": 7.6,
+   "centre": [
+    4.937618,
+    52.391138
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00703",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-99",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001727_pano_0000_000658",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-189",
+   "bearing": 189,
+   "lengthM": 6.2,
+   "centre": [
+    4.937565,
+    52.391108
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000354_pano_0006_000358",
+   "capturedAt": "2017-07-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-189",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001727_pano_0000_000658",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-9",
+   "bearing": 9,
+   "lengthM": 6.2,
+   "centre": [
+    4.937581,
+    52.391176
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001727_pano_0000_000658",
+   "capturedAt": "2020-05-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-balcony",
+     "kind": "other",
+     "where": "pointed brick gable with a white bay under a red balcony",
+     "approxSizeM": [
+      6.3,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001727_pano_0000_000658",
+     "how": "mansard() and slabs"
+    },
+    {
+     "id": "oak-doors",
+     "kind": "other",
+     "where": "brick pair with two oak doors under one canopy",
+     "approxSizeM": [
+      10.2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001727_pano_0000_000658",
+     "how": "body()"
+    },
+    {
+     "id": "flared-front",
+     "kind": "other",
+     "where": "brick front with flared shoulders and a tall white bay",
+     "approxSizeM": [
+      6.3,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001727_pano_0000_000658",
+     "how": "mansard()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {addPolys, face, flushFaces, opening, sub, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, squareFrontTops, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 /** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): the shop's lights become one lined void the live
  *  shop layer fills; pui cornices, pilasters and the house doors stay. */
 const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import source from './westermarkt-1-17-footprints.json';
 
 /**
@@ -134,10 +134,12 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
   rings[8] = [fa, fb, inset(fb), inset(fa)];
   rings[0] = r0.map(p => (p === fa ? inset(fa) : p === fb ? inset(fb) : p));
   const canal = {a: AS, n: NS};
+  // Keizersgracht 200's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat200 = {across: true, acrossOnFront: true, steps: [gableSeat([AS[0] - US[0] * 0.3, AS[1] - US[1] * 0.3], [AS[0] + US[0] * 4.72, AS[1] + US[1] * 4.72], 11.38)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, {a: A, n: N}, {
     0: {depth: 30, eaves: 10.3, ridge: 14.2, across: true},
     8: {depth: 30, eaves: 12.15, ridge: 12.15},
-    1: {depth: 30, eaves: 11.93, ridge: 14.0, street: canal},
+    1: {depth: 30, eaves: 11.43, ridge: 13.2, street: canal, ...seat200},
     // 3 and 5: low saddles behind their cornices (the photo shows sky over both cornices beside the dormers and their claws)
     2: {depth: 11, eaves: 12.1, ridge: 13.3, run: 3.0, rear: 11.6},
     3: {depth: 11.6, eaves: 12.55, ridge: 13.9, run: 3.5, rear: 12.0},
@@ -390,7 +392,8 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
   };
 
   // ---- the Keizersgracht side (s from Keizersgracht 200's south party line, running north) -----------------------------
-  const c200 = [0.7, 2.1, 3.5];
+  // storeys read off the panorama of 27 March 2023: a high teak shopfront over a cellar, its cornice at 4.8
+  const c200 = [0.85, 2.17, 3.5];
   const fK: Front = {
     tag: 'w-keizersgracht',
     a: AS,
@@ -400,11 +403,12 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
     segs: [
       { // Keizersgracht 200
         s: [0, 4.42],
-        bands: [[4.0, C.tile], [99, C.b200]],
+        bands: [[4.8, C.tile], [99, C.b200]],
         wins: [
-          {s: 1.8, w: 3.2, y: [0.6, 3.4], o: SHOP(3, C.tile)},
-          {s: 3.85, w: 0.45, y: [0.05, 3.3], o: DOOR(2.6, C.tile, C.tile)},
-          ...cells(c200, 1.02, [[4.64, 6.7], [7.36, 9.4], [9.83, 11.3]], WHITE(2, 2)),
+          {s: 1.75, w: 2.5, y: [1.3, 4.1], o: SHOP(3, C.tile)},
+          {s: 3.65, w: 0.8, y: [1.0, 4.1], o: DOOR(2.3, C.tile, C.b5)},
+          {s: 1.75, w: 1.2, y: [0.12, 0.85], o: SHOP(1, C.tile)},
+          ...cells(c200, 1.02, [[5.25, 7.0], [7.8, 9.25], [9.95, 10.95]], WHITE(2, 2)),
         ],
       },
       { // Westermarkt 1's canal wall
@@ -422,13 +426,12 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
     ],
     extra: (tools, F) => {
       // ---- Keizersgracht 200: the teak shopfront's cornice and posts, the neck gable with its window and crown
-      longBand(tools, F, 0, 4.42, 3.55, 4.0, 0.16, C.tile);
-      for (const s of [0.1, 3.53, 4.32]) slab(tools, F.f, s, 0, 0.2, 3.55, 0.1, C.tile, 0);
-      neckGable(tools, F.f, {x0: 0.05, x1: 4.37, axis: 2.17, neckHalf: 0.93, shoulderY: 11.93, clawTopY: 12.9,
-        corniceY: 13.95, corniceH: 0.12, corniceHalf: 1.11, apexY: 14.65, crown: 'segment', thick: 0.4, footScroll: false},
-      {wall: C.stone, trim: C.stone, neck: C.b200});
-      slab(tools, F.f, 2.17, 11.95, 1.05, 0.9, 0.05, C.frame, 0);
-      slab(tools, F.f, 2.17, 12.03, 0.85, 0.74, 0.08, C.dark, 0);
+      longBand(tools, F, 0, 4.42, 4.3, 4.8, 0.2, C.tile);
+      for (const s of [0.16, 3.13, 4.26]) slab(tools, F.f, s, 1.0, 0.24, 3.3, 0.14, C.tile, 0);
+      slab(tools, F.f, 3.65, 0, 1.1, 0.95, 0.9, C.stone, 0);
+      scrollNeckGable(tools, F.f, {x0: 0.02, x1: 4.4, axis: 2.17, neckHalf: 0.86, shoulderY: 11.43, clawTopY: 12.7, corniceY: 13.1, corniceH: 0.22, corniceHalf: 1.08, apexY: 13.9, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.b200, stone: C.stone, frame: C.frame, footY: 11.38, wings: 'garland', wingTop: 0.18, ledge: true, tympanum: C.stone, lights: [{s: 2.17, w: 0.8, y: [11.65, 12.25], cols: 1, sill: C.stone}]});
+      drawHoistBeam(tools, F, 2.17, 12.85, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // ---- Westermarkt 1's canal wall: the pui's fascia and cornice, the corner post, the eaves board, the white dormer
       longBand(tools, F, 4.42, 11.9, 3.6, 4.1, 0.12, C.stone);
       longBand(tools, F, 4.42, 11.9, 4.1, 4.3, 0.22, C.stone);

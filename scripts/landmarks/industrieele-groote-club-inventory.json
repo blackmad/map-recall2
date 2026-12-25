@@ -27,14 +27,14 @@
     {
      "id": "d-tower",
      "kind": "other",
-     "where": "corner-less tower right of the gable (s 21.7-26.5): brick shaft with three-light stone-mullioned windows on five storeys, a corbelled set-back at 24.4 m, a brick lantern stage with tall louvred lights, a stone cornice, a short drum and a tall rounded slate dome with a gilt ball",
+     "where": "corner-less tower right of the gable (s 21.7-26.5): square brick shaft with three-light stone-mullioned windows on five storeys, three narrow lights near the top of each free side, an eight-sided lantern of narrow lights under a round stone cornice, and a ribbed brown copper dome with a gilt crown (b_20250108_1349_Track19_Sphere_00171)",
      "approxSizeM": [
       4.8,
-      42.6
+      41.8
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "the shaft below 28 m drawn as a cut section with 3 x 5 cross windows, arched top row, stone bands and corbel course; above it (3DBAG reads the top as a pyramid to 42.6 m, dropped) the lantern stage 28-34.4 m with three arched louvred lights a side, stone cornice, and venue-kit roundedTowerCap: octagonal drum, bullet dome 4.6 m tall on a 4.2 m base, gilt ball and spike"
+     "how": "drawn as a shaft to 30 m with cut openings, an octagonal lantern to 35 m with three cut lights a side, a round cornice, a 16-sided ribbed dome and a gilt ball and crown to 41.8 m"
     },
     {
      "id": "d-gable",
@@ -46,7 +46,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "3DBAG gable plane kept above the cut at 24.4 m; corbel blocks and consoles as slabs on a 0.75 m pitch, stone coping, oculus as a stone ring over glass"
+     "how": "cut brick wall to 30.6 m with stone rakes, kneelers, an apex block, stepped pale blocks and the round window cut through a square stone plate; the same bay is repeated on the Rokin"
     },
     {
      "id": "d-frontispiece",
@@ -58,7 +58,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "cut stone section with segmental openings (rise 0.55) and arch rings as hoods; consoles as stone blocks; cross windows with transoms; balustrade as dark panels behind stone ring tracery (two quatrefoil rings and a small ring per bay) between stone dies, a coping slab"
+     "how": "stone slab 0.34 m proud over two segmental arches on carved consoles; five cross windows cut in, half-columns, transoms, ring tracery panels, a coping"
     },
     {
      "id": "d-name",
@@ -70,7 +70,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "venue-kit arcLettering (new): MIXED_CASE glyph runs on a 4.0 m arc about the arch axis, 0.24 m letters dark in the stone; crown as gold slabs"
+     "how": "arcLettering round the gateway arch in dark letters; crown as gold blocks"
     },
     {
      "id": "d-windows",
@@ -82,7 +82,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "street-front-kit cut openings with white frames, transom bars and two-light mullions, stone sill and lintel slabs"
+     "how": "openings cut in the brick with brown frames, stone transoms, sills and pale head blocks"
     },
     {
      "id": "d-passage",
@@ -123,14 +123,14 @@
     {
      "id": "d-arcade",
      "kind": "window-shape",
-     "where": "Gassan arcade: stone ground storey with round-arched shop windows, 5.3 m terrace roof; the east wing above set back 1.6-2.7 m",
+     "where": "Gassan arcade: stone ground storey with three round-arched shopfronts and the canted glazed bay over the corner of the Rokin; behind its terrace the wing with groups of one broad and three narrow lights",
      "approxSizeM": [
       5.8,
       5.3
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0001_001692",
-     "how": "cut stone section with round-headed openings and arch rings; wing windows as arched glass and stone slabs on the 3DBAG wing wall"
+     "how": "cut stone wall with glazed round arches; the bay as five cut stone walls under a slate hip; the wing's window groups cut in"
     },
     {
      "id": "d-shop-signs",

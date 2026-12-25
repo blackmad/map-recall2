@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerdijk-63-65",
+ "name": "Haarlemmerdijk 63-65",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012176283 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176283 Haarlemmerdijk 63; 0363100012253730 Haarlemmerdijk 65 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6b4a3f",
+  "red": "#7d5f52",
+  "ochre": "#e4dac2",
+  "blue": "#3f5873",
+  "brick": "#4c4138",
+  "gold": "#6d4636"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 63-65",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313
+ ]
+}

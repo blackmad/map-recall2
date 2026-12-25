@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-505-509",
+ "pand": "0363100012173558",
+ "brief": "scripts/landmarks/prinsengracht-505-509-brief.md",
+ "signature": [
+  "k505-gable",
+  "k505-door",
+  "k507-gable",
+  "k507-shutters",
+  "k509-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 15.6,
+   "centre": [
+    4.8830735,
+    52.3691635
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 10.6,
+   "centre": [
+    4.88304,
+    52.369207
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 4.8,
+   "centre": [
+    4.88319,
+    52.3691805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w04-273",
+   "bearing": 273,
+   "lengthM": 4.7,
+   "centre": [
+    4.8829605,
+    52.369189
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02270",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k505-gable",
+     "kind": "crest",
+     "where": "505: tall swept gable edged in white, shell head on two mouldings, vases on the shoulders",
+     "approxSizeM": [
+      4.6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000121",
+     "how": "stepGable swept, garland, crest, polys"
+    },
+    {
+     "id": "k505-stone",
+     "kind": "relief",
+     "where": "505: gable stone with a rider",
+     "approxSizeM": [
+      1,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002978_pano_0004_000121",
+     "how": "plain horse shape on a white panel"
+    },
+    {
+     "id": "k505-door",
+     "kind": "other",
+     "where": "505: door in a carved white frame, hardstone stoop",
+     "approxSizeM": [
+      1.5,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000121",
+     "how": "puiPosts, longBand, stoop"
+    },
+    {
+     "id": "k507-gable",
+     "kind": "crest",
+     "where": "507: neck gable of 1740 under a curved pediment, white scroll wings",
+     "approxSizeM": [
+      5.4,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000123",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k507-shutters",
+     "kind": "other",
+     "where": "507: red-brown shutters at the hoist window",
+     "approxSizeM": [
+      1.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000123",
+     "how": "slabs"
+    },
+    {
+     "id": "k509-gable",
+     "kind": "crest",
+     "where": "509: spout gable of a warehouse with a square top",
+     "approxSizeM": [
+      4.6,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000125",
+     "how": "stepGable swept"
+    },
+    {
+     "id": "k509-bands",
+     "kind": "other",
+     "where": "509: white string courses at the foot of the gable",
+     "approxSizeM": [
+      4.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000125",
+     "how": "longBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

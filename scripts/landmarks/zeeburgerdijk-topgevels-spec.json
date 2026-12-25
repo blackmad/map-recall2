@@ -1,0 +1,29 @@
+{
+ "id": "zeeburgerdijk-topgevels",
+ "name": "Zeeburgerdijk: corner blocks of 1913",
+ "heightMetres": 10.6,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 1913,
+ "surveyedSource": "BAG pand 0363100012114269 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012114269, 0363100012113869, 0363100012121540, 0363100012093873, 0363100012093463, 0363100012131518, 0363100012066931, 0363100012082255 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d655a",
+  "stone": "#dcd6c3",
+  "pink": "#c9a56b",
+  "red": "#8f3a38",
+  "copper": "#94533f",
+  "frame": "#e0dac8",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: corner blocks of 1913",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

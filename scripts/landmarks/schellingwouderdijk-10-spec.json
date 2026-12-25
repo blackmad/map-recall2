@@ -1,0 +1,31 @@
+{
+ "id": "schellingwouderdijk-10",
+ "name": "Schellingwouderdijk: the pairs of 1960 and the pair with bays",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1960,
+ "surveyedSource": "BAG pand 0363100012114727 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012114727, 0363100012113915, 0363100012127164, 0363100012073572, 0363100012141238, 0363100012095588 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#85705f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "ochre": "#8a5a34"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: the pairs of 1960 and the pair with bays",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Six BAG panden in three pairs (footprints file; panoramas of 2016 to 2025)."
+}

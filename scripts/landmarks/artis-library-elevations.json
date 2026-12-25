@@ -1,16 +1,381 @@
 {
-  "id": "artis-library",
-  "countedBy": "pending blind count",
-  "facades": [
+ "id": "artis-library",
+ "countedBy": "lane artis-library from Gemeente Amsterdam panoramas recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02)",
+ "facades": [
+  {
+   "name": "north",
+   "bearing": 2.5,
+   "openings": [
+    "glass"
+   ],
+   "rows": [
+    23,
+    4,
+    7,
+    4,
+    7
+   ],
+   "symmetric": true,
+   "mixedRows": [
     {
-      "name": "north",
-      "bearing": 2.5,
-      "photo": "artifacts/landmark-lanes/artis-library/ref-n.jpg"
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "inferred, not photographed: no municipal panorama shows the garden side; the street side's bays repeated because the BAG outline mirrors (street side: recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02))",
+     "openings": [
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "pavilion-door",
+       "w": 1.32
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "side-light",
+       "w": 0.42
+      },
+      {
+       "kind": "entrance-door",
+       "w": 1.25
+      },
+      {
+       "kind": "side-light",
+       "w": 0.42
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "pavilion-door",
+       "w": 1.32
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      }
+     ]
     },
     {
-      "name": "south",
-      "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/artis-library/ref-s.jpg"
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "inferred, not photographed: no municipal panorama shows the garden side; the street side's bays repeated because the BAG outline mirrors (street side: recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02))",
+     "openings": [
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "pavilion-window",
+       "w": 1.13
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "entrance-window",
+       "w": 2.2
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "pavilion-window",
+       "w": 1.13
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "rowSizes": "mixed",
+     "evidence": "inferred, not photographed: no municipal panorama shows the garden side; the street side's bays repeated because the BAG outline mirrors (street side: recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02))",
+     "openings": [
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "attic-window",
+       "w": 1.05
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "large-round-window",
+       "w": 1.7
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "attic-window",
+       "w": 1.05
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      }
+     ]
     }
-  ]
+   ],
+   "note": "INFERRED garden side: replace when a photo of it is available."
+  },
+  {
+   "name": "south",
+   "bearing": 182.5,
+   "photo": "recording_2025-06-19_04-38-42_00951",
+   "openings": [
+    "glass"
+   ],
+   "rows": [
+    23,
+    4,
+    7,
+    4,
+    7
+   ],
+   "symmetric": true,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02)",
+     "openings": [
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "pavilion-door",
+       "w": 1.32
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "side-light",
+       "w": 0.42
+      },
+      {
+       "kind": "entrance-door",
+       "w": 1.25
+      },
+      {
+       "kind": "side-light",
+       "w": 0.42
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "pavilion-door",
+       "w": 1.32
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      },
+      {
+       "kind": "double-light",
+       "w": 1.25
+      },
+      {
+       "kind": "single-light",
+       "w": 0.65
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02)",
+     "openings": [
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "pavilion-window",
+       "w": 1.13
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "entrance-window",
+       "w": 2.2
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      },
+      {
+       "kind": "pavilion-window",
+       "w": 1.13
+      },
+      {
+       "kind": "wing-window",
+       "w": 1.05
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_04-38-42_00951, _00953, _00955, _00948, _00946 (2025-06-19); TMX7316010203-002910_pano_0013_000103 (2023-01-02)",
+     "openings": [
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "attic-window",
+       "w": 1.05
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "large-round-window",
+       "w": 1.7
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      },
+      {
+       "kind": "attic-window",
+       "w": 1.05
+      },
+      {
+       "kind": "round-window",
+       "w": 0.88
+      }
+     ]
+    }
+   ],
+   "note": "Plantage Middenlaan front, 80 m. Widths read inside the white frames, in metres at each camera's distance. Ground storey: three small lights per wing, doors in the two small pavilions, the entrance door with its side lights. The two bays beside the entrance have blank yellow brick panels and reliefs, no windows, above the plinth."
+  }
+ ]
 }

@@ -1,0 +1,34 @@
+{
+ "id": "schellingwouderdijk-8",
+ "name": "Schellingwouderdijk: white fronts and the stepped dormer",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1940,
+ "surveyedSource": "BAG pand 0363100012156984 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012156984, 0363100012166657, 0363100012158965, 0363100012153703, 0363100012084040, 0363100012148019, 0363100012157320 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7b645a",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#565658",
+  "sandstone": "#c3beb2",
+  "red": "#94594a",
+  "ochre": "#9c8b78",
+  "green": "#2f4a40"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: white fronts and the stepped dormer",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in six separate volumes, 0.5 to 6 m apart (footprints file; panoramas of 2025-10-01)."
+}

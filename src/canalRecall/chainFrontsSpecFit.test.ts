@@ -169,7 +169,8 @@ test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarle
       const row = templates.buildings[id];
       if (row && us.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates.templates[u[0]]) && !(u[0] === row[0] && (u[5] ?? '') === (row[3] ?? '')))) n++;
     }
-    assert.equal(n, 30, `chain-unit pands ${n}`);
+    // A count of the data, not a limit. 31st: the Kruidvat beside the Ekoplaza in Waterlooplein 129-165 (pand 0363100012171991), 2026-12-23.
+    assert.equal(n, 31, `chain-unit pands ${n}`);
   } finally { setShopfronts(null); setShopTemplates(null); delete g.__canalRecallChainUnits; }
 });
 
@@ -185,6 +186,17 @@ test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async
   } finally { delete g.__canalRecallHotelPlain; }
   const sweets = Object.entries(templates.buildings).filter(([, r]) => templates.templates[r[0]] === 'hotel' && /SWEETS/.test(String(r[3] ?? '')));
   assert.equal(sweets.length, 5);
+});
+
+test('a hotel with no shop beside it is marked quiet, not a painted shop (fb253929 SWEETS, d4c6f05d)', () => {
+  setShopTemplates(templates); setShopfronts({ version: 1, source: 'test', kinds: ['groundShop'], buildings: {} } as never);
+  const at = (pand: string) => (decorateShopfront({ type: 'Feature', geometry: null, properties: { id: `NL.IMBAG.Pand.${pand}` } } as never) as { properties: Record<string, unknown> }).properties;
+  try {
+    for (const pand of ['0363100012196113', '0363100012171242']) { assert.equal(at(pand).shopQuiet, true, pand); assert.equal(at(pand).shopKind, undefined, pand); }
+    assert.equal(at('0363100012173841').shopKind, 'groundShop', 'Wiechmann shares its floor with the Amstelstroom');
+    g.__canalRecallHotelPlain = false;
+    assert.equal(at('0363100012196113').shopKind, 'groundShop', '?hotelPlain=0');
+  } finally { delete g.__canalRecallHotelPlain; setShopfronts(null); setShopTemplates(null); }
 });
 
 test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag and which end is the corner', async () => {

@@ -1,0 +1,41 @@
+{
+ "id": "haarlemmerdijk-40-48",
+ "name": "Haarlemmerdijk 40-48",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1785,
+ "surveyedSource": "BAG pand 0363100012177657 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012177657 Haarlemmerdijk 40-42; 0363100012177674 Haarlemmerdijk 44; 0363100012176279 Haarlemmerdijk 46; 0363100012176278 Haarlemmerdijk 48 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6a5b54",
+  "red": "#9a6040",
+  "pink": "#7a5c50",
+  "ochre": "#5f463b",
+  "sandstone": "#e6dcc6",
+  "blue": "#2c4378",
+  "gold": "#d0662c",
+  "green": "#4d6b66"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 40-48",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

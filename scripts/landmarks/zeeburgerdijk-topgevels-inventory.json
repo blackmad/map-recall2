@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-topgevels",
+ "pand": "0363100012114269",
+ "brief": "scripts/landmarks/zeeburgerdijk-topgevels-brief.md",
+ "signature": [
+  "gables",
+  "side-gables",
+  "corners",
+  "doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 15.5,
+   "centre": [
+    4.937089,
+    52.3660065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01085",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "ochre plaster gables with cream verge boards",
+     "approxSizeM": [
+      5.9,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01085",
+     "how": "wallGable()"
+    },
+    {
+     "id": "side-gables",
+     "kind": "other",
+     "where": "brick gables with an attic window on both side streets",
+     "approxSizeM": [
+      4.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01085",
+     "how": "wallGable()"
+    },
+    {
+     "id": "corners",
+     "kind": "other",
+     "where": "cut corners with a door, between two arched windows",
+     "approxSizeM": [
+      1.4,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01085",
+     "how": "corner wall with openings and archHead()"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "red plank doors under small-paned lights",
+     "approxSizeM": [
+      1.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01085",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 12.7,
+   "centre": [
+    4.9370705,
+    52.365938
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-90",
+   "bearing": 90,
+   "lengthM": 9.9,
+   "centre": [
+    4.937219,
+    52.3659545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00005",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-90",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01085",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-topgevels",
+ "pand": "0363100012163347",
+ "brief": "scripts/landmarks/nieuwendammerdijk-topgevels-brief.md",
+ "signature": [
+  "carved-dormer",
+  "steep-gables",
+  "white-peak",
+  "red-awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-137",
+   "bearing": 137,
+   "lengthM": 14.4,
+   "centre": [
+    4.9423265,
+    52.390495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00606",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-137",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0002_000065",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-226",
+   "bearing": 226,
+   "lengthM": 5,
+   "centre": [
+    4.9422235,
+    52.390467
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001025_pano_0002_000065",
+   "capturedAt": "2018-12-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "carved-dormer",
+     "kind": "other",
+     "where": "white dormer with carved sides and a gabled lid on the villa",
+     "approxSizeM": [
+      1.4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0002_000065",
+     "how": "tier and extrude"
+    },
+    {
+     "id": "steep-gables",
+     "kind": "other",
+     "where": "five steep gables: grey shingles, black boards, white render, grey brick, brown brick",
+     "approxSizeM": [
+      7,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0002_000065",
+     "how": "wallGable()"
+    },
+    {
+     "id": "white-peak",
+     "kind": "other",
+     "where": "white peak over the brick front",
+     "approxSizeM": [
+      4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0002_000065",
+     "how": "extrude"
+    },
+    {
+     "id": "red-awnings",
+     "kind": "other",
+     "where": "two red awnings",
+     "approxSizeM": [
+      1.35,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001025_pano_0002_000065",
+     "how": "closed shapes"
+    }
+   ]
+  },
+  {
+   "tag": "w03-48",
+   "bearing": 48,
+   "lengthM": 4.5,
+   "centre": [
+    4.9423815,
+    52.390554
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
