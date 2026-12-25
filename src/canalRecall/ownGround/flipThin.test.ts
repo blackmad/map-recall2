@@ -56,3 +56,14 @@ test('a street that dips under a railway is still turned with its own limits', (
   assert.ok(Math.abs(thin(bend, flipThin(bend, before, climb)) - thin(bend, before)) < 1e-9);
   assert.ok(thin(bend, flipThin(bend, before, climb, RAIL_FLIPS)) < thin(bend, before) / 2);
 });
+
+test('the second round leaves no more needles than the first', () => {
+  // Two long sides a metre apart with corners out of step: the rounder pair is not always the smaller needle.
+  const p: number[] = [];
+  for (let x = 0; x <= 90; x += 15) p.push(x, 0);
+  for (let x = 83; x >= 8; x -= 25) p.push(x, 0.9);
+  const needles = (t: ArrayLike<number>) => { let s = 0; for (let i = 0; i < t.length; i += 3) { const l = Math.max(...[[0, 1], [1, 2], [2, 0]].map(([a, b]) => Math.hypot(p[t[i + a] * 2] - p[t[i + b] * 2], p[t[i + a] * 2 + 1] - p[t[i + b] * 2 + 1]))), a = Math.abs(area(p, t[i], t[i + 1], t[i + 2])); if (2 * a / l < 0.5 && l * l > 40 * a) s += a; } return s; };
+  const before = earcut(p), flat = () => 0, once = flipThin(p, before, flat, { ...RAIL_FLIPS, needle: undefined }), twice = flipThin(p, before, flat, RAIL_FLIPS);
+  assert.ok(Math.abs(total(p, twice) - total(p, before)) < 1e-9);
+  assert.ok(needles(twice) <= needles(once) + 1e-9, `${needles(once)} -> ${needles(twice)}`);
+});

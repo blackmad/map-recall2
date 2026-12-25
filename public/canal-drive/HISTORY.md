@@ -18,7 +18,7 @@ David's ride notes 74f82954 ("what's this hanging in air?"), 96773f34, b5131096,
 - **Rounder triangles under railway bridges too.** With the strips gone, the streets under the railway bridges are whole again, and seven of the 209 bridge
   records went over their edge ceiling on needles: earcut cuts a long street into a fan of them, and the drape only splits a needle along its length. The rule
   for streets under canal bridges (`flipThin.ts`) now also holds within 12 m of a railway bridge (`underRail`, `nearRailBridge`). It has looser limits
-  (`RAIL_FLIPS`), because such a street dips. Not citywide: that put four
+  (`RAIL_FLIPS`), because such a street dips. A second round turns what leaves fewer needles: in a narrow strip the rounder pair can be the worse one. Not citywide: that put four
   of nine squares 6 to 13 m² over their count of steep or crossing paving.
 
 ## Slits between lawns, tooth-edged paths, and bridges in the wrong bricks (2026-12-25)

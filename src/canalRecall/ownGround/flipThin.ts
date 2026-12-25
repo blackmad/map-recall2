@@ -32,11 +32,16 @@ function slope(p: ArrayLike<number>, z: ArrayLike<number>, a: number, b: number,
 }
 /** The steepest triangle a turn may make, rise over run: on a bank's side a rounder one carries the slope on over the paving beside it (three cells, 4 to 5 m2 steeper each). The old two are not asked: one 30 cm high reads as steep from 3 cm of relief. */
 const LEVEL = 0.15;
-/** What a turn may do to the ground: FLAT_M, FIT_M and LEVEL. */
-export interface FlipLimits { flat: number; fit: number; level: number }
+/** What a turn may do to the ground: FLAT_M, FIT_M and LEVEL; `needle`: a second round leaves fewer triangles narrower than this, metres. */
+export interface FlipLimits { flat: number; fit: number; level: number; needle?: number }
 const STRICT: FlipLimits = { flat: FLAT_M, fit: FIT_M, level: LEVEL };
-/** Under a railway bridge the whole street dips between its banks, so with the strict limits most needles stayed (the Houtmankade 169 m2 of edge faults, 107 with these). */
-export const RAIL_FLIPS: FlipLimits = { flat: 0.6, fit: 0.05, level: 0.3 };
+/** Under a railway bridge the whole street dips between its banks, so with the strict limits most needles stayed (the Houtmankade 169 m2 of edge faults, 107 with these). Needles as the edge audit counts them (groundAudit.ts). */
+export const RAIL_FLIPS: FlipLimits = { flat: 0.6, fit: 0.05, level: 0.3, needle: 0.5 };
+/** Twice the triangle's area when it is a needle: under `wide` metres wide and over twenty times as long. */
+function needle(p: ArrayLike<number>, wide: number, a: number, b: number, c: number): number {
+  const two = Math.abs(cross(p, a, b, c)), l2 = Math.max((p[a * 2] - p[b * 2]) ** 2 + (p[a * 2 + 1] - p[b * 2 + 1]) ** 2, (p[b * 2] - p[c * 2]) ** 2 + (p[b * 2 + 1] - p[c * 2 + 1]) ** 2, (p[c * 2] - p[a * 2]) ** 2 + (p[c * 2 + 1] - p[a * 2 + 1]) ** 2);
+  return l2 > 20 * two && two * two < wide * wide * l2 ? two : 0;
+}
 /** Flips a triangle at most this often on average: the flips end by themselves, this only bounds a numerical tie. */
 const FLIPS_PER_TRIANGLE = 30;
 
@@ -54,23 +59,30 @@ export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, hei
   for (let h = 0; h < out.length; h++) { const k = key(out[h], out[h % 3 === 2 ? h - 2 : h + 1]); if (at.has(k)) twice.add(k); at.set(k, h); }
   const z = height ? Float64Array.from({ length: n }, (_, i) => height(coords[i * 2], coords[i * 2 + 1])) : null;
   const next = (h: number) => (h % 3 === 2 ? h - 2 : h + 1), stack: number[] = [];
-  for (const [k, h] of at) { const a = Math.floor(k / n), b = k % n; if (a < b && at.has(key(b, a))) stack.push(out[h], out[next(h)]); }
-  let left = FLIPS_PER_TRIANGLE * out.length / 3;
-  while (stack.length && left > 0) {
-    const b = stack.pop()!, a = stack.pop()!, ab = key(a, b), ba = key(b, a);
-    if (twice.has(ab) || twice.has(ba)) continue;
-    const h = at.get(ab), g = at.get(ba);
-    if (h === undefined || g === undefined) continue;
-    const c = out[next(next(h))], d = out[next(next(g))];
-    // Turned, the quad a d b c must keep two proper triangles: a→d→c and d→b→c.
-    if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !inCircle(coords, a, b, c, d) || (z && (twist(coords, z, a, b, c, d) > limits.flat || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + limits.fit
-      || Math.max(slope(coords, z, a, d, c), slope(coords, z, d, b, c)) > limits.level))) continue;
-    const s = h - h % 3, t = g - g % 3;
-    at.delete(ab); at.delete(ba);
-    out[s] = a; out[s + 1] = d; out[s + 2] = c; out[t] = d; out[t + 1] = b; out[t + 2] = c;
-    for (const q of [s, t]) for (let i = 0; i < 3; i++) at.set(key(out[q + i], out[next(q + i)]), q + i);
-    stack.push(a, d, d, b, b, c, c, a);
-    left--;
-  }
+  /** Turns every shared edge that `better` asks for, and asks again round each one turned. */
+  const turn = (better: (a: number, b: number, c: number, d: number) => boolean): void => {
+    for (const [k, h] of at) { const a = Math.floor(k / n), b = k % n; if (a < b && at.has(key(b, a))) stack.push(out[h], out[next(h)]); }
+    let left = FLIPS_PER_TRIANGLE * out.length / 3;
+    while (stack.length && left > 0) {
+      const b = stack.pop()!, a = stack.pop()!, ab = key(a, b), ba = key(b, a);
+      if (twice.has(ab) || twice.has(ba)) continue;
+      const h = at.get(ab), g = at.get(ba);
+      if (h === undefined || g === undefined) continue;
+      const c = out[next(next(h))], d = out[next(next(g))];
+      // Turned, the quad a d b c must keep two proper triangles: a→d→c and d→b→c.
+      if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !better(a, b, c, d) || (z && (twist(coords, z, a, b, c, d) > limits.flat || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + limits.fit
+        || Math.max(slope(coords, z, a, d, c), slope(coords, z, d, b, c)) > limits.level))) continue;
+      const s = h - h % 3, t = g - g % 3;
+      at.delete(ab); at.delete(ba);
+      out[s] = a; out[s + 1] = d; out[s + 2] = c; out[t] = d; out[t + 1] = b; out[t + 2] = c;
+      for (const q of [s, t]) for (let i = 0; i < 3; i++) at.set(key(out[q + i], out[next(q + i)]), q + i);
+      stack.push(a, d, d, b, b, c, c, a);
+      left--;
+    }
+  };
+  turn((a, b, c, d) => inCircle(coords, a, b, c, d));
+  // In a narrow strip with few corners the rounder pair can still be the larger needle: a second round turns what leaves less of them.
+  const w = limits.needle;
+  if (w) turn((a, b, c, d) => needle(coords, w, a, d, c) + needle(coords, w, d, b, c) < needle(coords, w, a, b, c) + needle(coords, w, b, a, d) - 1e-6);
   return out;
 }
