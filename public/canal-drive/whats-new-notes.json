@@ -30,20 +30,20 @@
         },
         {
           "src": "whats-new/2026-12-25-mauritskade-58-before.jpg",
-          "alt": "A plain brick corner block",
+          "alt": "A plain brick block with rows of equal windows",
           "caption": "Mauritskade 58 — Before",
           "guard": {
             "target": [
-              0.1,
-              0,
-              0.8,
-              0.6
+              0.0,
+              0.0,
+              0.7,
+              0.52
             ]
           }
         },
         {
           "src": "whats-new/2026-12-25-mauritskade-58-after.jpg",
-          "alt": "A brick school with stepped gables and an arched entrance on the corner",
+          "alt": "The brick school with arched windows, a stone plinth and its name in white letters",
           "caption": "Mauritskade 58 — After"
         }
       ]
