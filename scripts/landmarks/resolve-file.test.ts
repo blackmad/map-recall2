@@ -11,6 +11,7 @@ import {faults, FLICKER_LIMIT_M2} from './check-model-flicker';
 import {loadMaterialSoup} from './material-soup';
 import {flicker, proven, resolveExport, resolveFile, resolveInstall} from './resolve-file';
 import {findHoles} from './resolve-proof';
+import {describe} from './resolve-records';
 
 type Box = [string, number[], number[]];
 const FACES = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [0, 4, 6, 2], [1, 3, 7, 5]], NORMALS = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
@@ -88,4 +89,10 @@ test('the hole test sees a missing piece of wall', async () => {
 
 test('the check lists only models over the limit', () => {
   assert.deepEqual(faults({b: 2.04, a: 0.61, clean: 0, small: FLICKER_LIMIT_M2}), {a: 0.6, b: 2});
+});
+
+test('a rewritten file gets a new size, count and hashes in its row, and no field it did not have', () => {
+  const row = {id: 'x', modelUrl: './x.glb', triangles: 12, bytes: 9, name: 'X'}, next = describe(row, new Uint8Array([1, 2]), 40);
+  assert.deepEqual(next, {...row, triangles: 40, bytes: 2});
+  assert.match(describe({...row, hash: 'old'}, new Uint8Array([1, 2]), 40).hash, /^[0-9a-f]{64}$/);
 });

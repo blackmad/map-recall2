@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {proven, resolveFile, resolveLine} from './resolve-file';
+import {updateRecords, type Rewritten} from './resolve-records';
 import {listModels} from './zfight-survey';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
@@ -18,11 +19,16 @@ const flagged = report ? (JSON.parse(fs.readFileSync(report, 'utf8')).models as 
 const ids = (arg('id')?.split(',') ?? flagged).filter((_, i) => i % of === shard), rows: Record<string, unknown> = {}, write = process.argv.includes('--write'), out = arg('out') ?? 'artifacts/resolved';
 if (!write) fs.mkdirSync(out, {recursive: true});
 const all = new Map(listModels('all').map(m => [m.id, m.file]));
+const rewritten: Rewritten[] = [];
 for (const id of ids) {
   const file = all.get(id); if (!file) throw new Error(`Unknown model: ${id}`);
   const t = Date.now(), staged = path.join(write ? os.tmpdir() : out, `${id}.glb`), r = await resolveFile(id, file, staged);
-  if (write) { if (proven(r)) fs.copyFileSync(staged, file); fs.rmSync(staged); }
+  if (write) { if (proven(r)) { fs.copyFileSync(staged, file); rewritten.push({id, file, triangles: r.trianglesAfter}); } fs.rmSync(staged); }
   rows[id] = {...r, ok: proven(r), set: file.includes('ordinary-buildings') ? 'ordinary' : 'landmark'};
   if (!write) fs.writeFileSync(path.join(out, `proof-${shard}.json`), JSON.stringify(rows, null, 1));
   console.log(`${resolveLine(id, r)}, ${Date.now() - t} ms`);
+}
+if (rewritten.length) {
+  updateRecords(rewritten);
+  console.log(`${rewritten.length} files rewritten with their records. Next: npm run build:landmark-lods -- --only=<ids> (and -- --ordinary --only=<ids>), npm run check:model-flicker -- --update.`);
 }
