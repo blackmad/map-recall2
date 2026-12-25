@@ -21,7 +21,8 @@ On for desktop, off on touch devices: nobody has ridden with them on a real phon
 
 ## Free plant models: what is left (P2, 2026-12-25)
 
-On everywhere since 2026-12-25 (HISTORY). Left: no frame timed on a phone or on David's Mac; the widest level of the city's beds and the farthest trees are still our own shapes, as are palms, firs, weeping, pruned and trained trees.
+Hedges, bushes, climbers and window boxes are on (HISTORY); their own cost on a Mac or a phone is not timed yet. **The grown trees are off (`?freePlants=all` draws them): they must get cheaper first.** Together with the plants they cost 3.2 ms a frame beside the Sarphatipark (52.35437,4.8990 heading 270; limit for a smooth ride 16.7 ms a frame). Not proven, but likely: leaf cards over each other near the camera. To try: tighter cards, fewer and larger ones, the far model sooner.
+The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 Hand-made models draw flowers of their own, as blocks or facets, and each needs a rebuild: `bulldog-first`, `hans-en-grietje-spiegelgracht`, `oudezijds-voorburgwal-181`, `hannekes-boom`, `houseboat-museum`, and the 15 boats of `iconic-houseboats-builder.ts` with `planters` (`houseboat-kit.ts` `flowerbox`, `addDeckPlanter`).
 
 ## Street life: one street first (Claude, lane street-realism)

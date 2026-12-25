@@ -7,7 +7,7 @@ import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/ca
 import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
 import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
-// EZ-Tree's crowns, grown here (`?freePlants=0`: our own models).
+// EZ-Tree's crowns, grown here (only with `?freePlants=all` or `=trees`; else our own models).
 import {freePlantsOn,loadPicture,KEEP_NORMAL} from '../../../src/canalRecall/freePlants/pack.ts';
 import {GROWN,grow,grownTree} from '../../../src/canalRecall/freePlants/grownTrees.ts';
 setTreeShaper(treeShaper);

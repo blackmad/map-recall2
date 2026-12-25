@@ -9,8 +9,10 @@ import { PLANT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
 import { grow, GROWN, grownTree, KINDS } from './grownTrees.ts';
 
-test('on unless the address says otherwise, one half at a time if asked', () => {
-  assert.equal(freePlantsOn('trees', ''), true); assert.equal(freePlantsOn('fronts', '?freePlants=0'), false);
+test('the small plants are on and the trees off unless the address says otherwise', () => {
+  assert.equal(freePlantsOn('trees', ''), false); assert.equal(freePlantsOn('fronts', ''), true);
+  for (const part of ['trees', 'fronts'] as const) { assert.equal(freePlantsOn(part, '?freePlants=all'), true); assert.equal(freePlantsOn(part, '?freePlants=0'), false); }
+  assert.equal(freePlantsOn('trees', '?freePlants=trees'), true); assert.equal(freePlantsOn('fronts', '?freePlants=trees'), false); assert.equal(freePlantsOn('fronts', '?freePlants=0'), false);
   assert.equal(freePlantsOn('trees', '?freePlants=fronts'), false); assert.equal(freePlantsOn('fronts', '?freePlants=fronts'), true);
 });
 test('a pack comes back as it went in', () => {

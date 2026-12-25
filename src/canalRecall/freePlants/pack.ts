@@ -1,5 +1,7 @@
 /**
- * The free plant models, on since 2026-12-25; `?freePlants=0` draws our own again, `=trees` or `=fronts` keeps one half.
+ * The free plant models. The small plants (`fronts`: bushes, hedges, climbers, pots, window boxes) are on since 2026-12-25.
+ * The grown trees are off: beside the Sarphatipark all of them together cost David's Mac 3.2 ms a frame (HISTORY).
+ * `?freePlants=all` draws both, `=trees` or `=fronts` one half, `=0` none.
  * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
  * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
  */
@@ -8,7 +10,7 @@ export type PlantPart = 'trees' | 'fronts';
 export function freePlantsOn(part: PlantPart, search?: string, g: any = globalThis): boolean {
   let v: string | null = null;
   try { v = new URLSearchParams(search ?? g.location?.search ?? '').get('freePlants'); } catch { /* no page */ }
-  return v !== '0' && (v !== 'trees' && v !== 'fronts' || v === part);
+  return v === 'all' || v === part || part === 'fronts' && v !== '0' && v !== 'trees';
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */
