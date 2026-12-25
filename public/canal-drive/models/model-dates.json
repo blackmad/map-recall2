@@ -1181,6 +1181,16 @@
       "version": "4fc7d3036d8d9ab5",
       "dateSource": "asset-update"
     },
+    "augustinuskerk-nieuwendam.lod1": {
+      "updatedAt": "2026-12-25T16:48:21.956Z",
+      "version": "d917c728fcb6642b",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-nieuwendam.lod2": {
+      "updatedAt": "2026-12-25T16:48:26.196Z",
+      "version": "701d29067efb19bc",
+      "dateSource": "asset-update"
+    },
     "aurora-overtoom": {
       "updatedAt": "2026-11-22T13:45:29.343Z",
       "version": "28c92aa532c0ee3e",
@@ -19127,8 +19137,8 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-west.lod2": {
-      "updatedAt": "2026-12-25T08:29:24.298Z",
-      "version": "e86cef05bf658ede",
+      "updatedAt": "2026-12-25T16:48:23.852Z",
+      "version": "42bd7aba54b3a472",
       "dateSource": "asset-update"
     },
     "spuistraat-172": {
@@ -21089,6 +21099,11 @@
     "waterlooplein-205": {
       "updatedAt": "2026-12-25T16:38:56.380Z",
       "version": "1419e3d218e2fed3",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-205.lod2": {
+      "updatedAt": "2026-12-25T16:48:24.528Z",
+      "version": "6c81a3b3763024ca",
       "dateSource": "asset-update"
     },
     "watertoren-amstelveenseweg": {

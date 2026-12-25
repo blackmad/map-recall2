@@ -3372,6 +3372,12 @@
    "triangles": 37
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "72d51fb8881a51d2",
+  "buildVersion": 2,
+  "bytes": 50656,
+  "triangles": 1023
+ },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -8910,9 +8916,9 @@
   "lod2": {
    "sourceHash": "7b8605618d57056f",
    "buildVersion": 6,
-   "bytes": 18624,
-   "triangles": 661,
-   "cap": 600
+   "bytes": 18988,
+   "triangles": 695,
+   "cap": 700
   }
  },
  "sportstraat-gratama-oost": {
@@ -20299,10 +20305,24 @@
    "triangles": 405
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "72d51fb8881a51d2",
+ "waterlooplein-205": {
+  "lod2": {
+   "sourceHash": "1419e3d218e2fed3",
+   "buildVersion": 6,
+   "bytes": 16256,
+   "triangles": 701
+  }
+ },
+ "augustinuskerk-nieuwendam": {
+  "sourceHash": "4fc7d3036d8d9ab5",
   "buildVersion": 2,
-  "bytes": 50656,
-  "triangles": 1023
+  "bytes": 64208,
+  "triangles": 2918,
+  "lod2": {
+   "sourceHash": "4fc7d3036d8d9ab5",
+   "buildVersion": 6,
+   "bytes": 49148,
+   "triangles": 2491
+  }
  }
 }
