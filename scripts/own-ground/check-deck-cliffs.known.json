@@ -1,6 +1,6 @@
 {
  "note": "Cliffs in raised roads (check-deck-cliffs.ts): pieces of road, and bridge ways with the height of the step on their middle line, metres. Both may only fall.",
- "pieces": 268,
+ "pieces": 258,
  "ways": {
   "6595423": 1.9,
   "7041285": 2.2,

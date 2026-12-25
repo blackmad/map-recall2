@@ -137,6 +137,8 @@ export interface DeckProfile {
   voidJoinZ?: number;
   /** The deck stays at its level at its first / last station: the next piece of the structure carries on there (stackDecks.ts). */
   heldEnds?: readonly [boolean, boolean];
+  /** Which of the held ends meet another measured piece: only there is the line of the end itself on the deck. */
+  joinedEnds?: readonly [boolean, boolean];
   /**
    * Declared ends (deckEnds.json, stackDecks.ts): how far the profile runs on past the measured deck at each end, metres, 0 without
    * one. The deck keeps its level to the declared line, LANDING_TAIL_M before the profile's end, and over that tail the ground takes over.
