@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Terraces on a model's raised square (2026-12-25)
+
+- **Papillon lost its whole terrace:** its permit lies on the raised square of the rebuilt Republica, 1.65 m over the street, half over the wide steps. `clear.ts` took
+  its seven sets for tables in a flight of steps. A low part of 40 m2 or more is a deck now (`withDecks`, `deckOf`): a set that has no room on the street goes up onto it,
+  at most 1.2 m past its permit, and the unit row carries the height as a seventh number (cm) that `terraceLayer.ts` draws it at.
+- **Planters before doors** move aside too; before, only table sets did. Room inside the permit still decides: seven pieces are gone (six at Le Patron Anonyme, one at
+  Café Cenc), where the models of the Vijzelgracht have doors right behind the permit.
+
+## Raised doors, half windows beside a neighbour, P.C. Hooftstraat 99, OLVG West (2026-12-25)
+
+- **"weird looking door, what's the cross piece?" (4e6f7a9b):** a door lifted onto a stoop kept its surround, pediment or portiek at the height it had before.
+  `facadeExtras.ts` now draws the stoop first and stands the surround round the raised door (`plainLiftOf`; `stoopDoor.test.ts`), for every such house.
+- **"broken window" (0c70aa89, Lauriergracht, pand 0363100012173909):** where a house stands a little forward of its neighbour, the bay grid of the whole side wall ran
+  on over the strip that shows, so 1.1 m took half a window on every storey. A piece too narrow for a window that carries straight on from a party wall (60 % or more
+  of it covered, to over half the height) is bare wall now (`stripsBesideParty`, `partyShare`), and the covered wall's crossing sill stays off it (`bareEnd`).
+- **"no windows?" (428d7b28, P.C. Hooftstraat 99):** the side wall drew a guessed grid of 4 by 2. It has what the leafless panoramas of 2024-12-11 show: the shop window
+  round the corner with its board, one window on the second upper storey, a small one at street level (`faces/hooft-67-99/wall-windows.json`).
+- **"I think we failed to build the entrance?" (36515e24, OLVG West):** the entrance was there. The block beside it had a window row where the name stands; it carries
+  the name and the red cross now, from the street panorama of 2025.
 ## 2026-12-25: Scanned bread
 
 - **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.

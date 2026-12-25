@@ -2,6 +2,172 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Tables on the square at Republica, and doors and windows put right",
+      "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
+      "where": [
+        4.90664,
+        52.39656
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-papillon-republica-before.jpg",
+          "alt": "Chair legs that stick out of a wall",
+          "caption": "Papillon, Papaverweg — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.33,
+              0.85,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-papillon-republica-after.jpg",
+          "alt": "Seven tables on a raised square above wide steps",
+          "caption": "Papillon, Papaverweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-raised-door-before.jpg",
+          "alt": "A white beam across the middle of the door",
+          "caption": "Door at the top of the steps — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.24,
+              0.16,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-raised-door-after.jpg",
+          "alt": "A white frame around the whole door",
+          "caption": "Door at the top of the steps — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-side-strip-before.jpg",
+          "alt": "Half a window on a narrow strip of side wall",
+          "caption": "Lauriergracht — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.05,
+              0.06,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-side-strip-after.jpg",
+          "alt": "The strip is plain brick",
+          "caption": "Lauriergracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-hooftstraat-99-before.jpg",
+          "alt": "Rows of windows high on a side wall",
+          "caption": "P.C. Hooftstraat 99 — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.0,
+              0.52,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hooftstraat-99-after.jpg",
+          "alt": "A shop window and a small window at street level",
+          "caption": "P.C. Hooftstraat 99 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-olvg-west-before.jpg",
+          "alt": "A white block with five rows of windows",
+          "caption": "OLVG West — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0.05,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-olvg-west-after.jpg",
+          "alt": "The block with the name OLVG West and a red cross",
+          "caption": "OLVG West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Closed alleys, and a church with its own porch",
+      "text": "From this week's ride notes. Many gaps between houses are closed off in real life, so 602 of them have a wall with a door or an iron gate now. The Nieuwe Kerk has its sandstone west porch with an open arch, where a brick block cut through the windows. And on the Stadhouderskade the black slab at Park Centraal has become the passage it should be.",
+      "where": [
+        4.88238,
+        52.37196
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-alley-lauriergracht-before.jpg",
+          "alt": "An open gap between two houses",
+          "caption": "Lauriergracht — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0.3,
+              0.2,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-alley-lauriergracht-after.jpg",
+          "alt": "The gap closed by a wall with a brown double door",
+          "caption": "Lauriergracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-kerk-porch-before.jpg",
+          "alt": "A brick block with cut-off church windows",
+          "caption": "Nieuwe Kerk — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.05,
+              0.42,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-kerk-porch-after.jpg",
+          "alt": "A sandstone porch with three pointed arches",
+          "caption": "Nieuwe Kerk — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-park-centraal-passage-before.jpg",
+          "alt": "A black slab under a building",
+          "caption": "Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0.28,
+              0.32,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
+          "alt": "A passage under the building with lamps and a door",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
