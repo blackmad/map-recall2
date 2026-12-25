@@ -5,7 +5,10 @@
  * Metres read off grids over the panoramas of 2016 to 2025, CC BY 4.0, scaled on the 3DBAG roofs and the BAG outlines. Heights are game
  * heights, so each model is lifted to the ground at its origin. Guessed: walls on the inner courts, and the back of the round room.
  */
+import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {wordOutlines} from './letter-outlines';
+import {put, type Frame} from './nearbar-kit';
 import {balcony, pipe, slab, type P2} from './modern-front-kit';
 import {extrude, pitched, span, sunk, type Light} from './plain-front-kit';
 import {solid} from './timber-front-kit';
@@ -14,6 +17,16 @@ import {yard} from './antoniesbreestraat-builder';
 import {each, lineAt, side} from './amsteldijk-stirumstraat-builder';
 
 const dark = {frame: 'greyBrick', edge: 0.08} as const, pale = {frame: 'stone', edge: 0.1} as const, red = {frame: 'red', edge: 0.07} as const;
+
+/** Lower-case letters on a wall, centred on `t` with their feet at `y`; `raised` adds the sides, for letters read one by one. */
+function wallWord(b: BuildingTools, f: Frame, text: string, t: number, y: number, height: number, width: number, raised: boolean) {
+  const v: number[] = [], D = 0.05;
+  for (const part of wordOutlines(text, height, width).parts) {
+    for (const tri of part.tris) for (const p of tri) v.push(p[0], p[1], D);
+    if (raised) for (const ring of part.rings) ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; v.push(...p, D, ...p, 0, ...q, 0, ...p, D, ...q, 0, ...q, D); });
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); put(b, f, g, t, y, 0, 'concrete');
+}
 
 export function buildModernZaandijkstraat(tools: BuildingTools) {
   const b = up(tools, -0.22, 0), s = lineAt(b, [-3530.498, 2414.801])([-3498.83, 2415.92], [-3508.13, 2435.19]), TOP = 12.3;
@@ -28,9 +41,13 @@ export function buildModernZaandijkstraat(tools: BuildingTools) {
     pipe(b, s.F, m, 0.2, 10.98, 'red');
   }
   for (const [p, q] of [[0.55, 3.0], [4.15, 9.8], [11.6, 17.1], [18.4, 20.6]]) slab(b, s.F.f, (p + q) / 2, 3.5, q - p, 0.24, 0.07, 'stone', -0.02);
+  // the name of the school runs over the whole front, with loose letters of the alphabet scattered above it
+  for (const [w, p, q] of [['bre', 1.6, 3.2], ['de', 3.85, 4.95], ['school', 5.55, 8.9], ['el', 9.65, 10.4], ['isabeth-pau', 11.2, 17.45], ['lus', 18.2, 19.75]] as [string, number, number][]) wallWord(b, s.F.f, w, (p + q) / 2, 4.5, 0.68, q - p, false);
+  for (const [c, t, y] of [['o', 0.6, 9.0], ['d', 1.85, 6.35], ['e', 5.25, 7.15], ['h', 6.95, 10.85], ['c', 7.65, 8.05], ['s', 8.35, 6.35], ['e', 12.75, 6.3], ['l', 13.95, 10.1], ['r', 15.4, 7.3], ['o', 19.4, 6.45], ['b', 20.7, 8.1]] as [string, number, number][]) wallWord(b, s.F.f, c, t, y, 0.68, 0.7, true);
   // the low link and the long wing of classrooms behind it
   const L: P2[] = [[21.41, 1.56], [24.32, 1.55], [24.35, 13.66], [23.29, 13.67], [23.3, 16.4], [0.03, 16.67], [0.03, 12.52], [21.41, 12.42]];
   s.body(L, -9, 7.85, 'brick', {1: [span(3.0, 3.6, 1.7, 1.9, dark), span(3.95, 4.55, 1.7, 1.9, dark), span(8.6, 9.4, 5.0, 2.35, pale), span(9.8, 10.6, 5.0, 2.35, pale)], 4: yard(23, [1.4, 4.8]).filter(l => l.t > 12.5)});
+  const gap = side(b, s, L[1], L[2]); for (const [c, t, y] of [['s', 1.4, 4.2], ['u', 2.2, 5.9], ['a', 5.4, 6.7], ['u', 7.0, 3.5], ['p', 9.6, 4.1]] as [string, number, number][]) wallWord(b, gap.F.f, c, t, y, 0.6, 0.7, true);
   const C: P2[] = [[23.3, 16.42], [24.36, 16.2], [24.41, 48.93], [12.6, 48.95], [12.35, 16.68]], T = 9.2;
   /** Every classroom has a pale strip with a window at both ends of its brick wall. */
   const strips: Light[] = [0, 9.0, 17.85, 26.75].flatMap(t => [0.35, 5.05].flatMap(d => [span(t + d, t + d + 0.55, 5.9, 1.75, pale), span(t + d - 0.02, t + d + 0.8, 1.5, 1.8, pale)]));
