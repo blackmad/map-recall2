@@ -1,0 +1,35 @@
+{
+ "id": "danzigerkade-2",
+ "name": "Danzigerkade 2, rust-red offices with a saw-tooth roof",
+ "heightMetres": 30.2,
+ "galleryView": {
+  "yawDeg": 74,
+  "pitchDeg": 14
+ },
+ "bagYear": 2015,
+ "surveyedSource": "BAG pand 0363100012242103 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00725 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012242103 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#5d7480",
+  "dark": "#33302f",
+  "slate": "#4a4b4d",
+  "bronze": "#542c26",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#6e4138"
+ },
+ "attribution": {
+  "title": "Danzigerkade 2, rust-red offices with a saw-tooth roof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00725/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  344,
+  164
+ ]
+}

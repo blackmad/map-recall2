@@ -5583,40 +5583,263 @@
   {
     "id": "theater-amsterdam",
     "name": "Theater Amsterdam",
-    "landmarkId": "extract_landmarks_707691223",
     "modelUrl": "./models/theater-amsterdam.glb",
     "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012242100",
       "w265853828",
       "w848177890"
     ],
+    "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.877233932262727,
-        52.39704600970005
+        4.87718047,
+        52.39706771
       ],
-      "headingDegrees": 73.64238721269251,
-      "lengthMetres": 86.099781433493,
-      "widthMetres": 70.46676920649148
+      "headingDegrees": 0,
+      "lengthMetres": 84.3,
+      "widthMetres": 98.7
     },
-    "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": -0.2423872126925346,
-    "spatialSuppression": false,
     "surveyed": {
       "anchor": [
-        4.8778458,
-        52.3970485
+        4.87718047,
+        52.39706771
       ],
-      "northOffsetDegrees": 253.39999999999998,
-      "source": "Individual current BAG parent, frontage surveyed against mapped street axis; primary current venue/architect photos and detailed AHN5/3DBAG roof surfaces above local terrain."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012242100 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00673 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 19,
+    "galleryView": {
+      "yawDeg": 60,
+      "pitchDeg": 14
+    },
+    "bagYear": 2014,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#4e5f68",
+      "dark": "#2b2d2f",
+      "slate": "#3a3b3d",
+      "bronze": "#38393b",
+      "canopyGlass": "#a9b9bd",
+      "greyBrick": "#4a4a48",
+      "concrete": "#8f8d86",
+      "red": "#9a3a34"
     },
     "attribution": {
       "title": "Theater Amsterdam",
-      "author": "Map Recall",
-      "sourceUrl": "https://dedato.com/project/een-theater-voor-anne-frank/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-palette low-poly geometry; no imported meshes or texture images. Exact mapped scope with neighboring houses, courtyard recesses and park grounds retained."
-    }
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00673/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8764813,
+            52.397241
+          ],
+          [
+            4.8764917,
+            52.397219
+          ],
+          [
+            4.8765016,
+            52.3971975
+          ],
+          [
+            4.876574,
+            52.3970464
+          ],
+          [
+            4.8765845,
+            52.3970246
+          ],
+          [
+            4.8766681,
+            52.3968499
+          ],
+          [
+            4.8766786,
+            52.3968281
+          ],
+          [
+            4.8767507,
+            52.3966775
+          ],
+          [
+            4.8767613,
+            52.3966556
+          ],
+          [
+            4.8767715,
+            52.3966344
+          ],
+          [
+            4.8767719,
+            52.3966336
+          ],
+          [
+            4.8769225,
+            52.3966604
+          ],
+          [
+            4.8769207,
+            52.3966641
+          ],
+          [
+            4.8769774,
+            52.3966744
+          ],
+          [
+            4.8769792,
+            52.3966707
+          ],
+          [
+            4.8776115,
+            52.3967839
+          ],
+          [
+            4.877626,
+            52.3967865
+          ],
+          [
+            4.8776169,
+            52.3968049
+          ],
+          [
+            4.8779353,
+            52.3968621
+          ],
+          [
+            4.8778592,
+            52.3970219
+          ],
+          [
+            4.8778545,
+            52.3970314
+          ],
+          [
+            4.8778604,
+            52.3970326
+          ],
+          [
+            4.877863,
+            52.3970281
+          ],
+          [
+            4.8778998,
+            52.3970348
+          ],
+          [
+            4.8778794,
+            52.3970771
+          ],
+          [
+            4.8778425,
+            52.3970704
+          ],
+          [
+            4.8778448,
+            52.3970657
+          ],
+          [
+            4.8778387,
+            52.3970646
+          ],
+          [
+            4.8777571,
+            52.3972343
+          ],
+          [
+            4.8774391,
+            52.3971775
+          ],
+          [
+            4.8774299,
+            52.3971969
+          ],
+          [
+            4.8774186,
+            52.3972205
+          ],
+          [
+            4.877408,
+            52.3972425
+          ],
+          [
+            4.8773961,
+            52.3972674
+          ],
+          [
+            4.8773879,
+            52.3972848
+          ],
+          [
+            4.8773823,
+            52.3972961
+          ],
+          [
+            4.8773565,
+            52.3973501
+          ],
+          [
+            4.877346,
+            52.3973721
+          ],
+          [
+            4.8773354,
+            52.397394
+          ],
+          [
+            4.8772758,
+            52.3973834
+          ],
+          [
+            4.8772613,
+            52.3973807
+          ],
+          [
+            4.877041,
+            52.3973413
+          ],
+          [
+            4.8766885,
+            52.3972781
+          ],
+          [
+            4.8766903,
+            52.3972744
+          ],
+          [
+            4.8766336,
+            52.3972643
+          ],
+          [
+            4.8766318,
+            52.397268
+          ],
+          [
+            4.876553,
+            52.3972539
+          ],
+          [
+            4.8765384,
+            52.3972513
+          ],
+          [
+            4.8765052,
+            52.3972453
+          ],
+          [
+            4.8764813,
+            52.397241
+          ]
+        ]
+      ]
+    },
+    "landmarkId": "extract_landmarks_707691223"
   },
   {
     "id": "vondelpark-open-air-theater",
@@ -448414,5 +448637,2839 @@
         ]
       ]
     }
+  },
+  {
+    "id": "danzigerkade-2",
+    "category": "ordinary",
+    "name": "Danzigerkade 2, rust-red offices with a saw-tooth roof",
+    "modelUrl": "./models/danzigerkade-2.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012242103"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87833381,
+        52.39632781
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 38,
+      "widthMetres": 35.7
+    },
+    "surveyed": {
+      "anchor": [
+        4.87833381,
+        52.39632781
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012242103 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00725 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 30.2,
+    "galleryView": {
+      "yawDeg": 74,
+      "pitchDeg": 14
+    },
+    "bagYear": 2015,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5d7480",
+      "dark": "#33302f",
+      "slate": "#4a4b4d",
+      "bronze": "#542c26",
+      "canopyGlass": "#a9b9bd",
+      "brick": "#6e4138"
+    },
+    "attribution": {
+      "title": "Danzigerkade 2, rust-red offices with a saw-tooth roof",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00725/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8783433,
+            52.3964986
+          ],
+          [
+            4.8783108,
+            52.3964929
+          ],
+          [
+            4.8781852,
+            52.3964714
+          ],
+          [
+            4.8779427,
+            52.3964297
+          ],
+          [
+            4.8780692,
+            52.3961555
+          ],
+          [
+            4.8783899,
+            52.3962115
+          ],
+          [
+            4.8784371,
+            52.3962198
+          ],
+          [
+            4.8784374,
+            52.396219
+          ],
+          [
+            4.8784691,
+            52.3962244
+          ],
+          [
+            4.8784305,
+            52.3963082
+          ],
+          [
+            4.878398,
+            52.3963025
+          ],
+          [
+            4.878396,
+            52.3963065
+          ],
+          [
+            4.8783953,
+            52.3963064
+          ],
+          [
+            4.8783937,
+            52.3963061
+          ],
+          [
+            4.8783538,
+            52.3963932
+          ],
+          [
+            4.8783889,
+            52.3963993
+          ],
+          [
+            4.8783433,
+            52.3964986
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-4",
+    "category": "ordinary",
+    "name": "Danzigerkade 4, offices with gold floors",
+    "modelUrl": "./models/danzigerkade-4.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012246287"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87803921,
+        52.39668404
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 27.1,
+      "widthMetres": 28.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.87803921,
+        52.39668404
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012246287 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00107 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 24.7,
+    "galleryView": {
+      "yawDeg": 60,
+      "pitchDeg": 14
+    },
+    "bagYear": 2017,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5a6f7a",
+      "dark": "#35332f",
+      "slate": "#4a4b4d",
+      "bronze": "#4b4742",
+      "canopyGlass": "#a9b9bd",
+      "gold": "#a07c45",
+      "concrete": "#a5a29a"
+    },
+    "attribution": {
+      "title": "Danzigerkade 4, offices with gold floors",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00107/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8782364,
+            52.3966422
+          ],
+          [
+            4.8782602,
+            52.3966464
+          ],
+          [
+            4.8782134,
+            52.3967621
+          ],
+          [
+            4.8782126,
+            52.3967635
+          ],
+          [
+            4.8782115,
+            52.3967649
+          ],
+          [
+            4.8782102,
+            52.3967662
+          ],
+          [
+            4.8782086,
+            52.3967673
+          ],
+          [
+            4.8782068,
+            52.3967684
+          ],
+          [
+            4.8782048,
+            52.3967693
+          ],
+          [
+            4.8782027,
+            52.39677
+          ],
+          [
+            4.8782004,
+            52.3967706
+          ],
+          [
+            4.878198,
+            52.396771
+          ],
+          [
+            4.8781956,
+            52.3967712
+          ],
+          [
+            4.8781931,
+            52.3967713
+          ],
+          [
+            4.8781906,
+            52.3967711
+          ],
+          [
+            4.8781882,
+            52.3967708
+          ],
+          [
+            4.8779368,
+            52.396727
+          ],
+          [
+            4.8779331,
+            52.3967264
+          ],
+          [
+            4.8779296,
+            52.3967255
+          ],
+          [
+            4.8779261,
+            52.3967245
+          ],
+          [
+            4.8779228,
+            52.3967234
+          ],
+          [
+            4.8779197,
+            52.3967221
+          ],
+          [
+            4.8778594,
+            52.3966964
+          ],
+          [
+            4.8778576,
+            52.3966955
+          ],
+          [
+            4.8778561,
+            52.3966946
+          ],
+          [
+            4.8778548,
+            52.3966936
+          ],
+          [
+            4.8778538,
+            52.3966924
+          ],
+          [
+            4.877853,
+            52.3966912
+          ],
+          [
+            4.8778525,
+            52.3966899
+          ],
+          [
+            4.8778523,
+            52.3966886
+          ],
+          [
+            4.8778524,
+            52.3966872
+          ],
+          [
+            4.8778528,
+            52.3966859
+          ],
+          [
+            4.8778911,
+            52.3965821
+          ],
+          [
+            4.8779143,
+            52.3965862
+          ],
+          [
+            4.8779146,
+            52.3965851
+          ],
+          [
+            4.8779151,
+            52.3965834
+          ],
+          [
+            4.8779138,
+            52.3965832
+          ],
+          [
+            4.8779226,
+            52.3965641
+          ],
+          [
+            4.8779243,
+            52.3965604
+          ],
+          [
+            4.877938,
+            52.3965308
+          ],
+          [
+            4.8779397,
+            52.396527
+          ],
+          [
+            4.8782667,
+            52.3965838
+          ],
+          [
+            4.8782648,
+            52.3965877
+          ],
+          [
+            4.878262,
+            52.3965872
+          ],
+          [
+            4.8782511,
+            52.39661
+          ],
+          [
+            4.8782364,
+            52.3966422
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-9",
+    "category": "ordinary",
+    "name": "Danzigerkade 9, concrete offices with long balconies",
+    "modelUrl": "./models/danzigerkade-9.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012159057"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87736914,
+        52.39789378
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 50.6,
+      "widthMetres": 31.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.87736914,
+        52.39789378
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012159057 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00788 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 22.3,
+    "galleryView": {
+      "yawDeg": 60,
+      "pitchDeg": 14
+    },
+    "bagYear": 2008,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5c6b6e",
+      "dark": "#3b3a37",
+      "slate": "#4a4b4d",
+      "bronze": "#77766f",
+      "canopyGlass": "#a9b9bd",
+      "stone": "#a3a19a",
+      "concrete": "#8b8880",
+      "gold": "#d8d6cf"
+    },
+    "attribution": {
+      "title": "Danzigerkade 9, concrete offices with long balconies",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00788/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8773724,
+            52.3976971
+          ],
+          [
+            4.8773738,
+            52.3976942
+          ],
+          [
+            4.8776257,
+            52.397739
+          ],
+          [
+            4.8776179,
+            52.3977553
+          ],
+          [
+            4.8776018,
+            52.3977891
+          ],
+          [
+            4.8774903,
+            52.3980235
+          ],
+          [
+            4.8774307,
+            52.3981488
+          ],
+          [
+            4.8772736,
+            52.3981209
+          ],
+          [
+            4.877179,
+            52.3981041
+          ],
+          [
+            4.8772129,
+            52.3980327
+          ],
+          [
+            4.8771597,
+            52.3980232
+          ],
+          [
+            4.8772066,
+            52.3979245
+          ],
+          [
+            4.87726,
+            52.3979342
+          ],
+          [
+            4.877364,
+            52.3977149
+          ],
+          [
+            4.8773686,
+            52.3977053
+          ],
+          [
+            4.8773724,
+            52.3976971
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-13",
+    "category": "ordinary",
+    "name": "Danzigerkade 13, workshops behind wooden poles",
+    "modelUrl": "./models/danzigerkade-13.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012246426"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87696684,
+        52.39867102
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 32.5,
+      "widthMetres": 55.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.87696684,
+        52.39867102
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012246426 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00807 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 21.4,
+    "galleryView": {
+      "yawDeg": 74,
+      "pitchDeg": 14
+    },
+    "bagYear": 2010,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5f7681",
+      "dark": "#35363a",
+      "slate": "#4a4b4d",
+      "bronze": "#4c4d4e",
+      "canopyGlass": "#a9b9bd",
+      "concrete": "#8e8a82",
+      "red": "#7a6a58"
+    },
+    "attribution": {
+      "title": "Danzigerkade 13, workshops behind wooden poles",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00807/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.876906,
+            52.3987259
+          ],
+          [
+            4.8769066,
+            52.3987245
+          ],
+          [
+            4.8764012,
+            52.398635
+          ],
+          [
+            4.8764797,
+            52.3984716
+          ],
+          [
+            4.8771792,
+            52.398594
+          ],
+          [
+            4.8772163,
+            52.3986005
+          ],
+          [
+            4.8771616,
+            52.3987143
+          ],
+          [
+            4.8771623,
+            52.3987144
+          ],
+          [
+            4.8771376,
+            52.3987666
+          ],
+          [
+            4.8771178,
+            52.3987633
+          ],
+          [
+            4.876906,
+            52.3987259
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-16",
+    "category": "ordinary",
+    "name": "Danzigerkade 16, deep loggias with sliding glass panels",
+    "modelUrl": "./models/danzigerkade-16.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012249426"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8766078,
+        52.39948204
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 37.7,
+      "widthMetres": 55.4
+    },
+    "surveyed": {
+      "anchor": [
+        4.8766078,
+        52.39948204
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012249426 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00828 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 32,
+    "galleryView": {
+      "yawDeg": 74,
+      "pitchDeg": 14
+    },
+    "bagYear": 2018,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#566871",
+      "dark": "#38393a",
+      "slate": "#4a4b4d",
+      "bronze": "#3f4142",
+      "canopyGlass": "#a9b9bd",
+      "concrete": "#a09d95",
+      "stone": "#ccd3d3",
+      "green": "#6f9a94"
+    },
+    "attribution": {
+      "title": "Danzigerkade 16, deep loggias with sliding glass panels",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00828/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8767339,
+            52.3996349
+          ],
+          [
+            4.8767317,
+            52.3996397
+          ],
+          [
+            4.8767313,
+            52.3996406
+          ],
+          [
+            4.8760302,
+            52.3995192
+          ],
+          [
+            4.876095,
+            52.3993794
+          ],
+          [
+            4.8761316,
+            52.3992988
+          ],
+          [
+            4.8761595,
+            52.3993036
+          ],
+          [
+            4.8768246,
+            52.3994187
+          ],
+          [
+            4.8768326,
+            52.3994201
+          ],
+          [
+            4.8768322,
+            52.399421
+          ],
+          [
+            4.8768309,
+            52.3994238
+          ],
+          [
+            4.8768169,
+            52.3994542
+          ],
+          [
+            4.8768448,
+            52.399459
+          ],
+          [
+            4.8767748,
+            52.3996113
+          ],
+          [
+            4.876747,
+            52.3996065
+          ],
+          [
+            4.8767339,
+            52.3996349
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-19",
+    "category": "ordinary",
+    "name": "Danzigerkade 19-21, concrete frame with a round hole in the roof",
+    "modelUrl": "./models/danzigerkade-19.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012076680"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87626341,
+        52.3998629
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 40.9,
+      "widthMetres": 74.7
+    },
+    "surveyed": {
+      "anchor": [
+        4.87626341,
+        52.3998629
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012076680 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-28-34_00787 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.6,
+    "galleryView": {
+      "yawDeg": 74,
+      "pitchDeg": 14
+    },
+    "bagYear": 2008,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5e7885",
+      "dark": "#3a3d40",
+      "slate": "#4a4b4d",
+      "bronze": "#4b4742",
+      "canopyGlass": "#a9b9bd",
+      "concrete": "#9b9a96",
+      "stone": "#bcbcb8"
+    },
+    "attribution": {
+      "title": "Danzigerkade 19-21, concrete frame with a round hole in the roof",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-28-34_00787/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87659,
+            52.3999322
+          ],
+          [
+            4.8765577,
+            52.4000024
+          ],
+          [
+            4.8765538,
+            52.4000108
+          ],
+          [
+            4.8765573,
+            52.4000115
+          ],
+          [
+            4.8765556,
+            52.4000146
+          ],
+          [
+            4.8765153,
+            52.4000077
+          ],
+          [
+            4.8758984,
+            52.3999012
+          ],
+          [
+            4.8758991,
+            52.3998998
+          ],
+          [
+            4.8755492,
+            52.3998392
+          ],
+          [
+            4.8755989,
+            52.3997323
+          ],
+          [
+            4.8756403,
+            52.399643
+          ],
+          [
+            4.8759901,
+            52.399704
+          ],
+          [
+            4.8759908,
+            52.3997025
+          ],
+          [
+            4.8766454,
+            52.3998154
+          ],
+          [
+            4.8766475,
+            52.3998158
+          ],
+          [
+            4.8766461,
+            52.3998189
+          ],
+          [
+            4.8766426,
+            52.3998183
+          ],
+          [
+            4.87659,
+            52.3999322
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-23",
+    "category": "ordinary",
+    "name": "Danzigerkade 23, boarded offices on columns",
+    "modelUrl": "./models/danzigerkade-23.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012241048"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87617113,
+        52.40004143
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 36.6,
+      "widthMetres": 66.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.87617113,
+        52.40004143
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012241048 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00842 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 23,
+    "galleryView": {
+      "yawDeg": 60,
+      "pitchDeg": 14
+    },
+    "bagYear": 2010,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#5f7d86",
+      "dark": "#3c4143",
+      "slate": "#45494b",
+      "bronze": "#6a665d",
+      "canopyGlass": "#a9b9bd",
+      "red": "#6f675b",
+      "concrete": "#8a8882"
+    },
+    "attribution": {
+      "title": "Danzigerkade 23, boarded offices on columns",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00842/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8764955,
+            52.4001954
+          ],
+          [
+            4.8764934,
+            52.4001988
+          ],
+          [
+            4.8764902,
+            52.4002018
+          ],
+          [
+            4.8764861,
+            52.4002043
+          ],
+          [
+            4.8764812,
+            52.4002063
+          ],
+          [
+            4.8764757,
+            52.4002076
+          ],
+          [
+            4.8764706,
+            52.4002079
+          ],
+          [
+            4.8764654,
+            52.4002079
+          ],
+          [
+            4.8764603,
+            52.4002076
+          ],
+          [
+            4.8764553,
+            52.4002068
+          ],
+          [
+            4.8764504,
+            52.4002058
+          ],
+          [
+            4.8756315,
+            52.4000654
+          ],
+          [
+            4.8756123,
+            52.4000616
+          ],
+          [
+            4.8756058,
+            52.4000598
+          ],
+          [
+            4.8756002,
+            52.4000571
+          ],
+          [
+            4.875596,
+            52.4000536
+          ],
+          [
+            4.8755933,
+            52.4000495
+          ],
+          [
+            4.8755924,
+            52.4000452
+          ],
+          [
+            4.8755933,
+            52.4000409
+          ],
+          [
+            4.8756616,
+            52.3998879
+          ],
+          [
+            4.8756635,
+            52.3998855
+          ],
+          [
+            4.875666,
+            52.3998834
+          ],
+          [
+            4.8756688,
+            52.3998814
+          ],
+          [
+            4.8756721,
+            52.3998797
+          ],
+          [
+            4.8756758,
+            52.3998783
+          ],
+          [
+            4.8756797,
+            52.3998771
+          ],
+          [
+            4.8756839,
+            52.3998764
+          ],
+          [
+            4.8756882,
+            52.399876
+          ],
+          [
+            4.8756926,
+            52.399876
+          ],
+          [
+            4.8756969,
+            52.3998765
+          ],
+          [
+            4.8765465,
+            52.4000227
+          ],
+          [
+            4.8765506,
+            52.4000238
+          ],
+          [
+            4.8765543,
+            52.4000252
+          ],
+          [
+            4.8765576,
+            52.400027
+          ],
+          [
+            4.8765605,
+            52.400029
+          ],
+          [
+            4.8765628,
+            52.4000313
+          ],
+          [
+            4.8765635,
+            52.4000321
+          ],
+          [
+            4.8765641,
+            52.4000329
+          ],
+          [
+            4.8765647,
+            52.4000337
+          ],
+          [
+            4.8765651,
+            52.4000346
+          ],
+          [
+            4.8765655,
+            52.4000354
+          ],
+          [
+            4.876566,
+            52.4000372
+          ],
+          [
+            4.8765663,
+            52.400039
+          ],
+          [
+            4.8765662,
+            52.4000408
+          ],
+          [
+            4.8765658,
+            52.4000426
+          ],
+          [
+            4.8765652,
+            52.4000443
+          ],
+          [
+            4.8765603,
+            52.4000542
+          ],
+          [
+            4.8764955,
+            52.4001954
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "danzigerkade-221",
+    "category": "ordinary",
+    "name": "Danzigerkade 221-227, tall windows between brown panels",
+    "modelUrl": "./models/danzigerkade-221.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012238939"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87523866,
+        52.40061424
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 36.3,
+      "widthMetres": 44.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.87523866,
+        52.40061424
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012238939 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00869 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18,
+    "galleryView": {
+      "yawDeg": 150,
+      "pitchDeg": 14
+    },
+    "bagYear": 2013,
+    "materialOverrides": {
+      "frame": "#8d8a80",
+      "glass": "#66787f",
+      "dark": "#3a3733",
+      "slate": "#4a4b4d",
+      "bronze": "#6a5d50",
+      "canopyGlass": "#a9b9bd",
+      "stone": "#a49f94",
+      "greyBrick": "#7b7a77",
+      "red": "#857360"
+    },
+    "attribution": {
+      "title": "Danzigerkade 221-227, tall windows between brown panels",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00869/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8754409,
+            52.400725
+          ],
+          [
+            4.8754114,
+            52.4007198
+          ],
+          [
+            4.8753276,
+            52.4006846
+          ],
+          [
+            4.8753191,
+            52.4007033
+          ],
+          [
+            4.8750767,
+            52.4006599
+          ],
+          [
+            4.8750852,
+            52.4006412
+          ],
+          [
+            4.8749841,
+            52.4006434
+          ],
+          [
+            4.8749546,
+            52.4006381
+          ],
+          [
+            4.8749889,
+            52.4005663
+          ],
+          [
+            4.8750312,
+            52.4004773
+          ],
+          [
+            4.8750653,
+            52.4004071
+          ],
+          [
+            4.8755514,
+            52.4004942
+          ],
+          [
+            4.8756076,
+            52.400504
+          ],
+          [
+            4.8754971,
+            52.400735
+          ],
+          [
+            4.8754409,
+            52.400725
+          ]
+        ]
+      ]
+    }
+  },
+ {
+  "id": "moermanskkade-301",
+  "category": "ordinary",
+  "name": "Moermanskkade 301-309, glass offices with dark slabs",
+  "modelUrl": "./models/moermanskkade-301.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012244865"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87128595,
+    52.39995418
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 47.4,
+   "widthMetres": 33.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87128595,
+    52.39995418
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012244865 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00509 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 26.7,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5a707b",
+   "dark": "#34373a",
+   "slate": "#3d3d3e",
+   "bronze": "#4a403b",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#a9a49b",
+   "stone": "#c9c5bb"
+  },
+  "attribution": {
+   "title": "Moermanskkade 301-309, glass offices with dark slabs",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00509/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8714132,
+      52.4000123
+     ],
+     [
+      4.8712856,
+      52.3999856
+     ],
+     [
+      4.8712846,
+      52.3999869
+     ],
+     [
+      4.8712833,
+      52.3999882
+     ],
+     [
+      4.8712817,
+      52.3999894
+     ],
+     [
+      4.87128,
+      52.3999905
+     ],
+     [
+      4.871278,
+      52.3999914
+     ],
+     [
+      4.8712759,
+      52.3999922
+     ],
+     [
+      4.8712737,
+      52.3999928
+     ],
+     [
+      4.8712713,
+      52.3999933
+     ],
+     [
+      4.8712689,
+      52.3999936
+     ],
+     [
+      4.8712664,
+      52.3999937
+     ],
+     [
+      4.8712639,
+      52.3999937
+     ],
+     [
+      4.8712614,
+      52.3999934
+     ],
+     [
+      4.871259,
+      52.399993
+     ],
+     [
+      4.8712567,
+      52.3999924
+     ],
+     [
+      4.8712546,
+      52.3999917
+     ],
+     [
+      4.8712526,
+      52.3999908
+     ],
+     [
+      4.8712508,
+      52.3999898
+     ],
+     [
+      4.8712491,
+      52.3999886
+     ],
+     [
+      4.8712478,
+      52.3999874
+     ],
+     [
+      4.8712466,
+      52.399986
+     ],
+     [
+      4.8712458,
+      52.3999846
+     ],
+     [
+      4.8712452,
+      52.3999831
+     ],
+     [
+      4.8712449,
+      52.3999816
+     ],
+     [
+      4.8712449,
+      52.3999801
+     ],
+     [
+      4.8712451,
+      52.3999786
+     ],
+     [
+      4.8712457,
+      52.3999771
+     ],
+     [
+      4.8711187,
+      52.39995
+     ],
+     [
+      4.8713249,
+      52.3995863
+     ],
+     [
+      4.8716111,
+      52.399647
+     ],
+     [
+      4.8716191,
+      52.3996487
+     ],
+     [
+      4.8714132,
+      52.4000123
+     ]
+    ]
+   ]
   }
+ },
+ {
+  "id": "moermanskkade-401",
+  "category": "ordinary",
+  "name": "Moermanskkade 401-413, white bands with planted terraces",
+  "modelUrl": "./models/moermanskkade-401.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012245506"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87055659,
+    52.39970522
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.4,
+   "widthMetres": 33.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.87055659,
+    52.39970522
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012245506 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00532 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 26.7,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 14
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#58707d",
+   "dark": "#373b3e",
+   "slate": "#4a4d50",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "stone": "#cdc9c0",
+   "concrete": "#8f8d88",
+   "green": "#7b7f46"
+  },
+  "attribution": {
+   "title": "Moermanskkade 401-413, white bands with planted terraces",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00532/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8703447,
+      52.399781
+     ],
+     [
+      4.8703446,
+      52.3997804
+     ],
+     [
+      4.8703447,
+      52.3997797
+     ],
+     [
+      4.8703448,
+      52.3997791
+     ],
+     [
+      4.870345,
+      52.3997785
+     ],
+     [
+      4.8703453,
+      52.3997779
+     ],
+     [
+      4.8703616,
+      52.399749
+     ],
+     [
+      4.8705341,
+      52.3994444
+     ],
+     [
+      4.8705341,
+      52.3994443
+     ],
+     [
+      4.8705342,
+      52.3994442
+     ],
+     [
+      4.870535,
+      52.3994431
+     ],
+     [
+      4.8705361,
+      52.399442
+     ],
+     [
+      4.8705375,
+      52.3994411
+     ],
+     [
+      4.870539,
+      52.3994404
+     ],
+     [
+      4.8705408,
+      52.3994398
+     ],
+     [
+      4.8705426,
+      52.3994394
+     ],
+     [
+      4.8705446,
+      52.3994391
+     ],
+     [
+      4.8705466,
+      52.399439
+     ],
+     [
+      4.8705485,
+      52.3994392
+     ],
+     [
+      4.8705505,
+      52.3994395
+     ],
+     [
+      4.8708288,
+      52.3994985
+     ],
+     [
+      4.8708307,
+      52.399499
+     ],
+     [
+      4.8708324,
+      52.3994997
+     ],
+     [
+      4.8708339,
+      52.3995005
+     ],
+     [
+      4.8708352,
+      52.3995015
+     ],
+     [
+      4.8708362,
+      52.3995025
+     ],
+     [
+      4.8708369,
+      52.3995037
+     ],
+     [
+      4.8708374,
+      52.3995049
+     ],
+     [
+      4.8708375,
+      52.3995061
+     ],
+     [
+      4.8708373,
+      52.3995073
+     ],
+     [
+      4.8708368,
+      52.3995085
+     ],
+     [
+      4.8708203,
+      52.3995377
+     ],
+     [
+      4.8706479,
+      52.3998419
+     ],
+     [
+      4.8706471,
+      52.399843
+     ],
+     [
+      4.8706461,
+      52.399844
+     ],
+     [
+      4.8706447,
+      52.3998449
+     ],
+     [
+      4.8706432,
+      52.3998457
+     ],
+     [
+      4.8706415,
+      52.3998463
+     ],
+     [
+      4.8706396,
+      52.3998468
+     ],
+     [
+      4.8706377,
+      52.3998471
+     ],
+     [
+      4.8706357,
+      52.3998472
+     ],
+     [
+      4.8706337,
+      52.3998471
+     ],
+     [
+      4.8706318,
+      52.3998468
+     ],
+     [
+      4.8705362,
+      52.3998267
+     ],
+     [
+      4.8705352,
+      52.399828
+     ],
+     [
+      4.8705339,
+      52.3998293
+     ],
+     [
+      4.8705324,
+      52.3998305
+     ],
+     [
+      4.8705306,
+      52.3998315
+     ],
+     [
+      4.8705287,
+      52.3998324
+     ],
+     [
+      4.8705266,
+      52.3998332
+     ],
+     [
+      4.8705244,
+      52.3998338
+     ],
+     [
+      4.870522,
+      52.3998342
+     ],
+     [
+      4.8705196,
+      52.3998344
+     ],
+     [
+      4.8705172,
+      52.3998345
+     ],
+     [
+      4.8705148,
+      52.3998343
+     ],
+     [
+      4.8705124,
+      52.399834
+     ],
+     [
+      4.8705101,
+      52.3998335
+     ],
+     [
+      4.8705079,
+      52.3998329
+     ],
+     [
+      4.8705058,
+      52.3998321
+     ],
+     [
+      4.870504,
+      52.3998311
+     ],
+     [
+      4.8705023,
+      52.39983
+     ],
+     [
+      4.8705009,
+      52.3998288
+     ],
+     [
+      4.8704998,
+      52.3998275
+     ],
+     [
+      4.8704989,
+      52.3998261
+     ],
+     [
+      4.8704982,
+      52.3998247
+     ],
+     [
+      4.8704979,
+      52.3998232
+     ],
+     [
+      4.8704979,
+      52.3998217
+     ],
+     [
+      4.8704982,
+      52.3998202
+     ],
+     [
+      4.8704988,
+      52.3998188
+     ],
+     [
+      4.8703533,
+      52.3997878
+     ],
+     [
+      4.8703514,
+      52.3997873
+     ],
+     [
+      4.8703496,
+      52.3997866
+     ],
+     [
+      4.870348,
+      52.3997857
+     ],
+     [
+      4.8703467,
+      52.3997847
+     ],
+     [
+      4.8703457,
+      52.3997835
+     ],
+     [
+      4.870345,
+      52.3997823
+     ],
+     [
+      4.8703447,
+      52.399781
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "moermanskkade-500",
+  "category": "ordinary",
+  "name": "Moermanskkade 500-516, stacked white glass boxes",
+  "modelUrl": "./models/moermanskkade-500.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012245742"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86985418,
+    52.3995787
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 37.7,
+   "widthMetres": 48.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.86985418,
+    52.3995787
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012245742 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00541 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 23.2,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 14
+  },
+  "bagYear": 2020,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5c7480",
+   "dark": "#4a4f53",
+   "slate": "#6d6e6e",
+   "bronze": "#77797a",
+   "canopyGlass": "#a9b9bd",
+   "stone": "#cfcdc8",
+   "concrete": "#b9b8b3"
+  },
+  "attribution": {
+   "title": "Moermanskkade 500-516, stacked white glass boxes",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00541/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.870047,
+      52.399686
+     ],
+     [
+      4.8700384,
+      52.3997011
+     ],
+     [
+      4.8700136,
+      52.399696
+     ],
+     [
+      4.8700051,
+      52.3997116
+     ],
+     [
+      4.8694358,
+      52.3995957
+     ],
+     [
+      4.8695578,
+      52.399371
+     ],
+     [
+      4.8695834,
+      52.3993763
+     ],
+     [
+      4.8701523,
+      52.3994918
+     ],
+     [
+      4.870047,
+      52.399686
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "moermanskkade-600",
+  "category": "ordinary",
+  "name": "Moermanskkade 600-616, dark offices on slanting legs",
+  "modelUrl": "./models/moermanskkade-600.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012251311"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86992804,
+    52.39914729
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46,
+   "widthMetres": 55.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.86992804,
+    52.39914729
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012251311 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00549 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 25,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 14
+  },
+  "bagYear": 2020,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#58747f",
+   "dark": "#303336",
+   "slate": "#3c3e41",
+   "bronze": "#505154",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#45464a",
+   "stone": "#bcbdba",
+   "concrete": "#8b8983"
+  },
+  "attribution": {
+   "title": "Moermanskkade 600-616, dark offices on slanting legs",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00549/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8697465,
+      52.3989429
+     ],
+     [
+      4.8697472,
+      52.3989418
+     ],
+     [
+      4.8697482,
+      52.3989407
+     ],
+     [
+      4.8697494,
+      52.3989398
+     ],
+     [
+      4.8697509,
+      52.3989389
+     ],
+     [
+      4.8697525,
+      52.3989382
+     ],
+     [
+      4.8697542,
+      52.3989377
+     ],
+     [
+      4.8697561,
+      52.3989373
+     ],
+     [
+      4.8697581,
+      52.3989371
+     ],
+     [
+      4.86976,
+      52.3989371
+     ],
+     [
+      4.869762,
+      52.3989372
+     ],
+     [
+      4.8697639,
+      52.3989375
+     ],
+     [
+      4.8701946,
+      52.3990247
+     ],
+     [
+      4.8702294,
+      52.3990317
+     ],
+     [
+      4.8702262,
+      52.3990377
+     ],
+     [
+      4.8702067,
+      52.3990741
+     ],
+     [
+      4.8702307,
+      52.399079
+     ],
+     [
+      4.8702304,
+      52.3990797
+     ],
+     [
+      4.8702225,
+      52.3990945
+     ],
+     [
+      4.8702894,
+      52.3991046
+     ],
+     [
+      4.8703032,
+      52.3991065
+     ],
+     [
+      4.8703176,
+      52.3991112
+     ],
+     [
+      4.8703997,
+      52.3991362
+     ],
+     [
+      4.8702956,
+      52.3993287
+     ],
+     [
+      4.8702049,
+      52.3993189
+     ],
+     [
+      4.8701885,
+      52.3993176
+     ],
+     [
+      4.8701121,
+      52.3992982
+     ],
+     [
+      4.8701117,
+      52.3992991
+     ],
+     [
+      4.8701046,
+      52.3993128
+     ],
+     [
+      4.8701042,
+      52.3993135
+     ],
+     [
+      4.8700806,
+      52.3993085
+     ],
+     [
+      4.8700711,
+      52.3993254
+     ],
+     [
+      4.8700603,
+      52.3993449
+     ],
+     [
+      4.8700565,
+      52.3993516
+     ],
+     [
+      4.8699687,
+      52.3993333
+     ],
+     [
+      4.8695913,
+      52.3992569
+     ],
+     [
+      4.8695893,
+      52.3992564
+     ],
+     [
+      4.8695875,
+      52.3992558
+     ],
+     [
+      4.8695858,
+      52.3992549
+     ],
+     [
+      4.8695844,
+      52.399254
+     ],
+     [
+      4.8695833,
+      52.3992529
+     ],
+     [
+      4.8695824,
+      52.3992517
+     ],
+     [
+      4.8695819,
+      52.3992504
+     ],
+     [
+      4.8695817,
+      52.3992491
+     ],
+     [
+      4.8695818,
+      52.3992478
+     ],
+     [
+      4.8695823,
+      52.3992466
+     ],
+     [
+      4.8697465,
+      52.3989429
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "archangelkade-22",
+  "category": "ordinary",
+  "name": "Archangelkade 22, stepped white offices",
+  "modelUrl": "./models/archangelkade-22.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012239306"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87182016,
+    52.39851742
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 56.4,
+   "widthMetres": 78.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.87182016,
+    52.39851742
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012239306 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_01575 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 21.9,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 14
+  },
+  "bagYear": 2012,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5b7581",
+   "dark": "#3c4043",
+   "slate": "#5a5b5c",
+   "bronze": "#7a7d7f",
+   "canopyGlass": "#a9b9bd",
+   "stone": "#b9b7b1",
+   "concrete": "#a5a39d"
+  },
+  "attribution": {
+   "title": "Archangelkade 22, stepped white offices",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_01575/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8720764,
+      52.3987833
+     ],
+     [
+      4.8720702,
+      52.398782
+     ],
+     [
+      4.8720696,
+      52.398783
+     ],
+     [
+      4.8716331,
+      52.3986905
+     ],
+     [
+      4.8716331,
+      52.3986897
+     ],
+     [
+      4.8716272,
+      52.3986883
+     ],
+     [
+      4.8716927,
+      52.3985721
+     ],
+     [
+      4.871128,
+      52.3984524
+     ],
+     [
+      4.8712296,
+      52.3982725
+     ],
+     [
+      4.8715173,
+      52.3983332
+     ],
+     [
+      4.8716354,
+      52.3983582
+     ],
+     [
+      4.8717944,
+      52.3983917
+     ],
+     [
+      4.8718011,
+      52.3983798
+     ],
+     [
+      4.871793,
+      52.3983781
+     ],
+     [
+      4.8717977,
+      52.3983696
+     ],
+     [
+      4.8722841,
+      52.3984722
+     ],
+     [
+      4.872279,
+      52.3984808
+     ],
+     [
+      4.872271,
+      52.3984791
+     ],
+     [
+      4.8722503,
+      52.3984746
+     ],
+     [
+      4.8720764,
+      52.3987833
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rigakade-28",
+  "category": "ordinary",
+  "name": "Rigakade 28-30, builders' merchant hall",
+  "modelUrl": "./models/rigakade-28.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012239475"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87298731,
+    52.39636658
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 84.7,
+   "widthMetres": 84.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.87298731,
+    52.39636658
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012239475 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00253 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 8.7,
+  "galleryView": {
+   "yawDeg": 220,
+   "pitchDeg": 14
+  },
+  "bagYear": 2012,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#546973",
+   "dark": "#3a3e42",
+   "slate": "#48494a",
+   "bronze": "#6a6c6d",
+   "canopyGlass": "#a9b9bd",
+   "greyBrick": "#8c8d8d",
+   "concrete": "#a4a5a4",
+   "blue": "#3e5a7e",
+   "stone": "#c4c6c5"
+  },
+  "attribution": {
+   "title": "Rigakade 28-30, builders' merchant hall",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00253/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8726249,
+      52.3965314
+     ],
+     [
+      4.8725612,
+      52.3964963
+     ],
+     [
+      4.87256,
+      52.3964957
+     ],
+     [
+      4.8727757,
+      52.3963493
+     ],
+     [
+      4.8728535,
+      52.3962966
+     ],
+     [
+      4.8730111,
+      52.3961896
+     ],
+     [
+      4.8730899,
+      52.3961361
+     ],
+     [
+      4.8731505,
+      52.396095
+     ],
+     [
+      4.873214,
+      52.39613
+     ],
+     [
+      4.8738045,
+      52.3964559
+     ],
+     [
+      4.873215,
+      52.3968564
+     ],
+     [
+      4.8726249,
+      52.3965314
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "koivistokade-54",
+  "category": "ordinary",
+  "name": "Koivistokade 54, dark brick with fins",
+  "modelUrl": "./models/koivistokade-54.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012239974"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87345413,
+    52.39724179
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 31.8,
+   "widthMetres": 37
+  },
+  "surveyed": {
+   "anchor": [
+    4.87345413,
+    52.39724179
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012239974 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_02057 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.4,
+  "galleryView": {
+   "yawDeg": 340,
+   "pitchDeg": 14
+  },
+  "bagYear": 2013,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5c7787",
+   "dark": "#36393c",
+   "slate": "#3f4042",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#47464a",
+   "concrete": "#a8a9a8"
+  },
+  "attribution": {
+   "title": "Koivistokade 54, dark brick with fins",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_02057/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8737171,
+      52.3974112
+     ],
+     [
+      4.873509,
+      52.3973488
+     ],
+     [
+      4.8735003,
+      52.3973592
+     ],
+     [
+      4.873319,
+      52.3973044
+     ],
+     [
+      4.8733275,
+      52.3972939
+     ],
+     [
+      4.8732949,
+      52.3972841
+     ],
+     [
+      4.8733,
+      52.3972781
+     ],
+     [
+      4.8733032,
+      52.3972791
+     ],
+     [
+      4.8733112,
+      52.3972815
+     ],
+     [
+      4.873356,
+      52.397226
+     ],
+     [
+      4.8733616,
+      52.3972277
+     ],
+     [
+      4.8733627,
+      52.3972263
+     ],
+     [
+      4.873361,
+      52.3972258
+     ],
+     [
+      4.8734059,
+      52.3971702
+     ],
+     [
+      4.8734075,
+      52.3971707
+     ],
+     [
+      4.8734094,
+      52.3971683
+     ],
+     [
+      4.8734077,
+      52.3971678
+     ],
+     [
+      4.8734409,
+      52.3971268
+     ],
+     [
+      4.8734426,
+      52.3971273
+     ],
+     [
+      4.8734444,
+      52.3971251
+     ],
+     [
+      4.8734487,
+      52.3971264
+     ],
+     [
+      4.8734503,
+      52.3971242
+     ],
+     [
+      4.8736549,
+      52.3971856
+     ],
+     [
+      4.8738393,
+      52.397241
+     ],
+     [
+      4.8737104,
+      52.3974016
+     ],
+     [
+      4.8737216,
+      52.397405
+     ],
+     [
+      4.8737171,
+      52.3974112
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "koivistokade-56",
+  "category": "ordinary",
+  "name": "Koivistokade 56, leaning glass over an open car park",
+  "modelUrl": "./models/koivistokade-56.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012241970"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87316034,
+    52.39710889
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.9,
+   "widthMetres": 38.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87316034,
+    52.39710889
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012241970 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_02058 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20.4,
+  "galleryView": {
+   "yawDeg": 340,
+   "pitchDeg": 14
+  },
+  "bagYear": 2013,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f625f",
+   "dark": "#34363a",
+   "slate": "#4a4b4d",
+   "bronze": "#46413f",
+   "canopyGlass": "#a9b9bd",
+   "red": "#8a3236",
+   "green": "#75764a",
+   "concrete": "#8f8d88"
+  },
+  "attribution": {
+   "title": "Koivistokade 56, leaning glass over an open car park",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_02058/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8730657,
+      52.396967
+     ],
+     [
+      4.8734509,
+      52.397103
+     ],
+     [
+      4.8734455,
+      52.3971089
+     ],
+     [
+      4.8734436,
+      52.3971081
+     ],
+     [
+      4.8734408,
+      52.3971112
+     ],
+     [
+      4.873437,
+      52.3971099
+     ],
+     [
+      4.8732869,
+      52.3972689
+     ],
+     [
+      4.8732936,
+      52.3972712
+     ],
+     [
+      4.8732655,
+      52.3972999
+     ],
+     [
+      4.8728802,
+      52.3971636
+     ],
+     [
+      4.8729042,
+      52.3971376
+     ],
+     [
+      4.8729064,
+      52.3971384
+     ],
+     [
+      4.8729093,
+      52.3971353
+     ],
+     [
+      4.8729125,
+      52.3971364
+     ],
+     [
+      4.8730629,
+      52.396978
+     ],
+     [
+      4.873059,
+      52.3969764
+     ],
+     [
+      4.873062,
+      52.3969735
+     ],
+     [
+      4.8730602,
+      52.3969728
+     ],
+     [
+      4.8730657,
+      52.396967
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "koivistokade-58",
+  "category": "ordinary",
+  "name": "Koivistokade 58, channel glass in a concrete frame",
+  "modelUrl": "./models/koivistokade-58.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247876"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87273256,
+    52.39691777
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 33.9,
+   "widthMetres": 33.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87273256,
+    52.39691777
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247876 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00449 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22.6,
+  "galleryView": {
+   "yawDeg": 340,
+   "pitchDeg": 14
+  },
+  "bagYear": 2017,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5b7480",
+   "dark": "#383b3d",
+   "slate": "#4a4b4d",
+   "bronze": "#4c4d4e",
+   "canopyGlass": "#a9b9bd",
+   "stone": "#b3b0a9",
+   "white": "#c6c8c6",
+   "concrete": "#a3a5a4"
+  },
+  "attribution": {
+   "title": "Koivistokade 58, channel glass in a concrete frame",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00449/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8725936,
+      52.3969999
+     ],
+     [
+      4.8726054,
+      52.3969891
+     ],
+     [
+      4.872604,
+      52.3969886
+     ],
+     [
+      4.8725989,
+      52.3969865
+     ],
+     [
+      4.8726369,
+      52.3969513
+     ],
+     [
+      4.8726419,
+      52.3969534
+     ],
+     [
+      4.8726451,
+      52.3969505
+     ],
+     [
+      4.8726401,
+      52.3969484
+     ],
+     [
+      4.8726855,
+      52.3969064
+     ],
+     [
+      4.8726905,
+      52.3969085
+     ],
+     [
+      4.8726937,
+      52.3969056
+     ],
+     [
+      4.8726891,
+      52.3969035
+     ],
+     [
+      4.8726922,
+      52.3969006
+     ],
+     [
+      4.8727341,
+      52.3968615
+     ],
+     [
+      4.8727388,
+      52.3968634
+     ],
+     [
+      4.8727421,
+      52.3968605
+     ],
+     [
+      4.8727374,
+      52.3968585
+     ],
+     [
+      4.8727784,
+      52.3968205
+     ],
+     [
+      4.8727813,
+      52.3968178
+     ],
+     [
+      4.8727863,
+      52.3968198
+     ],
+     [
+      4.8727897,
+      52.3968169
+     ],
+     [
+      4.8727908,
+      52.3968173
+     ],
+     [
+      4.8727937,
+      52.3968146
+     ],
+     [
+      4.8729312,
+      52.3968702
+     ],
+     [
+      4.8730907,
+      52.3969344
+     ],
+     [
+      4.87289,
+      52.3971195
+     ],
+     [
+      4.8728799,
+      52.3971154
+     ],
+     [
+      4.8726304,
+      52.3970147
+     ],
+     [
+      4.8725936,
+      52.3969999
+     ]
+    ]
+   ]
+  }
+ }
 ]

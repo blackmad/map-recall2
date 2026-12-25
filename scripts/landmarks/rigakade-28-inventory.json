@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "rigakade-28",
+ "pand": "0363100012239475",
+ "brief": "scripts/landmarks/rigakade-28-brief.md",
+ "signature": [
+  "rk28-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-228",
+   "bearing": 228,
+   "lengthM": 60,
+   "centre": [
+    4.8728553,
+    52.3962953
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00244",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "rk28-corner",
+     "kind": "other",
+     "where": "two-storey glass corner of the offices",
+     "approxSizeM": [
+      22,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00253",
+     "how": "strip() on two walls"
+    }
+   ]
+  },
+  {
+   "tag": "w02-48",
+   "bearing": 48,
+   "lengthM": 60,
+   "centre": [
+    4.8735098,
+    52.3966562
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-138",
+   "bearing": 138,
+   "lengthM": 60,
+   "centre": [
+    4.8734775,
+    52.3962755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-318",
+   "bearing": 318,
+   "lengthM": 54,
+   "centre": [
+    4.8729199,
+    52.3966939
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

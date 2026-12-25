@@ -1,0 +1,32 @@
+{
+ "id": "danzigerkade-4",
+ "name": "Danzigerkade 4, offices with gold floors",
+ "heightMetres": 24.7,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2017,
+ "surveyedSource": "BAG pand 0363100012246287 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00107 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012246287 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#5a6f7a",
+  "dark": "#35332f",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "gold": "#a07c45",
+  "concrete": "#a5a29a"
+ },
+ "attribution": {
+  "title": "Danzigerkade 4, offices with gold floors",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00107/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

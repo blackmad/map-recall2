@@ -1,0 +1,33 @@
+{
+ "id": "danzigerkade-9",
+ "name": "Danzigerkade 9, concrete offices with long balconies",
+ "heightMetres": 22.3,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2008,
+ "surveyedSource": "BAG pand 0363100012159057 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00788 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012159057 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#5c6b6e",
+  "dark": "#3b3a37",
+  "slate": "#4a4b4d",
+  "bronze": "#77766f",
+  "canopyGlass": "#a9b9bd",
+  "stone": "#a3a19a",
+  "concrete": "#8b8880",
+  "gold": "#d8d6cf"
+ },
+ "attribution": {
+  "title": "Danzigerkade 9, concrete offices with long balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00788/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

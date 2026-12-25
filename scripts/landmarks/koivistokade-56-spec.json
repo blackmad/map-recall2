@@ -1,0 +1,79 @@
+{
+ "id": "koivistokade-56",
+ "name": "Koivistokade 56, leaning glass over an open car park",
+ "heightMetres": 20.4,
+ "galleryView": {
+  "yawDeg": 340,
+  "pitchDeg": 14
+ },
+ "bagYear": 2013,
+ "surveyedSource": "BAG pand 0363100012241970 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_02058 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012241970 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f625f",
+  "dark": "#34363a",
+  "slate": "#4a4b4d",
+  "bronze": "#46413f",
+  "canopyGlass": "#a9b9bd",
+  "red": "#8a3236",
+  "green": "#75764a",
+  "concrete": "#8f8d88"
+ },
+ "attribution": {
+  "title": "Koivistokade 56, leaning glass over an open car park",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_02058/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 330,
+   "corridor": [
+    [
+     7.98,
+     -22.74
+    ],
+    [
+     -20.52,
+     -6.24
+    ],
+    [
+     -6.72,
+     17.26
+    ],
+    [
+     21.48,
+     1.06
+    ]
+   ],
+   "evidence": "Offices on columns over an open car park with the drive through it: panorama 2024-10-22_06-34-31_02058."
+  },
+  {
+   "axisBearing": 240,
+   "corridor": [
+    [
+     7.98,
+     -22.74
+    ],
+    [
+     -20.52,
+     -6.24
+    ],
+    [
+     -6.72,
+     17.26
+    ],
+    [
+     21.48,
+     1.06
+    ]
+   ],
+   "evidence": "Offices on columns over an open car park with the drive through it: panorama 2024-10-22_06-34-31_02058."
+  }
+ ]
+}

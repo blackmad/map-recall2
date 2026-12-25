@@ -1,0 +1,79 @@
+{
+ "id": "moermanskkade-600",
+ "name": "Moermanskkade 600-616, dark offices on slanting legs",
+ "heightMetres": 25,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2020,
+ "surveyedSource": "BAG pand 0363100012251311 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00549 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012251311 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#58747f",
+  "dark": "#303336",
+  "slate": "#3c3e41",
+  "bronze": "#505154",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#45464a",
+  "stone": "#bcbdba",
+  "concrete": "#8b8983"
+ },
+ "attribution": {
+  "title": "Moermanskkade 600-616, dark offices on slanting legs",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00549/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 72,
+   "corridor": [
+    [
+     35.46,
+     8.5
+    ],
+    [
+     23.22,
+     -28.53
+    ],
+    [
+     1.85,
+     -21.46
+    ],
+    [
+     14.1,
+     15.57
+    ]
+   ],
+   "evidence": "The front hangs over an open forecourt on two slanting legs, with steps up on both sides: panoramas 2025_09_29_07_54_42_00549 and 2025_09_29_07_54_42_00683."
+  },
+  {
+   "axisBearing": 342,
+   "corridor": [
+    [
+     35.46,
+     8.5
+    ],
+    [
+     23.22,
+     -28.53
+    ],
+    [
+     1.85,
+     -21.46
+    ],
+    [
+     14.1,
+     15.57
+    ]
+   ],
+   "evidence": "The front hangs over an open forecourt on two slanting legs, with steps up on both sides: panoramas 2025_09_29_07_54_42_00549 and 2025_09_29_07_54_42_00683."
+  }
+ ]
+}

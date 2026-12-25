@@ -1,0 +1,33 @@
+{
+ "id": "moermanskkade-401",
+ "name": "Moermanskkade 401-413, white bands with planted terraces",
+ "heightMetres": 26.7,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2019,
+ "surveyedSource": "BAG pand 0363100012245506 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00532 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012245506 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#58707d",
+  "dark": "#373b3e",
+  "slate": "#4a4d50",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "stone": "#cdc9c0",
+  "concrete": "#8f8d88",
+  "green": "#7b7f46"
+ },
+ "attribution": {
+  "title": "Moermanskkade 401-413, white bands with planted terraces",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00532/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}
