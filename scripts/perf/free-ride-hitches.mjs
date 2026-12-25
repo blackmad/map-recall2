@@ -173,6 +173,14 @@ await context.addInitScript(({ hz }) => {
   window.__workersMade = [];
   window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); window.__workersMade.push({ t: performance.now(), url: String(url).split('/').pop().replace(/\?.*/, '') }); return w; };
   window.Worker.prototype = OrigWorker.prototype;
+  // Jobs sent to each kind of worker so far, by worker file, mode and the key's prefix (--mem writes them out).
+  const post = OrigWorker.prototype.postMessage; window.__workerJobs = {}; window.__workerKeys = [];
+  OrigWorker.prototype.postMessage = function (d, ...rest) {
+    const k = `${(this.__url || '').split('/').pop().replace(/[?#].*/, '')}:${kindOf(d?.key ? { type: `${d.mode ?? d.special ?? 'walls'}/${String(d.key).split(':')[0].slice(0, 12)}` } : d)}`;
+    window.__workerJobs[k] = (window.__workerJobs[k] ?? 0) + 1;
+    if (d?.features) { let h = 0; for (const f of d.features) for (const c of String(f.properties.id)) h = (h * 31 + c.charCodeAt(0)) | 0; let g = 0; for (const f of d.contextFeatures ?? []) for (const c of String(f.properties.id)) g = (g * 31 + c.charCodeAt(0)) | 0; window.__workerKeys.push([Math.round(performance.now()), d.key, d.gen, d.features.length, d.contextFeatures?.length ?? 0, h, g]); }
+    return post.call(this, d, ...rest);
+  };
   const ael = OrigWorker.prototype.addEventListener;
   const wrapped = new WeakMap();
   OrigWorker.prototype.addEventListener = function (type, fn, ...rest) {
@@ -226,7 +234,7 @@ if (MEM) {
           if (kit && hz && !kit.__slowed) { kit.__slowed = true; const update = kit.update.bind(kit); let at = -Infinity; kit.update = (...a) => { const now = performance.now(); if (now - at < 1000 / hz) return; at = now; update(...a); }; }
           return { t: Math.round(performance.now()), riddenM: Math.round((H.ridden ?? 0) / 3), geometries: info?.memory.geometries, textures: info?.memory.textures, programs: info?.programs?.length,
             kit: kit ? { ...kit.stats, batches: kit.batches.size, chunks: kit.rooms.size } : null,
-            chunks: v?._threeBuildings?.chunks?.size, harness: Object.fromEntries(Object.entries(H).filter(([, a]) => Array.isArray(a)).map(([k, a]) => [k, a.length])) };
+            chunks: v?._threeBuildings?.chunks?.size, jobs: { ...window.__workerJobs }, keys: window.__workerKeys.splice(0), harness: Object.fromEntries(Object.entries(H).filter(([, a]) => Array.isArray(a)).map(([k, a]) => [k, a.length])) };
         }, KIT_HZ),
         ...[...workers].map(async ([s, name]) => ({ name, ...heapOf(await workerHeap(s)) }))]);
       fs.appendFileSync(file, `${JSON.stringify({ at: (Date.now() - T0) / 1000, main: heapOf(main), workers: ws, ...inPage })}\n`);
