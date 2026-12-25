@@ -2,6 +2,57 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The Dirk on the Mercatorplein",
+      "text": "The big corner on the Mercatorplein has its real building from 1927: a white row of windows over concrete arches, brick piers that rise above the roof, and the Dirk van den Broek with its shelves in view. The gate and the shops on the Jan Evertsenstraat are there too.",
+      "where": [
+        4.85208,
+        52.36986
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-square-before.jpg",
+          "alt": "A plain brown block",
+          "caption": "The square — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-square-after.jpg",
+          "alt": "Arches, white windows and the red Dirk sign",
+          "caption": "The square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-gate-before.jpg",
+          "alt": "A plain brick front",
+          "caption": "The gate — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-gate-after.jpg",
+          "alt": "The gate in the brick front with shops beside it",
+          "caption": "The gate — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-north-before.jpg",
+          "alt": "A plain brick row",
+          "caption": "Jan Evertsenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-north-after.jpg",
+          "alt": "Brown brick, bay windows and a band of glass blocks",
+          "caption": "Jan Evertsenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-wing-before.jpg",
+          "alt": "A plain brick wall",
+          "caption": "The car-free street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-wing-after.jpg",
+          "alt": "The wing with its rows of white windows",
+          "caption": "The car-free street — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
