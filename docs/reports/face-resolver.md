@@ -10,7 +10,7 @@ card, so the picture flips between them as you ride past. `auditZFight` in `src/
 The count of 15,511 m2 in 253 models in `geometry-audit-baseline.json` is out of date: the models that led that list measure zero today. Measured
 again on 1,907 models (1,496 landmarks, 411 ordinary buildings): 20,462 m2 in 961 models, 476 of them over the 0.5 m2 limit. The worst 100 hold 80 %.
 
-After landing group 13 the list was measured again, before the check was on main: 468 of 1,973 models over the limit, 19,042 m2.
+After landing groups 13 and 14 the list was measured again, before the check was on main: 467 of 1,975 models over the limit, 19,037 m2.
 
 Two faults in the measure itself were fixed on the way:
 

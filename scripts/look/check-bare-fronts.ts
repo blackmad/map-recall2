@@ -1,5 +1,5 @@
 /**
- * Two faults David met on a ride (2026-12-22), counted on two city-centre tiles; the counts may only fall.
+ * Faults David met on rides (2026-12-22, 2026-12-25), counted on three city-centre tiles; the counts may only fall.
  *
  *   node --import tsx scripts/look/check-bare-fronts.ts            fails when a count is over check-bare-fronts.known.json
  *   node --import tsx scripts/look/check-bare-fronts.ts --update   writes the counts down where they fell (never up)
@@ -14,17 +14,22 @@
  *    should carry (roofCutProbe; note 3b59f783, Beursstraat: "these tops look way too flat"). roofs/cutEdges.ts. Measured
  *    against the slope since 2026-12-22: a fitted box twice the size of its house loses half its boards rightly. With the
  *    fix off (CUT_TRIM=0) tile 8414/5384 still counts 907 of 1,407 cut roofs.
+ *  - steppedFronts: houses drawn with a flat front in short stepped pieces, each too narrow for a window, so the whole front is
+ *    blank brick (joggedFronts.ts; Prinsengracht 126 and 114, 2026-12-25). What is left has an outline of its own source.
+ *  - lostRoofs: planned roofs of which the cut at the walls leaves under a fifth, so the house ends in a flat lid
+ *    (roofMesh.ts planOnOutline: a plan placed from a point the drawn outline no longer has).
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
 import { PreviewSession } from '../house-preview/preview.ts';
 import { roofCutProbe, type RoofTri } from '../../src/canalRecall/roofMesh.ts';
-import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.ts';
+import { straightenJoggedPolygons } from '../../src/canalRecall/joggedFronts.ts';
+import { buildFeatureChunk, drawnOutline } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { windowlessProbe } from '../../src/canalRecall/threeBuildingMesh.ts';
 
 const KNOWN = new URL('./check-bare-fronts.known.json', import.meta.url);
-type Counts = { emptyColumns: number; stepWalls: number; bareRoofs: number };
-const TILES = ['8414/5384', '8413/5384'];
+type Counts = { emptyColumns: number; stepWalls: number; bareRoofs: number; steppedFronts: number; lostRoofs: number };
+const TILES = ['8414/5384', '8413/5384', '8414/5383'];
 const areaM2 = (t: RoofTri) => {
   const [p, q, r] = t.p, a = q.map((v, i) => v - p[i]), b = r.map((v, i) => v - p[i]);
   return Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]) / 2;
@@ -37,26 +42,30 @@ const slopeKept = (before: readonly RoofTri[], after: readonly RoofTri[]) => Mat
 const session = new PreviewSession('photo');
 const found: Record<string, Counts> = {};
 for (const tile of TILES) {
-  const walls = new Set<string>(), steps = new Set<string>(), roofs = new Set<string>(); let id = '', into = walls;
+  const walls = new Set<string>(), steps = new Set<string>(), roofs = new Set<string>(), stepped = new Set<string>(), lost = new Set<string>(); let id = '', into = walls;
   windowlessProbe.sink = (_, lenM, street) => { const wall = `${id} ${lenM.toFixed(2)}`; if ((street || lenM > 0.8) && !(into === steps && walls.has(wall))) into.add(wall); };
-  roofCutProbe.sink = (plan, before, after) => { const m2 = trimM2(before); if (plan.accents && m2 > 0.5 && trimM2(after) < m2 / 2 * slopeKept(before, after)) roofs.add(id); };
+  // Of the whole house: a part drawn at its own height keeps only its own piece of the roof.
+  const cutAway = (before: readonly RoofTri[], after: readonly RoofTri[]) => { if (into === walls && partsM2(before, 'slope') > 5 && slopeKept(before, after) < 0.2) lost.add(id); };
+  roofCutProbe.sink = (plan, before, after) => { cutAway(before, after); const m2 = trimM2(before); if (plan.accents && m2 > 0.5 && trimM2(after) < m2 / 2 * slopeKept(before, after)) roofs.add(id); };
   for (const row of await session.rows(tile)) {
     const { roofParts, ...whole } = row.styled.properties as Record<string, unknown>;
     id = String(row.styled.properties.id); into = walls;
+    const drawn = drawnOutline(row.styled, []);
+    if (straightenJoggedPolygons(drawn) !== drawn) stepped.add(id);
     if (roofParts) {
-      const sink = roofCutProbe.sink; roofCutProbe.sink = undefined;
+      const sink = roofCutProbe.sink; roofCutProbe.sink = (_, before, after) => cutAway(before, after);
       buildFeatureChunk([{ ...row.styled, properties: whole } as typeof row.styled], 'photo', 'walls');
       roofCutProbe.sink = sink; into = steps;
     }
     buildFeatureChunk([row.styled], 'photo', 'walls');
   }
-  found[tile] = { emptyColumns: walls.size, stepWalls: steps.size, bareRoofs: roofs.size };
-  console.log(`${tile}: ${walls.size} walls with an empty column, ${steps.size} narrow walls at a height step, ${roofs.size} roofs without their edge`);
-  if (process.argv.includes('--list')) console.log([...walls, ...[...steps].map(w => `${w} step`), ...roofs].join('\n'));
+  found[tile] = { emptyColumns: walls.size, stepWalls: steps.size, bareRoofs: roofs.size, steppedFronts: stepped.size, lostRoofs: lost.size };
+  console.log(`${tile}: ${walls.size} walls with an empty column, ${steps.size} narrow walls at a height step, ${roofs.size} roofs without their edge, ${stepped.size} fronts in short steps, ${lost.size} roofs cut away`);
+  if (process.argv.includes('--list')) console.log([...walls, ...[...steps].map(w => `${w} step`), ...roofs, ...[...stepped].map(w => `${w} stepped`), ...[...lost].map(w => `${w} roof lost`)].join('\n'));
 }
 const known = fs.existsSync(KNOWN) ? JSON.parse(fs.readFileSync(KNOWN, 'utf8')) as { note: string; tiles: Record<string, Counts> } : { note: 'Ceilings of check-bare-fronts.ts: lowered by --update, never raised.', tiles: {} };
 let worse = 0;
-for (const [tile, now] of Object.entries(found)) for (const k of ['emptyColumns', 'stepWalls', 'bareRoofs'] as const) {
+for (const [tile, now] of Object.entries(found)) for (const k of ['emptyColumns', 'stepWalls', 'bareRoofs', 'steppedFronts', 'lostRoofs'] as const) {
   const ceiling = known.tiles[tile]?.[k] ?? Infinity;
   if (now[k] > ceiling) { worse++; console.error(`${tile} ${k}: ${now[k]}, was ${ceiling}. Name them with --list.`); }
 }
