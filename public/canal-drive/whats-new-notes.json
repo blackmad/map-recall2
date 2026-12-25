@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Houseboats with the right number of floors",
+      "text": "You asked if there are really that many two-storey houseboats. There aren't. Tree branches over a boat were counted as another floor, so one in five single-storey boats got a raised part or a big step in the roof that isn't there. Now photos taken from the water decide which boats are ships, and which have an upper floor or a wheelhouse, for about 1,900 boats. The other 930 or so have no clear photo and are estimated. 248 boats also changed to the colour in their photo. Windows and plants are still made up.",
+      "where": [
+        4.88945,
+        52.37925
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-prinsengracht-before.jpg",
+          "alt": "Barges with tall stacked cabins and wheelhouses",
+          "caption": "Prinsengracht, from the Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-prinsengracht-after.jpg",
+          "alt": "The same barges with one low cabin each, one white on a green hull and one red",
+          "caption": "Prinsengracht, from the Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-noord-before.jpg",
+          "alt": "An ark with two tall towers in the middle of its roof",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-noord-after.jpg",
+          "alt": "The same ark as one long low cabin with a row of windows",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
@@ -218,13 +249,13 @@
       "images": [
         {
           "src": "whats-new/2026-12-24-houseboats-brouwersgracht-before.jpg",
-          "alt": "Barges on the Brouwersgracht with the same hold and small wheelhouse each",
-          "caption": "Brouwersgracht — Before"
+          "alt": "Barges on the Prinsengracht with the same hold and small wheelhouse each",
+          "caption": "Prinsengracht, from the Brouwersgracht — Before"
         },
         {
           "src": "whats-new/2026-12-24-houseboats-brouwersgracht-after.jpg",
           "alt": "The same barges with wheelhouses of different heights and places, hatches and painted bands",
-          "caption": "Brouwersgracht — After"
+          "caption": "Prinsengracht, from the Brouwersgracht — After"
         },
         {
           "src": "whats-new/2026-12-24-houseboats-noord-before.jpg",
