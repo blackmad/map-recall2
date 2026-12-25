@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Kerbs that meet the street",
+      "text": "Kerbs now touch the street along their whole length. In places the pavement stuck out in front of the stone, and a loose dark strip hung beside it and broke off. The stone now follows the pavement's edge, with the shade on the stone itself. Raised tram stops have their kerb back too, and their white line lies on the platform instead of over the rails.",
+      "where": [
+        4.93499,
+        52.34614
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-kerbs-saltetstraat-before.jpg",
+          "alt": "A corner with loose dark strips beside the kerb",
+          "caption": "Saltetstraat — Before",
+          "guard": {
+            "target": [
+              0.75,
+              0.74,
+              0.25,
+              0.249
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-kerbs-saltetstraat-after.jpg",
+          "alt": "The same corner, with the kerb standing on the street",
+          "caption": "Saltetstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-kerbs-vlugtlaan-before.jpg",
+          "alt": "A cycle path with a wide smudge along both kerbs",
+          "caption": "Burgemeester De Vlugtlaan — Before",
+          "guard": {
+            "target": [
+              0.533,
+              0.74,
+              0.25,
+              0.249
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-kerbs-vlugtlaan-after.jpg",
+          "alt": "The same path with clean kerbs",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
