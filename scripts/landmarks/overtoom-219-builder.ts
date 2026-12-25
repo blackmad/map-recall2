@@ -34,6 +34,11 @@ export function buildOve219Row(_w: number, _d: number, b: BuildingTools) {
     {k: BROWN, S: storeys([5.8, 8.8], [8.0, 11.1]), e: 12.9, slope: roof(12.9, 0.35, 1.2), foot: 5.2, heads: ARCH, bays: at([1.13, 2.97], 1.3), more: all(cornice(12.9, 1.3, 1.1), keys([1.13, 2.97], [8.0, 11.1], 1.3), stoop(0.75, 0.85, 1.2, 4.5)), g: base(4.22, TRIM, {windows: [win(2.7, 1.3, 2.3, 4.6)]})},
     {k: BLACK, S: storeys([5.8, 8.8], [8.0, 11.1]), e: 12.9, slope: roof(12.9, 0.35, 1.2), foot: 5.2, heads: ARCH, bays: at([1.13, 2.97], 1.3), more: all(cornice(12.9, 1.3, 1.1), keys([1.13, 2.97], [8.0, 11.1], 1.3), course([5.15], TRIM, 0.16, 0.1)), g: {shops: [shop(0.4, 2.6, TRIM, 0.7, 3.6, 0.6)], doors: dk(3.0, 1, 0.9)}, doorTop: 3.6},
   ]);
+  // behind it on the side street: a wall painted all over, and a brick gate house with a carved gable
+  loose(b, STREET, [[[4.10, 3.55], [2.26, -0.99]], [[5.45, 6.60], [4.10, 3.55]]], [
+    {k: {...WHITE, wall: 'copper'}, S: [], e: 5.2, slope: roof(5.2, 0.05, 0.4), foot: 4.8, gutter: 'coping', bays: [], deep: 4.5, more: p => { for (const [t0, t1, y0, y1, c] of [[0.3, 2.3, 0.7, 2.3, TRIM], [2.6, 4.4, 0.9, 2.0, TERRA], [1.2, 3.2, 2.9, 3.9, TRIM]] as const) p.slab([[t0, y0 + 0.2], [t0 + 0.3, y0], [t1, y0 + 0.1], [t1 - 0.1, y1], [t0 + 0.2, y1 - 0.1]], 0, 0.015, c); }, g: {street: 'Anna van den Vondelstraat'}},
+    {k: RED, S: [], e: 4.2, slope: roof(4.2, 1.3, 1.6), foot: 3.6, gutter: 'coping', bays: [], deep: 3.5, tops: [{m: 1.67, half: [[1.62, 4.3], [0.05, 5.7]], w: 0.5, n: 0, y: [4.4, 5], hoist: false, coping: 'green'}], more: portal(1.67, 2.1, 3.0, 'green', true), g: {street: 'Anna van den Vondelstraat', doors: doors(0.67, 2, 'dark', 0.96)}, doorTop: 2.9},
+  ]);
 }
 
 /* Nos. 249-253 (1885): red brown brick banded in white all over, stone door cases, a gable at each end of the three. */

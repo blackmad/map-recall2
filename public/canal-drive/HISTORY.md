@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## No street front goes missing from a hand-made model unseen (2026-12-25)
+
+- **Why:** eight fronts were missing from the Overtoom's rows. A registered building can have two street fronts, or run on round a corner; a model takes the whole building off the map, so a front left out is a hole. `check:hidden-houses`
+  could not see it: it trusts the outline the model was built on.
+- `npm run check:missing-fronts` (`scripts/landmarks/missing-fronts.ts`, `src/canalRecall/landmarks/missingFronts.ts`) walks every hidden building's registered outline and counts pieces of 3 m or more where no model stands and a rider can
+  see it. Anything of a model over 0.3 m closes a spot, so an arcade or a live shop's void is no hole, and a line between two houses is skipped. Metres per model are in `missing-fronts.known.json` and may only fall. It is in the gate.
+- First run: 348 pieces on 123 of 2,164 models. The 83 on hand-made rows were read beside a street photo; 21 on 19 rows were real holes and are built (Beethoven-, Marnix-, Spaarndammer-, Sarphati- and F. Bolstraat, Admiraal de
+  Ruijterweg, Da Costakade, Vijzelgracht, Kloveniersburgwal and six Overtoom rows). Left: 327 on 105 models.
+- `founded()` takes the highest foot that goes down with the walls, for a front whose basement windows start just over the pavement.
+
 ## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
 
 - **Why:** David on Thaise Afhaal Dong Son: "can we get rid of these flat blurry ones entirely?". With the shared-goods rooms on, 617 shop windows in 508 buildings still fell back to the flat picture; 73 do now. Counted by meshing

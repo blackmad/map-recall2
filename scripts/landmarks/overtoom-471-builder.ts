@@ -108,6 +108,12 @@ export function buildOve501Row(_w: number, _d: number, b: BuildingTools) {
     // no. 519: the hotel, seven storeys of brown brick with raised bays
     {k: BROWN, S: storeys([5.05, 8.35, 11.6, 14.85, 18.0], [6.85, 9.95, 13.15, 16.35, 19.55]), e: 20.9, slope: roof(20.9, 0.15, 0.3), deep: 34, foot: 4.4, heads: FLAT, bays: [{t: 2.6, w: 3.7}, {t: 7.95, w: 3.7}, {t: 12.25, w: 2.0}], more: all(flat(14.13), p => { for (const y1 of [6.85, 9.95, 13.15, 16.35, 19.55]) for (const [m, w] of [[2.6, 3.7], [7.95, 3.7], [12.25, 2.0]]) p.box(m - w / 2, m + w / 2, y1 + 0.05, y1 + 0.2, 0, 0.24, STONE); }), g: {shops: [shop(0.85, 9.95, TRIM, 0.8, 2.7, 0.1)], doors: doors(11.4, 2, 'dark', 0.95)}, doorTop: 2.8},
   ]);
+  // the hotel's back on the Zocherstraat: the same brown brick, broad windows between ribs, the garage door
+  loose(b, STREET, [[[-40.15, 71.75], [-21.73, 64.37]]], [
+    {k: BROWN, S: storeys([5.05, 8.35, 11.6, 14.85], [6.85, 9.95, 13.15, 16.35]), e: 17.9, slope: roof(17.9, 0.15, 0.3), deep: 14, foot: 4.4, heads: FLAT, gutter: 'coping', bays: at([1.75, 7.05, 12.8, 18.1], 1).map((c, i) => ({...c, w: i % 3 ? 4.2 : 2.6})),
+      more: (p, W) => { for (const t of [0.2, 4.1, 9.95, 15.65, W - 0.2]) p.box(t - 0.3, t + 0.3, 0.1, 17.9, 0, 0.22, 'brick'); for (const y of [4.1, 4.3]) p.box(0, W, y, y + 0.1, 0, 0.12, 'greyBrick'); p.box(10.4, 15.2, 2.75, 2.9, 0, 0.06, 'greyBrick'); p.box(10.5, 15.1, 0.1, 2.75, 0, 0.04, 'green'); for (let y = 0.65; y < 2.6; y += 0.5) p.box(10.5, 15.1, y, y + 0.04, 0.04, 0.06, 'dark'); },
+      g: {street: 'Zocherstraat', windows: [win(2.0, 1.6, 1.2, 3.0)], doors: doors(6.4, 1, 'dark', 1.1)}, doorTop: 2.7},
+  ]);
 }
 
 export const OVERTOOM_471: Record<string, (w: number, d: number, b: BuildingTools) => void> = {'ove-471-489': buildOve471Row, 'ove-491-499': buildOve491Row, 'ove-501-519': buildOve501Row};
