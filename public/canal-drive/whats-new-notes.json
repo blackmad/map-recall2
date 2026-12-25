@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Front doors for 68 more buildings",
+      "text": "The two flat, dark doors of Huis Bartolotti on the Herengracht have panels and handles now. So do the house doors of the Orteliusstraat, the Hoofdweg and the Mercatorplein, and those of the Gerard Dou synagogue and De Duif.",
+      "where": [
+        4.8869,
+        52.37411
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-bartolotti-doors-before.jpg",
+          "alt": "Huis Bartolotti with two flat dark doors",
+          "caption": "Huis Bartolotti — Before",
+          "guard": {
+            "target": [
+              0.468,
+              0.31,
+              0.074,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bartolotti-doors-after.jpg",
+          "alt": "The same doors with panels and handles",
+          "caption": "Huis Bartolotti — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
