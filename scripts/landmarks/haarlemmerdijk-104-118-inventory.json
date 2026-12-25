@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-104-118",
+ "pand": "0363100012176655",
+ "brief": "scripts/landmarks/haarlemmerdijk-104-118-brief.md",
+ "signature": [
+  "h118-gable",
+  "h112-piers",
+  "h106-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 10,
+   "centre": [
+    4.8865535,
+    52.383099
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00183",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h118-gable",
+     "kind": "other",
+     "where": "118: dark bell gable over a white wooden shop front with small panes",
+     "approxSizeM": [
+      4,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00616",
+     "how": "bellGable"
+    },
+    {
+     "id": "h112-piers",
+     "kind": "other",
+     "where": "112: red brick piers with glass balustrades between slate-black houses with a white floor set back on top",
+     "approxSizeM": [
+      13.7,
+      14.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00616",
+     "how": "slab, cells"
+    },
+    {
+     "id": "h106-gable",
+     "kind": "other",
+     "where": "106: low bell gable with carved white feet and crest",
+     "approxSizeM": [
+      4.2,
+      11.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00616",
+     "how": "bellGable, crest"
+    }
+   ]
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 10,
+   "centre": [
+    4.8867525,
+    52.383232
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

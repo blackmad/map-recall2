@@ -1,0 +1,127 @@
+{
+  "id": "movenpick-hotel",
+  "partyWallBearings": [
+    106,
+    286
+  ],
+  "partyWallEvidence": "The base runs on without a gap into the cruise terminal in the east (panorama recording_2025-06-17_09-10-34_01452) and into the Muziekgebouw in the west (_01461): both ends of the base are inside walls.",
+  "detachedStructures": [
+    {
+      "box": [
+        -30.8,
+        25.9,
+        -27.3,
+        28.0
+      ],
+      "evidence": "A flagpole before the hotel's entrance (panorama recording_2025-06-17_09-10-34_01455)."
+    },
+    {
+      "box": [
+        -25.8,
+        27.3,
+        -22.3,
+        29.5
+      ],
+      "evidence": "A flagpole before the hotel's entrance (panorama recording_2025-06-17_09-10-34_01455)."
+    },
+    {
+      "box": [
+        -20.8,
+        28.8,
+        -17.3,
+        30.9
+      ],
+      "evidence": "A flagpole before the hotel's entrance (panorama recording_2025-06-17_09-10-34_01455)."
+    }
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 16,
+      "corridor": [
+        [
+          -17.4,
+          23.1
+        ],
+        [
+          -0.3,
+          28.0
+        ],
+        [
+          -1.8,
+          33.1
+        ],
+        [
+          -18.9,
+          28.1
+        ]
+      ],
+      "evidence": "The tower hangs 4.6 m out over the pavement before the base, its underside 18 m up (panorama recording_2025-06-17_09-10-34_01452). The footprint follows the tower's edge."
+    },
+    {
+      "axisBearing": 106,
+      "corridor": [
+        [
+          -17.4,
+          23.1
+        ],
+        [
+          -0.3,
+          28.0
+        ],
+        [
+          -1.8,
+          33.1
+        ],
+        [
+          -18.9,
+          28.1
+        ]
+      ],
+      "evidence": "The tower hangs 4.6 m out over the pavement before the base, its underside 18 m up (panorama recording_2025-06-17_09-10-34_01452). The footprint follows the tower's edge."
+    },
+    {
+      "axisBearing": 16,
+      "corridor": [
+        [
+          -1.6,
+          -31.3
+        ],
+        [
+          15.5,
+          -26.3
+        ],
+        [
+          13.8,
+          -20.6
+        ],
+        [
+          -3.3,
+          -25.5
+        ]
+      ],
+      "evidence": "On the IJ side the tower hangs 5 m out over the quay (panorama TMX7316010203-002532_pano_0000_002568)."
+    },
+    {
+      "axisBearing": 106,
+      "corridor": [
+        [
+          -1.6,
+          -31.3
+        ],
+        [
+          15.5,
+          -26.3
+        ],
+        [
+          13.8,
+          -20.6
+        ],
+        [
+          -3.3,
+          -25.5
+        ]
+      ],
+      "evidence": "On the IJ side the tower hangs 5 m out over the quay (panorama TMX7316010203-002532_pano_0000_002568)."
+    }
+  ]
+}

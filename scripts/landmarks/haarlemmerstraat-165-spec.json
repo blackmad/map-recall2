@@ -1,0 +1,24 @@
+{
+  "id": "haarlemmerstraat-165",
+  "pand": "0363100012169278",
+  "replaces": "the generated red brick block the city data drew",
+  "identity": {
+    "addresses": "Haarlemmerstraat 165 (Ekoplaza Foodmarqt) and the flats and studios on the Korte Prinsengracht; the BAG lists 44 verblijfsobjecten",
+    "bouwjaar": 1956,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Ekoplaza (Foodmarqt) and Snack Corner lettered on the panoramas of 2024-12-11 and 2025-06-16, Ekoplaza at this address on a current surprise-bag listing, Become Yoga (Korte Prinsengracht) on a current class listing; no page of Ekoplaza's own confirmed the address"
+  },
+  "streetNAP": 2.55,
+  "belowGroundMetres": -1.95,
+  "belowGroundEvidence": "AHN dtm_05m (PDOK, 22 December 2026): the Haarlemmerstraat lies at 2.54 m NAP, the Korte Prinsengracht falls from 2.48 m at the corner to 0.97 m at the south end of the front; the canal side's plinth and ground floor follow it down (w04-300, w06-296).",
+  "partyWallBearings": [
+    133,
+    210
+  ],
+  "partyWallNote": "The south-east end adjoins Haarlemmerstraat 131, the south end the next house on the Korte Prinsengracht (panoramas recording_2025-06-16_03-46-32_02145 and _00325).",
+  "throughPassages": [],
+  "zeroAt": [
+    4.88976,
+    52.381185
+  ]
+}

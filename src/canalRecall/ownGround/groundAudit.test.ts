@@ -85,6 +85,9 @@ test('open ground on a curved bank culls land across adjacent polygons and stays
       decks: [],
       deckWeight: () => 0,
       streetDeckWeight: () => 0,
+      gridWeight: () => 0,
+      onRamp: () => false,
+      streetGridWeight: () => 0,
       decksIn: () => false,
       cutFloor: () => NaN,
       dataStepAt: () => 2,
@@ -93,4 +96,12 @@ test('open ground on a curved bank culls land across adjacent polygons and stays
   const res = auditCell({ cell: built, dtm: relief, resM: 0.5, noTJunctions: true, pairs: true }).total;
   assert.ok((res.pairs?.['zfight:land<garden'] ?? 0) <= 2, `zfight ${res.pairs?.['zfight:land<garden']}`);
   assert.equal(res.pairs?.['poke:land<garden'] ?? 0, 0);
+});
+
+test('what the next cell draws here is no crack', () => {
+  const layers = { land: quad(0, 0, 10, 20, 0), asphalt: quad(12, 0, 20, 20, 0) };
+  const at = (neighbour: (x: number, y: number) => boolean) => auditCell({ cell: cell(layers), neighbour, dtm: () => 0, resM: 0.5, noTJunctions: true }).total.d.crackM2;
+  assert.equal(at(() => true), 0);
+  const half = at((_x, y) => y < 10);
+  assert.ok(half > 15 && half < 25, `${half}`);
 });

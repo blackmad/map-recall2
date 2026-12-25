@@ -9,6 +9,21 @@
   ],
   "spatialSuppression": false,
   "partyWallBearings": [208],
+  "throughPassages": [
+    {
+      "axisBearing": 28,
+      "corridor": [[-0.5, 59.8], [3.0, 61.7], [5.4, 57.2], [1.8, 55.4]],
+      "evidence": "The passage into the block in the fifth bay of the Damstraat wing, under a concrete canopy: recording_2025-06-16_06-42-40_02261 (Gemeente Amsterdam, 2025)"
+    }
+  ],
+  "standoffDecks": [
+    {
+      "bearing": 126.5,
+      "span": [[-48.4, -1.6], [-51.5, 2.6]],
+      "reach": 4.4,
+      "evidence": "The vaulted entrance canopy on two posts over the pavement, open beneath: recording_2025-07-03_03-29-47_02596 and _02590 (Gemeente Amsterdam, 2025)"
+    }
+  ],
   "footprint": {
     "centre": [
       4.895022795431246,
@@ -46,7 +61,7 @@
     "sourceUrl": "https://nl.wikipedia.org/wiki/Grand_Hotel_Krasnapolsky",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam front measured by eye from municipal panoramas, the Damstraat wing from the rectified panorama recording_2025-06-16_06-42-40_02261 (Gemeente Amsterdam, CC BY 4.0, 2025-06-16), no pixels or meshes imported."
+    "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Dam and Warmoesstraat fronts measured from municipal panoramas (recording_2025-07-03_03-29-47_02590 to _02665, Gemeente Amsterdam, CC BY 4.0), the Damstraat wing from the rectified panorama recording_2025-06-16_06-42-40_02261 (Gemeente Amsterdam, CC BY 4.0, 2025-06-16), no pixels or meshes imported."
   },
   "buildingFootprint": {
     "type": "Polygon",

@@ -1,0 +1,223 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-80-86",
+ "pand": "0363100012167812",
+ "brief": "scripts/landmarks/haarlemmerdijk-80-86-brief.md",
+ "signature": [
+  "gate",
+  "wings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 13.3,
+   "centre": [
+    4.887356,
+    52.382877
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 13.2,
+   "centre": [
+    4.887194,
+    52.3829685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 10.4,
+   "centre": [
+    4.886993,
+    52.3828535
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00624",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "passage 6 m high with a gallery of flats and green-blue columns",
+     "approxSizeM": [
+      9.8,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00626",
+     "how": "at, slab"
+    },
+    {
+     "id": "wings",
+     "kind": "other",
+     "where": "two wings with a shop, white panels and a strip of windows",
+     "approxSizeM": [
+      8.9,
+      7.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00626",
+     "how": "lightRow"
+    }
+   ]
+  },
+  {
+   "tag": "w04-43",
+   "bearing": 43,
+   "lengthM": 10.2,
+   "centre": [
+    4.887183,
+    52.382894
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 9.1,
+   "centre": [
+    4.8871785,
+    52.3827485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-133",
+   "bearing": 133,
+   "lengthM": 8,
+   "centre": [
+    4.887428,
+    52.3828685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-223",
+   "bearing": 223,
+   "lengthM": 7.4,
+   "centre": [
+    4.887131,
+    52.3828275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-44",
+   "bearing": 44,
+   "lengthM": 4.9,
+   "centre": [
+    4.887264,
+    52.382848
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-313",
+   "bearing": 313,
+   "lengthM": 4.8,
+   "centre": [
+    4.887213,
+    52.38301
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-312",
+   "bearing": 312,
+   "lengthM": 4.3,
+   "centre": [
+    4.88715,
+    52.3827905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-43",
+   "bearing": 43,
+   "lengthM": 4.3,
+   "centre": [
+    4.887445,
+    52.382908
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-133",
+   "bearing": 133,
+   "lengthM": 4.2,
+   "centre": [
+    4.88707,
+    52.382836
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

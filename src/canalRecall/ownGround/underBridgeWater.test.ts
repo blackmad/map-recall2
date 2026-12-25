@@ -21,7 +21,7 @@ test('under a deck a shore across the canal is left out, a real bank keeps its w
   assert.equal(skip(10, 0, 0, 1), true, 'the canal goes on behind it');
   assert.equal(skip(20, -1, 1, 0), 'under', 'a bank');
   assert.equal(skip(20, -30, 1, 0), false, 'open sky');
-  const m = quayWallMesh({ polygons: [], shores: [south, north] }, street, Z, 2, 0.35, skip, underDeckTop(street, () => 0));
+  const m = quayWallMesh({ polygons: [], shores: [south, north] }, street, Z, 2, 0.35, skip, undefined, undefined, undefined, underDeckTop(street, () => 0));
   assert.equal(faces(m, (x, y) => x > 2 && x < 18 && y > -1 && y < 19), 0, 'nothing across the canal');
   // BRU0096, Prinsengracht at the Leidsegracht: this metre of bank had no wall and the sky showed through.
   assert.ok(faces(m, (x, y) => Math.abs(x - 20) < 0.5 && y > -2 && y < 0) > 0);

@@ -7,6 +7,7 @@
  * base by at most NUDGE_MAX towards what the aerial photo shows in the sun. No reading: the base itself.
  */
 import type { RoadClass } from '../ownGround/roadCells.js';
+import { USUAL_TONE } from './groundTone.js';
 
 export const PAVING_EXTRACT = 'paving-v1';
 export type RGB = readonly [number, number, number];
@@ -84,9 +85,11 @@ const STONES: Readonly<Record<StoneKind, { rgb: RGB; mix: number; bond: Bond }>>
 export function stoneOf(typePlus2: string, use: Use): StoneKind | null {
   return typePlus2 === 'Natuursteenkei' || typePlus2 === 'Kei' ? 'sett' : typePlus2 === 'Hardsteen' ? (use === 'pavement' ? 'tile' : 'sett') : typePlus2 === 'Betonplaten' ? 'slab' : null;
 }
-/** `light`: how bright the surface is on the photo beside its kind (1: as usual). A road or bay of brick is laid in herringbone. */
-export function stoneLook(kind: StoneKind, use: Use, run = 0, light = 1): SurfaceLook {
-  const s = STONES[kind], bond = s.bond === 'running' && use !== 'pavement' ? 'herringbone' : s.bond, k = Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, light));
+/** The usual tone (groundTone.ts) of the bricks among them, the median of 130 surfaces on the panoramas. */
+const STONE_TONES: Partial<Record<StoneKind, number>> = { greybrick: 0.01, brownbrick: 0.03, redbrick: 0.08, mixbrick: 0.04 };
+/** `light`: how bright the surface is on the photo beside its kind (1: as usual); `tone`: its own brick on the panoramas. A road or bay of brick is laid in herringbone. */
+export function stoneLook(kind: StoneKind, use: Use, run = 0, light = 1, tone: number | null = null): SurfaceLook {
+  const usual = STONE_TONES[kind], s = usual === undefined ? STONES[kind] : brickTone(tone ?? usual, STONES[kind]), bond = s.bond === 'running' && use !== 'pavement' ? 'herringbone' : s.bond, k = Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, light));
   return { rgb: s.rgb.map(v => Math.round(v * k)) as unknown as RGB, mix: s.mix, bond, turn: (run + TURN[bond]) % 180 };
 }
 
@@ -112,23 +115,25 @@ export function cycleTile(look: SurfaceLook, seen: RGB | null, tile: RGB | null)
 
 /** How warm a colour is for its brightness: brick about 0.15, grey tiles about 0.08 on the photo. */
 export const warmth = (c: RGB): number => (c[0] - c[2]) / Math.max(1, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
-/**
- * Street brick runs from grey-brown to red, baked and concrete alike, and the register does not say which. The photo's
- * redness does at its ends: on 36 surfaces beside street photos those below 0.03 were grey-brown, above 0.1 red. In between
- * it says little, so round its use's median a surface keeps the usual look. Parked cars grey the reading of a bay.
- */
-const HUES = { grey: [139, 128, 120], red: [148, 117, 107] } as const;
-const REDNESS: Readonly<Record<Use, readonly [grey: number, from: number, to: number, red: number]>> = { road: [0.02, 0.045, 0.085, 0.12], bay: [0.028, 0.045, 0.07, 0.105], pavement: [0.02, 0.04, 0.075, 0.115] };
 const luma = (c: RGB): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-/** `like` as a surface of this redness: as bright, its usual hue that of baked brick. Grey brick is more even: the scan's odd bricks are red. */
-export function brickTone(red: number, use: Use, like: Base): Base {
-  const [g, from, to, r] = REDNESS[use], usual = LOOKS.baked[use].rgb, [end, at] = red < from ? [HUES.grey, (from - red) / (from - g)] : red > to ? [HUES.red, (red - to) / (r - to)] : [usual, 0], near = Math.min(1, at);
-  const e = luma(end) / luma(usual), c = usual.map((v, i) => v + (end[i] / e - v) * near), k = luma(like.rgb) / luma(usual);
-  return { ...like, rgb: c.map(v => Math.round(v * k)) as unknown as RGB, mix: end === HUES.grey ? like.mix + (Math.min(like.mix, 0.25) - like.mix) * near : like.mix };
+/** Where the aerial's redness is the usual one, and a plain step from it. It knows little, so it moves a tone by TONE_BY_AIR at most. */
+const REDNESS: Readonly<Record<Use, readonly [usual: number, step: number]>> = { road: [0.065, 0.045], bay: [0.057, 0.035], pavement: [0.057, 0.04] };
+const TONE_BY_AIR = 0.025;
+/** The tone (groundTone.ts: grey brick 0, usual 0.05, red 0.1) of brick no street panorama shows, from the aerial photo. */
+export const toneFromAir = (red: number, use: Use): number => USUAL_TONE + TONE_BY_AIR * Math.max(-1, Math.min(1, (red - REDNESS[use][0]) / REDNESS[use][1]));
+/**
+ * `like` as brick of this tone, as bright as it was. Street brick runs from grey to red, baked and concrete alike, and the
+ * register does not say which. Measured beside the asphalt of the same panoramas brick is as light as asphalt, its yellow
+ * the same, and its red the tone. The game's light is brighter than the photos', which turns that red into pink, so it is
+ * taken a third stronger, a little warmer and darker. A grey and a red street are more even than one of mixed brick.
+ */
+export function brickTone(tone: number, like: Base): Base {
+  const t = Math.max(-0.01, Math.min(0.14, tone)), red = 0.025 + 1.3 * t, yellow = 0.05 + 0.4 * Math.max(0, t), c: RGB = [1 + red, 1, 1 - yellow], k = luma(like.rgb) / luma(c) * (1 - 1.2 * Math.max(0, t - USUAL_TONE)), even = Math.max(0, Math.min(1, Math.max((0.03 - t) / 0.03, (t - 0.06) / 0.04)));
+  return { ...like, rgb: c.map(v => Math.round(v * k)) as unknown as RGB, mix: like.mix + (Math.min(like.mix, 0.25) - like.mix) * even };
 }
-/** `seen`: the surface's colour on the photo; `usual`: the median of its kind there, which stands in where the photo shows it in shade. */
-export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null): SurfaceLook {
-  const own = LOOKS[brick][use], photo = seen ?? usual, base = brick !== 'tile' && photo ? brickTone(redness(photo), use, own) : own, turn = (run + TURN[base.bond]) % 180;
+/** `seen`: the surface's colour on the aerial photo; `usual`: the median of its kind there, which stands in where the photo shows it in shade; `tone`: its brick on the street panoramas. */
+export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null, tone: number | null = null): SurfaceLook {
+  const own = LOOKS[brick][use], photo = seen ?? usual, base = brick === 'tile' ? own : brickTone(tone ?? (photo ? toneFromAir(redness(photo), use) : USUAL_TONE), own), turn = (run + TURN[base.bond]) % 180;
   if (!seen || !usual) return { ...base, turn };
   // Brick has its hue already, so only its brightness follows the photo; a tile's channels each do.
   const nudge = (r: number) => Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, r)), k = luma(seen) / Math.max(1, luma(usual));

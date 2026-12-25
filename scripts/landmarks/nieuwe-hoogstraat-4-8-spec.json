@@ -1,0 +1,40 @@
+{
+ "id": "nieuwe-hoogstraat-4-8",
+ "name": "Nieuwe Hoogstraat 4-8",
+ "heightMetres": 16.1,
+ "galleryView": {
+  "yawDeg": 23,
+  "pitchDeg": 10
+ },
+ "bagYear": 1823,
+ "surveyedSource": "BAG pand 0363100012182325 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012182325 Nieuwe Hoogstraat 4; 0363100012182324 Nieuwe Hoogstraat 6; 0363100012182323 Nieuwe Hoogstraat 8 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "brick": "#8a4334",
+  "pink": "#54413a",
+  "red": "#684438",
+  "green": "#33473d",
+  "blue": "#232c40",
+  "gold": "#6a4527",
+  "bronze": "#94602c"
+ },
+ "attribution": {
+  "title": "Nieuwe Hoogstraat 4-8",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  293,
+  113
+ ]
+}

@@ -1464,6 +1464,23 @@ test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke f
   assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
 });
 
+import {clearOfFoot, isEntrance, isStoopDoor, turnedFront} from './hand-block-kit';
+test('turnedFront: a front written right to left is read along its walls, its `s` kept', () => {
+  // Kloveniersburgwal 67: written from its right end to its left, facing the canal
+  const front = {tag: 'w07-300', a: [-20.22, 8.75], b: [-17.32, 3.73], n: [-0.866, -0.5], segs: []} as unknown as Front;
+  const turned = turnedFront(front);
+  assert.deepEqual([turned.a, turned.b, turned.n], [front.b, front.a, front.n]);
+  assert.equal(turnedFront(turned), turned, 'the right way round: untouched');
+});
+test('clearOfFoot: an opening standing on a band line is lifted clear of it, not dropped', () => {
+  const door = {y: [2, 5.25] as [number, number], w: 1.1, o: {back: 'dark' as const}};
+  assert.deepEqual(clearOfFoot(door, 2).y, [2.05, 5.25]);
+  assert.equal(clearOfFoot(door, 1.9), door, 'already clear');
+  assert.equal(clearOfFoot(door, 2.5), door, 'crossing the line is another matter');
+  assert.ok(!isEntrance(door) && isStoopDoor(door), 'the door of singel-20-34, w05-123, stands on its stoop');
+  assert.ok(!isStoopDoor({...door, o: {}}), 'a tall window beside it is no door');
+});
+
 test('houseShells hip: the ridge stops short of the hipped end, whose wall ends level at the eaves; absent unchanged', async () => {
   const {houseShells} = await import('./canal-ensemble-kit');
   const c = [[0, 0], [10, 0], [10, 12], [0, 12]];

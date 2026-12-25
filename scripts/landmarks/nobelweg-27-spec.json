@@ -1,0 +1,13 @@
+{
+  "id": "nobelweg-27",
+  "pand": "0363100012075250",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Nobelweg 27 and 19 homes above it; 20 verblijfsobjecten in the BAG",
+    "bouwjaar": 1961,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Lidl, Nobelweg 27 (openingstijden.nl)"
+  },
+  "streetNAP": -3.7,
+  "partyWallBearings": []
+}

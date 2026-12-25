@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { STAND_PARTS } from '../../src/canalRecall/markets/stallKit.ts';
 import { placeAll, type LngLat, type MarketLinesFile } from '../../src/canalRecall/markets/placer.ts';
 import { FACADE_CLEAR_M, facadeClearances, facadesNear, stallReach } from '../../src/canalRecall/markets/facades.ts';
 import { MARKETS, bgtPand } from './build-lines.ts';
@@ -60,7 +61,7 @@ async function main(): Promise<void> {
       const img = await ortho(ORTHO, bb, px), kx = 111320 * Math.cos(((bb[1] + bb[3]) / 2) * RAD);
       const xy = (p: LngLat) => `${((p[0] - bb[0]) * kx * px).toFixed(1)},${((bb[3] - p[1]) * 110540 * px).toFixed(1)}`;
       const byStall = new Map(hits.map(h => [h.stall, h.distM]));
-      const polys = instances.filter(i => i.part === 'stall-frame' || i.part === 'stall-table' || i.part === 'stall-bare').map(i => {
+      const polys = instances.filter(i => STAND_PARTS.has(i.part) || i.part === 'stall-bare').map(i => {
         const bad = (byStall.get(i.stall) ?? 9) < FACADE_CLEAR_M;
         return `<polygon points="${stallReach(i).map(xy).join(' ')}" fill="none" stroke="${bad ? '#ff7a00' : '#ffe600'}" stroke-width="${bad ? 3 : 2}"/>`;
       });

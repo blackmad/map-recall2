@@ -214,3 +214,23 @@ export function fadeClone<M extends GroundShaderMaterial>(source: M, fade: Unifo
   m.customProgramCacheKey = () => source.customProgramCacheKey();
   return m;
 }
+
+/** The most boxes a sunk material takes: a rider at a corner stands beside four cells. */
+export const SINK_BOXES = 4;
+
+/**
+ * Make `m` lie `sinkM` lower inside the boxes of `boxes.value` (SINK_BOXES times x0, y0, x1, y1 in one flat list, scene metres; an empty
+ * one has x1 < x0). For the roads-first stand-ins, which lie up to half a metre over the finished ground: under the
+ * patch built around the rider (groundPatch.ts) their streets and land came through it. Done in the vertex shader,
+ * because a phone keeps no CPU copy of the positions. A program of its own.
+ */
+export function sinkInBoxes(m: GroundShaderMaterial, boxes: Uniform<readonly number[]>, sinkM: number): void {
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {
+    before(shader, renderer);
+    shader.uniforms.sinkBoxes = boxes as Uniform;
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nuniform vec4 sinkBoxes[${SINK_BOXES}];`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nfor (int i = 0; i < ${SINK_BOXES}; i++) if (all(greaterThanEqual(position.xy, sinkBoxes[i].xy)) && all(lessThanEqual(position.xy, sinkBoxes[i].zw))) { transformed.z -= ${sinkM.toFixed(2)}; break; }`);
+  };
+  m.customProgramCacheKey = () => `${key}-sink`;
+}

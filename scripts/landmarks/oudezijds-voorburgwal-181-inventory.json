@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "oudezijds-voorburgwal-181",
+ "pand": "0363100012171240",
+ "brief": "scripts/landmarks/oudezijds-voorburgwal-181-brief.md",
+ "signature": [
+  "corner",
+  "cornice",
+  "strips"
+ ],
+ "walls": [
+  {
+   "tag": "w01-308",
+   "bearing": 308,
+   "lengthM": 6.6,
+   "centre": [
+    4.89601,
+    52.3717105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02249",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "white rounded corner with bent windows over a round iron balcony",
+     "approxSizeM": [
+      2,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02245",
+     "how": "roundCorner"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep white cornice on brackets that follows the corner, with a round dormer",
+     "approxSizeM": [
+      14,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02245",
+     "how": "entablature, dormer"
+    },
+    {
+     "id": "strips",
+     "kind": "other",
+     "where": "strips of white cut stone in brown brick",
+     "approxSizeM": [
+      0.4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02245",
+     "how": "slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-33",
+   "bearing": 33,
+   "lengthM": 5.8,
+   "centre": [
+    4.8961045,
+    52.371723
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

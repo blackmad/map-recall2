@@ -1,0 +1,107 @@
+{"street": "Palestrinastraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-30_11-08-35_00969", "at": [4.8754793, 52.3560256], "items": [
+  [137,"shrub-wall",{"scale":0.4}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00971", "at": [4.8756161, 52.3560591], "items": [
+  [318,"shrub-wall",{"scale":0.9}],
+  [330,"shrub-wall",{"scale":0.9}],
+  [341,"shrub-wall",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00974", "at": [4.8758179, 52.3561131], "items": [
+  [157,"pot-flowers",{"scale":0.7}],
+  [163,"pot-flowers",{"scale":0.8}],
+  [168,"pot-flowers",{"scale":0.8}],
+  [323,"climber-up",{"scale":0.9}],
+  [332,"bench"]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00976", "at": [4.8759517, 52.3561482], "items": [
+  [14,"climber-up"],
+  [116,"shrub-wall",{"scale":0.7}],
+  [120,"climber",{"scale":0.9}],
+  [129,"climber-up",{"scale":0.6}],
+  [130,"shrub-wall",{"scale":0.4}],
+  [150,"shrub-wall",{"scale":0.8}],
+  [318,"climber-up",{"scale":1.2}],
+  [320,"bench"],
+  [331,"pot-conifer"]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00979", "at": [4.8761538, 52.3562008], "items": [
+  [120,"pot-flowers"],
+  [178,"pot-tree",{"scale":0.8}],
+  [189,"pot-tree",{"scale":0.7}],
+  [299,"climber-rose",{"scale":0.9}],
+  [314,"climber",{"scale":0.8}],
+  [328,"shrub-tall"],
+  [343,"bench"],
+  [352,"climber-up",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00981", "at": [4.8762877, 52.3562381], "items": [
+  [0,"shrub-tall"],
+  [129,"shrub-wall",{"scale":0.8}],
+  [149,"shrub-tall"],
+  [150,"climber-up",{"scale":0.7}],
+  [188,"shrub-tall",{"scale":0.8}],
+  [315,"pot-flowers",{"scale":0.9}],
+  [329,"pot-tree",{"scale":1.1}],
+  [349,"climber-rose"]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00983", "at": [4.8764234, 52.3562754], "items": [
+  [126,"shrub-tall",{"scale":1.3}],
+  [134,"shrub-wall"],
+  [146,"shrub-tall",{"scale":1.1}],
+  [164,"pot-flowers"],
+  [170,"shrub-wall",{"scale":0.8}],
+  [176,"climber",{"scale":0.7}],
+  [333,"climber-up",{"scale":1.3}],
+  [334,"shrub-wall",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00986", "at": [4.8766277, 52.3563273], "items": [
+  [17,"climber",{"scale":0.9}],
+  [134,"climber",{"scale":0.8}],
+  [152,"shrub-wall",{"scale":0.6}],
+  [165,"climber"],
+  [181,"climber",{"scale":1.1}],
+  [330,"climber",{"scale":0.8}],
+  [349,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00988", "at": [4.8767616, 52.3563618], "items": [
+  [8,"shrub-tall"],
+  [167,"climber",{"scale":0.9}],
+  [190,"climber",{"scale":0.9}],
+  [304,"shrub-tall",{"scale":1.2}],
+  [315,"shrub-wall",{"scale":0.5}],
+  [330,"shrub-wall",{"scale":0.5}],
+  [353,"shrub-tall",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00991", "at": [4.8769613, 52.3564163], "items": [
+  [168,"climber-up",{"scale":1.4}],
+  [180,"climber-up",{"scale":1.5}],
+  [193,"climber-up",{"scale":1.5}],
+  [297,"shrub-wall",{"scale":0.6}],
+  [303,"shrub-wall"],
+  [309,"climber-up",{"scale":0.9}],
+  [339,"shrub-tall",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00993", "at": [4.8770953, 52.3564513], "items": [
+  [121,"shrub-tall",{"scale":0.7}],
+  [131,"shrub-tall",{"scale":0.8}],
+  [162,"shrub-wall",{"scale":1.1}],
+  [178,"shrub-wall",{"scale":0.7}],
+  [187,"shrub-wall",{"scale":0.7}],
+  [316,"shrub-tall",{"scale":1.1}],
+  [324,"shrub-wall",{"scale":0.9}],
+  [336,"shrub-wall"],
+  [346,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00995", "at": [4.8772298, 52.3564864], "items": [
+  [127,"shrub-tall",{"scale":0.8}],
+  [141,"shrub-wall",{"scale":0.9}],
+  [156,"shrub-tall",{"scale":0.8}],
+  [310,"scooter"]
+ ]},
+ {"id": "recording_2025-07-30_11-08-35_00998", "at": [4.8774316, 52.3565379], "items": [
+  [145,"shrub-tall"],
+  [155,"shrub-big",{"scale":0.8}],
+  [178,"shrub-tall",{"scale":1.3}]
+ ]}
+]}

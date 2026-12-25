@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { readBagBuildings, type BagBuilding, type CityJson } from './bag3dCityJson.js';
-import { mergeFaces, polygonAreaM2, splitTowerPodium, towerFeatureId, towerTileFeature, TOWER_MIN_AREA_M2, TOWER_WHOLE_SHARE, type RdPolygon } from './towerPodium.js';
+import { wallTopHeightM } from './threeBuildingMesh';
+import { towersOnWalls, mergeFaces, polygonAreaM2, splitTowerPodium, towerFeatureId, towerTileFeature, TOWER_MIN_AREA_M2, TOWER_WHOLE_SHARE, type RdPolygon } from './towerPodium.js';
 
 // 3DBAG v20250903, cut to LoD0 + LoD1.3 (scratch cutter recorded in the fixture's metadata).
 const city = JSON.parse(readFileSync(new URL('./fixtures/tower-podium-3dbag.json', import.meta.url), 'utf8')) as CityJson;
@@ -99,4 +100,20 @@ test('a tower wears its pand\'s display identity (same citywide wall and roof pr
   assert.equal(t.sideColour, a.sideColour);
   assert.equal(t.roofColour, a.roofColour);
   assert.equal(t.id, 'tower:NL.IMBAG.Pand.0363100012148630', 'the tile id stays the tower\'s own');
+});
+
+test('towersOnWalls: a tower reaches down to the eaves of a pitched podium, and only then', () => {
+  // Eikenplein 2-22: the podium's walls stop at 11.64 m, the tiles start its tower at 15.84 m.
+  const id = 'NL.IMBAG.Pand.0363100012236913', tower = { properties: { id: `tower:${id}`, pand: id, minHeight: 15.84, height: 26.3 } };
+  const podium = (more: Record<string, unknown>) => ({ properties: { id, height: 15.84, ...more } });
+  const at = (features: { properties: Record<string, unknown> }[], context: { properties: Record<string, unknown> }[] = []) =>
+    towersOnWalls(features, context, wallTopHeightM).find(f => String(f.properties.id).startsWith('tower:'))!.properties.minHeight;
+  const hipped = podium({ roofShape: 'hipped', roofPlanned: true, roofEavesHeightM: 11.64 });
+  assert.equal(at([hipped, tower]), 11.64);
+  assert.equal(at([tower], [hipped]), 11.64, 'the podium is in the next chunk');
+  assert.equal(at([podium({}), tower]), 15.84, 'flat');
+  assert.equal(at([podium({ roofShape: 'parapet', roofPlanned: true, roofEavesHeightM: 14.9 }), tower]), 15.84, 'the parapet closes it');
+  assert.equal(at([tower]), 15.84);
+  const none = [hipped];
+  assert.equal(towersOnWalls(none, [], wallTopHeightM), none);
 });

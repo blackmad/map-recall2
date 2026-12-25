@@ -1,0 +1,18 @@
+{
+ "pair": "wn-road-edges-uitdammerdijk",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the asphalt meets the grass directly in 2 as in the photo; 1 has raised pale kerbs that do not exist, the right one standing off the road edge",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "dd8df113eff542ee96fa74144cdb6e5719770e66",
+   "after": "8619ed2fa20cbeef4248e28d9847e543b1c39f63"
+  }
+ ],
+ "answer": "02 2 broken: 1 the asphalt meets the grass directly in 2 as in the photo; 1 has raised pale kerbs that do not exist, the right one standing off the road edge"
+}
