@@ -1,0 +1,98 @@
+/*
+ * One look for every page listed under Tools on What's New (src/canalRecall/toolPages/list.ts). A page keeps its own
+ * layout; this sheet, linked after the page's own styles, gives all of them the same paper, letters, bar, cards,
+ * buttons and fields. `html.tool` is set by js/tool-page.bundle.js. Colours come from css/enamel.css.
+ */
+html.tool {
+  color-scheme: light;
+  /* The names the pages already use for their colours. */
+  --bg: var(--day-paper); --page: var(--day-paper); --paper: var(--day-paper); --ground: var(--day-paper);
+  --card: var(--day-paper-raised); --panel: var(--day-paper-raised); --raised: var(--day-paper-raised); --field: var(--day-paper-raised);
+  --chip: var(--day-paper-sunk); --sunk: var(--day-paper-sunk);
+  --ink: var(--day-ink); --mut: var(--day-ink-muted); --muted: var(--day-ink-muted); --line: var(--day-line);
+  --accent: var(--day-accent-ink); --link: var(--day-accent-ink);
+  --tool-bar: 48px; --tool-side: clamp(16px, 2.5vw, 32px);
+}
+html.tool body { background: var(--day-paper); color: var(--day-ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* ---- The bar ---- */
+html.tool .tool-bar {
+  position: relative; z-index: 90; box-sizing: border-box; display: flex; align-items: center; gap: 4px;
+  flex-wrap: nowrap; height: var(--tool-bar); max-width: none; margin: 0; padding: 0 var(--tool-side);
+  background: var(--day-paper-raised); border-bottom: 1px solid var(--day-line); color: var(--day-ink);
+}
+html.tool .tool-bar a {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 10px; border-radius: 6px;
+  color: var(--day-ink-muted); font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; white-space: nowrap;
+}
+html.tool .tool-bar .tool-home { margin: 0 auto 0 -10px; color: var(--day-ink); font: 700 20px/1 var(--font-plaque); }
+html.tool .tool-bar .tool-play { color: var(--day-accent-ink); font-weight: 600; margin-right: -10px; }
+@media (hover: hover) { html.tool .tool-bar a:hover { color: var(--day-ink); text-decoration: underline; text-underline-offset: 4px; } }
+@media (max-width: 420px) { html.tool .tool-bar .tool-wide { display: none; } }
+
+/* ---- Title and what the page is for ---- */
+html.tool h1 {
+  margin: 0 0 6px; color: var(--day-ink); font: 700 clamp(28px, 4vw, 40px)/1.08 var(--font-plaque);
+  letter-spacing: 0; text-transform: none; text-wrap: balance;
+}
+html.tool h2 { font-family: var(--font-plaque); font-weight: 700; letter-spacing: 0; text-transform: none; }
+html.tool .tool-lede { max-width: 64ch; margin: 0 0 14px; color: var(--day-ink-muted); font-size: 15.5px; line-height: 1.5; }
+html.tool .tool-head, html.tool .tool-main {
+  box-sizing: border-box; width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto;
+  padding-left: var(--tool-side); padding-right: var(--tool-side);
+}
+html.tool .tool-head { padding-top: 26px; padding-bottom: 0; background: none; border: 0; }
+
+html.tool .tool-lede a { color: var(--day-accent-ink); text-underline-offset: 3px; }
+
+/* ---- Cards ---- */
+html.tool h3 { letter-spacing: 0; text-transform: none; }
+html.tool .tool-main article h2 { font-size: 20px; line-height: 1.15; }
+html.tool .tool-main article, html.tool .tool-surface {
+  border: 1px solid var(--day-line); border-radius: 10px; background: var(--day-paper-raised); box-shadow: none;
+}
+
+/* ---- Fields and buttons ---- */
+html.tool :is(select, input[type=search], input[type=text], input[type=number], textarea) {
+  border: 1px solid var(--day-line-strong); border-radius: 6px; background: var(--day-paper-raised); color: var(--day-ink); font-family: inherit;
+}
+html.tool :is(input[type=range], input[type=checkbox], input[type=radio]) { accent-color: var(--day-accent); }
+html.tool .tool-button, html.tool .tool-buttons :is(button, .file) {
+  box-sizing: border-box; min-height: 36px; padding: 5px 12px; border: 1px solid var(--day-line-strong); border-radius: 6px;
+  background: var(--day-paper-raised); color: var(--day-ink); font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer;
+}
+@media (hover: hover) { html.tool .tool-button:hover, html.tool .tool-buttons :is(button, .file):hover { background: var(--day-paper-sunk); } }
+/* The choice that is on: copper, never the blue of a place name. */
+html.tool :is(.tool-buttons button:is(.active, [aria-pressed=true], [aria-selected=true]), .seg button[aria-pressed=true], .tool-button[aria-pressed=true]) {
+  background: var(--day-accent-soft); border-color: var(--day-accent); color: var(--day-accent-ink);
+}
+html.tool .seg { border: 1px solid var(--day-line-strong); border-radius: 6px; background: var(--day-paper-raised); }
+html.tool .seg button { min-height: 36px; font-weight: 600; }
+html.tool :is(a, button, select, input, textarea, summary):focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
+html.tool :is(select, input[type=search], input[type=text], input[type=number]) { min-height: 36px; }
+@media (pointer: coarse) {
+  html.tool :is(select, input[type=search], input[type=text], input[type=number], textarea) { font-size: 16px; }
+  html.tool :is(select, input[type=search], input[type=text], input[type=number], .tool-button, .tool-buttons button, .tool-buttons .file, .seg button) { min-height: 44px; }
+}
+html.tool fieldset { border: 1px solid var(--day-line); border-radius: 10px; }
+html.tool legend { color: var(--day-ink-muted); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* ---- The list on What's New ---- */
+.tool-group { margin: 22px 0 10px; color: var(--day-ink-muted); font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tool-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+.tool-card {
+  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--day-line); border-radius: 10px;
+  background: var(--day-paper-raised); color: var(--day-ink); text-decoration: none; padding-bottom: 12px;
+}
+.tool-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 10px; background: var(--day-paper-sunk); }
+.tool-card b { padding: 0 14px; font: 700 20px/1.15 var(--font-plaque); }
+.tool-card span { padding: 3px 14px 0; color: var(--day-ink-muted); font-size: 13.5px; line-height: 1.4; }
+@media (hover: hover) { .tool-card:hover { border-color: var(--day-accent); } .tool-card:hover b { text-decoration: underline; text-underline-offset: 3px; } }
+.tool-card:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .tool-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 0; min-height: 84px; }
+  .tool-card img { grid-row: 1 / 3; height: 100%; aspect-ratio: auto; margin: 0; }
+  .tool-card b { padding: 10px 12px 0; } .tool-card span { padding: 2px 12px 10px; }
+}
+/* The filter bar of What's New sticks to the top. */
+#tools { scroll-margin-top: 64px; }

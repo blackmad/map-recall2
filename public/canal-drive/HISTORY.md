@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## 2026-12-26: Every tool page on What's New, in one look
+
+- David: "room shuffler (and other generative previewers) should be in the tools here [What's New] - also we should make those tools look and feel consistent".
+- `src/canalRecall/toolPages/list.ts` is the one list. The Tools section and the row of names on What's New are drawn from it, and so is the bar on top of
+  each page (`js/tool-page.bundle.js`, first in the body). `css/tool-page.css` comes after a page's own styles and gives it the paper, letters, cards, buttons
+  and fields; the page keeps its layout. Card pictures: `tools/<page>.jpg` in the screenshots repository.
+- A new page in `public/canal-drive` must go in that list or in `LEFT_OUT` with a reason (`toolPages.test.ts`). Left out: trials the game has replaced, review and
+  measuring work, and pages whose files are not on the site. `allotment-houses-demo` stops with an error since the ride got its own map.
+- **Trees were black:** a tree's scene has no light of its own since the shared frame carries it, so the page adds some.
+- **Parks were plain blue:** `SharedFrame` drew the sky gradient over the whole MapLibre canvas. It now does that only for a host, whose canvas is its own.
+
 ## 2026-12-25: The phone test sends its own results
 
 - David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):

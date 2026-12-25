@@ -240,7 +240,9 @@ export class SharedFrame {
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
     if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
-    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    // Only for a host, whose canvas is this frame's alone: on a MapLibre map the gradient fills the screen and hid the
+    // map under it (the Parks page was trees on plain blue, 2026-12-25). There `attach` sets the map's own sky.
+    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view

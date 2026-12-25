@@ -3,6 +3,67 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "All the tools in one place, in one look",
+      "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-tool-pages-trees-before.jpg",
+          "alt": "Crowns drawn as black shapes",
+          "caption": "Trees — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.42,
+              0.96,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-trees-after.jpg",
+          "alt": "Green crowns, under the shared bar",
+          "caption": "Trees — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-house-before.jpg",
+          "alt": "The old green and brown controls",
+          "caption": "House playground — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.27,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-house-after.jpg",
+          "alt": "The same controls in the shared look",
+          "caption": "House playground — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-queue-before.jpg",
+          "alt": "The page before, without a bar",
+          "caption": "Building queue — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-queue-after.jpg",
+          "alt": "The page in the shared look",
+          "caption": "Building queue — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [
