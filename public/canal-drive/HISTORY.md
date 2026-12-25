@@ -11,8 +11,9 @@
   about 76 with rows of bars up to 5.5 cm wide on a wall.
 - **Tried first and dropped:** fading the ribs out below two pixels. It hid the rings, and the ribs with them; on a sharp screen the half-faded ribs turned to dots.
 - **Test:** `contact-ao-ribs.spec.ts` draws an all-white ribbed hall at three distances and two sharpnesses. Its darkest patch was 87 to 95 % bright, now 98.7 % or more. It
-  runs with the boot smoke test. **Not timed on a Mac:** the pass reads four to
-  eight more depths per small pixel. `scripts/perf/contact-shade-ab.mjs` times it with and without; `?wallRelief=0` turns it off.
+  runs with the boot smoke test. `?wallRelief=0` turns the rule off.
+- **Cost on David's M4 Pro**, 2880 x 1800, `scripts/perf/contact-shade-ab.mjs`, two runs at three places, 240 frames each way: the shade's median 4.3 to 5.8 ms before,
+  between 0.015 less and 0.066 ms more after. Whole frames: no direction (-1.2 to +0.2 ms). The Mac was busy (load 8 to 84), but both kinds alternate frame by frame.
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
