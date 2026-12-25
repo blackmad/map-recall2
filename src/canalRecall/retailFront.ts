@@ -646,6 +646,12 @@ export type RetailFrontInput = {
    *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
    *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
   sillM?: number;
+  /** Live retail in an opening taller than any front (over 4.6 m; Cartier, P.C. Hooftstraat 132: 5.4 m): the lights over the
+   *  transom run up to its lintel, with rails. Else the empty model showed over the board. */
+  tall?: boolean;
+  /** Live retail in an open bay: a strip in the frame's colour behind the lintel, seen only where the model's opening stands
+   *  higher over the street than its record says (Gallery 3, Bilderdijkstraat: a 0.3 m black slit over the board). */
+  bayHead?: boolean;
   /** Live retail beside a sign bay (retailBays/signBay.ts): the sign stands in the building's own slot (heights over this
    *  front's base), so the front draws no fascia board, awning or blade and its glass runs up to a plain head. */
   signBay?: SignBayIn;
@@ -1338,6 +1344,16 @@ export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boole
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
 
+/** A template front fills a storey up to this height (m); a `tall` one up to the second. */
+export const FRONT_MAX_M = 4.6;
+const BAY_HEAD = { backM: 0.05, upM: 0.5 };
+const TALL_FRONT_MAX_M = 9, LIGHT_MAX_M = 1.6;
+/** Rails across a tall front's lights: no pane is made that high. */
+function lightRails(b: Builder, a0: number, a1: number, z0: number, z1: number, frame: string): void {
+  const n = Math.ceil((z1 - z0) / LIGHT_MAX_M);
+  for (let k = 1; k < n; k++) { const z = z0 + (z1 - z0) * k / n; b.slab(a0, a1, 0.01, FRONT.frameOutM - 0.03, z - FRONT.mullionM / 2, z + FRONT.mullionM / 2, frame, 'bottom'); }
+}
+
 /** Lane storefront-20261217 (front-fit audit): the top of the face a front must cover on its wall, the fascia's top
  *  (template fronts), the historic pui's top, or none for a board alone over a model. */
 export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>, base: number, groundM: number): number {
@@ -1419,7 +1435,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
   // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
-  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
+  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), input.tall ? TALL_FRONT_MAX_M : FRONT_MAX_M);
   const slot = input.signBay;
   const top = base + (slot ? groundM - SIGN_BAY.headGapM : effGroundM - FRONT.fasciaGapM), bottom = top - (slot ? SIGN_BAY.headM : FRONT.fasciaM);
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
@@ -1486,6 +1502,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
     b.slab(p0, p1, 0.01, boardOut - 0.02, puiTop, bottom, frame, 'bottom');
   }
+  if (input.bayHead) b.panel(s0, s1, -BAY_HEAD.backM, top, top + BAY_HEAD.upM, shadeHex(frame, 0.85));
   // Lane r25-d: a span member letters the board only where shopSpan.ts puts the whole run's middle.
   const word = input.span?.word === null ? undefined : input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);
   let [w0, w1] = input.span?.word ?? [s0, s1];
@@ -1564,6 +1581,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (door && puiTop - head > 0.25) {
     b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
+    if (input.tall) lightRails(b, door.a0, door.a1, head + FRONT.transomM, puiTop, frame);
   } else if (door && puiTop - head > 0.01) {
     // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
@@ -1627,6 +1645,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     if (hasLights) {
       b.slab(c0, c1, 0.01, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
       b.panel(c0, c1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
+      if (input.tall) lightRails(b, c0, c1, head + FRONT.transomM, puiTop, frame);
     } else if (puiTop - head > 0.01) {
       // Close narrow strip between window head and fascia bead so raw host brick never bleeds through.
       b.slab(c0, c1, 0.01, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');

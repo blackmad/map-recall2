@@ -8,6 +8,7 @@ import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
 import { BAY_MERGE_GAP_M, collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
+import { shopCellFillTris } from '../retailFront.js';
 
 const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
 const slot = (o: Partial<RoomSlot> = {}): RoomSlot => ({ id: 'a', key: 'x', trade: 'shoes', seed: 'a', e: { x0: 10, y0: 5, ux: 1, uy: 0, nx: 0, ny: -1 }, c0: 0, c1: 2, r0: 0, r1: 2, z0: 0, z1: 2.6, depth: 4, sill: 0.4, ...o });
@@ -99,4 +100,14 @@ test('a hand-made building: one room behind a shop\'s bays however wide the pier
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.4) })]).length, 2, 'a wall further back is another front');
   // HEMA, Ferdinand Bolstraat 93: windows either side of its own entrances, which stand 1.5 m back. A room past them would hang in the porch.
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.5) }), at(8, 12)]).length, 3);
+});
+
+test('a painted cell\'s window shallow at one end still gets its room (The Barberhood; 129 of 135 flat windows in the centre)', () => {
+  const g = globalThis as { __canalRecallRoomKit?: boolean }, before = g.__canalRecallRoomKit, e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  g.__canalRecallRoomKit = true;
+  try {
+    const roomDepthM = (a: number) => a < 0.6 ? 0.3 : 4.5, ask = (extra: object) => collectSlots(() => shopCellFillTris({ template: 'shoes', seed: 'p', roomTier: 'walls', ...extra } as never, e, 0, 6, 0, 0.5, 2.6, 0, undefined, 0.3)).slots.length;
+    assert.equal(ask({ roomDepthM }), 1);
+    assert.equal(ask({}), 0, 'without the depths along the glass it reads as shallow all along');
+  } finally { g.__canalRecallRoomKit = before; }
 });
