@@ -1,5 +1,5 @@
 {
-  "toolchain": "3c3be0d26571aeff15777484bf6accaab07820f0594147987826edbbb6a333d9",
+  "toolchain": "e8f333720754eac69f68fb11881e1b4db6135cca13f586e401c32dd7ed92743b",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -402,7 +402,7 @@
     "gerard-dou-synagogue": "c218d044430affd6d4565a859a59d9024a756bbb0a35c2cbe76a33eea4555c27",
     "gerechtshof-ijdok": "092126496b471c627b0191f60850b921b7054a97c25ee0456c3568c53fcdba95",
     "gerrit-rietveld-academie": "45b8fb8df54b18a8da4c06a9167b1ad1dd2efd363e0a51f0d9b4f3554f6adcdc",
-    "gerrit-van-der-veenstraat-57": "7639f372fcf9d37ed24197c6c619bee45e2d06e7df59563e617e3f639d72b22d",
+    "gerrit-van-der-veenstraat-57": "180d0af2171b796e1eebd561f552feff572678be73a658127bc65dbb4ec0e3be",
     "graansilo-korthals-altes": "e2fb2356c90b931c50429948760334c6a3e6b5e3339d5733ae8583886c7fc812",
     "grasweg-116": "0666658f3bc172fb6707ced7f787dfb3a777619a71f03a591b5b939cace35303",
     "gratama-apollolaan": "c79fb778c0846c297d5bdc87b7e0c38a131d904f59a12a6b9704871b75f78246",
