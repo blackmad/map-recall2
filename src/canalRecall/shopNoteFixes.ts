@@ -167,6 +167,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'clercq-rest', place: 'De Clercqstraat 13 (wasserette)', pand: P('012164219'), why: 'panorama mid-2025 (read by the block thread): a wasserette; TER BEEN & VAN came from an estate agent listed at 23', row: { template: 'laundry', word: '' } },
   { note: 'clercq-rest', place: 'De Clercqstraat 15 (Michel de Letter)', pand: P('012165505'), why: 'panorama mid-2025 (read by the block thread): Michel de Letter', row: { template: 'famGoods', word: 'MICHEL DE LETTER' } },
   { note: 'clercq-rest', place: 'De Clercqstraat 17 (closed)', pand: P('012152830'), why: 'panorama mid-2025 (read by the block thread): closed', row: { template: 'vacant', word: '' } },
+  { note: 'ca76dd0d', place: 'Ferdinand Bolstraat 90 (The Health House)', pand: P('012236333'), why: 'street photo 2025: THE HEALTH HOUSE (vitamins and supplements) on the corner; Suunsu is next door at 88 only', row: { template: 'drugstore', word: 'THE HEALTH HOUSE' } },
   { note: 'big-stores-20261222d', place: 'Waterlooplein 129-131 / Jodenbreestraat 96', pand: P('012171991'), why: "Ekoplaza (131) and Screaming Beans (129, square and round the corner) are lettered on the panoramas of 2025-06-19, Kruidvat along the whole Jodenbreestraat front on those of 2025-01-08 and 2025-06-17; opening-hours listings of December 2026 still hold Ekoplaza and Kruidvat there. Stretches as measured; the flats' porch and the cash machines left out",
     row: { template: 'supermarket', word: '@ekoplaza', at: [4.902283, 52.368496] },
     layout: [

@@ -357,8 +357,9 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   const aHex = spec.awningHex ?? frame, aZ = openTop + 0.05, aLetters = spec.awningText?.letters ?? contrast(aHex);
   const awningAt = (ax0: number, ax1: number, label?: string) => { switch (spec.awning ?? 'none') {
     case 'flat':
-      extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.5, aZ - 0.5], [1.5, aZ - 0.75]], hex: aHex });
-      if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.72, aZ - 0.53).map(r => ({ ...r, out0: 1.5, out1: 1.515, hex: aLetters, face: true })));
+      // Kept shallow, so the glass under it still shows (note 9d50c356: "awning too low, heavy, no name").
+      extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.15, aZ - 0.3], [1.15, aZ - 0.56]], hex: aHex });
+      if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.52, aZ - 0.34).map(r => ({ ...r, out0: 1.15, out1: 1.165, hex: aLetters, face: true })));
       break;
     case 'box':
       // A shallow box with a lettered front face, level with the wall line above the glass.
@@ -385,8 +386,10 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
       break;
     }
   } };
+  // The name on the glass hangs behind the awning's drop: a front with no board says it on the drop instead.
+  const mute = !signText && !spec.awningText && !spec.banner?.text && !(spec.signs ?? []).some(q => q.z[1] > aZ + 0.1) ? spec.name.toUpperCase() : undefined;
   if (spec.awningSegments) for (const seg of spec.awningSegments) awningAt(Math.max(x0, seg.x[0] + sh), Math.min(x1, seg.x[1] + sh), seg.text);
-  else awningAt(...(spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] as const : [x0 + 0.1, x1 - 0.1] as const), spec.awningText?.text);
+  else awningAt(...(spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] as const : [x0 + 0.1, x1 - 0.1] as const), spec.awningText?.text ?? mute);
   // Projecting sign at the end away from the door.
   const sAt = (spec.signAt ?? (door === 'right' ? 'left' : 'right')) === 'left' ? x0 + 0.25 : x1 - 0.25, sHex = spec.signHex ?? (fascia ?? frame);
   switch (spec.sign ?? 'none') {

@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Shops with room to breathe, guitars, and a hotel lobby (2026-12-23)
+
+- **Why:** David: "store interiors look really good, but in general are a bit too crowded", d5772669 (dentist crowded), fa27c71f ("toooo many busts"), 9d50c356 (low, heavy,
+  nameless awning), b155bb16 (Hotel V's flat windows), 047f98e1 (Club Media sells cannabis), f2f22218 (a phone company is no case shop), 650f2ad0 (Etos decals), ca76dd0d
+  (ladder in the skincare shop), 0e9cbce2 (Akhi 'n Friends too long and repeating), and "do we have a guitar shop interior, btw?".
+- **Density:** `roomKit/density.ts` `FILL` is one number per trade: the share of wall places and floor pieces that hold goods; the others get a bare wall, a picture or a plant.
+  One counter per room. Triangles in the window view: jeweller 60,352 to 18,532, beauty salon 61,217 to 27,153, deli 65,195 to 44,293, coffee bar 41,633 to 31,502.
+- **New rooms:** guitars, instruments, pianos (26 shops), telecom (phone companies; repairers and case shops keep `phone`), and a coffeeshop with its own counter.
+- **Width:** `scripts/retail-ground/settle-extents.ts` with `shopFit.ts`. Four shops over two houses that the register knows as one house wide are cut (of 94), two empty halves
+  are closed, and 535 shops in a building with other shop addresses stop at their own width (`reach`, from the building's area shared by its shop addresses); the
+  rest of the front is house wall. Run it after any rebuild of `shop-templates.json`; a second run changes nothing.
+- **Awnings:** 60 flat awnings are shallower; 35 of them had no name anywhere, and an awning now carries the name when the board has none.
+- **Hotel V:** a lobby in the model and four live bays (`hotel-v-frederiksplein-retail-bays.json`). An ordinary hotel keeps plain house windows, as before.
+- The corner beside Suunsu is The Health House (street photo 2025).
 ## HEMA on the Ferdinand Bolstraat, two blocks on the Bos en Lommerweg (2026-12-23)
 
 - **Ferdinand Bolstraat 93** (0363100012233666, 1938, `ferdinand-bolstraat-93-builder.ts`): the canopy curves round the cut-off corner. Its depth comes

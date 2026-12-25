@@ -514,7 +514,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const parts = template ? chainFrontParts(chainKey, template[0], { pand: id }) : undefined, retailChain = parts?.retailChain, chainWord = parts?.chainWord;
   // Live retail in custom buildings (`?retailBays=1`, shopfronts.ts stamps it only then): the covering model's open bays.
   if (Array.isArray(p.retailBays) && p.retailBays.length) building.retailBays = p.retailBays as NonNullable<typeof building.retailBays>;
-  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0])
+  // A hotel keeps its house's own ground storey (hotelFront.ts), unless its model opens windows onto the lobby (note b155bb16).
+  const plainHotel = !!template && hotelPlainSkips(template[0]) && !building.retailBays;
+  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !plainHotel
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
     // Lane retail-r2 (`?chainBoard=0` off, retailChainBoards.ts): a chain whose board was measured in a colour its table
@@ -529,6 +531,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // Lane r25-h (spanDoors.ts; the decorator stamps these only with `?spanDoors` / `?spanEven` on).
       ...(isSpan(p.shopSpan) && Array.isArray(p.shopSpanDoor) && isSpan(p.shopSpanDoor.slice(0, 4)) ? { spanDoor: { at: p.shopSpanDoor.slice(0, 4) as [number, number, number, number], ...(typeof p.shopSpanDoor[4] === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanDoor[4]) ? { hex: p.shopSpanDoor[4] } : {}) } } : {}),
       // homeDoors.ts (the decorator stamps it only with `?homeDoors` on).
+      ...(typeof p.shopReach === 'number' ? { reachM: p.shopReach } : {}),
       ...(Array.isArray(p.shopHomeDoors) && !isSpan(p.shopSpan) ? { homeDoors: (p.shopHomeDoors as unknown[]).flatMap(d => Array.isArray(d) && typeof d[0] === 'number' && typeof d[1] === 'number' ? [{ at: [d[0], d[1]] as [number, number], ...(d[2] === 2 ? { leaves: 2 as const } : {}), ...(typeof d[3] === 'string' && /^#[0-9a-f]{6}$/i.test(d[3]) ? { hex: d[3] } : {}), ...(HOME_PORCHES.includes(d[4] as HomePorch) ? { porch: d[4] as HomePorch } : {}) }] : []), ...(Array.isArray(p.shopHomeShopDoor) && p.shopHomeShopDoor.length === 2 && p.shopHomeShopDoor.every(Number.isFinite) ? { homeShopDoor: p.shopHomeShopDoor as [number, number] } : {}), ...(p.shopHomeWhole === 1 ? { homeWhole: true } : {}) } : {}),
       ...(isSpan(p.shopSpan) && typeof p.shopSpanGround === 'number' && p.shopSpanGround > 0 ? { spanGround: p.shopSpanGround } : {}),
       // Lane shop-host-fit (`?hostPui=1`): the pand's measured pui paint for its host front even when it reads dark or the
@@ -563,7 +566,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // businesses' shop cells with the primary shop's brand fascia colour (Kruidvat red over UNLIMITED).
       building.accentHex = (f.units?.length ?? 0) > 1 ? BLOCK_RUN_ACCENT : frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: (f.logo || f.brand || f.frameHex || f.neutral ? undefined : tradeScheme(f.template, building.id, f.word)?.fascia) ?? TEMPLATE_LOOKS[f.template].fascia });
     }
-  } else if (template && !redRow && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0]) && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
+  } else if (template && !redRow && (!p.frontCarrier || besideSpec) && !plainHotel && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,
     // with a neutral shop fill (retailFront.ts `neutral`) and its name lettered on a dark board.
     const gf = groundFloorOf(p.groundFloor), letters = retailLogoLayer();
