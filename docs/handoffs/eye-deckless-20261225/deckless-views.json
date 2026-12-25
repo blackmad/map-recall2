@@ -1,0 +1,603 @@
+{
+"build": "f4bb8272c",
+"places": [
+{
+"name": "v0994",
+"lat": 52.421364,
+"lng": 4.888422,
+"heading": 169,
+"street": "Molenaarsweg",
+"bridge": true,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 71030,
+"deckless": 286433
+}
+},
+{
+"name": "v0143",
+"lat": 52.314747,
+"lng": 4.950704,
+"heading": 61,
+"street": "Bijlmerdreef",
+"bridge": false,
+"faults": [
+"wrong",
+"steep",
+"deckless"
+],
+"px": {
+"wrong": 212,
+"steep": 77813,
+"deckless": 238762
+}
+},
+{
+"name": "v0792",
+"lat": 52.394604,
+"lng": 4.933739,
+"heading": 125,
+"street": "Nieuwe Purmerweg",
+"bridge": true,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 48781,
+"deckless": 239223
+}
+},
+{
+"name": "v0149",
+"lat": 52.311501,
+"lng": 4.939186,
+"heading": 154,
+"street": "",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 259227
+}
+},
+{
+"name": "v0765",
+"lat": 52.386339,
+"lng": 4.950106,
+"heading": 172,
+"street": "Monnikendammerweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 218106
+}
+},
+{
+"name": "v0660",
+"lat": 52.372461,
+"lng": 4.84179,
+"heading": 90,
+"street": "Jan van Galenstraat",
+"bridge": false,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 27515,
+"deckless": 188053
+}
+},
+{
+"name": "v0238",
+"lat": 52.338854,
+"lng": 4.828035,
+"heading": 359,
+"street": "",
+"bridge": false,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 12568,
+"deckless": 172241
+}
+},
+{
+"name": "v0599",
+"lat": 52.37052,
+"lng": 4.932812,
+"heading": 160,
+"street": "Keerwal",
+"bridge": false,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 48433,
+"deckless": 14173
+}
+},
+{
+"name": "v0611",
+"lat": 52.37753,
+"lng": 4.910277,
+"heading": 276,
+"street": "Piet Heinkade",
+"bridge": true,
+"faults": [
+"wrong",
+"deckless"
+],
+"px": {
+"wrong": 14506,
+"deckless": 20196
+}
+},
+{
+"name": "v0576",
+"lat": 52.365949,
+"lng": 4.95848,
+"heading": 260,
+"street": "Zuiderzeeweg",
+"bridge": true,
+"faults": [
+"wrong",
+"steep",
+"deckless"
+],
+"px": {
+"wrong": 988,
+"steep": 9240,
+"deckless": 22100
+}
+},
+{
+"name": "v0689",
+"lat": 52.389896,
+"lng": 4.770405,
+"heading": 125,
+"street": "Daveren",
+"bridge": false,
+"faults": [
+"wrong",
+"steep",
+"deckless"
+],
+"px": {
+"wrong": 255,
+"steep": 22971,
+"deckless": 5941
+}
+},
+{
+"name": "v0836",
+"lat": 52.391707,
+"lng": 4.82161,
+"heading": 270,
+"street": "Basisweg",
+"bridge": false,
+"faults": [
+"wrong",
+"hole",
+"deckless"
+],
+"px": {
+"wrong": 507,
+"hole": 25064,
+"deckless": 3138
+}
+},
+{
+"name": "v0240",
+"lat": 52.331572,
+"lng": 4.806298,
+"heading": 225,
+"street": "Oude Haagseweg",
+"bridge": true,
+"faults": [
+"hole",
+"deckless"
+],
+"px": {
+"hole": 331,
+"deckless": 26399
+}
+},
+{
+"name": "v0130",
+"lat": 52.318206,
+"lng": 4.970548,
+"heading": 151,
+"street": "Koppenburglaan",
+"bridge": false,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 13463,
+"deckless": 10954
+}
+},
+{
+"name": "v0363",
+"lat": 52.35653,
+"lng": 4.965021,
+"heading": 110,
+"street": "Westelijke Merwedekanaaldijk",
+"bridge": false,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 6538,
+"deckless": 4716
+}
+},
+{
+"name": "v0505",
+"lat": 52.361831,
+"lng": 4.843215,
+"heading": 270,
+"street": "",
+"bridge": false,
+"faults": [
+"wrong",
+"steep",
+"deckless"
+],
+"px": {
+"wrong": 973,
+"steep": 7700,
+"deckless": 1049
+}
+},
+{
+"name": "v0841",
+"lat": 52.392077,
+"lng": 4.818017,
+"heading": 91,
+"street": "Basisweg",
+"bridge": false,
+"faults": [
+"wrong",
+"deckless"
+],
+"px": {
+"wrong": 1297,
+"deckless": 7723
+}
+},
+{
+"name": "v0317",
+"lat": 52.34617,
+"lng": 4.926953,
+"heading": 56,
+"street": "Hugo de Vrieslaan",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 7045
+}
+},
+{
+"name": "v0079",
+"lat": 52.302874,
+"lng": 5.020964,
+"heading": 87,
+"street": "Provincialeweg",
+"bridge": true,
+"faults": [
+"steep",
+"deckless"
+],
+"px": {
+"steep": 4547,
+"deckless": 2120
+}
+},
+{
+"name": "v0929",
+"lat": 52.400545,
+"lng": 4.95733,
+"heading": 354,
+"street": "",
+"bridge": false,
+"faults": [
+"wrong",
+"deckless"
+],
+"px": {
+"wrong": 2670,
+"deckless": 3755
+}
+},
+{
+"name": "v0688",
+"lat": 52.391131,
+"lng": 4.779438,
+"heading": 0,
+"street": "Tijnmuiden",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 5479
+}
+},
+{
+"name": "v0157",
+"lat": 52.322032,
+"lng": 4.870571,
+"heading": 269,
+"street": "Kalfjeslaan",
+"bridge": false,
+"faults": [
+"wrong",
+"deckless"
+],
+"px": {
+"wrong": 2384,
+"deckless": 1782
+}
+},
+{
+"name": "v0575",
+"lat": 52.366036,
+"lng": 4.958819,
+"heading": 262,
+"street": "Zuiderzeeweg",
+"bridge": true,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 3147
+}
+},
+{
+"name": "v0711",
+"lat": 52.389724,
+"lng": 4.818629,
+"heading": 179,
+"street": "Seineweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 2241
+}
+},
+{
+"name": "v0914",
+"lat": 52.405777,
+"lng": 4.92266,
+"heading": 311,
+"street": "IJdoornlaan",
+"bridge": false,
+"faults": [
+"hole",
+"deckless"
+],
+"px": {
+"hole": 551,
+"deckless": 1503
+}
+},
+{
+"name": "v0907",
+"lat": 52.400608,
+"lng": 4.909615,
+"heading": 102,
+"street": "Metaalbewerkerweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 1923
+}
+},
+{
+"name": "v0993",
+"lat": 52.424179,
+"lng": 4.889038,
+"heading": 330,
+"street": "Zuideinde",
+"bridge": false,
+"faults": [
+"hole",
+"deckless"
+],
+"px": {
+"hole": 681,
+"deckless": 927
+}
+},
+{
+"name": "v0441",
+"lat": 52.351437,
+"lng": 4.834204,
+"heading": 89,
+"street": "Plesmanlaan",
+"bridge": false,
+"faults": [
+"wrong",
+"deckless"
+],
+"px": {
+"wrong": 264,
+"deckless": 1178
+}
+},
+{
+"name": "v0204",
+"lat": 52.335651,
+"lng": 4.913912,
+"heading": 337,
+"street": "",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 1324
+}
+},
+{
+"name": "v0607",
+"lat": 52.376568,
+"lng": 4.921902,
+"heading": 14,
+"street": "Jan Schaeferbrug",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 776
+}
+},
+{
+"name": "v0995",
+"lat": 52.421216,
+"lng": 4.884706,
+"heading": 76,
+"street": "Molenaarsweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 759
+}
+},
+{
+"name": "v0146",
+"lat": 52.311617,
+"lng": 4.934173,
+"heading": 235,
+"street": "Burgemeester Stramanweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 689
+}
+},
+{
+"name": "v0216",
+"lat": 52.338158,
+"lng": 4.891419,
+"heading": 4,
+"street": "Europaboulevard",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 513
+}
+},
+{
+"name": "v0158",
+"lat": 52.321971,
+"lng": 4.866994,
+"heading": 88,
+"street": "Kalfjeslaan",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 488
+}
+},
+{
+"name": "v0833",
+"lat": 52.390565,
+"lng": 4.836001,
+"heading": 355,
+"street": "Radarweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 482
+}
+},
+{
+"name": "v0341",
+"lat": 52.344459,
+"lng": 4.954676,
+"heading": 139,
+"street": "",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 480
+}
+},
+{
+"name": "v0840",
+"lat": 52.391613,
+"lng": 4.828,
+"heading": 90,
+"street": "Basisweg",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 388
+}
+},
+{
+"name": "v0128",
+"lat": 52.312864,
+"lng": 4.969522,
+"heading": 241,
+"street": "Karspeldreef",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 318
+}
+},
+{
+"name": "v0698",
+"lat": 52.380978,
+"lng": 4.806618,
+"heading": 178,
+"street": "Doctor H. Colijnstraat",
+"bridge": false,
+"faults": [
+"deckless"
+],
+"px": {
+"deckless": 303
+}
+}
+]
+}
