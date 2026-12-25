@@ -9,11 +9,11 @@ import { PLANT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
 import { grow, GROWN, grownTree, KINDS } from './grownTrees.ts';
 
-test('the small plants are on and the trees off unless the address says otherwise', () => {
-  assert.equal(freePlantsOn('trees', ''), false); assert.equal(freePlantsOn('fronts', ''), true);
-  for (const part of ['trees', 'fronts'] as const) { assert.equal(freePlantsOn(part, '?freePlants=all'), true); assert.equal(freePlantsOn(part, '?freePlants=0'), false); }
-  assert.equal(freePlantsOn('trees', '?freePlants=trees'), true); assert.equal(freePlantsOn('fronts', '?freePlants=trees'), false); assert.equal(freePlantsOn('fronts', '?freePlants=0'), false);
-  assert.equal(freePlantsOn('trees', '?freePlants=fronts'), false); assert.equal(freePlantsOn('fronts', '?freePlants=fronts'), true);
+test('small plants are on and trees off unless the address says otherwise; a touch device keeps its old bushes and hedges', () => {
+  const parts = ['trees', 'boxes', 'beds'] as const, on = (search: string, touch = false) => parts.filter(p => freePlantsOn(p, search, { matchMedia: () => ({ matches: touch }) })).join();
+  assert.equal(on(''), 'boxes,beds'); assert.equal(on('', true), 'boxes'); assert.equal(on('?x=1&y=2', true), 'boxes');
+  assert.equal(on('?freePlants=all', true), 'trees,boxes,beds'); assert.equal(on('?freePlants=fronts', true), 'boxes,beds'); assert.equal(on('?freePlants=0'), '');
+  for (const p of parts) assert.equal(on(`?freePlants=${p}`), p);
 });
 test('a pack comes back as it went in', () => {
   const m = decodePack(encodePack(new Map([['a', { positions: [0, 0, 0, 2, 0, 0, 0, -1, 3], normals: [0, 0, 1, 0, 0, 1, 1, 0, 0], colours: [0, 1, 2, 1, 1, 1, 0.5, 0.5, 0.5], bark: [1, 0, 0], uvs: [0, 0, 1, 0.5, 0.25, 1], index: [2, 1, 0] }]]))).get('a')!;

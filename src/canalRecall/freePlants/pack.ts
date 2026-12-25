@@ -1,16 +1,20 @@
 /**
- * The free plant models. The small plants (`fronts`: bushes, hedges, climbers, pots, window boxes) are on since 2026-12-25.
+ * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes and boats' pots)
+ * everywhere, `beds` (bushes, hedges, climbers, flower beds) not on a touch device, where nobody has timed them on a real phone.
  * The grown trees are off: beside the Sarphatipark all of them together cost David's Mac 3.2 ms a frame (HISTORY).
- * `?freePlants=all` draws both, `=trees` or `=fronts` one half, `=0` none.
+ * `?freePlants=all` draws everything, `=trees`, `=boxes` or `=beds` one part, `=fronts` boxes and beds, `=0` none.
  * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
  * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
  */
 export const FREE_PLANTS_EXTRACT = 'free-plants-v1';
-export type PlantPart = 'trees' | 'fronts';
+export type PlantPart = 'trees' | 'boxes' | 'beds';
 export function freePlantsOn(part: PlantPart, search?: string, g: any = globalThis): boolean {
   let v: string | null = null;
   try { v = new URLSearchParams(search ?? g.location?.search ?? '').get('freePlants'); } catch { /* no page */ }
-  return v === 'all' || v === part || part === 'fronts' && v !== '0' && v !== 'trees';
+  if (v === 'all' || v === part) return true;
+  if (v === 'fronts') return part !== 'trees';
+  if (v === '0' || v === 'trees' || v === 'boxes' || v === 'beds') return false;
+  return part === 'boxes' || part === 'beds' && !g.matchMedia?.('(pointer: coarse)')?.matches;
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */
@@ -69,7 +73,7 @@ export function decodePack(bytes: Uint8Array): Map<string, PlantMesh> {
 export interface PlantPack { meshes: Map<string, PlantMesh>; picture: ImageBitmap }
 const file = (root: string, name: string): Promise<Response> => fetch(new URL(`${root}/${FREE_PLANTS_EXTRACT}/${name}`, location.href)).then(r => { if (!r.ok) throw new Error(`${name} ${r.status}`); return r; });
 /** A part's one picture. Null (with a warning) when it cannot be read: our own models stay. */
-export async function loadPicture(root: string, part: PlantPart): Promise<ImageBitmap | null> {
+export async function loadPicture(root: string, part: 'trees' | 'fronts'): Promise<ImageBitmap | null> {
   // `colorSpaceConversion`, `premultiplyAlpha`: the leaf's clear edge keeps its green.
   try { return await createImageBitmap(await (await file(root, `${part}.webp`)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); }
   catch (error) { console.warn(`Free plants (${part}) unavailable; drawing our own.`, error); return null; }

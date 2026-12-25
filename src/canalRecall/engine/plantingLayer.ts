@@ -98,7 +98,7 @@ export class PlantingLayer {
     if (!extractPath.endsWith('/amsterdam')) return;
     try {
       this.root = `${extractPath}/${PLANTING_DIR}`;
-      if (freePlantsOn('fronts')) this.pack ??= await loadPack(extractPath);
+      if (freePlantsOn('beds')) this.pack ??= await loadPack(extractPath);
       const index = await this.json(`${this.root}/cells.json`) as PlantingIndex | null;
       if (!index) return;
       if (index.version !== 1 || !Array.isArray(index.cells)) throw new Error('Invalid planting index');
