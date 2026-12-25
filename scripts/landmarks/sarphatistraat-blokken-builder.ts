@@ -18,22 +18,6 @@ import {edgeFrame} from './outline-block-kit';
 const local = (pts: P2[], o: P2): P2[] => pts.map(([p, q]) => [p - o[0], q - o[1]]);
 const slots = (at: [number, number][], y: number, h: number, bars: number[]): Light[] => at.map(([p, q]) => span(p, q, y, h, {frame: 'greyBrick', edge: 0.06, bars, depth: 0.22}));
 
-export function buildSarphatiPillen(tools: BuildingTools) {
-  const b = up(tools, -0.08, 0), o: P2 = [-1365.332, -455.588], ring = local([[-1389.43, -471.74], [-1337.51, -454.5], [-1342.54, -438.49], [-1394.43, -455.73]], o), {G, F, L} = edgeFrame(ring, 0), H = 17.95, BASE = 3.35;
-  const W = 5.3, h = 1.6, r = h / 2, ys = [5.0, 7.7, 10.4, 13.1, 15.8], ts = [4.75, 12.0, 19.3, 26.65, 34.2, 41.55, 49.15];
-  tier(b, G, ring, BASE, H, 'stone', {0: ys.flatMap((y, i) => ts.map((t, k) => span(t - W / 2, t + W / 2, y - r, h, {frame: 'greyBrick', edge: 0.07, depth: 0.2, at: (i + k) % 2 ? [2.6, 3.9] : [1.5, 2.8]}))), 2: ys.flatMap(y => row(4, 7.7, 7, [y - 0.7], {w: 2.6, h: 1.5, cols: 2, frame: 'greyBrick'}))}, 'slate');
-  // round ends: the corners of each opening filled in
-  for (const y of ys) for (const t of ts) for (const s of [-1, 1]) for (const v of [-1, 1]) {
-    const c = t + s * (W / 2 - r), q = (k: number): P2 => [c + s * r * Math.cos(k * Math.PI / 8), y + v * r * Math.sin(k * Math.PI / 8)], corner: P2 = [t + s * W / 2, y + v * r];
-    for (let k = 0; k < 4; k++) { const tri: P2[] = [corner, q(k), q(k + 1)]; paint(b, F, s * v > 0 ? [tri[0], tri[2], tri[1]] : tri, 'stone', -0.012); }
-  }
-  // glass ground floor standing back under the front
-  const inn = [[0, 0.7], [L, 0.7], [L, 16], [0, 16]].map(([t, v]) => edgeFrame(ring, 0).at(t, v)) as P2[], glass = (p: number, q: number): Light => span(p, q, 0.3, 2.75, {frame: 'greyBrick', cols: Math.round((q - p) / 1.5), bars: [2.1], shop: true, edge: 0.08});
-  tier(b, G, inn, -9, BASE, 'greyBrick', {0: [glass(1.0, 6.2), glass(6.8, 13.4), glass(14.2, 21.0), glass(21.6, 29.2), span(30.2, 32.6, 0.05, 2.9, {frame: 'greyBrick', back: 'bronze', cols: 2, depth: 0.5}), glass(33.4, 39.0), glass(39.6, 45.0), glass(45.6, 53.2)]}, 'slate');
-  slab(b, F.f, L / 2, BASE - 0.03, L - 0.05, 0.14, 0.05, 'bronze', -0.01); slab(b, F.f, L / 2, H - 0.05, L, 0.14, 0.3, 'greyBrick', -0.26);
-  for (const t of [8.3, 15.65, 22.95, 30.4, 37.9, 45.35]) slab(b, F.f, t, BASE + 0.15, 0.04, H - BASE - 0.3, 0.055, 'greyBrick', -0.01);
-}
-
 export function buildSarphatiToren(tools: BuildingTools) {
   const b = up(tools, -0.09, -0.01), o: P2 = [-1323.282, -435.925], A = (...p: P2[]) => local(p, o), H = 17.9;
   const front = A([-1337.51, -454.5], [-1283.82, -436.67], [-1287.0, -426.5], [-1340.7, -443.9]), {G, F, L} = edgeFrame(front, 0);

@@ -7,7 +7,6 @@
   "window-row",
   "roller-gates",
   "blue-fascia",
-  "steel-slats",
   "green-gable"
  ],
  "walls": [
@@ -74,18 +73,6 @@
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_12-22-09_00981",
      "how": "slab and openings"
-    },
-    {
-     "id": "steel-slats",
-     "kind": "other",
-     "where": "dark slatted steel front with window bands",
-     "approxSizeM": [
-      20.2,
-      9.3
-     ],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-16_12-22-09_00981",
-     "how": "slabs and openings"
     },
     {
      "id": "green-gable",

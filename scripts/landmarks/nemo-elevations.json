@@ -1,16 +1,76 @@
 {
   "id": "nemo",
-  "countedBy": "pending blind count",
+  "countedBy": "read beside panoramas TMX7316010203-001982 (26 January 2021) and recording_2025-10-01_11-02-55 (22 Dec 2026)",
   "facades": [
     {
-      "name": "east",
-      "bearing": 92.5,
-      "photo": "artifacts/landmark-lanes/nemo/ref-e.jpg"
+      "name": "stern, west, lower pairs",
+      "bearing": 275,
+      "heightM": [
+        8.6,
+        11.2
+      ],
+      "alongM": [
+        55,
+        100
+      ],
+      "photo": "panoramas TMX7316010203-001982_pano_0000_000358 and _000360, TMX7316010203-000354_pano_0001_000982",
+      "note": "The rows mix single stair windows, pairs and one hall window of ten by six panes; each entry covers a run of equal ones."
     },
     {
-      "name": "west",
-      "bearing": 272.5,
-      "photo": "artifacts/landmark-lanes/nemo/ref-w.jpg"
+      "name": "stern, west, upper pairs",
+      "bearing": 275,
+      "heightM": [
+        11.4,
+        13.7
+      ],
+      "alongM": [
+        92.2,
+        99
+      ],
+      "photo": "panoramas TMX7316010203-001982_pano_0000_000358 and _000360, TMX7316010203-000354_pano_0001_000982",
+      "note": "The rows mix single stair windows, pairs and one hall window of ten by six panes; each entry covers a run of equal ones."
+    },
+    {
+      "name": "stern, east, five-pane windows",
+      "bearing": 89,
+      "heightM": [
+        4.3,
+        8.4
+      ],
+      "alongM": [
+        15,
+        45
+      ],
+      "photo": "panoramas TMX7316010203-001982_pano_0000_000398, _000394 and _000504",
+      "note": "The rows mix single stair windows, pairs and one hall window of ten by six panes; each entry covers a run of equal ones."
+    },
+    {
+      "name": "stern, east, lower pairs",
+      "bearing": 89,
+      "heightM": [
+        9,
+        11.3
+      ],
+      "alongM": [
+        5,
+        20
+      ],
+      "photo": "panoramas TMX7316010203-001982_pano_0000_000398, _000394 and _000504",
+      "note": "The rows mix single stair windows, pairs and one hall window of ten by six panes; each entry covers a run of equal ones."
+    },
+    {
+      "name": "stern, east, upper pairs",
+      "bearing": 89,
+      "heightM": [
+        12.2,
+        14.2
+      ],
+      "alongM": [
+        17,
+        24.4
+      ],
+      "photo": "panoramas TMX7316010203-001982_pano_0000_000398, _000394 and _000504",
+      "note": "The rows mix single stair windows, pairs and one hall window of ten by six panes; each entry covers a run of equal ones."
     }
   ]
 }

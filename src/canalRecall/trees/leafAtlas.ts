@@ -69,3 +69,17 @@ export function leafAtlas(): LeafLevel[] {
   }
   return (made = out);
 }
+
+let means: { rgb: [number, number, number]; cover: number }[] | null = null;
+/** The mean colour of the leaves in the atlas cell at (u, v), and the share of it they cover. */
+export function leafMean(u: number, v: number): { rgb: [number, number, number]; cover: number } {
+  if (!means) {
+    const { data, width } = leafAtlas()[0], half = width / 2;
+    means = [0, 1, 2, 3].map(cell => {
+      const rgb: [number, number, number] = [0, 0, 0]; let n = 0;
+      for (let y = 0; y < half; y++) for (let x = 0; x < half; x++) { const o = 4 * (((cell >> 1) * half + y) * width + (cell % 2) * half + x); if (data[o + 3] < 255 * LEAF_ALPHA_TEST) continue; n++; for (let q = 0; q < 3; q++) rgb[q] += data[o + q] / 255; }
+      return { rgb: rgb.map(c => c / Math.max(1, n)) as [number, number, number], cover: n / (half * half) };
+    });
+  }
+  return means[(u >= 0.5 ? 1 : 0) + (v >= 0.5 ? 2 : 0)];
+}

@@ -16,11 +16,17 @@ import { FOOD } from './trades/food.js';
 import { GIFTS } from './trades/gifts.js';
 import { GROCER } from './trades/grocer.js';
 import { HOME } from './trades/home.js';
+import { LARDER } from './trades/larder.js';
 import { OFFICE } from './trades/office.js';
 import { RESTAURANT } from './trades/restaurant.js';
 import { SALON } from './trades/salon.js';
 import { SHOW } from './trades/show.js';
+import { SMOKE } from './trades/smoke.js';
+import { SOUND } from './trades/sound.js';
+import { STUDIO } from './trades/studio.js';
 import { TAKEAWAY } from './trades/takeaway.js';
+import { TELCO } from './trades/telco.js';
+import { WEED } from './trades/weed.js';
 import { WHEELS } from './trades/wheels.js';
 import { board, BLACK, CHROME, croissant, cup, DARK, heap, hung, mannequin, muffin, pair, pendant, plant, plinth, stack, sweetJar, swirl, trousers, WHITE, type ShoeKind } from './pieces.js';
 
@@ -218,10 +224,25 @@ const MODULES_LIST: Module[] = [
   { id: 'any-counter', trade: 'any', w: 1.5, d: 0.6, h: 1.35, at: 'floor', build: lod => { const m = new KitMesh(lod); counter(m, 1.5, 0.6, FIX, SOFT, true); till(m, 0.4, 0.25); m.box(-0.55, -0.35, 0.2, 0.32, 1.02, 1.28, ACC, { r: 0.008 }); if (lod === 0) m.tube([[-0.5, 0.26, 1.28], [-0.48, 0.26, 1.36], [-0.42, 0.26, 1.36], [-0.4, 0.26, 1.28]], 0.004, DARK); m.box(-0.3, -0.14, 0.24, 0.34, 1.02, 1.22, ACC2, { r: 0.008 }); return m; } },
   // The raised floor of a shop window, a metre each way: layout.ts stretches it over the bay.
   { id: 'any-deck', trade: 'any', w: 1, d: 1, h: 1, at: 'floor', build: lod => { const m = new KitMesh(lod); m.box(-0.5, 0.5, 0, 1, 0, 1, FIX, { skip: '-z' }); return m; } },
+  // The places a shop leaves open (density.ts).
+  { id: 'any-rest-bare', trade: 'any', w: 1.2, d: 0.03, h: 0.1, at: 'wall', build: lod => { const m = new KitMesh(lod); m.box(-0.6, 0.6, 0.004, 0.022, 0, 0.09, WHITE, { skip: '-y-z' }); return m; } },
+  ...(['picture', 'hills', 'print'] as const).map((of): Module => ({ id: `any-rest-${of}`, trade: 'any', w: 1.2, d: 0.06, h: 1.9, at: 'wall', build: lod => {
+    const m = new KitMesh(lod); m.box(-0.6, 0.6, 0.004, 0.022, 0, 0.09, WHITE, { skip: '-y-z' }); const [w, z0, z1] = of === 'hills' ? [0.42, 1.28, 1.84] : of === 'print' ? [0.24, 1.2, 1.86] : [0.29, 1.12, 1.88];
+    m.box(-w, w, 0.012, 0.045, z0, z1, FIX, { r: 0.008, skip: '-y' }); m.rect([w - 0.035, 0.051, z0 + 0.035], [0.07 - w * 2, 0, 0], [0, 0, z1 - z0 - 0.07], of === 'hills' ? SOFT : paint('#f7f2e6'), 9);
+    if (of === 'picture') { m.rect([0.18, 0.057, 1.24], [-0.36, 0, 0], [0, 0, 0.2], ACC, 9); m.ball(0.03, 0.057, 1.6, 0.11, ACC2, { sy: 0.05 }); }
+    else if (of === 'hills') { m.rect([w - 0.035, 0.057, z0 + 0.035], [0.07 - w * 2, 0, 0], [0, 0, 0.16], ACC, 9); m.ball(0.17, 0.057, 1.68, 0.055, g(2), { sy: 0.05 }); m.box(-0.2, -0.04, 0.052, 0.063, z0 + 0.19, z0 + 0.36, ACC2); m.box(0.0, 0.1, 0.052, 0.063, z0 + 0.19, z0 + 0.29, g(1)); }
+    else { for (let k = 0; k < 3; k++) m.ball(-0.07 + (k % 2) * 0.12, 0.057, 1.36 + k * 0.17, 0.07, k === 1 ? ACC : k ? g(4) : ACC2, { sy: 0.06 }); }
+    return m;
+  } })),
+  { id: 'any-rest-plant', trade: 'any', w: 1.2, d: 0.5, h: 1.3, at: 'wall', build: lod => { const m = new KitMesh(lod); m.box(-0.6, 0.6, 0.004, 0.022, 0, 0.09, WHITE, { skip: '-y-z' }); return m.add(plant(lod, 1.15, ACC, dice(89)), { at: [0, 0.32, 0] }); } },
+  { id: 'any-rest-shelf', trade: 'any', w: 1.2, d: 0.26, h: 1.75, at: 'wall', build: lod => {
+    const m = new KitMesh(lod); m.box(-0.6, 0.6, 0.004, 0.022, 0, 0.09, WHITE, { skip: '-y-z' }); m.box(-0.42, 0.42, 0.012, 0.25, 1.32, 1.35, FIX, { r: 0.006 });
+    m.box(-0.34, -0.16, 0.06, 0.2, 1.35, 1.57, ACC, { r: 0.008 }); m.lathe(0.02, 0.13, [[0.05, 1.35], [0.07, 1.44], [0.03, 1.55], [0.036, 1.58]], g(3, { gloss: true })); m.lathe(0.27, 0.13, [[0.07, 1.35], [0.075, 1.47], [0.06, 1.47]], ACC2); return m;
+  } },
   { id: 'any-plant', trade: 'any', w: 0.7, d: 0.7, h: 1.5, at: 'floor', build: lod => new KitMesh(lod).add(plant(lod, 1.45, SOFT, dice(83)), { at: [0, 0.35, 0] }) },
   { id: 'any-track', trade: 'any', w: 1.4, d: 0.2, h: 0.24, at: 'hang', build: lod => { const m = new KitMesh(lod); m.box(-0.7, 0.7, -0.015, 0.015, -0.03, 0, DARK, { skip: '+z' }); for (const x of [-0.45, 0, 0.45]) { m.tube([[x, 0, -0.03], [x, -0.01, -0.09]], 0.008, DARK, { seg: 4 }); m.tube([[x, 0.05, -0.08], [x, -0.05, -0.17]], [0.032, 0.045], DARK, { caps: true }); m.ball(x, -0.052, -0.172, 0.036, GLOW, { sy: 0.6, sz: 0.6 }); } return m; } },
   { id: 'any-pendant', trade: 'any', w: 0.5, d: 0.5, h: 0.5, at: 'hang', build: lod => pendant(lod, 0.42, 0.17, ACC) },
 ];
-export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
+export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...LARDER, ...SMOKE, ...STUDIO, ...SOUND, ...TELCO, ...WEED, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
 export const moduleOf = (id: string): Module => { const m = MODULES.find(x => x.id === id); if (!m) throw new Error(`room kit: no module ${id}`); return m; };
 export { ALL as GOODS_PAINTS };

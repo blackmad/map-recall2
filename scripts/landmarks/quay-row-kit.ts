@@ -222,6 +222,13 @@ export const shopBay = (s0: number, s1: number, y: [number, number], sign?: [num
 export function headsAndSills(b: BuildingTools, F: FR, cols: number[], w: number, ys: [number, number][], head: Col, sill: Col) {
   for (const s of cols) for (const [y0, y1] of ys) { fan(b, F, s, y1, w, head, 0.24); slab(b, F.f, s, y0 - 0.1, w + 0.12, 0.1, 0.11, sill, 0); }
 }
+/** A flat painted surround round an opening: jambs and head 10 cm wide, a sill that stands out. */
+export function surround(b: BuildingTools, F: FR, s: number, w: number, [y0, y1]: [number, number], col: Col) {
+  for (const sg of [-1, 1]) slab(b, F.f, s + sg * (w / 2 + 0.05), y0, 0.1, y1 - y0, 0.05, col, 0);
+  slab(b, F.f, s, y1, w + 0.2, 0.1, 0.05, col, 0); slab(b, F.f, s, y0 - 0.12, w + 0.24, 0.12, 0.12, col, 0);
+}
+/** Straight wall anchors, `h` high, their feet at the listed [s, y]. */
+export function wallAnchors(b: BuildingTools, F: FR, at: [number, number][], col: Col, h = 0.6) { for (const [s, y] of at) slab(b, F.f, s, y, 0.05, h, 0.06, col, 0); }
 /** An iron rail `h` high, `out` m before the wall: two flat bars and uprights every 17 cm. */
 export function ironRail(b: BuildingTools, F: FR, s: number, w: number, y: number, h: number, col: Col, out = 0.12) {
   for (const dy of [0, h]) slab(b, F.f, s, y + dy, w, 0.05, 0.06, col, out);

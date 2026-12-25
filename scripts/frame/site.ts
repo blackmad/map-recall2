@@ -31,10 +31,17 @@ export function changedFiles(root: string, sha: string, dirs: string[]): string[
   return [...new Set([...list(['diff', '--name-only', '--no-renames', '-z', sha, '--', ...dirs]), ...list(['ls-files', '--others', '--exclude-standard', '-z', '--', ...dirs])])].sort();
 }
 
-/** A file's bytes at a revision; null when it was not there yet. */
-export function fileAt(root: string, sha: string, file: string): Buffer | null {
-  if (!git(root, ['ls-tree', '-z', sha, '--', file]).length) return null;
-  return git(root, ['show', `${sha}:${file}`]);
+/** The files' bytes at a revision; null for one that was not there yet. One git call for all: a data change touches thousands. */
+export function filesAt(root: string, sha: string, files: readonly string[]): Map<string, Buffer | null> {
+  const out = new Map<string, Buffer | null>(); if (!files.length) return out;
+  const all = execFileSync('git', ['cat-file', '--batch'], { cwd: root, maxBuffer: 2 ** 31 - 1, input: files.map(f => `${sha}:${f}\n`).join('') }); let at = 0;
+  for (const f of files) {
+    // "<oid> blob <size>", then the bytes and a line feed; "<name> missing" when it is not there.
+    const end = all.indexOf(10, at), head = all.toString('utf8', at, end).match(/^[0-9a-f]+ blob (\d+)$/); at = end + 1;
+    if (!head) { out.set(f, null); continue; }
+    const size = Number(head[1]); out.set(f, Buffer.from(all.subarray(at, at + size))); at += size + 1;
+  }
+  return out;
 }
 
 export interface Site {

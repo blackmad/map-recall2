@@ -1,22 +1,21 @@
 {
  "id": "zeeburgerpad-bedrijven",
  "name": "Zeeburgerpad business row, east end",
- "heightMetres": 9.3,
+ "heightMetres": 9.05,
  "galleryView": {
   "yawDeg": 180,
   "pitchDeg": 12
  },
  "bagYear": 1960,
- "surveyedSource": "BAG pand 0363100012093735 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "surveyedSource": "BAG pand 0363100012093735 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
  "identity": {
-  "addresses": "panden 0363100012093735, 0363100012139563, 0363100012106273, 0363100012122848, 0363100012062709, 0363100012145763, 0363100012156667 (BAG)",
+  "addresses": "panden 0363100012093735, 0363100012139563, 0363100012106273, 0363100012122848, 0363100012062709, 0363100012156667 (BAG)",
   "monuments": "none"
  },
  "materialOverrides": {
   "bronze": "#4a484d",
   "greyBrick": "#77797b",
   "concrete": "#9ba09f",
-  "pink": "#5d6064",
   "stone": "#dcdbd5",
   "sandstone": "#c9c3b3",
   "blue": "#4b6380",

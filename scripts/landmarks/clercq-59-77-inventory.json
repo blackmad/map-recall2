@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-59-77",
+ "pand": "0363100012236397",
+ "brief": "scripts/landmarks/clercq-odd-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-bay-windows",
+  "stone-window-blocks",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 340,
+   "lengthM": 65.6,
+   "centre": [
+    4.8692075,
+    52.3705684
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02650",
+   "capturedAt": "2025-06-18T10:05:18Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped and volute gables with arched attic windows",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02650",
+     "plan": "modelled",
+     "how": "pieces.ts gable and archedLight"
+    },
+    {
+     "id": "white-bay-windows",
+     "kind": "other",
+     "where": "two-storey white bay windows",
+     "approxSizeM": [
+      1.6,
+      6.2
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02650",
+     "plan": "modelled",
+     "how": "pieces.ts bayWindow"
+    },
+    {
+     "id": "stone-window-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the corners of the brick window heads",
+     "approxSizeM": [
+      1.3,
+      0.4
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02650",
+     "plan": "modelled",
+     "how": "pieces.ts sashWindow and the heads of the builder"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02650",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02650",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

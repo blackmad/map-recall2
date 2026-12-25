@@ -127,6 +127,7 @@ export class FarShells {
     const { want, keep } = planFarCells(lng, lat, farRadiusM, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * FarShells.TRIS_PER_GZ_BYTE);
     for (const key of [...this.residents.keys()]) if (!keep.has(key)) this.drop(key);
     for (const [key, c] of [...this.inflight]) if (!keep.has(key)) { c.abort(); this.inflight.delete(key); }
+    this.readyQueue = this.readyQueue.filter(d => keep.has(d.key));
     this.planned = want.join(',');
     this.pump(want);
   }
@@ -135,11 +136,17 @@ export class FarShells {
   private readyQueue: FarCellData[] = [];
   /** `?fastBounds` (geometryBounds.ts): the install's bounding sphere from the plain array. */
   private readonly fastBounds = fastBoundsFlag();
+  /**
+   * A cell that has arrived but waits for upload room (`readyQueue`) is not asked for again: a re-plan in between fetched
+   * it twice, the second install replaced the first in `residents`, and the first mesh stood in front of the real houses,
+   * never hidden, for the rest of the ride (Nieuwezijds Voorburgwal on a phone, 2026-12-23).
+   */
   private pump(want?: string[]): void {
-    if (want) this.queue = want.filter(k => !this.residents.has(k) && !this.failed.has(k));
+    const waiting = (key: string) => this.readyQueue.some(d => d.key === key);
+    if (want) this.queue = want.filter(k => !this.residents.has(k) && !this.failed.has(k) && !waiting(k));
     while (this.inflight.size < FAR_SHELL_INFLIGHT && this.queue.length) {
       const key = this.queue.shift()!;
-      if (this.residents.has(key) || this.inflight.has(key)) continue;
+      if (this.residents.has(key) || this.inflight.has(key) || waiting(key)) continue;
       const controller = new AbortController();
       this.inflight.set(key, controller);
       this.host.fetchFar(key, controller.signal).then(data => {
@@ -333,7 +340,7 @@ export class FarShells {
     this.leaving?.flush();
     for (const key of [...this.residents.keys()]) this.drop(key, true);
     for (const c of this.inflight.values()) c.abort();
-    this.inflight.clear(); this.queue = [];
+    this.inflight.clear(); this.queue = []; this.readyQueue = [];
     this.at = null; this.radiusM = 0;
   }
 

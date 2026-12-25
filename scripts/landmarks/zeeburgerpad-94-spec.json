@@ -1,0 +1,20 @@
+{
+  "id": "zeeburgerpad-94",
+  "pand": "0363100012145763",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Zeeburgerpad 94, one unit of 939 m2 with a shop use in the BAG",
+    "bouwjaar": 1998,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Amafitness Studios lettered on the panoramas of 2025-06-16 and 2025-09-26; no newer picture"
+  },
+  "streetNAP": 0.784,
+  "partyWallBearings": [
+    270
+  ],
+  "partyWallNote": "The west wall adjoins the lower blue workshops (BAG 0363100012062709).",
+  "zeroAt": [
+    4.94558,
+    52.36698
+  ]
+}

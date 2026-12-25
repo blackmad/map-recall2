@@ -1,0 +1,21 @@
+{
+  "id": "tweede-nassaustraat-23",
+  "pand": "0363100012140258",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Tweede Nassaustraat 23 and up, De Wittenstraat; 33 verblijfsobjecten in the BAG",
+    "bouwjaar": 1987,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Dirk van den Broek on both streets on the panoramas of 2025-06-18"
+  },
+  "streetNAP": 0.35,
+  "partyWallBearings": [
+    136,
+    226
+  ],
+  "partyWallNote": "The south-east end and the south-west end adjoin their neighbours.",
+  "zeroAt": [
+    4.87809,
+    52.38253
+  ]
+}

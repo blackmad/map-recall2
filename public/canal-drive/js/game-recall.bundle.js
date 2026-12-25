@@ -59,8 +59,6 @@
     "setup.freeRideLandmarkQuiz": "Quiz me on landmarks",
     "setup.freeRideLandmarkQuizHint": "A modelled building in view, four names, one right",
     "freeRide.badge": "Free ride",
-    "freeRide.exit": "Exit",
-    "freeRide.exitLabel": "Leave free ride and go back to setup",
     "freeRide.wayCyclePath": "Cycle path",
     "freeRide.wayFootbridge": "Footbridge",
     "freeRide.wayPath": "Path",
@@ -196,8 +194,8 @@
     "stamps.new": "New stamp",
     "stamps.stamped": "Stamped",
     "stamps.notYet": "Not yet",
-    "stamps.cardLabel": "NEW PASSPORT STAMP",
-    "stamps.cardLabelAgain": "PASSPORT STAMP",
+    "stamps.cardLabel": "New passport stamp",
+    "stamps.cardLabelAgain": "Passport stamp",
     "stamps.more": "+{count} more",
     "stamps.held.one": "{count} stamp in the passport",
     "stamps.held.other": "{count} stamps in the passport",
@@ -256,14 +254,14 @@
     "hud.rideToDue": "Ride to a street you have met",
     "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
-    "hud.lap": "LAP {current} / {total}",
-    "hud.complete": "{percent}% COMPLETE",
+    "hud.lap": "Lap {current} / {total}",
+    "hud.complete": "{percent}% complete",
     "hud.ordinal.one": "{position}st",
     "hud.ordinal.two": "{position}nd",
     "hud.ordinal.three": "{position}rd",
     "hud.ordinal.other": "{position}th",
-    "hud.recall": "RECALL",
-    "hud.street": "STREET",
+    "hud.recall": "Recall",
+    "hud.street": "Street",
     // --- Quiz card ------------------------------------------------------------
     "card.noIdea": "No idea",
     "card.submit": "Check",
@@ -686,14 +684,14 @@
     "ride.linkCopied": "Link copied",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} of {total} buurt stamps",
-    "ride.arrival.placeNew": "FIRST VISIT",
-    "ride.arrival.placeAgain": "VISITED AGAIN",
+    "ride.arrival.placeNew": "First visit",
+    "ride.arrival.placeAgain": "Visited again",
     "ride.arrival.placeTally": "{earned} of {total} places",
-    "ride.arrival.tourDone": "TOUR COMPLETE",
-    "ride.arrival.tourAgain": "TOUR AGAIN",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} OF {count}",
-    "ride.arrival.run": "RUN",
-    "ride.arrival.cityKnowledge": "CITY KNOWLEDGE",
+    "ride.arrival.tourDone": "Tour complete",
+    "ride.arrival.tourAgain": "Tour again",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} of {count}",
+    "ride.arrival.run": "Run",
+    "ride.arrival.cityKnowledge": "City knowledge",
     "ride.arrival.firstTime": "+{bits} first-time",
     "ride.endRun": "End run",
     "ride.endRunShort": "End run",
@@ -715,9 +713,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} points",
     "run.chain": "chain +{percent} %",
-    "run.complete": "RUN COMPLETE",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAST {shown} OF {count}",
+    "run.complete": "Run complete",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Last {shown} of {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " from {name}",
     "run.storyTo": " to {name}",
@@ -779,54 +777,84 @@
     "finish.streakFirst": "First new place today",
     "finish.streakDays": "{count}-day place streak",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOLD RIBBON",
-    "ribbon.silver": "SILVER RIBBON",
-    "ribbon.bronze": "BRONZE RIBBON",
-    "ribbon.none": "ROUTE COMPLETE",
+    "ribbon.gold": "Gold ribbon",
+    "ribbon.silver": "Silver ribbon",
+    "ribbon.bronze": "Bronze ribbon",
+    "ribbon.none": "Route complete",
     "ribbon.axis.recall": "Recall",
     "ribbon.axis.aids": "Unaided",
     "ribbon.axis.efficiency": "Efficiency",
-    "ride.arrival.header": "ARRIVED",
+    "ride.arrival.header": "Arrived",
     "ride.personalBest.new": "\u2605  New personal best",
     "ride.personalBest.old": "Personal best  {time}",
-    "ride.arrival.neighborhoodWiki": "NEIGHBOURHOOD  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUSED",
+    "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
+    "ride.paused": "Paused",
+    "ferry.docked": "Docked",
+    "ferry.boatFrom": "Canal boat from {name}",
+    "ferry.ferryFrom": "Ferry from {name}",
+    "ferry.pier": "the pier",
+    "ferry.boatDock": "dock",
+    "ferry.otherSide": "the other side",
+    "ferry.steerIn": "{name}, {metres} m: steer in to get back on your bike",
+    "ferry.anyDock": "Steer to any canal dock or ferry pier to get back on your bike",
+    "ferry.dockAt": "Dock at {name} or any ferry pier",
+    "ferry.boat": "Boat",
+    "ferry.bike": "Bike",
+    "ride.recenter": "Re-center",
+    "ride.you": "You",
+    "ride.tapToStart": "Tap to start riding",
+    "ride.keyToStart": "Press any key to start",
+    "ride.startTag": "Start",
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
-    "hud.destination": "DESTINATION",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  SOURCE",
-    "card.more": "MORE \u203A",
-    "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
-    "postcard.entering": "ENTERING {kind}",
+    "hud.destination": "Destination",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Source",
+    "card.more": "Read more",
+    "card.notTranslated": "{lang}, not translated yet",
+    "postcard.stamp": "Passport stamp",
+    "postcard.enteringNeighborhood": "Entering neighbourhood",
+    "postcard.entering": "Entering {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
-    "kind.landmark": "LANDMARK",
-    "kind.museum": "MUSEUM",
-    "kind.library": "LIBRARY",
-    "kind.university": "UNIVERSITY",
-    "kind.cinema": "CINEMA",
-    "kind.musicVenue": "MUSIC VENUE",
-    "kind.bridge": "BRIDGE",
-    "kind.church": "CHURCH",
+    "kind.landmark": "Landmark",
+    "kind.museum": "Museum",
+    "kind.library": "Library",
+    "kind.university": "University",
+    "kind.cinema": "Cinema",
+    "kind.musicVenue": "Music venue",
+    "kind.bridge": "Bridge",
+    "kind.church": "Church",
     // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
     // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
-    "kind.neighborhood": "NEIGHBOURHOOD",
-    "kind.neighbourhood": "NEIGHBOURHOOD",
-    "kind.quarter": "NEIGHBOURHOOD",
-    "kind.cityBlock": "NEIGHBOURHOOD",
-    "kind.locality": "NEIGHBOURHOOD",
-    "kind.suburb": "DISTRICT",
+    "kind.neighborhood": "Neighbourhood",
+    "kind.neighbourhood": "Neighbourhood",
+    "kind.quarter": "Neighbourhood",
+    "kind.cityBlock": "Neighbourhood",
+    "kind.locality": "Neighbourhood",
+    "kind.suburb": "District",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
-    "arrival.signsEarned": "SIGNS YOU EARNED",
-    "arrival.streetsMet": "STREETS YOU MET",
+    "arrival.signsEarned": "Signs you earned",
+    "arrival.streetsMet": "Streets you met",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -872,9 +900,9 @@
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
     "delivery.door.sign": "On your sign wall",
-    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
-    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.kicker": "Your shift",
     "delivery.shift.story": "From the stand on {stand} to {streets}.",
     "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
     "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
@@ -926,8 +954,6 @@
     "setup.freeRideLandmarkQuiz": "Overhoor me op gebouwen",
     "setup.freeRideLandmarkQuizHint": "Een gemodelleerd gebouw in zicht, vier namen, \xE9\xE9n goed",
     "freeRide.badge": "Vrij rijden",
-    "freeRide.exit": "Stoppen",
-    "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
     "freeRide.wayCyclePath": "Fietspad",
     "freeRide.wayFootbridge": "Voetbrug",
     "freeRide.wayPath": "Pad",
@@ -1063,8 +1089,8 @@
     "stamps.new": "Nieuwe stempel",
     "stamps.stamped": "Gestempeld",
     "stamps.notYet": "Nog niet",
-    "stamps.cardLabel": "NIEUWE PASPOORTSTEMPEL",
-    "stamps.cardLabelAgain": "PASPOORTSTEMPEL",
+    "stamps.cardLabel": "Nieuwe paspoortstempel",
+    "stamps.cardLabelAgain": "Paspoortstempel",
     "stamps.more": "+{count} meer",
     "stamps.held.one": "{count} stempel in het paspoort",
     "stamps.held.other": "{count} stempels in het paspoort",
@@ -1123,14 +1149,14 @@
     "hud.rideToDue": "Rijd naar een straat die je al kent",
     "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
-    "hud.lap": "RONDE {current} / {total}",
-    "hud.complete": "{percent}% VOLTOOID",
+    "hud.lap": "Ronde {current} / {total}",
+    "hud.complete": "{percent}% voltooid",
     "hud.ordinal.one": "{position}e",
     "hud.ordinal.two": "{position}e",
     "hud.ordinal.three": "{position}e",
     "hud.ordinal.other": "{position}e",
-    "hud.recall": "NOEM",
-    "hud.street": "STRAAT",
+    "hud.recall": "Noem",
+    "hud.street": "Straat",
     // --- Vraagkaart -----------------------------------------------------------
     "card.noIdea": "Geen idee",
     "card.submit": "Controleer",
@@ -1553,14 +1579,14 @@
     "ride.linkCopied": "Link gekopieerd",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} van {total} buurtstempels",
-    "ride.arrival.placeNew": "EERSTE BEZOEK",
-    "ride.arrival.placeAgain": "WEER BEZOCHT",
+    "ride.arrival.placeNew": "Eerste bezoek",
+    "ride.arrival.placeAgain": "Weer bezocht",
     "ride.arrival.placeTally": "{earned} van {total} plekken",
-    "ride.arrival.tourDone": "TOCHT VOLTOOID",
-    "ride.arrival.tourAgain": "TOCHT OPNIEUW",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} VAN {count}",
-    "ride.arrival.run": "REEKS",
-    "ride.arrival.cityKnowledge": "KENNIS VAN DE STAD",
+    "ride.arrival.tourDone": "Tocht voltooid",
+    "ride.arrival.tourAgain": "Tocht opnieuw",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} van {count}",
+    "ride.arrival.run": "Reeks",
+    "ride.arrival.cityKnowledge": "Kennis van de stad",
     "ride.arrival.firstTime": "+{bits} voor het eerst",
     "ride.endRun": "Reeks be\xEBindigen",
     "ride.endRunShort": "Stop reeks",
@@ -1582,9 +1608,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} punten",
     "run.chain": "keten +{percent} %",
-    "run.complete": "REEKS VOLTOOID",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAATSTE {shown} VAN {count}",
+    "run.complete": "Reeks voltooid",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Laatste {shown} van {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " van {name}",
     "run.storyTo": " naar {name}",
@@ -1646,52 +1672,82 @@
     "finish.streakFirst": "Eerste nieuwe plek vandaag",
     "finish.streakDays": "{count} dagen op rij nieuwe plekken",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOUDEN LINT",
-    "ribbon.silver": "ZILVEREN LINT",
-    "ribbon.bronze": "BRONZEN LINT",
-    "ribbon.none": "ROUTE VOLTOOID",
+    "ribbon.gold": "Gouden lint",
+    "ribbon.silver": "Zilveren lint",
+    "ribbon.bronze": "Bronzen lint",
+    "ribbon.none": "Route voltooid",
     "ribbon.axis.recall": "Herinnering",
     "ribbon.axis.aids": "Zonder hulp",
     "ribbon.axis.efficiency": "Effici\xEBntie",
-    "ride.arrival.header": "AANGEKOMEN",
+    "ride.arrival.header": "Aangekomen",
     "ride.personalBest.new": "\u2605  Nieuw persoonlijk record",
     "ride.personalBest.old": "Persoonlijk record  {time}",
-    "ride.arrival.neighborhoodWiki": "BUURT  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUZE",
+    "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
+    "ride.paused": "Pauze",
+    "ferry.docked": "Aangemeerd",
+    "ferry.boatFrom": "Grachtenboot vanaf {name}",
+    "ferry.ferryFrom": "Pont vanaf {name}",
+    "ferry.pier": "de steiger",
+    "ferry.boatDock": "aanlegplaats",
+    "ferry.otherSide": "de overkant",
+    "ferry.steerIn": "{name}, {metres} m: stuur ernaartoe en je fietst weer",
+    "ferry.anyDock": "Vaar naar een aanlegplaats of pontsteiger om weer te fietsen",
+    "ferry.dockAt": "Meer aan bij {name} of een andere pontsteiger",
+    "ferry.boat": "Boot",
+    "ferry.bike": "Fiets",
+    "ride.recenter": "Centreer",
+    "ride.you": "Jij",
+    "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.keyToStart": "Druk op een toets om te beginnen",
+    "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
-    "hud.destination": "BESTEMMING",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  BRON",
-    "card.more": "MEER \u203A",
-    "postcard.stamp": "PASPOORTSTEMPEL",
-    "postcard.enteringNeighborhood": "JE BETREEDT DE BUURT",
-    "postcard.entering": "JE BETREEDT: {kind}",
+    "hud.destination": "Bestemming",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Bron",
+    "card.more": "Lees meer",
+    "card.notTranslated": "{lang}, nog niet vertaald",
+    "postcard.stamp": "Paspoortstempel",
+    "postcard.enteringNeighborhood": "Je betreedt de buurt",
+    "postcard.entering": "Je betreedt: {kind}",
     "postcard.photo": "Foto: {area} \xB7 {city}",
-    "kind.landmark": "BEZIENSWAARDIGHEID",
-    "kind.museum": "MUSEUM",
-    "kind.library": "BIBLIOTHEEK",
-    "kind.university": "UNIVERSITEIT",
-    "kind.cinema": "BIOSCOOP",
-    "kind.musicVenue": "MUZIEKPODIUM",
-    "kind.bridge": "BRUG",
-    "kind.church": "KERK",
-    "kind.neighborhood": "BUURT",
-    "kind.neighbourhood": "BUURT",
-    "kind.quarter": "BUURT",
-    "kind.cityBlock": "BUURT",
-    "kind.locality": "BUURT",
-    "kind.suburb": "STADSDEEL",
+    "kind.landmark": "Bezienswaardigheid",
+    "kind.museum": "Museum",
+    "kind.library": "Bibliotheek",
+    "kind.university": "Universiteit",
+    "kind.cinema": "Bioscoop",
+    "kind.musicVenue": "Muziekpodium",
+    "kind.bridge": "Brug",
+    "kind.church": "Kerk",
+    "kind.neighborhood": "Buurt",
+    "kind.neighbourhood": "Buurt",
+    "kind.quarter": "Buurt",
+    "kind.cityBlock": "Buurt",
+    "kind.locality": "Buurt",
+    "kind.suburb": "Stadsdeel",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
-    "arrival.signsEarned": "VERDIENDE BORDJES",
-    "arrival.streetsMet": "NIEUWE STRATEN",
+    "arrival.signsEarned": "Verdiende bordjes",
+    "arrival.streetsMet": "Nieuwe straten",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -1737,9 +1793,9 @@
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
     "delivery.door.sign": "Aan je bordenmuur",
-    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
-    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.kicker": "Je ronde",
     "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
     "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
     "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
@@ -6493,9 +6549,11 @@
 
   // src/canalRecall/hudTheme.ts
   var enamelTheme = {
-    enamel: "#0b3a8c",
-    enamelBright: "#1450b8",
-    enamelDeep: "#072861",
+    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+    enamel: "#1d2877",
+    enamelBright: "#2a378f",
+    enamelDeep: "#151d59",
     night: "#071430",
     ink: "#ffffff",
     inkMuted: "rgba(255,255,255,0.72)",
@@ -6509,7 +6567,12 @@
     copperHi: "#d9a05b",
     copperDeep: "#8a5524",
     copperMid: "#c9844a",
-    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif'
+    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+    /**
+     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+     */
+    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
   };
   var daylightTheme = {
     paper: "#f4efe5",
@@ -6573,38 +6636,16 @@
   };
 
   // src/canalRecall/enamelSign.ts
-  var SIGN_REVEAL_MS = 1e3;
-  var REST = { scale: 1, alpha: 1, screwAngle: Math.PI / 4, running: false };
-  function signRevealPose(elapsedMs, reducedMotion = false) {
-    if (elapsedMs == null || !Number.isFinite(elapsedMs) || elapsedMs < 0 || elapsedMs >= SIGN_REVEAL_MS) return REST;
-    if (reducedMotion) return { ...REST, running: true };
-    const t2 = elapsedMs / SIGN_REVEAL_MS;
-    const ease = (x) => 1 - (1 - x) ** 3;
-    let scale = 1;
-    let alpha = 1;
-    if (t2 < 0.35) {
-      const p = ease(t2 / 0.35);
-      scale = 1.18 - 0.22 * p;
-      alpha = Math.min(1, 0.15 + p);
-    } else if (t2 < 0.55) {
-      const p = (t2 - 0.35) / 0.2;
-      scale = 0.96 + 0.04 * Math.sin(p * Math.PI / 2);
-    }
-    const screwT = t2 < 0.55 ? 0 : ease((t2 - 0.55) / 0.45);
-    return { scale, alpha, screwAngle: Math.PI / 4 - (1 - screwT) * Math.PI * 2, running: true };
-  }
-  function enamelSignFont(size, family = enamelTheme.fontPlaque) {
-    return `700 ${size}px ${family}`;
+  function enamelSignFont(size, family = enamelTheme.fontSign) {
+    return `500 condensed ${size}px ${family}`;
   }
   function enamelSignLayout(measure, opts) {
     const { x, top, height } = opts;
-    const family = opts.family ?? enamelTheme.fontPlaque;
-    const screwRadius = Math.max(1.6, height * 0.075);
-    const padX = Math.round(height * 0.32) + screwRadius * 2;
-    const inset = Math.max(2, Math.round(height * 0.09));
-    const maxFont = Math.round(height * 0.66);
+    const family = opts.family ?? enamelTheme.fontSign;
+    const padX = Math.round(height * 0.38);
+    const maxFont = Math.round(height * 0.68);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "");
+    let text = String(opts.text || "").toLocaleUpperCase("nl");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -6614,22 +6655,16 @@
       text = `${cut.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
-    const midY = top + height / 2;
     return {
       x,
       y: top,
       width,
       height,
-      baseline: Math.round(midY + size * 0.36),
+      // Capitals are 0.7 of the type size.
+      baseline: Math.round(top + height / 2 + size * 0.35),
       fontSize: size,
       text,
-      screws: [
-        { x: x + inset + screwRadius * 2.1, y: midY },
-        { x: x + width - inset - screwRadius * 2.1, y: midY }
-      ],
-      screwRadius,
-      radius: Math.max(3, Math.round(height * 0.16)),
-      inset
+      radius: Math.max(3, Math.round(height * 0.17))
     };
   }
   function roundedPath(ctx, x, y, w, h, r) {
@@ -6642,52 +6677,35 @@
     ctx.arcTo(x, y, x + w, y, rr);
     ctx.closePath();
   }
-  function drawEnamelSign(ctx, layout, pose = REST, family = enamelTheme.fontPlaque) {
-    const { x, y, width: w, height: h } = layout;
+  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
+    const { x, y, width: w, height: h, radius } = layout;
     ctx.save();
-    ctx.globalAlpha *= pose.alpha;
-    if (pose.scale !== 1) {
-      const cx = x + w / 2;
-      const cy = y + h / 2;
-      ctx.translate(cx, cy);
-      ctx.scale(pose.scale, pose.scale);
-      ctx.translate(-cx, -cy);
-    }
-    ctx.shadowColor = "rgba(7,20,48,0.28)";
-    ctx.shadowBlur = Math.max(2, h * 0.12);
-    ctx.shadowOffsetY = Math.max(1, h * 0.05);
-    const grad = ctx.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, enamelTheme.enamelBright);
-    grad.addColorStop(1, enamelTheme.enamel);
-    ctx.fillStyle = grad;
-    roundedPath(ctx, x, y, w, h, layout.radius);
+    ctx.shadowColor = "rgba(31,28,23,0.4)";
+    ctx.shadowBlur = Math.max(2, h * 0.14);
+    ctx.shadowOffsetY = Math.max(1, h * 0.06);
+    ctx.fillStyle = enamelTheme.enamel;
+    roundedPath(ctx, x, y, w, h, radius);
     ctx.fill();
     ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = "rgba(255,255,255,0.92)";
-    ctx.lineWidth = Math.max(1, h * 0.045);
-    roundedPath(ctx, x + layout.inset, y + layout.inset, w - layout.inset * 2, h - layout.inset * 2, Math.max(2, layout.radius - layout.inset));
+    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
+    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fill();
+    const edge = ctx.createLinearGradient(0, y, 0, y + h);
+    edge.addColorStop(0, "rgba(255,255,255,0.3)");
+    edge.addColorStop(0.4, "rgba(255,255,255,0)");
+    edge.addColorStop(0.8, "rgba(0,0,0,0)");
+    edge.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 1;
+    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
     ctx.stroke();
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = enamelTheme.ink;
     ctx.font = enamelSignFont(layout.fontSize, family);
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(layout.text, x + w / 2, layout.baseline);
-    for (const screw of layout.screws) {
-      ctx.fillStyle = "#d9dde6";
-      ctx.beginPath();
-      ctx.arc(screw.x, screw.y, layout.screwRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(7,20,48,0.55)";
-      ctx.lineWidth = Math.max(0.8, layout.screwRadius * 0.35);
-      const dx = Math.cos(pose.screwAngle) * layout.screwRadius * 0.75;
-      const dy = Math.sin(pose.screwAngle) * layout.screwRadius * 0.75;
-      ctx.beginPath();
-      ctx.moveTo(screw.x - dx, screw.y - dy);
-      ctx.lineTo(screw.x + dx, screw.y + dy);
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
@@ -7025,7 +7043,7 @@
         }
         ctx.save();
         ctx.translate(left, top);
-        drawEnamelSign(ctx, layout, signRevealPose(null));
+        drawEnamelSign(ctx, layout);
         ctx.restore();
       });
     }

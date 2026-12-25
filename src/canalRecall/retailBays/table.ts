@@ -28,9 +28,17 @@ export function retailBayAnchor(id: string): LngLat | undefined {
   const bay = openBaysOf(id)[0];
   return bay ? anchors?.get(bay.model) : undefined;
 }
+/** Where a pand's open bays stand, the mean of their middles: on a row that follows a sloping street the floor there is the shop's,
+ *  not the one at the middle of the house (De Clercqstraat 79-129: up to 0.2 m lower, a dark slit over every sign board). */
+export function retailBayFloorPoint(id: string): LngLat | undefined {
+  const first = openBaysOf(id)[0];
+  if (!first) return undefined;
+  const bays = openBaysOf(id).filter(b => b.model === first.model), sum = (k: 0 | 1) => bays.reduce((v, b) => v + b.a[k] + b.b[k], 0) / (2 * bays.length);
+  return [sum(0), sum(1)];
+}
 /** The feature the `<id>:bay` range's ground lift reads: the pand's, carrying `retailBayAnchor` when its model stands on
  *  an anchor base (the engine's ground hook then takes that base); else the pand's own feature, as before. */
 export function retailBayGroundFeature<F extends { properties?: unknown }>(f: F, id: string): F {
   const anchor = retailBayAnchor(id);
-  return anchor ? { ...f, properties: { ...(f.properties as object | undefined), retailBayAnchor: anchor, retailBayModel: openBaysOf(id)[0]?.model } } : f;
+  return anchor ? { ...f, properties: { ...(f.properties as object | undefined), retailBayAnchor: anchor, retailBayModel: openBaysOf(id)[0]?.model, retailBayAt: retailBayFloorPoint(id) } } : f;
 }

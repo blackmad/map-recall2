@@ -1,0 +1,26 @@
+{"street": "Eerste Bloemdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_08-35-58_00857", "at": [4.8812977, 52.3745617], "items": [
+  [38,"bench"],
+  [53,"shrub-tall",{"scale":0.6}],
+  [247,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00860", "at": [4.8813745, 52.3744372], "items": [
+  [48,"shrub-big"],
+  [82,"bench"],
+  [107,"climber-up",{"scale":0.7}],
+  [278,"climber-up",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00862", "at": [4.8814284, 52.3743547], "items": [
+  [44,"climber-up",{"scale":1.4}],
+  [101,"shrub-tall",{"scale":1.5}],
+  [277,"climber-up",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00866", "at": [4.8814589, 52.3741952], "items": [
+  [50,"climber-up",{"scale":1.5}],
+  [262,"climber-up",{"scale":0.8}],
+  [277,"shrub-tall",{"scale":0.7}]
+ ]},
+ {"id": "b_20241216_0911_Track09_Sphere_00089", "at": [4.8817501, 52.3738245], "items": [
+  [94,"pot-flowers"]
+ ]}
+]}

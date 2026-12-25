@@ -4,7 +4,8 @@
  * triangle count, the content hash of its triangles and its unit hash with the committed golden.
  *   node --import tsx --test src/canalRecall/tileBuildings/golden.test.ts
  *   UPDATE_GOLDEN=1 node --import tsx --test src/canalRecall/tileBuildings/golden.test.ts   # after a reviewed change
- * Needs the source pack (BLOCK_FACE_SOURCE_PACK or ../map-recall2-source-data/models); skipped without it.
+ * These four tiles need nothing outside the repository. Until 2026-12-22 the test asked for the source pack and skipped without it, so it ran on
+ * one Mac only and nobody saw it fail from 18 December.
  */
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -15,7 +16,6 @@ import test from 'node:test';
 
 const GOLDEN = new URL('./pilot-golden.json', import.meta.url).pathname;
 const TILES = ['16/33655/21538', '16/33656/21539', '16/33657/21536', '16/33638/21541'];
-const PACK = process.env.BLOCK_FACE_SOURCE_PACK || '/Users/blackmad/Code/map-recall2-source-data/models';
 
 type Row = {kind: string; triangles: number; triangleHash: string; unit: string | null};
 
@@ -24,7 +24,7 @@ function compile(out: string, ...args: string[]): void {
   assert.equal(r.status, 0, `${args.join(' ')}\n${r.stderr.slice(-2000)}`);
 }
 
-test('compiler golden: pilot tiles hash per pand as committed', {skip: !existsSync(PACK) && `no source pack at ${PACK}`, timeout: 600_000}, () => {
+test('compiler golden: pilot tiles hash per pand as committed', {timeout: 600_000}, () => {
   const out = mkdtempSync(join(tmpdir(), 'recipe-golden-'));
   try {
     compile(out, '--stage=recipes');

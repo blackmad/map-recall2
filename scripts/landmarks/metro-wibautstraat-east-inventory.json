@@ -1,0 +1,79 @@
+{
+ "schemaVersion": 1,
+ "id": "metro-wibautstraat-east",
+ "pand": "0363100012202327",
+ "signature": [
+  "entrance-gate",
+  "metro-sign",
+  "glass-frames",
+  "stair-roof"
+ ],
+ "walls": [
+  {
+   "tag": "street-249",
+   "bearing": 249,
+   "lengthM": 26,
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_08-12-25_00624",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "entrance-gate",
+     "kind": "other",
+     "where": "open end, half its width",
+     "approxSizeM": [
+      2,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00624",
+     "how": "red steel gate with a mesh of bars, the dark hall behind it"
+    },
+    {
+     "id": "metro-sign",
+     "kind": "sign",
+     "where": "beside the open end",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00624",
+     "how": "dark blue cube with a white M over a red band, on a post"
+    },
+    {
+     "id": "glass-frames",
+     "kind": "other",
+     "where": "along both long sides",
+     "approxSizeM": [
+      26,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00624",
+     "how": "dark or blue steel posts with glass between them over a concrete parapet"
+    },
+    {
+     "id": "stair-roof",
+     "kind": "other",
+     "where": "over hall and stairs",
+     "approxSizeM": [
+      26,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00624",
+     "how": "stepped roof in the photographed heights"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-02_08-12-25_00624/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

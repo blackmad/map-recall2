@@ -1,0 +1,360 @@
+{
+ "schemaVersion": 1,
+ "id": "olvg-oost",
+ "pand": "0363100012124921",
+ "walls": [
+  {
+   "tag": "north-west corner",
+   "bearing": 337,
+   "lengthM": 21,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00709",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00711",
+   "items": [
+    {
+     "id": "olvg-01",
+     "kind": "window-shape",
+     "where": "three window bands with red panels, blue awnings, steel sunshade, olvg logo",
+     "approxSizeM": [
+      21,
+      12.2
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00709"
+    }
+   ]
+  },
+  {
+   "tag": "west front Ruyschstraat",
+   "bearing": 247,
+   "lengthM": 45,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00830",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00834",
+   "items": [
+    {
+     "id": "olvg-02",
+     "kind": "window-shape",
+     "where": "same bands, awnings on two storeys",
+     "approxSizeM": [
+      45,
+      12.2
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00830"
+    }
+   ]
+  },
+  {
+   "tag": "ward tower, yard side",
+   "bearing": 247,
+   "lengthM": 50,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00838",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2024-10-02_09-25-01_02385",
+   "items": [
+    {
+     "id": "olvg-03",
+     "kind": "tower",
+     "where": "nine storeys of window bands, red panels, awnings, glass stair tower with the sign",
+     "approxSizeM": [
+      50,
+      33.7
+     ],
+     "plan": "simplified",
+     "how": "awnings on four storeys only, balconies on the south wing left out",
+     "seenIn": "recording_2025-06-20_10-16-42_00838"
+    }
+   ]
+  },
+  {
+   "tag": "ward tower, Oosterpark side",
+   "bearing": 337,
+   "lengthM": 75,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00723",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00721, recording_2025-06-20_10-16-42_00786",
+   "items": [
+    {
+     "id": "olvg-04",
+     "kind": "window-shape",
+     "where": "small-wide-small lights, blank stair core with slits, dark rounded bay at the north-east",
+     "approxSizeM": [
+      75,
+      33.7
+     ],
+     "plan": "simplified",
+     "how": "the rounded bay is one chamfer",
+     "seenIn": "recording_2025-06-20_10-16-42_00723"
+    }
+   ]
+  },
+  {
+   "tag": "boiler house",
+   "bearing": 337,
+   "lengthM": 27,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00444",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00448, recording_2025-06-20_10-16-42_00734",
+   "items": [
+    {
+     "id": "olvg-05",
+     "kind": "tower",
+     "where": "cream brick base, ribbed ivory metal box, louvres, black chimney with orange leaves",
+     "approxSizeM": [
+      27,
+      38
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00444"
+    }
+   ]
+  },
+  {
+   "tag": "clinic Oosterpark",
+   "bearing": 337,
+   "lengthM": 34,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00734",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00738, recording_2025-06-20_10-16-42_00742",
+   "items": [
+    {
+     "id": "olvg-06",
+     "kind": "window-shape",
+     "where": "pale grey brick, three rows of wide windows, dark brick panels, blue downpipes",
+     "approxSizeM": [
+      34,
+      13
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00734"
+    }
+   ]
+  },
+  {
+   "tag": "chapel",
+   "bearing": 337,
+   "lengthM": 29,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00790",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00784, recording_2025-06-20_10-16-42_00786",
+   "items": [
+    {
+     "id": "olvg-07",
+     "kind": "other",
+     "where": "grey brick aisles with battered piers, glass porch, arched lights, cross, round apse",
+     "approxSizeM": [
+      29,
+      12.9
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00790"
+    }
+   ]
+  },
+  {
+   "tag": "garage ramp",
+   "bearing": 337,
+   "lengthM": 11,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00776",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "",
+   "items": [
+    {
+     "id": "olvg-08",
+     "kind": "canopy",
+     "where": "concrete canopy with the sign, ramp",
+     "approxSizeM": [
+      11,
+      4
+     ],
+     "plan": "simplified",
+     "how": "the ramp does not go down, the word Parkeergarage is a blue bar",
+     "seenIn": "recording_2025-06-20_10-16-42_00776"
+    }
+   ]
+  },
+  {
+   "tag": "east wing north head",
+   "bearing": 337,
+   "lengthM": 13.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-16-42_00776",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-16-42_00407, recording_2025-06-20_10-43-25_02171",
+   "items": [
+    {
+     "id": "olvg-09",
+     "kind": "window-shape",
+     "where": "glazed corner storeys, brick box over them, white glass bay round the corner",
+     "approxSizeM": [
+      13.5,
+      19.4
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-16-42_00776"
+    }
+   ]
+  },
+  {
+   "tag": "east wing s-Gravesandestraat",
+   "bearing": 67,
+   "lengthM": 78,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02177",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-43-25_02183, recording_2025-06-20_10-43-25_02189, recording_2025-06-20_10-43-25_02193, recording_2025-06-20_10-43-25_02181, recording_2025-06-20_09-22-37_00731",
+   "items": [
+    {
+     "id": "olvg-10",
+     "kind": "colonnade",
+     "where": "window rows, round concrete columns, sloping hood, glass entrance hall, blue revolving door, set-back top storey",
+     "approxSizeM": [
+      78,
+      16
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2025-06-20_10-43-25_02177"
+    }
+   ]
+  },
+  {
+   "tag": "east wing south head",
+   "bearing": 157,
+   "lengthM": 13.5,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02273",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-43-25_02275, recording_2025-06-20_09-22-37_00731",
+   "items": [
+    {
+     "id": "olvg-11",
+     "kind": "window-shape",
+     "where": "glazed slots, white frames, corner stair window",
+     "approxSizeM": [
+      13.5,
+      19.4
+     ],
+     "plan": "simplified",
+     "how": "the stair is not drawn behind the glass",
+     "seenIn": "recording_2025-06-20_10-43-25_02273"
+    }
+   ]
+  },
+  {
+   "tag": "pavilions and halls Eerste Oosterparkstraat",
+   "bearing": 157,
+   "lengthM": 122,
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02269",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "note": "also seen in recording_2025-06-20_10-43-25_02263, recording_2025-06-20_10-43-25_02259, recording_2025-06-20_10-43-25_02255, recording_2024-10-02_09-25-01_02401",
+   "items": [
+    {
+     "id": "olvg-12",
+     "kind": "canopy",
+     "where": "cream brick with dark bands, blue downpipes, portholes, two storeys of glass under a black wing roof",
+     "approxSizeM": [
+      122,
+      12.2
+     ],
+     "plan": "simplified",
+     "how": "the green screens on the roofs left out",
+     "seenIn": "recording_2025-06-20_10-43-25_02269"
+    }
+   ]
+  },
+  {
+   "tag": "south block",
+   "bearing": 157,
+   "lengthM": 41,
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_09-25-01_02395",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "note": "also seen in recording_2024-10-02_09-25-01_02389, recording_2024-10-02_09-25-01_02391",
+   "items": [
+    {
+     "id": "olvg-13",
+     "kind": "window-shape",
+     "where": "concrete storey with a window band over pillars and glass",
+     "approxSizeM": [
+      41,
+      8.8
+     ],
+     "plan": "modelled",
+     "how": "olvg-oost-builder.ts",
+     "seenIn": "recording_2024-10-02_09-25-01_02395"
+    }
+   ]
+  },
+  {
+   "tag": "flats and navy ward",
+   "bearing": 157,
+   "lengthM": 25,
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_09-25-01_02381",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "note": "also seen in recording_2024-10-02_09-25-01_02379, recording_2024-10-02_09-25-01_02385, recording_2025-06-20_10-43-25_00011",
+   "items": [
+    {
+     "id": "olvg-14",
+     "kind": "window-shape",
+     "where": "buff brick with white bands and wide white windows; navy steel ward with an escape stair",
+     "approxSizeM": [
+      25,
+      17.5
+     ],
+     "plan": "simplified",
+     "how": "balconies on the west side left out",
+     "seenIn": "recording_2024-10-02_09-25-01_02381"
+    }
+   ]
+  },
+  {
+   "tag": "courts and roofs",
+   "bearing": 0,
+   "lengthM": 200,
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "note": "3DBAG heights, plain walls: courts and roofs are not seen from a street",
+   "items": []
+  }
+ ],
+ "signature": [
+  "olvg-12",
+  "olvg-10",
+  "olvg-03",
+  "olvg-05"
+ ]
+}

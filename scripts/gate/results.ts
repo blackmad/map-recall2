@@ -389,7 +389,9 @@ interface Stored { name: string; command: string; greens: Manifest[]; no?: { rea
  * GITHUB_SHA: Actions sets it per commit and a workflow cannot override it; only write-runtime-config.mjs (deploy) reads
  * it, so naming it kept CI's cache from ever matching (2026-12-17).
  */
-const ENV_NOISE = /^(?:PATH|GITHUB_SHA|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
+// The proxy is where the network is reached, not what comes back: a cloud container gets another port at every start, so
+// with it in the key no container knew another's passes, or its own after a restart (23 Dec 2026).
+const ENV_NOISE = /^(?:PATH|(?:HTTPS?|ALL|NO)_PROXY|(?:https?|all|no)_proxy|GITHUB_SHA|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
 
 /** Every environment variable the repository's own code names (`process.env.X`). */
 export function envNames(root = process.cwd()): string[] {

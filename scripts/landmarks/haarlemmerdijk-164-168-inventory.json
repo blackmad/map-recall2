@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-164-168",
+ "pand": "0363100012172660",
+ "brief": "scripts/landmarks/haarlemmerdijk-164-168-brief.md",
+ "signature": [
+  "passage",
+  "frame",
+  "parapet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 13.5,
+   "centre": [
+    4.8852755,
+    52.3840485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 13.2,
+   "centre": [
+    4.8851615,
+    52.384111
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 12.3,
+   "centre": [
+    4.885158,
+    52.3838815
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00591",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "passage",
+     "kind": "other",
+     "where": "open passage to the court behind, between blue-green columns under a floor with a wide window",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00578",
+     "how": "slab"
+    },
+    {
+     "id": "frame",
+     "kind": "other",
+     "where": "leaning steel frame on the roof terrace of 168",
+     "approxSizeM": [
+      3.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00578",
+     "how": "poly"
+    },
+    {
+     "id": "parapet",
+     "kind": "other",
+     "where": "164: brown brick with stone window frames and three slotted stone boxes in the parapet",
+     "approxSizeM": [
+      12.9,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00578",
+     "how": "slab, longBand"
+    }
+   ]
+  },
+  {
+   "tag": "w04-43",
+   "bearing": 43,
+   "lengthM": 10.4,
+   "centre": [
+    4.885152,
+    52.3840355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-313",
+   "bearing": 313,
+   "lengthM": 8,
+   "centre": [
+    4.8851415,
+    52.3841545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 7.9,
+   "centre": [
+    4.884961,
+    52.383995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-226",
+   "bearing": 226,
+   "lengthM": 7.7,
+   "centre": [
+    4.8850525,
+    52.383944
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-43",
+   "bearing": 43,
+   "lengthM": 4.3,
+   "centre": [
+    4.885204,
+    52.384168
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

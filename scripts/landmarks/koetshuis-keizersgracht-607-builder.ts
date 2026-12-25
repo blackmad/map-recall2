@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {facePanel, getSink, poly, ringSlab, roofHeightAt, segBand, setSink, slab, type Frame} from './nearbar-kit';
+import {disc, facePanel, getSink, poly, ringSlab, roofHeightAt, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import {rusticatedBase} from './gothic-tower-kit';
 import source from './koetshuis-keizersgracht-607-footprints.json';
 
@@ -155,7 +155,7 @@ function oculus(b: BuildingTools, t: number) {
   const y = 6.69;
   ringSlab(b, F, t, y, 0.36, 0.5, 0.07, 'brick', 0);
   ringSlab(b, F, t, y, 0.3, 0.36, 0.07, 'white', 0);
-  slab(b, F, t, y - 0.3, 0.6, 0.6, 0.03, 'glass', 0);
+  disc(b, F, t, y, 0.33, 0.03, 'glass', 0); // round, so the hole cut for it is round too
 }
 
 /** Rusticated (banded) brick corner lesenes from the entablature to the architrave. */

@@ -54,28 +54,6 @@ export function buildModernBolstraat131(tools: BuildingTools) {
   s.body([[4.7, 12.95], [19.3, 10.4], [21.0, 13.1], [17.7, 25.7], [6.5, 22.6], [4.6, 17.2]], -9, 3.9, 'brick', {}, 'slate');
 }
 
-export function buildModernSpaarndammerstraat(tools: BuildingTools) {
-  const b = up(tools, -1.3, 0), s = lineAt(b, [-3675.363, 2832.407])([-3667.04, 2824.12], [-3674.3, 2845.07]), fl = [5.0, 7.75, 10.5];
-  /** Slots from floor to floor between brick piers: `open` ones are balconies set behind, the others windows. */
-  const slots = (win: P2[], open: P2[]): Light[] => [...win.flatMap(([p, q]) => [...fl, 13.75].map(y => span(p, q, y, 2.35, {frame: 'greyBrick', edge: 0.06, cols: 1, bars: [0.7]}))), ...open.flatMap(([p, q]) => [...fl, 13.75].map(y => span(p, q, y, 2.35, {frame: 'greyBrick', edge: 0.05, depth: 1.3, cols: 1, bars: [0.95]})))];
-  const R: P2[] = [[0, 0], [22.17, 0], [24.53, -1.13], [36.84, 3.1], [32.05, 15.98], [19.56, 15.97], [19.5, 17.6], [-2.67, 17.4], [0, 1.5]];
-  s.body(R, 4.6, 16.2, 'brick', {0: slots([[1.5, 2.5], [3.6, 4.5]], [[5.5, 6.5], [7.5, 8.4], [9.5, 10.4], [11.15, 11.9], [12.8, 13.6], [14.4, 15.05], [15.9, 16.5], [17.3, 17.95], [18.8, 19.4], [19.9, 20.45], [21.0, 21.5]]), 2: slots([[6.9, 7.8], [8.6, 9.5], [10.6, 11.6]], [[0.75, 1.2], [1.8, 2.3], [2.8, 3.4], [4.0, 4.7], [5.4, 6.1]]), 3: yard(13, [...fl, 13.8]), 4: yard(12, [...fl, 13.8]), 6: yard(17, [...fl, 13.8])});
-  // cream lines: over the shops, under the top floor and as a lid
-  for (const [y0, y1, d] of [[3.75, 4.62, 0.25], [13.2, 13.5, 0.12], [16.15, 16.7, 0.2]]) s.body([[0.02, -d], [22.13, -d], [24.5, -1.13 - d], [37.0, 3.1 - d * 0.6], [36.9, 3.5], [24.5, 0.6], [22.2, 1.4], [0.02, 1.4]], y0, y1, 'sandstone');
-  // the shop floor of white ribbed walls with round corners
-  const foot: P2[] = [[0.05, 0.35], [22.1, 0.35], [24.5, -0.75], [36.3, 3.3], [31.9, 15.85], [19.5, 15.9], [19.45, 17.5], [-2.55, 17.3], [0.05, 1.6]];
-  s.body(foot, -9, 3.77, 'stone', {0: [[1.0, 3.9], [5.0, 6.0], [8.0, 11.0], [11.4, 14.4], [14.8, 17.6]].map(([p, q]) => span(p, q, 0.25, 2.95, {...dark, cols: q - p > 1.5 ? 3 : 1, bars: [2.3], shop: true})), 2: [span(1.6, 4.4, 0.6, 2.4, {...dark, cols: 3, shop: true}), span(5.4, 6.6, 0.1, 2.7, {...dark, back: 'greyBrick'}), span(7.4, 10.4, 0.6, 2.4, {...dark, cols: 3})]});
-  { const l = side(b, s, foot[0], foot[1]), k = side(b, s, foot[2], foot[3]); for (const [f, ps] of [[l, [0.2, 0.45, 0.7, 4.2, 4.5, 4.75, 6.3, 6.6, 6.9, 7.2, 7.5, 18.0, 18.35, 18.7, 19.05, 19.4, 19.75, 20.1, 20.45, 20.8, 21.15, 21.5]], [k, [0.4, 0.75, 1.1, 4.75, 5.05, 6.95, 11.0, 11.4, 11.8]]] as [Line, number[]][]) for (const t of ps) slab(b, f.F.f, t, 0.1, 0.12, 3.6, 0.07, 'concrete', -0.02); }
-  slab(b, s.F.f, 11.2, 3.8, 6.6, 0.72, 0.09, 'blue', 0.24);
-  // the older house that belongs to it, in two colours of brick under a mansard with a dormer
-  const H: P2[] = [[-7.02, 0.92], [-0.02, -0.13], [-0.02, 1.4], [-2.6, 12.9], [-8.2, 12.7]], h = side(b, s, H[0], H[1]), four: P2[] = [[0.6, 1.5], [2.25, 3.15], [3.85, 4.75], [5.4, 6.3]];
-  s.body(H, -9, 12.75, 'red', {0: [...[4.2, 7.0, 9.8].flatMap((y, i) => four.map(([p, q], j) => span(p, q, y - (j === 2 && i < 2 ? 0.45 : 0), 1.8 + (j === 2 && i < 2 ? 0.45 : 0), {...pale, edge: 0.11, cols: 1, bars: [1.2], ...(j === 2 && i < 2 ? {} : {sill: 'stone' as const})}))), span(0.5, 1.5, 0.3, 2.7, {...pale, cols: 1, bars: [2.0]}), span(2.1, 5.0, 0.3, 2.7, {...pale, cols: 3, shop: true}), span(5.5, 6.5, 0.2, 2.8, {...pale, cols: 1, bars: [2.1]})], 3: yard(5, [4.2, 7, 9.8])});
-  for (const [p, q] of four) for (const y of [6.0, 8.8, 11.6]) archHead(b, h.F, (p + q) / 2, q - p, y, 0.2, 'ochre'); for (const y of [4.0, 6.65, 9.45]) slab(b, h.F.f, 3.54, y, 7.0, 0.14, 0.07, 'ochre', -0.03);
-  slab(b, h.F.f, 3.54, 3.15, 7.0, 0.4, 0.28, 'stone', -0.08); slab(b, h.F.f, 3.54, 12.4, 7.04, 0.42, 0.36, 'stone', -0.08);
-  extrude(b, h.P, [[0.05, 12.73], [9.5, 12.73], [9.0, 14.75], [1.0, 14.75]], 'u', 0.05, 6.9, 'slate'); h.body(h.box(2.75, 4.35, -0.18, 1.6), 12.7, 14.75, 'stone', {0: [span(0.35, 1.25, 12.95, 1.6, {...pale, cols: 1})]}); extrude(b, h.P, [[2.6, 14.73], [4.5, 14.73], [3.55, 15.3]], 'v', -0.3, 1.7, 'stone');
-  s.body([[-12.6, 17.55], [19.5, 17.75], [19.55, 24.81], [-14.6, 33.6]], -9, 4.85, 'brick', {}, 'slate');
-}
-
 export function buildModernBloemstraat3(tools: BuildingTools) {
   const b = up(tools, 0.07, 0), s = lineAt(b, [-3363.053, 906.548])([-3350.67, 900.25], [-3349.51, 916.5]), fl = [5.3, 7.85, 10.35], TOP = 17.5;
   const w = (ps: P2[], ys = fl): Light[] => ps.flatMap(([p, q]) => ys.map(y => span(p, q, y, 1.5, {...dark, cols: 2, sill: 'stone'})));

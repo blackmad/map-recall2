@@ -77,7 +77,11 @@ export const CORE_CHECKS = [
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
+  // Files no step ran until 2026-12-23 (unrun-tests.txt); new tests go beside their neighbours, not here.
+  'test:strays',
   'test:building-facts',
+  'test:shops',
+  'check:shops-directory',
   'test:street-articles',
   'test:street-art',
   'test:building-recipes', 'test:canal-elevation', 'test:large-tier', 'test:glb-quality', 'test:facade-compare', 'test:block-kit-installed', 'test:own-ground', 'test:block-face', 'test:own-map', 'test:building-taxonomy', 'test:landmark-cards', 'test:finish-blurb', 'check:bag-gaps', 'check:signature-bundle', 'test:bridge-street-name', 'test:landmark-shading', 'test:rose-gardens', 'test:prism-pick', 'audit:landmark-filler', 'test:geometry-audit',
@@ -189,18 +193,18 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
-  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
-  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:landmark-lods',
+  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:home-doors', 'test:landmark-abutters',
+  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:floating-parts', 'check:landmark-lods',
   'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
-  'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees',
+  'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees', 'check:tree-pops',
   'test:house-spec', 'test:house-publish', 'test:shopfront-gate', 'test:glb-raster', 'test:coverage',
   'test:street-appearance', 'test:building-nesting', 'test:bgt-plazas', 'test:glass-parts', 'test:world-format',
   'test:frame-budget', 'test:walk-bridges',
@@ -215,7 +219,7 @@ export const REST_CHECKS = [
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
-  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */

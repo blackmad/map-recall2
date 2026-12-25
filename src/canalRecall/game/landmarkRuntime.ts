@@ -10,6 +10,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { rideHudOn } from './rideHud';
+import { noticeOpacity, noticePlace, withoutPronunciation, type NoticeCardModel } from './noticeCard';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
 import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
 import {
@@ -37,6 +38,7 @@ import {
   advanceNotice,
   DEFAULT_NOTICE_CONFIG,
   openNotice,
+  LEAVE_METRES,
   type NoticeHold,
 } from './landmarkNotice';
 import {
@@ -52,7 +54,8 @@ import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
 import { buildRouteKnowledgeIndex, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
-import { canShowDriveByCard, canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
+import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
+import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
 import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
@@ -72,6 +75,8 @@ import { language, t as tr } from '../../i18n/index.ts';
 import { localisedPlaces, placeName } from './landmarkNamesNl.ts';
 import { kindLabel } from '../cardKindLabel.ts';
 import { GameLandmarkQuestionRuntime, installLandmarkQuestion } from './landmarkQuestionRuntime';
+import { GameShopRuntime, installShops } from './shopRuntime';
+import { ShopTiles } from '../shopDirectory/tiles';
 import {
   buildCorridorStreetIndex,
   distanceToPath,
@@ -93,7 +98,7 @@ async function readJson<T>(response: Response, fallback: T): Promise<T> {
   }
 }
 
-export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime {}
+export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime, GameShopRuntime {}
 
 /** Files the ride start waits for, in the order `_loadLandmarks` reads them. */
 export const START_EXTRACTS = [
@@ -113,6 +118,9 @@ export class GameLandmarkRuntime {
     if (!this.player || this.quizPromptName || this._utilityOpen) return;
     const rect = this.canvas.getBoundingClientRect();
     const building = this.vectorMap.inspectBuilding(clientX - rect.left, clientY - rect.top, rect);
+
+    // A shopfront answers with its business; the floors above it, with the building.
+    if (this._openShopUnder?.(building)) return;
 
     // Exact mesh/label identity wins. Screen proximity to a ground centroid
     // cannot identify a facade under a pitched camera.
@@ -166,7 +174,8 @@ export class GameLandmarkRuntime {
       this._neighborhoodNoticeTimer = 0;
     }
     this._landmarkNotice = this._withRotatedFact(notice, streetEntry);
-    this._landmarkNoticeHold = hold;
+    this._landmarkNoticeHold = hold.kind === 'sticky' && source !== 'arrival' && this.player
+      ? { ...hold, leave: { from: { x: this.player.x, y: this.player.y }, radius: LEAVE_METRES * PIXELS_PER_METER } } : hold;
     this._landmarkNoticeSource = source;
     this._landmarkNoticeState = openNotice();
     if (source !== 'arrival') this._lastTriviaAt = this.raceTime;
@@ -229,6 +238,7 @@ export class GameLandmarkRuntime {
     this._landmarkNoticeAlpha = 0;
     this._landmarkCardBounds = null;
     this._landmarkCloseBounds = null;
+    this._syncShopCard?.();
   }
 
   /** The piece of street art under a ground click, as a card; null when none is near. */
@@ -471,6 +481,8 @@ export class GameLandmarkRuntime {
       this._streetArt = null;
       if (this._buildingFacts) this._buildingFacts.setBase(factBase);
       else this._buildingFacts = new BuildingFactStore(factBase);
+      if (this._shopTiles) this._shopTiles.setBase(factBase);
+      else this._shopTiles = new ShopTiles(factBase);
       // Only what the start needs is awaited (START_EXTRACTS): the places,
       // areas and bridges the first seconds use, and every street and water
       // name, which must reach the spoiler list before any label is drawn.
@@ -632,7 +644,10 @@ export class GameLandmarkRuntime {
     // Keep the clicked-building facts for the tiles around the rider loaded.
     if (this._buildingFacts && this.player && this._toLatLon) {
       const at = this._toLatLon(this.player.x, this.player.y);
-      if (at) this._buildingFacts.prefetchAround(at[1], at[0]);
+      if (at) {
+        this._buildingFacts.prefetchAround(at[1], at[0]);
+        this._shopTiles?.follow(at[1], at[0]);
+      }
     }
     if (this._neighborhoodNoticeTimer > 0) this._neighborhoodNoticeTimer -= dt;
     if (this._landmarkNotice) {
@@ -743,9 +758,9 @@ export class GameLandmarkRuntime {
     // A modelled landmark in view may be asked about before its card opens
     // (landmarkQuestionRuntime.ts); the question then owns the slot.
     if (this._tryLandmarkQuestion()) return;
-    // Free Ride marks places and opens a card on a tap; nothing pops up by itself.
-    if (this.freeRide) return;
-    if (!canShowDriveByCard(this.viewport?.mode, this._teachingGate())) return;
+    // Free Ride asks nothing and tells the same facts (freeRideTrivia.ts).
+    const free = !!this.freeRide;
+    if (!mayOpenTriviaCard(free, this.viewport?.mode, this._teachingGate())) return;
     if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
     if (this._landmarkNotice && !mayReplaceNotice(
       this._landmarkNoticeSource ?? null, this._landmarkNoticeHold, this._landmarkNoticeState.elapsed)) return;
@@ -766,7 +781,7 @@ export class GameLandmarkRuntime {
       this._showLandmarkNotice(nearest, { kind: 'sticky' }, 'drive-by');
       this._lastDriveByAt = this.raceTime;
       this.vectorMap.setActiveLandmark(nearest);
-    }
+    } else if (free) this._freeRideStreetOrigin?.();
   }
 
   _neighborhoodAt(x: number, y: number): Neighborhood | null {
@@ -817,7 +832,10 @@ export class GameLandmarkRuntime {
     this._landmarkCardBounds = null;
     this._landmarkCloseBounds = null;
     this._landmarkActionBounds = null;
-    if (!lm) return;
+    this._noticeModel = null;
+    this._syncShopCard?.();
+    // A shop's card is the overlay's (overlay/ShopCard.tsx).
+    if (!lm || lm.shop) return;
     if (!canShowTeachingCard(this._teachingGate())) return;
     const ctx = this.ctx;
     const alpha = this._landmarkNoticeAlpha;
@@ -828,13 +846,34 @@ export class GameLandmarkRuntime {
     // (teachingPacer.foldedCardLine); a title alone read as "no info". Presentation only: the notice
     // keeps its full text for the expanded panel, and a card the rider
     // clicked open never folds (see teachingPacer.cardCollapsed).
-    const collapsed = cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
+    // On a phone a Free Ride card is folded from the start: a full one lies over the bike (freeRideTrivia.ts).
+    const slim = slimTriviaCard(!!this.freeRide, this.viewport?.mode, this._landmarkNoticeSource);
+    const collapsed = slim || cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
     // A short phone has no room under the bike for a photo and a body: the card is one row with the
     // Noticed pill beside the name (390×664, #292). Taller phones and desktop keep the full card.
     const shortPhone = this.viewport?.mode === 'compact' && (this.viewport?.height ?? Infinity) < 800 && !!this._landmarkCardAction();
     const img = collapsed || shortPhone ? null : this._landmarkImages && this._landmarkImages.get(lm.id);
     const hasImage = !!(img && img.complete && img.naturalWidth > 0);
     const cards = window.CanalRecallCards;
+    if (rideHudOn()) {
+      const action = this._landmarkCardAction();
+      const full = withoutPronunciation(lm.longDetail || lm.detail
+        || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || '');
+      const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+      const foreign = lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : '';
+      const compact = this.viewport.mode === 'compact';
+      const lines = collapsed ? FOLDED_BODY_LINES : compact ? (action ? 2 : 3) : hasImage ? 4 : 3;
+      this._noticeModel = {
+        kind: 'landmark',
+        label: [lm.type ? kindLabel(lm.type) : '', foreign].filter(Boolean).join('  ·  '),
+        name: placeName(lm.name || ''), body, lines,
+        photoUrl: hasImage && img ? img.currentSrc || img.src : '',
+        more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? tr('card.more') : '',
+        action, inline: shortPhone, stamped: false, opacity: noticeOpacity(alpha),
+        place: this._noticePlace(),
+      };
+      return;
+    }
     const measure = (text: string, font: string): number => { ctx.font = font; return ctx.measureText(text).width; };
     // A drive-by card offers "Noticed" (G3): one tap counts it toward the buurt's passport.
     const action = this._landmarkCardAction();
@@ -924,15 +963,14 @@ export class GameLandmarkRuntime {
       badges.appendChild(chip);
     };
     if (lm.typeLabel) pushBadge(lm.typeLabel, 'category');
-    else if (lm.type) pushBadge(lm.type.toUpperCase().replace(/_/g, ' '), 'category');
-    if (lm.factKind) pushBadge(lm.factKind.toUpperCase(), 'fact');
+    else if (lm.type) pushBadge(kindLabel(lm.type), 'category');
     if (lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language()) {
       // Say plainly that this is not the English article rather than leaving
       // the reader to work out why the text is Dutch.
-      pushBadge(`${lm.extractLang.toUpperCase()} — NOT TRANSLATED YET`, 'lang');
+      pushBadge(tr('card.notTranslated', { lang: lm.extractLang.toUpperCase() }), 'lang');
     }
 
-    const screened = screenCardText({ name: lm.name || '', detail: body }, cardWithheldNames(this));
+    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, cardWithheldNames(this));
     (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
     (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = screened.detail || '';
 
@@ -976,7 +1014,63 @@ export class GameLandmarkRuntime {
     return true;
   }
 
+  _noticeModel?: NoticeCardModel | null;
+  _noticeKey?: string;
+  _noticeMeasureAt?: number;
+  _noticeRect?: { x: number; y: number; w: number; h: number } | null;
+
+  /** One place for both cards, whichever is up. */
+  _noticePlace(): NoticeCardModel['place'] {
+    const layout = window.CanalRecallUi.hudLayout({
+      viewport: this.viewport, tripWidth: 180,
+      landmarkWidth: window.CanalRecallUi.landmarkCardWidth(this.viewport), landmarkHeight: 100,
+      neighborhoodVisible: !!this.currentNeighborhood,
+      minimapVisible: canShowMiniMap(this.showMiniMap, this._teachingGate()),
+      touchHintVisible: !!this._touchHintShowing?.(),
+    });
+    return noticePlace(layout.landmark, this.canvas.getBoundingClientRect(), { width: CANVAS_W, height: CANVAS_H }, window.innerHeight);
+  }
+
+  /** Hand the card to the overlay when its words change, and keep its rectangle for whatever has to stay clear of it. */
+  _syncNotice(model: NoticeCardModel | null): void {
+    const key = model ? JSON.stringify(model) : '';
+    const now = performance.now();
+    if (key !== (this._noticeKey || '')) {
+      this._noticeKey = key;
+      this._overlay?.store?.setNotice?.(model);
+      this._noticeMeasureAt = 0;
+    }
+    if (!model) { this._noticeRect = null; return; }
+    if (now >= (this._noticeMeasureAt ?? 0)) {
+      this._noticeMeasureAt = this._noticeMeasureAt === 0 ? now + 60 : now + 500;
+      const card = document.getElementById('notice-card')?.getBoundingClientRect();
+      const canvas = this.canvas.getBoundingClientRect();
+      const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
+      this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+    }
+    this._landmarkCardBounds = this._noticeRect ?? null;
+    if (this._noticeRect) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.(this._noticeRect);
+  }
+
   _renderNeighborhoodNotice(): void {
+    if (!rideHudOn()) { this._drawNeighborhoodNotice(); return; }
+    const hood = this._neighborhoodNotice;
+    if (!this._noticeModel && hood && this._neighborhoodNoticeTimer > 0 && canShowPostcard(this.viewport?.mode, this._teachingGate())) {
+      const img = this._neighborhoodImages?.get(hood.name);
+      this._noticeModel = {
+        kind: 'neighbourhood',
+        label: hood.stamped ? tr('postcard.stamp') : hood.kind ? tr('postcard.entering', { kind: kindLabel(hood.kind).toLowerCase() }) : tr('postcard.enteringNeighborhood'),
+        name: hood.name, body: this._freeRideChecklistCaption?.(hood.name) || '', lines: 2,
+        photoUrl: img?.complete && img.naturalWidth > 0 ? img.currentSrc || img.src : '',
+        more: '', action: null, inline: false, stamped: !!hood.stamped,
+        opacity: noticeOpacity(Math.min(1, this._neighborhoodNoticeTimer * 2.5, (NEIGHBORHOOD_NOTICE_SECONDS - this._neighborhoodNoticeTimer) * 2.5)),
+        place: this._noticePlace(),
+      };
+    }
+    this._syncNotice(this._noticeModel ?? null);
+  }
+
+  _drawNeighborhoodNotice(): void {
     const hood = this._neighborhoodNotice;
     if (!hood || this._neighborhoodNoticeTimer <= 0) return;
     if (!canShowPostcard(this.viewport?.mode, this._teachingGate())) return;
@@ -1032,6 +1126,7 @@ export class GameLandmarkRuntime {
 }
 
 installLandmarkQuestion(GameLandmarkRuntime);
+installShops(GameLandmarkRuntime);
 
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];
 window.CanalRecallGameModules.push(GameLandmarkRuntime);

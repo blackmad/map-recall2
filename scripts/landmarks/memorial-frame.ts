@@ -43,3 +43,14 @@ export function memorialFrame(b: BuildingTools, facingDeg: number) {
   };
   return {yaw, put, box, ball, limb, lettering, figure};
 }
+
+/**
+ * The same tools with everything `up` metres higher. The ground bulges and falls away under a wide flat monument, by up to 0.4 m over
+ * fifteen metres, and a model stands level: build it on a foot this deep and sink it by as much (SET in scripts/own-ground/stage-model-bases.ts),
+ * so its floor lies just over the highest ground and its edge never hangs in the air.
+ */
+export const onFoot = (b: BuildingTools, up: number): BuildingTools => ({
+  ...b,
+  add: (g, c, x = 0, y = 0, z = 0, angle) => b.add(g, c, x, y + up, z, angle),
+  box: (x, y, z, w, h, d, c, angle) => b.box(x, y + up, z, w, h, d, c, angle),
+});

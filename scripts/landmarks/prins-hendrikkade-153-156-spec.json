@@ -1,0 +1,40 @@
+{
+ "id": "prins-hendrikkade-153-156",
+ "name": "Prins Hendrikkade 153-156",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012182753 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012182753 Prins Hendrikkade 156; 0363100012182826 Prins Hendrikkade 155; 0363100012182750 Prins Hendrikkade 154; 0363100012182749 Prins Hendrikkade 153 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "pink": "#613f33",
+  "red": "#6d4034",
+  "brick": "#594438",
+  "ochre": "#e6dfc6",
+  "blue": "#7f8a9e",
+  "green": "#1f2a28"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 153-156",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313,
+  183
+ ]
+}

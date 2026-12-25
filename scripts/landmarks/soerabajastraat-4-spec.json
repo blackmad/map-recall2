@@ -1,0 +1,15 @@
+{
+  "id": "soerabajastraat-4",
+  "pand": "0363100012108575",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Soerabajastraat 4 and 73 homes above it; 74 verblijfsobjecten in the BAG",
+    "bouwjaar": 1984,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Lidl, Soerabajastraat 4 (openingstijden.nl)"
+  },
+  "streetNAP": 0.45,
+  "partyWallBearings": [
+    167
+  ]
+}

@@ -16,6 +16,8 @@ export type FurnitureRecord = {
   heading?: number;
   /** Compass bearing from the object to the nearest street. */
   facing?: number;
+  /** Containers: compass bearing the opening looks, read from the street panoramas (scripts/street-life/container-fronts.ts). */
+  front?: number;
   /** OSM highway class of that street. */
   road?: string;
   cluster?: string; fraction?: string | null; volume?: number | null;

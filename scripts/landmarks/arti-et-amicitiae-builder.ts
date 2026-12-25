@@ -5,6 +5,7 @@ import {frameAt, makeFrontKit, type Chord, type FrontKit, type Sec} from './stre
 import {placeFigure, POSES} from './figure-kit';
 import {border} from './cut-face';
 import {centroidXZ, clipRingByLine, corniceSection, insidePoly, modillions, pedimentSolid, profileAlong, segDist, TriSink, verticalLettering, type Col, type XZ} from './venue-kit';
+import {buildWestHouses, onWestFront} from './arti-west-houses';
 import source from './arti-et-amicitiae-footprints.json' with {type: 'json'};
 
 /**
@@ -120,8 +121,8 @@ function shell(c: Ctx) {
     return s;
   }) as Surface[];
   const west = (s: Surface) => centroidXZ(s)[0] < R[18][0] + 0.5;      // Spui-west and Kalverstraat houses (brick)
-  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'concrete', roof: 'slate', skip: s => s.type === 'WallSurface' && west(s)});
-  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'brick', roof: 'slate', skip: s => s.type !== 'WallSurface' || !west(s)});
+  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'concrete', roof: 'slate', skip: s => s.type === 'WallSurface' && (west(s) || onWestFront(s.rings[0]))});
+  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'brick', roof: 'slate', skip: s => s.type !== 'WallSurface' || !west(s) || onWestFront(s.rings[0])});
 }
 
 // ---- Rokin block massing -----------------------------------------------------------------------------------------------------
@@ -294,6 +295,7 @@ export function buildArtiEtAmicitiae(_w: number, _d: number, b: BuildingTools) {
     rokin(c);
     spuiEnd(c);
     hallWall(c);
+    buildWestHouses(b);
     K.flush();
     M.flush(b);
   } finally {

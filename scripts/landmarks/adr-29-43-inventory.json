@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-29-43",
+ "pand": "0363100012160747",
+ "brief": "scripts/landmarks/admiraal-builder.ts",
+ "signature": [
+  "street-gables",
+  "iron-balconies",
+  "white-lintels",
+  "toothed-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 18,
+   "lengthM": 53.1,
+   "centre": [
+    4.8626847,
+    52.370861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_11-43-48_00237",
+   "capturedAt": "2025-07-31T11:49:39Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "bell-shaped gables with a hoist beam",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_11-43-48_00237",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_11-43-48_00237",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-lintels",
+     "kind": "other",
+     "where": "white lintels over the windows",
+     "approxSizeM": [
+      1.3,
+      0.3
+     ],
+     "seenIn": "recording_2025-07-31_11-43-48_00237",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "toothed-eaves",
+     "kind": "other",
+     "where": "white gutter on a row of small brick teeth",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-31_11-43-48_00237",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_11-43-48_00237",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

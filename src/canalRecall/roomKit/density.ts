@@ -1,0 +1,27 @@
+/**
+ * How full a shop is, one number per trade (David 2026-12-23: "store interiors look really good, but in general are a bit
+ * too crodwded"; of a dentist, d5772669: "a bit crowded for dentist"). It is the share of the places along the walls and on
+ * the floor that hold goods; the rest is bare wall, a picture, a plant or one short shelf, and open floor (layout.ts). A
+ * toko or an ironmonger is packed, a grocer full, a boutique airy, a waiting room nearly empty.
+ */
+import type { Kind } from './plans.js';
+
+export const FILL: Readonly<Record<Kind, number>> = {
+  dental: 0.3, practice: 0.35, tanning: 0.45, massage: 0.45, vacant: 1, redLight: 1, laundry: 0.7, office: 0.5, telecom: 0.5, hotel: 0.55,
+  jeweller: 0.45, gallery: 0.8, boutique: 0.55, lingerie: 0.55, bags: 0.55, tailor: 0.6, optician: 0.6, hairdresser: 0.65, beautySalon: 0.45, tattoo: 0.6,
+  shoes: 0.6, sports: 0.65, kids: 0.65, secondHand: 0.8, pianos: 0.4, guitars: 0.7, instruments: 0.6, artSupplies: 0.7, yarnShop: 0.65, furniture: 0.6, bedroom: 0.5, lighting: 0.6,
+  cafe: 0.7, coffeeBar: 0.65, coffeeshop: 0.6, restaurant: 0.75, tapas: 0.75, pizzeria: 0.75, japanese: 0.7, asian: 0.75, indian: 0.75, grill: 0.7, brownBar: 0.8, cocktailBar: 0.7, queerBar: 0.8,
+  takeaway: 0.7, doner: 0.7, snackWall: 0.8, iceCream: 0.65, warung: 0.7, bakery: 0.65, pastryShop: 0.55, cheeseShop: 0.7, butcher: 0.6, fishmonger: 0.6, deli: 0.65, nutShop: 0.65, teaShop: 0.65, roastery: 0.65, wineShop: 0.7,
+  grocery: 0.85, toko: 0.95, greengrocer: 0.8, tobacco: 0.75, smartshop: 0.65, souvenir: 0.75, toys: 0.75, books: 0.8, cards: 0.7, records: 0.7, candy: 0.7,
+  department: 0.75, discount: 0.85, housewares: 0.75, variety: 0.75, hardware: 0.95, phone: 0.6, electronics: 0.6, bikes: 0.7, garage: 0.8, gym: 0.7, florist: 0.75, petShop: 0.7, pharmacy: 0.55, drugstore: 0.7, arcade: 0.8, daycare: 0.6,
+};
+/** Of `n` places in a row, whether place `i` holds goods: spread evenly, always one, the first by the shop's own offset. */
+export function filled(i: number, n: number, fill: number, from: number): boolean {
+  const k = Math.max(1, Math.min(n, Math.round(n * fill))), j = (i + from) % n;
+  return Math.floor((j + 1) * k / n) > Math.floor(j * k / n);
+}
+/** What stands in the places left open, by what the shop is: a room to sit or wait in, a room of single things, or shelves. */
+const WAIT = ['any-rest-picture', 'any-rest-bare', 'any-rest-hills', 'any-rest-plant', 'any-rest-print'], SHOP = ['any-rest-shelf', 'any-rest-print', 'any-rest-bare', 'any-rest-hills'], STORE = ['any-rest-shelf', 'any-rest-bare'];
+const WAITING = new Set<Kind>(['dental', 'practice', 'tanning', 'massage', 'office', 'telecom', 'hotel', 'gallery', 'cafe', 'coffeeBar', 'coffeeshop', 'takeaway', 'doner', 'snackWall', 'iceCream', 'warung', 'hairdresser', 'beautySalon', 'tattoo', 'gym', 'pianos', 'daycare', 'laundry', 'jeweller', 'furniture', 'bedroom']);
+const PLAIN = new Set<Kind>(['grocery', 'toko', 'greengrocer', 'hardware', 'discount', 'department', 'drugstore', 'butcher', 'fishmonger', 'bikes', 'garage']);
+export const restsOf = (kind: Kind): readonly string[] => (WAITING.has(kind) ? WAIT : PLAIN.has(kind) ? STORE : SHOP);

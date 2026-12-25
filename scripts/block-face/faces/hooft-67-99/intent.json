@@ -179,7 +179,10 @@
      }
     ],
     "roof": {
-     "material": "slate"
+     "material": "bitumen",
+     "form": "flat",
+     "source": "front",
+     "evidence": "strip 2024-12-11 x 0-527: flat roof behind the white cornice (rhythm.roofline); the 3DBAG front roof edge stood 6 cm over the cornice (roof-under-crown)"
     },
     "palette": {
      "brick": "#8e7a67",

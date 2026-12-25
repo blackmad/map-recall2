@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-3-9",
+ "pand": "0363100012078513",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "black-bays",
+  "broad-windows",
+  "stair-openings",
+  "broad-overhang",
+  "roof-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 304,
+   "lengthM": 66.4,
+   "centre": [
+    4.8784615,
+    52.3499547
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_11-16-59_01179",
+   "capturedAt": "2025-07-15T11:54:13Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-bays",
+     "kind": "other",
+     "where": "blackish bays of three storeys with an open balcony on top",
+     "approxSizeM": [
+      4.3,
+      9.5
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in three lights with white frames",
+     "approxSizeM": [
+      3.0,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-openings",
+     "kind": "other",
+     "where": "dark openings to the stairs above the shops",
+     "approxSizeM": [
+      1.4,
+      2.4
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "broad-overhang",
+     "kind": "other",
+     "where": "flat roof on a broad white overhang",
+     "approxSizeM": [
+      21.9,
+      0.45
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "roof-balconies",
+     "kind": "other",
+     "where": "iron railings of the top balconies",
+     "approxSizeM": [
+      4.3,
+      1.0
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-15_11-16-59_01179",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

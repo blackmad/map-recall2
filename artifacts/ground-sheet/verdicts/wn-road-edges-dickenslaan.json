@@ -1,0 +1,18 @@
+{
+ "pair": "wn-road-edges-dickenslaan",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the left pavement edge is closed in 2; pale sky-coloured strips show along it in 1",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "a7394b3a978c15fafe7fdec0b809ea46cb74fe14",
+   "after": "ef8affd83cd8e564fd8c6d78962b3c2c494cef87"
+  }
+ ],
+ "answer": "01 2 broken: 1 the left pavement edge is closed in 2; pale sky-coloured strips show along it in 1"
+}

@@ -66,7 +66,7 @@ test('the first ride starts at once, shows every sign and asks nothing', async (
   });
   const card = page.locator('#arrival-card');
   await expect(card).toBeVisible({ timeout: 60_000 });
-  await expect(card.locator('#arrival-met .enamel-sign').first()).toBeVisible();
+  await expect(card.locator('#arrival-met .street-sign').first()).toBeVisible();
   await card.locator('.arrival-details-toggle').click();
   await expect(card).not.toContainText('%');
   // No stopwatch, score or record either.

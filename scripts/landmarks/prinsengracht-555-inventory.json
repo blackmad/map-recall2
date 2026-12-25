@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-555",
+ "pand": "0363100012174849",
+ "brief": "scripts/landmarks/prinsengracht-555-brief.md",
+ "signature": [
+  "p555-dormer",
+  "p555-balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 17.9,
+   "centre": [
+    4.88302,
+    52.368375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "wall on a passage or garden; plain brick"
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 4.7,
+   "centre": [
+    4.8828915,
+    52.368401
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0009_000017",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p555-dormer",
+     "kind": "other",
+     "where": "double dormer with hoist beam in the tiled mansard",
+     "approxSizeM": [
+      2.3,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000911",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "p555-balcony",
+     "kind": "balcony-ironwork",
+     "where": "bowed iron rail before the first-floor doors",
+     "approxSizeM": [
+      2,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_000911",
+     "how": "windowRail, straight"
+    },
+    {
+     "id": "p555-stone",
+     "kind": "other",
+     "where": "small gable stone between the storeys",
+     "approxSizeM": [
+      0.42,
+      0.42
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_000911",
+     "how": "plain stone block"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

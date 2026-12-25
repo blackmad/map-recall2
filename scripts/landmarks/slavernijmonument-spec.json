@@ -7,15 +7,21 @@
   "suppressOsmIds": [],
   "spatialSuppression": false,
   "footprint": {
-    "centre": [4.918031, 52.358616],
+    "centre": [
+      4.9179014,
+      52.3586543
+    ],
     "headingDegrees": 0,
     "lengthMetres": 12.4,
     "widthMetres": 12.4
   },
   "surveyed": {
-    "anchor": [4.918031, 52.358616],
+    "anchor": [
+      4.9179014,
+      52.3586543
+    ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination point (OSM memorial); platform orientation is a visual estimate from Commons photographs, not a surveyed bearing"
+    "source": "Middle of the plinth, sighted from three to five street panoramas at once (23 December 2026); the plinth points 15.4 degrees south of east"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -30,6 +36,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erwin_de_Vries_-_Nationaal_Monument_Slavernijverleden_1.jpg",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free geometric figures and platform. Composition read from CC0 photographs by RoMaVo and Ceescamel, a CC BY-SA 4.0 photograph by Arthena and Gemeente Amsterdam panoramas (CC BY 4.0); dimensions estimated. No pixels or third-party meshes imported."
+    "modifications": "Original texture-free reconstruction. Place, direction and size of the plinth and of the three groups measured on 23 December 2026 from panoramas of the City of Amsterdam (2021, 2022, 2025, CC BY 4.0); the people in the middle of the file are placed by eye. No pixels or third-party meshes imported."
   }
 }

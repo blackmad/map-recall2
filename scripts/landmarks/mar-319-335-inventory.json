@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-319-335",
+ "pand": "0363100012169784",
+ "brief": "scripts/landmarks/marnixstraat-builder.ts",
+ "signature": [
+  "white-cornices",
+  "street-gables",
+  "patterned-arches",
+  "shell-heads",
+  "white-courses",
+  "hood-moulds"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 281,
+   "lengthM": 61.3,
+   "centre": [
+    4.8761269,
+    52.3728978
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00357",
+   "capturedAt": "2025-07-03T08:50:44Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "tall red brick gables with a great round arch",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "patterned-arches",
+     "kind": "other",
+     "where": "patterned brick under round window arches",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shell-heads",
+     "kind": "other",
+     "where": "white scallop shells over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hood-moulds",
+     "kind": "other",
+     "where": "white hood moulds and window surrounds",
+     "approxSizeM": [
+      1.7,
+      0.5
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00357",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

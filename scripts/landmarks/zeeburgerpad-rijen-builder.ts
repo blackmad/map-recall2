@@ -4,7 +4,7 @@
  *  - rij: panden 0363100012 170568, 180831, 180830, 180829, 180828, 246879, 102416;
  *  - studios: 066697, 098028, 140052, 125352, 094001, 240312, 131435;
  *  - hallen: 163722, 162384, 239866, 093771, 119968, 079078;
- *  - bedrijven: 093735 (one hundred metres), 139563, 106273, 122848, 062709, 145763, 156667.
+ *  - bedrijven: 093735 (one hundred metres), 139563, 106273, 122848, 062709, 156667 (145763 is the model zeeburgerpad-94).
  *
  * Plan and roof heights: BAG and 3DBAG. Fronts laid flat with front-photo.ts on city panoramas (CC BY 4.0) of 2016 to 2024, the newest
  * clear one of each. Heights in the tables are the photo grid's; `sunk` takes off the step to the pavement. Back walls, which no street
@@ -138,14 +138,9 @@ export function buildZeeburgerpadBedrijven(tools: BuildingTools) {
   plain(b, {...dark, a: P(869.8, 60), c: P(882.35, 60.1), top: 5.6, back, front: [gate(0.15, 3.2, 0.83, 3.8, 'concrete'), door(10.25, 11.2, 0.83, 2.2, 'concrete', 'bronze')], slabs: [[6.3, 5.0, 12.5, 0.6, 0.2, 'greyBrick'], [8.2, 4.1, 0.18, 2.4, 0.22, 'stone']]});
   plain(b, {...dark, a: P(882.4, 60.1), c: P(889.35, 60.1), depth: 21, top: 5.35, back: each([2, 5], [1.7], {w: 1.6, h: 1.1}), front: [span(0.35, 1.4, 0.83, 3.5, {back: 'sandstone', bars: [0.6, 1.2, 1.8, 2.4, 2.95]}), gate(1.65, 6.6, 0.83, 3.55, 'concrete')], slabs: [[3.47, 4.85, 6.9, 0.5, 0.2, 'greyBrick'], [6.78, 0.8, 0.2, 5.6, 0.3, 'bronze']]});
   const p = {frame: 'sandstone', bars: [1.2], edge: 0.1} as const;
-  plain(b, {a: P(889.45, 60.1), c: P(921.2, 60.1), depth: 24.9, top: 5.7, wall: 'concrete', roofing: 'slate', back: row(3, 5, 6, [1.8], {w: 2.4, h: 1.2, cols: 3}),
+  plain(b, {a: P(889.45, 60.1), c: P(921.2, 60.1), depth: 24.9, top: 5.7, wall: 'concrete', roofing: 'slate', back: row(3, 5, 6, [1.8], {w: 2.4, h: 1.2, cols: 3}), right: each([17, 21.5], [1.8], {w: 2.4, h: 1.2, cols: 3}),
     front: [gate(0.15, 2.5, 0.83, 3.1, 'sandstone', 'sandstone'), span(2.7, 3.8, 0.83, 3.3, {frame: 'sandstone', bars: [2.2]}), span(4.0, 6.95, 1.75, 2.35, {...p, at: [1.7]}), open(7.95, 10.75, 0.83, 3.05, 'sandstone'), door(10.95, 11.85, 0.83, 2.3, 'blue', 'sandstone'), span(12.0, 15.3, 1.6, 2.55, {...p, at: [2.2]}), span(15.95, 19.25, 1.6, 2.55, {...p, at: [1.1]}), door(19.45, 20.4, 0.83, 2.3, 'blue', 'sandstone'), gate(20.95, 23.55, 0.83, 3.05, 'sandstone', 'sandstone'), door(23.85, 24.85, 0.83, 2.1, 'blue', 'sandstone'), span(25.0, 27.6, 1.75, 2.35, {...p, cols: 2}), door(27.8, 28.7, 0.83, 2.3, 'blue', 'sandstone'), gate(29.05, 31.35, 0.83, 3.1, 'sandstone', 'sandstone')],
     slabs: [[15.87, 4.25, 31.7, 1.42, 0.35, 'blue'], ...[7.45, 15.62, 20.68, 28.88].map(t => [t, 0.8, 0.3, 3.42, 0.1, 'greyBrick'] as Slab), [26.5, 1.85, 2.0, 0.4, 0.08, 'stone']]});
-  // the steel-slatted building of 1998
-  const z = {cols: 3, frame: 'bronze'} as const, S = plain(b, {a: P(921.3, 60.15), c: P(941.55, 60.2), depth: 24.6, top: 9.3, wall: 'pink', roofing: 'slate', roof: flat('bronze', 0.1), back: row(2.5, 4, 5, [2, 6], {w: 2.4, h: 1.2, cols: 2}), left: each([4, 9, 14, 19], [6.1], {w: 3.4, h: 0.9, ...z}), right: each([4, 9, 14, 19], [6.1], {w: 3.4, h: 0.9, ...z}),
-    front: [span(0.25, 4.85, 6.08, 0.9, z), span(5.1, 9.75, 6.08, 0.9, z), span(9.95, 14.6, 6.08, 0.9, z), span(14.8, 19.9, 6.08, 0.9, z), span(5.1, 9.75, 7.62, 0.4, z), span(9.95, 14.6, 7.62, 0.4, z), span(14.8, 19.0, 7.62, 0.4, z), door(1.2, 4.3, 0.83, 3.3, 'bronze', 'bronze'), door(4.4, 7.6, 0.83, 3.3, 'bronze', 'bronze'), span(7.85, 9.85, 0.83, 2.1, {...DARK, cols: 2}), span(12.05, 14.95, 0.95, 2.45, {...DARK, cols: 2}), span(15.15, 19.0, 0.95, 2.45, {...DARK, cols: 2})], slabs: [[10.12, 7.08, 20.2, 0.42, 0.3, 'concrete']]});
-  for (let y = 4.45; y < 6; y += 0.3) slab(b, S.F.f, 10.12, y, 20.1, 0.1, 0.05, 'bronze');
-  for (let y = 8.25; y < 9.1; y += 0.3) slab(b, S.F.f, 10.12, y, 20.1, 0.1, 0.05, 'bronze');
   const G = plain(b, {a: P(992, 60.35), c: P(1000.05, 60.35), depth: 13.9, top: 4.4, wall: 'stone', roofing: 'slate', roof: {kind: 'pitched', ridge: 6.2, c: 'green', over: 0.2, across: true}, back: each([4], [2], {w: 2, h: 1.2}), left: each([4, 9], [2], {w: 1.6, h: 1}), right: each([4, 9], [2], {w: 1.6, h: 1}),
     front: [door(3.0, 3.85, 0.83, 2.1, 'concrete', 'concrete')], slabs: [[4.05, 3.4, 4.3, 0.1, 0.08, 'concrete'], [2.0, 0.8, 0.07, 2.6, 0.05, 'concrete'], [6.05, 0.8, 0.07, 2.6, 0.05, 'concrete'], [0.95, 2.2, 1.5, 0.72, 0.06, 'green']]});
   for (let t = 0.3; t < 8; t += 0.45) if (t < 1.9 || t > 6.2) slab(b, G.F.f, t, t < 1.9 ? 3.0 : 0.82, 0.07, t < 1.9 ? 1.35 : 3.5, 0.045, 'stone');

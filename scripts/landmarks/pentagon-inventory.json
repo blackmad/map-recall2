@@ -35,7 +35,7 @@
       0.8
      ],
      "plan": "modelled",
-     "how": "arcadeBay(): two white bars per bay rising from 2.2 m at the columns to 3.3 m mid-bay",
+     "how": "screen(): a white raking beam along the hanging glass screen, rising from 2.6 m at the columns to 3.6 m between them",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -47,7 +47,7 @@
       1.6
      ],
      "plan": "modelled",
-     "how": "arcadeBay(): glass with white bars every 0.55 m",
+     "how": "screen(): glass with white bars every 0.6 m up to the second slab",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -59,7 +59,7 @@
       10
      ],
      "plan": "modelled",
-     "how": "column() in arcadeBay() and mainFront()",
+     "how": "columns(): round columns with blue feet, some to the balconies, some to the roof",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -71,7 +71,7 @@
       2.4
      ],
      "plan": "simplified",
-     "how": "red frame bars on alternate arcade bays; shop names not drawn (too small, they change)",
+     "how": "shop(): red, white and dark shopfronts with plinth, transom and door; only the signs AZIJNMAN and BOEKEN PANTHEON are lettered",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -83,7 +83,7 @@
       1.0
      ],
      "plan": "modelled",
-     "how": "mainFront(): curved slabs 1.7 m deep with railing (top rail, bottom rail, balusters)",
+     "how": "wide(): rounded slabs with a light underside and blue railing",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -95,7 +95,7 @@
       1.0
      ],
      "plan": "modelled",
-     "how": "mainFront(): half-elliptic slabs with railings",
+     "how": "small() and balconies(): rounded slabs where a recess begins or ends, and on the corners",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -106,8 +106,8 @@
       4.6,
       1.0
      ],
-     "plan": "simplified",
-     "how": "railing on the roof line; the set-back top storey is the 3DBAG shell",
+     "plan": "modelled",
+     "how": "chain(5) sets the middle bay back; balcony() draws the terrace with its railing",
      "seenIn": "b_20250108_1349_Track02_Sphere_00036"
     },
     {
@@ -134,7 +134,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-000492_pano_0000_000044"
     }
    ]
@@ -161,7 +161,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "inferred from the photographed walls"
     }
    ]
@@ -188,7 +188,7 @@
       1.0
      ],
      "plan": "simplified",
-     "how": "cornerBalconies() where the plan turns",
+     "how": "smallOut() and small() on the Moddermolenstraat; the reed screen is left out",
      "seenIn": "TMX7316010203-002962_pano_0002_000012"
     },
     {
@@ -200,7 +200,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-002962_pano_0002_000012"
     }
    ]
@@ -242,7 +242,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-001981_pano_0000_000716"
     }
    ]
@@ -269,7 +269,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000017"
     }
    ]
@@ -296,7 +296,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "inferred from the photographed walls"
     }
    ]
@@ -323,7 +323,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000018"
     }
    ]
@@ -350,7 +350,7 @@
       15
      ],
      "plan": "modelled",
-     "how": "cornerBalconies(): one balcony per housing floor on the convex corners (plan turns 14-110 deg, both walls 1.4 m or longer), a round column at the front",
+     "how": "balconies(): one rounded balcony per floor on each corner of the arc, round columns in columns()",
      "seenIn": "TMX7315120208-000073_pano_0003_000029"
     },
     {
@@ -362,7 +362,7 @@
       0.5
      ],
      "plan": "modelled",
-     "how": "groundBay() greyBrick plinth",
+     "how": "wallOf(): grey brick plinth of the 'home' kinds",
      "seenIn": "TMX7315120208-000073_pano_0003_000029"
     },
     {
@@ -374,7 +374,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000029"
     }
    ]
@@ -401,7 +401,7 @@
       15
      ],
      "plan": "modelled",
-     "how": "cornerBalconies()",
+     "how": "balconies(), as w08-318",
      "seenIn": "TMX7315120208-000073_pano_0003_000042"
     },
     {
@@ -413,7 +413,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000042"
     }
    ]
@@ -440,7 +440,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000033"
     }
    ]
@@ -467,7 +467,7 @@
       4.5
      ],
      "plan": "modelled",
-     "how": "arcadeBay() on every Sint Antoniesbreestraat bay",
+     "how": "screen() and shop()",
      "seenIn": "TMX7316010203-001177_pano_0000_000864"
     },
     {
@@ -479,7 +479,7 @@
       8
      ],
      "plan": "modelled",
-     "how": "the stacked corner balconies (cornerBalconies())",
+     "how": "balconies(): the corner stacks",
      "seenIn": "TMX7316010203-001177_pano_0000_000864"
     },
     {
@@ -491,7 +491,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-001177_pano_0000_000864"
     }
    ]
@@ -518,7 +518,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000011"
     }
    ]
@@ -545,7 +545,7 @@
       12
      ],
      "plan": "modelled",
-     "how": "cornerBalconies()",
+     "how": "wide(), small() and smallOut() along the Raamgracht",
      "seenIn": "TMX7316010203-000355_pano_0001_001609"
     },
     {
@@ -557,7 +557,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-000355_pano_0001_001609"
     }
    ]
@@ -583,8 +583,8 @@
       4.8,
       4.5
      ],
-     "plan": "simplified",
-     "how": "arcadeBay() struts, clerestory and column; the hanging shop sign is skipped (too small, changes)",
+     "plan": "modelled",
+     "how": "screen(), columns() and hangingSign(); the posters are left out",
      "seenIn": "recording_2025-07-03_04-36-25_00391"
     },
     {
@@ -596,7 +596,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "recording_2025-07-03_04-36-25_00391"
     }
    ]
@@ -622,8 +622,8 @@
       3,
       12
      ],
-     "plan": "simplified",
-     "how": "cornerBalconies() at the convex corners; the straight recessed loggias are drawn as the frame grid",
+     "plan": "modelled",
+     "how": "wide(), small() and smallOut() along the Raamgracht",
      "seenIn": "TMX7316010203-000355_pano_0001_001608"
     },
     {
@@ -635,7 +635,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-000355_pano_0001_001608"
     }
    ]
@@ -662,7 +662,7 @@
       4.5
      ],
      "plan": "modelled",
-     "how": "arcadeBay()",
+     "how": "screen() and shop() round the corner",
      "seenIn": "TMX7316010203-002031_pano_0001_001830"
     },
     {
@@ -674,7 +674,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-002031_pano_0001_001830"
     }
    ]
@@ -701,7 +701,7 @@
       9
      ],
      "plan": "simplified",
-     "how": "frame grid with glazing; loggia depth not modelled",
+     "how": "recessed bays in chain() with wide() balconies and free columns; the recess is 0.73 m deep, on the top floors 2.2 m",
      "seenIn": "TMX7316010203-001981_pano_0000_000787",
      "note": "the quay wall and the pipe bridge in front are not part of the building"
     },
@@ -714,7 +714,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-001981_pano_0000_000787"
     }
    ]
@@ -741,7 +741,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-001981_pano_0000_000787"
     }
    ]
@@ -768,7 +768,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7315120208-000073_pano_0003_000046"
     }
    ]
@@ -795,7 +795,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "inferred from the photographed walls"
     }
    ]
@@ -822,7 +822,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "inferred from the photographed walls"
     }
    ]
@@ -849,7 +849,7 @@
       18
      ],
      "plan": "modelled",
-     "how": "the 3DBAG shell heights; the frame grid follows each bay top",
+     "how": "rings(4) and rings(5): the top storeys stop where the photos and 3DBAG heights step down",
      "seenIn": "TMX7316010203-002031_pano_0001_001407"
     },
     {
@@ -860,8 +860,8 @@
       3,
       0.8
      ],
-     "plan": "simplified",
-     "how": "green spandrels on the Moddermolenstraat side only",
+     "plan": "modelled",
+     "how": "wallOf(): green panels on the stepped-out bays ('homeOut', 'green')",
      "seenIn": "TMX7316010203-002031_pano_0001_001407"
     },
     {
@@ -873,7 +873,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-002031_pano_0001_001407"
     }
    ]
@@ -900,7 +900,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "inferred from the photographed walls"
     }
    ]
@@ -927,7 +927,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "b_20250108_1041_Track20_Sphere_00018"
     }
    ]
@@ -954,7 +954,7 @@
       15
      ],
      "plan": "modelled",
-     "how": "front() green spandrels on walls of the second pand facing west to north",
+     "how": "wallOf(): green panels on the stepped-out bays ('homeOut', 'green')",
      "seenIn": "TMX7316010203-002031_pano_0000_001307",
      "note": "the brick house with the oriel in the crop is the neighbour in front, not the Pentagon"
     },
@@ -967,7 +967,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-002031_pano_0000_001307"
     }
    ]
@@ -994,7 +994,7 @@
       15
      ],
      "plan": "simplified",
-     "how": "front(): columns, slab edges, spandrel and glass face panels with white mullions and transoms per bay; storey grid from the 3DBAG eaves (2.75 m floors)",
+     "how": "wallOf() and windows(): white-framed glass over panels, slab bands in storeys(), round columns in columns(); storeys of 2.72 m",
      "seenIn": "TMX7316010203-002962_pano_0002_000018"
     }
    ]

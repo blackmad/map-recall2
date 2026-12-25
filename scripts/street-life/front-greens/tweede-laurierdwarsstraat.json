@@ -1,0 +1,26 @@
+{"street": "Tweede Laurierdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_08-35-58_01371", "at": [4.8791217, 52.3718229], "items": [
+  [60,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01373", "at": [4.8790662, 52.3719067], "items": [
+  [213,"bench"],
+  [242,"pot-tree",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01376", "at": [4.8789728, 52.3720282], "items": [
+  [45,"climber-up"],
+  [88,"climber-up",{"scale":1.4}],
+  [96,"climber-up",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01368", "at": [4.8791986, 52.3717055], "items": [
+  [72,"pot-flowers"],
+  [100,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01363", "at": [4.8793448, 52.371492], "items": [
+  [264,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01359", "at": [4.8794567, 52.3713243], "items": [
+  [68,"shrub-tall",{"scale":1.2}],
+  [97,"shrub-wall",{"scale":0.9}],
+  [110,"bench"]
+ ]}
+]}

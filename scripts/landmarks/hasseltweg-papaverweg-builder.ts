@@ -27,7 +27,7 @@ export function buildModernHasseltweg51(tools: BuildingTools) {
   const D: P2[] = [[-14.4, -8.45], [0, -8.45], [0, 2.28], [-10.25, 2.28], [-22.45, 13.72], [-28.75, 13.2], [-28.82, 5.95]];
   const strip = (L: number, n: number): Light[] => each(n, i => span(0.3 + i * (L - 0.6) / n + 0.07, 0.3 + (i + 1) * (L - 0.6) / n - 0.07, 4.2, 1.65, {...dark, cols: 2, bars: [1.3]})), sq = (...ts: number[]): Light[] => ts.map(t => span(t, t + 1.0, 0.45, 1.1, {...dark, cols: 1}));
   s.body(D, -9, 6.35, 'brick', {0: [...strip(14.4, 6), ...sq(3.7, 6.0)], 1: [span(0.4, 1.6, 4.2, 1.65, dark), ...strip(8.3, 3).map(l => ({...l, t: l.t + 1.75})).filter(l => l.t < 9.6), span(4.2, 5.3, -0.25, 2.3, {...pale, back: 'greyBrick'})], 5: [...strip(7.25, 3), ...sq(2.0, 4.0)], 6: [...strip(20.4, 8), ...sq(5.1, 7.2)]});
-  const c: P2 = [-13, 2]; s.body(D.map(([t, v]): P2 => { const L = Math.hypot(t - c[0], v - c[1]); return [t + (t - c[0]) / L * 0.8, v + (v - c[1]) / L * 0.8]; }), 6.33, TOP, 'greyBrick', {}, 'bitumen');
+  const c: P2 = [-13, 2]; s.body(D.map(([t, v]): P2 => { const L = Math.hypot(t - c[0], v - c[1]); return [t + (t - c[0]) / L * 0.8, v + (v - c[1]) / L * 0.8]; }), 6.33, TOP, 'greyBrick', {}, 'slate');
 }
 
 export function buildModernPapaverweg36(tools: BuildingTools) {

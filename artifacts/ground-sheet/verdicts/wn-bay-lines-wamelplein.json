@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bay-lines-wamelplein",
+ "sheet": "/tmp/blind3-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 has the white dashed bay markings and lane edge line seen in the photo; 1 is bare brick (both miss the red brick lane and hedges)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "133dfabcb82db0d1a131038c9c5900fd66b1e2da",
+   "after": "17831534f655a7181f9ce79d10aff91ea7226c7c"
+  }
+ ],
+ "answer": "/tmp/blind3-key/answer.txt"
+}

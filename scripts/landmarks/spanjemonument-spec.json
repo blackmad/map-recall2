@@ -11,7 +11,7 @@
       52.3874585
     ],
     "headingDegrees": 0,
-    "lengthMetres": 9,
+    "lengthMetres": 16.2,
     "widthMetres": 14
   },
   "surveyed": {
@@ -20,7 +20,7 @@
       52.3874585
     ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination \"Spanjemonument\" (extract_landmarks_1299755268); the steel ribbon, the two flying bronzes, the paving circle and the brick wall with its pink plaque read from Wikimedia Commons photographs (Ceescamel CC BY-SA 4.0; Eddy Roos CC BY-SA 4.0) and Gemeente Amsterdam panorama TMX7316010203-001303_pano_0002_000532 (2019, CC BY 4.0, 5 m away); the facing (235 degrees, +-30, the flight direction) comes from that panorama; the wall position (3.7 m ahead of the flight) and the 5.4 m height are estimates"
+    "source": "Stem and bodies sighted from three to five panoramas of the City of Amsterdam at once (TMX7316010203-001303_pano_0002_000530 to 000534, July 2019); brick wall sighted from two of them"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
@@ -35,10 +35,21 @@
   },
   "attribution": {
     "title": "Spanjemonument (Amsterdam-Noord) - reconstruction from photographs",
-    "author": "Map Recall; sculpture by Eddy Roos (1986); figure reconstructed from photographs by Eddy Roos, Ceescamel, Roland Gerrits / Anefo",
+    "author": "Map Recall; sculpture by Eddy Roos (1986)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spanje_monument_groot.jpg",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Spanje monument groot.jpg\" by Eddy Roos (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Spanje_monument_groot.jpg); \"2021 Spanjemonument-beeld (4).jpg\" by Ceescamel (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021_Spanjemonument-beeld_(4).jpg); \"2021 Spanjemonument-beeld (1).jpg\" by Ceescamel (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021_Spanjemonument-beeld_(1).jpg); \"Opdracht Tendenzen Spanje-Monument, Bestanddeelnr 933-6767.jpg\" by Roland Gerrits / Anefo (CC0, https://commons.wikimedia.org/wiki/File:Opdracht_Tendenzen_Spanje-Monument,_Bestanddeelnr_933-6767.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/spanjemonument.json."
-  }
+    "modifications": "Original texture-free reconstruction. Stem, bodies and wall measured on 23 December 2026 from panoramas of the City of Amsterdam (July 2019, CC BY 4.0); the wording of the plate from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0). No pixels or third-party meshes imported."
+  },
+  "detachedStructures": [
+    {
+      "box": [
+        5.4,
+        -7,
+        8.7,
+        -5.8
+      ],
+      "evidence": "The low brick wall with the plate stands 9 m from the statue at the edge of the planting (panorama TMX7316010203-001303_pano_0002_000534, July 2019)."
+    }
+  ]
 }

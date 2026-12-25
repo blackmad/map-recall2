@@ -7,16 +7,16 @@
  * flowers in buckets on the ground before the counter (Ten Katestraat 2024-12-11), whole cheeses stacked on shelves
  * (Albert Cuyp 2021-04-23), rails packed with clothes and dresses hung from the canvas edge (Dappermarkt 2022-06-13).
  */
-import { FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, Soup, roofZ, shadeOf, skirt, type MarketMesh, type MarketPartId } from './stallKit.js';
+import { FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, Soup, roofZ, shadeOf, skirt, type MarketMesh } from './stallKit.js';
 
 type V = [number, number, number];
 const S = STALL, L = S.length / 2, T = MARKET_TONES, TOP = S.counterH;
 
 /** Repeatable 0-1 jitter: the kit has no dice, every stall of a kind is the same mesh. */
-const jit = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+export const jit = (n: number): number => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 /** Upper half of a ball: a cap over a skirt of `n` faces (3n triangles); its lower half sits in the heap. */
-function dome(b: Soup, x: number, y: number, z: number, r: number, hex: string, n = 5, squash = 1): void {
+export function dome(b: Soup, x: number, y: number, z: number, r: number, hex: string, n = 5, squash = 1): void {
   const ring = (rr: number, zz: number, off: number): V[] => Array.from({ length: n }, (_, i) => { const a = (i + off) * 2 * Math.PI / n; return [x + rr * Math.cos(a), y + rr * Math.sin(a), zz]; });
   const low = ring(r, z, 0), high = ring(r * 0.66, z + r * 0.72 * squash, 0.5), top: V = [x, y, z + r * squash];
   for (let i = 0; i < n; i++) {
@@ -25,19 +25,19 @@ function dome(b: Soup, x: number, y: number, z: number, r: number, hex: string, 
   }
 }
 /** Octahedron: a blossom, a lemon, a bulb. */
-function gem(b: Soup, x: number, y: number, z: number, r: number, hex: string, h = r): void {
+export function gem(b: Soup, x: number, y: number, z: number, r: number, hex: string, h = r): void {
   const e: V[] = [[x + r, y, z], [x, y + r, z], [x - r, y, z], [x, y - r, z]];
   for (let i = 0; i < 4; i++) { const p = e[i], q = e[(i + 1) % 4]; b.tri(p, q, [x, y, z + h], shadeOf(hex, 1.1)); b.tri(q, p, [x, y, z - h], shadeOf(hex, 0.8)); }
 }
 /** Upright prism of `n` sides, `r0` at the foot and `r1` at the rim. */
-function drum(b: Soup, x: number, y: number, z0: number, z1: number, r0: number, r1: number, n: number, side: string, lid: string | null): void {
+export function drum(b: Soup, x: number, y: number, z0: number, z1: number, r0: number, r1: number, n: number, side: string, lid: string | null): void {
   const ring = (r: number, z: number): V[] => Array.from({ length: n }, (_, i) => { const a = (i + 0.5) * 2 * Math.PI / n; return [x + r * Math.cos(a), y + r * Math.sin(a), z]; });
   const lo = ring(r0, z0), hi = ring(r1, z1);
   for (let i = 0; i < n; i++) b.quad(lo[i], lo[(i + 1) % n], hi[(i + 1) % n], hi[i], side);
   if (lid) for (let i = 1; i < n - 1; i++) b.tri(hi[0], hi[i], hi[i + 1], lid);
 }
 /** A price card on a stick: white, with the chalk figure as a dark bar and a red one under it. */
-function card(b: Soup, x: number, y: number, z: number, w = 0.15): void {
+export function card(b: Soup, x: number, y: number, z: number, w = 0.15): void {
   const h = w * 0.72, z0 = z + 0.09, yy = y - 0.02;
   b.box(x - 0.006, y - 0.012, z - 0.04, x + 0.006, y, z0, T.crate, false);
   b.quad2([x - w / 2, yy, z0], [x + w / 2, yy, z0], [x + w / 2, yy - 0.03, z0 + h], [x - w / 2, yy - 0.03, z0 + h], T.white);
@@ -45,7 +45,7 @@ function card(b: Soup, x: number, y: number, z: number, w = 0.15): void {
   bar(0.2, 0.8, 0.5, 0.82, '#25282b'); bar(0.3, 0.7, 0.2, 0.34, '#c8342b');
 }
 /** An open crate, tilted toward the aisle: back edge `lift` higher than the front. Returns the bed's height at y. */
-function crate(b: Soup, x0: number, x1: number, y0: number, y1: number, z: number, h: number, lift: number, hex: string): (y: number) => number {
+export function crate(b: Soup, x0: number, x1: number, y0: number, y1: number, z: number, h: number, lift: number, hex: string): (y: number) => number {
   const zAt = (y: number): number => z + lift * (y1 - y) / (y1 - y0), dark = shadeOf(hex, 0.72);
   b.quad([x1, y1, z - 0.02], [x0, y1, z - 0.02], [x0, y1, z + h], [x1, y1, z + h], hex);
   b.quad([x1, y1 + 0.004, z + h * 0.42], [x0, y1 + 0.004, z + h * 0.42], [x0, y1 + 0.004, z + h * 0.56], [x1, y1 + 0.004, z + h * 0.56], dark);
@@ -149,7 +149,7 @@ export function fishNear(): MarketMesh {
 }
 
 /** One hanging garment seen from the front (facing the aisle): shoulders, sleeves, a flared or straight body. */
-function dress(b: Soup, x: number, y: number, z: number, len: number, w: number, hex: string, trim: string | null): void {
+export function dress(b: Soup, x: number, y: number, z: number, len: number, w: number, hex: string, trim: string | null): void {
   const at = (u: number, v: number): V => [x + u * w, y, z - v * len];
   b.quad2(at(-0.42, 1), at(0.42, 1), at(0.27, 0.42), at(-0.27, 0.42), hex);
   b.quad2(at(-0.27, 0.42), at(0.27, 0.42), at(0.32, 0.06), at(-0.32, 0.06), hex);
@@ -159,7 +159,7 @@ function dress(b: Soup, x: number, y: number, z: number, len: number, w: number,
   if (trim) for (const v of [0.55, 0.78]) { const e = 0.27 + 0.15 * (v - 0.42) / 0.58; for (const o of [0.006, -0.006]) { const q: V[] = [[x - e * w, y + o, z - (v + 0.08) * len], [x + e * w, y + o, z - (v + 0.08) * len], [x + e * w, y + o, z - v * len], [x - e * w, y + o, z - v * len]]; if (o > 0) b.quad(q[1], q[0], q[3], q[2], trim); else b.quad(q[0], q[1], q[2], q[3], trim); } }
 }
 /** A rail packed with clothes edge-on: thin slabs of many colours and lengths. Runs along x (or y when `alongY`). */
-function rail(b: Soup, a0: number, a1: number, c: number, z: number, n: number, seed: number, alongY = false): void {
+export function rail(b: Soup, a0: number, a1: number, c: number, z: number, n: number, seed: number, alongY = false): void {
   const put = (p0: number, q0: number, z0: number, p1: number, q1: number, z1: number, hex: string, top = true) => alongY ? b.box(q0, p0, z0, q1, p1, z1, hex, top) : b.box(p0, q0, z0, p1, q1, z1, hex, top);
   put(a0 - 0.05, c - 0.014, z, a1 + 0.05, c + 0.014, z + 0.028, T.steel);
   const w = (a1 - a0) / n;
@@ -169,7 +169,7 @@ function rail(b: Soup, a0: number, a1: number, c: number, z: number, n: number, 
   }
 }
 /** Folded piles of T-shirts and scarves along the counter. */
-function piles(b: Soup, x0: number, x1: number, n: number, seed: number): void {
+export function piles(b: Soup, x0: number, x1: number, n: number, seed: number): void {
   const w = (x1 - x0) / n;
   for (let i = 0; i < n; i++) for (const [r, y] of [[0, -0.72], [1, -0.27]] as const) {
     const layers = 2 + Math.floor(jit(seed + i * 2 + r) * 3);
@@ -248,11 +248,3 @@ export function dressNear(): MarketMesh {
   for (let i = 0; i < 4; i++) b.quad([L - 0.12 - jit(i) * 0.05, 0.063, 1.35 + i * 0.08], [L - 0.3, 0.063, 1.35 + i * 0.08], [L - 0.3, 0.063, 1.38 + i * 0.08], [L - 0.12 - jit(i) * 0.05, 0.063, 1.38 + i * 0.08], i === 3 ? '#f2c84a' : '#e8ebe6');
   return b.done('stall-dress');
 }
-
-/** Detail that replaces (or, for `stall-dress`, joins) a part on the stalls near the rider. */
-export const NEAR_MODELS: Readonly<Partial<Record<MarketPartId, () => MarketMesh>>> = {
-  'goods-produce': produceNear, 'goods-cheese': cheeseNear, 'goods-flowers': flowersNear, 'goods-fish': fishNear, 'goods-fabric': fabricNear,
-  'goods-rack': rackNear, 'goods-bolts': boltsNear, 'goods-general': generalNear, 'stall-dress': dressNear,
-};
-/** Triangle cap of one close-up part; a few dozen stalls draw them at once (marketLayer.ts NEAR_M). */
-export const NEAR_TRI_CAP = 5000;

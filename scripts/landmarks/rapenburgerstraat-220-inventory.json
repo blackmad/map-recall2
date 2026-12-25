@@ -57,7 +57,7 @@
       7.7
      ],
      "plan": "modelled",
-     "how": "white box 0.6 m proud with a glass pane per storey",
+     "how": "four white-framed boxes 0.55 m proud, two by two panes, on both red-brown fronts",
      "seenIn": "TMX7316010203-002625_pano_0016_000047"
     },
     {
@@ -81,7 +81,7 @@
       3.7
      ],
      "plan": "modelled",
-     "how": "ribbon openings cut into three-light pieces",
+     "how": "two continuous ribbon openings with nine and eleven lights",
      "seenIn": "TMX7316010203-002625_pano_0016_000047"
     },
     {
@@ -93,7 +93,7 @@
       3.4
      ],
      "plan": "simplified",
-     "how": "dark-framed glazed openings and fascias; tenant lettering left out (changes with tenants)",
+     "how": "dark-framed glazed openings, fascias, and the three tenant names readable in the 2024 panoramas",
      "seenIn": "TMX7316010203-002625_pano_0016_000047"
     },
     {
@@ -256,13 +256,13 @@
     {
      "id": "swend-render",
      "kind": "other",
-     "where": "short white rendered end wall of the SW corner, seen at 35 degrees",
+     "where": "brick end wall of the SW corner",
      "approxSizeM": [
       11.6,
       12
      ],
      "plan": "simplified",
-     "how": "render band with two columns of small windows (spacing inferred from w05-146)",
+     "how": "red-brown brick end with punched windows; the white render stops at the corner (TMX7316010203-002933_pano_0011_000059)",
      "seenIn": "TMX7316010203-002047_pano_0000_000701"
     }
    ]

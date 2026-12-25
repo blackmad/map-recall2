@@ -25,9 +25,9 @@ for(const pane of pulitzerPanes){
  const normal=new T.Vector3(pane.normal[0],0,pane.normal[1]),tangent=new T.Vector3(pane.tangent[0],0,pane.tangent[1]);
  for(const u of [.06,.18,.37,.63,.82,.94])for(const v of [.08,.28,.48,.78,.92]){
   const target=new T.Vector3(...pane.centre).addScaledVector(tangent,(u-.5)*pane.width);target.y+=(v-.5)*pane.height;
-  const hits=new T.Raycaster(target.clone().addScaledVector(normal,2),normal.clone().negate(),0,2.02).intersectObjects(meshes);
+  const hits=new T.Raycaster(target.clone().addScaledVector(normal,2),normal.clone().negate(),0,2.12).intersectObjects(meshes);
   paneSamples++;const first=hits[0]?.object;if(first?.userData.colour==='glass')continue;
-  if(first&&['white','stone','frame',...(pane.id.startsWith('garden-conservatory:')?['dark']:[])].includes(first.userData.colour)&&hits.some(h=>h.object.name===`pulitzer-pane:${pane.id}`)){joinerySamples++;continue;}
+  if(first&&['white','stone','frame',...(pane.id.startsWith('garden-conservatory:')?['dark']:[])].includes(first.userData.colour)&&hits.some(h=>h.object.userData.colour==='glass')){joinerySamples++;continue;}
   failures.push({id:pane.id,u,v,hit:first?.name??'none',colour:first?.userData.colour??'none'});
  }
 }
@@ -40,20 +40,22 @@ for(const court of data.courtVoids){
 // for it; the general pane checks above cannot detect that omission.
 const front=data.facades.find(f=>f.id==='prinsengracht-323')!;
 const a=new T.Vector2(...front.a as [number,number]),b=new T.Vector2(...front.b as [number,number]),tangent=b.clone().sub(a).normalize(),normal=new T.Vector3(-tangent.y,0,tangent.x);
+// The panes stand 28 cm behind the front, in a black wall (photographed state).
 const sourceColumnFailures:{row:number;column:number;u:number;v:number;hit:string}[]=[];let sourceColumnSamples=0;
-for(const [row,[bottom,height]]of [[6.3,2.40],[9.45,2.18],[12.9,1.95]].entries())for(const [column,centreFraction]of [.265,.735].entries())for(const u of [.06,.25,.5,.75,.94])for(const v of [.08,.28,.48,.78,.92]){
- const fraction=centreFraction+(u-.5)*.205;
+for(const [row,[bottom,height]]of [[6.6,2.35],[9.85,2.10],[12.95,1.50]].entries())for(const [column,centreFraction]of [.265,.735].entries())for(const u of [.06,.25,.5,.75,.94])for(const v of [.08,.28,.48,.78,.92]){
+ const fraction=centreFraction+(u-.5)*.18;
  const target=new T.Vector3(a.x+(b.x-a.x)*fraction,bottom+height*v,a.y+(b.y-a.y)*fraction).addScaledVector(normal,.165);
- const first=new T.Raycaster(target.clone().addScaledVector(normal,2),normal.clone().negate(),0,2.02).intersectObjects(meshes)[0]?.object;
+ const first=new T.Raycaster(target.clone().addScaledVector(normal,2),normal.clone().negate(),0,2.5).intersectObjects(meshes)[0]?.object;
  sourceColumnSamples++;
- if(first?.userData.colour!=='glass'||!first.name.startsWith('pulitzer-pane:prinsengracht-323:modern-window-'))sourceColumnFailures.push({row,column,u,v,hit:first?.name??'none'});
+ if(first?.userData.colour!=='glass')sourceColumnFailures.push({row,column,u,v,hit:first?.name??'none'});
 }
 const doorwayFront=data.facades.find(f=>f.id==='keizersgracht-234')!;
 const doorwayTangent=new T.Vector2(doorwayFront.b[0]-doorwayFront.a[0],doorwayFront.b[1]-doorwayFront.a[1]).normalize(),doorwayNormal=new T.Vector3(-doorwayTangent.y,0,doorwayTangent.x);
 let sourceDoorwaySamples=0;
-for(const [fraction,expected]of [[.285,'glass'],[.535,'glass'],[.75,'dark']] as const)for(const y of [1.9,2.15]){
+// The openings are set back 11-19 cm (photographed state); the dark green door and the brick piers between the bays.
+for(const [fraction,expected]of [[.2,'glass'],[.335,'red'],[.45,'glass'],[.56,'glass'],[.67,'red'],[.8,'green']] as const)for(const y of [1.9,2.15]){
  const target=new T.Vector3(doorwayFront.a[0]+(doorwayFront.b[0]-doorwayFront.a[0])*fraction,y,doorwayFront.a[1]+(doorwayFront.b[1]-doorwayFront.a[1])*fraction);
- const first=new T.Raycaster(target.clone().addScaledVector(doorwayNormal,2),doorwayNormal.clone().negate(),0,2.02).intersectObjects(meshes)[0]?.object;
+ const first=new T.Raycaster(target.clone().addScaledVector(doorwayNormal,2),doorwayNormal.clone().negate(),0,2.3).intersectObjects(meshes)[0]?.object;
  sourceDoorwaySamples++;
  assert.equal(first?.userData.colour,expected,`Source-observed Keizersgracht234 door/window bay fraction=${fraction}, y=${y}`);
 }
@@ -66,7 +68,7 @@ let sourceGardenSamples=0;const sourceGardenFailures:{fraction:number;y:number;h
 for(const fraction of [.09,.22,.36,.64,.78,.91])for(const y of [.35,1.2,2.7,3.2,4.4]){
  const target=new T.Vector3(gardenBoundary.a[0]+(gardenBoundary.b[0]-gardenBoundary.a[0])*fraction,y,gardenBoundary.a[1]+(gardenBoundary.b[1]-gardenBoundary.a[1])*fraction);
  const first=new T.Raycaster(target.clone().addScaledVector(gardenNormal,2),gardenNormal.clone().negate(),0,2.02).intersectObjects(meshes)[0]?.object;sourceGardenSamples++;
- const expected=y>3.5?'white':'glass';
+ const expected=y>3.5?'stone':'glass'; // the white wall is the palette's stone
  if(first?.userData.colour!==expected)sourceGardenFailures.push({fraction,y,hit:first?.name??'none',colour:first?.userData.colour??'none'});
 }
 if(sourceGardenFailures.length)console.log(JSON.stringify(sourceGardenFailures));

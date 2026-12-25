@@ -12,8 +12,8 @@
    "bearing": 180,
    "lengthM": 11,
    "centre": [
-    4.918031,
-    52.358586
+    4.9179014,
+    52.3586543
    ],
    "evidence": "photo",
    "panoId": "commons:Erwin_de_Vries_-_Nationaal_Monument_Slavernijverleden_1.jpg",
@@ -24,49 +24,49 @@
     {
      "id": "s-giant",
      "kind": "sculpture",
-     "where": "huge bronze figure rising from the platform and bending over, its long head pointing like a beak",
+     "where": "huge bronze figure at the west end, rising from the plinth, leaning back and bending over the others with its arms stretched out like a beak and a wing",
      "approxSizeM": [
-      5,
-      6.2
+      4.2,
+      5.4
      ],
      "plan": "simplified",
-     "how": "six tapered segments on spine points read off RoMaVo 1 (88 px per metre against the 11 m platform), round joints, the head sweeping back west into a 4.5 m beak with a short lower jaw and a hanging arm; the previous builder had the beak pointing east, which the photographs contradict; the rough cast surface is omitted",
+     "how": "builder: one skin round tapered rods whose points were sighted from three panoramas, with rough plates on the surface",
      "seenIn": "RoMaVo 1"
     },
     {
      "id": "s-pillar-figure",
      "kind": "sculpture",
-     "where": "second tall bronze figure by a post with arms raised and hair streaming",
+     "where": "second tall figure in the middle, built of stacked slabs on two piers, with one long arm raised to the east and slabs sticking out at the head",
      "approxSizeM": [
-      2.5,
-      3.8
+      2.6,
+      4.6
      ],
      "plan": "simplified",
-     "how": "square post 0.5 x 2.5 m and a 3.1 m kit figure with both arms flung up, one long arm sweeping up and west, and four flat hair tufts streaming west",
+     "how": "builder: stacked, slightly turned slabs on two piers and two skinned arms at sighted points",
      "seenIn": "RoMaVo 1"
     },
     {
      "id": "s-chain",
      "kind": "sculpture",
-     "where": "a chain of thirteen thin bronze figures in two loose ranks at the west end, leaning east into the pull, arms reaching forward, bound by a rope",
+     "where": "a file of thin bronze people at the east end, leaning back against the pull, bound by a rope, the last one upright",
      "approxSizeM": [
-      5,
-      2.2
+      4.5,
+      2.0
      ],
      "plan": "simplified",
-     "how": "thirteen kit figures (1.95 m, thin, striding, lean 0.34 rad, yaw east) at positions read from the Ceescamel F and RoMaVo 1 photographs, with a rope rod from each waist to the next walker's hand; individual faces are not modelled",
+     "how": "builder: nine bodies from bodyForm rods; the first and last sighted from panoramas, the ones between placed by eye",
      "seenIn": "Ceescamel 2025 F"
     },
     {
      "id": "s-platform",
      "kind": "other",
-     "where": "low dark-grey concrete platform carrying the groups, on a round paved apron",
+     "where": "low dark concrete plinth pointing 15 degrees south of east, on a round paved floor",
      "approxSizeM": [
-      11,
-      0.75
+      11.4,
+      0.45
      ],
      "plan": "modelled",
-     "how": "builder: a box 11 x 4.5 x 0.75 m on a 12.4 m disc",
+     "how": "builder: a box between sighted corners on a disc",
      "seenIn": "Ceescamel 2025 B"
     }
    ]
@@ -76,8 +76,8 @@
    "bearing": 0,
    "lengthM": 11,
    "centre": [
-    4.918031,
-    52.358646
+    4.9179014,
+    52.3586543
    ],
    "evidence": "photo",
    "panoId": "commons:2025_Nationaal_Monument_Slavernijverleden_Asd_B_.jpg",
