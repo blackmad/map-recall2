@@ -20,6 +20,8 @@ export function hiddenShops(
   templates: readonly string[],
   models: readonly HiddenShopModel[],
   bayPands: ReadonlySet<string>,
+  /** Landmarks whose shop fronts are fitted by hand (retailFit/retail-fits.json, published): their shops show. */
+  fittedModels: ReadonlySet<string> = new Set(),
 ): HiddenShop[] {
   const cover = new Map<string, string>();
   for (const m of models) {
@@ -31,7 +33,7 @@ export function hiddenShops(
     const template = templates[row[0] as number] ?? '';
     if (NOT_A_SHOP.has(template)) continue;
     const model = cover.get(pand);
-    if (!model || BAKED_ROOM_MODEL_PREFIXES.some(p => model.startsWith(p))) continue;
+    if (!model || fittedModels.has(model) || BAKED_ROOM_MODEL_PREFIXES.some(p => model.startsWith(p))) continue;
     const short = pand.slice('NL.IMBAG.Pand.'.length);
     if (bayPands.has(pand) || bayPands.has(short)) continue;
     out.push({ model, pand, template, word: typeof row[3] === 'string' ? row[3] : '' });

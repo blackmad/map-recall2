@@ -11,4 +11,5 @@ test('a shop under a model without a bay is hidden; bays, baked rooms and empty 
   ];
   const hidden = hiddenShops(buildings, ['famGoods', 'vacant'], models, new Set(['0363100012000002']));
   assert.deepEqual(hidden, [{ model: 'prinsengracht-186-192', pand: P('000001'), template: 'famGoods', word: 'MISTER B' }]);
+  assert.deepEqual(hiddenShops(buildings, ['famGoods', 'vacant'], models, new Set(), new Set(['prinsengracht-186-192'])).length, 0, 'a hand-fitted landmark shows its shops');
 });

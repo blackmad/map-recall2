@@ -8,15 +8,17 @@ import path from 'node:path';
 import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
 
-/** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays. */
-export const HIDDEN_SHOPS_CEILING = 616;
+/** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays; 613 once hand-fitted landmarks (Hirschgebouw, American Hotel, Magna Plaza) count as shown. */
+export const HIDDEN_SHOPS_CEILING = 613;
 
 const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const shops = read('public/data/extracts/amsterdam/shop-templates.json') as { templates: string[]; buildings: Record<string, unknown[]> };
 const bays = read('public/data/extracts/amsterdam/retail-bays.json') as { bays: Record<string, unknown[]> };
+const fits = read('src/canalRecall/retailFit/retail-fits.json') as { models: Record<string, { status?: string }> };
+const fitted = new Set(Object.entries(fits.models).filter(([, m]) => m.status === 'published').map(([id]) => id));
 const { specs } = await gameModels(ROOT, [4.89, 52.37], 1e9);
-const hidden = hiddenShops(shops.buildings, shops.templates, specs as never, new Set(Object.keys(bays.bays)));
+const hidden = hiddenShops(shops.buildings, shops.templates, specs as never, new Set(Object.keys(bays.bays)), fitted);
 const json = process.argv.find(a => a.startsWith('--json='))?.slice(7);
 if (json) fs.writeFileSync(json, JSON.stringify(hidden, null, 0) + '\n');
 if (process.argv.includes('--list')) for (const h of hidden) console.log(`${h.model}\t${h.pand}\t${h.template}\t${h.word}`);
