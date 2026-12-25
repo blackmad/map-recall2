@@ -24,6 +24,7 @@ import {
 import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
 import { sideWidths } from '../elevation/bridgeDeck.js';
 import { waterOutside, type CrossingTest } from './railingRuns.js';
+import type { Widths } from './deckLine.js';
 import { dryOverpassFacts, isDryOverpass } from './dryOverpasses.js';
 import { DRY_WAY_DECK, HOLE_M } from './wayDecks.js';
 /** How far outside a way deck's edge over a hole the drop is looked for (past the deck's DECK_BLEND_M). */
@@ -285,7 +286,7 @@ export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number
  * deck top and the tops of the side faces follow it exactly). `detail` false
  * is the far ring (LOD 1): the kit's far budget, no railings.
  */
-export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean } = {}): MeshArrays {
+export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: Widths, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean } = {}): MeshArrays {
   const p = deck.profile, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
   const idx: number[] = [];
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) idx.push(i);
@@ -295,6 +296,10 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], [hl, hr] = widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i);
     const L: Vec2 = [p.x[i] + n[0] * hl, p.y[i] + n[1] * hl], R: Vec2 = [p.x[i] - n[0] * hr, p.y[i] - n[1] * hr];
     const z = deck.z[i];
+    // A line laid inside the walk's edge (deckLine.ts) is no nearer to the bank: the water is asked for from the wider of the
+    // two, or the railing stopped where the edge drew back from it (BRU0039's south side).
+    const out = widths?.walked, el = Math.max(hl, out?.left[i] ?? 0), er = Math.max(hr, out?.right[i] ?? 0);
+    const oL: Vec2 = [p.x[i] + n[0] * el, p.y[i] + n[1] * el], oR: Vec2 = [p.x[i] - n[0] * er, p.y[i] - n[1] * er];
     // Past the road's half-width (an outline wider than the road, DeckProfile.sides) the surface there is the canal: the deck's own level.
     const zAt = (q: Vec2, w: number) => (!height ? z : w > hw + 0.01 ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
     return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl), zR: zAt(R, hr),
@@ -303,8 +308,8 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
       // (dryOverpasses.ts), an edge with a drop outside it takes a parapet, as over the water; an edge beside
       // another deck at its level does not.
       ...((isDryOverpass(p.id) || p.under?.some(([a, b]) => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6)) && height
-        ? { oL: height(L[0] + n[0] * HOLE_DROP_PROBE_M, L[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(R[0] - n[0] * HOLE_DROP_PROBE_M, R[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
-        : waterOutside(L, R, n, overWater, plein)) };
+        ? { oL: height(oL[0] + n[0] * HOLE_DROP_PROBE_M, oL[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(oR[0] - n[0] * HOLE_DROP_PROBE_M, oR[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
+        : waterOutside(oL, oR, n, overWater, plein)) };
   });
   // Water spans: the profile's measured water (the pipeline's AHN water) where it has one, else the mask's runs along the centre.
   const runs: [number, number][] = [];

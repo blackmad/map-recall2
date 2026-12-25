@@ -1182,7 +1182,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // Under a deck: a shore the canal goes on behind is left out, a bank gets its wall up into the deck (decks.ts quayUnderDeck).
     const quayUnder: ReturnType<typeof quayUnderDeck> | undefined = carry ? quayUnderDeck(underDecks!, overWater) : underDecks, underTop = underDeckTop(surface.height, surface.ground);
     drawQuays = () => {
-      const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], opened = openingRings(feet), inOpening = inOpenings(opened.rings), atFoot = nearFeet(feet);
+      const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], opened = openingRings(feet, roadIndex ? (x, y) => roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0) : undefined), inOpening = inOpenings(opened.rings), atFoot = nearFeet(feet);
       // Cut alike for the walls and for the joins: whether a piece is drawn is asked at its middle.
       const banksOf = feet.length ? finerUnderDecks(quayShores, atFoot) : quayShores;
       const leftOut = (x: number, y: number, nx: number, ny: number) => onPlatform(x, y) || inOpening(x, y) || (!!inWet?.(x, y) && (atFoot(x, y) ? 'under' : true)) || (quayUnder?.(x, y, nx, ny) ?? false);

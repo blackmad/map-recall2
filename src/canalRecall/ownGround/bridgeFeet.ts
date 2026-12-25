@@ -17,16 +17,33 @@ const EDGE_M = 0.1;
 
 type Drawn = (x: number, y: number, nx: number, ny: number) => boolean;
 
-/** The water under a bridge's openings, one outline a bridge, a little past both faces; and its two banks. */
-export function openingRings(feet: readonly KitFeet[]): { rings: Vec2[][]; banks: Vec2[][] } {
+/** A street this far inside the openings, m, runs along the bank under the bridge: that much is no measuring error. */
+const STREET_IN_M = 2;
+
+/**
+ * The water under a bridge's openings, one outline a bridge, a little past both faces; and its two banks. None where a street
+ * runs along the bank under the bridge (`street`): the openings span it with the canal, and the map's own bank is right
+ * (the path under the Haarlemmer Houttuinen, BRU0095).
+ */
+export function openingRings(feet: readonly KitFeet[], street?: (x: number, y: number) => boolean): { rings: Vec2[][]; banks: Vec2[][] } {
   const rings: Vec2[][] = [], banks: Vec2[][] = [];
   for (const { open } of feet) {
     if (!open) continue;
     const [[l0, l1], [r0, r1]] = open, first = past(l0, r0), last = past(l1, r1);
+    if (street && streetInside(open, street)) continue;
     rings.push([first[0], last[0], last[1], first[1]]);
     banks.push(first, last);
   }
   return { rings, banks };
+}
+
+function streetInside([[l0, l1], [r0, r1]]: NonNullable<KitFeet['open']>, street: (x: number, y: number) => boolean): boolean {
+  const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  for (const t of [0.25, 0.5, 0.75]) {
+    const a = mix(l0, r0, t), b = mix(l1, r1, t), l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let d = STREET_IN_M; d <= l - STREET_IN_M; d += 0.5) if (street(...mix(a, b, d / l))) return true;
+  }
+  return false;
 }
 
 /** The segment l–r, longer by PAST_FACE_M at both ends. */

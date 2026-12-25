@@ -39,6 +39,9 @@ test('the water under the openings reaches past both faces and stops at the abut
   assert.equal(rings.length, 1);
   assert.equal(banks.length, 2);
   const inside = inOpenings(rings);
+  // A path along the bank under the bridge, 5 m inside the openings: the map's bank stays. A pavement's edge 1 m in does not count.
+  assert.equal(openingRings([feet], x => x < 7).rings.length, 0);
+  assert.equal(openingRings([feet], x => x < 3).rings.length, 1);
   assert.ok(inside(10, 0) && inside(10, 4.5) && inside(2.3, 0));
   assert.ok(!inside(1.9, 0) && !inside(2.05, 0) && !inside(10, 6));
 });
@@ -78,4 +81,12 @@ test('a bridge\'s edge in stairs is laid on the survey\'s straight edge, a real 
   for (let i = 1; i < n - 1; i++) assert.ok(Math.abs(got.left[i] - edge(s[i])) <= LINE_TOL_M + 0.03, `station ${i}: ${got.left[i]}`);
   for (let i = 2; i < n; i++) assert.ok(Math.abs(got.left[i] - 2 * got.left[i - 1] + got.left[i - 2]) < 0.1, 'no stairs');
   assert.ok(got.right[4] < 4.1 && got.right[30] === 4, 'where the deck goes on past the width it was held in on purpose');
+});
+
+test('a notch in the survey\'s polygon is not the deck\'s edge, and the water is asked for at the walk\'s own edge', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i * 0.5), wide = Float64Array.from(s, () => 5), deck: [number, number] = [0, 20];
+  const got = onSurveyEdge({ x: s, y: new Float64Array(n), s, deck }, { left: wide, right: wide }, (px, py) => Math.abs(py) < (px > 8 && px < 13 ? 3.6 : 4.8));
+  assert.ok(got.left[4] < 4.9 && got.left[4] > 4.7, `${got.left[4]}`);
+  assert.equal(got.left[20], 5);
+  assert.equal(got.walked!.left, wide);
 });
