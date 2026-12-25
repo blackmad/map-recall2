@@ -86,6 +86,7 @@ export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Co
   /** the meeting rail's thickness: the glazing bar at half height, or just above it where `rows` is odd, as the upper sash is the smaller one (absent: `bar`) */ mid?: number;
   /** the middle upright's width where `cols` is even: a two-light sash with a heavy stile between its lights (absent: `bar`) */ stile?: number;
   /** the uprights stand on the bottom rail instead of running down behind its face (absent: they run behind it) */ onRail?: boolean;
+  /** the mullions stop this many metres over the opening's foot (a T-window: one light over the transom, two under it); absent: full height */ colsTop?: number;
   /** the reveal's colour (absent: the wall's); lane blocks-spaarndam-20261206, the cream sides of De Bazel's loggias */ reveal?: Col;
   /** the glazing bars' colour (cols, rows, bars; absent: `frame`); lane blocks-leliman-tugela-20261207, Leliman's white sashes
    * inside ochre outer frames */ barCol?: Col;
@@ -112,7 +113,7 @@ export function opening(b: BuildingTools, F: Face, t: number, y: number, w: numb
     for (const s of [-1, 1]) ledgeStrip(b, F.f, t + s * (w - fw) / 2, y + fb, fw, h - fw - fb, d, frame, out);
   }
   const cols = o.cols ?? 1, rows = o.rows ?? 1, bw = o.bar ?? 0.06, bc = o.barCol ?? frame, foot = o.onRail ? Math.max(fw, 0.1) : fw;
-  for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => w * (k + 1) / cols)) ledgeStrip(b, F.f, t - w / 2 + at, y + foot, uprightW(o, at, w, bw), h - fw - foot, d, bc, out);
+  for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => w * (k + 1) / cols)) ledgeStrip(b, F.f, t - w / 2 + at, y + foot, uprightW(o, at, w, bw), (o.colsTop ?? h - fw) - foot, d, bc, out);
   for (let k = 1; k < rows; k++) { const bh = o.mid && k === Math.ceil(rows / 2) ? o.mid : bw; ledgeStrip(b, F.f, t, y + h * k / rows - bh / 2, w - 2 * fw, bh, d, bc, out); }
   for (const yb of o.bars ?? []) ledgeStrip(b, F.f, t, y + yb - bw / 2, w - 2 * fw, bw, d, bc, out);
   if (o.sill) slab(b, F.f, t, y - 0.07, w + 0.1, 0.07, 0.1, o.sill);
@@ -252,3 +253,5 @@ export function slotLoggia(b: BuildingTools, F: Face, o: SlotLoggiaOpts): Face {
 /** Downpipe from y0 to y1, 12 cm square, 6 cm off the wall. */
 export const pipe = (b: BuildingTools, F: FR, t: number, y0: number, y1: number, c: Col = 'frame') => slab(b, F.f, t, y0, 0.12, y1 - y0, 0.12, c, 0.06);
 export {ledgeStrip, slab};
+/** Upward roof cap over a ring of native points in either winding, at height y. */
+export function capRing(b: BuildingTools, ring: P2[], y: number, c: Col) { b.add(upwardRoofPlane(new T.Shape(ring.map(p => new T.Vector2(p[0], p[1]))), y), c); }

@@ -4,7 +4,7 @@
  * canopy, a red-white-blue cloth down the counter, copper pans of batter under warm lamps. Its board is stallSigns.ts
  * cell POFFERTJES_CELL. Stands on one stall's footprint in the stall frame of stallKit.ts. Pure.
  */
-import { MARKET_TONES, STALL, Soup, roofZ, shadeOf, type MarketMesh } from './stallKit.js';
+import { MARKET_TONES, SKIRT_FOOT, STALL, Soup, roofZ, shadeOf, type MarketMesh } from './stallKit.js';
 
 export function poffertjesModel(): MarketMesh {
   const b = new Soup(), T = MARKET_TONES, L = STALL.length / 2, D = STALL.depth, red = '#c22a30', brick = '#a4553f', joint = '#d9b9a2', top = 2.62;
@@ -27,7 +27,7 @@ export function poffertjesModel(): MarketMesh {
   }
   for (let i = 0; i < 3; i++) { const x = L - 0.62 + (i % 2) * 0.3, y = -0.2 - i * 0.2; b.box(x - 0.11, y - 0.09, 1.0, x + 0.11, y + 0.09, 1.02, '#ffffff'); b.box(x - 0.08, y - 0.06, 1.02, x + 0.08, y + 0.06, 1.07, '#e3a551', true, false, '#fff8ea'); }
   // Red-white-blue cloth, gathered: nine folds.
-  for (let i = 0; i < 9; i++) for (const [z0, z1, hex] of [[0.66, 0.96, '#c8252d'], [0.36, 0.66, '#f7f5ee'], [0.06, 0.36, '#274d92']] as const) {
+  for (let i = 0; i < 9; i++) for (const [z0, z1, hex] of [[0.66, 0.96, '#c8252d'], [0.36, 0.66, '#f7f5ee'], [SKIRT_FOOT, 0.36, '#274d92']] as const) {
     const w = (2 * L - 0.1) / 9, xa = -L + 0.05 + i * w, ya = 0.06 + (i % 2) * 0.05, yb = 0.06 + ((i + 1) % 2) * 0.05;
     b.quad([xa + w, yb, z0], [xa, ya, z0], [xa, ya, z1], [xa + w, yb, z1], hex);
   }
@@ -42,6 +42,7 @@ export function poffertjesModel(): MarketMesh {
     b.tri([xb, y1, z1 - 0.16], [xa, y1, z1 - 0.16], [(xa + xb) / 2, y1, z1 - 0.27], '#fbf3e4'); b.tri([xa, y1, z1 - 0.16], [xb, y1, z1 - 0.16], [(xa + xb) / 2, y1, z1 - 0.27], '#fbf3e4');
   }
   for (let i = 0; i < 4; i++) { const x = -L + 0.6 + i * 0.93; b.box(x - 0.008, -0.4, 2.12, x + 0.008, -0.384, top, T.steelDark, false); b.box(x - 0.12, -0.5, 1.98, x + 0.12, -0.28, 2.12, red, true); b.box(x - 0.07, -0.45, 1.93, x + 0.07, -0.33, 1.98, '#fff0b8', false, true); }
-  for (const x of [-1.2, 1.0]) b.box(x, -0.4, 0, x + 0.16, -0.2, 0.3, T.tyre, false);
+  // Ends and back closed to the ground.
+  b.box(-L, -D, SKIRT_FOOT, L, 0, 0.35, T.steelDark, false);
   return b.done('poffertjes');
 }

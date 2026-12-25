@@ -7,8 +7,9 @@ import type { BufferAttribute, InterleavedBufferAttribute, Matrix4, Mesh, Object
 export const FOOT = {
   /** How far the foot goes down, and up to which height over the model's zero a vertex belongs to it, m. */
   deepM: 0.6, floorM: 0.03,
-  /** A model with parts further down than this has its own foundation, or is a bridge or a boat: left as it is. */
-  ownFootM: 0.3,
+  /** A model with parts further down than this has its own foundation, or is a bridge or a boat: left as it is. Kits end their
+   *  walls 0.46 m down (FLOOR, nieuwendammerdijk-oost-builder.ts): too short for a sloping street, so those go down as well. */
+  ownFootM: 0.49,
   /** A normal pointing up more than this is a floor's. */
   upMin: 0.5,
 } as const;

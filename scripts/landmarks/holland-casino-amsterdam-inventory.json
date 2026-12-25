@@ -20,75 +20,11 @@
     4.882331,
     52.362935
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-07-14_05-25-22_01962",
-   "capturedAt": "2025-07-14",
-   "checked": true,
-   "items": [
-    {
-     "id": "arm-houses",
-     "kind": "window-shape",
-     "where": "two 1890s brick houses on the pand's north-east arm: grey rusticated stone basement, raised ground floor, cream stucco bands, four bays",
-     "approxSizeM": [
-      24.3,
-      20.5
-     ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_05-25-22_01962",
-     "how": "row-front.ts: greyBrick plinth 1.5 m, dark-framed windows on four bays per house, cream bands and sills, cornice"
-    },
-    {
-     "id": "arm-pilasters",
-     "kind": "colonnade",
-     "where": "rusticated cream pilasters with carved blocks between and at the ends of the houses",
-     "approxSizeM": [
-      0.6,
-      17.0
-     ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_05-25-22_01962",
-     "how": "plain cream slabs 0.6 m wide; the fluting and carved blocks are not drawn"
-    },
-    {
-     "id": "arm-porches",
-     "kind": "other",
-     "where": "arched porches with stoops, a balustraded balcony on top",
-     "approxSizeM": [
-      3.5,
-      4.0
-     ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_05-25-22_01962",
-     "how": "door over a 1.5 m stone stoop, an iron-railed balcony on the first floor; the arches and balusters are not drawn"
-    },
-    {
-     "id": "arm-gateway",
-     "kind": "other",
-     "where": "cream-tiled gateway bay into the courtyard in a granite frame, balconies above",
-     "approxSizeM": [
-      4.0,
-      20.2
-     ],
-     "plan": "modelled",
-     "seenIn": "recording_2025-07-14_05-25-22_01962",
-     "how": "cream skin, granite frame, dark passage 3.5 m high, two balconies"
-    },
-    {
-     "id": "arm-stained-glass",
-     "kind": "window-shape",
-     "where": "stained-glass transoms over the ground-floor windows",
-     "approxSizeM": [
-      1.4,
-      0.6
-     ],
-     "plan": "skipped",
-     "seenIn": "recording_2025-07-14_05-25-22_01962",
-     "skip": {
-      "reason": "too-small",
-      "note": "leaded transoms read as dark glass at gallery size"
-     }
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   },
   {
    "tag": "w02-134",
@@ -120,14 +56,14 @@
     {
      "id": "w-pergola",
      "kind": "canopy",
-     "where": "sloped timber pergola from the red beam up to the white set-back storey",
+     "where": "winged timber canopy over the glass pavilion on the quay",
      "approxSizeM": [
       20.4,
       3.0
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "rafters every 0.9 m in a frame square to the wall, top purlin"
+     "seenIn": "TMX7316010203-001968_pano_0000_000135",
+     "how": "closed timber wing on the pavilion curve, a rafter every 0.85 m running up past the fascia"
     },
     {
      "id": "w-red-columns",
@@ -138,8 +74,8 @@
       5.8
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "slabs at 0.55 m out"
+     "seenIn": "TMX7316010203-001968_pano_0000_000135",
+     "how": "round red columns on grey feet, nine along the quay, with a red beam"
     },
     {
      "id": "w-lattice",
@@ -149,9 +85,9 @@
       3.2,
       1.6
      ],
-     "plan": "simplified",
-     "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "timber panel with dark slats and white frame bars; the diagonal lattice is drawn as vertical slats"
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001968_pano_0000_000135",
+     "how": "open diagonal lattice, both directions, in a light metal frame; LIDO board on the last but one"
     },
     {
      "id": "w-yellow-glazing",
@@ -175,7 +111,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "pixel letters in bronze, red logo polygon"
+     "how": "flat stroke capitals on a rail over the middle wall, with the red and yellow logo"
     },
     {
      "id": "w-flags",
@@ -187,19 +123,19 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "poles and flat flags with a coloured corner"
+     "how": "six poles on granite brackets with white banners and a coloured corner"
     },
     {
      "id": "w-white-storey",
      "kind": "window-shape",
-     "where": "white-tiled set-back storey with square windows and a red light trim",
+     "where": "curved white stone wall with tall windows",
      "approxSizeM": [
       20.4,
       6.3
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001967_pano_0000_000698",
-     "how": "shell wall in white, framed square windows, red ledge strip"
+     "how": "curved white stone wall with nine tall windows in granite surrounds; the middle wall behind with its row of small square holes"
     },
     {
      "id": "w-hearts",
@@ -234,14 +170,14 @@
     {
      "id": "sw-corner",
      "kind": "canopy",
-     "where": "curved corner: the same ground floor under a flat timber canopy, white storey on the front plane",
+     "where": "curved wall south of the pavilion, down to the quay",
      "approxSizeM": [
       14.5,
       12.0
      ],
-     "plan": "simplified",
-     "seenIn": "TMX7316010203-001968_pano_0000_000136",
-     "how": "ground-floor system and a flat canopy; the curve follows the BAG facets"
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001968_pano_0000_000138",
+     "how": "granite piers with white insets, open bays with recessed glazing, and the free-standing last frame"
     }
    ]
   },
@@ -280,9 +216,9 @@
       9.4,
       15.0
      ],
-     "plan": "modelled",
-     "seenIn": "recording_2025-07-14_05-25-22_02175",
-     "how": "glass with a frame grid, grey ground storey"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_05-25-22_02181",
+     "how": "the glass house in the photo is the neighbour, pand 0363100012173448; this pand shows a blank white glazed-brick side with a louvre and a grey base"
     },
     {
      "id": "se-pizzeria-sign",
@@ -364,9 +300,9 @@
       6.6,
       15.0
      ],
-     "plan": "modelled",
-     "seenIn": "recording_2025-07-14_05-25-22_02177",
-     "how": "as w06-134"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_05-25-22_02181",
+     "how": "the glass house in the photo is the neighbour, pand 0363100012173448; this pand shows a blank white glazed-brick side with a louvre and a grey base"
     }
    ]
   },
@@ -405,9 +341,9 @@
       4.7,
       6.0
      ],
-     "plan": "simplified",
-     "seenIn": "TMX7316010203-001967_pano_0000_000694",
-     "how": "drawn as the ground-floor glazing of the corner system"
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02181",
+     "how": "two entrances between the curved walls: revolving door, folded steel canopy, blue sign boards"
     }
    ]
   },

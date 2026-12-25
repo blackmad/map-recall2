@@ -4,9 +4,13 @@
  * is a transformer house, a gas station kiosk, a bike or bin shed: gardenSheds.ts keeps it whole (a kiosk must never be
  * lost to the shed rule) and the generic facade then gave it house windows.
  *
- * `?utilityKiosk=1` (env UTILITY_KIOSK=1; forwarded to the building worker): such a pand draws as a plain box with a
- * flat lid and one door, no window grid. Off: unchanged.
+ * Such a pand draws as the street photos show them: a painted sheet-steel box, a pale flat roof that sticks out, one
+ * door, no window grid. On by default since 2026-12-23 (feedback 3307ab81, the kiosk with posters on the Ferdinand Bolstraat
+ * drawn as a brick house); `?utilityKiosk=0` (env UTILITY_KIOSK=0; forwarded to the building worker): as before.
  */
+import type { FlatTri } from './facadeExtraCore.js';
+import { gardenRoomTriangles } from './gardenRooms.js';
+
 export const KIOSK_MAX_AREA_M2 = 25;
 export const KIOSK_MAX_EAVES_M = 4;
 /** Freestanding: no other footprint within this distance (m). */
@@ -15,7 +19,7 @@ export const KIOSK_CLEAR_M = 0.5;
 export function utilityKioskEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]utilityKiosk=([01])\b/.exec(search)?.[1] : undefined;
   const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === '1';
+  return v !== '0';
 }
 let cached: boolean | undefined;
 export function utilityKioskOn(): boolean {
@@ -25,6 +29,7 @@ export function utilityKioskOn(): boolean {
 }
 
 type Pt = readonly [number, number];
+type Pt2 = [number, number];
 const segDist = (p: Pt, a: Pt, b: Pt): number => {
   const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
   return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t);
@@ -77,10 +82,48 @@ export function kioskIds(features: readonly KioskFeature[], context: readonly Ki
   return out;
 }
 
-/** The kiosk's walls: the plain wall cell on every bay but one door; no window grid, no 3D window extras. */
-export function asUtilityKiosk<B extends { bare?: boolean; plainWalls?: boolean; plainLayer?: number; layers?: { upper: number; ground: number; door: number }; extras?: boolean; oneDoor?: boolean }>(b: B): B {
-  if (b.plainLayer === undefined || !b.layers) return b;
-  // The door bay is the building's own door cell (its door, and in the modern cell one window beside it); every other
-  // bay is the plain wall cell. No atlas cell holds a door alone (facadeCells.ts): what the kit cannot say yet.
-  return { ...b, bare: false, plainWalls: false, layers: { upper: b.plainLayer, ground: b.plainLayer, door: b.layers.door }, extras: false, oneDoor: true };
+/** What the street photos show: sheet steel or boards in dark green, greys and an off-white (Ferdinand Bolstraat 3307ab81, Beukenplein, Nieuwmarkt). */
+export const KIOSK_PAINTS = ['#3f4a43', '#7f8583', '#c9c7bd', '#4b5254', '#3f4a43', '#9a9c94'] as const;
+export const KIOSK_LID_HEX = '#d3d1c8', KIOSK_ROOF_HEX = '#6d6f6d';
+/** The tallest a kiosk stands under its lid, metres; a laser height over it is a tree or a mast. */
+export const KIOSK_TOP_M = 3.3;
+const hash = (id: string): number => { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); h ^= h >>> 15; return h >>> 0; };
+export const utilityKioskPaint = (id: string): string => KIOSK_PAINTS[hash(id) % KIOSK_PAINTS.length];
+const shade = (hex: string, k: number): string => `#${[1, 3, 5].map(i => Math.round(Math.min(255, parseInt(hex.slice(i, i + 2), 16) * k)).toString(16).padStart(2, '0')).join('')}`;
+
+/** The kiosk's body: bare walls on the flat colour layer in its paint. Its lid, seams and door are kioskTriangles. */
+export function asUtilityKiosk<B extends { heightM: number; minHeightM: number; wallHex: string; bare?: boolean; plainWalls?: boolean; plainLayer?: number; extras?: boolean; lid?: { hex: string; flatLayer: number } }>(b: B, id: string, flatLayer: number): B {
+  return { ...b, heightM: Math.min(b.heightM, b.minHeightM + KIOSK_TOP_M), wallHex: utilityKioskPaint(id), bare: true, plainWalls: true, plainLayer: flatLayer, extras: false, lid: { hex: KIOSK_ROOF_HEX, flatLayer } };
 }
+
+/** The flat roof that sticks out, the sheet seams, and one steel door on the wall that faces `street`. */
+export function kioskTriangles(ring: readonly Pt2[], heightM: number, id: string, street: Pt2 | null): FlatTri[] {
+  const paint = utilityKioskPaint(id), design = { family: 'black' as const, wallHex: paint, jointHex: shade(paint, 0.72), horizontal: false, accent: null };
+  const out: FlatTri[] = gardenRoomTriangles({ ring: [...ring], heightM, glass: -1, party: ring.map(() => false), design, lidHex: KIOSK_ROOF_HEX, frameHex: paint, fasciaHex: KIOSK_LID_HEX, glassHex: paint, lidMaxTris: 70 });
+  // Smooth sheets: the flat layer under them is speckled (it is a roof's).
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l < 0.05) return;
+    const nx = (b[1] - a[1]) / l * 0.015, ny = -(b[0] - a[0]) / l * 0.015, at = (p: Pt2, z: number): [number, number, number] => [p[0] + nx, p[1] + ny, z], n: [number, number, number] = [nx / 0.015, ny / 0.015, 0];
+    out.push({ p: [at(a, 0), at(b, 0), at(b, heightM)], hex: paint, n }, { p: [at(a, 0), at(b, heightM), at(a, heightM)], hex: paint, n });
+  });
+  if (!street) return out;
+  let best = -1, score = 0;
+  const wall = (i: number) => { const a = ring[i], b = ring[(i + 1) % ring.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]); return { a, len, u: [(b[0] - a[0]) / len, (b[1] - a[1]) / len] as const }; };
+  for (let i = 0; i < ring.length; i++) {
+    const w = wall(i);
+    if (w.len < DOOR_W_M + 0.4) continue;
+    const dx = street[0] - w.a[0] - w.u[0] * w.len / 2, dy = street[1] - w.a[1] - w.u[1] * w.len / 2, facing = (dx * w.u[1] - dy * w.u[0]) / (Math.hypot(dx, dy) || 1);
+    if (facing > score) { score = facing; best = i; }
+  }
+  if (best < 0) return out;
+  const w = wall(best), n: [number, number, number] = [w.u[1], -w.u[0], 0], s0 = w.len / 2 - DOOR_W_M / 2, top = Math.min(DOOR_H_M, heightM - 0.35);
+  const face = (x0: number, x1: number, z0: number, z1: number, o: number, hex: string) => {
+    const at = (s: number, z: number): [number, number, number] => [w.a[0] + w.u[0] * (s0 + s) + n[0] * o, w.a[1] + w.u[1] * (s0 + s) + n[1] * o, z];
+    out.push({ p: [at(x0, z0), at(x1, z0), at(x1, z1)], hex, n }, { p: [at(x0, z0), at(x1, z1), at(x0, z1)], hex, n });
+  };
+  face(-0.06, DOOR_W_M + 0.06, 0, top + 0.06, 0.04, shade(paint, 0.6));
+  face(0, DOOR_W_M, 0.05, top, 0.055, shade(paint, 0.86));
+  return out;
+}
+const DOOR_W_M = 0.95, DOOR_H_M = 2.1;
