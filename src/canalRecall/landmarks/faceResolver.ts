@@ -246,6 +246,15 @@ function foldsBack(a: Tri, b: Tri): boolean {
   return dot(side, sub(pa, shared[0])) * dot(side, sub(pb, shared[0])) >= 0;
 }
 
+/** Constrainautor flips the same edges for ever when points lie a hair off one line (Lekstraat synagogue); here it gives up, and earcut takes over. */
+class BoundedConstrainautor extends Constrainautor {
+  private budget = 10_000 + 200 * this.del.triangles.length;
+  intersectSegments(...args: Parameters<Constrainautor['intersectSegments']>): boolean {
+    if (--this.budget < 0) throw new Error('constraining does not end');
+    return super.intersectSegments(...args);
+  }
+}
+
 type FlatCorner = {at: [number, number]; c: Corner};
 
 /** Triangulates one polygon of what is left of a face. */
@@ -269,7 +278,7 @@ function triangulate(poly: Polygon, face: number[], tris: Tri[], flat: (q: V3) =
   const total = (l: number[]) => { let t = 0; for (let i = 0; i < l.length; i += 3) t += Math.abs(area2(l[i], l[i + 1], l[i + 2])) / 2; return t; };
   let list: number[] = [];
   try {
-    const del = new Delaunator(Float64Array.from(pts.flat())), con = new Constrainautor(del);
+    const del = new Delaunator(Float64Array.from(pts.flat())), con = new BoundedConstrainautor(del);
     con.constrainAll(edges);
     const T = del.triangles;
     for (let i = 0; i < T.length; i += 3) {
