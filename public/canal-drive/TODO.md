@@ -360,7 +360,7 @@ Free for Antigravity:
 - **Leftover outlines:** 25 OSM building outlines still lie inside 11 models without being suppressed (booking-hq 11, room-mate-aitana 5, and one or
   two each in noorderkerk, volkshotel, nieuw-engeland, conservatorium, mauritskade-61, pentagon, jan-swammerdam-complex, villa-heineken). Counted from
   the outlines only; look at each in the game first.
-- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses"):** Overtoom 10-198 and the odd side; then Javastraat, Eerste Constantijn
+- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses"):** Javastraat, Eerste Constantijn
   Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg. Each new street needs David's yes for live shops. Left out so far: Weteringschans 24,
   140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
   52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.

@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## The rest of the Overtoom, front by front (2026-12-25)
+
+26 models, 166 buildings: nos. 5-519 on the odd side and 10-198 on the even side, by the method of "Ten streets of repeated houses" below. With that the
+whole street has its own houses, but for the ones that already had their own model (no. 120, Hotel Abba, among them) and the modern blocks between them.
+
+- **Builders:** `overtoom-{10,5,109,219,337,391,429,471}-builder.ts`, one line per house. Corner houses have their side fronts from the photo.
+- **Shops:** all 127 fronts compared with the newest street photo; 24 tenants corrected and 19
+  fronts without a shop marked empty in `shopNoteFixes.ts` (`overtoom-rows`). Live fronts on the
+  Overtoom were approved by David on 2026-12-23.
+- **Bands stop at a shop:** white bands and stone courses at street height ran across the shop glass on five fronts. Write them per wall piece there.
+- **Hotel windows (no. 519):** drawn as flat panels on raised strips they failed `check:window-stickers`; real openings between raised strips pass.
+- **Back walls:** four rows have openings read from the photo; 24 pieces of wall are confirmed blank or hidden, each with its panorama.
 ## Kerbs meet the street (2026-12-25)
 
 David, Saltetstraat: "notice kerb on the left looks like part meets the street, parts doesn't"; 23 December, Burgemeester De Vlugtlaan: the shadow "is non-continuous on the bike path".

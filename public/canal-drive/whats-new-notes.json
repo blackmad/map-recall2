@@ -198,6 +198,53 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The rest of the Overtoom, house by house",
+      "text": "Almost the whole Overtoom now follows the real street. Another 166 buildings have their own front: white pilasters and balconies by the Saxenburgerstraat, canted bays, bell gables and corner houses, with the shops that are there now below them.",
+      "where": [
+        4.860373,
+        52.35901
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-429-before.jpg",
+          "alt": "Plain brown houses with even rows of windows above a music shop and a café",
+          "caption": "Overtoom 429–435 — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-429-after.jpg",
+          "alt": "Red brick houses with white pilasters, key stones and iron balconies above the same shops",
+          "caption": "Overtoom 429–435 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-207-before.jpg",
+          "alt": "Flat brown fronts, one with an orange awning",
+          "caption": "Overtoom 207–215 — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-overtoom-rows-207-after.jpg",
+          "alt": "Red gables with balconies, brown canted bays and a yellow brick front",
+          "caption": "Overtoom 207–215 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Kerbs that meet the street",
       "text": "Kerbs now touch the street along their whole length. In places the pavement stuck out in front of the stone, and a loose dark strip hung beside it and broke off. The stone now follows the pavement's edge, with the shade on the stone itself. Raised tram stops have their kerb back too, and their white line lies on the platform instead of over the rails.",
       "where": [
