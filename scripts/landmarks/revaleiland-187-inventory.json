@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "revaleiland-187",
+ "pand": "0363100012250187",
+ "brief": "scripts/landmarks/revaleiland-187-brief.md",
+ "signature": [
+  "revaleiland-187-bays",
+  "revaleiland-187-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 54.8,
+   "centre": [
+    4.879696,
+    52.392945
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00084",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "revaleiland-187-bays",
+     "kind": "other",
+     "where": "brick bay towers with corner glazing that stand over the roof, V-shaped bays on the side street",
+     "approxSizeM": [
+      3.7,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00081",
+     "how": "prow with panes"
+    },
+    {
+     "id": "revaleiland-187-balconies",
+     "kind": "other",
+     "where": "tapering brick balconies with glass rails before loggias",
+     "approxSizeM": [
+      3.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00081",
+     "how": "prow slab and rail, loggia items"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 31.5,
+   "centre": [
+    4.8799385,
+    52.39324
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00072",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 31.4,
+   "centre": [
+    4.879005,
+    52.393282
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000529_pano_0000_000909",
+   "capturedAt": "2017-12-28",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-2",
+   "bearing": 2,
+   "lengthM": 22.5,
+   "centre": [
+    4.8794055,
+    52.3933835
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000529_pano_0000_000917",
+   "capturedAt": "2017-12-28",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-2",
+   "bearing": 2,
+   "lengthM": 19.1,
+   "centre": [
+    4.879711,
+    52.393379
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001716_pano_0000_001382",
+   "capturedAt": "2020-05-15",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-230",
+   "bearing": 230,
+   "lengthM": 18.8,
+   "centre": [
+    4.878896,
+    52.3928775
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002497_pano_0006_000856",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-229",
+   "bearing": 229,
+   "lengthM": 14.4,
+   "centre": [
+    4.8791065,
+    52.3927275
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00095",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-140",
+   "bearing": 140,
+   "lengthM": 13.5,
+   "centre": [
+    4.8792735,
+    52.392726
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00090",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-320",
+   "bearing": 320,
+   "lengthM": 13,
+   "centre": [
+    4.878715,
+    52.3931315
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00109",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w10-230",
+   "bearing": 230,
+   "lengthM": 12.3,
+   "centre": [
+    4.8786965,
+    52.393022
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02679",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

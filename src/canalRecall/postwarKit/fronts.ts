@@ -37,6 +37,8 @@ export function postwarFrontsOn(search?: string): boolean {
 export type PostwarFront = {
   /** The stacks: standing free on their slabs, or between side walls as a loggia reads; `deck` a balustrade the length of every storey. */
   balcony?: 'slab' | 'framed' | 'deck'; front?: 'bars' | 'panel'; frontHex?: string;
+  /** The block's window is a wide light beside a narrow casement (preset 4): the balcony door takes the casement's place. */
+  casement?: true;
   bands?: true; panelHex?: string;
   /** 1985-2004: the wall ends in its own brick, without the diced white fascia. */
   bareTop?: true;
@@ -109,7 +111,15 @@ export function postwarFrontFor(year: number, storeys: number, blockSeed: string
 
 /** A long slab of six storeys or more: both in the sample (1958 and 1972) carry a balustrade the length of every storey. */
 export const DECK = { storeys: 6, lengthM: 35, depth: 1.2 } as const;
-export const STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.16, rail: 1.0, bars: 9, maxStacks: 6, maxStoreys: 8, trisPerFloor: 68 } as const;
+/**
+ * A balcony stack (m). Measured on straightened fronts (rectified.ts; loggias 0363100012094067, ...115906, ...073963, ...090159
+ * and the stacks ...131163, ...106780): the slab's top 0.52-0.80 under the sills of the windows beside it, 0.70 where nothing
+ * leans forward; the rail 1.0-1.07 above the slab; uprights 0.11-0.15 apart, drawn stouter and wider apart so that they still
+ * read from across the street; and always a door, as high as the windows' heads, never a window over a parapet.
+ */
+export const STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.18, rise: 0.08, rail: 1.05, barEvery: 0.21, barHalfW: 0.026, topRail: 0.08, maxStacks: 6, maxStoreys: 8, trisPerFloor: 84 } as const;
+/** The balcony door's leaf, its frame and its bottom panel (m); `out` clears the window's own frame and sill board. */
+export const STACK_DOOR = { width: 0.9, frame: 0.08, foot: 0.32, out: 0.1 } as const;
 const SLAB_HEX = '#cfccc3', FRAME_HEX = '#efece4', GLASS_HEX = '#3b444a';
 
 /**
@@ -147,6 +157,9 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
   if (most < 1) return;
   const framed = front.balcony === 'framed', depth = framed ? STACK.framedDepth : STACK.depth;
   const back = shadeHex(c.wallHex, 0.62);
+  // Two lights: the door stands in the half nearer the stair, so a pair of stacks mirrors. Wide and narrow: in the casement.
+  // The painted cell holds two windows, its casements on the outer sides; a wall of an odd count takes half a cell a window.
+  const casementRight = (x: number) => { const cell = (x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM / ((c.openings?.upper.axes.length ?? 1) > 1 ? 1 : 2); return cell - Math.floor(cell) > 0.5; };
   for (const axis of stackAxes(row.length, doorAxis, most)) {
     const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
     // The stack keeps clear of the windows either side of it.
@@ -158,7 +171,7 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
     if (s.room() < floors * STACK.trisPerFloor + 40) return;
     let topZ = 0;
     for (let k = 0; k < floors; k++) {
-      const w = windowSpans(c, k).find(q => Math.abs(q.x - x) < 0.001), deck = storeyZ(c, k) + 0.04, rail = deck + STACK.rail;
+      const w = windowSpans(c, k).find(q => Math.abs(q.x - x) < 0.001), deck = storeyZ(c, k) + STACK.rise, rail = deck + STACK.rail;
       const ceiling = Math.min(deck + c.layout.storeyM - STACK.slab, c.top - 0.25);
       if (!w || rail + 0.3 > ceiling) break;
       s.begin();
@@ -169,28 +182,30 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
         s.strip(c.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 0.004);
         if (ceiling > w.z1 + 0.02) s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 0.004);
       }
-      // The access door: the window's glass carried down to the deck, in its white frame.
-      const l = w.x - w.hw, r = w.x + w.hw, sill = Math.min(w.z0 + 0.03, w.z1 - 0.04);
-      if (sill > deck + 0.1) {
-        s.strip(c.f, l, r, 0.014, deck + 0.02, sill, FRAME_HEX, 0.006);
-        s.strip(c.f, l + 0.08, w.x - 0.04, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX, 0.006);
-        s.strip(c.f, w.x + 0.04, r - 0.08, 0.022, deck + 0.1, sill - 0.05, GLASS_HEX, 0.006);
-      }
+      const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw), fr = STACK_DOOR.frame, o = STACK_DOOR.out;
+      if (framed) s.strip(c.f, l, r, 0.012, deck, w.z0, back, 0.004);
+      const onRight = front.casement ? casementRight(x) : x < (door?.x ?? c.f.len / 2);
+      const d0 = onRight ? r - doorW : l, d1 = d0 + doorW, light = w.z1 - (w.z1 - w.z0) * 0.3;
+      s.strip(c.f, d0, d1, o, deck, w.z1, FRAME_HEX, o);
+      s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, deck + STACK_DOOR.foot, light - 0.03, GLASS_HEX, 0.004);
+      s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, light + 0.03, w.z1 - fr, GLASS_HEX, 0.004);
       const side = (at: number, sign: number) => ({ x0: c.f.x0 + c.f.ux * at, y0: c.f.y0 + c.f.uy * at, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth });
-      if (front.front === 'panel') s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail, front.frontHex, true, true);
-      else {
-        s.box(c.f, a0, a1, depth - 0.05, depth, rail - 0.06, rail, front.frontHex, true, true);
-        for (let i = 0; i <= STACK.bars; i++) { const b = a0 + 0.04 + (a1 - a0 - 0.08) * i / STACK.bars; s.slope(c.f, b - 0.018, b + 0.018, depth - 0.02, depth - 0.02, rail - 0.05, deck, front.frontHex); }
-      }
+      const hex = front.frontHex, posts = (f: ExtraContext['f'], from: number, to: number, out: number) => {
+        s.strip(f, from, to, out, rail - STACK.topRail, rail, hex, 0.05);
+        const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
+        for (let i = 0; i <= n; i++) { const b = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n; s.slope(f, b - STACK.barHalfW, b + STACK.barHalfW, out - 0.01, out - 0.01, rail - STACK.topRail, deck, hex); }
+      };
+      if (front.front === 'panel') s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail, hex, true, true);
+      else { posts(c.f, a0, a1, depth); s.strip(c.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02); }
       if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]] as const) {
-        const z0 = front.front === 'panel' ? deck + 0.06 : rail - 0.06;
-        s.strip(side(at, sign), 0, depth - 0.02, 0.01, z0, rail, front.frontHex, 0.01);
+        if (front.front === 'panel') s.strip(side(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail, hex, 0.01);
+        else posts(side(at, sign), 0.02, depth - 0.02, 0.01);
       }
       if (!s.commit()) break;
       topZ = ceiling;
     }
     if (framed && topZ > 0) {
-      const z0 = storeyZ(c, 0) + 0.04 - STACK.slab, cap = topZ + STACK.slab;
+      const z0 = storeyZ(c, 0) + STACK.rise - STACK.slab, cap = topZ + STACK.slab;
       s.begin();
       for (const [f0, f1] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s.box(c.f, f0, f1, 0, depth, z0, cap, SLAB_HEX, true, true);
       s.box(c.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);

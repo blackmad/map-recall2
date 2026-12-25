@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-8,
+          -5.2452087118126656e-08,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-8,
+          9.536743306171047e-08,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-7,
+          -3.814697322468419e-07,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -8.861071586608887
         ],
         "max": [
@@ -74540,7 +74540,9 @@
           "open-edges:pass",
           "shell-repair:pass",
           "parts-attached:pass",
-          "openings-within-walls:FAIL"
+          "openings-within-walls:FAIL",
+          "eaves-vs-3dbag/walls[5]:pass",
+          "storey-height/walls[5]:pass"
         ],
         "wallGroups": [
           "brick-bay-grid 7st 46b",
@@ -74561,7 +74563,7 @@
         "windows run round bent corners, compared with street photos 2026-12-22",
         "Group 2: panel 0 surface 1 (Erasmusgracht S end of the W wing, 11.5 m) from w04-162 2020-05-11: brick frame round a pale-panelled glazed grid of four axes, fins at the top left, a ribbon window at the ground. Group 3: surface 25 (the 4.4 m link) from w04-162: brick with a ribbon window and the car-park entrance. Group 4: panel 28 (S end of the E wing, 11.7 m), reworked 2026-12-22 for feedback 6fac7be6 from panorama 2025_10_02_06_52_49_00106 (headings 330 and 20): grey-green panels with storey-high windows behind low glass, one narrow and two wide axes over the west 8.35 m, then a blank brick end of 3.3 m. The photo's three dark rails per window are not drawn. The N end (panel 30) has no crop and the courtyard (pale panel fronts seen obliquely in w04-162) takes otherWalls window-grid."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012105724",
         "https://api.data.amsterdam.nl/panorama/"
@@ -88037,10 +88039,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182711",
       "name": "Zeedijk 54",
-      "hash": "5c413289d67eb0f2f848e5ae09c6e1beb0be94e6c40d6e1aae31a5da871bf17d",
-      "sha256": "5c413289d67eb0f2f848e5ae09c6e1beb0be94e6c40d6e1aae31a5da871bf17d",
-      "bytes": 166992,
-      "triangles": 2377,
+      "hash": "c616ed74c8f082b425555e606ec87b8aab74acb7af27668d75f4f9754b86fa8a",
+      "sha256": "c616ed74c8f082b425555e606ec87b8aab74acb7af27668d75f4f9754b86fa8a",
+      "bytes": 168764,
+      "triangles": 2402,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88108,8 +88110,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "shareFootprintIoU": 1,
-        "shareFrontZoneIoU": 1,
+        "footprintIoU": 1,
+        "frontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -88124,7 +88126,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -88134,7 +88136,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182711",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T12:43:55.304Z"
+      "updatedAt": "2026-11-13T07:04:13.272Z"
     },
     {
       "id": "ordinary-0363100012182712",
@@ -88681,6 +88683,230 @@
         "https://data.amsterdam.nl/"
       ],
       "updatedAt": "2026-12-25T12:44:15.391Z"
+    },
+    {
+      "id": "ordinary-0363100012064613",
+      "category": "ordinary",
+      "buildingId": "NL.IMBAG.Pand.0363100012064613",
+      "name": "Eendrachtstraat 10-24, Rivierenbuurt: 1993 mirrored housing block in tan brick, two corner towers with round-arched ground doors, stacked loggias, a dark shop band with Happy Bodies (west half) and Vidvast (east half)",
+      "hash": "8a940a8b72285e99fdab24bf8d857562e1cd9ec0caaaa457a354aca7a3349a67",
+      "sha256": "8a940a8b72285e99fdab24bf8d857562e1cd9ec0caaaa457a354aca7a3349a67",
+      "meshHash": "8b3349b5190603fb",
+      "bytes": 1601236,
+      "triangles": 21873,
+      "materials": 33,
+      "textures": 0,
+      "scale": 1,
+      "bounds": {
+        "min": [
+          -48.696,
+          -0.001,
+          -35.418
+        ],
+        "max": [
+          51.679,
+          21.864,
+          14.977
+        ]
+      },
+      "anchor": [
+        4.8881648,
+        52.3446167
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8886756,
+              52.3446242
+            ],
+            [
+              4.8876589,
+              52.3446762
+            ],
+            [
+              4.8876604,
+              52.3446872
+            ],
+            [
+              4.8875857,
+              52.344691
+            ],
+            [
+              4.8876176,
+              52.3449265
+            ],
+            [
+              4.8875005,
+              52.3449324
+            ],
+            [
+              4.8874519,
+              52.3445725
+            ],
+            [
+              4.8874763,
+              52.3445548
+            ],
+            [
+              4.8881155,
+              52.3445221
+            ],
+            [
+              4.8881173,
+              52.3445354
+            ],
+            [
+              4.888143,
+              52.3445341
+            ],
+            [
+              4.8881421,
+              52.3445221
+            ],
+            [
+              4.8881457,
+              52.3445189
+            ],
+            [
+              4.8881518,
+              52.3445174
+            ],
+            [
+              4.8881582,
+              52.3445183
+            ],
+            [
+              4.8881623,
+              52.3445209
+            ],
+            [
+              4.8881649,
+              52.3445329
+            ],
+            [
+              4.8881906,
+              52.3445316
+            ],
+            [
+              4.8881888,
+              52.3445184
+            ],
+            [
+              4.8888277,
+              52.3444857
+            ],
+            [
+              4.8888565,
+              52.3445006
+            ],
+            [
+              4.8889053,
+              52.3448607
+            ],
+            [
+              4.8887884,
+              52.3448667
+            ],
+            [
+              4.8887565,
+              52.3446316
+            ],
+            [
+              4.8886771,
+              52.3446356
+            ]
+          ]
+        ]
+      },
+      "nativeHeight": 21.86,
+      "height": 21.86,
+      "modelUrl": "./models/ordinary-buildings/recipe-large-eendrachtstraat-gym.glb",
+      "suppress": [
+        "NL.IMBAG.Pand.0363100012064613"
+      ],
+      "source": "building-recipes-large",
+      "recipe": {
+        "id": "eendrachtstraat-gym",
+        "kind": "large",
+        "intentSources": [
+          "source-data://pand-reference-walls/0363100012064613/w02-185l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w03-185l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w04-95l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w05-275l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w02-185.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w03-185.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w08-5.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w09-5.jpg"
+        ],
+        "gates": [
+          "triangle-budget:pass",
+          "finite:pass",
+          "non-metallic:pass",
+          "footprint-vs-bag:pass",
+          "ridge-vs-3dbag:pass",
+          "eaves-vs-3dbag/walls[0]:pass",
+          "storey-height/walls[0]:pass",
+          "eaves-vs-3dbag/walls[1]:pass",
+          "storey-height/walls[1]:pass",
+          "eaves-vs-3dbag/walls[2]:pass",
+          "storey-height/walls[2]:pass",
+          "eaves-vs-3dbag/walls[3]:pass",
+          "storey-height/walls[3]:pass",
+          "eaves-vs-3dbag/walls[4]:pass",
+          "storey-height/walls[4]:pass",
+          "eaves-vs-3dbag/walls[5]:pass",
+          "storey-height/walls[5]:pass",
+          "eaves-vs-3dbag/walls[6]:pass",
+          "storey-height/walls[6]:pass",
+          "eaves-vs-3dbag/walls[7]:pass",
+          "storey-height/walls[7]:pass",
+          "eaves-vs-3dbag/walls[8]:pass",
+          "storey-height/walls[8]:pass",
+          "eaves-vs-3dbag/walls[9]:pass",
+          "storey-height/walls[9]:pass",
+          "eaves-vs-3dbag/walls[10]:pass",
+          "storey-height/walls[10]:pass",
+          "eaves-vs-3dbag/walls[11]:pass",
+          "storey-height/walls[11]:pass",
+          "eaves-vs-3dbag/walls[12]:pass",
+          "storey-height/walls[12]:pass",
+          "no-floating-parts:pass",
+          "open-edges:pass",
+          "shell-repair:pass",
+          "parts-attached:pass",
+          "openings-within-walls:pass"
+        ],
+        "wallGroups": [
+          "brick-bay-grid 4st 12b",
+          "brick-bay-grid 4st 11b",
+          "brick-bay-grid 6st 4b",
+          "brick-bay-grid 6st 4b",
+          "brick-bay-grid 4st 1b",
+          "brick-bay-grid 6st 7b",
+          "brick-bay-grid 4st 13b",
+          "brick-bay-grid 6st 7b",
+          "brick-bay-grid 4st 13b",
+          "brick-bay-grid 4st 4b",
+          "brick-bay-grid 4st 4b",
+          "brick-bay-grid 1st 8b",
+          "brick-bay-grid 4st 9b",
+          "brick-bay-grid 6st 1b",
+          "brick-bay-grid 6st 1b"
+        ]
+      },
+      "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
+      "limitations": [
+        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs.",
+        "walls no photo describes now copy the fronts where a street sees them; the described fronts are unchanged"
+      ],
+      "reviewState": "large-recipe-gates-pass",
+      "sourceUrls": [
+        "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012064613",
+        "https://api.data.amsterdam.nl/panorama/"
+      ],
+      "updatedAt": "2026-12-25T15:07:23.717Z"
     }
   ]
 }

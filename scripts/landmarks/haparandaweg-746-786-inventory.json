@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-746-786",
+ "pand": "0363100012242477",
+ "brief": "scripts/landmarks/haparandaweg-746-786-brief.md",
+ "signature": [
+  "glass-galleries",
+  "quay-grid"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 16.2,
+   "centre": [
+    4.8777195,
+    52.3945545
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00896",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 16.2,
+   "centre": [
+    4.8773295,
+    52.394835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00165",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-galleries",
+     "kind": "other",
+     "where": "eight full-width balcony floors with glass rails and one stone fin",
+     "approxSizeM": [
+      16.2,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00699",
+     "how": "loggia items in the street wall"
+    },
+    {
+     "id": "quay-grid",
+     "kind": "other",
+     "where": "stone grid on the quay, windows and loggias in turn",
+     "approxSizeM": [
+      12.1,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00699",
+     "how": "QUAY design"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

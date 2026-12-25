@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "haparanda",
+ "pand": "0363100012247438",
+ "brief": "scripts/landmarks/haparanda-brief.md",
+ "signature": [
+  "haparanda-passage",
+  "haparanda-grid"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 30.9,
+   "centre": [
+    4.8794725,
+    52.395464
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00865",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-321",
+   "bearing": 321,
+   "lengthM": 30.3,
+   "centre": [
+    4.8790795,
+    52.395747
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00719",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-230",
+   "bearing": 230,
+   "lengthM": 24.4,
+   "centre": [
+    4.8791835,
+    52.3954575
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00873",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-320",
+   "bearing": 320,
+   "lengthM": 24.4,
+   "centre": [
+    4.8787705,
+    52.39559
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00139",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "haparanda-passage",
+     "kind": "other",
+     "where": "open passage under the concrete house, lettered HAPARANDA",
+     "approxSizeM": [
+      15.3,
+      3.75
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00183",
+     "how": "buildMass passage with wallLetters"
+    },
+    {
+     "id": "haparanda-grid",
+     "kind": "other",
+     "where": "pink-brown concrete grid of cells two storeys high, windows with cream panels and loggias inside",
+     "approxSizeM": [
+      31.7,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00183",
+     "how": "cells() and frameOf()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-140",
+   "bearing": 140,
+   "lengthM": 24,
+   "centre": [
+    4.8789325,
+    52.395471
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00870",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

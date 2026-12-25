@@ -8,10 +8,10 @@
     "id": "chunk-face-damrak-31-32",
     "category": "street-survey",
     "name": "face-damrak-31-32",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-damrak-31-32.glb?asset=22d05ef32b11dd34",
-    "sha256": "22d05ef32b11dd34741109162e1c6f6526a8ed8ebd4ee73ffaf645834724cb3d",
-    "bytes": 80336,
-    "triangles": 2349,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-damrak-31-32.glb?asset=83dd30dd30ef902f",
+    "sha256": "83dd30dd30ef902f15784da537afc2134f60ada59f7a12dc7d2b4bc12291bab5",
+    "bytes": 80232,
+    "triangles": 2335,
     "primitives": 17,
     "instance": {
      "anchor": [
@@ -118,7 +118,7 @@
         0.61
        ]
       },
-      "triangles": 1507,
+      "triangles": 1503,
       "ranges": [
        {
         "primitive": 0,
@@ -143,7 +143,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 197
+        "triangleCount": 193
        },
        {
         "primitive": 8,
@@ -204,7 +204,7 @@
         0.258
        ]
       },
-      "triangles": 842,
+      "triangles": 832,
       "ranges": [
        {
         "primitive": 0,
@@ -219,7 +219,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 125
+        "triangleCount": 115
        },
        {
         "primitive": 7,
@@ -253,13 +253,7 @@
        }
       ]
      }
-    ],
-    "lod2": {
-     "sourceHash": "22d05ef32b11dd34",
-     "buildVersion": 4,
-     "bytes": 37748,
-     "triangles": 1498
-    }
+    ]
    }
   }
  ]

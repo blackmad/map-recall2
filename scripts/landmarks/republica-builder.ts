@@ -1,412 +1,242 @@
 /**
- * Republica, Papaverweg 40, Buiksloterham (Amsterdam-Noord; pand 0363100012253630, BAG 2023; Marc Koehler Architects with Loer
- * Architecten): an "urban village" of six volumes on one half-sunken car park, on the old 80 x 80 m factory plot. BAG holds it
- * as one pand, so the 3DBAG LoD2.2 shell carries every volume; each wall is assigned to a volume by the roof behind it.
+ * Republica, Papaverweg 40, Buiksloterham (BAG 0363100012253630, 2023; Marc Koehler Architects with Loer Architecten): six volumes on one
+ * raised plaza over a half-sunken car park.
  *
- *  cafe    the south-west block on the stepped plaza: recycled multicolour brick in tall bays (shop glass under a black transom,
- *          an upper light above), a dark-framed glass storey on top of the brick, and a set-back dark top storey (to 17 m);
- *  tower   the Superlofts tower (27 m): pale green-grey concrete frame, deep loggias with glass rails on every storey, and the
- *          glazed rooftop sauna pavilion (to 34 m);
- *  white   the white profiled-concrete housing block (28 m): a regular grid of tall windows and a few loggias;
- *  hotel   the long east slab (24 m, 20 m at its south end): weathered grey timber boards in storey frames, wide two-light
- *          windows staggered storey by storey, a glazed ground floor;
- *  north   the north strip (12-18 m): dark grey panels, large windows, black balconies on the north-east street front;
- *  corten  the low corten-steel workshop hall (11 m) on the north-east street: a row of steep gables in its front, tall
- *          black-gridded windows.
+ * Plan from BAG and 3DBAG in the plot's own axes: `s` runs along the Papaverweg from the west corner, `d` into the plot. Heights are above
+ * the street: 3DBAG measures from the lowest ground (NAP -0.58), 1.4 m under the Papaverweg, so its roofs are drawn 1.4 m lower. 3DBAG was
+ * flown while the tower stood in scaffolding and the hotel's end was unfinished; those outlines come from the panoramas instead.
  *
- * Sources: landmark-brief crops (artifacts/landmark-briefs/republica, Gemeente Amsterdam panoramas CC BY 4.0, rectified at
- * 33 px/m): w01-213 (recording_2025-09-16_07-34-18_00048) the plaza front, w02-33 (recording_2025-09-16_07-53-44_00097) the
- * street front with the corten hall; aimed thumbnails recording_2025-09-16_07-34-18_00045/_00041/_00037,
- * recording_2024-10-21_10-00-27_01417/_01421/_01425, recording_2025-09-16_07-55-04/_07-55-09/_07-55-17 (_07-53-44_00086/_00100),
- * recording_2024-10-22_13-41-09/_13-41-16. Volume programme from the architects' text via e-architect.com.
- *
- * Native frame: x east, z south, metres from the BAG ring vertex average; y up from the 3DBAG ground.
+ * Fronts measured on elevations rectified from Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-09-16_07-34-18_00045, _00048
+ * (plaza front), _00053 (tower, cafe end wall), _00057 and _00063 (hotel end), _00555 (hotel penthouse), recording_2025-09-16_07-53-44_00025
+ * (hotel street side), _00048 (white block), _00083, _00091 (north strip), _00097, _00102 (corten hall). Not seen from a street: the court
+ * sides of the white block, the tower and the north strip, which repeat the fronts that are.
  */
 import type {BuildingTools} from './cultural-builders';
-import {addShell, type Surface} from './worship-shell';
-import {mergePlaneWalls, type Surf} from './canal-front-kit';
-import {cut, PLANE_TOL, Soup, type Col, type Face, type Src, type Win} from './ijdock-builder';
-import {inOneWall} from './ijdock-wonen-builder';
-import {wallPlanes} from './volewijkshof-builder';
-import type {Frame} from './nearbar-kit';
-import source from './republica-footprints.json';
+import {Bow,Front,rect,roof,strokeLetters,type Hole,type P2} from './masonry-front-kit';
 
-const SRC = source as unknown as Src;
+type C=Parameters<BuildingTools['add']>[1];
+interface Cut extends Hole {depth?:number;lining?:C}
+interface Box {s0:number;s1:number;d0:number;d1:number}
 
-export type Volume = 'cafe' | 'tower' | 'white' | 'hotel' | 'north' | 'corten' | 'podium';
+/** The west corner of the BAG outline and the plot's two axes. */
+const O=[-31.005,19.669],U=[.8429,.5380],V=[.5380,-.8429];
+const at=(s:number,d:number):P2=>[O[0]+s*U[0]+d*V[0],O[1]+s*U[1]+d*V[1]];
+/** The plaza above the street. */
+export const DECK=1.65;
 
-/** Each volume's wall colour (palette name; tinted in material-slot-tags.ts). */
-export const WALL_OF: Record<Volume, Col> = {cafe: 'brick', tower: 'green', white: 'pink', hotel: 'ochre', north: 'slate', corten: 'copper', podium: 'greyBrick'};
+const hole=(t0:number,t1:number,y0:number,y1:number,depth=.22,lining?:C):Cut=>({t:(t0+t1)/2,w:t1-t0,y0,y1,depth,lining});
+const range=(n:number)=>Array.from({length:n},(_,k)=>k);
 
-type Roof = {ring: number[][]; top: number; vol: Volume};
-const centroid = (r: number[][]) => [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[2], 0) / r.length];
+export function buildRepublica(_w:number,_d:number,b:BuildingTools){
+ const front=(s0:number,d0:number,s1:number,d1:number)=>new Front(b,at(s0,d0),at(s1,d1));
+ /** The four walls of a block, each seen from outside: south-west (plaza), south-east, north-east (street), north-west. */
+ const walls=({s0,s1,d0,d1}:Box)=>({sw:front(s0,d0,s1,d0),se:front(s1,d0,s1,d1),ne:front(s1,d1,s0,d1),nw:front(s0,d1,s0,d0)});
+ const top=({s0,s1,d0,d1}:Box,y:number,c:C)=>roof(b,[[s0,d0],[s1,d0],[s1,d1],[s0,d1]].map(([s,d])=>{const p=at(s,d);return [p[0],y,p[1]] as [number,number,number];}),c);
+ /** A sheet seen from below. */
+ const soffit=(pts:[number,number,number][],c:C)=>{const f=front(0,0,1,0);const P=pts.map(([s,d,y])=>[s,y,-d] as [number,number,number]);for(let i=1;i+1<P.length;i++)f.tris([P[0],P[i],P[i+1]],c);};
+ const pierced=(f:Front,ring:P2[],cuts:Cut[],c:C,o=0)=>{const rings=cuts.map(h=>rect(h.t-h.w/2,h.t+h.w/2,h.y0,h.y1));f.face(ring,rings,o,c);cuts.forEach((h,i)=>f.rim(rings[i],o-(h.depth??.22),o,h.lining??c,true));};
+ const solid=(f:Front,t0:number,t1:number,y0:number,y1:number,o0:number,o1:number,c:C)=>{f.box(t0,t1,y0,y1,o0,o1,c);if(o0<=0)f.quad([t1,y0,o0],[t0,y0,o0],[t0,y1,o0],[t1,y1,o0],c);};
+ /** Glass at the back of an opening: frame, uprights at shares of the width, rails at heights. */
+ const lights=(f:Front,h:Cut,{cols=[],rows=[],frame='frame',bar=.07}:{cols?:number[];rows?:number[];frame?:C;bar?:number}={},o=0)=>{
+  const z=o-(h.depth??.22),t0=h.t-h.w/2,t1=h.t+h.w/2;
+  f.patch(t0,t1,h.y0,h.y1,z,'glass');
+  for(const [a,c,d,e]of[[t0,t1,h.y0,h.y0+bar],[t0,t1,h.y1-bar,h.y1],[t0,t0+bar,h.y0+bar,h.y1-bar],[t1-bar,t1,h.y0+bar,h.y1-bar]])f.patch(a,c,d,e,z+.06,frame);
+  for(const k of cols)f.patch(t0+k*h.w-bar/2,t0+k*h.w+bar/2,h.y0+bar,h.y1-bar,z+.065,frame);
+  for(const y of rows)f.patch(t0+bar,t1-bar,y-bar/2,y+bar/2,z+.07,frame);
+ };
+ const plain=(f:Front,y0:number,y1:number,cuts:Cut[],c:C,g:Parameters<typeof lights>[2]={})=>{pierced(f,rect(0,f.len,y0,y1),cuts,c);for(const h of cuts)lights(f,h,g);};
+ /** An open railing: posts and a hand rail. */
+ const rail=(f:Front,t0:number,t1:number,y:number,o:number,h=1,pitch=1.35)=>{
+  solid(f,t0,t1,y+h-.05,y+h,o-.05,o,'slate');solid(f,t0,t1,y+h*.5-.02,y+h*.5+.02,o-.04,o-.01,'slate');
+  const n=Math.max(1,Math.round((t1-t0)/pitch));for(let k=0;k<=n;k++){const t=t0+.03+(t1-t0-.06)*k/n;solid(f,t-.025,t+.025,y,y+h-.05,o-.045,o-.005,'slate');}
+ };
 
-/** Which volume a roof belongs to, from its height and where it stands. */
-export function roofVolume(top: number, cx: number, cz: number): Volume {
-  if (top < 3) return 'podium';
-  if (top > 26.5) return cx > 8 ? 'tower' : 'white';
-  if (top < 11.5 && cx > 35) return 'corten';
-  if (cz < -15) return 'north';
-  if (cx > 28) return 'hotel';
-  return 'cafe';
-}
+ cafe();tower();white();hotel();north();hall();plaza();
 
-/** The plaza deck over the half-sunken car park (m above the 3DBAG ground; the cafe's terrace and the north strip's entrance stairs). */
-export const DECK = 1.6;
-
-/** Newell normal (x, z) of a wall ring, as wallPlanes reads it. */
-function newell(r: number[][]): [number, number] {
-  let nx = 0, nz = 0;
-  for (let i = 0; i < r.length; i++) { const a = r[i], c = r[(i + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
-  return [nx, nz];
-}
-/** A wall ring facing `out` (x, z). */
-const facing = (r: number[][], out: [number, number]) => { const [nx, nz] = newell(r); return nx * out[0] + nz * out[1] >= 0 ? r : [...r].reverse(); };
-
-/**
- * The corten hall (w02-33, recording_2025-09-16_07-53-44_00097, 33 px/m; placed on the camera-matched sheet): its street front on the
- * BAG north-east edge runs 13.0-41.5 m from the edge's east end (the hotel's end wall to the stair before the north strip), eaves
- * 8.3 m, three equal gables over 16.7-41.5 m to 10.6 m and a flat link next to the hotel, 23.5 m deep (the orthophoto's ridge lines;
- * 3DBAG's flat 10.7 m block reaches 22.5-24.2 m back but only 13 m along the street). The 3DBAG block and its walls are replaced.
- */
-const NE = {o: [73.843, -2.696], u: [-0.8429, -0.5380], n: [0.5380, -0.8429]};
-export const HALL = {t0: 12.96, g0: 16.7, t1: 41.5, depth: 23.5, eave: 8.3, ridge: 10.6, gables: 3};
-const hallP = (t: number, y: number, d: number) => [NE.o[0] + NE.u[0] * t - NE.n[0] * d, y, NE.o[1] + NE.u[1] * t - NE.n[1] * d];
-/** The hall's gabled outline across its width (t, y), left (east) to right. */
-function hallProfile(): [number, number][] {
-  const w = (HALL.t1 - HALL.g0) / HALL.gables, out: [number, number][] = [[HALL.t0, HALL.eave]];
-  for (let k = 0; k < HALL.gables; k++) out.push([HALL.g0 + w * k, HALL.eave], [HALL.g0 + w * (k + 0.5), HALL.ridge]);
-  out.push([HALL.t1, HALL.eave]);
-  return out;
-}
-function hallSurfaces(): Surf[] {
-  const prof = hallProfile(), out: Surf[] = [];
-  const front = [hallP(HALL.t0, 0, 0), hallP(HALL.t1, 0, 0), ...[...prof].reverse().map(([t, y]) => hallP(t, y, 0))];
-  const back = [hallP(HALL.t0, 0, HALL.depth), hallP(HALL.t1, 0, HALL.depth), ...[...prof].reverse().map(([t, y]) => hallP(t, y, HALL.depth))];
-  out.push({type: 'WallSurface', rings: [facing(front, [NE.n[0], NE.n[1]])]} as Surf);
-  out.push({type: 'WallSurface', rings: [facing(back, [-NE.n[0], -NE.n[1]])]} as Surf);
-  for (const [t, sgn] of [[HALL.t0, -1], [HALL.t1, 1]] as const) {
-    // the east end fills the hotel end wall's 3DBAG opening over the old hall roof (to 10.78 m at the street, 10.71 m at the back)
-    const [h0, h1] = sgn < 0 ? [10.78, 10.71] : [HALL.eave, HALL.eave];
-    const side = [hallP(t, 0, 0), hallP(t, 0, HALL.depth), hallP(t, h1, HALL.depth), hallP(t, h0, 0)];
-    out.push({type: 'WallSurface', rings: [facing(side, [NE.u[0] * sgn, NE.u[1] * sgn])]} as Surf);
-  }
-  for (let k = 0; k + 1 < prof.length; k++) {
-    const [ta, ya] = prof[k], [tb, yb] = prof[k + 1];
-    out.push({type: 'RoofSurface', rings: [[hallP(ta, ya, 0), hallP(tb, yb, 0), hallP(tb, yb, HALL.depth), hallP(ta, ya, HALL.depth)]]} as Surf);
-  }
-  return out;
-}
-/** 3DBAG surfaces of the hall (under 11.5 m, between the hotel end wall and the north strip, within the hall's depth): replaced. */
-function inHall(x: Surf): boolean {
-  const r = x.rings[0];
-  if (Math.max(...r.map(p => p[1])) > 11.5) return false;
-  return r.every(p => {
-    const dx = p[0] - NE.o[0], dz = p[2] - NE.o[1], t = dx * NE.u[0] + dz * NE.u[1], d = -(dx * NE.n[0] + dz * NE.n[1]);
-    return t > HALL.t0 - 0.5 && t < HALL.t1 + 0.5 && d > -0.5 && d < HALL.depth + 1.5;
+ /** Recycled brick in tall bays, a timber-framed glass storey flush on it, a second one set back behind a terrace. */
+ function cafe(){
+  const B:Box={s0:0,s1:48.4,d0:3.7,d1:12.65},{sw,se,ne,nw}=walls(B),BRICK=9.95,ROOF=12.6,first=9.95,bay=4.03;
+  const shops=range(10).map(k=>hole(first+bay*k-1.3,first+bay*k+1.3,DECK+.05,8.35,.42)),garage=hole(1.1,7.1,.4,8.35,.42);
+  pierced(sw,rect(0,sw.len,0,BRICK),[garage,...shops],'brick');
+  /** The paler mixed courses, between the openings. */
+  const pale=(f:Front,y0:number,y1:number,cuts:Cut[],t0=0,t1=f.len,o=0)=>{let t=t0;for(const h of [...cuts,hole(t1,t1+1,0,20)]){if(h.y0<y1&&h.y1>y0){if(h.t-h.w/2>t+.05)f.box(t,h.t-h.w/2,y0,y1,Math.min(0,o),o+.045,'sandstone');t=h.t+h.w/2;}}};
+  const COURSES=[[8.45,9.3],[6.6,7.7],[5.35,6.15],[4.2,4.75]];
+  for(const [a,c]of COURSES)pale(sw,a,c,[garage,...shops]);
+  shops.forEach((h,k)=>{const t0=h.t-1.3,t1=h.t+1.3,door=k===2||k===6||k===9;
+lights(sw,hole(t0,t1,h.y0,4.95,.42),{cols:door?[.27,.5,.73]:[.5],rows:door?[4.05]:[],bar:.08});lights(sw,hole(t0,t1,5.55,h.y1,.42),{rows:[6.95],bar:.08});
+   sw.box(t0,t1,4.95,5.55,-.42,-.24,'slate');
+   if(k===2||k===6){sw.tris([[t0,3.95,.95],[t1,3.95,.95],[t1,4.95,.14],[t0,3.95,.95],[t1,4.95,.14],[t0,4.95,.14]],'red');sw.tris([[t1,3.95,.95],[t0,3.95,.95],[t0,4.95,.12],[t1,3.95,.95],[t0,4.95,.12],[t1,4.95,.12]],'red');sw.box(t0,t1,3.75,3.95,.93,.97,'red');}
   });
-}
+  // garage: two windows between dark panels over folding doors
+  {const g=garage,t0=g.t-3,panes=[hole(t0+.15,t0+2.55,5.75,8.2,.08),hole(t0+3.45,t0+5.85,5.75,8.2,.08)];
+   pierced(sw,rect(t0,t0+6,.4,8.35),panes,'slate',-.34);for(const h of panes)lights(sw,h,{rows:[7]},-.34);
+   sw.box(t0,t0+6,4.95,5.5,-.34,-.24,'slate');for(const k of[0,1,2,3])sw.box(t0+.35+k*1.33,t0+1.6+k*1.33,.45,4.1,-.34,-.26,'slate');}
+  solid(sw,0,sw.len,BRICK-.08,BRICK+.03,-.1,.08,'brick');
+  /** A storey of glass between timber posts, `n` bays from t0; the first may be closed. */
+  const storey=(f:Front,t0:number,n:number,y0:number,y1:number,closed:boolean)=>{
+   const w=range(n).map(k=>hole(t0+bay*k+.27,t0+bay*(k+1)-.27,y0+.06,y1-.42,.18));if(closed)w.shift();
+   if(closed)w.unshift(hole(.35,t0+bay-.27,y0+.06,y1-.42,.18));
+   pierced(f,rect(0,f.len,y0,y1),w,'bronze');w.forEach((h,k)=>{if(closed&&!k){f.patch(h.t-h.w/2,h.t+h.w/2,h.y0,h.y1,-.18,'slate');return;}lights(f,h,{cols:[1/3,2/3]});});
+   for(let k=closed?1:0;k<=n;k++){const t=Math.min(f.len-.2,Math.max(.2,t0+bay*k));solid(f,t-.19,t+.19,y0,y1-.35,0,.1,'bronze');}
+   solid(f,-.15,f.len+.15,y1-.36,y1+.06,-.3,.22,'bronze');
+  };
+  storey(sw,-.05,12,BRICK,ROOF,true);
+  // end walls: a sunk brick panel and vertical timber boards; the back edge of the glass storey is an open corner
+  for(const f of[se,nw]){const L=f.len,p=hole(1.4,L-1.4,2.9,8.4,.12);pierced(f,rect(0,L,0,BRICK),[p],'brick');f.patch(1.4,L-1.4,2.9,8.4,-.12,'brick');
+   for(const [a,c]of COURSES){pale(f,a,c,[],0,1.4);pale(f,a,c,[],L-1.4,L);pale(f,a,c,[],1.4,L-1.4,a<8?-.12:0);}
+   solid(f,0,L,BRICK-.08,BRICK+.03,-.1,.08,'brick');pierced(f,rect(0,L,BRICK,ROOF),[],'bronze');
+   for(let t=.5;t<L-.3;t+=.62)f.box(t,t+.5,BRICK+.08,ROOF-.36,0,.05,'bronze');solid(f,-.15,L+.15,ROOF-.36,ROOF+.06,-.3,.22,'bronze');}
+  const back=range(11).map(k=>hole(2.2+bay*k,4.8+bay*k,3,7.6)),upper=range(11).map(k=>hole(2+bay*k,5.1+bay*k,BRICK+.1,ROOF-.5));
+  plain(ne,0,BRICK,back,'brick',{cols:[.5],rows:[5.6]});plain(ne,BRICK,ROOF,upper,'bronze',{cols:[1/3,2/3]});
+  top(B,ROOF,'concrete');
+  const T:Box={s0:2.9,s1:35.7,d0:5,d1:11},w=walls(T),TOP=15.7;
+  storey(w.sw,.28,8,ROOF,TOP,false);plain(w.ne,ROOF,TOP,range(8).map(k=>hole(.6+bay*k,3.7+bay*k,ROOF+.3,TOP-.5)),'bronze',{cols:[1/3,2/3]});
+  for(const f of[w.se,w.nw]){pierced(f,rect(0,f.len,ROOF,TOP),[],'bronze');for(let t=.3;t<f.len-.4;t+=.62)f.box(t,t+.5,ROOF+.08,TOP-.36,0,.05,'bronze');solid(f,-.15,f.len+.15,TOP-.36,TOP+.06,-.3,.22,'bronze');}
+  top(T,TOP,'concrete');rail(sw,.1,38.3,ROOF+.06,.1,1.05,2);
+ }
 
-/** The plaza deck: the BAG ring at DECK, with its own edge wall wherever no 3DBAG wall stands on the ring below the deck. */
-/** The deck edge walls stop 1.5 cm under the deck so the deck stays its own flat sheet (its rim against the 3DBAG walls is no hole). */
-const EDGE_GAP = 0.015;
-function deckSurfaces(base: Surf[]): Surf[] {
-  const ring = (SRC as unknown as {nativeRing: number[][]}).nativeRing;
-  const out: Surf[] = [{type: 'RoofSurface', rings: [ring.map(([x, z]) => [x, DECK, z])]} as Surf];
-  const walls = base.filter(x => x.type === 'WallSurface');
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
-    // outward: away from the ring's vertex average (the origin)
-    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    let n: [number, number] = [u[1], -u[0]];
-    if (n[0] * mid[0] + n[1] * mid[1] < 0) n = [-n[0], -n[1]];
-    // the t-intervals of the edge that a 3DBAG wall reaching the ground (and above the deck) already closes; the rest gets an edge wall
-    const cov: [number, number][] = [];
-    for (const w of walls) {
-      const r = w.rings[0];
-      const ds = r.map(p => (p[0] - a[0]) * n[0] + (p[2] - a[1]) * n[1]);
-      if (Math.max(...ds.map(Math.abs)) > 0.6) continue;
-      const ts = r.map(p => (p[0] - a[0]) * u[0] + (p[2] - a[1]) * u[1]), ys = r.map(p => p[1]);
-      const t0 = Math.min(...ts), t1 = Math.max(...ts);
-      if (t1 > 0 && t0 < L && Math.min(...ys) < 0.3 && Math.max(...ys) > DECK + 0.2) cov.push([Math.max(0, t0), Math.min(L, t1)]);
-    }
-    cov.sort((p, q) => p[0] - q[0]);
-    const P = (tt: number, y: number) => [a[0] + u[0] * tt, y, a[1] + u[1] * tt];
-    let t = 0;
-    for (const [c0, c1] of [...cov, [L, L] as [number, number]]) {
-      if (c0 - t > 0.3) out.push({type: 'WallSurface', rings: [facing([P(t, 0), P(c0, 0), P(c0, DECK - EDGE_GAP), P(t, DECK - EDGE_GAP)], n)]} as Surf);
-      t = Math.max(t, c1);
-    }
-  }
-  return out;
-}
+ /** The Superlofts tower: a concrete frame of two bays, deep loggias of one or two storeys on the plaza, pale panels round the corner. */
+ function tower(){
+  const B:Box={s0:35.1,s1:48.2,d0:28,d1:45.8},{sw,se,ne,nw}=walls(B),TOP=31.9,FLOORS=[7.2,13.4,19.6,25.6,TOP],L=sw.len;
+  const cols:[number,number][]=[[.75,L/2-.3],[L/2+.3,L-.75]],D=2.4;
+  const loggias=cols.flatMap(([t0,t1],i)=>[
+   {h:hole(t0,t1,7.35,12.95,D),two:true,i},{h:hole(t0,t1,13.4,15.95,D),two:false,i},{h:hole(t0,t1,16.25,19.15,D),two:false,i},
+   {h:hole(t0,t1,19.6,25.15,D),two:true,i},{h:hole(t0,t1,25.6,28.2,D),two:false,i},{h:hole(t0,t1,28.45,31.3,D),two:false,i}]);
+  const ground=cols.map(([t0,t1])=>hole(t0,t1,DECK+.05,6.75,.35));
+  pierced(sw,rect(0,L,0,TOP),[...loggias.map(l=>l.h),...ground],'green');
+  for(const h of ground)lights(sw,h,{cols:[.5],rows:[4.1],bar:.1});
+  for(const {h,two,i}of loggias){const t0=h.t-h.w/2,t1=h.t+h.w/2,pane=hole(t0+(i?.25:1.1),t1-.15,h.y0+.05,h.y1-.35,.08);
+   pierced(sw,rect(t0,t1,h.y0,h.y1),[pane],'stone',-D);lights(sw,pane,{cols:[.25,.5,.75],rows:two?[h.y0+2.75]:[],bar:.09},-D);
+   if(h.y0>28&&i){const bow=new Bow(sw,t0,t1,.95,-.15);bow.box(0,bow.len,h.y0-.25,h.y0+.02,-.2,0,'green');bow.plate(h.y0+.02,0,true,'green');bow.plate(h.y0-.25,0,false,'green');bow.box(0,bow.len,h.y0+.95,h.y0+1.02,-.05,0,'frame');for(let k=0;k<=16;k++){const s=.03+(bow.len-.08)*k/16;bow.box(s,s+.03,h.y0+.02,h.y0+.95,-.04,-.01,'frame');}}
+   else rail(sw,t0,t1,h.y0,-.08,1,.55);}
+  // the glazed box hung in the upper left loggia
+  {const [t0,t1]=cols[0],a=t1-2.45,c=t1-.02,p=hole(a+.08,c-.08,22.45,25,.05);pierced(sw,rect(a,c,22.35,25.1),[p],'frame',.35);lights(sw,p,{},.35);sw.rim(rect(a,c,22.35,25.1),-D,.35,'slate');}
+  // side walls: a panel in every field, some with a tall window
+  const side=(f:Front,pick:(i:number,k:number)=>number)=>{const n=3,p=f.len/n,cuts:Cut[]=[];
+   for(let k=0;k<n;k++){cuts.push(hole(p*k+.3,p*(k+1)-.3,DECK+.05,6.75,.3));for(let i=0;i<4;i++)cuts.push(hole(p*k+.3,p*(k+1)-.3,FLOORS[i]+.25,FLOORS[i+1]-.35,.16));}
+   pierced(f,rect(0,f.len,0,TOP),cuts,'green');
+   cuts.forEach((h,j)=>{const k=Math.floor(j/5),i=j%5-1,t0=h.t-h.w/2,t1=h.t+h.w/2;if(i<0){lights(f,h,{cols:[1/3,2/3],rows:[4.1],bar:.1});return;}
+    const w=pick(i,k),q=w<0?null:hole(t0+.1+w*(h.w-(k?1.5:2.3)),t0+.1+w*(h.w-(k?1.5:2.3))+(k?1.2:2.1),h.y0+.03,h.y1-.1,.1);
+    pierced(f,rect(t0,t1,h.y0,h.y1),q?[q]:[],'blue',-.16);if(q)lights(f,q,{cols:k?[]:[.5],rows:[h.y0+2.75]},-.16);});};
+  // upwards per field, from the photo of the south-east side: where the window stands (0 left, 1 right), -1 for none
+  const SE=[[-1,-1,-1],[.1,.05,.1],[-1,.6,.5],[.1,.6,.25]];side(se,(i,k)=>SE[i][k]);side(ne,(i,k)=>SE[(i+1)%4][k]);side(nw,(i,k)=>SE[i][2-k]);
+  top(B,TOP,'concrete');
+  const P:Box={s0:38,s1:44,d0:34,d1:41},w=walls(P);for(const f of[w.sw,w.se,w.ne,w.nw])pierced(f,rect(0,f.len,TOP,32.8),[],'stone');top(P,32.8,'concrete');
+ }
 
-const BASE: Surf[] = (SRC.surfaces as unknown as Surf[]).filter(x => x.type !== 'GroundSurface' && !inHall(x));
-/** Every surface the model starts from: the 3DBAG shell less the hall piece, the hall, the deck. */
-const HALL_SURFACES = hallSurfaces();
-export const SURFACES: Surf[] = [...BASE, ...HALL_SURFACES, ...deckSurfaces([...BASE, ...HALL_SURFACES])];
+ /** White concrete, two storeys to a tier, each tier stepping in half a metre behind a railing. */
+ function white(){
+  const TIERS=[[DECK,8.7],[8.7,14.6],[14.6,20.5],[20.5,26.4]];
+  TIERS.forEach(([y0,y1],g)=>{const e=.5*(3-g),B:Box={s0:7.1-e,s1:24.1+e,d0:21.4-e,d1:50.5+e},w=walls(B);
+   for(const [f,long]of[[w.sw,false],[w.se,true],[w.ne,false],[w.nw,true]] as const){const x=(f.len-(long?29.1:17))/2;
+    const wins=long?[...range(4).map(k=>5.1+1.6*k),...range(7).map(k=>14.8+1.6*k)].map(t=>[t-.4,t+.4]):[[4.8,5.5],[9.8,10.5],[11.4,12.1],[13,13.7]];
+    const open=long?[[.9,3.7],[11,13.3],[25.4,28.3]]:[[.9,3.2],[14.4,16.2]],big=long?[]:[[6.5,8.8]];
+    const low=g?.2:.5,rows:[number,number][]=[[y0+low,g?y0+1.95:y0+3.1],[g?y0+2.25:y0+3.7,y1-.95]],cuts:{h:Cut;kind:number}[]=[];
+    for(const [r0,r1]of rows){for(const [a,c]of wins)cuts.push({h:hole(x+a,x+c,r0,r1,.3),kind:0});for(const [a,c]of big)cuts.push({h:hole(x+a,x+c,r0,r1,.3),kind:1});for(const [a,c]of open)cuts.push({h:hole(x+a,x+c,r0,r1,1.5),kind:2});}
+    pierced(f,rect(0,f.len,g?y0:0,y1),cuts.map(q=>q.h),'pink');
+    for(const {h,kind}of cuts){const t0=h.t-h.w/2,t1=h.t+h.w/2;
+     if(kind===0){f.patch(t0,t1,h.y0,h.y1,-.3,'glass');f.patch(t0,t0+.08,h.y0,h.y1,-.24,'frame');f.patch(t0+.08,t1,h.y1-.08,h.y1,-.24,'frame');}
+     else if(kind===1)lights(f,h,{cols:[.5]});
+     else{const p=hole(t0+.2,t1-.2,h.y0+.05,h.y1-.15,.08);pierced(f,rect(t0,t1,h.y0,h.y1),[p],'pink',-1.5);lights(f,p,{cols:[.5]},-1.5);if(h.y1-h.y0>2){f.box(t0,t1,h.y0,h.y0+1,-.12,-.08,'canopyGlass');f.box(t0,t1,h.y0+1,h.y0+1.05,-.14,-.06,'frame');}}}
+    if(g)rail(f,-.42,f.len+.42,y0,.42,.95,2);}
+   top(B,y1,'concrete');});
+  const P:Box={s0:9.7,s1:15.7,d0:25.8,d1:29},w=walls(P);for(const f of[w.sw,w.se,w.ne,w.nw])pierced(f,rect(0,f.len,26.4,28),[],'pink');top(P,28,'concrete');
+ }
 
-const ROOFS: Roof[] = SURFACES.filter(s => s.type === 'RoofSurface').map(s => {
-  const ring = s.rings[0], [cx, cz] = centroid(ring), top = Math.max(...ring.map(p => p[1]));
-  return {ring, top, vol: HALL_SURFACES.includes(s) ? 'corten' as Volume : roofVolume(top, cx, cz)};
-});
+ /** The timber hotel: storey-high modules in a raised grid over a set-back glass ground floor, a brown timber top storey further back. */
+ function hotel(){
+  const B:Box={s0:63.6,s1:76.5,d0:-3.3,d1:75.3},{sw,se,ne,nw}=walls(B),Y0=5.2,H=3.2,TOP=18.4;
+  type Kind='low'|'sill'|'full'|'side'|'mid'|'cross';const RUN:Kind[]=['low','sill','full','side'];
+  const grid=(f:Front,xs:number[],kind:(c:number,r:number)=>Kind,skip:(c:number)=>boolean=()=>false)=>{
+   const cuts:{h:Cut;k:Kind}[]=[];
+   for(let c=0;c+1<xs.length;c++){const a=xs[c]+.36,z=xs[c+1]-.36,w=z-a;if(skip(c))continue;for(let r=0;r<4;r++){const y0=Y0+H*r+.36,y1=Y0+H*(r+1)-.3,k=kind(c,r);
+    const [t0,t1]=k==='side'?[a,a+w*.62]:k==='mid'||k==='cross'?[a+w*.36,a+w*.64]:[a,z];cuts.push({h:hole(t0,t1,k==='sill'?y0+.85:y0,y1,.2),k});}}
+   pierced(f,rect(0,f.len,Y0,TOP),cuts.map(q=>q.h),'ochre');
+   for(const {h,k}of cuts)lights(f,h,{cols:k==='side'?[.5]:k==='mid'||k==='cross'?[]:[1/3,2/3],rows:k==='low'||k==='cross'?[h.y0+.8]:[],bar:.08});
+   for(const [c,x]of xs.entries())solid(f,Math.max(-.12,x-.17),Math.min(f.len+.12,x+.17),Y0,TOP-.3,0,.12,'stone');
+   for(let r=0;r<4;r++)solid(f,-.12,f.len+.12,Y0+H*r-(r?.14:.02),Y0+H*r+.18,0,.16,'stone');
+   solid(f,-.3,f.len+.3,TOP-.34,TOP+.08,-.3,.34,'stone');
+  };
+  const EDGE:Kind[][]=[['sill','mid','side'],['low','cross','full'],['side','mid','sill'],['full','cross','low']];
+  grid(sw,[0,4.3,8.4,sw.len],(c,r)=>EDGE[r][c]);grid(ne,[0,4.4,8.6,ne.len],(c,r)=>EDGE[(r+2)%4][c]);
+  // the long sides: ten bays, the closed stair in brown timber, seven bays more
+  const east=[...range(11).map(k=>k*4.2),45.6,...range(7).map(k=>45.6+(se.len-45.6)*(k+1)/7)];
+  grid(se,east,(c,r)=>RUN[(c-r+8)%4],c=>c===10);for(let r=0;r<4;r++)se.box(42.2,45.4,Y0+H*r+.24,Y0+H*(r+1)-.2,0,.06,'gold');
+  const west=range(19).map(k=>nw.len*k/18);grid(nw,west,(c,r)=>RUN[(c+r)%4]);
+  // ground floor: glass set back under a chamfered timber soffit, two tapered concrete columns under the free end
+  const G:Box={s0:66.2,s1:75.9,d0:3.2,d1:74.9},g=walls(G),h=4.55;
+  for(const [f,doors]of[[g.sw,true],[g.se,false],[g.ne,false],[g.nw,false]] as const){const n=Math.round(f.len/3.3),p=f.len/n,cuts=range(n).map(k=>hole(p*k+.1,p*(k+1)-.1,DECK+.05,h-.15,.12));
+   pierced(f,rect(0,f.len,f===g.se||f===g.ne?0:DECK-.1,h),cuts,'slate');cuts.forEach((q,k)=>lights(f,q,{cols:doors&&k===1?[.2,.5,.8]:[.5],rows:doors&&k===1?[3.9]:[],bar:.08}));}
+  const S=(a:Box,ya:number,c:Box,yc:number)=>{const A=[[a.s0,a.d0],[a.s1,a.d0],[a.s1,a.d1],[a.s0,a.d1]],Z=[[c.s0,c.d0],[c.s1,c.d0],[c.s1,c.d1],[c.s0,c.d1]];for(let i=0;i<4;i++){const j=(i+1)%4;soffit([[A[i][0],A[i][1],ya],[A[j][0],A[j][1],ya],[Z[j][0],Z[j][1],yc],[Z[i][0],Z[i][1],yc]],'ochre');}};
+  S(B,Y0,G,h);
+  for(const s of[66.4,73.2]){const f=front(s-1,-1,s+1,-1);f.prism([[.68,DECK-.05],[1.32,DECK-.05],[1.55,5.15],[.45,5.15]],-.6,0,'green');}
+  top(B,TOP,'concrete');
+  // roof terrace, its lower pavilion and the brown top storey
+  const T:Box={s0:65,s1:76.3,d0:36,d1:69.4},t=walls(T),R=22.3;
+  plain(t.se,TOP,R,[hole(13,16.4,TOP+.5,R-.9)],'gold',{cols:[.5]});plain(t.nw,TOP,R,range(6).map(k=>hole(2+5.3*k,5+5.3*k,TOP+.4,R-.9)),'gold',{cols:[1/3,2/3]});
+  for(const f of[t.sw,t.ne])plain(f,TOP,R,[hole(3.4,7.8,TOP+.4,R-.9)],'gold',{cols:[1/3,2/3]});
+  for(const f of[t.sw,t.se,t.ne,t.nw])solid(f,-.2,f.len+.2,R-.5,R+.06,-.3,.3,'stone');top(T,R,'concrete');
+  const Q:Box={s0:66.5,s1:74.6,d0:19.4,d1:36},q=walls(Q),W=20.9;
+  for(const f of[q.sw,q.se,q.nw]){const n=Math.round(f.len/2.8),p=f.len/n;plain(f,TOP,W,range(n).map(k=>hole(p*k+.12,p*(k+1)-.12,TOP+.12,W-.35)),'bronze',{cols:[.5]});solid(f,-.3,f.len+.3,W-.3,W+.05,-.3,.4,'bronze');}top(Q,W,'concrete');
+  for(const [f,a,c]of[[sw,.2,sw.len-.2],[se,.2,39.1],[nw,39.5,nw.len-.2]] as const)rail(f,a,c,TOP+.08,-.5,1.1,2.1);
+  // BOB W on the roof edge, over the plaza end
+  solid(sw,1,5.6,TOP+.08,TOP+.34,.1,.34,'slate');for(const [w,x,m]of[['BOB',2.4,2.6],['W',4.8,1.1]] as const)strokeLetters(sw,w,x,TOP+.76,.38,.86,'pink',m,.11);
+ }
 
-const inRing = (ring: number[][], x: number, z: number) => {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, , zi] = ring[i], [xj, , zj] = ring[j];
-    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) inside = !inside;
-  }
-  return inside;
-};
+ /** The north strip: two light storeys in a concrete frame, dark clad storeys with long open balconies above. */
+ function north(){
+  const S1=32,LOW=7,MID=13.7,TOP=17,F:Box={s0:0,s1:S1,d0:63.2,d1:75.2},{sw,se,ne,nw}=walls(F);
+  const n=4,p=ne.len/n;
+  // street front below: white panels and two rows of windows between concrete posts
+  {const cuts=range(n).flatMap(k=>[[1.45,3.7],[4.35,6.1]].map(([y0,y1])=>hole(p*k+.95,p*(k+1)-.95,y0,y1,.15)));plain(ne,0,LOW,cuts,'pink',{cols:[.25,.5,.75],rows:[],frame:'white'});
+   for(let k=0;k<=n;k++){const t=Math.min(ne.len-.42,Math.max(.42,p*k));ne.slab([[t-.28,1.2],[t+.28,1.2],[t+.42,6.35],[t-.42,6.35]],0,.22,'green');}
+   solid(ne,0,ne.len,6.35,LOW,-.1,.26,'green');ne.box(0,ne.len,0,1.2,0,.12,'greyBrick');}
+  // street front above: recessed galleries, every other bay with a balcony that stands out
+  const gallery=(y0:number,y1:number,f:Front)=>{const D=1.5,cuts=range(n).map(k=>hole(p*k+.2,p*(k+1)-.2,y0+.05,y1-.4,D));pierced(f,rect(0,f.len,y0,y1),cuts,'slate');
+   cuts.forEach((h,k)=>{const t0=h.t-h.w/2,t1=h.t+h.w/2,w=hole(t0+.4,t1-.4,h.y0+.05,h.y1-.2,.08);pierced(f,rect(t0,t1,h.y0,h.y1),[w],'slate',-D);lights(f,w,{cols:[.25,.5,.75]},-D);
+    if((k+Math.round(y0))%2){solid(f,t0+.2,t1-.2,y0-.12,y0+.08,0,1.35,'slate');rail(f,t0+.2,t1-.2,y0+.08,1.3,1.02,.6);for(const t of[t0+.25,t1-.25])solid(f,t-.03,t+.03,y0+1.05,y0+1.1,0,1.3,'slate');}else rail(f,t0,t1,h.y0,-.06,1.02,.6);});};
+  gallery(LOW,10.35,ne);gallery(10.35,MID,ne);
+  const U:Box={s0:0,s1:S1,d0:65.7,d1:73.6},u=walls(U);
+  const plainUp=(f:Front)=>plain(f,MID,TOP,range(8).map(k=>hole(f.len*(k+.5)/8-1.3,f.len*(k+.5)/8+1.3,MID+.15,TOP-.55,.2)),'slate',{cols:[.5]});plainUp(u.ne);plainUp(u.sw);
+  // blind ends: dark sheets with raised seams over light panels in the concrete frame
+  for(const [f,w]of[[se,u.se],[nw,u.nw]] as const){const L=f.len;pierced(f,rect(0,L,0,LOW),[],'pink');solid(f,0,L,6.35,LOW,-.1,.1,'green');for(const t of[.35,L-.35])f.box(t-.35,t+.35,1.2,6.35,0,.1,'green');f.box(0,L,0,1.2,0,.08,'greyBrick');
+   for(let t=2;t<L-1;t+=1.6)f.box(t-.02,t+.02,1.2,6.35,0,.04,'stone');
+   pierced(f,rect(0,L,LOW,MID),[],'slate');for(const y of[LOW+.35,10.2,10.65,MID-.4])f.box(0,L,y-.05,y+.05,0,.06,'bronze');for(let t=.6;t<L;t+=1.2)f.box(t-.025,t+.025,LOW,MID,0,.05,'bronze');
+   pierced(w,rect(0,w.len,MID,TOP),[],'slate');for(const y of[MID+.4,TOP-.4])w.box(0,w.len,y-.05,y+.05,0,.06,'bronze');for(let t=.5;t<w.len;t+=1.2)w.box(t-.025,t+.025,MID,TOP,0,.05,'bronze');}
+  // court side
+  plain(sw,0,LOW,range(8).map(k=>hole(4*k+.9,4*k+3.1,DECK+.3,LOW-1.6)),'pink',{cols:[.5],rows:[4.1]});plain(sw,LOW,MID,range(8).flatMap(k=>[hole(4*k+.7,4*k+3.3,LOW+.4,9.9),hole(4*k+.7,4*k+3.3,10.7,MID-.5)]),'slate',{cols:[.5]});
+  for(const [f,y]of[[ne,MID],[sw,MID],[u.ne,TOP],[u.sw,TOP],[u.se,TOP],[u.nw,TOP]] as const)solid(f,-.04,f.len+.04,y-.12,y+.05,-.2,.1,'frame');
+  top(F,MID,'concrete');top(U,TOP,'concrete');for(const f of[ne,sw])rail(f,.1,f.len-.1,MID+.05,-.05,.95,2);
+ }
 
-/** The volume whose highest roof stands over (x, z), 'podium' where none does (plaza, courtyard, car-park walls). */
-export function volumeAt(x: number, z: number): Volume {
-  let best: Roof | null = null;
-  for (const r of ROOFS) if ((!best || r.top > best.top) && inRing(r.ring, x, z)) best = r;
-  return best?.vol ?? 'podium';
-}
+ /** The corten hall: six saw teeth, each climbing to the west and dropping straight down. */
+ function hall(){
+  const B:Box={s0:34.9,s1:59.7,d0:52,d1:75.3},{sw,se,ne,nw}=walls(B),L=ne.len,LOW=7.4,HIGH=9.35,n=6,p=L/n,GIRT=6.55;
+  const teeth=(up:boolean):P2[]=>range(n).flatMap(k=>up?[[p*k,LOW],[p*(k+1),HIGH]]:[[p*k,HIGH],[p*(k+1),LOW]]) as P2[];
+  const seams=(f:Front,y0:number,topAt:(t:number)=>number,cuts:Cut[])=>{for(let t=.69;t<f.len-.1;t+=.69){const h=cuts.find(q=>Math.abs(q.t-t)<q.w/2+.04);if(h){if(h.y0>y0+.1)f.box(t-.02,t+.02,y0,h.y0,0,.04,'bronze');f.box(t-.02,t+.02,h.y1,topAt(t)-.02,0,.04,'bronze');}else f.box(t-.02,t+.02,y0,topAt(t)-.02,0,.04,'bronze');}
+   for(const y of[3.75,GIRT]){let t=0;for(const h of [...cuts.filter(q=>q.y0<y&&q.y1>y),hole(f.len,f.len+1,0,1)]){if(h.t-h.w/2>t+.02)f.box(t,h.t-h.w/2,y-.03,y+.03,0,.045,'bronze');t=h.t+h.w/2;}}};
+  const grid=(f:Front,cuts:Cut[])=>{for(const h of cuts)lights(f,h,{cols:[.25,.5,.75],rows:range(3).map(k=>h.y0+(h.y1-h.y0)*(k+1)/4),bar:.09});};
+  {const cuts=[[.75,3.3],[4.85,7.4],[17,19.65]].map(([a,c])=>hole(a,c,1.05,6.45)),t=teeth(true);pierced(ne,[[0,0],[L,0],...[...t].reverse()],cuts,'copper');grid(ne,cuts);seams(ne,1,x=>LOW+(HIGH-LOW)*((x%p)/p),cuts);ne.box(0,L,0,.98,0,.09,'greyBrick');}
+  {const cuts=range(n).map(k=>hole(p*k+.7,p*k+3.3,DECK+.08,6.45)),t=teeth(false);pierced(sw,[[0,0],[L,0],...[...t].reverse()],cuts,'copper');grid(sw,cuts);seams(sw,DECK,x=>HIGH-(HIGH-LOW)*((x%p)/p),cuts);}
+  for(const [f,h]of[[se,LOW],[nw,HIGH]] as const){pierced(f,rect(0,f.len,0,h),[],'copper');seams(f,DECK,()=>h,[]);}
+  for(let k=0;k<n;k++){const s0=B.s0+p*k,s1=s0+p,P=(s:number,d:number,y:number):[number,number,number]=>{const q=at(s,d);return [q[0],y,q[1]];};roof(b,[P(s0,B.d0,HIGH),P(s1,B.d0,LOW),P(s1,B.d1,LOW),P(s0,B.d1,HIGH)],'copper');
+   if(k){const f=front(s0,B.d1,s0,B.d0);f.patch(0,f.len,LOW,HIGH,0,'copper');}}
+ }
 
-/** The volume behind point t of F (probed 0.6 m inside the wall). */
-const volumeBehind = (F: Frame, t: number) => volumeAt(F.origin[0] + F.tangent[0] * t - F.n[0] * 0.6, F.origin[1] + F.tangent[1] * t - F.n[1] * 0.6);
-
-/** A wall surface's volume: probed behind its centroid. */
-function wallVolume(s: Surf): Volume {
-  const r = s.rings[0], [nx, nz] = newell(r);
-  if (Math.max(...r.map(p => p[1])) <= DECK + 0.01) return 'podium';
-  const nl = Math.hypot(nx, nz) || 1, [cx, cz] = centroid(r);
-  return volumeAt(cx - nx / nl * 0.6, cz - nz / nl * 0.6);
-}
-
-/** Each wall's volume, read on the 3DBAG piece before the per-volume merge (a merged plane's centroid can fall in another volume). */
-const VOL = new WeakMap<Surf, Volume>();
-/** A wall's colour: its volume's, the cafe's set-back top storey in its dark cladding. */
-function wallColour(x: Surf): Col {
-  const v = VOL.get(x) ?? wallVolume(x);
-  return v === 'cafe' && Math.min(...x.rings[0].map(p => p[1])) > 13.5 ? 'bronze' : WALL_OF[v];
-}
-
-/** Bays of `pitch` centred on a wall of length len (at least 0.6 m of wall at each end). */
-function bays(len: number, pitch: number): number[] {
-  const n = Math.floor((len - 1.2) / pitch);
-  if (n < 1) return [];
-  const t0 = (len - (n - 1) * pitch) / 2;
-  return Array.from({length: n}, (_, k) => t0 + pitch * k);
-}
-
-/** Overlays laid on the wall face after the windows are cut: rects 3 cm proud, in their own colour. */
-type Overlay = {c: Col; t0: number; t1: number; y0: number; y1: number; o?: number; vol?: Volume};
-/** A balcony: a slab and a front rail standing `out` metres off the wall. */
-type Balcony = {t0: number; t1: number; y: number; out: number};
-
-/** Seeded pseudo-random in [0, 1). */
-const rng = (seed: number) => { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); };
-
-const G = DECK + 0.25;
-/**
- * The cafe front (w01-213; the front stands 3.4 m behind the BAG line, so the crop's 33 px/m reads 0.78 of true size there):
- * twelve bays over the 48.4 m front (4.03 m), windows 2.5 m wide to 6.2 m over the terrace, a black transom at 3.0-3.6 m, brick to
- * 9.5 m, the glass storey to 13.4 m under a dark fascia at 14 m.
- */
-const CAFE = {terrace: DECK, bay: 4.03, glassW: 2.5, brickTop: 9.5, glazedTop: 13.4, front: 14.0};
-/** Equal bays of about `pitch` filling the wall, centred (the cafe's brick piers run to its corners). */
-const fill = (len: number, pitch: number) => { const n = Math.max(1, Math.round(len / pitch)), p = len / n; return Array.from({length: n}, (_, k) => p * (k + 0.5)); };
-
-/** The windows, overlays and balconies of one volume across a wall plane, before the per-window volume filter. */
-export function volumeLayout(vol: Volume, len: number, low: number, top: number, brg: number, seed: number, hallAt: {east: number; dir: number} | null = null): {wins: Win[]; over: Overlay[]; balconies: Balcony[]} {
-  const wins: Win[] = [], over: Overlay[] = [], balconies: Balcony[] = [], r = rng(seed);
-  const street = low < 0.5;
-  if (vol === 'cafe') {
-    if (top > CAFE.front + 0.5 && low > CAFE.front - 0.6) {
-      // the set-back top storey: dark cladding, glass between narrow piers
-      if (len > 8) for (const tc of fill(len, CAFE.bay)) wins.push({t0: tc - 1.6, t1: tc + 1.6, y0: low + 0.45, y1: Math.min(top - 0.5, low + 2.6), frame: true});
-      return {wins, over, balconies};
-    }
-    const T = CAFE.terrace;
-    const pitch = len / Math.max(1, Math.round(len / CAFE.bay));
-    for (const tc of fill(len, CAFE.bay)) {
-      const h = CAFE.glassW / 2;
-      if (street) {
-        wins.push({t0: tc - h, t1: tc + h, y0: T + 0.25, y1: T + 6.2, frame: true});
-        over.push({c: 'dark', t0: tc - h, t1: tc + h, y0: T + 3.0, y1: T + 3.6, o: -0.16});
-      }
-      if (top > CAFE.glazedTop) wins.push({t0: tc - pitch / 2 + 0.2, t1: tc + pitch / 2 - 0.2, y0: CAFE.brickTop + 0.25, y1: CAFE.glazedTop - 0.1, frame: true});
-    }
-    if (top > CAFE.glazedTop) over.push({c: 'dark', t0: 0.05, t1: len - 0.05, y0: CAFE.brickTop, y1: Math.min(top, CAFE.front) - 0.3, o: PROUD});
-    return {wins, over, balconies};
-  }
-  if (vol === 'tower') {
-    if (low > 26) {
-      // the rooftop sauna pavilion: glass all round between slim piers
-      for (const tc of bays(len, 2.0)) wins.push({t0: tc - 0.9, t1: tc + 0.9, y0: low + 0.6, y1: Math.min(top - 0.6, low + 5.6), frame: true});
-      return {wins, over, balconies};
-    }
-    for (const tc of bays(len, 4.0)) {
-      if (street) wins.push({t0: tc - 1.7, t1: tc + 1.7, y0: G, y1: 4.0, frame: true});
-      for (let f = 4.5; f + 2.9 <= top - 0.3; f += 3.2) {
-        if (f < low + 0.2) continue;
-        wins.push({t0: tc - 1.7, t1: tc + 1.7, y0: f + 0.1, y1: f + 2.9, depth: 1.0, frame: true});
-        over.push({c: 'canopyGlass', t0: tc - 1.7, t1: tc + 1.7, y0: f + 0.1, y1: f + 1.15, o: -0.08});
-      }
-    }
-    return {wins, over, balconies};
-  }
-  if (vol === 'white') {
-    if (low > 27) return {wins, over, balconies};   // the roof plant room
-    const loggia = bays(len, 2.7).map(() => r() < 0.2);
-    bays(len, 2.7).forEach((tc, k) => {
-      if (street) wins.push({t0: tc - 1.05, t1: tc + 1.05, y0: G, y1: 3.6, frame: true});
-      for (let f = 4.0; f + 2.6 <= top - 0.4; f += 3.0) {
-        if (f < low + 0.2) continue;
-        if (loggia[k]) wins.push({t0: tc - 1.2, t1: tc + 1.2, y0: f + 0.05, y1: f + 2.65, depth: 1.1, back: 'dark', frame: false});
-        else wins.push({t0: tc - 0.75, t1: tc + 0.75, y0: f + 0.3, y1: f + 2.6, frame: true});
-      }
-    });
-    return {wins, over, balconies};
-  }
-  if (vol === 'hotel') {
-    for (const tc of bays(len, 3.6)) {
-      if (street) wins.push({t0: tc - 1.65, t1: tc + 1.65, y0: G, y1: 3.6, frame: true});
-      let k = 0;
-      for (let f = 4.0; f + 2.5 <= top - 0.3; f += 3.0, k++) {
-        if (f < low + 0.2) continue;
-        const s = k % 2 ? 0.45 : -0.45;
-        wins.push({t0: tc + s - 1.3, t1: tc + s + 1.3, y0: f + 0.6, y1: f + 2.5, frame: true});
-      }
-    }
-    // the storey frames of the timber modules: a light grey band at every floor
-    for (let f = 4.0; f < top - 0.5; f += 3.0) if (f > low + 0.2) over.push({c: 'greyBrick', t0: 0.05, t1: len - 0.05, y0: f - 0.12, y1: f + 0.12, o: PROUD});
-    return {wins, over, balconies};
-  }
-  if (vol === 'north') {
-    const ne = brg > 15 && brg < 50;
-    // the raised ground storey in light grey panels under the dark upper storeys (w02-33)
-    if (low < DECK + 0.5) for (const [y0, y1] of [[0.05, G - 0.03], [G, 3.4], [3.43, 3.95]]) over.push({c: 'stone', t0: 0.05, t1: len - 0.05, y0, y1, o: PROUD});
-    bays(len, 3.6).forEach((tc, k) => {
-      if (street) wins.push({t0: tc - 1.4, t1: tc + 1.4, y0: G, y1: 3.4, frame: true});
-      for (let f = 3.6; f + 2.6 <= top - 0.3; f += 3.0) {
-        if (f < low + 0.2) continue;
-        wins.push({t0: tc - 1.2, t1: tc + 1.2, y0: f + 0.4, y1: f + 2.6, frame: true});
-        if (ne && k % 2 === 0) balconies.push({t0: tc - 1.6, t1: tc + 1.6, y: f, out: 1.3});
-      }
-    });
-    return {wins, over, balconies};
-  }
-  if (vol === 'corten') {
-    // the hall's east end stands against the hotel's end wall: no openings
-    if (!hallAt && brg > 100 && brg < 145) return {wins, over, balconies};
-    // tall black-gridded workshop windows on a concrete plinth
-    // the street front's three windows (w02-33: 0.7-3.4, 4.6-7.3 and 16.9-19.8 m from its east end, 1.0-6.4 m up); elsewhere one a bay
-    const ws = hallAt ? [[0.7, 3.4], [4.6, 7.3], [16.9, 19.8]].map(([a, c]) => { const p = hallAt.east + hallAt.dir * a, q = hallAt.east + hallAt.dir * c; return {t0: Math.min(p, q), t1: Math.max(p, q), y0: 1.0, y1: 6.4}; })
-      : bays(len, 9.0).map(tc => ({t0: tc - 1.5, t1: tc + 1.5, y0: G, y1: Math.min(top - 1.2, 7.0)}));
-    for (const w of ws) {
-      if (w.y1 - w.y0 < 2) continue;
-      wins.push({...w, frame: true});
-      // the black glazing bars across the light (four panes high)
-      for (let k = 1; k < 4; k++) { const y = w.y0 + (w.y1 - w.y0) * k / 4; over.push({c: 'frame', t0: w.t0, t1: w.t1, y0: y - 0.03, y1: y + 0.03, o: -0.11}); }
-    }
-    over.push({c: 'greyBrick', t0: 0.05, t1: len - 0.05, y0: 0, y1: 0.9, o: PROUD});
-    return {wins, over, balconies};
-  }
-  return {wins, over, balconies};
-}
-
-const bearing = (f: Face) => (Math.atan2(f.F.n[0], -f.F.n[1]) * 180 / Math.PI + 360) % 360;
-
-export function buildRepublica(_w: number, _d: number, b: BuildingTools) {
-  const s = new Soup();
-  let surfaces: Surf[] = SURFACES;
-  const fs: Face[] = wallPlanes(surfaces).filter(f => f.len >= 2.5 && f.top - f.low >= 2.5);
-  // merge coplanar pieces within each volume only: one merged wall keeps one volume's colour
-  const groups = new Map<Volume, Surf[]>();
-  for (const x of surfaces) { const v = x.type === 'WallSurface' ? wallVolume(x) : 'podium'; groups.set(v, [...(groups.get(v) ?? []), x]); }
-  surfaces = [];
-  for (const [vol, group] of groups) {
-    let g = group;
-    for (const f of fs) g = mergePlaneWalls(g, f.F, {planeTol: PLANE_TOL});
-    for (const x of g) if (x.type === 'WallSurface') VOL.set(x, vol);
-    surfaces.push(...g);
-  }
-  let dropped = 0, k = 0;
-  for (const f of fs) {
-    const brg = bearing(f);
-    const present = new Set<Volume>();
-    for (let t = 0.5; t < f.len; t += 1) present.add(volumeBehind(f.F, t));
-    let wins: Win[] = [];
-    const over: Overlay[] = [], balconies: Balcony[] = [];
-    for (const vol of present) {
-      // the hall's street front: where its east end falls along this plane (the plane is the whole north-east edge)
-      const h0 = hallP(HALL.g0, 0, 0), onFront = Math.abs(f.F.n[0] * NE.n[0] + f.F.n[1] * NE.n[1]) > 0.999 && Math.abs((h0[0] - f.F.origin[0]) * f.F.n[0] + (h0[2] - f.F.origin[1]) * f.F.n[1]) < 0.3;
-      const along = (p: number[]) => (p[0] - f.F.origin[0]) * f.F.tangent[0] + (p[2] - f.F.origin[1]) * f.F.tangent[1];
-      const hallAt = vol === 'corten' && onFront ? {east: along(h0), dir: Math.sign(along(hallP(HALL.t1, 0, 0)) - along(h0))} : null;
-      const lay = volumeLayout(vol, f.len, f.low, f.top, brg, 41 + k++, hallAt);
-      const mine = <R extends {t0: number; t1: number}>(x: R) => volumeBehind(f.F, (x.t0 + x.t1) / 2) === vol && volumeBehind(f.F, x.t0 + 0.2) === vol && volumeBehind(f.F, x.t1 - 0.2) === vol;
-      wins.push(...lay.wins.filter(mine));
-      over.push(...lay.over.filter(o => o.t1 - o.t0 > f.len - 0.2 || mine(o)).map(o => ({...o, vol})));
-      balconies.push(...lay.balconies.filter(mine));
-    }
-    wins = wins.filter(w => inOneWall(surfaces, f.F, w.y0 > 3 ? {...w, t0: w.t0 - 0.3, t1: w.t1 + 0.3} : w, true));
-    const before = surfaces;
-    const r = cut(s, surfaces, f.F, wins, wallColour);
-    surfaces = r.rest; dropped += r.dropped;
-    const taken = wins.filter(w => !r.missed.some(m => m[0] === w.t0 && m[1] === w.t1 && m[2] === w.y0 && m[3] === w.y1));
-    // overlays: full-length bands are clipped to the volume's wall runs and step round the windows they would cover
-    // in-opening pieces (a transom, glazing bars, a glass rail) only in a window that was cut
-    const inTaken = (o: Overlay) => (o.o ?? 0.03) >= 0 || taken.some(w => o.t0 >= w.t0 - 0.01 && o.t1 <= w.t1 + 0.01 && o.y0 >= w.y0 - 0.01 && o.y1 <= w.y1 + 0.01);
-    for (const o of over.filter(inTaken)) for (const [a, c] of runsOf(f, o, taken, before)) proud(s, o.c, f.F, a, c, o.y0, o.y1, o.o ?? PROUD);
-    // balconies: the slab-and-screen balconies of the north strip read as overhangs to the openings gate on this shell (its upper
-    // storeys stand 2 m behind the street plane); left out, the windows carry the front
-    void balconies;
-    if (process.env.IJDOCK_DEBUG) console.log('rep plane', brg.toFixed(0), f.len.toFixed(1), f.low.toFixed(1), f.top.toFixed(1), [...present].join('/'), 'wins', wins.length, 'dropped', r.dropped);
-  }
-  if (process.env.IJDOCK_DEBUG) console.log('republica openings dropped', dropped);
-  addShell(b, {surfaces: surfaces as Surface[], nativeRing: (SRC as unknown as {nativeRing: number[][]}).nativeRing}, {
-    wall: 'greyBrick', roof: 'concrete',
-    wallFor: w => wallColour(w as unknown as Surf),
-    roofFor: w => Math.max(...(w as unknown as Surf).rings[0].map(p => p[1])) <= DECK + 0.01 ? 'greyBrick' : volumeAt(...centroid((w as unknown as Surf).rings[0]) as [number, number]) === 'corten' ? 'slate' : 'concrete',
-  });
-  s.flush(b);
-}
-
-/** Proud overlays stand 9 cm off the wall (clear of the 2-8 cm z-fight bands) as a shallow box closed back to the wall; in-opening
- *  overlays (negative `o`) stay single quads. */
-export const PROUD = 0.09;
-function proud(s: Soup, c: Col, F: Frame, t0: number, t1: number, y0: number, y1: number, o: number) {
-  if (o <= 0) { s.rect(c, F, 0, t0, t1, y0, y1, o); return; }
-  const w = 0.005;
-  s.local(c, F, 0, [
-    [[t0, y0, o], [t1, y0, o], [t1, y1, o]], [[t0, y0, o], [t1, y1, o], [t0, y1, o]],
-    [[t0, y1, w], [t0, y1, o], [t1, y1, o]], [[t0, y1, w], [t1, y1, o], [t1, y1, w]],
-    [[t0, y0, w], [t1, y0, o], [t0, y0, o]], [[t0, y0, w], [t1, y0, w], [t1, y0, o]],
-    [[t0, y0, w], [t0, y0, o], [t0, y1, o]], [[t0, y0, w], [t0, y1, o], [t0, y1, w]],
-    [[t1, y0, w], [t1, y1, o], [t1, y0, o]], [[t1, y0, w], [t1, y1, w], [t1, y1, o]],
-  ]);
-}
-
-/** The t-runs of an overlay band: where its volume's wall stands at mid-band height, minus the windows crossing the band. */
-function runsOf(f: Face, o: Overlay, wins: Win[], surfaces: Surf[]): [number, number][] {
-  const out: [number, number][] = [];
-  const ym = (o.y0 + o.y1) / 2;
-  let start: number | null = null;
-  const step = 0.1;
-  for (let t = o.t0; t <= o.t1 + 1e-6; t += step) {
-    const free = !wins.some(w => t > w.t0 - 0.01 && t < w.t1 + 0.01 && w.y0 < o.y1 - 0.01 && w.y1 > o.y0 + 0.01 && (o.o ?? 0.03) > 0)
-      && (!o.vol || volumeBehind(f.F, t) === o.vol) && inOneWall(surfaces, f.F, {t0: t - 0.06, t1: t + 0.06, y0: o.y0, y1: o.y1}, true);
-    if (free && start === null) start = t;
-    if ((!free || t + step > o.t1 + 1e-6) && start !== null) { if (t - start > 0.35) out.push([start + 0.08, (free ? t : t - step) - 0.08]); start = null; }
-  }
-  return out;
-}
-
-/** A balcony slab (0.2 m) and its black front rail, standing `out` off the wall. */
-function balcony(s: Soup, F: Frame, bl: Balcony) {
-  const P = (t: number, y: number, o: number) => [F.origin[0] + F.tangent[0] * t + F.n[0] * o, y, F.origin[1] + F.tangent[1] * t + F.n[1] * o];
-  const {t0, t1, y, out} = bl;
-  const quad = (c: Col, a: number[], b2: number[], c2: number[], d: number[]) => { s.tri(c, a, b2, c2); s.tri(c, a, c2, d); };
-  quad('dark', P(t0, y, 0), P(t0, y, out), P(t1, y, out), P(t1, y, 0));                     // top
-  quad('dark', P(t0, y - 0.2, 0), P(t1, y - 0.2, 0), P(t1, y - 0.2, out), P(t0, y - 0.2, out)); // underside
-  quad('dark', P(t0, y - 0.2, out), P(t1, y - 0.2, out), P(t1, y, out), P(t0, y, out));               // slab edge
-  quad('dark', P(t0, y, out), P(t1, y, out), P(t1, y + 1.05, out), P(t0, y + 1.05, out));             // rail panel (bars read as a dark screen)
-  quad('dark', P(t1, y, out), P(t0, y, out), P(t0, y + 1.05, out), P(t1, y + 1.05, out));
+ /** The raised plaza: stone paving, wide steps down to the Papaverweg and two flights to the street behind. */
+ function plaza(){
+  const P=(s:number,d:number,y:number):[number,number,number]=>{const q=at(s,d);return [q[0],y,q[1]];},c:C='greyBrick',END=[72,76.4];
+  // the drive to the garage stays at street height
+  for(const [s0,s1,d0,d1]of[[7.6,76.4,0,12.65],[0,76.4,12.65,52],[0,34.9,52,63.2],[59.7,76.4,52,72.9],[32,34.9,63.2,72.9],[63.4,76.4,72.9,75.3]])roof(b,[P(s0,d0,DECK),P(s1,d0,DECK),P(s1,d1,DECK),P(s0,d1,DECK)],c);
+  roof(b,[P(0,0,.38),P(7.6,0,.38),P(7.6,3.7,.38),P(0,3.7,.38)],c);
+  const wall=(s0:number,d0:number,s1:number,d1:number,y0:number,y1:number)=>{const f=front(s0,d0,s1,d1);f.patch(0,f.len,y0,y1,0,c);};
+  wall(0,0,7.6,0,0,.38);wall(0,3.7,0,0,0,.38);wall(7.6,3.7,7.6,0,.38,DECK);wall(0,63.2,0,12.65,0,DECK);wall(76.4,0,76.4,75.3,0,DECK);wall(END[0],0,END[1],0,0,DECK);wall(76.4,75.3,63.4,75.3,0,DECK);wall(63.4,75.3,63.4,72.9,0,DECK);wall(7.6,0,12,0,0,DECK);
+  /** Steps from the deck's edge down to the street, `n` risers outward along the front's normal. */
+  const flight=(f:Front,t0:number,t1:number,n:number,tread:number)=>{for(let k=0;k<n;k++)solid(f,t0,t1,0,DECK*(n-k)/(n+1),tread*k,tread*(k+1),c);};
+  {const f=front(12,0,END[0],0);f.patch(0,f.len,0,DECK,0,c);flight(f,0,f.len,6,.42);}
+  // seat-high walls along the terrace
+  {const f=front(12,1.2,35,1.2);solid(f,0,23,DECK,DECK+.42,-.5,0,'stone');}
+  {const f=front(72,-3.2,76.4,-3.2);solid(f,0,4.4,0,2.6,-3.1,0,'pink');}
+  for(const [a,z]of[[63.4,59.8],[34.8,32.1]]){const f=front(a,72.9,z,72.9);f.patch(0,f.len,0,DECK,0,c);flight(f,0,f.len,7,.32);for(const t of[.15,f.len-.15]){solid(f,t-.03,t+.03,DECK,DECK+.95,-.04,.02,'stone');solid(f,t-.03,t+.03,0,.95,2.2,2.26,'stone');f.tris([[t+.03,DECK+.9,0],[t+.03,.88,2.24],[t+.03,.96,2.24],[t+.03,DECK+.9,0],[t+.03,.96,2.24],[t+.03,DECK+.98,0]],'stone');f.tris([[t-.03,.88,2.24],[t-.03,DECK+.9,0],[t-.03,.96,2.24],[t-.03,.96,2.24],[t-.03,DECK+.9,0],[t-.03,DECK+.98,0]],'stone');}}
+ }
 }

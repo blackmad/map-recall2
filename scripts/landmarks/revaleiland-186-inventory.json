@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "revaleiland-186",
+ "pand": "0363100012250186",
+ "brief": "scripts/landmarks/revaleiland-186-brief.md",
+ "signature": [
+  "revaleiland-186-shafts",
+  "revaleiland-186-corner-box"
+ ],
+ "walls": [
+  {
+   "tag": "w01-319",
+   "bearing": 319,
+   "lengthM": 31.8,
+   "centre": [
+    4.880866,
+    52.3942525
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00977",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-139",
+   "bearing": 139,
+   "lengthM": 31.7,
+   "centre": [
+    4.881798,
+    52.394033
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00001",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 30,
+   "centre": [
+    4.8812505,
+    52.3944485
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00984",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-140",
+   "bearing": 140,
+   "lengthM": 27.9,
+   "centre": [
+    4.881425,
+    52.393843
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00007",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "revaleiland-186-shafts",
+     "kind": "other",
+     "where": "twin glazed bays that rise as two shafts over the roof, on every front",
+     "approxSizeM": [
+      5.5,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00005",
+     "how": "prow with panes and masses"
+    },
+    {
+     "id": "revaleiland-186-corner-box",
+     "kind": "other",
+     "where": "white window box round the north corner",
+     "approxSizeM": [
+      6.6,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00005",
+     "how": "buildMass"
+    }
+   ]
+  },
+  {
+   "tag": "w05-230",
+   "bearing": 230,
+   "lengthM": 26.7,
+   "centre": [
+    4.880818,
+    52.3940665
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02879",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-230",
+   "bearing": 230,
+   "lengthM": 25.2,
+   "centre": [
+    4.881118,
+    52.3938495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_02864",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-48",
+   "bearing": 48,
+   "lengthM": 18.2,
+   "centre": [
+    4.881606,
+    52.3943965
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00993",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-52",
+   "bearing": 52,
+   "lengthM": 18.1,
+   "centre": [
+    4.881786,
+    52.3942665
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00998",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-50",
+   "bearing": 50,
+   "lengthM": 8.6,
+   "centre": [
+    4.881932,
+    52.3941565
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00999",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w10-50",
+   "bearing": 50,
+   "lengthM": 6.1,
+   "centre": [
+    4.881465,
+    52.394494
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00990",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

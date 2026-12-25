@@ -40,3 +40,17 @@ test('ground determinism: a cell built by a fresh store and after its neighbours
   // The pin bites: first-arrival planning (`?groundDeterministic=0`) differs after the same history.
   assert.notEqual(await build(reverse, false), await build([], false));
 });
+
+// 2026-12-25: a deck standing over a street (stackDecks.ts), loaded by a neighbour, switched the kerb rule on in a cell far from
+// it (2_-7) and reached a cell's water mask (4_-7).
+test('ground determinism: standing decks a neighbour loaded do not change the cell', { skip: !haveCells, timeout: 600_000 }, async () => {
+  for (const key of ['2_-7', '4_-7']) {
+    const build = async (before: string[]) => {
+      const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+      await store.init();
+      for (const n of before) await store.cellInput(n, 0);
+      return hashCell(buildCell(await store.cellInput(key, 0)));
+    };
+    assert.equal(await build(GroundStore.neighbours(key).filter(k => k !== key).reverse()), await build([]), key);
+  }
+});

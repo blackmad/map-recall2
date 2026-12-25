@@ -19,7 +19,7 @@ import source from './nfta-markenplein-footprints.json';
  *  - green translucent channel glass between the piers in 1.1 m horizontal bands;
  *  - clear ribbon windows placed irregularly per bay at five levels (1.0, 5.0, 8.4, 11.7, 15.0 m), most with a small
  *    white vent grille above; measured per wall in WALLS below.
- * Specials: the open roof terrace in the east corner (above 11.7 m, NE bays 1-5 and SE bays 9-11: the frame stands free
+ * Specials: the open roof terrace in the east corner (above 11.7 m, NE bays 1-2 and SE bays 9-11: the frame stands free
  * and the sky shows through, recording_2025-06-19_06-21-49_00731/00727; a triangle behind a diagonal screen wall under
  * the oversailing roof), the studio glazing in the NW top storey, the louvres in the SE top storey, the "Nederlandse
  * Filmacademie" lettering with the round AHK logo on the SW front (Commons, FaceMePLS 2014; 2021 panorama), the inner
@@ -49,7 +49,7 @@ interface WallSpec {
   windows: Partial<Record<Level, number[]>>; vents: Partial<Record<Level, number[]>>;
   /** Infill replaced per bay, bottom up (default green channel glass). */
   infill?: Record<number, Seg[]>;
-  extra?: {bay: number; y0: number; y1: number; c?: C; mullion?: number}[];
+  extra?: {bay: number; y0: number; y1: number; c?: C; mullion?: number; width?: number}[];
   /** Bays open above TERRACE (the east-corner roof terrace). */
   loggia?: number[];
 }
@@ -58,32 +58,32 @@ const NW_GROUND: Seg[] = [{y0: PLINTH, y1: 1.1, c: 'glass'}, {y0: 1.1, y1: 4.9, 
 const WALLS: WallSpec[] = [
   { // w04-327, recording_2025-06-17_08-04-10_03524: viewer-left is the north corner
     tag: 'nw', L: N, R: W, cornerL: 1.9, cornerR: 1.9, bays: 11, endBay: 2.4,
-    windows: {L1: [1, 3, 4, 6, 7], L2: [2, 3, 4, 8, 9, 10], L3: [1, 3, 7, 8, 11], L4: [8, 11]},
+    windows: {L1: [1, 3, 4, 6, 7], L2: [2, 3, 4, 8, 9, 10], L3: [1, 3, 4, 7, 8, 11], L4: [8, 9, 11]},
     vents: {L1: [3, 4, 7], L3: [1, 3, 7, 8, 11]},
     infill: {...Object.fromEntries(range(1, 9).map(b => [b, NW_GROUND])), 10: [{y0: PLINTH, y1: 4.9, c: 'glass'}], 11: [{y0: PLINTH, y1: 4.9, c: 'glass'}]},
     extra: [2, 3, 4].map(bay => ({bay, y0: 14.8, y1: 18.0, mullion: 0.9})),
   },
-  { // w01-209, TMX7316010203-002310_pano_0001_001370 (2021) + recording_2025-06-19_06-21-49_00904: viewer-left is the west corner
+  { // w01-209, TMX7316010203-002310_pano_0001_001370 (2021) + recording_2025-06-19_06-21-49_00904/_00599/_00900 (rectified December 2026): viewer-left is the west corner
     tag: 'sw', L: W, R: S, cornerL: 1.5, cornerR: 1.5, bays: 17, endBay: 2.6,
-    windows: {L0: [5, 7, 9, 10, 11, 12, 13, 16, 17], L1: [5, 6, 11, 16, 17], L2: [8, 9, 11], L3: [7, 8, 9], L4: [7, 8, 9]},
-    vents: {L1: [16], L3: [7, 8, 9], L4: [7, 8]},
-    infill: {1: [{y0: PLINTH, y1: 4.9, c: 'glass'}]},
-    extra: [{bay: 8, y0: 1.0, y1: 1.9, c: 'dark'}, {bay: 13, y0: 5.0, y1: 6.1, c: 'white', mullion: 0}],
+    windows: {L0: [5, 6, 7, 9, 10, 11, 12, 13, 16, 17], L1: [4, 5, 6, 7, 11, 16, 17], L2: [8, 9, 11, 12, 13, 16, 17], L3: [7, 8, 9, 11, 12, 16, 17], L4: [7, 8, 9, 10, 11, 12, 16, 17]},
+    vents: {L1: [16], L3: [7, 8, 9, 11, 12, 16], L4: [7, 8, 10, 11, 12, 16]},
+    infill: {1: [{y0: PLINTH, y1: 4.9, c: 'glass'}], 2: [{y0: PLINTH, y1: 4.9, c: 'glass'}]},
+    extra: [...[5, 6].map(bay => ({bay, y0: 16.0, y1: 18.3, mullion: 0.9})), {bay: 8, y0: 1.0, y1: 1.9, c: 'dark'}, {bay: 13, y0: 5.0, y1: 6.1, c: 'white', mullion: 0, width: 1.9}],
   },
   { // w03-147, TMX7316010203-001665_pano_0000_002037: viewer-left is the south corner
     tag: 'se', L: S, R: E, cornerL: 1.9, cornerR: 1.9, bays: 11, endBay: 2.4,
-    windows: {L1: range(3, 11), L2: [6, 7, 8, 9], L3: [1], L4: [1, 3, 4, 5]},
+    windows: {L1: range(3, 11), L2: [6, 7, 8, 9, 11], L3: [1], L4: [1, 3, 4, 5]},
     vents: {L1: range(3, 8), L4: [1, 3, 5]},
-    infill: {1: [{y0: PLINTH, y1: 2.4, c: 'dark'}], ...Object.fromEntries(range(2, 11).map(b => [b, [{y0: 0.4, y1: 3.3, c: 'glass'} as Seg]]))},
+    infill: {1: [{y0: PLINTH, y1: 2.4, c: 'dark'}], ...Object.fromEntries(range(2, 11).map(b => [b, [{y0: 0.4, y1: 1.4, c: 'glass'}, {y0: 1.4, y1: 3.3, c: 'copper'}] as Seg[]]))},
     extra: [{bay: 1, y0: 3.0, y1: 9.5, mullion: 0.6}, {bay: 3, y0: 10.6, y1: 11.6}],
     loggia: [9, 10, 11],
   },
   { // w02-29, rectified from recording_2025-06-19_06-21-49_00946 (Valkenburgerstraat): viewer-left is the east corner
     tag: 'ne', L: E, R: N, cornerL: 1.5, cornerR: 1.5, bays: 17, endBay: 2.6,
-    windows: {L1: [6, 7, 10, 11, 13, 15, 16], L2: [6, 7, 10, 12, 14, 16], L3: [6, 7, 10, 11, 13, 14, 15, 16], L4: [6, 7, 10, 11, 13, 16]},
-    vents: {L1: [10, 13, 15, 16], L3: [6, 7, 10, 11, 13, 14, 15, 16], L4: [6, 7, 10, 11, 13, 16]},
-    infill: Object.fromEntries(range(8, 16).map(b => [b, [...(b >= 11 && b <= 15 ? [{y0: PLINTH, y1: 3.3, c: 'dark'} as Seg] : []), {y0: 3.3, y1: 5.0, c: 'copper'} as Seg]])),
-    loggia: [1, 2, 3, 4, 5],
+    windows: {L0: [4, 5, 17], L1: [2, 3, 4, 6, 7, 10, 11, 13, 15, 16], L2: [2, 3, 4, 5, 6, 7, 10, 12, 14, 16], L3: [6, 7, 10, 11, 13, 14, 15, 16], L4: [6, 7, 10, 11, 13, 16]},
+    vents: {L1: [2, 4, 6, 7, 10, 13, 15, 16], L3: [6, 7, 10, 11, 13, 14, 15, 16], L4: [6, 7, 10, 11, 13, 16]},
+    infill: Object.fromEntries(range(6, 16).map(b => [b, [...(b >= 11 && b <= 15 ? [{y0: PLINTH, y1: 3.3, c: 'dark'} as Seg] : []), {y0: 3.3, y1: 5.0, c: 'copper'} as Seg]])),
+    loggia: [1, 2],
   },
 ];
 
@@ -134,17 +134,31 @@ function bays(w: WallSpec, f: Frame) {
 }
 
 /**
- * A ribbon window: a dark glass box 6 cm proud of the channel glass (its sides close onto the infill), head and sill
- * rails and mullions about every `pitch` m standing 5 cm off the glass. Other colours (a louvre) get the box only.
+ * A ribbon window: glass 10 cm behind the channel glass in a hole `infillPanel` leaves for it, dark reveals, head and sill rails and
+ * mullions about every `pitch` m. Other colours (a louvre) are a box on the channel glass.
  */
 function ribbon(acc: Acc, f: Frame, s0: number, s1: number, y0: number, y1: number, c: C = 'glass', pitch = 0.45) {
-  wbox(acc, c, f, s0, s1, y0, y1, INFILL_D, WIN_D);
-  if (c !== 'glass') return;
-  wbox(acc, 'frame', f, s0, s1, y1 - 0.06, y1, WIN_D, WIN_D + 0.05, {bottom: false});
-  wbox(acc, 'frame', f, s0, s1, y0, y0 + 0.06, WIN_D, WIN_D + 0.05, {bottom: false});
+  if (c !== 'glass') { wbox(acc, c, f, s0, s1, y0, y1, INFILL_D, WIN_D); return; }
+  const g = INFILL_D - 0.1, P = (s: number, y: number, d: number) => v3(at(f, s, d), y), u: V3 = [f.u[0], 0, f.u[1]];
+  panel(acc, 'glass', f, s0, s1, y0, y1, g);
+  quad(acc, 'frame', P(s0, y0, g), P(s1, y0, g), P(s1, y0, INFILL_D), P(s0, y0, INFILL_D), [0, 1, 0]);
+  quad(acc, 'frame', P(s0, y1, g), P(s1, y1, g), P(s1, y1, INFILL_D), P(s0, y1, INFILL_D), [0, -1, 0]);
+  quad(acc, 'frame', P(s0, y0, g), P(s0, y0, INFILL_D), P(s0, y1, INFILL_D), P(s0, y1, g), u);
+  quad(acc, 'frame', P(s1, y0, g), P(s1, y0, INFILL_D), P(s1, y1, INFILL_D), P(s1, y1, g), [-u[0], 0, -u[2]]);
+  wbox(acc, 'frame', f, s0, s1, y1 - 0.06, y1, g, g + 0.06, {top: false});
+  wbox(acc, 'frame', f, s0, s1, y0, y0 + 0.06, g, g + 0.06, {bottom: false});
   if (!pitch) return;
   const m = Math.max(1, Math.round((s1 - s0) / pitch));
-  for (let i = 1; i < m; i++) { const s = s0 + (s1 - s0) * i / m; wbox(acc, 'frame', f, s - 0.025, s + 0.025, y0 + 0.06, y1 - 0.06, WIN_D, WIN_D + 0.05, {top: false, bottom: false}); }
+  for (let i = 1; i < m; i++) { const s = s0 + (s1 - s0) * i / m; wbox(acc, 'frame', f, s - 0.025, s + 0.025, y0 + 0.06, y1 - 0.06, g, g + 0.06, {top: false, bottom: false}); }
+}
+/** Channel glass from y0 to y1 of a bay, open where its ribbon windows sit (`holes`: [bottom, top], 0.2 m in from the piers). */
+function infillPanel(acc: Acc, f: Frame, s0: number, s1: number, y0: number, y1: number, holes: [number, number][]) {
+  let y = y0;
+  for (const [a, e] of holes.filter(h => h[0] > y0 - 1e-6 && h[1] < y1 + 1e-6).sort((p, q) => p[0] - q[0])) {
+    if (a > y) panel(acc, 'green', f, s0, s1, y, a, INFILL_D);
+    panel(acc, 'green', f, s0, s0 + 0.2, a, e, INFILL_D); panel(acc, 'green', f, s1 - 0.2, s1, a, e, INFILL_D); y = e;
+  }
+  if (y1 > y) panel(acc, 'green', f, s0, s1, y, y1, INFILL_D);
 }
 
 // ---- corners ---------------------------------------------------------------------------------------------------------
@@ -210,7 +224,7 @@ export function buildNftaMarkenplein(_w: number, _d: number, b: BuildingTools) {
   const frames = WALLS.map(w => frameOf(w.L, w.R));
   const byTag = Object.fromEntries(WALLS.map((w, i) => [w.tag, {w, f: frames[i]}]));
   const {nw, sw, se, ne} = byTag;
-  const neEnd = bays(ne.w, ne.f).edges[5], seStart = bays(se.w, se.f).edges[8];
+  const neEnd = bays(ne.w, ne.f).edges[2], seStart = bays(se.w, se.f).edges[8];
 
   // plinth (its top carries the piers and the infill) and the top beam (its bottom closes them; the roof owns its top)
   ringBand(acc, frames, 0, PLINTH, 'concrete', {top: true, bottom: false});
@@ -232,9 +246,10 @@ export function buildNftaMarkenplein(_w: number, _d: number, b: BuildingTools) {
     for (let k = 1; k <= w.bays; k++) {
       const [s0, s1] = span(k), loggia = w.loggia?.includes(k), top = loggia ? TERRACE - 0.2 : BEAM0;
       const segs = [...(w.infill?.[k] ?? [])].sort((p, q) => p.y0 - q.y0);
+      const holes = [...(Object.entries(w.windows) as [Level, number[]][]).filter(([, l]) => l.includes(k)).map(([lv]) => LEVELS[lv]), ...(w.extra ?? []).filter(x => x.bay === k && !x.c).map(x => [x.y0, x.y1] as [number, number])];
       let y = PLINTH;
-      for (const g of segs) { if (g.y0 > y) panel(acc, 'green', f, s0, s1, y, g.y0, INFILL_D); panel(acc, g.c, f, s0, s1, g.y0, Math.min(g.y1, top), INFILL_D); y = g.y1; }
-      if (y < top) panel(acc, 'green', f, s0, s1, y, top, INFILL_D);
+      for (const g of segs) { if (g.y0 > y) infillPanel(acc, f, s0, s1, y, g.y0, holes); panel(acc, g.c, f, s0, s1, g.y0, Math.min(g.y1, top), INFILL_D); y = g.y1; }
+      if (y < top) infillPanel(acc, f, s0, s1, y, top, holes);
       // channel-glass band lines, 6 cm proud, broken where a window, vent or louvre stands in front
       for (const t of TRANSOMS) if (t < top - 0.1 && !covered(k, t) && !segs.some(g => g.c !== 'green' && g.c !== 'glass' && t > g.y0 && t < g.y1)) wbox(acc, 'frame', f, s0, s1, t - 0.025, t + 0.025, INFILL_D, INFILL_D + 0.06, {bottom: false});
       if (loggia) {
@@ -254,11 +269,11 @@ export function buildNftaMarkenplein(_w: number, _d: number, b: BuildingTools) {
       for (const k of list) { const [s0, s1] = span(k), m = (s0 + s1) / 2; wbox(acc, 'white', f, m - 0.32, m + 0.32, y, y + 0.36, INFILL_D, WIN_D, {bottom: true}); }
     }
     for (const x of w.extra ?? []) {
-      const [s0, s1] = span(x.bay);
+      const [s0, e] = span(x.bay), s1 = x.width ? s0 + 0.4 + x.width : e;
       ribbon(acc, f, s0 + 0.2, s1 - 0.2, x.y0, x.y1, x.c ?? 'glass', x.mullion ?? 0.45);
       if (x.c === 'white') for (let y = x.y0 + 0.12; y < x.y1 - 0.05; y += 0.18) wbox(acc, 'frame', f, s0 + 0.25, s1 - 0.25, y, y + 0.04, WIN_D, WIN_D + 0.06, {bottom: false});
     }
-    if (w.tag === 'nw') for (const k of [2, 3, 4]) { const [s0, s1] = span(k); wbox(acc, 'frame', f, s0 + 0.2, s1 - 0.2, 16.4, 16.48, WIN_D, WIN_D + 0.05); }
+    if (w.tag === 'nw') for (const k of [2, 3, 4]) { const [s0, s1] = span(k); wbox(acc, 'frame', f, s0 + 0.2, s1 - 0.2, 16.4, 16.48, INFILL_D - 0.1, INFILL_D - 0.03); }
     if (w.tag === 'se') {
       // top-storey louvres in bays 7-8: slatted panels instead of channel glass
       for (const k of [7, 8]) {
