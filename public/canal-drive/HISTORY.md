@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Fronts for the last 31 shops under De Bogen's viaduct (2026-12-25)
+
+- **Why:** 49 of the 80 units under the viaduct had their arch fronts; the other 31 were still brown brick boxes with house windows, as they fill no single arch.
+- `src/canalRecall/viaductFronts.ts` draws every open side of them after the city panoramas (named in the file): five concrete-framed fronts with poster piers and
+  stepped beams on the Haarlemmer Houttuinen, 26 long windows between pale panels on the north side and the water, plain walls with a door by the road through the viaduct, and
+  frosted ribbons by the passages. A clear window opens on the tenant's room; a unit without a known tenant shows an office. The gaps between the western units are closed, as they are in the street.
+- The sides come from the BAG outlines: `node --import tsx scripts/own-ground/build-viaduct-fronts.ts` (`--check` compares). `viaductFronts.test.ts` fails when a unit has neither an arch nor a front.
+- Guessed: the walls on the alley between the two rows, which no panorama shows, take the passage's ribbon wall.
+- The deck is untouched.
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

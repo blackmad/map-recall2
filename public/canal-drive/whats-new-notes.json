@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Real shop fronts under the viaduct",
+      "text": "The last 31 shops under the railway by the Haarlemmer Houttuinen stood in plain brick boxes. They now have the fronts from the street photos: concrete frames, posters and stepped beams on the street, and long windows between pale panels on the water side, with rooms behind the glass.",
+      "where": [
+        4.88484,
+        52.38505
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-viaduct-street-before.jpg",
+          "alt": "Dark shop windows in brown brick boxes under the railway",
+          "caption": "Haarlemmer Houttuinen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.05,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-street-after.jpg",
+          "alt": "Pale concrete and glass fronts under the railway",
+          "caption": "Haarlemmer Houttuinen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-north-before.jpg",
+          "alt": "Brown brick boxes with house windows under the railway",
+          "caption": "The north side — Before",
+          "guard": {
+            "target": [
+              0,
+              0.05,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-viaduct-north-after.jpg",
+          "alt": "Pale concrete and glass fronts under the railway",
+          "caption": "The north side — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
