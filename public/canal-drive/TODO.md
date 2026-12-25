@@ -264,6 +264,11 @@ Free for Antigravity:
     voc-kade-600, wet-91-99, xavier-zuidas (check on photos where the shop's glass is). Refused for open mode (needs a
     builder void): adr-98-116, haarlemmerdijk-163-175, kinkerstraat-386-392, ove-558-576.
 
+11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses"): 733 pands at first count;
+    per-house slots done. Left: 42 block-face models (kit-retail), about 230 hand-made models (hand-block-kit retailBay
+    widths and other builders), each from the photo reading of shop glass and stair doors
+    (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
+
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
     whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
