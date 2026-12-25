@@ -5,12 +5,12 @@
  *   nohup node --import tsx scripts/sign-reading/overnight.ts --dir=~/Code/_agy-photo-reading/bulk > /dev/null 2>&1 &
  *     --queue=<jsonl>  data/sign-reading/queue.jsonl.gz: {kind: 'front', cut}, or {kind, key} for a ready photo, in the order to read
  *     --photos=<dir>   the ready photos, <kind>/<key>.jpg (default --dir)     --only=<kind>
- *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> stop below this (default 15)
+ *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> wait while less is free (default 15)
  *     --five-floor=<n> wait while this much or less of the five-hour limit is left (default 5)     --first=<n> only the first n of the queue
  *     --model=gemini-4-neon-low --per=5 --at-once=2 --max=<pictures>
  *
- * The limits are shared with other work. A file limits.json in --dir, {"week": 39, "five": 65, "per": 10}, overrides
- * the two floors and the photos a call while it runs. The briefs are read afresh for every call, so those can be changed too.
+ * The limits are shared with other work. A file limits.json in --dir, {"week": 39, "five": 65, "per": 10, "free": 15}, overrides
+ * the floors and the photos a call while it runs. The briefs are read afresh for every call, so those can be changed too.
  *
  * A kind other than front is asked with its own <kind>-brief.md and <kind>-schema.json beside this file (panes: window panes of old houses).
  *
@@ -43,13 +43,13 @@ const raw = fs.readFileSync(arg('queue') ?? path.join(here, '../../data/sign-rea
 const queue = (raw[0] === 0x1f ? zlib.gunzipSync(raw) : raw).toString('utf8').trim().split('\n').map(l => JSON.parse(l) as Item);
 const had = new Set((fs.existsSync(at('answers.jsonl')) ? fs.readFileSync(at('answers.jsonl'), 'utf8').split('\n') : []).filter(l => l.endsWith('}')).map(l => { const a = JSON.parse(l); return `${a.kind} ${a.photo}`; }));
 const todo = queue.slice(0, FIRST).filter(i => !had.has(`${i.kind} ${idOf(i)}`) && (!arg('only') || i.kind === arg('only'))).slice(0, Number(arg('max') ?? Infinity));
-let next = 0, answered = 0, failed = 0, waits = 0, over = '', limits: Awaited<ReturnType<typeof left>> = null, looked = 0, asking: Promise<void> = Promise.resolve();
+let low = false, next = 0, answered = 0, failed = 0, waits = 0, over = '', limits: Awaited<ReturnType<typeof left>> = null, looked = 0, asking: Promise<void> = Promise.resolve();
 const state = (now: string) => fs.writeFileSync(at('state.json'), JSON.stringify({now, pid: process.pid, at: new Date().toISOString(), answered, had: had.size, todo: todo.length, failed, limits}));
 
 /** The floors and the photos a call as they are now: limits.json, when there, goes over the arguments. */
-function floors(): {week: number; five: number; per: number} {
+function floors(): {week: number; five: number; per: number; free: number} {
   const f = fs.existsSync(at('limits.json')) ? JSON.parse(fs.readFileSync(at('limits.json'), 'utf8')) : {};
-  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE), per: Number(f.per ?? PER)};
+  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE), per: Number(f.per ?? PER), free: Number(f.free ?? FREE)};
 }
 /** Holds or ends the run: PAUSE and STOP files, the disk, the limits. False when it is over. */
 async function mayGo(): Promise<boolean> {
@@ -57,7 +57,9 @@ async function mayGo(): Promise<boolean> {
     if (fs.existsSync(at('STOP'))) { over = 'STOP file'; break; }
     if (fs.existsSync(at('PAUSE'))) { state('paused'); await sleep(20); continue; }
     const d = fs.statfsSync(dir), free = d.bavail * d.bsize / 1e9;
-    if (free < FREE) { over = `disk: ${free.toFixed(1)} GB free`; break; }
+    if (free < floors().free) { if (!low) say(`waiting: ${free.toFixed(1)} GB free on the disk`); low = true; state('waiting for disk space'); await sleep(60); continue; }
+    if (low) say(`going on: ${free.toFixed(1)} GB free`);
+    low = false;
     if (Date.now() - looked > 5 * 60_000) {
       looked = Date.now();
       asking = left().catch(() => null).then(l => { limits = l; if (l) say(`left of the week ${l.week} %, of five hours ${l.fiveHours} %`); });
@@ -83,6 +85,7 @@ async function batch(items: Item[]) {
 }
 async function worker() {
   while (next < todo.length && await mayGo()) {
+    if (next >= todo.length) return; // the other worker took the last ones meanwhile
     const kind = todo[next].kind, per = floors().per, items: Item[] = [];
     while (items.length < per && todo[next]?.kind === kind) items.push(todo[next++]);
     state('reading');
