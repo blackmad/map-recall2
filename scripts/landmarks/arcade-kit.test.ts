@@ -44,3 +44,18 @@ test('Kinkerstraat 109, 173, 227 and 265: their arcade shops stand back, and HEM
   for (const [id, n] of [['109', 13], ['173', 10], ['227', 5], ['265', 3]] as const) assert.equal(bays(id).filter(b => (b.setbackM ?? 0) >= 2.6).length, n, id);
   assert.equal(bays('265').filter(b => b.signs?.main?.each).length, 3);
 });
+
+test("HEMA's letters stand on the concrete beam, not on the brick over it, and on the Kinkerstraat 0.4 m tall (David 2026-12-22)", () => {
+  const bays = JSON.parse(fs.readFileSync('scripts/landmarks/kinkerstraat-265-retail-bays.json', 'utf8')).bays as {signs?: {main?: {y0: number; y1: number}}}[];
+  const slots = bays.flatMap(b => b.signs?.main ?? []);
+  for (const m of slots) assert.ok(m.y0 >= 3.49 && m.y1 <= 4.36, `${m.y0}-${m.y1}`);
+  assert.ok(slots.some(m => (m.y1 - m.y0) * 0.72 >= 0.4 && (m.y1 - m.y0) * 0.72 < 0.45), 'capitals of 0.4 m');
+});
+
+test('Kinkerstraat: the shopfronts reach as high as the 2025 panoramas show their boards (David 2026-12-22, "are signs fixed across kinker?")', () => {
+  // Lowest top of any store bay per block: the front hangs its board 0.4 m under it. At 3.25-3.35 m the names hung up to 1.2 m low.
+  const tops: Record<string, number> = {'1-29': 4.1, '2-30': 4.1, '31-49': 4.1, '49-63': 3.95, '65-87': 3.75, '86-110': 4.05, '112-116': 4.6, '186-202': 3.75, '206-242': 3.55, '288-332': 3.85};
+  const bays = (id: string) => JSON.parse(fs.readFileSync(`scripts/landmarks/kinkerstraat-${id}-retail-bays.json`, 'utf8')).bays as {y1: number; signs?: {main?: {mount?: string}}}[];
+  for (const [id, y] of Object.entries(tops)) assert.ok(Math.min(...bays(id).map(b => b.y1)) >= y - 1e-6, `${id}: ${Math.min(...bays(id).map(b => b.y1))} m`);
+  assert.equal(bays('109').filter(b => b.signs?.main?.mount === 'letters').length, 7, 'letters on the beam of 109-161');
+});

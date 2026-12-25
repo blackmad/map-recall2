@@ -51,11 +51,11 @@
    "paint": "#848680",
    "signs": {
     "main": {
-     "y0": 3.98,
-     "y1": 4.6,
-     "outM": 4.43,
+     "y0": 3.55,
+     "y1": 4.11,
+     "outM": 4.47,
      "mount": "letters",
-     "behindHex": "#848680",
+     "behindHex": "#a1a09f",
      "each": true
     }
    },
@@ -93,11 +93,11 @@
    "paint": "#848680",
    "signs": {
     "main": {
-     "y0": 3.98,
-     "y1": 4.6,
-     "outM": 0.93,
+     "y0": 3.5,
+     "y1": 3.96,
+     "outM": 0.14,
      "mount": "letters",
-     "behindHex": "#848680",
+     "behindHex": "#a1a09f",
      "each": true
     }
    }
@@ -150,11 +150,11 @@
    "paint": "#848680",
    "signs": {
     "main": {
-     "y0": 3.98,
-     "y1": 4.6,
-     "outM": 0.93,
+     "y0": 3.5,
+     "y1": 3.96,
+     "outM": 0.14,
      "mount": "letters",
-     "behindHex": "#848680",
+     "behindHex": "#a1a09f",
      "each": true
     }
    }

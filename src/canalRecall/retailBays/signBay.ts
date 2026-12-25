@@ -65,10 +65,18 @@ export function signBoard(slot: SignSlot, s0: number, s1: number, base: number, 
   return {a0, a1, padM, letterM, z0: base + z0, z1: base + z1, o0: slot.outM, o1: slot.outM + S.depthM, legs: slot.footM !== undefined && slot.footM < slot.y0 - 0.02 ? [a0 + inM, a1 - inM] : []};
 }
 
+/** Where loose letters stand on the piece [s0, s1]: its widest clear stretch, the nearest to its middle among equals. */
+export function clearStretch(slot: SignSlot, s0: number, s1: number): [number, number] {
+  const off = (c: [number, number]) => Math.abs(c[0] + c[1] - s0 - s1) / 2;
+  const free = (slot.clearM ?? []).map(([a, b]): [number, number] => [Math.max(a, s0), Math.min(b, s1)]).filter(([a, b]) => b > a);
+  return free.sort((p, q) => { const d = (q[1] - q[0]) - (p[1] - p[0]); return Math.abs(d) > 0.3 ? d : off(p) - off(q); })[0] ?? [s0, s1];
+}
+
 /** Draws the main sign; its extent along the wall, or null when the slot stays empty (no name, or none that fits). */
 export function drawMainSign(pen: SignPen, slot: SignSlot, content: SignContent, s0: number, s1: number, base: number): [number, number] | null {
   const S = SIGN_BAY;
   if (slot.mount === 'letters') {
+    [s0, s1] = clearStretch(slot, s0, s1);
     const h = slot.y1 - slot.y0, avail = s1 - s0 - S.endM * 2, size = avail > 0.4 ? content.fit(avail, h) : null;
     if (!size) return null;
     const mid = (s0 + s1) / 2;

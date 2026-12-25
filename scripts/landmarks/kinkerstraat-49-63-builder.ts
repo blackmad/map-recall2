@@ -86,17 +86,17 @@ const W01_AXES_RIGHT = [
 const W01_WINS: Win[] = [
   // Ground shopfronts (per pand, kept inside each pand's own wall piece): open retail bays the live shop layer fills (plan
   // 2026-12-17); 51's three openings keep their measured piers (one business, three bays), the pui bands stay as surrounds
-  retailBay(4.7, 7.2, [0.1, 3.35]),
-  retailBay(13.8, 3.2, [0.1, 3.2]),
-  retailBay(17.6, 3.2, [0.1, 3.2]),
-  retailBay(20.8, 2.4, [0.1, 3.2]),
+  retailBay(4.7, 7.2, [0.1, 3.95]),
+  retailBay(13.8, 3.2, [0.1, 3.95]),
+  retailBay(17.6, 3.2, [0.1, 3.95]),
+  retailBay(20.8, 2.4, [0.1, 3.95]),
   shop(24.5, 3.6, [0.1, 3.35], C.dark), // 53: dwellings only (BAG woonfunctie, no live shop) keeps its glass
-  retailBay(28.8, 3.6, [0.1, 3.35]),
-  retailBay(33.9, 5.0, [0.1, 3.35]),
-  retailBay(39.8, 5.2, [0.1, 3.35]),
-  retailBay(45.9, 5.0, [0.1, 3.35]),
-  retailBay(51.9, 5.0, [0.1, 3.35]),
-  retailBay(57.6, 4.4, [0.1, 3.35]),
+  retailBay(28.8, 3.6, [0.1, 3.95]),
+  retailBay(33.9, 5.0, [0.1, 3.95]),
+  retailBay(39.8, 5.2, [0.1, 3.95]),
+  retailBay(45.9, 5.0, [0.1, 3.95]),
+  retailBay(51.9, 5.0, [0.1, 3.95]),
+  retailBay(57.6, 4.4, [0.1, 3.95]),
   // Upper T-windows across all 9 pands
   ...W01_AXES_LEFT.flatMap(s => UPPER_YS.map(y => ({s, w: 1.05, y, o: TWIN, across: true}))),
   ...W01_AXES_RIGHT.flatMap(s => UPPER_YS.map(y => ({s, w: 1.05, y, o: TWIN, across: true}))),
@@ -105,11 +105,11 @@ const W01_WINS: Win[] = [
 const W01: Front = {
   tag: 'w01-335', a: [27.73, -20.62], b: [-26.87, 5.03], n: [-0.4252, -0.9051],
   segs: [
-    {s: [0, 9.15], bands: [[3.7, C.roof], [99, C.brick]], wins: W01_WINS},
-    {s: [9.15, 22.4], bands: [[3.7, C.oxblood], [99, C.brick]], wins: W01_WINS},
-    {s: [22.4, 31.0], bands: [[3.7, C.roof], [99, C.brick]], wins: W01_WINS},
-    {s: [31.0, 54.9], bands: [[3.7, C.roof], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
-    {s: [54.9, 60.32], bands: [[3.7, C.black], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
+    {s: [0, 9.15], bands: [[4.1, C.roof], [99, C.brick]], wins: W01_WINS},
+    {s: [9.15, 22.4], bands: [[4.1, C.oxblood], [99, C.brick]], wins: W01_WINS},
+    {s: [22.4, 31.0], bands: [[4.1, C.roof], [99, C.brick]], wins: W01_WINS},
+    {s: [31.0, 54.9], bands: [[4.1, C.roof], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
+    {s: [54.9, 60.32], bands: [[4.1, C.black], [12.75, C.redBrick], [99, C.white]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // White stone speklagen across the neo-renaissance half (49A-53A; 10 cm proud so clear of pand steps)
@@ -136,13 +136,13 @@ const W01: Front = {
 // ---- w03-247: Bilderdijkstraat side return of 63 Bakery Cafe Mensink (12.33 m) -------------------------------------
 const W03_GLAZED = [5.1, 7.4, 9.3, 11.1];
 const W03_WINS: Win[] = [
-  retailBay(3.4, 4.6, [0.1, 3.2]),
-  retailBay(8.6, 3.8, [0.1, 3.2]),
+  retailBay(3.4, 4.6, [0.1, 3.95]),
+  retailBay(8.6, 3.8, [0.1, 3.95]),
   ...W03_GLAZED.flatMap(s => UPPER_YS.map(y => ({s, w: 1.15, y, o: TWIN, across: true}))),
 ];
 const W03: Front = {
   tag: 'w03-247', a: [-26.87, 5.03], b: [-22.12, 16.41], n: [-0.9228, 0.3852],
-  segs: [{s: [0, 12.33], bands: [[3.7, C.black], [12.75, C.redBrick], [99, C.white]], wins: W03_WINS}],
+  segs: [{s: [0, 12.33], bands: [[4.1, C.black], [12.75, C.redBrick], [99, C.white]], wins: W03_WINS}],
   extra: (b, F) => {
     for (const y of [4.35, 7.35, 10.25, 12.2]) slab(b, F.f, 6.16, y, 12.2, 0.12, 0.06, C.white, 0);
     for (const s of [1.2, 3.2, ...W03_GLAZED]) for (const y of UPPER_YS) blockedHead(b, F, s, 1.15, y[1]);

@@ -5,6 +5,9 @@
 // brand, a measured board or a logo keeps its fascia. `?glassName=0` (GLASS_NAME=0 in Node) turns it off, and the
 // fronts draw as before.
 
+import { maxFrontageM } from './shopExtent.js';
+import { wholeFrontOn } from './wholeFront.js';
+
 /** The trades that letter the glass, and how often (share of shops). Others: DEFAULT_RATE. */
 export const GLASS_NAME_RATE: Readonly<Record<string, number>> = {
   coffeeBar: 0.4, eatery: 0.3, brownBar: 0.3, cocktailBar: 0.25, bakery: 0.4, turkishBakery: 0.45, chocolatier: 0.35, deli: 0.3,
@@ -45,6 +48,9 @@ export function glassNameFor(template: string, seed: string, opts: { word?: stri
   // The glass must hold the whole name beside the door (a bay of the front, about 0.32 m a letter at the glass's
   // letter height), or the name stays on the fascia: a name chosen for glass that no pane holds would go unlettered.
   if (opts.spanM !== undefined && opts.word.trim().length * GLASS_LETTER_W > opts.spanM - GLASS_DOOR_M) return null;
+  // A front that runs on past its trade's usual width (wholeFront.ts) has a long board, which must not stand empty
+  // (Captain Candy, Kalverstraat: 9 m where a sweet shop has 6.5).
+  if (wholeFrontOn() && opts.spanM !== undefined && opts.spanM > maxFrontageM(template) + 0.05) return null;
   if (hash01(`${seed}:glassName`) >= (GLASS_NAME_RATE[template] ?? DEFAULT_RATE)) return null;
   return { ...STYLES[Math.floor(hash01(`${seed}:glassStyle`) * STYLES.length)] };
 }

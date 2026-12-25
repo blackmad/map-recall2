@@ -22,19 +22,30 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
-// Knip je Knap and LOT61: open retail bays the live shop layer fills (plan 2026-12-17)
+// Off the June 2025 panoramas: Knip je Knap (116) fills a pui as high as the raised ground floor beside it, its board from
+// 3.7 to 4.6 m; 112-114 has no shopfront but three tall windows over a dark plinth with cellar lights, and LOT61 has only the
+// glazed corner. Both shops are open retail bays the live shop layer fills (plan 2026-12-17).
+const PUI_116 = 5.0, PLINTH = 2.3, GROUND: [number, number] = [2.45, 5.0];
 const W01_WINS: Win[] = [
-  retailBay(2.5, 3.8, [0.1, 2.75]),
-  retailBay(9.0, 6.4, [0.1, 2.75]),
-  retailBay(14.5, 2.2, [0.1, 2.75]),
+  retailBay(2.5, 4.4, [0.1, 4.6]),
+  {s: 5.75, w: 1.15, y: [0.1, 3.3], o: {depth: 0.3, edge: 0.08, frame: C.dark, back: C.dark}},
+  ...[8.0, 9.8, 11.6].flatMap((s): Win[] => [
+    {s, w: 1.15, y: GROUND, o: TWIN},
+    {s, w: 1.1, y: [0.45, 1.6], o: {depth: 0.18, edge: 0.07, frame: C.dark}},
+  ]),
+  retailBay(14.5, 2.2, [0.1, 4.6]),
 ];
 for (const s of [0.95, 2.55, 4.15, 6.2, 8.0, 9.8, 11.6]) {
-  for (const y of UPPER) W01_WINS.push({s, w: 1.05, y, o: TWIN});
+  for (const y of UPPER.slice(1)) W01_WINS.push({s, w: 1.05, y, o: TWIN});
 }
 
 const W01: Front = {
   tag: 'w01-157', a: A, b: B, n: N,
-  segs: [{s: [0, LEN], bands: [[2.9, C.roof], [13.95, C.brick], [99, C.roof]], wins: W01_WINS}],
+  segs: [
+    {s: [0, 4.95], bands: [[PUI_116, C.roof], [13.95, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [4.95, 13.1], bands: [[PLINTH, C.roof], [13.95, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [13.1, LEN], bands: [[4.8, C.roof], [13.95, C.brick], [99, C.roof]], wins: W01_WINS},
+  ],
   extra: (b, F) => {
     // Cornice ledge + straddling twin brick dormer tower over s 4.15 & 6.2
     slab(b, F.f, LEN / 2, 14.0, LEN - 0.15, 0.24, 0.3, C.white, 0);

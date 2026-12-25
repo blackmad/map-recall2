@@ -39,7 +39,7 @@ const ALL_AXES: number[] = [];
 PANDS.forEach(([s0, s1], i) => {
   const c = (s0 + s1) / 2, w = s1 - s0;
   // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
-  W01_WINS.push(NOT_RETAIL_GROUND.has(i) ? shop(c, Math.max(2.6, w - 1.1), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.6, w - 1.1), [0.1, 3.25]));
+  W01_WINS.push(NOT_RETAIL_GROUND.has(i) ? shop(c, Math.max(2.6, w - 1.1), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.6, w - 1.1), [0.1, 4.1]));
   const n = i === 0 ? 2 : 3;
   const pitch = (w - 1.0) / n;
   for (let k = 0; k < n; k++) {
@@ -52,10 +52,10 @@ PANDS.forEach(([s0, s1], i) => {
 const W01: Front = {
   tag: 'w01-337', a: A, b: B, n: N,
   segs: [
-    {s: [0, 5.15], bands: [[3.6, C.roof], [13.0, C.roof], [99, C.white]], wins: W01_WINS},
-    {s: [5.15, 16.65], bands: [[3.6, C.roof], [12.9, C.darkBrick], [99, C.white]], wins: W01_WINS},
-    {s: [16.65, 40.35], bands: [[3.6, C.roof], [12.9, C.brick], [99, C.white]], wins: W01_WINS},
-    {s: [40.35, LEN], bands: [[3.6, C.roof], [12.9, C.lightBrick], [99, C.white]], wins: W01_WINS},
+    {s: [0, 5.15], bands: [[4.2, C.roof], [13.0, C.roof], [99, C.white]], wins: W01_WINS},
+    {s: [5.15, 16.65], bands: [[4.2, C.roof], [12.9, C.darkBrick], [99, C.white]], wins: W01_WINS},
+    {s: [16.65, 40.35], bands: [[4.2, C.roof], [12.9, C.brick], [99, C.white]], wins: W01_WINS},
+    {s: [40.35, LEN], bands: [[4.2, C.roof], [12.9, C.lightBrick], [99, C.white]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // Heavy cream cornice ledge across the entire row

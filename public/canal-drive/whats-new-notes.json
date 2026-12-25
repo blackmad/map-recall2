@@ -8973,6 +8973,149 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Kinkerstraat signs at their real height",
+      "text": "On the hand-built blocks of the Kinkerstraat the shop names hung too low, up to 1.2 metres, with a blank strip of wall above them. We compared the signs on both sides of the street with photos from 2025, and the shopfronts now reach up to where the boards really are. SSE Telecom, vanHaren, Dorita's and Best Styles have their letters on the concrete beam over the covered walk. Shops on the Spiegelgracht, the Maasstraat, the Oudezijds Achterburgwal and the Valkenburgerstraat had the same fault and are raised too.",
+      "where": [
+        4.875831,
+        52.368235
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-sign-heights-before.jpg",
+          "alt": "Teleworld and La Chesa with low name boards and a blank strip of wall above them",
+          "caption": "Kinkerstraat 4-10 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.38,
+              0.65,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kinkerstraat-sign-heights-after.jpg",
+          "alt": "Teleworld and La Chesa with taller shopfronts, their name boards right under the first floor",
+          "caption": "Kinkerstraat 4-10 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-spiegelgracht-sign-height-before.jpg",
+          "alt": "A gallery on the Spiegelgracht with its name under an empty dark band",
+          "caption": "Spiegelgracht — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.22,
+              0.34,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-spiegelgracht-sign-height-after.jpg",
+          "alt": "The same gallery with a taller front and its name on the band",
+          "caption": "Spiegelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One shop, one shopfront",
+      "text": "A shop that fills its building now has one front from end to end: one name board, one row of windows, one room behind the glass. Until now the front stopped partway and a second, mismatched set of windows filled the rest. That was so at about 3,600 shops across the city, and nearly 3,000 of them are now whole. Bestseller on the De Clercqstraat also has its real black awnings instead of a red one.",
+      "where": [
+        4.89196,
+        52.37196
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bershka-one-front-before.jpg",
+          "alt": "Bershka with a white board that stops short, and a different dark shopfront beside it",
+          "caption": "Bershka, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.1,
+              0.55,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bershka-one-front-after.jpg",
+          "alt": "Bershka with one board and one row of windows along the whole building",
+          "caption": "Bershka, Kalverstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-captain-candy-one-front-before.jpg",
+          "alt": "Captain Candy with its yellow board over half the building",
+          "caption": "Captain Candy, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.1,
+              0.65,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-captain-candy-one-front-after.jpg",
+          "alt": "Captain Candy with its yellow board and windows over the whole building",
+          "caption": "Captain Candy, Kalverstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bestseller-corner-before.jpg",
+          "alt": "Bestseller with a red awning and dark windows beside it at another height",
+          "caption": "Bestseller, De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.35,
+              0.9,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bestseller-corner-after.jpg",
+          "alt": "Bestseller with one light board and black awnings, round the corner too",
+          "caption": "Bestseller, De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "HEMA's letters on the right beam",
+      "text": "The red letters of the HEMA on the Kinkerstraat stood on the brick of the balcony. They are now on the concrete beam under it, on both streets, as they are on the building.",
+      "where": [
+        4.86292,
+        52.36464
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hema-beam-letters-before.jpg",
+          "alt": "Red HEMA letters on the brick of the balcony",
+          "caption": "HEMA, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.2,
+              0.85,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hema-beam-letters-after.jpg",
+          "alt": "Red HEMA letters on the concrete beam under the balcony",
+          "caption": "HEMA, Jan Pieter Heijestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Today's shops on De Clercqstraat",
+      "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
       "title": "Every window above a shop is back",
       "text": "Many houses with a shop on the ground floor had lost the last window of each floor above it: only the white frame was left on the wall. The windows are there again, on more than half of the shop houses in the centre.",
       "where": [

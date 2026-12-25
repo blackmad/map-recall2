@@ -37,7 +37,7 @@ const HIST_SPANS: [number, number, boolean][] = [
 for (const [s0, s1, arched] of HIST_SPANS) {
   const w = s1 - s0;
   const subs = Math.max(1, Math.round(w / 6.0));
-  for (let j = 0; j < subs; j++) W01_WINS.push(retailBay(s0 + (j + 0.5) * (w / subs), Math.max(2.4, w / subs - 1.1), [0.1, 3.25]));
+  for (let j = 0; j < subs; j++) W01_WINS.push(retailBay(s0 + (j + 0.5) * (w / subs), Math.max(2.4, w / subs - 1.1), [0.1, 3.85]));
   const n = Math.max(2, Math.round(w / 2.05)), p = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -47,7 +47,7 @@ for (const [s0, s1, arched] of HIST_SPANS) {
 }
 
 // 288-292 olive-grey 1985 infill (s 83.0..95.32)
-W01_WINS.push(retailBay(89.1, 10.6, [0.1, 3.3]));
+W01_WINS.push(retailBay(89.1, 10.6, [0.1, 3.85]));
 for (const s of [85.2, 89.1, 93.1]) {
   for (const y of [[4.5, 6.4], [7.5, 9.4], [10.5, 12.4]] as [number, number][]) {
     W01_WINS.push({s, w: 2.5, y, o: MOD, across: true});
@@ -57,11 +57,11 @@ for (const s of [85.2, 89.1, 93.1]) {
 const W01: Front = {
   tag: 'w02-159', a: A, b: B, n: N,
   segs: [
-    {s: [0, 30.15], bands: [[3.6, C.roof], [12.75, C.brick], [99, C.white]], wins: W01_WINS},
-    {s: [30.15, 58.35], bands: [[3.6, C.roof], [12.85, C.darkBrick], [99, C.white]], wins: W01_WINS},
-    {s: [58.35, 62.5], bands: [[3.6, C.roof], [13.0, C.roof], [99, C.white]], wins: W01_WINS},
-    {s: [62.5, 83.0], bands: [[3.6, C.roof], [12.75, C.brick], [99, C.white]], wins: W01_WINS},
-    {s: [83.0, LEN], bands: [[3.6, C.roof], [99, C.infill]], wins: W01_WINS},
+    {s: [0, 30.15], bands: [[4.0, C.roof], [12.75, C.brick], [99, C.white]], wins: W01_WINS},
+    {s: [30.15, 58.35], bands: [[4.0, C.roof], [12.85, C.darkBrick], [99, C.white]], wins: W01_WINS},
+    {s: [58.35, 62.5], bands: [[4.0, C.roof], [13.0, C.roof], [99, C.white]], wins: W01_WINS},
+    {s: [62.5, 83.0], bands: [[4.0, C.roof], [12.75, C.brick], [99, C.white]], wins: W01_WINS},
+    {s: [83.0, LEN], bands: [[4.0, C.roof], [99, C.infill]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     slab(b, F.f, 41.5, 13.45, 82.8, 0.26, 0.32, C.white, 0);

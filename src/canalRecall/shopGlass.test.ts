@@ -34,7 +34,7 @@ const BASE: Record<string, string> = {
   'club:walls': '33526e398c6b0ef4', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '925aa4841851dfbd',
 };
 // Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
-const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false, businessRooms: false } as const;
+const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false, businessRooms: false, signLine: false, wholeFront: false } as const;
 test('every lane flag off is byte-identical to the base on HEMA and Club 204', () => {
   for (const [name, b, s] of [['hema', hema, hemaStreets], ['club', club, clubStreets]] as const)
     for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, { ...LANE_OFF, chainFrontOnce: false, specFit: false, chainUnits: false, hotelPlain: false, cornerMeet: false, ...STOREFRONT_20261217_OFF, chainFronts: false })), BASE[`${name}:${mode}`], `${name} ${mode}`);

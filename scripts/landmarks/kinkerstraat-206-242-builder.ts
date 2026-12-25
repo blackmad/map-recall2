@@ -37,7 +37,7 @@ const TRIM_AXES: number[] = [];
 PANDS.forEach(([s0, s1], i) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
   // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
-  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
+  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.55]));
   const n = w > 9.5 ? 6 : w > 7.5 ? 4 : w > 4.2 ? 3 : 2;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {

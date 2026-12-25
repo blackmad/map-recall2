@@ -29,23 +29,23 @@ const N: P2 = [-U[1], U[0]];
 const W01_WINS: Win[] = [
   // every ground storey is an ordinary shopfront: an open retail bay the live shop layer fills (plan 2026-12-17)
   // 1 Orange Copy (0..11)
-  retailBay(5.5, 8.8, [0.1, 3.55]),
+  retailBay(5.5, 8.8, [0.1, 4.12]),
   // 3, 5a, 5b (11..15.62, 16.04..21.45, 21.45..27)
-  retailBay(13.3, 3.3, [0.1, 3.3]),
-  retailBay(18.75, 4.0, [0.1, 3.3]),
-  retailBay(24.2, 4.2, [0.1, 3.3]),
+  retailBay(13.3, 3.3, [0.1, 4.12]),
+  retailBay(18.75, 4.0, [0.1, 4.12]),
+  retailBay(24.2, 4.2, [0.1, 4.12]),
   // 7-17 Ashoka (27..60.48)
-  retailBay(33.5, 10.5, [0.1, 3.35]),
-  retailBay(44.0, 8.5, [0.1, 3.35]),
-  retailBay(54.0, 10.5, [0.1, 3.35]),
+  retailBay(33.5, 10.5, [0.1, 4.12]),
+  retailBay(44.0, 8.5, [0.1, 4.12]),
+  retailBay(54.0, 10.5, [0.1, 4.12]),
   // 19, 21, 23 (60.58..66.47, 66.99..70.71, 71.73..77.52)
-  retailBay(63.5, 4.4, [0.1, 3.25]),
-  retailBay(68.85, 2.6, [0.1, 3.25]),
-  retailBay(74.6, 4.2, [0.1, 3.25]),
+  retailBay(63.5, 4.4, [0.1, 4.12]),
+  retailBay(68.85, 2.6, [0.1, 4.12]),
+  retailBay(74.6, 4.2, [0.1, 4.12]),
   // 25, 27, 29 (77.52..82.98, 82.98..88.51, 88.51..92.33)
-  retailBay(80.25, 4.0, [0.1, 3.3]),
-  retailBay(85.75, 4.0, [0.1, 3.3]),
-  retailBay(90.4, 2.7, [0.1, 3.3]),
+  retailBay(80.25, 4.0, [0.1, 4.12]),
+  retailBay(85.75, 4.0, [0.1, 4.12]),
+  retailBay(90.4, 2.7, [0.1, 4.12]),
 ];
 
 // 1 Orange Copy (4 axes, 3 upper floors)
@@ -74,12 +74,12 @@ for (const s of [78.6, 80.25, 81.9, 84.1, 85.75, 87.4, 89.5, 91.3]) {
 const W01: Front = {
   tag: 'w01-337', a: A, b: B, n: N,
   segs: [
-    {s: [0, 11.0], bands: [[4.0, C.roof], [14.6, C.darkBrick], [99, C.roof]], wins: W01_WINS},
-    {s: [11.0, 27.0], bands: [[3.7, C.roof], [13.5, C.brick], [99, C.roof]], wins: W01_WINS},
-    {s: [27.0, 60.5], bands: [[3.8, C.roof], [15.2, C.darkBrick], [99, C.roof]], wins: W01_WINS},
-    {s: [60.5, 66.6], bands: [[3.65, C.roof], [14.4, C.brick], [99, C.brick]], wins: W01_WINS},
-    {s: [66.6, 77.52], bands: [[3.65, C.white], [14.4, C.brick], [99, C.brick]], wins: W01_WINS},
-    {s: [77.52, LEN], bands: [[3.7, C.roof], [13.6, C.lightBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [0, 11.0], bands: [[4.2, C.roof], [14.6, C.darkBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [11.0, 27.0], bands: [[4.2, C.roof], [13.5, C.brick], [99, C.roof]], wins: W01_WINS},
+    {s: [27.0, 60.5], bands: [[4.2, C.roof], [15.2, C.darkBrick], [99, C.roof]], wins: W01_WINS},
+    {s: [60.5, 66.6], bands: [[4.2, C.roof], [14.4, C.brick], [99, C.brick]], wins: W01_WINS},
+    {s: [66.6, 77.52], bands: [[4.2, C.white], [14.4, C.brick], [99, C.brick]], wins: W01_WINS},
+    {s: [77.52, LEN], bands: [[4.2, C.roof], [13.6, C.lightBrick], [99, C.roof]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // 1 cornice + 3-5 cornice & tall dormers (the 7 Days red fascia is the tenant's: the live shop layer draws it)

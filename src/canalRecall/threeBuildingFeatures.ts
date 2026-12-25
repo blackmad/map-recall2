@@ -1,3 +1,4 @@
+import { photoPandOf } from './shopPhotoFronts.js';
 import { withRoofParts } from './roofPartsMesh.js';
 import { roofPartsOn } from './roofParts.js';
 import { towersOnWalls } from './towerPodium.js';
@@ -554,6 +555,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane shop-interiors (`?modelFronts=1`, shopfronts.ts stamps it only then): a bespoke model covers the pand.
     if (typeof p.modelFront === 'number') building.retailFront.modelFront = p.modelFront;
     if (besideSpec) building.retailFront.besideSpec = true;
+    const photo = photoPandOf(id);
+    if (photo) building.retailFront.photo = photo;
     delete building.signature;
     // David's note e285e8bf (retailNotes.ts): the pand's other shop cells take the front's board colour, not the hashed sign colour.
     if (retailNotesOn() && building.accentHex && !spandrelAccent) {

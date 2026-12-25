@@ -76,8 +76,12 @@ const W01_WINS: Win[] = [];
 // there; 2025 panoramas), so the mouths are open and the live shop layer fills the set-back front, one bay per pand.
 const SETBACK = 3.0;
 const SHOP_ENDS = [0.35, 9.9, 22.4, 28.6, 36, 42.3, 48.5, 73.5, 78.7, 84, 89.2, 94.4, 99.6, 120.45];
-/** Shops whose letters stand on the gallery's edge beam: Hoogstins (two panden) and KPN; the others letter their own front. */
-const ON_BEAM = [22.4, 28.6, 78.7];
+/** Shops whose letters stand on the gallery's edge beam (2025 panoramas): SSE Telecom, Hoogstins (two panden), vanHaren, KPN, Dorita's and Best Styles;
+ *  the others letter their own front. SSE Telecom's stand in its first stretch, left of the pier, not in its widest. */
+const ON_BEAM = [9.9, 22.4, 28.6, 48.5, 78.7, 89.2, 99.6];
+/** The beam's stretches between the stone piers, seen from the bay between s0 and s1 (metres from its start): the names keep off the piers. */
+const clearOf = (s0: number, s1: number): Array<[number, number]> => Array.from({length: NPIERS}, (_, k): [number, number] =>
+  [Math.max(s0, k * PIER_PITCH + PIER_HALF + 0.05), Math.min(s1, (k + 1) * PIER_PITCH - PIER_HALF - 0.05)]).filter(([p, q]) => q - p > 1).map(([p, q]) => [+(p - s0).toFixed(2), +(q - s0).toFixed(2)]);
 const NBAYS = 24, BPITCH = W01_LEN / NBAYS;
 // The stone piers stand 7.55 m apart (2025 panoramas), a thinner concrete post halfway between two on the gallery only.
 const NPIERS = 16, PIER_PITCH = W01_LEN / NPIERS, PIER_HALF = 0.4, POST_HALF = 0.2;
@@ -130,8 +134,11 @@ const W01: Front = {
     });
     // the piers' stone facing runs through both storeys, past the gallery's edge beam
     for (let k = 1; k < NPIERS; k++) slab(b, F.f, k * PIER_PITCH, ARCADE_Y[0], PIER_HALF * 2 + 0.02, 5.95 - ARCADE_Y[0], 0.27, C.pier, 0);
-    for (let k = 0; k + 1 < SHOP_ENDS.length; k++) faceRetailBay(b, front, SHOP_ENDS[k] - 0.3 + 0.12, SHOP_ENDS[k + 1] - 0.3 - 0.12, [ARCADE_Y[0] + 0.05, 3.35],
-      {front: 'w01-337', setbackM: SETBACK, ...(ON_BEAM.includes(SHOP_ENDS[k]) ? {signs: beamLetters(3.49, 3.91, 0.23, SETBACK, '#92948f')} : {})});
+    for (let k = 0; k + 1 < SHOP_ENDS.length; k++) {
+      const s0 = SHOP_ENDS[k] + 0.12, s1 = SHOP_ENDS[k + 1] - 0.12, main = beamLetters(3.51, 3.89, 0.23, SETBACK, '#999b97').main!;
+      faceRetailBay(b, front, s0 - 0.3, s1 - 0.3, [ARCADE_Y[0] + 0.05, 3.35],
+        {front: 'w01-337', setbackM: SETBACK, ...(ON_BEAM.includes(SHOP_ENDS[k]) ? {signs: {main: {...main, clearM: SHOP_ENDS[k] === 9.9 ? clearOf(s0, s1).slice(0, 1) : clearOf(s0, s1)}}} : {})});
+    }
     flushFaces(b);
   },
 };

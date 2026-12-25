@@ -62,8 +62,8 @@ for (const [s0, s1] of HIST_PANDS) {
   const w = s1 - s0, c = (s0 + s1) / 2;
   if (w > 10) {
     // 327-331 wide 3-module pand
-    W01_WINS.push(retailBay(s0 + 3.5, 5.2, [0.1, 3.25]));
-    W01_WINS.push(retailBay(s0 + 10.5, 5.2, [0.1, 3.25]));
+    W01_WINS.push(retailBay(s0 + 3.5, 5.2, [0.1, 3.75]));
+    W01_WINS.push(retailBay(s0 + 10.5, 5.2, [0.1, 3.75]));
     for (let k = 0; k < 8; k++) {
       const s = s0 + 0.9 + k * 1.75;
       for (const y of UPPER_HIST) W01_WINS.push({s, w: 1.0, y, o: TWIN, across: true});
@@ -71,7 +71,7 @@ for (const [s0, s1] of HIST_PANDS) {
     BALC_AXES.push(s0 + 4.4, s0 + 11.4);
   } else {
     // 357 (s 106.85, 0363100012236481) is a dwelling on the ground storey (BAG woonfunctie only, no live shop): glazed pane
-    W01_WINS.push(s0 === 106.85 ? shop(c, Math.max(2.4, w - 1.0), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.4, w - 1.0), [0.1, 3.25]));
+    W01_WINS.push(s0 === 106.85 ? shop(c, Math.max(2.4, w - 1.0), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.4, w - 1.0), [0.1, 3.75]));
     const n = w > 4.6 ? 3 : 2;
     const pitch = (w - 0.8) / n;
     for (let k = 0; k < n; k++) {
@@ -86,7 +86,7 @@ const W01: Front = {
   tag: 'w01-339', a: A, b: B, n: N,
   segs: [
     {s: [0, 21.0], bands: [[3.65, C.conc], [99, C.corner]], wins: W01_WINS},
-    {s: [21.0, LEN], bands: [[3.6, C.roof], [13.0, C.brick], [99, C.brick]], wins: W01_WINS},
+    {s: [21.0, LEN], bands: [[3.9, C.roof], [13.0, C.brick], [99, C.brick]], wins: W01_WINS},
   ],
   extra: (b, F) => {
     // Bestseller corner concrete lintel & stacked curved balconies at s 15.2..19.8

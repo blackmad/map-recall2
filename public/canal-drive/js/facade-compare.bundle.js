@@ -18577,6 +18577,19 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/namelessFronts.ts
   var namelessFrontsOn = flagDefaultOn2("__canalRecallNamelessFronts", "namelessFronts", "NAMELESS_FRONTS");
 
+  // src/canalRecall/shopPhotoFronts.ts
+  var BESTSELLER_AWNING = { hex: "#2b2c2f", letters: "#f2f2ee", word: "BESTSELLER", sub: "MAGAZINES GIFTS BOOKS", outM: 1.05, dropM: 0.85 };
+  var PHOTO_FRONTS = {
+    "NL.IMBAG.Pand.0363100012159268": {
+      source: "De Clercqstraat 46-48: David's photo of 2026-12 and the city panorama of 2025-07-03. A white band round the building, black awnings with white lettering (one on De Clercqstraat, three on Bilderdijkstraat), a black TOBACCO STORE board on the cut corner, then the stair house.",
+      rest: "wall",
+      fronts: {
+        bestseller: { board: { fascia: "#e4e3de", letters: "#4b4d50" }, frameHex: "#26272a", awning: { ...BESTSELLER_AWNING, bays: 3 } },
+        tobacco: { board: { fascia: "#1f2023", letters: "#f2f2ee" }, frameHex: "#26272a", word: "TOBACCO" }
+      }
+    }
+  };
+
   // src/canalRecall/tradeSchemes.ts
   var s = (fascia2, letters, frame, face) => ({ fascia: fascia2, letters, frame, ...face ? { face } : {} });
   var TRADE_SCHEMES = {

@@ -25,14 +25,14 @@ const N: P2 = [-U[1], U[0]];
 
 // the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [
-  retailBay(2.05, 3.0, [0.1, 3.45]),
-  retailBay(6.05, 2.8, [0.1, 3.45]),
-  retailBay(10.3, 3.5, [0.1, 3.5]),
-  retailBay(16.0, 5.6, [0.1, 3.5]),
-  retailBay(23.6, 3.0, [0.1, 3.5]),
-  retailBay(29.55, 6.2, [0.1, 3.55]),
-  retailBay(36.9, 5.4, [0.1, 3.55]),
-  retailBay(42.1, 2.5, [0.1, 3.7]),
+  retailBay(2.05, 3.0, [0.1, 3.75]),
+  retailBay(6.05, 2.8, [0.1, 3.75]),
+  retailBay(10.3, 3.5, [0.1, 3.75]),
+  retailBay(16.0, 5.6, [0.1, 3.75]),
+  retailBay(23.6, 3.0, [0.1, 3.75]),
+  retailBay(29.55, 6.2, [0.1, 3.75]),
+  retailBay(36.9, 5.4, [0.1, 3.75]),
+  retailBay(42.1, 2.5, [0.1, 3.75]),
 ];
 
 const AXES = [
