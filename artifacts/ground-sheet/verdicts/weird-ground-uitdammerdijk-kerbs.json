@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-uitdammerdijk-kerbs",
+ "sheet": "weird-ground-20261225c",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "raised pale kerbs on both sides, the path sunken like a trough, the left kerb bent; the after meets the grass directly, its asphalt still creased on the left",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "6cb920d4a51985da3029f854ff2b3fa30584ad3d",
+   "after": "54fb04190ccbd3dde5c38e6829089dc8ef4fe71f"
+  }
+ ],
+ "answer": "weird-ground-20261225c"
+}

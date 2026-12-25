@@ -169,6 +169,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "No more stone kerbs in the grass of the dike",
+      "text": "The path on top of the Uitdammerdijk lay in a trench between two crooked stone kerbs. The grass now runs right up to the asphalt, as it does in reality. The same went for other paths and roads through grass: 23 km of kerb is gone across the city.",
+      "where": [
+        5.018326,
+        52.385536
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-kerbs-before.jpg",
+          "alt": "A path between two raised grey kerbs in the grass",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.45,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-kerbs-after.jpg",
+          "alt": "The same path level with the grass on both sides",
+          "caption": "Uitdammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "No more pavement on the water by the Westerdokskade",
       "text": "Strips of the railway lay at street level under their own tracks: over the water at the Westerdokskade, behind the arches of Tussen de Bogen and as a ledge across those arches. All 428 of them in the city are gone. On Prinseneiland the path that ran into the orange workshop is gone too, together with other pavements that were only guessed beside a street, and the red cycle path under the Haarlemmer Houttuinen now lies on its own bridge.",
       "where": [
