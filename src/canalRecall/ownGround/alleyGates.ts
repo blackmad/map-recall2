@@ -22,10 +22,10 @@ const BURY_M = 0.3;
 const ALL_DOOR_M = 1.7, TWO_LEAVES_M = 3.2;
 
 type RGB = [number, number, number];
-/** Vertex colours are linear light: a brick of 0.42 on screen is 0.15 here. */
-const BRICK: RGB = [0.15, 0.066, 0.043], CAP: RGB = [0.37, 0.34, 0.29], IRON: RGB = [0.014, 0.017, 0.017];
+/** Authored as seen on screen (sRGB): compactMesh.ts turns every ground colour into linear light. Written as linear, the doors came out black in the game. */
+const BRICK: RGB = [0.47, 0.31, 0.25], CAP: RGB = [0.64, 0.61, 0.57], IRON: RGB = [0.16, 0.18, 0.18];
 /** Door paint of the old city: green, blue, near-black, brown. */
-const PAINT: readonly RGB[] = [[0.01, 0.042, 0.025], [0.014, 0.028, 0.07], [0.017, 0.017, 0.017], [0.09, 0.034, 0.015]];
+const PAINT: readonly RGB[] = [[0.13, 0.27, 0.2], [0.16, 0.22, 0.33], [0.19, 0.19, 0.19], [0.36, 0.23, 0.16]];
 
 /** The same gate gets the same paint on every machine. */
 const pick = (id: string, n: number): number => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % n; };
@@ -47,12 +47,12 @@ export function alleyGate(m: MeshArrays, a: Vec2, b: Vec2, kind: AlleyGateKind, 
     for (let k = 0; k <= n; k++) box(w * k / n - 0.0125, w * k / n + 0.0125, 0.05, h, 0.025, IRON);
     return w;
   }
-  const paint = PAINT[pick(id, PAINT.length)], frame: RGB = [paint[0] * 0.7, paint[1] * 0.7, paint[2] * 0.7];
+  const paint = PAINT[pick(id, PAINT.length)], frame: RGB = [paint[0] * 0.82, paint[1] * 0.82, paint[2] * 0.82];
   const allDoor = w <= ALL_DOOR_M, leaves = allDoor ? (w > 1.2 ? 2 : 1) : w >= TWO_LEAVES_M ? 2 : 1;
   const doorW = allDoor ? w - 0.12 : leaves === 2 ? 2 : 1, d0 = (w - doorW) / 2, d1 = d0 + doorW, doorH = allDoor ? h - 0.25 : 2.1;
   // The wall round the door, its cap, then the door a hand's width back from both faces.
-  if (d0 > 0) { box(-BURY_M, d0, -0.3, h, 0.24, allDoor ? frame : BRICK); box(d1, w + BURY_M, -0.3, h, 0.24, allDoor ? frame : BRICK); }
-  box(d0, d1, doorH, h, 0.24, allDoor ? frame : BRICK);
+  if (d0 > 0) { box(-BURY_M, d0, -0.3, h, 0.24, BRICK); box(d1, w + BURY_M, -0.3, h, 0.24, BRICK); }
+  box(d0, d1, doorH, h, 0.24, BRICK);
   box(-BURY_M, w + BURY_M, h, h + 0.07, 0.32, CAP);
   for (let k = 0; k < leaves; k++) {
     const s0 = d0 + doorW * k / leaves + 0.004, s1 = d0 + doorW * (k + 1) / leaves - 0.004;
