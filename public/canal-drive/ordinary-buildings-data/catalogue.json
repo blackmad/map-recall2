@@ -88689,24 +88689,24 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012064613",
       "name": "Eendrachtstraat 10-24, Rivierenbuurt: 1993 mirrored housing block in tan brick, two corner towers with round-arched ground doors, stacked loggias, a dark shop band with Happy Bodies (west half) and Vidvast (east half)",
-      "hash": "ecf078dee1332ee13968411896ede2f9c041a50ae6e78355dd05550874770e05",
-      "sha256": "ecf078dee1332ee13968411896ede2f9c041a50ae6e78355dd05550874770e05",
-      "meshHash": "390552e1426a989a",
-      "bytes": 1541144,
-      "triangles": 21081,
-      "materials": 28,
+      "hash": "8a940a8b72285e99fdab24bf8d857562e1cd9ec0caaaa457a354aca7a3349a67",
+      "sha256": "8a940a8b72285e99fdab24bf8d857562e1cd9ec0caaaa457a354aca7a3349a67",
+      "meshHash": "8b3349b5190603fb",
+      "bytes": 1601236,
+      "triangles": 21873,
+      "materials": 33,
       "textures": 0,
       "scale": 1,
       "bounds": {
         "min": [
-          -48.609,
+          -48.696,
           -0.001,
           -35.418
         ],
         "max": [
           51.679,
           21.864,
-          14.89
+          14.977
         ]
       },
       "anchor": [
@@ -88891,19 +88891,22 @@
           "brick-bay-grid 4st 4b",
           "brick-bay-grid 4st 4b",
           "brick-bay-grid 1st 8b",
-          "brick-bay-grid 4st 9b"
+          "brick-bay-grid 4st 9b",
+          "brick-bay-grid 6st 1b",
+          "brick-bay-grid 6st 1b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs."
+        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs.",
+        "walls no photo describes now copy the fronts where a street sees them; the described fronts are unchanged"
       ],
       "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012064613",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-25T11:27:44.540Z"
+      "updatedAt": "2026-12-25T15:07:23.717Z"
     }
   ]
 }
