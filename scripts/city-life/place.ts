@@ -36,11 +36,13 @@ const GRID = 10, taken = new Map<string, [number, number, number][]>();
 function block([x, y]: readonly [number, number], r: number): void { const k = `${Math.floor(x / GRID)},${Math.floor(y / GRID)}`; (taken.get(k) ?? taken.set(k, []).get(k)!).push([x, y, r]); }
 const free = ([x, y]: P2, r: number): boolean => { const i = Math.floor(x / GRID), j = Math.floor(y / GRID); for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (const t of taken.get(`${a},${b}`) ?? []) if (Math.hypot(t[0] - x, t[1] - y) < t[2] + r) return false; return true; };
 const tiles = (dir: string) => existsSync(`${AMS}/${dir}`) ? readdirSync(`${AMS}/${dir}`).filter(f => f !== 'index.json' && /\.json(\.gz)?$/.test(f)) : [];
+/** A set's street tiles by key: a file each, or several in a pack (parkedCars/tilePacks.ts). */
+const streetTiles = (dir: string): [string, any][] => tiles(dir).flatMap(f => (f.startsWith('pack-') ? Object.entries(json(`${dir}/${f}`).tiles) : [[f.slice(0, -5), json(`${dir}/${f}`)]]) as [string, any][]);
 for (const f of tiles('municipal-trees/tiles')) for (const t of json(`municipal-trees/tiles/${f}`).trees) block(toLocal(t.lng, t.lat), 0.6);
 for (const f of tiles('street-furniture/tiles')) for (const t of json(`street-furniture/tiles/${f}`).items) block(toLocal(t.lng, t.lat), t.kind === 'bench' ? 1.2 : 0.5);
-for (const f of tiles('front-greens-v1')) for (const t of decodeGreens(f.slice(0, -5), json(`front-greens-v1/${f}`))) block(toLocal(t.lng, t.lat), 0.8);
-for (const f of tiles('street-posts-v1')) for (const t of decodePosts(f.slice(0, -5), json(`street-posts-v1/${f}`))) block(toLocal(t.lng, t.lat), 0.3);
-for (const f of tiles('street-bins-v1')) for (const t of decodeBins(f.slice(0, -5), json(`street-bins-v1/${f}`))) block(toLocal(t.lng, t.lat), 0.9);
+for (const f of streetTiles('front-greens-v1')) for (const t of decodeGreens(f[0], f[1])) block(toLocal(t.lng, t.lat), 0.8);
+for (const f of streetTiles('street-posts-v1')) for (const t of decodePosts(f[0], f[1])) block(toLocal(t.lng, t.lat), 0.3);
+for (const f of streetTiles('street-bins-v1')) for (const t of decodeBins(f[0], f[1])) block(toLocal(t.lng, t.lat), 0.9);
 for (const [lng, lat, bearing, places, pitch] of json('parked-bikes-v1.json').rows as number[][]) { const p = toLocal(lng, lat), a = bearing * Math.PI / 180, half = (places - 1) * pitch / 2; for (let s = -half; s <= half + 0.01; s += 1) block([p[0] + Math.sin(a) * s, p[1] + Math.cos(a) * s], 1.1); }
 const terraces = json('terraces-v1/index.json') as TerracesExtract;
 for (const t of terraces.terraces) { const [ax, ay] = toLocal(t.lng, t.lat); for (const u of t.units) block([ax + u[1] / 10, ay + u[2] / 10], 0.9); }
