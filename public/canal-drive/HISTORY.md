@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Book covers and shop posters
+
+- **Why:** David, on invented pictures from the image model in his Antigravity plan: "seem worth driving". Books stood in shop windows as plain blocks with a dot, and posters were two blocks of colour.
+- One 1024 px sheet for the city (`room-kit/shop-art.webp`, 209 KB): 32 book covers and 16 posters, all invented, with no real title, film, act, brand or person. It is a file of its own because the label sheet is
+  full. A vertex marks it with gloss, glow and label together (`roomKit/shopArt.ts`), so the goods stay one material and one draw a module. The layer fetches it with the first pictured module within 22 m; until then a
+  cover has one of the shop's own colours, and beyond 22 m the picture's average colour (`shopArtTones.json`).
+- A picture is the front itself (`KitMesh.art`): the box or frame leaves that face out, so nothing lies behind it to flicker through. A cover takes fewer triangles than the dot and stripes did.
+- **Cost** on David's Mac (M4 Pro), five shop rooms at 1600 x 1000 with every frame drawn to a target of its own: 0.391 ms a frame with the pictures, 0.393 without; at 3200 x 2000 1.37 both ways. A first try that drew each
+  frame over the last gave 0.195 for both, because the card skips what the next frame covers.
+- **Where:** face-out books on shelves, tables and in windows; one or two posters in cafés, brown bars and restaurants; a new pack `posters` for sixteen trades (`POSTERED` in `density.ts`), which takes places that held a plain
+  print or bare wall, so no room got fuller. The back and side walls show different ones. The pack every shop loads has none, or the sheet would come down in every street.
+- David once found bookshops "always blue": the covers run through all colours, and bookshop rooms have four colour schemes, not two. The fronts already had seven (`tradeSchemes.ts`).
+- A record shop had books in its window and on its side walls; it has sleeves there now.
+- **More:** `agy` draws 4 x 2 sheets (prompts in `sources/shop-art` of the screenshots repository), `scripts/room-kit/shop-art.py` finds the gaps and packs them, then bake `gifts`, `cafe`, `bar`, `restaurant` and `posters` again.
+
 ## Pictures on the living-room walls (2026-12-25)
 
 - **David**, on invented pictures from the image model in his Antigravity plan: "seem worth driving". The rooms behind home windows had two-colour shapes for paintings; they now hang from a sheet of

@@ -227,6 +227,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Books with covers, posters on shop walls",
+      "text": "Books in shop windows were plain blocks with a dot. Now they have covers: herons, dragons, night trains, soup and bread, in every colour, all made up. Cafés, brown bars and restaurants have posters on the wall, and so do sixteen more kinds of shop, such as bike shops, hairdressers and cheese shops. Bookshops also come in four colour schemes inside, instead of two.",
+      "where": [
+        4.88363,
+        52.370399
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-book-covers-before.jpg",
+          "alt": "A bookshop window with rows of plain coloured books, each with a dot and a stripe",
+          "caption": "Berenstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.57,
+              0.45,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-book-covers-after.jpg",
+          "alt": "The same window with illustrated covers: a heron, a garden, a dragon and blocks of colour, and more on the shelves behind",
+          "caption": "Berenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
       "images": [
