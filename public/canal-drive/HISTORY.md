@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The stone edge of a quay is whole
+
+David, on a picture of the Prinsengracht (52.37535,4.88392, heading 250): "still broken pavement!" A point of stone stuck into the
+paving left of the handlebar, and a thin crack crossed the edge.
+
+- **The point:** the coping lies 12 mm over the pavement, but pavement is drawn with a pull towards the rider (`OFFSET` 3 in `gameGround.ts`) and
+  the quay had none. The pull grows with distance, so from about 3 m the pavement won, and the place where the two swapped was a
+  jagged point that moved along with the rider. The quay now has the kerb stones' rank, 3.5. The kerb had the same fault once.
+- **The crack:** every piece of coping took its inland corner square to its own stretch of shore, so at each bend two pieces parted (or overlapped) by a
+  few millimetres. They share one mitred corner now, at one height (`water.ts` `cornersInland`),
+  the highest of what lies inland of either piece, so the stone sinks into the pavement nowhere it did not before.
+- **Banks that end in grass:** the stone lies under the lawn there and would now show through it from a distance, so its inland edge goes down 15 cm.
+- **Citywide:** 103 km of stone edge lies on paving, in 272 of the 291 squares, and all of it took part in the first fault. 91,001 bends of the water's edge
+  (all banks, green ones too) had a joint open by more than 3 mm. Both causes are in shared code, so both go everywhere. The stone lies buried along 66 km in 271 squares, nearly all of it green polder bank;
+  that did not change (four of the worst squares: 4,858 m before, 4,848 m now) and is not what this repairs.
+- **Left:** a seam of 8 mm in the paving of the same picture, where two long triangles share an edge but not their points. The repair pass
+  (one owner per point, `groundWhole`, on trial) closes it. The green patch further on is a tree bed on the city's map.
 ## 2026-12-25: Book covers and shop posters
 
 - **Why:** David, on invented pictures from the image model in his Antigravity plan: "seem worth driving". Books stood in shop windows as plain blocks with a dot, and posters were two blocks of colour.

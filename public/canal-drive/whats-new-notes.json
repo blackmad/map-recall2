@@ -1352,6 +1352,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The stone edge of a quay is whole",
+      "text": "Along the canals the pavement ran over the stone edge of the quay from a few metres away, in a jagged point that moved along with you, and thin cracks crossed the stone where the quay bends. The stone is now one straight band on every quay.",
+      "where": [
+        4.88392,
+        52.37535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-quay-stone-edge-before.jpg",
+          "alt": "A quay on the Prinsengracht: a sharp point of stone sticks into the paving and a crack crosses the edge",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.48,
+              0.09,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-quay-stone-edge-after.jpg",
+          "alt": "The same quay: the stone edge is one even band beside the paving",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Seven shop names brought up to date",
       "text": "Seven shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34), Balenciaga (P.C. Hooftstraat 99) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
       "where": [
