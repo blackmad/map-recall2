@@ -1952,18 +1952,18 @@
       "dateSource": "asset-update"
     },
     "binnengasthuis-kloveniersburgwal": {
-      "updatedAt": "2026-12-23T06:08:01.089Z",
-      "version": "3b91239bb871b31b",
+      "updatedAt": "2026-12-25T17:46:20.528Z",
+      "version": "4ce74fdf64366786",
       "dateSource": "asset-update"
     },
     "binnengasthuis-kloveniersburgwal.lod1": {
-      "updatedAt": "2026-12-23T07:14:31.201Z",
-      "version": "2ebe740c7948fca1",
+      "updatedAt": "2026-12-25T17:46:39.588Z",
+      "version": "7fd60483f51a2830",
       "dateSource": "asset-update"
     },
     "binnengasthuis-kloveniersburgwal.lod2": {
-      "updatedAt": "2026-12-23T07:14:31.201Z",
-      "version": "c36289b1aa233ff8",
+      "updatedAt": "2026-12-25T17:48:50.092Z",
+      "version": "530b69cc93b9dc47",
       "dateSource": "asset-update"
     },
     "binnenkant-18-26": {
@@ -3977,13 +3977,13 @@
       "dateSource": "asset-update"
     },
     "de-balie": {
-      "updatedAt": "2026-12-23T04:30:19.596Z",
-      "version": "c439a0ef19af383d",
+      "updatedAt": "2026-12-25T17:46:18.292Z",
+      "version": "1b62a3e8b281a378",
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-23T04:31:16.064Z",
-      "version": "7f2e081f34c88c1f",
+      "updatedAt": "2026-12-25T17:46:38.776Z",
+      "version": "7b84a36cddb5acee",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
@@ -8847,18 +8847,18 @@
       "dateSource": "asset-update"
     },
     "jewish-museum": {
-      "updatedAt": "2026-12-23T03:10:24.836Z",
-      "version": "1f70c38f7530809b",
+      "updatedAt": "2026-12-25T17:44:02.096Z",
+      "version": "6c99689c246fe5e1",
       "dateSource": "asset-update"
     },
     "jewish-museum.lod1": {
-      "updatedAt": "2026-12-23T03:11:10.900Z",
-      "version": "27101f7cd71e26cc",
+      "updatedAt": "2026-12-25T17:46:38.964Z",
+      "version": "a62a62c1fdb4b702",
       "dateSource": "asset-update"
     },
     "jewish-museum.lod2": {
-      "updatedAt": "2026-12-23T04:08:10.672Z",
-      "version": "c85721e92b192685",
+      "updatedAt": "2026-12-25T17:46:42.272Z",
+      "version": "b4a258a5e4d14d0b",
       "dateSource": "asset-update"
     },
     "jodenbreestraat-11": {
@@ -12487,13 +12487,13 @@
       "dateSource": "asset-update"
     },
     "muiderkerk": {
-      "updatedAt": "2026-12-23T04:27:07.232Z",
-      "version": "8c965bc0fb00cf89",
+      "updatedAt": "2026-12-25T17:44:02.340Z",
+      "version": "cd61276604f77da9",
       "dateSource": "asset-update"
     },
     "muiderkerk.lod1": {
-      "updatedAt": "2026-12-23T04:31:16.584Z",
-      "version": "44be3ae2ecc9fea8",
+      "updatedAt": "2026-12-25T17:46:39.132Z",
+      "version": "47fe07bf6ca665df",
       "dateSource": "asset-update"
     },
     "muiderkerk.lod2": {
@@ -12787,13 +12787,13 @@
       "dateSource": "asset-update"
     },
     "nfta-markenplein": {
-      "updatedAt": "2026-12-23T04:27:00.308Z",
-      "version": "52e812cd81235b41",
+      "updatedAt": "2026-12-25T17:43:11.444Z",
+      "version": "389303a3f0d46ea9",
       "dateSource": "asset-update"
     },
     "nfta-markenplein.lod1": {
-      "updatedAt": "2026-12-23T04:31:16.816Z",
-      "version": "036402bbbd37536d",
+      "updatedAt": "2026-12-25T17:46:39.436Z",
+      "version": "24c0b11e0a29792b",
       "dateSource": "asset-update"
     },
     "nfta-markenplein.lod2": {
@@ -14262,18 +14262,18 @@
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139": {
-      "updatedAt": "2026-12-25T11:24:10.486Z",
-      "version": "df3ec89427bf8143",
+      "updatedAt": "2026-12-25T18:19:05.908Z",
+      "version": "0aa29f976380f52b",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod1": {
-      "updatedAt": "2026-12-25T17:43:15.490Z",
-      "version": "d9b8a022accf932b",
+      "updatedAt": "2026-12-25T17:54:05.120Z",
+      "version": "999f052a0e20b880",
       "dateSource": "asset-update"
     },
     "oude-turfmarkt-139.lod2": {
-      "updatedAt": "2026-12-25T17:43:15.490Z",
-      "version": "48982238f3ba3c7e",
+      "updatedAt": "2026-12-25T18:12:18.600Z",
+      "version": "f259a17f0105affd",
       "dateSource": "asset-update"
     },
     "oude-waal-13-16": {
@@ -17557,18 +17557,18 @@
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum": {
-      "updatedAt": "2026-12-23T04:27:21.500Z",
-      "version": "76ba707b482b53d0",
+      "updatedAt": "2026-12-25T17:57:28.280Z",
+      "version": "50f74c29acf8cf1d",
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum.lod1": {
-      "updatedAt": "2026-12-23T04:31:16.904Z",
-      "version": "d4f173783943344e",
+      "updatedAt": "2026-12-25T17:57:39.764Z",
+      "version": "c0abf46b8c8cda92",
       "dateSource": "asset-update"
     },
     "sint-nicolaaslyceum.lod2": {
-      "updatedAt": "2026-12-23T04:32:13.572Z",
-      "version": "f9fdf22912d8fa85",
+      "updatedAt": "2026-12-25T17:57:44.672Z",
+      "version": "5490cbd850348d99",
       "dateSource": "asset-update"
     },
     "sint-olofskapel": {
@@ -18702,18 +18702,18 @@
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid": {
-      "updatedAt": "2026-12-23T03:08:51.476Z",
-      "version": "99730d2f0fc89c08",
+      "updatedAt": "2026-12-25T17:43:12.448Z",
+      "version": "1645bcf54e9e2798",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid.lod1": {
-      "updatedAt": "2026-12-23T03:11:11.124Z",
-      "version": "dac113842b0a1261",
+      "updatedAt": "2026-12-25T17:46:40.064Z",
+      "version": "9671ede55a555cff",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid.lod2": {
-      "updatedAt": "2026-12-23T04:08:19.656Z",
-      "version": "39d27b8e4b6ae1d5",
+      "updatedAt": "2026-12-25T17:47:01.048Z",
+      "version": "b715d7c809399683",
       "dateSource": "asset-update"
     },
     "stuyt-israelskade-noord": {
@@ -20897,18 +20897,18 @@
       "dateSource": "asset-update"
     },
     "wittenburgergracht-5-71": {
-      "updatedAt": "2026-12-23T06:08:00.421Z",
-      "version": "48ddd7dec5fd63f9",
+      "updatedAt": "2026-12-25T17:44:05.348Z",
+      "version": "0c1400080f9a1113",
       "dateSource": "asset-update"
     },
     "wittenburgergracht-5-71.lod1": {
-      "updatedAt": "2026-12-23T06:10:15.601Z",
-      "version": "31d6de2e19a38b30",
+      "updatedAt": "2026-12-25T17:46:40.204Z",
+      "version": "dab2202a522d1057",
       "dateSource": "asset-update"
     },
     "wittenburgergracht-5-71.lod2": {
-      "updatedAt": "2026-12-23T06:10:44.293Z",
-      "version": "58ca4e26a7945125",
+      "updatedAt": "2026-12-25T17:47:02.436Z",
+      "version": "f22e8354e5baea03",
       "dateSource": "asset-update"
     },
     "wolkenkrabber": {

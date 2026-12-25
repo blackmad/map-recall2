@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Flat black doorways get their doors (2026-12-25)
+
+- David: "something looks wrong with this door" (Allard Pierson, south door) and "also black windows at the bottom of both?".
+  Cause: builders cut an opening, gave it a `dark` back and stopped there. From the bike that is a hole in the wall.
+- Oude Turfmarkt 127-149 rebuilt from the street photos: all doors (`street-door-kit.ts`: `streetDoor` with leaves, panels, glass,
+  fanlight and handle, `cellarLight` with bars or a lattice, `stoep` with flights and railings), St. Bernardus on its nine measured
+  axes with the grey base, and the five canal houses on measured windows. A carriage gate at no. 147 does not exist in any photo
+  and is gone. The 3DBAG mass behind these fronts now stands 0.65 m back, so deep doors have room.
+- `flatDarkPatches.ts` finds upright, near-black patches at street level with nothing on them. Over the 1,558 hand-made models:
+  about 2,700 doorway-sized ones in 459 models and 1,170 basement-sized ones in 151 (`flat-doors-report.ts`, 45 s in four parts).
+  A sample of 40 drawn at random: about nine in ten doorways are real, half of the basement windows (the rest are hulls, plinths).
+- `dressFlatDoors.ts` adds leaves, handles, rails or bars to such patches at export, for listed models only; every patch of a
+  listed model was looked at beside a street photo first. Eight are listed; the other models still have to be looked at.
+- Roeterseiland's entrance stays a dark glazed opening: its own centre strip would end up behind added rails.
 ## Six buildings that had only a rule-made kit are real models (2026-12-25)
 
 - **Question (David):** "landmark kits [...] should we make those all real models?" Counted: 548 buildings carry a rule-made tower, dome, hall or roof; 156 also have

@@ -72773,6 +72773,9 @@
       "frame": "#e2ded0",
       "bronze": "#3a2f2a",
       "glass": "#56707e",
+      "blue": "#262e2b",
+      "sandstone": "#46524d",
+      "iron": "#23272a",
       "dark": "#2c2e31"
     },
     "attribution": {

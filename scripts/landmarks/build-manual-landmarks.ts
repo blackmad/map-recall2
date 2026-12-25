@@ -573,6 +573,7 @@ import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
 import {buildStadhuis} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
+import {DRESSED_DOORS, dressFlatDoors, panelHex} from './dressFlatDoors';
 import {SET_IN_BITS, SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
 import {buildKleineKomedie} from './kleine-komedie-builder';
@@ -1403,6 +1404,13 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
    console.log(id,'setIn',JSON.stringify(await setInPartsGated(parts,slotOf,SET_IN_IDS.get(id)!,gate)));}
  // Doors a street photo shows where the builder drew none (photo-doors.ts, `<id>-doors.json`; none: unchanged). After the set-in pass, whose cut walls they close.
  if(snap){const doors=addPhotoDoors(process.cwd(),spec as never,parts);if(doors){const {at,...counts}=doors;console.log(id,'doors',JSON.stringify(counts));if(process.env.DOORS_AT)fs.appendFileSync(process.env.DOORS_AT,JSON.stringify({id,at})+'\n');}}
+ // Doorways the builder left as one flat dark patch get their leaves, handles and glass (dressFlatDoors.ts; listed ids only, others unchanged).
+ if(snap&&DRESSED_DOORS[id]){
+  const own=parts.filter(p=>!p.label).map(p=>{const hex=p.hex??spec.materialOverrides?.[p.c]??palette[p.c],tag=slotTagFor(id,p.c);return {g:p.g,hex,name:p.named??p.c,unlit:p.unlit,slot:p.named==='door'?'door':p.hex?undefined:(tag?tagExtras(inferredSlotExtras(p.c,hex),tag):inferredSlotExtras(p.c,hex)).materialSlot};});
+  const dressed=dressFlatDoors(id,own);
+  for(const d of dressed)parts.push(d.kind==='glass'?{g:d.g,c:'glass'}:{g:d.g,c:'dark',hex:d.kind==='metal'?'#b7b2a4':d.kind==='rail'?'#5d6467':d.kind==='bar'?d.leaf:panelHex(d.leaf)}); // plain paint: a panel is part of its leaf, not an opening of its own in a wall
+  console.log(id,'dressed doors',dressed.length,'pieces');
+ }
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
   if(!Object.hasOwn(palette,name)||!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid ${id} material override: ${name}`);
  }
