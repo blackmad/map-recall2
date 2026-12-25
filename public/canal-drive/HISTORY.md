@@ -6,7 +6,7 @@
   (Kraaiennest, 21,800). Fourteen of the 392 are done. Every side measured on panoramas laid flat, roofs on the national height scan, plans on the register.
 - **Twelve wrong kits:** the street photos of the 71 non-school kits in the list that have one were looked at. Five "churches" (Javastraat 116-120, Beulingstraat 11, Waterschapstraat 1,
   Krimpertplein, Kamerpalmhof) and seven "halls" (among them Weesperzijde 110, Jan van Galenstraat 400 and Cliffordstraat 36-38) are ordinary houses, shops or offices. The register only says that people
-  gather there. They are in `src/canalRecall/kitTypeOverrides.ts` and draw as the building they are, shops included.
+  gather there. They are in `src/canalRecall/kitTypeOverrides.ts` and draw as the building they are.
 - **Eight-sided towers:** build them with the same turn as the building; 1.3 degrees off is enough for a slit window to sink into the wall. A thick roof plate whose edge
   lies in the wall flickers and leaves the whole wall outline open; a flat sheet that shares the wall's top corners does neither.
 - **Two birds in lines:** the relief on De Verbinding is one list of lines read off a flat photo, drawn twice in mirror image as thin bars. The panels under its vaults sit 14 cm

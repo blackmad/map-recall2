@@ -3,6 +3,118 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Three churches and a mosque get their real shape",
+      "text": "De Bron on the Middenweg has its three arched doors and square tower, and the white church of Schellingwoude its wooden steeple with clocks. De Verbinding in Slotermeer stands under three round roofs with two big orange birds over the entrance, and the Taibah mosque in Zuidoost has its four minarets and brown domes. They were brick boxes with dark strips for windows.",
+      "where": [
+        4.9797,
+        52.3161
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-taibah-mosque-before.jpg",
+          "alt": "A brown brick box without windows",
+          "caption": "Taibah mosque, Kraaiennest — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.2,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-taibah-mosque-after.jpg",
+          "alt": "A white mosque with minarets, domes and pointed windows",
+          "caption": "Taibah mosque, Kraaiennest — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-de-verbinding-before.jpg",
+          "alt": "A brown office block with rows of windows",
+          "caption": "De Verbinding, Louis Couperusstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.67,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-de-verbinding-after.jpg",
+          "alt": "A church hall with brick panels in a white frame and two orange birds over the door",
+          "caption": "De Verbinding, Louis Couperusstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-de-bron-before.jpg",
+          "alt": "A dark brick wall with three tall blind strips",
+          "caption": "De Bron, Middenweg — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0,
+              0.61,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-de-bron-after.jpg",
+          "alt": "A brick church front with three arched red doors on steps",
+          "caption": "De Bron, Middenweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-schellingwouderkerk-before.jpg",
+          "alt": "A sand-coloured church without a tower",
+          "caption": "Schellingwouderkerk — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.08,
+              0.33,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-schellingwouderkerk-after.jpg",
+          "alt": "A white church with a small clock tower",
+          "caption": "Schellingwouderkerk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Twelve houses are no longer drawn as a church",
+      "text": "Twelve ordinary houses, shops and offices, such as Javastraat 116 to 120 and Weesperzijde 110, stood there as a church or hall with hardly a window. They have their own fronts with doors and windows again.",
+      "where": [
+        4.9371,
+        52.3636
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-javastraat-116-before.jpg",
+          "alt": "A pale brick wall with two dark holes between the shops",
+          "caption": "Javastraat 116 to 120 — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.33,
+              0.19,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-javastraat-116-after.jpg",
+          "alt": "A brick house front with windows and a door",
+          "caption": "Javastraat 116 to 120 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Haarlemmerweg blocks opposite the Westerpark get their real fronts",
       "text": "Numbers 63 to 109 are now modelled from street photos. The block from 1983 has windows round its corners, glass stairwells between the brick fronts and half-round balconies with red rails. The block from 1992 has slanted glass bays, a tall strip of stair windows at every entrance, red-brown brick at the foot and the top, and round parapets round the corner. Nine buildings had generated fronts without doors.",
       "where": [
