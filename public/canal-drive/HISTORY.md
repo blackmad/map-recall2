@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Trees, street furniture and the coverage page in tile bundles (2026-12-25)
+
+- **Why:** with the street tiles packed the site stood at 18,996 of the 20,000 files its host takes, and the pull requests waiting that day add about 1,500. It is about 17,850 now.
+- The single tiles stay in the repository, since some thirty builders and audits read them, but not on the site. The game reads bundles made from them (`tileBundles.ts`; `npm run tiles:bundle`):
+  two by two for trees and furniture (898 files to 285), four by four for the coverage page (272 to 30). A bundle holds a line per tile, so a tile that arrives still costs one tile's parse.
+- **After any script that writes one of those sets, or a merge that touches one:** `npm run tiles:bundle`. `check:tile-bundles`, in the gate, fails when they differ.
+- `roads-v1/cells` (version 2) is off the site too: the game reads `cells-v3`, so `?roadSlivers=0` finds no surveyed roads on the live site.
+- Next candidates if it fills up again: `planting-v1` (715), `overview-tiles-v1` (816), `elevation-v1` (607), `ridge-axes` (261).
+- The What's New note about going back to the older shop interiors is gone: that change was undone the same day.
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

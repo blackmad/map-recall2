@@ -179,35 +179,6 @@
       ]
     },
     {
-      "date": "2026-12-25",
-      "title": "The older shop interiors are back for now",
-      "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
-      "where": [
-        4.891486,
-        52.374776
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-older-interiors-bikes-before.jpg",
-          "alt": "The same shop, brightly lit: red bikes in the window, wheels and tools on an orange wall, the shop seen through its glass door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
-          "guard": {
-            "target": [
-              0.38,
-              0.37,
-              0.33,
-              0.21
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-older-interiors-bikes-after.jpg",
-          "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-24",
       "title": "No two houseboats alike",
       "text": "You asked for more realistic, varied houseboats. Every boat was one box with one flat roof. Now each has its own cabins, heights and roof, measured from the city's height map: upper floors, roof terraces, tiled roofs, and wheelhouses where they really stand. Walls are boards, metal, brick or panels, with five kinds of windows. All 2,857 houseboats changed. 2,573 are measured; the other 284 borrow the shape of a similar boat.",

@@ -75,6 +75,7 @@ export const CORE_CHECKS = [
   'check:enamel-css',
   'check:bundles-fresh',
   'check:site-files',
+  'check:tile-bundles',
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
