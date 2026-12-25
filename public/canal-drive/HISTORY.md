@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Bikes square to the wall at bike shops (2026-12-25)
+
+- The pavement before a bike shop was guessed: the distance to the nearest street centre line less 1.5 m. A cycle path beside the pavement has its own centre
+  line, so bikes stood at a slant, side-on or not at all where there was room (Rijken Tweewielers, Bos en Lommer: 2.0 m guessed, 3 m on the map).
+- It is measured now, from the wall to the first cycle path, road, parking place or green on the city's map (`bikeRoom.ts`;
+  `scripts/retail-ground/build-bike-room.ts` writes a row per wall into shop-templates.json `bikeRoom`: 262 of 290 buildings; the others keep the guess).
+- 23 buildings got bikes square to a wall where they had none, a slanted or a side-on one. At 10 the pavement is narrower than guessed, and the bikes, which
+  stuck out over the kerb, slant now. A bike may stand 5 cm from the kerb (was 20) before it has to turn.
+
 ## Shop fronts as wide as their houses (2026-12-25)
 
 David on two What's New pictures (Kinkerstraat 21, Haarlemmerdijk 31-33): "why are these so narrow in the bay?" The live

@@ -46,7 +46,7 @@ export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
   // out of the pui.
   bike: {
     outside: [
-      { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.1, stand: 'hoops', max: 2, minDepthM: 1.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3, kerbM: 0.2 } },
+      { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.1, stand: 'hoops', max: 2, minDepthM: 1.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3, kerbM: 0.05 } },
       { props: [{ prop: 'bike', weight: 1 }], pitchM: 1.3, y: 0.47, yAlt: 0.12, yawJitter: 0.07, max: 1, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 1.5 },
     ],
     inside: [
