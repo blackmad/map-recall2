@@ -226,10 +226,16 @@ Free for Antigravity:
     14 with no intent), 26 block faces, 530 in 431 hand-made models. The hand-made ones wait for David's yes on the plan
     (groups: ordinary shop floor, careful opening, inside a landmark, own interior; Stedelijk pilot).
 
-11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses"): 733 pands at first count;
-    per-house slots done. Left: 42 block-face models (kit-retail), about 230 hand-made models (hand-block-kit retailBay
-    widths and other builders), each from the photo reading of shop glass and stair doors
-    (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
+11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses" and "Shop glass as wide as
+    the photo's"): 733 pands at first count, but on the first 213 photo readings only about 3 in 10 have more glass in the
+    photo than the model; the rest really are that narrow. Per-house slots, Haarlemmerdijk, Overtoom, Ferdinand Bolstraat,
+    Kinkerstraat and Haarlemmerstraat done (photo glass covered 64 % -> 77 %). Left: 22 block-face fronts (kit-retail:
+    Ceintuurbaan 105-153, Utrechtsestraat 48-76, Damrak 21-27), Kinkerstraat 1-29 / 173 faces with no bay, Kinkerstraat 32,
+    and the other 520 readings as the sign-reading thread delivers them
+    (/mnt/project-files/sign-reading/answers/narrow-fronts.json; compare with
+    /mnt/project-files/retail-bays/narrow-fronts-20261225/photo-vs-bays.py, being ported to typed code). Then make the
+    coverage a gate that may only rise. The script reads bays about 0.35 m off the model anchor, so a correct bay can
+    score below 100 %.
 
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
