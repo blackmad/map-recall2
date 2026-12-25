@@ -7,11 +7,12 @@ import { ACC, ACC2, backPanel, COL, FIX, GLOW, type Module } from '../common.js'
 import { SIGN, type Sign } from '../labels.js';
 import { dice, KitMesh, paint, type Lod, type Paint, type V3 } from '../mesh.js';
 import { block, product as p, stock } from '../stock.js';
+import { baguette, scanned, tinLoaf, type CrustName } from '../bread.js';
 import { DARK } from '../pieces.js';
 import { crate, type Row } from './grocer.js';
 
 const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `super-${id}`, trade: 'super', w, d, h, at, build });
-const TICKET = paint('#f3f1ea'), COOL = paint('#eef6f8', { glow: true }), FRAME = paint('#26282a'), WOOD = paint('#9c7248'), WOOD_DARK = paint('#7f5a37'), BOARD = paint(COL.dark);
+const TICKET = paint('#f3f1ea'), COOL = paint('#eef6f8', { glow: true }), FRAME = paint('#26282a'), WOOD = paint('#9c7248'), WOOD_DARK = paint('#7f5a37'), OAK = paint('#c39a68'), BOARD = paint(COL.dark);
 
 /** What stands on each shelf, bottom first; a name's packs stand side by side. */
 const BEER: Row[] = [
@@ -72,17 +73,30 @@ const run = (id: string, a: Row[], b: Row[]): Module => mod(id, 'floor', 0.84, 1
   }
   m.box(-0.03, 0.03, 0, 1.2, 1.4, 1.75, FRAME, { skip: '-z' }); return m;
 });
-/** Loaves on slanted wooden shelves, the bakery corner of the shop. */
+/** The bakery corner: baguettes over floor loaves over sliced tin loaves on shelves that lean to the shop, rolls and croissants in bins below. */
 const bread = mod('bread', 'wall', 1.2, 0.6, 2.3, lod => {
-  const m = new KitMesh(lod), roll = dice(3), CRUST = ['#b9742f', '#c98a42', '#a35f28', '#d6a35c'].map(c => paint(c)), one = new KitMesh(1);
-  backPanel(m, 1.2, 2.3, WOOD_DARK); m.box(-0.6, 0.6, 0.02, 0.58, 0, 0.5, WOOD, { skip: '-y-z' });
-  for (let r = 0; r < 4; r++) {
-    const z = 0.52 + r * 0.38, d = 0.54 - r * 0.05, big = r % 2 === 0, n = lod === 2 ? 0 : big ? 6 : 9, rows = lod === 0 ? 2 : 1;
-    m.box(-0.6, 0.6, 0.02, d, z - 0.03, z, WOOD, { skip: '-y' }); m.rect([0.6, d + 0.004, z - 0.02], [-1.2, 0, 0], [0, 0, 0.07], FIX, 9);
-    if (!n) m.box(-0.57, 0.57, 0.1, d - 0.02, z, z + 0.14, CRUST[r], { skip: '-y-z' });
-    for (let k = 0; k < rows; k++) for (let i = 0; i < n; i++) one.ball(-0.57 + (i + 0.5) * 1.14 / n, d - 0.13 - k * 0.2, z + 0.075, 0.09, CRUST[Math.floor(roll() * 4)], { sx: (big ? 0.095 : 0.062) / 0.09, sy: big ? 1.35 : 0.8, sz: big ? 0.95 : 0.72 });
+  const m = new KitMesh(lod), at = dice(3), kinds: CrustName[] = ['golden', 'white', 'dark', 'golden', 'white', 'golden'];
+  const one = (draw: (q: KitMesh) => void): KitMesh => { const q = new KitMesh(lod); draw(q); return q; };
+  backPanel(m, 1.2, 2.3, OAK); m.box(-0.6, 0.6, 0.02, 0.56, 0, 0.42, WOOD, { skip: '-y-z' });
+  // Bins behind a low front: two of rolls, one of croissants, one of rolls with seed.
+  m.box(-0.6, 0.6, 0.55, 0.575, 0.42, 0.56, OAK, { skip: '-z' }); for (let i = 0; i <= 4; i++) m.box(-0.6 + i * 0.294, -0.576 + i * 0.294, 0.1, 0.55, 0.42, 0.6, OAK, { skip: '-z-y', step: 9 });
+  m.box(-0.58, 0.58, 0.08, 0.55, 0.42, 0.47, WOOD_DARK, { skip: '-y-z', step: 9 });
+  const buns = (['bun', 'seedRoll', 'croissant', 'whiteRoll'] as const).map(n => scanned(lod, n, 1));
+  for (let b = 0; b < 4; b++) for (let k = 0; k < [12, 9, 4][lod]; k++) {
+    const across = lod === 2 ? 2 : 3, x = -0.44 + b * 0.294 + (k % across - (across - 1) / 2) * (lod === 2 ? 0.13 : 0.085) + (at() - 0.5) * 0.012, back = Math.floor(k / across), y = 0.5 - back * 0.09;
+    m.add(buns[b], { at: [x, y, 0.47 + back * 0.022], yaw: b === 2 ? 0.4 + at() * 0.4 : at() * 6, s: b === 2 ? 0.85 : 0.95 });
   }
-  m.add(one); board(m, -0.6, 0.6, 0.6, 2.04, 2.3, SIGN.brood, BOARD, 0.56); return m;
+  // The shelves above: a board that leans forward, its lip, a lamp strip under it, and the bread on it.
+  const shelfOf = (z: number, d: number, lean: number, fill: (q: KitMesh) => void): void => {
+    const q = new KitMesh(lod); q.box(-0.6, 0.6, 0, d, -0.025, 0, OAK, { skip: '-y' }); q.box(-0.6, 0.6, d, d + 0.018, -0.03, 0.035, WOOD, { skip: '' });
+    if (lod < 2) for (let i = 0; i < 4; i++) q.box(-0.49 + i * 0.29, -0.4 + i * 0.29, d + 0.018, d + 0.022, -0.022, 0.026, TICKET, { skip: '-y' });
+    if (lod === 0) q.rect([-0.58, d - 0.05, -0.0265], [0, 0.02, 0], [1.16, 0, 0], GLOW, 9);
+    fill(q); m.add(q, { at: [0, 0.03, z], tilt: -lean });
+  };
+  shelfOf(0.93, 0.46, 0.22, q => { for (let i = 0; i < 7; i++) q.add(one(t => tinLoaf(t, kinds[i % 3 === 2 ? 2 : i % 2])), { at: [-0.492 + i * 0.164, 0.29, 0], yaw: (at() - 0.5) * 0.08 }); });
+  shelfOf(1.33, 0.4, 0.36, q => { for (let i = 0; i < 6; i++) q.add(scanned(lod, (['farmer', 'oat', 'poppy', 'farmer', 'sesame', 'oat'] as const)[i]), { at: [-0.49 + i * 0.196, 0.22, 0], yaw: (at() - 0.5) * 0.2 }); });
+  shelfOf(1.72, 0.34, 0.5, q => { const long = [one(t => baguette(t, 'golden')), one(t => baguette(t, 'white'))]; for (let r = 0; r < 4; r++) for (const x of [-0.292, 0.292]) q.add(long[(r + (x > 0 ? 1 : 0)) % 2], { at: [x + (at() - 0.5) * 0.02, 0.06 + r * 0.075, 0], yaw: Math.PI / 2 + (at() - 0.5) * 0.06 }); });
+  board(m, -0.6, 0.6, 0.6, 2.04, 2.3, SIGN.brood, BOARD, 0.56); return m;
 });
 /** Crates of fruit and greens in rising tiers against the wall. */
 const veg = mod('veg', 'wall', 1.2, 0.95, 2.3, lod => {
@@ -114,6 +128,8 @@ const PALLET = mod('pallet', 'window', 1.6, 0.8, 0.82, lod => {
 });
 
 type Fruit = 'banana' | 'ball';
+/** One apple or orange: eight sides, and no underside, which its neighbours hide. */
+const fruit = (m: KitMesh, x: number, y: number, z: number, r: number, c: Paint): void => { m.lathe(x, y, [[r * 0.86, z - r * 0.5], [r, z + r * 0.12], [r * 0.7, z + r * 0.74], [0, z + r * 0.94]], c, { seg: 8, cap1: false }); };
 /** A field of one fruit on the bank's slope between x0 and x1. */
 function field(m: KitMesh, x0: number, x1: number, kind: Fruit, c: Paint[], r: number, roll: () => number): void {
   const Y0 = 0.08, Y1 = 0.74, zAt = (y: number): number => 0.88 - (y - Y0) / (Y1 - Y0) * 0.36, pick = (): Paint => c[Math.floor(roll() * c.length)];
@@ -129,7 +145,7 @@ function field(m: KitMesh, x0: number, x1: number, kind: Fruit, c: Paint[], r: n
     }
   } else {
     const k = m.lod ? 1.8 : 1, nx = Math.max(2, Math.round((x1 - x0) / (r * 2 * k))), ny = Math.max(2, Math.round((Y1 - Y0) / (r * 1.8 * k)));
-    for (let b = 0; b < ny; b++) for (let a = 0; a < nx; a++) { const y = Y0 + (b + 0.5) / ny * (Y1 - Y0), x = x0 + (a + (b % 2 ? 0.7 : 0.3)) / nx * (x1 - x0); o.ball(x, y, zAt(y) + r * 0.35 + roll() * 0.012, r * k, pick()); }
+    for (let b = 0; b < ny; b++) for (let a = 0; a < nx; a++) { const y = Y0 + (b + 0.5) / ny * (Y1 - Y0), x = Math.min(x1 - r * k, Math.max(x0 + r * k, x0 + (a + (b % 2 ? 0.7 : 0.3)) / nx * (x1 - x0))); fruit(o, x, y, zAt(y) + r * 0.35 + roll() * 0.012, r * k, pick()); }
   }
   m.add(o);
 }

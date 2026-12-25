@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Scanned bread
+
+- **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.
+- "Baked goods" by Rigsters (CC BY 4.0, on `credits.html`): `scripts/room-kit/scan-bread.ts` puts each loaf's photo on its corners as colour, thins it to three levels and writes `breadScans.json`. The kit keeps its one
+  drawing per module without a texture. At 380 triangles a loaf still shows its flour and cuts; at 150, in a bakery's baskets, its crust.
+- The scan has no baguettes and no sliced tin loaves: `bread.ts` models those. The fruit at the supermarket's glass went from five sides to eight.
+
 ## 2026-12-25: Supermarkets that look like supermarkets
 
 - **Why:** David of the calmer Albert Heijn: "it's just a grocery store", with some thirty photos of real ones. The room was the corner shop's: pale shelves, low steps of packets at the glass.
