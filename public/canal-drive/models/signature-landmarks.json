@@ -496442,7 +496442,7 @@
       },
       "bagYear": 1990,
       "materialOverrides": {
-        "brick": "#a58d80",
+        "brick": "#a19389",
         "stone": "#dcdad2",
         "bronze": "#2b2d31",
         "slate": "#66625f",
@@ -496575,13 +496575,13 @@
       "bytes": 98656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "085d2dc654926c7e",
+        "sourceHash": "34fd39983369e856",
         "buildVersion": 2,
         "bytes": 37656,
         "triangles": 2220
       },
       "lod2": {
-        "sourceHash": "085d2dc654926c7e",
+        "sourceHash": "34fd39983369e856",
         "buildVersion": 6,
         "bytes": 18536,
         "triangles": 874

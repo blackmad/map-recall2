@@ -3909,7 +3909,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     green: {slot: 'paint', measured: '#31483d', why: 'dark green doors'},
   },
   'modern-onneslaan-97': {
-    brick: {slot: 'stone', measured: '#a58d80', why: 'pinkish stone panels'},
+    brick: {slot: 'stone', measured: '#a19389', why: 'pinkish stone panels'},
     stone: {slot: 'paint', measured: '#dcdad2', why: 'pale window frames, lines and gable trim'},
     bronze: {slot: 'paint', measured: '#2b2d31', why: 'black frames, doors and boards'},
     slate: {slot: 'slate', measured: '#66625f', why: 'flat roofs and slates'},

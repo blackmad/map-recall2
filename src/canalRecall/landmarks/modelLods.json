@@ -19471,12 +19471,12 @@
     }
   },
   "modern-onneslaan-97": {
-    "sourceHash": "085d2dc654926c7e",
+    "sourceHash": "34fd39983369e856",
     "buildVersion": 2,
     "bytes": 37656,
     "triangles": 2220,
     "lod2": {
-      "sourceHash": "085d2dc654926c7e",
+      "sourceHash": "34fd39983369e856",
       "buildVersion": 6,
       "bytes": 18536,
       "triangles": 874
