@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The National Monument stands on the Dam",
+      "text": "The round steps of the monument hung almost a metre over the square, with their shadow under them. They now stand on the paving, step by step. The name of the monument is at its foot too, and no longer on the paving in front of your wheel.",
+      "where": [
+        4.89369,
+        52.37282
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-monument-steps-before.jpg",
+          "alt": "A single high grey wall round the monument, with a shadow gap under it",
+          "caption": "The Dam, looking east — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-monument-steps-after.jpg",
+          "alt": "Low round steps that start on the paving and climb to the pillar",
+          "caption": "The Dam, looking east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The flower market sells flowers again",
       "text": "The stalls on the Singel were rows of red and yellow blocks on brick stubs. Now they are open shops with buckets of tulips, crates of bulbs, shelves of seed packets, hanging plants and awnings, and one roof carries painted house gables. From across the canal you see their flower prints along the water.",
       "where": [

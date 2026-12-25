@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Monuments stand on the ground round them (2026-12-25)
+
+- **Report:** David on the What's New picture of the National Monument on the Dam: "floating". The lowest step hung over the paving with its shadow under it.
+- **Cause:** a hand-built model stands on the lowest ground within 3 m of its middle. The height survey holds the monument's round steps as a mound of 1 m, so the
+  model stood on top of its own steps, 0.94 m over the square. `stage-model-bases.ts` left every monument over 6 m wide out ("a foot instead of walls" was for small ones).
+- **Fix:** a wide monument is measured along its edge (`landmarks/modelEdge.ts`) and comes down when half its edge hangs over 0.3 m, onto the
+  pavement, which is drawn 0.14 m over the survey (0.80 m down here). Of 15 wide ones two
+  move: this one, and the Holocaust Names Monument by 0.1 m, whose foot ended just over the pavement at one end.
+- **Its name** was printed on the paving 19 m before the pillar, where its map point lies. That name and two others (Slavernijmonument, Mama Baranka) now stand on
+  their monument (`labels/monumentLabelPoints.ts`); the other 15 modelled monuments with a name were within 5 m or, the Homomonument, among its parts.
+- **Why no check caught it:** `check:floating-parts` looks at a model alone and calls whatever touches its lowest 1.2 m grounded; it never sees the game's ground.
+  `check:hovering-models` lays every model's foot on that ground. 203 of 1,488 have daylight under some wall, all buildings, most between a street and a lower yard
+  or quay; the list may only shrink, and a monument may not be on it. Longer feet for buildings are in PR 687.
 ## The floating flower market, stall by stall (2026-12-23)
 
 The Bloemenmarkt was one stall copied sixteen times: a green and grey striped wall on the canal, coloured cubes on the street. `bloemenmarkt-stalls-builder.ts`

@@ -78,6 +78,7 @@ import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
 import { shopLabelsOn, signedByStorefront } from '../labels/labelPlan';
+import { landmarkLabelPoint } from '../labels/monumentLabelPoints';
 import { cameraFrame } from '../ownMap/mapCamera';
 import { fromLocal, toLocal, ORIGIN as LOCAL_ORIGIN, KX as LOCAL_KX, KY as LOCAL_KY } from '../ownMap/frame';
 import { placeAliases } from './placeNames';
@@ -2384,7 +2385,7 @@ export class OwnWorldView implements WorldViewOracles {
   /** Prominent extract landmarks as POI labels, and the neighbourhood boundaries as lines (vector-map.js setPlaces). */
   setPlaces(landmarks: any[], boundaries: any[]): void {
     this.placePois = (landmarks || []).filter(item => item.center && (item.manualPoi || item.nativeKitPoi || (item.prominenceScore || 0) >= 220))
-      .map(item => ({ id: String(item.id), text: item.name, aliases: placeAliases(item), kind: 'poi' as const, priority: 5000 + (item.prominenceScore || 0), lngLat: [item.center[1], item.center[0]] as [number, number], minZoom: 15, aerial: true }));
+      .map(item => ({ id: String(item.id), text: item.name, aliases: placeAliases(item), kind: 'poi' as const, priority: 5000 + (item.prominenceScore || 0), lngLat: landmarkLabelPoint(String(item.id), item.center), minZoom: 15, aerial: true }));
     this.pushPois();
     const lines: LngLatLine[] = [];
     for (const b of (boundaries || []).filter(item => item.kind === 'neighbourhood' && item.geometry)) {
