@@ -12,10 +12,11 @@ import fs from 'node:fs';
 import {RULER, type Cut} from './cutWall.ts';
 
 type Span = [number, number];
-interface Part {what: string; x: Span; y: Span; sure: number}
+/** Shops are read with a shorter list: no heights of the openings, no `sure`. */
+interface Part {what: string; x: Span; y?: Span; sure?: number}
 interface Sign {text: string; guess: string | null; x: Span; y: Span; [field: string]: unknown}
 interface Answer {kind: string; photo: string; signs: Sign[]; parts: Part[]; model: string}
-export interface Opening {what: string; x: Span; z: Span; sure: number}
+export interface Opening {what: string; x: Span; z?: Span; sure?: number}
 const r2 = (v: number) => +v.toFixed(2), sorted = ([p, q]: Span): Span => p <= q ? [p, q] : [q, p];
 
 /** A place on a picture as metres along the wall and above the street. The picture's height holds the ruler too. */
@@ -46,14 +47,14 @@ function main() {
   for (const l of fs.readFileSync(arg('answers'), 'utf8').split('\n')) {
     if (!l.endsWith('}')) continue;
     const answer = JSON.parse(l) as Answer, cut = cuts.get(answer.photo);
-    if (answer.kind !== 'front' || !cut) continue;
+    if (!['front', 'shop'].includes(answer.kind) || !cut) continue;
     const got = fronts.get(cut.of) ?? []; got.push({cut, answer}); fronts.set(cut.of, got);
   }
   const pieces = new Map<string, number>();
   for (const c of cuts.values()) pieces.set(c.of, (pieces.get(c.of) ?? 0) + 1);
   const whole = [...fronts].filter(([of, got]) => got.length === pieces.get(of));
   const records = whole.map(([front, got]) => {
-    const c = got[0].cut, openings = joined(got.map(({cut, answer}) => ({cut, openings: answer.parts.map(({what, x, y, sure}) => ({what, ...placeOf(cut, x, y), sure}))})));
+    const c = got[0].cut, openings = joined(got.map(({cut, answer}) => ({cut, openings: answer.parts.map(({what, x, y, sure}) => { const p = placeOf(cut, x, y ?? [0, 0]); return y ? {what, ...p, sure} : {what, x: p.x}; })})));
     const signs = got.flatMap(({cut, answer}) => { const [lo, hi] = own(cut); return answer.signs.map(({x, y, ...s}) => ({...s, ...placeOf(cut, x, y)})).filter(s => { const m = (s.x[0] + s.x[1]) / 2; return m >= lo && m < hi; }); });
     return {front, pand: c.pand, pano: c.pano, date: c.date, a: c.a, b: c.b, width: c.front, openings, signs, ...(openings.length ? {} : {blocked: true})};
   });

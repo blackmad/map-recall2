@@ -8,7 +8,9 @@ import {localFrame} from '../landmarks/frontPhoto.ts';
 const EYE = 2.44;
 export const RULER = 34;
 /** A picture: metres s0 to s1 along the wall from `a` (the viewer's left end) to `b`, up to `top`, `px` pixels a metre. */
-export interface Cut {key: string; of: string; pand: string; pano: string; date: string; s0: number; s1: number; front: number; top: number; px: number; a: Rd; b: Rd; out: number; aside: number}
+export interface Cut {key: string; of: string; pand: string; pano: string; date: string; s0: number; s1: number; front: number; top: number; px: number; a: Rd; b: Rd; out: number; aside: number;
+  /** Where the camera stood (longitude, latitude) and the panorama's address, so that a cut can be made again with no question to the city's service. */
+  cam?: [number, number]; image?: string}
 export const rdOf = (rec: any): Rd => lngLatToRd([rec.geometry.coordinates[0], rec.geometry.coordinates[1]]);
 const overlay = (w: number, h: number, edges: number[]) => {
   const t = edges.filter(x => x > 0 && x < w).map(x => `<path d="M${x} 0V${h}" stroke="#f00" stroke-width="3"/>`);
@@ -51,8 +53,8 @@ export async function cutPicture(img: Panorama, c: Rd, cut: Pick<Cut, 'a' | 'b' 
   const rgb = flat(img, W, H, cut.top, cut.px, i => { const s = cut.s0 + (i + 0.5) / cut.px; return [a[0] + u[0] * s - eye[0], -(a[1] + u[1] * s - eye[1])]; });
   return sharp(rgb, {raw: {width: W, height: H, channels: 3}}).extend({bottom: RULER, background: '#fff'}).composite([{input: overlay(W, H, [-cut.s0 * cut.px, (cut.front - cut.s0) * cut.px])}]).jpeg({quality: 90}).toBuffer();
 }
-/** The same picture again from its entry in cuts.json: the panorama comes from the archive on the SSD where there is one. */
+/** The same picture again from its entry in cuts.json: the panorama comes from the archive on the SSD where there is one, else from the web. */
 export async function recut(cut: Cut): Promise<Buffer> {
-  const rec = await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/${cut.pano}/?format=json`);
+  const rec = cut.cam && cut.image ? {pano_id: cut.pano, geometry: {coordinates: cut.cam}, _links: {equirectangular_full: {href: cut.image}}} : await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/${cut.pano}/?format=json`);
   return cutPicture(await panorama(rec, true), rdOf(rec), cut);
 }
