@@ -25,13 +25,16 @@ export const KINDS: Record<string, Kind> = {
   upright: { preset: 'Aspen Medium', leaf: 'ash', seeds: [71], wide: [0.196, 0.223], bark: [0.147, 0.12, 0.08] },
   birch: { preset: 'Aspen Medium', leaf: 'ash', seeds: [81], wide: [0.19, 0.209], bark: [0.687, 0.694, 0.558] },
 };
-/** Between EZ-Tree's own second and third level near, past the third far off: fewer, larger leaves. */
+/**
+ * How a skeleton is meshed. What a crown costs is the pixels its cards fill, seen or empty, so `cards` holds it to that many
+ * layers of cards over its outline: the leaf picture is a dense sprig (build-leaves.ts), and few of them close a crown.
+ */
 const DETAIL = {
-  near: { sectionStride: 4, segmentFactor: 0.5, leafStride: 3, leafScale: 1.65 },
-  far: { sectionStride: 12, segmentFactor: 0.25, leafStride: 6, leafScale: 2.6, billboard: 'single' },
+  near: { sectionStride: 6, segmentFactor: 0.4, leafScale: 1.9, cards: 3.4 },
+  far: { sectionStride: 12, segmentFactor: 0.25, leafScale: 2.9, cards: 2.4, billboard: 'single' },
 } as const;
-/** The far model carries this many of the thickest branches: the leaves hide the rest. */
-const FAR_BRANCHES = 36;
+/** The thickest branches that are drawn: the leaves hide the rest. */
+const BRANCHES = { near: 110, far: 30 } as const;
 type Lod = keyof typeof DETAIL;
 
 /** Every shape that is grown: `elm-0`, `elm-1`, ... */
@@ -45,9 +48,8 @@ export function grow(shape: string): Record<Lod, PlantMesh> {
   tree.options.copy(loadPreset(k.preset)); tree.options.seed = k.seeds[Number(at)]; tree.options.branch.radius[0] *= 0.6;
   // No levels: the skeleton alone, meshed below as we want it.
   tree.generateLODs([]);
-  const near = meshOf(tree, kind, 'near');
-  tree.skeleton.branches.sort((a, b) => b.baseRadius - a.baseRadius).splice(FAR_BRANCHES);
-  const both = { near, far: meshOf(tree, kind, 'far') };
+  tree.skeleton.branches.sort((a, b) => b.baseRadius - a.baseRadius);
+  const lod = (l: Lod) => { tree.skeleton.branches.splice(BRANCHES[l]); return meshOf(tree, kind, l); }, both = { near: lod('near'), far: lod('far') };
   grown.set(shape, both); return both;
 }
 
@@ -60,8 +62,24 @@ export function grownTree(key: string, lod: string): PlantMesh | null {
 /** The value nine in ten stay under. */
 const ninth = (n: number, at: (i: number) => number): number => Float32Array.from({ length: n }, (_, i) => at(i)).sort()[Math.floor(n * 0.9)];
 
+/** Every how manieth leaf is kept, so the cards fill `cards` times the crown's outline seen from the side. */
+function strideOf(tree: Tree, lod: Lod): number {
+  const { branches, leaves } = tree.createGeometry({ ...DETAIL[lod], leafStride: 1 }), at = leaves.attributes.position, index = leaves.index!, G = 48;
+  let area = 0, wide = 0, top = 0; for (let i = 0; i < at.count; i++) { wide = Math.max(wide, Math.abs(at.getX(i))); top = Math.max(top, at.getY(i)); }
+  const seen = new Uint8Array(G * G);
+  for (let j = 0; j < index.count; j += 3) {
+    const [a, b, c] = [0, 1, 2].map(k => index.getX(j + k));
+    area += Math.abs((at.getX(b) - at.getX(a)) * (at.getY(c) - at.getY(a)) - (at.getX(c) - at.getX(a)) * (at.getY(b) - at.getY(a))) / 2;
+    const x = (at.getX(a) + at.getX(b) + at.getX(c)) / 3, y = (at.getY(a) + at.getY(b) + at.getY(c)) / 3;
+    seen[Math.min(G - 1, Math.floor((x / wide + 1) / 2 * G)) + G * Math.max(0, Math.min(G - 1, Math.floor(y / top * G)))] = 1;
+  }
+  branches.dispose(); leaves.dispose();
+  const outline = seen.reduce((n, v) => n + v, 0) / (G * G) * 2 * wide * top;
+  return Math.max(1, Math.round(area / (DETAIL[lod].cards * outline)));
+}
+
 function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
-  const k = KINDS[kind], { branches, leaves } = tree.createGeometry(DETAIL[lod]), leaf = LEAF_CELL[k.leaf], wood = k.bark;
+  const k = KINDS[kind], { branches, leaves } = tree.createGeometry({ ...DETAIL[lod], leafStride: strideOf(tree, lod) }), leaf = LEAF_CELL[k.leaf], wood = k.bark;
   const at = leaves.attributes.position;
   let top = 0, low = Infinity; for (let i = 0; i < at.count; i++) { top = Math.max(top, at.getY(i)); low = Math.min(low, at.getY(i)); }
   low /= top;
