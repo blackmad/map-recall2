@@ -1,0 +1,55 @@
+measure | main 1f263f596 | c969921e8 | a0c863eb5 (80 cells, m2)
+blocked 47 46 46
+cut 56163 54239 54158
+deckless 81462 81184 81174
+gap 1164 1088 1089
+hanging 395 358 357
+hole 509 504 504
+mismatch 123531 122386 123238
+needle 21 21 21
+raised 1418 1452 1442
+red 153 158 158
+shard 7224 7049 7022
+steep 155434 153442 153354
+verge 103583 103583 103583
+
+fails: main 28, c969921e8 63, a0c863eb5 57
+New vs main:
+FAIL -10_-1 shard: 152, ceiling 149
+FAIL -10_-7 shard: 44, ceiling 38
+FAIL -1_-4 deckless: 686, ceiling 683
+FAIL -1_-4 gap: 13, ceiling 5
+FAIL -1_5 mismatch: 370, ceiling 365
+FAIL -1_5 shard: 76, ceiling 71
+FAIL -4_-4 shard: 190, ceiling 179
+FAIL -4_3 mismatch: 2919, ceiling 2912
+FAIL -5_-4 deckless: 861, ceiling 857
+FAIL -5_2 mismatch: 4493, ceiling 4483
+FAIL -9_-3 shard: 102, ceiling 93
+FAIL 1_-5 gap: 26, ceiling 19
+FAIL 1_2 gap: 21, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 1_4 shard: 112, ceiling 109
+FAIL 2_-8 shard: 127, ceiling 124
+FAIL 2_3 mismatch: 2666, ceiling 2585
+FAIL 2_3 raised: 116, ceiling 92
+FAIL 3_-10 mismatch: 52, ceiling 48
+FAIL 3_-10 shard: 37, ceiling 31
+FAIL 3_-5 mismatch: 920, ceiling 917
+FAIL 3_-6 gap: 10, ceiling 3
+FAIL 3_-6 mismatch: 13521, ceiling 13517
+FAIL 3_-6 shard: 322, ceiling 319
+FAIL 3_-7 gap: 10, ceiling 5
+FAIL 3_-7 mismatch: 10514, ceiling 10500
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 4_-8 mismatch: 140, ceiling 133
+FAIL 4_-8 shard: 107, ceiling 97
+FAIL 4_0 mismatch: 1031, ceiling 1027
+FAIL 4_0 shard: 59, ceiling 54
+FAIL 5_-8 mismatch: 164, ceiling 161
+FAIL 5_-9 shard: 21, ceiling 18
+FAIL 8_-5 gap: 5, ceiling 0
+FAIL 8_-8 steep: 890, ceiling 887
+Gone vs main:
+-10_-3 cut:;-1_5 hanging:;-6_2 hanging:;0_3 shard:;2_2 shard:;3_-1 cut:;4_-6 cut:;
