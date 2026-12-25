@@ -8507,7 +8507,7 @@
       "bounds": {
         "min": [
           -25.362600326538086,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -20.802837371826172
         ],
         "max": [
@@ -8521,7 +8521,7 @@
           4.903832029030724,
           52.367121119501086
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 332.6226308695519,
         "facadeBearingDegrees": 62.62263086955193,
         "scale": 1
@@ -58896,18 +58896,18 @@
         "depthMetres": 144.22797775268555,
         "depthCoverage": 1.1085932186985823
       },
-      "triangles": 38386,
-      "bytes": 494992,
+      "triangles": 38336,
+      "bytes": 493108,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3f6f4f86b0f9164e",
+        "sourceHash": "34319fcc89cd08ba",
         "buildVersion": 3,
-        "bytes": 329784,
-        "triangles": 23770,
+        "bytes": 328476,
+        "triangles": 23763,
         "far": true
       },
       "lod2": {
-        "sourceHash": "3f6f4f86b0f9164e",
+        "sourceHash": "34319fcc89cd08ba",
         "buildVersion": 6,
         "bytes": 19060,
         "triangles": 696,
@@ -90440,7 +90440,7 @@
       "bounds": {
         "min": [
           -45.10060501098633,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -57.707000732421875
         ],
         "max": [
@@ -90454,7 +90454,7 @@
           4.89614488,
           52.36945454
         ],
-        "altitudeMetres": -1.9073486612342094e-7,
+        "altitudeMetres": -1.9073486612342094e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -93284,7 +93284,7 @@
       "bounds": {
         "min": [
           -37.20706558227539,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -36.459075927734375
         ],
         "max": [
@@ -93298,7 +93298,7 @@
           4.89341787,
           52.36856306
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -310566,7 +310566,7 @@
       "bounds": {
         "min": [
           -57.08424758911133,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -42.134307861328125
         ],
         "max": [
@@ -310580,7 +310580,7 @@
           4.91789906,
           52.3703782
         ],
-        "altitudeMetres": -9.536743306171047e-8,
+        "altitudeMetres": -9.536743306171047e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
