@@ -87,6 +87,7 @@ import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamPasses, skirtSeams, type SeamEdge, SEAM_MAX_DZ_M } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
+import { closeGreenCracks } from './greenCracks.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
@@ -122,9 +123,9 @@ export type GroundLayer =
   /** Pavements by their register material (paving/applyLooks.ts, 2026-12-22): running-bond brick, 30 cm tiles. Written after the build; appended: layer ids stay. */
   | 'klinkerRun' | 'pavingTile'
   /** Stone setts and large concrete slabs, the same way. */
-  | 'pavingSett' | 'pavingSlab';
+  | 'pavingSett' | 'pavingSlab' | 'pavingPentagon';
 
-export const GROUND_LAYERS: readonly GroundLayer[] = ['land', 'park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'hedge', 'furniture', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard', 'water', 'quay', 'deckBody', 'deckTop', 'garden', 'ballast', 'track', 'bare', 'turf', 'clay', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab'];
+export const GROUND_LAYERS: readonly GroundLayer[] = ['land', 'park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'hedge', 'furniture', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard', 'water', 'quay', 'deckBody', 'deckTop', 'garden', 'ballast', 'track', 'bare', 'turf', 'clay', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab', 'pavingPentagon'];
 
 /** Transferable mesh arrays. Colours are sRGB 0..1 when present. */
 export interface PackedMesh { positions: Float32Array; normals: Float32Array; uvs: Float32Array; indices: Uint32Array; colors?: Float32Array; /** The paving's look per vertex (paving/looks.ts lookBytes). */ look?: Uint8Array }
@@ -152,7 +153,7 @@ export interface BuiltCell {
   tiles?: Partial<Record<GroundLayer, import('./cellTiles.js').CellTile[] | null>>;
   /** Source code per triangle per layer (sourceTrace.ts), only when tracing is on (diagnostics). */
   sources?: Partial<Record<GroundLayer, Uint8Array>>;
-  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Bike strips drawn as the street on the map's word (darkLanes.ts). */ greyLanes?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null; /** laneStrips.ts (`?laneStrips=1`): the cycle lane as strips. */ strips?: StripStats; /** stopIslands.ts (`?stopIslands=1`): tram-stop platforms raised. */ stopIslands?: StopIslandStats }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** ground-extras-v1 (groundExtras.ts): what the cell drew. */ extras?: GroundExtrasStats; /** G1 / G3 signs at the entries of roads closed to bikes. */ motorSigns?: number; /** Guardrail along them, metres. */ motorRailM?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats; /** seamTears.ts: seam edges that hung a skirt. */ seamSkirts?: number };
+  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Bike strips drawn as the street on the map's word (darkLanes.ts). */ greyLanes?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null; /** laneStrips.ts (`?laneStrips=1`): the cycle lane as strips. */ strips?: StripStats; /** stopIslands.ts (`?stopIslands=1`): tram-stop platforms raised. */ stopIslands?: StopIslandStats }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** ground-extras-v1 (groundExtras.ts): what the cell drew. */ extras?: GroundExtrasStats; /** G1 / G3 signs at the entries of roads closed to bikes. */ motorSigns?: number; /** Guardrail along them, metres. */ motorRailM?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats; /** seamTears.ts: seam edges that hung a skirt. */ seamSkirts?: number; /** greenCracks.ts: grooves between greens closed, metres of border and m². */ greenCracks?: { m: number; m2: number } };
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
@@ -183,6 +184,8 @@ export interface CellInput {
   drapeMiss?: boolean;
   /** The land in a narrow strip between two greens is kept, as grass (edgeSquares.ts, greenStrips.ts); default on, off: `?greenStrips=0`. */
   greenStrips?: boolean;
+  /** Narrow grooves between two greens closed (greenCracks.ts); default on, off: `?greenCracks=0`. */
+  greenCracks?: boolean;
   /** The land's water cut lifted inside the wet-ground rings (wetGroundEdges.ts liftLandInRings, lane fb-ground2-20261120, the Doelensluis 4c1344ce); default on, off: `?wetHoles=0`. */
   wetHoles?: boolean;
   /** Quay faces along the wet-ground rings' edges over open water; the OSM shore under a ring buried (wetGroundEdges.ts, lane fb-ground2-20261120, 4c1344ce); default on, off: `?wetFaces=0`. */
@@ -1411,6 +1414,8 @@ export function buildCell(input: CellInput): BuiltCell {
   if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
   // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
   const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
+  // Two greens that meet with a slit between them join up (greenCracks.ts), before the skirts, which would make it a ditch; near cells only.
+  const cracks = input.greenCracks !== false && lod === 0 && !touch && !input.bakedSurface ? closeGreenCracks(built, (x, y) => surface.height(x, y)) : null;
   const restBy = new Map<GroundLayer, SeamEdge[]>();
   // Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907): a piece standing over its neighbour
   // across a seam with no face between hangs a strip of its own material down to it, so no slit shows the sky.
@@ -1442,7 +1447,7 @@ export function buildCell(input: CellInput): BuiltCell {
     if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {
-      const laid = triangleSources(parts[layer]!, from[layer] ?? []), moved = bedsFrom?.get(layer), src = moved ? Uint8Array.from(moved, t => laid[t]) : laid, skirts = skirtsBy.get(layer);
+      const laid = triangleSources(parts[layer]!, from[layer] ?? []), moved = bedsFrom?.get(layer), bedded = moved ? Uint8Array.from(moved, t => laid[t]) : laid, joined = cracks?.from.get(layer), src = joined ? Uint8Array.from([...bedded, ...joined.map(t => bedded[t])]) : bedded, skirts = skirtsBy.get(layer);
       const hung = skirts ? Uint8Array.from([...src, ...skirts.flatMap(e => [src[e.tri], src[e.tri]])]) : src, rest = restBy.get(layer);
       sources[layer] = rest ? Uint8Array.from([...hung, ...rest.flatMap(e => [hung[e.tri], hung[e.tri]])]) : hung;
     }
@@ -1459,7 +1464,7 @@ export function buildCell(input: CellInput): BuiltCell {
   phase('pack');
   return {
     key, lod, detail, rect, layers: packed, mask: maskOut, ...(tracing ? { sources } : {}),
-    stats: { triangles, byLayer, ways: [...own].length, areas: areas.length, decks: input.decks.length, flatDecks: input.flatDecks.length, buildMs: Date.now() - t0, bytes, bridges, parks: parkStats ? { ...parkStats, fillCulled: parkFillCulled, landCulled } : null, pockets, greenLandCulled: greenCulled, greenCut, courtyardGreens, roads, phases, courtyards, ...(openGround ? { openGround } : {}), ...(extras ? { extras } : {}), ...(motorSigns ? { motorSigns } : {}), ...(motorRailM ? { motorRailM: Math.round(motorRailM) } : {}), ...(viaducts.length ? { viaducts } : {}), ...(railStats ? { rails: railStats } : {}), ...(portalClip.split ? { portalClip } : {}), ...(seamSkirts ? { seamSkirts } : {}) },
+    stats: { triangles, byLayer, ways: [...own].length, areas: areas.length, decks: input.decks.length, flatDecks: input.flatDecks.length, buildMs: Date.now() - t0, bytes, bridges, parks: parkStats ? { ...parkStats, fillCulled: parkFillCulled, landCulled } : null, pockets, greenLandCulled: greenCulled, greenCut, courtyardGreens, roads, phases, courtyards, ...(openGround ? { openGround } : {}), ...(extras ? { extras } : {}), ...(motorSigns ? { motorSigns } : {}), ...(motorRailM ? { motorRailM: Math.round(motorRailM) } : {}), ...(viaducts.length ? { viaducts } : {}), ...(railStats ? { rails: railStats } : {}), ...(portalClip.split ? { portalClip } : {}), ...(seamSkirts ? { seamSkirts } : {}), ...(cracks?.m ? { greenCracks: { m: cracks.m, m2: cracks.m2 } } : {}) },
   };
 }
 
@@ -1535,9 +1540,9 @@ export const COURTYARD_ROAD_M = 3;
 // made coincident faces (Carrascoplein +12 m2 z-fight) for no visible crack.
 const SEALED_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'turf', 'clay', 'cycle']);
 
-export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
+export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, pavingPentagon: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
 /** Mask channel that cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
-export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, turf: 1, clay: 1, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, klinkerRun: 1, pavingTile: 1, pavingSett: 1, pavingSlab: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };
+export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, turf: 1, clay: 1, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, klinkerRun: 1, pavingTile: 1, pavingSett: 1, pavingSlab: 1, pavingPentagon: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };
 
 /** Topmost first; within 2 cm the higher draw rank wins, as the polygon offsets make it on screen. */
 export function compareHits(p: { layer: GroundLayer; z: number }, q: { layer: GroundLayer; z: number }): number {

@@ -10,6 +10,10 @@
 // TOWN_M) the paved berms are the quays' and squares' raised strips, on the photos too, and so are the small verges
 // (TOWN_VERGE_MIN_M2).
 //
+// So does a footpath through grass whose edge is toothed by its own large tiles (toothed; lane weird-ground-20261225, David on
+// the Funenpark: "is the path really this ragged?"). It is: the aerial and street photos show five-sided tiles laid level into
+// the lawn there, and tooth-edged paths in the park at the Houthavens. The 14 cm rim made the true outline look like a tear.
+//
 // The rule needs a polygon's neighbours in other cells, so it runs over all cells at once, offline
 // (scripts/own-ground/build-flush-verges.ts), and is written into the cells: `f: 1` on the polygon, its kerbs taken out.
 // Pure and dependency-free.
@@ -25,6 +29,8 @@ export const TOWN_M = 15;
 const TOWN_CELL_DM = 50;
 /** In town a verge smaller than this is a planted bed in the pavement or by a crossing, and keeps its kerb. */
 export const TOWN_VERGE_MIN_M2 = 150;
+/** A path is toothed when its outline turns this many times right round, and this often per 10 m: a drawn curve turns once or twice in all. */
+export const TOOTHED_TURNS = 12, TOOTHED_TURNS_10M = 1.8;
 /** What is left of a kerb run beside a removed stretch is drawn from this length (dm). */
 const KERB_REST_MIN_DM = 3;
 /** A kerb segment that is no polygon's edge (merged slivers moved it) is judged by the polygons this far either side (dm). */
@@ -55,8 +61,18 @@ const inside = (rings: readonly P[][], x: number, y: number): boolean => {
   return c;
 };
 
+/** Is the outline (rings in decimetres) toothed by the tiles it is laid in? */
+export function toothed(rings: readonly (readonly P[])[]): boolean {
+  let turned = 0, along = 0;
+  for (const r of rings) for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length], c = r[(i + 2) % r.length], d = Math.abs(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(c[1] - b[1], c[0] - b[0]));
+    along += Math.hypot(b[0] - a[0], b[1] - a[1]) / 10; turned += Math.min(d, 2 * Math.PI - d) / (2 * Math.PI);
+  }
+  return turned >= TOOTHED_TURNS && turned / along * 10 >= TOOTHED_TURNS_10M;
+}
+
 export interface FlushStats {
-  verges: number; flushVerges: number; /** Paved pieces beside them drawn flush too, by class. */ flushBeside: Record<string, number>;
+  verges: number; flushVerges: number; /** Paved pieces beside them drawn flush too, by class. */ flushBeside: Record<string, number>; /** Footpaths laid level into the grass by their toothed edge, and the pieces between them. */ toothedPaths: number;
   /** Metres of kerb before and after, and those left against a flush polygon on the road's side (0 after a run). */
   kerbM: number; kerbAfterM: number; kerbOnFlushM: number;
   /** Metres where a flush polygon meets pavement level: a step without a kerb (the seam skirts close it, seamTears.ts). */
@@ -98,12 +114,12 @@ export function flushVerges(cells: readonly RoadCell[]): { cells: RoadCell[]; st
   const inTown = (rings: readonly P[][]) => along(rings.slice(0, 1), (i, j) => { for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) if (town.has(cellKey(i + a, j + b))) return true; return false; });
   const areaM2 = (rings: readonly P[][]) => rings.reduce((sum, r, n) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1]; return sum + (n ? -1 : 1) * Math.abs(a) / 200; }, 0);
   const flush = new Uint8Array(polys.length);
-  const stats: FlushStats = { verges: 0, flushVerges: 0, flushBeside: {}, kerbM: 0, kerbAfterM: 0, kerbOnFlushM: 0, stepM: 0 };
+  const stats: FlushStats = { verges: 0, flushVerges: 0, flushBeside: {}, toothedPaths: 0, kerbM: 0, kerbAfterM: 0, kerbOnFlushM: 0, stepM: 0 };
   /** The border with roads and with footways, and whether a flush polygon touches. */
   const border = (i: number) => {
     let road = 0, pavement = 0, beside = false;
     neighbours(i, (j, m) => { const c = polys[j].s.c; if (LOW.has(c)) road += m; else if (PAVEMENT.has(c)) pavement += m; if (flush[j]) beside = true; });
-    return { few: pavement < FLUSH_MAX_PAVEMENT * (road + pavement) || road + pavement === 0, beside };
+    return { road, few: pavement < FLUSH_MAX_PAVEMENT * (road + pavement) || road + pavement === 0, beside };
   };
   polys.forEach(({ s, rings }, i) => { if (s.c !== 'verge' || s.h !== 0) return; stats.verges++; if (s.p ? s.f === 1 : border(i).few && !(areaM2(rings) < TOWN_VERGE_MIN_M2 && inTown(rings))) { flush[i] = 1; stats.flushVerges++; } });
   // A part of a cut polygon (overhangs.ts) keeps the verdict of the whole: alone, its piece of border says something else.
@@ -111,6 +127,15 @@ export function flushVerges(cells: readonly RoadCell[]): { cells: RoadCell[]; st
   const beside: number[] = [];
   polys.forEach(({ s, rings }, i) => { if (!BESIDE.has(s.c) || s.h !== 0) return; if (s.p) { if (s.f) beside.push(i); return; } const b = border(i); if (b.few && b.beside && !inTown(rings)) beside.push(i); });
   for (const i of beside) { flush[i] = 1; stats.flushBeside[polys[i].s.c] = (stats.flushBeside[polys[i].s.c] ?? 0) + 1; }
+  // Toothed paths through grass, away from the roads; then the plain pieces between them.
+  const paths = new Set<number>(), whole = (i: number) => polys[i].rings.reduce((m, r) => m + r.reduce((n, p, a) => n + length(p, r[(a + 1) % r.length]), 0), 0);
+  /** The share of a piece's border along paving that is no such path: over FLUSH_MAX_PAVEMENT it is part of a square or a street. */
+  const paved = (i: number) => { let m = 0; neighbours(i, (j, d) => { if (polys[j].s.k !== 'grass' && !paths.has(j) && !toothed(polys[j].rings)) m += d; }); return m / whole(i); };
+  const free = ({ s }: { s: RoadSurface }, i: number) => s.h === 0 && s.c === 'foot' && s.k === 'paving' && border(i).road === 0;
+  polys.forEach((p, i) => { if (p.s.p ? p.s.c === 'foot' && p.s.f === 1 : free(p, i) && toothed(p.rings) && paved(i) <= FLUSH_MAX_PAVEMENT) paths.add(i); });
+  const joins: number[] = [];
+  polys.forEach((p, i) => { if (paths.has(i) || p.s.p || !free(p, i)) return; let n = 0; neighbours(i, j => { if (paths.has(j)) n++; }); if (n && paved(i) <= FLUSH_MAX_PAVEMENT) joins.push(i); });
+  for (const i of [...paths, ...joins]) { flush[i] = 1; stats.toothedPaths++; }
 
   // Polygons by 20 m squares, for the kerb segments that lie on no polygon's edge.
   const G = 200, grid = new Map<string, number[]>();
