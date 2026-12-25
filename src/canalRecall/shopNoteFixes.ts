@@ -200,10 +200,10 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'doner', word: 'BY MESEUUT', s: [4.839167, 52.378452, 4.839097, 52.378463] },
     ] },
   { note: 'big-stores-20261223o', place: 'Ferdinand Bolstraat 93', pand: P('012233666'), why: 'HEMA is lettered on the panoramas of 2025-09-29 and still listed at Ferdinand Bolstraat 93-93A (openingstijden.nl, December 2026)',
-    row: { template: 'hema', word: '@hema', at: [4.890978, 52.353616] },
+    row: { template: 'hema', word: '', at: [4.890978, 52.353616] },
     layout: [
-      { template: 'hema', word: '@hema', s: [4.890918, 52.353773, 4.891002, 52.353537] },
-      { template: 'hema', word: '@hema', s: [4.891002, 52.353537, 4.8911, 52.353551] },
+      { template: 'hema', word: '', s: [4.890918, 52.353773, 4.891002, 52.353537] },
+      { template: 'hema', word: '', s: [4.891002, 52.353537, 4.8911, 52.353551] },
     ] },
   { note: 'big-stores-20261223n', place: 'Nobelweg 27', pand: P('012075250'), why: 'Lidl is lettered on the panoramas of 2024-10-02 and 2025-06-20 and still listed at Nobelweg 27 (openingstijden.nl, December 2026)',
     row: { template: 'supermarket', word: '@lidl', at: [4.924244, 52.350827] },

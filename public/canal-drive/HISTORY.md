@@ -24,6 +24,8 @@
   its goods hung in the porch. `roomsOfSlots` leaves such entrances out of the span, for every shop in the city.
 - **An empty shop took its neighbour's goods.** A unit without a word counted as the building's own business, so an empty front beside a bakery drew the
   bakery again. A unit of type `vacant` never does now: it shows an empty room and TE HUUR.
+- **HEMA has no chain row.** It is a template of its own, so its units carry no word. Written as `@hema` the shop drew a clothes shop's goods and
+  counted as a chain in made-up colours (`check:brand-looks`).
 - **Blank wall count.** The lining behind a live shopfront counted as a blank wall. `findBlankWalls` skips a wall that is mostly such lining.
 - Inferred: the court side of the HEMA; windows behind trees on the car park side of the Bos en Lommerweg, the inside of the passage. Shops as lettered in
   June 2025.
