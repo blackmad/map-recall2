@@ -8,13 +8,15 @@
 import fs from 'node:fs';
 import {loadGlb} from '../../src/canalRecall/glbRaster/load';
 import {ratchet} from '../lib/ratchet';
+import {nameOnAwning} from '../../src/canalRecall/retailBays/nameOnAwning';
+import {modelAwnings} from '../awnings/models';
 import {nativeToLngLat} from '../landmarks/retail-bay-sidecar';
 import {barsThrough, boardHidden, hiddenAnywhere, signsOf, twiceNamed, type BayRect, type SignFault, type Tri, type V3} from './lettering';
 
 const KNOWN = 'scripts/shop-signs/known.json', LETTERS = /^(decal-|sign-label)/;
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const only = arg('id')?.split(','), [part, parts] = (arg('part') ?? '0/1').split('/').map(Number);
-type Entry = {id: string; modelUrl: string; surveyed?: {anchor: [number, number]}};
+type Entry = {id: string; modelUrl: string; surveyed?: {anchor: [number, number]}; materialOverrides?: Record<string, string>};
 const json = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const raw = json('src/canalRecall/landmarks/manualCatalogue.json') as Entry[] | Record<string, Entry[]>;
 const catalogue = Array.isArray(raw) ? raw : Object.values(raw).find(Array.isArray)!;
@@ -55,7 +57,13 @@ for (const [i, e] of catalogue.entries()) {
     if (s.high < 0.105 && s.centre[1] > 2 && s.wide > 0.5) fault(e.id, 'tiny', `${where}: too small to read`);
     if (twiceNamed(s, bays)) fault(e.id, 'double', `${where}: the live shop letters its name here too`);
   }
-  for (const q of own) { boards++; const share = boardHidden(q, solid); if (share > 0.3) fault(e.id, 'canopy', `live name board at ${q.a.map(v => v.toFixed(1)).join(', ')}, top ${q.y1.toFixed(2)} m: ${Math.round(share * 100)} % behind a canopy`); }
+  let cloth: Awaited<ReturnType<typeof modelAwnings>> | undefined;
+  for (const q of own) {
+    boards++; const share = boardHidden(q, solid); if (share <= 0.3) continue;
+    // scripts/retail-bays/build.ts hangs this name on the awning's own front edge
+    if (nameOnAwning(q, cloth ??= await modelAwnings(file, true), m => e.materialOverrides?.[m])) continue;
+    fault(e.id, 'canopy', `live name board at ${q.a.map(v => v.toFixed(1)).join(', ')}, top ${q.y1.toFixed(2)} m: ${Math.round(share * 100)} % behind a canopy`);
+  }
 }
 const kinds = Object.entries(now).reduce<Record<string, number>>((q, [k, v]) => { const f = k.split(' ')[1]; q[f] = (q[f] ?? 0) + v; return q; }, {});
 console.log(`${models} models, ${names} names, ${boards} live boards; faults ${JSON.stringify(kinds)}`);

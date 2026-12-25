@@ -15,8 +15,12 @@ import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalR
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
 import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
+import { nameOnAwning } from '../../src/canalRecall/retailBays/nameOnAwning.ts';
+import { mPerDegLng, M_PER_DEG_LAT } from '../../src/canalRecall/retailBays/frame.ts';
+import { nativeToEastNorth, type SurveyedSpec } from '../landmarks/native-east-north.ts';
+import { MODELS_DIR, modelAwnings } from '../awnings/models.ts';
 import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
-import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
+import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract, type SignSlot } from '../../src/canalRecall/retailBays/types.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const STAGING = path.join(ROOT, 'artifacts/retail-bays/retail-bays.json');
@@ -58,7 +62,8 @@ export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: 
   return best === undefined ? undefined : Math.round(best * 100) / 100;
 }
 
-export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
+export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(),
+  awningSign: (model: string, bay: Pick<RetailBay, 'a' | 'b' | 'y1'>) => SignSlot | undefined = () => undefined) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
   const refused: Record<string, string> = {}, problems: string[] = [];
   for (const sc of sidecars) {
@@ -76,7 +81,8 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
       const floorM = entry?.chunkPands || sc.model.startsWith('chunk-face-') ? rowFloorM(bay0.pandId) : undefined;
       const placed = { ...bay0, a: placedPoint(b0.a, writtenAt, placedAt), b: placedPoint(b0.b, writtenAt, placedAt) };
-      const bay: RetailBay = { ...placed, ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
+      const onCloth = bay0.signs?.main ? undefined : awningSign(sc.model, b0);
+      const bay: RetailBay = { ...placed, ...(onCloth ? { signs: { ...bay0.signs, main: onCloth } } : {}), ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
       (out.bays[bay.pandId] ??= []).push(bay);
@@ -113,9 +119,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const chunkAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/chunks.json').chunks as Array<{ id: string; instance: { anchor: [number, number] } }>).map(c => [c.id, c.instance.anchor] as const));
-  const { extract, refused, problems } = buildRetailBays(sidecars.filter(sc => !notDrawn.has(sc.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, recipeAnchors);
+  // Names that a model's own awning would hide go on that awning's edge (nameOnAwning.ts).
+  const surveyed = new Map((read('src/canalRecall/landmarks/manualCatalogue.json') as Array<SurveyedSpec & { materialOverrides?: Record<string, string> }>).filter(m => m.surveyed).map(m => [m.id, m])), cloths = new Map<string, Awaited<ReturnType<typeof modelAwnings>>>();
+  for (const sc of sidecars) if (surveyed.has(sc.model) && sc.bays.length) cloths.set(sc.model, await modelAwnings(path.join(MODELS_DIR, `${sc.model}.glb`), true));
+  const moved: string[] = [], awningSign: Parameters<typeof buildRetailBays>[7] = (model, bay) => {
+    const spec = surveyed.get(model), cloth = cloths.get(model); if (!spec || !cloth?.length) return undefined;
+    const [ex, nx] = nativeToEastNorth(spec, [1, 0]), [ez, nz] = nativeToEastNorth(spec, [0, 1]), det = ex * nz - ez * nx, [lng, lat] = spec.surveyed!.anchor;
+    const local = (p: readonly [number, number]): [number, number] => { const e = (p[0] - lng) * mPerDegLng(lat), n = (p[1] - lat) * M_PER_DEG_LAT; return [(e * nz - ez * n) / det, (ex * n - e * nx) / det]; };
+    const slot = nameOnAwning({ a: local(bay.a), b: local(bay.b), y1: bay.y1 }, cloth, m => spec.materialOverrides?.[m]);
+    if (slot) moved.push(`${model} ${slot.mount ?? 'board'} ${slot.y0}-${slot.y1}`);
+    return slot;
+  };
+  const { extract, refused, problems } = buildRetailBays(sidecars.filter(sc => !notDrawn.has(sc.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, recipeAnchors, awningSign);
   for (const id of notDrawn) if (sidecars.some(sc => sc.model === id)) refused[id] = 'not drawn in the game (a landmark shadows it, a hold keeps it out, or a block-face chunk took its pand)';
   console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
+  console.log(`names on a model's own awning: ${moved.length}`, moved);
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.
   const templates = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
   const live = new Set(Object.keys(templates.buildings).map(k => k.split('.').pop()!));

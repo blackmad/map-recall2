@@ -13002,12 +13002,12 @@
   }
  },
  "prins-hendrikkade-120-129": {
-  "sourceHash": "b14b79b07de7515f",
+  "sourceHash": "6a12d73b76aff555",
   "buildVersion": 2,
-  "bytes": 121804,
-  "triangles": 5859,
+  "bytes": 121972,
+  "triangles": 5861,
   "lod2": {
-   "sourceHash": "b14b79b07de7515f",
+   "sourceHash": "6a12d73b76aff555",
    "buildVersion": 6,
    "bytes": 18608,
    "triangles": 600,
@@ -13813,12 +13813,12 @@
   }
  },
  "haarlemmerdijk-90-102": {
-  "sourceHash": "a82045a4215918d1",
+  "sourceHash": "deccb4b0aff92894",
   "buildVersion": 2,
   "bytes": 57956,
-  "triangles": 2372,
+  "triangles": 2374,
   "lod2": {
-   "sourceHash": "a82045a4215918d1",
+   "sourceHash": "deccb4b0aff92894",
    "buildVersion": 6,
    "bytes": 15232,
    "triangles": 419,
@@ -14524,15 +14524,15 @@
   }
  },
  "willem-de-zwijgerlaan-17": {
-  "sourceHash": "e524f1f4f94d8e12",
+  "sourceHash": "4d3cb48029ffc0e9",
   "buildVersion": 2,
-  "bytes": 63680,
-  "triangles": 3155,
+  "bytes": 85684,
+  "triangles": 4785,
   "lod2": {
-   "sourceHash": "e524f1f4f94d8e12",
+   "sourceHash": "4d3cb48029ffc0e9",
    "buildVersion": 6,
-   "bytes": 14884,
-   "triangles": 500,
+   "bytes": 14268,
+   "triangles": 499,
    "cap": 500
   }
  },
@@ -20061,15 +20061,15 @@
   }
  },
  "vijzelgracht-1-11": {
-  "sourceHash": "83649d01b4bcdea6",
+  "sourceHash": "253b3baa9ac67358",
   "buildVersion": 2,
-  "bytes": 77480,
+  "bytes": 77472,
   "triangles": 3420,
   "lod2": {
-   "sourceHash": "83649d01b4bcdea6",
+   "sourceHash": "253b3baa9ac67358",
    "buildVersion": 6,
-   "bytes": 19952,
-   "triangles": 726
+   "bytes": 19660,
+   "triangles": 712
   }
  },
  "vijzelgracht-13-19": {

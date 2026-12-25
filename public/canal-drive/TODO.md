@@ -523,8 +523,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 
-- **33 live name boards behind an awning the model draws** (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): De Clercqstraat 8, six Overtoom rows 13,
-  Ferdinand Bolstraat 4, 8 on six other models. Put the name on the awning's front edge, or above it.
+- **Names behind a flat canopy (2026-12-25)**: `nameOnAwning.ts` moved 30 names to an awning's front edge. 14 still have a board that a canopy half covers (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): Overtoom 460-474, Admiraal de Ruijterweg 57-63, Loogman Maasstraat, Stadhouderskade 105-114 and four more.
+- **Low awnings on models**: `scripts/awnings/census.known.json` lists 103 low or overhanging sheets, most of them arches, boats and roofs; look through the real awnings beside a photo.
 - **Cornelis Schuytstraat 8-10**: the brasserie's one red awning is drawn 0.25 m lower on no. 8 than on no. 10 (`npm run check:row-steps -- --list`, the one step left; lower `scripts/row-levels/steps.json` when it is fixed).
 - **Jan Evertsenstraat 52-56**: the stair window on the row's end wall and the french windows on the quay side are not drawn.
 - **662 shop buildings still show painted shop windows beside a front** (`node --import tsx scripts/sign-line/census.ts --list`): a second business is registered on that wall but has no front of its own. Give it one from `shop-templates.json` units, then lower `scripts/sign-line/max.json`.

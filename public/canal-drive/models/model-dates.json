@@ -6687,13 +6687,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102": {
-      "updatedAt": "2026-12-23T01:11:21.847Z",
-      "version": "a82045a4215918d1",
+      "updatedAt": "2026-12-25T11:48:48.820Z",
+      "version": "deccb4b0aff92894",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102.lod1": {
-      "updatedAt": "2026-12-23T01:19:17.247Z",
-      "version": "ef38840bd3830fa3",
+      "updatedAt": "2026-12-25T12:29:17.001Z",
+      "version": "9c31f5c41d10e9ad",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102.lod2": {
@@ -16177,13 +16177,13 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129": {
-      "updatedAt": "2026-12-22T16:07:09.487Z",
-      "version": "b14b79b07de7515f",
+      "updatedAt": "2026-12-25T11:48:48.640Z",
+      "version": "6a12d73b76aff555",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129.lod1": {
-      "updatedAt": "2026-12-22T16:07:34.547Z",
-      "version": "410a8c84b772144a",
+      "updatedAt": "2026-12-25T12:29:16.873Z",
+      "version": "393a47e00d8ca309",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129.lod2": {
@@ -20432,8 +20432,8 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11": {
-      "updatedAt": "2026-12-25T11:05:35.388Z",
-      "version": "83649d01b4bcdea6",
+      "updatedAt": "2026-12-25T14:40:44.521Z",
+      "version": "253b3baa9ac67358",
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod1": {
@@ -21792,18 +21792,18 @@
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17": {
-      "updatedAt": "2026-12-23T00:47:57.176Z",
-      "version": "e524f1f4f94d8e12",
+      "updatedAt": "2026-12-25T12:57:51.017Z",
+      "version": "4d3cb48029ffc0e9",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17.lod1": {
-      "updatedAt": "2026-12-23T00:48:09.728Z",
-      "version": "7a41d71373399a3a",
+      "updatedAt": "2026-12-25T13:03:40.149Z",
+      "version": "a3a4761ef67debff",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17.lod2": {
-      "updatedAt": "2026-12-23T00:48:10.304Z",
-      "version": "16bb634664bac3a6",
+      "updatedAt": "2026-12-25T13:03:41.197Z",
+      "version": "eca9bad0a1a79390",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350": {

@@ -3,6 +3,74 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Awnings hang above your head, and show the shop's name",
+      "text": "Three in four shop awnings hung so low that you would walk into them. Every awning on a live shop now leaves 2.2 metres clear, and is rolled up where the shop is too low for one. Thirty shop names that were hidden behind an awning now hang on its front edge.",
+      "where": [
+        4.883606,
+        52.368886
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-awning-runstraat-before.jpg",
+          "alt": "A flower shop whose deep green awning covers the top of its window and door",
+          "caption": "Runstraat — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.28,
+              0.35,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-runstraat-after.jpg",
+          "alt": "The same shop with a shallow awning above a whole window and door",
+          "caption": "Runstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-clercqstraat-before.jpg",
+          "alt": "A shop name half cut off by a white awning",
+          "caption": "De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.3,
+              0.1,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-clercqstraat-after.jpg",
+          "alt": "The name FEST, whole, on the awning's front edge",
+          "caption": "De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "One purple building on the Willem de Zwijgerlaan",
+      "text": "The blue awning of the Himalaya supermarket seemed to stick out past its house. The house beside it was drawn wrong: it is all one purple brick building, now with its round bays, round tower, roof terraces and the shops beneath it.",
+      "where": [
+        4.86289,
+        52.37087
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-willem-de-zwijgerlaan-before.jpg",
+          "alt": "A red-brown block beside a narrow purple house with a blue awning",
+          "caption": "Willem de Zwijgerlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-willem-de-zwijgerlaan-after.jpg",
+          "alt": "One wide purple brick building with round bays above blue and green shops",
+          "caption": "Willem de Zwijgerlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "86 hand-built buildings stand at street height",
       "text": "Many hand-built buildings stood too deep, with doors and shop windows half under the pavement, because they followed the lower yard behind them. Others stood too high. They now follow the street in front, and their walls run down to the yard.",
       "where": [

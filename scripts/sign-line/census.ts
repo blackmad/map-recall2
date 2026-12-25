@@ -35,7 +35,9 @@ const by = (m: number, of: 'drawn' | 'painted') => new Set(recs.filter(r => off(
 const twoFronts = [...fronts].filter(([, z]) => z.size > 1).map(([id, z]) => `${id} ${[...z].join('/')}`);
 const uneven = new Set([...recs.filter(r => off(r.drawn, r.front) > STEP_M).map(r => r.id), ...twoFronts.map(t => t.split(' ')[0])]).size;
 // One tenant, one front (src/canalRecall/wholeFront.ts): buildings with painted shop windows left on a front's own wall.
-const split = new Set(recs.filter(r => r.onFront).map(r => r.id));
+// A house a hand-made model stands in for is not drawn from its tile: its shop is the model's bays.
+const modelled = new Set((JSON.parse(fs.readFileSync(path.join(ROOT, 'src/canalRecall/landmarks/manualCatalogue.json'), 'utf8')) as { suppressOsmIds?: string[] }[]).flatMap(m => m.suppressOsmIds ?? []));
+const split = new Set(recs.filter(r => r.onFront && !modelled.has(r.id.replace(/^[a-z]+:|:\d+$/g, ''))).map(r => r.id));
 const out = { tiles: tiles.length, shops: shops.size, windowsBesideFront: new Set(recs.map(r => r.id)).size, metresBesideFront: Math.round(recs.reduce((m, r) => m + r.lenM, 0)), paintedUneven: by(STEP_M, 'painted'), paintedOver10cm: by(0.1, 'painted'), paintedOver30cm: by(0.3, 'painted'), uneven, splitFronts: split.size, splitMetres: Math.round(recs.filter(r => r.onFront).reduce((m, r) => m + r.lenM, 0)), homesWallBuildings: homes.size };
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes('--list')) for (const id of split) console.log(`  split: ${id} ${recs.filter(r => r.id === id && r.onFront).map(r => r.lenM.toFixed(1)).join(' ')}`);
