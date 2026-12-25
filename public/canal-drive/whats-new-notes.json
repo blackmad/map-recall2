@@ -486,10 +486,10 @@
     {
       "date": "2026-12-25",
       "title": "Bread that looks like bread",
-      "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
+      "text": "The loaves in bakeries were brown lumps. Now you can tell a tiger loaf from a tin loaf, and see the ridges on a croissant and the flour on a baguette. Most are photo scans by makers who let anyone use them. Supermarkets and cafés have them too.",
       "images": [
         {
-          "src": "whats-new/2026-12-25-bread-bakery-before.jpg",
+          "src": "whats-new/2026-12-25-bread-crust-bakery-before.jpg",
           "alt": "A bakery with baskets of smooth brown loaves with pale bars across them",
           "caption": "A bakery — Before",
           "guard": {
@@ -502,9 +502,14 @@
           }
         },
         {
-          "src": "whats-new/2026-12-25-bread-bakery-after.jpg",
-          "alt": "The same baskets with floury round loaves, dark poppy-seed bread and crusty farmhouse loaves",
+          "src": "whats-new/2026-12-25-bread-crust-bakery-after.jpg",
+          "alt": "The same window with wicker baskets of rolls, baguettes, croissants, tin loaves and tiger bread on white linen",
           "caption": "A bakery — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bread-crust-supermarket.jpg",
+          "alt": "A supermarket's bread shelves with baguettes, tiger loaves, tin loaves and rolls",
+          "caption": "A supermarket's bread shelves"
         }
       ]
     },
