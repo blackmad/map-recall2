@@ -6,11 +6,11 @@ import {panelRects} from './street-door-kit';
  * Leaves for doorways a builder left as a flat dark patch (flatDarkPatches.ts): raised panels, a handle and the joint between
  * two leaves, or steel rails and long handles where the photo shows a glazed door; glass behind bars (`bars`) or pale bars alone (`grille`) for a basement window. Runs at export on the
  * models listed below, each of whose doorways was looked at beside a street photo first. `as` changes one patch, by its
- * position in the model (within half a metre); `window` is a shop or cellar window, `slats` a roller or garage door. `leave` is for a patch that really is dark and flat (an open
+ * position in the model (within half a metre), and `high` stops the leaves below an arch; `window` is a shop or cellar window, `slats` a roller or garage door. `leave` is for a patch that really is dark and flat (an open
  * passage, cladding); `open` for one still to be looked at, which stays in the count of flat-doors-report.ts.
  */
 type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
-export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number}>; framed?: boolean; slim?: boolean};
+export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // black doors with cross rails and a letter plate, all 19 of them (panoramas of 2022 and July 2025)
   'stuyt-hilligaert-zuid': {doors: 'panels', basements: 'bars'},
@@ -97,7 +97,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // ends of the step
   'felix-meritis': {doors: 'leave', basements: 'leave'},
   // models at the size limit: their face directions are stored in 8 bits (NORMAL8_IDS), which makes room
-  'magna-plaza': {framed: true, slim: true, doors: 'grille', basements: 'grille', as: [{at: [28.92, -10.68], look: 'glass'}, {at: [25.03, 1.97], look: 'open'}]}, // barred cellar windows
+  'magna-plaza': {framed: true, slim: true, doors: 'grille', basements: 'grille', as: [{at: [28.92, -10.68], look: 'glass', high: 2.6}, {at: [25.03, 1.97], look: 'glass', high: 2.6}]}, // barred cellar windows; the doors stop where their arch begins
   'raadhuisstraat-galerij': {doors: 'panels', basements: 'leave', as: [{at: [-54.45, -42.65], look: 'glass'}, {at: [-57.42, -30.06], look: 'glass'}, {at: [43.26, 17.74], look: 'glass'}]},
   'hugo-de-vries-laboratorium': {framed: true, doors: 'glass', basements: 'window'},
   'de-beurs-van-berlage': {framed: true, slim: true, doors: 'panels', basements: 'bars', as: [{at: [28.79, -55.31], look: 'leave'}]}, // barred cellar lights; the big arch is an open porch
@@ -308,7 +308,7 @@ export function dressFlatDoors(id: string, parts: readonly DressPart[], dress = 
   return flatDarkPatches(scene, true).flatMap(p => {
     if (process.env.DRESS_AT) console.log(id, p.kind, p.x, p.z, p.y, p.w, p.h, p.bearing);
     const own = dress.as?.find(a => Math.hypot(a.at[0] - p.x, a.at[1] - p.z) < 0.6);
-    return clearOfDetail(p, dressPatch(p, own?.look ?? (p.kind === 'door' ? dress.doors : dress.basements), own?.leaves, dress.framed, dress.slim), scene).map(piece => ({...piece, g: dress.slim ? slimmed(piece.g, piece.kind !== 'panel' && piece.kind !== 'glass') : piece.g, leaf: darkest}));
+    return clearOfDetail(p, dressPatch(own?.high ? {...p, h: own.high} : p, own?.look ?? (p.kind === 'door' ? dress.doors : dress.basements), own?.leaves, dress.framed, dress.slim), scene).map(piece => ({...piece, g: dress.slim ? slimmed(piece.g, piece.kind !== 'panel' && piece.kind !== 'glass') : piece.g, leaf: darkest}));
   });
 }
 

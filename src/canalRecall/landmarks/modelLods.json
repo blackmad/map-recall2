@@ -840,16 +840,16 @@
   }
  },
  "magna-plaza": {
-  "sourceHash": "e77c66a20a2eddfa",
+  "sourceHash": "f794417a799c4a7d",
   "buildVersion": 3,
-  "bytes": 263008,
-  "triangles": 16160,
+  "bytes": 263036,
+  "triangles": 16163,
   "far": true,
   "lod2": {
-   "sourceHash": "e77c66a20a2eddfa",
+   "sourceHash": "f794417a799c4a7d",
    "buildVersion": 6,
-   "bytes": 46004,
-   "triangles": 2356
+   "bytes": 46028,
+   "triangles": 2357
   }
  },
  "felix-meritis": {
