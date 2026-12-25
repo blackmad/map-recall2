@@ -1381,6 +1381,168 @@ David: "when I click a business, I want the info card to be info about the busin
 - **Spoilers:** on a ride with questions the address, Google Maps and OpenStreetMap follow the map labels' rule: only for a street already told or known,
   never the asked one. A delivery round never shows them.
 - **Outline:** one frame round the shop's front (`HighlightFocus.front`); the old highlight traced every window bar and washed the pavement.
+## Pieces hanging in open air: Frascati, Bloemgracht 121-129 and six more (2026-12-23)
+
+The floating-parts count (`check:floating-parts`, PR 601) lists 34 models. Bloemgracht 121-129 had its canal front drawn on a wall of the inner
+court, because the first model read its fronts off crops without checking which walls meet a street. `bloemgracht-121-129-builder.ts` now lays
+out the four that do: a black neck-gable house, Garage Bakker, Bloemstraat 146-150 and the workshop beside it. `frascati-builder.ts` does the
+same for the theatre's brick front on the Nes and its cream house on the canal. The court walls of both are inferred.
+
+The other four causes were small. Three models drew windows along a straight line between two corners while the outline steps back in between
+(fire station Pieter, the Luther Museum, the Tobacco Theater; the moved windows are now cut in by their `-wall-windows.json`); the Zuiderbad's flagpoles and the sign of the Dominicus Savio school ended above
+what carries them. The glass listed at Rinus Michelslaan 1 and the white floor at Podium Mozaiek are inside the buildings, where nobody sees them.
+
+In the game Frascati's creepers and posters came out as brick: the slot `accent`, meant for coloured brick courses, always took the brick layer.
+On about sixty models it holds gilded letters, flags, awnings, plants or enamel. `drawnSlot` (`materialSlots.ts`) keeps the layer for an accent
+whose name and colour are those of a brick and draws the others as paint. No model had to be rebuilt.
+
+## The Vondelpark pavilion from flattened photos (2026-12-23)
+
+`idfa-pavilion-builder.ts` replaces a sand-coloured box with invented arches. The park front, both sides and the towers are laid out on panoramas
+flattened onto the walls; the back is simpler, since no street photo sees it whole. The far-away version needs an error bound of its own (0.9 m in
+`LOD2_MAX_ERROR_M_BY_ID`): under the triangle cap the roof floated off the walls. Two house rows went to a lower cap to pay for its bytes.
+
+## The Athenaeum bookshop, and measured windows on 133 other blank landmarks (2026-12-23)
+
+844 plain walls were left in the count. The panorama nearest each one was flattened onto the wall's own plane, which gives window places to about
+0.2 m, and 726 of them could be read: 1,100 windows and doors went into 133 models through `<id>-wall-windows.json`, 145 walls are blank in the
+photo too (`blank-walls-confirmed.json`). The count fell from 2,544 to 2,287. A row can now give each window's measured centre (`at`) instead of an
+even spacing, and `setInOnly` leaves out a window its wall cannot be cut for: no new stickers. Cut models normally keep 16-bit corners, but 21 stay
+at 14 (`CUT_14BIT_IDS`): at 16 the rounding of their older windows changed and the sticker and openings checks read those as faults.
+
+The Athenaeum had one brick for five houses and invented arches. `athenaeum-builder.ts` draws each house from the same flattened photos: the 1904
+corner with its two gables and round corner, the Nieuwscentrum house, the spout gable of 1693, the low house beside it and the brown house on the
+east side. The walls round the yard are inferred.
+
+## The Timorplein school from flattened photos (2026-12-23)
+
+Looking for blank walls turned up StudioK's yard side without a window, and the other fronts were guesses: one window repeated,
+orange brick, gables loose on the roof. `timorplein-school-builder.ts` replaces that branch of `neighbourhood-venues-builders.ts`.
+Every front is laid out on panoramas projected onto the wall's own plane from the BAG outline, which gives window places to about
+0.2 m; heights are checked against 3DBAG. The walls round the courtyard are still inferred. The Elandsgracht police headquarters
+drew two rows of small portholes where the photo shows four rows of 0.9 m.
+
+## Rooseveltlaan, the Diamantbuurt and 30 other blocks have their missing windows and doors (2026-12-23)
+
+- **Cause 1, wall pieces left plain:** `wallInfo()` (`hand-block-kit.ts`) rebuilt only walls whose every corner stood at one of the two ends. 3DBAG puts
+  extra points along the top edge where roof pieces meet, so such a wall stayed plain shell, without its windows and front door. Points along a level top
+  no longer count. 14 blocks changed; every builder of the kit was run to find them.
+- The Rooseveltlaan's open stair was cut in two by a pier at the seam of two houses: its openings now run on (`across`).
+- **Cause 2, the Harmoniehof's faults in sister blocks:** the bay facets and the windows on seams (below) are now on by default in
+  `harmoniehof-flats-builder.ts`: the Diamantbuurt, Van Epen's, Vorkink's and Peters' blocks.
+- **Cause 3, openings a few centimetres out of their wall:** the kit dropped a door or window whole when its foot stood under the wall's foot (3DBAG's
+  uneven ground) or its top poked past the wall's top. `trimToWall()` now trims it: at most 0.5 m off the foot, 0.3 m off the top. 28 blocks changed.
+  Most of the 7,000 openings that fall away are courtyard templates that run on past their wall, and leave nothing blank.
+- **From photos:** 14 more blocks laid out by crop got `<id>-wall-windows.json`, and so did Blankenstraat 15, the houses at the Nassaukerk and Muiderkerk,
+  the Olympic Stadium's band over the entrance, the Van Gogh Museum's strip and Kinkerstraat 65-87. 9 walls were written down as really blank.
+- **Check repaired:** the sticker audit read some set-in windows as standing 0.16 m proud where a wall has both facings in one plane, by rounding
+  (`isBackOf()`, `windowGridAudit.ts`, tested). The limits only fell.
+- **Budgets:** diamantbuurt-amsteldijk 41,000 triangles, olympisch-stadion 515 KB. `diamantbuurt-granaatstraat` keeps the capped far copy.
+- **Not done:** Het Sieraad's bay, the ground glass of Rinus Michelslaan 1 and the Noorderparkbad: photographed windows there fail the openings check.
+
+## The bay windows of the Harmoniehof have glass (2026-12-22)
+
+- **Cause:** the builders gave no window to a wall piece under 1.9 m, so every facet of a canted bay stayed brick, and dropped any window that met the
+  seam between two houses. About 50 blank walls on four models, now 1.
+- **Fix:** `isBayFacet()` (`harmoniehof-builder.ts`, tested) finds the face and cheeks of a bay by its outside corners; each takes one window a storey.
+  A wide bay on the seam of two houses is their entrance: a door either side of the seam, coupled windows above. The flats of West and Coenen let a
+  window straddle a seam (`straddle`). Three stair towers of Coenen's block were missing (`Tower.at`); the tower lights stand back in the wall.
+- **Budgets:** Noord, Zuid and West are 507-527 KB (own allowance in `check-manual-landmarks.ts`). The far copies went over their average, so
+  `gulden-nigellestraat` lost its uncapped far copy (74 to 17 KB).
+- **Also from photos:** the flats at the Plein Theater, Stadsloket Noord, Politie De Pijp, the Hilton's glass wall, Asterweg 37, Jan Evertsenstraat 91-135
+  on the Hudsonstraat. 12 walls were written down as really blank. Jan Evertsenstraat 145-155 got back its corner shop variant, lost in the last reinstall.
+- **Tool:** `blank-wall-photos.ts` drew a leftover `.kr.glb` for blocks whose manifest names none, and showed walls the game does not have.
+- **Refused, still blank:** Haarlemmerweg 337 and Polderweg 3 no longer compile to the installed mesh; they need `install-large.ts` first.
+
+## Photographed windows are cut into the wall (2026-12-22)
+
+- **Cause:** `scripts/landmarks/wall-windows.ts` laid the windows it read from photos a few centimetres in front of the wall, so they looked like stickers
+  and `check:window-stickers` counted them.
+- **Fix:** `cutOpening()` (`src/canalRecall/landmarks/cutOpening.ts`) cuts a convex hole through every wall face, course and plinth behind the window and
+  returns the reveals; the glass sits 0.21 m back. Where the cut is refused, the window stays on the wall and the build prints the reason. 29 landmarks rebuilt.
+- **Far versions** of cut models are simplified from an uncut copy (`scripts/landmarks/lod1-sources/`): the simplifier tore see-through holes in the cut
+  walls. A cut model needs 16-bit positions, except four in `CUT_14BIT_IDS`.
+- **Large ordinary buildings too:** `photoWindows` go through the same cut (`photoOpenings.ts`, `cut`); 17 re-exported. Where the holes would break a
+  house's own triangle budget all its windows stay on the wall (Cygnus, Kattenburgerstraat, WG-plein, Bos en Lommerplein 73). Shop blocks still take
+  them on the wall. `scripts/glb/compress-existing.ts` rewrites every uncompressed file in its folder: put the others back afterwards.
+- **Reveals:** a hole whose side was no whole number of millimetres lost that side of its reveal. Found by the open-edge gate; 8 landmarks rebuilt.
+- **Left alone:** nine models that the set-in lane owns, among them the Concertgebouw and the Haarlemmerpoort.
+- **Shop names:** a name the glass cannot hold whole goes on the board (`letterTheBoard`, O My Bag read "O MY"). An open bay may take 0.3 m more brick when
+  the room behind it is at least 2 m deep.
+- **Two blank walls of the Esso on the Marnixstraat** are really blank (`blank-walls-confirmed.json`).
+
+## Shops run wall to wall and no longer cover the stair door (2026-12-22)
+
+- **David on Ceintuurbaan 117 and 137:** the shop front cut into the stair door, and on the photo the shop fills the whole front.
+- **Three causes.** (1) `retailSlot.ts` stood a 0.3 m brick pier, 8 cm proud, on both sides of every open bay; beside a stair door there are 0.10 to
+  0.18 m of wall, so the pier covered the frame and part of the leaf. `retailPiers()` now gives a pier only the wall that is there. (2) An open bay kept
+  0.32 m of brick at each end of its front; it now keeps 0.12 m (`endPierM`). (3) The live front stood up to 0.5 m beside its opening: PR 617's
+  `placedPoint` and `check:bay-fit` are taken over here (1,050 bays, none slipped).
+- **Stair doors read on straightened photos** of about 480 fronts. A block kept the shop's own old door as a stair door, or had none: 72 doors added, 34
+  moved to the other end, 8 removed, 50 set against the end of the front instead of on the window axis above.
+- **Readings:** /mnt/project-files/home-doors/reads/blocks-20261222.json. On the Jan Evertsenstraat 61-89 and 95-117 doors stand in mirrored pairs; the
+  dark ones there follow the pattern.
+- **Also:** a stair door under a rigid canopy ends below it, and a bay's sides stay 6 cm inside the party wall all the way back.
+- **Not rebuilt:** see TODO, Windowless walls. The seven P.C. Hooftstraat blocks wait for PR 621.
+
+## Modern churches are no longer blank boxes (2026-12-22)
+
+- **Cause:** `worshipBuildings.ts` gives a worship building from after 1960 plain walls when its photo crops showed no window rows. 20 generic churches,
+  mosques and synagogues in Amsterdam stood without one window (first seen: the Andrieskerk, 52.33184, 4.86820).
+- **Fix:** `kitFacadesWorship.ts` holds 18 of them, each read off two or three panoramas: wall colour, window rows, cladding band. `KitFacade` gained
+  `blind` for a wall that really has no windows. The Compagnietheater and school De Apollo had the same fault and are in `kitFacades.ts`.
+- **Left out:** pand 126000 (inside a housing block) and 155663 (behind trees). Outside the municipality 13 more are unread.
+- **The kit cannot say:** the Andrieskerk's tapered windows and sloping roof line, Gunung Batu's pyramid roofs, pilasters on the Compagnietheater.
+
+## Front windows of the shop blocks, measured under a ruler (2026-12-22)
+
+- **Cause:** the block builder gave an unread front its stock window, half of the wall wide with a middle bar. Of 289 fronts laid straight under a metre
+  grid, windows fill 0.60 of the wall (0.45 to 0.80) and 0.70 of the storey's height, in equal bays; the balcony door is as wide as the windows.
+- **Reading windows off a perspective photo is wrong:** the first pass read 0.75 and missed third windows. Read them only on straightened fronts.
+- **62 blocks** now state `windowShare`, `windowHeights` and the pane pattern of the photo (single pane under a top light on about 150 fronts), iron
+  balconies on brackets in place of a flat railing on 65 fronts, and the bay count on ten houses that had it wrong.
+- **Ground storeys too low:** 17 houses in eight rows had name boards hanging under their real height. Storey 0 is now set so that the shop opening ends at
+  the top of the measured name board (`dapper-1882-plain-dormer` 3.0 to 3.7 m). The compiled cells hold the old bays until the next world recompile,
+  which shows as a dark strip above those shops.
+- `roof-golden.json` recorded again: also 38 faces it did not know yet.
+- **Six more blocks unlocked** (bilder-159426-165632, bilder-236022-167243, wallen-ozv-115-125, schuyt-8-16, evertsen-152-160, evertsen-145-155), each
+  by a cause and not an exemption: a flat dormer without `dormerBody` is a white box in window material (now timber in `evertsen-1939-dormer`); the
+  audit judged a long solid cornice board as a window (`corniceShape()` in geometryAudit.ts); storey courses stood 1 cm and the stone cap facing 0 cm
+  in front of a brick facing, so they flickered (7 cm and 5 cm in fit.ts).
+- `check:stale-installs` compared five large buildings under other terrain than they were installed with; it now compiles them the same way (0 stale).
+
+## Windowless walls, fourth batch: real windows on the side streets of the shop blocks (2026-12-22)
+
+- **Cause 1, painted windows:** `blockFace/returnGrid.ts` drew a corner house's side windows as a pattern on the brick, which goes soft up close (74 of
+  the installed blocks). It now cuts a hole per window with a reveal, frame, bars and glass (`returnUpperOpenings`; off with `RETURN_REAL_WINDOWS=0`).
+  A window whose box is not wholly wall is not drawn and the wall goes back. Own budget: `side-windows-budget`, 3,000 triangles a block.
+- **Cause 2, no ground floor:** 86 of 122 side walls had plain brick at street level, because the front's shop cannot be copied round a corner. In
+  Amsterdam the shop nearly always turns the corner, so 70 side walls were read off street photos into the faces' `wall-windows.json`
+  (shop glass, doors, sign boards). 59 blocks are installed, with their `kitRetail` variants and lod2.
+- **Held back:** bilder-159426-165632, evertsen-152-160, evertsen-94-142, nassau-162289 (dormer glass counted as standing outside its wall),
+  evertsen-52-66 and evertsen-43-57 (houses overlapping), and hooft-114-142, hooft-29-63, hooft-67-99, evertsen-7-41, utrechtse-48-76 as before. Each
+  fails the same way when compiled without these changes.
+- **67 more custom buildings** have the windows their photos show (Concertgebouw, Olympic Stadium, Marinekazerne, Plein Theater, Zwembad Bijlmer),
+  and 154 walls are now confirmed plain. Large buildings cgm-183, asterweg-37, archangelkade-3, rigakade-8, distelweg-88 and politie-flierbosdreef left
+  `held-installs.json`. 2,687 plain walls are left without a photo reading.
+- **Installing a face again keeps a hand-written `tower:` suppress** (`installShards.ts`); overtoom-73-87 had lost its entry twice.
+- `blank-wall-photos.ts --staged` draws a block that is compiled but not installed.
+- `blank-wall-photos.ts` shows a block's kit-retail variant, as the game does: its corner shops are only in that file.
+
+## Windowless walls, third batch: workshops and large ordinary buildings (2026-12-22)
+
+- **Generated buildings, counted citywide** (`blank-walls-census.ts --all`, the PR 605 storey fix included): 15,486 plain street walls of 25 m2 or
+  more. 4,942 are tanks, silos and facets too narrow for a window; 8,512 are sheds and works; about 2,000 are low outbuildings, basements and
+  parapets over a tall ground storey. Homes, schools and churches are fine (kits draw their windows in a mesh the census did not see; it knows now).
+- **Cause:** the industrial kit drew every shed as plain metal with doors on two fronts and a ribbon window on one in three tall ones. Of 22 halls
+  legible on street photos, 17 of the 18 under 2,500 m2 have windows and none of the 4 larger ones do. `industrialMeshSpec` now gives a hall under
+  `SMALL_HALL_M2` windows on every street wall of 4 m or more: over the doors from 5.6 m of height, else beside them. 2,010 halls, 5,286 walls.
+  Distribution halls keep their plain cladding. A raised dock door in a low hall no longer sticks out above the wall. Needs a world recompile.
+- **Gate:** `npm run check:blank-walls-houses` counts the plain street walls per cause in two tiles (7,800 pands); it may only fall.
+- **Large ordinary buildings:** `facts.json` takes `photoWindows` (rows of openings read from a photo, metres, drawn by `blockFace/photoOpenings.ts`).
+  12 buildings have them, Funenpark 427 is installed from its newer recipe, and 7 holds left `held-installs.json`. `reexport-large.ts` accepts a mesh
+  change only when the house without its photo windows is still the reviewed one, and runs every large gate. 14 more walls are confirmed plain.
+
 ## Shops by what they sell, and no board without a name (2026-12-23)
 
 - **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to
@@ -2455,6 +2617,7 @@ missing, hedges inside them plain boxes.
 - **One lamp per mast.** Street furniture and parks-v1 both carry the BGT's light masts, so 6,725 lamps in parks and gardens stood twice, a street pole
   through a park lamp. `scripts/street-furniture/one-lamp-per-mast.ts` keeps the pole by a carriageway (2,794) and the low lamp elsewhere (3,931); run it
   again after rebuilding either extract (`parkLamps.test.ts` fails otherwise).
+
 ## Sheds, workshops and the smaller pre-war rows, read off photographs (2026-12-23)
 
 - **Sheds and workshops (`industrial/officeFronts.ts`, `?officeFronts=0`):** every one of the 5,618 was ribbed metal in a colour drawn by chance, also
@@ -9207,8 +9370,6 @@ Feedback 09e7bce0 / 6070a7e5: the blue glazed top storey on generic flat roofs w
 
 Feedback a4013653/10ada6d9 read the Pontsteiger as generic windows drawn over the model. Nothing underlays it (generic layer, baked HIDE and covers all suppress its five OSM outlines). Cause: `cityLook.ts` box-UV path tiled the glass pane cell every metre on GLBs without UVs (409 of 766 drawn GLBs), so each window drew 2–3 stacked panes. Box-path pane layers now take one flat mid-pane sample (`BOX_PANE_UV`). Pinned in `cityLook.test.ts`; `modelOverlap.test.ts` (`coverCollisions`) pins model-on-model pairs and now runs in check:canal:rest via test:building-taxonomy. The Pontsteiger GLB itself still lays two window grids on coplanar faces (TODO).
 
-
-
 **White corner bars: rolled pilasters take the wall tone (2026-11-14, lane white-bars, 8775981fe; David's Haarlemmerdijk shot)**
 - **Cause.** `facadeOrnaments.ts` `corner-pilasters` is a random wall extra (30 % of c19, 22 % of canal-house fronts), always WHITE/STONE, 0.42 m wide, first floor to cornice. 1,515 drawn in the centre box, none from register or spec; 1,496 on walls darker than L 0.6, where they read as white bars. The bars in David's frame were on Haarlemmerdijk 29 (167795, generic), not 31 (167794, its own model).
 - **Fix.** `look/pilasterTone.ts`: an unevidenced pilaster is the wall × 0.9 (the stepped parapet's rule); pale only when the register (`registerForce`), a HouseSpec (`statedFirst`) or a street recipe (`paleAccents`) states it. Same geometry and triangles. `?pilasterTone=0` / `PILASTER_TONE=0`; worker flag. `check:pilaster-tone` in check:canal:rest pins 167795, 157005, 165159 and 167794-is-a-model (2 tiles: 9,358 without pilasters byte-identical, 631 recoloured).
@@ -9217,7 +9378,6 @@ Feedback a4013653/10ada6d9 read the Pontsteiger as generic windows drawn over th
 ## Stale destinations after reload (2026-11-14)
 
 User notes on 2cd2fb7 still headed for Meerpadkerk after the fame-tier fix. Cause: the open run's saved leg (`canalRecall.openRun.v1`.nextLeg), dealt before the fix, was relaunched on every reload with `explicitDestination` and never vetted; `loadRun` also credited a whole closed-tab pause, so the run never expired. `chainedRun.ts` `judgeResumedLeg`/`resumeLeg` now keep a saved leg only if the pool would still deal it (tier factor ≥ 0.5), the rider picked it (`RunLeg.userPicked`), or it is a review/home stop; pause credit is capped at 3 h. Home rides keep `TAIL_FLOOR` for places under score 4 even when the famous tier is scarce (El Tawheed was 3.3 % from Kinkerbuurt), and stand-in swaps count sub-famous places as twice as far. Pinned in `destinationPool.test.ts` (Wiborgeiland and Kinkerbuurt starts, resumed legs).
-
 
 **Bridge follow-ups: median-aware deck edges, smoothed survey caps, streets under way-deck holes (2026-11-14, lane F1b, cherry-picked from lane/f1b-bridges-20261114).**
 - **Why.** Follow-ups to F1: the motorway parapets it pushed inside the lanes, the railing steps where survey caps narrow a deck, and Lelylaan 07ec0473 (torn cycle path under the deck).
@@ -9258,7 +9418,6 @@ User notes on 2cd2fb7 still headed for Meerpadkerk after the fame-tier fix. Caus
   - 66 traced fronts, HS74A split.
   - Kit/ordinary parity score (`kit-parity.ts`; mean P 0.26–0.36 per face).
   - The wall rule `look/wallRule.ts` behind `?wallRule=1` / `WALL_RULE=1`. Measured walls skip the `cityWallTint` lift (palette.ts:593, L → 0.12 + 0.9·L, which made kit walls flat taupe). Census: 1,842 wall materials in 885 installed GLBs would draw a median 0.076 L darker. That is the "model path lightens dark walls" complaint, measured.
-
 
 **Rails meet their decks; city-wide check:rail-joins (2026-11-13, lane R2-A, cherry-picked from lane/r2-rail-joins-20261113).**
 - **Why.** Feedback bc28e25e (Lelylaan tram decks stepping down) and 3997ffb6 (Zaanstraat viaduct broken into stepped decks).

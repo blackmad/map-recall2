@@ -165,6 +165,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'badhuistheater': 180,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
+  // Frascati (2026-12-23): plain volumes behind two fronts
+  'frascati': 500,
+  // Two rows of house fronts that took ~33 KB each at the default cap (2026-12-23)
+  'bloemgracht-121-129': 600, 'nieuwezijds-voorburgwal-159-177': 700,
   // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average
   'kalvertoren': 560, 'arti-et-amicitiae': 230, 'rokin-plaza': 430,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 550, 'sportstraat-gratama-oost': 600,
@@ -172,7 +176,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'waterlooplein-131': 700, 'hugo-de-groot-68': 450, 'zeeburgerpad-94': 300, 'spaarndammerdijk-3': 500, 'overtoom-2': 500, 'tweede-nassaustraat-23': 500, 'overtoom-120': 500, 'bilderdijkstraat-37': 600, 'willem-de-zwijgerlaan-17': 500, 'bos-en-lommerplein-1': 500, 'gerrit-van-der-veenstraat-57': 500, 'wolvenstraat-32': 600, 'weteringschans-113': 600, 'haarlemmerdijk-1': 500, 'bilderdijkstraat-91': 500, 'funenpark-427': 350, 'molukkenstraat-190': 400, 'draaierweg-9': 400, 'nobelweg-27': 400, 'soerabajastraat-4': 400, 'van-bleiswijkstraat-10': 500,
   // Fronts of cut-in windows between neighbours (2026-12-23): 16-20 KB each at the default cap.
   'felix-meritis': 850, 'tuschinski': 700, 'he-hua-temple': 700, 'rembrandt-house': 340, 'singelkerk': 340, 'haarlemmerpoort': 300, 'de-kroon-rembrandtplein': 850, 'muntplein-1': 270, 'huis-de-pinto': 260, 'willet-holthuysen': 300, 'scheltema': 220, 'de-gooyer': 600, 'van-gogh-museum': 400, 'sint-olofskapel': 380,
-  'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
+  'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'hoofdbureau-elandsgracht': 900,
   // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
   'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
   'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'ferdinand-bolstraat-93': 500,
@@ -328,7 +332,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'krasnapolsky': 850,
   'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650, 'foam': 320,
   // models that got their lod2 back when sign letters stopped counting as a recipe look (2026-12-22)
-  'da-costakade-146': 450, 'nieuwezijds-voorburgwal-159-177': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
+  'da-costakade-146': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
   // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
   'brede-school-kinkerbuurt': 350,
   // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
@@ -401,6 +405,8 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
+  // The Vondelpark pavilion (2026-12-23): capped, its roof floats off the walls; 0.9 m keeps towers, mansard and arches.
+  'idfa-pavilion': 0.9,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source
@@ -425,6 +431,10 @@ export const LOD2_MIN_ALPHA = 0.5;
  * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+  // gulden-nigellestraat (2026-12-22): a housing block of one height, 74 KB uncapped; its savings pay for the Harmoniehof's bay windows
+  'gulden-nigellestraat',
+  // diamantbuurt-granaatstraat (2026-12-22): a three-storey row, 75 KB uncapped once its last walls got their windows (4.1 % "lost")
+  'diamantbuurt-granaatstraat',
   'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
@@ -442,6 +452,8 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'rapenburgerstraat-220',
   // round 6 (2026-12-23): chimney stacks, finials and the thin spire of the Lydia, a canal row's gables
   'de-krakeling', 'huize-lydia', 'vondelstraat-39', 'prinsengracht-318-332',
+  // the Vondelpark pavilion's balusters and dormers, and a canal row's gables (2026-12-23)
+  'idfa-pavilion', 'bloemgracht-121-129',
   // round 7 (2026-12-23): the gables of 25 canal houses
   'pulitzer-amsterdam',
   // Round 8 (2026-12-23): the thin finials and glass links it misses cost 70 to 100 KB each at its 0.75 m bound.

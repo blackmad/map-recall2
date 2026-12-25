@@ -16,6 +16,7 @@ import {placedSoup, SEEN_MIN, type SeenPatch} from './blank-walls';
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const API = 'https://api.data.amsterdam.nl/panorama', W = 760, H = 570, FOV = 90, HORIZON = 0.7, EYE = 2.4;
 const KY = 110_574;
+const KIT_RETAIL = new Set((JSON.parse(fs.readFileSync(path.join(ROOT, 'public/canal-drive/ordinary-buildings-data/chunks.json'), 'utf8')) as {chunks: {id: string; kitRetail?: unknown}[]}).chunks.filter(c => c.kitRetail).map(c => c.id));
 type Pano = {id: string; date: string; e: number; s: number};
 
 async function getJson(url: string) { const r = await fetch(url, {signal: AbortSignal.timeout(20_000)}); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json() as Promise<any>; }
@@ -52,10 +53,10 @@ async function pair(p: SeenPatch, n: number, dir: string) {
   const full = Math.round(2 * H * HORIZON), f = W / 2 / Math.tan(FOV * Math.PI / 360), vfov = 2 * Math.atan(full / 2 / f) * 180 / Math.PI;
   const r = place.deg * Math.PI / 180, k = place.scale, o = place.origin, sx = k * (place.mirror ? -1 : 1);
   const at = (x: number, y: number, z: number): number[] => [Math.cos(r) * x - Math.sin(r) * z, y, Math.sin(r) * x + Math.cos(r) * z];
-  // The game shows a block's kit-retail variant where it has one (its corner shops are only in that file).
+  // The game shows a block's kit-retail variant where the manifest names one (its corner shops are only in that file); a `.kr.glb` without its entry is a leftover.
   // `--staged`: a block just compiled and not installed yet (staging/block-face/<face>/chunk.glb).
   const staged = process.argv.includes('--staged') ? path.join(ROOT, 'staging/block-face', p.id.replace(/^chunk-face-/, ''), 'chunk.glb') : '';
-  const drawn = staged && fs.existsSync(staged) ? staged : fs.existsSync(file.replace(/\.glb$/, '.kr.glb')) ? file.replace(/\.glb$/, '.kr.glb') : file;
+  const drawn = staged && fs.existsSync(staged) ? staged : KIT_RETAIL.has(p.id) ? file.replace(/\.glb$/, '.kr.glb') : file;
   const [img] = await rasteriseModels([{file: drawn, rotationY: -r, scale: [sx, k, k], position: at(-o[0] * sx, -o[1] * k, -o[2] * k)}],
     [{eye: [ex, EYE, ez], target: [ex + Math.sin(h), EYE, ez - Math.cos(h)], fov: vfov, width: W, height: full, near: 0.3, far: 3000}] as never, {look: 'recipe', windowGrid: true, supersample: 1});
   const model = await sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), {raw: {width: W, height: full, channels: 4}}).extract({left: 0, top: 0, width: W, height: H}).removeAlpha().png().toBuffer();

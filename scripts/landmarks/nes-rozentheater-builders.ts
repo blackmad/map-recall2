@@ -54,28 +54,6 @@ export function buildNesRozentheaterLandmark(id:string,_w:number,_d:number,b:Bui
     box(p.x+nx*.19,y+2.8,z+nz*.19,2.85,.15,.28,'white',angle);
    }
   }
- }else if(id==='frascati'){
-  body(ring,9.4,'brick');plane(ring,9.44,'slate');
-  const street=region(-20,21,17,28);body(street,14.2,'brick');plane(street,14.23,'slate');
-  const hall=region(-17,17,-7.5,17);body(hall,14.2,'brick');roof(hall,14.2,5.25,'y','slate');
-  // The north-facing rooflight strip belongs to the hall, not a fabricated courtyard roof.
-  box(-2.2,17.0,4.75,26,.15,3.1,'glass');for(let x=-14;x<11;x+=2.3)box(x,17.11,4.75,.08,.09,3.1,'frame');
-  const f=(x:number)=>25.1+x*.065,frontAngle=-Math.atan(.065);
-  // Main Nes frontage: tall arched windows, pale pilasters and a dense classical cornice.
-  for(const yy of [.15,3.8,8.0,11.85,13.9])box(.5,yy,f(.5),38,.2,.3,'stone',frontAngle);
-  for(let x=-15.5;x<18;x+=4.2){const z=f(x);box(x,.25,z+.1,3.0,3.15,.13,'glass');box(x+1.85,.1,z+.18,.5,8.1,.35,'white');
-   arch(x,4.1,z+.19,2.85,3.75,'white');arch(x,4.23,z+.24,2.55,3.5,'glass');box(x,4.25,z+.3,.07,3.45,.06,'frame');box(x,5.2,z+.3,2.55,.07,.06,'frame');
-   sash(x,8.6,z+.19,2.65,2.55);sash(x,12.05,z+.19,2.3,1.3);
-  }
-  for(let x=-17;x<19;x+=.6)box(x,13.65,f(x)+.25,.25,.25,.3,'white');
-  // Foyer entrance and projecting red FRASCATI sign, visible from the narrow street.
-  box(8.7,0,f(8.7)+.22,3.8,3.75,.18,'dark');box(8.7,3.65,f(8.7)+.48,4.4,.2,.9,'dark');box(6.4,5.0,f(6.4)+.7,.95,4.25,.38,'red');
-  for(let i=0;i<8;i++)sign('FRASCATI'[i],6.12,8.75-i*.43,f(6.4)+.94,.095,'white');
-  // Canal-facing 19th-century plastered neo-Renaissance end, clipped to the actual through-building.
-  const canal=region(4,19,-28,-14);body(canal,15.4,'stone');plane(canal,15.45,'slate');const cz=-27.3,ccx=8.25,cw=6.2;
-  for(const yy of [0.4,3.9,7.4,11.0,14.7])box(ccx,yy,cz,cw,.21,.25,'white');
-  for(const x of [6.8,9.7])for(const yy of [.9,4.3,7.8,11.3])sash(x,yy,cz-.12,1.65,2.5,true);
-  triangle(ccx,15.35,cz-.2,5.3,2.65,'stone',true);for(const x of [5.7,ccx,10.8])add(new T.SphereGeometry(.24,6,4),'stone',x,x===ccx?18.15:15.65,cz-.2);
  }else if(id==='boom-chicago'){
   buildBoomChicago(ring,b);
  }else throw new Error(`No Nes/Rozentheater builder for ${id}`);

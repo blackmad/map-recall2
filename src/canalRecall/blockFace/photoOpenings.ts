@@ -13,7 +13,7 @@
 import * as T from 'three';
 import { lngLatToRd, NSGI_ALIGNMENT_M } from '../facade/rdNew.ts';
 import { cutOpening, type CutFace, type P3 } from '../landmarks/cutOpening.ts';
-import { seatOpenings, type WallRow, type WindowWall } from '../landmarks/wallOpenings.ts';
+import { rowPitch, seatOpenings, type WallRow, type WindowWall } from '../landmarks/wallOpenings.ts';
 
 export const PANE_M = 0.05, BAR_M = 0.09, FRAME_M = 0.09, REACH_M = 1.5;
 /** How far a cut-in opening moves back (its glass ends 0.12 m behind the wall face; the reveal ends on the frame's outer edge, so nothing is open), and the step of wall left under a door. */
@@ -107,7 +107,7 @@ export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: reado
     const { seats, skipped } = seatOpenings([{ ...wall, at: [0, 0] }], tris, kinds, { toLocal: (e, s) => [e, s], anchor: [0, 0], k: 1, c: [x, 0, z], outM: REACH_M, inM: REACH_M, unevenM: 0.02 });
     for (const [why, n] of Object.entries(skipped)) if (why !== 'over an edge') refused[why] = (refused[why] ?? 0) + n; // over an edge: another pand's wall
     for (const s of seats) {
-      const row = wall.rows[s.row], leaf = row.kind === 'door' || row.kind === 'board', pitch = row.n > 1 ? ((row.to ?? 1) - (row.from ?? 0)) * wall.width / row.n : Infinity;
+      const row = wall.rows[s.row], leaf = row.kind === 'door' || row.kind === 'board', pitch = rowPitch(row, wall.width);
       const frameM = opts.cut ? Math.max(0.03, Math.min(FRAME_M, (pitch - row.w) / 2 - 0.03)) : FRAME_M; // openings close together share out the wall between them
       const why = !opts.cut ? undefined : row.kind === 'board' ? 'board' : row.proud ? 'stated proud' : cutInto(meshes, s.matrix, s.flip, row, frameM);
       if (why) onWall[why] = (onWall[why] ?? 0) + 1;

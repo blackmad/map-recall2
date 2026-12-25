@@ -24996,10 +24996,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012142138",
       "name": "Politiebureau Zuid (De Pijp), President Kennedylaan 11, Amsterdam (1995)",
-      "hash": "18590f4d3ade85fdae6a73c6a92052dbd0de4935aceffc6e82e107316a781df9",
-      "sha256": "18590f4d3ade85fdae6a73c6a92052dbd0de4935aceffc6e82e107316a781df9",
-      "bytes": 110884,
-      "triangles": 3491,
+      "hash": "ceca4de5935cecc30d64da83a748e5a9d68023d59ea1c4d0540b88f1e4f7b79f",
+      "sha256": "ceca4de5935cecc30d64da83a748e5a9d68023d59ea1c4d0540b88f1e4f7b79f",
+      "bytes": 126620,
+      "triangles": 4052,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -25110,7 +25110,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "The cream colour is the majority of the wall area (two upper storeys); the dark brick ground floor is simplified to the same colour (one palette per wall group; a per-storey colour split is not available), so the dark/cream contrast of the photo is lost. East and south walls: 2017 panorama is 32 % washed out and oblique (24 deg), left to otherWalls (blank)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -25118,7 +25118,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012142138",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:00.118Z",
+      "updatedAt": "2026-12-23T06:41:24.805Z",
       "aliases": [
         "w1267660411",
         "w1267660412",
@@ -25126,7 +25126,8 @@
         "w1267660414",
         "w1267660415"
       ],
-      "meshHash": "d25f689755f2d98c"
+      "meshHash": "75904c5005ac430c",
+      "plainMeshHash": "6f627861c9edbeb6"
     },
     {
       "id": "ordinary-0363100012165618",
@@ -25335,9 +25336,9 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012083091",
       "name": "Politiebureau Houtmankade, Houtmankade 34, Amsterdam (1993; police bureau on the ground floor of a curved housing block, one pand)",
-      "hash": "dee8601d452d73ca1abbcdf3cc8aff589e164d250287af1584e44f9d417550d1",
-      "sha256": "dee8601d452d73ca1abbcdf3cc8aff589e164d250287af1584e44f9d417550d1",
-      "bytes": 169496,
+      "hash": "e49e60f0ca8f7fd29b60da6e125e2efbc26729236e6c4db50199ec32787407b3",
+      "sha256": "e49e60f0ca8f7fd29b60da6e125e2efbc26729236e6c4db50199ec32787407b3",
+      "bytes": 169504,
       "triangles": 6136,
       "materials": 11,
       "textures": 0,
@@ -25569,7 +25570,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "East upper apartment panels (60, 85, 183), the south wall (21 m, 2025-09-29 panorama at 41 deg obliquity), the west side (2019, obliquity 44 deg) are too oblique or unphotographed and stay blank (audit:glb reports the blank walls)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -25577,9 +25578,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012083091",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:26.677Z",
+      "updatedAt": "2026-12-23T06:43:41.362Z",
       "bagYear": 1993,
-      "meshHash": "46b9ed93781fc37e"
+      "meshHash": "ae1455a6a04075a0"
     },
     {
       "id": "ordinary-0363100012131469",
@@ -26134,7 +26135,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "1985 police complex at Flierbosdreef: a low, long horizontally corrugated metal-clad base (SE wall panel 12, 42 m, 7.9 m; 2024-09-13 w02-151, the sky is blown out by the capture) under a darker curved upper glazed band (panel 41, 150 deg, 16.1 m); at the south-west a black clad blank box (panel 37, surface 46, 16 m, 16.1 m high, 2025-09-01 w01-241, behind a cement mixer) over grey corrugated lower walls, and a low glazed wing (surface 19, 4.7 m). 132 wall surfaces: the NW, NE courtyard walls and further volumes are not photographed (candidates 0) and stay blank.",
         "3DBAG seam: the 14 m wall surface 105 (NAP 2.1 to 6.3 m) sits on the plinth surface 104 with a 0.1 m offset and left a 13.9 m open roof edge in the bare shell (gate open-edges, limit 2 m). Assigning 105 to its own blank wall group welds it; nothing is drawn on it (system blank)."
       ],
@@ -26143,9 +26144,10 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012143903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:56.921Z",
+      "updatedAt": "2026-12-23T06:56:52.627Z",
       "bagYear": 1985,
-      "meshHash": "e336cc39a02a0579"
+      "meshHash": "e336cc39a02a0579",
+      "plainMeshHash": "c01c797fdfacd792"
     },
     {
       "id": "ordinary-0363100012115571",
@@ -28950,7 +28952,7 @@
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: inferred deck-to-roof fronts from the long fronts",
         "walls[7] not confirmed by the photo (FAIL (glazing storey band off by 0.16 mean 0.34 vs photo 0.49; wall family unresolved (#3b352b is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: De Poort w12-135 2020-04-22 portal drawn blank",
         "walls[8] not confirmed by the photo (NO PHOTO); inferred: inferred NW range on the deck",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Modelled as ribbon-windows (windows: low, 12 bays per storey, 3.5 cm proud bars) on both long fronts; the ground storey is blank brick. Simplified: the galleries are drawn as the recessed ribbon bands, not as slabs with railings. Not modelled: the green ground-floor doors, the gallery stair cores, the wavy underside of the SE gallery slabs, shop signs on the corner units. Courtyard and gable walls have no usable photograph and stay blank.",
         "Lane large-buildings-20261120 (2026-11-20): the stepped gallery fronts are separate 3DBAG strips (podium 0-3 m, maisonette bands 3.1-8.3 and 8.3-13.8 m, deck-to-roof fronts 2.9-13.8 m) that were blank red walls; they are now ribbon-window groups 2-4 in the long fronts' palette (inferred from the w02-315/w05-135 fronts). Group 5 is the lavender-grey tile mosaic on the NE/SW podium end walls, #6a6b6a sampled from w09-45 (2019-05-21, overcast). Group 6 the podium fronts in the base brick (inferred). Group 7 De Poort (w12-135, 2020-04-22): gallery storeys over the road, its open portal drawn as a blank ground storey (the kit cannot open a drive-through under a slab here). Group 8 the NW range standing on the deck at 6.4 m (inferred)."
       ],
@@ -28959,8 +28961,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012164930",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:17.609Z",
-      "meshHash": "44735108f341fb04"
+      "updatedAt": "2026-12-23T06:40:55.653Z",
+      "meshHash": "44735108f341fb04",
+      "plainMeshHash": "e5c07fe8b04b8d17"
     },
     {
       "id": "ordinary-0363100012165687",
@@ -32042,7 +32045,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Ornaments: shopfront plinth MODELLED (plinth-shopfronts); string courses MODELLED; entrance door SIMPLIFIED (one recessed glazed entrance at bay 3 of the south front; the real library entrance is not identifiable from the panoramas); OBA lettering SIMPLIFIED (cream lettering OBA on the wall over that entrance: no OBA sign is legible in the panoramas, so this carries the library identity); cream stone plinth colour MODELLED only as the stone palette; stair/lift towers and balconies SKIPPED (inside the 3DBAG roof volume); the arched gate portal at the right of the east front SKIPPED (surfaces 5/127 are not planar: 6-10 cm off any plane, so they are a blank group); shop signs and parked vans SKIPPED (temporary).",
         "Courtyard walls have no panorama and stay blank; wall groups are split per 3DBAG panel because merged panels with slightly different planes failed the parts-attached gate (gap 8 cm). closedBands closes the string courses (open-edge gate). Eaves differ 16/19 m between wings; each group follows its own eaves.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 3, 4, 5, 6, 7, 8 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #483838 not used (not darker than the wall #5c3d33 by 10 L*, or tinted): kit glass kept; walls[1] glass #363132 not used (not darker than the wall #4a3537 by 10 L*, or tinted): kit glass kept; walls[5] glass #525f5b not used (not darker than the wall #8e5f49 by 10 L*, or tinted): kit glass kept; walls[7] glass #4e5f6d not used (not darker than the wall #8b5946 by 10 L*, or tinted): kit glass kept; walls[8] glass #465f65 not used (not darker than the wall #735b50 by 10 L*, or tinted): kit glass kept."
@@ -32052,8 +32055,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012073586",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:26.820Z",
-      "meshHash": "d48674717e3b80c5"
+      "updatedAt": "2026-12-23T06:41:22.426Z",
+      "meshHash": "d48674717e3b80c5",
+      "plainMeshHash": "5ce4001f9d22ae91"
     },
     {
       "id": "ordinary-0363100012122086",
@@ -32664,11 +32668,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104378",
       "name": "Stadsloket Noord, Buikslotermeerplein 2000, Amsterdam (1999 black-brick office tower with the three St Andrew's crosses)",
-      "hash": "4bc5d9fe1d5ca05558e314cb919bb883b0002372277b6d0d12fb855d952fe042",
-      "sha256": "4bc5d9fe1d5ca05558e314cb919bb883b0002372277b6d0d12fb855d952fe042",
-      "bytes": 136400,
-      "triangles": 4948,
-      "materials": 11,
+      "hash": "9e0d67240e79e2dbde0acbebaf003f4f10e0cabd5b5805796ef8fb69e5180496",
+      "sha256": "9e0d67240e79e2dbde0acbebaf003f4f10e0cabd5b5805796ef8fb69e5180496",
+      "bytes": 225396,
+      "triangles": 8435,
+      "materials": 12,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -32861,7 +32865,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Signature: the three St Andrew's crosses MODELLED with a new kit component (`crosses`, `drawStAndrewsCross`: two diagonal closed prisms per cross, three crosses 3.2 m, pink-red, on the top-left of the main north-west panel); black brick MODELLED as the brick palette; low paired windows MODELLED (windows: low); glazed ground on round white piers MODELLED as ground glazed + piers (square projecting piers, not round columns: SIMPLIFIED); parking signs and the foot-of-wall bike park SKIPPED (temporary); the stadsloket entrance and signage are on the Buikslotermeerplein side which has no panorama in range (SKIPPED: not-visible); the stepped south-west block, the stair tower on the roof and the rear walls (surfaces 73/8/10/36/60/37/6/33/72/71/52/7) are one blank group (no panorama or closed seams).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #11151c not used (not darker than the wall #24282e by 10 L*, or tinted): kit glass kept; walls[1] glass #1c1f24 not used (not darker than the wall #2f2e3b by 10 L*, or tinted): kit glass kept."
       ],
@@ -32870,8 +32874,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104378",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:04:39.338Z",
-      "meshHash": "0b8aed17c3b8cdc2"
+      "updatedAt": "2026-12-23T06:41:26.231Z",
+      "meshHash": "56c68525444782b0",
+      "plainMeshHash": "2ce66d96ae72cbe7"
     },
     {
       "id": "ordinary-0363100012078772",
@@ -33030,10 +33035,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012076903",
       "name": "Stadsdeelkantoor Nieuw-West, Plein '40-'45 1, Amsterdam (1964 ten-storey slab with vertical fins on a glazed podium)",
-      "hash": "65296097bf118b3fd3047751e2faf834b583a17f524bd04d01cafdfcdb41d942",
-      "sha256": "65296097bf118b3fd3047751e2faf834b583a17f524bd04d01cafdfcdb41d942",
-      "bytes": 342220,
-      "triangles": 13741,
+      "hash": "f3f4c0c8759b641444d783a7ce73656660d622665debe6eeff6c69dd21059202",
+      "sha256": "f3f4c0c8759b641444d783a7ce73656660d622665debe6eeff6c69dd21059202",
+      "bytes": 343724,
+      "triangles": 13794,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -33168,7 +33173,7 @@
         "walls[3] not confirmed by the photo (FAIL (glazing storey band off by 0.30 mean 0.61 vs photo 0.77)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing storey band off by 0.30 mean 0.61 vs photo 0.77) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: no archived crop matches this panel, kept as fitted, not confirmed by a photo",
         "walls[5] not confirmed by the photo (NO PHOTO); inferred: no archived crop matches this panel, kept as fitted, not confirmed by a photo",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "The south wall (surfaces 90 and 67) and the east end (56) have no panorama (candidates 0); they carry an INFERRED ribbon-window grid so the audit blank-wall gate passes, matching the west end. Colours: pale grey concrete is the wall palette, dark glass frames.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #39484c not used (not darker than the wall #524c49 by 10 L*, or tinted): kit glass kept; walls[3] glass #696665 not used (not darker than the wall #5e5e5d by 10 L*, or tinted): kit glass kept."
       ],
@@ -33177,26 +33182,27 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012076903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:29.535Z",
-      "meshHash": "81192a9934d2cae7"
+      "updatedAt": "2026-12-23T06:56:55.277Z",
+      "meshHash": "c5ead2fc1267fecb",
+      "plainMeshHash": "3ec5ea18c5657bd4"
     },
     {
       "id": "ordinary-0363100012118358",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012118358",
       "name": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
-      "hash": "95ab642b891ba1a362cb22cb9a106db3c77e4cdcf136683fa44388efd9d23286",
-      "sha256": "95ab642b891ba1a362cb22cb9a106db3c77e4cdcf136683fa44388efd9d23286",
-      "bytes": 326448,
-      "triangles": 13021,
-      "materials": 17,
+      "hash": "6507b495117394de7c9579a49749dcb241b80395e62d6871d31b900c7b16e0e7",
+      "sha256": "6507b495117394de7c9579a49749dcb241b80395e62d6871d31b900c7b16e0e7",
+      "bytes": 323544,
+      "triangles": 12547,
+      "materials": 20,
       "textures": 0,
       "scale": 1,
       "bounds": {
         "min": [
           -33.135,
           -0.001,
-          -85.244
+          -85.33
         ],
         "max": [
           38.45,
@@ -33423,7 +33429,7 @@
           "curtain-wall 6st 20b",
           "brick-bay-grid 5st 14b",
           "curtain-wall 6st 6b",
-          "brick-bay-grid 6st 3b",
+          "brick-bay-grid 6st 2b",
           "brick-bay-grid 5st 4b",
           "brick-bay-grid 5st 4b"
         ]
@@ -33435,7 +33441,7 @@
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.34 mean 0.68 vs photo 0.55; wall family unresolved (#464444 is dark and neutral, brick courses not resolved): lightness and hue judged only; columns 20 vs photo 82)); inferred: the photo counts each thin red mullion (82 columns) where the curtain grid draws 20 bays, storey 1 is behind the road sign and the mesh plinth top, storeys 2-5 within 0.1",
         "walls[3] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing storey band off by 0.60 mean 0.61 vs photo 0.14; columns 20 vs photo 10)); inferred: the w04-285L crop is covered below storey 4 by a dark foreground mass (photo 0 % glass on storeys 1-3), the visible top storey reads 67 % vs model 61 %",
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: no archived panorama faces this wall, kept from the measured 3DBAG facets and the matching brick of walls[1]",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Signature: the three crosses MODELLED (kit component crosses, red, at the left end of the south front); balcony galleries with bar rails MODELLED (balconies storeys 1 to 4, bars); shop plinth MODELLED (plinth-shopfronts; shop signs MANZARAM / FEBO SKIPPED: temporary tenants); the red-framed west window wall SIMPLIFIED (kit curtain wall with maroon frames, 36 bays; the perforated sun screens SKIPPED: too-small and temporary-looking panels 0.2 m proud); the left-edge crosses stand on a free pylon in the photograph, here on the wall; the stadsloket entrance is not identifiable in the panoramas (no sign legible): SKIPPED not-visible; the east wall (72/142/143, no panorama) carries an INFERRED plain window grid so it is not a blank slab.",
         "layeredKit (2026-10-14): a layered curtain wall is one glass skin and cannot carry a blank ground, so the two west curtain-wall groups glazed the ground storey for one install; they now carry ground \"mesh-plinth\": the glass skin with a closed dark panel over the ground storey, as the photo's dark mesh plinth (SIMPLIFIED: the mesh is a flat dark panel, no perforation).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1, 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #603c38 not used (not darker than the wall #574d4d by 10 L*, or tinted): kit glass kept."
@@ -33445,8 +33451,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012118358",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:13:53.831Z",
-      "meshHash": "883bfaf907c9190a"
+      "updatedAt": "2026-12-23T06:56:56.346Z",
+      "meshHash": "fa005528bc39f00a",
+      "plainMeshHash": "e329907dc0d99838"
     },
     {
       "id": "ordinary-0363100012243116",
@@ -33660,7 +33667,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Simplified: the white sign boards are plain lettering on the brick, the stepped brick corbelling and the shield emblem on the gable are not drawn, the HET IJ board and the timber terrace pergola in front of the wing are not drawn. Not modelled: every wall other than panels 99 and 82 (north, east and west fronts have no panorama within 35 m, so they are blank brick under the real roofs).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #394647 not used (not darker than the wall #3d3432 by 10 L*, or tinted): kit glass kept; walls[1] glass #423b3b not used (not darker than the wall #3d353c by 10 L*, or tinted): kit glass kept.",
         "Lane blank-walls-20261114 (feedback 174d2455 \"no windows, really?\", the west side seen across the Johan van Hasseltkanaal): two 2025-09-04 panoramas from the far quay, 44-49 m off (outside the authoring pass's 35 m), show the west walls. walls[2] and walls[3] = the low Likeminds hall (w04-259): blue-grey ribbed metal cladding (#6c7c84, sampled off the backlit crop), a few wide windows and doors at ground (walls[2], surface 176, the 4 m ground storey: wide windows in bays 0-2, 7 and 9 of 10) and a row of nine small square windows upstairs (walls[3], surface 412, the 3DBAG's upper storey set back 4 m: 9 small windows over a blank ground). walls[4] = the sawtooth hall's west wall (w06-259): the same metal, no windows but two yellow roller doors and one small window; drawn as blank metal (the roller doors are not drawn). The remaining unphotographed walls take the window grid (otherWalls.ts)."
@@ -33670,19 +33677,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012243116",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:47.620Z",
-      "meshHash": "e507eadd54c6d428"
+      "updatedAt": "2026-12-23T06:40:51.965Z",
+      "meshHash": "e507eadd54c6d428",
+      "plainMeshHash": "c6119f6cfffbde55"
     },
     {
       "id": "ordinary-0363100012114605",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012114605",
       "name": "Distelweg 88, Amsterdam-Noord: 1948 distribution warehouse clad in grey sandwich panels on the Buiksloterkanaal side (BAG: one industrial unit)",
-      "hash": "bb1f5be07a884131979a304b940daa8cf43b22b2fc6a407304fffb4550761e51",
-      "sha256": "bb1f5be07a884131979a304b940daa8cf43b22b2fc6a407304fffb4550761e51",
-      "bytes": 25772,
-      "triangles": 546,
-      "materials": 5,
+      "hash": "1191b1f8d50b54bee4a07a5ea7c4ab48711398d1efe8c5a5c01dc5aa5ed271f2",
+      "sha256": "1191b1f8d50b54bee4a07a5ea7c4ab48711398d1efe8c5a5c01dc5aa5ed271f2",
+      "bytes": 30648,
+      "triangles": 602,
+      "materials": 7,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -33825,7 +33833,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Modelled: the north-east front (panels 0 and 71) as a blank wall group in the cladding grey with the K lettered high on the wall; the same grey is the house wall colour for every other wall (they are not photographed, but the cladding wraps the whole hall as far as the aerial shows) and the zinc-grey roof as surveyed by 3DBAG LoD2.2.",
         "Simplified: the vertical rib pattern of the cladding is a plain wall colour; the blue round emblem is not drawn; the pedestrian door and the bank-side fence are not drawn. Not modelled: loading docks and doors on the other fronts (no panorama within 35 m)."
       ],
@@ -33834,19 +33842,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012114605",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:48:05.294Z",
-      "meshHash": "8a554c602fb05793"
+      "updatedAt": "2026-12-23T06:56:48.026Z",
+      "meshHash": "a1cfae0d950e87a8",
+      "plainMeshHash": "4b2ecc20aa3edafe"
     },
     {
       "id": "ordinary-0363100012202277",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202277",
       "name": "Centrale Groothandelsmarkt 190, Amsterdam (Food Center, Jan van Galenstraat): 1935 wholesale market hall with loading docks (Miedema AGF, Gebr. de Mooij)",
-      "hash": "2c0d27e0f376f799007b27de67d3f8238c2aedf30960ff1ef57bd7e71b83d502",
-      "sha256": "2c0d27e0f376f799007b27de67d3f8238c2aedf30960ff1ef57bd7e71b83d502",
-      "bytes": 326184,
-      "triangles": 12967,
-      "materials": 20,
+      "hash": "aaff44e67779395909a0d0f9fd6bd15a0a18eeb624afd4fa51a2ec3869534bd6",
+      "sha256": "aaff44e67779395909a0d0f9fd6bd15a0a18eeb624afd4fa51a2ec3869534bd6",
+      "bytes": 330588,
+      "triangles": 13035,
+      "materials": 21,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -34060,7 +34069,7 @@
         "walls[0] likeness WARN (mask IoU 0.211 < 0.45).",
         "walls[1] not confirmed by the photo (FAIL (glazing  mean 0.16 vs photo 0.57)); inferred: the dock block is hidden behind a parked truck in w01-258L (the cab and trailer read as glazing 0.57), six yellow dock doors read off the uncovered ends",
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.25; columns 10 vs photo 13)); inferred: the upper storey on w03-78 is behind the deep arcade canopy, its yellow struts and the shop name boards, which the gate reads as 25 pct glazing and 13 columns, the glazed shop ground under it matches",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Modelled: west dock front as two groups: the two-storey office block (surfaces 9, 10, 49 of panel 7 and panel 0) with blue-framed two-light windows, and the single-storey dock block (surface 13 of panel 7, 5.5 m) of six yellow sectional dock doors with the name MIEDEMA AGF; east arcade front (panels 65, 63, 18) as a pale concrete face with a glazed ground floor, a closed upper storey and the Gebr. de Mooij lettering on the cornice; east gable (panel 33) as a blank white wall.",
         "Simplified: the yellow roller doors are recessed sectional garage doors (layered kit: leaf, ribs and frame on separate sheet layers), the blue office window blocks and the corner-cut canopy are plain window rows, the shop signs along the arcade are not drawn (only the largest name), the yellow canopy struts are not drawn. Not modelled: the north and south walls and the long west wall behind the dock block (no panorama, or hidden by the dock block), roof plant and the brick tower."
       ],
@@ -34069,8 +34078,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202277",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:21.028Z",
-      "meshHash": "715998ff39c47648"
+      "updatedAt": "2026-12-23T06:56:44.036Z",
+      "meshHash": "202deffcdbc8ed10",
+      "plainMeshHash": "974a7d3f30367d2b"
     },
     {
       "id": "ordinary-0363100012236788",
@@ -36228,17 +36238,17 @@
         "walls[5] not confirmed by the photo (FAIL (glazing storey band off by 0.34 mean 0.28 vs photo 0.00)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing storey band off by 0.34 mean 0.28 vs photo 0.00) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[6] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
         "walls[7] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Modelled: eight wall groups split by the height steps of the 3DBAG walls (surface lists, not panels, because panel 7, 17 and 86 each hold two or three heights): the south front in three groups (4, 6 and 5 storeys) and the east arc in two (5 storeys as one curve, 6 storeys at the north end) as ribbon windows over a glazed ground floor with green frames; the west brick front in three groups (4, 5 and 6 storeys) as a brick bay grid. Roofs and unlisted walls are the 3DBAG LoD2.2 shell (the courtyard side, the arm ends and the north block are blank). Bays are wide (6-9 m ribbons) to stay under 12k triangles.",
         "Simplified: the green timber shutters and the vertical green fins are the frame colour only, the loggia recesses are plain ribbon windows, the stepped upper storeys keep the 3DBAG roof lines. Not modelled: balconies, the entrance arches to the courtyards and the shop signs (no frontal photograph).",
         "2026-11-20 (lane large-buildings-20261120 round 3, blank-side backlog row 1): four more fronts from straight crops paired by cropToPanel. walls[8] = the low west brick ranges (w09-286 2020-09-07, w14-281 2020-09-07; surfaces 32/91/133, 2, 87/395, 375, 411/423, 25), five storeys with the staggered windows: a double then a single per two bays, swapped storey by storey (bayWindows). walls[9] = the tall west range over the glazed ground and garage ramp (w05-272 right, surfaces 391, 515, 520; the basement-only surface 389 is left out), the same stagger on storeys 2-6. walls[10] = the punched-window block (w05-272 left, surface 196), small single windows. walls[11] = the east railway-side glass screen (w10-94 2022-12-28, w11-92L 2022-12-28, w15-92 2025-01-30; surfaces 60/128, 54/94/183, 46/48, 44/170, 124) as a curtain wall. Brick #5e5250 on every west brick group (walls[5..10]), averaged from brick patches of w03-291, w05-272 left and w09-286 (#5b5756..#655b5b); the old #3e3832 rendered near-black in game. White frames hand-sampled. Still on the shader grid: the unphotographed north face (panel 16, 60 m over the 3.7 m plinth), the courtyard east face (panel 32) and the set-back upper storeys. House palette brick #5e5250 with measured.otherWalls: the unphotographed walls (shader grid) take the same brick instead of the lifted orange. budgetTriangles 22000 (21,729): 1,049 m of street wall. Open after blind 5 (new 5/5 vs today): windows on one block north-west of the w14-281 pose render tilted (not from walls[8..11], and drawing the large unlisted brick faces as geometry did not remove it, so it was taken back out), and the east glass screen hangs over a road the game terrain sinks under it (today too: a terrain/base mismatch at the railway side, not this recipe)."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012184743",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:27.710Z",
+      "updatedAt": "2026-12-23T06:40:42.961Z",
       "meshHash": "76c101a41ae725c8"
     },
     {
@@ -36520,16 +36530,16 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202381",
       "name": "Centrale Groothandelsmarkt 114, Amsterdam (Food Center, Jan van Galenstraat): 1935 single-storey wholesale market hall of 13 trading units under a deep sign canopy",
-      "hash": "e90ecc3526d2eb35849c503170b557eca7cb643c56e0605424e83d011ff11284",
-      "sha256": "e90ecc3526d2eb35849c503170b557eca7cb643c56e0605424e83d011ff11284",
-      "bytes": 107824,
-      "triangles": 4161,
-      "materials": 7,
+      "hash": "b0b71f8a29c2fe7b01226bb9284e248a6955fbf3f59b14fd835ad420ca3ef2c4",
+      "sha256": "b0b71f8a29c2fe7b01226bb9284e248a6955fbf3f59b14fd835ad420ca3ef2c4",
+      "bytes": 117308,
+      "triangles": 4252,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
         "min": [
-          -43.145,
+          -42.99,
           -0.001,
           -85.027
         ],
@@ -36647,7 +36657,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Centrale Groothandelsmarkt 114 (BAG: built 1935; 13 shop units, 5,998 m2 footprint, 7.4 m roof): a long single-storey market hall of the wholesale fruit-and-vegetable market. Three walls are photographed: the west front (w02-258, panorama 2022-04-29: concrete columns carrying a deep canopy and sign fascia over green roller doors, signs Arie Rustenburg Groenten & Fruit, Food Destination, R. van Mourik), the east wall (w01-78, 2021-01-14: a long curved concrete wall, blank) and the south-west end wall (w04-204, 2022-04-29: buff brick base under brown corrugated cladding with two roller doors).",
         "Modelled: the west front (panels 13 and 31) as a two-storey group with a glazed ground floor under a closed fascia storey and a cornice carrying the name ARIE RUSTENBURG GROENTEN & FRUIT; the 191 m east wall (panel 9) as a blank concrete wall; the south-west end (panel 34) as a blank brown-clad wall. Roof is the 3DBAG LoD2.2 shell.",
         "Simplified: four of the roller doors are recessed garage doors at the right end of the arcade and the rest of the ground storey is one glazed row (door positions not counted from the photograph), the canopy is the cornice band, the sign boards other than the first are not drawn, the buff brick base of the south-west wall is the cladding brown. Not modelled: the north and south ends and the short canopy returns (no useful view)."
@@ -36657,8 +36667,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202381",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:19.950Z",
-      "meshHash": "cc3771002bcd5022"
+      "updatedAt": "2026-12-23T06:56:42.904Z",
+      "meshHash": "026a0ca629cc4517",
+      "plainMeshHash": "0539fdf77d6ec992"
     },
     {
       "id": "ordinary-0363100012100112",
@@ -37810,7 +37821,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #3b3e3d not used (not darker than the wall #433935 by 10 L*, or tinted): kit glass kept."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -37818,7 +37829,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012096365",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:37.335Z",
+      "updatedAt": "2026-12-23T06:57:00.753Z",
       "meshHash": "8af5a16bf2871358"
     },
     {
@@ -40694,11 +40705,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012134024",
       "name": "Asterweg 17-19, Amsterdam-Noord (Buiksloterham): 2006 brick office-and-workshop block with a raised brick storey carried over an open steel-truss ground floor",
-      "hash": "fd5a4dbfa100e80d9471297b2345834dac3c2e7ae66c05964df70b080279a6f2",
-      "sha256": "fd5a4dbfa100e80d9471297b2345834dac3c2e7ae66c05964df70b080279a6f2",
-      "bytes": 157844,
-      "triangles": 6239,
-      "materials": 8,
+      "hash": "d8c7ced14d0719dc9a26b0761ae143aa035f250cc4d0cdc73819c5ed31d009be",
+      "sha256": "d8c7ced14d0719dc9a26b0761ae143aa035f250cc4d0cdc73819c5ed31d009be",
+      "bytes": 165936,
+      "triangles": 6410,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -40876,7 +40887,9 @@
         "walls[0] not confirmed by the photo (FAIL (glazing  mean 0.28 vs photo 0.68)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing  mean 0.28 vs photo 0.68) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
+        "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Asterweg 17-19 (BAG, 2006; Buiksloterham): a brick workshop-and-office block whose raised upper storey is carried over an open ground floor on diagonal steel trusses. 116 3DBAG wall surfaces; the east front (panel 0, w02-74, 2021-06-16, 60 m) is the only street front with a panorama within 35 m, the rest stays blank (otherWalls).",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export)."
       ],
@@ -40885,8 +40898,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134024",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:29.612Z",
-      "meshHash": "06c796e7123c73c7"
+      "updatedAt": "2026-12-23T06:56:41.605Z",
+      "meshHash": "9967d462d79bbf0a",
+      "plainMeshHash": "8f74d38285bfa44c"
     },
     {
       "id": "ordinary-0363100012120309",
@@ -45114,7 +45128,7 @@
         "walls[4] not confirmed by the photo (FAIL (glazing storey band off by 0.42 mean 0.33 vs photo 0.72)); inferred: E yellow grid w06-72 2021-03-19",
         "walls[5] not confirmed by the photo (FAIL (glazing storey band off by 1.00 mean 0.00 vs photo 0.81)); inferred: warehouse w07-341L 2021-03-19 brick sampled",
         "walls[6] not confirmed by the photo (NO EVIDENCE (foliage 34 % > 25 %)); inferred: corner house N w09-341 2024-12-10",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Simplified: the photographed 3-storey frame grid (double-height window frames with a deep brick reveal) is one wide window per storey and bay, the green ceramic roof slopes are the 3DBAG roof in slate, the pedimented dormers of the old house, its cream stone bands and the warehouse box windows (w07-341) are not modelled. Not drawn: the east wing (panel 17), the round north-east corner, the courtyard walls and the low wings, which stay blank yellow brick; the east front would take 5 more storeys of windows and pushed the model past 12k triangles.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #201f1e not used (not darker than the wall #352e2a by 10 L*, or tinted): kit glass kept."
       ],
@@ -45123,7 +45137,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012243487",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:39.944Z",
+      "updatedAt": "2026-12-23T06:56:53.678Z",
       "meshHash": "5de67742f94d3da6"
     },
     {
@@ -45131,10 +45145,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012233657",
       "name": "WG-plein 600 (former Wilhelmina Gasthuis pavilion), Amsterdam-West: 1931 dark-brown brick hospital wing, five storeys of grouped white windows on the WG-plein side and a two-storey canal front with glazed bay windows on the Kostverlorenvaart",
-      "hash": "184b848b7adc724e22f9b6855c2dd0cf10b7353bf307981190f6eb8cc1e51c5c",
-      "sha256": "184b848b7adc724e22f9b6855c2dd0cf10b7353bf307981190f6eb8cc1e51c5c",
-      "bytes": 713232,
-      "triangles": 33730,
+      "hash": "f4dbb5c4883d2962035b89a648c4e814e12d678f4e3ddb220ee6fa93c9ce72f1",
+      "sha256": "f4dbb5c4883d2962035b89a648c4e814e12d678f4e3ddb220ee6fa93c9ce72f1",
+      "bytes": 741744,
+      "triangles": 35710,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -45514,7 +45528,9 @@
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
         "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
+        "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #554f46 not used (not darker than the wall #5e5144 by 10 L*, or tinted): kit glass kept."
@@ -45524,8 +45540,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012233657",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:05:03.147Z",
-      "meshHash": "6e639d8ac9f79fe0"
+      "updatedAt": "2026-12-23T06:41:28.500Z",
+      "meshHash": "aa12f7a27aba8e7d",
+      "plainMeshHash": "21416999aed78184"
     },
     {
       "id": "ordinary-0363100012236799",
@@ -45929,11 +45946,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202276",
       "name": "Centrale Groothandelsmarkt 183, Amsterdam-West (Food Center): 1935 wholesale food warehouse (De Kweker) with a 106 m west front of concrete-block piers under grey cladding, a loading canopy, an office ribbon and a raised centre block carrying the DE KWEKER sign",
-      "hash": "6453ab76a68c9a732bf64402efdea3315b287dbbc200c016aeb1326a10e794fa",
-      "sha256": "6453ab76a68c9a732bf64402efdea3315b287dbbc200c016aeb1326a10e794fa",
-      "bytes": 48240,
-      "triangles": 1531,
-      "materials": 7,
+      "hash": "2f0eeb3ff462c586456fad747e6accdc6f5ecdde7bb45ae01650e9ddb7d3abeb",
+      "sha256": "2f0eeb3ff462c586456fad747e6accdc6f5ecdde7bb45ae01650e9ddb7d3abeb",
+      "bytes": 85680,
+      "triangles": 2912,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -46026,7 +46043,9 @@
       "limitations": [
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
+        "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -46034,8 +46053,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202276",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:57.193Z",
-      "meshHash": "f60b9cb01845d21f"
+      "updatedAt": "2026-12-23T06:56:43.702Z",
+      "meshHash": "89430a9f8c2c1a87",
+      "plainMeshHash": "299381f90f835baa"
     },
     {
       "id": "ordinary-0363100012250186",
@@ -46386,11 +46406,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012099348",
       "name": "Archangelkade 3D, Amsterdam-West (Houthavens / Haparandaweg industrial strip): 1978 barrel-roofed warehouse hall, 75 m by 60 m, clad in pale vertical-ribbed sheet steel with a curved eaves line and downpipes at the bays",
-      "hash": "9665a84e8bf4dd68333a11f74855b9e6229a42b2ae9f9c95669a44b990dac02a",
-      "sha256": "9665a84e8bf4dd68333a11f74855b9e6229a42b2ae9f9c95669a44b990dac02a",
-      "bytes": 41920,
-      "triangles": 1382,
-      "materials": 5,
+      "hash": "d4ce04e8b62703f55304e0a7b8a0ddaa0a276341cc6c62b28d5724cfb81bb297",
+      "sha256": "d4ce04e8b62703f55304e0a7b8a0ddaa0a276341cc6c62b28d5724cfb81bb297",
+      "bytes": 56984,
+      "triangles": 1770,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -46463,7 +46483,9 @@
       "limitations": [
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
+        "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -46471,19 +46493,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012099348",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:29.436Z",
-      "meshHash": "03f3bd3130e41b2c"
+      "updatedAt": "2026-12-23T06:56:36.594Z",
+      "meshHash": "a700fbdbb241b9ed",
+      "plainMeshHash": "9e54f4994a83742f"
     },
     {
       "id": "ordinary-0363100012240270",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012240270",
       "name": "Asterweg 37, Amsterdam-Noord (Buiksloot business park): 2014 distribution hall, 70 m by 46 m, clad in grey horizontally ribbed sheet steel with a slightly curved roof edge and a stepped north front",
-      "hash": "b1ab107d2beb5163e5fee6640deec7cca344614294dd2b7b6b84a03a70a85b8c",
-      "sha256": "b1ab107d2beb5163e5fee6640deec7cca344614294dd2b7b6b84a03a70a85b8c",
-      "bytes": 9964,
-      "triangles": 123,
-      "materials": 3,
+      "hash": "6d9c1b58c3864ee15b6168e242f1ecc3e6778584e1a6a7cf7df7f8a691a4367a",
+      "sha256": "6d9c1b58c3864ee15b6168e242f1ecc3e6778584e1a6a7cf7df7f8a691a4367a",
+      "bytes": 25932,
+      "triangles": 614,
+      "materials": 5,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -46556,7 +46579,9 @@
       "limitations": [
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a plain grey render wall (the 3DBAG shell; the string courses requested on blank storeys draw nothing, so there are no ribs). Simplified: the real ribs are a few centimetres deep and 20 cm apart and are not modelled; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
+        "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -46564,8 +46589,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012240270",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:30.907Z",
-      "meshHash": "5206508b6395eecb"
+      "updatedAt": "2026-12-23T06:56:42.757Z",
+      "meshHash": "c2e908c368680a87",
+      "plainMeshHash": "56ea06c24f78ab24"
     },
     {
       "id": "ordinary-0363100012165821",
@@ -47278,10 +47304,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012078289",
       "name": "Rigakade 8, Amsterdam-West (Houthavens industrial strip): 1988 builders' merchant (Jongeneel) of pale ribbed-steel sheds, a four-gable saw-tooth north-east end with a blue loading gate and a south-west shop front with a blue HOUT PLAAT SHOP BOUWMATERIALEN fascia over a glazed entrance",
-      "hash": "f56dd8122538f0f68c81f83a2ba50f39c9dadc9098ad5401cc8363742ecb085b",
-      "sha256": "f56dd8122538f0f68c81f83a2ba50f39c9dadc9098ad5401cc8363742ecb085b",
-      "bytes": 119904,
-      "triangles": 4317,
+      "hash": "ffe593d8081c00765f3c86691e00220d3d5794ef18f034febe96c7af13a5be09",
+      "sha256": "ffe593d8081c00765f3c86691e00220d3d5794ef18f034febe96c7af13a5be09",
+      "bytes": 121664,
+      "triangles": 4387,
       "materials": 11,
       "textures": 0,
       "scale": 1,
@@ -47388,7 +47414,9 @@
         "walls[1] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing  mean 0.01 vs photo 0.12)); inferred: ribbed steel cladding is 'paint' to the photo and 'brick' slot to the model, colour by hand from the crop, roof glazing is the 3DBAG roof",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
+        "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #1c355c not used (not darker than the wall #a2acb3 by 10 L*, or tinted): kit glass kept."
       ],
@@ -47397,8 +47425,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012078289",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:11.084Z",
-      "meshHash": "199a01336574ca0c"
+      "updatedAt": "2026-12-23T06:56:53.077Z",
+      "meshHash": "3e6e53fd1888be7c",
+      "plainMeshHash": "38ecdf6896591caf"
     },
     {
       "id": "ordinary-0363100012101771",
@@ -68081,11 +68110,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012249736",
       "name": "Koivistokade, Houthavens: 2018 office building, a windowless black-panelled base of two tall storeys under two glazed storeys with balconies and a thin projecting roof",
-      "hash": "5b13f5767d596a10e4c6cc9e07541e7cc38747f0af02563ab00943b8cc92fde7",
-      "sha256": "5b13f5767d596a10e4c6cc9e07541e7cc38747f0af02563ab00943b8cc92fde7",
-      "meshHash": "62615329b70569a3",
-      "bytes": 188996,
-      "triangles": 6749,
+      "hash": "d8264216346941eb906262f6100dbdf431fddc776e9a6c276ff440062498c420",
+      "sha256": "d8264216346941eb906262f6100dbdf431fddc776e9a6c276ff440062498c420",
+      "meshHash": "ea6a1c206f59f83f",
+      "bytes": 197184,
+      "triangles": 7066,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -68246,7 +68275,7 @@
         "walls[5] not confirmed by the photo (NO PHOTO); inferred: SE set-back upper wall glazed as the NE glazed storeys (g5)",
         "walls[6] not confirmed by the photo (NO PHOTO); inferred: SW upper wall in the NE scheme of black base and glazed storeys (g6)",
         "walls[7] not confirmed by the photo (NO PHOTO); inferred: SW low base wall as blank black panels inferred from the NE base (g7)",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120, round 4): the NE panel (surfaces 1 and 23, 29.5 m) from w03-52s1 (2021-02-24) and w03-52s2 (2025-10-02): a black panelled base of two tall storeys, blank but for a door and one tall window, under two storeys glazed across every bay. The other fronts take the same scheme: the NW full-height surfaces 3 and 20 as the NE, the SE and SW base walls 17 and 15 blank black panels, the set-back upper walls 29, 34 and 46 glazed. Only the NE is photographed square; every group cites its crop."
       ],
       "reviewState": "large-recipe-likeness-inferred",
@@ -68254,7 +68283,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012249736",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:48:47.840Z"
+      "updatedAt": "2026-12-23T06:40:55.118Z",
+      "plainMeshHash": "629dfa8990e0e22a"
     },
     {
       "id": "ordinary-0363100012249741",
@@ -74260,7 +74290,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012080943",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-23T06:42:43.714Z"
+      "updatedAt": "2026-12-23T06:42:43.714Z",
+      "plainMeshHash": "f9024ccb3c01bdb0"
     },
     {
       "id": "ordinary-0363100012145730",
@@ -76247,11 +76278,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012247952",
       "name": "Poeldijkstraat 14-1018 / Rijswijkstraat, Slotervaart: 2021 housing block clad in timber-look panels between grey floor-edge bands, windows staggered half a bay from storey to storey, a recessed glazed attic storey, grey fins on the Rijswijkstraat front, pale grey panel ends and a timber ground with commercial glazing (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "e438eeba4b7099609bd03d661ea9464f271150f6c0e33a2e13c14eec7a848aa0",
-      "sha256": "e438eeba4b7099609bd03d661ea9464f271150f6c0e33a2e13c14eec7a848aa0",
-      "meshHash": "0cb7781bfe01ca0a",
-      "bytes": 570372,
-      "triangles": 24821,
+      "hash": "94c417a4cb76056af7d0b17fb081a2b15d728c7a5eba0e1c87930b8c8ad57637",
+      "sha256": "94c417a4cb76056af7d0b17fb081a2b15d728c7a5eba0e1c87930b8c8ad57637",
+      "meshHash": "cef932a4a5a4834d",
+      "bytes": 561828,
+      "triangles": 24398,
       "materials": 17,
       "textures": 0,
       "scale": 1,
@@ -76400,12 +76431,12 @@
           "brick-bay-grid+paint 7st 34b",
           "brick-bay-grid+paint 6st 4b",
           "brick-bay-grid+paint 7st 19b",
-          "brick-bay-grid+paint 7st 15b"
+          "brick-bay-grid+paint 7st 4b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored. Group 0: panel 20 (E, Poeldijkstraat, 59.2 m) from w01-90 2024-10-28 (straight-on, a scissor lift and a bare tree in front): ground plus five storeys of timber-look panels between doubled grey floor-edge bands, 17 windows per storey staggered half a bay between storeys (34 half-bays, odd storeys on odd half-bays), a dark glazed commercial ground with timber piers. Group 1: panel 89 (N, Rijswijkstraat, 55.7 m) from w02-1 2024-10-28: 16 bays of timber spandrels and two-light windows between full-height pale grey fins, a timber ground with glazed doors and windows. Group 2: the short N end panels 5 and 6, pale grey blank as at the right end of w02-1. Group 3: the W ends (panels 1 and 27) from w07-270 and w08-270 2022-01-06: pale grey panel cladding with one central window column on six storeys over a timber ground with one door. Group 4: the recessed attic storey (panels 126, 38 and the S attic surface 138) as seen over the E front on w01-90: a grey storey with paired windows.",
         "Not modelled: the timber board texture of the cladding (flat paint in the measured timber tint), the glass rail along the attic terrace, the fins' deep returns and the dark slots between the fin heads on the N front."
       ],
@@ -76414,7 +76445,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012247952",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:03.872Z"
+      "updatedAt": "2026-12-23T06:43:49.204Z"
     },
     {
       "id": "ordinary-0363100012253816",
@@ -78067,14 +78098,14 @@
         "walls[9] not confirmed by the photo (FAIL (glazing storey band off by 0.60 mean 0.67 vs photo 0.47; window shape none vs photo tall; columns none vs photo 2)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
         "walls[10] not confirmed by the photo (FAIL (wall dL +0.19; glazing storey band off by 0.42 mean 0.66 vs photo 0.48)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
         "walls[11] not confirmed by the photo (FAIL (wall dL +0.24; glazing storey band off by 0.54 mean 0.66 vs photo 0.39; wall family unresolved (#474442 is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
-        "windows run round bent corners, compared with street photos 2026-12-22"
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front"
       ],
       "reviewState": "large-recipe-likeness-inferred",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012251650",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:47.375Z"
+      "updatedAt": "2026-12-23T06:56:50.530Z"
     },
     {
       "id": "ordinary-0363100012240261",

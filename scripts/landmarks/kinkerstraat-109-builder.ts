@@ -172,6 +172,7 @@ for (let k = 0; k < W02_N; k++) {
   }
 }
 const W02: Front = {
+  bandCut: false, // a courtyard window trimmed under the wing's roof pokes through it (openings gate, 2026-12-23)
   tag: 'w02-157', a: [-43.76, 31.47], b: [43.48, -5.64], n: [0.3913, 0.9202],
   segs: [{
     s: [0, 94.8],

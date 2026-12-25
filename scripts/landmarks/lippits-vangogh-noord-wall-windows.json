@@ -1,0 +1,4 @@
+{"setInOnly": true, "walls": [
+  {"at": [4.888219, 52.349182], "bearing": 185.1, "width": 10, "photo": "recording_2025-07-15_12-19-22_00855", "date": "2025-07-15", "rows": [{"sill": 0.2, "h": 2.1, "w": 0.9, "n": 1, "kind": "door", "at": [0]}, {"sill": 1.2, "h": 1.4, "w": 1.1, "n": 2, "storeys": 3, "storey": 2.8, "at": [-2.4, 2.2]}, {"sill": 1.2, "h": 1.4, "w": 1.6, "n": 2, "storeys": 3, "storey": 2.8, "at": [-4.1, 4.1]}, {"sill": 3.5, "h": 0.8, "w": 0.8, "n": 1, "kind": "round", "storeys": 2, "storey": 2.9, "at": [0]}]},
+  {"at": [4.887727, 52.349209], "bearing": 185.1, "width": 6, "photo": "recording_2025-07-15_12-19-22_00862", "date": "2025-07-15", "rows": [{"sill": 1, "h": 1.5, "w": 1, "n": 3, "storeys": 3, "storey": 3.1, "at": [-1.7, 0.2, 2.15]}]}
+]}

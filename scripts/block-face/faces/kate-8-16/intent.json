@@ -206,19 +206,36 @@
       "hoist": false,
       "gable": "flat",
       "cornice": "none",
-      "parapet": {"courses": 24, "coping": true},
+      "parapet": {
+       "courses": 24,
+       "coping": true
+      },
       "doorBay": null,
       "windows": "casement-triple",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [4.4, 4.4, 4.4],
+      "storeyHeights": [
+       4.4,
+       4.4,
+       4.4
+      ],
       "windowSurround": "stone-lintel",
       "dormers": 0,
       "partyClip": true,
       "groundFront": {
        "kind": "wall",
-       "bays": ["window", "window", "window"]
-      }
+       "bays": [
+        "window",
+        "window",
+        "window"
+       ]
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      },
      {
       "id": "front1",
@@ -231,18 +248,32 @@
       "doorBay": null,
       "windows": "casement-triple",
       "bays": 2,
-      "bayWidths": [0.65, 1.45],
+      "bayWidths": [
+       0.65,
+       1.45
+      ],
       "storeys": 2,
-      "storeyHeights": [4.5, 4.5],
+      "storeyHeights": [
+       4.5,
+       4.5
+      ],
       "roofFront": "mansard",
       "dormers": 1,
       "dormerStyle": "plain",
       "dormerLights": 4,
-      "dormerAt": [{"from": 0.32, "to": 0.85}],
+      "dormerAt": [
+       {
+        "from": 0.32,
+        "to": 0.85
+       }
+      ],
       "partyClip": true,
       "groundFront": {
        "kind": "wall",
-       "bays": ["window", "window"]
+       "bays": [
+        "window",
+        "window"
+       ]
       }
      },
      {
@@ -255,14 +286,27 @@
       "cornice": "none",
       "doorBay": 0,
       "windows": "casement-triple",
-      "windowHead": {"kind": "round"},
+      "windowHead": {
+       "kind": "round"
+      },
       "bays": 1,
       "storeys": 2,
-      "storeyHeights": [4.6, 5.2],
+      "storeyHeights": [
+       4.6,
+       5.2
+      ],
       "atticWindows": 1,
       "atticShape": "arched",
-      "doorArch": {"span": 2.2, "apex": 3.4},
-      "partyClip": true
+      "doorArch": {
+       "span": 2.2,
+       "apex": 3.4
+      },
+      "partyClip": true,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74
+      ]
      }
     ],
     "palette": {

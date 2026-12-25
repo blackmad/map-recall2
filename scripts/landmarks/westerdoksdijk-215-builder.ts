@@ -291,7 +291,7 @@ function courtFronts(): Front[] {
   const out: Front[] = [];
   for (const p of pieces) {
     const wins = p.blank ? [] : cols(p.id, COURT_BAY, COURT_W).flatMap(cl => grid([cl.t], cl.w, GRID_ROWS, PLAIN));
-    out.push({tag: 'court', a: p.a, b: p.b, n: p.n, segs: [{s: [0, p.L], bands: [[99, p.blank ? PALE : GREYB]], wins}]});
+    out.push({tag: 'court', bandCut: false, a: p.a, b: p.b, n: p.n, segs: [{s: [0, p.L], bands: [[99, p.blank ? PALE : GREYB]], wins}]});
   }
   return out;
 }

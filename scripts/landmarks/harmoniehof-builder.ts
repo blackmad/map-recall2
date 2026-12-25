@@ -135,6 +135,25 @@ export function outerRuns(src: Shell, isCourt?: (x: number, z: number) => boolea
 }
 
 /**
+ * True for a facet of a bay window (erker): the 0.85-2.6 m middle face or slanted cheek of a canted bay. It meets another short
+ * run at an outside corner of 20-70 degrees, or across the 0.2 m sliver 3DBAG draws at some of these corners. A cut-off block corner does not count: both its neighbours are long fronts.
+ */
+export function isBayFacet(runs: Run[], i: number): boolean {
+  const e = runs[i];
+  if (e.len < 0.85 || e.len > 2.6) return false;
+  return runs.some((o, j) => {
+    if (j === i || o.len > 2.6) return false;
+    const c = e.n[0] * o.n[0] + e.n[1] * o.n[1];
+    if (c > Math.cos(20 * Math.PI / 180) || c < Math.cos(70 * Math.PI / 180)) return false;
+    return ([[e.a, o.a, o.b], [e.a, o.b, o.a], [e.b, o.a, o.b], [e.b, o.b, o.a]] as P2[][]).some(([p, q, far]) =>
+      Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.3 && (far[0] - q[0]) * e.n[0] + (far[1] - q[1]) * e.n[1] < -0.05);
+  });
+}
+
+/** The window of a bay facet: 0.17 m of brick either side, two lights from 1 m wide. */
+export const facetWindow = (len: number): {w: number; cols: number} => ({w: Math.min(1.9, len - 0.34), cols: len - 0.34 >= 1 ? 2 : 1});
+
+/**
  * Bays of a run. An erker face (2-5.5 m) carries one wide bay, centred. A recessed middle or a plain front (5.5-12 m): door
  * bay, wide bay, door bay, the doors 27 % of the run from its ends (court crop: just inside the erker cheeks). Longer
  * runs: the five-bay module of the court crop (wide / narrow / wide / narrow / wide, or seven), centred.
@@ -167,8 +186,12 @@ function wideWidths(len: number, bs: {s: number; wide: boolean}[]): [number, num
   return [Math.min(2.1, room), Math.min(2.9, room)];
 }
 
-function front(tag: string, e: Run, top: number): Front {
+function front(tag: string, e: Run, top: number, facet = false): Front {
   const wins: Win[] = [], bs = bays(e.len), [ww, w2] = wideWidths(e.len, bs);
+  if (facet) {
+    const {w, cols} = facetWindow(e.len);
+    for (const y of [G, F1, F2]) wins.push({s: e.len / 2, w, y, o: {...WIN, cols}});
+  }
   for (const {s, wide} of bs) {
     if (wide) {
       const w = ww;
@@ -183,8 +206,37 @@ function front(tag: string, e: Run, top: number): Front {
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   // pieces lower than 8.8 m (the 8.5 m walls at some block ends) are left blank: their 3DBAG faces split into planes the
   // openings gate cannot host an opening on
-  const spans = (e.pieces ?? []).filter(pc => pc[2] >= 8.8).map(([p, q]) => [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y));
+  const spans = (e.pieces ?? []).filter(pc => pc[2] >= (facet ? 7.9 : 8.8)).map(([p, q]) => [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y));
   const fits = (w: Win) => spans.some(([p, q]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12);
+  // a wide bay on the seam of two houses is their entrance bay (panorama recording_2025-07-30_09-09-11, both blocks): each house's
+  // door against the seam, and over the doors one window a storey, coupled at the seam
+  const atSeam = new Set<number>();
+  for (const {s, wide} of bs) {
+    const seam = wide && !fits({s, w: ww, y: F1}) ? spans.map(([, q]) => q).find(q => Math.abs(q - s) < ww / 2 && spans.some(([p]) => Math.abs(p - q) < 0.1)) : undefined;
+    if (seam === undefined) continue;
+    // brick free on the tighter side of the seam; under 0.7 m the seam is too near a corner for a pair: one window a storey, slid off it
+    const room = Math.min(...[-1, 1].map(sg => { let w = 0; while (w < w2 / 2 && fits({s: seam + sg * (0.14 + (w + 0.05) / 2), w: w + 0.05, y: F2})) w += 0.05; return w; }));
+    if (room < 0.7) {
+      for (const w of wins) if (w.s === s) {
+        for (let d = 0.05; d <= 1.6 && !fits(w); d += 0.05) w.s = [s - d, s + d].find(x => x - w.w / 2 > 0.3 && x + w.w / 2 < e.len - 0.3 && fits({...w, s: x})) ?? w.s;
+        // no wall piece holds the whole window (a 3 m front beside a bay): as wide as the longest piece takes, in its middle
+        if (!fits(w)) {
+          const [p, q] = spans.reduce((m, v) => (Math.min(v[1], e.len) - v[0] > m[1] - m[0] ? v : m));
+          const room = q - p - 0.5;
+          if (room >= 1.0 && bs.length === 1) { w.s = (p + q) / 2; w.w = Math.min(w.w, room); w.o = {...w.o, cols: room > 1.8 ? 3 : 2}; }
+        }
+      }
+      continue;
+    }
+    atSeam.add(s);
+    for (let i = wins.length - 1; i >= 0; i--) if (wins[i].s === s) wins.splice(i, 1);
+    const h1 = Math.min(ww / 2, room), h2 = Math.min(w2 / 2, room), door = Math.min(1.0, room);
+    for (const sg of [-1, 1]) {
+      const at = (w: number) => seam + sg * (0.14 + w / 2);
+      wins.push({s: at(door), w: door, y: DOORS, o: {depth: 0.25, frame: WHITE, edge: 0.1, back: DOOR, cols: 1, bar: 0.14, bars: [2.25]}});
+      wins.push({s: at(h1), w: h1, y: F1, o: {...WIN, cols: 1, sill: false}}, {s: at(h2), w: h2, y: F2, o: {...WIN, cols: h2 > 1.1 ? 2 : 1}});
+    }
+  }
   const dropped = (w: Win) => tag.startsWith('z') && GATE_HOLDOUTS.some(([x, z, y]) => Math.hypot(e.a[0] + u[0] * w.s - x, e.a[1] + u[1] * w.s - z) < 0.6 && w.y[0] < y && w.y[1] > y);
   for (let i = wins.length - 1; i >= 0; i--) if (!fits(wins[i]) || dropped(wins[i])) wins.splice(i, 1);
   return {
@@ -194,10 +246,10 @@ function front(tag: string, e: Run, top: number): Front {
     extra: (b: BuildingTools, F: FR) => {
       // the dark plinth to 0.9 m, 9 cm proud (clear of the z-fight range), broken at the doors
       let p0 = 0;
-      for (const {s, wide} of [...bs, {s: e.len + 1, wide: false}]) if (!wide) { const p1 = Math.min(e.len, s - 0.95); if (p1 - p0 > 0.2) longBand(b, F, p0, p1, 0.2, PLINTH_TOP, 0.09, PLINTH); p0 = s + 0.95; }
+      for (const {s, wide} of [...bs, {s: e.len + 1, wide: false}]) if (!wide || atSeam.has(s)) { const p1 = Math.min(e.len, s - (wide ? 1.3 : 0.95)); if (p1 - p0 > 0.2) longBand(b, F, p0, p1, 0.2, PLINTH_TOP, 0.09, PLINTH); p0 = s + (wide ? 1.3 : 0.95); }
       for (const {s, wide} of bs) {
-        if (wide) slab(b, F.f, s, F1[0] - 0.18, ww + 0.3, 0.12, 0.32, WHITE);         // the white flower shelf
-        else slab(b, F.f, s, 0, 2.1, DOORS[0], 0.55, PLINTH);                         // the brick stoop
+        if (wide && wins.some(w => w.y === F1 && Math.abs(w.s - s) < ww / 2)) slab(b, F.f, s, F1[0] - 0.18, ww + 0.3, 0.12, 0.32, WHITE);         // the white flower shelf
+        if (!wide || atSeam.has(s)) slab(b, F.f, s, 0, wide ? 2.5 : 2.1, DOORS[0], 0.55, PLINTH);                         // the brick stoop
         // the brick header course over each first- and second-floor window
         ledgeStrip(b, F.f, s, F1[1] + 0.02, (wide ? ww : 1.05) + 0.16, 0.12, 0.05, BRICK);
         ledgeStrip(b, F.f, s, F2[1] + 0.02, (wide ? w2 : 1.15) + 0.16, 0.12, 0.05, BRICK);
@@ -247,7 +299,7 @@ function chimneys(b: BuildingTools, src: Shell) {
 
 function buildHarmoniehof(b: BuildingTools, raw: Shell, tag: string) {
   const src = healShell(raw);
-  const fronts = outerRuns(src).map((e, i) => front(`${tag}${i + 1}`, e, eaves(src, e)));
+  const runs = outerRuns(src), fronts = runs.map((e, i) => front(`${tag}${i + 1}`, e, eaves(src, e), isBayFacet(runs, i)));
   buildHandBlock(b, {
     src, fronts, wall: BRICK, roof: TILE, ledge: BRICK, setbackAbove: 9.0, setbackColour: BRICK,
     gridDefaults: {depth: 0.12, edge: 0.05, frame: FRAME},

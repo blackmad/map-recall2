@@ -21,6 +21,7 @@
  "houses": [
   {
    "pandId": "0363100012154124",
+   "returns": {"upper": [{"street": "Wagenaarstraat", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-09-26_09-39-19_01612", "capturedAt": "2025-09-26", "readBy": "Claude (windowless walls 2026-12-22)", "read": "windows in four places only, a closed stretch between"}}]},
    "slug": "linnaeus-154124",
    "address": "Linnaeusstraat 23",
    "design": {
@@ -33,7 +34,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -51,7 +52,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "dormers": 1,
       "dormerStyle": "pediment",
@@ -61,7 +62,17 @@
        "rise": 1.5,
        "setback": 0.35
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.5,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -194,7 +205,7 @@
       "atticWindows": 1,
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -215,7 +226,16 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2c2420"
-      }
+      },
+      "windowShare": 0.55,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -259,6 +279,7 @@
   },
   {
    "pandId": "0363100012109340",
+   "returns": {"upper": [{"street": "Eerste Van Swindenstraat", "read": "windows", "perStorey": 5, "evidence": {"source": "panorama", "pano": "recording_2025-09-26_12-26-58_00293", "capturedAt": "2025-09-26", "readBy": "Claude (windowless walls 2026-12-22)", "read": "5 windows a storey"}}], "ground": [{"street": "Eerste Van Swindenstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-09-26_12-26-58_00293", "capturedAt": "2025-09-26", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
    "slug": "linnaeus-109340",
    "address": "Linnaeusstraat 31-35",
    "design": {

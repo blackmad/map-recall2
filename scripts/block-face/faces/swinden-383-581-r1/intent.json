@@ -30,11 +30,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#e6e1d2",
+      "evidence": "auto-place: osm-only (winkelfunctie, shop=gold_buyer); fascia colour measured on the strip 2022-01-12 span 796-997",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#e6e1d2"
-      },
-      "evidence": "auto-place: osm-only (winkelfunctie, shop=gold_buyer); fascia colour measured on the strip 2022-01-12 span 796-997"
+       "side": "right",
+       "colour": "#e8e6e0"
+      }
      }
     },
     "measuredPalette": {
@@ -112,11 +112,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#e6e1d2",
+      "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-01-12 span 1197-1397",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-01-12 span 1197-1397"
+       "side": "right",
+       "colour": "#e8e6e0"
+      }
      }
     },
     "measuredPalette": {

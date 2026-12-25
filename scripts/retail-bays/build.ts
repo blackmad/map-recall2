@@ -12,10 +12,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
 import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
-import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -58,7 +58,9 @@ export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: 
   return best === undefined ? undefined : Math.round(best * 100) / 100;
 }
 
-export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
+export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(),
+  /** Per-house recipe models (ordinary-<pand>): where the catalogue places them. The game does not move those onto the tiles' datum. */
+  houseAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
   const refused: Record<string, string> = {}, problems: string[] = [];
   for (const sc of sidecars) {
@@ -68,15 +70,14 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     // A hand-built landmark stands on its anchor's base (types.ts anchors); a block-face chunk pand by pand.
     const entry = catalogue.get(sc.model), anchor = entry?.chunkPands ? undefined : entry?.placement?.anchor;
     if (anchor && sc.bays.length) (out.anchors ??= {})[sc.model] = [anchor[0], anchor[1]];
-    const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt ?? recipeAnchors.get(sc.model);
+    const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt ?? houseAnchors.get(sc.model);
     if (!writtenAt) { problems.push(`${sc.model}: no anchor, so its bays cannot be placed on its openings`); continue; }
     const placedAt = chunkAt ? tileDatumAnchor(chunkAt) : writtenAt;
     for (const b0 of sc.bays) {
       const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
       const floorM = entry?.chunkPands || sc.model.startsWith('chunk-face-') ? rowFloorM(bay0.pandId) : undefined;
-      const placed = { ...bay0, a: placedPoint(b0.a, writtenAt, placedAt), b: placedPoint(b0.b, writtenAt, placedAt) };
-      const bay: RetailBay = { ...placed, ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
+      const bay: RetailBay = { ...bay0, a: placedPoint(b0.a, writtenAt, placedAt), b: placedPoint(b0.b, writtenAt, placedAt), ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
       (out.bays[bay.pandId] ??= []).push(bay);

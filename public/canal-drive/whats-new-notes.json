@@ -3817,6 +3817,209 @@
     },
     {
       "date": "2026-12-23",
+      "title": "Garage Bakker on the Bloemgracht",
+      "text": "Two black canal houses stood here as a plain brick wall with crooked windows. They now have their white window frames, neck gable, tiled roof and the green doors of Garage Bakker. The houses behind them on the Bloemstraat were built again too.",
+      "where": [
+        4.878615,
+        52.374325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bloemgracht-bakker-before.jpg",
+          "alt": "A red brick front and a black front with windows at odd heights",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.62,
+              0.97
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bloemgracht-bakker-after.jpg",
+          "alt": "Two black canal houses with white window frames and a green shop front that says Garage Bakker",
+          "caption": "Bloemgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Theatre Frascati gets its real front",
+      "text": "The theatre on the Nes was a row of flat grey panes. You now ride past its brick arches, white pillars, play bills, creepers and red signs, and its cream house on the canal is there as well. Letters, flags and plants on about sixty other buildings lost the brick pattern that was drawn over them.",
+      "where": [
+        4.893524,
+        52.370525
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-frascati-nes-before.jpg",
+          "alt": "A red brick wall with large blank grey panes",
+          "caption": "Nes — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.8,
+              1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-frascati-nes-after.jpg",
+          "alt": "A brick theatre with arches, colourful play bills, green creepers and red signs",
+          "caption": "Nes — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Vondelpark pavilion looks like itself",
+      "text": "The pavilion in the Vondelpark was a plain sand-coloured block. It now has its white fronts with open arches, dark brick upper floor, slate roof, corner towers with little domes, stairs and lamps, all measured from street photos.",
+      "where": [
+        4.874988,
+        52.36073
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-vondelpark-pavilion-before.jpg",
+          "alt": "A sand-coloured building with tall grey arched windows on a terrace",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.85,
+              1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-vondelpark-pavilion-after.jpg",
+          "alt": "A white pavilion with open arches, a dark brick upper floor, a slate roof and corner towers with small domes",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Athenaeum bookshop on the Spui looks like itself",
+      "text": "The bookshop is really five houses, and the game now draws each of them from measured street photos: the pale corner building with two pointed gables, a round corner and striped blinds, the brown Nieuwscentrum house with its white shopfront, and round the corner the house of 1693.",
+      "where": [
+        4.88901,
+        52.36872
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-athenaeum-before.jpg",
+          "alt": "A bright red house beside a beige one with rows of identical arched windows",
+          "caption": "Spui — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.05,
+              0.75,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-athenaeum-after.jpg",
+          "alt": "A brown brick house with a white shopfront beside a pale corner building with a balcony, a round corner and red and white blinds",
+          "caption": "Spui — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Windows on 133 more blank walls",
+      "text": "Walls that were left plain on landmarks all over the city now have their real windows and doors, 1,100 in all, each measured on a street photo. The picture shows the side of Blankenstraat 15.",
+      "where": [
+        4.92812,
+        52.36863
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-blankenstraat-before.jpg",
+          "alt": "A large brick wall without a single window",
+          "caption": "Blankenstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.05,
+              0.75,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-blankenstraat-after.jpg",
+          "alt": "The same wall with shop windows below and rows of tall windows above",
+          "caption": "Blankenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The old technical school on the Timorplein looks like itself",
+      "text": "Studio/K, the Stayokay hostel and the back of the building are drawn from measured street photos: brown brick, windows in threes, two gables, the entrance arch, the concrete top floor and the clock tower. It used to be an orange box with the same window all over. The police headquarters at the Elandsgracht also has all its round windows.",
+      "where": [
+        4.934902,
+        52.36519
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-timorplein-school-before.jpg",
+          "alt": "An orange block with one kind of window repeated over the whole front",
+          "caption": "Timorplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-timorplein-school-after.jpg",
+          "alt": "The same school in brown brick with two gables, windows in threes, an entrance arch and a concrete top floor",
+          "caption": "Timorplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Rooseveltlaan and the Diamantbuurt have their missing windows and doors",
+      "text": "Some fronts in the housing blocks of the 1920s were blank brick, with a step and no door. On the Rooseveltlaan the entrances, front doors and windows are back, and in the Diamantbuurt the bay windows have glass. About 30 blocks changed. Blankenstraat 15 and the houses beside the Nassaukerk and the Muiderkerk also have their windows, read from street photos.",
+      "where": [
+        4.89947,
+        52.343715
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rooseveltlaan-entrance-before.jpg",
+          "alt": "A blank brick wall beside a stair entrance, with no door or windows",
+          "caption": "Rooseveltlaan — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.45,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rooseveltlaan-entrance-after.jpg",
+          "alt": "The same front with a door, a wide ground window, windows above and an open stair",
+          "caption": "Rooseveltlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No two market stalls alike, side by side",
       "text": "The Albert Cuyp sold six kinds of things, often the same at one stall after another. It now has 25 trades, read off photos of a real market day: nuts, olives, stroopwafels, spices, socks, phone cases, suitcases, a coffee cart. Common stalls come in two or three versions, some traders sell from a trailer or a tent, and in every market but the book market a stall never stands beside one of its own trade.",
       "where": [
@@ -6307,6 +6510,299 @@
           "src": "whats-new/2026-12-22-balcony-railing-after.jpg",
           "alt": "The same balconies with black railings on the front and the sides",
           "caption": "Zwanebloemlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The bay windows of the Harmoniehof have glass",
+      "text": "The bay windows of four blocks round the Harmoniehof were plain brick columns. Each now has its windows on every storey and every side, with the front doors between them, and three stair towers on the Joh. M. Coenenstraat are back. The flats beside the Plein Theater, Stadsloket Noord and the Hudsonstraat side of the Mercatorplein shops got their windows too.",
+      "where": [
+        4.880484,
+        52.351805
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-bays-before.jpg",
+          "alt": "A brick front with a wide blank strip where the bay window stands",
+          "caption": "Joh. M. Coenenstraat — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.02,
+              0.25,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-bays-after.jpg",
+          "alt": "The same front with a bay window of three sides on every storey",
+          "caption": "Joh. M. Coenenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Modern churches and mosques have windows",
+      "text": "Eighteen churches, mosques and synagogues built after 1960 stood in the game as plain boxes. Each now has the walls and windows of its own street photos, such as the pointed windows of the Taibah mosque.",
+      "where": [
+        4.979867,
+        52.315325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-before.jpg",
+          "alt": "A plain brown brick box without windows beside the metro line",
+          "caption": "Taibah mosque — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.1,
+              0.65,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-after.jpg",
+          "alt": "The same building in white with three rows of windows, two of them pointed",
+          "caption": "Taibah mosque — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shops fill their whole front, with bigger windows above",
+      "text": "Shops beside a stair door left a strip of brick next to the glass, or stood across the door. On 93 shop blocks, among them on the Ceintuurbaan, the Bilderdijkstraat and the Jan Pieter Heijestraat, the shop now runs from wall to wall and stops at the stair door, and about 110 stair doors were put right on street photos. The windows above are as wide as on the photos, and iron balconies stick out over the street.",
+      "where": [
+        4.892653,
+        52.353013
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-before.jpg",
+          "alt": "A shop on part of its front, with a stair door beside it that the photo does not show",
+          "caption": "Ceintuurbaan 117 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-after.jpg",
+          "alt": "The same shop filling the whole front, with wide windows and an iron balcony above",
+          "caption": "Ceintuurbaan 117 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-before.jpg",
+          "alt": "Shops with brick beside the glass, and narrow windows upstairs",
+          "caption": "Ceintuurbaan 137 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-after.jpg",
+          "alt": "The same shops running from wall to stair door, with wide windows upstairs",
+          "caption": "Ceintuurbaan 137 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Real side streets on 59 shop blocks",
+      "text": "Where a shop street turns a corner, the windows on the side were only painted on, and at street level there was bare brick. On 59 blocks, among them on the Linnaeusstraat, the Overtoom and the Ferdinand Bolstraat, the side now has real windows and shop windows, placed where the street photos show them.",
+      "where": [
+        4.924439,
+        52.362019
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-side-windows-linnaeus-before.jpg",
+          "alt": "A brown side wall with bare brick at street level",
+          "caption": "Linnaeusstraat corner — Before",
+          "guard": {
+            "target": [
+              0.19,
+              0.3,
+              0.56,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-linnaeus-after.jpg",
+          "alt": "The same side with a row of shop windows under a dark sign board",
+          "caption": "Linnaeusstraat corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-bol-before.jpg",
+          "alt": "A side wall of plain brown brick behind a tree",
+          "caption": "Ferdinand Bolstraat corner — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.36,
+              0.36,
+              0.15
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-bol-after.jpg",
+          "alt": "The same side with shop windows behind the café terrace",
+          "caption": "Ferdinand Bolstraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows on 67 more large buildings",
+      "text": "The backs and sides of 67 more landmarks and large buildings had bare walls that really have windows and doors. The Olympic Stadium and the Concertgebouw are two of them. Each one was filled in from street photos.",
+      "where": [
+        4.855159,
+        52.344243
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-side-windows-olympisch-before.jpg",
+          "alt": "A tall brick wall with an empty stretch at street level",
+          "caption": "Olympic Stadium — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.34,
+              0.38,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-olympisch-after.jpg",
+          "alt": "The same wall with a row of windows at street level",
+          "caption": "Olympic Stadium — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-concertgebouw-before.jpg",
+          "alt": "A pale stone and red brick wall without windows",
+          "caption": "Side of the Concertgebouw — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.5,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-side-windows-concertgebouw-after.jpg",
+          "alt": "The same wall with windows on both floors",
+          "caption": "Side of the Concertgebouw — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Workshops with windows",
+      "text": "Small workshops and business units were plain metal boxes with a few big doors. We compared them with street photos: nearly all of them have windows. Some 2,000 of them across the city now do too, on every side you can see from the street. The big warehouses in the port stay closed, as they really are.",
+      "where": [
+        4.808348,
+        52.391398
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-before.jpg",
+          "alt": "Pale metal halls with doors but no windows",
+          "caption": "Workshops in Westpoort — Before",
+          "guard": {
+            "target": [
+              0,
+              0.15,
+              0.95,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-westpoort-after.jpg",
+          "alt": "The same halls with a row of windows above the doors",
+          "caption": "Workshops in Westpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-before.jpg",
+          "alt": "A grey metal hall with loading doors and no windows",
+          "caption": "Business units in Zuidoost — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.2,
+              0.38,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-workshops-zuidoost-after.jpg",
+          "alt": "The same hall with windows above its doors",
+          "caption": "Business units in Zuidoost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows on more large buildings",
+      "text": "Thirteen large buildings had whole walls of bare brick. The Stadsloket on the Bos en Lommerplein, the Cygnus building on the Wibautstraat, the housing at Funenpark and ten more now have the windows, shop fronts and doors that the street photos show.",
+      "where": [
+        4.845805,
+        52.377787
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-before.jpg",
+          "alt": "A brown brick wall seven storeys high without a window",
+          "caption": "Bos en Lommerplein — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0,
+              0.28,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bos-en-lommerplein-after.jpg",
+          "alt": "The same wall with three columns of windows and a shop front",
+          "caption": "Bos en Lommerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-before.jpg",
+          "alt": "A large building with bare brick walls",
+          "caption": "Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0,
+              0.21,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-wibautstraat-cygnus-after.jpg",
+          "alt": "The same building with rows of windows",
+          "caption": "Wibautstraat — After"
         }
       ]
     },

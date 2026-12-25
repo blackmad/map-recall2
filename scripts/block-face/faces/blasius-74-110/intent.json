@@ -544,7 +544,7 @@
       "crownRise": 1,
       "atticWindows": 1,
       "doorBay": 0,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -577,7 +577,14 @@
        ],
        "evidence": "two house doors with toplights flank a wide glazed double door under a white lintel"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -805,7 +812,14 @@
        "evidence": "dark painted glazed panel between black pilasters with doors at the sides; residential ground"
       },
       "partyClip": true,
-      "share": 0.5
+      "share": 0.5,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "h1",
@@ -848,7 +862,14 @@
        "evidence": "dark painted glazed panel between black pilasters with doors at the sides; residential ground"
       },
       "partyClip": true,
-      "share": 0.5
+      "share": 0.5,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -959,7 +980,13 @@
        "evidence": "dark green timber pui: double door left, large glazing right; residential ground"
       },
       "partyClip": true,
-      "windowShare": 0.66
+      "windowShare": 0.66,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -1042,7 +1069,14 @@
        "evidence": "two brown doors with toplights flank two pairs of dark glazed garage doors"
       },
       "partyClip": true,
-      "windowShare": 0.72
+      "windowShare": 0.72,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -1157,7 +1191,7 @@
   },
   {
    "pandId": "0363100012143521",
-   "returns": {"upper": [{"street":"(cycleway)","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-06-20_10-43-25_00072","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"apartment block, windows and balconies on every storey (behind trees)"}}]},
+   "returns": {"upper": [{"street": "(cycleway)", "read": "windows", "evidence": {"source": "panorama", "pano": "recording_2025-06-20_10-43-25_00072", "capturedAt": "2025-06-20", "readBy": "Claude (lane return-ground round 53)", "read": "apartment block, windows and balconies on every storey (behind trees)"}}], "ground": [{"street": "(cycleway)", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-06-20_10-43-25_00072", "capturedAt": "2025-06-20", "readBy": "Claude (windowless walls 2026-12-22)", "read": "shop glass along the whole side under an awning (drawn from wall-windows.json)"}}]},
    "slug": "blasius-143521",
    "address": "Blasiusstraat 74A",
    "design": {
@@ -1193,7 +1227,15 @@
        "stallriser": "none",
        "evidence": "large dark-framed glazing at the right of the ground storey"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {

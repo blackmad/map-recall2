@@ -20,7 +20,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const MODELS = path.join(ROOT, 'public/canal-drive/models');
 export const BASELINE = path.join(ROOT, 'scripts/landmarks/window-sticker-baseline.json');
 const CACHE_DIR = path.join(ROOT, '.cache/window-stickers');
-const CHECK_VERSION = 1; // bump when windowGridAudit's sticker reading changes (invalidates the cache)
+const CHECK_VERSION = 5; // bump when windowGridAudit's sticker reading changes (invalidates the cache)
 /** Largest sticker share a model without a baseline entry may ship with. */
 export const NEW_MODEL_MAX = 0.2;
 

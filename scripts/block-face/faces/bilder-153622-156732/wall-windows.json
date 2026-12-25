@@ -1,0 +1,3 @@
+{"walls": [
+  {"at": [4.8731001, 52.3663067], "bearing": 156, "width": 5.64, "photo": "b_20241129_0829_Track01_Sphere_00639", "date": "2024-11-29", "rows": [{"sill": 0.3, "h": 2.5, "w": 2.9, "n": 1, "kind": "shop", "from": 0.22, "to": 0.77}, {"sill": 0, "h": 2.4, "w": 0.9, "n": 1, "kind": "door", "from": 0.02, "to": 0.2, "fill": "#1d2f5c"}, {"sill": 0, "h": 2.4, "w": 0.9, "n": 1, "kind": "door", "from": 0.81, "to": 0.99, "fill": "#1d2f5c"}, {"sill": 3.04, "h": 0.5, "w": 5.3, "n": 1, "kind": "board", "from": 0, "to": 1, "fill": "#23304a"}]}
+]}

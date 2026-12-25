@@ -16,7 +16,7 @@ import {fitJulietRails, fitWindowHeads} from '../blockBuilding/windowTrim.ts';
 import {ROOF_COLOURS} from './fit.ts';
 import type {BuildingFacts} from './facts.ts';
 import {resolveOtherWalls} from './otherWalls.ts';
-import {LIKE_MIN_WIDTH_M, likeFrontsIntent, type PaintedWindow} from './likeFronts.ts';
+import {LIKE_MIN_WIDTH_M, likeFrontsIntent, photographed, type PaintedWindow} from './likeFronts.ts';
 import {OTHER_LIKE_FRONTS, OTHER_WINDOW_GRID, swatch, type LargeBuildingIntent, type LargeWallIntent, type RoofMaterial} from './intent.ts';
 import {buildHost, insidePanel, pointInRing, type Panel} from '../blockBuilding/panels.ts';
 import {MeshBuilder} from '../blockBuilding/mesh.ts';
@@ -410,7 +410,7 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
   const first = fitLargeWalls({...intent, otherWalls: OTHER_WINDOW_GRID}, inputFacts), {set, panelGroup, groups} = first.recipe;
   const surfaces = set.walls.map(w => w.surface!), shellOf = new Set(surfaces).size < surfaces.length ? shellOfWalls(set.walls) : undefined;
   const fronts = first.panels.map(p => ({panel: p, group: panelGroup[p.index], surfaces: p.walls.map(wi => surfaces[wi])}));
-  const {intent: described, added, painted} = likeFrontsIntent(intent, fronts, groups, shellOf && (i => shellOf[first.panels[i].walls[0]]));
+  const {intent: described, added, painted} = likeFrontsIntent(intent, fronts, groups, shellOf && (i => shellOf[first.panels[i].walls[0]]), p => photographed(p, inputFacts.photoWindows ?? [], first.recipe.anchorRD));
   const {recipe, report, facts, panels} = fitLargeWalls(described, inputFacts, intent.walls.length), like = recipe.groups.slice(intent.walls.length);
   for (const g of like) g.likeFront = true;
   const grids = like.flatMap(g => { const w = painted.get(g.index); return w ? [[g.slots.wall, {...w, frame: recipe.spec.palette[g.slots.frame]}] as const] : []; });
