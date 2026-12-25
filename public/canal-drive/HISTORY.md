@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Awnings clear heads, and carry the name they would hide (2026-12-25)
+
+- **Asked** by David on the Willem de Zwijgerlaan picture ("real awning gap?"), and by the ride note on Café Pollux (23 December), whose awning hung across the top half of the door.
+- **The gap was ours, the awning real.** On the panorama of 31 July 2025 the supermarket's cloth does run past its glass. The house to its left is no separate house: the purple
+  terrace runs on over two more registered buildings. `willem-de-zwijgerlaan-17-terrace.ts` draws them in the same model (round oriel, round tower, terraces, stairs to the flats and the shops: Davoud in blue, Steakhouse Gely in green).
+- **Measured, the whole city.** Live shops: 585 awnings, each hung 0.7 m down from under its board whatever the shop's height, so 431 ended under 2.2 m and 260 under 1.9 m.
+  Hand-made models: 507 sheets that look like an awning, compared with their wall; a handful low, of which two were wrong beside the photo (Café Pollux, now 2.26 m, and the
+  bookshop at Haarlemmerdijk 92, whose awning is rolled up). Width and distance from the wall were right.
+- **Rule** (`awningFit.ts`): 2.2 m stays clear under the cloth. A lower shop gets a flatter awning with a shorter drop; where even that does not fit (211 shops) it is rolled up in its case.
+- **Names:** 28 store bays had their board behind an awning their own model draws. `retailBays/nameOnAwning.ts` finds that from the model's triangles when `retail-bays.json` is
+  built and gives the bay a sign place on the awning's front edge, so the live name hangs there.
+- `check:awnings` runs in the gate: no live awning under 2.2 m in two shopping tiles, and the list of low or overhanging sheets on models may only shrink (it holds arches, boats
+  and roofs too, which look like awnings to it). `check:sign-line` no longer counts houses a hand-made model stands in for: 48 split fronts, was 69.
+
 ## Hand-built buildings follow their street (2026-12-25)
 
 - **Cause:** a model stood on the lowest ground within 3 m of its anchor, often the yard. Around the canals and on raised streets the yard lies 1 to 1.5 m under the street, so

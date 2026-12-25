@@ -4260,7 +4260,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'door', measured: '#2a2b2a', why: 'glazing backs, doors, rails'},
     slate: {slot: 'roofTile', measured: '#565b5c', why: 'dark glazed pantiles'},
     iron: {slot: 'paint', measured: '#2c2f30', why: 'black-painted stoop rails and shop timber'},
-    red: {slot: 'paint', measured: '#8f3f4c', why: 'burgundy awning of Cafe Pollux on 121 (b_20250108_1041_Track08_Sphere_00145)'},
+    red: {slot: 'paint', measured: '#9b7683', why: 'faded burgundy awning of Cafe Pollux on 121 (recording_2025-06-17_08-04-10_03895, sunlit)'},
     glass: {slot: 'glass', why: 'window glass'},
   },
   'prins-hendrikkade-130-137': {

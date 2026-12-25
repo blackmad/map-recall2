@@ -37,6 +37,7 @@ import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { awningBays, type PhotoAwning } from './shopPhotoFronts.js';
+import { AWNING_CASE, AWNING_CLEAR_M, awningProbe, hangAwning, type AwningRec } from './awningFit.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
@@ -194,11 +195,11 @@ export class Builder {
     if (this.backs && !this.far) this.face([P(a0, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z1), P(a0, o0 - FIN_BACK_M, z1)], N(0, 1, 0), shadeHex(hex, 0.6));
   }
   /** Storefronts 2.0: 3D Dutch uitvalscherm awning with side cheeks, front valance drop and dark underside AO. */
-  slope(a0: number, a1: number, out: number, z0: number, z1: number, hex: string): void {
+  slope(a0: number, a1: number, out: number, z0: number, z1: number, hex: string, valance = 0.18): void {
     const n = this.N(0, z0 - z1, out), l = Math.hypot(...n);
     const P = this.P.bind(this), N = this.N.bind(this);
     this.face([P(a0, 0.02, z0), P(a1, 0.02, z0), P(a1, out, z1), P(a0, out, z1)], [n[0] / l, n[1] / l, n[2] / l], hex);
-    this.panel(a0, a1, out, z1 - 0.18, z1, hex, false, 0.92);
+    this.panel(a0, a1, out, z1 - valance, z1, hex, false, 0.92);
     if (!this.far) {
       // Dark underside fabric + triangular side cheeks so the awning reads as solid 3D canvas from any angle
       this.face([P(a0, out, z1), P(a1, out, z1), P(a1, 0.02, z0), P(a0, 0.02, z0)], [-n[0] / l, -n[1] / l, -n[2] / l], shadeHex(hex, 0.62), false, 0.62);
@@ -219,8 +220,8 @@ export class Builder {
     for (const t of flat.out) this.out.push({ ...t, n, p: t.p.map(q => { const a = (q[0] - this.e.x0) * this.e.ux + (q[1] - this.e.y0) * this.e.uy, h = q[2]; return this.P(a, A.outM - h * co + 0.012 * si, z1 + h * si + 0.012 * co); }) });
   }
   /** Storefronts 2.0: classic Dutch curved quarter-round markies awning (3-segment arc, timber hood, side cheeks). */
-  markies(a0: number, a1: number, out: number, z0: number, z1: number, hex: string, hoodHex = '#2c2622'): void {
-    if (this.far) { this.slope(a0, a1, out, z0, z1, hex); return; }
+  markies(a0: number, a1: number, out: number, z0: number, z1: number, hex: string, hoodHex = '#2c2622', valance = 0.16): void {
+    if (this.far) { this.slope(a0, a1, out, z0, z1, hex, valance); return; }
     const P = this.P.bind(this), N = this.N.bind(this), h = z0 - z1;
     // Timber hood box at top of markies
     this.slab(a0 - 0.03, a1 + 0.03, 0.01, 0.16, z0, z0 + 0.08, hoodHex, 'bottom', true);
@@ -240,7 +241,17 @@ export class Builder {
       this.tri(P(a1, 0.02, z1), P(a1, oA, zA), P(a1, oB, zB), N(1, 0, 0), shadeHex(hex, 0.82), 0.78);
     }
     // Front valance drop
-    this.panel(a0, a1, out, z1 - 0.16, z1, hex, false, 0.88);
+    this.panel(a0, a1, out, z1 - valance, z1, hex, false, 0.88);
+  }
+  /** An awning over [a0, a1] fixed at `z0`, hung so that nobody `base` metres up walks into it, or rolled up in its case. */
+  awning(kind: AwningRec['kind'], who: Pick<RetailFrontInput, 'seed' | 'template'>, a0: number, a1: number, base: number, z0: number, hex: string, hoodHex?: string): void {
+    const round = kind === 'markies', hang = hangAwning(z0 - base, round ? 0.54 : 0.5, round ? 0.16 : 0.18), C = AWNING_CASE;
+    if (!this.far) awningProbe.sink?.({ seed: who.seed, template: who.template, kind, attachM: z0 - base, footM: z0 - base - (hang ? hang.dropM + hang.valanceM : C.heightM + C.lipM), rolled: !hang });
+    if (!hang) {
+      this.slab(a0, a1, 0.01, C.outM, z0 - C.heightM, z0, hoodHex ?? shadeHex(hex, 0.8), 'bottom', true);
+      this.panel(a0 + 0.04, a1 - 0.04, C.outM - 0.03, z0 - C.heightM - C.lipM, z0 - C.heightM, hex, false, 0.92);
+    } else if (round) this.markies(a0, a1, 1.05, z0, z0 - hang.dropM, hex, hoodHex, hang.valanceM);
+    else this.slope(a0, a1, kind === 'opening' ? 1 : 1.1, z0, z0 - hang.dropM, hex, hang.valanceM);
   }
   /** Round 7: one glyph on a face across the wall (a blade sign's side), the face's normal along +-u, reading left to
    *  right for a rider facing it: its texture's u runs along the viewer's right (-normal x up). */
@@ -1673,14 +1684,13 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (look.glassWord && word && !drawnWord && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
   const awning = slot ? undefined : input.photoAwning?.hex ?? input.awning ?? look.awning;
   if (awning && input.photoAwning) {
-    const A = input.photoAwning;
-    for (const [a0, a1] of awningBays(s0, s1, A.bays)) b.letteredSlope(a0, a1, A, bottom - 0.05, input.letters);
+    // Its drop is measured; on a front lower than the photo's it is fixed higher, over the board whose name it carries.
+    const A = input.photoAwning, z0 = Math.max(bottom - 0.05, base + AWNING_CLEAR_M + A.dropM + 0.18);
+    if (!far) awningProbe.sink?.({ seed: input.seed, template: input.template, kind: 'photo', attachM: z0 - base, footM: z0 - A.dropM - 0.18 - base, rolled: false });
+    for (const [a0, a1] of awningBays(s0, s1, A.bays)) b.letteredSlope(a0, a1, A, z0, input.letters);
   } else if (awning) {
-    const useMarkies = MARKIES_TEMPLATES.has(input.template);
-    for (const [p0, p1] of pieces) {
-      if (useMarkies) b.markies(p0, p1, 1.05, bottom - 0.04, bottom - 0.58, awning, frame);
-      else b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
-    }
+    const round = MARKIES_TEMPLATES.has(input.template);
+    for (const [p0, p1] of pieces) b.awning(round ? 'markies' : 'slope', input, p0, p1, base, bottom - (round ? 0.04 : 0.05), awning, round ? frame : undefined);
   }
   const bladeAt = look.blade && !slot ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
   if (shopUpgradesOn() && !far && !windows) {
@@ -2146,7 +2156,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         for (const t of [1 / 3, 2 / 3]) { const ang = Math.PI * t, r = (o.a1 - o.a0) / 2; bb.face([bb.P(mid - 0.02, 0.05, o.spring), bb.P(mid + 0.02, 0.05, o.spring), bb.P(mid + r * Math.cos(ang) + 0.02, 0.05, o.spring + (o.crown - o.spring) * Math.sin(ang)), bb.P(mid + r * Math.cos(ang) - 0.02, 0.05, o.spring + (o.crown - o.spring) * Math.sin(ang))], bb.N(0, 1, 0), frame); }
       }
       const awning = input.awning ?? look.awning;
-      if (awning && o.head === 'flat') b.slope(o.a0, o.a1, 1.0, o.spring + 0.05, o.spring - 0.45, awning);
+      if (awning && o.head === 'flat') b.awning('opening', input, o.a0, o.a1, base, o.spring + 0.05, awning);
     }
   }
   if (recs && look.goods) varyPanes(recs, doors, look.goods, input);
