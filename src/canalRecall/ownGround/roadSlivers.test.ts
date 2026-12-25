@@ -114,6 +114,15 @@ test('clipMeshAtCuts: a triangle hanging from the rim to the floor across a wall
   for (let t = 0; t < land.indices.length; t += 3) assert.ok([0, 1, 2].every(j => land.positions[land.indices[t + j] * 3 + 1] >= 4 - 1e-6));
 });
 
+test('clipMeshAtCuts: a corner on the wall line takes the level of the side the triangle lies on (paving spikes, Cuyperspassage)', () => {
+  const c = straightCut(), m = emptyMesh();
+  // Outside the left wall (y 4) at the rim, one corner on the line itself draped on the floor.
+  m.indices.push(vertex(m, 15, 6, 0.14), vertex(m, 20, 4, -1.86), vertex(m, 25, 6, 0.14));
+  const out = clipMeshAtCuts(m, [c], () => 0, true), zs = [...out.indices].map(i => out.positions[i * 3 + 2]);
+  assert.equal(zs.length, 3);
+  assert.ok(zs.every(z => Math.abs(z - 0.14) < 1e-6), `levels ${zs.join(', ')}`);
+});
+
 test('clipMeshAtCuts: level triangles, open ends and unwalled sides are left alone (byte-identical)', () => {
   const c = straightCut();
   const m = emptyMesh();
