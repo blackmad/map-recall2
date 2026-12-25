@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: A ground square asks for all its files at once
+
+- **Why:** David asked about downloading ahead to reduce pop-in. Eight rides on the Mac with an empty cache showed that hand-made buildings gain nothing near the rider (four first drawn
+  within 300 m, with or without a network wait), but the ground does: some of the ground nearby was missing 20 to 30 % of the ride, 12 to 14 % with no wait at all.
+- **Cause:** a square's files were asked for kind after kind (relief, then roads, OSM, rails, dips, parks), each round a whole trip to the host, about 250 ms on the live site.
+- `GroundStore.askTogether` asks for them together when a square's preparation begins; each file waits for its reader. 8 rounds become 2 (`askTogether.test.ts`), for 7 % more files on a first
+  square, which the next squares along use. Parsing order is unchanged and six squares hash the same as before.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
