@@ -54,7 +54,8 @@
   nearest street sees (`roofs/streetSide.ts`, right on the 10 of 20 photos that show it), never the mean of the two.
 - **After:** fronts more than 1 m too low 3,300 to 25, too high 1,200 to 360, slopes too steep 1,100 to 94. Slopes too flat went from 1,400 to 1,700: the price of two equal sides.
   4,250 houses in the city are drawn more than 1 m higher (Watergraafsmeer 1924, 52.3407,4.9450).
-- **Two floors on low new-build walls:** the new-build ground floor is 3.8 m, so a wall of 5.5 m was one floor with a door of 4 m. From 4.6 m it has two even floors (`TWO_FLOORS_M`).
+- **Two floors on low new-build walls:** the new-build ground floor is 3.8 m, so a wall of 5.5 m was one floor with a door of 4 m. From 4.6 m it has two even floors (`TWO_FLOORS_M`),
+  on plans up to 200 m2 (`HOME_MAX_M2`): a hall of 6 m stays one floor (pand 0363100012186090 lost a window column to it).
 - **Chimneys:** 62 % of these roofs drew a brick stack, whatever the age. The raster shows one on 62 % of the 1950s, 49 % of the 1960s, 29 % of the 1970s, 17 % of the 1980s and 11 % since
   (14,500 roofs, `chimneyShare`).
 - **Wall colours:** a blind second look at 98 read post-war complexes gave another colour for 31, mostly neighbours on the scale (tan or yellow); 7 were plainly wrong and are corrected, with
