@@ -1,5 +1,5 @@
 {
-  "toolchain": "6cd4b6ea2e46b3b172b5d9a0d886cc3f4964e2b25ef189d9ba03de0942be65c9",
+  "toolchain": "49aee47cd7e2638c068cdffe59fd4e4de224e3aeeed1dd7b6d5af04e209acd13",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -911,8 +911,8 @@
     "singel-162-182": "ddc76e677bc4a29637ab980b35c8e48fad44a4747d26c87d7bbe7a083b6ba562",
     "singel-184-208": "9b6d0537434256063835a893ed237aed22a4e5dfa2c8c6b8461aa90c7620c0f3",
     "singel-20-34": "12f740b5ba6ac4e3bcd26171443525d6312de4888aef88f31ee55580512d8b8f",
-    "singel-381-385": "10ac848b7726f7872830cea17cc903f001febee0c620891f431dfc1e0a16ad6b",
-    "singel-387-401": "31f89969657e7fc03c3124f8d7343d74d2e7be97b4137daeb49a3300e725476e",
+    "singel-381-385": "8dd3fefc6be0948a0b3daa15b8e33211dac94c158f65e8e86e2ac98f0a352e81",
+    "singel-387-401": "363b27a00f74632d777a75de34a1845921c8aab272b0e4cfe29501aa124d05bc",
     "singel-480-500": "8095a47db2015b901922953be45fb9fa197c4d1a376e8a271f3f75dbab00bcb5",
     "singelkerk": "1ba13bda8e552e03f3eca488918cbe8e46348f8ab049278bd6c1dd19d5d82522",
     "sint-agneskerk": "4eaff19d18d8fe4692dba401176c924de33fcaf3cc4333cd9bc854515818dcf0",
@@ -935,7 +935,7 @@
     "spaarndammerdijk-3": "0b4088525b534f167ef36f238e546279a71c761b98d54e5372b261d219416ef5",
     "spanjemonument": "9b63b19d8fcca4ed7b46fe57441f41ac6585e1b40a6037675b73ddfe238545cb",
     "sphinx-hotel": "96bb1dd833197e8e2547a33a3d9d9dddd9ab2b36b9ca072ba3fd72beff4f2e0e",
-    "spiegelgracht-6-20": "8e512a450c44de20e5dc73b069111e142ec3f7b66aef78686f499602600ee1aa",
+    "spiegelgracht-6-20": "878e6fa8159abbef272efe13f742a3f3b9ef6afffa0eb2e2b7a1790c2c5330b8",
     "spiegelhof": "69830116d7c746a7cf5229cbf2c62ba2723ac30c9d6d8fb442924b0cb52be0eb",
     "spinoza-lyceum": "7e6e193f07c8e65313626431e7a6ab38bc623e8be294c3a217ada9b5ff2d5933",
     "spinoza-standbeeld": "ee789380aa2ad8875b5b8249be7213b6e2b41e0bf3f6f1ed5cd47de74450c59f",
