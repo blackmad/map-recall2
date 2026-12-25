@@ -4,8 +4,8 @@ import { fromLocal } from '../terraces/extract';
 export const CITY_LIFE_EXTRACT = 'city-life-v1.json';
 /** Off until David has seen it: `?cityLife=1` for all of it, `=clutter` or `=birds` for one half. */
 export const CITY_LIFE_DEFAULT = false;
-/** What a thing stands on: the pavement, the water, or a boat (its height is then over the water). */
-export const LEVELS = ['ground', 'water', 'boat'] as const;
+/** What a thing stands on: the pavement, the water, a boat or the air (the height of both is over the water). */
+export const LEVELS = ['ground', 'water', 'boat', 'air'] as const;
 export type Level = (typeof LEVELS)[number];
 export interface LifeItem { model: string; lng: number; lat: number; /** Radians, ccw from east. */ yaw: number; level: Level; /** Metres over the level. */ z: number; /** Leans back this far against a wall, radians. */ lean: number }
 /** `items`: model, x and y in centimetres from the city's origin, yaw in degrees, level, height in centimetres, lean in degrees. */

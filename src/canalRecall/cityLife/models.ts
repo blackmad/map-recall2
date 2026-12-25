@@ -13,11 +13,15 @@ export interface BorrowedModel {
   height?: number;
   /** Turns the model about its upright so that its face looks along +x, degrees. */
   turn?: number;
+  /** Its lowest point hangs this far under what it stands on, metres: legs under water. Absent: the maker's own height. */
+  sink?: number;
 }
 export const LICENCE_URL: Record<Licence, string> = { 'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/' };
 const SLIMMED = 'fewer triangles, one small colour picture, no surface maps';
 /** `turn`: Poly Haven's things face +z of their file, which is -y here. */
 const haven = (id: string, title: string, maker: string): BorrowedModel => ({ id, title, maker, source: `https://polyhaven.com/a/${id}`, licence: 'CC0 1.0', changes: SLIMMED, kind: 'clutter', turn: 90 });
+/** Birds stand on their feet, or swim with the legs under water. */
+const bird = (id: string, uid: string, title: string, maker: string, height: number, turn: number, sink?: number, still = false): BorrowedModel => ({ id, title, maker, source: `https://sketchfab.com/3d-models/${uid}`, licence: 'CC BY 4.0', changes: `${SLIMMED}${still ? ', one still pose of the animation' : ''}, made life-size`, kind: 'bird', height, turn, sink });
 
 export const BORROWED_DIR = 'models/borrowed';
 export const BORROWED: readonly BorrowedModel[] = [
@@ -28,4 +32,9 @@ export const BORROWED: readonly BorrowedModel[] = [
   haven('planter_box_01', 'Planter box', 'James Ray Cock'),
   haven('standing_chalkboard_01', 'Standing chalkboard', 'ParzivalCG'),
   haven('wooden_picnic_table', 'Picnic table', 'Ulan Cabanilla'),
+  bird('mallard', '16c14682b3414f34b26bf4d558d40a0f', 'Mallard Duck (Male)', 'ucdavisterc', 0.44, 90, 0.15, true),
+  bird('coot', '379ec153fe2a427881ddf8be093253b5', 'Animated Coot (Water Bird)', 'saltoc in training', 0.21, 90, 0.035, true),
+  bird('pigeon', '640af0b61ea9454da08d4b75cb6bb6ae', 'Pigeon #1', '₦₥₵ ฿₵ (nmcbc)', 0.27, 32, 0),
+  bird('gull', 'dd79fddb754f47caa3145e7d184e3e58', 'Seagull', 'Bwinji Shamutete (MangyMedusa)', 0.45, 90, 0),
+  bird('gull_flying', 'dc42ffc81c86480e9e7f7752fa134174', 'Seagull, flying', 'Dayvable', 0.165, 180, undefined, true),
 ];

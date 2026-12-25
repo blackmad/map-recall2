@@ -7,7 +7,7 @@ import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { tuftModel } from '../frontGreens/tuft';
 import { BORROWED, BORROWED_DIR, type BorrowedModel } from '../cityLife/models';
 import { CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
-import { swim } from '../cityLife/motion';
+import { soar, swim } from '../cityLife/motion';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often things still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
@@ -20,9 +20,10 @@ type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Thing { item: LifeItem; x: number; y: number; bird: boolean }
 interface Part { geometry: any; material: any; triangles: number }
 interface Shown { t: Thing; z: number }
+const moves = (s: Shown): boolean => s.t.item.level === 'water' || s.t.item.level === 'air';
 
 /** A file's meshes standing upright (+z up), facing +x, `height` m high when given. */
-export function modelParts(THREE: any, scene: any, model: Pick<BorrowedModel, 'height' | 'turn'>): Part[] {
+export function modelParts(THREE: any, scene: any, model: Pick<BorrowedModel, 'height' | 'turn' | 'sink'>): Part[] {
   const parts: Part[] = [], stand = new THREE.Matrix4().makeRotationZ((model.turn ?? 0) * Math.PI / 180).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2)), box = new THREE.Box3();
   scene.updateMatrixWorld(true);
   scene.traverse((o: any) => {
@@ -42,6 +43,8 @@ export function modelParts(THREE: any, scene: any, model: Pick<BorrowedModel, 'h
   });
   const k = model.height ? model.height / (box.max.z - box.min.z) : 1;
   if (k !== 1) for (const p of parts) p.geometry.scale(k, k, k);
+  if (model.sink !== undefined) for (const p of parts) p.geometry.translate(0, 0, -box.min.z * k - model.sink);
+  for (const p of parts) p.geometry.computeBoundingBox();
   return parts;
 }
 
@@ -125,7 +128,7 @@ export class CityLifeLayer {
     const lists = new Map<string, Shown[]>(); for (const [, s] of found) (lists.get(s.t.item.model) ?? lists.set(s.t.item.model, []).get(s.t.item.model)!).push(s);
     this.swimming.clear(); this.debug.triangles = this.debug.drawn = this.debug.birds = 0;
     for (const id of new Set([...lists.keys(), ...this.meshes.keys()])) this.fill(id, lists.get(id) ?? []);
-    this.shadows(found.map(f => f[1]).filter(s => s.t.item.level !== 'water' && s.t.item.model !== 'lifebuoy' && this.models.get(s.t.item.model)));
+    this.shadows(found.map(f => f[1]).filter(s => !moves(s) && s.t.item.model !== 'lifebuoy' && this.models.get(s.t.item.model)));
     this.debug.rebuilds++; this.debug.lastMs = performance.now() - t0;
   }
   private fetchModel(id: string): void {
@@ -155,20 +158,20 @@ export class CityLifeLayer {
     const at = new THREE.Matrix4();
     shown.forEach((s, i) => { this.pose(at, s, s.t.x, s.t.y, s.t.item.yaw); for (const m of meshes!) m.setMatrixAt(i, at); });
     for (const m of meshes) { m.count = shown.length; m.visible = shown.length > 0; m.instanceMatrix.needsUpdate = true; }
-    if (shown.some(s => s.t.item.level === 'water')) this.swimming.set(id, shown);
+    if (shown.some(moves)) this.swimming.set(id, shown);
     this.debug.drawn += shown.length; if (shown[0]?.t.bird) this.debug.birds += shown.length;
     this.debug.triangles += shown.length * parts.reduce((n, p) => n + p.triangles, 0);
   }
-  private pose(into: any, s: Shown, x: number, y: number, yaw: number): void {
+  private pose(into: any, s: Shown, x: number, y: number, yaw: number, bank = 0): void {
     const { THREE } = W().CanalRecallThree;
-    into.makeRotationZ(yaw); if (s.t.item.lean) into.multiply(new THREE.Matrix4().makeRotationY(-s.t.item.lean));
+    into.makeRotationZ(yaw); if (bank) into.multiply(new THREE.Matrix4().makeRotationX(bank)); if (s.t.item.lean) into.multiply(new THREE.Matrix4().makeRotationY(-s.t.item.lean));
     into.setPosition(x, y, s.z);
   }
   private move(seconds: number): void {
     const { THREE } = W().CanalRecallThree, at = new THREE.Matrix4();
     for (const [id, shown] of this.swimming) {
       const meshes = this.meshes.get(id)!;
-      shown.forEach((s, i) => { if (s.t.item.level !== 'water') return; const m = swim(s.t.x, s.t.y, seconds); this.pose(at, s, m.x, m.y, m.yaw); for (const mesh of meshes) mesh.setMatrixAt(i, at); });
+      shown.forEach((s, i) => { if (!moves(s)) return; const m = s.t.item.level === 'air' ? soar(s.t.x, s.t.y, seconds) : { ...swim(s.t.x, s.t.y, seconds), bank: 0 }; this.pose(at, s, m.x, m.y, m.yaw, m.bank); for (const mesh of meshes) mesh.setMatrixAt(i, at); });
       for (const m of meshes) m.instanceMatrix.needsUpdate = true;
     }
   }
