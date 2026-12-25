@@ -244,6 +244,8 @@ export interface CellInput {
   cutUnderBridges?: boolean;
   /** Bridge faces and railings stand on the survey's own deck edge, in straight lines (deckLine.ts); false: on the half-metre walk's steps. */
   deckLines?: boolean;
+  /** Those edges run straight past the heads of the piers (deckLine.ts level); false: round every one of them. */
+  deckLevel?: boolean;
   /** The quays run on to the bridges' faces and leave the arches open (bridgeFeet.ts); false: each stops where its own source does. */
   bridgeFeet?: boolean;
   /** Road surfaces carried across bridges (deckCarry.ts, lane R5-C1 issue #262); default on (with bridgeGaps: `?bridgeGaps=0` turns both off), false: the build before it (`?bridgeCarry=0`). */
@@ -1359,7 +1361,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const bare = dryBoxes.length ? bareBeside(STREET_TOPS.flatMap(l => parts[l] ?? []), [0, 1, 2, 3].map(k => (k < 2 ? Math.min(...dryBoxes.map(b => b[k])) - 5 : Math.max(...dryBoxes.map(b => b[k])) + 5)), surface.height) : undefined;
   // A bridge's kit and its top end on the survey's own edge, in straight lines (deckLine.ts). Not a viaduct's over dry land: its streets
   // are fitted to the walk's width, and the paving beside them showed through the wider top (Hoogoorddreef, 3_-7).
-  const onSurvey = (deck: DeckSurface, w: ReturnType<typeof deckWidths>) => (roadIndex?.hasDecks && input.deckLines !== false && deck.profile.family !== DRY_WAY_DECK ? onSurveyEdge(deck.profile, w, (x, y) => roadIndex.onDeck(x, y)) : w);
+  const onSurvey = (deck: DeckSurface, w: ReturnType<typeof deckWidths>) => (roadIndex?.hasDecks && input.deckLines !== false && deck.profile.family !== DRY_WAY_DECK ? onSurveyEdge(deck.profile, w, (x, y) => roadIndex.onDeck(x, y), input.deckLevel !== false) : w);
   // Over dry land only: beside a bridge over water the deck next to it is a bridge of its own, with its own railing (BRU2275).
   const dryDecks = [...input.decks, ...(input.decksAround ?? [])].filter(d => d.profile.family === DRY_WAY_DECK && !d.profile.overFlat);
   const bodyOf = (deck: DeckSurface, reach: [number, number], info: DeckBuildInfo[]) => {

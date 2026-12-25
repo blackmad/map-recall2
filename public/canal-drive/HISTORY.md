@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## 2026-12-25: No bridge you can see in behind, straight railings (second bridge pass)
+
+- **A better measure first.** The first pass counted loose ends of walls; most of those lie hidden in the bank, and a whole stretch with no wall has none.
+  `bridge-see-in.ts` looks the way a rider in a boat does: from the open water, round the walls, on to land that stands higher. NUMBERS1
+- **Scallops of land in front of the abutments.** `cutLandUnderBridges` and `liftLandInRings` set the distance on one side of their edge only, so the line the
+  mask draws between two texels swung up to a texel out, in teeth. Both sides are set now. The slivers between survey polygons are no longer filled under a deck.
+- **Edges with no wall.** The walls run where the map's shore, a street's edge and the bridge's feet say; the land ends where the mask cuts it. `landEdge.ts` takes
+  the cut itself, compares it with the walls as drawn (the meshes cut at 0.6 m over the water) and gives every piece that has none a wall. So it holds whatever the reason
+  for the gap. Off: `closeLandEdge: false`.
+- **Railings round every pier head.** The survey's deck runs out half a metre round its piers, and railing and coping followed (Rotterdammerbrug, Zaagpoort). `deckLine.ts` levels
+  the edge over 5 m, and lays its lines on the ground, not in widths: the road's line wavers by a degree, and 22 m out that is a sawtooth (Van der Pekbrug, Westertoegang). NUMBERS2
+- **Two railings on a median.** Each carriageway of a viaduct is a deck of its own and drew its inner railing (Daalwijkdreef, Hoogoorddreef). `besideDecks` leaves out
+  what lies between two dry decks at one level. Not over water: there the deck next door is a bridge with a railing of its own (BRU2275).
+- **Land under the bridge.** What the old count called land under 19 bridges is now mostly real: pier islands in the map (Nieuwebrug, Duizendste Brug) and street ends over the water. They stand on walls.
+- **Tried and dropped:** stone blocks on the pier heads, as on the Zaagpoort. The survey shows both heads of a pier at too few bridges, and it put blocks where there are none.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door

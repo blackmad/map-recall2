@@ -239,7 +239,10 @@ Free for Antigravity:
 - **`test:baked-fabric`** needs a real graphics card, so the `rest` part cannot pass on a cloud machine.
 
 ### P1 bridges
-- **Bridge ends, what the bridge pass of 2026-12-25 leaves** (counts: `node --import tsx scripts/own-ground/bridge-join-faults.ts`, reasons in HISTORY):
+- **Bridge ends, what the two bridge passes of 2026-12-25 leave** (counts: `node --import tsx scripts/own-ground/bridge-join-faults.ts`, reasons in HISTORY):
+  - A step in the railing is left at 56 of 949 bridges, mostly short footbridges whose path is wider on the bank than on the bridge (BRU2268, 1518, 1520, 2091), and the Halvemaansbrug BRU0221.
+  - Pillars under the motorway and road viaducts (Basisweg 52.391846,4.8184; Diemerzeedijk 52.360588,4.969729): the city's map has 5,933 pier outlines
+    (BGT overbruggingsdelen, type pijler, api.data.amsterdam.nl), none drawn yet.
   - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
   - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
   - Reguliersgracht at the Keizersgracht BRU0039 (note 8aaf01b7): two stubs of quay stand before the south arch, their coping in lumps.

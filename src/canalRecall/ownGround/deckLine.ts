@@ -25,9 +25,9 @@ const LEVEL_M = 2.5;
 /** What is left of the deck past the line's last corner is a stub when shorter than this, m. */
 const STUB_M = 3;
 
-/** `widths` laid on the survey's own edge where that lies near them; the same array where nothing was found. */
-export function onSurveyEdge(p: Line, widths: Widths, onDeckPoly: (x: number, y: number) => boolean): Widths {
-  return { left: side(p, widths.left, 1, onDeckPoly), right: side(p, widths.right, -1, onDeckPoly), walked: widths };
+/** `widths` laid on the survey's own edge where that lies near them. `levelled` false: with what sticks out round the piers. */
+export function onSurveyEdge(p: Line, widths: Widths, onDeckPoly: (x: number, y: number) => boolean, levelled = true): Widths {
+  return { left: side(p, widths.left, 1, onDeckPoly, levelled), right: side(p, widths.right, -1, onDeckPoly, levelled), walked: widths };
 }
 
 /**
@@ -52,7 +52,7 @@ function stub(p: Line, i: number, dir: 1 | -1, at: number): boolean {
   return dir > 0 ? p.deck[1] - p.s[at] < STUB_M && i > at : p.s[at] - p.deck[0] < STUB_M && i < at;
 }
 
-function side(p: Line, w: Float64Array, sg: 1 | -1, on: (x: number, y: number) => boolean): Float64Array {
+function side(p: Line, w: Float64Array, sg: 1 | -1, on: (x: number, y: number) => boolean, levelled: boolean): Float64Array {
   const n = p.s.length, out = Float64Array.from(w), found: number[] = [], lost = new Set<number>();
   // The direction the kit lays the width in, or the edge as laid is not the one found.
   const normals = [...p.s.keys()].map((i): [number, number] => { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; return [-dy / l * sg, dx / l * sg]; });
@@ -72,7 +72,7 @@ function side(p: Line, w: Float64Array, sg: 1 | -1, on: (x: number, y: number) =
   }
   // Also where the walk's width stays: it went round the pier heads just the same (BRU0407).
   const onDeck = [...p.s.keys()].filter(i => p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1]);
-  level(p, normals, out, onDeck);
+  if (levelled) level(p, normals, out, onDeck);
   const runs: [number, number][] = [];
   for (let a = 0; a < found.length;) {
     let b = a;
@@ -91,7 +91,7 @@ function side(p: Line, w: Float64Array, sg: 1 | -1, on: (x: number, y: number) =
     for (let i = last + 1; i < n && p.s[i] <= p.deck[1] && p.s[i] - p.s[last] < STUB_M; i++) if (stub(p, i, 1, last)) out[i] = out[last];
   }
   // Where the edge lies about NOTCH_M in, one stretch took the walk's width and the next did not: a notch at every pier (BRU0204).
-  level(p, normals, out, onDeck);
+  if (levelled) level(p, normals, out, onDeck);
   return out;
 }
 
