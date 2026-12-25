@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## No kerbs in the grass of a dike with stairs (2026-12-25)
+
+David's note on the picture of the Uitdammerdijk (52.385536, 5.018326): "still weird tearing here, weird embankment and paths dipping". The path on top lay
+in a trench between two stone kerbs. No new kind of ground patch: the rule for flush verges (`roadVerges.ts`) reads a place better.
+
+- **Stairs make no town.** A verge under 150 m² within 15 m of a footway kept its kerb, as a bed in a town street. On the dike the footways were four stairs of
+  6 to 9 m². A piece of footway under 20 m² (`TOWN_FOOTWAY_MIN_M2`) no longer counts.
+- **Grass beside a cycle path.** A small verge that borders cycle paths and grass, with under 5 % street or footway (`BY_PATH_MAX`), lies flush in town too.
+- **A verge cut at its square's edge is judged whole.** `overhangs.ts` cuts such polygons, and the parts kept the verdict of the day they were cut.
+- Citywide: 23 km of kerb leaves the grass in 168 squares. Street photos of 21 random places: about half show grass right up to the road, the others
+  cannot tell, none shows a kerb where one went.
+- Tried and dropped: 40 or 80 m² of footway (20 and 29 km of kerb; not checked against photos), and only verges between cycle paths (missed the dike).
+- Not solved: the path leans, because the height scan is older than the works on the dike (TODO "Paths beside the top of a rebuilt dike").
+
 ## Railway strips over the water, and pavements that were only guessed (2026-12-25)
 
 David's ride notes 74f82954 ("what's this hanging in air?"), 96773f34, b5131096, 76b10d46 and 365ab938. No new kind of ground patch: three things are no longer drawn.

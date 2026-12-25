@@ -98,6 +98,12 @@ Rules for every packet:
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
 
+### Paths beside the top of a rebuilt dike (P2, 2026-12-25) — HISTORY "No kerbs in the grass of a dike with stairs"
+
+- **Uitdammerdijk** (52.385536, 5.018326, looking 19°): the cycle path on top leans about 70 cm over its 2.5 m. The survey has it where it lies since the works, 2 to 3 m
+  beside the crown in the AHN scan, which is older. In a third of the city's squares 4.4 of 311 km of cycle path leans over 12 %; this dike is the worst, 0.6 km.
+  Repair: newer heights, or a path that carries its own level across and a bank that follows it. The second is a new kind of patch, so it waits for the repair pass.
+
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
 
 - **Asphalt up the A10's bank at the Eduard van Beinumstraat** (52.33933, 4.87002; about 1,100 m² of `steep` in -3_-4). The survey has a street at ground
