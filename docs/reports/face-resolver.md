@@ -1,0 +1,57 @@
+# No two faces on one plane: the face resolver for building models
+
+25 December 2026. Steps 2 and 3 of the plan against gaps and flickering surfaces (rule 6 "no two faces on one plane", rule 9 "depth holds at 200 m").
+
+## What flickers, and how much
+
+Two faces of different materials that look the same way and lie on one plane, or a centimetre or two apart, cannot be put in order by the graphics
+card, so the picture flips between them as you ride past. `auditZFight` in `src/canalRecall/landmarks/geometryAudit.ts` measures the visible part.
+
+The count of 15,511 m2 in 253 models in `geometry-audit-baseline.json` is out of date: the models that led that list measure zero today. Measured
+again on 1,907 models (1,496 landmarks, 411 ordinary buildings): 20,462 m2 in 961 models, 476 of them over the 0.5 m2 limit. The worst 100 hold 80 %.
+
+Two faults in the measure itself were fixed on the way:
+
+- a patch could mix pairs of one material (which cannot show) with pairs of two; they are now counted apart;
+- the distance was the mean over a triangle's three corners, so a 60 m rail over a short wall panel was measured metres away from where the two
+  overlap. It is now taken at the overlap.
+
+## How far apart is enough
+
+`scripts/landmarks/depth-probe.ts` draws two sheets a set distance apart with the game's own near and far planes and finds the smallest distance that
+holds, looked at straight on, at 45 and at 75 degrees (24-bit depth, 1440 x 900):
+
+| near plane | 50 m | 100 m | 200 m | 400 m |
+|---|---|---|---|---|
+| 0.172 m (first person) | 0.75 cm | 1.5 cm | 3 cm | 15 cm |
+| 0.3 m | | | 2.5 cm | 10 cm |
+| 0.5 m | | | 2.5 cm | 5 cm |
+| 1.0 m | | | 2.5 cm | 5 cm |
+
+So 3 cm holds at 200 m with today's camera, and no change to the camera is needed. A stored file rounds its corners by up to 4 mm, so the resolver
+works to 3.4 cm there. Not measured: phones, which may have a coarser depth buffer.
+
+## What the resolver does
+
+It runs last on an export, on the corners as they are stored (`scripts/landmarks/resolve-file.ts`):
+
+1. **Small parts move out** (`sheetSpread.ts`). The front of a pane, frame, band or sign moves out just far enough to stand 3 cm clear. A sheet moves as
+   a whole, a block grows deeper, and what is mounted on it moves along. At most 10 cm, and never into something in front of it.
+2. **What is left is cut** (`faceResolver.ts`). The face that ends up behind is cut away where the other covers it. Faces are cut one at a time against
+   what is left of their rivals, so a spot can only lose a face while another still covers it. The edge runs a few millimetres under the face that
+   stays, and an open slot is closed with a strip.
+3. **It is proven.** A result counts only when the audit reads at most 0.5 m2 of flicker, a depth picture from 13 sides finds no hole, and no opening
+   count of `check-glb-openings.ts` is higher than before. If the first attempt fails, three others are tried. A result that fails is not kept.
+
+## Where it runs
+
+- `build-manual-landmarks.ts`, and the installers of the large and the recipe houses, on every model they write.
+- `npm run check:model-flicker` holds every shipped model to the limit. The models that still flicker are listed in
+  `scripts/landmarks/model-flicker.known.json`; that list only shrinks, and a model outside it has no allowance.
+- `node --import tsx scripts/landmarks/resolve-models.ts --id=<id> --write` runs it on a shipped file.
+
+## Not covered
+
+- Street fronts (`models/ordinary-buildings/chunks/`) and the buildings generated from the tiles have their own path (`coplanarSurfaces.ts`).
+- The simplified far models (`.lod1`, `.lod2`) are made from the resolved file but not resolved themselves.
+- Overlaps between two neighbouring models.
