@@ -218,7 +218,7 @@ export const REST_CHECKS = [
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
-  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
+  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame', 'test:sign-reading',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
   'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
 ];

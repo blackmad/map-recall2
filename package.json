@@ -18,6 +18,7 @@
     "homepage:share": "node --import tsx scripts/landing/render-share-images.mjs",
     "ride:random": "node --import tsx scripts/frame/frame.ts --no-photo --random 20",
     "check:see-through": "node --import tsx scripts/frame/frame.ts --no-photo --device desktop --known scripts/frame/see-through.known.json",
+    "test:sign-reading": "node --import tsx --test scripts/sign-reading/metres.test.ts",
     "test:frame": "node --import tsx --test scripts/frame/frame.test.ts",
     "house:frames": "node --import tsx scripts/house-frames/frames.ts",
     "house:block-page": "node --import tsx scripts/house-frames/block-page.ts",

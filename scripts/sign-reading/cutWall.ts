@@ -5,7 +5,8 @@ import {cachedBytes, cachedJson, lngLatToRd, panoTracker, purgeFiles, rdToLngLat
 import {localFrame} from '../landmarks/frontPhoto.ts';
 
 /** The camera car's mast, and the white strip that holds the ruler (pixels). */
-const EYE = 2.44, RULER = 34;
+const EYE = 2.44;
+export const RULER = 34;
 /** A picture: metres s0 to s1 along the wall from `a` (the viewer's left end) to `b`, up to `top`, `px` pixels a metre. */
 export interface Cut {key: string; of: string; pand: string; pano: string; date: string; s0: number; s1: number; front: number; top: number; px: number; a: Rd; b: Rd; out: number; aside: number}
 export const rdOf = (rec: any): Rd => lngLatToRd([rec.geometry.coordinates[0], rec.geometry.coordinates[1]]);
