@@ -2673,9 +2673,9 @@
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
     if (!ds.length) return;
-    const ends = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
+    const ends2 = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
     const dw = Math.max(0.7, Math.min(1, W3 / ds.length - 1.1));
-    for (const e of ends) for (const dm2 of ds) {
+    for (const e of ends2) for (const dm2 of ds) {
       const ornate = dm2.kind === "ornate-pinnacle", from = s2.out.length;
       const kd = plan.buurtKit?.dormer;
       dormer(s2, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W3, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W3 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
@@ -14470,8 +14470,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const P2 = STOOP_PARALLEL, plan = stoopFlights(c2.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
-    const ends = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
-    let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
+    const ends2 = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
+    let lo = Math.min(lx0, ...ends2), hi = Math.max(lx1, ...ends2);
     for (const w of windowSpans(c2, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
       lo = Math.min(lo, w.x - w.hw);
       hi = Math.max(hi, w.x + w.hw);
@@ -15158,8 +15158,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s2.strip(c2.f, 0, c2.f.len, 0.04, t - 0.52, t - 0.26, CREAM);
       s2.box(c2.f, 0, c2.f.len, 0, 0.28, t - 0.26, t - 0.1, CREAM, true);
       s2.box(c2.f, 0, c2.f.len, 0, 0.38, t - 0.1, t, WHITE, true);
-      const piers = pierXs(c2), ends = piers.length > 2 ? [piers[0], piers[Math.floor(piers.length / 2)], piers[piers.length - 1]] : piers;
-      for (const x of ends) for (const dx of [-0.14, 0.07]) s2.box(c2.f, Math.max(0, x + dx), Math.min(c2.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM);
+      const piers = pierXs(c2), ends2 = piers.length > 2 ? [piers[0], piers[Math.floor(piers.length / 2)], piers[piers.length - 1]] : piers;
+      for (const x of ends2) for (const dx of [-0.14, 0.07]) s2.box(c2.f, Math.max(0, x + dx), Math.min(c2.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM);
     } },
     { id: "corbel-roofline", styles: ["school"], p: 0.45, wide: true, street: true, group: "crown", build: (c2, s2) => {
       const t = c2.top, brick = shadeHex2(c2.wallHex, 0.82);
@@ -15883,9 +15883,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       let right = r < 0.5, z = storeyZ(c2, 0) - 0.2;
       const L = c2.f.len;
       if (cornerFitOn()) {
-        const ends = c2.streetCornerEnds;
-        if (!ends || !ends.start && !ends.end) return;
-        if (ends.start !== ends.end) right = ends.end;
+        const ends2 = c2.streetCornerEnds;
+        if (!ends2 || !ends2.start && !ends2.end) return;
+        if (ends2.start !== ends2.end) right = ends2.end;
         if (c2.shopfront) z = storeyZ(c2, 0) + 0.4;
       }
       const at = (a0, a1) => right ? [L - a1, L - a0] : [a0, a1];
@@ -15898,9 +15898,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (c2.f.len < 8 || c2.layout.storeys < 2) return;
       let right = r >= 0.5;
       if (cornerFitOn()) {
-        const ends = c2.streetCornerEnds;
-        if (!ends || !ends.start && !ends.end) return;
-        if (ends.start !== ends.end) right = ends.end;
+        const ends2 = c2.streetCornerEnds;
+        if (!ends2 || !ends2.start && !ends2.end) return;
+        if (ends2.start !== ends2.end) right = ends2.end;
       }
       const L = c2.f.len, w = 1.6, a0 = right ? L - w : 0, brick = shadeHex2(c2.wallHex, 0.86);
       s2.box(c2.f, a0, a0 + w, 0, 0.4, storeyZ(c2, 0), c2.top + 2, brick, true, true);
@@ -16805,6 +16805,7 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
   var FOOT_FADE_M = [70, 120];
   var FOOT_ZERO_M = 20;
   var FOOT_PER_M = 200;
+  var ends = new Float64Array(4);
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
