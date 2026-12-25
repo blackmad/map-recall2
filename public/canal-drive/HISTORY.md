@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Street walls were built again and again while they waited to be shown (2026-12-25)
+
+- **Found** while looking for the page crashes in the centre. On David's Mac all 9 crashes in 14 counted rides were "V8 javascript OOM" in a background
+  worker: the page and its workers share about 4 GB of JavaScript memory and every ride there peaked at 3.7 to 4.1 GB, with the new shop interiors or
+  without. The three ground workers held 2.5 to 2.9 GB of that and the three building workers 0.8 to 1.1 GB.
+- **Cause of the building workers' extra work:** a chunk a worker has built waits its turn to install (`staged`). `regroupEntry` only looked at what is
+  being built and what is installed, so each regroup in that wait (every few seconds while riding) ordered the same chunk again, and the copy went to the
+  back of the queue in the first one's place. One block was built 21 times in five minutes from the same buildings; `?roomKit=0` did it too.
+- **Now** a waiting chunk counts as built. Same ride in a cloud container (centre route, slow machine): 83 chunk jobs instead of 210, for more streets; the
+  building workers' heap 258 MB on average instead of 414. Their peak hardly moves (654 against 689 MB). Not measured on the Mac yet, so not
+  a proven end to the crashes.
+- `scripts/perf/free-ride-hitches.mjs --mem` writes heaps, counts and every chunk job (key, sizes, a hash of its buildings) once a second.
 ## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
 
 - **Cause of the crashes on fast rides through the centre** ("V8 javascript OOM", always in a worker): all workers of a page share one heap of about

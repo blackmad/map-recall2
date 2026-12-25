@@ -1405,7 +1405,9 @@ export class ThreeBuildings {
     const previousContext=this.contextGroups.get(key);
     this.contextGroups.set(key,context);
     const flying = this.inflight.get(key);
-    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) return;
+    // Built and waiting its turn to install (`staged`) counts as built: without it every regroup in that wait built the
+    // same chunk again, and the copy took the waiting one's place at the back of the queue.
+    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
     this.pending.push(key, () => this.rebuild(key, list));
   }
   /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
