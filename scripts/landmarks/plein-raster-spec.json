@@ -1,0 +1,32 @@
+{
+ "id": "plein-raster",
+ "name": "Weesperstraat: homes of 1993 behind a concrete frame with a brick slab on the street",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1993,
+ "surveyedSource": "BAG pand 0363100012181831 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012181831 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#d9d6cc",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5258",
+  "concrete": "#a19d92",
+  "red": "#4f4745"
+ },
+ "attribution": {
+  "title": "Weesperstraat: homes of 1993 behind a concrete frame with a brick slab on the street",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

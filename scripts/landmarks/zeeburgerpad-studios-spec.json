@@ -1,0 +1,37 @@
+{
+ "id": "zeeburgerpad-studios",
+ "name": "Zeeburgerpad studios and No. 54",
+ "heightMetres": 21.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1957,
+ "surveyedSource": "BAG pand 0363100012240312 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012240312, 0363100012066697, 0363100012098028, 0363100012140052, 0363100012125352, 0363100012094001, 0363100012131435 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "pink": "#6d5049",
+  "red": "#a07565",
+  "brick": "#735a50",
+  "ochre": "#a38768",
+  "stone": "#e6e4dd",
+  "concrete": "#bcc6c1",
+  "bronze": "#414347",
+  "blue": "#4a7db0",
+  "green": "#8fb84e",
+  "frame": "#dedcd4",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerpad studios and No. 54",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

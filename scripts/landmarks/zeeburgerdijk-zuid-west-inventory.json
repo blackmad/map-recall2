@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-zuid-west",
+ "pand": "0363100012236762",
+ "brief": "scripts/landmarks/zeeburgerdijk-zuid-west-brief.md",
+ "signature": [
+  "shared-gables",
+  "small-balconies",
+  "grey-lintels",
+  "pierced-parapet",
+  "white-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 26.8,
+   "centre": [
+    4.933991,
+    52.365974
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00755",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "shared-gables",
+     "kind": "other",
+     "where": "pointed brick gable over the two stairs of each pair of houses",
+     "approxSizeM": [
+      4.1,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "extruded halves"
+    },
+    {
+     "id": "small-balconies",
+     "kind": "other",
+     "where": "black balconies in front of the balcony doors",
+     "approxSizeM": [
+      1.84,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "balcony()"
+    },
+    {
+     "id": "grey-lintels",
+     "kind": "other",
+     "where": "grey stone lintels over paired stair windows and doors",
+     "approxSizeM": [
+      1.9,
+      0.26
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "closed trim"
+    },
+    {
+     "id": "pierced-parapet",
+     "kind": "other",
+     "where": "parapet with small pointed holes on the school wings",
+     "approxSizeM": [
+      7.3,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "closed trim"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "white eaves over the two bays of narrow windows",
+     "approxSizeM": [
+      4.4,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 15,
+   "centre": [
+    4.934081,
+    52.365855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 11.9,
+   "centre": [
+    4.933885,
+    52.365801
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 5.8,
+   "centre": [
+    4.9339715,
+    52.365828
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-16_07-18-19_02142",
+   "capturedAt": "2024-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-90",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00755",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

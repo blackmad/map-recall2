@@ -1,0 +1,36 @@
+{
+ "id": "clercq-95-109",
+ "name": "De Clercqstraat 95-109",
+ "heightMetres": 17.75,
+ "bagYear": 1905,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06-18 and 2025-07-31 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#80645a",
+  "greyBrick": "#6e564c",
+  "red": "#7a5146",
+  "sandstone": "#b3a893",
+  "gold": "#c2b184",
+  "blue": "#465049",
+  "white": "#e4e1d6",
+  "frame": "#e2e0d4",
+  "green": "#2b3230",
+  "copper": "#55565a",
+  "stone": "#85837b",
+  "concrete": "#3d4246",
+  "dark": "#1f2422",
+  "glass": "#3b4448",
+  "pink": "#938974"
+ },
+ "attribution": {
+  "title": "De Clercqstraat 95-109 (1905)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

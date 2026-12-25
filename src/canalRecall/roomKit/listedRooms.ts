@@ -46,7 +46,17 @@ const servesFood = (l: Listing): boolean => /restaurant|fast_food|cafe/.test(l.o
 /** Shops filed under paper goods that sell something else, by OSM's word for them. */
 const PAPER: Readonly<Record<string, Kind>> = { clothes: 'boutique', fashion_accessories: 'jeweller', department_store: 'variety', variety_store: 'discount', party: 'toys', candles: 'housewares', christmas: 'souvenir', stones: 'jeweller' };
 
+/** Instruments, filed with the record shops (David 2026-12-23: "do we have a guitar shop interior, btw?"). */
+function instruments(l: Listing): Kind | null {
+  const named = /guitar|gitaar|\bstring\b|\baxe\b|\bpiano|vleugel|viool|strijk|saxo|\bdrum/i.test(l.name), records = /record|platen|vinyl/i.test(l.name) || has(l, /^Record Store$/) || l.osm.shop === 'music' && !/broekmans/i.test(l.name);
+  if (records || !(named || l.osm.shop === 'musical_instrument' || l.osm.shop === 'piano_services' || only(l, /^Music Store$/) || /broekmans/i.test(l.name))) return null;
+  if (/piano|vleugel|clavis|van kerkwijk/i.test(l.name)) return 'pianos';
+  return /viool|strijk|saxo|broekmans|r[eé]sonance|hampe|bol & sanders/i.test(l.name) ? 'instruments' : 'guitars';
+}
 export function listedRoom(template: string, l: Listing): Verdict {
+  if (template === 'recordShop' || template === 'musicStore') { const k = instruments(l); return k ? { kind: k } : null; }
+  // A network's own shop is no wall of phone cases, and a phone repairer no television shop.
+  if (template === 'electronics') return /^(kpn|odido|vodafone|ziggo|t-mobile)/i.test(l.name) ? { kind: 'telecom' } : /^(apple|samsung)\b/i.test(l.name) ? null : has(l, /^Mobile Phone Store$/) || l.osm.shop === 'mobile_phone' || /\b(gsm|phone|mobile|telecom)/i.test(l.name) ? { kind: 'phone' } : null;
   if (template === 'toko') return !l.osm.shop && (servesFood(l) || !l.fsq.length) ? { kind: 'warung' } : null;
   if (/^(takeaway|eatery|coffeeBar|famServices|cafe)$/.test(template) && !cannabis(l) && (WARUNG.test(l.osm.cuisine ?? '') || has(l, /^Indonesian Restaurant$/) || /\b(warung|roti|saoto)/i.test(l.name)) && servesFood(l) && !has(l, /^(Gastropub|Sandwich Spot)$/)) return { kind: 'warung' };
   if (template === 'beautySalon') {

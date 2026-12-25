@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1984-noord-2",
+ "pand": "0363100012113141",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1984-noord-2-brief.md",
+ "signature": [
+  "cut-balconies",
+  "glass-corners",
+  "set-back-top"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 12.5,
+   "centre": [
+    4.8807515,
+    52.3896135
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00244",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-192",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00239",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-237",
+   "bearing": 237,
+   "lengthM": 12.4,
+   "centre": [
+    4.88059,
+    52.3896785
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00239",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "cut-balconies",
+     "kind": "other",
+     "where": "pale balconies with cut corners",
+     "approxSizeM": [
+      4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00239",
+     "how": "balcony() with one step"
+    },
+    {
+     "id": "glass-corners",
+     "kind": "other",
+     "where": "glass corners where the streets meet",
+     "approxSizeM": [
+      1.6,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00239",
+     "how": "openings on both walls of the corner"
+    },
+    {
+     "id": "set-back-top",
+     "kind": "other",
+     "where": "top floor stepping back on the last block",
+     "approxSizeM": [
+      10,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00239",
+     "how": "notches in the outline"
+    }
+   ]
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 6.1,
+   "centre": [
+    4.880834,
+    52.3897145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-146",
+   "bearing": 146,
+   "lengthM": 5.9,
+   "centre": [
+    4.880767,
+    52.38976
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-57",
+   "bearing": 57,
+   "lengthM": 5.2,
+   "centre": [
+    4.880782,
+    52.3897945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-35",
+   "bearing": 35,
+   "lengthM": 4.9,
+   "centre": [
+    4.8807605,
+    52.3897325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

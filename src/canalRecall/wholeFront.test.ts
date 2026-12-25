@@ -11,6 +11,7 @@ test('one tenant fronts its whole wall: Captain Candy 9.6 m, Bershka 17.2 m (Kal
   // Captain Candy's own register points, 10 m back in the building, are no second shop.
   assert.ok(wholeWall(9.6, 2.8, 9.3, cap('nuts'), [{ s: 1, off: 10 }]));
   assert.deepEqual(wholeWall(17.2, 0.3, 9.3, cap('boutique'), [{ s: 4, off: 1 }]), [0.3, 17.2 - 0.3]);
+  assert.equal(wholeWall(18.5, 0.3, 9.3, cap('boutique'), [], 9.1), null, 'a shop of 64 m2 does not fill 18.5 m (note 0e9cbce2)');
 });
 
 test("a block's wall keeps the trade's cap (GSM West f3fd3d12, HEMA 228f57ec)", () => {

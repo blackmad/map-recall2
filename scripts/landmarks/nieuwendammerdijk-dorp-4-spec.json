@@ -1,0 +1,31 @@
+{
+ "id": "nieuwendammerdijk-dorp-4",
+ "name": "Nieuwendammerdijk: low white houses with wide dormers",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012080673 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012080673, 0363100012163075, 0363100012159312, 0363100012160564, 0363100012157034 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#3e4652",
+  "sandstone": "#8a7a5e"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: low white houses with wide dormers",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Five BAG panden in three separate volumes, 1.5 to 2 m apart (footprints file; panoramas of 2025-09-24)."
+}

@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-oost-1",
+ "pand": "0363100012167224",
+ "brief": "scripts/landmarks/nieuwendammerdijk-oost-1-brief.md",
+ "signature": [
+  "green-clock-gable",
+  "mansard-gable",
+  "striped-front",
+  "wide-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 9.1,
+   "centre": [
+    4.943406,
+    52.3898855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00594",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-312",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-220",
+   "bearing": 220,
+   "lengthM": 6.8,
+   "centre": [
+    4.943399,
+    52.3898355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00505",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "green-clock-gable",
+     "kind": "other",
+     "where": "bright green timber clock gable under a white hood",
+     "approxSizeM": [
+      4.3,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "clock()"
+    },
+    {
+     "id": "mansard-gable",
+     "kind": "other",
+     "where": "white boarded mansard gable with a finial",
+     "approxSizeM": [
+      6.1,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "tier, extrude and boards"
+    },
+    {
+     "id": "striped-front",
+     "kind": "other",
+     "where": "pale brick front with white bands, red frames and a scrolled dormer",
+     "approxSizeM": [
+      6.8,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "openings, slabs and pediment()"
+    },
+    {
+     "id": "wide-dormer",
+     "kind": "other",
+     "where": "low pair with a dormer of four lights over a green and a grey door",
+     "approxSizeM": [
+      9.1,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "tier"
+    }
+   ]
+  },
+  {
+   "tag": "w03-40",
+   "bearing": 40,
+   "lengthM": 6,
+   "centre": [
+    4.943485,
+    52.389899
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002179_pano_0000_002323",
+   "capturedAt": "2021-06-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-40",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00505",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

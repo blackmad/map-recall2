@@ -7,10 +7,10 @@
    "bearing": 90,
    "photo": "artifacts/landmark-lanes/abn-amro-hoofdkantoor/commons/c3.jpg",
    "heightM": [
-    33,
-    107.5
+    29.6,
+    91
    ],
-   "depthBand": 110,
+   "depthBand": 12,
    "columns": 3,
    "symmetric": false,
    "gables": 0,
@@ -19,15 +19,14 @@
     100.4
    ],
    "openings": [
-    "glass",
-    "canopyGlass"
+    "glass"
    ]
   },
   {
    "name": "south-east tower curved volume and granite block (Gustav Mahlerlaan side)",
    "bearing": 180,
    "photo": "artifacts/landmark-briefs/abn-amro-hoofdkantoor/w12-90.jpg",
-   "depthBand": 16,
+   "depthBand": 24,
    "alongM": [
     112,
     142
@@ -35,6 +34,10 @@
    "openings": [
     "glass",
     "canopyGlass"
+   ],
+   "heightM": [
+    9.5,
+    69
    ]
   }
  ],

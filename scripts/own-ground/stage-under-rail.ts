@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
+import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, joinFloorEnds, planUnderRailRuns, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
 
@@ -175,4 +175,4 @@ console.log(`${Object.keys(back).length} streets back to today's drawing`);
 const all = [...out.values()].filter(f => !back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
 // BACK keeps their lines: check:under-rail still judges those streets.
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${[...all.map(strip), ...BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);
+if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${joinFloorEnds([...all.map(strip), ...BESIDE]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);

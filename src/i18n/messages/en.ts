@@ -52,8 +52,6 @@ export const en = {
   'setup.freeRideLandmarkQuiz': 'Quiz me on landmarks',
   'setup.freeRideLandmarkQuizHint': 'A modelled building in view, four names, one right',
   'freeRide.badge': 'Free ride',
-  'freeRide.exit': 'Exit',
-  'freeRide.exitLabel': 'Leave free ride and go back to setup',
   'freeRide.wayCyclePath': 'Cycle path',
   'freeRide.wayFootbridge': 'Footbridge',
   'freeRide.wayPath': 'Path',
@@ -861,6 +859,20 @@ export const en = {
   'arrival.stamp': 'Passport stamp: {name}',
   'arrival.details': 'Details',
   'arrival.hideDetails': 'Hide details',
+
+  // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+  'shop.open': 'Open now',
+  'shop.closed': 'Closed now',
+  'shop.today': 'today {hours}',
+  'shop.closedToday': 'closed all day today',
+  'shop.links': 'Links to this business',
+  'shop.chainSite': '{site} (chain)',
+  'shop.wikipediaChain': 'Wikipedia (chain)',
+  'shop.heldStreet': 'The address and map links appear once you know this street.',
+  'shop.heldDelivery': 'No address or map links during a delivery: finding the way is the game.',
+  'shop.building': 'The building',
+  'shop.buildingArticle': 'Wikipedia about the building',
+  'shop.close': 'Close',
 
   // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
   'signWall.title': 'Your street signs',

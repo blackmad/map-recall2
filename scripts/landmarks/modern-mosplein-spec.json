@@ -1,0 +1,35 @@
+{
+ "id": "modern-mosplein",
+ "name": "Noord: brick church of 1952, now the Coptic Orthodox church, with a bell gable, a columned porch and its presbytery",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1952,
+ "surveyedSource": "BAG pand 0363100012127780 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012127780 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#93594a",
+  "stone": "#e8e3d6",
+  "bronze": "#2b2d31",
+  "slate": "#6e4a3f",
+  "glass": "#647a84",
+  "copper": "#5b5a4c",
+  "greyBrick": "#454a4e",
+  "red": "#a5503d",
+  "ochre": "#b98a43",
+  "green": "#7f9a63",
+  "blue": "#4c74a3",
+  "sandstone": "#a79f92"
+ },
+ "attribution": {
+  "title": "Noord: brick church of 1952, now the Coptic Orthodox church, with a bell gable, a columned porch and its presbytery",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

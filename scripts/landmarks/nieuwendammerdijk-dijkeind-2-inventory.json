@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dijkeind-2",
+ "pand": "0363100012153752",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dijkeind-2-brief.md",
+ "signature": [
+  "brick-mansard",
+  "shoulders",
+  "black-gables",
+  "french-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-319",
+   "bearing": 319,
+   "lengthM": 8,
+   "centre": [
+    4.947273,
+    52.387152
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00327",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-319",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-225",
+   "bearing": 225,
+   "lengthM": 5.5,
+   "centre": [
+    4.947258,
+    52.3871105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00322",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-mansard",
+     "kind": "other",
+     "where": "brick mansard gable in white boards with an arched hood over the door",
+     "approxSizeM": [
+      6.3,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "mansard() and extrude"
+    },
+    {
+     "id": "shoulders",
+     "kind": "other",
+     "where": "dark brick gables with shoulders and a chimney on the point",
+     "approxSizeM": [
+      6,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "shouldered()"
+    },
+    {
+     "id": "black-gables",
+     "kind": "other",
+     "where": "pair of black brick gables under deep white boards with a tie",
+     "approxSizeM": [
+      4.6,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "wallGable and extrude"
+    },
+    {
+     "id": "french-windows",
+     "kind": "other",
+     "where": "pair of 1956 with railed French windows and stone door frames",
+     "approxSizeM": [
+      12.5,
+      8.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "pair1956()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-48",
+   "bearing": 48,
+   "lengthM": 5.4,
+   "centre": [
+    4.947344,
+    52.387158
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00246",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-48",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00322",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

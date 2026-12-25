@@ -6,6 +6,7 @@ import type {Col} from './modern-front-kit';
 import {longBand, type P2} from './hand-block-kit';
 import {cells, front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {at, ironRail, quayRow, raiseRow, shopBay, type RowSource} from './quay-row-kit';
+import {gableFace} from './canal-gables';
 import source from './haarlemmerdijk-145-footprints.json';
 
 /**
@@ -39,6 +40,8 @@ export function buildHaarlemmerdijk145(_w: number, _d: number, b: BuildingTools)
 
   // ---- the top storey behind the terrace
   const U = {origin: P(0, -BACK), tangent: L0.U, n: L0.N}, side = (d: number) => W - 0.0256 * d, x0 = side(BACK), x1 = side(9.3), V = {origin: P(x0, -BACK), tangent: LS.U, n: LS.N};
-  planPrism(b, U, [[-0.1, BACK - 9.3], [0, 0], [x0, 0], [x1, BACK - 9.3]], TERRACE + 0.04, TOP - TERRACE, C.brick, 9.32 - BACK); slab(b, U, x0 / 2, TOP + 0.04, x0 + 0.12, 0.12, 8.1, C.hard, -7.98);
-  for (const [s, w] of [[1.5, 2.2], [4.2, 2.2]]) timberWindow(b, U, s, TERRACE + 0.2, w, 2.3, {cols: 2, rows: 1, frame: C.dark, glass: 'glass', sill: null, out: 0.02} as never); for (const s of [0.46, 7.4]) timberWindow(b, V, s, 11.9, 0.72, 1.7, {cols: 1, rows: 1, frame: C.dark, glass: 'glass', sill: null, out: 0.02} as never);
+  planPrism(b, U, [[-0.1, BACK - 9.3], [0, -0.3], [x0, -0.3], [x1, BACK - 9.3]], TERRACE + 0.04, TOP - TERRACE, C.brick, 9.32 - BACK); slab(b, U, x0 / 2, TOP + 0.04, x0 + 0.12, 0.12, 8.1, C.hard, -7.98);
+  // its front is a wall of its own with the two windows cut in; the box starts behind it
+  gableFace(b, U, [[0, TERRACE + 0.04], [x0, TERRACE + 0.04], [x0, TOP + 0.04], [0, TOP + 0.04]], 0.35, C.brick, 0, [1.5, 4.2].map(s => ({s, w: 2.2, y: [TERRACE + 0.24, TERRACE + 2.5], cols: 2, rows: 1, frame: C.dark, depth: 0.12})));
+  for (const s of [0.46, 7.4]) timberWindow(b, V, s, 11.9, 0.72, 1.7, {cols: 1, rows: 1, frame: C.dark, glass: 'glass', sill: null, out: 0.02} as never);
 }

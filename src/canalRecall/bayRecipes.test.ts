@@ -1,3 +1,4 @@
+import { BAR_HALF } from './look/clearWindows.js';
 import './testing/newbuildFamilyOff.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -169,8 +170,8 @@ test('paired transom glazing draws a vertical divider as well as the upper trans
   try {
     const b=bayLookFor('paired',1992,12,'photo',undefined,recipe({family:'punched',period:'modern',facadeAssembly:'stacked-open-balcony',sash:'paired-transom'}));
     bayTextures({...b.variant,kind:'upper'},{} as CanvasImageSource,'photo');
-    assert.ok(rects.some(r=>r[2]===4&&r[3]>150),'tall central glazing bar');
-    assert.ok(rects.some(r=>r[3]===4&&r[2]>70),'upper transom');
+    assert.ok(rects.some(r=>r[2]===2*BAR_HALF.bar&&r[3]>150),'tall central glazing bar');
+    assert.ok(rects.some(r=>r[3]===2*BAR_HALF.bar&&r[2]>70),'upper transom');
   } finally {globalThis.document=previous;}
 });
 

@@ -5,6 +5,7 @@ import { ROUTE_CLEAR_M, distToLine, routedLinesNear, wagonFootprint, type Routin
 import { stallReach } from './facades.ts';
 import { overlaps } from './overlap.ts';
 import { placeAll, type LngLat, type MarketInstance, type MarketLinesFile } from './placer.ts';
+import { STAND_PARTS } from './stallKit.ts';
 import { SHED, shedInstances, shedModel } from './waterlooSheds.ts';
 
 const KY = 110540, KX = 111320 * Math.cos(52.3686 * Math.PI / 180), sheds = shedInstances();
@@ -28,7 +29,7 @@ test('a shed covers the grey block the building tiles draw in its place', () => 
 });
 
 test('no Waterlooplein stall stands in a shed or under its awning', () => {
-  const stalls = placeAll(lines, null).instances.filter(i => i.stall.startsWith('waterlooplein/') && ['stall-frame', 'stall-table', 'goods-rails', 'wagon'].includes(i.part));
+  const stalls = placeAll(lines, null).instances.filter(i => i.stall.startsWith('waterlooplein/') && (STAND_PARTS.has(i.part) || i.part === 'goods-rails' || i.part === 'wagon'));
   assert.ok(stalls.length > 30);
   const hits = sheds.flatMap(s => stalls.filter(i => overlaps(ground(s), i.part === 'wagon' ? wagonFootprint(i) : stallReach(i), 0.1)).map(i => `${s.stall} x ${i.stall}`));
   assert.deepEqual(hits, []);

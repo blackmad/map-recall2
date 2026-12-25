@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1988-noord-2",
+ "pand": "0363100012129349",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1988-noord-2-brief.md",
+ "signature": [
+  "balcony-stacks",
+  "round-balconies",
+  "set-back-top"
+ ],
+ "walls": [
+  {
+   "tag": "w01-327",
+   "bearing": 327,
+   "lengthM": 15.9,
+   "centre": [
+    4.8813805,
+    52.389987
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-147",
+   "bearing": 147,
+   "lengthM": 13.9,
+   "centre": [
+    4.8814655,
+    52.3898915
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00258",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stacks",
+     "kind": "other",
+     "where": "stacks of pale balconies before sunken glass",
+     "approxSizeM": [
+      4.6,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00258",
+     "how": "balcony() before deep openings"
+    },
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "pale balconies with round ends",
+     "approxSizeM": [
+      6.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00258",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "set-back-top",
+     "kind": "other",
+     "where": "top floor behind a terrace",
+     "approxSizeM": [
+      10,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00258",
+     "how": "notch in the outline"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

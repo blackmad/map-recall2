@@ -1,0 +1,33 @@
+{
+ "id": "nieuwendammerdijk-west",
+ "name": "Nieuwendammerdijk: timber gables west",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1915,
+ "surveyedSource": "BAG pand 0363100012160527 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012160527, 0363100012155394, 0363100012159747, 0363100012160220, 0363100012157627, 0363100012160023, 0363100012158616 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "green": "#2f3b36",
+  "greyBrick": "#8d8f8c",
+  "sandstone": "#efe6bb",
+  "ochre": "#b58a50"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: timber gables west",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in separate volumes: gaps of 6 m between 160527 and 157627 and of 5 m between 155394 and 159747 (footprints file; panoramas of 2025-09-24)."
+}

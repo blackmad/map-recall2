@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-182-188",
+ "pand": "0363100012170807",
+ "brief": "scripts/landmarks/marnixstraat-2-builder.ts",
+ "signature": [
+  "white-cornices",
+  "white-courses",
+  "street-gables",
+  "painted-ground-floors",
+  "white-hoist-dormers",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 67,
+   "lengthM": 24.3,
+   "centre": [
+    4.8757496,
+    52.3717867
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241216_0911_Track18_Sphere_00165",
+   "capturedAt": "2024-12-16T10:23:51Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "curved brick gable over a wide window",
+     "approxSizeM": [
+      4,
+      3.7
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "painted-ground-floors",
+     "kind": "other",
+     "where": "painted ground floors in cream and black",
+     "approxSizeM": [
+      6,
+      4
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "b_20241216_0911_Track18_Sphere_00165",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

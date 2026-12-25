@@ -1,0 +1,516 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-westerpark",
+ "pand": "0363100012098652",
+ "brief": "scripts/landmarks/modern-westerpark-brief.md",
+ "signature": [
+  "round-balconies",
+  "stepping-roofs",
+  "pale-lintels",
+  "round-posts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-172",
+   "bearing": 172,
+   "lengthM": 13.2,
+   "centre": [
+    4.867882,
+    52.375308
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00376",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "pale balconies with rounded ends",
+     "approxSizeM": [
+      3,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "balcony()"
+    },
+    {
+     "id": "stepping-roofs",
+     "kind": "other",
+     "where": "flats that step down in height",
+     "approxSizeM": [
+      50,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "tier() bodies"
+    },
+    {
+     "id": "pale-lintels",
+     "kind": "other",
+     "where": "pale lintels and sills",
+     "approxSizeM": [
+      1.6,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "slabs"
+    },
+    {
+     "id": "round-posts",
+     "kind": "other",
+     "where": "pale round posts at the ground floor",
+     "approxSizeM": [
+      0.35,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "closed cylinders"
+    }
+   ]
+  },
+  {
+   "tag": "w02-172",
+   "bearing": 172,
+   "lengthM": 13.2,
+   "centre": [
+    4.867685,
+    52.3753125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00373",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-172",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-172",
+   "bearing": 172,
+   "lengthM": 11.8,
+   "centre": [
+    4.868349,
+    52.375294
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00383",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-172",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-172",
+   "bearing": 172,
+   "lengthM": 11.6,
+   "centre": [
+    4.8680765,
+    52.375269
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00379",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-172",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-262",
+   "bearing": 262,
+   "lengthM": 10,
+   "centre": [
+    4.867526,
+    52.3753615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00366",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-262",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-352",
+   "bearing": 352,
+   "lengthM": 10,
+   "centre": [
+    4.8675875,
+    52.3754125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_00025",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-352",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-351",
+   "bearing": 351,
+   "lengthM": 7,
+   "centre": [
+    4.868216,
+    52.375391
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00334",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-351",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-171",
+   "bearing": 171,
+   "lengthM": 7,
+   "centre": [
+    4.8682155,
+    52.375268
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00381",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-171",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-352",
+   "bearing": 352,
+   "lengthM": 6.6,
+   "centre": [
+    4.86836,
+    52.3754045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00336",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-352",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w10-262",
+   "bearing": 262,
+   "lengthM": 6.3,
+   "centre": [
+    4.867985,
+    52.375289
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00372",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-262",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w11-351",
+   "bearing": 351,
+   "lengthM": 6.1,
+   "centre": [
+    4.867812,
+    52.3754105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00329",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w11-351",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w12-352",
+   "bearing": 352,
+   "lengthM": 6.1,
+   "centre": [
+    4.86801,
+    52.375406
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00331",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w12-352",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w13-261",
+   "bearing": 261,
+   "lengthM": 4.4,
+   "centre": [
+    4.868262,
+    52.3754155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00331",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w13-261",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w14-81",
+   "bearing": 81,
+   "lengthM": 4.4,
+   "centre": [
+    4.868307,
+    52.3754195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00340",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w14-81",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w15-351",
+   "bearing": 351,
+   "lengthM": 4.2,
+   "centre": [
+    4.8678845,
+    52.375428
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00330",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w15-351",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w16-351",
+   "bearing": 351,
+   "lengthM": 4.1,
+   "centre": [
+    4.8681275,
+    52.375417
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00333",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w16-351",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w17-351",
+   "bearing": 351,
+   "lengthM": 4.1,
+   "centre": [
+    4.8677335,
+    52.375426
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00328",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w17-351",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00376",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

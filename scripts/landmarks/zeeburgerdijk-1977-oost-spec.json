@@ -1,0 +1,29 @@
+{
+ "id": "zeeburgerdijk-1977-oost",
+ "name": "Zeeburgerdijk: flats of 1979, east part",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 1979,
+ "surveyedSource": "BAG pand 0363100012125128 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012125128, 0363100012103629, 0363100012147131 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6155",
+  "stone": "#e6e1d5",
+  "greyBrick": "#9a9d9c",
+  "bronze": "#34332f",
+  "frame": "#ebe7dc",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "copper": "#5b5552"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: flats of 1979, east part",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

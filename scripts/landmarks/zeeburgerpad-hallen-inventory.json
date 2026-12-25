@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-hallen",
+ "pand": "0363100012163722",
+ "brief": "scripts/landmarks/zeeburgerpad-hallen-brief.md",
+ "signature": [
+  "factory-glass",
+  "sheets",
+  "balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-0",
+   "bearing": 0,
+   "lengthM": 51.1,
+   "centre": [
+    4.940947,
+    52.367182
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 51.1,
+   "centre": [
+    4.94095,
+    52.3669785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_00940",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "factory-glass",
+     "kind": "other",
+     "where": "strips of small factory panes under the eaves",
+     "approxSizeM": [
+      9.4,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00940",
+     "how": "openings with bars"
+    },
+    {
+     "id": "sheets",
+     "kind": "other",
+     "where": "pale blue ribbed steel over painted brick",
+     "approxSizeM": [
+      15,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00940",
+     "how": "second wall colour and ribs"
+    },
+    {
+     "id": "balcony",
+     "kind": "other",
+     "where": "deep balcony over a white garage",
+     "approxSizeM": [
+      4.5,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_00940",
+     "how": "balcony()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

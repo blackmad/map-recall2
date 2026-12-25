@@ -1,0 +1,33 @@
+{
+ "id": "plein-euro",
+ "name": "Centre: office of 1962 with ribbed panels and a raised brick box",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1962,
+ "surveyedSource": "BAG pand 0363100012170826 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170826 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6658",
+  "stone": "#d8d8d2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5254",
+  "concrete": "#b3b2aa",
+  "ochre": "#b5894e",
+  "sandstone": "#c9c7bd"
+ },
+ "attribution": {
+  "title": "Centre: office of 1962 with ribbed panels and a raised brick box",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

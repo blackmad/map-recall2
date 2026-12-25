@@ -1,0 +1,31 @@
+{
+ "id": "zeeburgerdijk-2000",
+ "name": "Zeeburgerdijk: flats of 2000",
+ "heightMetres": 22.5,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 2000,
+ "surveyedSource": "BAG pand 0363100012103210 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012103210, 0363100012121852, 0363100012138859, 0363100012142097 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#56504c",
+  "stone": "#d9d6cd",
+  "greyBrick": "#9a9d9c",
+  "bronze": "#34332f",
+  "frame": "#ebe7dc",
+  "slate": "#6d6b67",
+  "glass": "#647a84",
+  "concrete": "#bcb6aa",
+  "red": "#8c4a3c",
+  "ochre": "#93402f"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: flats of 2000",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

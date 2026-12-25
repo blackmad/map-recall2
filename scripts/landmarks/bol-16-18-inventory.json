@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-16-18",
+ "pand": "0363100012156424",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "white-cornices",
+  "hoist-dormers",
+  "black-brick"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 96,
+   "lengthM": 14.6,
+   "centre": [
+    4.8905815,
+    52.3570518
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-04_05-35-54_04488",
+   "capturedAt": "2024-09-04T07:08:21Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2024-09-04_05-35-54_04488",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers on the roof edge",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "seenIn": "recording_2024-09-04_05-35-54_04488",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "black-brick",
+     "kind": "other",
+     "where": "near-black brick with white windows",
+     "approxSizeM": [
+      7.7,
+      8
+     ],
+     "seenIn": "recording_2024-09-04_05-35-54_04488",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2024-09-04_05-35-54_04488",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

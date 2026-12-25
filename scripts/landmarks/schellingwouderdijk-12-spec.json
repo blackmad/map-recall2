@@ -1,0 +1,32 @@
+{
+ "id": "schellingwouderdijk-12",
+ "name": "Schellingwouderdijk: two red-tiled pairs and a black barn",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1938,
+ "surveyedSource": "BAG pand 0363100012103862 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012103862, 0363100012096981, 0363100012086149, 0363100012106558, 0363100012161617 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7b6455",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#6c6f6e",
+  "ochre": "#8a5a34",
+  "green": "#2c302f"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: two red-tiled pairs and a black barn",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Five BAG panden in two pairs and a barn (footprints file; panoramas of 2016 to 2025)."
+}

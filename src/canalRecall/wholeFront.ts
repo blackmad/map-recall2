@@ -36,9 +36,10 @@ export function wholeFrontOn(): boolean {
 export type OnWall = { s: number; off: number };
 
 /** The stretch of an only tenant on a wall `lenM` long, whose capped front is [s0, s1]: the whole wall between the piers,
- *  or null (a block's wall, or another business stands past the front). */
-export function wholeWall(lenM: number, s0: number, s1: number, tradeMaxM: number, others: readonly OnWall[]): [number, number] | null {
-  if (lenM > wallMaxFor(tradeMaxM)) return null;
+ *  or null (a block's wall, another business stands past the front, or the register's floor area is too small for it:
+ *  `reachM`, shopFit.ts shopReachM). */
+export function wholeWall(lenM: number, s0: number, s1: number, tradeMaxM: number, others: readonly OnWall[], reachM = Infinity): [number, number] | null {
+  if (lenM > wallMaxFor(tradeMaxM) || lenM > reachM + 0.5) return null;
   if (lenM > WHOLE_FRONT.aloneM && others.some(o => o.off <= WHOLE_FRONT.onWallM && o.s > 0 && o.s < lenM && (o.s < s0 - WHOLE_FRONT.pastFrontM || o.s > s1 + WHOLE_FRONT.pastFrontM))) return null;
   return [WHOLE_FRONT.pierM, lenM - WHOLE_FRONT.pierM];
 }

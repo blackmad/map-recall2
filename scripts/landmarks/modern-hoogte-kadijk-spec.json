@@ -1,0 +1,33 @@
+{
+ "id": "modern-hoogte-kadijk",
+ "name": "Oost and Centre: homes of 2017 over cafes in a grid of brick piers with a white roof edge",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2017,
+ "surveyedSource": "BAG pand 0363100012245785 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012245785 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#958375",
+  "stone": "#e6e4de",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#7d6c60",
+  "red": "#6e4038",
+  "concrete": "#aab2b2"
+ },
+ "attribution": {
+  "title": "Oost and Centre: homes of 2017 over cafes in a grid of brick piers with a white roof edge",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

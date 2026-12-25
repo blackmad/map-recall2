@@ -40,6 +40,8 @@ export interface ShopRoomReport {
   pandId: string;
   archetype: string;
   rooms: {pane: string; widthM: number; heightM: number; triangles: number}[];
+  /** Wall triangles standing inside a room's volume, dropped (roomPiersOn). */
+  piersDropped?: number;
   /** Wall triangles cut (pieces dropped) behind the panes. */
   wallCut: number;
   triangles: number;
@@ -73,7 +75,7 @@ export function cutFrontWall(group: T.Object3D, facade: T.Object3D, rect: {x0: n
   const toFacade = facade.matrixWorld.clone().invert();
   const meshes: T.Mesh[] = [];
   group.traverse(o => { if (o instanceof T.Mesh && o.userData.surface === 'wall' && !Array.isArray(o.material)) meshes.push(o); });
-  let cut = 0;
+  let cut = 0, piers = 0;
   const q = new T.Vector3();
   for (const m of meshes) {
     const g0 = m.geometry as T.BufferGeometry, g = g0.index ? g0.toNonIndexed() : g0, pos = g.getAttribute('position'), nrm = g.getAttribute('normal');
@@ -96,6 +98,17 @@ export function cutFrontWall(group: T.Object3D, facade: T.Object3D, rect: {x0: n
         const a = [piece[1][0] - piece[0][0], piece[1][1] - piece[0][1]], b = [piece[2][0] - piece[0][0], piece[2][1] - piece[0][1]];
         pieces.push({piece, n: nn ? nn[0] : [0, 0, 1], area: Math.abs(a[0] * b[1] - a[1] * b[0]) / 2});
       };
+      // Lane hooft-room-piers (David 2026-12-22, Emporio Armani: "what's with the brick inside the store?"): a wall
+      // triangle that does not face the street but stands wholly inside the room's volume (a jamb or return of the
+      // house's own ground-floor openings behind the shop's glass) is dropped: it drew brick pillars in the room.
+      // `?roomPiers=0` (ROOM_PIERS=0) keeps them.
+      const across = roomPiersOn() && cz / cl < 0.9 && tri.every(v => v[0] >= rect.x0 + PIER_EDGE_M && v[0] <= rect.x1 - PIER_EDGE_M)
+        && Math.min(...tri.map(v => v[2])) < tolM && Math.max(...tri.map(v => v[2])) > -depthM + PIER_EDGE_M
+        && Math.max(...ys) > rect.y0 + 1e-6 && Math.min(...ys) < rect.y1 - 1e-6;
+      if (across) {
+        const [inner, outside] = splitTriangle(tri, v => v[2], {s0: -depthM + PIER_EDGE_M, s1: tolM, y0: rect.y0, y1: rect.y1});
+        if (inner.length) { touched = true; cut++; piers++; for (const piece of outside) push(piece); continue; }
+      }
       if (!on) { tri.forEach((v, j) => { q.set(v[0], v[1], v[2]).applyMatrix4(back); keepPos.push(q.x, q.y, q.z); const n0 = nn ? nn[j] : [0, 0, 1]; keepNrm.push(n0[0], n0[1], n0[2]); }); continue; }
       touched = true; cut++;
       const [, outside] = splitTriangle(tri, v => v[0], {s0: rect.x0, s1: rect.x1, y0: rect.y0, y1: rect.y1});
@@ -110,7 +123,18 @@ export function cutFrontWall(group: T.Object3D, facade: T.Object3D, rect: {x0: n
     ng.setAttribute('normal', new T.Float32BufferAttribute(keepNrm, 3));
     m.geometry = ng;
   }
+  lastPiers = piers;
   return cut;
+}
+/** Wall triangles inside a room's volume dropped by the last cutFrontWall (for the report). */
+let lastPiers = 0;
+/** A jamb this close to the room's side or back is the room's own boundary, not a pier inside it (m). */
+export const PIER_EDGE_M = 0.05;
+/** `?roomPiers=0` / ROOM_PIERS=0: keep the wall pieces inside a baked room (before 2026-12-22). */
+export function roomPiersOn(): boolean {
+  const g = globalThis as { __canalRecallRoomPiers?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallRoomPiers === 'boolean') return g.__canalRecallRoomPiers;
+  return !/[?&]roomPiers=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_PIERS !== '0';
 }
 
 /**
@@ -131,6 +155,7 @@ export function addShopRooms(group: T.Group, input: ShopRoomInput, depthM = SHOP
     const x0 = b.min.x, x1 = b.max.x, y0 = b.min.y, y1 = b.max.y, glassZ = b.min.z;
     if (x1 - x0 < SHOP_ROOM.minPaneM || y1 - y0 < SHOP_ROOM.minPaneM) continue;
     report.wallCut += cutFrontWall(group, facade, {x0, x1, y0, y1}, depthM);
+    if (lastPiers) report.piersDropped = (report.piersDropped ?? 0) + lastPiers;
     facade.remove(pane);
     const name = pane.name.replace(/\/pane$/, '');
     // The room's shell stands SHOP_ROOM.tuckM behind the shop frame on every side (the frame is 8 cm): its side walls are

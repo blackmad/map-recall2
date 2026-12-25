@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-zuid-2",
+ "pand": "0363100012158318",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-zuid-2-brief.md",
+ "signature": [
+  "black-clock",
+  "white-gable",
+  "banded-mansard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-95",
+   "bearing": 95,
+   "lengthM": 10.8,
+   "centre": [
+    4.936443,
+    52.3913215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00721",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-clock",
+     "kind": "other",
+     "where": "street side: tiny black clock gable with a white window",
+     "approxSizeM": [
+      3.8,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00721",
+     "how": "clock()"
+    },
+    {
+     "id": "white-gable",
+     "kind": "other",
+     "where": "street side: big white gable with dark windows of twenty panes",
+     "approxSizeM": [
+      7.9,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00721",
+     "how": "steep()"
+    },
+    {
+     "id": "banded-mansard",
+     "kind": "other",
+     "where": "street side: brick mansard gable with grey bands",
+     "approxSizeM": [
+      6.8,
+      7.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00721",
+     "how": "mansard()"
+    }
+   ],
+   "note": "the brief lists only the side walls of the first house; the street fronts are noted here"
+  },
+  {
+   "tag": "w02-274",
+   "bearing": 274,
+   "lengthM": 10.4,
+   "centre": [
+    4.9363865,
+    52.3913175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00730",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w02",
+     "kind": "other",
+     "where": "plain side wall with small windows",
+     "approxSizeM": [
+      10.4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00721",
+     "how": "openings in body()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

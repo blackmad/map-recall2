@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-huygensstraat",
+ "pand": "0363100012080855",
+ "brief": "scripts/landmarks/modern-huygensstraat-brief.md",
+ "signature": [
+  "towers",
+  "roof-slots",
+  "pale-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-67",
+   "bearing": 67,
+   "lengthM": 47.1,
+   "centre": [
+    4.8741315,
+    52.3640795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_01071",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "dark brick towers on a shop floor",
+     "approxSizeM": [
+      15.75,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "closed bodies"
+    },
+    {
+     "id": "roof-slots",
+     "kind": "other",
+     "where": "open slots under the roof edge",
+     "approxSizeM": [
+      1.45,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "closed bodies"
+    },
+    {
+     "id": "pale-band",
+     "kind": "other",
+     "where": "pale patterned band over the shops",
+     "approxSizeM": [
+      47,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-337",
+   "bearing": 337,
+   "lengthM": 42,
+   "centre": [
+    4.873712,
+    52.3642
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000477_pano_0001_000108",
+   "capturedAt": "2019-11-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-337",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      42,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-157",
+   "bearing": 157,
+   "lengthM": 28,
+   "centre": [
+    4.873754,
+    52.3639785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02097",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-157",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      28,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-247",
+   "bearing": 247,
+   "lengthM": 23.8,
+   "centre": [
+    4.8734965,
+    52.3640275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-247",
+   "bearing": 247,
+   "lengthM": 14.6,
+   "centre": [
+    4.873985,
+    52.3639675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02099",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-247",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-155",
+   "bearing": 155,
+   "lengthM": 13.5,
+   "centre": [
+    4.8741775,
+    52.363859
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02092",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-155",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_01071",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -172,6 +172,8 @@ export type CutRetailBay = {
   /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
   wallCol: Col;
   paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The pavement before the bay over the model's zero (retailBays/types.ts). */ pavementM?: number; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
+  /** The pand whose tenant is drawn in the bay, where that is not the pand the bay stands in (one business over two houses). */
+  tenantPand?: string;
 };
 let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */

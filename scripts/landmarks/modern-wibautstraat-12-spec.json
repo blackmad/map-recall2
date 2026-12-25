@@ -1,0 +1,33 @@
+{
+ "id": "modern-wibautstraat-12",
+ "name": "Oost: white office of 1958 with strips of windows, a dark steel walk and a glass box on the second floor",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1958,
+ "surveyedSource": "BAG pand 0363100012116088 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012116088 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#d9d6c8",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "blue": "#4a5a72",
+  "ochre": "#a5673a",
+  "red": "#b03a36"
+ },
+ "attribution": {
+  "title": "Oost: white office of 1958 with strips of windows, a dark steel walk and a glass box on the second floor",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

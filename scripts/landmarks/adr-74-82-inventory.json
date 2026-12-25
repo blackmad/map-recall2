@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-74-82",
+ "pand": "0363100012163938",
+ "brief": "scripts/landmarks/admiraal-builder.ts",
+ "signature": [
+  "street-gables",
+  "iron-balconies",
+  "triple-balcony-doors",
+  "toothed-eaves",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 198,
+   "lengthM": 40.0,
+   "centre": [
+    4.8603014,
+    52.3715473
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002554_pano_0000_000543",
+   "capturedAt": "2022-05-02T08:03:25.907030Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "sloping gables over the balcony bays",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002554_pano_0000_000543",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002554_pano_0000_000543",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "triple-balcony-doors",
+     "kind": "other",
+     "where": "double doors with a light at each side",
+     "approxSizeM": [
+      2.2,
+      2.4
+     ],
+     "seenIn": "TMX7316010203-002554_pano_0000_000543",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "toothed-eaves",
+     "kind": "other",
+     "where": "white gutter on a row of small brick teeth",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "TMX7316010203-002554_pano_0000_000543",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "TMX7316010203-002554_pano_0000_000543",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

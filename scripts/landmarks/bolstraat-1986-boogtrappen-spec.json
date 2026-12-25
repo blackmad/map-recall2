@@ -1,0 +1,33 @@
+{
+ "id": "bolstraat-1986-boogtrappen",
+ "name": "Ferdinand Bolstraat: a low row with arched glass stairs",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1986,
+ "surveyedSource": "BAG pand 0363100012144661 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012144661, 0363100012110372, 0363100012072362 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#c6baa0",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#8d8f8b",
+  "concrete": "#b5b0a4",
+  "ochre": "#d8b94a",
+  "sandstone": "#a6987e"
+ },
+ "attribution": {
+  "title": "Ferdinand Bolstraat: a low row with arched glass stairs",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "3 BAG panden of one closed block"
+}

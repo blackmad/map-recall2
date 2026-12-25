@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-110-122",
+ "pand": "0363100012132346",
+ "brief": "scripts/landmarks/clercq-110-builder.ts",
+ "signature": [
+  "corner-window-bays",
+  "wide-white-frames",
+  "vent-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 165,
+   "lengthM": 31.2,
+   "centre": [
+    4.8661929,
+    52.3701396
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00096",
+   "capturedAt": "2025-06-18T10:12:09Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-window-bays",
+     "kind": "other",
+     "where": "two brick bays with windows on three sides, 1931",
+     "approxSizeM": [
+      2.4,
+      9.0
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00096",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts bay boxes"
+    },
+    {
+     "id": "wide-white-frames",
+     "kind": "other",
+     "where": "wide white window frames in two and three lights",
+     "approxSizeM": [
+      2.0,
+      1.6
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00096",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts lights"
+    },
+    {
+     "id": "vent-row",
+     "kind": "other",
+     "where": "row of small square vents over the shops",
+     "approxSizeM": [
+      0.2,
+      0.2
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00096",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00096",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

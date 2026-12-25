@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-panamalaan",
+ "pand": "0363100012254926",
+ "brief": "scripts/landmarks/modern-panamalaan-brief.md",
+ "signature": [
+  "frame-grid",
+  "bronze-portals",
+  "terraces"
+ ],
+ "walls": [
+  {
+   "tag": "w01-293",
+   "bearing": 293,
+   "lengthM": 50.3,
+   "centre": [
+    4.9332405,
+    52.3681525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-261",
+   "bearing": 261,
+   "lengthM": 38.2,
+   "centre": [
+    4.9331455,
+    52.3677735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_13-06-25_00757",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "frame-grid",
+     "kind": "other",
+     "where": "pale posts and bands over every floor",
+     "approxSizeM": [
+      38,
+      58
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "slabs"
+    },
+    {
+     "id": "bronze-portals",
+     "kind": "other",
+     "where": "tall bronze entrance portals",
+     "approxSizeM": [
+      3.8,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "openings"
+    },
+    {
+     "id": "terraces",
+     "kind": "other",
+     "where": "railed roof terraces where the block steps",
+     "approxSizeM": [
+      38,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-88",
+   "bearing": 88,
+   "lengthM": 36.3,
+   "centre": [
+    4.933583,
+    52.367916
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01164",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-88",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      36.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-149",
+   "bearing": 149,
+   "lengthM": 32.1,
+   "centre": [
+    4.933392,
+    52.3676785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00253",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-149",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      32.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-81",
+   "bearing": 81,
+   "lengthM": 30.9,
+   "centre": [
+    4.933537,
+    52.368216
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00707",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-81",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      30.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-7",
+   "bearing": 7,
+   "lengthM": 8.4,
+   "centre": [
+    4.933441,
+    52.3683575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00701",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-7",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_13-06-25_00757",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

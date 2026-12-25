@@ -1,0 +1,39 @@
+{
+ "id": "zeeburgerpad-west",
+ "name": "Zeeburgerpad workshops, west",
+ "heightMetres": 12.2,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012185408 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012185408, 0363100012253675, 0363100012170523, 0363100012180704 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#a07a66",
+  "stone": "#e2e0d8",
+  "bronze": "#3b3c41",
+  "gold": "#dfb23a",
+  "concrete": "#8f989a",
+  "blue": "#5f86bb",
+  "red": "#b5423c",
+  "pink": "#8b5560",
+  "green": "#8db06c",
+  "ochre": "#d58a40",
+  "sandstone": "#b9bab4",
+  "frame": "#dcdcd6",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerpad workshops, west",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}
