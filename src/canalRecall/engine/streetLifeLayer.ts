@@ -142,7 +142,7 @@ export class StreetLifeLayer {
     if (!extractPath.endsWith('/amsterdam')) return;
     try {
       this.base = `${extractPath}/${this.set.extract}`;
-      if (this.set.freePlants && freePlantsOn('fronts')) this.pack ??= await loadPack(extractPath);
+      if (this.set.freePlants && freePlantsOn('beds')) this.pack ??= await loadPack(extractPath);
       const res = await fetch(new URL(`${this.base}/index.json`, location.href));
       if (!res.ok) return;
       const index = await res.json() as { version: number; tiles: string[]; pack?: number };

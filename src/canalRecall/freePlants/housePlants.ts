@@ -60,7 +60,7 @@ type Held = { mesh: any; plants: HousePlant[] };
 export class HousePlants {
   private pack: PlantPack | null = null; private asked = false; private readonly shapes = new Map<string, any>(); private material: any = null; private readonly waiting = new Map<any, HousePlant[]>();
   constructor(private readonly THREE: any, private readonly root: string, private readonly arrived: () => void) {}
-  static on = (): boolean => freePlantsOn('fronts');
+  static on = (): boolean => freePlantsOn('boxes');
 
   /** Plants for a chunk's mesh, over triangles already folded away. */
   plant(chunk: any, all: HousePlant[]): void {
