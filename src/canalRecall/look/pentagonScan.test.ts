@@ -7,7 +7,7 @@ const px = 128, scan = pentagonScan(px), tone = (i: number) => scan[i * 4];
 
 test('the tiles cover the whole pattern, in three greys round the look\'s own colour', () => {
   let sum = 0, pale = 0, dark = 0;
-  for (let i = 0; i < px * px; i++) { const t = tone(i) / SCAN_TONE_ONE; sum += t; if (t > 1.12) pale++; if (t < 0.9) dark++; assert.ok(t > 0.4, `hole at ${i % px}, ${Math.floor(i / px)}`); }
+  for (let i = 0; i < px * px; i++) { const t = tone(i) / SCAN_TONE_ONE; sum += t; if (t > 1.07) pale++; if (t < 0.93) dark++; assert.ok(t > 0.4, `hole at ${i % px}, ${Math.floor(i / px)}`); }
   assert.ok(Math.abs(sum / px / px - 1) < 0.01, String(sum / px / px));
   assert.ok(pale / px / px > 0.15 && pale / px / px < 0.35, `pale ${pale / px / px}`); assert.ok(dark / px / px > 0.2, `dark ${dark / px / px}`);
 });

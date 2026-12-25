@@ -82,7 +82,7 @@ const STONES: Readonly<Record<StoneKind, { rgb: RGB; mix: number; bond: Bond }>>
   sandbrick: { rgb: [172, 160, 136], mix: 0.25, bond: 'running' }, mixbrick: { rgb: [142, 128, 119], mix: 0.75, bond: 'running' },
 };
 /** The Funenpark's paths (look/pentagonScan.ts): one pattern over the whole park, its rows from west to east. */
-export const PENTAGON_LOOK: SurfaceLook = { rgb: [143, 142, 138], mix: 1, bond: 'pentagon', turn: 0 };
+export const PENTAGON_LOOK: SurfaceLook = { rgb: [132, 131, 127], mix: 1, bond: 'pentagon', turn: 0 };
 /** What the register's name most often is where nobody looked: setts 44 of 50 streets; `Hardsteen` 28 of 47, its pavements tiles as often. */
 export function stoneOf(typePlus2: string, use: Use): StoneKind | null {
   return typePlus2 === 'Natuursteenkei' || typePlus2 === 'Kei' ? 'sett' : typePlus2 === 'Hardsteen' ? (use === 'pavement' ? 'tile' : 'sett') : typePlus2 === 'Betonplaten' ? 'slab' : null;

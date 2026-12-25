@@ -25,8 +25,8 @@ const TILES: readonly (readonly (readonly [number, number])[])[] = [
 ];
 /** The upright tiles are the pale ones wherever the photos show them; the others are mid or dark without a pattern. */
 const PALE: ReadonlySet<number> = new Set([0, 6]);
-/** Linear light of the three greys on the photo against their mean, as the scan's tone (its shader raises it to 2.2). */
-const TONES = { pale: 1.24, mid: 0.98, dark: 0.8 } as const, JOINT_TONE = 0.62, JOINT_M = 0.012, GRAIN = 0.035;
+/** The three greys against their mean, as the scan's tone. On the photo the pale tile is 1.7 times the dark one; the game's light spreads tones wider, so they lie closer here and the picture has the photo's step. */
+const TONES = { pale: 1.14, mid: 0.99, dark: 0.875 } as const, JOINT_TONE = 0.7, JOINT_M = 0.012, GRAIN = 0.02;
 
 type P = readonly [number, number];
 /** How far (x, y) lies inside a tile whose corners run round it, metres; negative outside. */

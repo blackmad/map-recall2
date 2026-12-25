@@ -19,7 +19,7 @@ import { BED_LAYERS } from './greenBeds.js';
 export const CRACK_MAX_M = 0.8, CRACK_MIN_M = 0.03;
 /** Two sides further apart in height are a step of the land, not one lawn. */
 export const CRACK_MAX_DZ_M = 0.3;
-/** What lies in the slit is lower than both sides by this, or there is nothing to see. */
+/** What lies in the middle of the slit is lower than the strip there by this, or there is nothing to see. Measured from the strip, not from the lower side: on a slope the ground in the slit climbs with it. */
 export const CRACK_DEPTH_M = 0.04;
 /** Grass this far under the land is laid there to be covered. */
 const SUNK_M = 0.08;
@@ -93,16 +93,23 @@ export function closeGreenCracks(layers: Layers, ground: (x: number, y: number) 
   const found: { layer: GroundLayer; tri: number; a: Side; b: Side }[] = [], wanted = new Set<number>();
   for (let o = 0; o < owner.length; o++) {
     const e = o * 8, ax = edges[e], ay = edges[e + 1], az = edges[e + 2], bx = edges[e + 3], by = edges[e + 4], bz = edges[e + 5], nx = edges[e + 6], ny = edges[e + 7], parts = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / PIECE_M));
+    const sideAt = (f: number): Side | null => {
+      const x = ax + (bx - ax) * f, y = ay + (by - ay) * f, z = az + (bz - az) * f, hit = across(o, x, y, nx, ny);
+      if (!hit || hit.d < CRACK_MIN_M || Math.abs(hit.z - z) > CRACK_MAX_DZ_M) return null;
+      return { x, y, z, mx: x + nx * hit.d / 2, my: y + ny * hit.d / 2, mz: (z + hit.z) / 2, low: (z + hit.z) / 2 - CRACK_DEPTH_M };
+    };
+    /** Where the slit ends between `yes` on it and `no` off it. */
+    const endOf = (yes: number, no: number): Side | null => { let last = null as Side | null; for (let k = 0; k < 5; k++) { const f = (yes + no) / 2, s = sideAt(f); if (s) { last = s; yes = f; } else no = f; } return last; };
+    const add = (a: Side, b: Side) => {
+      found.push({ layer: owner[o], tri: tris[o], a, b });
+      wanted.add(binKey(Math.floor((a.mx + b.mx) / 2 / BIN_M), Math.floor((a.my + b.my) / 2 / BIN_M)));
+    };
     let before: Side | null = null;
     for (let s = 0; s <= parts; s++) {
-
-      const f = s / parts, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, z = az + (bz - az) * f, hit = across(o, x, y, nx, ny);
-      const side: Side | null = hit && hit.d >= CRACK_MIN_M && Math.abs(hit.z - z) <= CRACK_MAX_DZ_M ? { x, y, z, mx: x + nx * hit.d / 2, my: y + ny * hit.d / 2, mz: (z + hit.z) / 2, low: Math.min(z, hit.z) - CRACK_DEPTH_M } : null;
-      if (side && before) {
-        found.push({ layer: owner[o], tri: tris[o], a: before, b: side });
-        const c = [(before.mx + side.mx) / 2, (before.my + side.my) / 2];
-        wanted.add(binKey(Math.floor(c[0] / BIN_M), Math.floor(c[1] / BIN_M)));
-      }
+      const side = sideAt(s / parts);
+      if (side && before) add(before, side);
+      else if (side && s) { const from = endOf(s / parts, (s - 1) / parts); if (from) add(from, side); }
+      else if (before) { const to = endOf((s - 1) / parts, s / parts); if (to) add(before, to); }
       before = side;
     }
   }
