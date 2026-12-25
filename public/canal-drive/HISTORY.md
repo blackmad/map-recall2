@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The street no longer drops behind a measured bridge, and decks side by side meet at one height
+
+- **Declared ends** (step 7; `deckEnds.json`, made by `stage-deck-ends.ts`). AHN has no ground under a bridge, and the hole it leaves runs
+  on past the measured deck, 1 to 5 m at most ends. The road behind the bridge fell into it. Each end that goes to ground now has a line,
+  placed where the ground is sound again across the street, with the one height both sides take. The deck keeps its level up to it.
+- 533 of the 1,066 ends of measured decks have one. 460 go on into another deck. At 69 the ground never comes back to the road's level
+  within 12 m, and at 4 no street is surveyed where it does; those stay as they were.
+- Read on the level alone, at the 137 declared ends on the list of streets that jump over 1 m: 103 jumped before, 4 do now. The drawn ground
+  has not been counted yet.
+- **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
+  touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
+
 ## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
 
 - **Repairs PR 689.** A raised road is one survey polygon, drawn whole by the square of its middle; only ground streets are cut at the

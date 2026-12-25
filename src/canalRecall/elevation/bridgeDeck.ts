@@ -137,6 +137,16 @@ export interface DeckProfile {
   voidJoinZ?: number;
   /** The deck stays at its level at its first / last station: the next piece of the structure carries on there (stackDecks.ts). */
   heldEnds?: readonly [boolean, boolean];
+  /**
+   * Declared ends (deckEnds.json, stackDecks.ts): how far the profile runs on past the measured deck at each end, metres, 0 without
+   * one. The deck keeps its level to the declared line, LANDING_TAIL_M before the profile's end, and over that tail the ground takes over.
+   */
+  landing?: readonly [number, number];
+  /**
+   * Declared side lines (deckEnds.json): where another deck lies against this one, the deck leans evenly from its own line to the
+   * height both take where they touch. Per station and side: `d` how far off the line that is, `z` how much higher (0: level across).
+   */
+  leans?: { left: { d: Float64Array; z: Float64Array }; right: { d: Float64Array; z: Float64Array } };
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */

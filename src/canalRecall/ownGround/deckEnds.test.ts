@@ -1,0 +1,76 @@
+// The measured decks' declared ends and side lines (deckEnds.json, stage-deck-ends.ts; step 7).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
+import { endCarry } from './bridgeGaps.js';
+import { GroundSurface, LANDING_TAIL_M, type Vec2 } from './surface.js';
+import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
+
+const flat = (q: readonly number[]) => [q[0], q[1]] as Vec2;
+/** Ground that a scene x alone decides. */
+const over = (g: (x: number) => number) => new GroundSurface({ heightRd: (x: number) => g(x), dataStepAt: () => 2, dataStepRd: () => 2 } as never, { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] } as never, 0);
+const steepest = (z: (x: number) => number, a: number, b: number) => { let m = 0; for (let x = a; x < b; x += 0.25) m = Math.max(m, Math.abs(z(x + 0.25) - z(x))); return m; };
+
+/** The Nieuwe Haagseweg (35949854-0): the deck is measured to 60 m, AHN's hole under it runs on to 63, the bank behind it falls a little. */
+const hole = (x: number) => (x > 5 && x < 63 ? 0 : x >= 63 ? 4.92 - (x - 63) * 0.01 : 5);
+
+test('the line lies where the ground is sound again, not at the first point that happens to match', () => {
+  const past = (g: (d: number) => number) => Array.from({ length: 50 }, (_, i) => g(i * 0.5));
+  assert.equal(landingAt(5, past(d => hole(60 + d))), 3);
+  assert.equal(landingAt(5, past(() => 5)), 0);
+  assert.equal(landingAt(5, past(d => (d >= 2 && d < 4 ? 5 : d >= 8 ? 5 : 1))), 8, 'the Ringweg-West comes up, falls again and comes back');
+  assert.equal(landingAt(5, past(() => 1)), null, 'a real drop gets no line');
+  assert.equal(landingAt(5, past(d => 1 + Math.min(4, d * 0.4))), 10, 'the road runs on over the side of a bank');
+  const slant = [0, 1, 2, 3].map(c => past(d => (d < 3 + c ? 0 : 5 - c * 0.05)));
+  assert.equal(soundAcross(3, slant[0], slant), 6, 'sound where the last lane is'); assert.equal(soundAcross(3, slant[0], [past(() => 0)]), null);
+  assert.deepEqual(levelsTo(5, 4.8, 4).map(q => q.d), [2, 4]);
+});
+
+test('the street runs on over the hole behind the bridge, across its whole width', () => {
+  const deck = { decks: [{ id: '1-0', p: [[0, 0, 5], [60, 0, 5]] }] }, end: DeckEnd = { id: '1-0', end: 1, p: [[62, 0, 4.95], [63, 0, 4.92]], line: [[63, 8], [63, -8]], pin: 4.92, basis: 'measured', joins: 'ground' };
+  const build = (ends: DeckEnd[]) => { const s = over(hole), p = stackDeckProfile(placeStackDecks(deck, flat, 0, ends)[0], s.relief)!; p.halfWidth.fill(8); p.bbox = [p.bbox[0], -8, p.bbox[2], 8]; s.addDeck(p, s.relief); return { s, p }; };
+  const before = build([]), after = build([end]);
+  for (const y of [-7.5, 0, 7.5]) {
+    assert.ok(steepest(x => before.s.height(x, y), 50, 75) > 4, 'the fault this is for');
+    assert.ok(steepest(x => after.s.height(x, y), 50, 75) < 0.05, `${steepest(x => after.s.height(x, y), 50, 75)} at ${y}`);
+  }
+  assert.ok(Math.abs(after.s.height(63, 6) - 4.92) < 1e-6, 'both sides take the pin');
+  assert.equal(after.p.heldEnds![1], false); assert.deepEqual(after.p.landing, [0, 3 + LANDING_TAIL_M]);
+  assert.ok(Math.abs(after.p.core![1] - 63) < 1e-6, 'the bridge itself is drawn to the line');
+  assert.ok(after.p.under!.every(([, b]) => b <= 63), 'the ground past the line is no street under the bridge');
+});
+
+test('the pavement and the cycle path beside the road are carried to the line with it', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), halfWidth = new Float64Array(n).fill(5), p = { x: s, y: new Float64Array(n), s, halfWidth, under: [[8, 40]] as [number, number][], landing: [0, 6] as [number, number] };
+  // Surveyed deck up to 20 m; the measured one was cut off at 34, its line is at 37. The reach counts from the measured end.
+  const c = endCarry(p, () => true, x => x <= 16)!;
+  assert.ok([...c.hi].every(v => v === 16), 'every lane, 24 m from the profile\'s end');
+  assert.equal(endCarry({ ...p, landing: undefined }, () => true, x => x <= 16), undefined);
+});
+
+test('two decks side by side take one height where they touch, and none is given across a gap', () => {
+  const road = { id: 'r-0', pts: [[0, 0], [60, 0]] as Vec2[], z: [6, 6] }, path = { id: 'p-0', pts: [[0, 8], [60, 8]] as Vec2[], z: [6.28, 6.28] };
+  const [line] = sideLines(road, path, () => true);
+  assert.ok(line.pts.every(q => Math.abs(q[1] - 4) < 1e-9) && line.z.every(z => Math.abs(z - 6.14) < 1e-9));
+  assert.deepEqual(sideLines(road, path, (_x, y) => y < 3 || y > 4.2), []);
+  assert.deepEqual(sideLines(road, { ...path, z: [9, 9] }, () => true), [], 'a bridge over another is not beside it');
+  const file = { decks: [road, path].map(d => ({ id: d.id, p: d.pts.map((q, i) => [q[0], q[1], d.z[i]]) })) }, side = { decks: ['r-0', 'p-0'] as [string, string], line: line.pts.map((q, i) => [q[0], q[1], line.z[i]] as [number, number, number]) };
+  const step = (sides: typeof side[]) => { const s = over(() => 0); for (const d of placeStackDecks(file, flat, 0, [], sides)) { const p = stackDeckProfile(d, s.relief)!; p.halfWidth.fill(4); p.bbox = [p.bbox[0], p.bbox[1] - 4, p.bbox[2], p.bbox[3] + 4]; s.addDeck(p, s.relief); } return s; };
+  const before = step([]), after = step([side]), across = (s: GroundSurface) => steepest(y => s.height(30, y), 0, 7.75);
+  assert.ok(across(before) > 0.07, `${across(before)}`); assert.ok(across(after) < 0.012, `${across(after)}`);
+  assert.equal(after.height(30, 0), 6); assert.ok(Math.abs(after.height(30, 4) - 6.14) < 1e-9); assert.ok(Math.abs(after.height(30, -3.5) - 6) < 1e-9, 'its other side stays level');
+});
+
+test('the file: every line belongs to a deck, its levels run down to its pin at a road\'s grade', () => {
+  const decks = new Map(STACK_DECKS.decks.map(d => [d.id, d])), m = (a: readonly number[], b: readonly number[]) => Math.hypot((a[0] - b[0]) * 68000, (a[1] - b[1]) * 111200), seen = new Set<string>();
+  assert.ok(DECK_ENDS.length > 400 && DECK_SIDES.length > 100);
+  for (const e of DECK_ENDS) {
+    const d = decks.get(e.id); assert.ok(d, e.id); assert.ok(!seen.has(`${e.id} ${e.end}`)); seen.add(`${e.id} ${e.end}`);
+    const from = e.end ? d!.p[d!.p.length - 1] : d!.p[0], far = e.p[e.p.length - 1], l = m(from, far);
+    assert.ok(l > 0.3 && l < 12.5, `${e.id}: ${l} m`); assert.equal(far[2], e.pin);
+    assert.ok(Math.abs(from[2] - e.pin) <= Math.max(0.065, 0.052 * l), `${e.id} ${e.end}: ${from[2]} to ${e.pin} over ${l} m`);
+  }
+  for (const s of DECK_SIDES) assert.ok(s.decks.every(id => decks.has(id)) && s.line.length > 1);
+  const near = deckEndsNear([{ line: [[0, 0], [0, 10]] }], flat)!;
+  assert.ok(near(7, 5) && near(-7, 5) && !near(8, 5) && !near(0, 18));
+});

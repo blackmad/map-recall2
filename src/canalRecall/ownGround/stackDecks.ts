@@ -9,7 +9,7 @@
 // comes down to the ground eases onto it like any deck.
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import type { LngLat } from './crossings.js';
-import type { Vec2 } from './surface.js';
+import { LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { DRY_CORE_HALF_M, DRY_WAY_DECK, PASS_CLEAR_M, PASS_EXTEND_M, WAY_DECK_STEP_M } from './wayDecks.js';
 import { decodeRoadLine, type RoadCell } from './roadCells.js';
 import type { UnderRailFloor } from './underRail.js';
@@ -17,6 +17,7 @@ import DATA from './stackDecks.json' with { type: 'json' };
 import type { Embankment } from './embankment.js';
 import RAMPS from './stackDeckRamps.json' with { type: 'json' };
 import FLOORS from './stackDeckFloors.json' with { type: 'json' };
+import ENDS from './deckEnds.json' with { type: 'json' };
 
 /** The streets under these decks on their own level, not on AHN's climb between the banks (stage-under-rail.ts --stack). */
 export const STACK_FLOORS = FLOORS as unknown as readonly UnderRailFloor[];
@@ -26,7 +27,52 @@ export const STACK_RAMPS = RAMPS as unknown as readonly Embankment[];
 
 export interface StackDeckFile { /** Way decks laid at the banks' level under a bridge that stands metres higher: these pieces take their place. */ drop?: string[]; decks: { /** The OSM way and the piece's number along it. */ id: string; name?: string; p: number[][] }[] }
 export const STACK_DECKS = DATA as StackDeckFile;
-export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number] }
+/**
+ * A deck's declared end (step 7; stage-deck-ends.ts): the line where the deck's level and the ground's meet. AHN has no ground under a
+ * bridge, and its hole runs on 1 to 12 m past the measured deck: the road fell into it behind the bridge. `p` goes on from the piece's
+ * end along the road to the line, with the deck's level at each point; the last one is the `pin` both sides take, over the whole `line`.
+ * Data alone, by place, so a resolver can take the same lines over.
+ */
+export interface DeckEnd { id: string; end: 0 | 1; p: [number, number, number][]; line: [LngLat, LngLat]; /** m NAP */ pin: number; basis: 'measured' | 'derived' | 'guessed'; joins: string }
+export const DECK_ENDS = ENDS.ends as unknown as readonly DeckEnd[];
+/** Two decks side by side whose surveyed paving touches (the road and the cycle path of the Zuiderzeeweg): the line where they meet, with the height both take there, m NAP. */
+export interface DeckSide { decks: [string, string]; line: [number, number, number][] }
+export const DECK_SIDES = ENDS.sides as unknown as readonly DeckSide[];
+/** This far past the end of a side line a deck's lean is gone, metres; it is whole for the first half. */
+export const SIDE_FADE_M = 8;
+/** DeckProfile.leans from the side lines (scene coordinates) of a deck with stations x, y, its top at `top`. */
+export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLike<number>, sides: readonly { pts: readonly Vec2[]; z: readonly number[] }[]): NonNullable<DeckProfile['leans']> {
+  const n = x.length, side = () => ({ d: new Float64Array(n).fill(1), z: new Float64Array(n) }), out = { left: side(), right: side() }, near = { left: new Float64Array(n).fill(Infinity), right: new Float64Array(n).fill(Infinity) };
+  for (const { pts, z } of sides) for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), ax = x[b] - x[a], ay = y[b] - y[a], l = Math.hypot(ax, ay) || 1;
+    let best = Infinity, px = 0, py = 0, pz = 0;
+    for (let k = 1; k < pts.length; k++) {
+      const [qx, qy] = pts[k - 1], dx = pts[k][0] - qx, dy = pts[k][1] - qy, t = Math.max(0, Math.min(1, ((x[i] - qx) * dx + (y[i] - qy) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(qx + dx * t - x[i], qy + dy * t - y[i]);
+      if (d < best) { best = d; px = qx + dx * t; py = qy + dy * t; pz = z[k - 1] + (z[k] - z[k - 1]) * t; }
+    }
+    const along = Math.abs((px - x[i]) * ax + (py - y[i]) * ay) / l, across = (ax * (py - y[i]) - ay * (px - x[i])) / l, on = across >= 0 ? 'left' : 'right', d = Math.abs(across);
+    if (along >= SIDE_FADE_M || d >= near[on][i]) continue;
+    near[on][i] = d; out[on].d[i] = Math.max(0.5, d); out[on].z[i] = (pz - top[i]) * Math.min(1, 2 * (1 - along / SIDE_FADE_M));
+  }
+  return out;
+}
+/** What drapes on the land asks the relief itself this near a declared line, metres: the land grid's quads are 5 m. */
+export const END_NEAR_M = 7.5;
+/** Is a point within END_NEAR_M of a declared end's line? */
+export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => boolean) | undefined {
+  if (!ends.length) return undefined;
+  const B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
+  for (const { line } of ends) {
+    const a = project(line[0]), b = project(line[1]);
+    for (let i = Math.floor((Math.min(a[0], b[0]) - END_NEAR_M) / B); i <= Math.floor((Math.max(a[0], b[0]) + END_NEAR_M) / B); i++) for (let j = Math.floor((Math.min(a[1], b[1]) - END_NEAR_M) / B); j <= Math.floor((Math.max(a[1], b[1]) + END_NEAR_M) / B); j++) { const k = key(i, j), l = buckets.get(k); if (l) l.push([a, b]); else buckets.set(k, [[a, b]]); }
+  }
+  return (x, y) => !!buckets.get(key(Math.floor(x / B), Math.floor(y / B)))?.some(([a, b]) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= END_NEAR_M;
+  });
+}
+
+export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number]; /** DeckProfile.landing, of a piece with a declared end. */ landing?: [number, number]; /** Its side lines, scene coordinates. */ sides?: { pts: Vec2[]; z: number[] }[] }
 /** A cell places the pieces this near it, metres: more than any deck's half-width with its survey edges. */
 export const STACK_DECK_REACH_M = 60;
 type Box = readonly [number, number, number, number];
@@ -60,10 +106,24 @@ export const HELD_END_M = 0.5;
 /** A piece that nowhere stands this far over the ground is no deck. */
 export const STACK_LIFT_MIN_M = 0.6;
 
-export function placeStackDecks(file: StackDeckFile, project: (p: LngLat) => Vec2, datumNAP: number): PlacedStackDeck[] {
+export function placeStackDecks(file: StackDeckFile, project: (p: LngLat) => Vec2, datumNAP: number, ends: readonly DeckEnd[] = [], sides: readonly DeckSide[] = []): PlacedStackDeck[] {
+  const beside = new Map<string, { pts: Vec2[]; z: number[] }[]>();
+  for (const s of sides) { const at = { pts: s.line.map(q => project([q[0], q[1]])), z: s.line.map(q => q[2] - datumNAP) }; for (const id of s.decks) (beside.get(id) ?? beside.set(id, []).get(id)!).push(at); }
+  const declared = new Map(ends.map(e => [`${e.id} ${e.end}`, e]));
   return file.decks.map(d => {
-    const pts = d.p.map(q => project([q[0], q[1]])), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
-    return { id: d.id, name: d.name ?? '', pts, z: d.p.map(q => q[2] - datumNAP), box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+    const pts = d.p.map(q => project([q[0], q[1]])), z = d.p.map(q => q[2] - datumNAP), landing: [number, number] = [0, 0];
+    for (const end of [0, 1] as const) {
+      const e = declared.get(`${d.id} ${end}`);
+      if (!e?.p.length) continue;
+      let at = end ? pts[pts.length - 1] : pts[0], from = at;
+      const put = (p: Vec2, v: number) => { landing[end] += Math.hypot(p[0] - at[0], p[1] - at[1]); from = at; at = p; if (end) { pts.push(p); z.push(v); } else { pts.unshift(p); z.unshift(v); } };
+      for (const q of e.p) put(project([q[0], q[1]]), q[2] - datumNAP);
+      // The tail past the line: the ground's own level (stackDeckProfile).
+      const l = Math.hypot(at[0] - from[0], at[1] - from[1]) || 1;
+      put([at[0] + (at[0] - from[0]) / l * LANDING_TAIL_M, at[1] + (at[1] - from[1]) / l * LANDING_TAIL_M], NaN);
+    }
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+    return { id: d.id, name: d.name ?? '', pts, z, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], ...(landing[0] || landing[1] ? { landing } : {}), ...(beside.has(d.id) ? { sides: beside.get(d.id)! } : {}) };
   });
 }
 
@@ -80,7 +140,7 @@ export function stackDeckProfile(d: PlacedStackDeck, ground: (x: number, y: numb
   }
   const n = X.length;
   if (n < 3) return null;
-  const g = X.map((x, i) => ground(x, Y[i])), top = Z.map((z, i) => Math.max(z, g[i])), len = S[n - 1] || 1;
+  const g = X.map((x, i) => ground(x, Y[i])), top = Z.map((z, i) => (z === z ? Math.max(z, g[i]) : g[i])), len = S[n - 1] || 1;
   if (!top.some((z, i) => z - g[i] >= STACK_LIFT_MIN_M)) return null;
   const under: [number, number][] = [];
   for (let i = 0, a = -1, peak = 0; i <= n; i++) {
@@ -89,10 +149,14 @@ export function stackDeckProfile(d: PlacedStackDeck, ground: (x: number, y: numb
     if (a >= 0 && peak >= PASS_CLEAR_M && i - 1 > a) under.push([S[a], S[i - 1]]);
     a = -1;
   }
+  // The kit draws the bridge up to a declared line, not over the tail (groundCell.ts kitDeck).
+  const tail = (e: 0 | 1) => (d.landing?.[e] ? LANDING_TAIL_M : 0), land = d.landing;
   return {
     id: `OSM${d.id}`, name: d.name, family: DRY_WAY_DECK, x: Float64Array.from(X), y: Float64Array.from(Y), s: Float64Array.from(S),
     h: Float64Array.from(top, (z, i) => z - (g[0] + (g[n - 1] - g[0]) * S[i] / len)), halfWidth: new Float64Array(n).fill(DRY_CORE_HALF_M),
-    water: null, deck: [0, S[n - 1]], ...(under.length ? { under } : {}), heldEnds: [top[0] - g[0] >= HELD_END_M, top[n - 1] - g[n - 1] >= HELD_END_M],
+    water: null, deck: [0, S[n - 1]], ...(under.length ? { under } : {}), heldEnds: [!land?.[0] && top[0] - g[0] >= HELD_END_M, !land?.[1] && top[n - 1] - g[n - 1] >= HELD_END_M],
+    ...(d.sides ? { leans: leansOf(X, Y, top, d.sides) } : {}),
+    ...(land ? { landing: land, core: [tail(0), S[n - 1] - tail(1)] as [number, number] } : {}),
     bbox: [d.box[0] - DRY_CORE_HALF_M, d.box[1] - DRY_CORE_HALF_M, d.box[2] + DRY_CORE_HALF_M, d.box[3] + DRY_CORE_HALF_M],
   };
 }
