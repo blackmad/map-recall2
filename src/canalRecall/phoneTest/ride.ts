@@ -63,8 +63,8 @@ function run(state: TestState, variant: string): void {
 
   // One start for every ride, whatever the rider's location or the last start was; the ride page asks for no location.
   Game.prototype._freeRideStart = async () => ({ id: 'phone-test', name: 'Westerkerk', lat: WAYPOINTS[0][0], lng: WAYPOINTS[0][1] });
-  keepAwake();
-  banner();
+  const say = banner();
+  keepAwake(() => say('Speed test: it steers itself.'));
 
   function tryStart(g: GameLike): void {
     if (g.state !== RACING || !g.freeRide || !g.player || g.camera?.introOverview) return;
@@ -120,20 +120,21 @@ function run(state: TestState, variant: string): void {
   }
 }
 
-/** Phones lock their screen after half a minute without a touch. Where the page may not prevent it, a tap does. */
-function keepAwake(): void {
-  const ask = () => { void navigator.wakeLock?.request('screen').catch(() => { /* asks again on the next tap */ }); };
+/** Phones lock their screen after half a minute without a touch. Safari lets a page prevent that only after a tap on it. */
+function keepAwake(held: () => void): void {
+  const ask = () => { void navigator.wakeLock?.request('screen').then(held, () => { /* asks again on the next tap */ }); };
   ask();
-  addEventListener('pointerdown', ask, { passive: true });
+  for (const type of ['touchend', 'pointerup']) addEventListener(type, ask, { passive: true, capture: true });
 }
 
-function banner(): void {
+function banner(): (text: string) => void {
   const el = document.createElement('div');
   el.id = 'phone-test-banner';
-  el.textContent = 'Speed test: it steers itself. Tap now and then so the screen stays on.';
+  el.textContent = 'Speed test: it steers itself. Tap the screen once so it stays on.';
   el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(180px + env(safe-area-inset-top));z-index:10000;max-width:min(92vw,420px);padding:8px 14px;border-radius:10px;'
     + 'background:#123f6b;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none';
   document.body.appendChild(el);
+  return text => { el.textContent = text; };
 }
 
 const asked = new URLSearchParams(location.search).get('phoneTest');
