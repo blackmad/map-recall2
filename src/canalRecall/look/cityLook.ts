@@ -482,7 +482,7 @@ export const glassDebugOn = (v: CityVariant): boolean => glassDebugEnabled() && 
 const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebugOn(v) && !reflectOn(v));
 /** Coherent glass where the view's text runs (the default); off, the per-window view's text with a `|gcoh0` key. */
 export const glassCoherentOn = (v: CityVariant): boolean => glassViewText(v) && (v.glassCoherent ?? glassCoherentEnabled());
-const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${HOME_ROOMS && glassCoherentOn(v) ? '|home' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
+const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {

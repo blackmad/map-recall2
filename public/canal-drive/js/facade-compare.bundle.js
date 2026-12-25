@@ -6517,6 +6517,295 @@
     return out;
   }
 
+  // src/canalRecall/look/homeRooms.ts
+  function homeRoomsOn(search) {
+    try {
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("homeRooms");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallHomeRooms === "boolean") return g3.__canalRecallHomeRooms;
+      return !(search === void 0 && g3.process?.env?.HOME_ROOMS === "0");
+    } catch {
+      return true;
+    }
+  }
+  var HOME_ROOMS = homeRoomsOn();
+  var HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 };
+  var f = (v) => v.toFixed(4);
+  var NO_HOME_MARK = [1, 2, 3];
+  var HOME_ROOM_DECLS = (
+    /* glsl */
+    `
+float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0;`
+  );
+  var HOME_ROOM_SET = `
+    cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
+    vec3 cityMark = abs(mod(floor(vAccent * 255.0 + 0.5), 4.0) - vec3(${NO_HOME_MARK.map((v) => `${v}.0`).join(", ")}));
+    cityNoHome = cityMark.x + cityMark.y + cityMark.z < 0.5 ? 1.0 : 0.0;`;
+  var HOME_KIND_SHARE = [24, 18, 18, 14, 8, 18];
+  var kindSteps = HOME_KIND_SHARE.reduce((a, v) => [...a, (a.at(-1) ?? 0) + v / 100], []).slice(0, -1);
+  var HOME_ROOM_GLSL = (
+    /* glsl */
+    `
+struct HomeTaste { float kind, wall, cloth, wood, lamp, back; };
+float homeHash(float a, float b) { return fract(sin(a * 91.17 + b * 47.53) * 43758.5453); }
+vec3 homePick(float h, vec3 a, vec3 b, vec3 c, vec3 d) { return h < 0.25 ? a : h < 0.5 ? b : h < 0.75 ? c : d; }
+vec3 homePal(float i, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e, vec3 g) { return i < 0.5 ? a : i < 1.5 ? b : i < 2.5 ? c : i < 3.5 ? d : i < 4.5 ? e : g; }
+/** One colour scheme a house; the kind of room and its back wall change along a long front. */
+HomeTaste homeTasteOf(float house, float at) {
+  float k = homeHash(house, at + 9.0);
+  return HomeTaste(${kindSteps.map((v, i) => `k < ${f(v)} ? ${i}.0 : `).join("")}${kindSteps.length}.0,
+    floor(homeHash(house, 2.0) * 6.0), floor(homeHash(house, 3.0) * 6.0), floor(homeHash(house, 4.0) * 4.0), floor(homeHash(house, 5.0) * 5.0), floor(homeHash(house, at + 31.0) * 2.0));
+}
+/** A box (centre b, half size s) of colour k, if it is nearer than t: top light, front mid, sides dark, edges softly darker. */
+bool homeBox(vec3 o, vec3 rd, vec3 b, vec3 s, vec3 k, inout float t, inout vec3 c) {
+  vec3 inv = 1.0 / rd, m = (b - o) * inv, h = abs(inv) * s, lo = m - h, hi = m + h;
+  float n = max(max(lo.x, lo.y), lo.z), e = min(min(hi.x, hi.y), hi.z);
+  if (n > e || n < 0.0 || n >= t) return false;
+  t = n;
+  vec3 p = abs(o + rd * n - b) / s;
+  float sh = lo.y >= n ? (rd.y < 0.0 ? 1.18 : 0.5) : lo.x >= n ? 0.72 : 1.0;
+  vec2 q = lo.y >= n ? p.xz : lo.x >= n ? p.yz : p.xy;
+  c = k * sh * (1.0 - 0.22 * smoothstep(0.86, 1.0, max(q.x, q.y)));
+  return true;
+}
+/** A pair of legs at x = lx +- w, h high, on the plane z. */
+void homeLegs(vec3 o, vec3 rd, float lx, float z, float w, float h, vec3 k, inout float t, inout vec3 c) {
+  float tp = (z - o.z) / rd.z; vec2 p = (o + rd * tp).xy;
+  if (tp > 0.0 && tp < t && p.y > 0.0 && p.y < h && abs(abs(p.x - lx) - w) < 0.026) { t = tp; c = k; }
+}
+/** A chair: seat, legs and a slatted back on its far (side 1) or near (side -1) edge. */
+void homeChair(vec3 o, vec3 rd, float x, float z, float side, vec3 k, inout float t, inout vec3 c) {
+  homeBox(o, rd, vec3(x, 0.45, z), vec3(0.21, 0.025, 0.20), k * 1.15, t, c);
+  float tp = (z + side * 0.2 - o.z) / rd.z; vec2 p = (o + rd * tp).xy; p.x = abs(p.x - x);
+  if (tp > 0.0 && tp < t && p.x < 0.21 && p.y > 0.0 && p.y < 0.90 && (p.x > 0.175 || p.y > 0.80 || (p.y > 0.60 && p.y < 0.68))) { t = tp; c = k * 0.9; }
+  homeLegs(o, rd, x, z - side * 0.18, 0.185, 0.44, k * 0.8, t, c);
+}
+/** A sofa w half wide whose back is on its far (side 1) or near (side -1) edge, with two cushions. */
+void homeSofa(vec3 o, vec3 rd, float x, float z, float w, float side, vec3 k, vec3 pillow, inout float t, inout vec3 c) {
+  if (homeBox(o, rd, vec3(x, 0.29, z), vec3(w, 0.16, 0.42), k, t, c) && abs(o.x + rd.x * t - x) < 0.012) c *= 0.55;
+  if (homeBox(o, rd, vec3(x, 0.58, z + side * 0.34), vec3(w, 0.28, 0.11), k * 0.92, t, c) && abs(o.x + rd.x * t - x) < 0.012) c *= 0.55;
+  homeBox(o, rd, vec3(x - w - 0.08, 0.36, z), vec3(0.10, 0.25, 0.44), k * 0.86, t, c);
+  homeBox(o, rd, vec3(x + w + 0.08, 0.36, z), vec3(0.10, 0.25, 0.44), k * 0.86, t, c);
+  if (side > 0.0) {
+    homeBox(o, rd, vec3(x - w + 0.28, 0.61, z + 0.16), vec3(0.20, 0.17, 0.07), pillow, t, c);
+    homeBox(o, rd, vec3(x + w - 0.36, 0.59, z + 0.13), vec3(0.18, 0.15, 0.07), mix(pillow, vec3(0.8), 0.6), t, c);
+  }
+}
+/** A hanging lamp: its flex from the ceiling and one of five shades around y = ly. */
+void homeLamp(vec3 o, vec3 rd, vec3 at, float style, vec3 k, float size, inout float t, inout vec3 c, inout float glow) {
+  float tp = (at.z - o.z) / rd.z; if (tp >= t) return;
+  vec2 l = ((o + rd * tp).xy - at.xy) / size, a = vec2(abs(l.x), l.y);
+  vec3 warm = vec3(1.25, 1.02, 0.66);
+  float g = -1.0; vec3 s = k * (0.7 + 1.2 * clamp(l.y, 0.0, 0.3));
+  if (style < 0.5) { if (length(l * vec2(1.0, 1.25)) < 0.23 && l.y > -0.02) g = 0.0; else if (length(l + vec2(0.0, 0.03)) < 0.075) g = 1.0; }
+  else if (style < 1.5) { if (length(l) < 0.27) { g = 1.0; warm = vec3(1.02, 0.93, 0.76) * (0.86 + 0.14 * step(0.18, fract(l.y * 14.0))) * (1.0 - 0.9 * dot(l, l)); } }
+  else if (style < 2.5) { if (l.y > -0.02 && l.y < 0.26 && a.x < 0.24 - 0.80 * l.y) g = 0.0; else if (length(l + vec2(0.0, 0.02)) < 0.06) g = 1.0; }
+  else if (style < 3.5) { if (a.x < 0.27 && abs(l.y) < 0.12) { g = 1.0; warm = mix(vec3(1.05, 0.88, 0.60), k * 1.1, 0.45) * (1.0 - 0.8 * a.x * a.x); } }
+  else { float i = clamp(floor(l.x / 0.17 + 0.5), -1.0, 1.0); vec2 b = l - vec2(i * 0.17, 0.10 * i * i - 0.04); if (length(b) < 0.055) g = 1.0; else if (abs(b.x) < 0.010 && b.y > 0.0) { g = 0.0; s = vec3(0.08); } }
+  if (g < 0.0 && a.x < 0.012 && l.y > 0.0) { g = 0.0; s = vec3(0.08); }
+  if (g >= 0.0) { t = tp; c = g > 0.5 ? warm : s; glow = g; }
+}
+/** A television on the plane of its front, switched on: a pitch, a landscape or the news. */
+void homeTv(vec3 o, vec3 rd, vec3 at, vec2 s, float show, inout float t, inout vec3 c, inout float glow) {
+  homeBox(o, rd, at + vec3(0.0, 0.0, 0.03), vec3(s, 0.025), vec3(0.03), t, c);
+  float tp = (at.z - o.z) / rd.z; vec2 p = ((o + rd * tp).xy - at.xy) / (s - 0.018);
+  if (tp >= t || max(abs(p.x), abs(p.y)) > 1.0) return;
+  t = tp; glow = 1.0;
+  if (show < 0.34) { c = vec3(0.13, 0.42, 0.12) * (0.9 + 0.2 * step(0.5, fract(p.x * 3.0 + p.y * 0.6))); if (abs(length(p * vec2(1.7, 1.0)) - 0.42) < 0.03 || abs(p.x) < 0.012) c = vec3(0.8); if (p.y > 0.72) c = vec3(0.40, 0.44, 0.52); }
+  else if (show < 0.67) c = mix(vec3(0.10, 0.26, 0.16), mix(vec3(0.95, 0.62, 0.34), vec3(0.24, 0.42, 0.72), clamp(p.y, 0.0, 1.0)), smoothstep(-0.02, 0.02, p.y + 0.15 - 0.16 * sin(p.x * 3.1 + show * 20.0)));
+  else { c = mix(vec3(0.08, 0.20, 0.46), vec3(0.20, 0.42, 0.72), p.y * 0.5 + 0.5); if (length((p - vec2(-0.25, 0.22)) * vec2(1.6, 1.0)) < 0.26) c = vec3(0.72, 0.48, 0.34); else if (p.y < -0.05 && abs(p.x + 0.25) < 0.34) c = vec3(0.12, 0.12, 0.16); if (p.y < -0.62) c = vec3(0.74, 0.12, 0.10); }
+}
+/** A bookcase 2.3 wide from b = (0, 0) up to top: shelves of upright spines. */
+void homeBooks(vec2 b, float top, float seed, vec3 wood, float aa, inout vec3 c) {
+  if (b.x < 0.0 || b.x > 2.3 || b.y < 0.0 || b.y > top) return;
+  vec2 s = vec2(b.x / 0.767, b.y / 0.36), i = floor(s), q = fract(s);
+  float book = floor(b.x / 0.052), h = homeHash(book + i.y * 57.0, seed), tall = 0.55 + 0.32 * homeHash(book, i.y + 3.0);
+  vec3 spine = homePick(homeHash(h, 5.0), vec3(0.56, 0.16, 0.12), vec3(0.14, 0.28, 0.42), vec3(0.74, 0.62, 0.36), vec3(0.74, 0.72, 0.66)) * (0.7 + 0.5 * h);
+  c = q.y < tall && homeHash(i.x + 5.0, i.y + seed * 9.0) > 0.14 ? spine : wood * 0.32;
+  c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
+  if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
+}
+vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
+  vec3 wall = homePal(T.wall, vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68), vec3(0.86, 0.85, 0.82), vec3(0.16, 0.32, 0.26));
+  vec3 cloth = homePal(T.cloth, vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.62, 0.56, 0.46), vec3(0.68, 0.43, 0.07), vec3(0.09, 0.15, 0.32), vec3(0.72, 0.36, 0.36));
+  vec3 pillow = homePal(T.cloth, vec3(0.78, 0.60, 0.26), vec3(0.84, 0.76, 0.60), vec3(0.60, 0.24, 0.14), vec3(0.12, 0.28, 0.34), vec3(0.80, 0.42, 0.20), vec3(0.24, 0.36, 0.30));
+  vec3 wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
+  vec3 shade = homePal(floor(homeHash(seed, 8.0) * 5.0), vec3(0.80, 0.34, 0.10), vec3(0.12, 0.13, 0.13), vec3(0.84, 0.80, 0.70), vec3(0.16, 0.36, 0.32), vec3(0.76, 0.60, 0.16), vec3(0.5));
+  vec3 dark = vec3(0.12, 0.11, 0.10);
+  bool sofaAtBack = T.kind < 0.5 || T.kind > 4.5, tv = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, study = T.kind > 3.5 && T.kind < 4.5;
+  // Floor, ceiling, side walls and back wall.
+  float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? ${f(HOME_ROOM.roomM - HOME_ROOM.sideM)} : ${f(-HOME_ROOM.sideM)}) - o.x) / rd.x, t = min(min(tz, ty), tx);
+  vec3 p = o + rd * t, c;
+  float u = p.x, aa = max(mpp, 0.002) * (1.2 + 0.25 * t), glow = 0.0;
+  if (tx <= t) {
+    // The side walls, which a passing rider sees most of: the door to the hall in one, books or two pictures on the other.
+    c = wall * (0.66 + 0.16 * smoothstep(0.0, 0.5, p.y) * smoothstep(0.0, 0.4, H - p.y));
+    c = mix(vec3(0.66, 0.64, 0.61), c, smoothstep(0.11, 0.11 + aa, p.y));
+    if ((rd.x > 0.0) == (homeHash(seed, 7.0) < 0.5)) {
+      vec2 q = vec2(abs(p.z - 2.6), p.y), a = abs(p.zy - vec2(1.35, 1.62)) - vec2(0.30, 0.40);
+      if (q.x < 0.53 && q.y < 2.13) c = q.x > 0.44 || q.y > 2.04 ? vec3(0.74, 0.72, 0.68) : vec3(0.62, 0.60, 0.56) * (max(abs(q.x - 0.22) - 0.15, abs(abs(q.y - 1.02) - 0.48) - 0.38) < 0.0 && q.x > 0.05 ? 0.86 : 1.0);
+      else if (max(a.x, a.y) < 0.0) c = max(a.x, a.y) > -0.03 ? dark : mix(cloth * 0.9, pillow, smoothstep(-0.02, 0.02, sin(p.z * 7.0 + seed * 20.0) * 0.12 + p.y - 1.55));
+    } else if (T.back > 0.5 || tv || kitchen) { homeBooks(vec2(p.z - 1.0, p.y - 0.1), min(H - 0.5, 2.0), seed + 0.5, wood, aa, c); c *= 0.8; }
+    else {
+      float k = floor(p.z / 0.95); vec2 a = abs(vec2(fract(p.z / 0.95) * 0.95 - 0.475, p.y - 1.62)) - vec2(0.27, 0.36);
+      if (k > 0.5 && k < 3.5 && max(a.x, a.y) < 0.0) c = max(a.x, a.y) > -0.03 ? dark : max(a.x, a.y) > -0.09 ? vec3(0.66, 0.65, 0.62) : homePick(homeHash(k, seed), cloth, pillow, vec3(0.62, 0.26, 0.14), vec3(0.16, 0.30, 0.42)) * (0.75 + 0.4 * step(0.0, sin(p.z * 6.0 + k) * 0.15 + p.y - 1.6));
+    }
+  } else if (tz <= ty) {
+    c = wall * (0.78 + 0.22 * smoothstep(0.0, 0.5, p.y) * smoothstep(0.0, 0.4, H - p.y));
+    c = mix(vec3(0.80, 0.78, 0.74), c, smoothstep(0.11, 0.11 + aa, p.y));
+    // The garden side: a tall white-framed window, over the worktop in a kitchen, brighter than anything else in the room.
+    vec2 g0 = kitchen ? vec2(2.95, 1.58) : vec2(3.75, 1.28), g = abs(vec2(u, p.y) - g0) - (kitchen ? vec2(0.55, 0.48) : vec2(0.62, 1.12));
+    float gd = max(g.x, g.y);
+    if (gd < 0.09) {
+      float bar = min(abs(u - g0.x), kitchen ? 1.0 : abs(p.y - 1.75));
+      vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + seed * 30.0)));
+      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
+    } else if (kitchen) {
+      // Tiles between the worktop and the cupboards.
+      if (u > 0.2 && u < 4.4 && p.y > 0.9 && p.y < 1.5) { vec2 q = abs(fract(vec2(u / 0.15 + 0.5 * floor(p.y / 0.075), p.y / 0.075)) - 0.5); c = mix(mix(cloth, vec3(0.80), 0.55), vec3(0.62), smoothstep(0.44, 0.5, max(q.x, q.y)) * (1.0 - smoothstep(0.01, 0.05, aa))); }
+    } else if ((T.back < 0.5 && !tv) || study) {
+      homeBooks(vec2(u - 0.35, p.y - 0.1), min(H - 0.5, 2.3), seed, wood, aa, c);
+    } else if (!tv) {
+      // Two pictures, one large, one small.
+      vec2 a1 = abs(vec2(u - 1.25, p.y - 1.62)) - vec2(0.52, 0.38), a2 = abs(vec2(u - 2.25, p.y - 1.70)) - vec2(0.24, 0.31);
+      float d1 = max(a1.x, a1.y), d2 = max(a2.x, a2.y), d = min(d1, d2);
+      if (d < 0.04) {
+        float w = sin(u * 5.0 + seed * 40.0) * 0.16 + p.y - 1.6;
+        vec3 art = d1 < d2 ? mix(cloth * 1.3, vec3(0.86, 0.74, 0.50), smoothstep(-0.05, 0.05, w)) : mix(vec3(0.82, 0.80, 0.74), vec3(0.70, 0.26, 0.16), smoothstep(0.15, 0.13, length(vec2(u - 2.25, p.y - 1.7))));
+        c = mix(art, dark, smoothstep(-aa, 0.0, d));
+      }
+    }
+  } else if (rd.y > 0.0) {
+    // Ceiling, with beams in half the houses.
+    c = vec3(0.80, 0.78, 0.73);
+    if (homeHash(seed, 6.0) < 0.5) c = mix(c, wood * 0.9, smoothstep(0.32, 0.32 + aa, abs(fract(p.x / 1.1) - 0.5)));
+  } else if (kitchen) {
+    vec2 q = floor(p.xz / 0.45); c = mod(q.x + q.y, 2.0) < 0.5 ? vec3(0.66, 0.63, 0.57) : vec3(0.30, 0.31, 0.31);
+  } else {
+    c = wood * (0.86 + 0.28 * homeHash(floor(p.x / 0.16), seed));
+    vec2 rs = dining ? vec2(1.7, 0.95) : vec2(1.35, 0.85), r = abs(vec2(u - (dining ? 2.2 : study ? 3.2 : 1.7), p.z - (dining ? 1.75 : study ? 1.9 : D - 1.75))) - rs;
+    float e = max(r.x, r.y);
+    if (e < 0.0) c = e > -0.12 ? mix(pillow, vec3(0.74, 0.69, 0.60), 0.35) : mix(cloth, vec3(0.74, 0.69, 0.60), 0.55 + 0.17 * step(0.5, fract(p.z * 3.0)));
+  }
+  // The lamp or lamps hang over (lit.x, lit.z).
+  vec3 lit = vec3(1.7, min(H - 0.55, 1.85), D - 1.7);
+  if (sofaAtBack) {
+    homeSofa(o, rd, 1.7, D - 0.75, 1.0, 1.0, cloth, pillow, t, c);
+    if (T.kind < 0.5) {
+      // Coffee table with a book and a bowl, an armchair by the window, a reading lamp.
+      homeBox(o, rd, vec3(1.7, 0.36, D - 1.85), vec3(0.55, 0.03, 0.30), wood * 1.35, t, c);
+      homeLegs(o, rd, 1.7, D - 2.08, 0.48, 0.34, dark, t, c);
+      homeBox(o, rd, vec3(1.5, 0.41, D - 1.85), vec3(0.14, 0.02, 0.10), pillow, t, c);
+      homeSofa(o, rd, 3.65, D - 1.5, 0.30, 1.0, pillow * 0.9, cloth, t, c);
+    } else {
+      lit = vec3(3.35, min(H - 0.55, 1.75), 1.35);
+      homeBox(o, rd, vec3(3.35, 0.74, 1.35), vec3(0.72, 0.03, 0.42), wood * 1.35, t, c);
+      homeLegs(o, rd, 3.35, 1.0, 0.62, 0.72, wood * 0.8, t, c);
+      homeChair(o, rd, 3.02, 1.95, 1.0, dark, t, c); homeChair(o, rd, 3.68, 1.95, 1.0, dark, t, c);
+    }
+  } else if (tv) {
+    // The television on a low cabinet, watched from a sofa with its back to the street.
+    homeBox(o, rd, vec3(1.7, 0.26, D - 0.24), vec3(1.05, 0.22, 0.22), wood * 1.2, t, c);
+    homeTv(o, rd, vec3(1.7, 1.02, D - 0.22), vec2(0.72, 0.42), homeHash(seed, 12.0), t, c, glow);
+    if (homeBox(o, rd, vec3(0.42, 0.62, D - 0.28), vec3(0.13, 0.16, 0.13), vec3(0.72, 0.70, 0.65), t, c)) glow = 0.0;
+    float t0 = t; homeSofa(o, rd, 1.7, 1.55, 1.0, -1.0, cloth, pillow, t, c);
+    homeBox(o, rd, vec3(3.75, 0.42, D - 1.0), vec3(0.24, 0.02, 0.24), wood * 1.3, t, c); homeLegs(o, rd, 3.75, D - 1.1, 0.18, 0.4, dark, t, c);
+    if (t < t0) glow = 0.0;
+  } else if (dining) {
+    // A long table for six, under the lamps, a sideboard with a vase along the back.
+    lit = vec3(2.2, min(H - 0.55, 1.75), 1.75);
+    homeBox(o, rd, vec3(1.75, 0.42, D - 0.24), vec3(0.95, 0.38, 0.22), wood * 1.1, t, c);
+    homeBox(o, rd, vec3(1.15, 0.94, D - 0.24), vec3(0.09, 0.14, 0.09), pillow, t, c);
+    homeBox(o, rd, vec3(2.2, 0.74, 1.75), vec3(1.15, 0.03, 0.45), wood * 1.4, t, c);
+    homeLegs(o, rd, 2.2, 1.40, 1.05, 0.72, wood * 0.85, t, c); homeLegs(o, rd, 2.2, 2.10, 1.05, 0.72, wood * 0.75, t, c);
+    homeBox(o, rd, vec3(2.05, 0.85, 1.75), vec3(0.07, 0.09, 0.07), cloth, t, c);
+    homeBox(o, rd, vec3(2.55, 0.80, 1.70), vec3(0.15, 0.035, 0.12), vec3(0.78, 0.74, 0.66), t, c);
+    vec3 ck = homeHash(seed, 14.0) < 0.5 ? dark : cloth * 0.9;
+    for (int i = 0; i < 3; i++) { float x = 1.45 + 0.75 * float(i); homeChair(o, rd, x, 2.40, 1.0, ck, t, c); homeChair(o, rd, x + 0.04, 1.08, -1.0, ck, t, c); }
+  } else if (kitchen) {
+    // Cupboards and worktop along the back, an island with stools under the lamps.
+    lit = vec3(2.2, min(H - 0.55, 1.80), 1.75);
+    vec3 door = mix(cloth, vec3(0.80, 0.79, 0.75), homeHash(seed, 15.0) < 0.5 ? 0.12 : 0.88);
+    if (homeBox(o, rd, vec3(2.3, 0.44, D - 0.31), vec3(2.1, 0.44, 0.30), door, t, c)) { vec3 h = o + rd * t; if (fract((h.x - 0.2) / 0.6) < 0.025) c *= 0.55; else if (abs(h.y - 0.74) < 0.012 && abs(fract((h.x - 0.2) / 0.6) - 0.5) < 0.22) c = dark; }
+    homeBox(o, rd, vec3(2.3, 0.90, D - 0.32), vec3(2.12, 0.02, 0.33), wood * 1.4, t, c);
+    if (homeBox(o, rd, vec3(1.55, 1.82, D - 0.18), vec3(0.75, 0.32, 0.17), door, t, c) && fract((o.x + rd.x * t - 0.8) / 0.5) < 0.03) c *= 0.55;
+    if (homeBox(o, rd, vec3(0.45, 1.0, D - 0.34), vec3(0.32, 1.0, 0.33), vec3(0.66, 0.68, 0.69), t, c) && abs(o.y + rd.y * t - 1.25) < 0.012) c *= 0.4;
+    homeBox(o, rd, vec3(1.35, 1.02, D - 0.32), vec3(0.11, 0.09, 0.11), dark, t, c);
+    homeBox(o, rd, vec3(3.9, 1.05, D - 0.28), vec3(0.06, 0.13, 0.06), pillow, t, c);
+    homeBox(o, rd, vec3(2.2, 0.44, 1.85), vec3(0.95, 0.44, 0.32), door * 0.92, t, c);
+    homeBox(o, rd, vec3(2.2, 0.90, 1.80), vec3(1.05, 0.025, 0.42), wood * 1.45, t, c);
+    homeBox(o, rd, vec3(1.75, 0.97, 1.80), vec3(0.17, 0.045, 0.13), pillow, t, c);
+    for (int i = 0; i < 3; i++) { float x = 1.5 + 0.7 * float(i); homeBox(o, rd, vec3(x, 0.66, 1.18), vec3(0.17, 0.025, 0.17), wood * 1.1, t, c); homeLegs(o, rd, x, 1.06, 0.13, 0.64, dark, t, c); }
+  } else {
+    // A desk against the wall with a screen, a chair pulled up to it, and an armchair to read in.
+    lit = vec3(2.2, min(H - 0.55, 1.85), 1.9);
+    homeBox(o, rd, vec3(1.6, 0.73, D - 0.95), vec3(0.85, 0.025, 0.36), wood * 1.4, t, c);
+    homeLegs(o, rd, 1.6, D - 1.25, 0.78, 0.71, dark, t, c);
+    homeTv(o, rd, vec3(1.45, 1.06, D - 0.85), vec2(0.34, 0.20), 0.5, t, c, glow);
+    float t0 = t;
+    homeBox(o, rd, vec3(1.45, 0.80, D - 0.83), vec3(0.04, 0.06, 0.04), dark, t, c);
+    homeBox(o, rd, vec3(2.15, 0.80, D - 0.95), vec3(0.13, 0.05, 0.10), pillow, t, c);
+    homeChair(o, rd, 1.5, D - 1.55, -1.0, dark, t, c);
+    homeSofa(o, rd, 3.6, D - 1.3, 0.32, 1.0, cloth, pillow, t, c);
+    if (t < t0) glow = 0.0;
+  }
+  if (dining || kitchen) {
+    // Two or three lamps in a row over a long table, or one large one.
+    if (T.lamp > 0.5 && T.lamp < 1.5) homeLamp(o, rd, lit, T.lamp, shade, 1.35, t, c, glow);
+    else for (int i = 0; i < 3; i++) homeLamp(o, rd, lit + vec3((float(i) - 1.0) * 0.72, 0.0, 0.0), T.lamp, shade, 0.78, t, c, glow);
+  } else homeLamp(o, rd, lit, T.lamp, shade, 1.15, t, c, glow);
+  // Lamp light on what stands near it, daylight fading into the depth.
+  vec3 hp = o + rd * t, hl = hp - lit + vec3(0.0, 0.2, 0.0);
+  c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.50, smoothstep(0.0, D, hp.z)) * vec3(0.66, 0.66, 0.67) + 0.5 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.72, 0.42);
+  return c;
+}
+/** Plants on the window sill, in front of everything. */
+vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
+  float ts = 0.16 / rd.z, sxp = ro.x + rd.x * ts, pc = floor(sxp / 0.62), ph = homeHash(pc, house + 2.0);
+  if (ph >= 0.30) return c;
+  vec2 q = vec2(sxp - (pc + 0.5) * 0.62, ro.y + rd.y * ts - sill);
+  // Six blades fanned out of the pot.
+  float leaf = 1.0, tone = 0.0;
+  for (int i = 0; i < 6; i++) {
+    float k = (float(i) - 2.5) * 0.36 + 0.3 * (ph - 0.2), l = 0.30 - 0.03 * abs(float(i) - 2.5) + 0.05 * sin(ph * 60.0 + float(i) * 2.3);
+    vec2 d = vec2(sin(k), cos(k)), v = q - vec2(0.0, 0.13);
+    float m = dot(v, d) / l, w = abs(dot(v, vec2(d.y, -d.x))) - 0.045 * sin(3.14159 * clamp(m, 0.0, 1.0));
+    if (m > 0.0 && m < 1.0 && w < leaf) { leaf = w; tone = 0.3 + 0.7 * fract(float(i) * 0.618) * m; }
+  }
+  if (q.y > 0.0 && q.y < 0.15 && abs(q.x) < 0.065 + 0.15 * q.y) return homePick(ph / 0.30, vec3(0.56, 0.26, 0.14), vec3(0.72, 0.70, 0.65), vec3(0.16, 0.30, 0.44), vec3(0.60, 0.46, 0.20)) * 0.62;
+  return leaf < 0.0 ? mix(vec3(0.03, 0.13, 0.04), vec3(0.17, 0.40, 0.09), tone) * 0.85 : c;
+}
+vec3 homeRay(vec3 rd) { return vec3(abs(rd.x) < 1e-3 ? 1e-3 : rd.x, abs(rd.y) < 1e-3 ? 1e-3 : rd.y, max(rd.z, 0.08)); }
+vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp) {
+  float sill = halfH > 0.95 ? 0.42 : 0.72, H = 2.0 * halfH + sill + 0.34, D = mix(${f(HOME_ROOM.depthM[0])}, ${f(HOME_ROOM.depthM[1])}, homeHash(house, 1.0));
+  vec3 ro = vec3(x, y + halfH + sill, 0.0); rd = homeRay(rd);
+  // The room behind this stretch of the front: most houses are one room wide.
+  float at = floor(ro.x / ${f(HOME_ROOM.roomM)});
+  vec3 c = homeRoomDraw(vec3(ro.x - at * ${f(HOME_ROOM.roomM)} - ${f(HOME_ROOM.sideM)}, ro.yz), rd, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
+  return homeSill(c, ro, rd, sill, house);
+}`
+  );
+  var homeRoomView = (P2) => (
+    /* glsl */
+    `
+  float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
+    ? smoothstep(${f(HOME_ROOM.paneM)}, ${f(HOME_ROOM.paneM + HOME_ROOM.paneFadeM)}, paneM) * smoothstep(${f(HOME_ROOM.px)}, ${f(HOME_ROOM.px + HOME_ROOM.pxFade)}, px) : 0.0;
+  if (homeK > 0.0) {
+    float homeY = qa.y * cityHomeHalfH;
+    vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
+      ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
+      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
+    R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
+    float homeKind = fract(hash * 5.31);
+    vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
+    if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
+  }`
+  );
+
   // src/canalRecall/look/boards.ts
   var BOARDS_ACCENT = [255, 0, 255];
   var BOARD_M = 0.19;
@@ -7101,93 +7390,93 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var FACADE_RECORDS_PER_ROW = 64;
   var FACADE_ROOF_MATERIALS = [...ROOF_MATERIALS, "flat-bitumen", "unknown"];
   var FACADE_WINDOW_PITCH_M = { canal: 2.5, c19: 2.2, school: 1.6, postwar: 1.8, modern: 2.1, tower: 1.5 };
-  var f = (name2, kind, byte, bit, width) => ({ name: name2, kind, byte, ...bit !== void 0 ? { bit, width } : {} });
+  var f2 = (name2, kind, byte, bit, width) => ({ name: name2, kind, byte, ...bit !== void 0 ? { bit, width } : {} });
   var FACADE_FIELDS = [
     // Row 0: pand
-    f("wall", "rgb", 0),
-    f("wallMaterial", "bits", 3, 0, 4),
-    f("wallSrc", "bits", 3, 4, 2),
-    f("lifted", "bits", 3, 6, 1),
-    f("frame", "rgb", 4),
-    f("frameSrc", "bits", 7, 0, 2),
-    f("glassTone", "bits", 7, 2, 3),
-    f("style", "bits", 7, 5, 3),
-    f("wallHcm", "u16", 8),
-    f("plinthDm", "u8", 10),
-    f("seed", "u8", 11),
-    f("roof", "rgb", 12),
-    f("roofMaterial", "bits", 15, 0, 4),
-    f("roofSrc", "bits", 15, 4, 2),
-    f("lid", "bits", 15, 6, 1),
+    f2("wall", "rgb", 0),
+    f2("wallMaterial", "bits", 3, 0, 4),
+    f2("wallSrc", "bits", 3, 4, 2),
+    f2("lifted", "bits", 3, 6, 1),
+    f2("frame", "rgb", 4),
+    f2("frameSrc", "bits", 7, 0, 2),
+    f2("glassTone", "bits", 7, 2, 3),
+    f2("style", "bits", 7, 5, 3),
+    f2("wallHcm", "u16", 8),
+    f2("plinthDm", "u8", 10),
+    f2("seed", "u8", 11),
+    f2("roof", "rgb", 12),
+    f2("roofMaterial", "bits", 15, 0, 4),
+    f2("roofSrc", "bits", 15, 4, 2),
+    f2("lid", "bits", 15, 6, 1),
     // Row 1: street front
-    f("storeys", "u8", 16),
-    f("groundDm", "u8", 17),
-    f("upperDm", "u8", 18),
-    f("atticDm", "u8", 19),
-    f("baysGround", "u8", 20),
-    f("baysUpper", "u8", 21),
-    f("baysAttic", "u8", 22),
-    f("doorBay", "u8", 23),
-    f("windowKind", "u8", 24),
-    f("windowHead", "bits", 25, 0, 3),
-    f("archRing", "bits", 25, 3, 2),
-    f("keystone", "bits", 25, 5, 1),
-    f("tympanum", "bits", 25, 6, 2),
-    f("windowShare", "u8", 26),
-    f("windowHeightQ", "u8", 27),
-    f("cornice", "bits", 28, 0, 3),
-    f("corniceDepthDm", "bits", 28, 3, 3),
-    f("hoist", "bits", 28, 6, 1),
-    f("shutters", "bits", 28, 7, 1),
-    f("basement", "bits", 29, 0, 2),
-    f("souterrain", "bits", 29, 2, 1),
-    f("stoop", "bits", 29, 3, 1),
-    f("balconies", "bits", 29, 4, 1),
-    f("bayWindow", "bits", 29, 5, 1),
-    f("tallGround", "bits", 29, 6, 1),
-    f("dormers", "bits", 29, 7, 1),
-    f("statedMask", "u8", 30),
-    f("mirrored", "bits", 31, 0, 1),
-    f("shareQ", "bits", 31, 1, 7),
+    f2("storeys", "u8", 16),
+    f2("groundDm", "u8", 17),
+    f2("upperDm", "u8", 18),
+    f2("atticDm", "u8", 19),
+    f2("baysGround", "u8", 20),
+    f2("baysUpper", "u8", 21),
+    f2("baysAttic", "u8", 22),
+    f2("doorBay", "u8", 23),
+    f2("windowKind", "u8", 24),
+    f2("windowHead", "bits", 25, 0, 3),
+    f2("archRing", "bits", 25, 3, 2),
+    f2("keystone", "bits", 25, 5, 1),
+    f2("tympanum", "bits", 25, 6, 2),
+    f2("windowShare", "u8", 26),
+    f2("windowHeightQ", "u8", 27),
+    f2("cornice", "bits", 28, 0, 3),
+    f2("corniceDepthDm", "bits", 28, 3, 3),
+    f2("hoist", "bits", 28, 6, 1),
+    f2("shutters", "bits", 28, 7, 1),
+    f2("basement", "bits", 29, 0, 2),
+    f2("souterrain", "bits", 29, 2, 1),
+    f2("stoop", "bits", 29, 3, 1),
+    f2("balconies", "bits", 29, 4, 1),
+    f2("bayWindow", "bits", 29, 5, 1),
+    f2("tallGround", "bits", 29, 6, 1),
+    f2("dormers", "bits", 29, 7, 1),
+    f2("statedMask", "u8", 30),
+    f2("mirrored", "bits", 31, 0, 1),
+    f2("shareQ", "bits", 31, 1, 7),
     // Row 2: white-accent set
-    f("accent", "rgb", 32),
-    f("bands", "bits", 35, 0, 3),
-    f("bandLines", "bits", 35, 3, 3),
-    f("sills", "bits", 35, 6, 1),
-    f("quoins", "bits", 35, 7, 1),
-    f("spekSpacing", "u8", 36),
-    f("spekCourses", "u8", 37),
-    f("surround", "bits", 38, 0, 3),
-    f("archRingColour", "bits", 38, 3, 2),
-    f("quoinsKind", "bits", 38, 5, 2),
-    f("bandSillCm", "u8", 39),
-    f("bandHeadCm", "u8", 40),
-    f("bandTransomAt", "u8", 41),
-    f("band", "rgb", 42),
-    f("bandsSrc", "bits", 45, 0, 2),
-    f("surroundSrc", "bits", 45, 2, 2),
-    f("keystoneSrc", "bits", 45, 4, 2),
-    f("quoinsSrc", "bits", 45, 6, 2),
-    f("windowRevealCm", "u8", 46),
-    f("doorRevealCm", "u8", 47),
+    f2("accent", "rgb", 32),
+    f2("bands", "bits", 35, 0, 3),
+    f2("bandLines", "bits", 35, 3, 3),
+    f2("sills", "bits", 35, 6, 1),
+    f2("quoins", "bits", 35, 7, 1),
+    f2("spekSpacing", "u8", 36),
+    f2("spekCourses", "u8", 37),
+    f2("surround", "bits", 38, 0, 3),
+    f2("archRingColour", "bits", 38, 3, 2),
+    f2("quoinsKind", "bits", 38, 5, 2),
+    f2("bandSillCm", "u8", 39),
+    f2("bandHeadCm", "u8", 40),
+    f2("bandTransomAt", "u8", 41),
+    f2("band", "rgb", 42),
+    f2("bandsSrc", "bits", 45, 0, 2),
+    f2("surroundSrc", "bits", 45, 2, 2),
+    f2("keystoneSrc", "bits", 45, 4, 2),
+    f2("quoinsSrc", "bits", 45, 6, 2),
+    f2("windowRevealCm", "u8", 46),
+    f2("doorRevealCm", "u8", 47),
     // Row 3: ground band (F2 owns the semantics; F1 fills the generic defaults)
-    f("groundKind", "bits", 48, 0, 4),
-    f("groundSrc", "bits", 48, 4, 2),
-    f("awning", "bits", 48, 6, 1),
-    f("stallriserOn", "bits", 48, 7, 1),
-    f("entrance", "bits", 49, 0, 3),
-    f("glazing", "bits", 49, 3, 2),
-    f("stallriser", "bits", 49, 5, 2),
-    f("fasciaOn", "bits", 49, 7, 1),
-    f("fascia", "rgb", 50),
-    f("shopPaint", "rgb", 53),
-    f("displayWindows", "u8", 56),
-    f("fasciaHeightDm", "u8", 57),
-    f("stallriserDm", "u8", 58),
-    f("shopStoreys2", "bits", 59, 0, 1),
-    f("souterrainUnderStoop", "bits", 59, 1, 1),
-    f("ribbonStorey1", "bits", 59, 2, 1),
-    f("door", "rgb", 60)
+    f2("groundKind", "bits", 48, 0, 4),
+    f2("groundSrc", "bits", 48, 4, 2),
+    f2("awning", "bits", 48, 6, 1),
+    f2("stallriserOn", "bits", 48, 7, 1),
+    f2("entrance", "bits", 49, 0, 3),
+    f2("glazing", "bits", 49, 3, 2),
+    f2("stallriser", "bits", 49, 5, 2),
+    f2("fasciaOn", "bits", 49, 7, 1),
+    f2("fascia", "rgb", 50),
+    f2("shopPaint", "rgb", 53),
+    f2("displayWindows", "u8", 56),
+    f2("fasciaHeightDm", "u8", 57),
+    f2("stallriserDm", "u8", 58),
+    f2("shopStoreys2", "bits", 59, 0, 1),
+    f2("souterrainUnderStoop", "bits", 59, 1, 1),
+    f2("ribbonStorey1", "bits", 59, 2, 1),
+    f2("door", "rgb", 60)
   ];
   var FIELD_BY_NAME = new Map(FACADE_FIELDS.map((x) => [x.name, x]));
 
@@ -8383,13 +8672,13 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     return sum / N2 / 255;
   }
   var PHOTO_GLASS_LIFT = 0.5;
-  var f2 = (v) => v.toFixed(5);
+  var f3 = (v) => v.toFixed(5);
   function cityGlassGlsl(on = cityGlassEnabled()) {
     if (!on) return "float wsGlassGain(vec3 wall) { return 1.0; }";
     const r = CITY_GLASS_RULE, mean = paneMeanLuma(CITY_GLASS_STOPS, PHOTO_GLASS_LIFT);
     return `float wsGlassGain(vec3 wall) {
   float wl = dot(wall, vec3(0.2126, 0.7152, 0.0722));
-  return clamp(${f2(r.base)} + ${f2(r.slope)} * wl, ${f2(r.min)}, ${f2(r.max)}) / ${f2(mean)};
+  return clamp(${f3(r.base)} + ${f3(r.slope)} * wl, ${f3(r.min)}, ${f3(r.max)}) / ${f3(mean)};
 }`;
   }
 
@@ -16325,167 +16614,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/houseSpec/structurePrior.ts
   var KX4 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
-  // src/canalRecall/look/homeRooms.ts
-  function homeRoomsOn(search) {
-    try {
-      const g3 = globalThis, q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("homeRooms");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallHomeRooms === "boolean") return g3.__canalRecallHomeRooms;
-      return search === void 0 && g3.process?.env?.HOME_ROOMS === "1";
-    } catch {
-      return false;
-    }
-  }
-  var HOME_ROOMS = homeRoomsOn();
-  var HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, periodM: 4.8, depthM: [3.8, 5.2] };
-  var f3 = (v) => v.toFixed(4);
-  var HOME_ROOM_DECLS = (
-    /* glsl */
-    `
-float cityHomeX = 0.0, cityHomeHalfH = 0.0;`
-  );
-  var HOME_ROOM_SET = `
-    cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);`;
-  var HOME_ROOM_GLSL = (
-    /* glsl */
-    `
-float homeHash(float a, float b) { return fract(sin(a * 91.17 + b * 47.53) * 43758.5453); }
-vec3 homePick(float h, vec3 a, vec3 b, vec3 c, vec3 d) { return h < 0.25 ? a : h < 0.5 ? b : h < 0.75 ? c : d; }
-/** Nearest hit of a box (centre c, half size s) before t; shades its top light, its front mid and its sides dark. */
-bool homeBox(vec3 ro, vec3 rd, vec3 c, vec3 s, inout float t, out float shade) {
-  vec3 inv = 1.0 / rd, m = (c - ro) * inv, k = abs(inv) * s, a = m - k, b = m + k;
-  float n = max(max(a.x, a.y), a.z), e = min(min(b.x, b.y), b.z);
-  shade = 1.0;
-  if (n > e || n < 0.0 || n >= t) return false;
-  t = n;
-  vec3 p = abs(ro + rd * n - c) / s;
-  shade = a.y >= n ? (rd.y < 0.0 ? 1.18 : 0.5) : a.x >= n ? 0.72 : 1.0;
-  // A soft darker edge, so cushions and tops read as separate things.
-  vec2 q = a.y >= n ? p.xz : a.x >= n ? p.yz : p.xy;
-  shade *= 1.0 - 0.22 * smoothstep(0.86, 1.0, max(q.x, q.y));
-  return true;
-}
-vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp) {
-  float sill = halfH > 0.95 ? 0.42 : 0.72, H = 2.0 * halfH + sill + 0.34;
-  float D = mix(${f3(HOME_ROOM.depthM[0])}, ${f3(HOME_ROOM.depthM[1])}, homeHash(house, 1.0));
-  vec3 ro = vec3(x, y + halfH + sill, 0.0);
-  rd = vec3(abs(rd.x) < 1e-3 ? 1e-3 : rd.x, abs(rd.y) < 1e-3 ? 1e-3 : rd.y, max(rd.z, 0.08));
-  vec3 wall = homePick(homeHash(house, 2.0), vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68));
-  vec3 cloth = homePick(homeHash(house, 3.0), vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.46, 0.42, 0.35), vec3(0.64, 0.40, 0.06));
-  vec3 wood = homePick(homeHash(house, 4.0), vec3(0.42, 0.26, 0.14), vec3(0.54, 0.38, 0.22), vec3(0.30, 0.18, 0.10), vec3(0.60, 0.46, 0.30));
-  // Floor, ceiling and back wall.
-  float tz = D / rd.z, ty = rd.y > 0.0 ? (H - ro.y) / rd.y : -ro.y / rd.y, t = min(tz, ty);
-  vec3 p = ro + rd * t, c;
-  float cell = floor(p.x / ${f3(HOME_ROOM.periodM)}), u = p.x - cell * ${f3(HOME_ROOM.periodM)}, kind = homeHash(house, cell + 9.0);
-  float aa = max(mpp, 0.002) * (1.2 + 0.25 * t);
-  if (tz <= ty) {
-    c = wall * (0.78 + 0.22 * smoothstep(0.0, 0.5, p.y) * smoothstep(0.0, 0.4, H - p.y));
-    c = mix(vec3(0.80, 0.78, 0.74), c, smoothstep(0.11, 0.11 + aa, p.y));
-    // The garden side: a tall white-framed window, brighter than anything else in the room.
-    vec2 g = abs(vec2(u - 3.75, p.y - 1.28)) - vec2(0.62, 1.12);
-    float gd = max(g.x, g.y);
-    if (gd < 0.09) {
-      float bar = min(abs(u - 3.75), abs(p.y - 1.75));
-      vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + house * 30.0)));
-      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
-    } else if (kind < 0.55) {
-      // A bookcase: shelves of upright spines.
-      vec2 b = vec2(u - 0.35, p.y - 0.1);
-      float top = min(H - 0.5, 2.3);
-      if (b.x > 0.0 && b.x < 2.3 && b.y > 0.0 && b.y < top) {
-        vec2 s = vec2(b.x / 0.767, b.y / 0.36), i = floor(s), q = fract(s);
-        float book = floor(b.x / 0.052), h = homeHash(book + i.y * 57.0, house), tall = 0.55 + 0.32 * homeHash(book, i.y + 3.0);
-        vec3 spine = homePick(homeHash(h, 5.0), vec3(0.56, 0.16, 0.12), vec3(0.14, 0.28, 0.42), vec3(0.74, 0.62, 0.36), vec3(0.74, 0.72, 0.66)) * (0.7 + 0.5 * h);
-        c = q.y < tall && homeHash(i.x + 5.0, i.y + house * 9.0) > 0.14 ? spine : wood * 0.32;
-        c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
-        if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
-      }
-    } else {
-      // Two pictures over the sofa, one large, one small.
-      vec2 a1 = abs(vec2(u - 1.25, p.y - 1.62)) - vec2(0.52, 0.38), a2 = abs(vec2(u - 2.25, p.y - 1.70)) - vec2(0.24, 0.31);
-      float d1 = max(a1.x, a1.y), d2 = max(a2.x, a2.y), d = min(d1, d2);
-      if (d < 0.04) {
-        float w = sin(u * 5.0 + kind * 40.0) * 0.16 + p.y - 1.6;
-        vec3 art = d1 < d2 ? mix(cloth * 1.3, vec3(0.86, 0.74, 0.50), smoothstep(-0.05, 0.05, w)) : mix(vec3(0.82, 0.80, 0.74), vec3(0.70, 0.26, 0.16), smoothstep(0.15, 0.13, length(vec2(u - 2.25, p.y - 1.7))));
-        c = mix(art, vec3(0.13, 0.10, 0.08), smoothstep(-aa, 0.0, d));
-      }
-    }
-  } else if (rd.y > 0.0) {
-    // Ceiling, with beams in half the houses.
-    c = vec3(0.80, 0.78, 0.73);
-    if (homeHash(house, 6.0) < 0.5) c = mix(c, wood * 0.9, smoothstep(0.32, 0.32 + aa, abs(fract(p.x / 1.1) - 0.5)));
-  } else {
-    float board = floor(p.x / 0.16);
-    c = wood * (0.86 + 0.28 * homeHash(board, house));
-    vec2 r = abs(vec2(u - 1.7, p.z - 2.25)) - vec2(1.35, 0.85);
-    if (max(r.x, r.y) < 0.0) c = mix(cloth, vec3(0.74, 0.69, 0.60), max(r.x, r.y) > -0.12 ? 0.25 : 0.72);
-  }
-  // The furniture of the stretch of wall the ray crosses at the sofa's depth.
-  float at = floor((ro.x + rd.x * 2.4 / rd.z) / ${f3(HOME_ROOM.periodM)});
-  vec3 o = vec3(ro.x - at * ${f3(HOME_ROOM.periodM)}, ro.yz);
-  float flip = homeHash(house, at + 20.0), sh, glow = 0.0;
-  // A sofa along the back, its seat, back, arms and two cushions.
-  float sx = 1.7, sd = D - 0.75;
-  if (homeBox(o, rd, vec3(sx, 0.27, sd), vec3(1.0, 0.17, 0.42), t, sh)) c = cloth * sh;
-  if (homeBox(o, rd, vec3(sx, 0.58, sd + 0.34), vec3(1.0, 0.30, 0.11), t, sh)) c = cloth * 0.92 * sh;
-  if (homeBox(o, rd, vec3(sx - 1.06, 0.38, sd), vec3(0.10, 0.27, 0.44), t, sh)) c = cloth * 0.86 * sh;
-  if (homeBox(o, rd, vec3(sx + 1.06, 0.38, sd), vec3(0.10, 0.27, 0.44), t, sh)) c = cloth * 0.86 * sh;
-  if (homeBox(o, rd, vec3(sx - 0.55 + 0.5 * flip, 0.60, sd + 0.16), vec3(0.21, 0.17, 0.07), t, sh)) c = vec3(0.78, 0.60, 0.26) * sh;
-  // A dining table near the window with two chairs, under a hanging lamp.
-  float tx = 3.35, tzc = 1.35;
-  if (homeBox(o, rd, vec3(tx, 0.74, tzc), vec3(0.72, 0.03, 0.42), t, sh)) c = wood * 1.35 * sh;
-  if (homeBox(o, rd, vec3(tx - 0.62, 0.36, tzc), vec3(0.035, 0.36, 0.34), t, sh)) c = wood * 0.8 * sh;
-  if (homeBox(o, rd, vec3(tx + 0.62, 0.36, tzc), vec3(0.035, 0.36, 0.34), t, sh)) c = wood * 0.8 * sh;
-  if (homeBox(o, rd, vec3(tx - 0.3, 0.66, tzc + 0.62), vec3(0.20, 0.24, 0.025), t, sh)) c = vec3(0.12, 0.11, 0.10) * sh;
-  if (homeBox(o, rd, vec3(tx + 0.3, 0.66, tzc + 0.62), vec3(0.20, 0.24, 0.025), t, sh)) c = vec3(0.12, 0.11, 0.10) * sh;
-  float tl = tzc / rd.z;
-  if (tl < t) {
-    vec2 l = (o + rd * tl).xy - vec2(tx, min(H - 0.55, 1.75));
-    float dome = max(length(l * vec2(1.0, 1.25)) - 0.23, -l.y - 0.02);
-    if (dome < 0.0 && l.y > -0.02) { c = homePick(flip, vec3(0.80, 0.34, 0.10), vec3(0.12, 0.13, 0.13), vec3(0.84, 0.80, 0.70), vec3(0.16, 0.36, 0.32)) * (0.7 + 1.2 * max(l.y, 0.0)); t = tl; }
-    else if (abs(l.x) < 0.012 && l.y > 0.0) { c = vec3(0.10); t = tl; }
-    else if (length(l + vec2(0.0, 0.03)) < 0.075) { c = vec3(1.25, 1.02, 0.66); t = tl; glow = 1.0; }
-  }
-  // Lamp light on what stands near the table, daylight fading into the depth.
-  vec3 hp = o + rd * t;
-  float day = mix(1.0, 0.50, smoothstep(0.0, D, hp.z));
-  float lamp = 0.5 / (0.6 + dot(hp - vec3(tx, 1.5, tzc), hp - vec3(tx, 1.5, tzc)));
-  c *= glow > 0.5 ? vec3(1.0) : day * vec3(0.66, 0.66, 0.67) + lamp * vec3(0.95, 0.72, 0.42);
-  // Plants on the window sill, in front of everything.
-  float ts = 0.16 / rd.z, sxp = ro.x + rd.x * ts, pc = floor(sxp / 0.62), ph = homeHash(pc, house + 2.0);
-  if (ph < 0.42 && ts < t) {
-    vec2 q = vec2(sxp - (pc + 0.5) * 0.62, ro.y + rd.y * ts - sill);
-    // Six blades fanned out of the pot.
-    float leaf = 1.0, tone = 0.0;
-    for (int i = 0; i < 6; i++) {
-      float k = (float(i) - 2.5) * 0.36 + 0.3 * (ph - 0.2), l = 0.30 - 0.03 * abs(float(i) - 2.5) + 0.05 * sin(ph * 60.0 + float(i) * 2.3);
-      vec2 d = vec2(sin(k), cos(k)), v = q - vec2(0.0, 0.13);
-      float m = dot(v, d) / l, w = abs(dot(v, vec2(d.y, -d.x))) - 0.045 * sin(3.14159 * clamp(m, 0.0, 1.0));
-      if (m > 0.0 && m < 1.0 && w < leaf) { leaf = w; tone = 0.3 + 0.7 * fract(float(i) * 0.618) * m; }
-    }
-    if (q.y > 0.0 && q.y < 0.15 && abs(q.x) < 0.065 + 0.15 * q.y) c = homePick(ph / 0.42, vec3(0.56, 0.26, 0.14), vec3(0.72, 0.70, 0.65), vec3(0.16, 0.30, 0.44), vec3(0.60, 0.46, 0.20)) * 0.62;
-    else if (leaf < 0.0) c = mix(vec3(0.03, 0.13, 0.04), vec3(0.17, 0.40, 0.09), tone) * 0.85;
-  }
-  return c;
-}`
-  );
-  var homeRoomView = (P2) => (
-    /* glsl */
-    `
-  float homeK = ground > 0.5 && (muntin < 4.5 || muntin > 5.5)
-    ? smoothstep(${f3(HOME_ROOM.paneM)}, ${f3(HOME_ROOM.paneM + HOME_ROOM.paneFadeM)}, paneM) * smoothstep(${f3(HOME_ROOM.px)}, ${f3(HOME_ROOM.px + HOME_ROOM.pxFade)}, px) : 0.0;
-  if (homeK > 0.0) {
-    roomC = mix(roomC, cityHomeRoom(cityHomeX, qa.y * cityHomeHalfH, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w), homeK);
-    R = mix(R, min(0.92, ${f3(HOME_ROOM.reflMin)} + ${f3(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
-    float homeKind = fract(hash * 5.31);
-    vec2 homeNet = muntin > 0.5 ? vec2(${f3(P2.kindsMuntin[0])}, ${f3(P2.kindsMuntin[1])}) : vec2(${f3(P2.kindsPlain[0])}, ${f3(P2.kindsPlain[1])});
-    if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
-  }`
-  );
-
   // src/canalRecall/retailLogos.ts
   var LOGOS = [
     { key: "ah", aspect: 864 / 910 },
@@ -17692,7 +17820,9 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
     const home = coherent && hasDepth && homeRooms;
     return (
       /* glsl */
-      `${coherent ? GLASS_ROW_GLSL : ""}${home ? HOME_ROOM_DECLS + HOME_ROOM_GLSL : ""}
+      `${coherent ? GLASS_ROW_GLSL : ""}${home ? `
+#ifndef CITY_SLOT${HOME_ROOM_DECLS}${HOME_ROOM_GLSL}
+#endif` : ""}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
@@ -17743,7 +17873,9 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
-  }` : ""}${home ? homeRoomView(P2) : ""}
+  }` : ""}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P2)}
+#endif` : ""}
   vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f7(P2.coverMaxM)}` : ""}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P2.fadePx[0])}, ${f7(P2.fadePx[1])}, px);

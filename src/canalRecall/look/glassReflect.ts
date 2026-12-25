@@ -674,7 +674,9 @@ export function glassViewGlsl(coherent: boolean, homeRooms = HOME_ROOMS): string
   const P = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
   const hasDepth = coherent && (P.coverParallax > 0 || P.roomDepth > 0);
   const home = coherent && hasDepth && homeRooms;
-  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}${home ? HOME_ROOM_DECLS + HOME_ROOM_GLSL : ''}
+  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}${home ? `
+#ifndef CITY_SLOT${HOME_ROOM_DECLS}${HOME_ROOM_GLSL}
+#endif` : ''}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float paneM, ' : ''}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
@@ -725,7 +727,9 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
-  }` : ''}${home ? homeRoomView(P) : ''}
+  }` : ''}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P)}
+#endif` : ''}
   vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);

@@ -1,16 +1,17 @@
 /**
- * Living rooms behind the big street windows of homes: a pilot, off by default (David 2026-12-25: "have you thought about
- * domestic interiors, especially for big first floor windows?").
+ * Living rooms behind the big street windows of homes (David 2026-12-25: "have you thought about domestic
+ * interiors, especially for big first floor windows?"; "Hanging light fixtures inside. Dining tables. Couches. TVs.").
+ * Rooms are shuffled and judged on a page of their own: scripts/home-rooms/build.ts.
  *
  * The rooms are drawn by the glass itself. The facade shader already knows where on a pane a pixel is and which way the
- * rider looks through it (look/glassReflect.ts `cityGlassView`); here that ray goes on into a furnished room: floor, back
- * wall, a bookcase or pictures, a window on the garden side, a sofa, a table under a hanging lamp, plants on the sill. No
+ * rider looks through it (look/glassReflect.ts `cityGlassView`); here that ray goes on into a furnished room: a sitting
+ * room, TV room, dining room, kitchen or study, with a window on the garden side and plants on the sill. No
  * triangles, no textures, no worker job and no memory: only arithmetic on the pixels of near, wide, uncovered panes.
  *
  * Every room is invented: its furniture and colours are picked by a hash of the wall it is behind, and nothing is read from
  * a photo of anyone's home. One house is one room, so its windows look into the same furniture from different sides.
  *
- * Flag `?homeRooms=1` (global `__canalRecallHomeRooms`, env HOME_ROOMS). Off: the shader text is as before, byte for byte.
+ * On by default; `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
  */
 type FlagGlobals = { __canalRecallHomeRooms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -19,27 +20,40 @@ export function homeRoomsOn(search?: string): boolean {
     const g = globalThis as FlagGlobals, q = search ?? g.location?.search;
     if (q) { const v = new URLSearchParams(q).get('homeRooms'); if (v !== null && v !== '') return v !== '0'; }
     if (search === undefined && typeof g.__canalRecallHomeRooms === 'boolean') return g.__canalRecallHomeRooms;
-    return search === undefined && g.process?.env?.HOME_ROOMS === '1';
-  } catch { return false; }
+    return !(search === undefined && g.process?.env?.HOME_ROOMS === '0');
+  } catch { return true; }
 }
-/** Read once per page: the shader text and its cache key have to agree. */
+/** Read once per page, so one page never holds both shader texts under one program key. */
 export const HOME_ROOMS = homeRoomsOn();
 
 /**
  * Which panes open: at least `paneM` wide (fading in over `paneFadeM`), and at least `px` pixels wide on screen (fading in
- * over `pxFade`), so far windows keep the plain glass and cost nothing. `reflMin` is what the pane mirrors
+ * over `pxFade`), so far windows keep the plain glass and cost nothing. `shut` of the houses keep their street blinds down.
+ * `light` holds the room under the daylight of the wall it is behind. `reflMin` is what the pane mirrors
  * head on and `reflGain` its rise as it turns away: less than the plain glass (glassReflect.ts), which has nothing to show.
  */
-export const HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2] } as const;
+export const HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 } as const;
 
 const f = (v: number) => v.toFixed(4);
 
+/**
+ * Buildings nobody lives in (offices, schools, halls) say so in the low two bits of their walls' accent colour, which
+ * nothing else reads: at most 3 / 255 a channel, no new vertex data, and it travels through the compiled cells. One accent
+ * in 64 carries the mark by chance; such a home keeps its plain glass.
+ */
+export const NO_HOME_MARK = [1, 2, 3] as const;
+export const markNoHome = (rgb: readonly [number, number, number]): [number, number, number] =>
+  rgb.map((v, i) => (Math.max(0, Math.min(255, Math.round(v))) & ~3) + NO_HOME_MARK[i]) as [number, number, number];
+export const marksNoHome = (rgb: readonly number[]): boolean => NO_HOME_MARK.every((m, i) => (Math.round(rgb[i]) & 3) === m);
+
 /** Globals the chunk's glass block fills in before it calls cityGlassView: metres along the house's wall, half the pane's height. */
 export const HOME_ROOM_DECLS = /* glsl */ `
-float cityHomeX = 0.0, cityHomeHalfH = 0.0;`;
+float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0;`;
 /** ...from the same derivatives as the pane (cityLook.ts glassViewEmissive): cityMu metres per facade u, cityPV per v. */
 export const HOME_ROOM_SET = `
-    cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);`;
+    cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
+    vec3 cityMark = abs(mod(floor(vAccent * 255.0 + 0.5), 4.0) - vec3(${NO_HOME_MARK.map(v => `${v}.0`).join(', ')}));
+    cityNoHome = cityMark.x + cityMark.y + cityMark.z < 0.5 ? 1.0 : 0.0;`;
 
 /** What a room can be: names for the preview page (scripts/home-rooms), in the order of the shader's numbers. */
 export const HOME_TASTE = {
@@ -129,6 +143,16 @@ void homeTv(vec3 o, vec3 rd, vec3 at, vec2 s, float show, inout float t, inout v
   else if (show < 0.67) c = mix(vec3(0.10, 0.26, 0.16), mix(vec3(0.95, 0.62, 0.34), vec3(0.24, 0.42, 0.72), clamp(p.y, 0.0, 1.0)), smoothstep(-0.02, 0.02, p.y + 0.15 - 0.16 * sin(p.x * 3.1 + show * 20.0)));
   else { c = mix(vec3(0.08, 0.20, 0.46), vec3(0.20, 0.42, 0.72), p.y * 0.5 + 0.5); if (length((p - vec2(-0.25, 0.22)) * vec2(1.6, 1.0)) < 0.26) c = vec3(0.72, 0.48, 0.34); else if (p.y < -0.05 && abs(p.x + 0.25) < 0.34) c = vec3(0.12, 0.12, 0.16); if (p.y < -0.62) c = vec3(0.74, 0.12, 0.10); }
 }
+/** A bookcase 2.3 wide from b = (0, 0) up to top: shelves of upright spines. */
+void homeBooks(vec2 b, float top, float seed, vec3 wood, float aa, inout vec3 c) {
+  if (b.x < 0.0 || b.x > 2.3 || b.y < 0.0 || b.y > top) return;
+  vec2 s = vec2(b.x / 0.767, b.y / 0.36), i = floor(s), q = fract(s);
+  float book = floor(b.x / 0.052), h = homeHash(book + i.y * 57.0, seed), tall = 0.55 + 0.32 * homeHash(book, i.y + 3.0);
+  vec3 spine = homePick(homeHash(h, 5.0), vec3(0.56, 0.16, 0.12), vec3(0.14, 0.28, 0.42), vec3(0.74, 0.62, 0.36), vec3(0.74, 0.72, 0.66)) * (0.7 + 0.5 * h);
+  c = q.y < tall && homeHash(i.x + 5.0, i.y + seed * 9.0) > 0.14 ? spine : wood * 0.32;
+  c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
+  if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
+}
 vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
   vec3 wall = homePal(T.wall, vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68), vec3(0.86, 0.85, 0.82), vec3(0.16, 0.32, 0.26));
   vec3 cloth = homePal(T.cloth, vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.62, 0.56, 0.46), vec3(0.68, 0.43, 0.07), vec3(0.09, 0.15, 0.32), vec3(0.72, 0.36, 0.36));
@@ -142,11 +166,18 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   vec3 p = o + rd * t, c;
   float u = p.x, aa = max(mpp, 0.002) * (1.2 + 0.25 * t), glow = 0.0;
   if (tx <= t) {
-    // A side wall, with the door to the hall in one of them.
+    // The side walls, which a passing rider sees most of: the door to the hall in one, books or two pictures on the other.
     c = wall * (0.66 + 0.16 * smoothstep(0.0, 0.5, p.y) * smoothstep(0.0, 0.4, H - p.y));
     c = mix(vec3(0.66, 0.64, 0.61), c, smoothstep(0.11, 0.11 + aa, p.y));
-    vec2 q = vec2(abs(p.z - 2.3), p.y);
-    if ((rd.x > 0.0) == (homeHash(seed, 7.0) < 0.5) && q.x < 0.53 && q.y < 2.13) c = q.x > 0.44 || q.y > 2.04 ? vec3(0.74, 0.72, 0.68) : vec3(0.62, 0.60, 0.56) * (max(abs(q.x - 0.22) - 0.15, abs(abs(q.y - 1.02) - 0.48) - 0.38) < 0.0 && q.x > 0.05 ? 0.86 : 1.0);
+    if ((rd.x > 0.0) == (homeHash(seed, 7.0) < 0.5)) {
+      vec2 q = vec2(abs(p.z - 2.6), p.y), a = abs(p.zy - vec2(1.35, 1.62)) - vec2(0.30, 0.40);
+      if (q.x < 0.53 && q.y < 2.13) c = q.x > 0.44 || q.y > 2.04 ? vec3(0.74, 0.72, 0.68) : vec3(0.62, 0.60, 0.56) * (max(abs(q.x - 0.22) - 0.15, abs(abs(q.y - 1.02) - 0.48) - 0.38) < 0.0 && q.x > 0.05 ? 0.86 : 1.0);
+      else if (max(a.x, a.y) < 0.0) c = max(a.x, a.y) > -0.03 ? dark : mix(cloth * 0.9, pillow, smoothstep(-0.02, 0.02, sin(p.z * 7.0 + seed * 20.0) * 0.12 + p.y - 1.55));
+    } else if (T.back > 0.5 || tv || kitchen) { homeBooks(vec2(p.z - 1.0, p.y - 0.1), min(H - 0.5, 2.0), seed + 0.5, wood, aa, c); c *= 0.8; }
+    else {
+      float k = floor(p.z / 0.95); vec2 a = abs(vec2(fract(p.z / 0.95) * 0.95 - 0.475, p.y - 1.62)) - vec2(0.27, 0.36);
+      if (k > 0.5 && k < 3.5 && max(a.x, a.y) < 0.0) c = max(a.x, a.y) > -0.03 ? dark : max(a.x, a.y) > -0.09 ? vec3(0.66, 0.65, 0.62) : homePick(homeHash(k, seed), cloth, pillow, vec3(0.62, 0.26, 0.14), vec3(0.16, 0.30, 0.42)) * (0.75 + 0.4 * step(0.0, sin(p.z * 6.0 + k) * 0.15 + p.y - 1.6));
+    }
   } else if (tz <= ty) {
     c = wall * (0.78 + 0.22 * smoothstep(0.0, 0.5, p.y) * smoothstep(0.0, 0.4, H - p.y));
     c = mix(vec3(0.80, 0.78, 0.74), c, smoothstep(0.11, 0.11 + aa, p.y));
@@ -161,17 +192,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
       // Tiles between the worktop and the cupboards.
       if (u > 0.2 && u < 4.4 && p.y > 0.9 && p.y < 1.5) { vec2 q = abs(fract(vec2(u / 0.15 + 0.5 * floor(p.y / 0.075), p.y / 0.075)) - 0.5); c = mix(mix(cloth, vec3(0.80), 0.55), vec3(0.62), smoothstep(0.44, 0.5, max(q.x, q.y)) * (1.0 - smoothstep(0.01, 0.05, aa))); }
     } else if ((T.back < 0.5 && !tv) || study) {
-      // A bookcase: shelves of upright spines.
-      vec2 b = vec2(u - 0.35, p.y - 0.1);
-      float top = min(H - 0.5, 2.3);
-      if (b.x > 0.0 && b.x < 2.3 && b.y > 0.0 && b.y < top) {
-        vec2 s = vec2(b.x / 0.767, b.y / 0.36), i = floor(s), q = fract(s);
-        float book = floor(b.x / 0.052), h = homeHash(book + i.y * 57.0, seed), tall = 0.55 + 0.32 * homeHash(book, i.y + 3.0);
-        vec3 spine = homePick(homeHash(h, 5.0), vec3(0.56, 0.16, 0.12), vec3(0.14, 0.28, 0.42), vec3(0.74, 0.62, 0.36), vec3(0.74, 0.72, 0.66)) * (0.7 + 0.5 * h);
-        c = q.y < tall && homeHash(i.x + 5.0, i.y + seed * 9.0) > 0.14 ? spine : wood * 0.32;
-        c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
-        if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
-      }
+      homeBooks(vec2(u - 0.35, p.y - 0.1), min(H - 0.5, 2.3), seed, wood, aa, c);
     } else if (!tv) {
       // Two pictures, one large, one small.
       vec2 a1 = abs(vec2(u - 1.25, p.y - 1.62)) - vec2(0.52, 0.38), a2 = abs(vec2(u - 2.25, p.y - 1.70)) - vec2(0.24, 0.31);
@@ -298,10 +319,14 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
  * that opens takes none. The ribbon windows (muntin 5) are offices'.
  */
 export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: readonly number[] }): string => /* glsl */ `
-  float homeK = ground > 0.5 && (muntin < 4.5 || muntin > 5.5)
+  float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
     ? smoothstep(${f(HOME_ROOM.paneM)}, ${f(HOME_ROOM.paneM + HOME_ROOM.paneFadeM)}, paneM) * smoothstep(${f(HOME_ROOM.px)}, ${f(HOME_ROOM.px + HOME_ROOM.pxFade)}, px) : 0.0;
   if (homeK > 0.0) {
-    roomC = mix(roomC, cityHomeRoom(cityHomeX, qa.y * cityHomeHalfH, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w), homeK);
+    float homeY = qa.y * cityHomeHalfH;
+    vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
+      ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
+      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});

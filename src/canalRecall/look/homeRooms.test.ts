@@ -2,20 +2,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
-import { HOME_ROOM_GLSL, homeRoomsOn } from './homeRooms.ts';
+import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, marksNoHome, markNoHome } from './homeRooms.ts';
 import { canvasWindows } from './windowTable.ts';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.ts';
 
-test('off by default, on with ?homeRooms=1', () => {
-  assert.equal(homeRoomsOn(''), false);
-  assert.equal(homeRoomsOn('?cam=fps'), false);
+test('on by default, off with ?homeRooms=0', () => {
+  assert.equal(homeRoomsOn(''), true);
+  assert.equal(homeRoomsOn('?cam=fps'), true);
   assert.equal(homeRoomsOn('?homeRooms=1'), true);
   assert.equal(homeRoomsOn('?homeRooms=0'), false);
 });
 
 test('off, the glass has no trace of the rooms; on, only lines are added', () => {
   const off = glassViewGlsl(true, false), on = glassViewGlsl(true, true);
-  assert.equal(off, GLASS_VIEW_COHERENT_GLSL);
+  assert.equal(on, GLASS_VIEW_COHERENT_GLSL);
   assert.doesNotMatch(off, /home/i);
   assert.match(on, /cityHomeRoom\(cityHomeX/);
   const rest = on.split('\n'); let at = 0;
@@ -38,4 +38,17 @@ test('the window beside a front door is drawn as a window only with the rooms on
     assert.ok(on.windows.length > 0 || (v.groundAssembly && v.windows === 1), JSON.stringify(v));
     for (const q of on.windows) assert.ok(q.x >= 0 && q.x + q.w <= 520 && q.y >= 0 && q.y + q.h <= on.cellH, JSON.stringify(q));
   }
+});
+
+test('an office wall carries the mark, within 3 / 255 of its colour; the common white and black frames do not', () => {
+  for (const c of [[255, 255, 255], [0, 0, 0], [232, 224, 205], [28, 26, 24]] as [number, number, number][]) {
+    const m = markNoHome(c);
+    assert.ok(marksNoHome(m)); assert.ok(m.every((v, i) => v >= 0 && v <= 255 && Math.abs(v - c[i]) <= 3), JSON.stringify(m));
+    assert.equal(marksNoHome(c), false);
+  }
+});
+
+test('every kind of room has a share, and the shares are the whole city', () => {
+  assert.equal(HOME_KIND_SHARE.length, HOME_TASTE.kind.length);
+  assert.equal(HOME_KIND_SHARE.reduce((a, b) => a + b, 0), 100);
 });
