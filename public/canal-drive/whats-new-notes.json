@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Leafy trees in pots at shop doors",
+      "text": "The little trees in pots beside shop and restaurant doors, some twelve thousand of them across the city, have crowns of real leaves instead of a few flat green faces.",
+      "where": [
+        4.896268,
+        52.371727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-trees-before.jpg",
+          "alt": "Potted trees with angular green crowns",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.42,
+              0.36,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-trees-after.jpg",
+          "alt": "The same potted trees covered in leaves",
+          "caption": "Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-pots-before.jpg",
+          "alt": "Three pots with small faceted balls",
+          "caption": "Oudezijds Voorburgwal, the corner shop — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.5,
+              0.08,
+              0.09
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-pots-after.jpg",
+          "alt": "The same pots with small leafy trees",
+          "caption": "Oudezijds Voorburgwal, the corner shop — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Flowers on landmarks and famous houseboats",
       "text": "The Bulldog, the Hans en Grietje café, Hannekes Boom and the house at Oudezijds Voorburgwal 181 have real leaves and flowers in their window boxes instead of coloured blocks. So do the Poezenboot, the Houseboat Museum and thirteen other houseboats, in their pots and window boxes. The planters round café terraces are leafy hedges now.",
       "where": [
