@@ -19421,5 +19421,17 @@
       "triangles": 363,
       "cap": 320
     }
+  },
+  "gunters-meuser": {
+    "sourceHash": "0577c093ef395ac1",
+    "buildVersion": 2,
+    "bytes": 58700,
+    "triangles": 2532,
+    "lod2": {
+      "sourceHash": "0577c093ef395ac1",
+      "buildVersion": 6,
+      "bytes": 30180,
+      "triangles": 1342
+    }
   }
 }
