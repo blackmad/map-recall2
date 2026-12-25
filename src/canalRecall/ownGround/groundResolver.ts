@@ -91,7 +91,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   if (DECK >= 0) for (let t = 0; t < nT; t++) {
     if (rankOf(names[O[t]]) <= rankOf('deckTop')) continue;
     const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ux = x[b] - x[a], uy = y[b] - y[a], uz = z[b] - z[a], wx = x[c] - x[a], wy = y[c] - y[a], wz = z[c] - z[a], nz = ux * wy - uy * wx;
-    if (Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz) > DIVE_SLOPE * nz) dives[t] = 1;
+    if (Math.max(0, uz, wz) - Math.min(0, uz, wz) > DIVE_M && Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz) > DIVE_SLOPE * nz) dives[t] = 1;
   }
   const owns = (o: number, t: number): boolean => (O[t] === DECK && dives[o] ? false : dives[t] && O[o] === DECK ? true : prio[o] > prio[t]);
   let rimN = 0;
@@ -145,7 +145,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   const offer = (p: number, Z: number, by: number): void => { const h = heightAt(p, Z); if (h < 0) { hNext.push(head.a[p]); head.a[p] = hZ.n; hZ.push(Z); hP.push(by); } else if (by > hP.a[h]) { hZ.a[h] = Z; hP.a[h] = by; } };
   const TOL = JOIN_M * 1.2, stamp = new Int32Array(rimN).fill(-1), crossing: number[] = [];
   for (let t = 0; t < nT; t++) {
-    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ax = x[a], ay = y[a], bx = x[b], by = y[b], cx = x[c], cy = y[c], x0 = boxes[t * 4], y0 = boxes[t * 4 + 1], x1 = boxes[t * 4 + 2], y1 = boxes[t * 4 + 3], li = O[t], P = prio[t], water = li === WATER, level = levelOf[li];
+    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ax = x[a], ay = y[a], bx = x[b], by = y[b], cx = x[c], cy = y[c], x0 = boxes[t * 4], y0 = boxes[t * 4 + 1], x1 = boxes[t * 4 + 2], y1 = boxes[t * 4 + 3], li = O[t], P = dives[t] ? DECK * 2 ** 26 - 1 : prio[t], water = li === WATER, level = levelOf[li];
     // The owners' outlines that run through it, each from s to f of its length.
     crossing.length = 0;
     for (let r = rims.row(y0), r1 = rims.row(y1), ca = rims.col(x0), cb = rims.col(x1); r <= r1; r++) for (let i = rims.start[r * W + ca], e = rims.start[r * W + cb + 1]; i < e; i++) {
@@ -231,10 +231,10 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
     const X = PX.a[p], Y = PY.a[p]; let Z = z0, best = P;
     if (O[t] !== WATER) {
       const k = tris.square(X, Y);
-      for (let q = tris.start[k], e = tris.start[k + 1]; q < e; q++) { const o = tris.items[q]; if (prio[o] > best && holds(o, X, Y)) { const h = zAt(o, X, Y); if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; } } }
+      for (let q = tris.start[k], e = tris.start[k + 1]; q < e; q++) { const o = tris.items[q]; if (prio[o] > best && owns(o, t) && holds(o, X, Y)) { const h = zAt(o, X, Y); if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; } } }
       // Or it lies on the outline of one, a rounding outside it.
       for (let q = rims.start[k], e = rims.start[k + 1]; q < e; q++) {
-        const m = rims.items[q], o = rim[m] / 3 | 0; if (prio[o] <= best || brink(rim[m]) || X < rimBox[m * 4] - TOL || X > rimBox[m * 4 + 2] + TOL || Y < rimBox[m * 4 + 1] - TOL || Y > rimBox[m * 4 + 3] + TOL) continue;
+        const m = rims.items[q], o = rim[m] / 3 | 0; if (prio[o] <= best || !owns(o, t) || brink(rim[m]) || X < rimBox[m * 4] - TOL || X > rimBox[m * 4 + 2] + TOL || Y < rimBox[m * 4 + 1] - TOL || Y > rimBox[m * 4 + 3] + TOL) continue;
         const a = rimP[m], b = rimQ[m], dx = x[b] - x[a], dy = y[b] - y[a], l2 = dx * dx + dy * dy, f = ((X - x[a]) * dx + (Y - y[a]) * dy) / l2;
         if (f < 0 || f > 1 || Math.abs(dx * (Y - y[a]) - dy * (X - x[a])) > TOL * Math.sqrt(l2)) continue;
         const h = z[a] + (z[b] - z[a]) * f; if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; }
@@ -321,8 +321,8 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 
 /** A face hangs this far below what it stands on, metres: relief between two asked places does not open its foot. */
 const FACE_FOOT_M = 0.04;
-/** Steeper than this (one in three) a road over a deck's end is no road but the side of a step. */
-const DIVE_SLOPE = 0.3;
+/** Steeper than this (one in three), by more than a hand, a road over a deck's end is no road but the side of a step. */
+const DIVE_SLOPE = 0.3, DIVE_M = 0.15;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
 const SLIT_M = 0.6;
 /** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */
