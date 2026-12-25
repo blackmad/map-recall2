@@ -287,6 +287,8 @@ export function statedPick(style: number, s: StatedWindows | null | undefined): 
 }
 /** The `houseSpecWindows` stamp of a feature's properties, when well formed. */
 export function statedWindowsOfProps(p: Record<string, unknown>): StatedWindows | null {
-  const w = p.houseSpecWindows;
-  return w && typeof w === 'object' && !Array.isArray(w) ? w as StatedWindows : null;
+  const w = p.houseSpecWindows, stated = w && typeof w === 'object' && !Array.isArray(w) ? w as StatedWindows : null;
+  // The panes read off a street photo (houseLine/readFronts.ts), where the description says nothing of the lights.
+  if (stated?.kind || (p.readPanes !== 'small' && p.readPanes !== 'large')) return stated;
+  return { ...stated, kind: p.readPanes === 'small' ? 'sash-small-panes' : 'casement-toplight' };
 }

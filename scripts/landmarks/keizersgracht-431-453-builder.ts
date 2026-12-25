@@ -147,7 +147,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 449: brown brick bell gable of 1740 under a carved crest, dark sashes, the grey shop front
     const c = [1.0, 2.8, 4.55], m = 2.8;
     houses.push({k: 2, tag, at: line([-21.45, -3.42], [-17.33, 0.44]), wall: C.brown, pui: [4.95, C.iron],
-      wins: [...cells(c, 1.25, [pair(5.1, 6.95), pair(8.3, 10.6), pair(11.3, 13.3), pair(14.0, 15.5)], SASH(2, 2, DF)), at(2.1, 3.7, [0.5, 3.95], SASH(6, 4, {depth: 0.2})), at(4.72, 1.1, [0.12, 3.95], SASH(2, 4, {depth: 0.2}))],
+      wins: [...cells(c, 1.25, [pair(5.1, 6.95), pair(8.3, 10.6), pair(11.3, 13.3), pair(14.0, 15.5)], SASH(2, 2, DF)), retailBay(2.1, 3.7, [0.5, 3.95], {signs: {main: {y0: 4.2, y1: 4.75, outM: 0.1}}}), at(4.72, 1.1, [0.12, 3.95], SASH(2, 4, {depth: 0.2}))],
       shell: {ridge: 19.0, rear: 14},
       gable: {axis: m, neckHalf: 1.05, shoulderY: 16.1, footY: 16.0, clawTopY: 18.1, corniceY: 18.6, corniceH: 0.18, corniceHalf: 1.45, apexY: 19.35, crown: 'segment', hoist: 17.95,
         bell: {feet: {kind: 'carved', w: 0.95, h: 0.95}, crest: {kind: 'palmette', h: 0.95}, lights: [{s: m, w: 1.1, y: [16.4, 17.55], cols: 2}]}},
@@ -166,7 +166,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
     const c = [1.4, 3.72, 6.05], m = 3.72;
     houses.push({k: 0, tag, at: line([-11.73, 5.73], [-6.35, 10.9]), wall: C.brown, pui: [3.1, C.hard],
       wins: [...c.map(s => at(s, 1.55, [3.3, 6.6], SASH(1, 2, DF), {head: {spring: 6.35, segmental: true}})), ...cells(c, 1.6, [pair(8.0, 10.4), pair(11.2, 13.25)], SASH(1, 2)), ...cells([1.4, 6.0], 0.68, [pair(14.3, 15.3)], SASH(1, 1)), at(m, 1.55, [13.8, 15.6], SASH(2, 2)),
-        ...cells([1.4, 3.75], 1.6, [pair(0.35, 2.3)], SHOP(1)), at(5.85, 1.3, [0.12, 2.3], {...DOOR(), cols: 2})],
+        retailBay(1.4, 1.6, [0.35, 2.3], {signs: {main: {y0: 2.45, y1: 2.85, outM: 0.1}}}), retailBay(3.75, 1.6, [0.35, 2.3], {signs: {}}), at(5.85, 1.3, [0.12, 2.3], {...DOOR(), cols: 2})],
       shell: {ridge: 19.9, rear: 14},
       gable: {axis: m, neckHalf: 1.12, shoulderY: 16.0, footY: 15.95, clawTopY: 19.5, corniceY: 19.95, corniceH: 0.2, corniceHalf: 1.55, apexY: 21.05, crown: 'segment', hoist: 18.95,
         neck: {scroll: 0.42, wingTop: 0.26, shell: true, ledge: true, lights: [{s: m, w: 1.5, y: [16.95, 18.3], cols: 2}]}},

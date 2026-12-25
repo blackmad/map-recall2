@@ -51,3 +51,37 @@ export function onlyRises(known: Readonly<Record<string, number>> | null, now: R
   }
   return { fails, next };
 }
+
+/** The groups of the What's New page. `designs` and `fronts` have no model file per building. */
+export type ModelKind = 'landmarks' | 'ordinary' | 'rows';
+export interface BuildingCount { city: number; covered: number; kinds: Record<ModelKind, { models: number; buildings: number }> & Record<'designs' | 'fronts', { buildings: number }> }
+
+/**
+ * Real buildings per group, each counted once: a building two models claim goes to the first, so the groups add up to
+ * `covered`. `outlineOnly` are models of a building the register tiles do not hold; each adds one building to both the
+ * group and the city. A model whose kind is null (a houseboat) is no building on land and is left out.
+ */
+export function buildingCount(
+  list: readonly { evidence: Evidence; source: string }[], outlineOnly: readonly { source: string }[], kindOf: (id: string) => ModelKind | null,
+): BuildingCount {
+  const sources: Record<ModelKind, Set<string>> = { landmarks: new Set(), ordinary: new Set(), rows: new Set() };
+  const buildings = { landmarks: 0, ordinary: 0, rows: 0, designs: 0, fronts: 0 };
+  let city = list.length;
+  const model = (id: string): boolean => {
+    const kind = kindOf(id);
+    if (!kind) return false;
+    sources[kind].add(id); buildings[kind]++;
+    return true;
+  };
+  for (const b of list) {
+    if (b.evidence === 'model') model(b.source);
+    else if (b.evidence === 'design') buildings.designs++;
+    else if (b.evidence === 'front') buildings.fronts++;
+  }
+  for (const o of outlineOnly) if (model(o.source)) city++;
+  const group = (k: ModelKind) => ({ models: sources[k].size, buildings: buildings[k] });
+  return {
+    city, covered: Object.values(buildings).reduce((a, b) => a + b, 0),
+    kinds: { landmarks: group('landmarks'), ordinary: group('ordinary'), rows: group('rows'), designs: { buildings: buildings.designs }, fronts: { buildings: buildings.fronts } },
+  };
+}

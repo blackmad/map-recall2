@@ -54,8 +54,9 @@ export interface CutUniforms {
   maskChannel: Uniform<unknown>;
 }
 
-/** The `maskChannel` selector of a mask channel. */
-export const MASK_CHANNEL: Readonly<Record<'r' | 'g', readonly number[]>> = Object.freeze({ r: Object.freeze([1, 0, 0, 0]), g: Object.freeze([0, 1, 0, 0]) });
+/** The `maskChannel` selector of a mask channel; `keep` cuts nothing (the texture has no alpha, which reads as 1), for a surface that only asks the mask how far the shore is. */
+export type MaskChannel = 'r' | 'g' | 'keep';
+export const MASK_CHANNEL: Readonly<Record<MaskChannel, readonly number[]>> = Object.freeze({ r: Object.freeze([1, 0, 0, 0]), g: Object.freeze([0, 1, 0, 0]), keep: Object.freeze([0, 0, 0, 1]) });
 
 /** The screen-door dissolve (`ownFade` 0 → 1); a compare and no hash when `ownFade` is 1. */
 const FADE_GLSL = 'if (ownFade < 1.0 && fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) > ownFade) discard;';
@@ -190,7 +191,7 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
  * A per-cell clone of `source` cut by the cell's water mask (`cut`, with the layer's channel). Same program as the
  * source; only the mask uniforms differ.
  */
-export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<CutUniforms, 'maskChannel'>, channel: 'r' | 'g'): M {
+export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<CutUniforms, 'maskChannel'>, channel: MaskChannel): M {
   const m = source.clone() as M;
   const maskChannel = { value: MASK_CHANNEL[channel] };
   m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {

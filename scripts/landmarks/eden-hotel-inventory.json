@@ -36,7 +36,7 @@
       0.6
      ],
      "plan": "modelled",
-     "how": "green (dark grey) fascia slab, letters in gold, two gold squares",
+     "how": "eden-hotel-amstelstraat.ts entrance()",
      "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
     },
     {
@@ -48,7 +48,7 @@
       8.3
      ],
      "plan": "modelled",
-     "how": "metal box with glass, mullions and transoms",
+     "how": "eden-hotel-amstelstraat.ts entrance(): a bay with twelve lights in green metal",
      "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
     },
     {
@@ -60,7 +60,7 @@
       2.4
      ],
      "plan": "modelled",
-     "how": "poly gables with raked copings and roof prisms",
+     "how": "eden-hotel-amstelstraat.ts gable(), also one on the side street",
      "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
     },
     {
@@ -72,7 +72,7 @@
       3.0
      ],
      "plan": "modelled",
-     "how": "frames, glass, fascia slabs; the brasserie lettering is not legible and is not drawn",
+     "how": "eden-hotel-amstelstraat.ts shop(): three lights under a row of small ones; BRASSERIE on the first",
      "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
     },
     {
@@ -83,9 +83,33 @@
       2.0,
       1.0
      ],
-     "plan": "simplified",
-     "how": "flat bays with a brick hood slab; the curve is square",
+     "plan": "modelled",
+     "how": "eden-hotel-amstelstraat.ts drawAttic(): shallow open attics under a brick segment",
      "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    },
+    {
+     "id": "a-corner",
+     "kind": "other",
+     "where": "cut-off corner of the brown wing: a door under the sign BEURS, a three-sided oriel over two floors on stepped brick",
+     "approxSizeM": [
+      2.7,
+      18.7
+     ],
+     "plan": "modelled",
+     "how": "eden-hotel-amstelstraat.ts corner()",
+     "seenIn": "b_20241203_1333_Track01_Sphere_00274"
+    },
+    {
+     "id": "a-side",
+     "kind": "window-shape",
+     "where": "side street: a plain red-brown house with a deep gutter, then the wing with a gable, small-paned windows and shop fronts",
+     "approxSizeM": [
+      18,
+      15.7
+     ],
+     "plan": "modelled",
+     "how": "eden-hotel-amstelstraat.ts side()",
+     "seenIn": "b_20241203_1333_Track01_Sphere_00274"
     }
    ],
    "note": "Amstelstraat, ring edges 5-6: dark brick hotel wing with two gables and shop bays; the back entrance with a glazed bay and the lettered fascia (eden-hotel-builder amstelstraat())."

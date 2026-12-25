@@ -130,6 +130,17 @@ if (has.has('mallard')) {
       for (let i = 0, m = 4 + Math.floor(rnd(k + 90) * 6); i < m; i++) { const q: P2 = [p[0] + (rnd(200 + k * 20 + i) - 0.5) * 3.6, p[1] + (rnd(400 + k * 20 + i) - 0.5) * 3.6]; if (standing(q, 0.15) && items.slice(-m).every(o => Math.hypot(o.x - q[0], o.y - q[1]) > 0.35)) put('square', 'pigeon', q, rnd(600 + k * 20 + i) * 2 * Math.PI, 'ground'); }
     }
   }
+  // Gulls circling over the water, above the trees.
+  const AIR = 220;
+  for (let gx = Math.floor(w / AIR); gx * AIR < e; gx++) for (let gy = Math.floor(s / AIR); gy * AIR < n; gy++) {
+    const key = `air ${gx},${gy}`; if (seeded(key, 1) > 0.6) continue;
+    for (let k = 0; k < 8; k++) {
+      const p: P2 = [(gx + seeded(key, 10 + k)) * AIR, (gy + seeded(key, 20 + k)) * AIR], at = fromLocal(...p);
+      if (!t.wet(...at) || t.shoreDistance(...at) < 6) continue;
+      for (let i = 0, count = 1 + Math.floor(seeded(key, 3) * 2.4); i < count; i++) put('air', 'gull_flying', [p[0] + i * 7, p[1] - i * 5], 0, 'air', 17 + seeded(key, 30 + i) * 9);
+      break;
+    }
+  }
 }
 
 const models = BORROWED.map(m => m.id), ex: CityLifeExtract = { version: 1, models, items: items.sort((a, b) => a.x - b.x || a.y - b.y).map(i => {

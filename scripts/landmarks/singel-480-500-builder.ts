@@ -161,7 +161,7 @@ export function buildSingel480500(_w: number, _d: number, b: BuildingTools) {
       ...cells([2.72, 4.56], 1.43, [pair(5.98, 8.08), pair(8.81, 10.55)], SASH(2, 2)), at(4.56, 1.37, [11.51, 12.73], SASH(2, 2)),
       at(2.72, 1.43, [11.21, 12.78], SASH(2, 2), {shutters: {c: C.stone, width: 0.62, rails: 2}}),
       at(2.96, 4.43, [3.13, 4.54], SASH(6, 2, {frame: C.wood})), at(1.32, 1.06, [0.06, 2.78], DOOR()),
-      at(2.96, 1.79, [0.25, 2.78], SHOP(2, [2.0], C.wood)), at(4.64, 1.06, [0.61, 2.78], SHOP(1, [1.6], C.wood)),
+      retailBay(2.96, 1.79, [0.25, 2.78], {signs: {main: {y0: 2.83, y1: 3.1, outM: 0.1}}}), at(4.64, 1.06, [0.61, 2.78], SHOP(1, [1.6], C.wood)),
     ],
     shell: {ridge: 16.3, rear: 10},
     gable: {axis: 2.77, neckHalf: 1.17, shoulderY: 13.85, footY: 13.35, clawTopY: 15.7, corniceY: 16.45, corniceH: 0.24, corniceHalf: 1.42, apexY: 17.3, hoist: 15.95,

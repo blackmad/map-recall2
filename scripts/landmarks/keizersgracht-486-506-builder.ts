@@ -55,7 +55,7 @@ export function buildKeizersgracht486506(_w: number, _d: number, b: BuildingTool
     const u = photoGrid(-0.1, 0.25), d = photoGrid(-0.1, -0.5), x = u.s(2.68), w502 = [u.p(4.0, 5.85), u.p(7.1, 9.0)] as [number, number][];
     houses.push({k: 2, tag: 'w01-44', at: line([-0.71, -8.87], [-4.41, -12.39]), wall: C.black, pui: [3.7, C.dark],
       wins: [...cells(u.ss(1.1, 4.2), 0.72, w502, SASH(2, 4, {bar: 0.03})), ...cells([x], 1.35, w502, SASH(4, 4, {bar: 0.03})),
-        at(d.s(1.3), 0.95, d.p(0.62, 3.6), DOOR(1.6)), at(d.s(3.6), 2.95, d.p(1.0, 3.6), SHOP(4))],
+        at(d.s(1.3), 0.95, d.p(0.62, 3.6), DOOR(1.6)), retailBay(d.s(3.6), 2.95, d.p(1.0, 3.6), {signs: {}})],
       shell: {ridge: 14.4, rear: 11},
       gable: {axis: x, neckHalf: 0.5, shoulderY: 10.95, footY: 10.6, clawTopY: 11, corniceY: 14, corniceH: 0.2, corniceHalf: 0.6, apexY: 15, crown: 'triangle', hoist: 13.0,
         step: {steps: [[2.5, 10.95], [2.0, 12.0], [1.5, 13.1], [1.0, 14.15], [0.48, 14.95]], lights: [{s: x, w: 0.72, y: [10.85, 12.15]}]}},

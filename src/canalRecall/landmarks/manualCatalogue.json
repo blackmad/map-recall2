@@ -10053,6 +10053,26 @@
       "northOffsetDegrees": 0,
       "source": "Full shared BAG host 0363100012136881; all native LoD2.2 roof patches and walls, registered to current BAG boundary."
     },
+    "materialOverrides": {
+      "greyBrick": "#57544f",
+      "copper": "#4a525c",
+      "brick": "#a0654b",
+      "red": "#8a4b49",
+      "concrete": "#7d8081",
+      "bronze": "#6a5c54",
+      "glass": "#5b7687",
+      "canopyGlass": "#dfe4dc",
+      "frame": "#d9dad5",
+      "white": "#f1f0ea",
+      "dark": "#26282b",
+      "blue": "#5c9ac0",
+      "ochre": "#e0b848",
+      "pink": "#c4453c",
+      "green": "#4e8a5c",
+      "gold": "#efeadb",
+      "stone": "#b6babb",
+      "sandstone": "#ab977b"
+    },
     "attribution": {
       "title": "Monk Amsterdam shared industrial host",
       "author": "Map Recall",
@@ -447470,6 +447490,487 @@
           [
             4.9080036,
             52.3966461
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "gunters-meuser",
+    "name": "Gunters & Meuser",
+    "modelUrl": "./models/gunters-meuser.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012172993"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88450218,
+        52.37688685
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 20.7,
+      "widthMetres": 17.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.88450218,
+        52.37688685
+      ],
+      "northOffsetDegrees": -0.399,
+      "source": "Vertex average of the BAG 0363100012172993 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 1.15 m NAP (scripts/landmarks/gunters-meuser-footprints.json). Pavement and roof from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas of 16 June 2025 (CC BY 4.0), listed in scripts/landmarks/gunters-meuser-inventory.json. Moved 0.3 m north-east, on to the outline the game's own neighbours were cut from, so no slit opens beside them. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 16.3,
+    "bagYear": 1918,
+    "materialOverrides": {
+      "brick": "#524745",
+      "greyBrick": "#433a38",
+      "frame": "#e6e8e4",
+      "stone": "#e9ebe7",
+      "slate": "#23272a",
+      "concrete": "#8c8d8b",
+      "sandstone": "#d6dde0",
+      "bronze": "#1c1f20",
+      "ochre": "#7d8083",
+      "copper": "#3f3534",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Gunters & Meuser, Egelantiersgracht 2-6 (1917)",
+      "author": "Map Recall",
+      "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518321",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the ironmongers' shop in Amsterdam School brick with its pointed windows, loading doors, iron rods and names in bent iron, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8845593,
+            52.37695944
+          ],
+          [
+            4.8845525,
+            52.37695801
+          ],
+          [
+            4.88446309,
+            52.37693903
+          ],
+          [
+            4.88446956,
+            52.3769276
+          ],
+          [
+            4.88444811,
+            52.37691998
+          ],
+          [
+            4.88438201,
+            52.37690517
+          ],
+          [
+            4.88441092,
+            52.37685415
+          ],
+          [
+            4.8844571,
+            52.37677267
+          ],
+          [
+            4.88460589,
+            52.37680251
+          ],
+          [
+            4.88464392,
+            52.37681014
+          ],
+          [
+            4.8845593,
+            52.37695944
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "kloveniersburgwal-105-115",
+    "name": "Kloveniersburgwal 105-115",
+    "modelUrl": "./models/kloveniersburgwal-105-115.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012177858",
+      "NL.IMBAG.Pand.0363100012177826",
+      "NL.IMBAG.Pand.0363100012177857",
+      "NL.IMBAG.Pand.0363100012177856",
+      "NL.IMBAG.Pand.0363100012171161",
+      "NL.IMBAG.Pand.0363100012171160"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89711063,
+        52.36872796
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 44.2,
+      "widthMetres": 36.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.89711063,
+        52.36872796
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012177858 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.6,
+    "galleryView": {
+      "yawDeg": 300,
+      "pitchDeg": 10
+    },
+    "bagYear": 1698,
+    "materialOverrides": {
+      "stone": "#ece8dc",
+      "concrete": "#96938c",
+      "frame": "#ece9e0",
+      "dark": "#2a2f2b",
+      "slate": "#4f4a4a",
+      "iron": "#2c2f30",
+      "glass": "#54666f",
+      "brick": "#68504a",
+      "sandstone": "#e4e2d8",
+      "bronze": "#564239",
+      "greyBrick": "#574a42",
+      "pink": "#464240",
+      "ochre": "#ddd7c4",
+      "blue": "#83868c",
+      "red": "#5e1a1c",
+      "green": "#2b2e2a",
+      "gold": "#b8923f"
+    },
+    "attribution": {
+      "title": "Kloveniersburgwal 105-115",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+    },
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8972275,
+              52.3687343
+            ],
+            [
+              4.8971905,
+              52.3687467
+            ],
+            [
+              4.8970582,
+              52.368791
+            ],
+            [
+              4.8970577,
+              52.3687907
+            ],
+            [
+              4.897012,
+              52.3687432
+            ],
+            [
+              4.8970044,
+              52.3687352
+            ],
+            [
+              4.896997,
+              52.3687275
+            ],
+            [
+              4.8969941,
+              52.3687245
+            ],
+            [
+              4.8969934,
+              52.3687237
+            ],
+            [
+              4.8972049,
+              52.3686581
+            ],
+            [
+              4.8972114,
+              52.368656
+            ],
+            [
+              4.8972464,
+              52.3686959
+            ],
+            [
+              4.8972055,
+              52.3687091
+            ],
+            [
+              4.8972275,
+              52.3687343
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8971166,
+              52.3688541
+            ],
+            [
+              4.897116,
+              52.3688536
+            ],
+            [
+              4.897109,
+              52.368846
+            ],
+            [
+              4.8970809,
+              52.3688154
+            ],
+            [
+              4.8970767,
+              52.3688109
+            ],
+            [
+              4.8970586,
+              52.3687914
+            ],
+            [
+              4.8970582,
+              52.368791
+            ],
+            [
+              4.8971905,
+              52.3687467
+            ],
+            [
+              4.8972159,
+              52.3687756
+            ],
+            [
+              4.8972932,
+              52.3687501
+            ],
+            [
+              4.8973234,
+              52.3687844
+            ],
+            [
+              4.8971166,
+              52.3688541
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8969934,
+              52.3687237
+            ],
+            [
+              4.8969907,
+              52.3687208
+            ],
+            [
+              4.8969805,
+              52.36871
+            ],
+            [
+              4.8969726,
+              52.3687016
+            ],
+            [
+              4.8969647,
+              52.3686932
+            ],
+            [
+              4.8969487,
+              52.3686762
+            ],
+            [
+              4.8969483,
+              52.3686757
+            ],
+            [
+              4.8971621,
+              52.3686131
+            ],
+            [
+              4.8972049,
+              52.3686581
+            ],
+            [
+              4.8969934,
+              52.3687237
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8973586,
+              52.36861
+            ],
+            [
+              4.8972114,
+              52.368656
+            ],
+            [
+              4.8972049,
+              52.3686581
+            ],
+            [
+              4.8971621,
+              52.3686131
+            ],
+            [
+              4.8969483,
+              52.3686757
+            ],
+            [
+              4.8969079,
+              52.3686314
+            ],
+            [
+              4.8969058,
+              52.3686291
+            ],
+            [
+              4.8972795,
+              52.3685213
+            ],
+            [
+              4.8973247,
+              52.3685687
+            ],
+            [
+              4.8973586,
+              52.36861
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8969058,
+              52.3686291
+            ],
+            [
+              4.8969049,
+              52.3686281
+            ],
+            [
+              4.8968955,
+              52.3686177
+            ],
+            [
+              4.896888,
+              52.3686096
+            ],
+            [
+              4.8968802,
+              52.368601
+            ],
+            [
+              4.896867,
+              52.3685865
+            ],
+            [
+              4.8968679,
+              52.3685862
+            ],
+            [
+              4.896867,
+              52.3685852
+            ],
+            [
+              4.8968662,
+              52.3685855
+            ],
+            [
+              4.8968657,
+              52.368585
+            ],
+            [
+              4.8971812,
+              52.3684934
+            ],
+            [
+              4.8972126,
+              52.3684844
+            ],
+            [
+              4.8972462,
+              52.3684747
+            ],
+            [
+              4.8972599,
+              52.3684904
+            ],
+            [
+              4.8972524,
+              52.3684928
+            ],
+            [
+              4.8972795,
+              52.3685213
+            ],
+            [
+              4.8969058,
+              52.3686291
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8968657,
+              52.368585
+            ],
+            [
+              4.8968321,
+              52.3685503
+            ],
+            [
+              4.8968276,
+              52.3685456
+            ],
+            [
+              4.8968271,
+              52.368545
+            ],
+            [
+              4.8970582,
+              52.3684817
+            ],
+            [
+              4.8971134,
+              52.3684665
+            ],
+            [
+              4.8971484,
+              52.3684568
+            ],
+            [
+              4.8971812,
+              52.3684934
+            ],
+            [
+              4.8968657,
+              52.368585
+            ]
           ]
         ]
       ]

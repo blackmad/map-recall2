@@ -1,0 +1,52 @@
+// The live site's routing and cache lifetimes. From 13 to 25 December 2026 the site went out with neither: its rules had stood in
+// firebase.json and left with the old host, and no check read what the build writes.
+//   npm run test:stamps
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+function build(extra: string[] = []): { headers: Map<string, string[]>; redirects: string[] } {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-site-')), src = path.join(dir, 'src'), out = path.join(dir, 'out');
+  for (const f of ['index.html', 'ride.html', 'quiz/index.html', 'quiz/assets/a.js', 'js/engine.bundle.js', 'js/engine-h0123456789.bundle.js', 'css/enamel-h0123456789.css', 'models/valley.glb', ...extra]) {
+    fs.mkdirSync(path.dirname(path.join(src, f)), { recursive: true });
+    fs.writeFileSync(path.join(src, f), 'x');
+  }
+  execFileSync(process.execPath, ['scripts/hosting/build-pages-site.mjs', `--src=${src}`, `--out=${out}`], { stdio: 'ignore' });
+  const headers = new Map<string, string[]>();
+  let at = '';
+  for (const line of fs.readFileSync(path.join(out, '_headers'), 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    if (!line.startsWith(' ')) headers.set(at = line, headers.get(line) ?? []);
+    else headers.get(at)!.push(line.trim());
+  }
+  const redirects = fs.readFileSync(path.join(out, '_redirects'), 'utf8').trim().split('\n');
+  fs.rmSync(dir, { recursive: true, force: true });
+  return { headers, redirects };
+}
+
+test('scripts and styles named after their content are kept for a year, plain names are not', () => {
+  const { headers } = build();
+  for (const p of ['/js/engine-h0123456789.bundle.js', '/css/enamel-h0123456789.css', '/quiz/assets/*']) assert.match(String(headers.get(p)), /max-age=31536000, immutable/, p);
+  assert.equal([...headers.keys()].some(k => k === '/js/engine.bundle.js' || k === '/js/*'), false);
+});
+
+test('models and map data are kept for minutes, and models go out compressed', () => {
+  const { headers } = build();
+  for (const p of ['/models/*', '/data/*', '/room-kit/*']) assert.match(String(headers.get(p)), /max-age=600/, p);
+  assert.match(String(headers.get('/*.glb')), /x-protobuf/);
+});
+
+test('/progress and the quiz pages reach the quiz app, and its own files are served as files', () => {
+  const { redirects } = build();
+  assert.ok(redirects.includes('/progress /quiz/ 200'));
+  assert.ok(redirects.indexOf('/quiz/assets/* /quiz/assets/:splat 200') < redirects.indexOf('/quiz/* /quiz/ 200') && redirects.includes('/quiz/assets/* /quiz/assets/:splat 200'));
+});
+
+test('never more header rules than the host reads', () => {
+  const { headers } = build(Array.from({ length: 140 }, (_, i) => `js/x${i}-h0123456789.js`));
+  assert.equal(headers.size, 100);
+  assert.ok(headers.has('/*.glb') && headers.has('/models/*'));
+});
