@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-zuid-4",
+ "pand": "0363100012153733",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-zuid-4-brief.md",
+ "signature": [
+  "raised-flaps",
+  "round-window",
+  "white-verges"
+ ],
+ "walls": [
+  {
+   "tag": "w01-95",
+   "bearing": 95,
+   "lengthM": 9.9,
+   "centre": [
+    4.9380545,
+    52.3911125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00697",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-95",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 9.7,
+   "centre": [
+    4.9379225,
+    52.3911215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00708",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-276",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-7",
+   "bearing": 7,
+   "lengthM": 9.1,
+   "centre": [
+    4.9379955,
+    52.3911635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_03331",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "raised-flaps",
+     "kind": "other",
+     "where": "grey boarded barn with two rows of raised flaps",
+     "approxSizeM": [
+      11.3,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "mansard() and extrude"
+    },
+    {
+     "id": "round-window",
+     "kind": "other",
+     "where": "round window with a pale ring and an arrow on the ridge",
+     "approxSizeM": [
+      1.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "ring of twelve boxes"
+    },
+    {
+     "id": "white-verges",
+     "kind": "other",
+     "where": "dark brick house with white verges and finials",
+     "approxSizeM": [
+      9.5,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "pitched() and extrude"
+    }
+   ]
+  },
+  {
+   "tag": "w04-187",
+   "bearing": 187,
+   "lengthM": 9.1,
+   "centre": [
+    4.937982,
+    52.391073
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000354_pano_0006_000361",
+   "capturedAt": "2017-07-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-187",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_03331",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

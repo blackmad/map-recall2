@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-320-332",
+ "pand": "0363100012153574",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-box-bays",
+  "brick-towers",
+  "white-stone-blocks",
+  "stair-porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 160,
+   "lengthM": 40.5,
+   "centre": [
+    4.8668804,
+    52.3607378
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00133",
+   "capturedAt": "2025-07-31T07:50:42Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "chalet gables from side to side on timber arches with white boards",
+     "approxSizeM": [
+      5.6,
+      4.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00133",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-box-bays",
+     "kind": "other",
+     "where": "white wooden box bays over two floors with a balcony on top",
+     "approxSizeM": [
+      1.5,
+      6.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00133",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-towers",
+     "kind": "other",
+     "where": "small brick towers with a row of openings over one of the bays",
+     "approxSizeM": [
+      2.3,
+      3.3
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00133",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00133",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-porches",
+     "kind": "other",
+     "where": "open stairs to the homes above behind a brick arch",
+     "approxSizeM": [
+      1.3,
+      4.4
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00133",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

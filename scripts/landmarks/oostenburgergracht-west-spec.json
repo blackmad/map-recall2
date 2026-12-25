@@ -1,0 +1,37 @@
+{
+ "id": "oostenburgergracht-west",
+ "name": "Oostenburgergracht: old houses, west part",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": 210,
+  "pitchDeg": 12
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012170321 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012170321, 0363100012170327, 0363100012180536, 0363100012180533, 0363100012180534, 0363100012180535, 0363100012180537 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#66554b",
+  "stone": "#e2dccd",
+  "sandstone": "#a8a294",
+  "bronze": "#2f302f",
+  "frame": "#ebe6da",
+  "slate": "#6d6b67",
+  "copper": "#7a5145",
+  "glass": "#647a84",
+  "greyBrick": "#44454a",
+  "red": "#7a5a4c",
+  "ochre": "#b9a888",
+  "blue": "#3f4a63",
+  "green": "#355a40"
+ },
+ "attribution": {
+  "title": "Oostenburgergracht: old houses, west part",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  120
+ ]
+}

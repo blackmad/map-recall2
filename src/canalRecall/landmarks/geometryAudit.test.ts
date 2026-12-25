@@ -1025,3 +1025,19 @@ test('within-walls: an open retail bay lining (material retailBay) never hosts a
   assert.equal(r.judged, 0, 'nothing but the lining is in reach: no host');
   assert.deepEqual(r.failing, []);
 });
+
+test('a window set into a thin wall is read from the street, not against the back of that wall (Museum Van Loon)', () => {
+  const s = fixtureSoup('set-in-thin-wall-van-loon.json');
+  assert.deepEqual(auditOpenings(s).issues.filter(i => i.kind === 'buried'), [], s.note);
+  // with the hole bricked up again the pane behind it is sunk
+  const m = s.materials.findIndex(x => x.name === 'brick'), b = s.positions.length / 3;
+  s.positions = [...s.positions, -6.2, 11.2, 11.5, -4.5, 11.2, 11.5, -4.5, 14, 11.5, -6.2, 14, 11.5];
+  s.indices = [...s.indices, b, b + 1, b + 2, b, b + 2, b + 3]; s.triMaterial = [...s.triMaterial, m, m];
+  assert.equal(auditOpenings(s).issues.filter(i => i.kind === 'buried' && Math.abs(i.centre[0] + 5.36) < 0.1).length, 1);
+});
+
+test('within-walls: the jamb board of a deep frame is judged facing as its pane, not on the reveals beside it (Huis met de Kabouters)', () => {
+  const s = fixtureSoup('set-in-jamb-board-kabouters.json'), r = openingsWithinWalls(s);
+  assert.deepEqual(r.failing, [], s.note);
+  assert.ok(r.judged >= 3, `the crop's openings are judged (${r.judged})`);
+});

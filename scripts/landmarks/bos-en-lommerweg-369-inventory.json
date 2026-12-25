@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerweg-369",
+ "pand": "0363100012130909",
+ "brief": "scripts/landmarks/bos-en-lommerweg-369-brief.md",
+ "signature": [
+  "strips",
+  "tree",
+  "balconies",
+  "yellow-stairs",
+  "blocks-s"
+ ],
+ "walls": [
+  {
+   "tag": "w01-15",
+   "bearing": 15,
+   "lengthM": 103.36,
+   "centre": [
+    4.83982,
+    52.37835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01443",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall",
+     "kind": "window-shape",
+     "where": "three floors of tall windows of two lights in white frames with a deeper head",
+     "approxSizeM": [
+      2.3,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01443",
+     "how": "stack()"
+    },
+    {
+     "id": "strips",
+     "kind": "window-shape",
+     "where": "strips of six panes in two halves before the stairs",
+     "approxSizeM": [
+      6.75,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01443",
+     "how": "stack()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "white eave half a metre out, hoisting beams under it",
+     "approxSizeM": [
+      104,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01443",
+     "how": "buildRow()"
+    },
+    {
+     "id": "band",
+     "kind": "other",
+     "where": "white band between the shops and the homes",
+     "approxSizeM": [
+      104,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01443",
+     "how": "buildRow()"
+    },
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "ten shopfronts between dark piers",
+     "approxSizeM": [
+      102,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01443",
+     "how": "live bays"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "striped awnings of the supermarket",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_01446",
+     "skip": {
+      "reason": "temporary",
+      "note": "the live shop has its own"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-285",
+   "bearing": 285,
+   "lengthM": 15.95,
+   "centre": [
+    4.83906,
+    52.3784
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_10-16-10_00757",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w",
+     "kind": "window-shape",
+     "where": "two stacks of tall windows and a strip between them",
+     "approxSizeM": [
+      12.5,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00757",
+     "how": "stack()"
+    },
+    {
+     "id": "blocks-w",
+     "kind": "other",
+     "where": "small strips of glass blocks in the dark brick",
+     "approxSizeM": [
+      0.95,
+      0.38
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00757",
+     "how": "blocks()"
+    },
+    {
+     "id": "tree",
+     "kind": "other",
+     "where": "a tree painted up the south-west corner",
+     "approxSizeM": [
+      3.9,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00758",
+     "how": "flat brown and mint shapes"
+    },
+    {
+     "id": "murals",
+     "kind": "other",
+     "where": "a painted girl, a stone lion among shrubs",
+     "approxSizeM": [
+      1.2,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-02_10-16-10_00757",
+     "skip": {
+      "reason": "temporary",
+      "note": "street art and garden"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-195",
+   "bearing": 195,
+   "lengthM": 103.36,
+   "centre": [
+    4.83976,
+    52.37821
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_10-16-10_00864",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "two floors of small concrete balconies with a dark panel, white doors behind",
+     "approxSizeM": [
+      1.66,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00864",
+     "how": "porch()"
+    },
+    {
+     "id": "stair-windows",
+     "kind": "window-shape",
+     "where": "narrow stair windows between two white rainwater pipes",
+     "approxSizeM": [
+      0.66,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00864",
+     "how": "homes()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "terrace of the homes on the low shop backs behind an iron railing",
+     "approxSizeM": [
+      95,
+      0.92
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00864",
+     "how": "rail()"
+    },
+    {
+     "id": "yellow-stairs",
+     "kind": "other",
+     "where": "outside stairs in a coat of yellow metal strips, a landing that swings out of the wall",
+     "approxSizeM": [
+      6.1,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00864",
+     "how": "stairs()"
+    },
+    {
+     "id": "open-stairs",
+     "kind": "other",
+     "where": "stairs behind three open holes with a railing",
+     "approxSizeM": [
+      2.15,
+      2.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00870",
+     "how": "extras"
+    },
+    {
+     "id": "blocks-s",
+     "kind": "other",
+     "where": "glass block strips and white doors between white posts",
+     "approxSizeM": [
+      0.95,
+      0.38
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_10-16-10_00864",
+     "how": "blocks()"
+    },
+    {
+     "id": "bikes",
+     "kind": "other",
+     "where": "bicycles, scooters and carts",
+     "approxSizeM": [
+      60,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-02_10-16-10_00866",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  }
+ ]
+}

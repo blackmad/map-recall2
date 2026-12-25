@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-263-271",
+ "pand": "0363100012167066",
+ "brief": "scripts/landmarks/admiraal-west-builder.ts",
+ "signature": [
+  "brick-top-floor",
+  "ochre-house",
+  "small-attic-windows",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 65,
+   "lengthM": 32.5,
+   "centre": [
+    4.8568145,
+    52.3787826
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_49_44_00469",
+   "capturedAt": "2025-09-25T12:04:29Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-top-floor",
+     "kind": "other",
+     "where": "top floor half brick front, half roof",
+     "approxSizeM": [
+      3.6,
+      3.2
+     ],
+     "seenIn": "2025_09_25_11_49_44_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "ochre-house",
+     "kind": "other",
+     "where": "ochre brick house with a white box window",
+     "approxSizeM": [
+      6.5,
+      16
+     ],
+     "seenIn": "2025_09_25_11_49_44_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "small-attic-windows",
+     "kind": "other",
+     "where": "small windows under a deep gutter beside the taller brick half",
+     "approxSizeM": [
+      1.0,
+      1.2
+     ],
+     "seenIn": "2025_09_25_11_49_44_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_09_25_11_49_44_00469",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_25_11_49_44_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-5",
+ "pand": "0363100012153616",
+ "brief": "scripts/landmarks/schellingwouderdijk-5-brief.md",
+ "signature": [
+  "red-fronts",
+  "scrolled-dormers",
+  "black-shutters",
+  "white-verges"
+ ],
+ "walls": [
+  {
+   "tag": "w01-297",
+   "bearing": 297,
+   "lengthM": 9.1,
+   "centre": [
+    4.9573865,
+    52.3861575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00170",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-297",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-116",
+   "bearing": 116,
+   "lengthM": 8.8,
+   "centre": [
+    4.957491,
+    52.3861285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00160",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-116",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-205",
+   "bearing": 205,
+   "lengthM": 7.9,
+   "centre": [
+    4.9574095,
+    52.386106
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00164",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-fronts",
+     "kind": "other",
+     "where": "two red-painted fronts",
+     "approxSizeM": [
+      12.7,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "row()"
+    },
+    {
+     "id": "scrolled-dormers",
+     "kind": "other",
+     "where": "terrace with three scrolled dormers under a shallow point",
+     "approxSizeM": [
+      15.2,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "row() and extrudes"
+    },
+    {
+     "id": "black-shutters",
+     "kind": "other",
+     "where": "black shutters at the first house",
+     "approxSizeM": [
+      0.55,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "slabs"
+    },
+    {
+     "id": "white-verges",
+     "kind": "other",
+     "where": "white house with long low windows and verge boards",
+     "approxSizeM": [
+      7.9,
+      7.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00164",
+     "how": "row() and verges()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-26",
+   "bearing": 26,
+   "lengthM": 7.8,
+   "centre": [
+    4.9574675,
+    52.386179
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

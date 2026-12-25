@@ -28,14 +28,14 @@
      ]
     },
     {
-     "label": "Eerste Openluchtschool voor het Gezonde Kind",
-     "lat": 52.34795184,
-     "lng": 4.87442135,
+     "label": "Beethovenstraat 105-119",
+     "lat": 52.34539714,
+     "lng": 4.876994,
      "view": "chase",
      "at": [
-      4.873707,
-      52.34738,
-      37
+      4.876589,
+      52.344737,
+      21
      ]
     },
     {
@@ -223,36 +223,36 @@
    "name": "Chassébuurt",
    "shots": [
     {
-     "label": "Chassékerk",
-     "lat": 52.36991537440989,
-     "lng": 4.861807535807428,
+     "label": "Admiraal de Ruijterweg 111-125",
+     "lat": 52.37258844,
+     "lng": 4.85891356,
      "view": "chase",
      "at": [
-      4.862409,
-      52.369247,
-      331
+      4.860095,
+      52.372241,
+      296
      ]
     },
     {
-     "label": "Geuzenhof, Geuzenkade 54-81",
-     "lat": 52.37361993,
-     "lng": 4.86401371,
+     "label": "Admiraal de Ruijterweg 134-146",
+     "lat": 52.37356622,
+     "lng": 4.85917805,
      "view": "chase",
      "at": [
-      4.864412,
-      52.374577,
-      194
+      4.859279,
+      52.372831,
+      355
      ]
     },
     {
-     "label": "Het Sieraad (Postjesweg 1)",
-     "lat": 52.36435128,
-     "lng": 4.85879033,
+     "label": "Admiraal de Ruijterweg 29-43",
+     "lat": 52.37075214,
+     "lng": 4.86296537,
      "view": "chase",
      "at": [
-      4.860126,
-      52.364575,
-      255
+      4.863378,
+      52.37017,
+      337
      ]
     },
     {
@@ -273,6 +273,17 @@
    "name": "Czaar Peterbuurt",
    "shots": [
     {
+     "label": "Oostenburgergracht: corner flats of 1986",
+     "lat": 52.3679207,
+     "lng": 4.92538137,
+     "view": "chase",
+     "at": [
+      4.925514,
+      52.367439,
+      350
+     ]
+    },
+    {
      "label": "Blankenstraat 15",
      "lat": 52.3685032489126,
      "lng": 4.927350617366918,
@@ -281,17 +292,6 @@
       4.927757,
       52.367543,
       346
-     ]
-    },
-    {
-     "label": "Dageraadsbrug",
-     "lat": 52.367299,
-     "lng": 4.925514,
-     "view": "chase",
-     "at": [
-      4.92569,
-      52.367642,
-      197
      ]
     },
     {
@@ -345,14 +345,14 @@
      ]
     },
     {
-     "label": "De Liefde (Da Costakade 49-85)",
-     "lat": 52.37180352,
-     "lng": 4.87161318,
+     "label": "Da Costakade 53-65",
+     "lat": 52.37117112,
+     "lng": 4.87259162,
      "view": "chase",
      "at": [
-      4.873192,
-      52.371576,
-      283
+      4.871776,
+      52.371245,
+      98
      ]
     },
     {
@@ -384,25 +384,25 @@
      ]
     },
     {
-     "label": "Chassékerk",
-     "lat": 52.36991537440989,
-     "lng": 4.861807535807428,
+     "label": "Admiraal de Ruijterweg 111-125",
+     "lat": 52.37258844,
+     "lng": 4.85891356,
      "view": "chase",
      "at": [
-      4.862409,
-      52.369247,
-      331
+      4.860095,
+      52.372241,
+      296
      ]
     },
     {
-     "label": "Geuzenhof, Geuzenkade 54-81",
-     "lat": 52.37361993,
-     "lng": 4.86401371,
+     "label": "Admiraal de Ruijterweg 134-146",
+     "lat": 52.37356622,
+     "lng": 4.85917805,
      "view": "chase",
      "at": [
-      4.864412,
-      52.374577,
-      194
+      4.859279,
+      52.372831,
+      355
      ]
     },
     {
@@ -779,14 +779,14 @@
      ]
     },
     {
-     "label": "Overtoom 120",
-     "lat": 52.36302655,
-     "lng": 4.87448552,
+     "label": "Oud-West",
+     "lat": 52.363948,
+     "lng": 4.87397271,
      "view": "chase",
      "at": [
-      4.875647,
-      52.362782,
-      289
+      4.873254,
+      52.364456,
+      139
      ]
     },
     {
@@ -1235,6 +1235,17 @@
    "name": "Kattenburg",
    "shots": [
     {
+     "label": "Centre",
+     "lat": 52.37095319,
+     "lng": 4.91636311,
+     "view": "chase",
+     "at": [
+      4.915926,
+      52.370753,
+      53
+     ]
+    },
+    {
      "label": "Kattenburgerstraat 206-266, Amsterdam (Kattenburg)",
      "lat": 52.3731244,
      "lng": 4.9199042,
@@ -1363,14 +1374,14 @@
      ]
     },
     {
-     "label": "Beest Boulders Amsterdam",
-     "lat": 52.382092992601216,
-     "lng": 4.8590257886306105,
+     "label": "Admiraal de Ruijterweg 167-177",
+     "lat": 52.37490818,
+     "lng": 4.85820006,
      "view": "chase",
      "at": [
-      4.857396,
-      52.382265,
-      100
+      4.858774,
+      52.374439,
+      323
      ]
     },
     {
@@ -2136,14 +2147,14 @@
      ]
     },
     {
-     "label": "Wonderkamer, former Cornelisschool (Kanaalstraat 149)",
-     "lat": 52.36121017,
-     "lng": 4.86000512,
+     "label": "Overtoom 390-398",
+     "lat": 52.3604257,
+     "lng": 4.86525694,
      "view": "chase",
      "at": [
-      4.860572,
-      52.361466,
-      234
+      4.865097,
+      52.360875,
+      168
      ]
     },
     {
@@ -2191,9 +2202,9 @@
      "lng": 4.911038960823893,
      "view": "chase",
      "at": [
-      4.911697,
-      52.366345,
-      272
+      4.911747,
+      52.366444,
+      259
      ]
     },
     {
@@ -2225,25 +2236,25 @@
      ]
     },
     {
-     "label": "Park Kiosk BEA",
-     "lat": 52.3435695,
-     "lng": 4.8841794,
+     "label": "Beethovenstraat",
+     "lat": 52.34417379,
+     "lng": 4.87732211,
      "view": "chase",
      "at": [
-      4.884709,
-      52.343594,
-      266
+      4.876604,
+      52.344905,
+      149
      ]
     },
     {
-     "label": "Parnassustoren (Gebouw Parnas)",
-     "lat": 52.34313439,
-     "lng": 4.86806412,
+     "label": "Beethovenstraat",
+     "lat": 52.34276294,
+     "lng": 4.8774008,
      "view": "chase",
      "at": [
-      4.868148,
-      52.344124,
-      183
+      4.876626,
+      52.342535,
+      64
      ]
     },
     {
@@ -2325,6 +2336,17 @@
      ]
     },
     {
+     "label": "Houthavens",
+     "lat": 52.39267672,
+     "lng": 4.87853548,
+     "view": "chase",
+     "at": [
+      4.878086,
+      52.39339,
+      159
+     ]
+    },
+    {
      "label": "Revaleiland 121-286 housing block",
      "lat": 52.3936686,
      "lng": 4.88035597,
@@ -2333,17 +2355,6 @@
       4.881893,
       52.393412,
       285
-     ]
-    },
-    {
-     "label": "Revaleiland 58, Houthavens",
-     "lat": 52.3929639,
-     "lng": 4.8789651,
-     "view": "chase",
-     "at": [
-      4.877741,
-      52.393641,
-      132
      ]
     },
     {
@@ -2731,6 +2742,17 @@
      ]
     },
     {
+     "label": "Mary van der Sluisstraat: flats of 2016, south",
+     "lat": 52.37486785,
+     "lng": 4.96387216,
+     "view": "chase",
+     "at": [
+      4.962678,
+      52.374645,
+      73
+     ]
+    },
+    {
      "label": "Nida Senffstraat 5-201 / Mary van der Sluisstraat, Zeeburgereiland",
      "lat": 52.3731049,
      "lng": 4.9642129,
@@ -2739,17 +2761,6 @@
       4.964663,
       52.372154,
       344
-     ]
-    },
-    {
-     "label": "Politiebureau Oost Zeeburg, Atje Keulen-Deelstrastraat 2, Amsterdam (IJburg/Zeeburgereiland)",
-     "lat": 52.3690872,
-     "lng": 4.9715896,
-     "view": "chase",
-     "at": [
-      4.971351,
-      52.368552,
-      15
      ]
     },
     {
@@ -2909,14 +2920,25 @@
      ]
     },
     {
-     "label": "Tuindorp Nieuwendam centre",
-     "lat": 52.39055069444444,
-     "lng": 4.943341627777778,
+     "label": "Nieuwendammerdijk: black gable and low white houses",
+     "lat": 52.38869635,
+     "lng": 4.94505026,
      "view": "chase",
      "at": [
-      4.943936,
-      52.390599,
-      262
+      4.945773,
+      52.389019,
+      234
+     ]
+    },
+    {
+     "label": "Nieuwendammerdijk: black gables under white boards",
+     "lat": 52.38712425,
+     "lng": 4.94729843,
+     "view": "chase",
+     "at": [
+      4.947448,
+      52.387549,
+      192
      ]
     },
     {

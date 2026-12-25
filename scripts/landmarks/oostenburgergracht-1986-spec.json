@@ -1,0 +1,33 @@
+{
+ "id": "oostenburgergracht-1986",
+ "name": "Oostenburgergracht: corner flats of 1986",
+ "heightMetres": 13,
+ "galleryView": {
+  "yawDeg": 210,
+  "pitchDeg": 12
+ },
+ "bagYear": 1986,
+ "surveyedSource": "BAG pand 0363100012169760 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012169760 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7c6a5d",
+  "stone": "#e2dccd",
+  "sandstone": "#a8a294",
+  "bronze": "#2f302f",
+  "frame": "#ebe6da",
+  "slate": "#6d6b67",
+  "copper": "#7a5145",
+  "glass": "#647a84",
+  "gold": "#d9ab45",
+  "green": "#4d6a52",
+  "blue": "#4a5f86",
+  "concrete": "#c9c4b8"
+ },
+ "attribution": {
+  "title": "Oostenburgergracht: corner flats of 1986",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

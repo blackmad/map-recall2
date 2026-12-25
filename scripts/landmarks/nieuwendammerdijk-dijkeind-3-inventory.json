@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dijkeind-3",
+ "pand": "0363100012156715",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dijkeind-3-brief.md",
+ "signature": [
+  "door-frames",
+  "two-colours",
+  "split-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-306",
+   "bearing": 306,
+   "lengthM": 11.5,
+   "centre": [
+    4.947913,
+    52.386757
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-214",
+   "bearing": 214,
+   "lengthM": 5.6,
+   "centre": [
+    4.947898,
+    52.386701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_13-13-47_00595",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "door-frames",
+     "kind": "other",
+     "where": "pair of 1956 with stone door frames",
+     "approxSizeM": [
+      12.5,
+      7.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00595",
+     "how": "pair1956()"
+    },
+    {
+     "id": "two-colours",
+     "kind": "other",
+     "where": "low pair, one half pink brick and one half slate-grey",
+     "approxSizeM": [
+      11.1,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00595",
+     "how": "two body() volumes under one roof"
+    },
+    {
+     "id": "split-dormer",
+     "kind": "other",
+     "where": "dormer half white and half green with brick between",
+     "approxSizeM": [
+      3,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00595",
+     "how": "tier and paint"
+    }
+   ]
+  },
+  {
+   "tag": "w03-33",
+   "bearing": 33,
+   "lengthM": 5.2,
+   "centre": [
+    4.947994,
+    52.3867865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

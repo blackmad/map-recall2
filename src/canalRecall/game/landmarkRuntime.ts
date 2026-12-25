@@ -38,6 +38,7 @@ import {
   advanceNotice,
   DEFAULT_NOTICE_CONFIG,
   openNotice,
+  LEAVE_METRES,
   type NoticeHold,
 } from './landmarkNotice';
 import {
@@ -53,7 +54,8 @@ import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
 import { buildRouteKnowledgeIndex, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
-import { canShowDriveByCard, canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
+import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
+import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
 import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
@@ -172,7 +174,8 @@ export class GameLandmarkRuntime {
       this._neighborhoodNoticeTimer = 0;
     }
     this._landmarkNotice = this._withRotatedFact(notice, streetEntry);
-    this._landmarkNoticeHold = hold;
+    this._landmarkNoticeHold = hold.kind === 'sticky' && source !== 'arrival' && this.player
+      ? { ...hold, leave: { from: { x: this.player.x, y: this.player.y }, radius: LEAVE_METRES * PIXELS_PER_METER } } : hold;
     this._landmarkNoticeSource = source;
     this._landmarkNoticeState = openNotice();
     if (source !== 'arrival') this._lastTriviaAt = this.raceTime;
@@ -755,9 +758,9 @@ export class GameLandmarkRuntime {
     // A modelled landmark in view may be asked about before its card opens
     // (landmarkQuestionRuntime.ts); the question then owns the slot.
     if (this._tryLandmarkQuestion()) return;
-    // Free Ride marks places and opens a card on a tap; nothing pops up by itself.
-    if (this.freeRide) return;
-    if (!canShowDriveByCard(this.viewport?.mode, this._teachingGate())) return;
+    // Free Ride asks nothing and tells the same facts (freeRideTrivia.ts).
+    const free = !!this.freeRide;
+    if (!mayOpenTriviaCard(free, this.viewport?.mode, this._teachingGate())) return;
     if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
     if (this._landmarkNotice && !mayReplaceNotice(
       this._landmarkNoticeSource ?? null, this._landmarkNoticeHold, this._landmarkNoticeState.elapsed)) return;
@@ -778,7 +781,7 @@ export class GameLandmarkRuntime {
       this._showLandmarkNotice(nearest, { kind: 'sticky' }, 'drive-by');
       this._lastDriveByAt = this.raceTime;
       this.vectorMap.setActiveLandmark(nearest);
-    }
+    } else if (free) this._freeRideStreetOrigin?.();
   }
 
   _neighborhoodAt(x: number, y: number): Neighborhood | null {
@@ -843,7 +846,9 @@ export class GameLandmarkRuntime {
     // (teachingPacer.foldedCardLine); a title alone read as "no info". Presentation only: the notice
     // keeps its full text for the expanded panel, and a card the rider
     // clicked open never folds (see teachingPacer.cardCollapsed).
-    const collapsed = cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
+    // On a phone a Free Ride card is folded from the start: a full one lies over the bike (freeRideTrivia.ts).
+    const slim = slimTriviaCard(!!this.freeRide, this.viewport?.mode, this._landmarkNoticeSource);
+    const collapsed = slim || cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
     // A short phone has no room under the bike for a photo and a body: the card is one row with the
     // Noticed pill beside the name (390×664, #292). Taller phones and desktop keep the full card.
     const shortPhone = this.viewport?.mode === 'compact' && (this.viewport?.height ?? Infinity) < 800 && !!this._landmarkCardAction();
@@ -863,7 +868,7 @@ export class GameLandmarkRuntime {
         label: [lm.type ? kindLabel(lm.type) : '', foreign].filter(Boolean).join('  ·  '),
         name: placeName(lm.name || ''), body, lines,
         photoUrl: hasImage && img ? img.currentSrc || img.src : '',
-        more: lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55 ? tr('card.more') : '',
+        more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? tr('card.more') : '',
         action, inline: shortPhone, stamped: false, opacity: noticeOpacity(alpha),
         place: this._noticePlace(),
       };

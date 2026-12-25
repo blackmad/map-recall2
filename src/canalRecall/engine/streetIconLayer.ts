@@ -1,18 +1,23 @@
-// Things of Amsterdam that are not buildings and stand in one known spot: the harbour cranes and the herring stalls
+// Things of Amsterdam that are not buildings and stand in one known spot: harbour cranes, herring stalls, cruise
+// moorings, rental sloops and the I amsterdam letters
 // (streetIcons/ has the shapes and the places). One mesh each, built when the rider first comes near and drawn only
 // within its range; a working crane has a second mesh that turns or runs on the frame's own clock, as the wind turbines'
 // rotors do (a still frame costs nothing and nothing asks for repaints).
 // The real playgrounds and children's farms (playPlaces/) stand here too, one mesh a part so each finds its own ground.
-// `?harbourCranes=0`, `?fishStalls=0` and `?playPlaces=0` leave any of them out.
+// `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`, `?cruiseMoorings=0`, `?rentalSloops=0` and `?cityLetters=0` leave each out.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
+import { CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty, type CruiseMooring, type Lettering, type MooringPart } from '../streetIcons/cruiseMooring';
+import { CITY_LETTERS, cityLetters } from '../streetIcons/cityLetters';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
 import { PLAY_PLACES } from '../playPlaces';
+import { SLOOP_SPOTS, sloopFleet } from '../streetIcons/rentalSloops';
 import { IconSoup, offsetFrom, yawOf, type IconArrays } from '../streetIcons/soup';
+import { paintMooringSigns, signUv } from './mooringSigns';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
-export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
+export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
 /** How often what is near reads its ground again, s. */
 const STAND_EVERY_S = 0.25;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -22,6 +27,9 @@ const on = (flag: string, env: string): boolean => {
 };
 export const harbourCranesOn = (): boolean => on('harbourCranes', 'HARBOUR_CRANES');
 export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
+export const cruiseMooringsOn = (): boolean => on('cruiseMoorings', 'CRUISE_MOORINGS');
+export const rentalSloopsOn = (): boolean => on('rentalSloops', 'RENTAL_SLOOPS');
+export const cityLettersOn = (): boolean => on('cityLetters', 'CITY_LETTERS');
 export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
@@ -30,16 +38,22 @@ export function stallFoot(s: FishStall): [number, number] {
   return offsetFrom(s.at[1], s.at[0], Math.sin(a) * d, Math.cos(a) * d);
 }
 
+/** A point in the boat's own frame: metres towards the bow, metres to starboard. */
+export function mooringPoint(m: CruiseMooring, along: number, starboard: number): [number, number] {
+  const a = m.bearing * Math.PI / 180, s = Math.sin(a), c = Math.cos(a);
+  return offsetFrom(m.at[1], m.at[0], along * s + starboard * c, along * c - starboard * s);
+}
+
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
-interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
 
 export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private unregister: (() => void) | null;
-  private icons: Icon[] = []; private material: any = null; private signs: any = null;
-  private suspended = false; private groundBase: GroundBase | null = null; private stoodAt = -Infinity;
+  private icons: Icon[] = []; private material: any = null; private signs: any = null; private glass: any = null; private readonly mooringSigns = new Map<string, any>();
+  private suspended = false; private groundBase: GroundBase | null = null; private waterBase: GroundBase | null = null; private stoodAt = -Infinity;
 
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
     const { THREE } = W().CanalRecallThree;
@@ -62,6 +76,16 @@ export class StreetIconLayer {
       id: s.id, at: s.at, foot: stallFoot(s), yaw: yawOf(s.bearing) - Math.PI / 2, range: STALL_RANGE_M, phase: 0, built: null,
       build: () => { const b = this.assemble(s.id, stallModel(s), null, null), sign = this.sign(s, i); if (sign) b.group.add(sign); return b; },
     }));
+    if (cruiseMooringsOn()) for (const m of CRUISE_MOORINGS) {
+      const add = (part: string, at: [number, number], foot: [number, number], model: () => MooringPart, afloat = false) => {
+        const id = `${m.id}/${part}`;
+        this.icons.push({ id, at, foot, yaw: yawOf(m.bearing), range: MOORING_RANGE_M, phase: 0, afloat, built: null, build: () => this.mooringPart(id, m, model()) });
+      };
+      const quay = mooringPoint(m, m.jetty.gate, m.jetty.quay + 1.2), booth = mooringPoint(m, ...m.booth);
+      add('boat', m.at, m.at, cruiseBoat, true); add('jetty', m.at, quay, () => cruiseJetty(m)); add('booth', booth, booth, cruiseBooth);
+    }
+    if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({ id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.assemble(s.id, sloopFleet(s), null, null) });
+    if (cityLettersOn()) this.icons.push({ id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null, build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null) });
     if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
       const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
       this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
@@ -74,14 +98,15 @@ export class StreetIconLayer {
     if (!this.icons.length) return [];
     return [...(fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []), ...(playPlacesOn() ? PLAY_PLACES.flatMap(p => p.pands) : [])];
   }
-  setGroundBase(fn: GroundBase | null): void { this.groundBase = fn; this.refreshGroundBases(); }
+  setGroundBase(fn: GroundBase | null, water: GroundBase | null = null): void { this.groundBase = fn; this.waterBase = water; this.refreshGroundBases(); }
   /** Stand every built icon on the ground known under it; one whose ground has not loaded keeps the height it had. */
   refreshGroundBases(): void { for (const i of this.icons) if (i.built) this.stand(i); }
   setSuspended(v: boolean): void { this.suspended = !!v; }
   remove(): void {
     this.unregister?.(); this.unregister = null;
     for (const i of this.icons) if (i.built) { this.scene.remove(i.built.group); i.built.group.traverse((o: any) => o.geometry?.dispose()); }
-    this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.material = this.signs = null;
+    this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.glass?.dispose(); for (const s of this.mooringSigns.values()) { s?.map?.dispose(); s?.dispose(); }
+    this.mooringSigns.clear(); this.material = this.signs = this.glass = null;
   }
 
   /** Show what is in range, building at most one model a frame, and move the working cranes. Returns how many show. */
@@ -114,8 +139,8 @@ export class StreetIconLayer {
     this.stand(i);
   }
   private stand(i: Icon): void {
-    const h = this.groundBase?.(i.foot);
-    if (h !== undefined && h !== null && Number.isFinite(h)) { i.built!.group.position.z = h + RIDE_BASE_LIFT_M; i.known = true; }
+    const h = (i.afloat ? this.waterBase : this.groundBase)?.(i.foot);
+    if (h !== undefined && h !== null && Number.isFinite(h)) { i.built!.group.position.z = h + (i.afloat ? 0 : RIDE_BASE_LIFT_M); i.known = true; }
   }
   private assemble(id: string, still: IconArrays, moving: IconArrays | null, motion: CraneMotion | null): Built {
     const { THREE } = W().CanalRecallThree;
@@ -158,5 +183,29 @@ export class StreetIconLayer {
     g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, v0, u, v0, u, v1, 0, v0, u, v1, 0, v1]), 2)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, this.signs); m.name = `street-icons/${s.id}/sign`; m.frustumCulled = false;
     return m;
+  }
+  private mooringPart(id: string, m: CruiseMooring, part: MooringPart): Built {
+    const { THREE } = W().CanalRecallThree, b = this.assemble(id, part.solid, null, null);
+    if (part.glass) {
+      this.glass ??= new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0, vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false });
+      const pane = this.assemble(`${id}/glass`, part.glass, null, null).group.children[0];
+      pane.material = this.glass; b.group.add(pane); b.triangles += part.glass.triangles;
+    }
+    const signs = this.lettering(id, m, part.lettering); if (signs) b.group.add(signs);
+    return b;
+  }
+  private lettering(id: string, m: CruiseMooring, faces: Lettering[]): any {
+    const { THREE } = W().CanalRecallThree, doc = W().document;
+    if (!doc?.createElement || !faces.length) return null;
+    if (!this.mooringSigns.has(m.operator)) {
+      const canvas = paintMooringSigns(doc, m.operator); if (!canvas) return null;
+      const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+      this.mooringSigns.set(m.operator, new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0 }));
+    }
+    const order = [0, 1, 2, 0, 2, 3], g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => order.flatMap(k => f.corners[k]))), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => { const uv = signUv(f.face); return order.flatMap(k => uv[k]); })), 2)); g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, this.mooringSigns.get(m.operator)); mesh.name = `street-icons/${id}/lettering`; mesh.frustumCulled = false;
+    return mesh;
   }
 }

@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-42-50",
+ "pand": "0363100012237236",
+ "brief": "scripts/landmarks/clercq-42-builder.ts",
+ "signature": [
+  "white-corner-house",
+  "round-arched-corner",
+  "pointed-gables",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 160,
+   "lengthM": 36.2,
+   "centre": [
+    4.8704817,
+    52.3710924
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_01034",
+   "capturedAt": "2025-07-03T11:36:33Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-corner-house",
+     "kind": "other",
+     "where": "painted white corner house with glass shop awning all round",
+     "approxSizeM": [
+      16,
+      16
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01034",
+     "plan": "modelled",
+     "how": "clercq-42-builder.ts"
+    },
+    {
+     "id": "round-arched-corner",
+     "kind": "other",
+     "where": "buff corner house with paired round-arched windows in dark frames",
+     "approxSizeM": [
+      8,
+      16
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01034",
+     "plan": "modelled",
+     "how": "clercq-42-builder.ts"
+    },
+    {
+     "id": "pointed-gables",
+     "kind": "other",
+     "where": "two brown houses with a gable each and three windows a storey",
+     "approxSizeM": [
+      5.9,
+      18
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01034",
+     "plan": "modelled",
+     "how": "clercq-42-builder.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01034",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01034",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

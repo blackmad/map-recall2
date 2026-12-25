@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-west",
+ "pand": "0363100012185408",
+ "brief": "scripts/landmarks/zeeburgerpad-west-brief.md",
+ "signature": [
+  "kwikfit",
+  "office-windows",
+  "murals",
+  "foodhal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-179",
+   "bearing": 179,
+   "lengthM": 48.8,
+   "centre": [
+    4.9290405,
+    52.3668625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00332",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kwikfit",
+     "kind": "other",
+     "where": "row of tyre bays with blue sign bands lettered KwikFit, pale posts between them",
+     "approxSizeM": [
+      28,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00332",
+     "how": "openings, slabs and raised letters"
+    },
+    {
+     "id": "office-windows",
+     "kind": "other",
+     "where": "two rows of twelve windows, pale panels between the upper ones",
+     "approxSizeM": [
+      2.75,
+      1.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00332",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "murals",
+     "kind": "other",
+     "where": "hall front under graffiti murals with a round dish on the wall",
+     "approxSizeM": [
+      20,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00332",
+     "how": "flat shapes in their own colours, a closed dish"
+    },
+    {
+     "id": "foodhal",
+     "kind": "other",
+     "where": "dark front with yellow posts, plum pillars and the name Foodhal",
+     "approxSizeM": [
+      30.6,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00332",
+     "how": "openings, slabs and raised letters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-359",
+   "bearing": 359,
+   "lengthM": 48.6,
+   "centre": [
+    4.9290365,
+    52.367047
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-270",
+   "bearing": 270,
+   "lengthM": 20.5,
+   "centre": [
+    4.928681,
+    52.366951
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00343",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-270",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      20.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00332",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

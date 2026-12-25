@@ -1,0 +1,15 @@
+{
+  "id": "bos-en-lommerweg-369",
+  "pand": "0363100012130909",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Bos en Lommerweg 369 and on, with homes above it; 76 verblijfsobjecten in the BAG",
+    "bouwjaar": 1956,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "lettered on the panoramas of 17 June 2025; no newer list found"
+  },
+  "streetNAP": 0.63,
+  "partyWallBearings": [
+    105
+  ]
+}

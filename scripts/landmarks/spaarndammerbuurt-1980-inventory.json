@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1980",
+ "pand": "0363100012101532",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1980-brief.md",
+ "signature": [
+  "towers",
+  "passages",
+  "bar-balconies",
+  "white-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-64",
+   "bearing": 64,
+   "lengthM": 16.8,
+   "centre": [
+    4.879396,
+    52.388527
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-244",
+   "bearing": 244,
+   "lengthM": 16.8,
+   "centre": [
+    4.8792415,
+    52.3884805
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00685",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "tower with one window over each passage",
+     "approxSizeM": [
+      4.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00685",
+     "how": "tier()"
+    },
+    {
+     "id": "passages",
+     "kind": "other",
+     "where": "open passage under each tower",
+     "approxSizeM": [
+      4.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00685",
+     "how": "deep dark opening"
+    },
+    {
+     "id": "bar-balconies",
+     "kind": "other",
+     "where": "balconies with upright bars",
+     "approxSizeM": [
+      3.8,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00685",
+     "how": "balcony()"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white bays with one cut corner on the corner house",
+     "approxSizeM": [
+      2.9,
+      8.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00685",
+     "how": "tier()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

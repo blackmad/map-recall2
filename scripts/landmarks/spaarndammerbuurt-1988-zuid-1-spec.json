@@ -1,0 +1,35 @@
+{
+ "id": "spaarndammerbuurt-1988-zuid-1",
+ "name": "Spaarndammerbuurt: pale brown blocks with yellow doors and curved balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012147695 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012147695, 0363100012071632, 0363100012148261, 0363100012081793 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8a7767",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#59615f",
+  "sandstone": "#54453f",
+  "concrete": "#aebab4",
+  "ochre": "#d8cba2",
+  "pink": "#d9b23c",
+  "blue": "#5f4d86"
+ },
+ "attribution": {
+  "title": "Spaarndammerbuurt: pale brown blocks with yellow doors and curved balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "4 BAG panden of the same rebuilt streets"
+}

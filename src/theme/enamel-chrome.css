@@ -7,40 +7,28 @@
  * Do not set `display` here — Tailwind `hidden` / flex utilities must win.
  */
 
-/* Framed enamel plaque (rivets + white rim) — hero title / primary stamp only. */
+/* Title plaque: a plain enamel plate, as the city's street signs are. No rim line, no rivets on the face. */
 .enamel-plaque {
   --_enamel: var(--enamel);
   position: relative;
   isolation: isolate;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--enamel-ink);
-  background:
-    linear-gradient(165deg, var(--enamel-bright) 0%, var(--_enamel) 42%, var(--enamel-deep) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 60%), var(--_enamel);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.18) inset,
-    0 6px 18px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 1px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(31, 28, 23, 0.35),
+    0 4px 12px rgba(31, 28, 23, 0.2);
   transition: filter 160ms ease-out;
 }
-.enamel-plaque.enamel-framed::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  border-radius: 3px;
-  pointer-events: none;
-}
-.enamel-plaque.enamel-framed::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.9;
-  background-image:
-    radial-gradient(circle at 7px 7px, #ddd3a8 0 1.5px, var(--rivet) 2px 3.5px, transparent 4px),
-    radial-gradient(circle at calc(100% - 7px) 7px, #ddd3a8 0 1.5px, var(--rivet) 2px 3.5px, transparent 4px),
-    radial-gradient(circle at 7px calc(100% - 7px), #ddd3a8 0 1.5px, var(--rivet) 2px 3.5px, transparent 4px),
-    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #ddd3a8 0 1.5px, var(--rivet) 2px 3.5px, transparent 4px);
+.enamel-title, .enamel-brand {
+  font-family: var(--font-sign);
+  font-stretch: condensed;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* Choice tile — translucent over cobalt dialogs (Map Quest default). */

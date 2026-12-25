@@ -85,7 +85,7 @@ function base(b: BuildingTools) {
     for (const t of low) slab(b, F.f, t + BAY / 2, 0.7, 0.18, 1.85, 0.1, WOOD, 0, 'post');
   };
   const run = (x: number) => 0.35 + x - 38;
-  wall([east(WING), WING], [east(ends.n0), -67.2], [45, 49.5, 53.7, 58, 62, 66.3].map(run), [run(46.2), run(71.5)]);
+  wall([east(WING), WING], [east(ends.n0), -67.2], [45, 49.5, 53.7, 58, 62, 66.3, 70.5].map(run), [run(46.2), run(73.5)]);
   wall([east(ends.n0), -67.2], [west(ends.n0), -66.7], [], [4, 21]); wall([west(ends.n0), -66.7], [west(WING), WING], [6, 11, 16, 21, 26, 31], [2, 34]);
   slab(b, side([east(ends.n0), -67.2], [west(ends.n0), -66.7]).f, 14, 2.7, 1.1, 11.2, 0.08, BAR, 0.35, 'post');
 }

@@ -191,6 +191,8 @@ export interface LandmarkHost extends GameCoreHost {
   _freeRidePlaceAnchors?(x: number, y: number): import('./placeBuurt').PlaceAnchor[];
   /** True while Free Ride's collection runs: the postcard then obeys the one-card rule. */
   _freeRideCollectionOn?(): boolean;
+  /** Opens the origin of the street name on the sign (freeRideTrivia.ts). */
+  _freeRideStreetOrigin?(): void;
   /** Consumes a pending passport-stamp postcard for this neighbourhood. */
   _freeRideTakeStampPostcard?(hood: string): boolean;
   /** Whether this neighbourhood's stamped postcard waits: it shows on a phone too (#286). */
@@ -415,7 +417,6 @@ export interface PresentationHost extends GameCoreHost {
   /** The current neighbourhood's unopened checklist places, for the radar. */
   _freeRideRadarPlaces(): WorldPoint[];
   _renderFreeRideMarkers(): void;
-  _placeFreeRideBar(): void;
   _freeRideClick(x: number, y: number, clientX: number, clientY: number): boolean;
   _freeRideLabelCandidates(): (labels: import('./streetLabelCandidates').StreetLabelAnchor[] | undefined, cx: number, cy: number, reach: number) => readonly import('./streetLabelCandidates').StreetLabelAnchor[];
   /** For the plaque's bridge spellings (bridgeDisplayNames.ts). */

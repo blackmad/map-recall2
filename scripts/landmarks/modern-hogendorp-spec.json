@@ -1,0 +1,32 @@
+{
+ "id": "modern-hogendorp",
+ "name": "Westerpark: dark brick corner of 1992 with a round glass bay and bands of pale brick over the shops",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG pand 0363100012148089 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012148089 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6a4c44",
+  "stone": "#d8d0b8",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "ochre": "#a08c70",
+  "red": "#8c2f2c"
+ },
+ "attribution": {
+  "title": "Westerpark: dark brick corner of 1992 with a round glass bay and bands of pale brick over the shops",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

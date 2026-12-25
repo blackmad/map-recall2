@@ -57,9 +57,11 @@ type CatalogueModel = CatalogueEntry & { suppressOsmIds?: string[]; surveyed?: {
 function pandRingsOf(id: string): PandRings[] | null {
   const f = path.join('scripts/landmarks', `${id}-footprints.json`);
   if (!fs.existsSync(f)) return null;
-  const fp = JSON.parse(fs.readFileSync(f, 'utf8')) as { bagId?: string; rings?: number[][][]; neighbours?: Array<{ id: string; ring: number[][] }> };
+  const fp = JSON.parse(fs.readFileSync(f, 'utf8')) as { bagId?: string; extraBagIds?: string[]; nativeRings?: number[][][]; rings?: number[][][]; neighbours?: Array<{ id: string; ring: number[][] }> };
   const out: PandRings[] = [];
   if (fp.bagId && fp.rings?.length) out.push({ pand: fp.bagId, rings: fp.rings });
+  // a model of several panden (multi-pand-shell-prepare.ts): one ring each, the first pand's first
+  if (fp.bagId && !fp.rings?.length && fp.nativeRings) [fp.bagId, ...(fp.extraBagIds ?? [])].forEach((pand, i) => { if (fp.nativeRings![i]) out.push({ pand, rings: [fp.nativeRings![i]] }); });
   for (const n of fp.neighbours ?? []) if (n.ring?.length) out.push({ pand: n.id, rings: [n.ring] });
   return out;
 }
@@ -171,7 +173,7 @@ async function main() {
     if (!v.ok || v.mode !== 'aperture') { refused.push({ id, why: v.ok ? `allow list says ${v.mode} mode` : v.why, apertures: ops.length }); continue; }
     const ids = spec.suppressOsmIds ?? [];
     const rings = pandRingsOf(id);
-    const placed = ops.map(o => { const pand = apertureIndexOfPand(o, ids, rings); return pand === undefined ? o : { ...o, pand }; });
+    const placed = ops.map(o => { const pand = apertureIndexOfPand(o, ids, rings); return { ...o, ...(pand === undefined ? {} : { pand }), ...(allow.models[id]?.hostSigns ? { hostSign: true } : {}) }; });
     models[id] = placed;
     totalOpenings += placed.length;
     const toNative = nativeOf(spec);

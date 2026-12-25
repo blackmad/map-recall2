@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-13-19",
+ "pand": "0363100012161978",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "hoist-dormers",
+  "white-cornices",
+  "white-posts",
+  "green-awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 276,
+   "lengthM": 26.5,
+   "centre": [
+    4.8906908,
+    52.3563699
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01089",
+   "capturedAt": "2025-09-29T09:40:06Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers on the roof edge",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01089",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01089",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-posts",
+     "kind": "other",
+     "where": "white posts at the seams between the houses",
+     "approxSizeM": [
+      0.4,
+      7
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01089",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "green-awnings",
+     "kind": "other",
+     "where": "green awnings over the windows of the pub",
+     "approxSizeM": [
+      3.7,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01089",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01089",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

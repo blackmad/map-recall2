@@ -12,8 +12,12 @@ import { pieceOwnerId } from './buildingFacts.js';
 
 const PIECE = /^(?:passage|tower|part):/;
 
-/** The id of the building a feature belongs to: `pand` for a piece, its own id for every other feature. */
+/**
+ * The id of the building a feature belongs to: `pand` for a piece, `pieceOf` for a piece mapped by its own outline
+ * (scripts/settle-osm-pieces.ts), its own id for every other feature.
+ */
 export function wholePandId(p: Record<string, unknown> | null | undefined): string {
+  if (typeof p?.pieceOf === 'string' && p.pieceOf) return pieceOwnerId(p.pieceOf);
   const id = String(p?.id ?? '');
   return PIECE.test(id) && typeof p?.pand === 'string' && p.pand ? p.pand : pieceOwnerId(id);
 }

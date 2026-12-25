@@ -1,0 +1,18 @@
+{
+ "pair": "wn-hoogoorddreef-pavement",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the paving beside the wall is flat and meets it in a straight line, as in the photo; in the before it heaves into lumps with a jagged edge against the wall (left in both: a plain wall where the photo has blocks, square columns for round piers, a brighter red cycle path without its dashed line)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "75e2150e953056baa7e4accbdd614f5acdf457f9",
+   "after": "d548ff6702b904fa933f5f93a554b5b1ab541c83"
+  }
+ ],
+ "answer": "winner: 2"
+}

@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-3",
+ "pand": "0363100012159655",
+ "brief": "scripts/landmarks/schellingwouderdijk-3-brief.md",
+ "signature": [
+  "wine-red-boards",
+  "round-dormers",
+  "white-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-97",
+   "bearing": 97,
+   "lengthM": 11.1,
+   "centre": [
+    4.9557635,
+    52.3864025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00184",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-97",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00189",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-280",
+   "bearing": 280,
+   "lengthM": 7.6,
+   "centre": [
+    4.955668,
+    52.3863955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00193",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-280",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00189",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-189",
+   "bearing": 189,
+   "lengthM": 6.5,
+   "centre": [
+    4.9557065,
+    52.3863575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00189",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "wine-red-boards",
+     "kind": "other",
+     "where": "white gable with wine-red boards and frames",
+     "approxSizeM": [
+      6.6,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00189",
+     "how": "steep() and extrudes"
+    },
+    {
+     "id": "round-dormers",
+     "kind": "other",
+     "where": "brick pair with two round-topped dormers",
+     "approxSizeM": [
+      11.1,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00189",
+     "how": "row(), dormer() with a round lid"
+    },
+    {
+     "id": "white-porch",
+     "kind": "other",
+     "where": "white porch frame round two dark doors",
+     "approxSizeM": [
+      3.2,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00189",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w04-9",
+   "bearing": 9,
+   "lengthM": 5.2,
+   "centre": [
+    4.9557355,
+    52.3864555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

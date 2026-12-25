@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-126-136",
+ "pand": "0363100012151070",
+ "brief": "scripts/landmarks/clercq-110-builder.ts",
+ "signature": [
+  "long-corner-balconies",
+  "wide-white-frames",
+  "vent-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 182,
+   "lengthM": 24.7,
+   "centre": [
+    4.8657866,
+    52.370107
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00103",
+   "capturedAt": "2025-06-18T10:12:13Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "long-corner-balconies",
+     "kind": "other",
+     "where": "long brick balconies at the Nassaukade corner",
+     "approxSizeM": [
+      6.5,
+      1.0
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00103",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts"
+    },
+    {
+     "id": "wide-white-frames",
+     "kind": "other",
+     "where": "wide white window frames in two and three lights",
+     "approxSizeM": [
+      2.0,
+      1.6
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00103",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts lights"
+    },
+    {
+     "id": "vent-row",
+     "kind": "other",
+     "where": "row of small square vents over the shops",
+     "approxSizeM": [
+      0.2,
+      0.2
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00103",
+     "plan": "modelled",
+     "how": "clercq-110-builder.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-18_10-07-55_00103",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

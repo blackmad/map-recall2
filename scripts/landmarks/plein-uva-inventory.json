@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-uva",
+ "pand": "0363100012170473",
+ "brief": "scripts/landmarks/plein-uva-brief.md",
+ "signature": [
+  "glass-roof",
+  "hanging-hall",
+  "open-brickwork",
+  "brick-tower",
+  "roof-pavilion"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 84.5,
+   "centre": [
+    4.91178,
+    52.365183
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01569",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-roof",
+     "kind": "other",
+     "where": "tall sloping glass roof over the brick offices",
+     "approxSizeM": [
+      42,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "extrude() with seams"
+    },
+    {
+     "id": "hanging-hall",
+     "kind": "other",
+     "where": "glass hall that hangs over the entrance and slants up at the end",
+     "approxSizeM": [
+      36.2,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "tier() and extrude()"
+    },
+    {
+     "id": "open-brickwork",
+     "kind": "other",
+     "where": "panels of open brickwork between the windows",
+     "approxSizeM": [
+      1.05,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "slabs"
+    },
+    {
+     "id": "brick-tower",
+     "kind": "other",
+     "where": "plain brick tower between them",
+     "approxSizeM": [
+      10.9,
+      18.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "tier()"
+    },
+    {
+     "id": "roof-pavilion",
+     "kind": "other",
+     "where": "glass pavilion with a roof on thin posts",
+     "approxSizeM": [
+      28.6,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "tier() and slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 48.1,
+   "centre": [
+    4.911869,
+    52.364946
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001042",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      48.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 36.4,
+   "centre": [
+    4.911307,
+    52.365109
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001046",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-210",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      36.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 23,
+   "centre": [
+    4.9111565,
+    52.365279
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02571",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-300",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      23,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01569",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-120",
+   "bearing": 120,
+   "lengthM": 20,
+   "centre": [
+    4.912249,
+    52.3649185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
