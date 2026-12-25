@@ -73,6 +73,8 @@ import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLook
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
+import { copiesFrame, LIVELY_WATER, livelyWaterOn, livelyWaterSurface, rippleTexture } from './livelyWater.js';
+import { CanalSeen, SEEN_EVERY } from './canalSeen.js';
 import { QUAY } from './water.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
@@ -780,6 +782,7 @@ export class OwnGround {
     this.workerReady = false;
     this.stopPrefetch();
     this.gen++;
+    this.canalSeen?.dispose();
     if (full) { this.unregister?.(); this.unregister = null; this.setBasemapHidden(false); this.precompiled = false; this.precompileQueue = null; }
   }
 
@@ -885,6 +888,18 @@ export class OwnGround {
   /** Per frame, from the shared frame's main pass. */
   /** Seconds the canal ripples have drifted (canalSurfaces.ts); a page nothing moves on draws no frame for them. */
   private readonly canalTime = { value: 0 };
+  /** The canal water (livelyWater.ts): the frame its ripples smear, whether water was drawn since the last copy, and whether water reads the shore's distance. */
+  private canalSeen: CanalSeen | null = null;
+  private waterDrawn = false;
+  private waterFrames = 0;
+  private shoreWater = false;
+  /** After the frame, before it is shown (ownWorldView's `post`): the next frame's water smears what this one drew. */
+  afterFrame(renderer: any, width: number, height: number): void {
+    if (!this.canalSeen || !this.waterDrawn) return;
+    this.waterDrawn = false;
+    if (this.waterFrames++ % SEEN_EVERY) return;
+    this.canalSeen.take(renderer, width, height, this.frame.camera, this.root);
+  }
   private beforeRender(zoom: number): boolean {
     this.canalTime.value = canalSeconds();
     this.zoom = zoom;
@@ -1507,6 +1522,13 @@ export class OwnGround {
       surfaces.water = surfaces.pond = waterSurface(this.canalTime);
       surfaces.quay = quaySurface({ value: brick }, QUAY);
       M.water.color.set(CANAL_WATER.body); M.pond.color.set(CANAL_WATER.body);
+      // The water of livelyWater.ts instead (`?water=0`: the one above).
+      if (livelyWaterOn()) {
+        if (copiesFrame()) this.canalSeen = new CanalSeen(THREE);
+        this.shoreWater = true;
+        surfaces.water = surfaces.pond = livelyWaterSurface(this.canalTime, { value: rippleTexture(THREE, pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy) }, this.canalSeen?.uniforms ?? null);
+        M.water.color.set(LIVELY_WATER.body); M.pond.color.set(LIVELY_WATER.body);
+      }
       for (const layer of ['water', 'pond']) { M[layer].roughness = 1; M[layer].envMapIntensity = 0; }
     }
     const marking = (layer: string) => (layer in MARKING_FADE_STRENGTH ? { tone: asphaltAlbedo, strength: MARKING_FADE_STRENGTH[layer as keyof typeof MARKING_FADE_STRENGTH] } : null);
@@ -1557,6 +1579,7 @@ export class OwnGround {
       group.add(mesh);
     }
     group.updateMatrixWorld(true);
+    this.canalSeen?.compile(object => this.frame.compile(object));
     const budget = this.opts.precompilePerFrame ?? Infinity;
     if (!(budget < Infinity)) { this.frame.compile(group); return; }
     // Touch: a few new programs per frame instead of ~21 links in one task (the burst a Firefox Android GPU
@@ -1781,6 +1804,7 @@ export class OwnGround {
       if (!p) continue;
       let material = this.base[layer];
       if (uniforms && CUT[layer]) { material = this.cutMaterial(layer, uniforms); materials.push(material); }
+      else if (uniforms && this.shoreWater && layer === 'water') { material = cutClone(this.base[layer], uniforms as any, 'keep'); materials.push(material); }
       const original = material;
       if (fade) material = this.fadeMaterial(original, fade.uniform);
       const mesh = new THREE.Mesh(this.geometry(p), material);
@@ -1792,6 +1816,7 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       mesh.renderOrder = layer === 'water' || layer === 'quay' ? 0 : layer === 'land' ? 1 : 2;
       this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail));
+      if (this.canalSeen && layer === 'water') for (const o of [mesh, ...(mesh.userData.tiles ?? [])]) { const before = o.onBeforeRender; o.onBeforeRender = (...a: unknown[]) => { this.waterDrawn = true; before.apply(o, a); }; }
       if (!patch && this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
       group.add(mesh);
       triangles += p.indices.length / 3;

@@ -19,9 +19,10 @@ export function canalLookOn(search?: string): boolean {
   return !/[?&]canalLook=(0|false|off)\b/.test(search ?? g.location?.search ?? '');
 }
 
-/** The ripples' clock. `window.__canalRecallStillWater` stops it: two pictures of one view must agree (scripts/frame). */
+/** The ripples' clock. `window.__canalRecallStillWater` stops it: two pictures of one view must agree (scripts/frame). A number stops it at that second, to film the water frame by frame. */
 export function canalSeconds(): number {
-  return (globalThis as { __canalRecallStillWater?: boolean }).__canalRecallStillWater ? 0 : (performance.now() / 1000) % 3600;
+  const still = (globalThis as { __canalRecallStillWater?: boolean | number }).__canalRecallStillWater;
+  return typeof still === 'number' ? still : still ? 0 : (performance.now() / 1000) % 3600;
 }
 
 type RGB = readonly [number, number, number];

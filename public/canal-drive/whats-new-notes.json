@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The canals have livelier water",
+      "text": "Canal water is darker and browner now, with small ripples that drift and patches of wind that cross the canal. On a computer the ripples also pick up soft, broken streaks of colour from the houses, trees and boats on the other side. Phones get the ripples and the wind.",
+      "where": [
+        4.88392,
+        52.37535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-livelier-water-before.jpg",
+          "alt": "The Prinsengracht from the quay, with flat blue-green water",
+          "caption": "Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-livelier-water-after.jpg",
+          "alt": "The same view: dark brown-green water with ripples and streaks of brick red and leaf green",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Carved gables and small panes on old canal houses",
       "text": "Old neck and bell gables now have their carved scrolls, caps and attic windows, with crests and vases where the monuments register names them. Windows show the small or large panes that street photos show. Some houses, like this one on the Prinsengracht, were blank brick upstairs and have their windows back.",
       "where": [

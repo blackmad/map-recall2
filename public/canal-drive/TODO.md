@@ -664,6 +664,11 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).
 - About 900 mapped play pieces are still drawn in generic shapes.
 
+## Canal water: what is left (P3, 2026-12-25) — HISTORY "Livelier canal water"
+
+- Not timed on a real phone (there it draws without the copied house colours, which should cost less than the water before it).
+- Once it has been live a while: remove `?water=0` and the water shader of `canalSurfaces.ts` it replaced.
+
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
 - David said no to street organs, herons and opening drawbridges. Canal cruise landings are built at Leidseplein, Damrak, Rokin, Prins Hendrikkade and
