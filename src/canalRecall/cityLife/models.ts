@@ -36,7 +36,7 @@ export const BORROWED: readonly BorrowedModel[] = [
   bird('pigeon', '640af0b61ea9454da08d4b75cb6bb6ae', 'Pigeon #1', '₦₥₵ ฿₵ (nmcbc)', 0.27, 32, 0),
   bird('gull', 'dd79fddb754f47caa3145e7d184e3e58', 'Seagull', 'Bwinji Shamutete (MangyMedusa)', 0.45, 90, 0),
   bird('gull_flying', 'dc42ffc81c86480e9e7f7752fa134174', 'Seagull, flying', 'Dayvable', 0.165, 180, undefined, true),
-  { id: 'krop_hands', title: 'Handen van de schepper / Hands of the creator', maker: 'Kusjekusje (photo scan; sculpture by Hildo Krop, 1940)', source: 'https://sketchfab.com/3d-models/c53918c8cf5e4055ab673d51ccd44e00', licence: 'CC BY 4.0', changes: 'stood upright, the brick base carried down to the pavement, fewer triangles, repainted in two flat colours', kind: 'statue', height: 2.377, sink: 0.098 },
+  { id: 'krop_hands', title: 'Handen van de schepper / Hands of the creator', maker: 'Kusjekusje (photo scan; sculpture by Hildo Krop, 1940)', source: 'https://sketchfab.com/3d-models/c53918c8cf5e4055ab673d51ccd44e00', licence: 'CC BY 4.0', changes: 'stood upright, daylight evened out, the brick base carried down to the pavement, fewer triangles, smaller colour pictures', kind: 'statue', height: 2.377, sink: 0.098 },
 ];
 /** Things of our own among them: built in code (cityLife/lifebuoy.ts), so no file and no credit. */
 export const OWN_LIFE: readonly { id: string; kind: LifeKind }[] = [{ id: 'lifebuoy', kind: 'clutter' }];
