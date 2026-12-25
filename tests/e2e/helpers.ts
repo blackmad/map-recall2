@@ -108,7 +108,9 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
   await useEngine(page);
 
   await page.goto(`/canal-drive/${query}`);
-  await expect.poll(() => page.evaluate(() => Boolean(window.canalRecallGame))).toBe(true);
+  // The start-up holds the page's main thread, and a hosted runner drawing in software can need more than the default 10 s
+  // for it (nightly driving, 25 Dec: the harness ended here before its first drive). Same patience as the player below.
+  await expect.poll(() => page.evaluate(() => Boolean(window.canalRecallGame)), { timeout: playerTimeoutMs }).toBe(true);
   if (!nullWorld) expect(await page.evaluate(() => (window.canalRecallGame as any).vectorMap?.engine), 'the own engine is the world view').toBe('own');
   await expect(page.locator('#route-card')).toBeVisible();
   await setHiddenSelect(page, 'travel-mode', travelMode);

@@ -57,3 +57,6 @@ const phone = { viewport: { value: 'mobile2', isRotated: false } };
 export const OpenWithCaptionMobile: Story = { args: { images: SINGLE, index: 0 }, globals: phone };
 export const MultiImageNote: Story = { args: { images: PAIR, index: 1 } };
 export const MultiImageNoteMobile: Story = { args: { images: PAIR, index: 1 }, globals: phone };
+const WITH_FEEDBACK: LightboxImage[] = PAIR.map(image => ({ ...image, onFeedback: () => {} }));
+export const FeedbackButton: Story = { args: { images: WITH_FEEDBACK, index: 1 } };
+export const FeedbackButtonMobile: Story = { args: { images: WITH_FEEDBACK, index: 1 }, globals: phone };
