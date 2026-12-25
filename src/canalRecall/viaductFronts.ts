@@ -9,6 +9,7 @@
 // beside the road (recording_2025-07-03_04-36-25_01843) the wall is plain with one door and lamps under the deck.
 // Sides no panorama sees (the alley between the two rows) take that ribbon wall too.
 import { glyphLayout } from './retailLogos.js';
+import { wordColours } from './signFlush.js';
 import { nameLines, type ArchTri } from './archUnits.js';
 import rows from './viaductFronts.json' with { type: 'json' };
 
@@ -86,14 +87,15 @@ export function viaductFrontTris(f: ViaductFront, tenant?: ViaductTenant): ArchT
     if (!tenant?.word || tenant.letters === undefined) return;
     const lines = nameLines(tenant.word).map(glyphLayout).filter(l => l.quads.length); if (!lines.length) return;
     const along = down || b - a - 0.2, across = down ? b - a - 0.2 : Infinity, h = Math.min(down ? 0.34 : V.nameM, along / Math.max(...lines.map(l => l.width)), across / lines.length); if (h < 0.07) return;
+    const ink = wordColours(H.name, H.glass);
     lines.forEach((l, k) => {
       const z0 = down ? (a + b) / 2 + (lines.length / 2 - 1 - k) * h : foot + (lines.length - 1 - k) * h, from = down ? (down - l.width * h) / 2 : (a + b - l.width * h) / 2;
       const Q = (x: number, o: number, z: number) => down ? P(z, o, foot + down - x) : P(x, o, z);
       for (const q of l.quads) {
         const [m0, m1] = q.z ?? [0, 1], [u0, v0, u1, v1] = q.rect, o = O + (q.z ? 0.015 : 0.012), first = out.length;
         const at: V3[] = [Q(from + q.a0 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m1 * h), Q(from + q.a0 * h, o, z0 + m1 * h)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
-        quad(at, N(0, 1, 0), H.name);
-        for (const t of out.slice(first)) { t.layer = tenant.letters; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
+        quad(at, N(0, 1, 0), ink.hex);
+        for (const t of out.slice(first)) { t.layer = tenant.letters; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
       }
     });
   };
