@@ -15,6 +15,19 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
+
+The plan is to end patches between pairs of layers: one pass over a finished ground square (`groundResolver.ts`), proven by a validator (`groundValidator.ts`).
+It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3, -1_1, -2_-2, -2_0, -1_-1) meet all four conditions; no limit goes up for it.
+
+- **Build time:** 1.5 to 1.6 times today's, the limit is 1.15. Way out: ground squares built beforehand (the speed lane's trial), where the pass costs a rider nothing.
+- **`overschiestraat-underpass`:** 556 m2 against its edge ceiling of 494 + 5 %. Only `thin` rose (103 to 214), a triangle's shape: asphalt is fanned to the deck top's strips. What shows fell (354 to 342).
+- **Views:** 9 of 100 still faulty: steep paving 6, no deck 3 and wrong surface 2. The pass cannot cure those: data and decks.
+- **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
+- **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
+- **Cornelis Lelylaan, both tram bridges** (52.35782,4.84213 and 52.35815,4.84286): the street meets the deck at 3.97 m and dips to 3.2 m within 5 m. Let the ramp ends run on at
+  deck level; the gravel patches of PR 763 can go then.
+
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.

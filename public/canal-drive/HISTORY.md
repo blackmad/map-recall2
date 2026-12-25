@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## One owner for every spot of ground: a validator and a last pass, on trial (2026-12-25)
+
+David: "I would really like to never again have a conversation about texture fighting [...] gaps in roads, streets/grass cutting into each other". Steps 4 and 5 of the plan he approved.
+Off by default (`?groundWhole=1`), so nothing visible changes yet.
+
+- **The validator** (`npm run ground:whole`) reads the drawn triangles, not a picture: holes, steps without a face, two surfaces on one spot, seams, deck ends, cliffs. On David's own notes it caught 36
+  of 47 and marked 14 of 60 other places.
+- **The pass:** every triangle is cut along the outlines of the surfaces that belong over it and what they cover goes; neighbours take the same points; what still stands open gets a face.
+  In the five trial squares ground lying on ground fell from 215,000-334,000 m2 a square to 47-523. Faulty rider's views: 11 to 9 of 100, holes 1 to 0.
+- **Found on the way:** a folded or widthless triangle shares an edge and hides a real step, so edges are counted by direction. A road that dives under the end of a deck must not own the deck's
+  top. What was laid on a square (beds, terraces) owns its place whatever the usual order says.
+- **Not good enough to switch on:** the build takes 1.5 to 1.6 times as long and one viaduct record is over its ceiling (TODO "Gaps and flicker").
+
 ## Kerbs meet the street (2026-12-25)
 
 David, Saltetstraat: "notice kerb on the left looks like part meets the street, parts doesn't"; 23 December, Burgemeester De Vlugtlaan: the shadow "is non-continuous on the bike path".
