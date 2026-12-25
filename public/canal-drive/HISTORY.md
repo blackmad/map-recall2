@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The Eden Hotel's Amstelstraat wing and corner (2026-12-25)
+
+- **Found by the landmark ranking:** the corner of the Amstelstraat was a blank brick wall, the restaurant front had plain panes, and every window of the wing
+  was painted on. Rebuilt from straightened street photos (`eden-hotel-amstelstraat.ts`): the oriel on its three stepped brick bands, the bricked corner door,
+  the large windows of small panes, restaurant bays with panels under the glass, set-in windows with sills and lintels, buttresses, downpipes and gables.
+- **Checked:** beside the photos of the front and the corner. The model's share of painted-on windows (`check:window-stickers`) fell from 0.984 to 0.538; the Rembrandtplein
+  side was not touched. 33,451 triangles, 493 KB.
+- **Not built:** a live room behind the restaurant glass. The corner door is dark, on the photo it is green.
+- **A build that always failed at the end:** `model-dates.ts` read the git history of the models into a 1 MB buffer, and the history has outgrown it. It has 64 MB now.
+
 ## Gates across alleys, the Nieuwe Kerk's porch, a black slab on the Stadhouderskade (2026-12-25)
 
 - **"is there really an alley here?" (0019fa3d, Lauriergracht):** no, a wall with a green double door closes it. The game drew every gap between two houses as an
