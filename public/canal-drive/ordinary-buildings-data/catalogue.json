@@ -2587,10 +2587,10 @@
           17.072500228881836
         ]
       },
-      "triangles": 1906,
-      "bytes": 104368,
+      "triangles": 1922,
+      "bytes": 106164,
       "materials": 3,
-      "hash": "b576d23ba164a2c48352baeddff02b6f81106f00f289c1bdae490e3be0bc60b1",
+      "hash": "04d2ed1e34b161f58b104f20581873dc28c29bd48f023d6c25fe6efa3011f763",
       "referenceImages": [
         "./ordinary-buildings-data/references/0363100012165119/reference-0363100012165119-2025-1.jpg",
         "./ordinary-buildings-data/references/0363100012165119/reference-0363100012165119-2025-2.jpg",
@@ -3519,7 +3519,7 @@
       },
       "updatedAt": "2026-10-07T06:38:49.107683+00:00",
       "bagYear": 1984,
-      "sha256": "6020c3dde6b98a9c93f0c947b3ad10438f01807bac28dde7ae5ec0747a55cf8b"
+      "sha256": "04d2ed1e34b161f58b104f20581873dc28c29bd48f023d6c25fe6efa3011f763"
     },
     {
       "id": "ordinary-0363100012167569",
@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-08,
+          -5.2452087118126656e-8,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-08,
+          9.536743306171047e-8,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -29.3840274810791
         ],
         "max": [
@@ -20045,14 +20045,14 @@
       ],
       "bearing": 0,
       "scale": 1,
-      "hash": "261193e0642c821035d086469bdc5f7e090b4cfcc13542f83adad43c9a7929f9",
-      "bytes": 332168,
+      "hash": "ca84114bcfed3c5a3459f58b6b8349573e35d53c6ccf55641cd4ba64021e741f",
+      "bytes": 460256,
       "materials": 2,
-      "triangles": 15305,
+      "triangles": 20699,
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-07,
+          -3.814697322468419e-7,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-08,
+          -4.7683716530855236e-8,
           -8.861071586608887
         ],
         "max": [
@@ -21258,11 +21258,11 @@
     {
       "id": "ordinary-0363100012176752",
       "category": "ordinary",
-      "bytes": 459636,
-      "sha256": "5ecc5194b38f88ad9aa4862a81565b0216f5010dfeb17054246a093c6aa796b9",
+      "bytes": 563968,
+      "sha256": "5c296d9817c5e56248fb1c5c3af052ebda3d15065009a03637daf1ee586b06e8",
       "materials": 3,
       "textures": 0,
-      "triangles": 26008,
+      "triangles": 31207,
       "bounds": {
         "min": [
           -22.289783477783203,
@@ -21474,7 +21474,7 @@
       "nativeHeight": 17.44,
       "height": 25.645999908447266,
       "modelUrl": "./models/ordinary-buildings/0363100012176752.glb",
-      "hash": "5ecc5194b38f88ad9aa4862a81565b0216f5010dfeb17054246a093c6aa796b9",
+      "hash": "5c296d9817c5e56248fb1c5c3af052ebda3d15065009a03637daf1ee586b06e8",
       "cameraBearing": 192.2,
       "referenceImages": [
         "./ordinary-buildings-data/references/0363100012176752/opposite-b_20250115_1329_Track12_Sphere_00032.jpg"
@@ -44887,10 +44887,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012243487",
       "name": "Spinozastraat 51 / Sarphatistraat 104, Amsterdam-Centrum (Weesperbuurt): 2017 hotel and apartment block in sand-yellow ceramic brick with deep square window frames and green glazed roof slopes, wrapped round a retained 1890s brick-and-cream corner house and warehouse on the Sarphatistraat",
-      "hash": "1fff2971eb14757fb8eb618d330e2aabb5d6e2ef49006e5c99647bf33053b7c5",
-      "sha256": "1fff2971eb14757fb8eb618d330e2aabb5d6e2ef49006e5c99647bf33053b7c5",
-      "bytes": 533760,
-      "triangles": 21567,
+      "hash": "1c7522f60dd189a3a0aaa57efbca8a04680cc8423c18d87d9595830bd36fbb32",
+      "sha256": "1c7522f60dd189a3a0aaa57efbca8a04680cc8423c18d87d9595830bd36fbb32",
+      "bytes": 551768,
+      "triangles": 22161,
       "materials": 20,
       "textures": 0,
       "scale": 1,
@@ -66193,11 +66193,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012169740",
       "name": "Weesperflat, Weesperstraat 1966 (Herman Hertzberger; rijksmonument 2764/2765): a 76 m concrete student slab on pilotis, shops recessed between the columns, three storeys of continuous balcony bands, a recessed open storey under a heavy slab, three more balcony storeys",
-      "hash": "02df2b720336272f2001d7c6d2b166db064d4db7c8331c39d4174d4346e0bc8c",
-      "sha256": "02df2b720336272f2001d7c6d2b166db064d4db7c8331c39d4174d4346e0bc8c",
+      "hash": "f3a770da363b8160fbc52f8b1cb06e219e7b3552b543fab87fc277707aacbe41",
+      "sha256": "f3a770da363b8160fbc52f8b1cb06e219e7b3552b543fab87fc277707aacbe41",
       "meshHash": "a8fe6871640165df",
-      "bytes": 225416,
-      "triangles": 8749,
+      "bytes": 226720,
+      "triangles": 8796,
       "materials": 11,
       "textures": 0,
       "scale": 1,
@@ -70109,11 +70109,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012090765",
       "name": "Stadhouderskade 12 (+ Leidsekade), Amsterdam-Centrum: 1974 hotel block, a six-storey buff-brick base of paired windows with French balconies and grey floor bands, red-capped dormer bays, and a brick tower of the same windows to about 33 m",
-      "hash": "93c29191974e6740d4d74b5fdefc8c4021234e1e10f9c5e976f7490bb18e7d73",
-      "sha256": "93c29191974e6740d4d74b5fdefc8c4021234e1e10f9c5e976f7490bb18e7d73",
+      "hash": "1bc6734bf7a38b86e690ffaba2ca9e60cc92edbd2bc5406be830f7863e1095bc",
+      "sha256": "1bc6734bf7a38b86e690ffaba2ca9e60cc92edbd2bc5406be830f7863e1095bc",
       "meshHash": "d9f54255a8bb593d",
-      "bytes": 622044,
-      "triangles": 26586,
+      "bytes": 632760,
+      "triangles": 26650,
       "materials": 13,
       "textures": 0,
       "scale": 1,
@@ -70430,11 +70430,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012068169",
       "name": "Veemkade 1106-1210, Amsterdam-Centrum (Oostelijke Handelskade): 1995 housing block, grey fibre-cement panel storey between two recessed balcony storeys with mesh balustrades over a tall glazed raised ground on the street side, ribbed grey metal bands and ribbon windows over the same glazed ground on the quay side (kit batch kit-batch-8504-20261121: not installed)",
-      "hash": "35c2c03f27b1f38bf39dbc3881c80c2877b86ab974d51872ec51f3aac5ef4953",
-      "sha256": "35c2c03f27b1f38bf39dbc3881c80c2877b86ab974d51872ec51f3aac5ef4953",
+      "hash": "5d213359a16521c4975e90bc840305367b0f10d553ccf162005ebdc6d74a92d5",
+      "sha256": "5d213359a16521c4975e90bc840305367b0f10d553ccf162005ebdc6d74a92d5",
       "meshHash": "eb8c7c16b39ab0fa",
-      "bytes": 447960,
-      "triangles": 18276,
+      "bytes": 544380,
+      "triangles": 25492,
       "materials": 15,
       "textures": 0,
       "scale": 1,
@@ -70667,11 +70667,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012099696",
       "name": "Veemkade 1000-1104, Amsterdam-Centrum (Oostelijke Handelskade): 1995 housing block, twin of Veemkade 1106-1210, grey fibre-cement panel storey between two recessed balcony storeys with mesh balustrades over a tall glazed raised ground on the street side, ribbed grey metal bands and ribbon windows over the same glazed ground on the quay side (kit batch kit-batch-8504-20261121: not installed)",
-      "hash": "3dac1e82f7fdb2b7fcfb265e87defdbb95195490d6d2b2c5bac9863d531ce71c",
-      "sha256": "3dac1e82f7fdb2b7fcfb265e87defdbb95195490d6d2b2c5bac9863d531ce71c",
+      "hash": "85f6dc6b35ea58a2e626252b172068a4906c118c19f9be4a24edaad07f636193",
+      "sha256": "85f6dc6b35ea58a2e626252b172068a4906c118c19f9be4a24edaad07f636193",
       "meshHash": "6014dd130cc64820",
-      "bytes": 547984,
-      "triangles": 22987,
+      "bytes": 628324,
+      "triangles": 27989,
       "materials": 14,
       "textures": 0,
       "scale": 1,
@@ -71402,11 +71402,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012167466",
       "name": "Lijnbaansgracht 208-210 (+ Looiersgracht), Amsterdam-Centrum: 1991 housing block in grey-beige brick, glazed bay-window stacks alternating with loggias over a red brick plinth (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
-      "hash": "28cdcd87cbd0c8eb469e56e872894fd6470ae3d614f7d450dbddfe9fc37bc966",
-      "sha256": "28cdcd87cbd0c8eb469e56e872894fd6470ae3d614f7d450dbddfe9fc37bc966",
+      "hash": "f0a6497c22779e23655be5e440656e09427defbe5b43e3239dd1c411b6c8aeb3",
+      "sha256": "f0a6497c22779e23655be5e440656e09427defbe5b43e3239dd1c411b6c8aeb3",
       "meshHash": "fd6f3dfe50a86141",
-      "bytes": 257796,
-      "triangles": 9893,
+      "bytes": 264204,
+      "triangles": 10035,
       "materials": 15,
       "textures": 0,
       "scale": 1,
@@ -72586,11 +72586,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012136169",
       "name": "Flevoparkweg 2-72, Amsterdam-Oost: 2002 housing, a long bent three-storey slab with a glazed attic, grey weathered timber boarding in units between white joints over a dark brick ground with blue front doors (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
-      "hash": "73c2f4e590615eb2b79f0670ea13bfe194eb87ecd48e97cfe04ba22a7bcff6fb",
-      "sha256": "73c2f4e590615eb2b79f0670ea13bfe194eb87ecd48e97cfe04ba22a7bcff6fb",
+      "hash": "3908cb8d3b70aae5d84ab57025c1347a60c3ae90a26565a884ceec9e2665ae38",
+      "sha256": "3908cb8d3b70aae5d84ab57025c1347a60c3ae90a26565a884ceec9e2665ae38",
       "meshHash": "2e75581e10374e39",
-      "bytes": 745984,
-      "triangles": 35417,
+      "bytes": 809256,
+      "triangles": 40067,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -74767,11 +74767,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012243817",
       "name": "Cornelis Vermuydenstraat 1-103 / Czaar Peterstraat / Eerste Coehoornstraat, Oostelijke Eilanden: 2016 neo-traditional housing block in red-brown brick with grey stone string courses, a white cornice under a tiled mansard with dormers, three-storey pavilions of recessed loggias with iron railings under white pedimented top loggias, a grey-stone colonnade with shops along Czaar Peterstraat and shopfronts and stone entrance portals on Cornelis Vermuydenstraat (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "992979910226773948f0cb3fdd81c051db69144da9e6b7f14184f5beccec8711",
-      "sha256": "814697814122315756f02f59e8843960137eb64535a93ac653c6e693862b6771",
+      "hash": "eb711b025d2ffae905ac7ed9fe300f37d9600a28668c1b131fb021f8474d0493",
+      "sha256": "eb711b025d2ffae905ac7ed9fe300f37d9600a28668c1b131fb021f8474d0493",
       "meshHash": "26f5dd56ee57bd80",
-      "bytes": 522096,
-      "triangles": 20212,
+      "bytes": 535152,
+      "triangles": 20761,
       "materials": 25,
       "textures": 0,
       "scale": 1,
