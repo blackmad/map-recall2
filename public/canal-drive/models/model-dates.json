@@ -77,18 +77,18 @@
       "dateSource": "asset-update"
     },
     "adr-111-125": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "c02a683d3d5bafba",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "44f68019d60d38bc",
       "dateSource": "asset-update"
     },
     "adr-111-125.lod1": {
-      "updatedAt": "2026-12-23T07:03:06.421Z",
-      "version": "bd2ca671fb66f304",
+      "updatedAt": "2026-12-25T18:59:16.414Z",
+      "version": "1eb1ebc435019dcf",
       "dateSource": "asset-update"
     },
     "adr-111-125.lod2": {
-      "updatedAt": "2026-12-23T07:03:59.597Z",
-      "version": "ad781baa9cfc8fbc",
+      "updatedAt": "2026-12-25T18:59:16.414Z",
+      "version": "197430818a9617f1",
       "dateSource": "asset-update"
     },
     "adr-118-132": {
@@ -212,18 +212,18 @@
       "dateSource": "asset-update"
     },
     "adr-179-189": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "2cca926fe992dcaa",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "30e23093461eff26",
       "dateSource": "asset-update"
     },
     "adr-179-189.lod1": {
-      "updatedAt": "2026-12-23T07:03:07.185Z",
-      "version": "91453c6fa1590968",
+      "updatedAt": "2026-12-25T18:59:16.414Z",
+      "version": "64df92b5f6a160db",
       "dateSource": "asset-update"
     },
     "adr-179-189.lod2": {
-      "updatedAt": "2026-12-23T07:04:06.761Z",
-      "version": "0e007af6e93a8371",
+      "updatedAt": "2026-12-25T18:59:16.414Z",
+      "version": "ddd9aada8049f386",
       "dateSource": "asset-update"
     },
     "adr-221-227": {
@@ -397,13 +397,13 @@
       "dateSource": "asset-update"
     },
     "adr-73-77.lod1": {
-      "updatedAt": "2026-12-23T07:03:06.037Z",
-      "version": "5db44a0fba77bcbb",
+      "updatedAt": "2026-12-25T18:59:16.414Z",
+      "version": "b53c4f25e2e3f8ee",
       "dateSource": "asset-update"
     },
     "adr-73-77.lod2": {
-      "updatedAt": "2026-12-23T07:03:55.517Z",
-      "version": "f52dc59125d9137b",
+      "updatedAt": "2026-12-25T18:59:16.418Z",
+      "version": "64f48f6d1c396bbb",
       "dateSource": "asset-update"
     },
     "adr-74-82": {
@@ -592,18 +592,18 @@
       "dateSource": "asset-update"
     },
     "amsta-de-poort": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "ece8d67204015b22",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "28c2f33bd1d18fba",
       "dateSource": "asset-update"
     },
     "amsta-de-poort.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.668Z",
-      "version": "bb89992b1436d285",
+      "updatedAt": "2026-12-25T18:59:16.418Z",
+      "version": "327fa38dd2025295",
       "dateSource": "asset-update"
     },
     "amsta-de-poort.lod2": {
-      "updatedAt": "2026-12-13T22:09:03.397Z",
-      "version": "564f3a71b6379c13",
+      "updatedAt": "2026-12-25T18:59:16.418Z",
+      "version": "8be2015eb50c29dc",
       "dateSource": "asset-update"
     },
     "amstel-127-135": {
@@ -712,18 +712,18 @@
       "dateSource": "asset-update"
     },
     "amsterdam-museum": {
-      "updatedAt": "2026-12-25T17:56:53.534Z",
-      "version": "91ba36570ccea905",
+      "updatedAt": "2026-12-25T18:59:23.314Z",
+      "version": "ef7ff2c1c0418621",
       "dateSource": "asset-update"
     },
     "amsterdam-museum.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.150Z",
-      "version": "de43ffbd93a77001",
+      "updatedAt": "2026-12-25T18:59:16.422Z",
+      "version": "c91e6b86c646e713",
       "dateSource": "asset-update"
     },
     "amsterdam-museum.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.150Z",
-      "version": "b8f3e9295a240521",
+      "updatedAt": "2026-12-25T18:59:16.422Z",
+      "version": "d032d3b3e6ef0a9f",
       "dateSource": "asset-update"
     },
     "amsterdam-pipe-museum": {
@@ -1472,8 +1472,8 @@
       "dateSource": "asset-update"
     },
     "bee-3-9": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "f617baabb8dced58",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "8a33804bac082196",
       "dateSource": "asset-update"
     },
     "bee-3-9.lod1": {
@@ -1547,18 +1547,18 @@
       "dateSource": "asset-update"
     },
     "bee-96-86": {
-      "updatedAt": "2026-12-25T17:56:53.534Z",
-      "version": "7db4e0b80dd92411",
+      "updatedAt": "2026-12-25T18:59:23.314Z",
+      "version": "8a96160f93dcafeb",
       "dateSource": "asset-update"
     },
     "bee-96-86.lod1": {
-      "updatedAt": "2026-12-23T07:03:14.581Z",
-      "version": "26cef3647f2053c4",
+      "updatedAt": "2026-12-25T18:59:16.426Z",
+      "version": "8a514fdb39fee2d2",
       "dateSource": "asset-update"
     },
     "bee-96-86.lod2": {
-      "updatedAt": "2026-12-23T07:04:58.653Z",
-      "version": "cc5a6ba8d0427791",
+      "updatedAt": "2026-12-25T18:59:16.426Z",
+      "version": "0cd097795bcc56a2",
       "dateSource": "asset-update"
     },
     "beest-boulders": {
@@ -3112,8 +3112,8 @@
       "dateSource": "asset-update"
     },
     "centrale-markthal": {
-      "updatedAt": "2026-12-25T17:56:53.518Z",
-      "version": "7b7212358efc17f9",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "30001e8bf4db329d",
       "dateSource": "asset-update"
     },
     "centrale-markthal.lod1": {
@@ -3262,18 +3262,18 @@
       "dateSource": "asset-update"
     },
     "clercq-17-27": {
-      "updatedAt": "2026-12-25T17:56:53.534Z",
-      "version": "31519eb58388c727",
+      "updatedAt": "2026-12-25T18:59:23.310Z",
+      "version": "31eb7ab2e1b95b0c",
       "dateSource": "asset-update"
     },
     "clercq-17-27.lod1": {
-      "updatedAt": "2026-12-23T07:03:05.253Z",
-      "version": "6d4f4843465c9198",
+      "updatedAt": "2026-12-25T18:59:16.426Z",
+      "version": "0338b793a187aacf",
       "dateSource": "asset-update"
     },
     "clercq-17-27.lod2": {
-      "updatedAt": "2026-12-23T07:03:50.953Z",
-      "version": "7693647201e4caeb",
+      "updatedAt": "2026-12-25T18:59:16.426Z",
+      "version": "e2f2b7bece41dec9",
       "dateSource": "asset-update"
     },
     "clercq-24-40": {
@@ -3292,18 +3292,18 @@
       "dateSource": "asset-update"
     },
     "clercq-29-41": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "01ff9a31addad2ef",
+      "updatedAt": "2026-12-25T18:59:23.310Z",
+      "version": "7ef20b9b44256376",
       "dateSource": "asset-update"
     },
     "clercq-29-41.lod1": {
-      "updatedAt": "2026-12-23T07:03:04.957Z",
-      "version": "d22a5f1787daf479",
+      "updatedAt": "2026-12-25T18:59:16.430Z",
+      "version": "63593e1ffaabd2fe",
       "dateSource": "asset-update"
     },
     "clercq-29-41.lod2": {
-      "updatedAt": "2026-12-23T07:03:47.125Z",
-      "version": "23c15d91c7fa8cff",
+      "updatedAt": "2026-12-25T18:59:16.430Z",
+      "version": "743dea482d559699",
       "dateSource": "asset-update"
     },
     "clercq-42-50": {
@@ -3427,18 +3427,18 @@
       "dateSource": "asset-update"
     },
     "clercq-96-108": {
-      "updatedAt": "2026-12-25T17:56:53.518Z",
-      "version": "e39a5e97a835d303",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "5595a09b4fce8c33",
       "dateSource": "asset-update"
     },
     "clercq-96-108.lod1": {
-      "updatedAt": "2026-12-23T07:03:04.281Z",
-      "version": "d78b9124d70b8f24",
+      "updatedAt": "2026-12-25T18:59:16.434Z",
+      "version": "87f3a04ca2398785",
       "dateSource": "asset-update"
     },
     "clercq-96-108.lod2": {
-      "updatedAt": "2026-12-23T07:03:39.149Z",
-      "version": "9081fd4929e7a61f",
+      "updatedAt": "2026-12-25T18:59:16.434Z",
+      "version": "2c42b8d2d228d441",
       "dateSource": "asset-update"
     },
     "club-panama": {
@@ -6727,8 +6727,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmermeerstation": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "23fe4df925f770f5",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "446d8f8bc3f93169",
       "dateSource": "asset-update"
     },
     "haarlemmermeerstation.lod1": {
@@ -10047,13 +10047,18 @@
       "dateSource": "asset-update"
     },
     "klimhal": {
-      "updatedAt": "2026-12-25T17:56:53.530Z",
-      "version": "bfbe2ce6eeed09b0",
+      "updatedAt": "2026-12-25T18:59:23.310Z",
+      "version": "66b52622f43c6056",
+      "dateSource": "asset-update"
+    },
+    "klimhal.lod1": {
+      "updatedAt": "2026-12-25T18:59:16.438Z",
+      "version": "065c16fd42614760",
       "dateSource": "asset-update"
     },
     "klimhal.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.165Z",
-      "version": "bd1c2bd198ab4776",
+      "updatedAt": "2026-12-25T18:59:16.438Z",
+      "version": "02cf50207d587681",
       "dateSource": "asset-update"
     },
     "klimmuur-centraal": {
@@ -15142,18 +15147,18 @@
       "dateSource": "asset-update"
     },
     "ove-212-222": {
-      "updatedAt": "2026-12-25T17:56:53.518Z",
-      "version": "78c4b527c320628a",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "b1f2a1d3ec5de071",
       "dateSource": "asset-update"
     },
     "ove-212-222.lod1": {
-      "updatedAt": "2026-12-23T07:03:19.001Z",
-      "version": "3846674bc6b50cf9",
+      "updatedAt": "2026-12-25T18:59:16.462Z",
+      "version": "bb11998a52327a87",
       "dateSource": "asset-update"
     },
     "ove-212-222.lod2": {
-      "updatedAt": "2026-12-23T07:05:33.461Z",
-      "version": "519b099ec21602f8",
+      "updatedAt": "2026-12-25T18:59:16.462Z",
+      "version": "9e4a565c85a1b130",
       "dateSource": "asset-update"
     },
     "ove-224-248": {
@@ -15177,13 +15182,13 @@
       "dateSource": "asset-update"
     },
     "ove-250-262.lod1": {
-      "updatedAt": "2026-12-23T07:03:19.265Z",
-      "version": "4e238ee42b16a507",
+      "updatedAt": "2026-12-25T18:59:16.462Z",
+      "version": "73234c9061ecb454",
       "dateSource": "asset-update"
     },
     "ove-250-262.lod2": {
-      "updatedAt": "2026-12-23T07:05:35.509Z",
-      "version": "46797c17f91458cc",
+      "updatedAt": "2026-12-25T18:59:16.462Z",
+      "version": "28afe0b68821bbcf",
       "dateSource": "asset-update"
     },
     "ove-264-276": {
@@ -15202,18 +15207,18 @@
       "dateSource": "asset-update"
     },
     "ove-278-298": {
-      "updatedAt": "2026-12-25T17:56:53.538Z",
-      "version": "cc290159556481f3",
+      "updatedAt": "2026-12-25T18:59:23.314Z",
+      "version": "0ff75c00c935fd0b",
       "dateSource": "asset-update"
     },
     "ove-278-298.lod1": {
-      "updatedAt": "2026-12-23T07:03:19.497Z",
-      "version": "4e3edc56206cb7db",
+      "updatedAt": "2026-12-25T18:59:16.466Z",
+      "version": "4b2203d2d9282a4a",
       "dateSource": "asset-update"
     },
     "ove-278-298.lod2": {
-      "updatedAt": "2026-12-23T07:05:37.761Z",
-      "version": "d9344ae4a71c2cb1",
+      "updatedAt": "2026-12-25T18:59:16.466Z",
+      "version": "d9c1a453d5457216",
       "dateSource": "asset-update"
     },
     "ove-306-318": {
@@ -15307,18 +15312,18 @@
       "dateSource": "asset-update"
     },
     "ove-414-426": {
-      "updatedAt": "2026-12-25T17:56:53.534Z",
-      "version": "9c1ddc7832127519",
+      "updatedAt": "2026-12-25T18:59:23.314Z",
+      "version": "f97ef1138eeda5c2",
       "dateSource": "asset-update"
     },
     "ove-414-426.lod1": {
-      "updatedAt": "2026-12-23T07:03:16.953Z",
-      "version": "60e3180706012472",
+      "updatedAt": "2026-12-25T18:59:16.470Z",
+      "version": "bb8fd357078a6c7a",
       "dateSource": "asset-update"
     },
     "ove-414-426.lod2": {
-      "updatedAt": "2026-12-23T07:05:10.985Z",
-      "version": "4aeef9123f8edbc5",
+      "updatedAt": "2026-12-25T18:59:16.470Z",
+      "version": "e10064564e08b3ac",
       "dateSource": "asset-update"
     },
     "ove-428-442": {
@@ -15577,18 +15582,18 @@
       "dateSource": "asset-update"
     },
     "palace-on-the-dam": {
-      "updatedAt": "2026-12-25T17:56:53.522Z",
-      "version": "46a013b712603d6c",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "740aa65b42ed7647",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.283Z",
-      "version": "9736efed384da860",
+      "updatedAt": "2026-12-25T18:59:16.470Z",
+      "version": "0aead5be56ff4982",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod2": {
-      "updatedAt": "2026-12-01T21:31:11.326Z",
-      "version": "3fc70b1e1fb33916",
+      "updatedAt": "2026-12-25T18:59:16.470Z",
+      "version": "6ce13994bfa14c12",
       "dateSource": "asset-update"
     },
     "paleis-van-justitie": {
@@ -17162,13 +17167,13 @@
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.338Z",
-      "version": "7850cdc31c13ad37",
+      "updatedAt": "2026-12-25T18:59:16.474Z",
+      "version": "0fb412e32493a0e3",
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.342Z",
-      "version": "cc91853fbbe90293",
+      "updatedAt": "2026-12-25T18:59:16.474Z",
+      "version": "05e47b7d0ffb1676",
       "dateSource": "asset-update"
     },
     "roode-bioscoop": {
@@ -17352,8 +17357,8 @@
       "dateSource": "asset-update"
     },
     "sar-167-181": {
-      "updatedAt": "2026-12-25T17:56:53.522Z",
-      "version": "d8637f28daa2a895",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "70c50e73f9544953",
       "dateSource": "asset-update"
     },
     "sar-167-181.lod1": {
@@ -17367,8 +17372,8 @@
       "dateSource": "asset-update"
     },
     "sar-183-197": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "36ade4189a9e0765",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "3f3aeea76c886665",
       "dateSource": "asset-update"
     },
     "sar-183-197.lod1": {
@@ -17382,8 +17387,8 @@
       "dateSource": "asset-update"
     },
     "sar-199-213": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "7c385cfa9668028f",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "c19c3d745a17c162",
       "dateSource": "asset-update"
     },
     "sar-199-213.lod1": {
@@ -17397,8 +17402,8 @@
       "dateSource": "asset-update"
     },
     "sar-25-41": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "e0023c024e45566a",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "5595a2e38abd13ed",
       "dateSource": "asset-update"
     },
     "sar-25-41.lod1": {
@@ -17422,8 +17427,8 @@
       "dateSource": "asset-update"
     },
     "sar-56-68": {
-      "updatedAt": "2026-12-25T17:56:53.522Z",
-      "version": "e1be37b9ba3438d5",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "cd5bded2f0254033",
       "dateSource": "asset-update"
     },
     "sar-56-68.lod1": {
@@ -18072,18 +18077,18 @@
       "dateSource": "asset-update"
     },
     "schutterstoren": {
-      "updatedAt": "2026-12-25T17:56:53.510Z",
-      "version": "53eee6c9bba1ff2c",
+      "updatedAt": "2026-12-25T18:59:23.294Z",
+      "version": "9a027d4eb38981a9",
       "dateSource": "asset-update"
     },
     "schutterstoren.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.644Z",
-      "version": "6e550bc59709c901",
+      "updatedAt": "2026-12-25T18:59:16.482Z",
+      "version": "eae2a77a2a85091f",
       "dateSource": "asset-update"
     },
     "schutterstoren.lod2": {
-      "updatedAt": "2026-12-13T22:09:30.048Z",
-      "version": "fdf7cd09f3dca536",
+      "updatedAt": "2026-12-25T18:59:16.482Z",
+      "version": "0554222abe2aa1d0",
       "dateSource": "asset-update"
     },
     "sea-palace": {
@@ -18592,13 +18597,18 @@
       "dateSource": "asset-update"
     },
     "spa-460": {
-      "updatedAt": "2026-12-25T17:56:53.518Z",
-      "version": "699491c03f1a10a4",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "7c5fada0fa3ecca6",
+      "dateSource": "asset-update"
+    },
+    "spa-460.lod1": {
+      "updatedAt": "2026-12-25T18:59:16.510Z",
+      "version": "c724e9b999d18324",
       "dateSource": "asset-update"
     },
     "spa-460.lod2": {
-      "updatedAt": "2026-12-23T07:04:47.201Z",
-      "version": "e09edf094015edfd",
+      "updatedAt": "2026-12-25T18:59:16.510Z",
+      "version": "ea4ac6779824245f",
       "dateSource": "asset-update"
     },
     "spa-50-34": {
@@ -18672,8 +18682,8 @@
       "dateSource": "asset-update"
     },
     "spa-846-792": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "c87542f8f55aceed",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "5de0ebe34f0ef87e",
       "dateSource": "asset-update"
     },
     "spa-846-792.lod1": {
@@ -19612,8 +19622,8 @@
       "dateSource": "asset-update"
     },
     "symphony": {
-      "updatedAt": "2026-12-25T17:56:53.510Z",
-      "version": "7d7498f718b1d14a",
+      "updatedAt": "2026-12-25T18:59:23.294Z",
+      "version": "79d76159f2a3bca7",
       "dateSource": "asset-update"
     },
     "symphony.lod1": {
@@ -19752,13 +19762,13 @@
       "dateSource": "asset-update"
     },
     "the-rock.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.466Z",
-      "version": "dc9272a3eafefec9",
+      "updatedAt": "2026-12-25T18:59:16.518Z",
+      "version": "dee3b5775f12c179",
       "dateSource": "asset-update"
     },
     "the-rock.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.191Z",
-      "version": "d40ec43c10b73c27",
+      "updatedAt": "2026-12-25T18:59:16.518Z",
+      "version": "28424793befc33f7",
       "dateSource": "asset-update"
     },
     "theater-amsterdam": {
@@ -19847,28 +19857,28 @@
       "dateSource": "asset-update"
     },
     "this-is-holland": {
-      "updatedAt": "2026-12-25T17:56:53.530Z",
-      "version": "3fd3febe6723ced9",
+      "updatedAt": "2026-12-25T18:59:23.310Z",
+      "version": "2c9789a118aace27",
       "dateSource": "asset-update"
     },
     "this-is-holland.lod1": {
-      "updatedAt": "2026-10-24T18:40:08.800Z",
-      "version": "78dff321172df529",
+      "updatedAt": "2026-12-25T18:59:16.518Z",
+      "version": "0a07492aba65563c",
       "dateSource": "asset-update"
     },
     "this-is-holland.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.192Z",
-      "version": "a31785392fbab291",
+      "updatedAt": "2026-12-25T18:59:16.518Z",
+      "version": "0d2e1dafba063b01",
       "dateSource": "asset-update"
     },
     "thomaskerk": {
-      "updatedAt": "2026-12-25T17:56:53.518Z",
-      "version": "0ee757123496f8e0",
+      "updatedAt": "2026-12-25T18:59:23.302Z",
+      "version": "89f25acf12e32ef0",
       "dateSource": "asset-update"
     },
     "thomaskerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.192Z",
-      "version": "657a405f98389dc2",
+      "updatedAt": "2026-12-25T18:59:16.518Z",
+      "version": "2d6778bdd7fb6c92",
       "dateSource": "asset-update"
     },
     "thorbecke-standbeeld": {
@@ -21372,18 +21382,18 @@
       "dateSource": "asset-update"
     },
     "wet-112-128": {
-      "updatedAt": "2026-12-25T17:56:53.514Z",
-      "version": "04805d6c3e134a51",
+      "updatedAt": "2026-12-25T18:59:23.298Z",
+      "version": "616e1d8b0a427a77",
       "dateSource": "asset-update"
     },
     "wet-112-128.lod1": {
-      "updatedAt": "2026-12-23T07:03:10.677Z",
-      "version": "2aa96a83470e1bd2",
+      "updatedAt": "2026-12-25T18:59:16.522Z",
+      "version": "f460189291d800aa",
       "dateSource": "asset-update"
     },
     "wet-112-128.lod2": {
-      "updatedAt": "2026-12-23T07:04:29.477Z",
-      "version": "ea045ff4606509d0",
+      "updatedAt": "2026-12-25T18:59:16.522Z",
+      "version": "4e84f47e5f964502",
       "dateSource": "asset-update"
     },
     "wet-113-129": {
@@ -21457,18 +21467,18 @@
       "dateSource": "asset-update"
     },
     "wet-34-40": {
-      "updatedAt": "2026-12-25T17:56:53.526Z",
-      "version": "2d2cfe0b42e28c46",
+      "updatedAt": "2026-12-25T18:59:23.306Z",
+      "version": "05cbf320114a1c11",
       "dateSource": "asset-update"
     },
     "wet-34-40.lod1": {
-      "updatedAt": "2026-12-23T07:03:10.421Z",
-      "version": "335fc2ce6f48e7f2",
+      "updatedAt": "2026-12-25T18:59:16.522Z",
+      "version": "0836a5b7baf50bdd",
       "dateSource": "asset-update"
     },
     "wet-34-40.lod2": {
-      "updatedAt": "2026-12-23T07:04:26.849Z",
-      "version": "3a6af97443d1530a",
+      "updatedAt": "2026-12-25T18:59:16.522Z",
+      "version": "44f21592139a09a5",
       "dateSource": "asset-update"
     },
     "wet-71-77": {

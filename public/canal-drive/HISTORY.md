@@ -2,7 +2,7 @@
 
 ## The first 45 building models without flicker (2026-12-25)
 
-- The resolver ran on 45 heavily flickering models that no open pull request changes: 6,308 m2 of flicker to 0, 783,454 to 885,613 triangles, 12.55 to 13.78 MB. The known list goes from 468 models and
+- The resolver ran on 45 heavily flickering models that no open pull request changes: 6,308 m2 of flicker to 0, 783,454 to 810,913 triangles, 12.55 to 12.94 MB. The known list goes from 468 models and
   19,042 m2 to 423 and 12,733 m2.
 - **What you see:** nearly all look the same. On Overtoom 250-262 the slate arches over three shops stood 3 mm before a dark front and were lost in it; they show now, as on the street photo.
 - **Not switched:** Valley (over the size budget afterwards), Frascati (two materials claim one side wall), and models whose windows would then read as stuck on the wall. No limit was raised.
