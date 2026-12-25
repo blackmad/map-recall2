@@ -22821,6 +22821,11 @@
       "version": "6376532d6c318d1f",
       "dateSource": "asset-update"
     },
+    "haarlemmerweg-63-89": {
+      "updatedAt": "2026-12-25T19:42:17.856Z",
+      "version": "ccc39d183ca63690",
+      "dateSource": "asset-update"
+    },
     "laurenskerk-weesp": {
       "updatedAt": "2026-12-25T19:17:25.576Z",
       "version": "82e684db412db83b",
@@ -22872,13 +22877,13 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod1": {
-      "updatedAt": "2026-12-25T17:34:40.680Z",
-      "version": "a6c634518498f9b6",
+      "updatedAt": "2026-12-25T19:34:59.104Z",
+      "version": "6ea0b6c7170aa6fc",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod2": {
-      "updatedAt": "2026-12-25T17:34:44.312Z",
-      "version": "f8f8989ff3b68d72",
+      "updatedAt": "2026-12-25T19:34:59.104Z",
+      "version": "318bdd888712d818",
       "dateSource": "asset-update"
     },
     "pathe-de-munt.lod1": {
@@ -22892,13 +22897,13 @@
       "dateSource": "asset-update"
     },
     "ransdorp-church.lod1": {
-      "updatedAt": "2026-12-25T18:47:02.964Z",
-      "version": "30ce6d95689b50ea",
+      "updatedAt": "2026-12-25T19:35:00.192Z",
+      "version": "7cd5e20b84647b96",
       "dateSource": "asset-update"
     },
     "ransdorp-church.lod2": {
-      "updatedAt": "2026-12-25T18:47:05.960Z",
-      "version": "85d380e638415213",
+      "updatedAt": "2026-12-25T19:35:00.192Z",
+      "version": "fb571e5e52048f5d",
       "dateSource": "asset-update"
     },
     "varenweg-schools": {

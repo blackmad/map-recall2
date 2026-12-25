@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerweg-63-89",
+ "pand": "0363100012106960",
+ "brief": "scripts/landmarks/haarlemmerweg-63-89-brief.md",
+ "signature": [
+  "hw-stairs",
+  "hw-balconies",
+  "hw-corners"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 38.1,
+   "centre": [
+    4.875572,
+    52.385382
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01815",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "hw-stairs",
+     "kind": "window-shape",
+     "where": "glazed stairwells in recesses between the blocks, four of them under a round roof",
+     "approxSizeM": [
+      2.2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002054_pano_0000_000267",
+     "how": "Haarlemmerweg front"
+    },
+    {
+     "id": "hw-balconies",
+     "kind": "other",
+     "where": "half-round balconies with red rails on three storeys of both side streets",
+     "approxSizeM": [
+      3.35,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002054_pano_0000_000267",
+     "how": "Van Hallstraat"
+    },
+    {
+     "id": "hw-corners",
+     "kind": "window-shape",
+     "where": "white windows in two halves, one of them deeper, round the corners of every block",
+     "approxSizeM": [
+      2.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002054_pano_0000_000267",
+     "how": "Every front"
+    }
+   ]
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 35.5,
+   "centre": [
+    4.8755965,
+    52.3852705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

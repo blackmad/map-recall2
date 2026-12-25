@@ -20413,5 +20413,18 @@
    "triangles": 709,
    "lod1SourceHash": "91242fbe63d1dacb"
   }
+ },
+ "haarlemmerweg-63-89": {
+  "sourceHash": "ccc39d183ca63690",
+  "buildVersion": 3,
+  "bytes": 165936,
+  "triangles": 10036,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ccc39d183ca63690",
+   "buildVersion": 6,
+   "bytes": 31684,
+   "triangles": 1491
+  }
  }
 }

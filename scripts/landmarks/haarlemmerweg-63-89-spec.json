@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerweg-63-89",
+ "name": "Haarlemmerweg 63-89, housing block",
+ "heightMetres": 16.1,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012106960 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012106960 Haarlemmerweg 63-89 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#a98f6c",
+  "pink": "#cfccc2",
+  "white": "#ecebe5",
+  "glass": "#56636b",
+  "dark": "#26282b",
+  "concrete": "#8b929b",
+  "greyBrick": "#4b5058",
+  "slate": "#3d3a39",
+  "red": "#8c2f3a",
+  "copper": "#c08b72",
+  "ochre": "#6b6a72"
+ },
+ "attribution": {
+  "title": "Haarlemmerweg 63-89, housing block",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  178.7
+ ],
+ "zeroAt": [
+  4.875856,
+  52.385406
+ ]
+}
