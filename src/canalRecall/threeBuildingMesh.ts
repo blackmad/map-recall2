@@ -713,8 +713,9 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
   return at >= c1 - 0.05 && out.length ? out : null;
 }
 
-/** The homes' doors no shopfront holds, each in the street wall it stands on: leaves, surround and the wall's cut. */
-function homeDoorsAlone(doors: readonly HomeDoorAt[], id: string, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, far: boolean): { count: number; tris: SignTri[]; cuts: Array<{ e: Edge; cut: WallCut }> } {
+/** The homes' doors no shopfront holds, each in the street wall it stands on: leaves, surround and the wall's cut.
+ *  None where a neighbour's building stands against the wall there (the low annex beside pand 0363100012155444). */
+function homeDoorsAlone(doors: readonly HomeDoorAt[], id: string, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, far: boolean, wallCuts?: { get(e: Edge): readonly WallCut[] | undefined }): { count: number; tris: SignTri[]; cuts: Array<{ e: Edge; cut: WallCut }> } {
   const kx = mPerDegLng(origin.lat), walls = new Map<string, { run: ReturnType<typeof steppedRun<Edge>>; doors: Array<{ along: number; leaves?: 2; hex?: string; porch?: HomeDoorAt['porch'] }> }>();
   for (const d of doors) {
     const x = (d.at[0] - origin.lng) * kx, y = (d.at[1] - origin.lat) * M_PER_DEG_LAT;
@@ -729,7 +730,9 @@ function homeDoorsAlone(doors: readonly HomeDoorAt[], id: string, candidates: re
   const tris: SignTri[] = [], cuts: Array<{ e: Edge; cut: WallCut }> = [];
   let count = 0;
   for (const [w, { run, doors: here }] of [...walls.values()].entries()) {
-    const bays = doorsInWall(run.len, here);
+    const behind = (a0: number, a1: number): boolean => (roomPieces(run.parts, a0, a1) ?? []).some(([q, a, z]) => wallCuts?.get(q.e)?.some(c => c.other !== id && c.z0 < base + 1 && c.z1 > base + 1
+      && c.a1 * q.e.len > a - q.t0 + 0.05 && c.a0 * q.e.len < z - q.t0 - 0.05));
+    const bays = doorsInWall(run.len, here).filter(h => !behind(h.a0, h.a1));
     count += bays.length;
     tris.push(...wallDoorTris(bays, run, base, groundM, `${id}:alone${w}`, far));
     for (const [i, h] of wallDoorOpenings(bays, base, groundM).entries()) (roomPieces(run.parts, h.a0, h.a1) ?? []).forEach(([q, a, z], k) => {
@@ -1077,7 +1080,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // a shop of 9 m on the long wall, the stairs in the side wall): they stand there on their own.
   const withHomes = <R extends { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }> }>(r: R): R => {
     if (!homesElsewhere.length || front.unitOwn || front.units?.length) return r;
-    const alone = homeDoorsAlone(homesElsewhere, b.id, candidates, ring, base, groundM, origin, !!front.far);
+    const alone = homeDoorsAlone(homesElsewhere, b.id, candidates, ring, base, groundM, origin, !!front.far, wallCuts);
     if (homeProbe && alone.count) homeProbe.alone = alone.count;
     return alone.count ? { ...r, tris: [...r.tris, ...alone.tris], cuts: [...(r.cuts ?? []), ...alone.cuts] } : r;
   };

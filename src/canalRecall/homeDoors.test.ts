@@ -163,16 +163,18 @@ test('a homes\' door in a wall without a shopfront stands there on its own, the 
   // A shop of 9 m in the middle of a wall of 16 m; the stairs in the side wall round the corner.
   const pand = (doors: unknown[]): Feature => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(16, 0), ll(16, 12), ll(0, 12), ll(0, 0)]] },
     properties: { id: 'corner', height: 13, minHeight: 0, constructionYear: 1895, shopTemplate: ['drugstore', ...ll(8, 0), 'THE HEALTH HOUSE'], ...(doors.length ? { shopHomeDoors: doors } : {}) } });
-  const build = (doors: unknown[]) => {
+  const annex: Feature = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[ll(16, 5), ll(20, 5), ll(20, 11), ll(16, 11), ll(16, 5)]] }, properties: { id: 'annex', height: 2.35, minHeight: 0, constructionYear: 1895 } };
+  const build = (doors: unknown[], beside: Feature[] = []) => {
     const seen: FrontProbeRec[] = [];
     frontProbe.sink = r => { seen.push(r); };
-    try { return { chunk: buildFeatureChunk([pand(doors)], 'photo', 'walls'), home: seen.find(r => r.home)?.home }; } finally { frontProbe.sink = undefined; }
+    try { return { chunk: buildFeatureChunk([pand(doors), ...beside], 'photo', 'walls'), home: seen.find(r => r.home)?.home }; } finally { frontProbe.sink = undefined; }
   };
   const bare = build([]), side = build([[...ll(16, 8), 0, '#23252a']]), far = build([[...ll(60, 8), 0, '#23252a']]);
   assert.equal(side.home?.alone, 1);
   assert.ok(side.chunk.vertexCount > bare.chunk.vertexCount);
   assert.equal(far.home?.alone, undefined, 'a door 44 m off stands on no wall of this house');
   assert.equal(far.chunk.vertexCount, bare.chunk.vertexCount);
+  assert.equal(build([[...ll(16, 8), 0, '#23252a']], [annex]).home?.alone, undefined, 'no door behind the neighbour\'s annex');
 });
 
 test('two doors in one wall without a front keep clear of each other and of its ends', () => {
