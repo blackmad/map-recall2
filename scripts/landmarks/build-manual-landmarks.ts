@@ -343,6 +343,8 @@ import {buildLaurenskerkWeesp} from './laurenskerk-weesp-builder';
 import {buildHaarlemmerweg6389} from './haarlemmerweg-63-89-builder';
 import {buildHaarlemmerweg91109} from './haarlemmerweg-91-109-builder';
 import {buildDeBron} from './de-bron-builder';
+import {buildSchellingwouderkerk} from './schellingwouderkerk-builder';
+import {buildTaibahMosque} from './taibah-mosque-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2734,6 +2736,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='haarlemmerweg-63-89')buildHaarlemmerweg6389(w,d,helpers);
     else if(id==='haarlemmerweg-91-109')buildHaarlemmerweg91109(w,d,helpers);
     else if(id==='de-bron')buildDeBron(w,d,helpers);
+    else if(id==='schellingwouderkerk')buildSchellingwouderkerk(w,d,helpers);
+    else if(id==='taibah-mosque')buildTaibahMosque(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

@@ -190807,9 +190807,9 @@
       "lod2": {
         "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
-        "bytes": 18624,
-        "triangles": 661,
-        "cap": 600
+        "bytes": 18988,
+        "triangles": 695,
+        "cap": 700
       }
     },
     "sportstraat-gratama-oost": {
@@ -523534,6 +523534,614 @@
         "buildVersion": 6,
         "bytes": 26480,
         "triangles": 1155
+      }
+    },
+    "schellingwouderkerk": {
+      "id": "schellingwouderkerk",
+      "name": "Church of Schellingwoude",
+      "modelUrl": "./models/schellingwouderkerk.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012097194"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.96537101,
+          52.38355135
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 11.4,
+        "widthMetres": 20.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.96537101,
+          52.38355135
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012097194 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1866,
+      "materialOverrides": {
+        "stone": "#e6e3d9",
+        "greyBrick": "#8d8b87",
+        "slate": "#6a625a",
+        "pink": "#e9e6dd",
+        "white": "#ecebe5",
+        "concrete": "#7d848a",
+        "glass": "#4f5a5e",
+        "dark": "#232426",
+        "bronze": "#22293f",
+        "ochre": "#c9a04a",
+        "brick": "#8a5f4c"
+      },
+      "attribution": {
+        "title": "Church of Schellingwoude",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9655475,
+              52.383596
+            ],
+            [
+              4.9654943,
+              52.3836059
+            ],
+            [
+              4.9652898,
+              52.3835775
+            ],
+            [
+              4.9652998,
+              52.3835507
+            ],
+            [
+              4.9652659,
+              52.383546
+            ],
+            [
+              4.9652672,
+              52.3835424
+            ],
+            [
+              4.9652727,
+              52.383527
+            ],
+            [
+              4.9652731,
+              52.3835258
+            ],
+            [
+              4.9653073,
+              52.3835306
+            ],
+            [
+              4.9653175,
+              52.383503
+            ],
+            [
+              4.9655217,
+              52.3835314
+            ],
+            [
+              4.9655629,
+              52.3835547
+            ],
+            [
+              4.9655475,
+              52.383596
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.874023914337158,
+          -0.46000000834465027,
+          -6.514273643493652
+        ],
+        "max": [
+          13.624216079711914,
+          19.079999923706055,
+          5.411326885223389
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.96537101,
+          52.38355135
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 21.498239994049072,
+        "heightMetres": 19.539999932050705,
+        "depthMetres": 11.925600528717041,
+        "depthCoverage": 0.5903762637978733
+      },
+      "triangles": 5016,
+      "bytes": 81652,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ae62b1146022311d",
+        "buildVersion": 2,
+        "bytes": 31400,
+        "triangles": 940
+      },
+      "lod2": {
+        "sourceHash": "ae62b1146022311d",
+        "buildVersion": 6,
+        "bytes": 11304,
+        "triangles": 301
+      }
+    },
+    "taibah-mosque": {
+      "id": "taibah-mosque",
+      "name": "Taibah mosque, Kraaiennest",
+      "modelUrl": "./models/taibah-mosque.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012125533"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.97984067,
+          52.3158391
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 54.5,
+        "widthMetres": 48.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.97984067,
+          52.3158391
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012125533 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 29,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1984,
+      "materialOverrides": {
+        "brick": "#cfcfc9",
+        "pink": "#b5b8c4",
+        "white": "#ecebe5",
+        "glass": "#4a6660",
+        "green": "#3f7d5e",
+        "copper": "#66564c",
+        "concrete": "#aaa79f",
+        "stone": "#d8d6cd",
+        "dark": "#55565a",
+        "greyBrick": "#a9adb1"
+      },
+      "attribution": {
+        "title": "Taibah mosque, Kraaiennest",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9799796,
+              52.3157864
+            ],
+            [
+              4.9799768,
+              52.3157895
+            ],
+            [
+              4.9799661,
+              52.3158013
+            ],
+            [
+              4.9799631,
+              52.3158046
+            ],
+            [
+              4.9799214,
+              52.3158502
+            ],
+            [
+              4.9798915,
+              52.3158823
+            ],
+            [
+              4.9799032,
+              52.3158863
+            ],
+            [
+              4.9799056,
+              52.3158872
+            ],
+            [
+              4.9799068,
+              52.3158877
+            ],
+            [
+              4.9799081,
+              52.3158883
+            ],
+            [
+              4.9799093,
+              52.3158889
+            ],
+            [
+              4.9799105,
+              52.3158895
+            ],
+            [
+              4.9799117,
+              52.3158902
+            ],
+            [
+              4.9799125,
+              52.3158907
+            ],
+            [
+              4.9799133,
+              52.3158912
+            ],
+            [
+              4.979914,
+              52.3158917
+            ],
+            [
+              4.9799147,
+              52.3158922
+            ],
+            [
+              4.9799155,
+              52.3158927
+            ],
+            [
+              4.9799164,
+              52.3158934
+            ],
+            [
+              4.9799173,
+              52.3158942
+            ],
+            [
+              4.9799183,
+              52.3158952
+            ],
+            [
+              4.9799193,
+              52.3158963
+            ],
+            [
+              4.9799208,
+              52.3158982
+            ],
+            [
+              4.9799219,
+              52.3159002
+            ],
+            [
+              4.9799228,
+              52.3159022
+            ],
+            [
+              4.9799234,
+              52.3159042
+            ],
+            [
+              4.9799237,
+              52.3159063
+            ],
+            [
+              4.9799238,
+              52.3159085
+            ],
+            [
+              4.9799235,
+              52.3159106
+            ],
+            [
+              4.9799229,
+              52.3159128
+            ],
+            [
+              4.979922,
+              52.3159148
+            ],
+            [
+              4.9799207,
+              52.3159169
+            ],
+            [
+              4.9799192,
+              52.3159188
+            ],
+            [
+              4.9799182,
+              52.3159199
+            ],
+            [
+              4.9799171,
+              52.315921
+            ],
+            [
+              4.9799159,
+              52.3159221
+            ],
+            [
+              4.9799146,
+              52.3159231
+            ],
+            [
+              4.9799132,
+              52.3159241
+            ],
+            [
+              4.9799106,
+              52.3159256
+            ],
+            [
+              4.9799078,
+              52.315927
+            ],
+            [
+              4.9799049,
+              52.3159282
+            ],
+            [
+              4.9799017,
+              52.3159293
+            ],
+            [
+              4.9798984,
+              52.3159302
+            ],
+            [
+              4.979895,
+              52.3159309
+            ],
+            [
+              4.9798916,
+              52.3159314
+            ],
+            [
+              4.979888,
+              52.3159317
+            ],
+            [
+              4.9798844,
+              52.3159318
+            ],
+            [
+              4.9798809,
+              52.3159317
+            ],
+            [
+              4.9798773,
+              52.3159315
+            ],
+            [
+              4.9798738,
+              52.315931
+            ],
+            [
+              4.9798704,
+              52.3159303
+            ],
+            [
+              4.9798671,
+              52.3159294
+            ],
+            [
+              4.9798238,
+              52.3159152
+            ],
+            [
+              4.97973,
+              52.3159688
+            ],
+            [
+              4.9797357,
+              52.3159728
+            ],
+            [
+              4.9797348,
+              52.3159845
+            ],
+            [
+              4.9797209,
+              52.3159925
+            ],
+            [
+              4.9797018,
+              52.3159921
+            ],
+            [
+              4.9796886,
+              52.3159835
+            ],
+            [
+              4.9796892,
+              52.3159718
+            ],
+            [
+              4.9796952,
+              52.3159683
+            ],
+            [
+              4.9794201,
+              52.3157898
+            ],
+            [
+              4.9794143,
+              52.315793
+            ],
+            [
+              4.9793952,
+              52.3157926
+            ],
+            [
+              4.9793822,
+              52.3157841
+            ],
+            [
+              4.9793829,
+              52.3157727
+            ],
+            [
+              4.9793962,
+              52.3157642
+            ],
+            [
+              4.9794158,
+              52.3157651
+            ],
+            [
+              4.9794215,
+              52.3157688
+            ],
+            [
+              4.9797129,
+              52.3155996
+            ],
+            [
+              4.9797082,
+              52.3155958
+            ],
+            [
+              4.9797089,
+              52.3155842
+            ],
+            [
+              4.9797229,
+              52.3155761
+            ],
+            [
+              4.9797419,
+              52.3155767
+            ],
+            [
+              4.9797471,
+              52.3155803
+            ],
+            [
+              4.9798498,
+              52.3155209
+            ],
+            [
+              4.9798507,
+              52.3155103
+            ],
+            [
+              4.9798634,
+              52.3155033
+            ],
+            [
+              4.9798806,
+              52.3155036
+            ],
+            [
+              4.9798921,
+              52.3155111
+            ],
+            [
+              4.9798915,
+              52.3155216
+            ],
+            [
+              4.9800965,
+              52.315655
+            ],
+            [
+              4.9800094,
+              52.3157506
+            ],
+            [
+              4.9800103,
+              52.3157514
+            ],
+            [
+              4.9800098,
+              52.3157629
+            ],
+            [
+              4.9799956,
+              52.3157713
+            ],
+            [
+              4.9799936,
+              52.3157711
+            ],
+            [
+              4.9799796,
+              52.3157864
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.80974006652832,
+          0,
+          -18.054851531982422
+        ],
+        "max": [
+          17.57831382751465,
+          29.17656707763672,
+          37.27103805541992
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.97984067,
+          52.3158391
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 55.325889587402344,
+        "heightMetres": 29.17656707763672,
+        "depthMetres": 49.38805389404297,
+        "depthCoverage": 1.0162151007004725
+      },
+      "triangles": 22193,
+      "bytes": 275776,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f23a63c45da1ac44",
+        "buildVersion": 3,
+        "bytes": 108336,
+        "triangles": 6094,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "f23a63c45da1ac44",
+        "buildVersion": 6,
+        "bytes": 28952,
+        "triangles": 1212
       }
     }
   }
