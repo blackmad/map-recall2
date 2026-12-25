@@ -8183,16 +8183,16 @@
     }
   },
   "eden-hotel": {
-    "sourceHash": "9d71c63720be2bd7",
+    "sourceHash": "266e09aa0efd0e8f",
     "buildVersion": 3,
-    "bytes": 209368,
-    "triangles": 11093,
+    "bytes": 228636,
+    "triangles": 12349,
     "far": true,
     "lod2": {
-      "sourceHash": "9d71c63720be2bd7",
+      "sourceHash": "266e09aa0efd0e8f",
       "buildVersion": 6,
-      "bytes": 19224,
-      "triangles": 540
+      "bytes": 35764,
+      "triangles": 1500
     }
   },
   "herengracht-475": {

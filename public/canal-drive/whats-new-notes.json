@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The Eden Hotel's corner on the Amstelstraat",
+      "text": "The corner of the Amstelstraat was a blank brick wall. It now has its bay window on stepped brick bands, the restaurant door and the tall windows with small panes. The long front beside it has real, set-in windows, red shop fronts with panels under the glass, downpipes and gables, all measured from street photos.",
+      "where": [
+        4.898063,
+        52.366189
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-eden-hotel-corner-before.jpg",
+          "alt": "A brown brick building on a street corner, the corner itself without a single window",
+          "caption": "Amstelstraat — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.0,
+              0.57,
+              0.54
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-eden-hotel-corner-after.jpg",
+          "alt": "The same corner with a bay window, a door, tall windows of small panes and red shop fronts",
+          "caption": "Amstelstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Gunters & Meuser on the Egelantiersgracht",
       "text": "The ironmongers' shop of 1917 by the Prinsengracht now stands as it does in the street: dark brick with a stepped top, pointed white windows, loading doors with iron rods on both sides, and its names in bent iron. Until now a made-up red house stood there.",
       "where": [
