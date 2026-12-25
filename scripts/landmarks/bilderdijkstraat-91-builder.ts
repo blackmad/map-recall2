@@ -3,7 +3,7 @@ import {face, flushFaces, geom, opening, pipe, planFrame, resetFaces, sub, wall,
 import {archBand, disc, ledgeStrip, poly, segBand, slab} from './nearbar-kit';
 import {faceRetailBay} from './hand-block-kit';
 import {at, box} from './old-row-kit';
-import {storeSign, type Decal} from './store-sign-kit';
+import {boardSign, storeSign, type Decal} from './store-sign-kit';
 
 /**
  * Bilderdijkstraat 87-97 and Da Costakade 106-110, once the depot of the Zuidhollandsche Bierbrouwerij: BAG pand 0363100012233514 (1900).
@@ -38,7 +38,7 @@ function arched(b: BuildingTools, X: Face, t: number, w: number, spring: number,
 }
 /** Front door under a round-headed light. */
 function door(b: BuildingTools, X: Face, t: number, y1: number, top: number, w: number, c: Col) {
-  opening(b, X, t, 0, w, y1, {depth: 0.22, edge: 0.07, frame: DARK, back: DARK, bars: [y1 * 0.45]}); opening(b, X, t, y1 + 0.08, w, top - y1 - 0.08, {depth: 0.22, edge: 0.07, frame: WHITE}); arched(b, X, t, w, top - w / 2, top, c); archBand(b, X.f, t, y1, w + 0.3, top - y1 + 0.15, 0.13, 0.06, c === WHITE ? GREY : BRICK);
+  opening(b, X, t, 0, w, y1, {depth: 0.22, edge: 0.07, frame: DARK, back: DARK, bars: [y1 * 0.45]}); opening(b, X, t, y1 + 0.08, w, top - y1 - 0.08, {depth: 0.22, edge: 0.07, frame: WHITE}); arched(b, X, t, w, top - w / 2, top, c); archBand(b, X.f, t, y1, w + 0.3, top - y1 + 0.15, 0.13, 0.06, c === WHITE ? WHITE : BRICK);
 }
 /** Wrought wall anchor shaped as a lily. */
 const lily = (b: BuildingTools, F: FR, t: number, y: number) => poly(b, F.f, t, y, [[-0.04, -0.36], [0.04, -0.36], [0.05, -0.1], [0.17, -0.18], [0.06, 0], [0.2, 0.1], [0.12, 0.26], [0.05, 0.12], [0, 0.38], [-0.05, 0.12], [-0.12, 0.26], [-0.2, 0.1], [-0.06, 0], [-0.17, -0.18], [-0.05, -0.1]], 0.06, DARK);
@@ -98,6 +98,16 @@ function range(b: BuildingTools, F: FR, t0: number, L: Levels, depth: number) {
   const R = face(fr(at(F, t1, -depth), at(F, t0, -depth)), 4.85, back, BRICK), n = Math.floor(R.len / 3); for (let k = 0; k < n; k++) for (const y of [5.6, 8.6, 11.6]) opening(b, R, R.len * (k + 0.5) / n, y, 1.1, 1.9, {depth: 0.16, edge: 0.09, frame: WHITE, bars: [1.2]});
 }
 
+/** The shops' glass: slim uprights, down to the pavement. */
+const GLASS = {paneM: 1.2, headM: 2.54, riserM: 0.08, frame: '#e8e6de'};
+/** The two words of the round Coolblue sign, `w` wide and centred on height `y`. */
+const logo = (decal: Decal, F: FR, t: number, y: number, w: number, out: number) => { storeSign(decal, 'cool', '#ffffff', F.f, t, y + 0.03 * w, w, out, 0.015); storeSign(decal, 'blue', '#ffffff', F.f, t, y - 0.39 * w, w, out, 0.015); };
+/** A cream flag on a slanting pole, square to the wall. */
+function flag(b: BuildingTools, F: FR, t: number) {
+  const p = (o: number, y: number, s = 0) => V(F, t + s, o, y), cloth = [p(0.42, 3.5), p(0.92, 4.2), p(0.92, 3.35), p(0.42, 2.7)]; fan(b, CREAM, ...cloth); fan(b, CREAM, ...cloth.slice().reverse());
+  for (const s of [-1, 1]) { const q = [p(0.02, 2.94, s * 0.02), p(0.98, 4.26, s * 0.02), p(1.01, 4.24, s * 0.02), p(0.05, 2.9, s * 0.02)]; fan(b, DARK, ...(s > 0 ? q : q.reverse())); } fan(b, DARK, p(0.05, 2.9, -0.02), p(0.05, 2.9, 0.02), p(1.01, 4.24, 0.02), p(1.01, 4.24, -0.02));
+}
+
 function west(b: BuildingTools, decal: Decal) {
   const L = WEST, c = (T: number) => T - 0.4, len = W.len, G0 = PARTY, X = face(sub(W, G0, len - G0), 0, L.base, WHITE), g = (T: number) => T - 0.4 - G0, ends = 26.9;
   floors(b, W, L, G0, ends, [4.45, 6.6, 8.2, 10.5, 12.7, 14.25, 16.35, 17.95, 20.05, 22.4, 24, 26].map(c)); floors(b, W, L, ends, len, [32.2].map(c), 16.3);
@@ -105,12 +115,20 @@ function west(b: BuildingTools, decal: Decal) {
   const gaps: Row[] = [[0, 0.8]], cut = (T: number, w: number) => { const last = gaps[gaps.length - 1]; last[1] = g(T) - w / 2 - 0.02; gaps.push([g(T) + w / 2 + 0.02, X.len]); }; gaps[0] = [0, 0];
   for (const [T, w] of [[4.1, 0.8], [7.35, 3.1], [10.05, 0.8], [15.4, 4.6], [20.45, 0.8], [21.85, 0.8], [25.05, 3.1], [29.3, 2.4], [32.4, 0.8]]) cut(T, w);
   for (const T of [4.1, 10.05, 20.45, 21.85, 32.4]) door(b, X, g(T), 2.7, 3.7, 0.78, WHITE);
-  for (const [i, [u0, u1]] of gaps.entries()) if (u1 - u0 > 0.05) { const w = u1 - u0, m = (u0 + u1) / 2, blue = i >= 3 && i < 9; for (const [y0, y1, d, k] of [[0, 0.36, 0.07, GREY], [0.52, 0.84, 0.04, BLACK], [0.98, 1.36, 0.04, BLACK], [1.72, 3.34, 0.04, GREY], [2.44, 2.5, 0.08, RED], [blue ? 3.04 : 2.92, blue ? 3.1 : 2.98, 0.08, RED]] as [number, number, number, Col][]) slab(b, X.f, m, y0, w, y1 - y0, d, k); }
+  for (const [u0, u1] of gaps) if (u1 - u0 > 0.05) { const w = u1 - u0, m = (u0 + u1) / 2;
+    // the tile courses from the foot up: grey stone, two black, grey, a black line, the red lines above and below Coolblue's strip, grey
+    for (const [y0, y1, d, k] of [[0, 0.38, 0.07, GREY], [0.44, 0.72, 0.03, BLACK], [0.8, 1.2, 0.03, BLACK], [1.42, 2.16, 0.03, GREY], [2.2, 2.33, 0.03, BLACK], [2.5, 2.55, 0.03, RED], [2.94, 2.99, 0.03, RED], [3.04, 3.34, 0.03, GREY]] as [number, number, number, Col][]) slab(b, X.f, m, y0, w, y1 - y0, d, k); }
   for (const [y0, y1] of [[4.2, 4.36], [4.52, 4.62]]) slab(b, X.f, X.len / 2, y0, X.len, y1 - y0, 0.04, GREY);
-  for (const [u0, u1] of [[g(11), g(13.08)], [g(17.72), X.len]]) { const w = u1 - u0, m = (u0 + u1) / 2; slab(b, X.f, m, 2.72, w, 0.2, 0.13, BLUE); slab(b, X.f, m, 2.79, w, 0.05, 0.17, ORANGE); }
-  faceRetailBay(b, X, g(5.85), g(8.85), [0.04, 2.7], {front: 'wineShop', paint: '#e8e6de', signs: {}}); poly(b, X.f, g(7.35), 2.74, [[-1.5, 0], [1.5, 0], [1.5, 0.35], [1.1, 0.68], [0.55, 0.85], [0, 0.92], [-0.55, 0.85], [-1.1, 0.68], [-1.5, 0.35]], 0.05, GREEN); segBand(b, X.f, g(7.35), 3.12, 3.16, 0.62, 0.13, 0.1, WHITE); storeSign(decal, 'cane-and-grain', '#d9bd75', X.f, g(7.35), 3.2, 1.75, 0.05, 0.03);
-  faceRetailBay(b, X, g(13.2), g(17.6), [0.04, 2.66], {front: 'appliance', paint: '#e8e6de', signs: {}}); box(b, X, g(13.1), g(17.7), 0, 0.16, 2.68, 4.1, BLUE); disc(b, X.f, g(13.97), 3.4, 0.38, 0.04, ORANGE, 0.16); storeSign(decal, 'coolblue', '#ffffff', X.f, g(15.8), 3.4, 2.68, 0.16, 0.06); for (const [k, y] of [['cool', 3.5], ['blue', 3.27]] as const) storeSign(decal, k, '#ffffff', X.f, g(13.97), y, 0.44, 0.2, 0.02);
-  for (const [T, w, top] of [[25.05, 3, 3.75], [29.3, 2.3, 3.55]]) { faceRetailBay(b, X, g(T) - w / 2, g(T) + w / 2, [0.1, 2.66], {front: 'appliance', paint: '#e8e6de', signs: {}, door: false}); opening(b, X, g(T), 2.96, w, top - 2.96, {depth: 0.18, edge: 0.06, frame: WHITE, colsAt: [w * 0.2, w * 0.8]}); arched(b, X, g(T), w, 2.98, top, WHITE); }
+  for (const [u0, u1] of [[g(11), g(13.08)], [g(17.72), X.len]]) { const w = u1 - u0, m = (u0 + u1) / 2; slab(b, X.f, m, 2.68, w, 0.2, 0.12, BLUE); slab(b, X.f, m, 2.73, w, 0.04, 0.14, ORANGE); }
+  // the round sign at the strip's end, read from both sides along the street
+  const S = sub(W, G0, len - G0), dot = g(11.2), ring = Array.from({length: 24}, (_, k): Row => [0.34 * Math.cos(k * Math.PI / 12), 0.34 * Math.sin(k * Math.PI / 12)]);
+  for (const s of [-1, 1]) { const D = s > 0 ? fr(at(S, dot, 0.95), at(S, dot, 0.05)) : fr(at(S, dot, 0.05), at(S, dot, 0.95)); poly(b, D.f, 0.45, 2.78, ring, 0.07, ORANGE); logo(decal, D, 0.45, 2.78, 0.42, 0.07); }
+  faceRetailBay(b, X, g(5.85), g(8.85), [0.04, 2.7], {front: 'wineShop', paint: '#e8e6de', signs: {}, glass: GLASS}); // its name in gold on the dark glass of the arch, a flag on both sides
+  opening(b, X, g(7.35), 2.8, 3, 0.9, {depth: 0.18, edge: 0.07, frame: WHITE, back: DARK}); arched(b, X, g(7.35), 3, 3.02, 3.7, WHITE); storeSign(decal, 'cane-and-grain', '#e3c069', X.f, g(7.35), 3.18, 1.85, -0.17, 0.03); storeSign(decal, 'liquor-store', '#e3c069', X.f, g(7.35), 3.0, 0.92, -0.17, 0.03);
+  for (const T of [5.45, 9.3]) flag(b, S, g(T));
+  faceRetailBay(b, X, g(13.2), g(17.6), [0.04, 2.66], {front: 'appliance', paint: '#e8e6de', signs: {}, glass: GLASS}); box(b, X, g(13.1), g(17.7), 0, 0.16, 2.68, 4.04, BLUE);
+  disc(b, X.f, g(13.98), 3.36, 0.38, 0.09, ORANGE, 0.16); logo(decal, S, g(13.98), 3.36, 0.47, 0.25); boardSign(decal, 'coolblue', '#ffffff', X.f, g(15.9), [2.68, 4.04], 2.55, 0.16, 0.07); disc(b, X.f, g(17.27), 3.21, 0.035, 0.07, ORANGE, 0.16);
+  for (const [T, w, top] of [[25.05, 3, 3.75], [29.3, 2.3, 3.55]]) { faceRetailBay(b, X, g(T) - w / 2, g(T) + w / 2, [0.1, 2.66], {front: 'appliance', paint: '#e8e6de', signs: {}, door: false, glass: GLASS}); opening(b, X, g(T), 2.96, w, top - 2.96, {depth: 0.18, edge: 0.06, frame: WHITE, cols: Math.ceil(w / 1.2)}); arched(b, X, g(T), w, 2.98, top, WHITE); }
   for (const T of [3.4, 9.45, 21.2]) pipe(b, W, c(T), 0.4, L.top, GREY); for (const T of [5.5, 11.55, 15.3, 19, 25.05]) for (const y of [7.95, 11.3]) lily(b, W, c(T), y);
   storeSign(decal, 'depot-der', '#ece8d8', W.f, c(5.85), 14.68, 4.1, 0.0, 0.07); storeSign(decal, 'zuidhollandsche-bierbrouwerij', '#ece8d8', W.f, c(14.7), 14.68, 12.6, 0.0, 0.07); storeSign(decal, 'den-haag', '#ece8d8', W.f, c(24), 14.68, 4.5, 0.0, 0.07);
   cornice(b, W, G0, ends, L); parapet(b, W, L.eave, 16.55, [[c(9.4), c(11.55)], [c(13.85), c(16.8)], [c(19.1), c(21.2)]]); for (const T of [10.8, 15.3, 19.9]) segBand(b, sub(W, 0, len, -0.06).f, c(T), 15.95, 1, 0.3, 0.14, 0.06, BRICK);

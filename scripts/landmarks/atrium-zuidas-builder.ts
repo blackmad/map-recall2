@@ -2,8 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {roofPrism, gridFacade, type GridOptions} from './roof-prism-kit';
 import {openTopPrism, upwardRoofPlane} from './house-geometry';
-import {archSlab, letters, ringSlab, setSink, slab, type Frame} from './nearbar-kit';
-import {bandedCurtain, storeyBands} from '../../src/canalRecall/landmarks/bandedCurtain';
+import {archSlab, letters, setSink, slab, type Frame} from './nearbar-kit';
 import {arclengthNear, mullionStations, perimeter, roundedRectPlan, slabBandOutline, type PlanPt} from '../../src/canalRecall/landmarks/slabBandPlan';
 import source from './atrium-zuidas-footprints.json';
 
@@ -14,8 +13,11 @@ import source from './atrium-zuidas-footprints.json';
  *
  *  - 0363100012074056, the former NMB hoofdkantoor (BAG 1972, opened 1974; called the Atrium since about 1990, nl.wikipedia
  *    "Zuidas"): the 3DBAG LoD2.2 massing, one closed prism per roof plane. Grid blocks (roofs 30-55 m) in light aluminium
- *    grid on blue-grey glass, a tall vision row and a short spandrel row per 3.6 m storey on a wide-wide-narrow
- *    (2.6/2.6/1.0 m) bay rhythm (panorama recording_2024-09-02_09-15-33_01297); granite cores (roofs >= 55 m) with large
+ *    grid on blue-grey glass. The grid is measured on rectified panoramas (TMX7316010203-002228_pano_0002_000389 north,
+ *    recording_2024-09-03_05-15-44_00034 west): storeys of 4.1 m with transoms at 0, 1.4, 2.0 and 3.4 m, a grey spandrel
+ *    row at the foot, mullions every 1.45 m and a 0.35 m sliver after every sixth bay. The upper block oversails the four
+ *    lower storeys behind a dark soffit, with a slot and a half-round glazed shaft in the middle of the north front.
+ *    Granite cores (roofs >= 55 m) with large
  *    arched windows at the top and the emblem panel facing Parnassusweg (Commons Zuidas Strawinsky 04, panorama
  *    recording_2024-09-03_05-15-44_00043); the granite east wing (15-30 m) with ribbon windows (2016 panorama).
  *  - 0363100012246583, the Atrium Zuidtoren (2018 per nl.wikipedia "Lijst van hoogste gebouwen van Amsterdam": 68.0 m,
@@ -27,8 +29,8 @@ import source from './atrium-zuidas-footprints.json';
  *    north face 80-100 m away; no tower stands on this pand in the 2024 Parnassusweg panorama).
  *  - 0363100012246549, the north-east block on Strawinskylaan (BAG 2018): bronze slabs as on the Zuidtoren, ground storey
  *    6 m, nine floors of 3.75 m to the 39.7 m roof (3DBAG), a set-back top storey to 43.7 m.
- *  - 0363100012244160, the Atrium Parkeergarage (BAG 2018): only its exposed parts, the 8.7 m deck with the canopy along
- *    Strawinskylaan, the 13 m entrance block and the low ramps; its 3DBAG roofs over the other pands are dropped.
+ *  - 0363100012244160, the Atrium Parkeergarage (BAG 2018): only its exposed parts, the 8.7 m deck (a canopy on dark columns
+ *    along Strawinskylaan and over the lobby), the 13 m entrance block and the low ramps; its 3DBAG roofs over the other pands are dropped.
  */
 type P3 = number[];
 type Surf = {type: string; rings: P3[][]};
@@ -187,7 +189,7 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
   }
   // (planes above 12 m on the lobby and garage pands are 3DBAG slivers of the NMB block's west wall, drawn there already)
   // the lobby roof sits 3DBAG-flush with the deck that wraps it; lift its planes 0.2 m so the two never share a plane
-  for (const r of roofsOf(NORTH)) if (area(r.rings[0]) > 1.5 && r.h < 12) blocks.push({rings: r.rings.map(g => g.map(q => [q[0], q[1] + 0.2, q[2]] as P3)), h: r.h + 0.2, kind: 'lobby'});
+  for (const r of roofsOf(NORTH)) if (area(r.rings[0]) > 100 && r.h < 12) blocks.push({rings: r.rings.map(g => g.map(q => [q[0], q[1] + 0.2, q[2]] as P3)), h: r.h + 0.2, kind: 'lobby'});
   for (const r of roofsOf(ZUID)) if (r.h < 20 && !inPoly(r.c[0], r.c[1], zRing) && area(r.rings[0]) > 1.5) blocks.push({rings: r.rings, h: r.h, kind: 'plinth'});
   for (const r of roofsOf(GARAGE)) {
     if (r.h > 12 || area(r.rings[0]) < 1.5) continue;
@@ -197,20 +199,54 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
     blocks.push({rings: r.rings, h: r.h, kind: r.h > 8 && r.h < 9.5 ? 'deck' : 'plinth'});
   }
   const WALL: Record<Block['kind'], string> = {grid: 'canopyGlass', core: 'stone', wing: 'stone', plinth: 'glass', deck: 'glass', lobby: 'glass'};
+  const deckOf = blocks.filter(k => k.kind === 'deck').sort((a, c) => area(c.rings[0]) - area(a.rings[0]))[0];
+  const main = blocks.filter(k => k.kind === 'grid' && k.h > 45).sort((a, c) => area(c.rings[0]) - area(a.rings[0]))[0];
   for (const k of blocks) {
+    if (k === main || k === deckOf || k.kind === 'lobby') continue;
     roofPrism(b, k.rings, WALL[k.kind], k.kind === 'deck' ? 'concrete' : 'slate');
     vols.push({ring: k.rings[0], h: k.h});
   }
+  // the lobby stands under the deck's roof slab
+  const DECK_LOW = 7.6;
+  for (const k of blocks) if (k.kind === 'lobby') {
+    b.add(extrude(shapeOf(k.rings[0].map(q => [q[0], q[2]] as PlanPt)), 0, DECK_LOW), 'glass' as never);
+    vols.push({ring: k.rings[0], h: DECK_LOW});
+  }
+  // the big glass block: the upper storeys oversail the lower ones by 2 m to the north and west
+  const BREAK = 20.3, SETBACK = 2;
+  const nw: PlanPt = [-29.25, -10.67], ne2: PlanPt = [13.9, -13.04];
+  // (the 3 m jog at the south-west corner belongs to the granite shaft beside it)
+  const plan = main.rings[0].map(q => [q[0], q[2]] as PlanPt).filter(([x, z]) => z > -9.8 && x > -30);
+  // the ring runs on from the north-east corner to the north-west one
+  const iE = plan.findIndex((q, i) => q[0] > 13 && plan[(i + 1) % plan.length][0] < -27);
+  const upTo = (mid: PlanPt[]) => { const o = plan.slice(); o.splice(iE + 1, 0, ...mid); return o; };
+  const nf = frameOn(ne2, nw), nL = Math.hypot(nw[0] - ne2[0], nw[1] - ne2[1]);
+  const nAt = (t: number, back: number): PlanPt => [ne2[0] + nf.tangent[0] * t - nf.n[0] * back, ne2[1] + nf.tangent[1] * t - nf.n[1] * back];
+  const SLOT = [18.6, 20.0, 22.6, 24.0], DEEP = 2.3;
+  const north = [nAt(0, 0), nAt(SLOT[0], 0), nAt(SLOT[1], DEEP), nAt(SLOT[2], DEEP), nAt(SLOT[3], 0), nAt(nL, 0)];
+  const upper = upTo(north);
+  const lowNW: PlanPt = [nw[0] + SETBACK, nw[1] + SETBACK], lowNE: PlanPt = nAt(0, SETBACK);
+  const lower = upTo([lowNE, lowNW]).map(q => (q[0] < -27.5 && q[1] > 14 && q[1] < 15 && q[0] > -29 ? [q[0] + SETBACK, q[1] + 0.55] as PlanPt : q));
+  b.add(openTopPrism(shapeOf(upper), BREAK, main.h), 'canopyGlass' as never);
+  b.add(upwardRoofPlane(shapeOf(upper), main.h), 'slate' as never);
+  b.add(extrude(shapeOf(upper), BREAK - 0.12, 0.12), 'concrete' as never);
+  b.add(extrude(shapeOf(lower), 0, BREAK - 0.12), 'canopyGlass' as never);
+  vols.push({ring: upper, h: main.h});
   b.mark?.('massing');
 
   // ---- dress the exposed walls of the 3DBAG blocks ----
   // Each roof-polygon edge is split into runs of equal exposure (the height of whatever stands 0.8 m in front of it,
   // sampled every metre), and each run of at least 3 m is dressed from just above that height to under the roof edge.
-  const FLOOR = 3.6, BREAK = 18.8;
-  const gridLines = (L: number) => {
-    const out: number[] = [];
-    for (let t = 0.4, k = 0; t < L - 0.3; k++) { out.push(t); t += k % 3 === 2 ? 1.0 : 2.6; }
-    return out;
+  const STOREY = 4.1, BAY = 1.45, SLIVER = 0.35;
+  /** The unbroken aluminium grid of one glass wall: full-height mullions, full-length transoms, the spandrel rows behind. */
+  const glassGrid = (f: Frame, L: number, y0: number, y1: number, full = true) => {
+    for (let k = Math.floor((y0 - BREAK) / STOREY); BREAK + k * STOREY < y1; k++) {
+      const y = BREAK + k * STOREY, lo = Math.max(y0, y), hi = Math.min(y1, y + 1.4);
+      if (hi - lo > 0.3) slab(b, f, L / 2, lo, L - 0.08, hi - lo, 0.05, 'greyBrick');
+      for (const d of full ? [0, 1.4, 2.0, 3.4] : [0, 1.4]) if (y + d > y0 - 0.01 && y + d < y1 - 0.15) slab(b, f, L / 2, y + d, L - 0.16, 0.09, 0.1, 'frame');
+    }
+    for (let t = 0.05, k = 0; t < L; t += full && k % 7 === 6 ? SLIVER : BAY, k++) slab(b, f, t, y0, 0.09, y1 - y0, 0.14, 'frame');
+    if (full) slab(b, f, L - 0.05, y0, 0.09, y1 - y0, 0.145, 'frame');
   };
   const sub = (f: Frame, t0: number): Frame => ({origin: [f.origin[0] + f.tangent[0] * t0, f.origin[1] + f.tangent[1] * t0], tangent: f.tangent, n: f.n});
   const runsOf = (f: Frame, L: number) => {
@@ -236,37 +272,36 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
   };
   setSink(0.05);
   const ribbon: GridOptions = {y0: 4.4, pitch: 3.5, colPitch: 1.8, pierW: 0.16, pierD: 0.12, winBottom: 1.0, winH: 1.6, pier: 'stone', glass: 'canopyGlass', margin: 0.5};
-  let bay: {f: Frame; L: number; y0: number; top: number} | null = null;
   for (const k of blocks) {
-    if (k.kind === 'plinth' || k.kind === 'deck') continue;
+    if (k === main || k === deckOf) continue;
     const r = k.rings[0];
     for (let i = 0; i < r.length; i++) {
       const e0 = edgeFrame(r, i);
       if (e0.L < 4) continue;
-      const top = e0.top - 0.4;
+      const top = k.kind === 'lobby' ? DECK_LOW : e0.top - 0.4;
       for (const run of runsOf(e0.f, e0.L)) {
         const L = run.t1 - run.t0 - 0.3, y0 = Math.max(0.3, run.h + 0.3);
-        if (L < 3 || top - y0 < 3) continue;
+        if (L < 3 || top - y0 < (k.kind === 'plinth' ? 2 : 3)) continue;
         const f = sub(e0.f, run.t0 + 0.15);
+        // what stands right against the wall anywhere along the run (a neighbour running into it at an angle)
+        const near = Math.max(...Array.from({length: 13}, (_, j) => heightAt(f.origin[0] + f.tangent[0] * L * j / 12 + f.n[0] * 0.25, f.origin[1] + f.tangent[1] * L * j / 12 + f.n[1] * 0.25)));
+        const underTower = [-1.5, L / 2, L + 1.5].some(t => inPoly(f.origin[0] + f.tangent[0] * t, f.origin[1] + f.tangent[1] * t, zRing));
+        if (k.kind === 'plinth' && (near > y0 + 0.5 || underTower)) continue;
         if (k.kind === 'grid') {
-          const floors: number[] = [];
-          for (let y = 0.6 + FLOOR; y + 0.65 < top - 0.3; y += FLOOR) floors.push(y);
-          const bands = storeyBands(floors, top, 1.0, 0.35);
-          for (const pc of bandedCurtain({length: L, y0, y1: top, bands, lines: gridLines(L), transom: {w: 0.12, depth: 0.12}, mullion: {w: 0.12, depth: 0.14}})) {
-            if (pc.part === 'vision') continue;
-            if (pc.part === 'spandrel') slab(b, f, (pc.t0 + pc.t1) / 2, pc.y0, pc.t1 - pc.t0 - 0.1, pc.y1 - pc.y0, 0.08, 'greyBrick');
-            else if (pc.part === 'transom') slab(b, f, (pc.t0 + pc.t1) / 2, pc.y0, pc.t1 - pc.t0 - 0.2, pc.y1 - pc.y0, pc.depth, 'frame');
-            else slab(b, f, (pc.t0 + pc.t1) / 2, pc.y0, pc.t1 - pc.t0, pc.y1 - pc.y0, pc.depth, 'frame');
-          }
-          // the cantilever line: the grid storeys overhang a recessed lower band (w01 2021, thumb w04)
-          const near = heightAt(f.origin[0] + f.tangent[0] * L / 2 + f.n[0] * 0.25, f.origin[1] + f.tangent[1] * L / 2 + f.n[1] * 0.25);
-          if (y0 < BREAK - 1 && top > BREAK + 4 && near < BREAK - 1) slab(b, f, L / 2, BREAK - 0.55, L - 0.2, 0.55, 0.22, 'dark');
-          if (e0.f.n[1] < -0.95 && L > 30 && (!bay || L > bay.L)) bay = {f, L, y0: Math.max(y0, BREAK), top};
-        } else if (k.kind === 'lobby' && heightAt(f.origin[0] + f.tangent[0] * L / 2 + f.n[0] * 0.25, f.origin[1] + f.tangent[1] * L / 2 + f.n[1] * 0.25) < y0 + 0.5) {
-          // the two-storey glazed lobby (w04 2024): slim mullions about 1.5 m apart and one transom at the mezzanine
-          const n = Math.max(1, Math.round(L / 1.5));
-          for (let j = 1; j < n; j++) slab(b, f, (L * j) / n, y0, 0.08, top - y0, 0.12, 'frame');
-          if (y0 < 4) slab(b, f, L / 2, 4.3, L - 0.1, 0.1, 0.1, 'frame');
+          glassGrid(f, L, y0, top - 0.5, false);
+          if (y0 < BREAK - 2.2 && near < BREAK - 1) slab(b, f, L / 2, BREAK - 0.9, L - 0.24, 0.85, 0.19, 'dark');
+          slab(b, f, L / 2, top - 0.5, L, 0.7, 0.2, 'concrete');
+        } else if (k.kind === 'lobby' || k.kind === 'plinth') {
+          // the glazed podium (recording_2025-07-15_13-02-15_00831): dark slim mullions at mixed widths on a grey foot, one
+          // high transom, and on the free-standing parts the bronze roof edge
+          const foot = y0 < 1 ? 0.9 : 0, rail = top - 1.0;
+          if (foot) slab(b, f, L / 2, 0, L, y0 + foot - 0.3, 0.16, 'concrete');
+          const w = [2.4, 1.5, 1.5, 1.9, 1.5];
+          for (let t = 0.05, j = 0; t < L - 0.6; t += w[j++ % w.length]) slab(b, f, t, y0 + foot - 0.35, 0.1, top - y0 - foot + 0.35, 0.12, 'dark');
+          slab(b, f, L - 0.05, y0 + foot - 0.35, 0.1, top - y0 - foot + 0.35, 0.12, 'dark');
+          if (top - y0 > 4) slab(b, f, L / 2, rail, L, 0.1, 0.08, 'dark');
+          if (top - y0 > 9) slab(b, f, L / 2, y0 + (top - y0) / 2, L, 0.6, 0.18, 'bronze');
+          if (k.kind === 'plinth') slab(b, f, L / 2, top - 0.3, L, 0.92, 0.3, 'bronze');
         } else if (k.kind === 'wing') {
           gridFacade(b, {origin: f.origin, tangent: f.tangent, n: f.n, length: L, base: y0, poly: [[0, y0], [L, y0], [L, top + 0.4], [0, top + 0.4]], index: 0}, ribbon);
         } else if (k.kind === 'core' && L > 4 && top - y0 > 8 && !r.every(p => p[0] < -24)) {
@@ -277,12 +312,43 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
       }
     }
   }
-  // the projecting glazed bay in the middle of the NMB block's north grid (w01 2021): 3.5 m wide, 0.9 m proud
-  if (bay) {
-    const {f, L, y0, top} = bay;
-    slab(b, f, L / 2, y0, 3.5, top - y0 - 0.2, 0.9, 'canopyGlass');
-    for (const dt of [-1.75, -0.6, 0.6, 1.75]) slab(b, f, L / 2 + dt, y0, 0.12, top - y0 - 0.15, 0.84, 'frame', 0.17);
-    for (let y = y0 + FLOOR; y < top - 0.5; y += FLOOR) slab(b, f, L / 2, y, 3.38, 0.12, 0.84, 'frame', 0.17);
+  // the big block: both street fronts and the free east side
+  {
+    const roofY = main.h, gTop = BREAK + 6 * STOREY + 2.0;
+    const face = (a: PlanPt, c: PlanPt, y0: number, y1: number, edge: boolean) => {
+      const f = frameOn(a, c), L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      glassGrid(f, L, y0, y1);
+      if (!edge) return;
+      slab(b, f, L / 2, y1, L, roofY - 0.9 - y1, 0.05, 'dark');
+      slab(b, f, L / 2, roofY - 0.9, L, 0.95, 0.3, 'concrete');
+    };
+    for (let i = 0; i < 5; i++) face(north[i], north[i + 1], BREAK, gTop, i !== 2);
+    const sw = main.rings[0].map(q => [q[0], q[2]] as PlanPt).filter(q => q[0] < -27 && q[1] > 14 && q[1] < 15 && q[0] > -29)[0];
+    const se = plan[iE];
+    face(nw, sw, BREAK, gTop, true);
+    face(se, ne2, BREAK, gTop, true);
+    const low: [PlanPt, PlanPt][] = [[lowNE, lowNW], [lowNW, [sw[0] + SETBACK, sw[1] + 0.55]], [se, lowNE]];
+    for (const [a, c] of low) {
+      face(a, c, 8.8, BREAK - 0.95, false);
+      const f = frameOn(a, c), L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      slab(b, f, L / 2, BREAK - 0.95, L - 0.24, 0.8, 0.18, 'dark');
+    }
+    // the half-round glazed shaft in the slot: a fine grid of its own, a white foot at the soffit, a rounded head
+    const [cx, cz] = nAt((SLOT[1] + SLOT[2]) / 2, 0.35), R = 1.3, N = 6, foot = BREAK - 1.6;
+    const along = Math.atan2(nf.tangent[1], nf.tangent[0]), out = Math.atan2(nf.n[1], nf.n[0]);
+    const sweep = Math.sign(Math.sin(out - along)) || 1;
+    const on = (r: number, i: number): PlanPt => { const a = along + sweep * Math.PI * (1 - i / N); return [cx + Math.cos(a) * r, cz + Math.sin(a) * r]; };
+    const arc = (r: number): PlanPt[] => Array.from({length: N + 1}, (_, i) => on(r, i));
+    const plug = (r: number): PlanPt[] => { const q = arc(r); return [...q, [q[N][0] - nf.n[0] * 2.2, q[N][1] - nf.n[1] * 2.2], [q[0][0] - nf.n[0] * 2.2, q[0][1] - nf.n[1] * 2.2]]; };
+    b.add(extrude(shapeOf(plug(R)), foot + 0.5, roofY + 0.6 - foot - 0.5), 'canopyGlass' as never);
+    b.add(extrude(shapeOf(plug(R + 0.12)), foot, 0.55), 'concrete' as never);
+    b.add(extrude(shapeOf(plug(R - 0.35)), roofY + 0.55, 0.5), 'canopyGlass' as never);
+    for (let i = 0; i < N; i++) {
+      const f = frameOn(on(R, i), on(R, i + 1)), L = 2 * R * Math.sin(Math.PI / N / 2);
+      slab(b, f, 0, foot + 0.55, 0.08, roofY + 0.5 - foot - 0.55, 0.09, 'concrete');
+      for (let k = 0; k < 7; k++) for (const d of [0, 1.4, 2.0, 3.4]) if (BREAK + k * STOREY + d < roofY) slab(b, f, L / 2, BREAK + k * STOREY + d, L, 0.07, 0.06, 'concrete');
+      slab(b, f, L / 2, roofY + 0.45, L, 0.18, 0.12, 'concrete');
+    }
   }
   // the T window near the top of the granite shaft facing Parnassusweg and the small window at mid-height (panorama w02,
   // 2024): a fanlight over a narrow three-pane stem, white frames, centred on the face; a four-pane window 1.3 x 2.5 m
@@ -301,7 +367,7 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
         for (const dt of [-0.5, -0.17, 0.17, 0.5]) bar(dt, ys + 0.01, 0.08, dt * dt > 0.2 ? 1.78 : 3.2);
         for (const dt of [-1.05, 1.05]) bar(dt, yf + 0.04, 0.08, 1.0);
         const yw = Math.max(heightAt(ws.m[0] - 1, ws.m[1]) + 1.5, H - 28.8);
-        slab(b, f, t, yw, 1.3, 2.5, 0.08, 'canopyGlass');
+        slab(b, f, t, yw, 1.24, 2.5, 0.08, 'canopyGlass');
         bar(0, yw + 0.01, 0.08, 2.48);
         bar(0, yw + 1.2, 1.28, 0.08);
         for (const dt of [-0.62, 0.62]) bar(dt, yw + 0.01, 0.06, 2.48);
@@ -310,20 +376,41 @@ export function buildAtriumZuidas(_w: number, _d: number, b: BuildingTools & {ma
   }
   b.mark?.('facades');
 
-  // ---- the deck canopy along Strawinskylaan and the ATRIUM letters standing on it (w01 2021, panorama w04 2024) ----
+  // ---- the deck canopy along Strawinskylaan, the ground floor under it and the ATRIUM letters (w01 2021, panorama w04 2024) ----
   {
-    const deck = blocks.filter(k => k.kind === 'deck').sort((a, c) => area(c.rings[0]) - area(a.rings[0]))[0];
-    if (deck) {
-      const r = deck.rings[0], top = deck.h;
-      for (let i = 0; i < r.length; i++) {
-        const e0 = edgeFrame(r, i);
-        if (e0.L < 6 || e0.f.n[1] > -0.9) continue; // north-facing edges only
-        if (heightAt(e0.m[0] + e0.f.n[0] * 1.0, e0.m[1] + e0.f.n[1] * 1.0) > 1) continue;
-        slab(b, e0.f, e0.L / 2, top - 0.55, e0.L - 0.4, 0.8, 1.8, 'white', -0.3);
-        // the letters, about 7 m wide and 0.9 m tall (camera-matched on the w04 review overlay), centred over x = -47 (the lobby entrance)
-        const t = (-47 - e0.f.origin[0]) / e0.f.tangent[0];
-        if (Math.abs(e0.f.tangent[0]) > 0.9 && t > 4.5 && t < e0.L - 4.5) letters(b, e0.f, 'ATRIUM', t, top + 0.25, 0.5, 0.2, 0.14, 'dark', 0.13);
-      }
+    const r = deckOf.rings[0], top = deckOf.h;
+    const sh = shapeOf(r.map(q => [q[0], q[2]] as PlanPt));
+    for (const h of deckOf.rings.slice(1)) sh.holes.push(new T.Path(h.map(q => new T.Vector2(q[0], q[2]))));
+    b.add(extrude(sh, DECK_LOW, top - DECK_LOW), 'bronze' as never);
+    const col = (x: number, z: number) => b.add(new T.CylinderGeometry(0.32, 0.32, DECK_LOW, 10).translate(x, DECK_LOW / 2, z), 'blue' as never);
+    const fe = r.map((_, i) => edgeFrame(r, i)).filter(e => e.f.n[1] < -0.9 && e.L > 40 && e.m[1] < -20)[0];
+    if (fe) {
+      for (let t = 2.2; t < fe.L - 0.8; t += 8.6) col(fe.f.origin[0] + fe.f.tangent[0] * t - fe.f.n[0] * 1.1, fe.f.origin[1] + fe.f.tangent[1] * t - fe.f.n[1] * 1.1);
+      const t = (-47 - fe.f.origin[0]) / fe.f.tangent[0];
+      if (t > 4.5 && t < fe.L - 4.5) letters(b, fe.f, 'ATRIUM', t, top - 0.03, -0.6, 0.2, 0.14, 'blue', 0.13);
+    }
+    col(-51.4, 24.5); col(-51.6, 30.8);
+    // the ground floor behind the canopy (TMX7316010203-002228_pano_0002_000389): brown stone with rows of white-framed
+    // windows, a strip of toplights under the canopy, glazed ends and a dark double door
+    const a: PlanPt = [15.9, -19.0], c: PlanPt = [-29.2, -16.45], f = frameOn(a, c), L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+    const gH = 8.45, box: PlanPt[] = [a, c, [-29.2, -5], [13.8, -5]];
+    b.add(extrude(shapeOf(box), 0, gH), 'stone' as never);
+    const pitch = L / 8;
+    for (let i = 0; i < 8; i++) {
+      const t = pitch * (i + 0.5), end = i === 0 || i === 7, door = i === 5, w = end ? pitch - 0.5 : pitch - 1.3, y0 = end || door ? 0.35 : 1.5;
+      slab(b, f, t, y0 + 0.04, w - 0.08, 6.2 - y0 - 0.08, 0.06, 'canopyGlass');
+      const paint = end || door ? 'dark' : 'frame', n = end ? 3 : 4;
+      for (let j = 0; j <= n; j++) slab(b, f, t - w / 2 + 0.05 + (w - 0.1) * j / n, y0, 0.1, 6.2 - y0, 0.14, paint);
+      for (const y of [y0, door ? 2.7 : 3.9, 6.1]) slab(b, f, t, y, w, 0.1, 0.11, paint);
+      slab(b, f, t, 6.58, w - 0.08, 0.69, 0.06, 'canopyGlass');
+      for (let j = 0; j <= 4; j++) slab(b, f, t - w / 2 + 0.05 + (w - 0.1) * j / 4, 6.55, 0.09, 0.75, 0.12, 'frame');
+      if (door) for (const s of [-1, 1]) slab(b, f, t + s * 0.16, 1.1, 0.05, 1.1, 0.2, 'frame');
+    }
+    for (const [p, q] of [[c, [-29.2, -10] as PlanPt], [[13.98, -8] as PlanPt, a]] as [PlanPt, PlanPt][]) {
+      const g = frameOn(p, q), M = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      slab(b, g, M / 2, 1.54, M - 1.48, 4.62, 0.06, 'canopyGlass');
+      for (let j = 0; j <= 3; j++) slab(b, g, 0.75 + (M - 1.5) * j / 3, 1.5, 0.1, 4.7, 0.14, 'frame');
+      for (const y of [1.5, 3.9, 6.1]) slab(b, g, M / 2, y, M - 1.4, 0.1, 0.11, 'frame');
     }
   }
   setSink(0);

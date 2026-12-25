@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-99-103",
+ "pand": "0363100012169334",
+ "brief": "scripts/landmarks/kloveniersburgwal-99-103-brief.md",
+ "signature": [
+  "h103",
+  "doors",
+  "attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-31",
+   "bearing": 31,
+   "lengthM": 5.8,
+   "centre": [
+    4.8975035,
+    52.368904
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-301",
+   "bearing": 301,
+   "lengthM": 3.6,
+   "centre": [
+    4.8972525,
+    52.368999
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03512",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h103",
+     "kind": "other",
+     "where": "103: narrow plastered bay full of carving beside black brick, one white attic over both",
+     "approxSizeM": [
+      8.7,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "ribbon, lump"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "99-101: two white door cases side by side on one stoop",
+     "approxSizeM": [
+      4.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "doorCase"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "99: curved white attic with a vase",
+     "approxSizeM": [
+      5.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "poly, ribbon"
+    }
+   ]
+  },
+  {
+   "tag": "w03-119",
+   "bearing": 119,
+   "lengthM": 3.6,
+   "centre": [
+    4.8976545,
+    52.368864
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

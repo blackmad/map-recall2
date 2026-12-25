@@ -33,6 +33,7 @@ import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,patchTreeBandMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 // Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
 import {WET_TREES_FILE,wetTreesKept,wetTreeIndex,dropWetTrees} from '../../../src/canalRecall/trees/wetTrees.ts';
+import {TILE_SETS,TileBundleReader} from '../../../src/canalRecall/tileBundles.ts';
 const {THREE} = window.CanalRecallThree;
 const MIN_ZOOM = 15.5;
 const BUDGET = 14;
@@ -184,7 +185,7 @@ export class InventoryTrees {
     const generation=++this.generation;
     this.clear();this.ready=false;this.index=null;this.onReady(false);
     if (!root.endsWith('/amsterdam')) return;
-    this.root=new URL(`${root}/municipal-trees/`,location.href);
+    this.root=new URL(`${root}/municipal-trees/`,location.href);this.bundles=new TileBundleReader(this.root,TILE_SETS.trees);
     try {
       const wet=wetTreesKept(location.search)?null:fetch(new URL(WET_TREES_FILE,this.root)).then(r=>r.ok?r.json():null).catch(()=>null);
       const response=await fetch(new URL('index.json',this.root));
@@ -313,11 +314,8 @@ export class InventoryTrees {
   async fetchTile(key) {
     const controller=new AbortController(),generation=this.generation;this.pending.set(key,controller);
     try {
-      const response=await fetch(new URL(this.meta.get(key).url,this.root),{signal:controller.signal});
-      if(!response.ok)throw Error('Missing municipal tree tile');
-      const bytes=new Uint8Array(await response.arrayBuffer());
-      const text=bytes[0]===0x1f&&bytes[1]===0x8b ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
-      const data=JSON.parse(text);
+      const data=await this.bundles.tile(key); // shared with the tiles beside it, so it is not aborted with this one
+      if(controller.signal.aborted)return;
       if(data.version!==1||data.key!==key||!Array.isArray(data.trees))throw Error('Invalid municipal tree tile');
       data.trees=dropWetTrees(data.trees,this.wetTrees,key);
       for(const [tree,yaw] of trainedRows(data.trees))(this.rows??=new WeakMap()).set(tree,yaw);
