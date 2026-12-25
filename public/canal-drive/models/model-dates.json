@@ -22790,6 +22790,11 @@
       "updatedAt": "2026-12-25T11:31:30.506Z",
       "version": "93fc6449b56a5e5c",
       "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-105-115": {
+      "updatedAt": "2026-12-25T15:56:09.540Z",
+      "version": "72fcf520fd74c3e5",
+      "dateSource": "asset-update"
     }
   }
 }
