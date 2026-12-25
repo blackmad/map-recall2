@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The shared-goods shop interiors are off by default again (2026-12-25)
+
+- **Why:** eight rides through the centre on David's Mac (M4 Pro, group 7's a7d66352aa, 117 and 88 m/s): 3 of 4 with the room kit ended in a crashed page ("Target crashed", the
+  page's own process), 0 of 4 with the triangle rooms of before. Likely, not proven, and the cause is not known: page memory was 6.5 GB before a crash while finished rides peaked at
+  7.0 and 7.3, the graphics process did not climb, the Mac was not swapping. JS heap and `renderer.info` were not sampled. Report: `room-kit/mac-crash-20261224.md` in the project files.
+- `?roomKit=1` (or `all`) turns them on; `roomKitOn()` in `roomKit/slots.ts` is the one default. The compiled cells are the same bytes either way, so no world compile is needed.
+- **Back on when** repeated rides on the Mac finish with `?roomKit=1`.
+
 ## Pavement edges through the road on two decks (2026-12-24)
 
 - **Cause:** a pavement or square of the street below that runs in under an embankment deck takes the deck's height at its edge and dives from there.
