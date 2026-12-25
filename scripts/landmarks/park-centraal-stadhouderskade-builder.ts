@@ -260,15 +260,15 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
     }
     slab(b, f, c, 1.4, w, 4.2, 0.05, 'brick');
     if (g !== null && !door) {
-      slab(b, f, c, 1.4, 1.16, 1.85, 0.07, 'white');
-      slab(b, f, c, 1.5, 0.94, 1.65, 0.1, 'glass');
+      slab(b, f, c, 1.4, 1.16, 1.85, 0.09, 'white');
+      slab(b, f, c, 1.5, 0.94, 1.65, 0.13, 'glass');
       awning(b, f, c, 3.3, 1.2);
     }
     if (door) {
-      slab(b, f, c, 0.72, 1.16, 2.5, 0.07, 'white');
-      slab(b, f, c, 1.75, 0.86, 1.35, 0.1, 'glass');
-      slab(b, f, c, 1.75, 0.05, 1.35, 0.13, 'white');
-      slab(b, f, c, 2.4, 0.86, 0.05, 0.13, 'white');
+      slab(b, f, c, 0.72, 1.16, 2.5, 0.09, 'white');
+      slab(b, f, c, 1.75, 0.86, 1.35, 0.13, 'glass');
+      slab(b, f, c, 1.75, 0.05, 1.35, 0.17, 'white');
+      slab(b, f, c, 2.4, 0.86, 0.05, 0.17, 'white');
       for (let k = 0; k < 4; k++) slab(b, f, c, 0, 1.3 + 0.12 * k, 0.72 - 0.18 * k, 0.45 + 0.27 * k, 'sandstone');
       awning(b, f, c, 3.3, 1.2);
       canopy(b, f, c, 3.55);
