@@ -822,8 +822,8 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>): HeightFn {
-  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>, /** Decks past `pad` that count all the same: those under the cell's own raised road polygons (stackDecks.ts raisedPast). */ also: (d: DeckSurface) => boolean = () => false): HeightFn {
+  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad) || also(d); });
   const P = 15;
   return (x, y) => {
     let z = baseHeight(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;

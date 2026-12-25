@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
+
+- **Repairs PR 689.** A raised road is one survey polygon, drawn whole by the square of its middle; only ground streets are cut at the
+  borders. That square loaded its measured decks no further than 60 m past its own edge. The A10's polygon runs 370 m past, and where the
+  decks stopped its asphalt hung down to the ground, 12 m (52.35965, 4.96786).
+- A square now also loads the decks under all of its own raised roads (`stackDecks.ts` `raisedPast`). By the survey's outlines this was
+  missing at 20 road pieces in 7 squares: 4_-1, 4_-2, -4_2, -4_3, -5_2, -6_2 and -7_2.
+
 ## 2026-12-25: No more walls under the motorways where two pieces of a deck meet
 
 - **Repairs PR 689.** Its long decks are kept in pieces of about 95 to 120 m. Exactly on the line between two pieces, neither had the

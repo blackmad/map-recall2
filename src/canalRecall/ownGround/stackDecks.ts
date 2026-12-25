@@ -11,6 +11,7 @@ import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import type { LngLat } from './crossings.js';
 import type { Vec2 } from './surface.js';
 import { DRY_CORE_HALF_M, DRY_WAY_DECK, PASS_CLEAR_M, PASS_EXTEND_M, WAY_DECK_STEP_M } from './wayDecks.js';
+import { decodeRoadLine, type RoadCell } from './roadCells.js';
 import type { UnderRailFloor } from './underRail.js';
 import DATA from './stackDecks.json' with { type: 'json' };
 import type { Embankment } from './embankment.js';
@@ -28,10 +29,31 @@ export const STACK_DECKS = DATA as StackDeckFile;
 export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number] }
 /** A cell places the pieces this near it, metres: more than any deck's half-width with its survey edges. */
 export const STACK_DECK_REACH_M = 60;
-/** Whether a cell loads this piece itself (groundStore.ts planWayDecks), whatever other cells its store built before: the cell may depend on no other. */
-export function standingReaches(p: Pick<DeckProfile, 'x' | 'y'>, rect: readonly [number, number, number, number]): boolean {
+type Box = readonly [number, number, number, number];
+/** A piece's line may lie this far from the road polygon it carries, metres: half a motorway's carriageway and its verge. */
+const RAISED_NEAR_M = 20;
+/**
+ * The boxes of a cell's own raised road polygons that run on past STACK_DECK_REACH_M. Such a polygon is drawn whole by the
+ * cell of its middle (overhangs.ts cuts only ground polygons), so that cell needs the decks under all of it: without them
+ * the A10 fell off its deck to the ground 60 m past the border (4_-1, 52.35965, 4.96786).
+ */
+export function raisedPast(cell: Pick<RoadCell, 'surfaces'> | null | undefined, rect: Box): Box[] {
   const r = STACK_DECK_REACH_M;
-  return Math.min(...p.x) <= rect[2] + r && Math.max(...p.x) >= rect[0] - r && Math.min(...p.y) <= rect[3] + r && Math.max(...p.y) >= rect[1] - r;
+  return (cell?.surfaces ?? []).flatMap(s => {
+    if (!(s.h >= 1)) return [];
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of decodeRoadLine(s.r[0])) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    return x0 < rect[0] - r || y0 < rect[1] - r || x1 > rect[2] + r || y1 > rect[3] + r ? [[x0, y0, x1, y1] as const] : [];
+  });
+}
+/** Does a cell load a piece whose line has this box: near the cell, or under a raised road polygon of its own (`past`, raisedPast)? */
+export function reachesPiece(b: Box, rect: Box, past: readonly Box[] = []): boolean {
+  const meets = (q: Box, m: number) => b[0] <= q[2] + m && b[2] >= q[0] - m && b[1] <= q[3] + m && b[3] >= q[1] - m;
+  return meets(rect, STACK_DECK_REACH_M) || past.some(q => meets(q, RAISED_NEAR_M));
+}
+/** Whether a cell loads this piece itself (groundStore.ts planWayDecks), whatever other cells its store built before: the cell may depend on no other. */
+export function standingReaches(p: Pick<DeckProfile, 'x' | 'y'>, rect: Box, past: readonly Box[] = []): boolean {
+  return reachesPiece([Math.min(...p.x), Math.min(...p.y), Math.max(...p.x), Math.max(...p.y)], rect, past);
 }
 /** An end this far over the ground is held: the next piece, or the next way's deck, carries on there. */
 export const HELD_END_M = 0.5;

@@ -1,7 +1,7 @@
 // Decks at their measured levels for bridge ways that crossed a street without one (stackDecks.ts, stage-stack-decks.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STACK_DECKS, STACK_FLOORS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, HELD_END_M, STACK_DECK_REACH_M } from './stackDecks.js';
 import { GroundSurface, type Vec2 } from './surface.js';
 import { toLocal } from './gameFrame.js';
 import { dropAt, jointsOf } from '../../../scripts/own-ground/check-deck-joints.js';
@@ -96,4 +96,17 @@ test('a held end does not reach out past its line', () => {
   const s = plain(0); s.addDeck(stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!, () => 0);
   assert.equal(s.height(60, 0), 6); assert.equal(s.height(60.1, 0), 0); assert.equal(s.height(-0.1, 1), 0);
   assert.equal(s.gridWeight(60.5, 0), 0);
+});
+
+test('a cell loads the pieces under all of its own raised roads, however far they run past it', () => {
+  // The A10 at the Diemerzeedijk: one road polygon of 821 m, filed and drawn whole in 4_-1, reaching 370 m into 4_-2.
+  const rect = [4000, -993, 5000, 0] as const, line = (p: number[][]) => p.flatMap(([x, y], i) => [Math.round(x * 10) - (i ? Math.round(p[i - 1][0] * 10) : 0), Math.round(y * 10) - (i ? Math.round(p[i - 1][1] * 10) : 0)]);
+  const road = (h: number, y0: number) => ({ k: 'asphalt', c: 'carriage', h, r: [line([[4600, y0], [4615, y0], [4615, -550], [4600, -550]])] });
+  const cell = (...surfaces: object[]) => ({ surfaces }) as never;
+  const past = raisedPast(cell(road(1, -1370)), rect), piece = [4570, -1251, 4609, -1143] as const;
+  assert.equal(past.length, 1);
+  assert.ok(reachesPiece(piece, rect, past)); assert.ok(!reachesPiece(piece, rect));
+  assert.ok(!reachesPiece([4800, -1251, 4840, -1143], rect, past), 'not one beside it');
+  assert.deepEqual(raisedPast(cell(road(0, -1370), road(1, -993 - STACK_DECK_REACH_M + 1)), rect), [], 'ground streets are cut at the border; a short reach has its decks already');
+  assert.deepEqual(raisedPast(null, rect), []);
 });

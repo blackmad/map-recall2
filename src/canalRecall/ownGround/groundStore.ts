@@ -104,7 +104,7 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, STACK_DECK_REACH_M, placeStackDecks, stackDeckProfile, standingReaches, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, standingReaches, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
 import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput, bankPasses, narrowOnSurvey } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, endCarry, HOLE_CARRY_CROSS_M, squareEnds, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges, approachSides } from './bridgeGaps.js';
@@ -1325,9 +1325,9 @@ export class GroundStore {
     if (this.bridgeGapsOn && this.stackDecksOn) {
       const low = this.stackDecksLow ??= new Set((this.options.stackDeckData ?? STACK_DECKS).drop);
       for (let i = profiles.length - 1; i >= 0; i--) if (low.has(profiles[i].id)) profiles.splice(i, 1);
-      const datum = this.relief.sceneDatumNAP, reach: Rect = [x0 - STACK_DECK_REACH_M, y0 - STACK_DECK_REACH_M, x1 + STACK_DECK_REACH_M, y1 + STACK_DECK_REACH_M];
+      const datum = this.relief.sceneDatumNAP, rect = this.cellRect(key), past = raisedPast(this.options.roads === true ? await this.waited(this.roadCell(key), wait) : null, rect);
       for (const d of this.stackDeckList ??= placeStackDecks(this.options.stackDeckData ?? STACK_DECKS, p => toLocal(p[0], p[1]), datum)) {
-        if (this.stackDecksDone.has(d.id) || d.box[2] < reach[0] || d.box[0] > reach[2] || d.box[3] < reach[1] || d.box[1] > reach[3]) continue;
+        if (this.stackDecksDone.has(d.id) || !reachesPiece(d.box, rect, past)) continue;
         this.stackDecksDone.add(d.id);
         await this.waited(this.ensureRelief([d.box[0] - 20, d.box[1] - 20, d.box[2] + 20, d.box[3] + 20]), wait);
         const p = stackDeckProfile(d, this.deckGround);
@@ -1901,9 +1901,10 @@ export class GroundStore {
       const through = bridgeLines.filter(l => l.some(q => pointInRing(ring, q[0], q[1])) || l.some((q, i) => i > 0 && pointInRing(ring, (q[0] + l[i - 1][0]) / 2, (q[1] + l[i - 1][1]) / 2)));
       return flatDeckAprons(ring, wetAround, footprintAxis(ring, through).u);
     });
+    const past = raisedPast(roadsAround[around.indexOf(key)], this.cellRect(key));
     const deckRingsAround: Vec2[][] = [
       // Deterministic: the decks of the 3×3 (a store that prepared the neighbours also holds decks of cells beyond it).
-      ...deckOrder((this.det ? around.flatMap(k => this.decks(k)) : this.surface.decks).filter(d => near(d.profile.bbox) && (!this.det || !d.profile.heldEnds || standingReaches(d.profile, this.cellRect(key))))).map(d => GroundSurface.footprint(d, this.options.deckEnds === false ? undefined : deckReach(d, wetAround, this.options.reachDeckWidth !== false).reach)),
+      ...deckOrder((this.det ? around.flatMap(k => this.decks(k)) : this.surface.decks).filter(d => near(d.profile.bbox) && (!this.det || !d.profile.heldEnds || standingReaches(d.profile, this.cellRect(key), past)))).map(d => GroundSurface.footprint(d, this.options.deckEnds === false ? undefined : deckReach(d, wetAround, this.options.reachDeckWidth !== false).reach)),
       ...around.flatMap(k => { const fl = this.flatDecks(k); return [...fl, ...flatAprons(fl), ...(k === key ? own : approaches(k)).map(a => a.ring)]; }),
       // Ground polygons standing over mapped water at street height (a plein over a canal: the Muntplein over the Singel,
       // wetGround.ts): decks too, so the water mask never cuts them (user 2026-10-30, water through the Muntplein).
