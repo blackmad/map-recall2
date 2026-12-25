@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The finished view came later: quays and the first patch of ground (2026-12-25)
+
+- **Measured on a Mac (M4 Pro):** with PR 674 the whole first view was done 1.3 s later on desktop and 5.4 s later on a phone-sized page. Every ground
+  square took 25 to 120 % longer to build, and the patch around the rider (`groundPatch.ts`) held up the whole square behind it.
+- **Quays:** the stone edge asked the relief for every point it looks at. Now the relief is asked last and once per point (`copingBase` `highest`), and a
+  stretch is cut only where its height bends (`water.ts` `bends`), not at every half metre for one bump: quays were 187,000 of the 562,000 triangles
+  of cell 0_0 on a phone, now 147,000. `check:quay-coping` counts the same buried metres.
+- **Patch:** it drew the quays and bridges of the whole square; now only those that reach its box. Cell 0_0 on a phone: 2.6 to 1.5 s, 241,000 to
+  51,000 triangles.
+- **Tram joins:** the passes that look for steps no longer build the meshes each time. **Bridges:** beside or on a deck the weight needs no relief.
+- Build time in Node, far squares 16 to 29 % less, near ones 2 to 14 %. Cells 0_0, -3_-4, 3_-7 and -4_1 are byte-identical but for the quays and a few
+  skirts that hang down to them (`hash-cells.ts --compare`). The rest of the loss is new geometry (16 to 19 % more triangles than before 674).
+
 ## Pavement edges through the road on two decks (2026-12-24)
 
 - **Cause:** a pavement or square of the street below that runs in under an embankment deck takes the deck's height at its edge and dives from there.

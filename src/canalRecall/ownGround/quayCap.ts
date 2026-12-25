@@ -15,6 +15,9 @@ export const COPING_UNDER: readonly GroundLayer[] = ['park', 'wood', 'lawn', 'be
 /** Only triangles this near (m) a shore are looked at. */
 const NEAR_M = 4;
 
+/** copingBase's answer at a point, and `highest`: the highest of several points, or `over` when none is higher. */
+export type CopingBase = HeightFn & { highest(points: readonly Vec2[], over: number): number };
+
 /** The triangles whose box comes near one of these lines. */
 function nearLines(meshes: readonly MeshArrays[], lines: readonly (readonly Vec2[])[]): { mesh: MeshArrays[]; box: [number, number, number, number] } {
   const cells = new Set<number>(), key = (i: number, j: number) => (i + 8192) * 16384 + j + 8192;
@@ -47,13 +50,16 @@ function nearLines(meshes: readonly MeshArrays[], lines: readonly (readonly Vec2
  * The height the coping must lie on along these shores: the highest of the land and the paving as they are drawn, or
  * -Infinity where there is nothing to lie on. Where a green lies on top the bank is soft: no stone is raised through it.
  */
-export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArrays[], shores: readonly (readonly Vec2[])[], relief: HeightFn): HeightFn {
-  if (!shores.length) return () => -Infinity;
+export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArrays[], shores: readonly (readonly Vec2[])[], relief: HeightFn): CopingBase {
+  if (!shores.length) return Object.assign(() => -Infinity, { highest: (_: readonly Vec2[], over: number) => over });
   const h = nearLines(hard, shores), g = nearLines(green, shores), onHard = drawnOver(h.mesh, h.box), onGreen = drawnOver(g.mesh, g.box);
-  return (x, y) => {
-    const z = onHard(x, y);
-    return z > relief(x, y) + COPING_RAISE_MAX_M || onGreen(x, y) > z ? -Infinity : z;
-  };
+  // The relief is by far the dearest of the three to ask, so it comes last, and `highest` asks from the top down.
+  const drawn = (x: number, y: number) => { const z = onHard(x, y); return onGreen(x, y) > z ? -Infinity : z; };
+  const low = (x: number, y: number, z: number) => !(z > relief(x, y) + COPING_RAISE_MAX_M);
+  const at = (x: number, y: number) => { const z = drawn(x, y); return z === -Infinity || low(x, y, z) ? z : -Infinity; };
+  const highest = (points: readonly Vec2[], over: number) =>
+    points.map(([x, y]) => ({ x, y, z: drawn(x, y) })).filter(q => q.z > over).sort((a, b) => b.z - a.z).find(q => low(q.x, q.y, q.z))?.z ?? over;
+  return Object.assign(at, { highest });
 }
 
 /** Every this far (m) along a shore the buried coping is asked for; and how deep (m) it lies before it counts. */
