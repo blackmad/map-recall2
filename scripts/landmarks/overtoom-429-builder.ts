@@ -12,6 +12,7 @@ import {bay, cornerBody, overhang} from './amsterdam-1930-row';
 import {fan, hoist, roundHoist} from './overtoom-200-builder';
 import {rails} from './overtoom-391-builder';
 import {keys} from './overtoom-5-builder';
+import {founded} from './plain-front-kit';
 
 const STREET = 'Overtoom', BROWN: Look = {...BRICK, arch: 'brick'}, RED: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, WHITE: Look = {...BRICK, wall: TRIM, arch: TRIM, trim: TRIM, sill: TRIM}, BLACK: Look = {...BRICK, wall: 'blue', arch: 'blue'};
 const FLAT: Head[] = ['flat', 'flat', 'flat', 'flat'], ARCH: Head[] = ['arch', 'arch', 'arch', 'arch'];
@@ -43,7 +44,8 @@ function double(W: number, left: boolean): Line {
     g: base(W, TRIM, {shops: [shop(...x(1.1, 3.8), TRIM, 0.9, 4.0, 0.6)], doors: dk(m(5.2) - 0.76, 2, 0.72)}), doorTop: 3.3};
 }
 
-export function buildOve429Row(_w: number, _d: number, b: BuildingTools) {
+export function buildOve429Row(_w: number, _d: number, tools: BuildingTools) {
+  const b = founded(tools, 1.0); // the yards lie 0.9 m under the street
   const L29 = 'Saxenburgerstraat', L39 = 'Reyer Anslostraat', c = 0.45, cut = (street: string): Line => ({k: RED, S: SP, e: eP, slope: sP, ends: [c, c], bare: true, foot: 4.5, heads: ARCH, bays: at([0.82], 0.85), more: trim([0.82], [], 0.82), g: base(1.63, TRIM, {street, shops: [shop(0.2, 1.4, TRIM, 0.9, 3.4, 0.6)]})});
   const G29: Pt[] = [[1.3, 1.05], [4.6, 1.05], [7.9, 1.05]], G39 = [5.6, 7.05];
   cornerBody(b, [[4.50, 7.09], [-0.79, -6.44], [-2.29, -7.04], [-7.37, -4.88]], 6, sP, RED); cornerBody(b, [[-29.65, 4.58], [-34.67, 6.71], [-35.29, 8.24], [-31.33, 18.14]], 6, sP, RED);
