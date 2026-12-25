@@ -19582,43 +19582,49 @@
     }
   },
   "ove-219-227": {
-    "sourceHash": "0bc43c0adfb0b24b",
+    "sourceHash": "10007041cb92ccb8",
     "buildVersion": 2,
-    "bytes": 54540,
-    "triangles": 2140,
+    "bytes": 56180,
+    "triangles": 2164,
     "lod2": {
-      "sourceHash": "0bc43c0adfb0b24b",
+      "sourceHash": "10007041cb92ccb8",
       "buildVersion": 6,
       "bytes": 11940,
       "triangles": 310,
-      "cap": 320
-    }
+      "cap": 320,
+      "lod1SourceHash": "5648ddf2d5e4fc41"
+    },
+    "lod1SourceHash": "5648ddf2d5e4fc41"
   },
   "ove-237-261": {
-    "sourceHash": "acc1b4be296724e2",
+    "sourceHash": "ad8915b2d263951f",
     "buildVersion": 2,
-    "bytes": 80036,
-    "triangles": 3717,
+    "bytes": 84196,
+    "triangles": 4007,
     "lod2": {
-      "sourceHash": "acc1b4be296724e2",
+      "sourceHash": "ad8915b2d263951f",
       "buildVersion": 6,
       "bytes": 13900,
       "triangles": 348,
-      "cap": 320
-    }
+      "cap": 320,
+      "lod1SourceHash": "f03e445af845ba90"
+    },
+    "lod1SourceHash": "f03e445af845ba90"
   },
   "ove-305-325": {
-    "sourceHash": "fbf3e1d9ad22539e",
+    "sourceHash": "608228948fb2ea60",
     "buildVersion": 2,
-    "bytes": 82768,
-    "triangles": 3710,
+    "bytes": 86068,
+    "triangles": 3840,
     "lod2": {
-      "sourceHash": "fbf3e1d9ad22539e",
+      "sourceHash": "608228948fb2ea60",
       "buildVersion": 6,
       "bytes": 12948,
       "triangles": 317,
-      "cap": 320
-    }
+      "cap": 320,
+      "lod1SourceHash": "4807e7d9ea607d9a"
+    },
+    "lod1SourceHash": "4807e7d9ea607d9a"
   },
   "ove-337-355": {
     "sourceHash": "5db564f72338f551",
@@ -19647,17 +19653,19 @@
     }
   },
   "ove-391-395": {
-    "sourceHash": "3f5619ca1b9dd834",
+    "sourceHash": "cbda0fcea852bb65",
     "buildVersion": 2,
-    "bytes": 40756,
-    "triangles": 1540,
+    "bytes": 46192,
+    "triangles": 1796,
     "lod2": {
-      "sourceHash": "3f5619ca1b9dd834",
+      "sourceHash": "cbda0fcea852bb65",
       "buildVersion": 6,
       "bytes": 10440,
       "triangles": 315,
-      "cap": 320
-    }
+      "cap": 320,
+      "lod1SourceHash": "f740211e0ba2146d"
+    },
+    "lod1SourceHash": "f740211e0ba2146d"
   },
   "ove-401-411": {
     "sourceHash": "f394fca7eb8406f7",
