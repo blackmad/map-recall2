@@ -691,6 +691,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
+  if ((building.notHome || p.largeTier === 'school') && !building.shop && !building.shopfront) building.noRooms = true;
   building.extras = !building.bare && !p.kitWall && !p.largeTier && !p.underViaduct;
   // Occupied units under a rail viaduct (e.g. Haarlemmer Houttuinen "De Bogen"): flat-topped, no pitched roof or
   // parapet lip poking into the viaduct soffit, and a cohesive muted brick/infill tone.

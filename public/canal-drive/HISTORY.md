@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Living rooms behind home windows (2026-12-25)
+
+- **David:** "have you thought about domestic interiors, especially for big first floor windows?"; then yes to every street-level home window, with "hanging light fixtures inside",
+  dining tables, couches and TVs. On by default; `?homeRooms=0` is the glass of before (`look/homeRooms.ts`).
+- **How:** no models. The facade shader already casts a ray into a plain dark box behind each pane (`glassReflect.ts`); it now goes on into a furnished room: sitting room, TV room, dining
+  room, kitchen, study, or sofa and dining table. A room is 6.4 m of front, so most houses are one room seen from every window. All of it is invented, picked by a hash. A rider sees the side
+  walls most, so those carry the hall door, books or pictures.
+- **Which windows:** street storey, glass from about 0.8 m wide and 18-44 pixels on screen. A blind in front of a room is rolled up into the top quarter of the pane (lower down it hid the hanging lamps); curtains stay; net curtains go; 14 % of houses (a
+  guess) keep their street blinds down. The window beside a front door was only ever painted; it is a drawn window now.
+- **Not homes:** offices, schools, sports halls and old school blocks (`noRooms`) mark the low two bits of their walls' accent colour (`markNoHome`), which the shader reads. No new vertex
+  data; the workers add it as they build, so the compiled cells stay as they are. Offices from before 1945 in ordinary houses are not told apart from homes.
+- **Count, every tenth tile:** 84 % of 19,794 homes have street glass of 1 m or wider, 52 % of 1.3 m, 7 % of 1.8 m. "First floor" is read as street level.
+- **Phones** draw painted windows, not the shader's (`windowSdfEnabled`), so they show no rooms.
+- **Preview page:** `scripts/home-rooms/build.ts` writes a page that shuffles these rooms and the shop rooms and keeps David's verdicts.
+- **Cost:** no triangles, texture, download or worker job. On an M4 Pro 0.5-0.6 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, blended so nothing is skipped); a street view
+  gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
+  (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
+
 ## Stone blocks on the Prins Hendrikkade, and shop windows that were black (2026-12-25)
 
 David on Prins Hendrikkade 101 (the red stepped gable) and 100 beside it: "brick accents look off here", "also black windows at the bottom of both?".
@@ -849,6 +867,7 @@ Verdicts with photo dates: /mnt/project-files/retail-bays/tenants-20261225/verdi
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
   software. It now has the same patience as the wait for the rider after it (60 to 90 s). What the drives must achieve is unchanged.
 - The nightly job's log now names the failed test and line. Before, only the bare error reached it and the rest sat in the artifact.
+
 
 ## The site fits its host again: street tiles in packs (2026-12-25)
 

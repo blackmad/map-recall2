@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { RoomKitLayer } from '../../src/canalRecall/roomKit/layer.js';
 import type { KitRoom } from '../../src/canalRecall/roomKit/slots.js';
 
+/** Where the packs are served: sheet.mjs's /kit unless a bundle says otherwise (scripts/home-rooms/build.ts). */
+declare const __KIT_BASE__: string | undefined;
 const w = window as unknown as { shoot: (rooms: KitRoom[], cam: { eye: number[]; at: number[]; fov: number }, size: [number, number]) => Promise<string>; picture: (room: KitRoom, cam: { eye: number[]; at: number[]; fov: number }, size: [number, number], px: [number, number]) => Promise<string>; stats: () => unknown };
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#8d6f5c');
-const layer = new RoomKitLayer(THREE, { base: '/kit', liftOf: () => 0, repaint: () => {} });
+const layer = new RoomKitLayer(THREE, { base: typeof __KIT_BASE__ === 'string' ? __KIT_BASE__ : '/kit', liftOf: () => 0, repaint: () => {} });
 scene.add(layer.root);
 w.shoot = async (rooms, cam, size) => {
   layer.setChunk('a', rooms);

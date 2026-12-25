@@ -2492,6 +2492,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Look into the living rooms",
+      "text": "Big street-level windows of homes now show a room instead of dark glass: a couch and a television, a long dining table under hanging lamps, a kitchen, a study full of books. Every room is made up, and some people keep their blinds shut. On computers for now.",
+      "where": [
+        4.879,
+        52.374262
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-living-rooms-before.jpg",
+          "alt": "Dark glass and lowered blinds in the street windows of two brick houses",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.2,
+              0.5,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-living-rooms-after.jpg",
+          "alt": "The same windows with a blue room with a plant, and a kitchen with a hanging lamp",
+          "caption": "Bloemgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [

@@ -1,4 +1,5 @@
 import { reachPieces } from './shopFit.js';
+import { markNoHome } from './look/homeRooms.js';
 import { BOARDS_ACCENT, boardingGreen } from './look/boards.js';
 import { balconyStoreys } from './houseLine/readFronts.js';
 import { CURVE_EXTRAS, curvedRunEdges } from './postwarKit/curve.js';
@@ -179,6 +180,8 @@ export type MeshBuilding = {
   onlyExtras?: readonly string[];
   /** Nobody lives here (the industrial table's `office`: offices, schools, halls): no part of a home (HOME_EXTRAS). */
   notHome?: boolean;
+  /** No living room behind its street windows (look/homeRooms.ts): `notHome`, and the old school blocks. */
+  noRooms?: boolean;
   /** House rows (lane R): the series this building draws (its extras' dice are the series'), and the series' stated
    *  wall dressing (heads per front span, cornice): the extras' `row-heads` and `row-cornice` draw it on the street run. */
   rowSeries?: string;
@@ -2590,6 +2593,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
     // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
     if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
+    if (b.noRooms) for (const q of visibleQuads) q.accent = markNoHome(q.accent);
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, ...(under ? { under } : {}), sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
