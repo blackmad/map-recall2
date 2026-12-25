@@ -495552,8 +495552,8 @@
       "heightMetres": 16.3,
       "bagYear": 1918,
       "materialOverrides": {
-        "brick": "#4f4749",
-        "greyBrick": "#413a3b",
+        "brick": "#524745",
+        "greyBrick": "#433a38",
         "frame": "#e6e8e4",
         "stone": "#e9ebe7",
         "slate": "#23272a",
@@ -495656,13 +495656,13 @@
       "bytes": 141376,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e7d3b8d5b4d07a04",
+        "sourceHash": "64c14ed5f78f7ffc",
         "buildVersion": 2,
-        "bytes": 58696,
+        "bytes": 58700,
         "triangles": 2532
       },
       "lod2": {
-        "sourceHash": "e7d3b8d5b4d07a04",
+        "sourceHash": "64c14ed5f78f7ffc",
         "buildVersion": 6,
         "bytes": 30180,
         "triangles": 1342

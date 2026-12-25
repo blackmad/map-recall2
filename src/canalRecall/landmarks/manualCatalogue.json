@@ -427885,8 +427885,8 @@
     "heightMetres": 16.3,
     "bagYear": 1918,
     "materialOverrides": {
-      "brick": "#4f4749",
-      "greyBrick": "#413a3b",
+      "brick": "#524745",
+      "greyBrick": "#433a38",
       "frame": "#e6e8e4",
       "stone": "#e9ebe7",
       "slate": "#23272a",

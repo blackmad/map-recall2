@@ -19423,12 +19423,12 @@
     }
   },
   "gunters-meuser": {
-    "sourceHash": "e7d3b8d5b4d07a04",
+    "sourceHash": "64c14ed5f78f7ffc",
     "buildVersion": 2,
-    "bytes": 58696,
+    "bytes": 58700,
     "triangles": 2532,
     "lod2": {
-      "sourceHash": "e7d3b8d5b4d07a04",
+      "sourceHash": "64c14ed5f78f7ffc",
       "buildVersion": 6,
       "bytes": 30180,
       "triangles": 1342
