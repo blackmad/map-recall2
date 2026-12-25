@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Black doorways, batch 2: 72 more models (2026-12-25)
+
+- Door leaves, glass and bars on 68 models from the Rozengracht to Oost, by the same rules as batch 1 (`dressFlatDoors.ts`), after a street photo of each patch.
+- Magna Plaza, the Raadhuisstraat arcade, the Beurs van Berlage and the Hugo de Vries laboratory were at the size limit. Their face directions are stored
+  in 8 bits now (`NORMAL8_IDS`), so each file is 13 to 16 % smaller than before with its doors and bars in.
+- `check:flat-doors`: 2,387 doorways and 827 basement windows left.
+- Left out because a rebuild from today's builder differs from the model in the game (window cuts, floating glass): niod, occii, delamar, rozengracht-133,
+  de-bijenkorf. They need their builder looked at first.
+
 ## Black doorways, busiest streets first: 43 more models, and a count that may only fall (2026-12-25)
 
 - 102 doorways and 135 basement windows on the 43 models most riders pass now have leaves, glass or bars, each after a look at a street photo

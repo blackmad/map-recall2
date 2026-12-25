@@ -101,6 +101,91 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'raadhuisstraat-galerij': {doors: 'panels', basements: 'leave', as: [{at: [-54.45, -42.65], look: 'glass'}, {at: [-57.42, -30.06], look: 'glass'}, {at: [43.26, 17.74], look: 'glass'}]},
   'hugo-de-vries-laboratorium': {framed: true, doors: 'glass', basements: 'window'},
   'de-beurs-van-berlage': {framed: true, slim: true, doors: 'panels', basements: 'bars', as: [{at: [28.79, -55.31], look: 'leave'}]}, // barred cellar lights; the big arch is an open porch
+  // busiest streets first, batch 2 (25 December 2026)
+  'tweede-hugo-de-grootstraat-43': {doors: 'leave', basements: 'leave'}, // the mouth of a garage
+  'singelkerk': {doors: 'panels', basements: 'bars', as: [{at: [-12.37, 17.78], look: 'open'}, {at: [-13.08, 16.96], look: 'open'}]},
+  'dijkman-muziek': {doors: 'glass', basements: 'leave'},
+  'zeeburgerpad-rij': {doors: 'panels', basements: 'leave'},
+  'herengracht-475': {doors: 'panels', basements: 'leave'},
+  'het-nieuwe-huis': {doors: 'panels', basements: 'leave'},
+  'pulitzer-amsterdam': {doors: 'leave', basements: 'leave'}, // panels of doors that are drawn
+  'moulin-rouge-amsterdam': {framed: true, doors: 'window', basements: 'leave', as: [{at: [-3.81, -5.7], look: 'panels'}]},
+  'port-van-cleve': {doors: 'panels', basements: 'leave'},
+  'museum-of-bags-and-purses': {doors: 'panels', basements: 'leave'},
+  'rioolgemaal-zeeburgerdijk': {doors: 'panels', basements: 'leave'},
+  'plein-raster': {doors: 'panels', basements: 'leave'},
+  'maagdenhuis': {doors: 'window', basements: 'leave'}, // tall bays with a window over a barred cellar light
+  'theo-thijssen-museum': {doors: 'leave', basements: 'leave'},
+  'weesperplein-4': {doors: 'panels', basements: 'leave', as: [{at: [24.23, -26.04], look: 'glass'}, {at: [-21.97, 3.61], look: 'slats'}]},
+  'herengracht-476': {doors: 'panels', basements: 'leave'},
+  'waag': {framed: true, doors: 'window', basements: 'leave'}, // the glazed doors between red shutters
+  'tropenmuseum': {doors: 'panels', basements: 'leave'},
+  'hotel-v-frederiksplein': {doors: 'leave', basements: 'leave'}, // the foot of a steel gate
+  'artis-library': {doors: 'leave', basements: 'leave'},
+  'joods-verzetsmonument': {doors: 'leave', basements: 'leave'}, // the monument is black stone
+  'astoria': {doors: 'panels', basements: 'leave'},
+  'petrus-en-paulus-kerk': {framed: true, doors: 'panels', basements: 'bars'},
+  'mauritskade-61': {doors: 'window', basements: 'leave'},
+  'naco-house': {doors: 'panels', basements: 'leave'},
+  'welgelegen': {doors: 'leave', basements: 'leave'},
+  'de-coenen-coenenstraat': {doors: 'panels', basements: 'leave'},
+  'weltevreden': {doors: 'leave', basements: 'leave'},
+  'harmoniehof-coenen': {doors: 'panels', basements: 'leave'},
+  'aurora-overtoom': {doors: 'glass', basements: 'leave'},
+  'eldering-dacostastraat-6-8': {doors: 'panels', basements: 'leave'},
+  'bungehuis': {framed: true, doors: 'leave', basements: 'bars'}, // barred cellar lights all round
+  'amstel-179': {doors: 'panels', basements: 'leave'},
+  'damrak-37': {doors: 'leave', basements: 'leave'},
+  'apollo-hotel': {doors: 'panels', basements: 'leave'},
+  'andaz-prinsengracht': {doors: 'leave', basements: 'leave', as: [{at: [-22.66, -1.1], look: 'glass'}]}, // the open drive under the hotel, and its glass door
+  'school-raamplein-1': {doors: 'panels', basements: 'leave'},
+  'soundgarden': {doors: 'panels', basements: 'leave'},
+  'diamant-museum': {doors: 'panels', basements: 'leave'},
+  'de-nederlandsche-bank': {doors: 'leave', basements: 'leave'}, // the open ground floor between the columns
+  'prinsengracht-808': {doors: 'panels', basements: 'leave'},
+  'sarphatistraat-47': {doors: 'panels', basements: 'leave'},
+  'houten-huys': {doors: 'panels', basements: 'leave'},
+  'yab-yum-singel': {doors: 'panels', basements: 'leave'},
+  'citroen-zuid': {doors: 'leave', basements: 'leave', as: [{at: [-10.74, 50.62], look: 'slats'}, {at: [-23.71, -10.7], look: 'open'}]}, // gaps between showroom panes
+  'school-marnixstraat-2': {doors: 'panels', basements: 'leave'},
+  'gratama-apollolaan': {doors: 'panels', basements: 'leave'},
+  'huis-met-de-kabouters': {framed: true, doors: 'panels', basements: 'leave'},
+  'politie-oost-watergraafsmeer': {doors: 'window', basements: 'leave', as: [{at: [17.82, 4.83], look: 'slats'}, {at: [16.71, -8.77], look: 'panels'}]}, // tall windows from the ground, the garage door
+  'gratama-mozartkade': {doors: 'panels', basements: 'leave'},
+  'effectenbeurs': {doors: 'panels', basements: 'leave'},
+  'concertgebouw': {doors: 'glass', basements: 'leave'},
+  'albert-heijn-museumplein': {doors: 'leave', basements: 'leave', as: [{at: [43.84, -30.55], look: 'glass'}, {at: [46.14, -25.3], look: 'glass'}]}, // the open mouth of the car park, and the glass lift houses
+  'hotel-notting-hill': {doors: 'leave', basements: 'leave'},
+  'strawinskypad-100': {doors: 'open', basements: 'open'},
+  'heinekenplein-block': {doors: 'leave', basements: 'leave', as: [{at: [14.95, 4.29], look: 'panels'}, {at: [2.2, -12.57], look: 'open'}]}, // the open way through to the square
+  'spinoza-lyceum': {doors: 'open', basements: 'leave'},
+  'beest-boulders': {doors: 'slats', basements: 'leave', as: [{at: [45.84, 72.85], look: 'leave'}]}, // garage doors; the third is black cladding
+  'zeeburgerpad-oost': {doors: 'glass', basements: 'leave'},
+  'canals-museum': {doors: 'panels', basements: 'leave'},
+  'huize-frankendael': {doors: 'panels', basements: 'leave'},
+  'conservatorium-van-amsterdam': {doors: 'glass', basements: 'leave'},
+  'hemp-gallery': {doors: 'leave', basements: 'leave'},
+  'oba-oosterdok': {doors: 'window', basements: 'leave'},
+  'gebouw-parnas': {doors: 'panels', basements: 'leave'},
+  'nemo': {doors: 'glass', basements: 'leave'},
+  'adam-tower': {doors: 'slats', basements: 'leave'},
+  'rembrandt-tower': {doors: 'glass', basements: 'leave'},
+  'agnietenkapel': {doors: 'panels', basements: 'leave'},
+  'da-costakade-146': {doors: 'panels', basements: 'leave', as: [{at: [11.72, -12.34], look: 'open'}]},
+  'kinkerstraat-89': {doors: 'glass', basements: 'leave', as: [{at: [39.39, 9.79], look: 'slats'}, {at: [-32.73, 7.3], look: 'slats'}]},
+  'moermanskkade-241': {framed: true, doors: 'slats', basements: 'open', as: [{at: [22.98, -0.03], look: 'window'}]}, // loading doors
+  'the-other-side': {doors: 'slats', basements: 'leave'},
+  'amsterdams-lyceum': {doors: 'panels', basements: 'open'},
+  'huis-met-de-hoofden': {doors: 'panels', basements: 'leave'},
+  'de-dolphijn': {doors: 'panels', basements: 'leave'},
+  'ons-lieve-heer-op-solder': {doors: 'glass', basements: 'leave'},
+  'keizersgrachtkerk': {doors: 'panels', basements: 'leave'},
+  'kriterion': {doors: 'panels', basements: 'leave'},
+  'betonnen-silo-silodam': {doors: 'glass', basements: 'leave'},
+  'jan-van-galenstraat-168': {doors: 'panels', basements: 'leave'},
+  'sarphati-toren': {doors: 'slats', basements: 'leave'},
+  'hamer-en-bouwershofje': {doors: 'leave', basements: 'leave'},
+  'eldering-dacostaplein-noordoost': {doors: 'panels', basements: 'leave'},
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
