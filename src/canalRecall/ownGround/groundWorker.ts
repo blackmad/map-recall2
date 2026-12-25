@@ -50,10 +50,11 @@ import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { decodeRoadCell, type RoadCell } from './roadCells.js';
 import { applyLooks } from '../paving/applyLooks.js';
 import { BayLines, PavingLooks } from '../paving/load.js';
+import { FinishedGround, finishedName, groundSign } from './finishedGround.js';
 import { cellGpuTransferables, compactCell, compactFar, farGpuTransferables } from './compactMesh.js';
 
 type In =
-  | { type: 'init'; root: string; /** The page's light (livelyLight.ts), for the far ring's tones. */ light?: LightLook; /** Colour and bond per road surface (paving/looks.ts). */ pavingLooks?: boolean; /** Paint round the parking bays (paving/bayLines.ts). */ bayLines?: boolean; /** Lane R5-A #260 step 1: this worker's index and the page's performance.timeOrigin (the trace's clock). */ index?: number; pageOrigin?: number; /** false: `?crossings=0` (crossings.ts, lane G3). */ crossings?: boolean; /** false: `?portalClip=0` (tunnels.ts clipMeshAtCuts). */ portalClip?: boolean; /** false: `?portalEnds=0` (tunnels.ts PortalClipOptions.ends, #269). */ portalEnds?: boolean; /** false: `?rampGaps=0` (tunnels.ts bridgeBankGaps, #270). */ rampGaps?: boolean; /** false: `?roadSlivers=0` (roads-v1 version-2 cells). */ roadSlivers?: boolean; parks?: boolean; rails?: boolean; /** false: `?railRetry=0` (groundResidency.ts). */ railRetry?: boolean; /** The main thread's rail manifest keys (one source of truth, #232). */ railManifest?: string[]; /** The rail manifest comes later in a rail-manifest message (gameGround.ts groundEarlyWorkersFlag). */ railManifestFollows?: boolean; /** false: `?groundParallelInit=0` (groundStore.ts load). */ parallelInit?: boolean; /** false: no far rail corridors (`?farRail=0`). */ farRails?: boolean; /** false: far rail bands at their bends only (`?farRailDrape=0`, #232). */ farRailDrape?: boolean; roads?: boolean; /** false: the pre-fix bridge decks (gameGround bridgeGapsFlag, issue #178). */ bridgeGaps?: boolean; /** false: `?bridgeCarry=0` / `?redDedupe=0` (lane R5-C1). */ bridgeCarry?: boolean; redDedupe?: boolean; /** true: bridgeGaps step 3, dry way decks (gameGround dryWayDecksFlag); 'registered': the crossing register's road decks only (registeredDecks.ts). */ dryWayDecks?: boolean | 'registered'; /** true: `?coveredPassages=1` (crossings.ts CrossingIndexOptions.coveredPassages). */ coveredPassages?: boolean; /** true: `?levels=1` (groundStore `levels`, levels step 2); `levelsSmooth` false: `?levelsSmooth=0`. */ levels?: boolean; levelsSmooth?: boolean; /** `?levelsHold=1`: the records' sloped levels held (FloorCap.held). */ levelsHold?: boolean; groundLook?: GroundLook; compact?: boolean; detail?: CellDetail; tiles?: number; /** Tiles per side for a LOD 0, full-detail cell (cellTiles.ts cellTileGrid). */ nearTiles?: number; tileMin?: number; /** The road look under review (gameGround roadLookFlag), for the kerb shadows' ramp ends. */ roadLook?: string | null; /** false: `?groundPlanShare=0` (groundStore.ts bandedWaterTest, lane R5-A #260 step 4). */ planShare?: boolean; /** false: `?groundDeterministic=0` (groundStore.ts `deterministic`: first-arrival planning). */ deterministic?: boolean; /** false: `?openGround=0` (open-ground-v1 off, groundSurface.ts). */ openGround?: boolean; /** true: `?groundV2=1`, the baked ground v2 surface (groundV2Loader.ts, lane G2a #372). */ groundV2?: boolean; /** `g2c`: `?groundV2Zone=g2c` (gameGround groundV2ZoneFlag), the G2c own zone for files baked on the worker's surface. */ groundV2Zone?: 'g2c'; /** false: `?groundExtras=0` (ground-extras-v1 off, groundExtras.ts). */ groundExtras?: boolean; /** false: `?motorSigns=0` (groundExtras.ts motorEntrySigns). */ motorSigns?: boolean; /** false: `?laneAlign=0` (cycleThrough.ts align). */ laneAlign?: boolean; /** false: `?berthReach=0` (moorings.ts). */ berthReach?: boolean; /** false: `?railSpans=0` (railSpans.ts deck spans off). */ railSpans?: boolean; /** false: `?railDecks=0` (no dry way decks over tracks, wayDecks.ts crossesTrack). */ railDecks?: boolean; /** Lane G1 (#376): the ground fixes the page turned off (groundFixes.ts). */ groundFixes?: GroundFixFlags; /** Lane street-fixes-20261211: the ground trials the page turned on (groundFixes.ts GROUND_TRIALS). */ groundTrials?: GroundTrialFlags; /** Lane R5-A #260 step 3: fetch through the share host (groundShare.ts); the page no longer sends it (the `?groundShare=1` opt-in was retired 2026-11-27). */ sharePort?: MessagePort }
+  | { type: 'init'; root: string; /** Take cells from their finished files where there are any (finishedGround.ts). */ finishedGround?: boolean; /** The page's light (livelyLight.ts), for the far ring's tones. */ light?: LightLook; /** Colour and bond per road surface (paving/looks.ts). */ pavingLooks?: boolean; /** Paint round the parking bays (paving/bayLines.ts). */ bayLines?: boolean; /** Lane R5-A #260 step 1: this worker's index and the page's performance.timeOrigin (the trace's clock). */ index?: number; pageOrigin?: number; /** false: `?crossings=0` (crossings.ts, lane G3). */ crossings?: boolean; /** false: `?portalClip=0` (tunnels.ts clipMeshAtCuts). */ portalClip?: boolean; /** false: `?portalEnds=0` (tunnels.ts PortalClipOptions.ends, #269). */ portalEnds?: boolean; /** false: `?rampGaps=0` (tunnels.ts bridgeBankGaps, #270). */ rampGaps?: boolean; /** false: `?roadSlivers=0` (roads-v1 version-2 cells). */ roadSlivers?: boolean; parks?: boolean; rails?: boolean; /** false: `?railRetry=0` (groundResidency.ts). */ railRetry?: boolean; /** The main thread's rail manifest keys (one source of truth, #232). */ railManifest?: string[]; /** The rail manifest comes later in a rail-manifest message (gameGround.ts groundEarlyWorkersFlag). */ railManifestFollows?: boolean; /** false: `?groundParallelInit=0` (groundStore.ts load). */ parallelInit?: boolean; /** false: no far rail corridors (`?farRail=0`). */ farRails?: boolean; /** false: far rail bands at their bends only (`?farRailDrape=0`, #232). */ farRailDrape?: boolean; roads?: boolean; /** false: the pre-fix bridge decks (gameGround bridgeGapsFlag, issue #178). */ bridgeGaps?: boolean; /** false: `?bridgeCarry=0` / `?redDedupe=0` (lane R5-C1). */ bridgeCarry?: boolean; redDedupe?: boolean; /** true: bridgeGaps step 3, dry way decks (gameGround dryWayDecksFlag); 'registered': the crossing register's road decks only (registeredDecks.ts). */ dryWayDecks?: boolean | 'registered'; /** true: `?coveredPassages=1` (crossings.ts CrossingIndexOptions.coveredPassages). */ coveredPassages?: boolean; /** true: `?levels=1` (groundStore `levels`, levels step 2); `levelsSmooth` false: `?levelsSmooth=0`. */ levels?: boolean; levelsSmooth?: boolean; /** `?levelsHold=1`: the records' sloped levels held (FloorCap.held). */ levelsHold?: boolean; groundLook?: GroundLook; compact?: boolean; detail?: CellDetail; tiles?: number; /** Tiles per side for a LOD 0, full-detail cell (cellTiles.ts cellTileGrid). */ nearTiles?: number; tileMin?: number; /** The road look under review (gameGround roadLookFlag), for the kerb shadows' ramp ends. */ roadLook?: string | null; /** false: `?groundPlanShare=0` (groundStore.ts bandedWaterTest, lane R5-A #260 step 4). */ planShare?: boolean; /** false: `?groundDeterministic=0` (groundStore.ts `deterministic`: first-arrival planning). */ deterministic?: boolean; /** false: `?openGround=0` (open-ground-v1 off, groundSurface.ts). */ openGround?: boolean; /** true: `?groundV2=1`, the baked ground v2 surface (groundV2Loader.ts, lane G2a #372). */ groundV2?: boolean; /** `g2c`: `?groundV2Zone=g2c` (gameGround groundV2ZoneFlag), the G2c own zone for files baked on the worker's surface. */ groundV2Zone?: 'g2c'; /** false: `?groundExtras=0` (ground-extras-v1 off, groundExtras.ts). */ groundExtras?: boolean; /** false: `?motorSigns=0` (groundExtras.ts motorEntrySigns). */ motorSigns?: boolean; /** false: `?laneAlign=0` (cycleThrough.ts align). */ laneAlign?: boolean; /** false: `?berthReach=0` (moorings.ts). */ berthReach?: boolean; /** false: `?railSpans=0` (railSpans.ts deck spans off). */ railSpans?: boolean; /** false: `?railDecks=0` (no dry way decks over tracks, wayDecks.ts crossesTrack). */ railDecks?: boolean; /** Lane G1 (#376): the ground fixes the page turned off (groundFixes.ts). */ groundFixes?: GroundFixFlags; /** Lane street-fixes-20261211: the ground trials the page turned on (groundFixes.ts GROUND_TRIALS). */ groundTrials?: GroundTrialFlags; /** Lane R5-A #260 step 3: fetch through the share host (groundShare.ts); the page no longer sends it (the `?groundShare=1` opt-in was retired 2026-11-27). */ sharePort?: MessagePort }
   | { type: 'share-host'; root: string; ports: MessagePort[]; capMB?: number }
   /** The page's rail manifest for an init sent with `railManifestFollows` (gameGround.ts groundEarlyWorkersFlag); null: fetch it. */
   | { type: 'rail-manifest'; keys: string[] | null }
@@ -87,6 +88,8 @@ let compact = false;
 let tiles = 0, nearTiles = 0, tileMin = 0;
 /** The device's far-cell level (init `detail`): `touch` on a coarse-pointer device, `full` on a desktop. */
 let detail: CellDetail = 'full';
+/** Cells that arrive built (init `finishedGround`, finishedGround.ts); null: every cell is built here. */
+let finished: FinishedGround | null = null;
 // One build at a time: cells are big and the order matters (nearest ahead first, buildQueue.ts).
 const queue = new GroundBuildQueue();
 const evictions: Array<() => void> = [];
@@ -193,6 +196,25 @@ async function buildPatch(input: CellInput, rect: [number, number, number, numbe
   phaseEvents.length = phases;
 }
 
+/** Sends a cell from its finished file. False: there is none, or it did not read, and the cell is built. */
+async function sendFinished(files: FinishedGround, job: { key: string; lod: 0 | 1; gen: number; detail?: CellDetail }, t0: number, queued: number): Promise<boolean> {
+  const name = finishedName(job.key, job.lod, job.detail ?? detail);
+  if (!compact || !files.ask(name)) return false;
+  let cell: BuiltCell;
+  try { await MeshoptDecoder.ready; cell = await files.take(name, MeshoptDecoder); } catch (error) {
+    ctx.postMessage({ type: 'error', message: `finished ${name}: ${String((error as Error)?.message ?? error)}` });
+    return false;
+  }
+  patchFirst.delete(job.key);
+  const t2 = performance.now(), asked = askedAt.get(job.key);
+  if (tiles > 1) cell.tiles = layerTiles(cell.layers, cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), tileMin);
+  const t3 = performance.now();
+  trace.job({ kind: 'cell', key: job.key, start: t0 + clockOffset, inputEnd: t2 + clockOffset, end: t3 + clockOffset });
+  const timing = { finished: true, waitMs: asked == null ? null : Math.round(t0 - asked), inputMs: Math.round(t2 - t0), buildMs: 0, tileMs: Math.round(t3 - t2), worker: index, queuedBehind: queued, askedAt: asked == null ? null : Math.round(asked + clockOffset), startAt: Math.round(t0 + clockOffset) };
+  ctx.postMessage({ type: 'cell', gen: job.gen, cell, railFetch: 'finished', timing }, [...cellGpuTransferables(cell), ...tileTransferables(cell.tiles)]);
+  return true;
+}
+
 async function pump(s: GroundStore): Promise<void> {
   if (running) return;
   running = true;
@@ -205,6 +227,7 @@ async function pump(s: GroundStore): Promise<void> {
       if (job.kind === 'cell') {
         try {
           const t0 = performance.now(), queued = queue.size;
+          if (finished && await sendFinished(finished, job, t0, queued)) continue;
           void paving?.cell(job.key);
           const drawn = bays && job.lod === 0 ? bays.of(job.key) : null, input = await s.cellInput(job.key, job.lod, job.detail);
           if (drawn) input.bayLines = await drawn;
@@ -306,6 +329,7 @@ ctx.onmessage = event => {
     const fetchBytes = msg.sharePort ? sharedFetchBytes(msg.sharePort as unknown as SharePort) : tracedFetchBytes(msg.root);
     paving = msg.pavingLooks ? new PavingLooks(fetchBytes) : null;
     bays = msg.bayLines ? new BayLines(fetchBytes) : null;
+    finished = msg.finishedGround === true && msg.groundV2 !== true ? new FinishedGround(fetchBytes, groundSign(msg)) : null;
     v2Keys = null; v2Fetch = msg.groundV2 === true ? fetchBytes : null;
     v2BakeSurface = msg.groundV2Zone === 'g2c' && !msg.dryWayDecks && msg.crossings !== false && msg.deterministic !== false && msg.railDecks !== false && msg.bridgeGaps !== false && msg.railSpans !== false && !Object.keys(groundFixOptions(msg.groundFixes)).length && !Object.keys(groundTrialOptions(msg.groundTrials)).length;
     store = new GroundStore(fetchBytes, { parks: msg.parks !== false, roads: msg.roads === true, rails: msg.rails !== false, ...(msg.railRetry === false ? { railRetry: false } : {}), ...(msg.parallelInit === false ? { parallelInit: false } : {}), ...(Array.isArray(msg.railManifest) ? { railManifest: msg.railManifest } : msg.railManifestFollows === true ? { railManifest: new Promise<string[] | null>(resolve => { handManifest = resolve; }) } : {}), ...(msg.farRails === false ? { farRails: false } : {}), ...(msg.farRailDrape === false ? { farRailDrape: false } : {}), ...(msg.bridgeGaps === false ? { bridgeGaps: false } : {}), ...(msg.dryWayDecks === true ? { dryWayDecks: true } : msg.dryWayDecks === 'registered' ? { dryWayDecks: 'registered' as const } : {}), ...(msg.bridgeCarry === false ? { bridgeCarry: false } : {}), ...(msg.redDedupe === false ? { redDedupe: false } : {}), ...(msg.portalClip === false ? { portalClip: false } : {}), ...(msg.portalEnds === false ? { portalEnds: false } : {}), ...(msg.rampGaps === false ? { rampGaps: false } : {}), ...(msg.crossings === false ? { crossings: false } : {}), ...(msg.coveredPassages === true ? { coveredPassages: true } : {}), ...(msg.levels === true ? { levels: true, ...(msg.levelsSmooth === false ? { levelsSmooth: false } : {}), ...(msg.levelsHold === true ? { levelsHold: true } : {}) } : {}), ...(msg.roadSlivers === false ? { roadSlivers: false } : {}), ...(msg.planShare === false ? { planShare: false } : {}), ...(msg.deterministic === false ? { deterministic: false } : {}), ...(msg.openGround === false ? { openGround: false } : {}), ...(msg.groundExtras === false ? { groundExtras: false } : {}), ...(msg.motorSigns === false ? { motorSigns: false } : {}), ...(msg.laneAlign === false ? { laneAlign: false } : {}), ...(msg.berthReach === false ? { berthReach: false } : {}), ...(msg.railSpans === false ? { railSpans: false } : {}), ...(msg.railDecks === false ? { railDecks: false } : {}), ...groundFixOptions(msg.groundFixes), ...groundTrialOptions(msg.groundTrials) });
@@ -318,19 +342,19 @@ ctx.onmessage = event => {
     colours = farColours(groundPalette(msg.groundLook || 'default'), look, msg.light);
     // The v2 manifest: a cell not listed (or no manifest) keeps the worker build.
     const v2Ready = v2Fetch ? v2Fetch('ground-v2/index.json').then(b => { const m = JSON.parse(new TextDecoder().decode(b)) as { cells?: Record<string, Record<string, unknown> | null> }; v2Keys = new Set(Object.entries(m.cells ?? {}).flatMap(([k, c]) => Object.keys(c ?? {}).map(l => `${k}.${l}`))); }).catch(() => { v2Keys = null; }) : Promise.resolve();
-    ready = Promise.all([store.init(), v2Ready]).then(() => { trace.readyAt = pageNow(); }).then(() => ctx.postMessage({ type: 'ready', index, cells: [...store!.osmCells], railCells: store!.railCells.size, initMs: Math.round(performance.now() - initAt) }))
+    ready = Promise.all([store.init(), v2Ready, finished?.init()]).then(() => { if (finished?.off) ctx.postMessage({ type: 'error', message: `finished ground off: ${finished.off}` }); trace.readyAt = pageNow(); }).then(() => ctx.postMessage({ type: 'ready', index, cells: [...store!.osmCells], railCells: store!.railCells.size, initMs: Math.round(performance.now() - initAt) }))
       .catch(error => ctx.postMessage({ type: 'error', message: `init: ${String(error?.message ?? error)}` }));
     return;
   }
   if (!store || !ready) return;
   const s = store;
-  if (msg.type === 'build') { askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
+  if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
   if (msg.type === 'order') { queue.order(msg.keys); return; }
   if (msg.type === 'evict') {
     // Between builds, never under one (a build reads the relief it is evicting).
-    evictions.push(() => { s.evictRelief(msg.x, msg.y, msg.keepM); s.forgetCells(new Set(msg.keep)); paving?.forget(new Set(msg.keep)); bays?.forget(new Set(msg.keep)); });
+    evictions.push(() => { s.evictRelief(msg.x, msg.y, msg.keepM); s.forgetCells(new Set(msg.keep)); paving?.forget(new Set(msg.keep)); bays?.forget(new Set(msg.keep)); finished?.forget(new Set(msg.keep)); });
     void pump(s);
   }
 };
