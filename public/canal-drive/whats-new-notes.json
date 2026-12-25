@@ -1525,6 +1525,183 @@
     },
     {
       "date": "2026-12-23",
+      "title": "The Vijzelgracht, both sides, with its own shops",
+      "text": "The old houses on the Vijzelgracht are now drawn one by one: the ochre pub on the corner, the white neck gables of 1678, the black houses with white windows, the long Walloon orphanage of 1671 and the step gable near the end. The shops on the street floor are open, with today's names over the windows.",
+      "where": [
+        4.891709,
+        52.361952
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-1-before.jpg",
+          "alt": "Brown generic houses over a restaurant and a café",
+          "caption": "Vijzelgracht 1-19 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-1-after.jpg",
+          "alt": "An ochre wooden pub front, orange awnings and white neck gables",
+          "caption": "Vijzelgracht 1-19 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-37-before.jpg",
+          "alt": "Alike brown houses with pink and yellow window boxes",
+          "caption": "Vijzelgracht 37-63 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-37-after.jpg",
+          "alt": "Seven narrow houses with their own shop fronts, a black gable and a yellow step gable",
+          "caption": "Vijzelgracht 37-63 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-4-before.jpg",
+          "alt": "A plain red corner block with a pet shop",
+          "caption": "Vijzelgracht 4-10 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-4-after.jpg",
+          "alt": "A tall corner house with red brick arches beside three low old houses with stoops",
+          "caption": "Vijzelgracht 4-10 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-2-before.jpg",
+          "alt": "A row of generic red houses",
+          "caption": "Vijzelgracht 2, the Walloon orphanage — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-vijzelgracht-2-after.jpg",
+          "alt": "One long brown front with a white stone entrance and cellar windows",
+          "caption": "Vijzelgracht 2, the Walloon orphanage — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Kloveniersburgwal 77 to 103, house by house",
+      "text": "Thirteen fronts on the east side of the Kloveniersburgwal: high stoops with iron rails, the workers' hall of 1883 with its three great arches, a stone front with six pillars and garlands, and two white door cases side by side on one stoop.",
+      "where": [
+        4.897734,
+        52.369644
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-kloveniersburgwal-77-before.jpg",
+          "alt": "Plain brown houses at the foot of the pavement",
+          "caption": "Kloveniersburgwal 77-89 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kloveniersburgwal-77-after.jpg",
+          "alt": "Tall windows over a grey stone foot, a high stoop with an iron rail",
+          "caption": "Kloveniersburgwal 77-89 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-kloveniersburgwal-91-before.jpg",
+          "alt": "Brown houses with blue windows and a gallery",
+          "caption": "Kloveniersburgwal 91-103 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kloveniersburgwal-91-after.jpg",
+          "alt": "A stoop with double doors, a fan light and a yellow stone front with garlands",
+          "caption": "Kloveniersburgwal 91-103 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Kattenburgergracht and the old homes by the Amstel",
+      "text": "The row on the Kattenburgergracht has its ivy, its step gable and its cream wooden shop fronts. Beside the H'ART Museum stand the almshouse Corvershof of 1723 and its two neighbours, with the carved entrance and the white foot along the quay.",
+      "where": [
+        4.916466,
+        52.370685
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-kattenburgergracht-3-before.jpg",
+          "alt": "Brown and red generic houses",
+          "caption": "Kattenburgergracht 3-17 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kattenburgergracht-3-after.jpg",
+          "alt": "A white house with ivy and blue doors, black brick and cream shop fronts",
+          "caption": "Kattenburgergracht 3-17 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-herengracht-18-before.jpg",
+          "alt": "A generic brown house with a museum shop window",
+          "caption": "Nieuwe Herengracht 14-20 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-herengracht-18-after.jpg",
+          "alt": "A long front on a white foot with a carved stone entrance and double stairs",
+          "caption": "Nieuwe Herengracht 14-20 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
       "where": [

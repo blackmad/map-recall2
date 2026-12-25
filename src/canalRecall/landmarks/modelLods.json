@@ -13619,14 +13619,14 @@
     }
   },
   "prinsengracht-646-652-vijzelgracht-1-7": {
-    "sourceHash": "c09c52760bcd880e",
+    "sourceHash": "af7ddaa0f0cab245",
     "buildVersion": 2,
-    "bytes": 59012,
-    "triangles": 2816,
+    "bytes": 35496,
+    "triangles": 1493,
     "lod2": {
-      "sourceHash": "c09c52760bcd880e",
+      "sourceHash": "af7ddaa0f0cab245",
       "buildVersion": 6,
-      "bytes": 10804,
+      "bytes": 10736,
       "triangles": 319,
       "cap": 320
     }
@@ -19949,6 +19949,239 @@
       "bytes": 16592,
       "triangles": 683,
       "cap": 700
+    }
+  },
+  "kattenburgergracht-3-9": {
+    "sourceHash": "3be7dcfa70cd80d5",
+    "buildVersion": 2,
+    "bytes": 68208,
+    "triangles": 3004,
+    "lod2": {
+      "sourceHash": "3be7dcfa70cd80d5",
+      "buildVersion": 6,
+      "bytes": 18164,
+      "triangles": 582
+    }
+  },
+  "kattenburgergracht-11-17": {
+    "sourceHash": "cb96c130095e9b84",
+    "buildVersion": 2,
+    "bytes": 64620,
+    "triangles": 2756,
+    "lod2": {
+      "sourceHash": "cb96c130095e9b84",
+      "buildVersion": 6,
+      "bytes": 19252,
+      "triangles": 648
+    }
+  },
+  "nieuwe-herengracht-14": {
+    "sourceHash": "6d8d5d33f314226f",
+    "buildVersion": 2,
+    "bytes": 80728,
+    "triangles": 3252,
+    "lod2": {
+      "sourceHash": "6d8d5d33f314226f",
+      "buildVersion": 6,
+      "bytes": 37068,
+      "triangles": 862
+    }
+  },
+  "nieuwe-herengracht-18": {
+    "sourceHash": "5ad3932ad42fa719",
+    "buildVersion": 2,
+    "bytes": 74384,
+    "triangles": 3776,
+    "lod2": {
+      "sourceHash": "5ad3932ad42fa719",
+      "buildVersion": 6,
+      "bytes": 27284,
+      "triangles": 1185
+    }
+  },
+  "nieuwe-herengracht-20": {
+    "sourceHash": "ea7d7ce201eca213",
+    "buildVersion": 2,
+    "bytes": 55792,
+    "triangles": 1694,
+    "lod2": {
+      "sourceHash": "ea7d7ce201eca213",
+      "buildVersion": 6,
+      "bytes": 12424,
+      "triangles": 401
+    }
+  },
+  "kloveniersburgwal-77-85": {
+    "sourceHash": "ddae28c67383f4f8",
+    "buildVersion": 2,
+    "bytes": 79868,
+    "triangles": 3727,
+    "lod2": {
+      "sourceHash": "ddae28c67383f4f8",
+      "buildVersion": 6,
+      "bytes": 29956,
+      "triangles": 1177
+    }
+  },
+  "kloveniersburgwal-87-89": {
+    "sourceHash": "d48bee95bcaa66c8",
+    "buildVersion": 2,
+    "bytes": 76572,
+    "triangles": 2869,
+    "lod2": {
+      "sourceHash": "d48bee95bcaa66c8",
+      "buildVersion": 6,
+      "bytes": 16828,
+      "triangles": 573
+    }
+  },
+  "kloveniersburgwal-91-97": {
+    "sourceHash": "3c8e5fcf9e60a10d",
+    "buildVersion": 3,
+    "bytes": 96604,
+    "triangles": 5096,
+    "far": true,
+    "lod2": {
+      "sourceHash": "3c8e5fcf9e60a10d",
+      "buildVersion": 6,
+      "bytes": 28784,
+      "triangles": 1125
+    }
+  },
+  "kloveniersburgwal-99-103": {
+    "sourceHash": "8966885176946ddb",
+    "buildVersion": 2,
+    "bytes": 68580,
+    "triangles": 3183,
+    "lod2": {
+      "sourceHash": "8966885176946ddb",
+      "buildVersion": 6,
+      "bytes": 25080,
+      "triangles": 930
+    }
+  },
+  "vijzelgracht-1-11": {
+    "sourceHash": "83649d01b4bcdea6",
+    "buildVersion": 2,
+    "bytes": 77480,
+    "triangles": 3420,
+    "lod2": {
+      "sourceHash": "83649d01b4bcdea6",
+      "buildVersion": 6,
+      "bytes": 19952,
+      "triangles": 726
+    }
+  },
+  "vijzelgracht-13-19": {
+    "sourceHash": "8ceda475f790ef62",
+    "buildVersion": 2,
+    "bytes": 61824,
+    "triangles": 2435,
+    "lod2": {
+      "sourceHash": "8ceda475f790ef62",
+      "buildVersion": 6,
+      "bytes": 18424,
+      "triangles": 618
+    }
+  },
+  "vijzelgracht-21-25": {
+    "sourceHash": "2ceb180c726c24af",
+    "buildVersion": 3,
+    "bytes": 96824,
+    "triangles": 4962,
+    "far": true,
+    "lod2": {
+      "sourceHash": "2ceb180c726c24af",
+      "buildVersion": 6,
+      "bytes": 27260,
+      "triangles": 1114
+    }
+  },
+  "vijzelgracht-27-35": {
+    "sourceHash": "6152821ac244c49b",
+    "buildVersion": 2,
+    "bytes": 69476,
+    "triangles": 3069,
+    "lod2": {
+      "sourceHash": "6152821ac244c49b",
+      "buildVersion": 6,
+      "bytes": 22752,
+      "triangles": 777
+    }
+  },
+  "vijzelgracht-37-49": {
+    "sourceHash": "abcb3bc84226ed8e",
+    "buildVersion": 3,
+    "bytes": 112468,
+    "triangles": 5762,
+    "far": true,
+    "lod2": {
+      "sourceHash": "abcb3bc84226ed8e",
+      "buildVersion": 6,
+      "bytes": 18304,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "vijzelgracht-51-63": {
+    "sourceHash": "1d9c843df4aa6d31",
+    "buildVersion": 2,
+    "bytes": 94604,
+    "triangles": 4514,
+    "lod2": {
+      "sourceHash": "1d9c843df4aa6d31",
+      "buildVersion": 6,
+      "bytes": 28604,
+      "triangles": 1124
+    }
+  },
+  "vijzelgracht-20-26": {
+    "sourceHash": "829013be8ac2011f",
+    "buildVersion": 2,
+    "bytes": 61096,
+    "triangles": 2598,
+    "lod2": {
+      "sourceHash": "829013be8ac2011f",
+      "buildVersion": 6,
+      "bytes": 15796,
+      "triangles": 525
+    }
+  },
+  "vijzelgracht-12-18": {
+    "sourceHash": "cbdaf98fffa642d3",
+    "buildVersion": 2,
+    "bytes": 55428,
+    "triangles": 2574,
+    "lod2": {
+      "sourceHash": "cbdaf98fffa642d3",
+      "buildVersion": 6,
+      "bytes": 17828,
+      "triangles": 721
+    }
+  },
+  "vijzelgracht-4-10": {
+    "sourceHash": "b18061e91b0bd4a2",
+    "buildVersion": 2,
+    "bytes": 65768,
+    "triangles": 2904,
+    "lod2": {
+      "sourceHash": "b18061e91b0bd4a2",
+      "buildVersion": 6,
+      "bytes": 19572,
+      "triangles": 693
+    }
+  },
+  "vijzelgracht-2": {
+    "sourceHash": "e250ce09583f00e7",
+    "buildVersion": 3,
+    "bytes": 117264,
+    "triangles": 6981,
+    "far": true,
+    "lod2": {
+      "sourceHash": "e250ce09583f00e7",
+      "buildVersion": 6,
+      "bytes": 31096,
+      "triangles": 1499
     }
   }
 }

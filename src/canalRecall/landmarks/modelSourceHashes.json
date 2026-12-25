@@ -1,5 +1,5 @@
 {
-  "toolchain": "cecd91416613b55134a5eb9d6277bd51d25556747955c7433fd4dc265ef2a02e",
+  "toolchain": "c1e1a62a9ba0559a720ea9a2c18905fa9273dcdab0f5e1534e139fe48b24a2c0",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -839,7 +839,7 @@
     "prinsengracht-533-551": "662f64eb70f54735a036c7eec9a9e8cc94dd7db651b8a136ecd0b9a5e1f865ad",
     "prinsengracht-555": "20aec38a658ffb090db39f396e579816f0030f4dc48d577a6771d06c5996badc",
     "prinsengracht-571-573": "3badd4245d4b3283be7452b26f476f0eb50f92a04654a8c17263f782047671cf",
-    "prinsengracht-646-652-vijzelgracht-1-7": "7d3067c08eb0fa7b5f8e7341ec4a33668207a41e99910cc7790b3889579321e8",
+    "prinsengracht-646-652-vijzelgracht-1-7": "5aff749bfbc1e53d82993b4d050208084119d48f599114d1611586ea7c9dd9a1",
     "prinsengracht-791-807": "7a013d34c9fcf486194bfa8222c6e0c54f095ff53633b26168b3badcae6dc476",
     "prinsengracht-808": "49d97d755b5be48970805cbbfc14b146ae3f4f6b00b66b9062aa00d05f7f5a71",
     "pulitzer-amsterdam": "e5c7e3f79379aea3acc92f0b5a30ba6ea8f07fcf8cfd2265089bf4d915555faf",
@@ -1532,6 +1532,25 @@
     "stettineiland-south": "f1bea960dcf1e90396eb481dd000799cacd7a148b4610d65c080402f6fe1ef94",
     "stettineiland-zuidoost-oost": "73fb899ceaabda6328b046d3b0400d4e99d025a12f0ca79ced43fe192c5bcf0a",
     "stettineiland-zuidoost-west": "53882a6d4fe40e72f87d14cf2e23bd7a2bde9a42423df16b67657a952d56a243",
-    "wiborgeiland-solar": "0290b23c2a49acf743e5be62753fba9b20fb4cd53dd73dfa98b66a5881ec164f"
+    "wiborgeiland-solar": "0290b23c2a49acf743e5be62753fba9b20fb4cd53dd73dfa98b66a5881ec164f",
+    "kattenburgergracht-11-17": "e868e68a611e8a90235d4d3173133a387b6df88daaa1d0136f19fe46c3b8f24b",
+    "kattenburgergracht-3-9": "d00a5bff68f2e4eebc5d9955597bcd3c626b621d4a4810998ba985fbf905ade1",
+    "kloveniersburgwal-77-85": "be60241500e58e2e130aba1c02e698127529567b6d8f750a2fcd115fed11e1d0",
+    "kloveniersburgwal-87-89": "ae44c8d61b96faec0a568d11c67438512f530769678a4464538c7eb36eaccdc7",
+    "kloveniersburgwal-91-97": "0146ba0fb04f0c6929fc04869eb93a4820fd1f7b676e10ebc4875b4072bf508b",
+    "kloveniersburgwal-99-103": "546f945b146bf0617b596824ab6ba17c3db1d59fbb4831cecd4a9b790652ed4c",
+    "nieuwe-herengracht-14": "f407f0670ecf2d831a584c00a43b430a8f34fed5589660a539ab4f573504caad",
+    "nieuwe-herengracht-18": "57fb03becfa9e0449d50363cb044a31090a585b78e098892948058966f0ecc5a",
+    "nieuwe-herengracht-20": "31094ebae730175aab7f43314a182914d3a7d5960ea8e080f8e3e1be6d10a59e",
+    "vijzelgracht-1-11": "bedf0822f92378fefd21fa5abda45be4ca1c883aa3b2c22d8ba6e1647408e6c8",
+    "vijzelgracht-12-18": "de4e871b48644e3510ced9e9fc901459bf258c7b238d153578b361bf08699d81",
+    "vijzelgracht-13-19": "ad352cd48a835e87f9247ec58002fe0f565875714941d898ce29e0a521d77f89",
+    "vijzelgracht-2": "9bbaf428551438aa661ffd67d8cdc5c64bcbc43446a688f4e5c36f590dcda5ee",
+    "vijzelgracht-20-26": "5bb2f42362c3627259a7a75f19060f3b50f1a456abad3eaafeed52118a22fc07",
+    "vijzelgracht-21-25": "f903a2b66ce01256826c336e950d3cbec40412e9ed36a549a55a387339f31242",
+    "vijzelgracht-27-35": "9e7de8997a89b42541776ec8fd8b60d84b1abb02286467876bcdce86897a0636",
+    "vijzelgracht-37-49": "afe9974e716d09c6ad27ee5034d4b6ba4ca7dfc77caa690a8392f641bc08b3e0",
+    "vijzelgracht-4-10": "85d5e1407e8c8b68d068e7644bbe36ef39ae1463cda27c84894c2168309dd1c9",
+    "vijzelgracht-51-63": "a79cb81e327bba5a800fa124f87b365c4afaa7a4b638928b69920c2f82af07ba"
   }
 }
