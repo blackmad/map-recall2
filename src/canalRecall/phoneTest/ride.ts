@@ -18,7 +18,7 @@ const RACING = 4, PX_PER_M = 3;
 interface Loader { _lastCenterLat: number; _lastCenterLng: number; _lastOffsetX: number; _lastOffsetY: number; latLngToWorld(lat: number, lng: number): XY }
 interface Player extends XY { angle: number; speed: number; vx: number; vy: number; maxSpeed?: number; update(dt: number): void; handleInput(): void }
 interface GameLike {
-  state: number; freeRide?: boolean; player: Player; osmLoader: Loader; camera?: { introOverview?: unknown };
+  state: number; freeRide?: boolean; travelMode?: string; player: Player; osmLoader: Loader; camera?: { introOverview?: unknown };
   track: { findRoute(a: XY, b: XY): XY[] };
   _quizFreezesRide(): boolean;
   vectorMap?: { host?: { on(event: string, fn: () => void): void } };
@@ -61,6 +61,8 @@ function run(state: TestState, variant: string): void {
   document.addEventListener('visibilitychange', () => { if (document.hidden) hidden = true; beat(); });
   document.addEventListener('webglcontextlost', () => finish({ variant, kind: 'crashed', phase, s: state.beat?.s ?? 0, step: 'the graphics were taken away' }), true);
 
+  // The welcome cards of a first visit would cover half of the screen for the whole ride.
+  (window as Window & { __canalRecallOnboarding?: boolean }).__canalRecallOnboarding = false;
   // One start for every ride, whatever the rider's location or the last start was; the ride page asks for no location.
   Game.prototype._freeRideStart = async () => ({ id: 'phone-test', name: 'Westerkerk', lat: WAYPOINTS[0][0], lng: WAYPOINTS[0][1] });
   const say = banner();
@@ -68,6 +70,8 @@ function run(state: TestState, variant: string): void {
 
   function tryStart(g: GameLike): void {
     if (g.state !== RACING || !g.freeRide || !g.player || g.camera?.introOverview) return;
+    // A phone that never opened the game started on the boat, and the canals say nothing about the shopping streets (2026-12-25).
+    if (g.travelMode !== 'car') { finish({ variant, kind: 'failed', why: `started on the ${g.travelMode ?? 'wrong vehicle'}, not the bike` }); return; }
     phase = 'riding'; startedAt = clock();
     const loadS = Math.round((startedAt) / 100) / 10;
     setOff = startedAt + STAND_STILL_S * 1000;
@@ -130,8 +134,8 @@ function keepAwake(held: () => void): void {
 function banner(): (text: string) => void {
   const el = document.createElement('div');
   el.id = 'phone-test-banner';
-  el.textContent = 'Speed test: it steers itself. Tap the screen once so it stays on.';
-  el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(180px + env(safe-area-inset-top));z-index:10000;max-width:min(92vw,420px);padding:8px 14px;border-radius:10px;'
+  el.textContent = 'Speed test. Tap once to keep the screen on.';
+  el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(180px + env(safe-area-inset-top));z-index:10000;max-width:min(92vw,420px);padding:6px 12px;border-radius:10px;'
     + 'background:#123f6b;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none';
   document.body.appendChild(el);
   return text => { el.textContent = text; };
