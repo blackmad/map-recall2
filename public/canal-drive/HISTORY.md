@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Living rooms behind home windows: a pilot, off by default (2026-12-25)
+
+- **David:** "have you thought about domestic interiors, especially for big first floor windows?" A pilot behind `?homeRooms=1`; without it the glass shader is the same text.
+- **How:** no models. The facade shader already casts a ray into a plain dark box behind each pane (`glassReflect.ts`); `look/homeRooms.ts` goes on into a furnished room (sofa, table,
+  hanging lamp, bookcase or pictures, garden window, sill plants). One wall run is one room, so a house's windows see the same furniture. All furniture is invented, picked by a hash.
+- **Which windows:** street storey, glass from about 0.8 m wide and 18-44 pixels on screen. Blinds and drawn-back curtains stay in front of the room; net curtains go. On a tenth of the city's tiles 84 % of
+  19,794 homes have street glass of 1 m or wider, 52 % of 1.3 m, 7 % of 1.8 m. The window beside a front door was only ever painted; with the pilot on it is a drawn window too.
+  "First floor" is read as street level; the game's street windows sit about 1 m up already.
+- **Cost:** no triangles, texture, download or worker job. On an M4 Pro about 0.25 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, not a ride). Phones not timed.
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut

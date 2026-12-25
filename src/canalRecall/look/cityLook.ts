@@ -67,6 +67,7 @@ import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl,
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { CLEAR_WINDOWS } from './clearWindows.js';
+import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -481,7 +482,7 @@ export const glassDebugOn = (v: CityVariant): boolean => glassDebugEnabled() && 
 const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebugOn(v) && !reflectOn(v));
 /** Coherent glass where the view's text runs (the default); off, the per-window view's text with a `|gcoh0` key. */
 export const glassCoherentOn = (v: CityVariant): boolean => glassViewText(v) && (v.glassCoherent ?? glassCoherentEnabled());
-const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
+const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${HOME_ROOMS && glassCoherentOn(v) ? '|home' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {
@@ -589,7 +590,7 @@ if (cityGlassK > 0.0) {
     cityGlassId = cityGlassHash(vec3(floor(cityUv) + mod(cityWallCell, 256.0) * 19.0, cityGlassIdx + 1.0 + cityGround * 5.0));${coherent ? `
     cityGlassHouse = cityGlassHash(vec3(cityWallCell, 7.0));` : ''}
     float cityMu = length(cityPU);${coherent ? `
-    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
+    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;${HOME_ROOMS ? HOME_ROOM_SET : ''}` : ''}
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, max(cityMu * length(vec2(cityUX.x, cityUY.x)), length(cityPV) * length(vec2(cityUX.y, cityUY.y))));
   }
 #endif

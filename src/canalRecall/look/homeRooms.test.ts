@@ -1,0 +1,41 @@
+// node --import tsx --test src/canalRecall/look/homeRooms.test.ts
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
+import { HOME_ROOM_GLSL, homeRoomsOn } from './homeRooms.ts';
+import { canvasWindows } from './windowTable.ts';
+import { BAY_ENTRIES, bayVariant } from '../bayLook.ts';
+
+test('off by default, on with ?homeRooms=1', () => {
+  assert.equal(homeRoomsOn(''), false);
+  assert.equal(homeRoomsOn('?cam=fps'), false);
+  assert.equal(homeRoomsOn('?homeRooms=1'), true);
+  assert.equal(homeRoomsOn('?homeRooms=0'), false);
+});
+
+test('off, the glass has no trace of the rooms; on, only lines are added', () => {
+  const off = glassViewGlsl(true, false), on = glassViewGlsl(true, true);
+  assert.equal(off, GLASS_VIEW_COHERENT_GLSL);
+  assert.doesNotMatch(off, /home/i);
+  assert.match(on, /cityHomeRoom\(cityHomeX/);
+  const rest = on.split('\n'); let at = 0;
+  for (const line of off.split('\n')) { const k = rest.findIndex((l, i) => i >= at && l.startsWith(line)); assert.ok(k >= 0, line); at = k + 1; }
+  // The per-window glass (`?glassCoherent=0`) knows no pane widths: it never opens a room.
+  assert.equal(glassViewGlsl(false, true), glassViewGlsl(false, false));
+});
+
+test('the rooms fetch no texture and take no screen derivative inside the glass branch', () => {
+  assert.doesNotMatch(HOME_ROOM_GLSL, /texture|dFd[xy]|fwidth/);
+});
+
+test('the window beside a front door is drawn as a window only with the rooms on, and stays on its cell', () => {
+  const doors = BAY_ENTRIES.filter(e => !e.originalMasonry).map(e => bayVariant(e)).filter(v => v.kind === 'groundDoor' && v.family !== 'ribbon' && v.family !== 'curtain');
+  assert.ok(doors.length > 0);
+  for (const v of doors) {
+    assert.equal(canvasWindows(v, 'photo', false).windows.length, 0);
+    const on = canvasWindows(v, 'photo', true);
+    // A one-axis tall-entry cell is all door.
+    assert.ok(on.windows.length > 0 || (v.groundAssembly && v.windows === 1), JSON.stringify(v));
+    for (const q of on.windows) assert.ok(q.x >= 0 && q.x + q.w <= 520 && q.y >= 0 && q.y + q.h <= on.cellH, JSON.stringify(q));
+  }
+});

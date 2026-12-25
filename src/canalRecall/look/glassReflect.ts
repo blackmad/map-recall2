@@ -21,6 +21,7 @@
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
 import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
+import { HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
 
@@ -669,10 +670,11 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
  * mpp) and px, ground, muntin as PaneAt) and `cityGlassHash(key)`, a hash constant over a window. Its sky is the env's
  * gradient without clouds (no cityGlassEnv); cityLook.ts never puts this and GLASS_REFLECT_GLSL in one program.
  */
-export function glassViewGlsl(coherent: boolean): string {
+export function glassViewGlsl(coherent: boolean, homeRooms = HOME_ROOMS): string {
   const P = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
   const hasDepth = coherent && (P.coverParallax > 0 || P.roomDepth > 0);
-  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}
+  const home = coherent && hasDepth && homeRooms;
+  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}${home ? HOME_ROOM_DECLS + HOME_ROOM_GLSL : ''}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float paneM, ' : ''}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
@@ -723,7 +725,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
-  }` : ''}
+  }` : ''}${home ? homeRoomView(P) : ''}
   vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
