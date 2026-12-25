@@ -5,7 +5,7 @@
  * Where the sheet is clear the shop's own palette colour shows, so one design is blue at Albert Heijn and red at Dirk.
  */
 export const LABEL_COLS = 8, LABEL_ROWS = 8, CELL_W = 128, CELL_H = 256;
-/** Pictures of the packs' fronts, drawn by an image model for invented products (scripts/room-kit/pack-art.py), one per label in the order below. */
+/** Pictures of the packs' fronts, drawn by an image model (scripts/room-kit/pack-art.py), one per label in the order below. */
 export const PACK_ART = 'pack-art.webp', PACK_ART_ROWS = 7;
 /** Off: the painted labels show and nothing is fetched. */
 export const PACK_ART_READY: boolean = true;
@@ -15,7 +15,7 @@ type Art = 'box' | 'bag' | 'carton' | 'bottle' | 'can' | 'tube' | 'pack' | 'jar'
 export type Label = { cell: number; word: string; art: Art; white: boolean; dot: string };
 const L: Label[] = [];
 const label = (word: string, art: Art, white: boolean, dot: string): Label => { const l = { cell: L.length, word, art, white, dot }; L.push(l); return l; };
-/** Dutch words, as on the shelf; no real brands. */
+/** Dutch words, as on the shelf. The pictures over 22 of them also name a Dutch brand in plain letters, never its logo or pack design. */
 export const LABEL = {
   haver: label('HAVER', 'box', true, '#d8a24a'), pasta: label('PASTA', 'bag', false, '#f0cf6a'), koffie: label('KOFFIE', 'bag', false, '#5a3520'), thee: label('THEE', 'box', true, '#7aa04a'),
   rijst: label('RIJST', 'box', true, '#e9dfc4'), koekjes: label('KOEKJES', 'box', false, '#c98a45'), chips: label('CHIPS', 'bag', false, '#f2c23a'), muesli: label('MUESLI', 'box', true, '#a8562f'),
