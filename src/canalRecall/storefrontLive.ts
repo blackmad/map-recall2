@@ -10,7 +10,9 @@
 // Pure. `?specLive=0` (SPEC_LIVE=0) draws the reliefs of before.
 import type { StorefrontSpec } from './storefronts.js';
 
-export interface LiveLook { slug: string; paint: string; /** Fascia and letters, `#rrggbb/#rrggbb` as the shop extract writes boards. */ board: string; awning?: string }
+export interface LiveLook { slug: string; paint: string; /** Fascia and letters, `#rrggbb/#rrggbb` as the shop extract writes boards. */ board: string; awning?: string;
+  /** The painted wall of the house above. */ wall?: string;
+  /** The house's own street doors in the front, [lng, lat] of each (homeDoors.ts). */ doors?: [number, number][] }
 
 export function specLiveOn(): boolean {
   const g = globalThis as { __canalRecallSpecLive?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -36,7 +38,7 @@ export function lettersOn(board: string, read?: string): string {
 export function liveLook(slug: string, s: StorefrontSpec): LiveLook {
   const named = (s.signs ?? []).find(g => g.text), board = typeof s.fascia === 'string' ? s.fascia : named?.board ?? s.frame;
   const awning = s.awning && s.awning !== 'none' ? s.awningHex ?? s.frame : undefined;
-  return { slug, paint: s.frame, board: `${board}/${lettersOn(board, s.letters ?? named?.letters)}`, ...(awning ? { awning } : {}) };
+  return { slug, paint: s.frame, board: `${board}/${lettersOn(board, s.letters ?? named?.letters)}`, ...(awning ? { awning } : {}), ...(s.buildingHex ? { wall: s.buildingHex } : {}) };
 }
 
 /** Same business: the names share a word of three letters or more, or one runs on in the other. */

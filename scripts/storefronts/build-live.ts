@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { STOREFRONT_SPECS } from '../../src/canalRecall/storefrontSpecs.js';
 import { STOREFRONT_WALLS } from '../../src/canalRecall/storefrontWalls.generated.js';
+import { STRIP, compileStorefront, layoutBays } from '../../src/canalRecall/storefronts.js';
 import { cannotSay, liveLook, sameBusiness, type LiveLook } from '../../src/canalRecall/storefrontLive.js';
 
 interface Extract { templates: string[]; buildings: Record<string, [number, number, number, string?, number?]>; names?: Record<string, string>; stale?: Record<string, [string, number, number, string?, number?]>; units?: Record<string, [number, number, number, number, number, string?][]> }
@@ -21,7 +22,14 @@ export function liveFronts(): { live: Record<string, LiveLook>; kept: { slug: st
     if (next && ![spec.name, spec.text].some(n => n && sameBusiness(n, next))) { kept.push({ slug, why: `the live shop is another one: ${next}` }); continue; }
     const names = [row[3], t.names?.[id], ...(t.units?.[id] ?? []).map(u => u[5])].filter((n): n is string => !!n);
     if (![spec.name, spec.text].some(n => n && names.some(m => sameBusiness(n, m)))) { kept.push({ slug, why: `the live shop is another one: ${names.join(', ') || 'no name'}` }); continue; }
-    live[id] = liveLook(slug, spec);
+    const o = compileStorefront(slug, spec, wall).outline, x0 = o[0][0], x1 = o[o.length - 1][0];
+    // The house's doors the photo shows inside the front, and the one the relief put in a strip left beside it.
+    const strips = ([[0, x0], [x1, wall.lengthM]] as const).filter(([a, b]) => b - a >= STRIP.doorM && b - a <= STRIP.maxM).map(([a, b]) => ({ x0: a, x1: b }));
+    const doors = [...layoutBays((spec.bays ?? '').split(/\s+/).filter(b => b && b !== 'none'), x0 + 0.1, x1 - 0.1).filter(b => b.kind === 'd'), ...strips].map((b): [number, number] => {
+      const s = (b.x0 + b.x1) / 2 / wall.lengthM;
+      return [+(wall.start[0] + (wall.end[0] - wall.start[0]) * s).toFixed(7), +(wall.start[1] + (wall.end[1] - wall.start[1]) * s).toFixed(7)];
+    });
+    live[id] = { ...liveLook(slug, spec), ...(doors.length ? { doors } : {}) };
   }
   return { live, kept };
 }
