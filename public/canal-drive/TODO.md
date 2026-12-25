@@ -74,6 +74,11 @@ Rules for every packet:
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
 
+### Finished ground squares (P2, a trial, 2026-12-25) — HISTORY "Ground that arrives finished"
+
+- Time `?finishedGround=1` against today on David's Mac (`/mnt/project-files/load-speed/finished-ground-rides.sh`), then David decides on it: smaller or larger download, and where the files live.
+- Before it can go on: a check that the files match the current ground data and code, `touch` squares for phones, and the repair pass (`groundWhole`) in the builder once that is approved.
+
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
 
 - **Asphalt up the A10's bank at the Eduard van Beinumstraat** (52.33933, 4.87002; about 1,100 m² of `steep` in -3_-4). The survey has a street at ground
