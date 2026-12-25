@@ -65,12 +65,10 @@ test('two decks side by side take one height where they touch, and none is given
   assert.deepEqual(sideLines(road, path, (_x, y) => y < 3 || y > 4.2), []);
   assert.deepEqual(sideLines(road, { ...path, z: [9, 9] }, () => true), [], 'a bridge over another is not beside it');
   const file = { decks: [road, path].map(d => ({ id: d.id, p: d.pts.map((q, i) => [q[0], q[1], d.z[i]]) })) }, side = { decks: ['r-0', 'p-0'] as [string, string], line: line.pts.map((q, i) => [q[0], q[1], line.z[i]] as [number, number, number]) };
-  const step = (sides: typeof side[], half = 4) => { const s = over(() => 0); for (const d of placeStackDecks(file, flat, 0, [], sides)) { const p = stackDeckProfile(d, s.relief)!; p.halfWidth.fill(half); p.bbox = [p.bbox[0], p.bbox[1] - 4, p.bbox[2], p.bbox[3] + 4]; s.addDeck(p, s.relief); } return s; };
+  const step = (sides: typeof side[]) => { const s = over(() => 0); for (const d of placeStackDecks(file, flat, 0, [], sides)) { const p = stackDeckProfile(d, s.relief)!; p.halfWidth.fill(4); p.bbox = [p.bbox[0], p.bbox[1] - 4, p.bbox[2], p.bbox[3] + 4]; s.addDeck(p, s.relief); } return s; };
   const before = step([]), after = step([side]), across = (s: GroundSurface) => steepest(y => s.height(30, y), 0, 7.75);
   assert.ok(across(before) > 0.07, `${across(before)}`); assert.ok(across(after) < 0.012, `${across(after)}`);
   assert.equal(after.height(30, 0), 6); assert.ok(Math.abs(after.height(30, 4) - 6.14) < 1e-9); assert.ok(Math.abs(after.height(30, -3.5) - 6) < 1e-9, 'its other side stays level');
-  // Surveyed 0.6 m apart: the road dipped into that strip; past 1 m between them it is a real opening.
-  assert.ok(across(step([], 3.7)) > 1); assert.ok(across(step([side], 3.7)) < 0.02, `${across(step([side], 3.7))}`); assert.ok(across(step([side], 3.4)) > 1);
 });
 
 test('the file: every line belongs to a deck, its levels run down to its pin at a road\'s grade', () => {
@@ -84,7 +82,7 @@ test('the file: every line belongs to a deck, its levels run down to its pin at 
   }
   for (const s of DECK_SIDES) assert.ok(s.decks.every(id => decks.has(id)) && s.line.length > 1);
   const near = deckEndsNear([{ line: [[0, 0], [0, 10]] }], flat)!;
-  assert.equal(near(7, 5), 1); assert.equal(near(-7, 5), 1); assert.equal(near(9, 5), 0.5, 'the land grid takes over bit by bit'); assert.equal(near(11, 5), 0); assert.equal(near(0, 21), 0); assert.equal(near(300, 5), 0);
+  assert.equal(near(4, 5), 1); assert.equal(near(-4, 5), 1); assert.equal(near(6, 5), 0.5); assert.ok(near(7.4, 5) > 0); assert.equal(near(8, 5), 0); assert.equal(near(0, 18), 0); assert.equal(near(300, 5), 0);
 });
 
 test('at a landed end the pavement of the street below is cut from under the bridge\'s road, and stays where the bridge stands clear', () => {
@@ -106,4 +104,14 @@ test('at a landed end the pavement of the street below is cut from under the bri
 test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {
   assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.6), 0); assert.equal(liftToGrid(3), 0);
   for (let d = 0; d < 1; d += 0.01) assert.ok(Math.abs(liftToGrid(d + 0.01) - liftToGrid(d)) < 0.011, 'no step');
+});
+
+test('a raised piece on the way to a declared end is drawn where nothing lies below, not over a street', () => {
+  const ring: Vec2[] = [[0, 0], [10, 0], [10, 4], [0, 4]];
+  const drawn = (street: boolean) => {
+    const polys = [{ c: 'foot', k: 'paving', h: 1, ring }, ...(street ? [{ c: 'carriage', k: 'asphalt', h: 0, ring: [[-5, -5], [15, -5], [15, 9], [-5, 9]] as Vec2[] }] : [])];
+    const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring)] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
+    return (buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: () => 0, deckWeight: () => 1, measuredDeckWeight: () => 0, overWater: () => false, bridgeGaps: true, bridgeCarry: true } as never).layers.paving?.positions.length ?? 0) > 0;
+  };
+  assert.equal(drawn(false), true); assert.equal(drawn(true), false);
 });

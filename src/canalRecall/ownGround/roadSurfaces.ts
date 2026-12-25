@@ -925,10 +925,13 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   };
   /** The surface a deck polygon (or a kerb on one) drapes on, or null when nothing carries it. */
   const deckSurface = (p: Vec2 | null): HeightFn | null => (p && (input.deckWeight(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
-  /** deckSurface by the decks as measured: whether a raised piece is drawn, and which of its triangles. */
-  const carrier = !input.measuredDeckWeight ? deckSurface : (p: Vec2 | null): HeightFn | null => (p && (input.measuredDeckWeight!(p[0], p[1]) > 0 || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
-  /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
   const groundAt = (x: number, y: number) => index.findAll(x, y).some(j => index.records[j].h === 0);
+  /**
+   * deckSurface by the decks as measured: whether a raised piece is drawn, and which of its triangles. Where the survey has nothing on the
+   * ground below, the stretch to a declared end carries it too: left out, 770 m2 of road and pavement in 3_-7 showed bare land.
+   */
+  const carrier = !input.measuredDeckWeight ? deckSurface : (p: Vec2 | null): HeightFn | null => (p && (input.measuredDeckWeight!(p[0], p[1]) > 0 || (input.deckWeight(p[0], p[1]) > 0 && !groundAt(p[0], p[1])) || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
+  /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
   const deckBefore = (k: number): readonly number[] | null => {
     const { flat, tris } = index.flatOf(k);
     const p = interiorPoint(index.ringsOf(k));

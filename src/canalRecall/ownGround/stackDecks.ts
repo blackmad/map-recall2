@@ -58,12 +58,12 @@ export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLi
 }
 /** What drapes on the land asks the relief itself this near a declared line, metres: the land grid's quads are 5 m. */
 export const END_NEAR_M = 7.5;
-/** Past that the land grid takes over again over this length, metres: in one step the paving tore open along the edge (52.328616, 4.917091). */
+/** The last metres of that, over which the street's lift onto the grid (groundCell.ts liftToGrid) runs out. */
 export const END_NEAR_FADE_M = 3;
-/** How near a declared end's line a point is: 1 within END_NEAR_M, 0 from END_NEAR_FADE_M past that. */
+/** How near a declared end's line a point is: 0 from END_NEAR_M on, 1 from END_NEAR_FADE_M nearer. */
 export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
   if (!ends.length) return undefined;
-  const reach = END_NEAR_M + END_NEAR_FADE_M, B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
+  const reach = END_NEAR_M, B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
   for (const { line } of ends) {
     const a = project(line[0]), b = project(line[1]);
     for (let i = Math.floor((Math.min(a[0], b[0]) - reach) / B); i <= Math.floor((Math.max(a[0], b[0]) + reach) / B); i++) for (let j = Math.floor((Math.min(a[1], b[1]) - reach) / B); j <= Math.floor((Math.max(a[1], b[1]) + reach) / B); j++) { const k = key(i, j), l = buckets.get(k); if (l) l.push([a, b]); else buckets.set(k, [[a, b]]); }

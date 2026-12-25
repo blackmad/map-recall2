@@ -15,13 +15,12 @@
   took it. Not measured yet.
 - Where the survey has a street below as well, the road carried in from a declared end stops right there. Its 1 m pad lifted the first
   metre of the path under the Karspeldreef to the bridge's level (4_-7, 52.311478,4.965833). Read on the levels, not counted yet.
-- Whether a raised piece of the survey is drawn is asked of the deck as measured, not of the stretch to its line: paving beside a bridge's
-  end came to lie on the street (52.338185, 4.841257). Around a line the road takes over from the land grid over 3 m, not in one step, and
-  never lies a few centimetres under it. Not counted yet.
+- A raised piece of the survey over a street needs the deck as measured to be drawn, not the stretch to its line: paving beside a bridge's
+  end came to lie on the street (52.338185, 4.841257). Near a line the road never lies a few centimetres under the land grid.
+- Tried and taken back, no counter moved: letting the land grid take over from the relief gradually past a line, and stretching two
+  decks to the side line they share (the Gooiseweg, 52.318672, 4.961664, keeps a 20 cm dip between them).
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
   touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
-  A strip of up to 0.5 m that the survey leaves between the two is the decks' as well: the road dipped 20 cm into it (Gooiseweg,
-  52.318672, 4.961664).
 
 ## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
 

@@ -541,7 +541,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
   // drawn on it shows through the road in slivers.
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y), w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? g + w * Math.max(0, landGround(x, y) - g) : g; } : gridZ;
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); return nearEnd && nearEnd(x, y) > 0 ? Math.max(landGround(x, y), g) : g; } : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */

@@ -29,8 +29,6 @@ export type HeightFn = (x: number, y: number) => number;
 export const DECK_BLEND_M = 0.75;
 /** A deck's box, and its weight with it, runs this far past its measured end, metres. */
 const MEASURED_PAST_M = 2.75;
-/** A strip up to this wide between a deck's edge and the line it shares with the deck beside it is the deck's, metres (DeckProfile.leans). */
-export const SIDE_STRIP_M = 0.5;
 /**
  * Beside a way deck's bank-climb ranges (DeckProfile.banks, wayDecks.ts BANK_CLIMB_MAX_M, lane crossing-grade
  * 2026-11-14) the surface falls from the deck's edge to the relief as an embankment's side: over (deck top - relief) /
@@ -723,12 +721,7 @@ export class GroundSurface {
     let lean = 0;
     if (p.leans) {
       const j = Math.min(n - 1, bi + 1), side = (p.x[j] - p.x[bi]) * (y - p.y[bi]) - (p.y[j] - p.y[bi]) * (x - p.x[bi]) >= 0 ? p.leans.left : p.leans.right, z = lerp(side.z);
-      if (z) {
-        const line = lerp(side.d);
-        lean = z * Math.min(1, Math.sqrt(best) / Math.max(0.5, line));
-        // The surveyed paving of two such decks may leave a strip between them: each reaches to the line they share, or the road dipped there (52.318672, 4.961664).
-        if (line > halfWidth && line - halfWidth <= SIDE_STRIP_M) halfWidth = line + 0.05;
-      }
+      if (z) lean = z * Math.min(1, Math.sqrt(best) / Math.max(0.5, lerp(side.d)));
     }
     return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z) + lean, halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0, lean };
   }
@@ -896,8 +889,8 @@ export class GroundSurface {
   /** gridWeight without the decks' hole ranges (streetHeight). */
   streetGridWeight = (x: number, y: number): number => this.weight(x, y, undefined, true, true);
   /**
-   * deckWeight of the decks as measured, without the stretch to a declared end (DeckProfile.landing): whether a raised piece of the survey
-   * has a deck to lie on. With that stretch counted, raised paving beside a bridge's end was drawn on the street (52.338185, 4.841257).
+   * deckWeight of the decks as measured, without the stretch to a declared end (DeckProfile.landing): whether a raised piece of the
+   * survey over ground pieces has a deck to lie on. With that stretch counted, raised paving beside a bridge's end was drawn on the street (52.338185, 4.841257).
    */
   measuredDeckWeight = (x: number, y: number): number => this.weight(x, y, undefined, false, false, true);
   /** deckWeight without the decks' hole ranges (streetHeight). */
