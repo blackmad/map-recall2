@@ -19483,15 +19483,15 @@
     }
   },
   "modern-zaandijkstraat": {
-    "sourceHash": "33f3e7dda9502371",
+    "sourceHash": "b5ff12062747ab1a",
     "buildVersion": 2,
-    "bytes": 37788,
-    "triangles": 1964,
+    "bytes": 39980,
+    "triangles": 2126,
     "lod2": {
-      "sourceHash": "33f3e7dda9502371",
+      "sourceHash": "b5ff12062747ab1a",
       "buildVersion": 6,
-      "bytes": 17512,
-      "triangles": 710
+      "bytes": 18784,
+      "triangles": 779
     }
   },
   "modern-hobbemakade-122": {

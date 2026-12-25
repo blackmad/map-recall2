@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ten more modern buildings that riders pass often (2026-12-25)
+
+- Roeskestraat 115, Buitenveldertselaan 5, the corner of 1993 on the Bilderdijkstraat, the white block of 1985 on the Dapperstraat, Kamerlingh Onneslaan 97, the school on the
+  Zaandijkstraat, the boat club on the Hobbemakade, the flats with the steel tulip on the Marcantilaan, the garages on the Veemarkt and the workshop at Papaverweg 36. Same
+  method and kits as "Fifty-three modern buildings" below. Count: 20,548 of 133,613 (15.4 %).
+- **Letters:** `wallWord` in `zaandijkstraat-hobbemakade-builder.ts` sets lower-case letters on a wall from the outlines of `letter-outlines.ts`; the other wall lettering knows capitals only.
+- **Left out:** the car hall at Johan van Hasseltweg 51 builds, but eight of its walls are plain without a photo that proves it. It waits on branch `claude/coverage-batch-5`.
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut

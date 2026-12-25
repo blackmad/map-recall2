@@ -1,5 +1,5 @@
 {
-  "toolchain": "fc4cb1af228283a72fddda6a6f297e94a8f45d9cf5af0e43556f8611ff73e2c8",
+  "toolchain": "d6a039ede4d6e4dddac28612bc36e00070423ac7f4d42f50e7d11abcb870eb69",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1506,6 +1506,6 @@
     "modern-papaverweg-36": "6b2f5c07ccdc1216baf9e72b13233d6703b7e83ba68f2249b5a26d0f6dc50871",
     "modern-roeskestraat-115": "1bec29448cb96dd9528949ce095d46a5e2491b0ee9813b10a58ddc3a5a12c2cb",
     "modern-veemarkt-44": "011fad2d4eed8bbdb37014c9cdd7cbdc0c8eea4ae177bbb2f8cbf85b9382cecc",
-    "modern-zaandijkstraat": "05befe9954288fad29a623a65183956429f104b1179d509ba4e3c82e9635052b"
+    "modern-zaandijkstraat": "bdb375ba9337e67b27d4635ca36412d31831d6c3e3838cd4d2560d1ecd797b30"
   }
 }
