@@ -11,7 +11,7 @@ import {resolveFaces, type Corner} from '../../src/canalRecall/landmarks/faceRes
 
 export interface ResolveReport {/** Fronts of small parts moved out. */ moved: number; trianglesBefore: number; trianglesAfter: number; cut: number; removedArea: number; seeThroughPairs: number; failed: number}
 
-export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean} = {}): ResolveReport {
+export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean; /** Also cut behind fronts that rounding brought back a millimetre or two after their move. */ recut?: boolean} = {}): ResolveReport {
   const root = doc.getRoot(), mats = root.listMaterials();
   const materials = mats.map(m => {
     const slot = (m.getExtras() as {materialSlot?: string} | null)?.materialSlot;
@@ -60,7 +60,8 @@ export function resolveDocument(doc: Document, options: Partial<ResolverOptions>
     }
     prim.setAttribute('POSITION', own);
   }
-  const res = resolveFaces({positions, indices, triMaterial, materials, triGroup}, opts);
+  // Rounding brings some of the moved fronts back a millimetre or two. They still stand 3 cm clear, so they are not cut as well, which would cost thousands of triangles.
+  const res = resolveFaces({positions, indices, triMaterial, materials, triGroup}, {...opts, gap: options.recut ? opts.gap : opts.gap - r * 0.8});
   // The new triangles of a face take the place of its first triangle; the others go.
   const byTri = new Map<number, [Corner, Corner, Corner][]>();
   for (const c of res.cuts) { for (const t of c.tris) byTri.set(t, []); byTri.set(Math.min(...c.tris), c.pieces); }
