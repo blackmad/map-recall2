@@ -32,9 +32,25 @@ test('a bed in view is drawn standing on its ground; one behind the rider is not
   const { layer } = await layerAt(20, () => -2.1);
   assert.equal(layer.debug.beds, 2); assert.equal(layer.debug.waiting, 0); assert.ok(!layer.busy);
   const drawn = [...layer.batches].filter(([, b]: any) => b.mesh.visible).map(([k]: any) => k);
-  assert.ok(drawn.length && drawn.every((k: string) => k.startsWith('bush')), drawn.join());
+  assert.ok(drawn.length && drawn.every((k: string) => k.startsWith('bush') || k === 'soil/near') && drawn.includes('soil/near'), drawn.join());
   for (const [, b] of layer.batches) if (b.mesh.visible) for (let i = 0; i < b.mesh.count; i++) assert.ok(Math.abs(b.mesh.instanceMatrix.array[16 * i + 14] + 2.1) < 1e-5);
   assert.equal(layer.part.value.z, 0, 'beside a bed nothing lies down');
+  layer.remove();
+});
+
+test('hedges and earth lean with the ground; plants stand upright', async () => {
+  // Rising 1 in 10 to the north, 1 in 20 to the east.
+  const [lng0, lat0] = fromLocal(100, 100) as [number, number], east = (lng: number) => (lng - lng0) * KX, north = (lat: number) => (lat - lat0) * 111_320;
+  const { layer } = await layerAt(20, ([lng, lat]) => 0.05 * east(lng) + 0.1 * north(lat));
+  const runs = [...layer.tiles.values()].flatMap((t: any) => [...t.beds.values()].flat()) as any[];
+  let hedges = 0, soil = 0;
+  for (const r of runs) for (let i = 0; i < r.n; i++) {
+    const m = r.matrices.subarray(16 * i, 16 * i + 16);
+    if (r.model === 'hedge') { hedges++; assert.ok(Math.abs(m[2] - (0.05 * m[0] + 0.1 * m[1])) < 0.006, `hedge leans ${m[2]}`); }
+    else if (r.model === 'soil') { soil++; assert.ok([0, 4].every(c => Math.abs(m[c + 2] - (0.05 * m[c] + 0.1 * m[c + 1])) < 0.02), `earth leans ${m[2]}, ${m[6]}`); }
+    else assert.ok(m[2] === 0 && m[6] === 0, 'plants stand upright');
+  }
+  assert.ok(hedges > 10 && soil > 20);
   layer.remove();
 });
 

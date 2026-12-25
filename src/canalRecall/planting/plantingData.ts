@@ -59,8 +59,15 @@ export const PLANT_SPEC: Record<PlantKind, { every: number; wide: number; h: rea
   hedge: { every: 0.75, wide: 1, h: [0.75, 0.95] }, // the middle of 5,000 measured ones (hedgeHeight.ts)
 };
 
-/** A plant: where, how wide, how high, turned (a hedge piece: along its hedge), `u` its own 0..1 for colour and thinning. */
-export interface Plant { x: number; y: number; wide: number; high: number; yaw: number; u: number }
+/**
+ * A plant: where, how wide, how high, turned (a hedge piece: along its hedge), `u` its own 0..1 for colour and thinning.
+ * `soil`: the patch of bare earth it brings; none under a hedge. Neighbours' patches run together into one bed.
+ */
+export interface Plant { x: number; y: number; wide: number; high: number; yaw: number; u: number; soil: Soil | null }
+/** An oval of earth: its middle, how far it reaches along `turn` and across it, metres. */
+export interface Soil { x: number; y: number; along: number; across: number; turn: number }
+/** The earth stops this far over the edge of its bed. */
+export const SOIL_SPILL_M = 0.05;
 
 function insideRings(rings: readonly Pt[][], x: number, y: number): boolean {
   let inside = false;
@@ -107,7 +114,7 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const k of grid.get(at(x + i * s, y + j * s)) ?? []) if (Math.hypot(out[k].x - x, out[k].y - y) < near) return false;
     return true;
   };
-  const add = (x: number, y: number, room: number, yaw: number | null) => {
+  const add = (x: number, y: number, room: number, yaw: number | null, earth?: Soil) => {
     if (!free(x, y)) return;
     const h = hash(Math.round(x * 100), Math.round(y * 100)), u = (h & 1023) / 1023, v = ((h >>> 10) & 1023) / 1023, w = ((h >>> 20) & 1023) / 1023;
     let wide = hedge ? Math.min(1.3, 2 * room + 0.12) : Math.min(spec.wide * (0.85 + 0.3 * v), 2 * (room + SPILL_M));
@@ -118,7 +125,8 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
     const high = hedge ? (known ? Math.min(2.6, a.height) : (spec.h[0] + spec.h[1]) / 2) : known && a.height < 4 ? a.height * (0.85 + 0.3 * u) : (spec.h[0] + (spec.h[1] - spec.h[0]) * u) * Math.min(1, 0.45 + (0.6 * wide) / spec.wide);
     const cell = at(x, y), list = grid.get(cell);
     if (list) list.push(out.length); else grid.set(cell, [out.length]);
-    out.push({ x, y, wide, high, yaw: yaw ?? w * Math.PI * 2, u: ((h >>> 7) & 4095) / 4096 });
+    const far = Math.min(room + SOIL_SPILL_M, s * 1.2), soil = hedge ? null : earth ?? { x, y, along: far, across: far, turn: 0 };
+    out.push({ x, y, wide, high, yaw: yaw ?? w * Math.PI * 2, u: ((h >>> 7) & 4095) / 4096, soil });
   };
   let n = 0;
   // The longest edges first: a hedge's rows are laid before its square ends, whose pieces then find no room.
@@ -136,7 +144,11 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
       // A strip's row runs down its middle; in a wider bed the first row stands half a plant in.
       const inset = Math.min(deep / 2, hedge ? 0.5 : spec.wide * 0.42), x = px + nx * inset, y = py + ny * inset;
       if (!insideRings(a.rings, x, y)) continue;
-      add(x, y, hedge ? inset : edgeDistance(a.rings, x, y), hedge ? Math.atan2(uy, ux) : null);
+      if (hedge) { add(x, y, inset, Math.atan2(uy, ux)); continue; }
+      // The earth of this row runs from the edge to the plants behind it, which stand anywhere up to two spacings in.
+      const deepIn = Math.min(deep / 2, 0.8 * s), ex = px + nx * deepIn, ey = py + ny * deepIn, across = edgeDistance(a.rings, ex, ey) + SOIL_SPILL_M;
+      const along = Math.max(across, Math.min(0.85 * s, SOIL_SPILL_M + Math.min(t, len - t, reach(a.rings, ex, ey, ux, uy), reach(a.rings, ex, ey, -ux, -uy))));
+      add(x, y, edgeDistance(a.rings, x, y), null, insideRings(a.rings, ex, ey) ? { x: ex, y: ey, along, across, turn: Math.atan2(uy, ux) } : undefined);
     }
   }
   const [x0, y0, x1, y1] = a.box;

@@ -72,14 +72,16 @@ function join(parts: MeshData[]): MeshData {
 }
 const mesh = (p: number[], n: number[], c: number[], b: number, uv: number[]): MeshData => ({ positions: Float32Array.from(p), normals: Float32Array.from(n), colours: Float32Array.from(c), bark: new Float32Array(p.length / 3).fill(b), uvs: Float32Array.from(uv), triangles: p.length / 9 });
 
-/** The flowers: little five-cornered faces with a pale heart, standing just off the mound, tipped to the sky. */
-function flowers(count: number, size: number): MeshData {
+/** The flowers: five petals round a pale heart, sitting in the mound's leaves, tipped to the sky. `whole`: petals with a blunt end, for close by; else pointed ones, half the triangles. */
+function flowers(count: number, size: number, whole: boolean): MeshData {
   const p: number[] = [], n: number[] = [], c: number[] = [], uv: number[] = [], rand = rng(4242);
   for (let i = 0; i < count; i++) {
-    const q = (i + 0.5) / count, a = i * 2.39996 + rand(), r = 0.44 * Math.sqrt(q), x = Math.cos(a) * r, y = Math.sin(a) * r, z = 0.62 + 0.36 * Math.sqrt(1 - q) + 0.12 * rand() - 0.06;
+    const q = (i + 0.5) / count, a = i * 2.39996 + rand(), r = 0.44 * Math.sqrt(q), x = Math.cos(a) * r, y = Math.sin(a) * r, z = 0.58 + 0.36 * Math.sqrt(1 - q) + 0.12 * rand() - 0.06;
     const tone = 0.84 + 0.3 * rand(), s = size * (0.75 + 0.5 * rand()), lean = 0.55 + 0.5 * rand(), up: V3 = [Math.cos(a) * lean, Math.sin(a) * lean, 0.62], turn = rand() * 6;
-    const at = (k: number): V3 => { const b = turn + (k / 5) * Math.PI * 2, dx = Math.cos(b) * s, dy = Math.sin(b) * s; return [x + dx, y + dy, z - (dx * up[0] + dy * up[1]) / up[2]]; };
-    for (let e = 0; e < 5; e++) { p.push(x, y, z - s * 0.25, ...at(e), ...at(e + 1)); for (const l of [1.45, 1, 1]) { n.push(...up); c.push(tone * l, tone * l, tone * l); uv.push(BARK_UV, BARK_UV); } }
+    const at = (k: number, reach = 1): V3 => { const b = turn + (k / 5) * Math.PI * 2, dx = Math.cos(b) * s * reach, dy = Math.sin(b) * s * reach; return [x + dx, y + dy, z - (dx * up[0] + dy * up[1]) / up[2]]; };
+    const heart: V3 = [x, y, z - s * 0.25], face = (a: V3, b: V3, l: number) => { p.push(...heart, ...a, ...b); for (const v of [1.5, l, l]) { n.push(...up); c.push(tone * v, tone * v, tone * v); uv.push(BARK_UV, BARK_UV); } };
+    // Neighbouring petals differ a little, so that they stay apart where they touch.
+    for (let e = 0; e < 5; e++) { const l = e % 2 ? 0.9 : 1.04; if (whole) { face(at(e - 0.44, 0.74), at(e, 1.06), l); face(at(e, 1.06), at(e + 0.44, 0.74), l * 0.93); } else face(at(e - 0.36), at(e + 0.36), l); }
   }
   return mesh(p, n, c, 0, uv);
 }
@@ -113,14 +115,6 @@ function hedge(sprays: number, spray: number): MeshData {
   return mesh(p, n, c, 0, uv);
 }
 
-/** Bare earth under a plant, no wider than its leaves so that it keeps off the kerb: a bed often lies on ground the map draws as paving. */
-export const EARTH_Z = 0.05;
-function earth(): MeshData {
-  const p: number[] = [], n: number[] = [], c: number[] = [], uv: number[] = [], at = (k: number): V3 => [0.47 * Math.cos((k * Math.PI) / 5), 0.47 * Math.sin((k * Math.PI) / 5), EARTH_Z];
-  for (let k = 0; k < 10; k++) { p.push(0, 0, EARTH_Z, ...at(k), ...at(k + 1)); for (let i = 0; i < 3; i++) { n.push(0, 0, 1); c.push(0.085, 0.062, 0.04); uv.push(BARK_UV, BARK_UV); } }
-  return mesh(p, n, c, 1, uv);
-}
-
 /** Leaves of the flowering mound (linear RGB): a fresh mid green. */
 const FLOWER_LEAF: V3 = [0.13, 0.3, 0.06];
 const cache = new Map<string, MeshData>();
@@ -137,10 +131,9 @@ export function plantMesh(model: PlantModel, lod: PlantLod): MeshData {
     if (model === 'flower') {
       m.bark.fill(1);
       for (let i = 0; i < m.colours.length; i++) m.colours[i] *= FLOWER_LEAF[i % 3];
-      m = join([m, flowers({ near: 20, mid: 6, wide: 4 }[lod], { near: 0.042, mid: 0.08, wide: 0.12 }[lod])]);
+      m = join([m, flowers({ near: 18, mid: 6, wide: 4 }[lod], { near: 0.044, mid: 0.08, wide: 0.12 }[lod], lod === 'near')]);
     }
   }
-  if (model !== 'hedge' && lod !== 'wide') m = join([m, earth()]);
   if (lod === 'wide') m = { ...m, positions: m.positions.map((v, i) => (i % 3 === 2 || (model === 'hedge' && i % 3 === 1) ? v : v * (model === 'hedge' ? 3 : WIDEN))) };
   cache.set(id, m);
   return m;

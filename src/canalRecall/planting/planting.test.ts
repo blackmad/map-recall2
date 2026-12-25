@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { PLANT_KINDS, PLANT_SPEC, SPILL_M, decodeArea, plantArea, plantingKey, type Plant, type PlantArea, type PlantKind, type PlantingCell, type PlantingIndex, type Pt } from './plantingData.ts';
+import { PLANT_KINDS, PLANT_SPEC, SOIL_SPILL_M, SPILL_M, decodeArea, plantArea, plantingKey, type Plant, type PlantArea, type PlantKind, type PlantingCell, type PlantingIndex, type Pt } from './plantingData.ts';
 import { hedgeDecimetres, hedgeHeight } from './hedgeHeight.ts';
 import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh } from './plantingModels.ts';
+import { SOIL_FRAY } from './soil.ts';
 
 const bed = (kind: PlantKind, ring: Pt[], height = 0): PlantArea => ({ kind, height, rings: [ring], seed: 5, box: [Math.min(...ring.map(p => p[0])), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[0])), Math.max(...ring.map(p => p[1]))] });
 const plants = (a: PlantArea): Plant[] => { const g = plantArea(a); let r = g.next(); while (!r.done) r = g.next(); return r.value; };
@@ -17,6 +18,21 @@ test('a bed is full and nothing hangs far over its edge', () => {
     // Every point of the bed has a plant within reach of its leaves, or nearly.
     for (let x = 0.5; x < 12; x += 0.5) for (let y = 0.5; y < 9; y += 0.5) assert.ok(all.some(p => Math.hypot(p.x - x, p.y - y) < p.wide / 2 + s.every * 0.45), `${kind}: bare at ${x},${y}`);
     for (const p of all) assert.ok(Math.min(p.x, p.y, 12 - p.x, 9 - p.y) >= p.wide / 2 - SPILL_M - 1e-6, `${kind} spills at ${p.x},${p.y}`);
+  }
+});
+
+test('the earth of a bed is one surface that ends at its edge', () => {
+  for (const kind of PLANT_KINDS) {
+    const all = plants(bed(kind, box(12, 9)));
+    if (kind === 'hedge') { assert.ok(all.every(p => p.soil === null)); continue; }
+    const patch = (p: Plant, k: number, a: number): Pt => { const q = p.soil!, u = q.along * k * Math.cos(a), v = q.across * k * Math.sin(a), c = Math.cos(q.turn), n = Math.sin(q.turn); return [q.x + u * c - v * n, q.y + u * n + v * c]; };
+    for (const p of all) for (let a = 0; a < 6.3; a += 0.3) { const [x, y] = patch(p, 1, a); assert.ok(Math.min(x, y, 12 - x, 9 - y) >= -SOIL_SPILL_M - 1e-6, `${kind}: earth over the edge at ${x},${y}`); }
+    const within = (p: Plant, x: number, y: number) => { const q = p.soil!, dx = x - q.x, dy = y - q.y, c = Math.cos(q.turn), n = Math.sin(q.turn); return Math.hypot((dx * c + dy * n) / q.along, (dy * c - dx * n) / q.across) < 1 - SOIL_FRAY / 2; };
+    let bare = 0, seen = 0;
+    const rim = 0.42 * PLANT_SPEC[kind].wide;
+    // Inside the first row of plants no place shows the lawn or paving below, from above: earth or leaves. A patch breaks up over its outer SOIL_FRAY, on average half of it.
+    for (let x = rim; x < 12 - rim; x += 0.2) for (let y = rim; y < 9 - rim; y += 0.2) { seen++; if (!all.some(p => within(p, x, y) || Math.hypot(p.x - x, p.y - y) < p.wide / 2)) bare++; }
+    assert.ok(bare < 0.03 * seen, `${kind}: ${bare} of ${seen} places bare`);
   }
 });
 

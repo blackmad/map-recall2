@@ -102,14 +102,19 @@ class Bed {
     }
     return this;
   }
-  /** Our own mound's flower faces: they take the bed's colour, which the kit's painted flowers cannot. */
-  faces(lod: 'near' | 'mid'): this {
-    const g = plantMesh('flower', lod);
-    for (let i = 0; i < g.bark.length; i += 3) {
-      if (g.bark[i] > 0.5) continue;
-      const at = (a: Float32Array) => [0, 3, 6].map(o => [a[3 * i + o], a[3 * i + o + 1], a[3 * i + o + 2]] as V3), first = this.m.bark.length;
-      this.put(at(g.positions).map(p => [p[0] * 1.14, p[1] * 1.14, p[2] * 1.12] as V3), at(g.normals), at(g.colours), [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], [0, 1, 2]);
-      this.m.bark.fill(0, first);
+  /**
+   * The kit's pale flower, `count` of them in little groups on the upper leaves of a mound 1 wide and 1 high, each `size`
+   * across its half: pale, so they take the bed's colour (the picture's yellow heart stays).
+   */
+  blooms(count: number, size: number, group: number): this {
+    const [cx, cy] = CELLS.Flowers; let seed = 31; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    let turn = 0, h = 0;
+    for (let i = 0; i < count; i++) {
+      if (i % group === 0) { turn = i * 2.39996 / group * 1.0 + rnd() * 0.5; h = 0.3 + 0.66 * (((i / group) * 0.618 + 0.2) % 1); }
+      const a = turn + (rnd() - 0.5) * 0.95, up = Math.max(0.05, Math.min(0.98, h + (rnd() - 0.5) * 0.3)), w = Math.sqrt(1 - up * up), at: V3 = [Math.cos(a) * w * 0.56, Math.sin(a) * w * 0.56, 0.5 + up * (0.53 + 0.07 * rnd())];
+      const out = unit([Math.cos(a) * w + (rnd() - 0.5) * 0.5, Math.sin(a) * w + (rnd() - 0.5) * 0.5, up + 0.55]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.75 + 0.5 * rnd()), spin = rnd() * 6.28, tone = 1.05 + 0.3 * rnd();
+      const corner = (p: number, q: number): V3 => { const c = p * Math.cos(spin) - q * Math.sin(spin), d = p * Math.sin(spin) + q * Math.cos(spin); return [0, 1, 2].map(k => at[k] + s * (u[k] * c + v[k] * d)) as V3; };
+      this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], out, [tone, tone, tone], ([[0, 0], [1, 0], [1, 1], [0, 1]] as const).map(([p, q]): [number, number] => [(cx + PALE[p ? 2 : 0]) / 2, (cy + PALE[q ? 3 : 1]) / 2]), 0);
     }
     return this;
   }
@@ -226,7 +231,7 @@ function windowBox(): Bed {
     b.card(c.p, [c.out[0], c.out[1], c.out[2] + 0.3], g, [[(lx + 0.02) / 2, (ly + 0.02) / 2], [(lx + 0.98) / 2, (ly + 0.02) / 2], [(lx + 0.98) / 2, (ly + 0.98) / 2], [(lx + 0.02) / 2, (ly + 0.98) / 2]], 1);
   }
   for (let i = 0; i < flowers; i++) {
-    const c = card(-0.44 + 0.88 * ((i + 0.5) / flowers) + (rnd() - 0.5) * 0.04, -0.35 + 1.6 * ((i * 0.618) % 1), 0.175, 0.045 + 0.02 * rnd(), 0.6), tone = 1.25 + 0.2 * rnd(), uv = ([[0, 0], [1, 0], [1, 1], [0, 1]] as const).map(([p, q]): [number, number] => [(cx + PALE[p ? 2 : 0]) / 2, (cy + PALE[q ? 3 : 1]) / 2]);
+    const c = card(-0.44 + 0.88 * ((i + 0.5) / flowers) + (rnd() - 0.5) * 0.04, -0.35 + 1.6 * ((i * 0.618) % 1), 0.175, 0.045 + 0.02 * rnd(), 0.6), tone = 1 + 0.2 * rnd(), uv = ([[0, 0], [1, 0], [1, 1], [0, 1]] as const).map(([p, q]): [number, number] => [(cx + PALE[p ? 2 : 0]) / 2, (cy + PALE[q ? 3 : 1]) / 2]);
     // One in three paler than the rest.
     b.card(c.p, c.out, [tone, tone, tone], uv, i % 3 === 1 ? 0.55 : 0);
   }
@@ -247,8 +252,10 @@ for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (c
   // The leaves of a flowering mound are always green: its colour is the flowers'.
   const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
-  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t });
-  if (id === 'flower') b.faces(lod);
+  else b.core([0, 0, 0.38], [0.36, 0.36, 0.38], GREEN.mid, 0.46, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t })
+    // The crown, which is what a rider sees of a low plant, has no gap.
+    .grow(BUSH, [0, 0, 0.7], [0.3, 0.3, 0.24], GREEN.mid, { keep: far ? 45 : 16, card: far ? 3.2 : 2.4, turn: t + 2 });
+  if (id === 'flower') b.blooms(far ? 14 : 54, far ? 0.062 : 0.038, far ? 1 : 3);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
 }
 
@@ -256,6 +263,14 @@ const W = 1024, H = W / 2, px = Buffer.alloc(W * W * 4);
 for (const [name, [cx, cy]] of Object.entries(CELLS)) {
   const raw = await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().resize(H, H, { fit: 'fill' }).raw().toBuffer(), white = name.includes('Tree');
   for (let y = 0; y < H; y++) for (let x = 0; x < H; x++) for (let q = 0; q < 4; q++) px[4 * ((cy * H + y) * W + cx * H + x) + q] = q < 3 && white ? 255 : raw[4 * (y * H + x) + q];
+}
+// The pale flower is a peach one, which turned every pink red and every blue grey: its petals become white, its heart stays.
+{
+  const [cx, cy] = CELLS.Flowers;
+  for (let y = 0; y < PALE[3] * H; y++) for (let x = 0; x < PALE[2] * H; x++) {
+    const o = 4 * ((cy * H + y) * W + cx * H + x), sum = px[o] + px[o + 1] + px[o + 2];
+    if (px[o + 2] > 85) px.fill(Math.min(255, Math.round((255 * sum) / 600)), o, o + 3);
+  }
 }
 for (let y = W - 6; y < W; y++) for (let x = W - 6; x < W; x++) px.fill(255, 4 * (y * W + x), 4 * (y * W + x) + 4);
 fs.mkdirSync(values.out!, { recursive: true });

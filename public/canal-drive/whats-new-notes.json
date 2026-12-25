@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Planting beds look planted",
+      "text": "Flowers in the city's 9,309 flower beds have petals and a heart instead of being flat five-cornered plates. The soil of every bed is one dark surface with a crumbly edge. Hedges lean with the slope they grow on instead of climbing it in steps. Lawns, parks and gardens show blades of grass up close, where they were a pattern of blurred squares.",
+      "where": [
+        4.94507,
+        52.35266
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planted-beds-before.jpg",
+          "alt": "Flat five-cornered flowers over leaves on blurred green squares",
+          "caption": "Archimedesplantsoen — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.55,
+              0.9,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planted-beds-after.jpg",
+          "alt": "Pink, blue and lilac flowers with petals among leafy plants on dark soil",
+          "caption": "Archimedesplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [

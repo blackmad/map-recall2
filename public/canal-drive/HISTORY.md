@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Planting beds, up close (2026-12-25)
+
+David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four causes, each mended for the whole city:
+
+- **Flat flowers** (334,000 flowering plants in 9,309 beds): `flowers()` drew each as one five-cornered plate, and the free models copied them. Close by they are
+  the kit's five-petalled flower in small groups (`blooms` in `build-fronts.ts`); our own shape, which phones draw, has petals too. The kit's pale flower was peach, so pink beds
+  and window boxes came out red: its petals are white in the sheet now.
+- **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
+  a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.
+- **Hedges in steps** (13,801 hedges, 633,000 pieces): each piece stood flat on the ground under its middle. It leans between the ground at its two ends now.
+  A rider in a bed also pressed every plant round them to 14 % of its height, piece by piece. Now nothing near them stands over 0.5 m, so flowers keep their shape and a hedge its line.
+- **Blocky grass**: lawn, park, garden and wood floors were random squares of 4 to 7 cm. `ownGround/grassTexture.ts` paints one picture of blades for all four, each in its own tone;
+  its average is the tone, so the ground from afar is what it was.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
