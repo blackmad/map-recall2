@@ -34,6 +34,8 @@ export const PIECE_MIN_M2 = 30;
 export const PIECE_MIN_WIDTH_M = 1.5;
 /** Lower than this 3DBAG measured paving or planting, not a roof; it stays in the main piece. */
 export const PIECE_MIN_HEIGHT_M = 1;
+/** Smaller or thinner than this is rounding between two walls, not ground the cut left over. */
+const CRUMB_MIN_M2 = 0.05, CRUMB_MIN_WIDTH_M = 0.05;
 /** A main piece this close to the published height keeps it. */
 export const MAIN_HEIGHT_M = 1.5;
 /** A corner this close to a wall is on it. */
@@ -67,23 +69,23 @@ const wallsOf = (polygons: readonly Unit[][][], m: Plane): number => polygons.fl
 
 /** The walls into and out of `b` run back along each other, less than `NEEDLE_M` apart: a sliver, not a corner. */
 const NEEDLE_M = 0.6, NEEDLE_COS = 0.95;
-function isNeedle(a: Unit, b: Unit, c: Unit, m: Plane): boolean {
+function isNeedle(a: Unit, b: Unit, c: Unit, m: Plane, needleM = NEEDLE_M): boolean {
   const ax = (a[0] - b[0]) * m.kx, ay = (a[1] - b[1]) * m.ky, cx = (c[0] - b[0]) * m.kx, cy = (c[1] - b[1]) * m.ky;
   const la = Math.hypot(ax, ay), lc = Math.hypot(cx, cy);
-  return !la || !lc || (ax * cx + ay * cy > NEEDLE_COS * la * lc && Math.abs(ax * cy - ay * cx) / Math.max(la, lc) < NEEDLE_M);
+  return !la || !lc || (ax * cx + ay * cy > NEEDLE_COS * la * lc && Math.abs(ax * cy - ay * cx) / Math.max(la, lc) < needleM);
 }
 
 /** A ring on the grid without repeated points, and without needles (a wall that runs out and straight back). */
-function cleanRing(raw: readonly Unit[], m: Plane): Unit[] {
+function cleanRing(raw: readonly Unit[], m: Plane, needleM = NEEDLE_M): Unit[] {
   let ring = openRing(raw).filter((p, i, a) => { const q = a[(i + a.length - 1) % a.length]; return p[0] !== q[0] || p[1] !== q[1]; });
-  for (let i = 0; i < ring.length && ring.length > 3;) if (isNeedle(ring[(i + ring.length - 1) % ring.length], ring[i], ring[(i + 1) % ring.length], m)) { ring = ring.filter((_, n) => n !== i); i = 0; } else i++;
+  for (let i = 0; i < ring.length && ring.length > 3;) if (isNeedle(ring[(i + ring.length - 1) % ring.length], ring[i], ring[(i + 1) % ring.length], m, needleM)) { ring = ring.filter((_, n) => n !== i); i = 0; } else i++;
   return ring;
 }
 
 /** A clipping result on the grid, without crumbs. */
-const onGrid = (polygons: MultiPolygon, m: Plane): Unit[][][] => polygons
-  .map(polygon => polygon.map(ring => cleanRing(ring.map(([x, y]) => [Math.round(x), Math.round(y)] as Unit), m)))
-  .filter(rings => rings[0].length >= 3 && areaOf(rings[0], m) >= 1)
+const onGrid = (polygons: MultiPolygon, m: Plane, minM2 = 1, needleM = NEEDLE_M): Unit[][][] => polygons
+  .map(polygon => polygon.map(ring => cleanRing(ring.map(([x, y]) => [Math.round(x), Math.round(y)] as Unit), m, needleM)))
+  .filter(rings => rings[0].length >= 3 && areaOf(rings[0], m) >= minM2)
   .map(rings => rings.filter((ring, k) => k === 0 || (ring.length >= 3 && areaOf(ring, m) >= 1)));
 
 /** Give every polygon the corners the others have on its edges, so a shared wall is the same edges on both sides. */
@@ -121,6 +123,32 @@ function straightSeams(ring: readonly Unit[], fixed: (p: Unit) => boolean, m: Pl
   const far = inner ? turned.reduce((best, p, i) => Math.hypot((p[0] - turned[0][0]) * m.kx, (p[1] - turned[0][1]) * m.ky) > Math.hypot((turned[best][0] - turned[0][0]) * m.kx, (turned[best][1] - turned[0][1]) * m.ky) ? i : best, 0) : -1;
   for (let i = 0, from = 0; i < turned.length; i++) if (i && (i === turned.length - 1 || i === far || (!inner && fixed(turned[i])))) { out.push(...thin(turned.slice(from, i + 1)).slice(0, -1)); from = i; }
   return out.length >= 3 ? out : [...ring];
+}
+
+/** The piece a leftover joins with the least new wall (its thin end is a corner of the outline, not a needle), and that piece's polygons with it; null when it touches none. */
+function leanOn(crumb: Unit[][], pieces: readonly Unit[][][][], m: Plane): { piece: number; polygons: Unit[][][] } | null {
+  let best: { piece: number; polygons: Unit[][][]; wallM: number } | null = null;
+  pieces.forEach((piece, i) => {
+    const polygons = onGrid(polygonClipping.union(piece as MultiPolygon, [crumb] as MultiPolygon), m, CRUMB_MIN_M2, CRUMB_MIN_WIDTH_M), wallM = wallsOf(polygons, m) - wallsOf(piece, m);
+    if (polygons.length <= piece.length && (!best || wallM < best.wallM)) best = { piece: i, polygons, wallM };
+  });
+  return best;
+}
+
+/**
+ * Stored pieces with the ground between them and the outline given back: a wedge along a wall that the cut once dropped
+ * left a slit of up to half a metre beside the neighbour. Null when nothing was missing.
+ */
+export function closeCorners(outline: number[][][][], pieces: readonly RoofPiece[]): RoofPiece[] | null {
+  const first = outline[0][0][0], m: Plane = { kx: lngM(first[1]), ky: LAT_M };
+  const units = (polygons: number[][][][]): Unit[][][] => polygons.map(rings => rings.map(ring => openRing(ring.map(unit))));
+  const own = pieces.map(p => units(p.polygons));
+  const crumbs = onGrid(polygonClipping.difference(units(outline) as MultiPolygon, ...own as MultiPolygon[]), m, CRUMB_MIN_M2, CRUMB_MIN_WIDTH_M).filter(rings => widthOf(rings, m) >= CRUMB_MIN_WIDTH_M);
+  let closed = 0;
+  for (const crumb of crumbs) { const at = leanOn(crumb, own, m); if (at) { own[at.piece] = at.polygons; closed++; } }
+  if (!closed) return null;
+  const next = shareCorners(own, m).map((polygons, i) => ({ heightM: pieces[i].heightM, polygons: polygons.map(rings => rings.map(ring => [...ring, ring[0]].map(([x, y]) => [x / 1e6, y / 1e6]))) }));
+  return isSound({ pieces: next } as RoofSplit) ? next : null;
 }
 
 export type RoofSplit = { mainHeightM: number; pieces: RoofPiece[]; mainAreaM2: number; parts: { heightM: number; areaM2: number }[] };
@@ -200,18 +228,15 @@ function cutParts(outline: number[][][][], faces: readonly RoofFaceLngLat[], pub
     if (inside.length) parts.push({ heightM: Math.round(level.top * 100) / 100, areaM2: inside.reduce((s, r) => s + polygonArea(r, m), 0), polygons: inside });
   }
   if (!parts.length) return null;
-  const left = onGrid(polygonClipping.difference(cover as MultiPolygon, ...parts.map(p => p.polygons as MultiPolygon)), m).filter(rings => widthOf(rings, m) >= 0.3);
+  const left = onGrid(polygonClipping.difference(cover as MultiPolygon, ...parts.map(p => p.polygons as MultiPolygon)), m, CRUMB_MIN_M2, CRUMB_MIN_WIDTH_M).filter(rings => widthOf(rings, m) >= CRUMB_MIN_WIDTH_M);
   const wing = (rings: Unit[][]): boolean => polygonArea(rings, m) >= PIECE_MIN_M2 && widthOf(rings, m) >= PIECE_MIN_WIDTH_M;
   const rest = left.filter(wing);
   if (!rest.length) return null;
-  // What the cut leaves of the main piece in a corner would stand there as a pillar: it goes to the part it leans on.
+  // What the cut leaves of the main piece in a corner would stand there as a pillar: it goes to the part it leans on. A
+  // wedge counts too: dropped, it left the part's wall up to half a metre short of the corner and a slit beside the neighbour.
   for (const crumb of left.filter(rings => !wing(rings))) {
-    let best: { part: typeof parts[number]; polygons: Unit[][][]; wallM: number } | null = null;
-    for (const part of parts) {
-      const polygons = onGrid(polygonClipping.union(part.polygons as MultiPolygon, [crumb] as MultiPolygon), m), wallM = wallsOf(polygons, m) - wallsOf(part.polygons, m);
-      if (polygons.length <= part.polygons.length && (!best || wallM < best.wallM)) best = { part, polygons, wallM };
-    }
-    if (best) { best.part.polygons = best.polygons; best.part.areaM2 += polygonArea(crumb, m); } else rest.push(crumb);
+    const at = leanOn(crumb, parts.map(p => p.polygons), m);
+    if (at) { parts[at.piece].polygons = at.polygons; parts[at.piece].areaM2 += polygonArea(crumb, m); } else if (widthOf(crumb, m) >= 0.3 && polygonArea(crumb, m) >= 1) rest.push(crumb);
   }
   const whole = cover.reduce((s, r) => s + polygonArea(r, m), 0), sum = [...rest, ...parts.flatMap(p => p.polygons)].reduce((s, r) => s + polygonArea(r, m), 0);
   if (Math.abs(whole - sum) > whole * AREA_SLACK) return null;

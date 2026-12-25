@@ -21,13 +21,14 @@ export type OutsideRow = {
   /** Lane shop-bikes-perp: the row draws only where the pavement (wall to kerb, `depthM` of outsideProps) is at least
    *  `minDepthM` and under `maxDepthM`; unknown depth counts as wide. */
   minDepthM?: number; maxDepthM?: number;
-  /** Lane shop-bikes-perp: bikes parked perpendicular to the wall, front wheel `wallGapM` from it (a `backedIn` share
-   *  rear wheel to the wall), in a cluster about `pitchM` apart per run, kept `clearM` beyond each run's end (with the
-   *  run's own 0.12 m, 0.3 m from the door), at most one bike per `perRunM` of run and `max` over the front. */
   /** Lane postcard-spinner: one prop in each run's door-side end (a front with no door: its two ends), a run too short for
    *  it skipped, the second sometimes left out; at most `max`; the prop `y` out from the wall. */
   beside?: boolean;
-  perp?: { wallGapM: number; backedIn: number; clearM: number; perRunM: number };
+  /** Lane shop-bikes-perp: bikes parked perpendicular to the wall, front wheel `wallGapM` from it (a `backedIn` share
+   *  rear wheel to the wall), in a cluster about `pitchM` apart per run, kept `clearM` beyond each run's end (with the
+   *  run's own 0.12 m, 0.3 m from the door), at most one bike per `perRunM` of run and `max` over the front. On a
+   *  pavement too narrow for a whole bike they stand at a slant that keeps `kerbM` free before the kerb. */
+  perp?: { wallGapM: number; backedIn: number; clearM: number; perRunM: number; kerbM: number };
 };
 /** Props behind the glass per bay: how many (at most what fits), how deep, turned how far. */
 export type InsideItem = { prop: PropKind; count: readonly [number, number]; depth: readonly [number, number]; yaw?: number; yawJitter?: number; z?: number; k?: number; widthM?: number; mirror?: number };
@@ -35,19 +36,18 @@ export type ShopPropsSpec = { outside?: readonly OutsideRow[]; inside?: readonly
 
 /** The templates' props (only those that draw any). */
 export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
-  // Lane shop-bikes-perp (David 2026-11-16: "bikes should face perpendicular to the storefront"): the baked omafiets
-  // parked nose to the wall at about 0.6 m, ~15 % backed in, yaw within 8 degrees, hoops across the pavement between
-  // pairs, either side of the door; it needs 2.5 m of pavement (the bike's 2.06 m, the 0.15 m gap and 0.3 m to the
-  // kerb). On a narrower pavement (1-2.5 m) the a8fffae34 row: side-on, evenly along each run at about 0.65 m in two
-  // staggered lines; under 1 m none. Behind each window one standing on the riser and, where it fits, one hung above
-  // (side-on, as shops display them).
+  // David 2026-11-16: "bikes should face perpendicular to the storefront"; 2026-12-23: "still too many bikes, going kinda
+  // the wrong way". So one bike or two, side by side on one hoop, nose to the wall (~15 % backed in, yaw within 6 degrees);
+  // on a pavement narrower than a bike's length they slant, all one way, just enough to stay off the kerb. Only a pavement
+  // of 1 to 1.5 m gets one bike along the wall; under 1 m none. Behind each window one standing on the riser and, where it
+  // fits, one hung above (side-on, as shops display them).
   // Lane retail-bays-e: the side-on row stands 0.47 m out (was 0.41), so a turned bike's bars clear the end posts and the
   // sill (FRONT.frameOutM), and its hoops stand at 0.15 m (was 0.12); retailChainFront.test.ts holds every pavement prop
   // out of the pui.
   bike: {
     outside: [
-      { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.14, stand: 'hoops', max: 6, minDepthM: 2.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3 } },
-      { props: [{ prop: 'bike', weight: 1 }], pitchM: 0.65, y: 0.47, yAlt: 0.12, yawJitter: 0.07, stand: 'hoops', max: 8, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 2.5 },
+      { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.1, stand: 'hoops', max: 2, minDepthM: 1.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3, kerbM: 0.2 } },
+      { props: [{ prop: 'bike', weight: 1 }], pitchM: 1.3, y: 0.47, yAlt: 0.12, yawJitter: 0.07, max: 1, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 1.5 },
     ],
     inside: [
       { prop: 'windowBike', count: [1, 1], depth: [0.5, 1.4], yawJitter: 0.2, z: 0.25, mirror: 0.5 },
@@ -365,7 +365,7 @@ export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [
     if (row.beside) { out.push(...besideRow(row, runs, seed, r, occupied)); return; }
     const freeRuns = subtractOccupiedRuns(runs, occupied, yMin, yMax, z);
     if (!freeRuns.length) return;
-    if (row.perp) { out.push(...perpRow(row, row.perp, freeRuns, seed, r, occupied)); return; }
+    if (row.perp) { out.push(...perpRow(row, row.perp, freeRuns, seed, r, occupied, depthM)); return; }
     if (row.even) { out.push(...evenRow(row, freeRuns, seed, r, occupied)); return; }
     let n = 0;
     for (const [r0, r1] of freeRuns) {
@@ -401,14 +401,24 @@ export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [
   return out;
 }
 
+/** How far (radians) a bike turns from square to the wall so that its length and bars fit in `roomM` of pavement. */
+export function parkingSlant(roomM: number): number {
+  const { lengthM: L, widthM: W } = OMAFIETS_SIZE;
+  if (roomM >= L) return 0;
+  // L cos a + W sin a = room, the root on the far side of the diagonal.
+  return Math.min(Math.PI / 2, Math.atan2(W, L) + Math.acos(Math.min(1, Math.max(W, roomM) / Math.hypot(L, W))));
+}
+
 /** Bikes parked perpendicular to the wall (lane shop-bikes-perp): per run a cluster about `pitchM` apart, centred with
- *  a seeded shift, every run that fits one getting at least one; hoops across the pavement between pairs. */
-function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number, occupied: OccupiedSpan[]): PropTri[] {
-  const out: PropTri[] = [], kind = row.props[0].prop, L = OMAFIETS_SIZE.lengthM, jitter = row.yawJitter ?? 0;
-  // A bike's half-extent along the wall: half its bars, plus half its length swung by the largest yaw jitter.
-  const half = OMAFIETS_SIZE.widthM / 2 + (L / 2) * Math.sin(jitter);
+ *  a seeded shift, every run that fits one getting at least one; hoops across the pavement between pairs. Where `depthM`
+ *  is short of a bike's length the whole row slants (parkingSlant). */
+function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number, occupied: OccupiedSpan[], depthM: number): PropTri[] {
+  const out: PropTri[] = [], kind = row.props[0].prop, L = OMAFIETS_SIZE.lengthM, W = OMAFIETS_SIZE.widthM, jitter = row.yawJitter ?? 0;
+  const slant = parkingSlant(depthM - perp.wallGapM - perp.kerbM), side = r('slant') < 0.5 ? -1 : 1, reach = (L * Math.cos(slant) + W * Math.sin(slant)) / 2, pitchM = row.pitchM / Math.cos(slant);
+  // A bike's half-extent along the wall: half its bars, plus half its length swung by the slant and the largest yaw jitter.
+  const half = (W / 2) * Math.cos(slant) + (L / 2) * Math.sin(Math.min(Math.PI / 2, slant + jitter));
   const usable = runs.map(([r0, r1]) => [r0 + perp.clearM + half, r1 - perp.clearM - half] as const);
-  const fits = usable.map(([a, b]) => (b >= a ? Math.floor((b - a) / row.pitchM + 1e-9) + 1 : 0));
+  const fits = usable.map(([a, b]) => (b >= a ? Math.floor((b - a) / pitchM + 1e-9) + 1 : 0));
   const allowed = Math.min(row.max ?? 99, Math.max(1, Math.floor(runs.reduce((t, [r0, r1]) => t + r1 - r0, 0) / perp.perRunM)));
   // One for each run that fits one, then the rest one at a time to the run with the most room per bike.
   const want = fits.map((f): number => (f > 0 ? 1 : 0));
@@ -425,18 +435,18 @@ function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: R
   usable.forEach(([a, b], ri) => {
     const k = want[ri];
     if (!k) return;
-    const span = (k - 1) * row.pitchM, slack = Math.max(0, b - a - span), x0 = a + slack * (0.5 + (r(`${ri}:shift`) - 0.5) * 0.6), xs: number[] = [];
+    const span = (k - 1) * pitchM, slack = Math.max(0, b - a - span), x0 = a + slack * (0.5 + (r(`${ri}:shift`) - 0.5) * 0.6), xs: number[] = [];
     for (let j = 0; j < k; j++, n++) {
-      const x = x0 + j * row.pitchM + (k > 1 ? (r(`${n}:slack`) - 0.5) * 0.06 : 0), back = r(`${n}:back`) < perp.backedIn;
+      const x = x0 + j * pitchM + (k > 1 ? (r(`${n}:slack`) - 0.5) * 0.06 : 0), back = r(`${n}:back`) < perp.backedIn;
       // Front wheel (-x in the bike's frame) to the wall: yaw +90 degrees; backed in: -90, the rear wheel to it.
-      const yaw = (back ? -1 : 1) * Math.PI / 2 + (r(`${n}:yaw`) - 0.5) * 2 * jitter;
-      out.push(...posed(build(kind, r, seed, n), { x, y: perp.wallGapM + L / 2, z, yaw }));
-      occupied.push({ x0: x - half, x1: x + half, yMin: perp.wallGapM, yMax: perp.wallGapM + L, z });
+      const yaw = (back ? -1 : 1) * Math.PI / 2 + side * slant + (r(`${n}:yaw`) - 0.5) * 2 * jitter;
+      out.push(...posed(build(kind, r, seed, n), { x, y: perp.wallGapM + reach, z, yaw }));
+      occupied.push({ x0: x - half, x1: x + half, yMin: perp.wallGapM, yMax: perp.wallGapM + 2 * reach, z });
       xs.push(x);
     }
     if (row.stand === 'hoops') for (let h = 0; h + 1 < xs.length; h += 2) {
-      // A hoop across the pavement between each pair, its middle where the bikes lean (0.75 m out).
-      out.push(...posed(bikeRack(undefined, true), { x: (xs[h] + xs[h + 1]) / 2, y: 0.75, z: 0, yaw: Math.PI / 2 }));
+      // A hoop across the pavement between each pair, its middle where the bikes lean .
+      out.push(...posed(bikeRack(undefined, true), { x: (xs[h] + xs[h + 1]) / 2, y: perp.wallGapM + reach * 0.6, z: 0, yaw: Math.PI / 2 + side * slant }));
     }
   });
   return out;

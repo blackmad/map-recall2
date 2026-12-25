@@ -13,6 +13,8 @@
 import type {BuildingFacts} from '../../src/canalRecall/buildingRecipe/facts';
 
 export const SOFFIT_M = 15.2;
+/** Slot of the passage's dark slatted underside. */
+export const SOFFIT = 'slab@soffit';
 type Ring3 = number[][];
 export interface Passage { w0: [number, number]; w1: [number, number]; e0: [number, number]; e1: [number, number]; soffit: number; surfaces: {west: number; east: number[]} }
 
@@ -52,13 +54,13 @@ export function openPassage(src: BuildingFacts, anchorRD: [number, number]): {fa
 }
 
 /**
- * Soffit and glazed channel walls of the passage (slots: 'glass' for the soffit and panes, 'frame' for mullions and transoms).
+ * Soffit and glazed channel walls of the passage (slots: SOFFIT for the soffit, 'glass' for the panes, 'frame' for mullions and transoms).
  * Mullions are closed boxes 13.5 cm off the pane (the kit's third sheet layer), one per 1.2 m, transoms at the podium storey lines.
  */
 export function addPassage(mesh: import('../../src/canalRecall/blockBuilding/mesh').MeshBuilder, p: Passage, storeyM = 3.8) {
   const y = p.soffit, v3 = (q: [number, number], h: number): [number, number, number] => [q[0], h, q[1]];
   const part = mesh.newPart();
-  mesh.quad('glass', v3(p.w0, y), v3(p.w1, y), v3(p.e1, y), v3(p.e0, y), part, [0, -1, 0]);
+  mesh.quad(SOFFIT, v3(p.w0, y), v3(p.w1, y), v3(p.e1, y), v3(p.e0, y), part, [0, -1, 0]);
   const cx = (p.w0[0] + p.w1[0] + p.e0[0] + p.e1[0]) / 4, cz = (p.w0[1] + p.w1[1] + p.e0[1] + p.e1[1]) / 4;
   for (const [a, b] of [[p.w0, p.e0], [p.w1, p.e1]] as [number, number][][][]) {
     const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;

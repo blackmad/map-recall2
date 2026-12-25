@@ -3,6 +3,7 @@
  *
  *   npm run house:rows-publish                 dry run: what would be written
  *   npm run house:rows-publish -- --write      write it
+ *   npm run house:rows-publish -- --only=<row,row> [--write]   just these signed-off rows; every other record stays as published
  *
  * For each row in scripts/house-specs/rows/signed-off.json, from its staged record (run `npm run house:rows -- <row>`
  * first; artifacts/house-rows/staging/<row>.json and <row>/<pandId>.json):
@@ -22,13 +23,16 @@ import { ROW_FRONT_BROWSER_PATH, type RowFrontRecord } from '../../../src/canalR
 import type { RowRecord } from '../../../src/canalRecall/houseSpec/row/types.ts';
 
 const argv = process.argv.slice(2), write = argv.includes('--write'), rowsOnly = argv.includes('--rows-only');
+const only = argv.find(a => a.startsWith('--only='))?.slice(7).split(',').filter(Boolean) ?? null;
 const STAGING = path.join(REPO, 'artifacts/house-rows/staging');
 const OUT = path.join(REPO, 'public', ROW_FRONT_BROWSER_PATH), SPECS = path.join(REPO, 'scripts/house-specs/specs');
 const signed = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts/house-specs/rows/signed-off.json'), 'utf8')) as { rows: Record<string, { ref: string; at: string }> };
 const current = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) as { schema: string; source: string[]; records: RowFrontRecord[] } : { schema: 'row-front-v1', source: [], records: [] };
 
 const records: RowFrontRecord[] = [], sources: string[] = [], specCopies: Array<{ from: string; to: string; replaces: boolean }> = [], skipped: string[] = [];
-for (const [rowId, s] of Object.entries(signed.rows)) {
+const rows = Object.entries(signed.rows).filter(([rowId]) => !only || only.includes(rowId));
+for (const rowId of only ?? []) if (!signed.rows[rowId]) throw new Error(`${rowId}: not signed off (scripts/house-specs/rows/signed-off.json)`);
+for (const [rowId, s] of rows) {
   const file = path.join(STAGING, `${rowId}.json`);
   if (!fs.existsSync(file)) throw new Error(`${rowId}: not staged (${path.relative(REPO, file)}); run npm run house:rows -- ${rowId}`);
   const row = (JSON.parse(fs.readFileSync(file, 'utf8')) as { row: RowRecord }).row;
@@ -42,10 +46,14 @@ for (const [rowId, s] of Object.entries(signed.rows)) {
   }
 }
 const mine = new Set(records.map(r => String(r.pandId).slice(-16)));
-const kept = rowsOnly ? [] : current.records.filter(r => !mine.has(String(r.pandId).slice(-16)) && !String((r as { sources?: { record?: string } }).sources?.record ?? '').startsWith('house-rows '));
-const out = { schema: current.schema ?? 'row-front-v1', source: [...(rowsOnly ? [] : current.source.filter(x => !x.startsWith('house-rows '))), ...sources], records: [...kept, ...records] };
+/** The row a record was published from ('house-rows <row> ...'). The buurt generators' records carry the same prefix with
+ *  their own row names, so only the rows published here are replaced (2026-12-22: the prefix alone would have dropped 6,557). */
+const rowOf = (r: RowFrontRecord) => /^house-rows (\S+)/.exec(String((r as { sources?: { record?: string } }).sources?.record ?? ''))?.[1];
+const publishing = new Set(rows.map(([rowId]) => rowId));
+const kept = rowsOnly ? [] : current.records.filter(r => !mine.has(String(r.pandId).slice(-16)) && !publishing.has(rowOf(r) ?? ''));
+const out = { schema: current.schema ?? 'row-front-v1', source: [...(rowsOnly ? [] : current.source.filter(x => !publishing.has(/^house-rows (\S+)/.exec(x)?.[1] ?? ''))), ...sources], records: [...kept, ...records] };
 
-console.log(`${path.relative(REPO, OUT)}: ${kept.length} records kept (${rowsOnly ? 'none: --rows-only' : 'other sources'}) + ${records.length} house-row fronts (${Object.keys(signed.rows).join(', ')})`);
+console.log(`${path.relative(REPO, OUT)}: ${kept.length} records kept (${rowsOnly ? 'none: --rows-only' : 'other sources'}) + ${records.length} house-row fronts (${[...publishing].join(', ')})`);
 for (const c of specCopies) console.log(`  spec ${path.relative(REPO, c.from)} -> ${path.relative(REPO, c.to)}${c.replaces ? ' (replaces the batch-1 spec)' : ' (new)'}`);
 for (const k of skipped) console.log(`  skipped ${k}`);
 if (!write) { console.log('dry run: --write to publish'); process.exit(0); }

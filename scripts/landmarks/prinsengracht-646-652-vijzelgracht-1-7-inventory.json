@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-646-652-vijzelgracht-1-7",
+ "pand": "0363100012179991",
+ "brief": "scripts/landmarks/prinsengracht-646-652-vijzelgracht-1-7-brief.md",
+ "signature": [
+  "p646-gable",
+  "p648-dormer",
+  "p650-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 16,
+   "centre": [
+    4.8920285,
+    52.361929
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track15_Sphere_00169",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "p646-gable",
+     "kind": "crest",
+     "where": "646: dark neck gable with carved wings and crest",
+     "approxSizeM": [
+      5.2,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001179",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p648-dormer",
+     "kind": "crest",
+     "where": "648 and 650: white swept dormers with pointed heads",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001179",
+     "how": "sweptDormer"
+    },
+    {
+     "id": "p650-door",
+     "kind": "other",
+     "where": "650: door in a white frame, arched light, stoop",
+     "approxSizeM": [
+      1.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001178",
+     "how": "puiPosts, stoop"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -3,15 +3,15 @@
  "face": "hooft-111-133",
  "chunks": [
   {
-   "seq": 237,
+   "seq": 250,
    "entry": {
     "id": "chunk-face-hooft-111-133",
     "category": "street-survey",
     "name": "face-hooft-111-133",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.glb?asset=145693957afe7782",
-    "sha256": "145693957afe77829c86523cc4f06c84dbbfc55d3f057243b10a6f8d51f8f871",
-    "bytes": 1000764,
-    "triangles": 30333,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.glb?asset=27d1742a305ec64e",
+    "sha256": "27d1742a305ec64e58ca62ecc1e2831af5c5c5dcef4904a132581291b6f6f794",
+    "bytes": 1003168,
+    "triangles": 30433,
     "primitives": 182,
     "instance": {
      "anchor": [
@@ -1242,7 +1242,7 @@
         0.591
        ]
       },
-      "triangles": 2803,
+      "triangles": 2811,
       "ranges": [
        {
         "primitive": 0,
@@ -1482,7 +1482,7 @@
        {
         "primitive": 153,
         "firstTriangle": 0,
-        "triangleCount": 163
+        "triangleCount": 171
        },
        {
         "primitive": 161,
@@ -1964,7 +1964,7 @@
         0.408
        ]
       },
-      "triangles": 2832,
+      "triangles": 2860,
       "ranges": [
        {
         "primitive": 0,
@@ -2284,7 +2284,7 @@
        {
         "primitive": 149,
         "firstTriangle": 0,
-        "triangleCount": 235
+        "triangleCount": 263
        },
        {
         "primitive": 161,
@@ -2350,7 +2350,7 @@
         0.437
        ]
       },
-      "triangles": 2079,
+      "triangles": 2087,
       "ranges": [
        {
         "primitive": 0,
@@ -2610,7 +2610,7 @@
        {
         "primitive": 148,
         "firstTriangle": 0,
-        "triangleCount": 173
+        "triangleCount": 181
        },
        {
         "primitive": 161,
@@ -3087,7 +3087,7 @@
         0.442
        ]
       },
-      "triangles": 3258,
+      "triangles": 3262,
       "ranges": [
        {
         "primitive": 0,
@@ -3452,7 +3452,7 @@
        {
         "primitive": 156,
         "firstTriangle": 0,
-        "triangleCount": 221
+        "triangleCount": 225
        },
        {
         "primitive": 161,
@@ -3895,7 +3895,7 @@
         0.444
        ]
       },
-      "triangles": 2522,
+      "triangles": 2542,
       "ranges": [
        {
         "primitive": 0,
@@ -4075,7 +4075,7 @@
        {
         "primitive": 157,
         "firstTriangle": 0,
-        "triangleCount": 161
+        "triangleCount": 181
        },
        {
         "primitive": 161,
@@ -4151,7 +4151,7 @@
         0.425
        ]
       },
-      "triangles": 2751,
+      "triangles": 2783,
       "ranges": [
        {
         "primitive": 0,
@@ -4295,8 +4295,8 @@
        },
        {
         "primitive": 157,
-        "firstTriangle": 161,
-        "triangleCount": 270
+        "firstTriangle": 181,
+        "triangleCount": 302
        },
        {
         "primitive": 161,
@@ -4356,18 +4356,18 @@
       ]
      }
     ],
-    "lod2": {
-     "sourceHash": "145693957afe7782",
-     "buildVersion": 4,
-     "bytes": 54368,
-     "triangles": 1495
-    },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.kr.glb?asset=ae871372ab4cb817",
-     "sha256": "ae871372ab4cb8173bddff74086bc998c48821bff759d32702247af1ef5f6067",
-     "bytes": 1010952,
-     "triangles": 30641,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.kr.glb?asset=99fa425701b8a39e",
+     "sha256": "99fa425701b8a39e6544742760cbda41c072866a1407b771c1c054b63b9c7a27",
+     "bytes": 1013356,
+     "triangles": 30741,
      "asOf": "2026-11-14"
+    },
+    "lod2": {
+     "sourceHash": "27d1742a305ec64e",
+     "buildVersion": 4,
+     "bytes": 54396,
+     "triangles": 1494
     }
    }
   }

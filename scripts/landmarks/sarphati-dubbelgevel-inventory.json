@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-dubbelgevel",
+ "pand": "0363100012181695",
+ "brief": "scripts/landmarks/sarphati-dubbelgevel-brief.md",
+ "signature": [
+  "scrolled-gables",
+  "balconies",
+  "door-hood",
+  "tall-windows",
+  "stone-lines"
+ ],
+ "walls": [
+  {
+   "tag": "w01-341",
+   "bearing": 341,
+   "lengthM": 15.1,
+   "centre": [
+    4.9090315,
+    52.361244
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02776",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "scrolled-gables",
+     "kind": "other",
+     "where": "two white scrolled gables with brick stacks",
+     "approxSizeM": [
+      7.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02776",
+     "how": "extrude() and tier()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "two stone balconies on brackets",
+     "approxSizeM": [
+      2.8,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02776",
+     "how": "balcony() and slabs"
+    },
+    {
+     "id": "door-hood",
+     "kind": "other",
+     "where": "white surround with a curved hood over the right-hand balcony",
+     "approxSizeM": [
+      2.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02776",
+     "how": "slabs and extrude()"
+    },
+    {
+     "id": "tall-windows",
+     "kind": "other",
+     "where": "tall white windows in six bays",
+     "approxSizeM": [
+      1.3,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02776",
+     "how": "openings"
+    },
+    {
+     "id": "stone-lines",
+     "kind": "other",
+     "where": "sandstone lines between the floors",
+     "approxSizeM": [
+      7.4,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02776",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-162",
+   "bearing": 162,
+   "lengthM": 15,
+   "centre": [
+    4.9091625,
+    52.3610075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

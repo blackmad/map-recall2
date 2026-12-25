@@ -313,12 +313,14 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   });
   // The row's reach to the left and right of its centre: off a mouth no farther than the surveyed fietspad (David
   // 2026-12-21, Kinkerstraat / Nassaukade: the cycleway lies some dm off the survey's edge, and the strip's part outside
-  // it stood in the asphalt as red wedges). Null: no fietspad to lie on.
+  // it stood in the asphalt as red wedges), and only where that fietspad is drawn red. Beside grass, a pavement or nothing
+  // at all the same part lay there as loose red scraps (2026-12-22, about three in four of 958). In a mouth it lies on the
+  // carriageway and its raised pieces too, never on the rest. Null: no fietspad to lie on.
   const reachAt = (p: Vec2, i: number, held: boolean): readonly [number, number] | null => {
     const h = wid[i] / 2;
-    if (!held) return [h, h];
+    const red = (x: number, y: number): boolean => { const c = index.classAt(x, y); return c === 'cycle' ? index.meshAt(x, y) === 'cycle' : !held && c !== null && MOUTH.has(c); };
     // Read halfway to the stations either side too: the quads between them stay off the asphalt where the edge bends.
-    const [nx, ny] = nrm[i], at = (t: number) => [0, 0.5, -0.5].every(o => index.classAt(p[0] + nx * t + ny * o * STRIP_STEP_M, p[1] + ny * t - nx * o * STRIP_STEP_M) !== 'carriage');
+    const [nx, ny] = nrm[i], at = (t: number) => (held ? [0, 0.5, -0.5] : [0]).every(o => red(p[0] + nx * t + ny * o * STRIP_STEP_M, p[1] + ny * t - nx * o * STRIP_STEP_M));
     if (!at(0)) return null;
     let l = 0, r = 0;
     while (l < h && at(Math.min(h, l + 0.05))) l = Math.min(h, l + 0.05);
@@ -340,7 +342,7 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   for (let i = 0; i < n; i++) {
     if (!pinched[i]) continue;
     let j = i; while (j + 1 < n && (pinched[j + 1] || (j + 2 < n && pinched[j + 2]))) j++;
-    if (j - i + 1 >= STRIP_PINCH_MIN || longMouth(i - 1, -1) || longMouth(j + 1, 1)) for (let k = i; k <= j; k++) reach[k] = [wid[k] / 2, wid[k] / 2];
+    if (j - i + 1 >= STRIP_PINCH_MIN || longMouth(i - 1, -1) || longMouth(j + 1, 1)) for (let k = i; k <= j; k++) reach[k] = reachAt(pts[k], k, false);
     i = j;
   }
   // Three vertices per row (left, centre, right) cut transverse chord sag/float by 4x so wide strips hug road crowns
@@ -359,7 +361,15 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   // lane goes on there on the bridge's own red: Jan van Galenstraat 4.84154,52.37196), or not at all: its red stopped in
   // the middle of the road. Where a mouth goes, the stations beside it are held to the fietspad again.
   const blend = pts.map((p, k) => { if (!offLimits) return false; const h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); });
-  const segments = () => pts.map((_, i) => i + 1 >= n || !reach[i] || !reach[i + 1] || blend[i] || blend[i + 1]);
+  // A grey fietspad (roads-v1 `asphalt`) gets no red strip, and a mouth is red only between two red stretches.
+  const grey: boolean[] = pts.map((p, i) => strip.on[i] && index.classAt(p[0], p[1]) === 'cycle' && index.meshAt(p[0], p[1]) !== 'cycle');
+  for (let i = 0; i < n;) {
+    if (strip.on[i]) { i++; continue; }
+    let j = i; while (j + 1 < n && !strip.on[j + 1]) j++;
+    if ((i > 0 && grey[i - 1]) || (j + 1 < n && grey[j + 1])) grey.fill(true, i, j + 1);
+    i = j + 1;
+  }
+  const segments = () => pts.map((_, i) => i + 1 >= n || !reach[i] || !reach[i + 1] || blend[i] || blend[i + 1] || grey[i] || grey[i + 1]);
   let cut = segments();
   const gone: [number, number][] = [];
   for (let i = 0; i < n;) {

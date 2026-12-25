@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-190-194",
+ "pand": "0363100012082032",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "tiled-hip-roofs",
+  "awnings",
+  "tall-stair-windows",
+  "attic-windows",
+  "stair-glass",
+  "gateways"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 95,
+   "lengthM": 61.4,
+   "centre": [
+    4.891285,
+    52.3499135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00663",
+   "capturedAt": "2025-07-15T12:35:06Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "tiled-hip-roofs",
+     "kind": "other",
+     "where": "low orange tiled hip roofs on broad eaves",
+     "approxSizeM": [
+      39,
+      2.5
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "green cloth awnings over the hotel windows",
+     "approxSizeM": [
+      1.9,
+      0.8
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tall-stair-windows",
+     "kind": "other",
+     "where": "tall narrow windows with small panes under stone lids",
+     "approxSizeM": [
+      0.95,
+      2.5
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "attic-windows",
+     "kind": "other",
+     "where": "row of small windows right under the eaves",
+     "approxSizeM": [
+      0.85,
+      1.0
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall stair window over the hotel door",
+     "approxSizeM": [
+      1.45,
+      5.3
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "gateways",
+     "kind": "other",
+     "where": "round-arched gateways at both ends",
+     "approxSizeM": [
+      1.7,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-15_12-19-22_00663",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -23,8 +23,12 @@ import { prepareWays, roadExtent, type LocalWay } from './streets.js';
 import { packMesh, type PackedMesh } from './groundCell.js';
 import type { OsmGroundExtract } from './osmGround.js';
 import type { WaterGeometry } from './water.js';
+import { addStandInLand, dryNodes, STAND_IN_QUAY } from './standInLand.js';
 import type { HeightFn, Vec2 } from './surface.js';
 import type { Rect } from './groundStore.js';
+import { CANAL_WATER } from './canalSurfaces.js';
+import { litTone } from './groundLight.js';
+import type { LightLook } from '../rendererShared/livelyLight.js';
 import { groundPalette, roadLookTones, type GroundPalette, type RoadLookId } from './groundLook.js';
 import { RAIL_SECTION, RAIL_STRIPE, RAIL_TONES, type RailWay } from './railTracks.js';
 
@@ -50,12 +54,14 @@ const hex = (h: string): RGB => { const v = parseInt(h.slice(1), 16); return [((
  * The near ring's flat tones (its textures' base colours) for a ground palette (groundLook.ts) and road look. Under a
  * road look the near ring draws its look tones and bare land as the pavement (gameGround makeMaterials), so the far
  * ring does too; round 1's palette (null) left a lighter asphalt past the resident cells (user at the RAI, 2026-10-31).
+ * The pale and coloured layers take the page's `light` out again, as near by (groundLight.ts litTone).
  */
-export function farColours({ street, tones: G }: GroundPalette, look: RoadLookId | null = 'B') {
-  const t = roadLookTones(street, look);
+export function farColours({ street, tones: G }: GroundPalette, look: RoadLookId | null = 'B', light: LightLook = 'today') {
+  const t = roadLookTones(street, look), lit = (c: readonly number[]) => rgb(litTone(c, `?light=${light}`));
+  // Water past the resident cells keeps the near water's tone from above (canalSurfaces.ts), or it would end in a blue edge.
   return {
-    land: rgb(look ? t.pavement : G.land.base), water: hex(G.water), park: rgb(G.park), wood: rgb(G.wood),
-    asphalt: rgb(t.asphalt), klinker: rgb(t.klinker), cycle: rgb(street.cycle.base),
+    land: lit(look ? t.pavement : G.land.base), water: hex(G === groundPalette('default').tones ? CANAL_WATER.above : G.water), park: lit(G.park), wood: lit(G.wood),
+    asphalt: rgb(t.asphalt), klinker: rgb(t.klinker), cycle: lit(street.cycle.base),
   } as const;
 }
 export type FarColours = ReturnType<typeof farColours>;
@@ -70,7 +76,7 @@ const STREET_TIERS: readonly (readonly string[])[] = [
   ['residential', 'unclassified', 'living_street', 'pedestrian'],
 ];
 
-export interface FarSubCell { key: string; rect: Rect; water: WaterGeometry | null; osm: OsmGroundExtract | null; /** rail-v1 ways through the cell (absent: no far rails, `?farRail=0`). */ rails?: readonly RailWay[] }
+export interface FarSubCell { key: string; rect: Rect; water: WaterGeometry | null; osm: OsmGroundExtract | null; /** rail-v1 ways through the cell (absent: no far rails, `?farRail=0`). */ rails?: readonly RailWay[]; /** Lawns and shrubs of the park survey, outer rings: a stand-in's only (groundStore.ts standInInput). */ greens?: readonly { ring: readonly Vec2[]; wood: boolean }[] }
 export interface FarBlockInput { key: string; rect: Rect; cells: readonly FarSubCell[]; ground: HeightFn | null; project: (lngLat: [number, number]) => Vec2; /** false (`?farRailDrape=0`): rail bands sampled at their vertices only, as R1-B built them (#232). */ railDrape?: boolean }
 
 /** Far rail bands take a vertex this often, metres (half the land grid), lane R3-C #232. */
@@ -170,7 +176,7 @@ function polygon(m: MeshArrays, rings: readonly (readonly Vec2[])[], height: Hei
  * Singelgracht; the overview layer under it already has the water); `includeService`: include `highway=service` ways
  * when all tiers are kept.
  */
-export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean; includeService?: boolean }
+export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean; includeService?: boolean; /** Land, green, water and quay walls cut on the shoreline (standInLand.ts), under `streetsOnly`; the water's level where the cell gives none. */ shoreLand?: { waterZ: number } }
 
 export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOURS, options: FarBuildOptions = {}): BuiltFar {
   const t0 = Date.now();
@@ -187,6 +193,8 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
     const best = d.indexOf(Math.min(...d));
     return d[best] <= FAR_GRID_M ? best : -1;
   };
+  // The land the streets and rails keep above: with `shoreLand` its nodes in the water take the height of the bank.
+  const landHeight: HeightFn = options.shoreLand ? dryNodes(height, input.cells.flatMap(c => c.water?.polygons ?? [])) : height;
   for (let tiers = STREET_TIERS.length; tiers >= 0; tiers--) {
     const wanted = new Set(STREET_TIERS.slice(0, tiers).flat());
     if (options.includeService && tiers === STREET_TIERS.length) wanted.add('service');
@@ -211,6 +219,15 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
       for (const poly of c.water?.polygons ?? []) polygon(m, poly, height, FAR_LIFT.water, FAR.water);
       count('water', m, n);
     });
+    if (options.shoreLand) input.cells.forEach((c, i) => {
+      const green = (c.osm?.areas ?? []).filter(a => a.kind === 'park' || a.kind === 'grass' || a.kind === 'wood').flatMap(a => a.rings.map(ring => ({ ring: ring.map(input.project), wood: a.kind === 'wood' })));
+      const n = addStandInLand(meshes[i], {
+        rect: c.rect, water: c.water, green: [...green, ...(c.greens ?? [])], grid: FAR_GRID_M, simplify, waterZ: options.shoreLand!.waterZ,
+        land: (x, y) => farLandAt(landHeight, c.rect, x, y),
+        colours: { land: FAR.land, park: FAR.park, wood: FAR.wood, water: FAR.water, quay: STAND_IN_QUAY },
+      });
+      byLayer.land += n.land; byLayer.green += n.green; byLayer.water += n.water; byLayer.quay = n.quay;
+    });
     // Rail corridors (rail-v1), by the sub-cell of their midpoint: a way is listed in every cell it passes, once here.
     const railSeen = new Set<string>();
     for (const c of input.cells) for (const w of c.rails ?? []) {
@@ -226,7 +243,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
       // simplified bends, long chords cut under the 50 m land grid over embankments (10 % of the Zuidas block's track
       // under the land, 6 % by more than 0.5 m): the bands drew as broken dark stubs from the air.
       const drape = input.railDrape !== false;
-      const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(height, c.rect, x, y); };
+      const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(landHeight, c.rect, x, y); };
       const ground: HeightFn = drape ? (x, y) => Math.max(height(x, y), landAt(x, y)) : height;
       const h: HeightFn = w.bridge ? (x, y) => Math.max(ground(x, y), ends) : ground;
       const step = drape ? FAR_RAIL_STEP_M : 1e9;
@@ -248,7 +265,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
       const own = w.section.bands[0]?.surface, colour = cycle || own === 'cycle' ? FAR.cycle : own === 'klinker' ? FAR.klinker : FAR.asphalt;
       const pts = simplify(w.points, FAR_SIMPLIFY_M);
       if (options.drapeStreets) {
-        const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(height, c.rect, x, y); };
+        const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(landHeight, c.rect, x, y); };
         const ground: HeightFn = (x, y) => Math.max(height(x, y), landAt(x, y));
         const ends = w.tags.bridge && w.tags.bridge !== 'no' ? Math.min(height(...pts[0]), height(...pts[pts.length - 1])) : -Infinity;
         const h: HeightFn = ends > -Infinity ? (x, y) => Math.max(ground(x, y), ends) : ground;

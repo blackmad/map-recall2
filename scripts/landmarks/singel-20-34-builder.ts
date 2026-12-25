@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type WallGeom, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, roofSlope, type Front, type P2, type Win, type WallGeom, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import source from './singel-20-34-footprints.json';
 
@@ -177,14 +177,16 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
   const rings: number[][][] = [];
   const streets: {a: P2; n: P2}[] = [];
   for (const [k, r, L] of plan) { const s = onStreet(r, L); rings[k] = s.ring; streets[k] = s.street; }
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = (l: {a: P2; u: P2}, s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([l.a[0] + l.u[0] * (s0 - 0.3), l.a[1] + l.u[1] * (s0 - 0.3)], [l.a[0] + l.u[0] * (s1 + 0.3), l.a[1] + l.u[1] * (s1 + 0.3)], y)]});
   const sh = houseShells(feet, raw0.surfacePand, rings, {a: S1.a, n: S1.n}, {
     [P.man]: {depth: 30, eaves: 15.4, ridge: 15.4, street: streets[P.man]},
     [P.n36]: {depth: 14, eaves: 16.3, ridge: 18.3, rear: 13.6, street: streets[P.n36]},
     [P.n34]: {depth: 12, eaves: 14.7, ridge: 16.6, rear: 10.5, street: streets[P.n34]},
     [P.n32]: {depth: 16, eaves: 16.4, ridge: 16.9, backEaves: 11.8, rear: 11.0, street: streets[P.n32]},
     [P.n30]: {depth: 15.5, eaves: 16.5, ridge: 16.8, backEaves: 12.0, rear: 11.0, street: streets[P.n30]},
-    [P.n28]: {depth: 14, eaves: 12.6, ridge: 15.6, rear: 11.5, street: streets[P.n28]},
-    [P.n26]: {depth: 14, eaves: 12.75, ridge: 15.5, rear: 11.0, street: streets[P.n26]},
+    [P.n28]: {depth: 14, eaves: 12.6, ridge: 15.3, rear: 11.5, street: streets[P.n28], ...seat(S1, 23.04, 28.69, 12.5)},
+    [P.n26]: {depth: 14, eaves: 12.75, ridge: 15.3, rear: 11.0, street: streets[P.n26], ...seat(S2, 28.69, 34.1, 12.65)},
     [P.n24]: {depth: 21, eaves: 16.8, ridge: 16.8, rear: 12.5, street: streets[P.n24]},
     [P.n22]: {depth: 12, eaves: 17.0, ridge: 17.0, rear: 12.0, street: streets[P.n22]},
     [P.n20]: {depth: 11, eaves: 12.77, ridge: 14.3, rear: 9.5, street: streets[P.n20]},
@@ -202,7 +204,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
   const fS1: Front = {
     tag: 'w03-124',
     ...S1,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // #36: dark brown brick, the carved door surround up the stoop, two tall windows, three storeys of three bays
         s: [0, 6.56],
@@ -304,10 +306,10 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       // #28 and #26 share one landing before both doors, a flight down each end (00906/00907)
       stoop(tools, F.f, {t0: 26.9, t1: 30.4, top: 1.25, depth: 1.2, flights: [{t: 26.9, dir: -1, n: 4}, {t: 30.4, dir: 1, n: 4}], stone: C.plinth, rail: C.flatRoof});
       shutters(tools, F, 25.9, 1.25, 10.9, 12.29, 0.5);
-      neckGable(tools, F.f, {x0: 23.08, x1: 28.65, axis: 25.9, neckHalf: 1.2, shoulderY: 12.6, clawTopY: 14.8, corniceY: 15.8, corniceH: 0.3,
-        corniceHalf: 1.4, apexY: 16.74, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, neck: C.red, trim: C.stone});
-      gableLight(tools, F, 25.9, 1.1, 12.85, 14.12, 0, 1);
-      for (const t of [25.9 - 0.85, 25.9 + 0.85]) slab(tools, F.f, t, 12.85, 0.5, 1.27, 0.05, C.shutter, 0.4);
+      scrollNeckGable(tools, F.f, {x0: 23.06, x1: 28.67, axis: 25.9, neckHalf: 1.24, shoulderY: 12.6, clawTopY: 15.4, corniceY: 15.85, corniceH: 0.26, corniceHalf: 1.46, apexY: 16.85, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.red, stone: C.stone, frame: C.frame, footY: 12.5, scroll: 0.32, wingTop: 0.3, crownHalf: 1.15, shell: true, lights: [{s: 25.9, w: 1.1, y: [12.75, 14.1], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, 25.9, 14.95, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      for (const t of [25.9 - 0.85, 25.9 + 0.85]) slab(tools, F.f, t, 12.75, 0.52, 1.35, 0.05, C.shutter, 0);
     },
   };
 
@@ -316,7 +318,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
   const fS2: Front = {
     tag: 'w04-125',
     ...S2,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // #26: charcoal brick, the door between side lights in its white surround, two windows, three storeys, the neck gable
         s: [28.69, 34.1],
@@ -386,9 +388,9 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       // #26: the door surround with its cornice, the neck gable with white claws and the segmental crown, its light
       for (const t of [28.85, 30.45]) slab(tools, F.f, t, 1.2, 0.22, 3.7, 0.12, C.stone, 0);
       slab(tools, F.f, 29.65, 4.9, 1.9, 0.25, 0.25, C.stone, 0);
-      neckGable(tools, F.f, {x0: 28.73, x1: 34.06, axis: 31.38, neckHalf: 1.22, shoulderY: 12.75, clawTopY: 15.3, corniceY: 15.6, corniceH: 0.3,
-        corniceHalf: 1.4, apexY: 16.56, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, neck: C.charcoal, trim: C.stone});
-      gableLight(tools, F, 31.38, 1.3, 12.9, 13.98, 0, 1);
+      scrollNeckGable(tools, F.f, {x0: 28.71, x1: 34.08, axis: 31.38, neckHalf: 1.18, shoulderY: 12.75, clawTopY: 15.2, corniceY: 15.65, corniceH: 0.27, corniceHalf: 1.42, apexY: 16.55, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, footY: 12.65, scroll: 0.3, wingTop: 0.26, crownHalf: 1.0, shell: true, lights: [{s: 31.38, w: 1.25, y: [12.85, 14.05], cols: 1, sill: C.stone}]});
+      drawHoistBeam(tools, F, 31.38, 14.75, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #24: the lettered frieze, the triglyph cornice and the attic band, the balustrade and the sandstone attic at the middle
       longBand(tools, F, 34.1, 40.1, 14.9, 15.25, 0.3, C.stone);
       longBand(tools, F, 34.1, 40.1, 16.55, 16.8, 0.35, C.stone);
@@ -422,7 +424,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
   const fS3: Front = {
     tag: 'w05-123',
     ...S3,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [57.29, 68.85],
       bands: [[2.0, C.plinth], [13.9, C.brick], [99, C.stone]],
@@ -454,7 +456,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
   const fBG: Front = {
     tag: 'w01-20',
     ...BG,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // the corner house's Brouwersgracht side: four tall windows below, three bays on three storeys above
         s: [-0.1, 9.0],
@@ -526,6 +528,8 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
     return {bands: [[99, colourOf[houseOf(w)] ?? C.brick]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2, 2), depth: 0.10}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fS1, fS2, fS3, fBG]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fS1, fS2, fS3, fBG],

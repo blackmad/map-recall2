@@ -1,0 +1,29 @@
+{
+ "id": "prinseneiland-workshops",
+ "name": "Workshops on the Prinseneiland",
+ "heightMetres": 7.5,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 12
+ },
+ "bagYear": 2006,
+ "materialOverrides": {
+  "gold": "#93683d",
+  "bronze": "#64503f",
+  "blue": "#34455c",
+  "dark": "#2a3038",
+  "copper": "#a4693c",
+  "brick": "#6f5546",
+  "stone": "#ded8c8",
+  "concrete": "#b4b8b6",
+  "slate": "#454a4f",
+  "green": "#2b3d38",
+  "white": "#e6e6df",
+  "glass": "#5b6c76",
+  "pink": "#6d8a4d"
+ },
+ "attribution": {
+  "title": "Workshops on the Prinseneiland",
+  "source": "BAG (CC0); 3DBAG (CC BY 4.0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-oost-3",
+ "pand": "0363100012156900",
+ "brief": "scripts/landmarks/nieuwendammerdijk-oost-3-brief.md",
+ "signature": [
+  "blue-clock-gable",
+  "black-gable",
+  "square-top",
+  "broken-pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 9,
+   "centre": [
+    4.944377,
+    52.389281
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00475",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-138",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-318",
+   "bearing": 318,
+   "lengthM": 8.9,
+   "centre": [
+    4.9443265,
+    52.389318
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00485",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-318",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-228",
+   "bearing": 228,
+   "lengthM": 5.4,
+   "centre": [
+    4.9443015,
+    52.389272
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_01452",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "blue-clock-gable",
+     "kind": "other",
+     "where": "pale blue timber clock gable under a round hood",
+     "approxSizeM": [
+      5.4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "clock()"
+    },
+    {
+     "id": "black-gable",
+     "kind": "other",
+     "where": "brick house with a black timber gable in white boards and a bay",
+     "approxSizeM": [
+      6.5,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "wallGable and tier"
+    },
+    {
+     "id": "square-top",
+     "kind": "other",
+     "where": "white timber gable with a square top piece",
+     "approxSizeM": [
+      4.7,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "steep() and extrude"
+    },
+    {
+     "id": "broken-pediment",
+     "kind": "other",
+     "where": "wide brick house with a broken pediment and finial on the dormer",
+     "approxSizeM": [
+      2.6,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01452",
+     "how": "pediment()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-50",
+   "bearing": 50,
+   "lengthM": 5.4,
+   "centre": [
+    4.9444005,
+    52.3893265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "tiles": [
+    "8414/5385"
+  ],
+  "max": {
+    "missing": 6,
+    "covered": 0,
+    "narrow": 0
+  },
+  "city": {
+    "missing": 143,
+    "covered": 0,
+    "narrow": 0,
+    "wanted": 5924,
+    "date": "2026-12-22"
+  }
+}

@@ -83,11 +83,15 @@ export function flushFaces(b: BuildingTools) {
 
 /** `bar`: the width of mullions, transoms and glazing bars (default 6 cm; heavier timber frames ~9-10 cm). */
 export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Col; back?: Col | null; edge?: number; bars?: number[]; sill?: Col | false; colsAt?: number[]; bar?: number;
+  /** the mullions stop this many metres over the opening's foot (a T-window: one light over the transom, two under it); absent: full height */ colsTop?: number;
   /** the reveal's colour (absent: the wall's); lane blocks-spaarndam-20261206, the cream sides of De Bazel's loggias */ reveal?: Col;
   /** the glazing bars' colour (cols, rows, bars; absent: `frame`); lane blocks-leliman-tugela-20261207, Leliman's white sashes
    * inside ochre outer frames */ barCol?: Col;
   /** tenant shop glass (lane retail-bays-d): the back is `glassShop` (drawn as glass, tagged `canalhouseSurface: 'shop'`), the only glass
-   * that aperture mode (scripts/retail-fit/extract-glb-apertures.ts) puts a live tenant behind; ignored when `back` is given */ shopGlass?: boolean};
+   * that aperture mode (scripts/retail-fit/extract-glb-apertures.ts) puts a live tenant behind; ignored when `back` is given */ shopGlass?: boolean;
+  /** this opening is one piece of a wider one split at a wall piece's end: it runs on past its [left, right] end, so no jamb is drawn
+   * there and the bars keep the whole opening's places (`t` its centre in the wall's t, `w` its width). `Front.joinSplit` sets it. */
+  part?: {ends: [boolean, boolean]; t: number; w: number}};
 /** Opening cut into a face; its frame and glazing bars stand 9 cm off the back, inside the reveal (bottom rail 10 cm). */
 export function opening(b: BuildingTools, F: Face, t: number, y: number, w: number, h: number, o: OpenOpts = {}) {
   const depth = o.depth ?? 0.2, frame = o.frame ?? 'frame', back = o.back === undefined ? (o.shopGlass ? 'glassShop' : 'glass') : o.back, fw = o.edge ?? 0.06, d = Math.min(0.09, depth - 0.03), out = -depth;
@@ -97,6 +101,7 @@ export function opening(b: BuildingTools, F: Face, t: number, y: number, w: numb
     const a = P(F.f, [t - w / 2, 0, 0]), c = P(F.f, [t + w / 2, 0, 0]);
     console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: null, mfk: true, s: +t.toFixed(3), w: +w.toFixed(3), y: [y, y + h], a: [a[0], a[2]], b: [c[0], c[2]], n: [F.f.n[0], F.f.n[1]], bay: false, glass: null, cols: o.cols ?? null}));
   }
+  if (o.part) return partJoinery(b, F, t, y, w, h, o, o.part, {frame, fw, d, out, back});
   if (fw > 0 && back) {
     const fb = Math.max(fw, 0.1);
     ledgeStrip(b, F.f, t, y, w, fb, d, frame, out);
@@ -104,10 +109,27 @@ export function opening(b: BuildingTools, F: Face, t: number, y: number, w: numb
     for (const s of [-1, 1]) ledgeStrip(b, F.f, t + s * (w - fw) / 2, y + fb, fw, h - fw - fb, d, frame, out);
   }
   const cols = o.cols ?? 1, rows = o.rows ?? 1, bw = o.bar ?? 0.06, bc = o.barCol ?? frame;
-  for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => w * (k + 1) / cols)) ledgeStrip(b, F.f, t - w / 2 + at, y + fw, bw, h - 2 * fw, d, bc, out);
+  for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => w * (k + 1) / cols)) ledgeStrip(b, F.f, t - w / 2 + at, y + fw, bw, o.colsTop === undefined ? h - 2 * fw : o.colsTop - fw, d, bc, out);
   for (let k = 1; k < rows; k++) ledgeStrip(b, F.f, t, y + h * k / rows - bw / 2, w - 2 * fw, bw, d, bc, out);
   for (const yb of o.bars ?? []) ledgeStrip(b, F.f, t, y + yb - bw / 2, w - 2 * fw, bw, d, bc, out);
   if (o.sill) slab(b, F.f, t, y - 0.07, w + 0.1, 0.07, 0.1, o.sill);
+}
+/** The frame and bars of one piece of a split opening (`OpenOpts.part`): the whole opening's joinery, cut off at the piece's ends. */
+function partJoinery(b: BuildingTools, F: Face, t: number, y: number, w: number, h: number, o: OpenOpts, part: NonNullable<OpenOpts['part']>,
+  {frame, fw, d, out, back}: {frame: Col; fw: number; d: number; out: number; back: Col | null}) {
+  const a = t - w / 2, c = t + w / 2, L = part.t - part.w / 2, R = part.t + part.w / 2;
+  const strip = (t0: number, t1: number, y0: number, hh: number, col: Col) => { const p = Math.max(a, t0), q = Math.min(c, t1); if (q - p > 0.004) ledgeStrip(b, F.f, (p + q) / 2, y0, q - p, hh, d, col, out); };
+  if (fw > 0 && back) {
+    const fb = Math.max(fw, 0.1);
+    strip(L, R, y, fb, frame);
+    strip(L, R, y + h - fw, fw, frame);
+    if (!part.ends[0]) strip(a, a + fw, y + fb, h - fw - fb, frame);
+    if (!part.ends[1]) strip(c - fw, c, y + fb, h - fw - fb, frame);
+  }
+  const cols = o.cols ?? 1, rows = o.rows ?? 1, bw = o.bar ?? 0.06, bc = o.barCol ?? frame;
+  for (const at of o.colsAt ?? Array.from({length: cols - 1}, (_, k) => part.w * (k + 1) / cols)) strip(L + at - bw / 2, L + at + bw / 2, y + fw, h - 2 * fw, bc);
+  for (const yb of [...Array.from({length: rows - 1}, (_, k) => h * (k + 1) / rows), ...(o.bars ?? [])]) strip(L + fw, R - fw, y + yb - bw / 2, bw, bc);
+  if (o.sill) slab(b, F.f, t, y - 0.07, w + (part.ends[0] ? 0 : 0.05) + (part.ends[1] ? 0 : 0.05), 0.07, 0.1, o.sill);
 }
 
 /** Band from t0..t1, a closed box `proj` out from the wall plane between y0 and y1; end caps where asked. */
@@ -226,3 +248,5 @@ export function slotLoggia(b: BuildingTools, F: Face, o: SlotLoggiaOpts): Face {
 /** Downpipe from y0 to y1, 12 cm square, 6 cm off the wall. */
 export const pipe = (b: BuildingTools, F: FR, t: number, y0: number, y1: number, c: Col = 'frame') => slab(b, F.f, t, y0, 0.12, y1 - y0, 0.12, c, 0.06);
 export {ledgeStrip, slab};
+/** Upward roof cap over a ring of native points in either winding, at height y. */
+export function capRing(b: BuildingTools, ring: P2[], y: number, c: Col) { b.add(upwardRoofPlane(new T.Shape(ring.map(p => new T.Vector2(p[0], p[1]))), y), c); }

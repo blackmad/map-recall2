@@ -22,11 +22,12 @@
 import { SHADOW_STAND_IN_SOURCE, shadowOnlyLayerPass } from './shadowStandIns.js';
 import { frameMatrices, mercatorOfLngLat, mercatorUnitsPerMetre, worldOfMercator, type FrameMatrices, type Mat4, type Vec3 } from './frameMath.js';
 import { ContactAo } from './contactAo.js';
+import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
-import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, publishDrawLimit } from '../engine/drawLimit.js';
+import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
@@ -274,6 +275,8 @@ export class SharedFrame {
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
+  private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
 
   private contextLost(): void {
@@ -445,9 +448,10 @@ export class SharedFrame {
       if (this.drawLimitOn) {
         let pitch = 0;
         try { pitch = (this.worldCamera as { pitch?: () => number }).pitch?.() ?? 0; } catch { /* a camera without pitch (tests): flat */ }
-        const aerial = isAerialView(view.zoom, pitch, view.center().lat);
         const touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
-        const limit = drawLimitM(aerial, d, drawLimitStreetM(touch));
+        const streetM = drawLimitStreetM(touch);
+        const aerial = isAerialView(view.zoom, pitch, view.center().lat) || highView(d, streetM);
+        const limit = drawLimitM(aerial, d, streetM);
         const rampFrom = activeDrawLimitRampFrom();
         r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * (rampFrom - 0.01), far: limit * (rampFrom - 0.01) * 1.01 }, limit, aerial);
         publishDrawLimit({ from: Math.round(limit * rampFrom), to: limit, aerial, eyeToCentreM: Math.round(d) });
@@ -495,7 +499,7 @@ export class SharedFrame {
   compile(object: any): void {
     if (!this.renderer) return;
     if (this.coverPaused) { if (!this.deferredCompiles.includes(object)) this.deferredCompiles.push(object); return; }
-    try { this.renderer.compile(object, this.camera, this.scene); }
+    try { withDrawTone(this, () => this.renderer.compile(object, this.camera, this.scene)); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
   }
@@ -516,7 +520,7 @@ export class SharedFrame {
     // after our timeout. The same poll here: a missing program counts as ready (its first draw compiles), and it ends
     // at the timeout.
     let materials: Set<any>;
-    try { materials = new Set(renderer.compile(object, this.camera, this.scene)); }
+    try { materials = new Set(withDrawTone(this, () => renderer.compile(object, this.camera, this.scene)) as Iterable<any>); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
@@ -633,6 +637,16 @@ export class SharedFrame {
     this.shadowCasterM = next;
     this.wrapShadowBudget();
     this.invalidateShadows();
+  }
+
+  /** Drawn Mercator [x, y] and height (m above z = 0) of a clip-space point (x, y, depth in -1..1): where a pick's surface stands. */
+  mercatorAt(nx: number, ny: number, depth: number): { x: number; y: number; altitudeM: number } | null {
+    const fm = this.lastFrame;
+    if (!fm || !this.THREE) return null;
+    const p = new this.THREE.Vector3(nx, ny, depth).applyMatrix4(this.camera.projectionMatrixInverse);
+    if (![p.x, p.y, p.z].every(Number.isFinite)) return null;
+    const u = fm.unitsPerMetre;
+    return { x: fm.eye[0] + p.x * u, y: fm.eye[1] - p.y * u, altitudeM: fm.eye[2] / u + p.z };
   }
 
   /** The eye in the shared frame's world (metres), from the inverse of clipFromWorld (the eye maps to clip (0, 0, z, 0)). */
@@ -936,13 +950,12 @@ export class SharedFrame {
       // Submit without the shadow pass inside it (that is its own slot and a `shadow-redraw` mark).
       if (rec) rec.openExcept(PH.submit, PH.shadow);
       // The overlay pass (route ribbon, question street) keeps its exact colours: the curve is the main pass's only.
-      if (this.lively) renderer.toneMapping = this.THREE.CustomToneMapping;
-      try { ok = renderLosingContext(renderer, this.scene, this.camera, gl); }
-      finally { if (this.lively) renderer.toneMapping = this.THREE.NoToneMapping; if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
+      try { ok = withDrawTone(this, () => renderLosingContext(renderer, this.scene, this.camera, gl)); }
+      finally { if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {
@@ -968,6 +981,18 @@ export class SharedFrame {
     const s = this.stats[pass];
     s.ms = performance.now() - t0; s.calls = renderer.info.render.calls; s.triangles = renderer.info.render.triangles; s.frames++;
   }
+}
+
+/**
+ * Run `work` with the tone curve the main pass draws with. three.js keys a program by the renderer's tone mapping, so a
+ * precompile outside this built a program no frame used, and the first draw compiled the real one inside the frame
+ * (22 to 25 Dec 2026: every precompile was wasted, 20 of 101 programs at the Westerkerk were such leftovers).
+ */
+export function withDrawTone<T>(frame: { renderer: any; lively?: unknown; THREE?: any }, work: () => T): T {
+  if (!frame.lively) return work();
+  const { renderer, THREE } = frame, before = renderer.toneMapping;
+  renderer.toneMapping = THREE.CustomToneMapping;
+  try { return work(); } finally { renderer.toneMapping = before; }
 }
 
 /**

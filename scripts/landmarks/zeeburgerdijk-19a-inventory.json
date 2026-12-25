@@ -1,0 +1,267 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-19a",
+ "pand": "0363100012160956",
+ "brief": "scripts/landmarks/zeeburgerdijk-19a-brief.md",
+ "signature": [
+  "yellow-tympana",
+  "stair-gables",
+  "double-entrance",
+  "middle-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-356",
+   "bearing": 356,
+   "lengthM": 16.2,
+   "centre": [
+    4.9278785,
+    52.36625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-176",
+   "bearing": 176,
+   "lengthM": 13.7,
+   "centre": [
+    4.927878,
+    52.3660745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00141",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-tympana",
+     "kind": "other",
+     "where": "yellow brick field in a red arch over every window",
+     "approxSizeM": [
+      1.4,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "closed trim"
+    },
+    {
+     "id": "stair-gables",
+     "kind": "other",
+     "where": "two gabled stair towers standing out",
+     "approxSizeM": [
+      4.5,
+      18.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "box with pitched()"
+    },
+    {
+     "id": "double-entrance",
+     "kind": "other",
+     "where": "two doors in pointed grey stone porches",
+     "approxSizeM": [
+      2.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "openings and stone trim"
+    },
+    {
+     "id": "middle-gable",
+     "kind": "other",
+     "where": "gable with an arch over the two doors",
+     "approxSizeM": [
+      6.2,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "wallGable()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-266",
+   "bearing": 266,
+   "lengthM": 9.7,
+   "centre": [
+    4.927732,
+    52.3661565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00148",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-266",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-178",
+   "bearing": 178,
+   "lengthM": 8.9,
+   "centre": [
+    4.92811,
+    52.3660825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00990",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-178",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-355",
+   "bearing": 355,
+   "lengthM": 6.6,
+   "centre": [
+    4.928113,
+    52.36619
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-267",
+   "bearing": 267,
+   "lengthM": 4.9,
+   "centre": [
+    4.927762,
+    52.366223
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000354_pano_0004_000013",
+   "capturedAt": "2017-07-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-267",
+   "bearing": 267,
+   "lengthM": 4.9,
+   "centre": [
+    4.927776,
+    52.366092
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00146",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00141",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-86",
+   "bearing": 86,
+   "lengthM": 4.8,
+   "centre": [
+    4.9279995,
+    52.3662335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w09-176",
+   "bearing": 176,
+   "lengthM": 4.5,
+   "centre": [
+    4.928014,
+    52.3660575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w10-357",
+   "bearing": 357,
+   "lengthM": 4.1,
+   "centre": [
+    4.928032,
+    52.366213
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -200,7 +200,7 @@ export const polygonArea = (p: Polygon): number => Math.abs(ringArea(p[0])) - p.
 // ---------------------------------------------------------------- extract shape
 
 /** One placed furniture unit: model index (TerracesExtract.models), offset from the terrace anchor in decimetres (local frame), yaw in degrees (ccw from east), slot colour index (TerracesExtract.colours), level 1 = on a parking bay (carriageway plane), 2 = bare ground (level.ts). */
-export type UnitRow = [model: number, dxDm: number, dyDm: number, yawDeg: number, colour?: number, level?: number];
+export type UnitRow = [model: number, dxDm: number, dyDm: number, yawDeg: number, colour?: number, level?: number, /** Centimetres over the street: the unit stands on a model's deck (clearModels.ts deckOf). */ deckCm?: number];
 export interface TerraceRecord {
   /** Permit id. */
   id: string;

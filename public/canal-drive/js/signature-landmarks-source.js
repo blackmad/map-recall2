@@ -49,13 +49,17 @@ import { canSkipWalk, outsideSlack } from '../../../src/canalRecall/engine/viewS
 import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../../src/canalRecall/look/highlight.ts';
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
+import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
+import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
+import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
+import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
 
@@ -312,7 +316,7 @@ export class SignatureLandmarks {
     const dropped = (this._entries || []).filter(entry => ids.has(entry.spec.id));
     if (!dropped.length) return;
     this._entries = this._entries.filter(entry => !ids.has(entry.spec.id));
-    for (const entry of dropped) { this._levelFades?.finish(entry); this.shown.delete(entry.spec.id); this._unbatch(entry); this._apertureBatch?.remove(entry.spec.id); entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
+    for (const entry of dropped) { this._levelFades?.finish(entry); this.shown.delete(entry.spec.id); this._unbatch(entry); this._apertureBatch?.remove(entry.spec.id); entry.holder?.parent?.remove(entry.holder); this._modelPlants?.drop(entry.plants); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._applySuppression();
     this.map.triggerRepaint();
   }
@@ -381,7 +385,7 @@ export class SignatureLandmarks {
     this._pending.clear();
     if (this._installQueue) this._installQueue.length = 0;
     this._levelFades?.flush();
-    for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
+    for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._modelPlants?.drop(entry.plants); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
     this._apertureBatch?.dispose(); this._apertureBatch = null;
     this._entries = [];
@@ -968,7 +972,7 @@ export class SignatureLandmarks {
         // that streams in mid-ride no longer links its shaders inside a draw.
         this._fadeOptOut(spec, gltf.scene);
         if (level === 'lod2' && gltf.scene) this._prepareLod2(gltf.scene);
-        else if (gltf.scene) this._mergeShared(spec, gltf.scene);
+        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) prepareFoot(THREE, gltf.scene); }
         (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
@@ -1003,7 +1007,7 @@ export class SignatureLandmarks {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
+      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed, spec)), onError); else onLoaded(this._shade(gltf, spec)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
     }
   }
 
@@ -1134,8 +1138,10 @@ export class SignatureLandmarks {
    * was a hotspot computed for an eye inside the building. Runs once per
    * decoded GLB (a shared mesh's master, before it is cloned).
    */
-  _shade(gltf) {
+  /** `spec`: a hand-built model of its own (not a street chunk, whose houses are placed one by one): its walls run on into the ground (modelFoot.ts). */
+  _shade(gltf, spec) {
     normaliseLandmarkMaterials(THREE, gltf.scene);
+    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
     return gltf;
   }
 
@@ -1234,7 +1240,9 @@ export class SignatureLandmarks {
    * prototype's rule). `fn(anchor, halfM)` → metres, undefined while that
    * relief is not resident; models wait at street level until it is.
    */
-  setGroundBase(fn, slope, front) {
+  setGroundBase(fn, slope, front, street) {
+    // `street(lngLat)`: the drawn street at a point, for the darker foot of brick walls (footDrape.ts).
+    this._streetHeight = street || null;
     this._groundBase = fn || null;
     // `slope(id)` → [up per metre east, up per metre north] or null: a row of houses on a climbing street (modelBases.ts).
     this._groundSlope = slope || null;
@@ -1267,6 +1275,28 @@ export class SignatureLandmarks {
   }
 
   _applyGroundBase(entry) {
+    const moved = this._standOnGround(entry), draped = this._drapeFoot(entry);
+    return moved || draped;
+  }
+
+  /** The brick foot follows the street: measured again whenever the relief under the wall changed. */
+  _drapeFoot(entry) {
+    if (!this._streetHeight || !entry.holder || entry.spec.sharedModel || !entry.imported?.userData.brickFoot) return false;
+    entry.group.updateMatrixWorld(true);
+    const inverse = new THREE.Matrix4().copy(entry.group.matrixWorld).invert(), toMercator = new THREE.Matrix4();
+    const ground = (x, y) => { const at = new this.maplibregl.MercatorCoordinate(x, y, 0).toLngLat(); return this._streetHeight([at.lng, at.lat]); };
+    let changed = false;
+    entry.imported.traverse(o => {
+      if (!o.isMesh || !o.geometry?.userData.foot) return;
+      toMercator.copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(inverse).multiply(o.matrixWorld);
+      const before = o.geometry.attributes.foot.version;
+      drapeFoot(THREE, o.geometry, toMercator, entry.units, ground);
+      if (o.geometry.attributes.foot.version !== before) changed = true;
+    });
+    return changed;
+  }
+
+  _standOnGround(entry) {
     // Own ground is a shared-frame feature; a legacy holder maps Mercator to the anchor world instead.
     if (!entry.holder || !entry.units) return false;
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
@@ -1423,6 +1453,7 @@ export class SignatureLandmarks {
         if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
         g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
       }
+      remapFoot(g, sep.source);
       g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
       // The split attributes are final now: free their CPU copies once uploaded (position stays for the lift).
       if (this._releaseOn()) releaseGeometryOnUpload(g);
@@ -1448,6 +1479,8 @@ export class SignatureLandmarks {
   _add(spec, imported, map, url, level = 'full') {
     (this._arrivedAt ??= new Map()).set(spec.id, performance.now());
     const bounds = new THREE.Box3().setFromObject(imported);
+    // It stands by its floor, not by the end of the foot that runs on into the ground (modelFoot.ts).
+    bounds.min.y = standingMinY(imported, bounds.min.y);
     const min = bounds.min;
     const max = bounds.max;
     const placement = placementFor(spec, {
@@ -1522,6 +1555,7 @@ export class SignatureLandmarks {
       level, imported, spare: null, spareLevel: null, levelLoading: false, levelSince: performance.now(),
       radiusMetres: Math.hypot(size.x, size.z) / 2 * placement.scale };
     this._entries.push(entry);
+    this._plant(entry);
     this._releaseVertexData(spec, imported);
     // Lane P4 (#330): the first appearance dissolves in (out of the batch until it ends, as a level dissolve).
     this._startArrivalDissolve(entry);
@@ -1533,6 +1567,16 @@ export class SignatureLandmarks {
     this._applySuppression();
     this.onModelShown(spec, placement);
     map.triggerRepaint();
+  }
+
+  /** Flowers and pots the builder only marked (freePlants/modelPlants.ts): beside the model in its holder, in the model's own metres. */
+  _plant(entry) {
+    const plants = (this._modelPlants ??= new ModelPlants(THREE, window.__canalRecallExtractPath ?? '../data/extracts/amsterdam', modelPlants, () => this.map?.triggerRepaint())).group(entry.spec.id);
+    if (!plants) return;
+    entry.group.updateMatrix();
+    plants.matrix.copy(entry.group.matrix).multiply(new THREE.Matrix4().makeTranslation(entry.imported.position));
+    plants.matrixWorldNeedsUpdate = true; plants.visible = entry.level !== 'lod2';
+    entry.plants = plants; entry.holder.add(plants);
   }
 
   /** `?landmarkRelease=0` keeps every landmark vertex array on the CPU (A/B for the heap row). */
@@ -1829,6 +1873,8 @@ export class SignatureLandmarks {
   _mergeSharedMaster(gltf) {
     if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
     if (this._mergeSharedFlag && gltf.scene?.userData.recipeLook) mergeSiblingsByMaterial(gltf.scene, THREE);
+    // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
+    if (gltf.scene) prepareFoot(THREE, gltf.scene);
     return gltf;
   }
 
@@ -1977,11 +2023,11 @@ export class SignatureLandmarks {
     const done = () => { if (generation === this._generation) { entry.levelLoading = false; this._lodLoads--; } };
     this._loader.load(url, gltf => {
       if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(gltf.scene); done(); return; }
-      const scene = this._shade(this._dressLevel(gltf, spec)).scene;
+      const scene = this._shade(this._dressLevel(gltf, spec), spec).scene;
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);
-      else this._mergeShared(spec, scene);
+      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); }
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
       this._precompile(scene).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
@@ -2022,6 +2068,7 @@ export class SignatureLandmarks {
     if (entry.spare && entry.spare !== incoming) this._disposeResources(entry.spare);
     entry.spare = outgoing; entry.spareLevel = entry.level;
     entry.level = level;
+    if (entry.plants) entry.plants.visible = level !== 'lod2';
     entry.levelSince = performance.now();
     // Highlight, depth bias and shadows are per material: reapply to the new level.
     const active = entry.highlighted || !!entry.highlightState;
@@ -2031,6 +2078,7 @@ export class SignatureLandmarks {
     if (this.sharedFrame) this.sharedFrame.constructor.setShadows(entry.group, true, true);
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
+    this._drapeFoot(entry);
     this._syncBatch(entry);
     if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);

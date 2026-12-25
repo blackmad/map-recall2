@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-roeskestraat-115",
+ "pand": "0363100012142901",
+ "brief": "scripts/landmarks/modern-roeskestraat-115-brief.md",
+ "signature": [
+  "glass-box",
+  "brown-foot",
+  "ring-sign"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 75.6,
+   "centre": [
+    4.859046,
+    52.3405245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 44.8,
+   "centre": [
+    4.858787,
+    52.340854
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00052",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-box",
+     "kind": "other",
+     "where": "glass box of two storeys on the roof of the foot",
+     "approxSizeM": [
+      59,
+      7.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "closed bodies"
+    },
+    {
+     "id": "brown-foot",
+     "kind": "other",
+     "where": "two floors of tall windows between brown metal piers",
+     "approxSizeM": [
+      1.26,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "openings"
+    },
+    {
+     "id": "ring-sign",
+     "kind": "other",
+     "where": "round ring on the glass",
+     "approxSizeM": [
+      2.2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "disc()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 43.9,
+   "centre": [
+    4.8582525,
+    52.340643
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-30_13-13-09_00224",
+   "capturedAt": "2025-09-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-267",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      43.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 37.7,
+   "centre": [
+    4.859583,
+    52.340714
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00067",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      37.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-357",
+   "bearing": 357,
+   "lengthM": 30.8,
+   "centre": [
+    4.8593405,
+    52.340875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-32-23_00067",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-357",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      30.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-356",
+   "bearing": 356,
+   "lengthM": 15.4,
+   "centre": [
+    4.858345,
+    52.340845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_06-59-28_00045",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-356",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_06-59-28_00052",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-177",
+   "bearing": 177,
+   "lengthM": 15.3,
+   "centre": [
+    4.858385,
+    52.34045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-87",
+   "bearing": 87,
+   "lengthM": 5.6,
+   "centre": [
+    4.8584945,
+    52.340479
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -28,7 +28,7 @@ const EXTRACT = 'public/data/extracts/amsterdam';
 /** Which mask channel cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
 export const CUT_CHANNEL: Record<string, 0 | 1> = Object.fromEntries([
   ...['land', 'park', 'garden', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'bare'].map(l => [l, 0 as const]),
-  ...['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard'].map(l => [l, 1 as const]),
+  ...['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab', 'gravel', 'kerb', 'paint', 'tram', 'bollard'].map(l => [l, 1 as const]),
 ]);
 
 /** The cut test of one cell's mask for a channel: true where the layer is discarded (inside the extent, channel < 0.5). */
@@ -157,8 +157,9 @@ export async function groundLook(search = ''): Promise<GroundLook> {
     if (m.map?.image) {
       map = maps.get(m.map.image) ?? null;
       if (!map) {
-        const c = m.map.image, img = c.getContext('2d').getImageData(0, 0, c.width, c.height);
-        map = texture2D(img.data, c.width, c.height, true, false);
+        // A painter's canvas, or a data texture's own pixels.
+        const c = m.map.image, data = typeof c.getContext === 'function' ? c.getContext('2d').getImageData(0, 0, c.width, c.height).data : c.data;
+        map = texture2D(data, c.width, c.height, true, false);
         maps.set(m.map.image, map);
       }
     }

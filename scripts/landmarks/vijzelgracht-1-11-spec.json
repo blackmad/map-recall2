@@ -1,0 +1,41 @@
+{
+ "id": "vijzelgracht-1-11",
+ "name": "Vijzelgracht 1-11",
+ "heightMetres": 15.5,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012179914 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012179914 Vijzelgracht 1; 0363100012180000 Vijzelgracht 3-5; 0363100012179999 Vijzelgracht 7; 0363100012179998 Vijzelgracht 9-11 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#87493a",
+  "bronze": "#7a604d",
+  "brick": "#9b6c4a",
+  "greyBrick": "#7d4d3c",
+  "sandstone": "#ebe5d6",
+  "ochre": "#a77a2c",
+  "pink": "#8f2c33",
+  "gold": "#e0502c",
+  "green": "#2a302c"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 1-11",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  193
+ ]
+}

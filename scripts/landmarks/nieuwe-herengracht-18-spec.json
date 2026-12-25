@@ -1,0 +1,36 @@
+{
+ "id": "nieuwe-herengracht-18",
+ "name": "Corvershof",
+ "heightMetres": 20.7,
+ "galleryView": {
+  "yawDeg": 343,
+  "pitchDeg": 10
+ },
+ "bagYear": 1723,
+ "surveyedSource": "BAG pand 0363100012171837 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171837 Nieuwe Herengracht 18 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5f4d40",
+  "brick": "#5b4238",
+  "sandstone": "#aa9e87",
+  "gold": "#d2c8b1",
+  "ochre": "#e9e7df",
+  "blue": "#8b8a83",
+  "green": "#1b2622"
+ },
+ "attribution": {
+  "title": "Corvershof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

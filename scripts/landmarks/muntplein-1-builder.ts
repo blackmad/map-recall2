@@ -4,7 +4,8 @@ import {addShell, type Surface} from './worship-shell';
 import {archBand, archSlab, disc, getSink, letters, patternPanel, poly, put, ringFrame, ringSlab, setSink, slab, type Frame} from './nearbar-kit';
 import {scrollDormer} from '../../src/canalRecall/landmarks/scrollDormer';
 import {speklagen, type BandOpening} from '../../src/canalRecall/landmarks/speklagen';
-import {cornerTurretOn} from './corner-turret-kit';
+import {Front, rect, round, type Hole, type P2} from './masonry-front-kit';
+import {slabWall} from './shell-front-kit';
 import source from './muntplein-1-footprints.json';
 
 /**
@@ -83,7 +84,6 @@ function windowAt(b: BuildingTools, F: Frame, t: number, w: number, y0: number, 
   } else {
     slab(b, F, t, y0 - 0.06, w + 0.12, y1 - y0 + 0.12, 0.08, 'frame', out);
     slab(b, F, t, y0, w, y1 - y0, 0.13, 'glass', out);
-    slab(b, F, t, y0, 0.07, (y1 - y0) * transom, 0.18, 'frame', out);
     slab(b, F, t, y0 + (y1 - y0) * transom, w, 0.07, 0.18, 'frame', out);
   }
 }
@@ -304,24 +304,55 @@ function corner(b: BuildingTools) {
   rustic(b, F, 0.06, L - 0.06, 0.58, 3.55);
   archSlab(b, F, tc, 0.62, 0.95, 3.2 - 0.62, 0.26, 'glass');
   archBand(b, F, tc, 3.2 - 0.475, 1.2, 0.6, 0.14, 0.32, 'stone', 0, 8);
+  for (const y of [2.62, 2.16]) slab(b, F, tc, y, 0.95, 0.08, 0.31, 'frame'); slab(b, F, tc, 2.7, 0.05, 0.45, 0.31, 'frame'); slab(b, F, tc, 0.62, 0.95, 0.1, 0.31, 'frame');
   // carved consoles (atlantes) under the oriel's corbel, either side of the front facet
   for (const s of [-1, 1]) {
     slab(b, F, tc + s * 0.62, 3.1, 0.34, 1.0, 0.42, 'stone');
     slab(b, F, tc + s * 0.62, 3.35, 0.24, 0.6, 0.55, 'sandstone');
   }
   setSink(0.04);
-  cornerTurretOn(b, F, {
-    plan: {sides: 8, apothem: 1.15, centre: [tc, -0.85]},
-    stages: {corbel: [3.55, 4.45], body: [4.45, 12.6], drum: [12.6, 14.2], cone: {y: 14.2, rise: 3.5}, finial: 0.45},
-    drumApothem: 0.92, coneApothem: 1.09,
-    windows: [{y0: N.win1[0], y1: N.win1[1], width: 0.41}, {y0: N.win2[0], y1: N.win2[1], arched: true, width: 0.41}],
-    drumLights: [12.95, 13.75],
-    bands: [4.9, 7.85, 8.6, 13.0, 13.9],
-    quoins: true,
-    // the facet turned 45 deg towards the Muntplein faces the same way as that front, whose wall stops at 12.85 m: the
-    // openings gate reads its drum light as standing past that wall's silhouette, so only the front and Amstel-side
-    // facets carry one
-    drumLightOn: f => f.angle < 0.01,
-    colours: {wall: 'brick', trim: 'stone', glass: 'glass', frame: 'frame', roof: 'slate', finial: 'bronze'},
-  });
+  cornerBay(b);
+}
+
+/**
+ * The bay on the canted corner, from b_20241211_0954_Track19_Sphere_00249 and _00250 (11 December 2024) and
+ * recording_2025-06-19_03-28-47_01473 (CC BY 4.0) straightened on the corner's own plane: a stone-dressed box as wide as the corner, one
+ * large window on each floor, 0.45 m out on carved consoles; over its cornice an eight-sided brick drum under a slate spire.
+ */
+function cornerBay(b: BuildingTools) {
+  const OUT = 0.45, W2 = 1.06, m = EC.len / 2, ANGLE = Math.atan2(FC.n[0], FC.n[1]);
+  const P = (t: number, o: number): P2 => [FC.origin[0] + FC.tangent[0] * t + FC.n[0] * o, FC.origin[1] + FC.tangent[1] * t + FC.n[1] * o];
+  const f = new Front(b, P(m - W2, OUT), P(m + W2, OUT)), L = f.len, c = L / 2, D = OUT + 0.3;
+  const low: Hole = {t: c, w: 1.24, y0: 4.98, y1: 7.38}, high = round(c, 1.1, 8.85, 11.05);
+  slabWall(f, rect(0, L, 4.75, 12.2), [low, high], 'brick', 0.3);
+  // the sides run back into the two fronts
+  for (const [a, e] of [[P(m - W2, -0.3), P(m - W2, OUT)], [P(m + W2, OUT), P(m + W2, -0.3)]] as [P2, P2][]) {
+    const w = new Front(b, a, e); w.face(rect(0, w.len, 4.2, 12.2), [], 0, 'brick');
+    const near = a[0] === f.at(L, 0)[0] ? 0 : w.len;
+    for (let y = 5, k = 0; y < 11.4; y += 0.31, k++) { const l = k % 2 ? 0.2 : 0.34, t0 = near ? w.len - l : 0; if (y < 7.6 || y > 8.8) w.box(t0, t0 + l, y, y + 0.24, 0, 0.05, 'stone'); }
+  }
+  f.face(rect(0, L, 4.2, 4.75), [], 0, 'stone'); f.slab(rect(0, L, 4.2, 4.24), -D, 0, 'stone');
+  // foot of the bay: moulded sill, inscription panel, and the bed on the consoles
+  f.run([[0, 4.18], [0.05, 4.18], [0.09, 4.34], [0.02, 4.38], [0.02, 4.66], [0.1, 4.72], [0.12, 4.86], [0, 4.9]], -0.05, L + 0.05, 'stone');
+  // lower window: sash with one crossbar in a cream frame, stone jambs in long and short blocks
+  f.glaze(low, {frame: 'frame', depth: 0.18, lights: 1, transoms: [6.55], bar: 0.1, rail: true}); f.surround(low, 'stone', 0.17, 0.09);
+  for (let y = 4.98, k = 0; y < 7.3; y += 0.3, k++) for (const s of [-1, 1]) { const w = k % 2 ? 0.14 : 0.25; f.box(c + s * (0.79 + w / 2) - w / 2, c + s * (0.79 + w / 2) + w / 2, y, y + 0.24, 0, 0.06, 'stone'); }
+  f.box(c - 0.85, c + 0.85, 7.58, 7.7, 0, 0.14, 'stone'); for (const t of [0.2, c, L - 0.2]) f.box(t - 0.13, t + 0.13, 7.7, 8.02, 0, 0.07, 'stone');
+  // carved band between the floors
+  f.run([[0, 8.02], [0.12, 8.05], [0.12, 8.16], [0.05, 8.2], [0.05, 8.6], [0.14, 8.66], [0.14, 8.78], [0, 8.82]], -0.05, L + 0.05, 'stone');
+  f.box(0.2, L - 0.2, 8.28, 8.53, 0.05, 0.1, 'sandstone');
+  // upper window: round head between stone half-columns under an entablature
+  f.glaze(high, {frame: 'frame', depth: 0.18, lights: 1, transoms: [10.44], bar: 0.1, rail: true}); f.box(c - 0.03, c + 0.03, 10.48, 11, -0.18, -0.12, 'frame'); f.surround(high, 'stone', 0.14, 0.08);
+  for (const s of [-1, 1]) { f.box(c + s * 0.86 - 0.11, c + s * 0.86 + 0.11, 8.85, 11.2, 0, 0.1, 'stone'); f.column(c + s * 0.86, 0.13, 9.1, 10.95, 0.075, 'sandstone'); }
+  f.box(c - 0.16, c + 0.16, 11.05, 11.35, 0, 0.16, 'sandstone'); f.box(0, L, 11.35, 11.62, 0, 0.08, 'stone'); f.box(-0.03, L + 0.03, 11.62, 11.74, 0, 0.15, 'stone');
+  for (const t of [0.17, L - 0.17]) f.box(t - 0.12, t + 0.12, 11.74, 12.2, 0, 0.12, 'stone');
+  // cornice right round the bay
+  const crown: P2[] = [[0, 12.12], [0.1, 12.14], [0.14, 12.3], [0.34, 12.42], [0.4, 12.62], [0, 12.7]]; f.run(crown, -0.38, L + 0.38, 'stone');
+  for (const [a, e] of [[P(m - W2, -0.2), P(m - W2, OUT)], [P(m + W2, OUT), P(m + W2, -0.2)]] as [P2, P2][]) { const w = new Front(b, a, e); w.run(crown, 0, w.len, 'stone'); }
+  f.slab(rect(0, L, 12.66, 12.7), -1, 0.01, 'stone');
+  // drum and spire
+  const at = P(m, -0.45), drum = (r0: number, r1: number, y0: number, y1: number, col: Col) => b.add(new T.CylinderGeometry(r1, r0, y1 - y0, 8).rotateY(Math.PI / 8 + ANGLE), col, at[0], (y0 + y1) / 2, at[1]);
+  drum(1.12, 1.12, 12.6, 12.95, 'stone'); drum(0.98, 0.98, 12.9, 13.9, 'brick'); drum(1.0, 1.16, 13.78, 13.95, 'stone'); drum(1.16, 1.16, 13.95, 14.08, 'stone');
+  for (let k = 0; k < 8; k++) { const a = ANGLE + Math.PI / 8 + k * Math.PI / 4, x = at[0] + 0.96 * Math.sin(a), z = at[1] + 0.96 * Math.cos(a); b.add(new T.BoxGeometry(0.24, 0.9, 0.16).rotateY(a), 'stone', x, 13.35, z); }
+  drum(1.02, 0.16, 14.06, 16.05, 'slate'); drum(0.22, 0.22, 16, 16.12, 'stone'); drum(0.12, 0.01, 16.1, 16.75, 'slate');
 }

@@ -1,0 +1,33 @@
+{
+ "id": "nieuwendammerdijk-dijkeind-3",
+ "name": "Nieuwendammerdijk: low pairs in two colours",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1933,
+ "surveyedSource": "BAG pand 0363100012156715 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012156715, 0363100012068868, 0363100012095239, 0363100012164001, 0363100012152285, 0363100012155432 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7f6656",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#b0714f",
+  "greyBrick": "#474a4f",
+  "pink": "#c08d78",
+  "green": "#3b5f50",
+  "red": "#7f3a33"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: low pairs in two colours",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Six BAG panden in three separate volumes, 2 to 5 m apart (footprints file; panoramas of 2025-09-24)."
+}

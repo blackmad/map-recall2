@@ -6,18 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's new in the city</title>
 <meta name="description" content="Newly completed buildings in the modelled Amsterdam of Ride Amsterdam, newest first, with interactive 3D turntables.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
 <style>
+  /* The game's paper, ink and copper (css/enamel.css). */
   :root{
-    color-scheme:light dark;
-    --bg:#f1ede3;--ink:#26323a;--mut:#6a665d;--line:#d9d3c5;--card:#fbf9f3;--stage:#e6e1d3;--stage2:#f3efe5;
-    --accent:#b4532a;--accent-ink:#fff;--link:#2a5a86;--chip:#e7e1d1;--ok:#3d7a52;--wip:#a8741a;
-    --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.06);
+    --bg:var(--day-paper);--ink:var(--day-ink);--mut:var(--day-ink-muted);--line:var(--day-line);--card:var(--day-paper-raised);--stage:#e6e1d3;--stage2:#f3efe5;
+    --accent:var(--day-accent-ink);--accent-ink:#fff;--link:var(--day-accent-ink);--chip:var(--day-paper-sunk);--ok:#3d7a52;--wip:#8a5a10;
+    --shadow:none;--display:var(--font-plaque);
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#15191c;--ink:#e6e3da;--mut:#9a978d;--line:#2b3236;--card:#1d2327;--stage:#242b30;--stage2:#2d363c;
-    --accent:#e08a5c;--accent-ink:#1a1006;--link:#8fb8e0;--chip:#2a3237;--ok:#7bc08f;--wip:#e0b25a;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
-  }}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
@@ -28,37 +25,37 @@
   nav.top a{color:var(--mut)}
   nav.top a:hover{color:var(--ink)}
   .hero{padding:28px 0 20px}
-  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
-  h1{font:700 clamp(30px,6vw,52px)/1.05 Georgia,"Iowan Old Style","Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+  .eyebrow{font-size:14px;color:var(--mut);font-weight:500;margin:0 0 8px}
+  h1{font:700 clamp(30px,6vw,52px)/1.05 var(--display);margin:0 0 10px;letter-spacing:-.01em}
   .lede{margin:0;max-width:60ch;color:var(--mut);font-size:16px}
   .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
   @media (min-width:700px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
   @media (min-width:960px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
   a.stat{color:inherit;text-decoration:none}
   a.stat:hover{border-color:var(--mut)}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
-  .stat b{display:block;font:700 clamp(24px,4.5vw,34px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+  .stat b{display:block;font:700 clamp(24px,4.5vw,34px)/1.1 var(--display);font-variant-numeric:tabular-nums}
   .stat span{font-size:12.5px;color:var(--mut)}
-  .stat.fresh{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .stat.fresh span{color:inherit;opacity:.85}
+  .stat.total{background:var(--chip)}
+  .stat.fresh{border-color:var(--accent)}
   .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   @media (max-width:699px){.bar{position:static}}
   .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
   .seg button{font:inherit;font-size:13px;border:0;background:none;color:var(--mut);padding:6px 14px;cursor:pointer;min-height:36px}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .seg button[aria-pressed="true"]{background:var(--day-accent-soft);color:var(--day-accent-ink);font-weight:600}
   @media (max-width:560px){.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;width:100%}.seg button{padding:6px 4px;white-space:nowrap}}
   [hidden]{display:none!important}
   .search{flex:1 1 180px;min-width:0}
-  .search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px}
-  .search input:focus-visible,.seg button:focus-visible,.more:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:38px}
+  .search input:focus-visible,.seg button:focus-visible,.fb:focus-visible,.more:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .count{font-size:12.5px;color:var(--mut);margin-left:auto}
   section.day{padding-top:26px}
   .day-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-  .day-head h2{font:700 22px/1.2 Georgia,serif;margin:0}
+  .day-head h2{font:700 22px/1.2 var(--display);margin:0}
   .day-head span{font-size:12.5px;color:var(--mut)}
   .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
-  article.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0}
   .stage{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 90% at 50% 20%,var(--stage2),var(--stage))}
   .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
   .stage canvas.dragging{cursor:grabbing;touch-action:none}
@@ -73,9 +70,9 @@
   .links{margin-top:auto;display:flex;gap:6px 16px;flex-wrap:wrap;padding:8px 14px 12px;font-size:13px}
   .links a.game{font-weight:600}
   .empty{padding:40px 0;color:var(--mut)}
-  .more{display:block;margin:28px auto 0;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 22px;cursor:pointer;min-height:44px}
+  .more{display:block;margin:28px auto 0;font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 22px;cursor:pointer;min-height:44px}
   .more:hover{border-color:var(--accent)}
-  h2.sec{font:700 26px/1.2 Georgia,serif;margin:56px 0 6px}
+  h2.sec{font:700 26px/1.2 var(--display);margin:56px 0 6px}
   .sec-note{margin:0 0 14px;color:var(--mut);max-width:70ch}
   .changes{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px}
   .changes li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line, #e5e1d8);border-radius:10px;background:var(--card, #fff)}
@@ -86,12 +83,20 @@
   .changes a.where{margin-left:6px;white-space:nowrap}
   .changes .shots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
   .changes .shots li{display:block;padding:0;border:0;background:none}
-  .changes .shots a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--chip);text-decoration:none;color:var(--mut)}
+  .changes .shots figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--chip);color:var(--mut)}
+  .changes .shots a{display:block}
   .changes .shots img{display:block;width:min(260px,calc(100vw - 2*var(--pad,16px) - 2px));max-width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-  .changes .shots figcaption{font-size:11.5px;padding:3px 8px}
-  @media (max-width:560px){.changes li{grid-template-columns:1fr}.changes .shots li{flex:1 1 100%}.changes .shots img{width:100%}}
+  .changes .shots figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.35;padding-left:8px;width:min(260px,calc(100vw - 2*var(--pad,16px) - 2px))}
+  .changes .shots figcaption span{min-width:0;overflow-wrap:anywhere}
+  .fb{font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--link);background:none;border:0;padding:0 10px;min-height:44px;cursor:pointer;flex:none;text-decoration:underline;text-underline-offset:3px}
+  .fb:hover{text-decoration-thickness:2px}
+  .changes .entry-fb{margin-left:-10px}
+  .links .fb{padding:0;min-height:44px;margin-left:auto}
+  .links{align-items:center}
+  #utility-buttons .cf-launch{position:static;margin-top:16px;display:block}
+  @media (max-width:560px){.changes li{grid-template-columns:1fr}.changes .shots li{flex:1 1 100%}.changes .shots img,.changes .shots figcaption{width:100%}}
   .wip-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
-  .wip{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .wip{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;min-width:0}
   .wip h3{margin:0 0 4px;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
   .wip .st{display:inline-block;font-size:11px;font-weight:600;color:var(--wip);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-bottom:6px}
   .wip p{margin:0;font-size:12.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -100,12 +105,12 @@
   .wip .iss{font-weight:400;color:var(--mut);font-size:12.5px;white-space:nowrap}
   .updated{font-size:12.5px;color:var(--mut);margin:-8px 0 14px}
   #plan-sec h2.sec{margin-top:32px}
-  .principles{margin:0 0 22px;padding:12px 14px 12px 32px;background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:80ch;display:grid;gap:4px}
+  .principles{margin:0 0 22px;padding:12px 14px 12px 32px;background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:80ch;display:grid;gap:4px}
   .principles li::marker{color:var(--accent)}
   .phases{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ph}
-  .phase{display:grid;grid-template-columns:2.2em 1fr;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+  .phase{display:grid;grid-template-columns:2.2em 1fr;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
   .phase.later,.phase.ongoing{box-shadow:none}
-  .phase .num{font:700 24px/1.1 Georgia,serif;color:var(--mut);font-variant-numeric:tabular-nums;grid-row:span 3}
+  .phase .num{font:700 24px/1.1 var(--display);color:var(--mut);font-variant-numeric:tabular-nums;grid-row:span 3}
   .phase.in-progress .num{color:var(--accent)}
   .phase-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
   .phase-head h3{margin:0;font-size:16px;line-height:1.3;overflow-wrap:anywhere;flex:1 1 220px}
@@ -128,7 +133,7 @@
   <nav class="top" aria-label="Galleries">
     <a href="manual-landmarks.html">Landmark models</a>
     <a href="manual-ordinary-buildings.html">Ordinary buildings</a>
-    <a href="street-surveys.html">Kit rows</a>
+    <a href="street-surveys.html">House rows</a>
     <a href="street-furniture.html">Street furniture</a>
     <a href="shopfronts.html">Shopfronts</a>
     <a href="coverage.html">Buurt coverage</a>
@@ -143,14 +148,15 @@
     <h1>What's new in Amsterdam</h1>
     <p class="lede">Buildings finished and placed in the game, newest first. Drag any model to turn it, or jump straight to it on the map.</p>
     <div class="stats" id="stats" aria-live="polite">
-      <div class="stat"><b data-k="landmarks">&ndash;</b><span>landmarks modelled</span></div>
-      <div class="stat"><b data-k="ordinary">&ndash;</b><span>ordinary buildings</span></div>
-      <div class="stat"><b data-k="survey">&ndash;</b><span>houses in kit rows</span></div>
-      <a class="stat" href="designs.html"><b data-k="designs">&ndash;</b><span>houses from repeated designs</span></a>
-      <div class="stat"><b data-k="kits">&ndash;</b><span>landmark kits</span></div>
+      <a class="stat total" href="coverage.html"><b data-k="covered">&ndash;</b><span data-note="covered">real buildings copied from what stands there</span></a>
+      <a class="stat" href="manual-landmarks.html"><b data-k="landmarks">&ndash;</b><span data-note="landmarks">landmark buildings</span></a>
+      <a class="stat" href="manual-ordinary-buildings.html"><b data-k="ordinary">&ndash;</b><span data-note="ordinary">other buildings, modelled by hand</span></a>
+      <a class="stat" href="street-surveys.html"><b data-k="rows">&ndash;</b><span data-note="rows">houses in shopping streets and rows</span></a>
+      <a class="stat" href="designs.html"><b data-k="designs">&ndash;</b><span>houses that share a repeated design, modelled once per design</span></a>
+      <div class="stat"><b data-k="fronts">&ndash;</b><span>houses with only the front copied from photos</span></div>
       <a class="stat" href="street-furniture.html"><b data-k="furniture">&ndash;</b><span id="furnitureNote">street furniture models</span></a>
-      <div class="stat"><b data-k="tris">&ndash;</b><span>triangles in total</span></div>
-      <div class="stat fresh"><b data-k="week">&ndash;</b><span id="weekNote">new this week</span></div>
+      <div class="stat"><b data-k="tris">&ndash;</b><span>triangles in all models together</span></div>
+      <div class="stat fresh"><b data-k="week">&ndash;</b><span id="weekNote">models new this week</span></div>
     </div>
   </header>
 </div>
@@ -160,7 +166,7 @@
       <button type="button" data-kind="all" aria-pressed="true">All</button>
       <button type="button" data-kind="landmark" aria-pressed="false">Landmarks</button>
       <button type="button" data-kind="ordinary" aria-pressed="false">Ordinary</button>
-      <button type="button" data-kind="street-survey" aria-pressed="false">Kit rows</button>
+      <button type="button" data-kind="street-survey" aria-pressed="false">House rows</button>
       <button type="button" data-kind="street-furniture" aria-pressed="false">Street furniture</button>
       <button type="button" data-kind="houseboat" aria-pressed="false">Houseboats</button>
       <button type="button" data-kind="shopfronts" aria-pressed="false">Shopfronts</button>
@@ -194,9 +200,15 @@
 <footer class="wrap">
   Dates are when each model asset was last updated, not when the real building was built.
   <span id="foot"></span>
+  <div id="utility-buttons"></div>
 </footer>
 
-<script src="./js/whats-new-lightbox.bundle.js" defer></script>
+<script src="./js/whats-new-lightbox.bundle.js"></script>
+<script>
+// "Report a problem" in the footer is about the page as a whole, not about whichever model card is drawn first.
+window.CanalFeedbackPage = () => ({ id: 'whats-new', label: "What's New page" });
+</script>
+<script src="./js/feedback/browser.js"></script>
 <script src="./js/three.bundle.js"></script>
 <script>
 (() => {
@@ -340,13 +352,22 @@ function tick(t) {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else startLoop(); });
 
+// ---------- feedback: the same form and queue as the ride's "Report a problem" (src/canalRecall/feedback);
+// what each note is about comes from src/canalRecall/whatsNewFeedback.ts.
+function feedbackButton(label, target, cls) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = cls ? `fb ${cls}` : 'fb';
+  b.textContent = 'Feedback'; b.setAttribute('aria-label', `Feedback on ${label}`);
+  b.addEventListener('click', () => window.CanalFeedback?.open(target()));
+  return b;
+}
+
 // ---------- DOM
 // Taxonomy: src/canalRecall/buildingCategory.ts. Only `landmark` counts as a landmark.
-const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'Kit row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
-const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'Kit row (block face)', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
+const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'House row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
+const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'House row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
 function makeCard(item, isNew) {
   const art = document.createElement('article');
-  art.className = 'card';
+  art.className = 'card'; art.dataset.noNote = ''; // its own Feedback button stands in the links row
   const stage = document.createElement('div'); stage.className = 'stage';
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `3D model of ${item.name}. Drag to rotate.`);
@@ -373,6 +394,7 @@ function makeCard(item, isNew) {
     const a2 = document.createElement('a'); a2.className = 'game'; a2.href = gameUrl(item.lng, item.lat); a2.textContent = 'See it in the game →';
     links.append(a2);
   }
+  links.append(feedbackButton(item.name, () => ({ ...window.CanalWhatsNewFeedback.modelFeedback(item), canvas, category: 'building' })));
   art.append(stage, body, links);
   const c = { item, canvas, ph, el: art, model: null, drawn: false, loading: false, dragging: false,
     target: new T.Vector3(), distance: 200, theta: 0.55 + (item.id.length % 7) * 0.3, phi: 1.02 };
@@ -501,14 +523,17 @@ function syncChanges() { const sec = $('#changes-sec'); sec.hidden = !Number(sec
 // of { src, alt, caption? }; src is a path there or a full https URL.
 const SHOTS_BASE = 'https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/';
 const shotUrl = src => /^https?:\/\//.test(src) ? src : SHOTS_BASE + String(src).replace(/^\/+/, '');
-function renderShots(images) {
-  const list = (Array.isArray(images) ? images : []).filter(i => i && typeof i.src === 'string');
+function renderShots(note) {
+  const list = (Array.isArray(note.images) ? note.images : []).filter(i => i && typeof i.src === 'string');
   if (!list.length) return null;
   const items = [];
   const ul = document.createElement('ul'); ul.className = 'shots';
   // A click opens the note's images in the in-page lightbox
   // (src/canalRecall/whatsNewLightbox.ts); without the bundle the link opens the image in this tab.
-  const boxed = list.map(i => ({ src: shotUrl(i.src), alt: i.alt || '', caption: i.caption || '' }));
+  // The form gets the thumbnail's own image, so the note carries the picture and a spot can be marked on it.
+  const thumbs = [];
+  const about = idx => ({ ...window.CanalWhatsNewFeedback.entryFeedback(note, list[idx]), image: thumbs[idx] });
+  const boxed = list.map((i, idx) => ({ src: shotUrl(i.src), alt: i.alt || '', caption: i.caption || '', onFeedback: () => window.CanalFeedback?.open(about(idx)) }));
   list.forEach((i, idx) => {
     const li = document.createElement('li'); const a = document.createElement('a'); a.href = shotUrl(i.src);
     a.setAttribute('aria-label', `${i.caption || i.alt || 'Screenshot'}: open larger`);
@@ -520,12 +545,15 @@ function renderShots(images) {
       lb.open(live.map(k => boxed[k]), Math.max(0, live.indexOf(idx)), a);
     });
     items.push(li);
-    const fig = document.createElement('figure'); fig.style.margin = '0';
-    const img = document.createElement('img'); img.src = a.href; img.alt = i.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    // Without CORS the picture could be shown but not copied into the note; the screenshots host allows it.
+    if (a.href.startsWith(SHOTS_BASE)) img.crossOrigin = 'anonymous';
+    thumbs.push(img); img.src = a.href; img.alt = i.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
     img.addEventListener('error', () => li.remove(), { once: true });
-    fig.append(img);
-    if (i.caption) { const c = document.createElement('figcaption'); c.textContent = i.caption; fig.append(c); }
-    a.append(fig); li.append(a); ul.append(li);
+    const c = document.createElement('figcaption'); const name = document.createElement('span'); name.textContent = i.caption || '';
+    c.append(name, feedbackButton(`the photo ${i.caption || i.alt || ''}`.trim(), () => about(idx)));
+    a.append(img); fig.append(a, c); li.append(fig); ul.append(li);
   });
   return ul;
 }
@@ -550,7 +578,8 @@ function showMoreChanges() {
     const p = document.createElement('p'); p.textContent = n.text || '';
     if (Array.isArray(n.where) && n.where.length === 2) { const a = document.createElement('a'); a.className = 'where'; a.href = gameUrl(n.where[0], n.where[1]); a.textContent = 'Ride there'; p.append(a); }
     body.append(p);
-    const shots = renderShots(n.images); if (shots) body.append(shots);
+    const shots = renderShots(n); if (shots) body.append(shots);
+    body.append(feedbackButton(n.title, () => window.CanalWhatsNewFeedback.entryFeedback(n), 'entry-fb'));
     li.append(t, body); ul.append(li);
   }
   changes.shown += next.length;
@@ -558,6 +587,12 @@ function showMoreChanges() {
   const more = $('#changes-more');
   more.hidden = left <= 0;
   more.textContent = `Show older changes (${fmt(left)} more)`;
+}
+function renderCounts({ city, covered, kinds }) {
+  const set = (k, n, note) => { $(`[data-k="${k}"]`).textContent = fmt(n); if (note) $(`[data-note="${k}"]`).textContent += note; };
+  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city`);
+  for (const k of ['landmarks', 'ordinary', 'rows']) set(k, kinds[k].buildings, `, in ${fmt(kinds[k].models)} models`);
+  set('designs', kinds.designs.buildings); set('fronts', kinds.fronts.buildings);
 }
 async function init() {
   fetchJson('./whats-new-notes.json').then(j => renderChanges(j.notes)).catch(() => {});
@@ -569,8 +604,8 @@ async function init() {
     fetchJson('./ordinary-buildings-data/chunks.json').catch(() => ({ chunks: [] })),
     fetchJson('./street-furniture/catalogue.json').catch(() => ({ models: [] })),
   ]);
-  fetchJson('./data/content-stats.json').then(j => { const n = j.stats?.kitBuildings?.count; if (n) $('[data-k="designs"]').textContent = fmt(n); }).catch(() => {});
-  fetchJson('./landmark-census.json').then(j => { const n = j.byTier?.landmarkKit?.models; if (n) $('[data-k="kits"]').textContent = fmt(n); }).catch(() => {});
+  // Buildings, not files: each real building once (scripts/coverage/evidence.ts --update writes the totals).
+  fetchJson('./data/building-count.json').then(renderCounts).catch(err => { window.whatsNew.errors.push({ error: `building-count: ${err}` }); });
   const dm = dates.models || {};
   // First install date (scripts/build-model-first-added.ts); model-dates only
   // records the latest re-export, which every rebuild touches.
@@ -625,19 +660,15 @@ async function init() {
   items.sort((a, b) => (b.date ? b.date.getTime() : -Infinity) - (a.date ? a.date.getTime() : -Infinity) || a.name.localeCompare(b.name));
   state.items = items;
 
-  const landmarks = items.filter(i => i.kind === 'landmark').length;
   const week = items.filter(i => i.date && i.date.getTime() >= Date.now() - 7 * 864e5).length;
   const set = (k, v) => { $(`[data-k="${k}"]`).textContent = v; };
-  const surveys = items.filter(i => i.kind === 'street-survey').length;
-  const surveyHouses = items.filter(i => i.kind === 'street-survey').reduce((s, i) => s + (i.houses || 1), 0);
   const furniture = items.filter(i => i.kind === 'street-furniture');
-  set('landmarks', fmt(landmarks)); set('ordinary', fmt(items.length - landmarks - surveys - furniture.length)); set('survey', fmt(surveyHouses));
   set('furniture', fmt(furniture.length));
   if (furniture.length) $('#furnitureNote').textContent = `street furniture models \u00b7 ${fmt(furniture.reduce((s, i) => s + i.instances, 0))} placed`;
   set('tris', fmt(items.reduce((s, i) => s + i.triangles, 0))); set('week', fmt(week));
   const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
   const today = items.filter(i => i.date && i.date >= midnight).length;
-  $('#weekNote').textContent = today ? `new this week \u00b7 ${fmt(today)} today` : 'new this week';
+  $('#weekNote').textContent = today ? `models new this week \u00b7 ${fmt(today)} today` : 'models new this week';
   await planReady;
   render();
   window.whatsNew.ready = true;

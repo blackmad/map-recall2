@@ -383,7 +383,5 @@ export const GRATAMA_PARTS = {
 } as unknown as Record<string, [Src, Cfg]>;
 
 export const buildSportstraatGratamaWest = (_w: number, _d: number, b: BuildingTools) => build(b, sportWest as unknown as Src, SPORT);
-export const buildSportstraatGratamaNoord = (_w: number, _d: number, b: BuildingTools) => build(b, sportNoord as unknown as Src, SPORT);
-export const buildSportstraatGratamaOost = (_w: number, _d: number, b: BuildingTools) => build(b, sportOost as unknown as Src, SPORT);
 export const buildTheseusstraatGratamaNoord = (_w: number, _d: number, b: BuildingTools) => build(b, thesNoord as unknown as Src, THESEUS);
 export const buildTheseusstraatGratamaZuid = (_w: number, _d: number, b: BuildingTools) => build(b, thesZuid as unknown as Src, THESEUS);

@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import source from './brouwersgracht-48-56-footprints.json';
 
 /**
@@ -33,8 +33,8 @@ import source from './brouwersgracht-48-56-footprints.json';
  * rusticated ground storey and three window columns; Binnen Vissersstraat, b_20241121_1354_Track01_Sphere_00427: #46's
  * charcoal side and the white small-paned mezzanine pui of 28-30). Binnen Wieringerstraat 25 (pand 4) and Binnen
  * Vissersstraat 26 (pand 2), behind the row and not readable in any panorama, are left to the tiles.
- * Roofs: each house redrawn whole from its BAG footprint (`houseShells`), a saddle from its gable shoulder; the gables stand
- * in front. Not drawn: the gable carving and dolphins (the gable solids carry the outline), shop lettering, lamp brackets.
+ * Roofs: each house redrawn whole from its BAG footprint (`houseShells`), a saddle running back from its gable (`canal-gables.ts`).
+ * Not drawn: #48's dolphins as such, #52's red gable shutters, shop lettering, lamp brackets.
  */
 const C = {
   brick: 'brick',
@@ -64,29 +64,24 @@ const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): 
 /** #56's front is 1 m narrower in the photo than its lot: photo s (from the crop) onto the lot */
 const m56 = (s: number) => Math.round((s - 1.0) * 1.15 * 100) / 100;
 
-/** A gable light on a neck solid (it stands before the wall plane): frame bars round a dark pane. */
-function neckLight(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number, mull = 0) {
-  const e = 0.08, OUT = 0;
-  slab(b, F.f, s, y0 + e, w - 2 * e, y1 - y0 - 2 * e, 0.06, C.dark, OUT);
-  for (const t of [s - w / 2 + e / 2, s + w / 2 - e / 2]) slab(b, F.f, t, y0, e, y1 - y0, 0.1, C.frame, OUT);
-  for (const y of [y0, y1 - e]) slab(b, F.f, s, y, w - 2 * e, e, 0.1, C.frame, OUT);
-  for (let k = 1; k <= mull; k++) slab(b, F.f, s - w / 2 + (w * k) / (mull + 1), y0 + e, 0.06, y1 - y0 - 2 * e, 0.1, C.frame, OUT);
-}
-
 export function buildBrouwersgracht4856(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
   const keep = raw0.surfaces.map((_, i) => !BROUWERSGRACHT_TILE_PANDS.includes(raw0.surfacePand[i]));
   const feet = raw0.surfaces.filter((_, i) => keep[i]).map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.55 ? [p[0], 0, p[2]] : p)))}));
   const pandOf = raw0.surfacePand.filter((_, i) => keep[i]);
   const street = {a: [-23.62, -3.51] as P2, n: norm2(-0.358, 0.934)};
-  // each house whole from its BAG footprint: a saddle from the gable shoulder (the gables stand in front of it)
+  const U = norm2(28.77, 10.89);
+  // each house whole from its BAG footprint: a saddle from the gable shoulder, its end closed by the gable
+  const on = (s: number): P2 => [street.a[0] + U[0] * s, street.a[1] + U[1] * s];
+  /** a bell-gabled house: its saddle runs back from the street, starting behind the gable's foot at `y` */
+  const bell = (s0: number, s1: number, eaves: number, ridge: number, y: number) => ({eaves, ridge, across: true, acrossOnFront: true, steps: [gableSeat(on(s0 - 0.3), on(s1 + 0.3), y)]});
   const roofs = houseShells(feet, pandOf, raw0.nativeRings, street, {
-    6: {depth: 99, eaves: 14.2, ridge: 16.8},
-    7: {depth: 99, eaves: 13.0, ridge: 15.3},
-    5: {depth: 99, eaves: 11.6, ridge: 13.6},
-    3: {depth: 99, eaves: 12.0, ridge: 14.0},
-    0: {depth: 99, eaves: 11.0, ridge: 13.8},
-    1: {depth: 9, eaves: 9.0, ridge: 11.4, rear: 9.0},
+    6: {depth: 99, ...bell(0, 6.9, 13.85, 16.8, 13.85)},
+    7: {depth: 99, ...bell(6.9, 12.63, 12.95, 15.3, 12.8)},
+    5: {depth: 99, ...bell(12.63, 16.84, 12.0, 13.7, 11.85)},
+    3: {depth: 99, ...bell(16.84, 21.01, 12.2, 14.0, 11.95)},
+    0: {depth: 99, ...bell(21.01, 25.95, 11.25, 13.7, 11.25)},
+    1: {depth: 9, ...bell(25.95, 30.8, 9.3, 11.5, 9.05), rear: 9.0},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
@@ -107,8 +102,8 @@ export function buildBrouwersgracht4856(_w: number, _d: number, b: BuildingTools
           {s: m56(4.7), w: 1.15, y: [0.9, 4.0], o: PUI(2, 2.1)},
           {s: m56(6.0), w: 1.15, y: [0.9, 4.0], o: PUI(2, 2.1)},
           ...cells([m56(2.1), m56(4.0), m56(5.85)], 1.2, [[4.7, 6.6], [7.3, 9.3], [9.8, 11.6]], SASH(2, 3)),
-          ...cells([m56(2.1), m56(5.85)], 1.2, [[12.4, 13.8]], SASH(2, 2)),
-          {s: m56(4.0), w: 1.2, y: [12.4, 13.8], o: {...DOOR(1.0, C.door), bars: []}},
+          ...cells([m56(2.1), m56(5.85)], 1.2, [[12.35, 13.65]], SASH(2, 2)),
+          {s: m56(4.0), w: 1.2, y: [12.35, 13.65], o: {...DOOR(1.0, C.door), bars: []}},
         ],
       },
       { // #54: white pui (window, door with a light over it, window, door under a diamond transom), three bays on three storeys
@@ -132,7 +127,7 @@ export function buildBrouwersgracht4856(_w: number, _d: number, b: BuildingTools
           {s: 15.58, w: 0.65, y: [0.5, 3.9], o: DOOR(2.6)},
           {s: 16.3, w: 0.65, y: [0.5, 3.9], o: DOOR(2.6)},
           ...cells([13.8, 15.9], 1.3, [[4.7, 6.4], [7.1, 8.9]], SASH(2, 3)),
-          ...cells([14.4, 15.43], 0.85, [[9.8, 11.2]], SASH(2, 2)),
+          {s: 14.62, w: 2.1, y: [9.9, 11.2], o: SASH(6, 3)},
         ],
       },
       { // #50: white pui (two doors, a wide window), two bays on three storeys
@@ -175,33 +170,35 @@ export function buildBrouwersgracht4856(_w: number, _d: number, b: BuildingTools
       longBand(tools, F, 12.63, 21.01, 4.0, 4.3, 0.15, C.stone);
       longBand(tools, F, 25.95, 30.8, 3.6, 3.9, 0.15, C.stone);
       // #52's gevelsteen over the pui
-      slab(tools, F.f, 14.9, 4.4, 0.6, 0.55, 0.08, C.stone, 0);
-      // #56: tall neck gable with claws and a scrolled crown
-      neckGable(tools, F.f, {x0: 0.1, x1: 6.8, axis: 3.4, neckHalf: 1.6, shoulderY: 14.2, clawTopY: 15.8, corniceY: 16.5, corniceH: 0.25,
-        corniceHalf: 1.8, apexY: 18.0, crown: 'segment', thick: 0.4}, {wall: C.umber, trim: C.stone});
-      neckLight(tools, F, m56(3.85), 0.95, 14.3, 15.3);
+      slab(tools, F.f, 14.9, 4.4, 0.6, 0.55, 0.14, C.stone, 0);
+      // the gables, read off the leaf-off panorama TMX7316010203-001054_pano_0000_006563 (2019-01-15, 25 m off) laid flat beside the
+      // model (front-pair.ts); #56 spread over its lot as its windows are
+      const hoist = (s: number, y: number) => drawHoistBeam(tools, F, s, y, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      const dress = (brick: Col) => ({flush: true, brick, stone: C.stone, frame: C.frame});
+      // #56: the tall bell, carved blocks on its shoulders, a palmette on the round head
+      bellGable(tools, F.f, {x0: 0.02, x1: 6.88, axis: 3.35, neckHalf: 1.42, shoulderY: 13.85, clawTopY: 15.75, corniceY: 16.4, corniceH: 0.28, corniceHalf: 1.68, apexY: 17.75, thick: 0.45},
+        {...dress(C.umber), feet: {kind: 'carved', w: 1.6, h: 1.0}, crest: {kind: 'palmette', h: 0.55}, lights: [{s: 3.35, w: 1.0, y: [14.85, 15.9], cols: 1}]});
+      hoist(3.35, 16.6);
       // #54
-      neckGable(tools, F.f, {x0: 7.0, x1: 12.55, axis: 9.95, neckHalf: 1.6, shoulderY: 13.0, clawTopY: 14.3, corniceY: 15.2, corniceH: 0.2,
-        corniceHalf: 1.75, apexY: 16.2, crown: 'segment', thick: 0.4}, {wall: C.red, trim: C.stone});
-      neckLight(tools, F, 9.9, 1.0, 13.05, 14.1, 1);
-      slab(tools, F.f, 9.9, 15.0, 0.2, 0.2, 0.7, C.door, 0);
-      // #52: low neck gable
-      neckGable(tools, F.f, {x0: 12.75, x1: 16.75, axis: 14.9, neckHalf: 1.1, shoulderY: 11.6, clawTopY: 12.6, corniceY: 13.45, corniceH: 0.18,
-        corniceHalf: 1.25, apexY: 14.3, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      neckLight(tools, F, 14.85, 0.9, 12.2, 13.3);
-      // #50
-      neckGable(tools, F.f, {x0: 16.95, x1: 20.9, axis: 19.1, neckHalf: 0.95, shoulderY: 12.0, clawTopY: 13.0, corniceY: 13.75, corniceH: 0.18,
-        corniceHalf: 1.1, apexY: 14.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      neckLight(tools, F, 19.1, 0.75, 12.05, 12.85);
-      // #48: the dolphin neck gable (outline; the carving is not drawn)
-      neckGable(tools, F.f, {x0: 21.1, x1: 25.85, axis: 23.45, neckHalf: 1.45, shoulderY: 11.0, clawTopY: 13.3, corniceY: 14.0, corniceH: 0.25,
-        corniceHalf: 1.6, apexY: 14.8, crown: 'segment', thick: 0.4}, {wall: C.red, trim: C.stone});
-      neckLight(tools, F, 23.6, 0.8, 11.3, 12.4);
-      // #46: white sandstone bell gable over the window-head band
+      bellGable(tools, F.f, {x0: 6.92, x1: 12.61, axis: 9.75, neckHalf: 1.12, shoulderY: 12.95, clawTopY: 14.55, corniceY: 15.1, corniceH: 0.24, corniceHalf: 1.35, apexY: 16.05, thick: 0.45},
+        {...dress(C.red), footY: 12.8, feet: {kind: 'carved', w: 0.95, h: 0.6}, crest: {kind: 'palmette', h: 0.5}, lights: [{s: 9.75, w: 0.95, y: [13.05, 14.25], cols: 2, sill: C.stone}]});
+      hoist(9.75, 14.95);
+      // #52: the low bell without a crest, its light standing on the shoulder line
+      bellGable(tools, F.f, {x0: 12.65, x1: 16.82, axis: 14.6, neckHalf: 0.86, shoulderY: 12.0, clawTopY: 13.35, corniceY: 13.75, corniceH: 0.18, corniceHalf: 1.02, apexY: 14.5, thick: 0.45},
+        {...dress(C.brick), footY: 11.85, band: 0.17, headIn: 0.16, feet: {kind: 'carved', w: 0.75, h: 0.5}, lights: [{s: 14.6, w: 0.95, y: [12.05, 13.1], cols: 3, rows: 3}]});
+      hoist(14.6, 13.55);
+      // #50: the slender one, its feet rolled up at the party lines
+      bellGable(tools, F.f, {x0: 16.86, x1: 20.99, axis: 18.88, neckHalf: 0.72, shoulderY: 12.2, clawTopY: 13.75, corniceY: 14.1, corniceH: 0.17, corniceHalf: 0.9, apexY: 14.7, thick: 0.45},
+        {...dress(C.brick), footY: 11.95, band: 0.17, headIn: 0.16, feet: {kind: 'scroll', r: 0.24}, crest: {kind: 'palmette', h: 0.36}, lights: [{s: 18.88, w: 0.8, y: [12.15, 13.05]}]});
+      hoist(18.88, 13.5);
+      // #48: the straight neck between carved wings (its dolphins drawn as the kit's scrolls and leaves), an arched crown with a shell
+      scrollNeckGable(tools, F.f, {x0: 21.03, x1: 25.93, axis: 23.25, neckHalf: 1.2, shoulderY: 11.25, clawTopY: 13.95, corniceY: 14.1, corniceH: 0.25, corniceHalf: 1.42, apexY: 15.05, crown: 'segment', thick: 0.45},
+        {...dress(C.red), scroll: 0.3, wingTop: 0.24, crownHalf: 0.85, shell: true, lights: [{s: 23.25, w: 0.8, y: [11.45, 12.55], sill: C.stone}]});
+      hoist(23.25, 13.25);
+      // #46: the wide white bell over the window-head band, big rolled feet, a vase of leaves on top
       longBand(tools, F, 25.95, 30.8, 8.7, 9.0, 0.12, C.stone);
-      neckGable(tools, F.f, {x0: 26.05, x1: 30.7, axis: 28.7, neckHalf: 1.35, shoulderY: 9.0, clawTopY: 10.6, corniceY: 11.6, corniceH: 0.2,
-        corniceHalf: 1.5, apexY: 12.4, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.charcoal, trim: C.stone});
-      neckLight(tools, F, 28.65, 1.3, 9.3, 10.8, 1);
+      bellGable(tools, F.f, {x0: 25.97, x1: 30.78, axis: 28.4, neckHalf: 1.3, shoulderY: 9.1, clawTopY: 10.75, corniceY: 11.25, corniceH: 0.24, corniceHalf: 1.55, apexY: 12.15, thick: 0.45},
+        {...dress(C.charcoal), footY: 9.05, band: 0.26, feet: {kind: 'scroll', r: 0.36}, crest: {kind: 'palmette', h: 0.55}, lights: [{s: 28.4, w: 1.1, y: [9.2, 10.55], cols: 2}]});
     },
   };
 
@@ -266,9 +263,11 @@ export function buildBrouwersgracht4856(_w: number, _d: number, b: BuildingTools
     return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2), depth: 0.10}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  const fronts = [fCanal, fWieringer, fVissers].map((F): Front => ({...F, joinSplit: true, segs: F.segs.map(g => ({...g, wins: g.wins.map(w => ({...w, across: true}))}))}));
   buildHandBlock(b, {
     src: src as never,
-    fronts: [fCanal, fWieringer, fVissers],
+    fronts,
     wall: C.brick,
     roof: C.tile,
     ledge: C.stone,

@@ -156,7 +156,7 @@ function square(b: BuildingTools, decal: Decal) {
   }
   band(b, back, 0.02, B - 0.05, 16.16, 16.32, 0.14, IRON); box(b, W, 0, B + 0.6, -2.3, 0.12, 2.62, 2.95, WHITE, ROOF, WHITE);
   for (const s of [[0.5, 3.4], [4.5, 7.2], [8.3, 11.0]] as Span[]) faceRetailBay(b, Z, s[0], s[1], [s[0] === 8.3 ? 0.08 : 0.45, 2.45], {front: 'dirk-canopy', paint: '#4c2a27', signs: {}, door: s[0] === 8.3, canopySoffitM: 2.62, setbackM: 2.3}); for (const t of [3.95, 7.75]) opening(b, Z, t, 0.08, 0.85, 2.35, {depth: 0.12, edge: 0.1, frame: WOOD});
-  storeSign(decal, 'dirk-wordmark', SIGN, W.f, 8.7, 3.0, 6.2, -0.25, 0.12); for (const t of [5.9, 7.8, 9.7, 11.5]) ledgeStrip(b, W.f, t, 2.95, 0.05, 0.4, 0.05, IRON, -0.32);
+  storeSign(decal, 'dirk-wordmark', SIGN, W.f, 8.15, 3.0, 6.2, -0.25, 0.12); for (const t of [5.4, 7.25, 9.15, 10.95]) ledgeStrip(b, W.f, t, 2.95, 0.05, 0.4, 0.05, IRON, -0.32);
   // the red block
   const Rf = sub(W, B, W.len - B), len = Rf.len, R = face(Rf, 4.75, 13.65, RED), x = (t: number) => t - B - 0.55;
   for (const y of [5.15, 8.1, 11.05]) {

@@ -8,6 +8,11 @@
       "file": "klinker.webp",
       "metres": 2
     },
+    "klinkerRun": {
+      "source": "https://polyhaven.com/a/brick_pavement_04",
+      "file": "klinker-run.webp",
+      "metres": 2
+    },
     "brick": {
       "source": "https://polyhaven.com/a/red_brick_03",
       "file": "brick.webp",

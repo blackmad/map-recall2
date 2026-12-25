@@ -6,19 +6,26 @@
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.ts';
 import { shellProfiles, shellStreets } from '../world/shellBake.ts';
 import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { frontProbe } from '../../src/canalRecall/threeBuildingMesh.ts';
 
-const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
-const rows: unknown[] = [];
-const chain = gameChain();
-for (const tile of (arg('tiles') ?? '8414/5385').split(',')) {
-  const features = (await loadTile(tile, chain)).map(r => r.styled) as Feature[];
-  frontProbe.sink = r => { const { e, tris, cuts, parts, ...rest } = r as unknown as Record<string, unknown>; rows.push({ tile, ...rest, line: e }); };
-  buildFeatureChunk(features, 'photo', 'walls', shellStreets(ROOT, features), shellProfiles(ROOT), features);
-  frontProbe.sink = null as never;
-  console.error(tile, features.length, rows.length);
+/** Every shop front the mesher builds on these tiles, with the homes' doors it drew. */
+export async function probeFronts(tiles: readonly string[]): Promise<unknown[]> {
+  const rows: unknown[] = [], chain = gameChain();
+  for (const tile of tiles) {
+    const features = (await loadTile(tile, chain)).map(r => r.styled) as Feature[];
+    frontProbe.sink = r => { const { e, tris, cuts, parts, ...rest } = r as unknown as Record<string, unknown>; rows.push({ tile, ...rest, line: e }); };
+    buildFeatureChunk(features, 'photo', 'walls', shellStreets(ROOT, features), shellProfiles(ROOT), features);
+    frontProbe.sink = undefined;
+    console.error(tile, features.length, rows.length);
+  }
+  return rows;
 }
-fs.writeFileSync(arg('out') ?? '/dev/stdout', JSON.stringify(rows));
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
+  fs.writeFileSync(arg('out') ?? '/dev/stdout', JSON.stringify(await probeFronts((arg('tiles') ?? '8414/5385').split(','))));
+}

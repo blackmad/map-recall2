@@ -112,9 +112,10 @@ export function wayEndWindows(stretches: readonly [number, number][], crossS: re
  * The `under` stretches on a deck's bank climbs (`banks`): the high stretches `passes` (passesUnder) on each bank a street
  * crosses (`crossS`: stations along the centre line and both edges). A stretch runs over the water from bank to bank, so
  * a street under one end marked the far bank too, where the ground-level survey is the deck's own carriageway coming down.
+ * `sunk`: a stretch whose ground a street's floor let down is open as well.
  */
-export function bankPasses(passes: readonly [number, number][], banks: readonly [number, number][], crossS: readonly number[]): [number, number][] {
-  return passes.flatMap(([a, b]) => banks.map(([ba, bb]): [number, number] => [Math.max(a, ba), Math.min(b, bb)])).filter(([lo, hi]) => hi > lo && crossS.some(s => s >= lo && s <= hi));
+export function bankPasses(passes: readonly [number, number][], banks: readonly [number, number][], crossS: readonly number[], sunk?: (lo: number, hi: number) => boolean): [number, number][] {
+  return passes.flatMap(([a, b]) => banks.map(([ba, bb]): [number, number] => [Math.max(a, ba), Math.min(b, bb)])).filter(([lo, hi]) => hi > lo && (crossS.some(s => s >= lo && s <= hi) || !!sunk?.(lo, hi)));
 }
 
 /** An overFlat deck's sides reach out to its flat footprint's outline, at most this past its half-width (groundStore.ts). */
@@ -850,13 +851,68 @@ export function narrowDryDeck(p: DeckProfile, core = DRY_CORE_HALF_M): void {
  * narrowDryDeck for a registered deck, per station (2026-12-22): its own width is the way's drawn one, which at the
  * Ringweg-Zuid slip (7381715) laid a 1-2 m strip of bare deck past the survey's edge, over the street. Where the survey
  * has the deck under the road line the station keeps the core and surveyDeckEdges sets the sides; an approach (ground-
- * level survey) keeps its width, which is what lifts the road there.
+ * level survey) keeps its width, which is what lifts the road there. The bridge under it is still built for the road's whole
+ * width (roadHalfWidth): from the core it came out as a 3 m footbridge, whose finer
+ * railings used up its triangles and left it without an underside (Hoogoorddreef 457960793).
  */
-export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth'>, onDeckPoly: (x: number, y: number) => boolean, core = DRY_CORE_HALF_M): void {
+export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth' | 'roadHalfWidth'>, onDeckPoly: (x: number, y: number) => boolean, core = DRY_CORE_HALF_M): void {
+  p.roadHalfWidth = Float64Array.from(p.halfWidth);
   for (let i = 0; i < p.x.length; i++) if (p.halfWidth[i] > core && onDeckPoly(p.x[i], p.y[i])) p.halfWidth[i] = core;
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */
 export const DRY_WAY_DECK = 'dry-way-deck';
+const squareKey = (x: number, y: number): number => (Math.floor(x) + 32768) * 65536 + Math.floor(y) + 32768;
+/** The road at a dry deck's end: this far before the deck and this far on it, metres. */
+const DRY_END_BEFORE_M = 3, DRY_END_ON_M = 15;
+/** How far on it for a square: its end only (at 15 m the slope beside Ringweg-Noord 940-5321 came through the deck's edge). */
+const DRY_END_SQUARE_M = 8;
+/**
+ * Is a point on the road at the end of one of these decks? There the measured relief is a guess (the survey has no ground
+ * under the abutment) and the deck's end climbs up to 25 cm in 2.5 m: what follows it closely gets a sill across the road
+ * (roadSurfaces.ts DRAPE_CALM_EDGE_M). Not beside the deck: on the embankment's side the long triangles cut the slope and
+ * came through the deck's edge (Ringweg-Noord, 15 to 113 m² on one viaduct, 2026-12-24). `onM`: this far on the deck.
+ * Null without decks.
+ */
+export function nearDryDecks(decks: readonly { profile: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck'> }[], onM = DRY_END_ON_M): ((x: number, y: number) => boolean) | null {
+  if (!decks.length) return null;
+  const near = new Set<number>(), key = squareKey;
+  for (const { profile: p } of decks) for (const e of [0, 1] as const) {
+    // The last station on the deck at this end, and the one behind it: the way out over the road.
+    let at = -1;
+    for (let k = 0; k < p.s.length; k++) if (e ? p.s[k] <= p.deck[1] : at < 0 && p.s[k] >= p.deck[0]) at = k;
+    if (at < 0) continue;
+    const back = e ? Math.max(0, at - 1) : Math.min(p.s.length - 1, at + 1), dx = p.x[at] - p.x[back], dy = p.y[at] - p.y[back], l = Math.hypot(dx, dy);
+    if (!(l > 1e-6)) continue;
+    for (let a = -onM; a <= DRY_END_BEFORE_M; a += 0.5) for (let b = -p.halfWidth[at]; b <= p.halfWidth[at]; b += 0.5) near.add(key(p.x[at] + (dx * a - dy * b) / l, p.y[at] + (dy * a + dx * b) / l));
+  }
+  return (x, y) => near.has(key(x, y));
+}
+/** On one of these decks or this far beside it: the pavement there has its edge on the deck (at 2 m Henk Sneevlietweg north kept a 9 cm step). */
+const DRY_WALK_BESIDE_M = 3;
+/** Is a point on one of these decks or just beside it, anywhere along it (1 m squares)? With the road just before its ends. Null without decks. */
+export function onDryDecks(decks: Parameters<typeof nearDryDecks>[0]): ((x: number, y: number) => boolean) | null {
+  if (!decks.length) return null;
+  const on = new Set<number>();
+  for (const { profile: p } of decks) for (let i = 1; i < p.s.length; i++) {
+    if (p.s[i] < p.deck[0] - DRY_END_BEFORE_M || p.s[i - 1] > p.deck[1] + DRY_END_BEFORE_M) continue;
+    const dx = p.x[i] - p.x[i - 1], dy = p.y[i] - p.y[i - 1], l = Math.hypot(dx, dy);
+    if (!(l > 1e-6)) continue;
+    const half = Math.max(p.halfWidth[i - 1], p.halfWidth[i]) + DRY_WALK_BESIDE_M;
+    for (let a = 0; a <= l; a += 0.5) for (let b = -half; b <= half; b += 0.5) on.add(squareKey(p.x[i - 1] + (dx * a - dy * b) / l, p.y[i - 1] + (dy * a + dx * b) / l));
+  }
+  return (x, y) => on.has(squareKey(x, y));
+}
+/**
+ * Where the ground is cut less fine at dry decks: the roads at a deck's end, the pavements along the whole deck, the squares close to
+ * its end. A pavement of the street below that runs in under a deck takes the deck's height at its edge and dives from
+ * there: cut finer, that edge stood 8 to 10 cm out of the road above (the footbridge OSM31738550 22 m from its end,
+ * Hoogoorddreef 3562-6365 6 m, 2026-12-24).
+ */
+export function calmZones(decks: Parameters<typeof nearDryDecks>[0]): CalmZones | null {
+  const road = nearDryDecks(decks), walk = onDryDecks(decks), square = nearDryDecks(decks, DRY_END_SQUARE_M);
+  return road && walk && square ? { road, walk, square } : null;
+}
+export interface CalmZones { road: (x: number, y: number) => boolean; walk: (x: number, y: number) => boolean; square: (x: number, y: number) => boolean }
 /** A way deck of either kind (over water, or dry). */
 export const isWayDeckFamily = (f: string): boolean => f === 'way-deck' || f === DRY_WAY_DECK;
 

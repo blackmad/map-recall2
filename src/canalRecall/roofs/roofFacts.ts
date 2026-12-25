@@ -14,6 +14,7 @@
  * A missing or unreadable tile leaves the priors in place.
  */
 import { decodeRoofFactTile, encodeFurniture, ROOF_SLOTS, type RoofFact, type RoofFactTile, type RoofSlot } from './roofSlots.js';
+import { isPandPiece, wholePandId } from '../splitPands.js';
 import { rgbToHex } from '../look/palette.js';
 
 type Feature = { properties: Record<string, unknown> };
@@ -56,10 +57,11 @@ export function roofFactsEnricher(baseUrl: string, fetchImpl: typeof fetch = (..
     return (features: Feature[]) => {
       if (!facts?.size) return;
       for (const feature of features) {
-        const id = String(feature.properties?.id ?? '');
+        const id = wholePandId(feature.properties);
         if (!id.startsWith(PAND_PREFIX)) continue;
         const fact = facts.get(id.slice(PAND_PREFIX.length));
-        if (fact) applyRoofFact(feature.properties, fact);
+        // A piece takes the roof's look, not its furniture: the placements count from the whole outline's first vertex.
+        if (fact) applyRoofFact(feature.properties, isPandPiece(feature.properties) ? { ...fact, furniture: [] } : fact);
       }
     };
   };

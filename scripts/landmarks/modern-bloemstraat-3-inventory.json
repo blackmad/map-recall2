@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-bloemstraat-3",
+ "pand": "0363100012164995",
+ "brief": "scripts/landmarks/modern-bloemstraat-3-brief.md",
+ "signature": [
+  "half-drums",
+  "roof-room",
+  "glass-gallery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-340",
+   "bearing": 340,
+   "lengthM": 28,
+   "centre": [
+    4.8825965,
+    52.3744045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01175",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "half-drums",
+     "kind": "other",
+     "where": "ribbed zinc half drums",
+     "approxSizeM": [
+      1.9,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01175",
+     "how": "closed bodies"
+    },
+    {
+     "id": "roof-room",
+     "kind": "other",
+     "where": "open brick posts and beam round a roof terrace",
+     "approxSizeM": [
+      7.7,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01175",
+     "how": "closed bodies"
+    },
+    {
+     "id": "glass-gallery",
+     "kind": "other",
+     "where": "glass gallery let in between the two parts",
+     "approxSizeM": [
+      4,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01175",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 16.4,
+   "centre": [
+    4.882781,
+    52.3743755
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0007_000112",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      16.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_01175",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

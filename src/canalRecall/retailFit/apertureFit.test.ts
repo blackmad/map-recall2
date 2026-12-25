@@ -175,6 +175,10 @@ test('Landmark safeguard (plan 2026-12-17): exact tenant or nothing; no nearest-
   assert.deepEqual(matchLiveTenants([{ ...near, pand: 1 }], ['NL.IMBAG.Pand.0363100012000001', 'NL.IMBAG.Pand.0363100012000002'], (x, z) => [x, z], table), []);
   // Its own pand's opening does.
   assert.equal(matchLiveTenants([{ ...near, pand: 0 }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0]?.template, 'cafe');
+  // A model with its own photographed name board keeps the live room and draws no second name.
+  const signed = matchLiveTenants([{ ...near, pand: 0, hostSign: true }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0];
+  assert.equal(signed?.template, 'cafe');
+  assert.equal(signed?.sign, undefined);
 });
 
 test('Kinkerstraat 89 AH (David 2026-12-17): one shop over four panes is one open room, no side walls between panes', () => {
@@ -199,4 +203,15 @@ test('a chain shop in a model\'s glass draws its own board in the top of each pa
   const g = buildApertureGeometry([{ op: o, template: 'ah', chainBand: { hex: '#3e434a', heightM: 0.55 } }], 251);
   const plain = buildApertureGeometry([{ op: o, template: 'ah' }], 251);
   assert.equal(g.triangles, plain.triangles + 2, 'one band quad');
+});
+
+test('Hidden shops: a pand point tenant fills only the panes near its point, not a whole one-pand block', () => {
+  const table: ApertureShopTemplateTable = {
+    source: 'test',
+    templates: ['chemist'],
+    buildings: { 'NL.IMBAG.Pand.0363100012130580': [0, 2, 0] },
+  };
+  const ops: ShopAperture[] = [0, 4, 8, 12, 30, 60].map(x => baseOp('flat', { id: `p${x}`, base: [x, 0.4, 0], widthM: 2.4, pand: 0 }));
+  const items = matchLiveTenants(ops, ['NL.IMBAG.Pand.0363100012130580'], (x, z) => [x, z], table);
+  assert.deepEqual(items.map(i => i.op.id), ['p0', 'p4', 'p8']);
 });

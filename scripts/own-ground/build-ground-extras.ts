@@ -10,10 +10,12 @@
 //   BGT scheiding           $BGT_SCHEIDING_DIR (default map-recall2-source-data/datasets/bgt-plazas-20261110/scheiding)
 //   rideable plazas         public/data/extracts/amsterdam/bgt-plazas-v1.json
 //   streets (site fences)   own-ground-osm-v1 ways, half-widths from osmGround.ts crossSection
+import { clearWalls } from '../../src/canalRecall/playPlaces/clearGeneric';
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { elevationIndex } from './game-cells.ts';
+import { readAlleyGates } from './alley-gates.ts';
 import { cellKey, lngLatToLocal } from '../../src/canalRecall/elevation/elevationData.ts';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { encodeLine, interiorPoint, polygonArea } from '../../src/canalRecall/ownGround/parks.ts';
@@ -241,6 +243,9 @@ for (const f of readdirSync(SCHEIDING_DIR).filter(f => f.endsWith('.json.gz'))) 
   }
 }
 
+// The closed alleys (build-alley-gates.ts keeps the list).
+for (const g of readAlleyGates()) { const l = g.line.map(([lng, lat]) => toLocal(lng, lat) as Vec2), key = cellOfLocal(l[0]); if (osmCells.has(key)) cellFor(key).lines.push({ k: g.k, g: enc(l), id: g.id }); }
+
 // ------------------------------------------------------------------ write
 
 rmSync(STAGING, { recursive: true, force: true });
@@ -250,6 +255,7 @@ for (const k of keys) {
   const cell = out.get(k)!;
   cell.areas.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   cell.lines.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  cell.lines = clearWalls(cell.lines).lines; // no plaza wall where a real playground has its own
   const bytes = gzipSync(JSON.stringify(cell), { level: 9 });
   writeFileSync(join(STAGING, 'cells', `${k}.json.gz`), bytes);
   report.bytes += bytes.byteLength;

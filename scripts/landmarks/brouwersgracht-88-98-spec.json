@@ -1,0 +1,37 @@
+{
+ "id": "brouwersgracht-88-98",
+ "name": "Brouwersgracht 88-98",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012168270 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012168270 Brouwersgracht 98; 0363100012168215 Brouwersgracht 96; 0363100012168415 Brouwersgracht 94; 0363100012168414 Brouwersgracht 92; 0363100012179840 Brouwersgracht 90; 0363100012179937 Brouwersgracht 88 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6b4f3f",
+  "red": "#64463a",
+  "greyBrick": "#35322f",
+  "pink": "#3b4047",
+  "ochre": "#e9e3d0",
+  "blue": "#77797a",
+  "green": "#1b211f",
+  "sandstone": "#66727f"
+ },
+ "attribution": {
+  "title": "Brouwersgracht 88-98",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

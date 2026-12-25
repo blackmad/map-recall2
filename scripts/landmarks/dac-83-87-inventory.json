@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "dac-83-87",
+ "pand": "0363100012153319",
+ "brief": "scripts/landmarks/da-costakade-builder.ts",
+ "signature": [
+  "street-gables",
+  "hoist-hoods",
+  "white-cornices",
+  "round-headed-windows",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 261,
+   "lengthM": 40.7,
+   "centre": [
+    4.8723585,
+    52.3700504
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00977",
+   "capturedAt": "2025-07-03T11:33:32Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed brick attic fronts",
+     "approxSizeM": [
+      2.2,
+      3.4
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "hoist-hoods",
+     "kind": "other",
+     "where": "boarded hoods leaning out over the hoist",
+     "approxSizeM": [
+      2.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white cornices on rows of blocks",
+     "approxSizeM": [
+      5.8,
+      0.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "round-headed-windows",
+     "kind": "other",
+     "where": "round-headed windows, broad ones in three lights",
+     "approxSizeM": [
+      2.8,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00977",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

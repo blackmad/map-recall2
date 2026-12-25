@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, worstSpots } from './groundSurvey';
 import { encodeLine } from './parks';
-import { judgeCounters, type Counters } from '../../../scripts/own-ground/ground-survey';
+import { judgeCounters, shardOf, type Counters } from '../../../scripts/own-ground/ground-survey';
 
 type V = [number, number];
 const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
@@ -72,6 +72,20 @@ test('layers level within 2 cm go by draw rank, and levels over 1 m apart do not
   assert.equal(judge(r, survey([]), drawn({ lawn: quad(all, 3), asphalt: quad(all, 0) }), flat).m2.cut, 0);
 });
 
+test('a surveyed verge clear above a deck\'s hidden top is no crossing; a bank through the top is', () => {
+  const verge = survey([{ c: 'verge', k: 'grass', h: 1, b: all }]), cut = (s: typeof verge, w: number, e = w) => judge(r, s, drawn({ deckTop: quad(all, 0), lawn: quad(all, w, e) }), flat).m2.cut;
+  assert.equal(cut(verge, 0.14), 0);
+  assert.ok(cut(verge, -0.4, 0.4) > 740, 'the whole bank above the top counts, not only where it is within 10 cm');
+  assert.equal(cut(verge, -7.9, 8.1), 80, 'a steep bank too: the nearest sample is 20 cm above the top, and counts');
+  assert.ok(cut(verge, 0, 0.3) > 1400, 'and one that only comes down to it');
+  assert.equal(cut(verge, 0.05), 1600, 'nearer than a verge is drawn');
+  assert.equal(cut(verge, 0.4), 1600, 'over STREET_OVER_TOP_M it is another level');
+  assert.equal(cut(survey([{ c: 'carriage', k: 'asphalt', h: 1, b: all }]), 0.14), 1600, 'grass over a surveyed road');
+  assert.equal(cut(survey([]), 0.14), 1600, 'grass the survey does not know');
+  const meadow = surveyRaster({ key: '0_0', waterAround: [], openGroundAround: [{ version: 1, key: '0_0', areas: [{ id: 'a', k: 'meadow', r: [encodeLine(all)] }] }] } as never, r);
+  assert.equal(cut(meadow, 0.14), 1600, 'open ground over a deck is no verge of the road');
+});
+
 test('a track bed on surveyed gravel is right, on a road it is not', () => {
   const on = (k: string) => judge(r, survey([{ c: 'carriage', k, b: all }]), drawn({ [k]: quad(all, 0), ballast: quad(all, 0.2) }), flat).m2;
   assert.deepEqual([on('gravel').mismatch, on('gravel').cut], [0, 0]); assert.deepEqual([on('asphalt').mismatch, on('asphalt').cut], [1600, 1600]);
@@ -94,11 +108,38 @@ test('paving on what the photo shows as grass, a bare tree and a lone green pixe
 });
 
 test('a ceiling only falls', () => {
-  const c = (o: Partial<Counters>): Counters => ({ mismatch: 100, deckless: 0, steep: 50, cut: 20, blocked: 1, ...o });
+  const c = (o: Partial<Counters>): Counters => ({ mismatch: 100, deckless: 0, steep: 50, cut: 20, blocked: 1, hole: 0, gap: 30, hanging: 0, shard: 9, raised: 0, verge: 0, needle: 3, red: 0, ...o });
   const known = { panel: [], cells: { '0_0': c({}) } };
   assert.deepEqual(judgeCounters([{ key: '0_0', counters: c({ mismatch: 102 }) }], known).fails, []);
   const { fails, lower, next } = judgeCounters([{ key: '0_0', counters: c({ steep: 40, cut: 30, blocked: 2 }) }], known);
   assert.equal(fails.length, 2); assert.match(fails[0], /cut: 30, ceiling 20/); assert.match(fails[1], /blocked: 2/); assert.equal(lower.length, 1);
   assert.deepEqual(next['0_0'], c({ steep: 40 }));
+  assert.match(judgeCounters([{ key: '0_0', counters: c({ needle: 4, gap: 31 }) }], known).fails.join(), /^0_0 needle: 4, ceiling 3$/);
   assert.match(judgeCounters([{ key: '1_0', counters: c({}) }], known).fails[0], /no ceiling/);
+});
+
+test('a bike strip that is plain on the street is right in asphalt, any other cycle path is not', () => {
+  const road = { version: 2, key: '0_0', surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: [encodeLine(box(0, 0, 40, 10))] }, { k: 'cycle', c: 'cycle', h: 0, r: [encodeLine(box(0, 10, 40, 12))] }], kerbs: [], coverWays: [] };
+  const seen = (name: string) => surveyRaster({
+    key: '0_0', waterAround: [], roadsAround: [road], project: (p: V) => p, osmAround: [],
+    osm: { ways: [{ id: 1, tags: { highway: 'tertiary', name, 'cycleway:left': 'lane' }, g: [[0, 5], [40, 5]] }], areas: [] },
+  } as never, r);
+  const grey = drawn({ asphalt: quad(all, 0) });
+  assert.equal(judge(r, seen('Distelweg'), grey, flat).pairs['cycle>road'], undefined);
+  assert.ok(judge(r, seen('Kinkerstraat'), grey, flat).pairs['cycle>road']! > 0);
+});
+
+test('a bridge the neighbour cell draws hides the slope under it; level with the street it changes nothing', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }]), layers = { asphalt: quad(all, 0, 12) };
+  const judged = (decks: object[]) => judge(r, s, drawnRaster({ layers, mask: null } as never, r, decks as never), flat).m2;
+  const open = judged([]), under = judged([quad(box(0, 10, 40, 20), 16)]);
+  assert.ok(open.steep > 1000); assert.ok(under.steep <= open.steep - 300 && under.steep >= open.steep - 500, `${open.steep} -> ${under.steep}`);
+  assert.equal(under.mismatch, 0, 'the street under it is still drawn');
+  assert.deepEqual(judged([quad(box(0, 10, 40, 20), 0, 12)]), open);
+});
+
+test('the shards of a city run hold every cell once', () => {
+  const cells = Array.from({ length: 291 }, (_, i) => i);
+  assert.deepEqual(['1/3', '2/3', '3/3'].flatMap(p => shardOf(cells, p)), cells);
+  assert.throws(() => shardOf(cells, '0/3'));
 });

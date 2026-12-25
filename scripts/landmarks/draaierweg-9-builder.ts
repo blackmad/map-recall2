@@ -50,7 +50,9 @@ export function buildDraaierweg9(b: BuildingTools, decal: Decal) {
   ribs(b, C, 0.1, C.len - 0.1, false); for (const t of [10, 29.8, 40]) slab(b, C.f, t, LOW, 0.16, TOP - LOW - 0.25, 0.14, DARK);
   // the dark end with the brick annex
   board(b, decal, D, 5.5, 11.4, 3.2, 6); for (const y of [2, 4, 5.9]) ledgeStrip(b, D.f, 6.2, y, 12.2, 0.05, 0.04, DARK); for (const t of [2.4, 4.8, 7.2, 9.6, 12.2]) slab(b, D.f, t, LOW, 0.05, TOP - LOW - 0.25, 0.04, DARK);
-  box(b, D, 12.4, D.len, 0.02, 0.5, LOW, 4.9, BRICK); box(b, D, 12.35, D.len, 0.02, 0.62, 4.9, 5.75, WHITE, ROOFING); slab(b, D.f, 13.6, LOW, 0.12, 5.2, 0.1, STEEL, 0.5); slab(b, D.f, 20.6, 0, 1.05, 2.2, 0.05, DARK, 0.5); ledgeStrip(b, D.f, 16.5, 3.2, 4, 0.9, 0.06, 'glass', 0.5);
+  // the brick annex round its high window, the glass 12 cm in
+  for (const [t0, t1, y0, y1] of [[12.4, 14.5, LOW, 4.9], [18.5, D.len, LOW, 4.9], [14.5, 18.5, LOW, 3.2], [14.5, 18.5, 4.1, 4.9]]) box(b, D, t0, t1, 0.02, 0.5, y0, y1, BRICK);
+  box(b, D, 12.35, D.len, 0.02, 0.62, 4.9, 5.75, WHITE, ROOFING); slab(b, D.f, 13.6, LOW, 0.12, 5.2, 0.1, STEEL, 0.5); slab(b, D.f, 20.6, 0, 1.05, 2.2, 0.05, DARK, 0.5); ledgeStrip(b, D.f, 16.5, 3.2, 4, 0.9, 0.06, 'glass', 0.32);
   for (const i of [4, 5, 6, 7, 8]) ribs(b, F[i], 0.1, F[i].len - 0.1, false);
   opening(b, F[8], 30, 0.05, 1, 2.2, {depth: 0.12, edge: 0.06, frame: WHITE, back: STEEL}); opening(b, F[5], 8, 0.05, 1, 2.2, {depth: 0.12, edge: 0.06, frame: WHITE, back: STEEL});
   for (const f of F) box(b, f, 0, f.len, -0.2, 0.08, TOP - 0.2, TOP + 0.08, STEEL); capUp(b, RING, TOP, ROOFING);

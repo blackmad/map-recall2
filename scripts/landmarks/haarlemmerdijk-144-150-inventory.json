@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-144-150",
+ "pand": "0363100012171351",
+ "brief": "scripts/landmarks/haarlemmerdijk-144-150-brief.md",
+ "signature": [
+  "h146-ornament",
+  "h144-gable",
+  "h150-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 7.7,
+   "centre": [
+    4.88565,
+    52.3838615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 7.6,
+   "centre": [
+    4.8854445,
+    52.383721
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00596",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h146-ornament",
+     "kind": "other",
+     "where": "146: red-brown brick with stone bands, carved pediments over the first floor windows and a carved cornice on brackets",
+     "approxSizeM": [
+      4.2,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00596",
+     "how": "entablature, poly"
+    },
+    {
+     "id": "h144-gable",
+     "kind": "other",
+     "where": "144: cut-off gable with a three-part loft window and a white hoist box",
+     "approxSizeM": [
+      4.3,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00596",
+     "how": "gableFace"
+    },
+    {
+     "id": "h150-attic",
+     "kind": "other",
+     "where": "148-150: red and grey fronts of 1997 with a white attic under metal ribs",
+     "approxSizeM": [
+      7.6,
+      13.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00596",
+     "how": "longBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

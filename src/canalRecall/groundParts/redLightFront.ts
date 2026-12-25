@@ -40,6 +40,8 @@ export interface RedLightFront {
 
 export const RED_LIGHT_LOOK = {
   doorM: 1.15, headM: 2.7, transomShare: 0.8, kickM: 0.55, postM: 0.13, barM: 0.08, frameOutM: 0.06,
+  /** A shop front stands this far off the bare wall it covers (the kit's sink brings its own plate). */
+  offWallM: 0.02,
   tubeM: 0.07, tubeGapM: 0.1, tubeOutM: 0.08, tubeInsetM: 0.06,
   frameHex: '#d9d1b8', kickHex: '#1d1a17', curtainHex: '#7a1e22', foldHex: '#5a1218', roomHex: '#1a0e10', transomHex: '#3a1a1c',
   tubeHex: '#ff2a3a',

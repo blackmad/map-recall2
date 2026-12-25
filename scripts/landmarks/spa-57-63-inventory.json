@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-57-63",
+ "pand": "0363100012153837",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "patterned-arches",
+  "white-cornices",
+  "street-gables",
+  "white-attic",
+  "slit-windows",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 64,
+   "lengthM": 25.3,
+   "centre": [
+    4.8792848,
+    52.3893492
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00162",
+   "capturedAt": "2025-09-29T07:31:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "patterned-arches",
+     "kind": "other",
+     "where": "yellow brick arches over the windows of no. 57",
+     "approxSizeM": [
+      1.4,
+      0.4
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed timber gables with white boards and brackets",
+     "approxSizeM": [
+      3.8,
+      3.0
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-attic",
+     "kind": "other",
+     "where": "white attic of six windows under a wide flat roof",
+     "approxSizeM": [
+      11.3,
+      2.4
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "slit-windows",
+     "kind": "other",
+     "where": "three tall slits a floor at no. 63",
+     "approxSizeM": [
+      0.55,
+      2.7
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "2025_09_29_07_20_07_00162",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -104,3 +104,20 @@ test('twoSided draws a back face; ground fills below the horizon and hides behin
   assert.equal(px(img, 2, 0)[3], 0, 'top-left: sky');
   assert.notDeepEqual(px(img, 20, 22), [10, 200, 10, 255], 'the wall hides the ground behind it');
 });
+
+test('perspective depth: a band 5 cm proud of a long wall split in two shows along its whole length', () => {
+  // A 30 m wall in two halves (tint red) behind one 30 m band (green), seen from 8 m at a slant.
+  const wall = (x0: number, x1: number, y: number, z0: number, z1: number) => [x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1];
+  const quads = [wall(0, 15, 0, 0, 6), wall(15, 30, 0, 0, 6), wall(0, 30, -0.05, 2.5, 3.5)], n = quads.length * 4;
+  const rgba = [[255, 0, 0], [255, 0, 0], [0, 255, 0]];
+  const mesh: RasterMesh = {
+    positions: new Float32Array(quads.flat()), uvs: new Float32Array(n * 2), layers: new Uint8Array(n),
+    tints: new Uint8Array(rgba.flatMap(c => Array.from({ length: 4 }, () => [...c, 255]).flat())), accents: new Uint8Array(n * 4).fill(255),
+    indices: new Uint32Array(quads.flatMap((_, q) => [0, 1, 2, 0, 2, 3].map(i => q * 4 + i))),
+  };
+  const one: RasterAtlas = { colour: new Uint8Array([255, 255, 255, 255]), mask: new Uint8Array([255, 0]), size: 1, total: 1 };
+  const img = rasterise(mesh, one, { kind: 'perspective', eye: [4, -8, 3], target: [14, 0, 3], fovDeg: 70, width: 120, height: 60 }, { supersample: 1 });
+  let band = 0;
+  for (let x = 0; x < img.width; x++) { const [r, g] = px(img, x, 30); if (g > 200 || r > 200) { assert.ok(g > 200, `column ${x} shows the wall`); band++; } }
+  assert.ok(band > 60);
+});

@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-139",
+ "pand": "0363100012173484",
+ "brief": "scripts/landmarks/haarlemmerdijk-139-brief.md",
+ "signature": [
+  "cornice",
+  "french"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 5.7,
+   "centre": [
+    4.8852815,
+    52.38367
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00278",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep white cornice over dark grey brick",
+     "approxSizeM": [
+      5.7,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00597",
+     "how": "entablature"
+    },
+    {
+     "id": "french",
+     "kind": "other",
+     "where": "three french windows with iron rails over cream panels",
+     "approxSizeM": [
+      4.7,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00597",
+     "how": "ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 5.4,
+   "centre": [
+    4.8851155,
+    52.383556
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

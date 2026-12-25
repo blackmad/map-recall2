@@ -13,7 +13,7 @@ import { compose } from '../../src/canalRecall/blockBuilding/compose.ts';
 import { loadSpec, shaper, writeGlb } from './build.ts';
 import { readGlb } from '../landmarks/infer-material-slots.ts';
 
-const ID = 'haparandaweg-746-786';
+const ID = 'haparandaweg-65';
 
 test('slotTags tag only the named materials, leave the geometry and the untagged materials alone, and are opt-in', async () => {
   const { spec, set } = loadSpec(ID);
@@ -25,8 +25,9 @@ test('slotTags tag only the named materials, leave the geometry and the untagged
   const installed = fs.readFileSync(`public/canal-drive/models/${ID}.glb`);
   const plain = fs.readFileSync(path.join(tmp, 'plain', 'model.min.glb')), tagged = fs.readFileSync(path.join(tmp, 'tagged', 'model.min.glb'));
   assert.ok(!spec.slotTags, 'the installed spec carries no tags yet');
-  assert.equal(Buffer.compare(plain, installed), 0, 'no tags: byte-identical to the installed GLB');
   const a = readGlb(plain), b = readGlb(tagged);
+  // The installed GLB has had its material slots inferred since (infer-material-slots.ts), so its JSON says more.
+  assert.equal(Buffer.compare(a.rest, readGlb(installed).rest), 0, 'no tags: the installed GLB\'s geometry, byte for byte');
   assert.equal(Buffer.compare(a.rest, b.rest), 0, 'binary chunk unchanged');
   const mats = (j: any) => j.materials as { name: string; extras?: Record<string, unknown>; pbrMetallicRoughness: unknown }[];
   for (const [ma, mb] of mats(a.json).map((m, i) => [m, mats(b.json)[i]] as const)) {

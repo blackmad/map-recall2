@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import proj4 from 'proj4';
 import sharp from 'sharp';
+import { withLooks } from '../../src/canalRecall/houseboatLook.ts';
 import { houseboatGeometry, type Houseboat } from '../../src/canalRecall/houseboats.ts';
 import { rasteriseScene, srgbDecode, type RasterScene } from '../../src/canalRecall/glbRaster/raster.ts';
 import { GAME_RIG } from '../../src/canalRecall/glbRaster/look.ts';
@@ -22,13 +23,14 @@ export const SITES: Record<string, { at: [number, number]; half: number; note: s
   prinsengracht: { at: [4.88268, 52.36930], half: 55, note: 'Prinsengracht south of the Houseboat Museum: arks and barges', focus: 'w266659815' },
   'barge-row': { at: [4.96500, 52.38190], half: 55, note: 'Zeeburg, Nieuwe Vaart: a row of converted barges (woonschepen)', focus: 'w280843674' },
   museumhaven: { at: [4.91270, 52.37330], half: 90, note: 'Museumhaven, Oosterdok between NEMO and the Scheepvaartmuseum' },
+  singelgracht: { at: [4.8932, 52.35828], half: 45, note: 'Singelgracht at the Weteringschans (note 57ac4371): "boats look a bit ... flat? heavy?"', focus: 'w268458989' },
   storeys: { at: [4.84815, 52.34165], half: 40, note: 'G7: arks whose AHN cabin top reads two storeys (w276997922, w276997937)' },
 };
 
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const tag = args[0] ?? 'now', only = args[1]?.split(',');
 const extractPath = process.argv.find(a => a.startsWith('--extract='))?.slice(10) ?? 'public/data/extracts/amsterdam/houseboats.json';
-const { boats }: { boats: Houseboat[] } = JSON.parse(fs.readFileSync(extractPath, 'utf8'));
+const boats: Houseboat[] = withLooks(JSON.parse(fs.readFileSync(extractPath, 'utf8')).boats, JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/houseboat-looks.json', 'utf8')));
 const OUT = process.argv.find(a => a.startsWith('--out='))?.slice(6).replace(/\/$/, '') ?? 'artifacts/houseboat-kinds/sites';
 const PHOTOS = 'artifacts/houseboat-kinds/sites';
 const tier = (process.argv.find(a => a.startsWith('--tier='))?.slice(7) ?? 'far') as 'far' | 'near';

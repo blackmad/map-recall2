@@ -7,7 +7,7 @@ question, and the map keeps the name to itself until you answer.
 Play it at **[rideamsterdam.nl](https://rideamsterdam.nl)**. It's free, runs
 in the browser on desktop or phone, and needs no account.
 
-![Riding along a canal in Ride Amsterdam](public/canal-drive/assets/landing/ride-desktop.webp)
+![Riding along a canal in Ride Amsterdam](public/canal-drive/assets/landing/hero-desktop.webp)
 
 ## What's in it
 
@@ -26,7 +26,7 @@ in the browser on desktop or phone, and needs no account.
 - **Progress** (`/progress`): what you know, synced across devices if you
   sign in.
 
-![Answering a street-name question](public/canal-drive/assets/landing/question-desktop.webp)
+![Answering a street-name question](public/canal-drive/assets/landing/question.webp)
 
 ## Built from open data only
 
@@ -40,8 +40,10 @@ in the browser on desktop or phone, and needs no account.
 | Wikipedia / Wikidata / Wikimedia Commons | encyclopedia text and images |
 | OpenFreeMap / OpenMapTiles, Gemeente Amsterdam trees | basemap and street trees |
 
-No Google or Apple imagery, and no third-party meshes. Every model is
-original geometry in a flat-colour house style. The Amsterdam extracts are
+No Google or Apple imagery. Buildings, bridges and vehicles are original
+geometry in a flat-colour house style; small plants use Quaternius' Stylized
+Nature MegaKit (CC0). A few small free models by others (CC0 or CC BY) are
+listed on the credits page (`src/canalRecall/cityLife/models.ts`). The Amsterdam extracts are
 cached and versioned in `public/data/extracts/`, so the game doesn't depend on
 third-party APIs at runtime.
 

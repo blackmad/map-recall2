@@ -6,7 +6,7 @@ test('whats-new landing page shows counts, a drawn 3D card, and fits the viewpor
   await page.goto('/canal-drive/whats-new.html');
   await page.waitForFunction(() => (window as any).whatsNew?.ready === true, undefined, { timeout: 30_000 });
 
-  for (const key of ['landmarks', 'ordinary', 'tris', 'week']) {
+  for (const key of ['covered', 'landmarks', 'ordinary', 'rows', 'designs', 'fronts', 'tris', 'week']) {
     const text = (await page.locator(`[data-k="${key}"]`).textContent()) ?? '';
     expect(text, key).toMatch(/\d/);
   }
@@ -27,7 +27,7 @@ test('whats-new landing page shows counts, a drawn 3D card, and fits the viewpor
   });
   expect(painted).toBeGreaterThan(500);
 
-  await page.getByRole('button', { name: 'Ordinary' }).click();
+  await page.getByRole('button', { name: 'Ordinary', exact: true }).click();
   const kinds = await page.locator('#feed .badge').allTextContents();
   expect(kinds.every(k => k !== 'Landmark')).toBe(true);
   await page.getByRole('button', { name: 'All', exact: true }).click();
@@ -51,7 +51,7 @@ test('whats-new plan view: #plan deep link, ordered phases, In progress from cov
   await page.waitForFunction(() => (window as any).whatsNew?.ready === true, undefined, { timeout: 30_000 });
 
   await expect(page.locator('#plan-sec')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Plan' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Plan', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#feed article.card')).toHaveCount(0);
   await expect(page.locator('#changes-sec')).toBeHidden();
   await expect(page.locator('#plan-updated')).toHaveText(/^Updated \d{1,2} [A-Z][a-z]+ \d{4}$/);
@@ -88,7 +88,7 @@ test('whats-new plan view: #plan deep link, ordered phases, In progress from cov
   await expect(page.locator('#plan-sec')).toBeHidden();
   await expect(page.locator('#feed article.card').first()).toBeVisible();
   expect(new URL(page.url()).hash).toBe('');
-  await page.getByRole('button', { name: 'Plan' }).click();
+  await page.getByRole('button', { name: 'Plan', exact: true }).click();
   await expect(page.locator('#plan-sec')).toBeVisible();
   expect(new URL(page.url()).hash).toBe('#plan');
 });

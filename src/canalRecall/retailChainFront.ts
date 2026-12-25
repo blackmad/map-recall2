@@ -34,7 +34,8 @@ export type GoodsRead = 'grocery' | 'drugstore' | 'wine' | 'snack' | 'burger' | 
  *  on, `y0`/`y1` its band in metres over the pavement (clamped to the glass), `cover` its share of the pane's width. */
 export type ChainVinyl = {
   kind: VinylKind; hex: string; ink: string; panes: readonly number[]; y0: number; y1: number; cover: number;
-  /** `?vinylWords` (note 98e76cf2): the game letters `text` across the sheet in `ink`; absent, the plain sheet. */
+  /** `?vinylWords` (note 98e76cf2): the game letters `text` across the sheet in `ink`. Absent, the piece is on record but not
+   *  drawn: a sheet without its words or picture is a blank board on the glass (note 650f2ad0, "what are these white decals?"). */
   words?: true;
   /** What it shows: the chain's mark (Kruidvat's ring), a price poster, the word, a sticker tile. */
   mark: 'ring' | 'price' | 'word' | 'tile' | 'photo' | 'plain';
@@ -106,7 +107,8 @@ export const CHAIN_FRONTS: Readonly<Record<string, ChainFrontStyle>> = {
     fascia: { mount: 'flush', heightM: 0.55 },
     glazing: { riserM: 0.1, riserHex: '#2b2b2b', panes: 3, transom: false },
     door: { kind: 'sliding', side: 'start', widthM: 1.8 },
-    vinyl: [{ kind: 'band', hex: '#ffd200', ink: '#1d1d1b', panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: 'word', text: 'SUPERMARKT' }],
+    // A strip across one pane and a poster (Jumbo, Dirk) hid the shop behind them and looked stuck on (2026-12-25).
+    vinyl: [],
     interior: { light: 'bright', goods: 'grocery' },
     notes: 'Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.',
     source: { panos: ['recording_2025-07-03_03-29-47_02508', 'recording_2025-06-16_04-42-37_00912', 'recording_2025-07-03_06-23-16_01921'], pands: ['0363100012178236', '0363100012169023', '0363100012173580'] },
@@ -151,7 +153,7 @@ export const CHAIN_FRONTS: Readonly<Record<string, ChainFrontStyle>> = {
     fascia: { mount: 'flush', heightM: 0.55 },
     glazing: { riserM: 0.12, riserHex: '#2b2d31', panes: 3, transom: false },
     door: { kind: 'sliding', side: 'centre', widthM: 1.8 },
-    vinyl: [{ kind: 'poster', hex: W, ink: '#d7141a', panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: 'price', text: 'LAAGSTE PRIJS' }],
+    vinyl: [],
     interior: { light: 'bright', goods: 'grocery' },
     notes: 'The red band with white "Dirk van den Broek" flush over the opening, a red-framed glass entrance with sliding doors in the middle, price posters on the glass, a red DIRK flag (Bilderdijkstraat, Kinkerstraat).',
     source: { panos: ['recording_2025-06-18_07-44-47_01675', 'recording_2025-07-31_08-46-40_01984'], pands: ['0363100012140258', '0363100012156286'] },
@@ -182,8 +184,8 @@ export const CHAIN_FRONTS: Readonly<Record<string, ChainFrontStyle>> = {
     glazing: { riserM: 0.15, riserHex: '#e6e6e2', panes: 2, transom: true },
     door: { kind: 'swing', side: 'end', widthM: 1.0 },
     vinyl: [
-      { kind: 'sticker', hex: '#ffd200', ink: '#1e3c96', panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: 'plain', text: 'ATM' },
-      { kind: 'poster', hex: '#f4f4f2', ink: '#1e3c96', panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: 'tile', text: 'PASFOTO\'S' },
+      { kind: 'sticker', hex: '#ffd200', ink: '#1e3c96', panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: 'plain', text: 'ATM', words: true },
+      { kind: 'poster', hex: '#f4f4f2', ink: '#1e3c96', panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: 'tile', text: 'PASFOTO\'S', words: true },
     ],
     interior: { light: 'bright', goods: 'tobacco' },
     notes: 'White aluminium pui, the royal-blue Primera panel standing behind the upper glass, a yellow ATM and PostNL point in the window, stickers and posters on the lower glass, a bright shop of magazines and cards (Nieuwmarkt, Kinkerstraat).',

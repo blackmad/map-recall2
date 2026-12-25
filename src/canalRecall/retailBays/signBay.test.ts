@@ -33,6 +33,14 @@ test('a front with a sign slot letters the slot and not its own fascia; a quiet 
   assert.equal(lettered(quiet).length, 0);
 });
 
+test('a narrow fascia of an old shop front keeps its name (Haarlemmerdijk 136-142, 22 cm): the lettering takes the whole board', () => {
+  for (const h of [0.16, 0.22, 0.26, 0.3]) {
+    const main: SignSlot = { ...board, y0: 3, y1: 3 + h, outM: 0.12 }, ts = front({ word: 'DEKSELS', signBay: { main } }).filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 2.8));
+    assert.ok(ts.length > 0, `${h} m`);
+    assert.ok(ts.every(t => t.p.every(p => p[2] > 3 + h / 2 - 0.16 && p[2] < 3 + h / 2 + 0.16)), 'on its own fascia');
+  }
+});
+
 test('Volendam and Hoogstins (Kinkerstraat): a name the template\'s face cannot set in the slot falls back to the bold sans', () => {
   for (const [template, word] of [['fishmonger', 'VOLENDAM'], ['books', 'HOOGSTINS']] as const)
     assert.ok(front({ template, word, signBay: { main: board } }).some(t => t.layer !== undefined && out(t) > 2), word);
@@ -97,4 +105,12 @@ test('a unit\'s word and door go on the bay that may have a door, not on a wider
   const f = { template: 'etos', at: ll(40, 0), word: 'ETOS', units: [{ template: 'clothes', word: 'DECATHLON', chain: { fascia: '#fff', letters: '#000', word: 'Decathlon' }, s: [...ll(0, 0), ...ll(20, 0)] }] };
   const p = withBays(() => bayFronts([bay(0, 5, 0, { door: false }), bay(6, 10, 0), bay(11, 16.5, 0, { door: false })], f as never, origin)).map(q => [q.front.word, !!q.front.noDoor, (q.front.chain as { shop?: string }).shop]);
   assert.deepEqual(p, [[undefined, true, 'Decathlon'], ['DECATHLON', false, undefined], [undefined, true, 'Decathlon']]);
+});
+
+test('a bay\'s own glass: one wide pane, a lower crossbar, and the photo\'s frame colour over the chain\'s (Carl Denig, Coolblue 2026-12-25)', () => {
+  const plain = front({}), wide = front({ glass: { paneM: 10, headM: 2, frame: '#e8e6de', lights: '#2c3230' } });
+  assert.ok(wide.length < plain.length, 'fewer uprights');
+  assert.deepEqual(front({ glass: undefined }), plain, 'absent: the same front');
+  const hexes = new Set(wide.map(t => (t as unknown as { hex?: string }).hex));
+  assert.ok(hexes.has('#e8e6de') && hexes.has('#2c3230'), [...hexes].join(' '));
 });

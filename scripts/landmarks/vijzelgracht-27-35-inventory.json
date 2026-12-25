@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-27-35",
+ "pand": "0363100012168500",
+ "brief": "scripts/landmarks/vijzelgracht-27-35-brief.md",
+ "signature": [
+  "h27",
+  "h31",
+  "h33"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 8.1,
+   "centre": [
+    4.8918905,
+    52.3611855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-17",
+   "bearing": 17,
+   "lengthM": 3.2,
+   "centre": [
+    4.8916065,
+    52.361192
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00145",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h27",
+     "kind": "other",
+     "where": "27: yellow brick with a two-storey stone bay under wavy hoods, small-paned lights, wooden wine shop",
+     "approxSizeM": [
+      8.2,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "ribbon, faceWindow"
+    },
+    {
+     "id": "h31",
+     "kind": "other",
+     "where": "31: white front on a grey stone floor with one wide arch, pediment dormer",
+     "approxSizeM": [
+      8.1,
+      11.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "archBand, dormer"
+    },
+    {
+     "id": "h33",
+     "kind": "other",
+     "where": "33: four segment-headed sashes a floor between brick quoins, tall dormer on orange tiles",
+     "approxSizeM": [
+      8.1,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "ribbon, dormer"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

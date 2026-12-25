@@ -18,7 +18,8 @@
  * (reviewed against the orthophoto) are listed in scripts/data/passages/passage-overrides.json.
  * Streets the city's camera car drove through a building count too: scripts/data/passages/passage-seen.json.
  * Buildings a placed model hides (covers.json) are left
- * whole: the model draws them. Re-run --write after a full tile rebuild.
+ * whole: the model draws them. One that was cut before its model came gets its whole outline back, because checks and
+ * neighbours still read the hidden building's shape. Re-run --write after a full tile rebuild.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -72,6 +73,8 @@ if (!check && fs.existsSync(PBF)) {
 }
 
 if (check) {
+  const tileIds = new Map<string, Set<string>>();
+  const wholeIds = (key: string) => { if (!tileIds.has(key)) tileIds.set(key, new Set(fs.existsSync(tilePath('building-tiles', key)) ? readTile(tilePath('building-tiles', key)).features.map(f => String(f.properties.id)) : [])); return tileIds.get(key)!; };
   const pieces = (JSON.parse(fs.readFileSync(PIECES, 'utf8')) as { features: Feature[] }).features;
   const want = new Map<string, Set<string>>();
   for (const p of pieces) { const k = tileKey(tileFor(...centreOf(polygonsOf(p.geometry)), 14)); if (!want.has(k)) want.set(k, new Set()); want.get(k)!.add(String(p.properties.id)); }
@@ -81,6 +84,11 @@ if (check) {
     const features = readTile(tilePath(dir, key)).features, have = new Set(features.map(f => String(f.properties.id)));
     for (const id of ids) if (!have.has(id)) problems.push(`${dir}/${key}: ${id} missing`);
     for (const f of features) if (cut.has(String(f.properties.id))) problems.push(`${dir}/${key}: ${f.properties.id} still drawn whole over its passage`);
+  }
+  // A building that was cut once and is whole again must stand in the tiles.
+  if (fs.existsSync(ORIGINALS)) for (const f of (JSON.parse(fs.readFileSync(ORIGINALS, 'utf8')) as { features: Feature[] }).features) {
+    const id = String(f.properties.id), key = tileKey(tileFor(...centreOf(polygonsOf(f.geometry)), 14));
+    if (!cut.has(id) && !wholeIds(key).has(id)) problems.push(`building-tiles/${key}: ${id} is neither cut nor whole`);
   }
   // Named sites (2026-10-30): each building is cut, with a deck over its passage, at its measured height.
   const NAMED: { id: string; place: string; minTop: number; maxTop: number }[] = [
@@ -194,13 +202,18 @@ if (write) {
   const byTile = new Map<string, Feature[]>();
   for (const p of pieces) { const k = tileKey(tileFor(...centreOf(polygonsOf(p.geometry)), 14)); if (!byTile.has(k)) byTile.set(k, []); byTile.get(k)!.push(p); }
   const drop = cutIds;
-  fs.writeFileSync(ORIGINALS, `{"type":"FeatureCollection","features":[\n${[...originals.values()].filter(f => cutIds.has(String(f.properties.id))).map(f => JSON.stringify(f)).join(',\n')}\n]}\n`);
+  // Buildings an earlier run cut and this one leaves whole: their pieces go, so the outline must come back.
+  const whole = [...originals.values()].filter(f => !cutIds.has(String(f.properties.id)));
+  const wholeByTile = new Map<string, Feature[]>();
+  for (const f of whole) { const k = tileKey(tileFor(...centreOf(polygonsOf(f.geometry)), 14)); if (!wholeByTile.has(k)) wholeByTile.set(k, []); wholeByTile.get(k)!.push(f); }
+  fs.writeFileSync(ORIGINALS, `{"type":"FeatureCollection","features":[\n${[...originals.values()].map(f => JSON.stringify(f)).join(',\n')}\n]}\n`);
   for (const dir of ['building-tiles', 'bag-tiles']) {
     let delta = 0, tiles = 0;
     for (const key of index.tileList) {
       const file = tilePath(dir, key);
       if (!fs.existsSync(file)) continue;
-      const tile = readTile(file), adds = byTile.get(key) ?? [];
+      const tile = readTile(file), there = new Set(tile.features.map(f => String(f.properties.id)));
+      const adds = [...(byTile.get(key) ?? []), ...(wholeByTile.get(key) ?? []).filter(f => !there.has(String(f.properties.id)))];
       const kept = tile.features.filter(f => !drop.has(String(f.properties.id)) && !String(f.properties.id).startsWith('passage:'));
       if (kept.length === tile.features.length && !adds.length) continue;
       // building-tiles carries only the drawing keys; bag-tiles keeps the rest.

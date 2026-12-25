@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bay-lines-polsbroekstraat",
+ "sheet": "/tmp/blind3-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 has the dashed white parking bay lines seen in the photo; 1 is an unmarked brick plain (both miss the dark roadway and hedges)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "5ec5c931e96d1ff9de486f1a824e33b912dec58d",
+   "after": "f0fe9bac380a2a48699eb1ee6522e50b123ec6b9"
+  }
+ ],
+ "answer": "/tmp/blind3-key/answer.txt"
+}

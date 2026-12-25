@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-46-48",
+ "pand": "0363100012157768",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "brick-courses",
+  "stone-posts",
+  "white-cornices",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 96,
+   "lengthM": 11.8,
+   "centre": [
+    4.8903987,
+    52.3559175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_00935",
+   "capturedAt": "2025-09-29T09:36:01Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-courses",
+     "kind": "other",
+     "where": "brick courses over every storey",
+     "approxSizeM": [
+      5,
+      0.16
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00935",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-posts",
+     "kind": "other",
+     "where": "stone posts at both ends of the front",
+     "approxSizeM": [
+      0.4,
+      8
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00935",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00935",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers on the roof edge",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00935",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00935",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

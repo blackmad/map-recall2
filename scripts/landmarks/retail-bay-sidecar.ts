@@ -62,17 +62,21 @@ const segDist = (p: P2, a: number[], b: number[]) => {
  *  (a landmark footprint, kinkerstraat-89) `rings`: its one pand's outer ring and any courtyard holes, in the native frame. */
 export type Footprints = {bagId?: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; rings?: number[][][]; attributes?: Record<string, unknown>;
   /** A bespoke footprint (raadhuisstraat-galerij): its pand ids and each pand's native ring by id. */
-  pands?: string[]; pandNative?: Record<string, number[][]>};
+  pands?: string[]; pandNative?: Record<string, number[][]>;
+  /** A `*-prepare.ts` footprint (kalvertoren): its one pand and that pand's native ring. */
+  pand?: string; ring?: number[][]};
 
 /** The footprint rings in pand order (`nativeRings`, else the single pand's `nativeRing`, else the outer of its `rings`). */
 export const footprintRings = (fp: Footprints): number[][][] =>
   fp.pandNative && fp.pands ? fp.pands.map(id => fp.pandNative![id] ?? []) :
+  fp.pand && fp.ring ? [fp.ring] :
   fp.nativeRings ?? (fp.nativeRing ? [fp.nativeRing] : !fp.extraBagIds?.length && fp.rings?.length ? [fp.rings[0]] : []);
 
 /** The pand ids in `nativeRings` order: [bagId, ...extraBagIds] (checked against the attributes' order when present); a
  *  bespoke footprint's `pands`. */
 export function pandOrder(fp: Footprints): string[] {
   if (fp.pandNative && fp.pands) return fp.pands;
+  if (fp.pand && fp.ring) return [fp.pand];
   if (!fp.bagId) throw new Error('footprints: no bagId (and no pands/pandNative)');
   const ids = [fp.bagId, ...(fp.extraBagIds ?? [])];
   const rings = footprintRings(fp);
@@ -141,7 +145,7 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
   // cut order is wall-piece order: put each front's parts left to right (zoned walls' bays first, in cut order)
   const order = bays.map((bay, i) => ({bay, i})).sort((p, q) => (p.bay.front === null ? 0 : 1) - (q.bay.front === null ? 0 : 1)
     || (p.bay.front ?? '').localeCompare(q.bay.front ?? '') || (p.bay.front === null ? p.i - q.i : p.bay.s[0] - q.bay.s[0]));
-  const attributed = order.map(({bay}) => { const {pandId, near} = pandOfBay(fp, bay); return {...bay, pandId, near}; });
+  const attributed = order.map(({bay}) => { const {tenantPand, ...rest} = bay, {pandId, near} = tenantPand ? {pandId: tenantPand, near: undefined} : pandOfBay(fp, bay); return {...rest, pandId, near}; });
   const parts = joinBayParts(attributed);
   if (parts.length < bays.length) notes.push(`${bays.length} cut parts joined into ${parts.length} bays (shopfronts split by a wall piece's end)`);
   // a part under SLIVER_M that meets no neighbour (a 3DBAG jog between wall pieces) is no shopfront: its void stays lined
@@ -166,6 +170,7 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
       ...(bay.signs ? {signs: mapSignSlots(bay.signs, y => +y.toFixed(3))} : {}),
       ...(bay.setbackM ? {setbackM: bay.setbackM} : {}),
       ...(bay.pavementM ? {pavementM: bay.pavementM} : {}),
+      ...(bay.glass ? {glass: bay.glass} : {}),
       ...(bay.door === false ? {door: bay.door} : {}),
     };
   });

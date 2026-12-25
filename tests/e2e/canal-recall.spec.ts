@@ -1,3 +1,4 @@
+// no-draw: the one pixel read is of the 2D game canvas, so the gate runs this file with WebGL drawing off (pixelSpecs.ts).
 import { expect, Page, test } from '@playwright/test';
 import { openRoute } from './helpers';
 
@@ -381,7 +382,7 @@ test('a named bridge card says what the city bridge register records (Blauwbrug,
 test('neighborhood entry renders as a compact photo lower-third', async ({ page }, testInfo) => {
   await page.goto('/canal-drive/');
   await expect.poll(() => page.evaluate(() => Boolean(window.canalRecallGame))).toBe(true);
-  const cardMetrics = await page.evaluate(async () => {
+  await page.evaluate(async () => {
     const game = window.canalRecallGame;
     const image = new Image();
     image.src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300"><rect width="800" height="300" fill="#287a8c"/><circle cx="180" cy="90" r="70" fill="#f4c95d"/><path d="M0 250L170 130 300 230 470 80 800 250V300H0Z" fill="#315d45"/></svg>')}`;
@@ -390,30 +391,18 @@ test('neighborhood entry renders as a compact photo lower-third', async ({ page 
     game._neighborhoodNotice = { name: 'Jordaan', kind: 'neighborhood' };
     game._neighborhoodNoticeTimer = 4;
     game._render = () => undefined;
-    const canvas = document.querySelector<HTMLCanvasElement>('#gameCanvas');
-    if (!canvas) throw new Error('Canvas missing');
-    game.ctx.clearRect(0, 0, canvas.width, canvas.height);
+    game.state = 4;
     game._renderNeighborhoodNotice();
-    // The logical coordinate system is 1280×720 on desktop and the CSS viewport
-    // on a phone, and either way the backing store is scaled. getImageData uses
-    // backing pixels, unlike drawing APIs, so sample the logical card rectangle
-    // at that scale — and ask the live viewport where the card actually is,
-    // rather than assuming the desktop arrangement.
-    const backingScale = game.ctx.getTransform().a;
-    const card = window.CanalRecallUi.hudLayout({
-      viewport: game.viewport, tripWidth: 180,
-    }).postcard;
-    const pixels = game.ctx.getImageData(
-      Math.round(card.x * backingScale),
-      Math.round(card.y * backingScale),
-      Math.round(card.width * backingScale),
-      Math.round(card.height * backingScale)
-    ).data;
-    let opaque = 0;
-    for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 0) opaque++;
-    return { opaqueRatio: opaque / (pixels.length / 4) };
   });
-  expect(cardMetrics.opaqueRatio).toBeGreaterThan(0.8);
+  const card = page.locator('#notice-card.neighbourhood');
+  // Route setup covers the riding screen, so the card is in the page once setup is closed.
+  await page.evaluate(() => (window.canalRecallGame as unknown as { _overlay: { store: { setSetupOpen(open: boolean): void } } })._overlay.store.setSetupOpen(false));
+  await expect(card.locator('.street-sign-name')).toHaveText('Jordaan');
+  await expect(card.locator('.notice-photo')).toBeVisible();
+  const box = (await card.boundingBox())!, view = page.viewportSize()!;
+  expect(box.height, 'compact').toBeLessThan(180);
+  expect(box.y, 'in the lower third').toBeGreaterThan(view.height * 0.5);
+  expect(box.x + box.width).toBeLessThanOrEqual(view.width);
   await testInfo.attach(`neighborhood-postcard-${testInfo.project.name}.png`, {
     body: await page.locator('#gameCanvas').screenshot(),
     contentType: 'image/png',

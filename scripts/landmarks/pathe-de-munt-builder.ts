@@ -139,16 +139,12 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
  dotsOnPlane(bottomA,U0,10.8);dotsOnPlane(bottomB,10.8,SPLIT);
 
  // ---- Vertical PATHÉ blade sign on brackets in front of the south block.
- const SU0=16.0,SU1=17.4,SY0=6.1,SY1=22.6,SD0=-.85,SD1=-.5;
+ const SU0=16.0,SU1=17.4,SY0=6.1,SY1=22.6,SD0=-.9,SD1=-.5;
  fbox(SU0,SU1,SY0,SY1,SD0,SD1,'white','sign');
  for(const y of [6.6,11.5,16.4])fbox(SU0+.45,SU1-.45,y,y+.35,SD1,0,'frame','sign');
- const glyph:Record<string,string[]>={P:['11110','10001','10001','11110','10000','10000','10000'],A:['01110','10001','10001','11111','10001','10001','10001'],T:['11111','00100','00100','00100','00100','00100','00100'],H:['10001','10001','10001','11111','10001','10001','10001'],E:['11111','10000','10000','11110','10000','10000','11111']};
- const px=.22,step=1.95,letterHex='#e8a51c';let top=19.6;
- for(const ch of 'PATHE'){const rows=glyph[ch];const Ul=(SU0+SU1)/2-2.5*px;
-  for(let j=0;j<7;j++){let k=0;while(k<5){if(rows[j][k]!=='1'){k++;continue}let e=k;while(e<5&&rows[j][e]==='1')e++;
-   const y=top-(j+1)*px;fbox(Ul+k*px,Ul+e*px,y,y+px,SD0-.05,SD0,'gold','sign');k=e}}
-  if(ch==='E')fbox(Ul+2*px,Ul+4*px,top+.12,top+.12+px*.8,SD0-.05,SD0,'gold','sign'); // acute accent
-  top-=step}
+ // one crisp label a letter (they were 5x7 pixel boxes); the blade's street face looks out along -d
+ const px=.22,step=1.95,out=dirOf(0,0,-1);let top=19.6;
+ for(const ch of 'PATHÉ'){const p=P((SU0+SU1)/2,top-7*px,SD0-.04);b.sign(ch,p.x,p.y,p.z,px,'gold',SU1-SU0-.1,Math.atan2(out.x,out.z));top-=step}
  // Pathé rooster-and-oval logo at the foot of the blade: gold oval with a dark centre
  const oval=(rx:number,ry:number,d0:number,d1:number,c:Colour)=>{const g=new T.CylinderGeometry(1,1,d1-d0,14);g.rotateX(Math.PI/2);g.scale(rx,ry,1);g.translate((SU0+SU1)/2,7.3,(d0+d1)/2);
   const m=new T.Matrix4().makeBasis(dirOf(1,0,0),new T.Vector3(0,1,0),dirOf(0,0,1)).setPosition(P(0,0,0));g.applyMatrix4(m);const ix=g.index!.array;for(let i=0;i<ix.length;i+=3){const k=ix[i+1];ix[i+1]=ix[i+2];ix[i+2]=k}g.computeVertexNormals();b.add(role(g,'sign'),c)};

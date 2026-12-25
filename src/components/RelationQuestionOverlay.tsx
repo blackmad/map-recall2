@@ -68,11 +68,11 @@ export const RelationQuestionOverlay: React.FC<RelationQuestionOverlayProps> = (
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-0.5 sm:space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="enamel-chip px-2 py-0.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                  <span className="enamel-chip px-2 py-0.5 text-xs font-bold flex items-center gap-1">
                     <span className="text-[#8a4a18]">⇄</span>
                     <span>{t('quiz.twoPlaces')}</span>
                   </span>
-                  <span className="hidden sm:inline text-xs text-white/70 font-semibold uppercase tracking-wider">{t('quiz.bothHighlighted')}</span>
+                  <span className="hidden sm:inline text-xs text-white/70 font-semibold">{t('quiz.bothHighlighted')}</span>
                   <SeenBeforeChip label={seenBefore} />
                 </div>
                 <h1 className="enamel-brand text-base sm:text-xl text-white leading-snug">{question.prompt}</h1>

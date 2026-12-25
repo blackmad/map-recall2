@@ -7,7 +7,7 @@ import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, typ
 const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
-import {neckGable, type NeckGableSpec} from './neck-gable';
+import {scrollNeckGable} from './canal-gables';
 import {steppedGable} from '../../src/canalRecall/landmarks/steppedGable';
 import {bell, cells, cornice, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud,
   stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
@@ -82,7 +82,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const shells = houseShells(feet, raw0.surfacePand, rings, st(L.b15), houses);
   const partyWall = isParty(shells.party);
   // every bell, neck and stepped top stands on a level wall: the fronts squared to its foot
-  const tops: [string, number][] = [['b3', 9.3], ['b5', 11.0], ['b9', 12.4], ['b23', 8.4], ['b25', 8.2], ['b27', 11.5]];
+  const tops: [string, number][] = [['b3', 9.3], ['b5', 10.95], ['b9', 12.4], ['b23', 8.3], ['b25', 8.2], ['b27', 11.5]];
   let surfaces = shells.surfaces;
   for (const [k, top] of tops) {
     const run: FrontTop = {s0: -0.05, s1: L[k].L + 0.05, top, keepRoof: true};
@@ -93,8 +93,6 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const src = {...raw0, surfaces, surfacePand: surfPand};
 
   const hoist = (t: BuildingTools, F: FR, s: number, y: number) => drawHoistBeam(t, F, s, y, {c: C.white, reach: 0.8, out: 0.05, hood: {pitch: 40, half: 0.26}});
-  const neck = (t: BuildingTools, F: FR, g: Omit<NeckGableSpec, 'x0' | 'x1' | 'thick'>, wall: Col) =>
-    neckGable(t, proud(F.f), {x0: 0.05, x1: F.len - 0.05, thick: 0.35, ...g}, {wall: C.white, trim: C.white, neck: wall});
   const keystones = (t: BuildingTools, F: FR, wins: Win[], h = 0.4) => {
     for (const w of wins) slab(t, F.f, w.s, w.y[1] + 0.03, 0.24, h, 0.08, C.white, 0);
   };
@@ -125,9 +123,9 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
     at(2.1, 2.8, [0.4, 3.6], SHOP(3)), at(4.45, 1.0, [0.1, 3.6], DOOR(2.6)),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 3.9, 4.15, 0.1, C.wood);
-    neck(t, F, {axis: 2.75, neckHalf: 1.2, shoulderY: 10.75, clawTopY: 11.6, corniceY: 14.0, corniceH: 0.2, corniceHalf: 1.4, apexY: 14.8, crown: 'segment'}, C.brick);
-    faceWindow(t, F, 2.75, 11.0, 0.95, 1.2, 0.05, FD);
-    hoist(t, F, 2.75, 13.4);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.75, neckHalf: 1.2, shoulderY: 11.1, clawTopY: 13.4, corniceY: 13.95, corniceH: 0.22, corniceHalf: 1.4, apexY: 14.85, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.brick, stone: C.white, frame: C.frame, footY: 10.95, scroll: 0.42, wingTop: 0.24, crownHalf: 1.0, shell: true, ledge: true, lights: [{s: 2.75, w: 1.15, y: [11.15, 12.4], head: 'segment', cols: 2, sill: C.white}]});
+    hoist(t, F, 2.75, 13.3);
   });
 
   // ---- 7: three storeys under the white lijst, the wall anchors ------------------------------------------------------------------
@@ -225,14 +223,14 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   });
 
   // ---- 23: the small neck gable with its white palmette crown ---------------------------------------------------------------------------
-  const f23 = front('w01-215', L.b23, [[3.95, C.white], [99, C.dark2]], [
+  const f23 = front('w01-215', L.b23, [[3.95, C.white], [99, C.brick]], [
     ...cells([0.65, 2.03, 3.4], 0.95, [pair(4.2, 5.75), pair(6.35, 7.95)], SASH(2, 3)),
     at(0.75, 0.6, [0.1, 3.0], DOOR(2.4)), at(1.45, 0.65, [0.3, 3.4], SHOP(1)), at(2.95, 1.6, [0.3, 3.4], SHOP(2)),
   ], (t, F) => {
     for (const s of [0.1, 1.15, 2.05, F.len - 0.1]) slab(t, F.f, s, 0, 0.2, 3.7, 0.12, C.white, 0);
     cornice(t, F, 3.7, 3.95, 0.12, 0.2, C.white);
-    neck(t, F, {axis: 1.95, neckHalf: 0.9, shoulderY: 8.4, clawTopY: 9.1, corniceY: 10.0, corniceH: 0.2, corniceHalf: 1.05, apexY: 10.9, crown: 'segment'}, C.dark2);
-    faceWindow(t, F, 1.95, 8.3, 0.95, 0.95, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 1.95, neckHalf: 0.88, shoulderY: 8.4, clawTopY: 9.6, corniceY: 10.0, corniceH: 0.18, corniceHalf: 1.05, apexY: 10.55, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.brick, stone: C.white, frame: C.frame, footY: 8.3, scroll: 0.3, wingTop: 0.18, crownHalf: 0.85, tympanum: C.white, crest: {kind: 'palmette', h: 0.5}, ledge: true, lights: [{s: 1.95, w: 0.85, y: [8.42, 9.4], cols: 2, rows: 2, sill: C.white}]});
   });
 
   // ---- 25: the bell with its hood, the white pui and the blue door -------------------------------------------------------------------
@@ -275,12 +273,14 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   });
 
   // pand order: 15 3 5 7 9 11 13 17 19 21 23 25 27
+  // 23's front is brown brick; its hidden sides keep the dark brick, which 21's party wall covers
   const wallCol: Col[] = [C.brick, C.dark2, C.brick, C.light, C.light, C.brick, C.black, C.brick, C.light, C.light, C.dark2, C.dark2, C.red2];
   const fronts = [f3, f5, f7, f9, f11, f13, f15, f17, f19, f21, f23, f25, f27];
   const lines = Object.values(L);
   const slateEnds = gableEndsOn(lines, C.slate);
   const exposed = onFront(lines);
-  for (const F of fronts) for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true}));
+  // a window split at a neighbour's roof corner is one window, its bars whole
+  for (const F of fronts) { F.joinSplit = true; for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true})); }
   buildHandBlock(b, {
     src: src as never,
     fronts,

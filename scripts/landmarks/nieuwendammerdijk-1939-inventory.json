@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-1939",
+ "pand": "0363100012072726",
+ "brief": "scripts/landmarks/nieuwendammerdijk-1939-brief.md",
+ "signature": [
+  "round-doors",
+  "white-boxes",
+  "french-balcony",
+  "clock-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 11.9,
+   "centre": [
+    4.941807,
+    52.390771
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00623",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-299",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 8.3,
+   "centre": [
+    4.941892,
+    52.390725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00614",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-119",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-208",
+   "bearing": 208,
+   "lengthM": 7.6,
+   "centre": [
+    4.941814,
+    52.390708
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_01591",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-doors",
+     "kind": "other",
+     "where": "round-headed doors in orange and green",
+     "approxSizeM": [
+      0.95,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "openings under archHead"
+    },
+    {
+     "id": "white-boxes",
+     "kind": "other",
+     "where": "white window boxes with a lid on the ground floor",
+     "approxSizeM": [
+      2.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "french-balcony",
+     "kind": "other",
+     "where": "French balcony under a wide eave",
+     "approxSizeM": [
+      1.9,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "balcony()"
+    },
+    {
+     "id": "clock-gable",
+     "kind": "other",
+     "where": "green boarded clock gable with white edge boards and a carved top",
+     "approxSizeM": [
+      6.2,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_01591",
+     "how": "clock()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-28",
+   "bearing": 28,
+   "lengthM": 6,
+   "centre": [
+    4.941888,
+    52.3908055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

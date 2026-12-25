@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-172-180",
+ "pand": "0363100012172754",
+ "brief": "scripts/landmarks/haarlemmerdijk-172-180-brief.md",
+ "signature": [
+  "h180-gable",
+  "h178-bay",
+  "h172-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 7.8,
+   "centre": [
+    4.884856,
+    52.38424
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 4.1,
+   "centre": [
+    4.8847045,
+    52.3841385
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00582",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h180-gable",
+     "kind": "other",
+     "where": "180: tall pointed gable over a shallow bay of white three-light windows on three floors",
+     "approxSizeM": [
+      4.1,
+      19.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00582",
+     "how": "gableFace, cantedBayOn"
+    },
+    {
+     "id": "h178-bay",
+     "kind": "other",
+     "where": "178: white canted bay window with an iron balcony on top",
+     "approxSizeM": [
+      3.2,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00582",
+     "how": "cantedBayOn, ironRail"
+    },
+    {
+     "id": "h172-gable",
+     "kind": "other",
+     "where": "172: red brick with stone bands, arches with keys and a stepped gable with a hoist canopy",
+     "approxSizeM": [
+      4,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00582",
+     "how": "gableFace, archBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

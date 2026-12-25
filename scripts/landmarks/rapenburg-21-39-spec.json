@@ -1,0 +1,41 @@
+{
+ "id": "rapenburg-21-39",
+ "name": "Rapenburg 21-39",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 218,
+  "pitchDeg": 10
+ },
+ "bagYear": 1858,
+ "surveyedSource": "BAG pand 0363100012181302 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012181302 Rapenburg 21; 0363100012181300 Rapenburg 25; 0363100012181301 Rapenburg 27; 0363100012181295 Rapenburg 29; 0363100012181296 Rapenburg 31; 0363100012181297 Rapenburg 33; 0363100012181298 Rapenburg 35; 0363100012181299 Rapenburg 37; 0363100012181217 Rapenburg 39 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#4d3e36",
+  "pink": "#6b4e40",
+  "sandstone": "#75604f",
+  "red": "#6f4a3b",
+  "brick": "#8e2420",
+  "ochre": "#e2dac4",
+  "blue": "#5b6571",
+  "greyBrick": "#a39a88",
+  "green": "#1a2029"
+ },
+ "attribution": {
+  "title": "Rapenburg 21-39",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  128
+ ]
+}
