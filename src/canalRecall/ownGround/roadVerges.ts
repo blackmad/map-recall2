@@ -27,8 +27,12 @@ export const FLUSH_MAX_PAVEMENT = 0.25;
 /** A footway this near makes a place a town street (m, on a TOWN_CELL_DM grid). */
 export const TOWN_M = 15;
 const TOWN_CELL_DM = 50;
+/** A smaller piece of footway makes no town: the stairs and crossings of 6 to 10 m2 over the Uitdammerdijk kept the kerbs round the path on its top. */
+export const TOWN_FOOTWAY_MIN_M2 = 20;
 /** In town a verge smaller than this is a planted bed in the pavement or by a crossing, and keeps its kerb. */
 export const TOWN_VERGE_MIN_M2 = 150;
+/** A verge whose border with streets and footways is under this share of its border with cycle paths lies in the grass beside a path: no bed in the pavement, also in town. */
+export const BY_PATH_MAX = 0.05;
 /** A path is toothed when its outline turns this many times right round, and this often per 10 m: a drawn curve turns once or twice in all. */
 export const TOOTHED_TURNS = 12, TOOTHED_TURNS_10M = 1.8;
 /** What is left of a kerb run beside a removed stretch is drawn from this length (dm). */
@@ -110,19 +114,40 @@ export function flushVerges(cells: readonly RoadCell[]): { cells: RoadCell[]; st
     for (let t = 0; t < n; t++) if (f(Math.floor((p[0] + (q[0] - p[0]) * t / n) / TOWN_CELL_DM), Math.floor((p[1] + (q[1] - p[1]) * t / n) / TOWN_CELL_DM))) return true;
     return false;
   }));
-  for (const { s, rings } of polys) if (s.h === 0 && PAVEMENT.has(s.c)) along(rings, (i, j) => { town.add(cellKey(i, j)); return false; });
-  const inTown = (rings: readonly P[][]) => along(rings.slice(0, 1), (i, j) => { for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) if (town.has(cellKey(i + a, j + b))) return true; return false; });
   const areaM2 = (rings: readonly P[][]) => rings.reduce((sum, r, n) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1]; return sum + (n ? -1 : 1) * Math.abs(a) / 200; }, 0);
+  for (const { s, rings } of polys) if (s.h === 0 && PAVEMENT.has(s.c) && (s.p || areaM2(rings) >= TOWN_FOOTWAY_MIN_M2)) along(rings, (i, j) => { town.add(cellKey(i, j)); return false; });
+  const inTown = (rings: readonly P[][]) => along(rings.slice(0, 1), (i, j) => { for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) if (town.has(cellKey(i + a, j + b))) return true; return false; });
   const flush = new Uint8Array(polys.length);
   const stats: FlushStats = { verges: 0, flushVerges: 0, flushBeside: {}, toothedPaths: 0, kerbM: 0, kerbAfterM: 0, kerbOnFlushM: 0, stepM: 0 };
   /** The border with roads and with footways, and whether a flush polygon touches. */
   const border = (i: number) => {
-    let road = 0, pavement = 0, beside = false;
-    neighbours(i, (j, m) => { const c = polys[j].s.c; if (LOW.has(c)) road += m; else if (PAVEMENT.has(c)) pavement += m; if (flush[j]) beside = true; });
-    return { road, few: pavement < FLUSH_MAX_PAVEMENT * (road + pavement) || road + pavement === 0, beside };
+    let road = 0, street = 0, pavement = 0, beside = false;
+    neighbours(i, (j, m) => { const c = polys[j].s.c; if (LOW.has(c)) { road += m; if (c !== 'cycle') street += m; } else if (PAVEMENT.has(c)) pavement += m; if (flush[j]) beside = true; });
+    return { road, street, pavement, few: pavement < FLUSH_MAX_PAVEMENT * (road + pavement) || road + pavement === 0, beside };
   };
-  polys.forEach(({ s, rings }, i) => { if (s.c !== 'verge' || s.h !== 0) return; stats.verges++; if (s.p ? s.f === 1 : border(i).few && !(areaM2(rings) < TOWN_VERGE_MIN_M2 && inTown(rings))) { flush[i] = 1; stats.flushVerges++; } });
-  // A part of a cut polygon (overhangs.ts) keeps the verdict of the whole: alone, its piece of border says something else.
+  /** A verge cut at its cell's edge (overhangs.ts) with its other parts, which meet it there from another cell. */
+  const cellOf = (i: number) => { let c = 0; while (c + 1 < first.length && first[c + 1] <= i) c++; return c; };
+  const wholes = new Map<number, number[]>();
+  const wholeOf = (i: number): number[] => {
+    if (!polys[i].s.p) return [i];
+    if (!wholes.has(i)) {
+      const parts = [i];
+      for (const p of parts) neighbours(p, j => { if (polys[j].s.p && polys[j].s.c === 'verge' && !parts.includes(j) && cellOf(j) !== cellOf(p)) parts.push(j); });
+      for (const p of parts) wholes.set(p, parts);
+    }
+    return wholes.get(i)!;
+  };
+  /** Judged whole: a part alone has another border, and is always small. */
+  const liesFlush = (i: number) => {
+    const parts = wholeOf(i), sum = { road: 0, street: 0, pavement: 0 };
+    for (const p of parts) { const b = border(p); sum.road += b.road; sum.street += b.street; sum.pavement += b.pavement; }
+    const all = sum.road + sum.pavement;
+    if (all > 0 && sum.pavement >= FLUSH_MAX_PAVEMENT * all) return false;
+    const byPath = sum.road > 0 && sum.street + sum.pavement < BY_PATH_MAX * sum.road;
+    return byPath || parts.reduce((m, p) => m + areaM2(polys[p].rings), 0) >= TOWN_VERGE_MIN_M2 || !parts.some(p => inTown(polys[p].rings));
+  };
+  // A part once found flush stays so: its kerbs are gone.
+  polys.forEach(({ s }, i) => { if (s.c !== 'verge' || s.h !== 0) return; stats.verges++; if ((s.p && s.f === 1) || liesFlush(i)) { flush[i] = 1; stats.flushVerges++; } });
   // Decided on the verges alone (one step out, no chain), so the order of the polygons changes nothing.
   const beside: number[] = [];
   polys.forEach(({ s, rings }, i) => { if (!BESIDE.has(s.c) || s.h !== 0) return; if (s.p) { if (s.f) beside.push(i); return; } const b = border(i); if (b.few && b.beside && !inTown(rings)) beside.push(i); });
