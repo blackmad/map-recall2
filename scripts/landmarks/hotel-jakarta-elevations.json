@@ -1,8 +1,48 @@
 {
   "id": "hotel-jakarta",
-  "countedBy": "pending blind count",
+  "countedBy": "lane landmarks 2026-12-23, counted on straightened Gemeente Amsterdam panoramas (CC BY 4.0) before the model was drawn. The rooms step sideways from storey to storey (staggered); the glass prow has no rhythm of single windows and is left out.",
   "facades": [
-    {"name": "south (IJ quay: glazed plinth, loggia grid)", "bearing": 197.5, "photo": "artifacts/landmark-lanes/hotel-jakarta/ref-south.jpg"},
-    {"name": "north (entrance drum, copper wall, glazed prow)", "bearing": 347.5, "photo": "artifacts/landmark-lanes/hotel-jakarta/ref-north.jpg"}
+    {
+      "name": "north, low wing: four storeys of twelve rooms",
+      "bearing": 349.3,
+      "photo": "TMX7316010203-001667_pano_0000_001481",
+      "staggered": true,
+      "symmetric": false,
+      "heightM": [
+        7.5,
+        19.2
+      ],
+      "alongM": [
+        0,
+        42
+      ],
+      "rows": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "name": "east end: four rooms a storey beside the glazed stair",
+      "bearing": 79.4,
+      "photo": "TMX7316010203-001667_pano_0000_001416",
+      "staggered": true,
+      "symmetric": false,
+      "heightM": [
+        7.5,
+        19.2
+      ],
+      "alongM": [
+        5,
+        19.5
+      ],
+      "rows": [
+        4,
+        4,
+        4,
+        4
+      ]
+    }
   ]
 }

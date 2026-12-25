@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-87-89",
+ "pand": "0363100012171184",
+ "brief": "scripts/landmarks/kloveniersburgwal-87-89-brief.md",
+ "signature": [
+  "gable",
+  "windows",
+  "arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 28.1,
+   "centre": [
+    4.8979,
+    52.369095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-301",
+   "bearing": 301,
+   "lengthM": 6.8,
+   "centre": [
+    4.8975415,
+    52.3693095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03520",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "brick and stone gable with scrolls and a pair of round lights before a hipped roof",
+     "approxSizeM": [
+      6.8,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "gableFace, ribbon"
+    },
+    {
+     "id": "windows",
+     "kind": "other",
+     "where": "three great round-arched windows with stone tracery behind a balustrade",
+     "approxSizeM": [
+      9.3,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "at, ribbon"
+    },
+    {
+     "id": "arches",
+     "kind": "other",
+     "where": "three round arches with doors between banded piers under a sign with gilded letters",
+     "approxSizeM": [
+      11.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "archBand, letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-29",
+   "bearing": 29,
+   "lengthM": 5.1,
+   "centre": [
+    4.8981565,
+    52.369164
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-121",
+   "bearing": 121,
+   "lengthM": 3.9,
+   "centre": [
+    4.8982275,
+    52.36905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import {ledgeStrip, poly, slab} from './nearbar-kit';
 import {faceRetailBay} from './hand-block-kit';
 import {box} from './old-row-kit';
 import {eave} from './eave-kit';
-import {storeSign, type Decal, type StoreSign} from './store-sign-kit';
+import {boardSign, storeSign, type Decal, type StoreSign} from './store-sign-kit';
 
 /**
  * Gerrit van der Veenstraat 57: BAG pand 0363100012098993, 1996. The Albert Heijn block on the Beethovenstraat: red brick with yellow brick
@@ -69,8 +69,9 @@ function west(b: BuildingTools, decal: Decal) {
   for (const [p, q] of fronts) opening(b, M, (p + q) / 2 - N0, 3.28, q - p, 1.12, {depth: 0.18, edge: 0.06, frame: BLACK, back: BLACK, rows: 5, bar: 0.05});
   const shop = (k: number, front: string, paint: string, top = 2.92, door = true) => faceRetailBay(b, G, ...fronts[k], [0.06, top], {front, paint, signs: {}, ...(door ? {} : {door: false})});
   shop(0, 'vishandel', '#2c3130', 2.4); shop(1, 'alexanderhoeve', '#2c3a33'); shop(2, 'holland-and-barrett', '#2c3130'); shop(3, 'pearle', '#2c3130'); shop(4, 'etos', '#2c3130', 2.92, false); shop(5, 'etos', '#2c3130');
-  const board = (t: number, w: number, c: Col, key: StoreSign, hex: string, k: number, dy = 0) => { slab(b, WEST.f, t, 2.42, w, 0.5, 0.08, c, 0.01); storeSign(decal, key, hex, WEST.f, t, 2.68 + dy, w * k, 0.09, 0.03); };
-  board(4.65, 5.3, BLACK, 'centrale-vishandel', '#d9cfae', 0.72); board(11.3, 1.9, BLACK, 'alexanderhoeve', '#d9cfae', 0.8); board(18.5, 1.9, BLACK, 'holland-barrett', '#e9e6da', 0.86); board(25.9, 1.9, 'copper', 'pearle', '#f4f6f3', 0.55); board(38.1, 1.9, WHITE, 'etos', '#26282b', 0.42);
+  // the boards hang before the glass, their names clear of the canopy's underside at 3 m
+  const board = (t: number, w: number, c: Col, key: StoreSign, hex: string, k: number, [y0, y1]: Span = [2.36, 2.92]) => { slab(b, WEST.f, t, y0, w, y1 - y0, 0.13, c, 0.01); boardSign(decal, key, hex, WEST.f, t, [y0, y1], w * k, 0.14, 0.03); };
+  board(4.65, 5.3, BLACK, 'centrale-vishandel', '#d9cfae', 0.72); board(11.6, 1.9, BLACK, 'alexanderhoeve', '#e6dcb8', 0.86); board(18.8, 2.4, BLACK, 'holland-barrett', '#e9e6da', 0.9); board(25.9, 1.9, 'copper', 'pearle', '#f4f6f3', 0.5); board(38.1, 1.9, WHITE, 'etos', '#26282b', 0.38, [2.2, 2.92]);
   canopy(b, WEST, 1.6, 42.9, 1.45); for (const t of [15.1, 29.45]) pipe(b, WEST, t, HEAD, HIGH - 0.3, METAL); foot(b, WEST, 0, D, fronts);
 }
 
@@ -83,10 +84,10 @@ function north(b: BuildingTools, decal: Decal) {
   for (const y of [14.75, 17.4]) round(b, sub(NORTH, 0, 1, -0.25), 43, y);
   for (const t of [9.4, 13, 16.6, 23.9, 27.4, 31, 34.4, 39.5, 45]) slab(b, NORTH.f, t, 3.5, 0.62, 0.28, 0.05, BLACK);
   // the way into the car park, then the supermarket: glass, its two picture panels, the entrance
-  for (const t of [10.05, 12.95]) opening(b, G, g(t), 0, 2.8, 2.34, {depth: 0.35, edge: 0.08, frame: GREEN, back: GREEN, rows: 6, bar: 0.04}); slab(b, NORTH.f, 11.5, 2.42, 5.8, 0.5, 0.08, BLACK, 0.01); storeSign(decal, 'componisten-quartier', '#dfe3ea', NORTH.f, 11.5, 2.67, 4.6, 0.09, 0.03);
+  for (const t of [10.05, 12.95]) opening(b, G, g(t), 0, 2.8, 2.34, {depth: 0.35, edge: 0.08, frame: GREEN, back: GREEN, rows: 6, bar: 0.04}); slab(b, NORTH.f, 11.5, 2.4, 5.8, 0.5, 0.08, 'blue', 0.01); boardSign(decal, 'componisten-quartier', '#eef0f4', NORTH.f, 11.5, [2.4, 2.9], 4.6, 0.09, 0.03);
   const glass: Span[] = [[15.5, 21.9], [22.3, 26.6], [31.9, 35.9]]; for (const [p, q] of glass) faceRetailBay(b, G, g(p), g(q), [0.58, 2.9], {front: 'ah', paint: '#2c3130', signs: {}, door: false});
-  for (const [p, q, c] of [[26.8, 29.2, 'blue'], [29.5, 31.7, 'red']] as [number, number, Col][]) opening(b, G, g((p + q) / 2), 0.58, q - p, 2.32, {depth: 0.14, edge: 0.07, frame: BLACK, back: c}); storeSign(decal, 'ah', '#f2f6f8', NORTH.f, 28, 1.75, 1.35, -0.13, 0.03);
-  faceRetailBay(b, G, g(37.2), g(41.3), [0.06, 2.4], {front: 'ah', paint: '#2c3130', signs: {}}); slab(b, NORTH.f, 39.25, 2.42, 4.3, 0.5, 0.08, BLACK, 0.01); storeSign(decal, 'albert-heijn', '#7fc4e8', NORTH.f, 39.25, 2.67, 2.6, 0.09, 0.03);
+  for (const [p, q, c] of [[26.8, 29.2, 'blue'], [29.5, 31.7, 'red']] as [number, number, Col][]) opening(b, G, g((p + q) / 2), 0.58, q - p, 2.32, {depth: 0.14, edge: 0.07, frame: BLACK, back: c}); storeSign(decal, 'ah', '#f2f6f8', NORTH.f, 28, 1.25, 1.25, -0.13, 0.03);
+  faceRetailBay(b, G, g(37.2), g(41.3), [0.06, 2.4], {front: 'ah', paint: '#2c3130', signs: {}}); slab(b, NORTH.f, 39.25, 2.34, 4.3, 0.58, 0.13, BLACK, 0.01); boardSign(decal, 'albert-heijn', '#5bb8ea', NORTH.f, 39.55, [2.34, 2.92], 2.75, 0.14, 0.03); boardSign(decal, 'ah-tile', '#2a9fe0', NORTH.f, 37.75, [2.34, 2.92], 0.48, 0.14, 0.02); boardSign(decal, 'ah', '#ffffff', NORTH.f, 37.75, [2.34, 2.92], 0.28, 0.16, 0.01);
   // the fish shop's side window: a shallow room, so it stays clear of the one on the Beethovenstraat
   faceRetailBay(b, G, g(42.4), g(47.2), [0.58, 2.9], {front: 'vishandel', paint: '#2c3130', signs: {}, door: false, depth: 1.75});
   canopy(b, NORTH, 7, 47.5, 1.05); for (const [p, q] of [[15.5, 26.6], [31.9, 35.9], [42.4, 47.2]]) rail(b, NORTH, p, q, 0, 1.05, 0.35);

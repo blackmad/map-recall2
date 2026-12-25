@@ -64,6 +64,11 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012169338": {
+      "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
+      "heldAt": "2026-12-23",
+      "batch": "monument-rows-3"
+    },
     "ordinary-0363100012169539": {
       "heldAt": "2026-11-13",
       "reason": "Haarlemmerdijk 143: rejected by the user ('gable looks bad'); square frame after the plot fix: low bell cap where the photo has a tall neck gable with arched window and hoist beam; 2 bays / 2 flat rows vs 3 bays and an arched balcony storey",
@@ -86,6 +91,16 @@
       "heldAt": "2026-12-22",
       "batch": "monument-rows",
       "by": "monument-rows"
+    },
+    "ordinary-0363100012171186": {
+      "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
+      "heldAt": "2026-12-23",
+      "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012171187": {
+      "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
+      "heldAt": "2026-12-23",
+      "batch": "monument-rows-3"
     },
     "ordinary-0363100012171451": {
       "heldAt": "2026-11-13",
@@ -260,6 +275,11 @@
         "protrusion"
       ],
       "batch": "belt-20261113"
+    },
+    "ordinary-0363100012571643": {
+      "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
+      "heldAt": "2026-12-23",
+      "batch": "monument-rows-3"
     }
   }
 }

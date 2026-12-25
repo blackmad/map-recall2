@@ -1,0 +1,87 @@
+{
+ "id": "haparandaweg-dok",
+ "name": "Dok",
+ "heightMetres": 30.6,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2022,
+ "surveyedSource": "BAG pand 0363100012255140 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_09_32_34_00464 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012255140 Dok, Haparandaweg (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#8f4c42",
+  "sandstone": "#d5c6a6",
+  "ochre": "#e3d8bf",
+  "white": "#e8e1d1",
+  "concrete": "#b9b5ab",
+  "iron": "#8b8d8a",
+  "green": "#7d8557"
+ },
+ "attribution": {
+  "title": "Dok",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_09_32_34_00464/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  90,
+  270
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 0,
+   "corridor": [
+    [
+     12.23,
+     -22.5
+    ],
+    [
+     27.23,
+     -22.1
+    ],
+    [
+     27.03,
+     -10.0
+    ],
+    [
+     12.03,
+     -10.4
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panoramas 2025-09-29 and 2025-10-02: the road runs under the slab"
+  },
+  {
+   "axisBearing": 90,
+   "corridor": [
+    [
+     12.23,
+     -22.5
+    ],
+    [
+     27.23,
+     -22.1
+    ],
+    [
+     27.03,
+     -10.0
+    ],
+    [
+     12.03,
+     -10.4
+    ]
+   ],
+   "evidence": "the same road seen from the east end, where the wall of pand 0363100012247232 closes it; that wall belongs to the neighbour"
+  }
+ ]
+}

@@ -1,225 +1,118 @@
 {
-  "schemaVersion": 1,
-  "id": "haparandadam-2",
-  "pand": "0363100012248827",
-  "brief": "scripts/landmarks/haparandadam-2-brief.md",
-  "signature": [
-    "w01-132-window-shape-1",
-    "w01-132-balcony-ironwork-2",
-    "w02-133-window-shape-1"
-  ],
-  "walls": [
+ "schemaVersion": 1,
+ "id": "haparandadam-2",
+ "pand": "0363100012248827",
+ "brief": "scripts/landmarks/haparandadam-2-brief.md",
+ "signature": [
+  "stepped-crown",
+  "glass-boxes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 4.1,
+   "centre": [
+    4.880179,
+    52.395834
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00852",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 4.1,
+   "centre": [
+    4.8801335,
+    52.3958105
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00852",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-58",
+   "bearing": 58,
+   "lengthM": 4.1,
+   "centre": [
+    4.880114,
+    52.3959735
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00846",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
     {
-      "tag": "w01-132",
-      "bearing": 132,
-      "lengthM": 4.1,
-      "centre": [
-        4.880179,
-        52.395834
-      ],
-      "evidence": "photo",
-      "panoId": "2025_09_29_07_20_07_00852",
-      "capturedAt": "2025-09-29",
-      "checked": true,
-      "items": [
-        {
-          "id": "w01-132-window-shape-1",
-          "kind": "window-shape",
-          "description": "double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "where": "w01-132: double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "approxSizeM": [
-            4,
-            43
-          ],
-          "plan": "modelled",
-          "seenIn": "w01-132",
-          "crop": "w01-132.jpg"
-        },
-        {
-          "id": "w01-132-balcony-ironwork-2",
-          "kind": "balcony-ironwork",
-          "description": "curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "where": "w01-132: curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "approxSizeM": [
-            4,
-            3.2
-          ],
-          "plan": "modelled",
-          "seenIn": "w01-132",
-          "crop": "w01-132.jpg"
-        }
-      ]
+     "id": "stepped-crown",
+     "kind": "other",
+     "where": "top storey stepped back at all four corners",
+     "approxSizeM": [
+      24,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0000_000290",
+     "how": "cross-shaped buildMass"
     },
     {
-      "tag": "w02-133",
-      "bearing": 133,
-      "lengthM": 4.1,
-      "centre": [
-        4.8801335,
-        52.3958105
-      ],
-      "evidence": "photo",
-      "panoId": "2025_09_29_07_20_07_00852",
-      "capturedAt": "2025-09-29",
-      "checked": true,
-      "items": [
-        {
-          "id": "w02-133-window-shape-1",
-          "kind": "window-shape",
-          "description": "double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "where": "w02-133: double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "approxSizeM": [
-            4,
-            43
-          ],
-          "plan": "modelled",
-          "seenIn": "w02-133",
-          "crop": "w02-133.jpg"
-        },
-        {
-          "id": "w02-133-balcony-ironwork-2",
-          "kind": "balcony-ironwork",
-          "description": "curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "where": "w02-133: curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "approxSizeM": [
-            4,
-            3.2
-          ],
-          "plan": "modelled",
-          "seenIn": "w02-133",
-          "crop": "w02-133.jpg"
-        }
-      ]
-    },
-    {
-      "tag": "w03-58",
-      "bearing": 58,
-      "lengthM": 4.1,
-      "centre": [
-        4.880114,
-        52.3959735
-      ],
-      "evidence": "photo",
-      "panoId": "2025_09_29_07_20_07_00846",
-      "capturedAt": "2025-09-29",
-      "checked": true,
-      "items": [
-        {
-          "id": "w03-58-window-shape-1",
-          "kind": "window-shape",
-          "description": "double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "where": "w03-58: double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "approxSizeM": [
-            4,
-            43
-          ],
-          "plan": "modelled",
-          "seenIn": "w03-58",
-          "crop": "w03-58.jpg"
-        },
-        {
-          "id": "w03-58-balcony-ironwork-2",
-          "kind": "balcony-ironwork",
-          "description": "curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "where": "w03-58: curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "approxSizeM": [
-            4,
-            3.2
-          ],
-          "plan": "modelled",
-          "seenIn": "w03-58",
-          "crop": "w03-58.jpg"
-        }
-      ]
-    },
-    {
-      "tag": "w04-58",
-      "bearing": 58,
-      "lengthM": 4.1,
-      "centre": [
-        4.879922,
-        52.3961115
-      ],
-      "evidence": "photo",
-      "panoId": "2025_09_29_07_20_07_00842",
-      "capturedAt": "2025-09-29",
-      "checked": true,
-      "items": [
-        {
-          "id": "w04-58-window-shape-1",
-          "kind": "window-shape",
-          "description": "double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "where": "w04-58: double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "approxSizeM": [
-            4,
-            43
-          ],
-          "plan": "modelled",
-          "seenIn": "w04-58",
-          "crop": "w04-58.jpg"
-        },
-        {
-          "id": "w04-58-balcony-ironwork-2",
-          "kind": "balcony-ironwork",
-          "description": "curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "where": "w04-58: curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "approxSizeM": [
-            4,
-            3.2
-          ],
-          "plan": "modelled",
-          "seenIn": "w04-58",
-          "crop": "w04-58.jpg"
-        }
-      ]
-    },
-    {
-      "tag": "w05-42",
-      "bearing": 42,
-      "lengthM": 4,
-      "centre": [
-        4.880162,
-        52.395939
-      ],
-      "evidence": "photo",
-      "panoId": "2025_09_29_07_20_07_00847",
-      "capturedAt": "2025-09-29",
-      "checked": true,
-      "items": [
-        {
-          "id": "w05-42-window-shape-1",
-          "kind": "window-shape",
-          "description": "double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "where": "w05-42: double-height waterfront restaurant glazing between white stone plinth piers and eleven curved upper bronze-tiled loggia storeys",
-          "approxSizeM": [
-            4,
-            43
-          ],
-          "plan": "modelled",
-          "seenIn": "w05-42",
-          "crop": "w05-42.jpg"
-        },
-        {
-          "id": "w05-42-balcony-ironwork-2",
-          "kind": "balcony-ironwork",
-          "description": "curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "where": "w05-42: curved recessed glazed loggia balconies with continuous dark metallic bronze spandrel bands",
-          "approxSizeM": [
-            4,
-            3.2
-          ],
-          "plan": "modelled",
-          "seenIn": "w05-42",
-          "crop": "w05-42.jpg"
-        }
-      ]
+     "id": "glass-boxes",
+     "kind": "other",
+     "where": "windows standing out as glass boxes, floors in turn",
+     "approxSizeM": [
+      3.3,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0000_000290",
+     "how": "bay items"
     }
-  ],
-  "sources": [
-    {
-      "name": "Gemeente Amsterdam panoramas",
-      "url": "https://api.data.amsterdam.nl/panorama/",
-      "licence": "CC BY 4.0"
-    }
-  ]
+   ]
+  },
+  {
+   "tag": "w04-58",
+   "bearing": 58,
+   "lengthM": 4.1,
+   "centre": [
+    4.879922,
+    52.3961115
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00842",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-42",
+   "bearing": 42,
+   "lengthM": 4,
+   "centre": [
+    4.880162,
+    52.395939
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00847",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
 }

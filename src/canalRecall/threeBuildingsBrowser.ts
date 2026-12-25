@@ -104,7 +104,7 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitAll } from './roomKit/slots.js';
+import { roomKitAll, roomOwnerId } from './roomKit/slots.js';
 import { roomKitOn } from './roomKit/roomKitOn.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
@@ -3017,7 +3017,7 @@ export class ThreeBuildings {
       // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws (a hand-made building's bay: while its model does).
       this.roomKit = new RoomKitLayer(THREE, {
         base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
-        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
+        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; const own = roomOwnerId(id); return !entry || this.hidden.has(own) || entry.lift?.pending.has(own) ? undefined : entry.lift?.applied.get(own) ?? 0; },
       });
       this.roomKit.warm(renderer, camera);
     }

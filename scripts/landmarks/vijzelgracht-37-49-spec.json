@@ -1,0 +1,44 @@
+{
+ "id": "vijzelgracht-37-49",
+ "name": "Vijzelgracht 37-49",
+ "heightMetres": 15.6,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1800,
+ "surveyedSource": "BAG pand 0363100012175794 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012175794 Vijzelgracht 37; 0363100012175720 Vijzelgracht 39; 0363100012175480 Vijzelgracht 41; 0363100012175478 Vijzelgracht 43; 0363100012175796 Vijzelgracht 45; 0363100012175541 Vijzelgracht 47; 0363100012175483 Vijzelgracht 49 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5b4539",
+  "red": "#96603f",
+  "brick": "#a26b4c",
+  "pink": "#8d5a46",
+  "greyBrick": "#473a34",
+  "sandstone": "#c69f7c",
+  "ochre": "#e0dabb",
+  "gold": "#c9a13f",
+  "green": "#23262a",
+  "blue": "#7b2a26",
+  "copper": "#a85f3e"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 37-49",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  193,
+  13
+ ]
+}

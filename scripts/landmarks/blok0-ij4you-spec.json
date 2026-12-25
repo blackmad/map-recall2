@@ -1,0 +1,41 @@
+{
+ "id": "blok0-ij4you",
+ "name": "IJ4You",
+ "heightMetres": 28.8,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2015,
+ "surveyedSource": "BAG pand 0363100012242823 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00692 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012242823 IJ4You, Haparandaweg 650-706 (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#8c4a3e",
+  "stone": "#bdb7ab",
+  "concrete": "#d2cec4",
+  "white": "#ddd8ca",
+  "ochre": "#c9bda3",
+  "iron": "#8b8d8a",
+  "green": "#7d8557"
+ },
+ "attribution": {
+  "title": "IJ4You",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00692/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  230,
+  50
+ ]
+}

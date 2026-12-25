@@ -1,0 +1,225 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-250155",
+ "pand": "0363100012250155",
+ "brief": "scripts/landmarks/narva-250155-brief.md",
+ "signature": [
+  "narva-striped-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 33.2,
+   "centre": [
+    4.88066,
+    52.3928395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000885",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 27.4,
+   "centre": [
+    4.8805605,
+    52.3929525
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00074",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-striped-house",
+     "kind": "other",
+     "where": "the maroon house with white stripes over its whole height",
+     "approxSizeM": [
+      10,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00059",
+     "how": "striped() with zones"
+    }
+   ]
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 21.3,
+   "centre": [
+    4.880809,
+    52.393111
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00069",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-140",
+   "bearing": 140,
+   "lengthM": 20.9,
+   "centre": [
+    4.8809375,
+    52.3930155
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000879",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-141",
+   "bearing": 141,
+   "lengthM": 19.7,
+   "centre": [
+    4.881402,
+    52.393226
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000872",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-320",
+   "bearing": 320,
+   "lengthM": 16.2,
+   "centre": [
+    4.8811395,
+    52.393283
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00063",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-254",
+   "bearing": 254,
+   "lengthM": 15.2,
+   "centre": [
+    4.880315,
+    52.3927725
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000277_pano_0001_001467",
+   "capturedAt": "2017-04-24",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-50",
+   "bearing": 50,
+   "lengthM": 14.3,
+   "centre": [
+    4.8814845,
+    52.393377
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00018",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-140",
+   "bearing": 140,
+   "lengthM": 11.6,
+   "centre": [
+    4.881146,
+    52.3930915
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000877",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w10-320",
+   "bearing": 320,
+   "lengthM": 11.2,
+   "centre": [
+    4.8813535,
+    52.3933935
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00012",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w11-320",
+   "bearing": 320,
+   "lengthM": 10.9,
+   "centre": [
+    4.881012,
+    52.3931875
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00066",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w12-140",
+   "bearing": 140,
+   "lengthM": 9.2,
+   "centre": [
+    4.8803975,
+    52.392734
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000890",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w13-320",
+   "bearing": 320,
+   "lengthM": 8.9,
+   "centre": [
+    4.8803335,
+    52.392864
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00078",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

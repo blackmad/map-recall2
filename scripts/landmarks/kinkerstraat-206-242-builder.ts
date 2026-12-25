@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
-import {blockedHead, boxDormer, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
+import {blindCorner, blockedHead, boxDormer, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-206-242-footprints.json';
 
 /**
@@ -12,6 +12,7 @@ import source from './kinkerstraat-206-242-footprints.json';
  */
 const src = source as unknown as Src;
 const C = {
+  black: 'blue', // black-painted brick (material-slot-tags.ts)
   brick: 'brick', lightBrick: 'ochre', darkBrick: 'greyBrick',
   white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
@@ -50,7 +51,7 @@ PANDS.forEach(([s0, s1], i) => {
 const W01: Front = {
   tag: 'w01-158', a: A, b: B, n: N,
   segs: [
-    {s: [0, 4.15], bands: [[3.8, C.roof], [12.5, C.roof], [99, C.roof]], wins: W01_WINS},
+    {s: [0, 4.15], bands: [[3.8, C.black], [12.5, C.black], [99, C.roof]], wins: W01_WINS},
     {s: [4.15, 20.17], bands: [[3.8, C.roof], [12.6, C.brick], [99, C.brick]], wins: W01_WINS},
     {s: [20.17, 32.41], bands: [[3.8, C.roof], [13.5, C.darkBrick], [99, C.roof]], wins: W01_WINS},
     {s: [32.41, 40.61], bands: [[4.0, C.roof], [13.8, C.brick], [99, C.white]], wins: W01_WINS},
@@ -82,9 +83,10 @@ const W01: Front = {
 };
 
 export function buildKinkerstraat206_242(_w: number, _d: number, b: BuildingTools) {
+  const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
   buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 16.5,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
-    zoned: defaultRowZone(C.brick, C.frame, UPPER),
+    zoned: g => blindCorner(rowZone(g)!, g, {corner: A, axes: 3, blind: 2, upperYs: UPPER, panel: 'white'}),
   });
 }

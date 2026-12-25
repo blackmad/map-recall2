@@ -396,6 +396,11 @@ test('hallDoors: glazed square-headed hall doors in the listed ground bays, side
   assert.equal(arched.arch?.kind, 'round'); assert.equal(arched.mull, 2); assert.equal(arched.sill, HALL_DOOR.archedSill); assert.equal(arched.arch?.band?.slot, 's');
   // without hallDoors the ground row is untouched (default byte-identical)
   assert.equal(largeSystem('brick-bay-grid', fit as never).ground.cycle, undefined);
+  // wider than its bay, off its axis and in its own frame colour (Eendrachtstraat 10-24's round arches)
+  const wide = largeSystem('brick-bay-grid', {...fit, hallDoors: {bays: [2], arch: 'round', w: 1.5, at: 0.25, frameSlot: 'fd'}} as never).ground.cycle![2];
+  const item = wide.items![0][0];
+  assert.equal(wide.kind, 'items'); assert.ok(Math.abs(item.u[1] - item.u[0] - 1.5 * 1.94) < 0.01 && Math.abs((item.u[0] + item.u[1]) / 2 - 0.75 * 1.94) < 0.01);
+  assert.equal(item.win!.frame, 'fd'); assert.ok(item.v[1] <= 5.04);
   // validation
   const base = raw('amsterdams-lyceum'), w0 = {...base.walls[0], gateways: undefined};
   const v = (hd: unknown, extra: object = {}) => validateLargeIntent({...base, walls: [{...w0, hallDoors: hd, ...extra}, ...base.walls.slice(1)]});
@@ -405,6 +410,8 @@ test('hallDoors: glazed square-headed hall doors in the listed ground bays, side
   assert.throws(() => v({bays: [1], lights: 9}), /hallDoors.lights/);
   assert.throws(() => v({bays: [1], spare: 1}), /hallDoors.spare/);
   assert.throws(() => v({bays: [1]}, {entrance: true}), /hallDoors: not with/);
+  assert.ok(v({bays: [1], w: 1.8, at: -0.2, frame: '#4a545b'}));
+  assert.throws(() => v({bays: [1], w: 3}), /hallDoors.w/); assert.throws(() => v({bays: [1], at: 0.2}), /hallDoors.at/); assert.throws(() => v({bays: [1], frame: 'grey'}), /hallDoors.frame/);
 });
 
 test('groundClamp: De Hallen\'s sunken ramp is lifted to the ground, faces on the ground dropped; default unchanged', async () => {
@@ -1027,4 +1034,23 @@ test('windowPattern: per-bay window widths cycle across the bays, keep one pitch
   bad({windowPattern: [1.2]}, /windowPattern\[0\]/);
   bad({windowPattern: [0.8], system: 'ribbon-windows'}, /windowPattern: only/);
   bad({windowPattern: [0.8], hoist: {every: 2}}, /windowPattern: not with/);
+});
+
+test('one storey holds stacked loggias or balconies in some bays and per-bay windows in the rest; a shop band stands beside hall doors (Eendrachtstraat 10-24)', async () => {
+  const {largeSystem} = await import('../blockBuilding/systems.ts');
+  const house = raw('eendrachtstraat-gym');
+  assert.ok(validateLargeIntent(house));
+  const tall = structuredClone(house); tall.walls[0].groundPiers.h = 2;
+  assert.throws(() => validateLargeIntent(tall), /groundPiers.h/);
+  const g = structuredClone(house);
+  g.walls[0].bayWindows[0].pattern[4] = {w: 0.5}; // a window in a loggia bay
+  assert.throws(() => validateLargeIntent(g), /bayWindows\[0\].storeys: storey 1 is also/);
+  const b = structuredClone(house), w = b.walls[0];
+  delete w.loggias; w.ground = 'blank'; w.hallDoors = {bays: [3], arch: 'round'};
+  assert.throws(() => validateLargeIntent(b), /a ground ribbon not with/); // the band covers the door's bay
+  w.ribbonStoreys[0].bays = [0, 1, 2];
+  assert.ok(validateLargeIntent(b));
+  const slots = {frame: 'f', stone: 's', glass: 'g', door: 'd', curtain: 'c'};
+  const sys = largeSystem('brick-bay-grid', {pitchM: 2, lines: [0, 3, 6], ground: 'system', bays: 3, shape: {w: 0.5, h: 0.6, sillM: 0.5}, slots, balconyStoreys: [1], balconyBays: {bays: [1]}, bayWindows: [{storeys: [1], pattern: [{w: 0.8}, {w: 0}, {w: 0}]}]} as never);
+  assert.deepEqual(sys.rowOverrides!['1'].cycle!.map(r => r.kind), ['items', 'balcony', 'wall']);
 });

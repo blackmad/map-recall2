@@ -4,6 +4,8 @@
  "pand": "0363100012186770",
  "brief": "scripts/landmarks/flevoparkbad-brief.md",
  "signature": [
+  "roof-letters",
+  "entrance-canopy",
   "l-bath",
   "pyramid-roof-wings",
   "peuterbad",
@@ -48,7 +50,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7315120208-000064_pano_0001_000208",
-     "how": "3DBAG shell in brick, slate roof"
+     "how": "yellow brick front with its piers and lamps, light roof edge (masonry-front-kit)"
     },
     {
      "id": "chimney-stacks",
@@ -58,12 +60,9 @@
       0.4,
       1.2
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "TMX7315120208-000064_pano_0001_000208",
-     "skip": {
-      "reason": "too-small",
-      "note": "0.4 m flues behind the parapet"
-     }
+     "how": "two round flues"
     },
     {
      "id": "graffiti",
@@ -135,7 +134,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2024-09-16_09-29-57_02094",
-     "how": "3DBAG shell in brick"
+     "how": "yellow brick front with its piers and lamps, light roof edge (masonry-front-kit)"
     }
    ]
   },
@@ -173,9 +172,9 @@
       60,
       46
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "PDOK luchtfoto",
-     "how": "outline traced on the gridded orthophoto (BAG has only fragments); brick block to 3.0 m, 4.6 m pyramids 0.9 m high; the flat middle strip of the west wing left flat; pyramids in dark grey (the door slot keeps its tint; slate drew light blue-grey), pools2 lane"
+     "how": "white-painted wings with turquoise band and dark blue roof edge on the BAG lines, a pyramid roof per bay"
     },
     {
      "id": "peuterbad",
@@ -227,6 +226,42 @@
       "reason": "too-small",
       "note": "0.6 m blocks"
      }
+    },
+    {
+     "id": "entrance-canopy",
+     "kind": "canopy",
+     "where": "forecourt: open entrance between the wings, white posts, barred gates and two turnstiles",
+     "approxSizeM": [
+      11,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000746_pano_0001_003594",
+     "how": "open roof on posts with gates cut from bars"
+    },
+    {
+     "id": "roof-letters",
+     "kind": "sign",
+     "where": "on the entrance roof edge: FLEVOPARKBAD",
+     "approxSizeM": [
+      7,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00062",
+     "how": "solid stroke letters on a steel rack"
+    },
+    {
+     "id": "garage-doors",
+     "kind": "other",
+     "where": "east wing: three sectional doors; west side: three more, a red door and two windows",
+     "approxSizeM": [
+      3,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00062",
+     "how": "cut openings"
     }
    ]
   }

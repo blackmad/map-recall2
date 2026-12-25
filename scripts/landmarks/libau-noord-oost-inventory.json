@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "libau-noord-oost",
+ "pand": "0363100012570386",
+ "brief": "scripts/landmarks/libau-noord-oost-brief.md",
+ "signature": [
+  "libau-stones",
+  "libau-corner-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 44.7,
+   "centre": [
+    4.883644,
+    52.3932484
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000131",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "libau-stones",
+     "kind": "other",
+     "where": "upright cream stones between the storeys under a cream cornice",
+     "approxSizeM": [
+      44.7,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00034",
+     "how": "stones()"
+    },
+    {
+     "id": "libau-corner-balconies",
+     "kind": "other",
+     "where": "stacked balconies in the corner houses",
+     "approxSizeM": [
+      3.1,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00034",
+     "how": "CORNER()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 29.5,
+   "centre": [
+    4.8837266,
+    52.3931885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-230",
+   "bearing": 230,
+   "lengthM": 20,
+   "centre": [
+    4.8834882,
+    52.3930498
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0000_000141",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-50",
+   "bearing": 50,
+   "lengthM": 20,
+   "centre": [
+    4.8839895,
+    52.39331
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0000_000123",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-140",
+   "bearing": 140,
+   "lengthM": 13.5,
+   "centre": [
+    4.8836586,
+    52.3930204
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0002_000417",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-230",
+   "bearing": 230,
+   "lengthM": 11.3,
+   "centre": [
+    4.883945,
+    52.3932354
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-50",
+   "bearing": 50,
+   "lengthM": 6.1,
+   "centre": [
+    4.8835905,
+    52.3930818
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002855_pano_0000_000130",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

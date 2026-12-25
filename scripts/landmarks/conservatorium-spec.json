@@ -32,6 +32,21 @@
     "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/287",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free flat-color architecture built at native surveyed BAG scope and scale1 with coherent footprint-clipped gable, hip and flattened-tent roofs calibrated to major AHN5 measurements, exposed arches and dormers, pale stone main gable, open polygonal corner turret and transparent courtyard frame. Thin ornament heights/spacing approximate from source photos. No neighboring rectangular suppression."
+    "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). The three street sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): brown brick with stone bands and hoods, the stone middle with its tall gable, the two corner towers and the open bell turret, the plainer rear wing and the house beside it. The walls round the rear court are plain."
+  },
+  "materialOverrides": {
+    "brick": "#8e6d5c",
+    "stone": "#cdc2a4",
+    "concrete": "#9b998c",
+    "ochre": "#8f7a63",
+    "frame": "#6b3322",
+    "white": "#e4e2d6",
+    "bronze": "#34383a",
+    "red": "#7a3020",
+    "slate": "#555b62",
+    "glass": "#46555c",
+    "dark": "#2b2a28",
+    "canopyGlass": "#9fb4b8",
+    "green": "#e4e2d6"
   }
 }

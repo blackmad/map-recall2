@@ -24,6 +24,10 @@ for (const dir of DIRS) for (const file of fs.existsSync(dir) ? fs.readdirSync(d
     if (b || d !== null) ids[`NL.IMBAG.Pand.${a.pandId}`] = { b, d };
   }
 }
+// Post-war fronts read by eye (scripts/postwar-fronts/readings.json): where the photo shows no balcony, or only a rail on a
+// window, the block's draw puts none (postwarKit/fronts.ts). The fronts with balconies keep the drawn stacks.
+const postwar = JSON.parse(fs.readFileSync('scripts/postwar-fronts/readings.json', 'utf8')) as { fronts: { id: string; face?: string; balcony?: string }[]; alsoNone: { ids: string[] } };
+for (const id of [...postwar.fronts.filter(f => f.face === 'front' && (f.balcony === 'none' || f.balcony === 'french')).map(f => f.id), ...postwar.alsoNone.ids]) { const key = `NL.IMBAG.Pand.${id}`; ids[key] = { ...(ids[key] ?? { d: null }), b: ids[key]?.b ?? [] }; }
 // The panes: every read that says, and the measured specs over them (look/smallPanes.ts statedPanes).
 const SPEC_DIRS = fs.readdirSync('scripts/house-specs').map(d => path.join('scripts/house-specs', d, 'specs')).filter(d => fs.existsSync(d));
 const panes = (pand: string, windows: unknown) => {
@@ -49,7 +53,7 @@ const RICH_SEEN = ['0363100012174776'];
 const carving = { rich: packIds([...new Set([...rich, ...RICH_SEEN])]), crest: packIds(CREST_SEEN) };
 // The rows read by eye (prewar-fronts.ts) share the table and pass through.
 const rows = isReadFrontsTable(old) ? old.rows : undefined;
-const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));

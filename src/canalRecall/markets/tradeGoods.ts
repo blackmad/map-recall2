@@ -6,7 +6,7 @@
  * 4.0), both rows, every ten metres. As in stallKit.ts and stallGoodsNear.ts, each trade has a plain far model (blocks
  * whose colours carry at 40 m) and a close-up one.
  */
-import { FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, Soup, shadeOf, type MarketMesh } from './stallKit.js';
+import { FABRIC_BRIGHT, MARKET_TONES, SKIRT_X, SLOT, STALL, Soup, drape, shadeOf, stripedDrape, type MarketMesh } from './stallKit.js';
 import { card, crate, dome, drum, gem, jit } from './stallGoodsNear.js';
 
 type V = [number, number, number];
@@ -15,8 +15,13 @@ const pick = <X>(list: readonly X[], n: number): X => list[Math.floor(jit(n) * l
 
 /** A cloth of the trader's own over the counter's front, a hand's width proud of the frame's. */
 export function cloth(b: Soup, hex: string, hem: string | null = null): void {
-  b.quad2([-L + 0.08, 0.055, 0.04], [L - 0.08, 0.055, 0.04], [L - 0.08, 0.055, TOP], [-L + 0.08, 0.055, TOP], hex);
-  if (hem) b.quad([L - 0.08, 0.062, 0.12], [-L + 0.08, 0.062, 0.12], [-L + 0.08, 0.062, 0.2], [L - 0.08, 0.062, 0.2], hem);
+  drape(b, hex, 0.055, TOP);
+  if (!hem) return;
+  // The band goes round the corners with the cloth.
+  const x = SKIRT_X + 0.006, y = 0.062, back = -S.counterDepth;
+  b.quad([x, y, 0.12], [-x, y, 0.12], [-x, y, 0.2], [x, y, 0.2], hem);
+  b.quad([-x, y, 0.12], [-x, back, 0.12], [-x, back, 0.2], [-x, y, 0.2], hem);
+  b.quad([x, back, 0.12], [x, y, 0.12], [x, y, 0.2], [x, back, 0.2], hem);
 }
 /** Shelves behind the counter, front to the aisle: a back board and `n` boards. */
 function shelves(b: Soup, n: number, z0: number, dz: number, hex: string, y = -1.45): void {
@@ -173,13 +178,13 @@ export function juiceModel(): MarketMesh {
   const b = new Soup();
   for (let i = 0; i < 6; i++) b.box(-L + 0.3 + i * 0.6, -0.5, TOP, -L + 0.68 + i * 0.6, -0.14, TOP + 0.46, JUICE[i], true, false, '#d8dcdc');
   for (let i = 0; i < 4; i++) b.box(-L + 0.2 + i * 0.92, -1.75, 0, -L + 1.0 + i * 0.92, -1.3, 1.1, i % 2 ? '#f08a24' : T.crateLight);
-  for (let i = 0; i < 8; i++) b.quad([-L + 0.6 + i * 0.475, 0.05, 0.05], [-L + 0.12 + i * 0.475, 0.05, 0.05], [-L + 0.12 + i * 0.475, 0.05, TOP], [-L + 0.6 + i * 0.475, 0.05, TOP], i % 2 ? '#4f9a45' : '#f08a24');
+  stripedDrape(b, ['#f08a24', '#4f9a45'], 8, TOP, 0.05);
   return b.done('goods-juice');
 }
 /** Fresh juice: coolers of juice with taps, cups in ice, cut fruit, a wall of orange crates, a striped front. */
 export function juiceNear(): MarketMesh {
   const b = new Soup();
-  for (let i = 0; i < 16; i++) { const xa = -L + 0.08 + i * 0.24; b.quad([xa + 0.24, 0.055, 0.04], [xa, 0.055, 0.04], [xa, 0.055, TOP], [xa + 0.24, 0.055, TOP], i % 2 ? '#4f9a45' : '#f08a24'); }
+  stripedDrape(b, ['#f08a24', '#4f9a45'], 16, TOP);
   for (let i = 0; i < 6; i++) {
     const x = -L + 0.45 + i * 0.44, y = -0.55, hex = JUICE[i];
     drum(b, x, y, TOP, TOP + 0.09, 0.15, 0.15, 10, '#aeb3b3', null);
