@@ -8,7 +8,7 @@
  */
 import { Soup, STALL, type GoodsKind, type MarketMesh } from './stallKit.js';
 
-export const ATLAS_W = 1024, ATLAS_H = 2304;
+export const ATLAS_W = 1024, ATLAS_H = 2432;
 const CELL_W = 512, CELL_H = 80;
 export type SignCell = { text: string; bg: string; ink: string; font: string };
 export const SIGN_CELLS: readonly SignCell[] = [
@@ -59,6 +59,11 @@ export const SIGN_CELLS: readonly SignCell[] = [
   { text: 'Tafellakens', bg: '#f1ead8', ink: '#2f5e4a', font: 'italic 700 58px Georgia, serif' },
   { text: 'JEANS', bg: '#2a3f66', ink: '#f4e6c0', font: '700 62px "Trebuchet MS", Arial, sans-serif' },
   { text: 'Oude prenten', bg: '#efe3c6', ink: '#5a1f28', font: 'italic 700 56px Georgia, serif' },
+  // Trades the city's layout decisions name (pitchPlan.ts SIGNS).
+  { text: 'POELIER', bg: '#f1ead8', ink: '#a8322c', font: '700 60px Georgia, serif' },
+  { text: 'Gebakken vis', bg: '#2c86a8', ink: '#ffffff', font: 'italic 700 58px Georgia, serif' },
+  { text: 'SOUVENIRS', bg: '#e07a2c', ink: '#ffffff', font: '700 58px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'Churros & oliebollen', bg: '#d8437a', ink: '#fff3da', font: 'italic 700 46px Georgia, serif' },
 ];
 export const POFFERTJES_CELL = 11;
 export const SIGN_OF_GOODS: Readonly<Record<GoodsKind, readonly number[]>> = {
@@ -69,14 +74,14 @@ export const SIGN_OF_GOODS: Readonly<Record<GoodsKind, readonly number[]>> = {
 };
 /** Looks that sell something else than their trade's first look, by look number (stallLooks.ts). */
 const SIGN_OF_LOOK: Readonly<Partial<Record<GoodsKind, Readonly<Record<number, readonly number[]>>>>> = {
-  general: { 1: [40], 2: [41] }, snacks: { 1: [42] }, bolts: { 1: [43] }, fabric: { 1: [44] }, books: { 1: [45] },
+  general: { 1: [40], 2: [41], 3: [48] }, fish: { 2: [47] }, waffles: { 1: [49] }, snacks: { 1: [42] }, bolts: { 1: [43] }, fabric: { 1: [44] }, books: { 1: [45] },
 };
 export const signsFor = (goods: GoodsKind, look: number): readonly number[] => SIGN_OF_LOOK[goods]?.[look] ?? SIGN_OF_GOODS[goods];
 /** Texture offset of a cell from the first one (u to the right, v down). */
 export const signOffset = (cell: number): [number, number] => [(cell % 2) * CELL_W / ATLAS_W, Math.floor(cell / 2) * CELL_H / ATLAS_H];
 
 /** The De Hallen board and the yellow bicycle-parking sign beside it (2018-07-29 panorama), below the stall boards. */
-const HALLEN = { x: 0, y: 1856, w: 640, h: 400 }, BIKES = { x: 672, y: 1856, w: 320, h: 320 };
+const HALLEN = { x: 0, y: 2016, w: 640, h: 400 }, BIKES = { x: 672, y: 2016, w: 320, h: 320 };
 
 export type SignMesh = MarketMesh & { uvs: Float32Array };
 /** Upright rectangle facing +y (its left edge, seen from the front, at the larger x) with an atlas rectangle on it. */

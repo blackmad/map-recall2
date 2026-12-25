@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Stalls on the city's own numbered pitches, and skirts closed to the ground (2026-12-25)
+
+David: "is there a register of the actual stalls or are ours kind of random?", "Real pitches yes", "gaps in the skirt look bad".
+
+- **The register:** the city publishes a layout decision per market with a map of numbered pitches. Albert Cuyp:
+  [Gemeenteblad 2026 nr. 344512](https://zoek.officielebekendmakingen.nl/gmb-2026-344512.pdf), 264 pitches. Ten Kate:
+  [Gemeenteblad 2026 nr. 206713](https://zoek.officielebekendmakingen.nl/gmb-2026-206713.pdf), 86 pitches in three blocks (we had only the middle one).
+- **Where:** each map panel was fitted to the building register's outlines; the middles are in `scripts/data/markets/pitches.json`.
+  `scripts/markets/real-pitches.ts --publish` puts them on the kerb lines (`side.pitches`). Run it again after `build-lines.ts` or a hand edit, on the
+  lines without pitches. Its `STEP` table moves eight blocks 0.2-1.4 m for street trees and one side path.
+- **What:** `pitchPlan.ts` holds the named trades (55 pitches on the Cuyp, 40 at Ten Kate), where baking is allowed and where a trader may bring a
+  trailer. The rest keep the random mix, within those rules and the
+  Cuyp's caps ([nr. 344530](https://zoek.officielebekendmakingen.nl/gmb-2026-344530.pdf): two spring roll stalls, three for fries, five for stroopwafels). Pitches side by side for one trade share a canvas and a board. The decisions name no
+  firms, so the boards don't either. Pitches 60, 89, 91, 220 and 222 are benches on the map (the text also lists 89 and 91 for fish): no stall.
+- **New stalls** (`officialLooks.ts`): fried fish, churros and oliebollen, souvenirs. Only a decision places them (`CHANCE_LOOKS`).
+- **Skirts, all 21 markets:** three causes. The cloths ended 2-5 cm above the stall's foot and 8-10 cm short of the posts, had no ends, and a
+  stall stands at one height on a sloping street. Trailers and wagons stood open on their wheels, with the goods' own cloth showing below as a ragged
+  edge. `drape()` in `stallKit.ts` now runs every skirt 0.3 m into the paving, so the street trims it, round both ends, and to half the frame pitch, so
+  neighbours close up. Held by the test "gaps in the skirt look bad".
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut
