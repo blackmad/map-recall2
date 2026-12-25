@@ -20387,5 +20387,17 @@
    "bytes": 30740,
    "triangles": 1500
   }
+ },
+ "ransdorp-church": {
+  "sourceHash": "a19d7c6d78b492a8",
+  "buildVersion": 2,
+  "bytes": 64764,
+  "triangles": 2850,
+  "lod2": {
+   "sourceHash": "a19d7c6d78b492a8",
+   "buildVersion": 6,
+   "bytes": 14456,
+   "triangles": 453
+  }
  }
 }

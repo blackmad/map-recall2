@@ -22811,6 +22811,16 @@
       "version": "99ddf5d11f60939f",
       "dateSource": "asset-update"
     },
+    "fons-vitae-lyceum.lod1": {
+      "updatedAt": "2026-12-25T18:36:28.268Z",
+      "version": "a57443eb89464d0f",
+      "dateSource": "asset-update"
+    },
+    "fons-vitae-lyceum.lod2": {
+      "updatedAt": "2026-12-25T18:36:33.596Z",
+      "version": "95511f80f9eb8ee7",
+      "dateSource": "asset-update"
+    },
     "metis-montessori-mauritskade": {
       "updatedAt": "2026-12-25T17:48:14.268Z",
       "version": "8ec53b2c4896389a",
@@ -22859,6 +22869,11 @@
     "pathe-de-munt.lod1": {
       "updatedAt": "2026-12-25T17:34:40.044Z",
       "version": "17b1f02fb717d929",
+      "dateSource": "asset-update"
+    },
+    "ransdorp-church": {
+      "updatedAt": "2026-12-25T18:46:36.128Z",
+      "version": "a19d7c6d78b492a8",
       "dateSource": "asset-update"
     },
     "varenweg-schools": {
