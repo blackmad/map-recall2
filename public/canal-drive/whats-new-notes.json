@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "No more pavement on the water by the Westerdokskade",
+      "text": "Strips of the railway lay at street level under their own tracks: over the water at the Westerdokskade, behind the arches of Tussen de Bogen and as a ledge across those arches. All 428 of them in the city are gone. On Prinseneiland the path that ran into the orange workshop is gone too, together with other pavements that were only guessed beside a street, and the red cycle path under the Haarlemmer Houttuinen now lies on its own bridge.",
+      "where": [
+        4.89036,
+        52.38272
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-westerdokskade-water-before.jpg",
+          "alt": "Grey strips of pavement floating over the water and through a bridge",
+          "caption": "Westerdokskade — Before",
+          "guard": {
+            "target": [
+              0,
+              0.5,
+              1,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-westerdokskade-water-after.jpg",
+          "alt": "The same water and bridge, clear",
+          "caption": "Westerdokskade — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-arches-water-before.jpg",
+          "alt": "Ragged strips of paving on the water under the railway",
+          "caption": "Behind Tussen de Bogen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.4,
+              0.5,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-arches-water-after.jpg",
+          "alt": "The same water, clear",
+          "caption": "Behind Tussen de Bogen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-arches-ledge-before.jpg",
+          "alt": "A pale ledge across brick arches",
+          "caption": "Tussen de Bogen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.4,
+              0.65,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-arches-ledge-after.jpg",
+          "alt": "The same arches without the ledge",
+          "caption": "Tussen de Bogen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-prinseneiland-path-before.jpg",
+          "alt": "A paved path that runs into an orange wooden wall",
+          "caption": "Prinseneiland — Before",
+          "guard": {
+            "target": [
+              0,
+              0.6,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-prinseneiland-path-after.jpg",
+          "alt": "Grass up to the same wall",
+          "caption": "Prinseneiland — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Funenpark's own tiles, and lawns without ditches",
       "text": "The paths in the Funenpark are laid in big five-sided tiles in three greys, and now you ride over them: the ragged edge is real, and it lies level with the grass. All over the city, narrow ditches between two lawns are closed (roughly 360 km of them), and bridges no longer borrow the bricks of the street underneath.",
       "where": [

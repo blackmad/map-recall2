@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-houttuinen-bridge",
+ "sheet": "weird-ground-20261225",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "drawing 1's far road turns into pale, patchy torn-looking surface past the seam, while 2 stays continuous dark asphalt with tram rails like the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "943ac6ca57c004401cb3cafccc70f13573945eb5",
+   "after": "2567967194f4f37f80b30348409495219956a88a"
+  }
+ ],
+ "answer": "weird-ground-20261225"
+}

@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-rietzangerweg-lawn",
+ "sheet": "weird-ground-20261225",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "drawing 1 has a sunken step/trench running across the lawn by the wall and hedge; 2 is continuous apart from a small dark patch",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "91fc06bd036d2d713efc2c180f2f31c31b6744c2",
+   "after": "a1886923dd6ee166f03997f79d5e12b01c7d2737"
+  }
+ ],
+ "answer": "weird-ground-20261225"
+}

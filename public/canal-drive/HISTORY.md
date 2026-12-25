@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Railway strips over the water, and pavements that were only guessed (2026-12-25)
+
+David's ride notes 74f82954 ("what's this hanging in air?"), 96773f34, b5131096, 76b10d46 and 365ab938. No new kind of ground patch: three things are no longer drawn.
+
+- **Railway strips.** The city survey files the margins of a railway bridge as bare paved ground on level 1 or higher. The railway drawing has the whole deck
+  already, so the strips lay at street level, 3 to 7 m under their own tracks: over the water at the Westerdokskade and behind the arches of Tussen de Bogen,
+  and as a ledge half-way up those arches. 428 pieces, 4 ha, in 49 squares, are out of roads-v1 (`build:rail-strips`, list `rail-strips.json`). Run it after a
+  road rebuild, before `build:flush-verges`; `check:rail-strips` fails when one is back. The rule: a `square` on level 1+, within 5 m of a track that is no tram,
+  drawn below 2 m and 3 m or more under the deck. Two pieces between the spans of the Westerdokskade were found by eye.
+- **The cycle bridge at the Eenhoornsluis** (52.382463, 4.889924): the survey cuts it into pieces, and the one wholly under the Haarlemmer Houttuinen lay on that
+  road's deck, 3.6 m up. `foreignDecks` needs a corner outside the high deck; such a piece now asks it together with the pieces it shares an edge with
+  (`deckMates`, roadSurfaces.ts). Two pieces change, both here: 256 squares with bridge paths were built to count them.
+- **Guessed pavements.** A street without a sidewalk tag gets a pavement by its class. On Prinseneiland (52.38516, 4.88652) the open map's line runs 2.8 m beside
+  the surveyed street, so the guess came out as a second path into a workshop's wall. A guess now yields wherever the line itself lies on the survey, which has
+  the pavement the street really has. In 59 of the 291 squares 106 streets lose one, 1.5 ha. Tagged pavements stay.
+
 ## Slits between lawns, tooth-edged paths, and bridges in the wrong bricks (2026-12-25)
 
 David on two What's New pictures: "still weird ground, needs a lane" (Rietzangerweg) and "is the path really this ragged?" (Funenpark);

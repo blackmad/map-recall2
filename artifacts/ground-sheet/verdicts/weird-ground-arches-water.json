@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-arches-water",
+ "sheet": "weird-ground-20261225b",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2: patchy, ragged paving strips lie on the canal water beside the quay",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "a22af00cfa3987d4e4a1465ae4028575992f5f97",
+   "after": "82d5a5d17fd8c9682ff35ac2dd18236ce5b3e090"
+  }
+ ],
+ "answer": "weird-ground-20261225b"
+}

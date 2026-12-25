@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-arches-ledge",
+ "sheet": "weird-ground-20261225b",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2: a sloping pale ledge cuts across the brick arches and wall ornaments, with bits poking through the pavement",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "0cb2b57291fcfbb0695435a9a4f9385915f1795a",
+   "after": "86083844c2cabd1cb2423db7dd2fc5962a6b1722"
+  }
+ ],
+ "answer": "weird-ground-20261225b"
+}
