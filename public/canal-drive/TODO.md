@@ -44,7 +44,8 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
 
 ## Free plant models: what is left (P2, 2026-12-25)
 
-Trees, hedges, bushes, climbers and window boxes are on (HISTORY); on a phone only the window boxes and pots, until a real phone is timed (`?freePlants=all` against `=boxes`). Beside the Sarphatipark (52.35437,4.8990 heading 270) on David's Mac the trees cost 0.1 ms a frame more than our own. The small plants cost 0.7 ms, before their pixels were halved; time them again (default against `?freePlants=trees`).
+Trees, hedges, bushes, climbers and window boxes are on (HISTORY); on a phone only the window boxes and pots, until a real phone is timed (`?freePlants=all` against `=boxes`). Beside the Sarphatipark (52.35437,4.8990 heading 270) on David's Mac the trees cost 0.1 ms a frame more than our own. The small plants cost 0.4 ms.
+Eight leaves stand for 1,600 species names (`leafOf`); the next worth drawing are birch and poplar.
 The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 

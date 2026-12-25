@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The common trees have their own leaves (2026-12-25)
+
+- **Why:** David asked whether the trees still follow the city's survey. Place, size and shape did; the leaf did not: every grown tree had an ash's or an oak's, a plane an oak's.
+- **Now:** eight leaves in `trees.webp` (206 kB, was 131): ash, oak, plane, elm, maple, willow, alder and lime. `leafOf` in `freePlants/grownTrees.ts` gives a genus its own leaf or the nearest one;
+  a tree of unknown species keeps its shape's. The six new ones are drawn by `scripts/free-plants/build-leaves.ts` (outline, veins, twigs), so they need no licence.
+- **How it costs no draws:** shapes are shared (a maple and a cherry are both `round`), so the leaf goes with the tree, not the shape. It travels in the red of the instance colour
+  (`withLeaf`), which stays under 1: two for each cell. `LEAF_GLSL` takes it out again; every tree material goes through `barkColours`, which has it. Triangles and cards are unchanged, and so is the
+  frame beside the Sarphatipark on David's Mac (13.18 against 13.16 ms).
+- Judge a leaf on a whole tree, not on the sheet: large leaves without a dark edge read as flat cut paper from the road.
+
 ## 2026-12-25: The stone edge of a quay is whole
 
 David, on a picture of the Prinsengracht (52.37535,4.88392, heading 250): "still broken pavement!" A point of stone stuck into the
@@ -379,7 +389,7 @@ show faults the game doesn't have.
   17 to 53 % of our own model's pixels near, 26 to 80 % far. Triangles on the two fixed computer rides: 261,000 and 163,000 a frame (our own 288,000 and 164,000). A crown is lit
   as one round shape, with each card a little lighter or darker than the next.
 - **Bushes, hedges, climbers, window boxes:** the leaf cards lost their empty margin (`trimmed` in `build-fronts.ts`), and bushes have a quarter fewer cards near. A bush fills
-  what our own did; it filled more than twice that. Then the same again: only the front of each leaf is drawn (`put` turns it to its light normal), which halves the pixels once more;
+  what our own did; it filled more than twice that. Then the same again: only the front of each leaf is drawn (`put` turns it to its light normal), which halves the pixels once more (0.4 ms on the Mac);
   the leaves on the far side of a bush were paid for and hardly seen. Grass blades keep both sides.
 - To try a change: `area` in `freePlants/pack.test.ts` holds the trees to this; judge the look at 52.35437,4.8990 heading 270, against `--query 'freePlants=0'`.
 
