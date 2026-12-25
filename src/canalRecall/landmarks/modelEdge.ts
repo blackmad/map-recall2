@@ -61,11 +61,12 @@ export const MONUMENT_GAP_M = 0.3;
 
 /**
  * The lift of a wide monument: none while it stands on the ground round it. `gaps`: model over ground along its edge, m.
- * Over MONUMENT_GAP_M at half its edge it comes down to that ground; after that its foot must reach the ground everywhere.
+ * Over MONUMENT_GAP_M at half its edge it comes down to that ground, onto the pavement drawn `paving` metres over it (else the
+ * paving shows through its lowest step); after that its foot must reach the ground everywhere.
  */
-export function monumentLift(gaps: readonly number[], foot: number): number {
+export function monumentLift(gaps: readonly number[], foot: number, paving = 0): number {
   if (!gaps.length) return 0;
-  const middle = quantile(gaps, 0.5), lift = middle > MONUMENT_GAP_M ? -middle : 0, most = Math.max(...gaps) + lift;
+  const middle = quantile(gaps, 0.5), lift = middle > MONUMENT_GAP_M ? paving - middle : 0, most = Math.max(...gaps) + lift;
   return +(most > foot && foot > 0 ? lift - (most - foot) : lift).toFixed(2);
 }
 

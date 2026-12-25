@@ -5,7 +5,8 @@
 - **Report:** David on the What's New picture of the National Monument on the Dam: "floating". The lowest step hung over the paving with its shadow under it.
 - **Cause:** a hand-built model stands on the lowest ground within 3 m of its middle. The height survey holds the monument's round steps as a mound of 1 m, so the
   model stood on top of its own steps, 0.94 m over the square. `stage-model-bases.ts` left every monument over 6 m wide out ("a foot instead of walls" was for small ones).
-- **Fix:** a wide monument is measured along its edge (`landmarks/modelEdge.ts`) and comes down to that ground when half its edge hangs over 0.3 m. Of 15 wide ones two
+- **Fix:** a wide monument is measured along its edge (`landmarks/modelEdge.ts`) and comes down when half its edge hangs over 0.3 m, onto the
+  pavement, which is drawn 0.14 m over the survey (0.80 m down here). Of 15 wide ones two
   move: this one, and the Holocaust Names Monument by 0.1 m, whose foot ended just over the pavement at one end.
 - **Why no check caught it:** `check:floating-parts` looks at a model alone and calls whatever touches its lowest 1.2 m grounded; it never sees the game's ground.
   `check:hovering-models` lays every model's foot on that ground. 203 of 1,488 have daylight under some wall, all buildings, most between a street and a lower yard

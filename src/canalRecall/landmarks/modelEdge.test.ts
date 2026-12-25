@@ -42,3 +42,8 @@ test('the foot the game adds covers a small gap; a model with its own foundation
   assert.equal(hoverOf([0.2, 0.3, 0.4], 0.6, false), 0);
   assert.equal(hoverOf([0.2, 0.3, 0.9], 0.6, false), 0.3);
 });
+
+test('a monument that comes down lands on the drawn pavement; one that stands well keeps its height', () => {
+  assert.equal(monumentLift([0.94, 0.94, 0.95], 0.6, 0.14), -0.8);
+  assert.equal(monumentLift([0.05, 0.1, 0.1], 0.6, 0.14), 0);
+});

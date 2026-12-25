@@ -11,6 +11,7 @@ import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { modelFootprint, outsidePoints, type Placed } from './modelOutline.ts';
 import { modelEdge, monumentLift, ownFoot } from '../../src/canalRecall/landmarks/modelEdge.ts';
+import { SIDEWALK_TOP } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 
@@ -212,7 +213,7 @@ async function wideMonument(s: Spec, anchor: V): Promise<void> {
   const [x, y] = toLocal(...anchor), east = edge.points.map(p => x + p[0]), north = edge.points.map(p => y + p[1]);
   await store.ensureRelief([Math.min(x, ...east) - 20, Math.min(y, ...north) - 20, Math.max(x, ...east) + 20, Math.max(y, ...north) + 20]);
   let b0 = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) b0 = Math.min(b0, store.surface.ground(x + dx, y + dy));
-  wide.set(s.id, monumentLift(edge.points.map(([e, n, low]) => b0 + low - store.surface.ground(x + e, y + n)), ownFoot(edge.lowest)));
+  wide.set(s.id, monumentLift(edge.points.map(([e, n, low]) => b0 + low - store.surface.ground(x + e, y + n)), ownFoot(edge.lowest), SIDEWALK_TOP));
 }
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
