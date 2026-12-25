@@ -190802,9 +190802,9 @@
       "lod2": {
         "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
-        "bytes": 18988,
-        "triangles": 695,
-        "cap": 700
+        "bytes": 18624,
+        "triangles": 661,
+        "cap": 600
       }
     },
     "sportstraat-gratama-oost": {
@@ -519249,20 +519249,20 @@
         "depthMetres": 25.304096221923828,
         "depthCoverage": 1.012163848876953
       },
-      "triangles": 7569,
-      "bytes": 103868,
+      "triangles": 7761,
+      "bytes": 106156,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4fc7d3036d8d9ab5",
+        "sourceHash": "bdd4454f7efb5cb6",
         "buildVersion": 2,
-        "bytes": 64208,
-        "triangles": 2918
+        "bytes": 66664,
+        "triangles": 3060
       },
       "lod2": {
-        "sourceHash": "4fc7d3036d8d9ab5",
+        "sourceHash": "bdd4454f7efb5cb6",
         "buildVersion": 6,
-        "bytes": 49148,
-        "triangles": 2491
+        "bytes": 51384,
+        "triangles": 2621
       }
     },
     "nieuwendammerdijk-437": {

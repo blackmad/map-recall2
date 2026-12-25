@@ -1,5 +1,5 @@
 {
-  "toolchain": "15646d4b0b21c0c6d5f8f8e45e9ff89f5830c6f605aa615d612335573a2c248d",
+  "toolchain": "ea4872e82bb2021bf074bdb98ae8e6be2a49ee723afba8f0eeca3988a5f9bbc0",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -81,7 +81,6 @@
     "athenaeum": "91b423527d099386d84fb9e94a188163324d2d2ecc34d9d37ead82c03aae6786",
     "atlanta-stadhouderskade": "983849facca3ac4b49e8106c8452bdc05b7883042fb0157127933857c0a97c9b",
     "atrium-zuidas": "908735c15238567ad46f1bd36faaa6bbdb0135f7de9c2d6164e7bf7f5385ab08",
-    "augustinuskerk-nieuwendam": "4ed2f028606d2288996c3b730aef2f843fca63e802fc10527f161af9ee77178b",
     "aurora-overtoom": "762c78b7246e7719e1bac682dc4ff719a71842e9a8b8ee685bdc13ca3528150f",
     "auschwitz-monument": "5ee267d992db939383a2c856a75eaa3d486457c16229439e4e7b315df12b0e44",
     "autopon": "dc7b240d0dc8c6d2bc4946b7008d714e2720477fdb2743d3add40c9f0e5a09f3",
@@ -945,7 +944,6 @@
     "nieuwen-amstel-maasstraat": "852fdb654b71629eb632b3de3a276caa6c1c2d9f42d42bf6d11155fa0ded8284",
     "nieuwen-amstel-waalstraat": "545cc5555de56cbf44f9e8dab90486bf30b481dad905a4ced754a55e1a291ffe",
     "nieuwendammerdijk-1939": "04e9b2a4336cde7e8b5cd52b624748c1a4af9d0a1a90d9ba71a54f49ef08215d",
-    "nieuwendammerdijk-437": "ecc7c5029fb45e9e372049540a4662591e3e11e218d812307185aa81160b36c5",
     "nieuwendammerdijk-begin-noord-1": "3c1b280ce4c0ac37cc32236cf9ac1e947207bc682a8ca9999e0b4c1812e991b0",
     "nieuwendammerdijk-begin-noord-2": "5ec2263ce54b0bcb518480ea718f15894809c2333bb82bec4cf6accfa562326c",
     "nieuwendammerdijk-begin-noord-3": "e0362d5500ef42b1e90ff0d7dca63bdae5d8352302e6d5e1bd634e2709d7f3b3",
@@ -1447,7 +1445,6 @@
     "walraven-van-hall": "9e7888be7a0caa96b7e2a5473d734f47fc77d4d48f8d9764162ad074564b21c4",
     "waterdraagster-bellamyplein": "e31d35480e660994f984485dc3148fb5cc852a7c55a53aa2cf37b87254c025ae",
     "waterlooplein-131": "07ca67cb71aae64ad708dde5c962c65e64179f02ad940ec3a48289e13cdc3b01",
-    "waterlooplein-205": "91ecd4b0f8d8daa22096b6b031f47db21f722a6059c7bd9aa36d196e763e8198",
     "watertoren-amstelveenseweg": "b536200360439deb445e5f9dc927afe71a8febbc6518389d72c86f5cd7e507b5",
     "weesperplein-4": "9c7fe981d50a21def6ae5bb44ae4d8ef8f2ceaf67d6227718f4a1c53c55bd61f",
     "weesperstraat-284": "65caf428c760a535c972731603fe1abdc49d97fa042757e5abbdcb1424309710",
@@ -1564,6 +1561,9 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "augustinuskerk-nieuwendam": "55a19ed106d4e978c59f9de9d5f39d699271a1f7d6f2aea661f5d03e6250539f",
+    "nieuwendammerdijk-437": "ecc7c5029fb45e9e372049540a4662591e3e11e218d812307185aa81160b36c5",
+    "waterlooplein-205": "91ecd4b0f8d8daa22096b6b031f47db21f722a6059c7bd9aa36d196e763e8198"
   }
 }

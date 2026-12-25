@@ -131,16 +131,23 @@ export function buildAugustinuskerkNieuwendam(_w: number, _d: number, tools: Bui
   });
   sheet([[MID + NAVE + 0.2, EV, EAVE - 0.1], P([MID + NAVE + 0.2, 38.1], EAVE - 0.1), [MID, EV, RIDGE]], C.tile); sheet([[MID - NAVE - 0.2, EV, EAVE - 0.1], P([MID - NAVE - 0.2, 38.1], EAVE - 0.1), [MID, EV, RIDGE]], C.tile);
 
-  // ---- Low wings on the presbytery side: passage, sacristy; plain, nobody sees them from a street
+  // ---- Low wings on the presbytery side: passage, sacristy. The passage has a window on the photo of the dike side (September 2025); the garden
+  // side is behind trees on every photo, its windows are inferred from the sacristy's
+  const domestic = (f: Front, ring: P2[], ts: number[], y0 = 0.6) => {
+    const hs: Hole[] = ts.map(t => ({t, w: 1.1, y0, y1: y0 + 2.4})); f.wall(ring, hs, C.brick, 0, 0.2);
+    for (const h of hs) f.glaze(h, {frame: C.lead, lights: 2, transoms: [y0 + 1.6], rail: true});
+  };
+  const box = (f: Front, y: number): P2[] => [[0, FOOT], [f.len, FOOT], [f.len, y], [0, y]];
   const flat = (u0: number, u1: number, a: number, z: number, y: number) => {
-    solidBox(wall([u0, a], [u1, a]), 0, u1 - u0, FOOT, y, -0.2, 0, C.brick); solidBox(wall([u0, z], [u0, a]), 0, z - a, FOOT, y, -0.2, 0, C.brick); solidBox(wall([u1, z], [u0, z]), 0, u1 - u0, FOOT, y, -0.2, 0, C.brick); sheet([[u0, a, y + 0.05], [u1, a, y + 0.05], [u1, z, y + 0.05], [u0, z, y + 0.05]], C.slate);
+    const front = wall([u0, a], [u1, a]), side = wall([u0, z], [u0, a]), n = Math.round((z - a) / 3);
+    domestic(front, box(front, y), a < 5 ? [front.len / 2] : []); domestic(side, box(side, y), Array.from({length: n}, (_, i) => side.len * (i + 0.5) / n)); solidBox(wall([u1, z], [u0, z]), 0, u1 - u0, FOOT, y, -0.2, 0, C.brick); sheet([[u0, a, y + 0.05], [u1, a, y + 0.05], [u1, z, y + 0.05], [u0, z, y + 0.05]], C.slate);
   };
   const link = MID - AISLE; flat(-10.1, link, 1.85, 10.8, 4); flat(-10, link - 0.3, 27.9, 35.2, 3.3);
   const sac: [number, number, number, number] = [-10, -4, 35.3, 41.7], ym = 8.8, ye = 5.6, um = -7;
   for (const [f, holes] of [[wall([sac[0], sac[3]], [sac[0], sac[2]]), 2], [wall([sac[1], sac[2] + 5], [sac[1], sac[3]]), 0]] as [Front, number][]) {
-    const hs: Hole[] = Array.from({length: holes}, (_, i) => ({t: f.len * (i + 0.5) / holes, w: 1.1, y0: 0.6, y1: 3})); f.wall([[0, FOOT], [f.len, FOOT], [f.len, ye], [0, ye]], hs, C.brick, 0, 0.2); for (const h of hs) f.glaze(h, {frame: C.lead, lights: 2, transoms: [2.2], rail: true});
+    domestic(f, box(f, ye), Array.from({length: holes}, (_, i) => f.len * (i + 0.5) / holes));
   }
-  for (const f of [wall([sac[0], sac[2]], [sac[1], sac[2]]), wall([sac[1], sac[3]], [sac[0], sac[3]])]) f.face([[0, FOOT], [f.len, FOOT], [f.len, ye], [f.len / 2, ym], [0, ye]], [], 0, C.brick);
+  for (const [f, ts] of [[wall([sac[0], sac[2]], [sac[1], sac[2]]), []], [wall([sac[1], sac[3]], [sac[0], sac[3]]), [1.6, 4.4]]] as [Front, number[]][]) domestic(f, [[0, FOOT], [f.len, FOOT], [f.len, ye], [f.len / 2, ym], [0, ye]], ts);
   sheet([[sac[0] - 0.15, sac[2], ye - 0.1], [sac[0] - 0.15, sac[3], ye - 0.1], [um, sac[3], ym], [um, sac[2], ym]], C.tile); sheet([[sac[1] + 0.15, sac[2], ye - 0.1], [sac[1] + 0.15, sac[3], ye - 0.1], [um, sac[3], ym], [um, sac[2], ym]], C.tile);
 }
 /** The slanted and end walls of the choir carry the hip; its straight side bays do not. */

@@ -79,7 +79,6 @@
   "athenaeum": "87f39ce460072c3e",
   "atlanta-stadhouderskade": "71e0a14ab60dd9fa",
   "atrium-zuidas": "7b1bfa84ee31f1b8",
-  "augustinuskerk-nieuwendam": "4fc7d3036d8d9ab5",
   "aurora-overtoom": "28c92aa532c0ee3e",
   "auschwitz-monument": "e0f0358e0880e8ba",
   "autopon": "9c1cf931b8f43533",
@@ -943,7 +942,6 @@
   "nieuwen-amstel-maasstraat": "496d2b18ed800f8d",
   "nieuwen-amstel-waalstraat": "64e5c4b95cedabfc",
   "nieuwendammerdijk-1939": "f5ed4df09f43aa72",
-  "nieuwendammerdijk-437": "4b15a45a9462e160",
   "nieuwendammerdijk-begin-noord-1": "121f2deef8d69e36",
   "nieuwendammerdijk-begin-noord-2": "b2a3aec3a05fdb6a",
   "nieuwendammerdijk-begin-noord-3": "fd527c967f0a0fdc",
@@ -1445,7 +1443,6 @@
   "walraven-van-hall": "d4b5eb502e4c6de1",
   "waterdraagster-bellamyplein": "9686e52663e2b64e",
   "waterlooplein-131": "2626564b7f3dda17",
-  "waterlooplein-205": "1419e3d218e2fed3",
   "watertoren-amstelveenseweg": "2293803e634b9235",
   "weesperplein-4": "8a0f45aeaf4a761e",
   "weesperstraat-284": "3662ca0c17d66efc",
@@ -1562,5 +1559,8 @@
   "zuiderbad": "a7c82c954243af02",
   "zuiderkerk": "5b5ce246b856805e",
   "zuiveringshal-west": "55c7e7c50ff6c745",
-  "zwembad-bijlmer": "b45f6c4f9b3a263f"
+  "zwembad-bijlmer": "b45f6c4f9b3a263f",
+  "augustinuskerk-nieuwendam": "bdd4454f7efb5cb6",
+  "nieuwendammerdijk-437": "4b15a45a9462e160",
+  "waterlooplein-205": "1419e3d218e2fed3"
 }

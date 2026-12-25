@@ -3372,12 +3372,6 @@
    "triangles": 37
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "72d51fb8881a51d2",
-  "buildVersion": 2,
-  "bytes": 50656,
-  "triangles": 1023
- },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -20305,6 +20299,12 @@
    "triangles": 405
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "72d51fb8881a51d2",
+  "buildVersion": 2,
+  "bytes": 50656,
+  "triangles": 1023
+ },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20314,15 +20314,15 @@
   }
  },
  "augustinuskerk-nieuwendam": {
-  "sourceHash": "4fc7d3036d8d9ab5",
+  "sourceHash": "bdd4454f7efb5cb6",
   "buildVersion": 2,
-  "bytes": 64208,
-  "triangles": 2918,
+  "bytes": 66664,
+  "triangles": 3060,
   "lod2": {
-   "sourceHash": "4fc7d3036d8d9ab5",
+   "sourceHash": "bdd4454f7efb5cb6",
    "buildVersion": 6,
-   "bytes": 49148,
-   "triangles": 2491
+   "bytes": 51384,
+   "triangles": 2621
   }
  },
  "nieuwendammerdijk-437": {
