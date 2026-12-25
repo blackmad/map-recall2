@@ -24,6 +24,7 @@ import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry } from './landmarkKits.js';
 import { houseboatDress, houseboatFormsOn, houseboatLookOn, luma, paneTone, type HouseboatColours } from './houseboatLook.js';
 import { unpackShape, volumesIn, type PackedShape } from './houseboatShape.js';
+import { houseboatWindowsOn, windowsIn, type PackedWindows } from './houseboatWindows.js';
 import { boatFinish, BUSH_LEAF, BUSH_PLAIN, drawVolumes, placeVolumes, porthole, shrub, sideWall, type VolumeBoat } from './houseboatVolumes.js';
 import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
 import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, strut, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
@@ -45,6 +46,8 @@ export type Houseboat = {
   colours?: HouseboatColours;
   /** Cabins, roofs and heights read off the height model (houseboat-looks.json `shapes`, houseboatShape.ts). */
   shape?: PackedShape;
+  /** The openings on the side a photo shows (houseboat-looks.json `windows`, houseboatWindows.ts). */
+  windows?: PackedWindows;
 };
 type V3 = [number, number, number];
 
@@ -81,7 +84,7 @@ const ROOF_EDGE = { out: 0.3, down: 0.12, up: 0.24, under: '#4a4640', trim: '#c3
 /** Share of arks whose roof runs on over the open deck. */
 const VERANDA_SHARE = 0.35;
 
-function hash(text: string): number {
+export function hash(text: string): number {
   let h = 2166136261;
   for (const c of text) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
   return (h >>> 0) / 4294967296;
@@ -256,6 +259,8 @@ export type HouseboatGeometryOptions = {
   look?: boolean;
   /** Cabins drawn from the measured shape (houseboatVolumes.ts); needs `look`. Default: `houseboatFormsOn()`. */
   forms?: boolean;
+  /** Windows where the photo shows them; needs `forms`. Default: `houseboatWindowsOn()`. */
+  windows?: boolean;
 };
 
 let partsCached: boolean | undefined;
@@ -431,7 +436,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   /** The measured cabins on a deck at `hullTop`, or null for a boat without a shape. */
   const measured = (kind: HouseboatKind, hullTop: number, plan: readonly [number, number][]) => {
     if (!volumes || !dress) return null;
-    const ctx: VolumeBoat = { f: fr, tier, kind, L, W, hullTop, plan, waterSide, dress, finish: boatFinish(kind, dress, rnd), roofHex: boat.roofHex, doorHex, cover: receipt.roofCover === 'solar' || receipt.roofCover === 'sedum' ? receipt.roofCover : null, rnd, plant, pipe };
+    const ctx: VolumeBoat = { f: fr, tier, kind, L, W, hullTop, plan, waterSide, dress, finish: boatFinish(kind, dress, rnd), roofHex: boat.roofHex, doorHex, cover: receipt.roofCover === 'solar' || receipt.roofCover === 'sedum' ? receipt.roofCover : null, windows: options.windows ?? houseboatWindowsOn() ? windowsIn(boat.windows, ux, uy) : null, rnd, plant, pipe };
     return placeVolumes(ctx, volumes).length ? () => drawVolumes(sink, ctx, volumes) : null;
   };
   const arkTop = 0.4 + 0.3 * rnd('pontoon-top'), arkCabins = form === 'ark' ? measured('ark', arkTop, local) : null;
@@ -593,8 +598,9 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const barge = form === 'barge';
     // A hullbox whose roof reads white on the photo is a white-painted superstructure.
     const cabinHex = dress ? dress.wall : !barge && boat.roofHex === WHITE_ROOF ? pick(WHITE_CABINS, id, 'cabin') : pick(barge ? BARGE_CABINS : HULLBOX_CABINS, id, 'cabin'), hullHex = dress?.hull ?? pick(barge ? BARGE_HULLS : HULLBOX_HULLS, id, 'hull');
-    const shipCabins = measured(barge ? 'barge' : 'hullbox', barge ? 0.9 : 0.7, local);
-    const hullTop = barge ? 0.9 : 0.7, stripe = shipCabins ? 0.1 + 0.2 * rnd('stripe') : 0.16, gunwale = shipCabins ? stripeHex(hullHex, rnd('gunwale')) : GUNWALE, rise = barge ? 0.55 : 0.25;
+    // Beside the photos from the water a hull stands about a metre out of it, and its bow half as much again.
+    const shipCabins = measured(barge ? 'barge' : 'hullbox', barge ? 1.05 : 0.95, local);
+    const hullTop = shipCabins ? (barge ? 1.05 : 0.95) : barge ? 0.9 : 0.7, stripe = shipCabins ? 0.1 + 0.2 * rnd('stripe') : 0.16, gunwale = shipCabins ? stripeHex(hullHex, rnd('gunwale')) : GUNWALE, rise = shipCabins ? (barge ? 0.8 : 0.6) : barge ? 0.55 : 0.25;
     const widthAt = (a: number) => {
       let w = 0;
       for (const [x, y] of pts) { const pa = (x - cx) * ux + (y - cy) * uy; if (Math.abs(pa - a) < L * 0.08) w = Math.max(w, Math.abs((x - cx) * vx + (y - cy) * vy)); }
@@ -612,7 +618,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const halfAt = (a: number) => crossSection(local, a).width / 2;
     if (near) {
       // G4 near tier: a lofted hull (raked stem, bilge, sheer, rubbing strake) at a low station count.
-      const hull = loftedHull(sink, fr, local, stern as 1 | -1, L, W, WATERLINE, hullTop, { hull: hullHex, gunwale, deck: DECK }, L > 30 ? 34 : 26);
+      const hull = loftedHull(sink, fr, local, stern as 1 | -1, L, W, WATERLINE, hullTop, { hull: hullHex, gunwale, deck: DECK }, L > 30 ? 34 : 26, shipCabins ? { bowSheer: rise } : {});
       sheer = (x: number, y: number) => hull.deckAt((x - cx) * ux + (y - cy) * uy, (x - cx) * vx + (y - cy) * vy);
       rudder(sink, fr, sternTip - stern * 0.3, stern as 1 | -1, hullTop + 0.1, WATERLINE, hullHex);
       for (const [d, sg] of [[1.0, 1], [1.0, -1]] as const) bollard(sink, fr, sternTip - stern * d, sg * Math.min(W / 2 - 0.45, 1.6), sheer(cx + ux * (sternTip - stern * d), cy + uy * (sternTip - stern * d)));

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, levelRunBands, postwarFrontsOn, stackAxes, GROUND_SHARES, withClosedGround } from './fronts.ts';
+import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, levelRunBands, postwarFrontsOn, STACK, STACK_DOOR, stackAxes, GROUND_SHARES, withClosedGround } from './fronts.ts';
 import { ExtraSink, type ExtraContext } from '../facadeExtraCore.ts';
 import { windowSpans } from '../facadeOrnaments.ts';
 import { WALL_COMPONENTS } from '../facadeExtras.ts';
@@ -79,6 +79,27 @@ test('a stack stands clear of the neighbouring windows and of the ground storey'
       for (const i of [0, 2, 4]) assert.ok(Math.abs(x - row[i].x) > row[i].hw - 0.03, `over window ${i} at ${x}`);
     }
   }
+});
+
+test('a balcony has a door from its slab to the window heads, and a rail that reaches over the sills beside it', () => {
+  for (const balcony of ['framed', 'slab'] as const) for (const front of ['panel', 'bars'] as const) {
+    const c = wall({ ...flat, balcony, front }), s = draw('postwar-balcony-stacks', c), w = windowSpans(c, 0)[1];
+    const deck = c.layout.groundM + STACK.rise, own = s.tris.filter(t => t.p.every(p => Math.abs(p[0] - w.x) < STACK.halfW + 0.2 && p[2] < deck + c.layout.storeyM - 0.4 && p[2] > deck - 0.3));
+    // Measured: the slab's top 0.52-0.80 m under the sills, the rail 1.0-1.07 m over the slab.
+    assert.ok(w.z0 - deck > 0.52 && w.z0 - deck < 0.81, `sill ${w.z0 - deck} over the slab`);
+    assert.ok(STACK.rail >= 1 && STACK.rail <= 1.07 && deck + STACK.rail > w.z0 + 0.2);
+    const door = own.filter(t => t.hex === '#efece4' && t.p.every(p => Math.abs(p[1]) >= STACK_DOOR.out - 1e-6)), zs = door.flatMap(t => t.p.map(p => p[2]));
+    assert.ok(Math.abs(Math.min(...zs) - deck) < 1e-6 && Math.abs(Math.max(...zs) - w.z1) < 1e-6, `${balcony} ${front}: door ${Math.min(...zs)}-${Math.max(...zs)}`);
+    assert.ok(own.some(t => t.hex === flat.frontHex && t.p.some(p => Math.abs(p[2] - deck - STACK.rail) < 1e-6)), 'the rail');
+  }
+});
+
+test('the door takes the place of the casement: the outer side of a pair, or by turns on an odd count', () => {
+  const doorX = (c: ExtraContext) => { const s = draw('postwar-balcony-stacks', c), w = windowSpans(c, 0)[1], xs = s.tris.filter(t => t.hex === '#efece4' && t.p.every(p => Math.abs(p[0] - w.x) < w.hw + 0.01)).flatMap(t => t.p.map(p => p[0])); return (Math.min(...xs) + Math.max(...xs)) / 2 - w.x; };
+  const base = wall({ ...flat, casement: true });
+  assert.ok(doorX(base) > 0, 'second of an odd wall');
+  const pair = { ...base, layout: { ...base.layout, bays: 3, bayWidthM: 5, doorBays: [1] }, openings: { ...base.openings!, upper: { ...base.openings!.upper, axes: [0.25, 0.75], width: 0.35 } } } as ExtraContext;
+  assert.ok(doorX(pair) > 0, 'second window of a cell');
 });
 
 test('a read balcony wins, and a short budget draws whole stacks or none', () => {

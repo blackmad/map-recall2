@@ -1,262 +1,114 @@
-import * as T from 'three';
+/**
+ * De Rede, Haparandaweg 708-744 (BAG pand 0363100012243292, 2015): a white house with a shallow gable, its glazing shifted floor by
+ * floor behind black louvres and four deep framed boxes; on the Houthavenkade two narrow gabled houses with timber louvres. Read
+ * off straightened Gemeente Amsterdam panoramas (2021-2025, CC BY 4.0); heights 3DBAG.
+ */
 import type {BuildingTools} from './cultural-builders';
-import {ringFrame, roofHeightAt, slab, ledgeStrip, setSink, put, type Frame} from './nearbar-kit';
-import {addShellTess, beginFacade, quad} from './big-facade';
-import type {RawWall} from './big-kit';
-import type {ShellSource} from './worship-shell';
-import {columns, hostOn, shellGroups, shellRows, shellWalls, shellWindow, sill, wallLetters} from './houthavens-shell';
-import raw from './de-rede-footprints.json';
+import {addPolys, type Col, type FR} from './modern-front-kit';
+import {put} from './nearbar-kit';
+import {beginParts, box, buildMass, dress, endParts, frontOf, gableWall, grid, placer, plot, rail, saddle, slab, type Design, type Item} from './newbuild-kit';
+import {raisedLettering} from './ornament-kit';
+import source from './de-rede-footprints.json';
 
-/**
- * De Rede, Haparandaweg 708-744 / Houthavenkade (BAG pand 0363100012243292, bouwjaar 2015), part of Houthaven Blok 0.
- *
- * Identity: "de Rede 710-744" in white letters on the entrance transom of the Haparandaweg front (panorama
- * recording_2024-10-09_07-28-34_00521); OSM way 401424728 is named "de Rede"; BAG lists Haparandaweg 708-744 and Houthavenkade
- * addresses in this pand; Blok 0 plots 8/9 (blok0-ij4you, 650-706) stands against its SW side.
- *
- * Massing is the 3DBAG LoD2.2 shell (CC BY 4.0; native east/south metres, ground 0.68 m NAP): a deep narrow block from
- * the street to the quay, a shallow gable to 30.8 m on the street and two gabled quay houses to 17.5 m.
- * Facades measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0; scripts/landmarks/de-rede-inventory.json):
- *  - Haparandaweg front (w01-320, 2024, 49.9 px/m both ways): white, ground storey 3.65 m then storeys of 3.0 m, gable
- *    shoulders 28.7, apex 30.8; three bays of white-framed full-height glazing set out irregularly per storey, black sliding
- *    louvre shutters in front of some lights, four olive-framed glazed boxes projecting about 0.6 m (storeys 2, 3, 5, 6),
- *    milky white panels with a clear strip in the top two storeys and the gable, entrance with the lettering, a garage grille;
- *  - quay front (w02-140, 2017, 50.2 px/m): two narrow gabled houses, light render, floor bands, per storey a mix of
- *    French windows with black Juliet rails, fixed lights and timber louvre shutters, timber boarding in the gables
- *    behind white mullions, white bargeboards, white doors with a glass top, a dark plinth under the solid piers;
- *  - SW recess cheek (w03-230): one French window with a Juliet rail high up.
- * INFERRED: the party walls (blank), the quay gables' boarding count.
- */
-const src = raw as unknown as ShellSource & {facadeRing: number[][]};
-type V2 = [number, number];
-const R = src.facadeRing.map(p => [p[0], p[1]] as V2);
-let b: BuildingTools;
-let WALLS: RawWall[] = [];
+const L = 12.87, SH = 28.7, TIP = 30.8, H = 9.5, EAVE = 16, RIDGE = 17.7, DECK = 4.3;
+const W = (t0: number, t1: number, y0: number, y1: number, cols: number, more: Partial<Item> = {}): Item => ({t: (t0 + t1) / 2, w: t1 - t0, y: [y0, y1], cols, ...more});
+type Boxes = NonNullable<Design['boxes']>;
+/** a deep frame round a window */
+const ring = (t0: number, t1: number, y0: number, y1: number, out: number, c: Col, e = 0.26): Boxes => [[t0, t0 + e, y0, y1, out, c], [t1 - e, t1, y0, y1, out, c], [t0 + e, t1 - e, y1 - e, y1, out, c], [t0 + e, t1 - e, y0, y0 + e, out, c]];
+type Lou = [t0: number, t1: number, y0: number, y1: number];
+const base = (k: number) => 3.65 + 3 * (k - 1);
+/** glass and louvres of the street wall, storey by storey: from, to, panes (0 = a black louvre) */
+const FLOORS: [number, number, number][][] = [
+  [[0.5, 2.1, 2], [2.16, 2.8, 0], [4.1, 6.4, 3], [7.7, 11.1, 4], [11.16, 11.75, 0], [11.81, 12.2, 1]],
+  [[0.5, 0.75, 1], [0.81, 1.3, 0], [1.36, 3, 2], [3.3, 6.9, 5], [8, 9.05, 1]],
+  [[4, 6.9, 4], [7.75, 10.75, 4], [10.81, 12.2, 0]],
+  [[0.5, 0.75, 1], [0.81, 1.35, 0], [1.41, 3.1, 2], [4, 7, 4], [8, 9.7, 2], [9.76, 10.3, 0], [10.36, 12.2, 2]],
+  [[0.5, 2.2, 2], [2.26, 2.8, 0], [2.86, 6.5, 5], [7.75, 9.05, 1]],
+  [[0.5, 3.5, 4], [8.2, 12.2, 4]],
+  [[0.5, 3.9, 4], [4.8, 5.4, 0], [5.46, 7, 2], [8.2, 12.2, 4]],
+];
+const LOU: Lou[] = [], items: Item[] = [];
+FLOORS.forEach((f, i) => { const y = base(i + 1); for (const [a, z, n] of f) { if (n) items.push(W(a, z, y + 0.25, y + 2.75, n)); else { LOU.push([a, z, y + 0.25, y + 2.75]); items.push(W(a, z, y + 0.25, y + 2.75, 1, {kind: 'panel', c: 'dark'})); } } });
+/** the four boxes: from, to, storey, colour */
+const BOXES: [number, number, number, Col][] = [[9.2, 12.7, 2, 'green'], [0.1, 3.4, 3, 'concrete'], [9.2, 12.7, 5, 'green'], [4.2, 7.4, 6, 'green']];
+for (const [a, z, k] of BOXES) { const y = base(k); items.push(W(a + 0.32, z - 0.32, y + 0.25, y + 2.8, 3)); }
+/** a floor band, left out where a box hangs before it */
+const band = (k: number): Boxes => { const cut = BOXES.filter(x => x[2] === k || x[2] === k - 1).sort((p, q) => p[0] - q[0]), e = [0, ...cut.flatMap(x => [x[0], x[1]]), L]; return e.flatMap((a, i): Boxes => i % 2 || e[i + 1] - a < 0.3 ? [] : [[a, e[i + 1], base(k) - 0.12, base(k) + 0.1, 0.07, 'white']]); };
+const STREET: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', items: [...items,
+  W(0.5, 3.1, 0.1, 3.25, 3, {bars: [0.72]}), W(4.1, 5.05, 0.04, 2.6, 1, {kind: 'door', c: 'glass'}), W(4.1, 5.05, 2.68, 3.25, 1), W(5.15, 6.85, 0.95, 3.25, 1, {bars: [0.4]}),
+  W(7.8, 8.3, 0.6, 3.25, 1), W(8.4, 9.3, 0.04, 2.45, 1, {kind: 'door', c: 'concrete'}), W(8.4, 9.3, 2.55, 3.25, 1), W(9.6, 12.1, 0.05, 2.95, 1, {kind: 'gate'}),
+  W(0.5, 3.6, 24.9, 27.9, 4, {bars: [0.3]}), W(4.7, 6.2, 24.9, 27.9, 2, {bars: [0.3]}), W(6.26, 7, 24.9, 27.9, 1, {kind: 'panel', c: 'dark'}), W(7.06, 12.2, 24.9, 27.9, 5, {bars: [0.3]})],
+  boxes: [...[1, 2, 3, 4, 5, 6, 7, 8].flatMap(band), ...BOXES.flatMap(([a, z, k, c]) => ring(a, z, base(k) - 0.08, base(k) + 3.12, 0.6, c))]};
+/** Garden side: a stack of framed balconies, white-framed glazing beside it. */
+const K = [2, 3, 4, 5, 6, 7].map(base);
+const REAR: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', railC: 'bronze', slab: 'concrete', items: K.flatMap((y, k): Item[] => [
+  W(0.7, 3.5, y + 0.12, y + 2.6, 3, {kind: 'balcony', bw: 3.6, deep: 1.9}), W(4.6, 6.6, y + 0.4, y + 2.6, 2), W(7.3, 8.3, y + 0.4, y + 2.6, 1),
+  W(9.2, 12, y + 0.12, y + 2.6, 3, k % 2 ? {} : {kind: 'balcony', bw: 3.3, deep: 1.3})])};
+const ATTIC: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', items: [W(0.7, 5.6, 25.5, 28.1, 5), W(7.2, 12.1, 25.5, 28.1, 5)]};
+/** The quay: louvres (0) and glass, both houses; a rail before some of the French windows. */
+const QF: [number, number, [number, number, number][]][] = [
+  [0.25, 3.55, [[0.65, 1.45, 1], [1.51, 2.35, 0], [2.41, 2.95, 1], [6.9, 7.45, 1], [7.51, 8.35, 0], [8.41, 9.05, 1]]],
+  [4.2, 6.85, [[0.65, 2.2, 2], [2.26, 3.05, 0], [3.11, 3.9, 1], [6, 6.75, 1], [6.81, 8.35, 2], [8.41, 9.15, 0]]],
+  [7.3, 9.8, [[0.65, 2.2, 2], [2.26, 3.05, 0], [3.11, 4.4, 2], [5.2, 6.7, 2], [6.76, 7.5, 0], [7.56, 9.1, 2]]],
+  [10.25, 12.65, [[0.65, 1.35, 1], [1.41, 2.2, 0], [3.1, 4.4, 2], [6, 6.7, 1], [6.76, 7.5, 0], [7.56, 9.1, 2]]],
+  [13.15, 15.6, [[0.65, 3.6, 4], [3.66, 4.4, 0], [5.2, 5.95, 0], [6.01, 9.1, 4]]]];
+const QL: Lou[] = [], qi: Item[] = QF.flatMap(([y0, y1, f]) => f.map(([a, z, n]) => { if (!n) QL.push([a, z, y0, y1]); return n ? W(a, z, y0, y1, n) : W(a, z, y0, y1, 1, {kind: 'panel', c: 'copper'}); }));
+const RAILS: [number, number, number][] = [[3.11, 3.9, 4.2], [6, 6.75, 4.2], [0.65, 2.2, 7.3], [7.56, 9.1, 7.3], [0.65, 1.35, 10.25], [3.75, 4.4, 10.25], [6, 6.7, 10.25], [8.3, 9.1, 10.25], [1.4, 2.85, 13.15], [6.8, 8.35, 13.15]];
+const door = (a: number): Item[] => [W(a, a + 1, 0.04, 2.35, 1, {kind: 'door', c: 'white'}), W(a, a + 1, 2.42, 3.55, 1)];
+const QUAY: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', items: [...qi, ...door(3.35), ...door(5.15)],
+  boxes: [...[3.85, 7.05, 9.98, 12.9].map((y): Boxes[number] => [0, H, y - 0.12, y + 0.12, 0.1, 'white']), [0, 0.3, 0.75, 16, 0.1, 'white'], [4.55, 4.95, 0.75, 16, 0.1, 'white'], [H - 0.3, H, 0.75, 16, 0.1, 'white'], ...[[0, 0.3], [4.55, 4.95], [H - 0.3, H]].map(([a, z]): Boxes[number] => [a, z, 0, 0.72, 0.07, 'bronze'])]};
+const side = (front: number, back: number): Design => ({wall: 'white', floors: [0], cols: [], frame: 'white', items: [...grid([[front, 1]], [[4.4, 6.8], [7.4, 9.8], [10.4, 12.8], [13.3, 15.4]].filter((_, k) => k % 2 === 1) as [number, number][], {bars: [0.4]}), ...grid([[back, 1]], [[7.4, 9.8], [13.3, 15.4]], {bars: [0.4]})]});
+const BACK: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', items: grid([[2.4, 2.8], [7.1, 2.8]], [[4.5, 6.8], [7.4, 9.8], [10.3, 12.6]], {cols: 3})};
+const TOPB: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', items: grid([[2.4, 2.8], [7.1, 2.8]], [[13.55, 15.6]], {cols: 3})};
 
-/** Wall top at t on a ring-edge frame: the highest roof just inside the wall. */
-function topAt(f: Frame, t: number): number {
-  const x = f.origin[0] + f.tangent[0] * t - f.n[0] * 0.4, z = f.origin[1] + f.tangent[1] * t - f.n[1] * 0.4;
-  return roofHeightAt(src.surfaces as never, x, z) ?? 0;
+/** Slats over a recessed louvre panel. */
+function slats(b: BuildingTools, F: FR, list: Lou[], c: Col, step: number) {
+  addPolys(b, F.f, list.flatMap(([a, z, y0, y1]) => { const n = Math.round((y1 - y0) / step), d = (y1 - y0) / n; return Array.from({length: n}, (_, k) => ({pts: [[a + 0.05, y0 + d * k + 0.05, -0.02], [z - 0.05, y0 + d * k + 0.05, -0.02], [z - 0.05, y0 + d * k + d * 0.6, -0.02], [a + 0.05, y0 + d * k + d * 0.6, -0.02]] as [number, number, number][]})); }), c);
 }
 
-/**
- * A skin over a whole ring-edge front: 3DBAG splits each front into pieces (NW at t 6.1, SE per house) that a full-width
- * window would straddle, while the panoramas show one flush face; the skin runs 0.55 m into the shell and stands `O` proud,
- * its top following the shell's roof line 0.12 m above it, its ends 6 cm inside the side walls (no coplanar faces).
- */
-function skin(f: Frame, len: number, O: number, colour: string) {
-  const s = new T.Shape(), step = 0.25, n = Math.ceil((len - 0.12) / step);
-  s.moveTo(0.06, 0);
-  s.lineTo(len - 0.06, 0);
-  for (let k = n; k >= 0; k--) {
-    const t = 0.06 + (len - 0.12) * k / n;
-    s.lineTo(t, topAt(f, Math.min(len - 0.3, Math.max(0.3, t))) + 0.12);
+export function buildDeRede(_w: number, _d: number, b: BuildingTools) {
+  const at = placer(source.anchor), s = plot([-527.43, 87.45], [-537.24, 79.09]), q = plot([-508.19, 50.06], [-500.97, 56.2]), D = 15.8, D2 = 18.4;
+  beginParts();
+  // the street house under its shallow gable, the last bay at the garden a storey lower
+  const F = frontOf(at, s(0, 0), s(L, 0)), R = frontOf(at, s(L, D), s(0, D)), R2 = frontOf(at, s(L, D2), s(0, D2));
+  buildMass(b, at, {ring: slab(s, 0, L, 0, D), top: SH, c: 'white', walls: [STREET, 'plain', {d: ATTIC, from: 25.3}, 'plain']});
+  buildMass(b, at, {ring: slab(s, 0, L, D, D2), top: 25.3, c: 'white', walls: ['none', 'plain', REAR, 'plain']});
+  gableWall(b, F, 0, L, SH, SH, TIP, 'white'); gableWall(b, R, 0, L, SH, SH, TIP, 'white'); saddle(b, F, 0, L, D, SH, TIP, 'slate');
+  slats(b, F, [...LOU, [6.26, 7, 24.9, 27.9]], 'bronze', 0.25);
+  for (const [t0, t1, y] of [[5.4, 6.3, 3.9], [5.2, 6.1, 6.9]]) rail(b, F, t0, t1, y, 0.12, 'bars', 'bronze', false, 0.95);
+  put(b, F.f, raisedLettering({text: 'de Rede', heightM: 0.34, maxWidthM: 1.4, depthM: 0.04}).geometry, 6, 2.45, -0.1, 'white');
+  put(b, F.f, raisedLettering({text: '710-744', heightM: 0.3, maxWidthM: 1.4, depthM: 0.04}).geometry, 6, 2, -0.1, 'white');
+  rail(b, R2, 0.1, L - 0.1, 25.3, -0.15, 'bars', 'bronze', false);
+  // the quay houses: two gables with timber boarding behind white bars
+  const Q = frontOf(at, q(0, 0), q(H, 0)), V = 10.4, V2 = 12.5, B = frontOf(at, q(H, V), q(0, V));
+  buildMass(b, at, {ring: slab(q, 0, H, 0, V), top: EAVE, c: 'white', walls: ['none', side(1.9, 7.5), {d: TOPB, from: 13.2}, side(V - 1.9, V - 7.5)]});
+  dress(b, Q, QUAY, 0, EAVE);
+  buildMass(b, at, {ring: slab(q, 0, H, V, V2), top: 13.2, c: 'white', walls: ['none', 'plain', BACK, 'plain']});
+  rail(b, frontOf(at, q(H, V2), q(0, V2)), 0.1, H - 0.1, 13.2, -0.12, 'bars', 'bronze', false);
+  slats(b, Q, QL, 'bronze', 0.21);
+  for (const [t0, t1, y] of RAILS) rail(b, Q, t0, t1, y, 0.06, 'bars', 'bronze', false, 0.95);
+  for (const k of [0, 1]) {
+    const t0 = k * H / 2, t1 = t0 + H / 2;
+gableWall(b, Q, t0, t1, EAVE, EAVE + 0.05, RIDGE, 'white');
+    // the boarding, white bars over it
+    const m = (t0 + t1) / 2, a = t0 + 0.55, z = t1 - 0.55, y0 = EAVE + 0.08, up = (t: number) => EAVE - 0.2 + (RIDGE - EAVE) * (1 - Math.abs(t - m) / (H / 4));
+    addPolys(b, Q.f, [{pts: [[a, y0, 0.04], [z, y0, 0.04], [z, up(z), 0.04], [m, up(m), 0.04], [a, up(a), 0.04]]}], 'copper');
+    addPolys(b, Q.f, [1, 2, 3, 4].map(k => { const t = a + (z - a) * k / 5, e = 0.05; return {pts: [[t - e, y0, 0.08], [t + e, y0, 0.08], [t + e, up(t + e), 0.08], [t - e, up(t - e), 0.08]]}; }), 'white');
+    gableWall(b, B, t0, t1, EAVE, EAVE + 0.05, RIDGE, 'white'); saddle(b, Q, t0, t1, V, EAVE + 0.05, RIDGE, 'slate');
   }
-  s.closePath();
-  const g = new T.ExtrudeGeometry(s, {depth: 0.55 + O, bevelEnabled: false, curveSegments: 1});
-  put(b, f, g, 0, 0, -0.55, colour);
-}
-
-type Item = [kind: string, x0: number, x1: number, top: number, bottom: number];
-/** Photo item -> wall rectangle (t0, t1, y0, y1) for a crop with its own scale. */
-type Map2 = (it: Item) => [number, number, number, number];
-
-/** A glazed run: frame ring, sill, glass, mullions about every 1.25 m; `rail` adds a black Juliet balustrade. */
-function glazing(f: Frame, O: number, t0: number, t1: number, y0: number, y1: number, o: {rail?: boolean; panel?: boolean; door?: boolean} = {}) {
-  const w = t1 - t0, h = y1 - y0, c = (t0 + t1) / 2, ring = 0.07;
-  quad(b, f, c, y0, w, h, 'frame', O + 0.045);
-  sill(b, f, c, y0, w, 'frame', O);
-  if (o.door) {
-    quad(b, f, c, y0 + ring, w - 2 * ring, h - 1.2 - ring, 'white', O + 0.09);                    // white door leaf
-    quad(b, f, c, y1 - 1.1, w - 2 * ring, 1.1 - ring, 'glass', O + 0.09);
-    return;
-  }
-  if (o.panel) {
-    // milky white panel with a clear strip at the top (the NW front's upper storeys and gable)
-    quad(b, f, c, y0 + ring, w - 2 * ring, h - 2 * ring - 0.32, 'pink', O + 0.09);
-    quad(b, f, c, y1 - ring - 0.25, w - 2 * ring, 0.25, 'glass', O + 0.09);
-  } else quad(b, f, c, y0 + ring, w - 2 * ring, h - 2 * ring, 'glass', O + 0.09);
-  const lights = Math.max(1, Math.round(w / 1.25));
-  for (let k = 1; k < lights; k++) quad(b, f, t0 + (w * k) / lights, y0 + ring, 0.07, h - 2 * ring, 'frame', O + 0.135);
-  if (o.rail) {
-    // Juliet rail: top and bottom bars and balusters every 11 cm (copper slot = black metal)
-    julietRail(f, c, w - 0.1, y0, O);
-  }
-}
-
-/**
- * A black Juliet rail standing 0.15-0.2 m in front of the glazing: top and bottom bars and balusters every 11 cm (copper slot =
- * black metal). Not sunk: a bar run back into the wall would pierce the glass behind it.
- */
-function julietRail(f: Frame, c: number, w: number, y0: number, O: number) {
-  setSink(0);
-  slab(b, f, c, y0 + 0.95, w, 0.04, 0.05, 'copper', O + 0.15);
-  slab(b, f, c, y0 + 0.12, w, 0.04, 0.05, 'copper', O + 0.15);
-  for (let t = c - w / 2 + 0.05; t < c + w / 2 - 0.04; t += 0.11) quad(b, f, t, y0 + 0.12, 0.018, 0.85, 'copper', O + 0.17);
-  setSink(0.3, true);
-}
-
-/** A louvre shutter in front of the glazing: a panel with horizontal slats. */
-function louvre(f: Frame, O: number, t0: number, t1: number, y0: number, y1: number, panel: string, slats: string, out = 0.18) {
-  const c = (t0 + t1) / 2, w = t1 - t0;
-  quad(b, f, c, y0, w, y1 - y0, panel, O + out);
-  for (let y = y0 + 0.08; y < y1 - 0.05; y += 0.13) quad(b, f, c, y, w - 0.06, 0.035, slats, O + out + 0.045);
-}
-
-/** An olive-framed glazed box projecting `d` from the front, glass at its front rim (accent slot, not a wall window). */
-function box(f: Frame, O: number, t0: number, t1: number, y0: number, y1: number, d: number, shutter?: [number, number]) {
-  const w = t1 - t0, c = (t0 + t1) / 2, fr = 0.2;
-  slab(b, f, c, y0, w, 0.3, d, 'green', O);
-  slab(b, f, c, y1 - 0.25, w, 0.25, d, 'green', O);
-  for (const e of [t0 + fr / 2, t1 - fr / 2]) slab(b, f, e, y0 + 0.3, fr, y1 - y0 - 0.55, d, 'green', O);
-  const gy = y0 + 0.3, gh = y1 - y0 - 0.55;
-  quad(b, f, c, gy, w - 2 * fr, gh, 'blue', O + d - 0.08);
-  const lights = Math.max(1, Math.round((w - 2 * fr) / 1.1));
-  for (let k = 1; k < lights; k++) quad(b, f, t0 + fr + ((w - 2 * fr) * k) / lights, gy, 0.06, gh, 'pink', O + d - 0.035);
-  if (shutter) louvre(f, O, shutter[0], shutter[1], gy, gy + gh, 'slate', 'copper', d + 0.01);
-}
-
-/** The Haparandaweg front (ring edge 1). Items in crop pixels of w01-320 (49.9 px/m, ground at py 1510). */
-function streetFront() {
-  const {f, len} = ringFrame(R, 1), O = 0.1, s = 49.9;
-  skin(f, len, O, 'white');
-  const m: Map2 = it => [it[1] / s, Math.min(len - 0.08, it[2] / s), (1510 - it[4]) / s, (1510 - it[3]) / s];
-  const items: Item[] = [
-    // ground storey: glass and door of the SW bay, the entrance bay, the NE door, (garage below)
-    ['g', 45, 170, 1340, 1505], ['g', 220, 355, 1335, 1505], ['d', 405, 475, 1335, 1505],
-    ['g', 45, 170, 1190, 1320], ['g', 220, 350, 1190, 1320], ['g', 405, 615, 1190, 1320],
-    ['g', 40, 370, 1040, 1170], ['g', 420, 470, 1040, 1170],
-    ['g', 215, 375, 890, 1020], ['g', 405, 620, 890, 1020],
-    ['g', 40, 170, 740, 870], ['g', 215, 370, 740, 870], ['g', 415, 620, 740, 870],
-    ['g', 40, 350, 590, 725], ['g', 400, 465, 590, 725],
-    ['w', 40, 185, 440, 575], ['w', 420, 620, 440, 575],
-    ['w', 35, 250, 290, 420], ['g', 255, 375, 290, 420], ['w', 420, 615, 290, 420],
-    ['w', 35, 190, 75, 265], ['g', 255, 370, 145, 265], ['w', 420, 620, 75, 265],
-  ];
-  for (const it of items) {
-    const [t0, t1, y0, y1] = m(it);
-    if (it[0] === 'd') glazing(f, O, t0, t1, y0, y1, {door: true});
-    else glazing(f, O, t0, t1, y0, y1, {panel: it[0] === 'w'});
-  }
-  // black sliding louvres in front of single lights
-  const louvres: [number, number, number, number][] = [
-    [130, 160, 1190, 1320], [578, 610, 1190, 1320], [55, 82, 1040, 1170], [560, 620, 890, 1020], [55, 80, 740, 870],
-    [500, 530, 740, 870], [125, 155, 590, 725], [255, 282, 290, 420], [330, 368, 145, 265],
-  ];
-  for (const [x0, x1, top, bot] of louvres) louvre(f, O, x0 / s, x1 / s, (1510 - bot) / s, (1510 - top) / s, 'slate', 'copper');
-  // olive glazed boxes, 0.6 m deep
-  const boxes: [number, number, number, number, [number, number] | undefined][] = [
-    [475, 640, 1010, 1175, [490, 550]], [15, 185, 850, 1030, undefined], [470, 640, 545, 725, [575, 605]], [222, 390, 395, 580, [330, 360]],
-  ];
-  // each box stops 5 cm under the floor line above it (the glazing of the next storey starts there) and 0.15 m inside the corner
-  const floors = [3.65, 6.65, 9.62, 12.67, 15.67, 18.68, 21.74, 24.8];
-  for (const [x0, x1, top, bot, sh] of boxes) {
-    const y0 = (1510 - bot) / s, y1 = Math.min((1510 - top) / s, floors.find(y => y > y0 + 1)! - 0.05);
-    box(f, O, Math.max(0.15, x0 / s), Math.min(len - 0.15, x1 / s), y0, y1, 0.6, sh ? [sh[0] / s, sh[1] / s] : undefined);
-  }
-  // garage grille (NE bay)
-  const g0 = 490 / s, g1 = 615 / s, gh = (1510 - 1360) / s;
-  quad(b, f, (g0 + g1) / 2, 0.02, g1 - g0, gh, 'dark', O + 0.045);
-  for (let t = g0 + 0.12; t < g1 - 0.05; t += 0.15) quad(b, f, t, 0.02, 0.025, gh, 'copper', O + 0.09);
-  for (let y = 0.15; y < gh; y += 0.3) quad(b, f, (g0 + g1) / 2, y, g1 - g0, 0.025, 'copper', O + 0.09);
-  // the name and numbers on a dark transom panel over the entrance (in the photo across the upper glass of the entrance bay)
-  const lt = (275 + 350) / 2 / s, ly = (1510 - 1430) / s;
-  setSink(0);
-  slab(b, f, lt, ly, 1.9, 1.0, 0.08, 'dark', O + 0.1);                                           // panel in front of the entrance glass
-  setSink(0.3, true);
-  wallLetters(b, f, 'de Rede', lt, ly + 0.55, 0.32, 1.6, 'sandstone', O + 0.18, 0.03);
-  wallLetters(b, f, '710-744', lt, ly + 0.12, 0.3, 1.6, 'sandstone', O + 0.18, 0.03);
-}
-
-/** Pre-drawn rake board from (t0, y0) to (t1, y1): a white box 0.28 m high and 0.12 m proud. */
-function rake(f: Frame, O: number, t0: number, y0: number, t1: number, y1: number) {
-  const L = Math.hypot(t1 - t0, y1 - y0), a = Math.atan2(y1 - y0, t1 - t0);
-  const g = new T.BoxGeometry(L + 0.2, 0.28, 0.16).translate(0, -0.1, 0.08).rotateZ(a).translate((t0 + t1) / 2, (y0 + y1) / 2, 0);
-  put(b, f, g, 0, 0, O, 'sandstone');                                                  // not the 'white' opening slot: a bargeboard rides past the wall
-}
-
-/** The quay front (ring edge 9): two gabled houses. Items in crop pixels of w02-140 (50.2 px/m, centred on the valley). */
-function quayFront() {
-  const {f, len} = ringFrame(R, 9), O = 0.1, s = 50.2;
-  skin(f, len, O, 'stone');
-  const T0 = (px: number) => Math.max(0.12, Math.min(len - 0.12, 4.75 + (px - 222) / s)), Y = (py: number) => (1515 - py) / 51.2;
-  type Q = [kind: 'g' | 'r' | 'l' | 'd', x0: number, x1: number, top: number, bot: number];
-  const F = [[1330, 1510], [1175, 1305], [1020, 1150], [870, 1000], [725, 850]];
-  const rows: [number, ['g' | 'r' | 'l' | 'd', number, number][]][] = [
-    [0, [['l', 8, 48], ['g', 50, 118], ['d', 155, 208], ['d', 237, 285], ['g', 323, 392], ['l', 395, 435]]],
-    [1, [['l', 8, 48], ['g', 50, 118], ['r', 128, 168], ['r', 280, 318], ['g', 320, 375], ['l', 378, 416], ['g', 418, 436]]],
-    [2, [['r', 8, 85], ['g', 88, 166], ['l', 170, 210], ['l', 242, 282], ['g', 284, 355], ['r', 360, 437]]],
-    [3, [['r', 8, 43], ['l', 45, 85], ['r', 130, 210], ['r', 280, 322], ['g', 324, 360], ['l', 363, 398], ['r', 400, 437]]],
-    [4, [['g', 8, 45], ['r', 48, 125], ['g', 128, 165], ['l', 168, 210], ['l', 240, 278], ['g', 280, 316], ['r', 318, 395], ['g', 397, 432]]],
-  ];
-  const all: Q[] = rows.flatMap(([k, list]) => list.map(([kind, x0, x1]) => [kind, x0, x1, F[k][0], F[k][1]] as Q));
-  for (const [kind, x0, x1, top, bot] of all) {
-    const t0 = T0(x0), t1 = T0(x1), y0 = kind === 'd' || bot >= 1505 ? 0.06 : Y(bot), y1 = Y(top);
-    if (kind === 'l') {
-      quad(b, f, (t0 + t1) / 2, y0, t1 - t0, y1 - y0, 'frame', O + 0.045);
-      sill(b, f, (t0 + t1) / 2, y0, t1 - t0, 'frame', O);
-      louvre(f, O, t0 + 0.05, t1 - 0.05, y0 + 0.05, y1 - 0.05, 'ochre', 'bronze', 0.09);
-    } else glazing(f, O, t0, t1, y0, y1, {rail: kind === 'r', door: kind === 'd'});
-  }
-  // floor bands under each storey's sills
-  for (const k of [1, 2, 3, 4]) ledgeStrip(b, f, len / 2, Y(F[k][1]) - 0.3, len - 0.14, 0.16, 0.06, 'stone', O);
-  // dark plinth under the solid piers
-  for (const [x0, x1] of [[122, 155], [208, 237], [285, 322], [436, 470]]) quad(b, f, (T0(x0) + T0(x1)) / 2, 0, T0(x1) - T0(x0), 0.8, 'dark', O + 0.045);
-  // gables: shoulders, apexes and the valley from the shell, timber boarding behind white mullions, white bargeboards
-  const sh = topAt(f, 0.3), ap1 = 2.45, ap2 = 7.1, va = 4.75, apY = Math.max(topAt(f, ap1), topAt(f, ap1 + 0.25)), vaY = topAt(f, va);
-  for (const [a, c, p] of [[0, va, ap1], [va, len, ap2]] as const) {
-    const ya = a === 0 ? sh : vaY, yc = c === len ? topAt(f, len - 0.3) : vaY, yp = apY;
-    const base = Y(715), inset = 0.45;
-    const s2 = new T.Shape();
-    s2.moveTo(a + inset, base);
-    s2.lineTo(c - inset, base);
-    s2.lineTo(c - inset, yc - inset * 0.9);
-    s2.lineTo(p, yp - inset * 1.1);
-    s2.lineTo(a + inset, ya - inset * 0.9);
-    s2.closePath();
-    put(b, f, new T.ShapeGeometry(s2), 0, 0, O + 0.045, 'ochre');
-    for (let t = a + inset + 0.8; t < c - inset - 0.3; t += 0.8) {
-      const top = t < p ? ya + (yp - ya) * (t - a) / (p - a) : yp + (yc - yp) * (t - p) / (c - p);
-      quad(b, f, t, base, 0.07, top - inset - base - 0.05, 'frame', O + 0.09);
-    }
-    ledgeStrip(b, f, (a + c) / 2, base - 0.12, c - a - 2 * inset, 0.12, 0.08, 'white', O);
-    rake(f, O + 0.04, a, ya + 0.12, p, yp + 0.12);
-    rake(f, O + 0.04, p, yp + 0.12, c, yc + 0.12);
-  }
-}
-
-/** The SW recess cheek (ring edge 8, w03-230): one French window with a Juliet rail on the top storey. */
-function recessCheek() {
-  const {f, len} = ringFrame(R, 8);
-  const h = hostOn(WALLS, f, len / 2 + 0.6, 12.6, 2.3, 0.55);
-  if (!h) return;
-  if (shellWindow(b, h.w, h.tw, 12.6, 0.9, 2.3, {frame: 'frame', mullion: true})) {
-    julietRail(h.w.f, h.tw, 0.9, 12.6, 0);
-  }
-}
-
-/**
- * The tall block's rear faces stepping down to the courtyard and the quay houses (bearing 100-180, above the 4.3 m deck): INFERRED rows of
- * French windows with the street front's storey heights, since the panoramas see them only from far below.
- */
-function rearFaces() {
-  const floors = [3.65, 6.65, 9.62, 12.67, 15.67, 18.68, 21.74, 24.8];
-  for (const w of shellWalls(src, 2.4, 2.4)) {
-    if (Math.abs(((w.bearing - 140 + 540) % 360) - 180) > 40 || w.base < 4) continue;              // 3DBAG splits them at odd bearings
-    const cols = columns(w.len, 2.6, 1.0), sills = floors.map(y => y + 0.25).filter(y => y >= w.base + 0.25);
-    shellRows(b, w, cols, sills, 1.5, 2.3, {frame: 'frame', mullion: true, rail: 'frame'});
-  }
-}
-
-export function buildDeRede(_w: number, _d: number, tools: BuildingTools) {
-  b = tools;
-  for (const [key, g] of shellGroups(src, () => 'white', () => 'concrete')) addShellTess(b, g, {wall: key.slice(2), roof: key.slice(2)});
-  beginFacade(src);
-  WALLS = shellWalls(src, 0.8, 1.5);
-  setSink(0.3, true);
-  streetFront();
-  quayFront();
-  recessCheek();
-  rearFaces();
-  setSink(0);
+  // the raised garden over the garage, its stair in the alley
+  buildMass(b, at, {ring: slab(q, -3.3, H, V2, 41 - D2), top: DECK, c: 'concrete', roof: 'ochre', walls: ['plain', 'plain', 'none', 'plain']});
+  buildMass(b, at, {ring: slab(q, -3.3, -1.95, 4.5, V2), top: DECK, c: 'concrete', roof: 'concrete', walls: ['plain', 'plain', 'none', 'plain']});
+  const N = 14, v0 = 1.2, dv = (V2 - 1.4 - v0) / N;
+  for (let i = 0; i < N; i++) buildMass(b, at, {ring: slab(q, -1.9, -0.06, v0 + i * dv, v0 + (i + 1) * dv), top: DECK * (i + 1) / N, c: 'concrete', roof: 'concrete', walls: [{d: 'plain', from: DECK * i / N}, 'none', 'none', 'plain']});
+  buildMass(b, at, {ring: slab(q, -1.9, -0.06, V2 - 1.4, V2), top: DECK, c: 'concrete', roof: 'concrete', walls: ['none', 'none', 'none', 'none']});
+  rail(b, frontOf(at, q(-3.3, 4.5), q(-1.95, 4.5)), 0.05, 1.3, DECK, -0.1, 'bars', 'bronze', false);
+  // its handrail, sloping with the steps
+  const S = frontOf(at, q(-1.9, V2 - 1.4), q(-1.9, v0)), run = V2 - 1.4 - v0;
+  addPolys(b, S.f, [{pts: [[0, DECK + 0.95, 0.03], [run, 1.05, 0.03], [run, 1.12, 0.03], [0, DECK + 1.02, 0.03]]}, ...Array.from({length: 24}, (_, k) => { const t = 0.05 + (run - 0.1) * k / 23, y = DECK * (1 - t / run); return {pts: [[t - 0.02, y + 0.05, 0.03], [t + 0.02, y + 0.05, 0.03], [t + 0.02, y + 1, 0.03], [t - 0.02, y + 1, 0.03]] as [number, number, number][]}; })], 'bronze');
+  // the steel service stair beside the quay house: a ladder in a cage up to the roof
+  const Y = frontOf(at, q(0, V), q(0, 0));
+  for (const t of [0.5, 1.15]) box(b, Y, t, t + 0.07, DECK, EAVE + 1.2, 0.35, 0.42, 'bronze');
+  for (let y = DECK + 0.6; y < EAVE + 1; y += 0.6) box(b, Y, 0.57, 1.15, y, y + 0.05, 0.36, 0.41, 'bronze');
+  endParts(b);
 }

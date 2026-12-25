@@ -32,7 +32,7 @@ const fromFlat = (m: Mesh, flat: readonly number[], hex: string) => {
  *  `shop` is side-on for a narrow pavement and `window` stands behind the glass: both drop the faces the street never sees. */
 export function omafiets(frameHex: string, lod: 'perp' | 'shop' | 'window' = 'shop'): PropTri[] {
   const m = new Mesh(), at = (p: BikeV): V3 => [-p[0], -p[1], p[2]];
-  for (const t of cityBike(lod === 'window' ? 'far' : 'near')) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === 'frame' ? frameHex : GROUP_HEX[t.part]);
+  for (const t of cityBike(lod === 'window' ? 'window' : 'show')) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === 'frame' ? frameHex : GROUP_HEX[t.part]);
   return lod === 'perp' ? m.tris : m.tris.filter(t => t.n[1] >= -0.2);
 }
 

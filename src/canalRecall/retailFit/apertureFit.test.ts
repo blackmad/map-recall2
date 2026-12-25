@@ -204,3 +204,14 @@ test('a chain shop in a model\'s glass draws its own board in the top of each pa
   const plain = buildApertureGeometry([{ op: o, template: 'ah' }], 251);
   assert.equal(g.triangles, plain.triangles + 2, 'one band quad');
 });
+
+test('Hidden shops: a pand point tenant fills only the panes near its point, not a whole one-pand block', () => {
+  const table: ApertureShopTemplateTable = {
+    source: 'test',
+    templates: ['chemist'],
+    buildings: { 'NL.IMBAG.Pand.0363100012130580': [0, 2, 0] },
+  };
+  const ops: ShopAperture[] = [0, 4, 8, 12, 30, 60].map(x => baseOp('flat', { id: `p${x}`, base: [x, 0.4, 0], widthM: 2.4, pand: 0 }));
+  const items = matchLiveTenants(ops, ['NL.IMBAG.Pand.0363100012130580'], (x, z) => [x, z], table);
+  assert.deepEqual(items.map(i => i.op.id), ['p0', 'p4', 'p8']);
+});

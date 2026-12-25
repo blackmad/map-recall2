@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-247038",
+ "pand": "0363100012247038",
+ "brief": "scripts/landmarks/narva-247038-brief.md",
+ "signature": [
+  "narva-checker-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-319",
+   "bearing": 319,
+   "lengthM": 21.5,
+   "centre": [
+    4.8813435,
+    52.3930185
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000876",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-230",
+   "bearing": 230,
+   "lengthM": 13.5,
+   "centre": [
+    4.881288,
+    52.3929085
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000883",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-144",
+   "bearing": 144,
+   "lengthM": 12.9,
+   "centre": [
+    4.8814865,
+    52.3929405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-140",
+   "bearing": 140,
+   "lengthM": 10,
+   "centre": [
+    4.881643,
+    52.393032
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00030",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-320",
+   "bearing": 320,
+   "lengthM": 8.9,
+   "centre": [
+    4.8816075,
+    52.393189
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00018",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-checker-corner",
+     "kind": "other",
+     "where": "red corner house with a checker of brick panels, a box bay and a loggia",
+     "approxSizeM": [
+      16.5,
+      15.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-16_06-25-31_02619",
+     "how": "checker()"
+    }
+   ]
+  },
+  {
+   "tag": "w06-50",
+   "bearing": 50,
+   "lengthM": 8.6,
+   "centre": [
+    4.881728,
+    52.3932005
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00022",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-321",
+   "bearing": 321,
+   "lengthM": 7.7,
+   "centre": [
+    4.8815135,
+    52.393138
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000872",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-140",
+   "bearing": 140,
+   "lengthM": 6.2,
+   "centre": [
+    4.8813865,
+    52.39288
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-140",
+   "bearing": 140,
+   "lengthM": 6.2,
+   "centre": [
+    4.8817485,
+    52.393068
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00031",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

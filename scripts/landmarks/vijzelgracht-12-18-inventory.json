@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-12-18",
+ "pand": "0363100012175548",
+ "brief": "scripts/landmarks/vijzelgracht-12-18-brief.md",
+ "signature": [
+  "front",
+  "cornice",
+  "sides"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 13.3,
+   "centre": [
+    4.890873,
+    52.360971
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 5.8,
+   "centre": [
+    4.890978,
+    52.3609855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00196",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front",
+     "kind": "other",
+     "where": "two mirrored houses in black painted brick, five white segment-headed windows a floor each",
+     "approxSizeM": [
+      25.5,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "at, fan"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "heavy white cornice round three sides, round-topped dormers with hoist beams on red tiles",
+     "approxSizeM": [
+      25.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "eaves, dormer"
+    },
+    {
+     "id": "sides",
+     "kind": "other",
+     "where": "side walls with blind windows, small stair lights and twin doors at the back",
+     "approxSizeM": [
+      13.3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-11",
+   "bearing": 11,
+   "lengthM": 3.5,
+   "centre": [
+    4.890831,
+    52.361053
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

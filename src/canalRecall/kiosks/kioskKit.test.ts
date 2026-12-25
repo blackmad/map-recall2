@@ -414,3 +414,26 @@ test('serving-front details: sign role and decals (stars), vitrine span, corruga
   const x = bounds(parts.filter(p => p.role === 'lettering'));
   assert.ok(Math.abs(x.max.x - x.min.x - 0.1) < 1e-4 && Math.abs(x.max.y - x.min.y - 0.2) < 1e-4, 'stretch 0.5 halves the width only');
 });
+
+test('an outline decal lies flat off the wall, keeps its hole and rejects a line of two points', () => {
+  const base: KioskSpec = {variant: 'herring', width: 4, depth: 2, wallHeight: 2.5, plinth: 0.1, post: 0.08, mullion: 0.05, frameDepth: 0.08, baseRail: 0.06, headRail: 0.08,
+    faces: {front: {panels: [{kind: 'solid', width: 1}]}, back: {panels: [{kind: 'solid', width: 1}]}, left: {panels: [{kind: 'solid', width: 1}]}, right: {panels: [{kind: 'solid', width: 1}]}},
+    roof: {kind: 'hip', rise: 0.3, overhang: 0.1, eaveThickness: 0.08, ridge: 'width'}};
+  const square: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]], hole: [number, number][] = [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]];
+  const painted = (points: [number, number][], holes: [number, number][][]) => {
+    const spec = structuredClone(base);
+    spec.faces.front.panels[0].decals = [{role: 'vinylAccent', shape: 'outline', along: 0, bottom: 1, width: 1, height: 1, points, holes}];
+    return buildKiosk(spec).filter(p => p.role === 'vinylAccent');
+  };
+  const area = (parts: ReturnType<typeof buildKiosk>) => parts.reduce((sum, part) => {
+    const g = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry, p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i += 3) {
+      const [a, b, c] = [0, 1, 2].map(k => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)]), u = b.map((x, k) => x - a[k]), v = c.map((x, k) => x - a[k]);
+      sum += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2;
+    }
+    return sum;
+  }, 0);
+  assert.ok(Math.abs(area(painted(square, [])) - 1) < 1e-6);
+  assert.ok(Math.abs(area(painted(square, [hole])) - 0.75) < 1e-6);
+  assert.throws(() => painted(square.slice(0, 2), []), /at least 3 points/);
+});

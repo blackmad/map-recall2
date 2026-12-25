@@ -59,6 +59,7 @@ import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
 import { houseboatFormsOn, houseboatLookOn } from './houseboatLook.js';
+import { houseboatWindowsOn } from './houseboatWindows.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
@@ -105,7 +106,7 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitAll } from './roomKit/slots.js';
+import { roomKitAll, roomOwnerId } from './roomKit/slots.js';
 import { roomKitOn } from './roomKit/roomKitOn.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
@@ -2187,7 +2188,7 @@ export class ThreeBuildings {
   private boatsOf(key: string): Houseboat[] {
     return isNearBoatKey(key) ? this.boatNearTiles.get(key.slice(BOAT_NEAR_PREFIX.length)) ?? [] : this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [];
   }
-  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn(), look: houseboatLookOn(), forms: houseboatFormsOn() }; }
+  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn(), look: houseboatLookOn(), forms: houseboatFormsOn(), windows: houseboatWindowsOn() }; }
   /** Far boat chunks hide the boats a settled near-tier chunk draws (as coarse shells hide a detail tile's buildings). */
   private refreshNearBoatOwnership(): void {
     const next = new Set<string>();
@@ -3025,10 +3026,10 @@ export class ThreeBuildings {
     if (roomKitOn() && !this.roomKit) {
       // `?roomKit=1`: a shop's room stands at its building's lift, and only while its building draws (a hand-made building's bay: while its model does).
       this.roomKit = new RoomKitLayer(THREE, {
-        base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
-        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
+        base: 'room-kit', groundAt: (x, y) => this.groundFoot?.(x, y) ?? NaN, nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
+        liftOf: (chunk, id) => { const entry = this.chunks.get(chunk), bay = retailBayBase(id); if (bay !== null && !this.hiddenBy.get('signature')?.has(bay)) return undefined; const own = roomOwnerId(id); return !entry || this.hidden.has(own) || entry.lift?.pending.has(own) ? undefined : entry.lift?.applied.get(own) ?? 0; },
       });
-      this.roomKit.warm(renderer, camera);
+      this.roomKit.warm(object => this.sharedFrame.compile(object));
     }
     if (this.roomKit) scene.add(this.roomKit.root);
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls

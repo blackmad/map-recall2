@@ -32,7 +32,7 @@
       0.75
      ],
      "plan": "modelled",
-     "how": "kioskKit greenhouse roof frontEnd: solid (role solid, #a9aea6), glass on Singel 602",
+     "how": "a milky sheet with three dark bars per bay (3.2 to 3.7 m); 616 has its photograph board and 624 its four painted house gables instead",
      "seenIn": "b_20250120_0926_Track02_Sphere_00235; b_20250120_0926_Track02_Sphere_00236; b_20250120_0926_Track02_Sphere_00239; b_20250120_0926_Track02_Sphere_00243; recording_2025-06-19_03-28-47_01511; b_20250120_0926_Track02_Sphere_00222"
     },
     {
@@ -55,8 +55,8 @@
       13,
       1.1
      ],
-     "plan": "simplified",
-     "how": "kit awnings 1.1 m deep, 0.35 m drop on seven stalls, all in the measured blue; the green and striped ones are drawn blue",
+     "plan": "modelled",
+     "how": "awnings let out 1.25 m on 602 (red and white), 612 (blue) and 614 (green), as open on 20 January 2025",
      "seenIn": "b_20250120_0926_Track02_Sphere_00235; b_20250120_0926_Track02_Sphere_00236; b_20250120_0926_Track02_Sphere_00239; b_20250120_0926_Track02_Sphere_00243; b_20250120_0926_Track02_Sphere_00222"
     },
     {
@@ -67,8 +67,8 @@
       14,
       0.42
      ],
-     "plan": "simplified",
-     "how": "kit stall fascia 0.42 m: role fascia (#3e4246) for name bands, role screen (#5d7284) for the photo panels; names not lettered",
+     "plan": "modelled",
+     "how": "a band per stall in its own colour, with raised letters where the name reads: Amsterdam Bulbs, Flower Market, Flowerbulbs, Tulip House, Arca Flora",
      "seenIn": "b_20250120_0926_Track02_Sphere_00222; recording_2025-06-19_03-28-47_01511; b_20250120_0926_Track02_Sphere_00243"
     },
     {
@@ -80,7 +80,7 @@
       1.8
      ],
      "plan": "simplified",
-     "how": "kit flower-stall tier (1 tier 0.7 m deep, 0.35 m rise) with blooms every 0.95 m and dark buckets every 1.3 m in four bloom colours under the fascia; front posts at the bay lines",
+     "how": "open shops 6.6 m deep: packets on wooden shelves along three walls, benches and crates with flowers, buckets, turning racks, hanging plants; the arrangement inside is guessed",
      "seenIn": "b_20250120_0926_Track02_Sphere_00235; b_20250120_0926_Track02_Sphere_00236; b_20250120_0926_Track02_Sphere_00239; b_20250120_0926_Track02_Sphere_00243"
     },
     {
@@ -138,8 +138,8 @@
       0.8
      ],
      "plan": "modelled",
-     "how": "kioskKit greenhouse roof: bays = width / 3.4, rise 0.75 m, glazing bars every 1.4 m, ridge caps, valley gutters, canal gables as flat panels in the roof-glass tint with a sill, raking bars and a mullion (roofFrame role, white), street gables solid grey or, at Singel 602, the same glass panels",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00022; PDOK luchtfoto 2025 (ridge lines N-S)"
+     "how": "glass gables from the street to the canal, 3 to 5 per stall, with ridge caps and valley gutters; 608, 616, 622 and 628 have a flat roof behind the first metres",
+     "seenIn": "b_20241211_0954_Track19_Sphere_00022; PDOK luchtfoto 2025 (ridge lines N-S); TMX7316010203-000354_pano_0001_000214; TMX7316010203-001975_pano_0000_001351"
     },
     {
      "id": "canal-glass-wall",
@@ -149,9 +149,9 @@
       14,
       2.7
      ],
-     "plan": "simplified",
-     "how": "kit glass panels 1.15 m between 5 cm pale mullions; the plants behind as alternating dark (void) and glass panels in the measured canal-side tones (no transparency in this engine)",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00022"
+     "plan": "modelled",
+     "how": "each stall its own: life-size photographs of flowers and bulbs behind the panes as flat patches of colour (600, 604, 606, 612-618, 622, 626, 630), milky sheets (610), silver foil (608, 628), cream panels (620, 624), blue panels with a pale band (602)",
+     "seenIn": "b_20241211_0954_Track19_Sphere_00022; TMX7316010203-000354_pano_0001_000214; TMX7316010203-001975_pano_0000_001351"
     },
     {
      "id": "pontoon-hull",
@@ -162,8 +162,8 @@
       0.45
      ],
      "plan": "modelled",
-     "how": "kit stall hull 1.95 m deep (to the game water at -1.77 m) under the water part only, sides battered 13 degrees (landDepth 3.2 m)",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00022"
+     "how": "hull 1.97 m deep (to the game water at -1.77 m) under the water part only; timber on 602, concrete on 626, painted with flowers on 630",
+     "seenIn": "b_20241211_0954_Track19_Sphere_00022; TMX7316010203-000354_pano_0001_000214; TMX7316010203-001975_pano_0000_001351"
     }
    ]
   },

@@ -1,0 +1,40 @@
+{
+ "id": "kloveniersburgwal-91-97",
+ "name": "Kloveniersburgwal 91-97",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012171188 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012171188 Kloveniersburgwal 91; 0363100012171187 Kloveniersburgwal 93; 0363100012169339 Kloveniersburgwal 95; 0363100012169338 Kloveniersburgwal 97 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5a4538",
+  "red": "#64483c",
+  "sandstone": "#b9a987",
+  "pink": "#5f443b",
+  "ochre": "#e0d9c8",
+  "blue": "#7f8486",
+  "green": "#1c1f1c"
+ },
+ "attribution": {
+  "title": "Kloveniersburgwal 91-97",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  30,
+  210
+ ]
+}

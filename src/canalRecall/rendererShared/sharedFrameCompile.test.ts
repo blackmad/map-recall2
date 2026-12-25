@@ -64,3 +64,17 @@ test('compileAsync after a context loss: no program (reset properties) counts as
     assert.deepEqual(errors, []);
   } finally { process.off('uncaughtException', onError); }
 });
+
+test('a precompile builds the program the main pass draws with: the tone curve is on during it, off after it', async () => {
+  const seen: number[] = [], h = host([{}], () => true, { resets: 0 }) as any;
+  Object.assign(h, { THREE: { CustomToneMapping: 5 }, lively: {} });
+  h.renderer.toneMapping = 0;
+  h.renderer.compile = () => { seen.push(h.renderer.toneMapping); return new Set(); };
+  SharedFrame.prototype.compile.call(h, {});
+  await SharedFrame.prototype.compileAsync.call(h, {});
+  assert.deepEqual(seen, [5, 5]);
+  assert.equal(h.renderer.toneMapping, 0, 'the overlay pass keeps its exact colours');
+  h.renderer.compile = () => { throw Error('lost'); };
+  await SharedFrame.prototype.compileAsync.call(h, {});
+  assert.equal(h.renderer.toneMapping, 0, 'also after a compile that throws');
+});
