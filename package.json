@@ -393,7 +393,7 @@
     "test:e2e:swap-zfight": "playwright test tests/e2e/swap-zfight.spec.ts --project=desktop --workers=1 && ZFIGHT_REPORT_ONLY=1 playwright test tests/e2e/swap-zfight.spec.ts --project=iphone --workers=1",
     "test:e2e:rail-beds": "ENGINE=own playwright test tests/e2e/rail-beds.spec.ts --project=desktop --workers=1",
     "test:e2e:engine-own": "ENGINE=own playwright test tests/e2e/engine-own.spec.ts tests/e2e/sky-flicker.spec.ts --project=desktop --workers=1",
-    "test:e2e:smoke": "playwright test tests/e2e/canal-recall.spec.ts -g \"boots and starts a route\" --project=desktop",
+    "test:e2e:smoke": "playwright test tests/e2e/canal-recall.spec.ts tests/e2e/contact-ao-ribs.spec.ts -g \"boots and starts a route|fine ribs on a wall\" --project=desktop",
     "test:e2e:update": "playwright test --update-snapshots",
     "hooks:install": "node scripts/install-git-hooks.mjs",
     "prepare": "node scripts/install-git-hooks.mjs",

@@ -55,6 +55,14 @@ vec3 facing(ivec2 p, vec3 c) {
   return dot(n, c) > 0.0 ? -n : n;
 }`;
 
+/**
+ * A wall with fine relief (the 2.6 cm ribs of the hall at Haparandaweg 57, slats, boarding) is one flat surface to this
+ * pass. The ribs stand 5 cm proud of the wall. The few pixels between neighbours fell now on a rib and now beside it, so the normal swung by 30 degrees from one
+ * small pixel to the next and the shade drew dark rings that moved with the rider (ride note d8fff53b, "moire banding").
+ * Where the surface RELIEF_REACH_M either way lies within RELIEF_M of one plane, the normal is that plane's.
+ */
+export const RELIEF_M = 0.08, RELIEF_REACH_M = 0.3;
+
 const OCCLUSION = `${COMMON}
 #define NEAR ${NEAR_SAMPLES}
 uniform float uReach;
@@ -69,6 +77,13 @@ void main() {
   float dist = length(c);
   if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 n = facing(p, c);
+  int wide = int(min(uPxPerM * ${RELIEF_REACH_M.toFixed(2)} / dist, uSize.y * 0.05));
+  if (wide > 2) {
+    vec3 r = worldAt(p + ivec2(wide, 0)) - c, l = worldAt(p - ivec2(wide, 0)) - c, u = worldAt(p + ivec2(0, wide)) - c, b = worldAt(p - ivec2(0, wide)) - c;
+    vec3 m = normalize(cross(r - l, u - b));
+    vec4 off = abs(vec4(dot(r, m), dot(l, m), dot(u, m), dot(b, m)));
+    if (max(max(off.x, off.y), max(off.z, off.w)) < ${RELIEF_M.toFixed(2)}) n = dot(m, c) > 0.0 ? -m : m;
+  }
   float px = min(uPxPerM * uReach / dist, uSize.y * 0.25);
   if (px < 2.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   float turn = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2831853;

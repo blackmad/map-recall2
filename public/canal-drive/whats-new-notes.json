@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "No more dark rings on ribbed walls",
+      "text": "The ribbed teal hall on the Haparandaweg showed dark rings that moved as you rode past. They came from the soft shade the game puts in corners, which mistook some of the thin ribs for corners. It now sees such a wall as one flat surface, so the ribs stay and the rings are gone, on this hall and on every other wall with fine ribs or slats.",
+      "where": [
+        4.876535,
+        52.394578
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-ribbed-walls-before.jpg",
+          "alt": "A teal ribbed hall with dark curved bands across its walls",
+          "caption": "Haparandaweg 57 — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.02,
+              0.7,
+              0.23
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-ribbed-walls-after.jpg",
+          "alt": "The same hall with even teal walls and thin upright ribs",
+          "caption": "Haparandaweg 57 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Seven shop names brought up to date",
       "text": "Seven shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34), Balenciaga (P.C. Hooftstraat 99) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
       "where": [

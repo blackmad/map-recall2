@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Dark rings on ribbed walls (2026-12-25)
+
+- **"what's that word when you get moire banding" (d8fff53b, Haparandaweg 57):** the rings were the soft corner shade (`contactAo.ts`), not the ribs and not the sun's
+  shadow. The pass reads the depth of every second or third pixel. The hall's ribs are 2.6 cm wide, 20 cm apart and 5 cm proud, so from the street a pixel's
+  neighbours fell now on a rib and now beside it. The surface seemed to tilt by up to 30 degrees and was shaded as a corner, in rings that moved with the rider.
+- **Fix:** where the surface 30 cm to every side lies within 8 cm of one plane, the pass takes that plane's normal (`RELIEF_M`, `RELIEF_REACH_M`). Real corners, ledges
+  and the foot of a wall keep their shade. It holds for every wall with fine relief, with no list: a search through all 2,264 model files found
+  about 76 with rows of bars up to 5.5 cm wide on a wall.
+- **Tried first and dropped:** fading the ribs out below two pixels. It hid the rings, and the ribs with them; on a sharp screen the half-faded ribs turned to dots.
+- **Test:** `contact-ao-ribs.spec.ts` draws an all-white ribbed hall at three distances and two sharpnesses. Its darkest patch was 87 to 95 % bright, now 98.7 % or more. It
+  runs with the boot smoke test. **Not timed on a Mac:** the pass reads four more depths per small pixel.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end
