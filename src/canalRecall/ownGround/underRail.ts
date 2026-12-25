@@ -74,6 +74,37 @@ export interface UnderRailFloor { id: string; pts: [number, number][]; /** Metre
   /** How wide the bank left and right of each point slopes back to the relief, metres (stage-under-rail.ts: 45 degrees where there is room); absent: FLOOR_BLEND_M. */ bl?: number[]; br?: number[];
   /** The panorama that shows a brick wall where this floor ends at the embankment. Without one no wall is drawn. */ pano?: string;
   /** Foot and top of those walls, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
+/** An end of a floor on another floor of the same street, this much over it or more, is a point of the hump, not the street (joinFloorEnds), metres. */
+export const JOIN_STEP_M = 0.3, JOIN_REACH_M = 1;
+/**
+ * Two floors of one street that meet under wide decks each take their level from the lowest ground near their own end. Where
+ * one ends on the other while still up the hump, it held a bank beside the street the other had levelled (Hoogoorddreef,
+ * the footway w1066645308: 1.2 m higher, 45 cm of slope into the path). Such an end takes the other floor's level, the
+ * floor runs straight to it (only ever lower), and the foot of its walls goes down with it.
+ */
+export function joinFloorEnds(floors: readonly UnderRailFloor[]): UnderRailFloor[] {
+  const street = (f: UnderRailFloor) => f.id.split('@')[0], local = floors.map(f => f.pts.map(p => toLocal(p[0], p[1]) as Vec2));
+  /** The level of floor `k` beside a point, and how far off its line that is. */
+  const level = (k: number, nap: readonly number[], [x, y]: Vec2): { d: number; nap: number } => {
+    let best = { d: Infinity, nap: 0 };
+    for (let i = 0; i + 1 < local[k].length; i++) {
+      const [ax, ay] = local[k][i], bx = local[k][i + 1][0] - ax, by = local[k][i + 1][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9))), d = Math.hypot(ax + bx * t - x, ay + by * t - y);
+      if (d < best.d) best = { d, nap: nap[i] + (nap[i + 1] - nap[i]) * t };
+    }
+    return best;
+  };
+  return floors.map((f, k) => {
+    const n = f.pts.length - 1, ends = [0, n].map(e => {
+      const on = floors.flatMap((g, j) => { if (j === k || street(g) !== street(f)) return []; const q = level(j, g.nap, local[k][e]); return q.d < JOIN_REACH_M ? [q.nap] : []; });
+      const low = Math.min(...on);
+      return f.nap[e] - low >= JOIN_STEP_M ? low : f.nap[e];
+    });
+    if (ends[0] === f.nap[0] && ends[1] === f.nap[n]) return f;
+    const run = [0]; for (let i = 1; i <= n; i++) run.push(run[i - 1] + Math.hypot(local[k][i][0] - local[k][i - 1][0], local[k][i][1] - local[k][i - 1][1]));
+    const nap = f.nap.map((v, i) => Math.min(v, +(ends[0] + (ends[1] - ends[0]) * run[i] / run[n]).toFixed(2)));
+    return { ...f, nap, ...(f.walls ? { walls: f.walls.map(w => ({ ...w, lo: w.lo.map((v, i) => Math.min(v, +level(k, nap, toLocal(w.pts[i][0], w.pts[i][1]) as Vec2).nap.toFixed(2))) })) } : {}) };
+  });
+}
 interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; bl?: number[]; br?: number[]; box: [number, number, number, number] }
 
 const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096);

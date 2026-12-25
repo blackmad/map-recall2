@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Two counters PR 615 left higher: the pavement under the Hoogoorddreef, and a bank by the A10 (2026-12-25)
+
+- **3_-7, one blocked path** (footway w1066645308 under the Hoogoorddreef, 52.31094, 4.94845). A bank of paving stood 45 cm high half a metre from the
+  path, where the photo has flat paving up to a wall. PR 615's finer triangles only showed it; the coarse ones had smoothed it. Cause: two levelled
+  stretches of one street (`underRailFloors.json`) meet under the decks, and one took its end level from the hump itself, 1.2 m over the other.
+- **Now** `joinFloorEnds` gives such an end the other stretch's level (from `JOIN_STEP_M` 0.3 m; only ever lower) and its wall's foot goes down with it.
+  All 303 stretches checked: five changed (w1066645308, w7051327 twice, w183435999, w741037284). `stage-under-rail.ts` applies it. Blocked in 3_-7: 1 to 0.
+- **-3_-4, steep 1,930 to 3,230 m²: not new.** The piece is asphalt on the A10's bank at 52.33933, 4.87002. It was drawn the same before, by the
+  neighbour square, and counted in neither; pieces are now cut at the square's edge. Its cause and repair are in `TODO.md`; the limit stays until then.
 ## Street walls were built again and again while they waited to be shown (2026-12-25)
 
 - **Found** while looking for the page crashes in the centre. On David's Mac all 9 crashes in 14 counted rides were "V8 javascript OOM" in a background

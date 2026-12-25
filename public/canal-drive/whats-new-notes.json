@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Flat paving under the Hoogoorddreef",
+      "text": "Beside the red cycle path under the Hoogoorddreef in Zuidoost a bumpy bank of paving stood against the path. The pavement now runs flat to the wall, as in the street. Four other stretches under wide bridges had the same fault and are repaired too.",
+      "where": [
+        4.94833,
+        52.3109
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-before.jpg",
+          "alt": "A bumpy slope of paving stones between the path and the wall",
+          "caption": "Under the Hoogoorddreef — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.4,
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-after.jpg",
+          "alt": "Flat paving from the red cycle path to the wall",
+          "caption": "Under the Hoogoorddreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
       "where": [
