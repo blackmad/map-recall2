@@ -457,6 +457,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'hairdresser', word: 'BEAUTY HAIR & COSMETICS' } },
   { note: 'tenants-20261225', place: 'Utrechtsestraat 34C (Samsøe Samsøe)', pand: P('012178964'), why: 'same tenant, misspelled: Samsøe Samsøe (the sign alphabet has no Ø, so SAMSOE)',
     row: { template: 'boutique', word: 'SAMSOE SAMSOE' } },
+  { note: '6a3bae59', place: 'Nieuwe Spiegelstraat (Lombardo\'s)', pand: P('012177099'), why: 'David: "are there really two staches right next to each other?" Street photo 2025-06: three Stach fronts were drawn in 31 m; this one is LOMBARDO\'S, the corner (177098) and 177102 do carry a STACH sign',
+    row: { template: 'eatery', word: "LOMBARDO'S" } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];
