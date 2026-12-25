@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-8",
+ "pand": "0363100012156984",
+ "brief": "scripts/landmarks/schellingwouderdijk-8-brief.md",
+ "signature": [
+  "stepped-dormer",
+  "truss-gable",
+  "square-top",
+  "round-doors",
+  "tall-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 10.4,
+   "centre": [
+    4.9596905,
+    52.385342
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00129",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "stepped-dormer",
+     "kind": "other",
+     "where": "red brick house with a stepped brick dormer",
+     "approxSizeM": [
+      10.1,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "tier() and five extruded steps"
+    },
+    {
+     "id": "truss-gable",
+     "kind": "other",
+     "where": "brick gable with an open white truss and finials",
+     "approxSizeM": [
+      5.2,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "extrudes"
+    },
+    {
+     "id": "square-top",
+     "kind": "other",
+     "where": "pale timber gable with a flared square top",
+     "approxSizeM": [
+      5.7,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "squareTop()"
+    },
+    {
+     "id": "round-doors",
+     "kind": "other",
+     "where": "tan pair with round-headed doors and small balconies",
+     "approxSizeM": [
+      12,
+      10.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "archHead() and balcony()"
+    },
+    {
+     "id": "tall-dormer",
+     "kind": "other",
+     "where": "white house with one tall white dormer",
+     "approxSizeM": [
+      6.3,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "tier()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-33",
+   "bearing": 33,
+   "lengthM": 10.3,
+   "centre": [
+    4.959737,
+    52.385385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-304",
+   "bearing": 304,
+   "lengthM": 5.8,
+   "centre": [
+    4.9596495,
+    52.3853885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00135",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-304",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-124",
+   "bearing": 124,
+   "lengthM": 5.7,
+   "centre": [
+    4.959778,
+    52.3853385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00124",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-124",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00129",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

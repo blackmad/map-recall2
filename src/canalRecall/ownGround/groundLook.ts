@@ -65,12 +65,6 @@ export const GROUND_LOOK_TONES: Readonly<Record<Exclude<GroundLook, 'default'>, 
   },
 };
 
-/**
- * The cycle red as the lit ground materials take it. Under the Bright light (2026-12-22) C1's 192,118,110 drew 232,140,125,
- * salmon; from 160,96,88 the sunlit path draws C1's tone. The unlit overview keeps the token itself.
- */
-export const litCycle = (c: RGB): RGB => [Math.round(c[0] * 0.833), Math.round(c[1] * 0.814), Math.round(c[2] * 0.8)];
-
 /** palette.ts as it is; it has no separate inrit brick, so `brick` is the klinker carriageway's. */
 const DEFAULT_PALETTE: GroundPalette = { street: { ...STREET_GROUND, brick: STREET_GROUND.klinker }, tones: GROUND_TONES };
 const cache = new Map<GroundLook, GroundPalette>();

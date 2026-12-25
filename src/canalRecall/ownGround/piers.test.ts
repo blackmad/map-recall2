@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { PIER_FREEBOARD_M, PIER_LINE_WIDTH_M, bufferLine, pierBankZ, pierDeckZ, pierMesh, pierOverWater, pierTopAt, placePiers, type PiersExtract } from './piers';
+import { PIER_DECK_M, PIER_FREEBOARD_M, PIER_LINE_WIDTH_M, bufferLine, gangwayMesh, pierBankZ, pierDeckZ, pierGangways, pierMesh, pierOverWater, pierTopAt, placePiers, type PiersExtract } from './piers';
 import type { Vec2 } from './surface';
 import type { WaterGeometry } from './water';
 
@@ -33,28 +33,32 @@ test('only the part over the water is drawn, at the freeboard over that water, s
   const xs = parts[0].poly[0].map(p => p[0]);
   assert.ok(Math.min(...xs) >= -1e-6 && Math.max(...xs) <= 20 + 1e-6, 'clipped at the shore');
   assert.equal(pierOverWater(pier, [POOL], -1.77, [50, 0, 100, 100]).length, 0, 'a cell the pier does not reach draws nothing');
-  const { top, body } = pierMesh(parts.map(p => ({ ...p, floating: false })));
+  const { top, body } = pierMesh(parts.map(p => ({ ...p, floating: false, jetty: pier.jetty })));
   const zs = new Set<number>(); for (let i = 2; i < top.positions.length; i += 3) zs.add(+top.positions[i].toFixed(3));
-  assert.deepEqual([...zs], [+(-1.77 + PIER_FREEBOARD_M.fixed).toFixed(3)]);
+  assert.deepEqual([...zs], [+(-1.77 + PIER_FREEBOARD_M.jetty).toFixed(3)], 'a 2 m jetty lies low');
   // Every top triangle faces up; every side quad faces away from the deck's centre.
   const P = (m: typeof top, k: number) => [m.positions[3 * k], m.positions[3 * k + 1], m.positions[3 * k + 2]];
   for (let i = 0; i < top.indices.length; i += 3) {
     const [a, b, c] = [0, 1, 2].map(j => P(top, top.indices[i + j]));
     assert.ok((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0, 'up');
   }
+  let open = 0;
   for (let i = 0; i < body.indices.length; i += 3) {
     const [a, b, c] = [0, 1, 2].map(j => P(body, body.indices[i + j]));
+    if (Math.min(a[2], b[2], c[2]) < -1.77) { open++; continue; } // a post
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2]];
     const m = [(a[0] + b[0] + c[0]) / 3 - 10, (a[1] + b[1] + c[1]) / 3 - 50];
     assert.ok(n[0] * m[0] + n[1] * m[1] > 0, 'out');
+    assert.ok(Math.min(a[2], b[2], c[2]) >= -1.77 + PIER_FREEBOARD_M.jetty - PIER_DECK_M - 1e-9, 'the deck is boards, not a block');
   }
+  assert.ok(open > 0, 'posts reach into the water');
 });
 
 test('furniture on a pier stands on its deck; off it, or on land, there is no pier top', () => {
   const piers = placePiers([{ id: 3, g: [[10, 10], [10, 40]], w: 2 }], id);
   const wet = (x: number, y: number) => x >= 0 && x <= 100 && y >= 0 && y <= 100;
-  assert.equal(pierTopAt(piers, 10, 20, wet, () => -1.77), -1.77 + PIER_FREEBOARD_M.fixed);
+  assert.equal(pierTopAt(piers, 10, 20, wet, () => -1.77), -1.77 + PIER_FREEBOARD_M.jetty);
   assert.equal(pierTopAt(piers, 20, 20, wet, () => -1.77), undefined, 'beside the pier');
   assert.equal(pierTopAt(piers, 10, 20, () => false, () => -1.77), undefined, 'not over water');
 });
@@ -81,4 +85,23 @@ test('low-bank polder piers clamp to their bank height instead of standing as a 
   const ring: Vec2[] = [[-1, 0], [-1, 2], [4, 2], [4, 0]];
   const bz = pierBankZ(ring, x => (x < 0 ? -3.18 : -3.47), x => x >= 0);
   assert.equal(bz, -3.18);
+});
+
+test('a jetty that stops short of the shore gets one gangway; one that touches land, or lies far out, none', () => {
+  const wet = (x: number) => x >= 0, shore: Vec2[][] = [[[0, 0], [0, 100]]];
+  const free = placePiers([{ id: 1, g: [[2, 10], [2, 40]] }, { id: 2, g: [[2, 30], [20, 30]] }], id);
+  const ways = pierGangways(free, shore, wet);
+  assert.equal(ways.length, 1, 'touching piers share one');
+  assert.ok(Math.abs(ways[0].to[0]) < 1e-9 && Math.abs(ways[0].from[0] - 1.2) < 1e-6 && Math.abs(ways[0].from[1] - 25) < 1, 'about its middle');
+  assert.equal(pierGangways(placePiers([{ id: 1, g: [[-3, 10], [20, 10]] }, { id: 2, g: [[15, 10], [15, 30]] }], id), shore, wet).length, 0, 'ashore');
+  assert.equal(pierGangways(placePiers([{ id: 1, g: [[30, 10], [30, 40]] }], id), shore, wet).length, 0, 'far out');
+  for (const [z1, what] of [[-1.2, 'plank'], [-0.3, 'steps']] as [number, string][]) {
+    const m = pierMesh([]); gangwayMesh(ways[0], -1.32, z1, m);
+    const p = m.top.positions;
+    assert.ok(p.length > 0, what);
+    for (let i = 0; i < m.top.indices.length; i += 3) {
+      const [a, b, c] = [0, 1, 2].map(j => 3 * m.top.indices[i + j]);
+      assert.ok((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a]) > 0, `${what} faces up`);
+    }
+  }
 });

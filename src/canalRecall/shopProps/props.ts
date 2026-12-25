@@ -3,7 +3,8 @@
 // footprint along the wall and its depth, so a layout can fit it and a budget can be read off the table.
 import { hash01, K, Mesh, shade, type PropTri, type V3 } from './kit.js';
 import { barberMirrorBarsOn } from './flags.js';
-import { BIKE_RACK, BIKE_RACK_PERP, BIKE_RACK_PERP_TRIS, BIKE_RACK_TRIS, OMAFIETS_LOW, OMAFIETS_LOW_TRIS, OMAFIETS_PERP, OMAFIETS_PERP_TRIS, OMAFIETS_WINDOW, OMAFIETS_WINDOW_TRIS } from './bikeMeshes.generated.js';
+import { cityBike, wheelTris, type BikeV } from '../bikes/cityBike.js';
+import { BIKE_RACK, BIKE_RACK_PERP, BIKE_RACK_PERP_TRIS, BIKE_RACK_TRIS } from './bikeRack.generated.js';
 
 /** Lane shop-bikes: frame colours of Dutch city bikes, a palette with weights (black dominates; matte navy, dark green,
  *  cream, burgundy; the occasional pastel). A rental fleet's bikes are recoloured from any of these. */
@@ -21,48 +22,23 @@ export function bikeHex(u: number): string {
 }
 const TYRE = '#141414', DARK = '#202020', STEEL = '#8d9396';
 
-/** A bike side-on, rear axle at x = -L/2, front axle at +L/2: 8-sided tyres, a diamond or step-through frame, the
- *  fork, a rear carrier, saddle and a handlebar across. 2 x 16 + 7 x 2 + 4 + 2 + 2 = 54 tris. */
-export function bike(frameHex: string, step = false): PropTri[] {
-  const m = new Mesh(), R = 0.33, L = 1.08, x0 = -L / 2, t = 0.04, n: V3 = [0, 1, 0];
-  const P = (x: number, z: number): V3 => [x0 + x, 0, z];
-  m.ring(x0, R, 0, R - 0.025, 0.05, 8, TYRE);
-  m.ring(x0 + L, R, 0, R - 0.025, 0.05, 8, TYRE);
-  const bb = P(0.42, 0.3), seat = P(0.3, 0.88), head = P(0.92, 0.86), headLow = P(0.95, 0.68), rear = P(0, R), front = P(L, R);
-  m.strip(bb, seat, t, frameHex, n);
-  m.strip(step ? P(0.36, 0.42) : seat, step ? headLow : head, t, frameHex, n);
-  m.strip(bb, headLow, t, frameHex, n);
-  m.strip(rear, bb, t * 0.8, frameHex, n);
-  m.strip(rear, seat, t * 0.8, frameHex, n);
-  m.strip(headLow, front, t * 0.8, frameHex, n);
-  m.strip(head, P(0.88, 1.0), t, DARK, n);
-  // The saddle: its top and its side; the carrier over the rear wheel; the bar across, seen from above.
-  m.box(x0 + 0.2, x0 + 0.42, -0.06, 0.06, 0.92, 0.97, DARK, { ends: false });
-  m.strip(P(-0.08, 0.76), P(0.3, 0.8), 0.12, shade(frameHex, 0.8), [0, 0.3, 1]);
-  m.strip([x0 + 0.86, -0.28, 1.02], [x0 + 0.86, 0.28, 1.02], 0.035, DARK, [0, 0, 1]);
-  return m.tris;
-}
-
-const GROUP_HEX = { dark: '#222222', saddle: '#2e241c', tyre: '#141414', chrome: '#a9b0b4' } as const;
+const GROUP_HEX = { dark: '#222222', saddle: '#2e241c', tyre: '#141414', chrome: '#a9b0b4', crate: '#8a6a44' } as const;
 const fromFlat = (m: Mesh, flat: readonly number[], hex: string) => {
   for (let i = 0; i < flat.length; i += 9) m.tri([flat[i], flat[i + 1], flat[i + 2]], [flat[i + 3], flat[i + 4], flat[i + 5]], [flat[i + 6], flat[i + 7], flat[i + 8]], hex);
 };
 
-/** Lane shop-bikes: the player's omafiets baked low (bikeMeshes.generated.ts, scripts/shop-props/bake-shop-bikes.ts),
- *  side-on with its chain case to the street (+y), front wheel at -x; its frame and fork in `frameHex`, mudguards,
- *  carrier, chain case and bars dark, rims and stem chrome. `perp` (David 2026-11-16: "bikes should face perpendicular to
- *  the storefront") is parked nose to the wall, both flanks drawn, the faces turned to the wall culled; `shop` is side-on
- *  for a narrow pavement; `window` is the outline LOD for behind the glass. */
+/** The city bike every parked bike is (bikes/cityBike.ts), front wheel at -x, its frame in `frameHex`. `perp` (David
+ *  2026-11-16: "bikes should face perpendicular to the storefront") is parked nose or tail to the wall and drawn whole;
+ *  `shop` is side-on for a narrow pavement and `window` stands behind the glass: both drop the faces the street never sees. */
 export function omafiets(frameHex: string, lod: 'perp' | 'shop' | 'window' = 'shop'): PropTri[] {
-  const m = new Mesh(), src = lod === 'perp' ? OMAFIETS_PERP : lod === 'shop' ? OMAFIETS_LOW : OMAFIETS_WINDOW;
-  fromFlat(m, src.frame, frameHex);
-  for (const g of ['dark', 'saddle', 'tyre', 'chrome'] as const) fromFlat(m, src[g], GROUP_HEX[g]);
-  return m.tris;
+  const m = new Mesh(), at = (p: BikeV): V3 => [-p[0], -p[1], p[2]];
+  for (const t of cityBike(lod === 'window' ? 'far' : 'near')) m.tri(at(t.p[0]), at(t.p[1]), at(t.p[2]), t.part === 'frame' ? frameHex : GROUP_HEX[t.part]);
+  return lod === 'perp' ? m.tris : m.tris.filter(t => t.n[1] >= -0.2);
 }
 
-/** The baked omafiets's length (tyre to tyre, with its mudguards) and its bars' width across. */
+/** The bike's length (tyre to tyre, with its mudguards) and its bars' width across. */
 export const OMAFIETS_SIZE = (() => {
-  const all = Object.values(OMAFIETS_LOW).flatMap(a => [...a]), xs = all.filter((_, i) => i % 3 === 0), ys = all.filter((_, i) => i % 3 === 1);
+  const all = cityBike('near').flatMap(t => t.p), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
   return { lengthM: Math.max(...xs) - Math.min(...xs), widthM: Math.max(...ys) - Math.min(...ys) };
 })();
 
@@ -73,12 +49,11 @@ export function bikeRack(hex = STEEL, perp = false): PropTri[] {
   return m.tris;
 }
 
-/** A bakfiets: the rider's half of a bike behind a timber box over a small front wheel. 58 tris, 2.3 m long. */
+/** A bakfiets: the rider's half of a bike behind a timber box over a small front wheel. 122 tris, 2.3 m long. */
 export function bakfiets(boxHex: string, frameHex = '#1a1a1a'): PropTri[] {
   const m = new Mesh(), R = 0.33, r = 0.24, x0 = -1.0, n: V3 = [0, 1, 0], t = 0.04;
   const P = (x: number, z: number): V3 => [x0 + x, 0, z];
-  m.ring(x0, R, 0, R - 0.025, 0.05, 8, TYRE);
-  m.ring(x0 + 1.95, r, 0, r - 0.025, 0.05, 8, TYRE);
+  for (const [x, rr] of [[x0, R], [x0 + 1.95, r]]) for (const t of wheelTris(x, rr, 8)) m.tri(...t.p, TYRE);
   const bb = P(0.42, 0.3), seat = P(0.3, 0.88), head = P(0.85, 0.95), low = P(1.05, 0.22);
   m.strip(bb, seat, t, frameHex, n); m.strip(P(0, R), bb, t * 0.8, frameHex, n); m.strip(P(0, R), seat, t * 0.8, frameHex, n);
   m.strip(bb, low, t, frameHex, n); m.strip(low, P(1.95, r), t, frameHex, n); m.strip(head, P(0.95, 0.45), t, DARK, n);
@@ -666,6 +641,7 @@ export function planterBox(potHex = '#383432', leafHex = '#3d6636'): PropTri[] {
 }
 
 /** Cost of each fixed-size prop (tested against its builder). */
-export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32, cafeBench: 48, planterBox: 36 } as const;
+const [PERP_BIKE_TRIS, SHOP_BIKE_TRIS, WINDOW_BIKE_TRIS] = (['perp', 'shop', 'window'] as const).map(lod => omafiets('#000000', lod).length);
+export const PROP_COST = { omafietsPerp: PERP_BIKE_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: SHOP_BIKE_TRIS, omafietsWindow: WINDOW_BIKE_TRIS, bikeRack: BIKE_RACK_TRIS, bakfiets: 122, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32, cafeBench: 48, planterBox: 36 } as const;
 /** A bucket tier's cost for `w`. */
 export const bucketTierCost = (w: number) => 3 * (4 + Math.max(1, Math.floor(w / 0.27)) * 8);

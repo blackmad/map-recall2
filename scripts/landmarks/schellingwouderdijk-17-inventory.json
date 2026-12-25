@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-17",
+ "pand": "0363100012138246",
+ "brief": "scripts/landmarks/schellingwouderdijk-17-brief.md",
+ "signature": [
+  "grey-roofs",
+  "wide-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 10.7,
+   "centre": [
+    4.9657795,
+    52.382173
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00060",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "grey-roofs",
+     "kind": "other",
+     "where": "long low row under grey tiles with brick chimneys",
+     "approxSizeM": [
+      23,
+      7.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00060",
+     "how": "row() and chimney()"
+    },
+    {
+     "id": "wide-dormers",
+     "kind": "other",
+     "where": "white dormers of two panes",
+     "approxSizeM": [
+      2.5,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00060",
+     "how": "tier() and a lid"
+    }
+   ]
+  },
+  {
+   "tag": "w02-32",
+   "bearing": 32,
+   "lengthM": 10.7,
+   "centre": [
+    4.9658485,
+    52.3822395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-303",
+   "bearing": 303,
+   "lengthM": 8.7,
+   "centre": [
+    4.9657475,
+    52.382232
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00067",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-303",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00060",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -10,9 +10,9 @@ import {gothicTracery, type TraceryOptions} from '../../src/canalRecall/landmark
  * plain aisle wall, a side of a polygonal choir. The holes are cut through one flat face, with a real reveal, glass at the back and
  * stone tracery in between (gothicTracery.ts). First used by the Oude Kerk (22 December 2026).
  */
-export type GothicWindow = {t: number; w: number; y: number; top: number; arch?: number; depth?: number; back?: Col; tracery?: TraceryOptions | false; stone?: Col; surround?: Col | false};
+export type GothicWindow = {t: number; w: number; y: number; top: number; arch?: number; depth?: number; back?: Col; tracery?: TraceryOptions | false; stone?: Col; surround?: Col | false; /** height of a segmental head, in place of `arch` */ rise?: number};
 
-const holeOf = (w: GothicWindow): ArchOpening => ({t0: w.t - w.w / 2, t1: w.t + w.w / 2, y0: w.y, y1: w.top, depth: w.depth ?? 0.45, arch: w.arch ?? 0.8, segments: 8});
+const holeOf = (w: GothicWindow): ArchOpening => ({t0: w.t - w.w / 2, t1: w.t + w.w / 2, y0: w.y, y1: w.top, depth: w.depth ?? 0.45, arch: w.arch ?? 0.8, segments: 8, ...(w.rise ? {rise: w.rise} : {})});
 
 /** A strip of width `w` along a polyline in the wall plane, `d` deep, its front at `out`. */
 function strip(b: BuildingTools, F: FR, pts: [number, number][], w: number, out: number, d: number, c: Col, sides = true) {

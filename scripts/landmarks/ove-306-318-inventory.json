@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-306-318",
+ "pand": "0363100012154094",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-box-bays",
+  "brick-towers",
+  "white-stone-blocks",
+  "white-canted-bays",
+  "stair-porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 159,
+   "lengthM": 39.7,
+   "centre": [
+    4.8674338,
+    52.3608616
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000310",
+   "capturedAt": "2023-01-10T09:47:17.746900Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "chalet gables from side to side on timber arches with white boards",
+     "approxSizeM": [
+      5.6,
+      4.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-box-bays",
+     "kind": "other",
+     "where": "white wooden box bays over two floors with a balcony on top",
+     "approxSizeM": [
+      1.5,
+      6.6
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-towers",
+     "kind": "other",
+     "where": "small brick towers with a row of openings over one of the bays",
+     "approxSizeM": [
+      2.3,
+      3.3
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-canted-bays",
+     "kind": "other",
+     "where": "white canted bays below a brick gable",
+     "approxSizeM": [
+      2.75,
+      7
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-porches",
+     "kind": "other",
+     "where": "open stairs to the homes above behind a brick arch",
+     "approxSizeM": [
+      1.3,
+      4.4
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000310",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-488-494",
+ "pand": "0363100012153778",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "black-brick",
+  "white-corner-bay",
+  "street-gables",
+  "white-middle-strip"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 19.8,
+   "centre": [
+    4.8602983,
+    52.3591676
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000413",
+   "capturedAt": "2023-01-10T09:50:25.290200Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-brick",
+     "kind": "other",
+     "where": "black painted brick with white windows and gutter",
+     "approxSizeM": [
+      10,
+      10
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000413",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-corner-bay",
+     "kind": "other",
+     "where": "white wooden bay over two floors at the cut-off corner",
+     "approxSizeM": [
+      2.4,
+      6.1
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000413",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gables with white boards",
+     "approxSizeM": [
+      3.5,
+      2.9
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000413",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-middle-strip",
+     "kind": "other",
+     "where": "white strip with the stair windows up the middle of nos. 492-494",
+     "approxSizeM": [
+      1.7,
+      7
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000413",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000413",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

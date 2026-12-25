@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-57-63",
+ "pand": "0363100012153612",
+ "brief": "scripts/landmarks/admiraal-builder.ts",
+ "signature": [
+  "street-gables",
+  "iron-balconies",
+  "patterned-arches",
+  "roof-balustrade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 18,
+   "lengthM": 33.5,
+   "centre": [
+    4.8613964,
+    52.3711101
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_01168",
+   "capturedAt": "2025-07-03T11:38:18Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "square gables with a horn at each corner, and stepped ones",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01168",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "patterned-arches",
+     "kind": "other",
+     "where": "arched fields of patterned brick over the top windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01168",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "roof-balustrade",
+     "kind": "other",
+     "where": "open brick balustrade along the roof edge",
+     "approxSizeM": [
+      5,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "schemaVersion": 1,
+ "id": "antonies-1954",
+ "pand": "0363100012249774",
+ "brief": "scripts/landmarks/antonies-1954-brief.md",
+ "signature": [
+  "tall-windows",
+  "gable-dormers",
+  "round-windows",
+  "workshop-panes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 35.3,
+   "centre": [
+    4.8999304,
+    52.3715412
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 27.7,
+   "centre": [
+    4.9001773,
+    52.3715876
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 23.3,
+   "centre": [
+    4.8996199,
+    52.3715272
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-86",
+   "bearing": 86,
+   "lengthM": 19.2,
+   "centre": [
+    4.9003864,
+    52.3715878
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track02_Sphere_00076",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-windows",
+     "kind": "other",
+     "where": "rows of tall white windows under small square ones",
+     "approxSizeM": [
+      1.3,
+      3.05
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "openings with bars"
+    },
+    {
+     "id": "gable-dormers",
+     "kind": "other",
+     "where": "white dormers with a pointed roof",
+     "approxSizeM": [
+      1.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "boxes with extrude()"
+    },
+    {
+     "id": "round-windows",
+     "kind": "other",
+     "where": "round windows beside the gate",
+     "approxSizeM": [
+      1.1,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "extrude() discs"
+    },
+    {
+     "id": "workshop-panes",
+     "kind": "other",
+     "where": "large panes of nine lights to the street",
+     "approxSizeM": [
+      3.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "openings with bars"
+    }
+   ]
+  },
+  {
+   "tag": "w05-204",
+   "bearing": 204,
+   "lengthM": 13.7,
+   "centre": [
+    4.9003587,
+    52.3710925
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-107",
+   "bearing": 107,
+   "lengthM": 9.9,
+   "centre": [
+    4.9003383,
+    52.3714572
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03620",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-107",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-205",
+   "bearing": 205,
+   "lengthM": 7.7,
+   "centre": [
+    4.9001104,
+    52.3712821
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-85",
+   "bearing": 85,
+   "lengthM": 6.4,
+   "centre": [
+    4.9004509,
+    52.371097
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03613",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-85",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-91",
+   "bearing": 91,
+   "lengthM": 6.2,
+   "centre": [
+    4.9004162,
+    52.3713745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03619",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-91",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w10-265",
+   "bearing": 265,
+   "lengthM": 6,
+   "centre": [
+    4.9002344,
+    52.3712089
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w11-205",
+   "bearing": 205,
+   "lengthM": 5.7,
+   "centre": [
+    4.900192,
+    52.3712462
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w12-354",
+   "bearing": 354,
+   "lengthM": 5.6,
+   "centre": [
+    4.9003586,
+    52.3714012
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w13-294",
+   "bearing": 294,
+   "lengthM": 5.3,
+   "centre": [
+    4.9002231,
+    52.3711603
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w14-204",
+   "bearing": 204,
+   "lengthM": 4.6,
+   "centre": [
+    4.9002387,
+    52.3711301
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w15-86",
+   "bearing": 86,
+   "lengthM": 4.6,
+   "centre": [
+    4.9004303,
+    52.3712549
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03617",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w15-86",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w16-88",
+   "bearing": 88,
+   "lengthM": 4.1,
+   "centre": [
+    4.9004195,
+    52.3713247
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03618",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w16-88",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

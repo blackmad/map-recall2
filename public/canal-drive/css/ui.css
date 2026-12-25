@@ -46,8 +46,7 @@
 .setup-scroll-cue,
 #canal-submit,
 #canal-no-idea,
-.canal-choice,
-#free-ride-bar button {
+.canal-choice {
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 44px; padding: 8px 16px;
   border: 1px solid var(--day-line-strong); border-radius: 6px;
@@ -60,7 +59,7 @@
   .arrival-action.quiet:hover,
   .utility-actions .enamel-secondary.enamel-secondary:hover,
   .account-button.enamel-quiet:hover,
-  .help-replay:hover, .sign-wall-all:hover, #canal-no-idea:hover, #free-ride-bar button:hover { background: var(--day-paper-sunk); }
+  .help-replay:hover, .sign-wall-all:hover, #canal-no-idea:hover { background: var(--day-paper-sunk); }
 }
 .ui-button.primary,
 .arrival-action.primary.enamel-start,
@@ -73,8 +72,6 @@
     background: var(--enamel-copper-hi); filter: none;
   }
 }
-/* Rivets and a frame belong to a sign on a wall, not to something you press. */
-button.enamel-framed.enamel-framed::before, button.enamel-framed.enamel-framed::after { display: none; }
 .ui-button:focus-visible, .arrival-action:focus-visible, .canal-choice:focus-visible, #canal-no-idea:focus-visible, .enamel-start:focus-visible {
   outline: 2px solid var(--day-accent-ink); outline-offset: 2px;
 }
@@ -91,27 +88,30 @@ button.enamel-framed.enamel-framed::before, button.enamel-framed.enamel-framed::
 .ui-button.primary kbd, .arrival-action.primary kbd { background: rgba(31, 28, 23, .16); color: var(--day-ink); }
 @media (hover: none) and (pointer: coarse) { .canal-choice-key { display: none; } }
 
-/* ---- Street sign: blue enamel, for a place name and nothing else ---- */
+/* ---- Street sign: blue enamel, for a place name and nothing else ----
+   After the real ones (David's photographs, 2026-12-24): a plain plate with rounded corners and no line round it, open
+   capitals of a regular weight, a long name on two lines from the left, and the neighbourhood small at the lower right. */
 .street-sign {
-  position: relative; display: inline-flex; flex-direction: column; max-width: 100%;
-  padding: 9px 16px 8px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--enamel-bright), var(--enamel));
-  color: var(--enamel-ink); font-family: var(--font-plaque);
-  box-shadow: 0 2px 8px rgba(31, 28, 23, .28);
+  --sign-type: 27px;
+  /* In a narrow place the type shrinks until the longest word fits (at most .61em a capital, and 36px of plate). */
+  --sign-size: clamp(12px, calc((100cqw - 36px) / (var(--sign-word, 1) * .61)), var(--sign-type));
+  display: inline-flex; flex-direction: column; box-sizing: border-box; max-width: 100%;
+  padding: 9px 18px 8px 16px; border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 60%), var(--enamel);
+  color: var(--enamel-ink); font-family: var(--font-sign); font-stretch: condensed; font-weight: 420; letter-spacing: .04em; text-align: left;
+  /* The pressed edge of the plate, then its shadow on the wall. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -1.5px 1px rgba(0, 0, 0, .3), 0 1px 2px rgba(31, 28, 23, .35), 0 3px 8px rgba(31, 28, 23, .2);
 }
-.street-sign::before { content: ''; position: absolute; inset: 3px; border: 1.5px solid rgba(255, 255, 255, .92); border-radius: 4px; pointer-events: none; }
-.street-sign-name { font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: .01em; overflow-wrap: break-word; }
-.street-sign-sub { font-weight: 500; font-size: 16px; line-height: 1.15; opacity: .9; }
-.street-sign.medium { padding: 8px 13px 7px; }
-.street-sign.medium .street-sign-name { font-size: 22px; }
-.street-sign.medium .street-sign-sub { font-size: 15px; }
-.street-sign.blank { background: var(--day-paper-raised); color: var(--day-ink-muted); }
-.street-sign.blank::before { border-color: var(--day-line-strong); }
-.compact .street-sign-name { font-size: 24px; }
-.compact .street-sign.medium .street-sign-name { font-size: 20px; }
-.street-sign.small { padding: 5px 9px 4px; border-radius: 4px; }
-.street-sign.small::before { inset: 2px; border-width: 1px; border-radius: 3px; }
-.street-sign.small .street-sign-name { font-size: 17px; }
+.street-sign-name { font-size: var(--sign-size); line-height: 1.04; text-transform: uppercase; overflow-wrap: break-word; }
+.street-sign-line { display: block; }
+.street-sign-sub { align-self: flex-end; margin-top: 1px; font-size: max(12px, calc(var(--sign-size) * .6)); line-height: 1.15; text-align: right; }
+.compact .street-sign { --sign-type: 23px; }
+.street-sign.medium { --sign-type: 21px; padding: 7px 14px 6px 12px; border-radius: 7px; }
+.compact .street-sign.medium { --sign-type: 19px; }
+.street-sign.small { --sign-type: 15px; padding: 5px 10px 4px; border-radius: 5px; font-weight: 500; }
+.compact .street-sign.small { --sign-type: 15px; }
+/* A name you do not know yet: the plate's place, on paper. */
+.street-sign.blank { background: var(--day-paper-raised); color: var(--day-ink-muted); box-shadow: inset 0 0 0 1.5px var(--day-line-strong), 0 2px 8px rgba(31, 28, 23, .2); }
 
 /* ---- Pause ---- */
 .pause-scrim {

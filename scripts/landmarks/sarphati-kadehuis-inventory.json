@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-kadehuis",
+ "pand": "0363100012170228",
+ "brief": "scripts/landmarks/sarphati-kadehuis-brief.md",
+ "signature": [
+  "arched-windows",
+  "stone-lines",
+  "balconies",
+  "brick-gable",
+  "cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 6.6,
+   "centre": [
+    4.917641,
+    52.3641105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-30",
+   "bearing": 30,
+   "lengthM": 6.5,
+   "centre": [
+    4.9177425,
+    52.3642185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01321",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-windows",
+     "kind": "other",
+     "where": "arched windows in three bays",
+     "approxSizeM": [
+      1.1,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01321",
+     "how": "openings and archHead()"
+    },
+    {
+     "id": "stone-lines",
+     "kind": "other",
+     "where": "pale stone lines between the windows",
+     "approxSizeM": [
+      0.8,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01321",
+     "how": "slabs"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "two balconies in the middle",
+     "approxSizeM": [
+      2.35,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01321",
+     "how": "balcony()"
+    },
+    {
+     "id": "brick-gable",
+     "kind": "other",
+     "where": "stepped brick gable with an arched window on the roof",
+     "approxSizeM": [
+      2.65,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01321",
+     "how": "tier() and extrude()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "stone cornice on small blocks",
+     "approxSizeM": [
+      6.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01321",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

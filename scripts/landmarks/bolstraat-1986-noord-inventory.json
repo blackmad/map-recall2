@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-noord",
+ "pand": "0363100012077174",
+ "brief": "scripts/landmarks/bolstraat-1986-noord-brief.md",
+ "signature": [
+  "stair-glass",
+  "curved-balconies",
+  "terrace-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 26.3,
+   "centre": [
+    4.8922395,
+    52.350487
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00125",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass set back between the balconies",
+     "approxSizeM": [
+      2.6,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00125",
+     "how": "notch and tall opening"
+    },
+    {
+     "id": "curved-balconies",
+     "kind": "other",
+     "where": "pale concrete balconies with a curved end beside the stair",
+     "approxSizeM": [
+      4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00125",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "terrace-floor",
+     "kind": "other",
+     "where": "top floor with wide glass",
+     "approxSizeM": [
+      4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00125",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 21.3,
+   "centre": [
+    4.8922285,
+    52.350365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

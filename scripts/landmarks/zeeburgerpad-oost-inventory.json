@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerpad-oost",
+ "pand": "0363100012145071",
+ "brief": "scripts/landmarks/zeeburgerpad-oost-brief.md",
+ "signature": [
+  "fins",
+  "stair-frame",
+  "arch",
+  "gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 32.2,
+   "centre": [
+    4.934824,
+    52.3671035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 32,
+   "centre": [
+    4.934829,
+    52.3669225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_01759",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "fins",
+     "kind": "other",
+     "where": "glass bands with a dark red fin every 0.65 m",
+     "approxSizeM": [
+      13,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01759",
+     "how": "openings with bars"
+    },
+    {
+     "id": "stair-frame",
+     "kind": "other",
+     "where": "yellow-framed stair light with red panels",
+     "approxSizeM": [
+      1.55,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01759",
+     "how": "opening with bars and panels"
+    },
+    {
+     "id": "arch",
+     "kind": "other",
+     "where": "hall in the shape of a half barrel",
+     "approxSizeM": [
+      11,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01759",
+     "how": "closed extrusion"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "red sheet gable over blue-painted brick",
+     "approxSizeM": [
+      10.4,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01759",
+     "how": "pitched() with a coloured foot"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

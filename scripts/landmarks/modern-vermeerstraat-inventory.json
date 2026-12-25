@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-vermeerstraat",
+ "pand": "0363100012093534",
+ "brief": "scripts/landmarks/modern-vermeerstraat-brief.md",
+ "signature": [
+  "grey-courses",
+  "cornice",
+  "wide-roof",
+  "recess"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 25.5,
+   "centre": [
+    4.884962,
+    52.3582525
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0838_Track20_Sphere_00007",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "grey-courses",
+     "kind": "other",
+     "where": "pale stone courses between the lower windows",
+     "approxSizeM": [
+      25.5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "slabs"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "cornice that steps out in grey stone",
+     "approxSizeM": [
+      17.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "closed bodies"
+    },
+    {
+     "id": "wide-roof",
+     "kind": "other",
+     "where": "low glazed attic under a wide roof",
+     "approxSizeM": [
+      17.8,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "solid()"
+    },
+    {
+     "id": "recess",
+     "kind": "other",
+     "where": "entrance set back in the middle of the front",
+     "approxSizeM": [
+      3.2,
+      13.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 25.5,
+   "centre": [
+    4.8850145,
+    52.358398
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001892_pano_0000_000525",
+   "capturedAt": "2020-08-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-13",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      25.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 16.5,
+   "centre": [
+    4.885171,
+    52.3583005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 6.8,
+   "centre": [
+    4.884789,
+    52.358307
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-27-21_00644",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-282",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-284",
+   "bearing": 284,
+   "lengthM": 6.7,
+   "centre": [
+    4.8848205,
+    52.3583935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-27-21_00642",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-284",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track20_Sphere_00007",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

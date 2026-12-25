@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-11",
+ "pand": "0363100012062078",
+ "brief": "scripts/landmarks/schellingwouderdijk-11-brief.md",
+ "signature": [
+  "white-gable",
+  "wide-eaves",
+  "eight-sided-window",
+  "banded-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 11.3,
+   "centre": [
+    4.961699,
+    52.384617
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00048",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-125",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-304",
+   "bearing": 304,
+   "lengthM": 11.3,
+   "centre": [
+    4.9615775,
+    52.384667
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00035",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-304",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-34",
+   "bearing": 34,
+   "lengthM": 10,
+   "centre": [
+    4.961685,
+    52.384684
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-214",
+   "bearing": 214,
+   "lengthM": 9.9,
+   "centre": [
+    4.9615915,
+    52.3846
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00041",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-gable",
+     "kind": "other",
+     "where": "broad white gable with a green balcony",
+     "approxSizeM": [
+      9.8,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "gableMiddle(), extrudes and balcony()"
+    },
+    {
+     "id": "wide-eaves",
+     "kind": "other",
+     "where": "villas under wide dark and white eaves",
+     "approxSizeM": [
+      12.7,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "slabs and pitched()"
+    },
+    {
+     "id": "eight-sided-window",
+     "kind": "other",
+     "where": "eight-sided white window in the brick gable",
+     "approxSizeM": [
+      0.9,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "two extrudes"
+    },
+    {
+     "id": "banded-house",
+     "kind": "other",
+     "where": "brick house with white bands, keystones and a gabled dormer",
+     "approxSizeM": [
+      9,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00041",
+     "how": "row(), banded() and pediment()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

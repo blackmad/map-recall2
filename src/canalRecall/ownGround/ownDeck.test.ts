@@ -7,10 +7,10 @@ import type { DeckProfile } from '../elevation/bridgeDeck.js';
 
 const N = 41;
 /** A flat world with one high bridge along y = 12, 4 m over the ground, 8 m wide. */
-function highBridge() {
+function highBridge(top = 4) {
   const line = (f: (i: number) => number) => Float64Array.from({ length: N }, (_, i) => f(i));
   const profile = { id: 'HIGH', name: 'HIGH', family: 'way-deck', x: line(i => i), y: line(() => 12), s: line(i => i), h: line(() => 0), halfWidth: line(() => 4), water: [15, 25], deck: [0, 40], bbox: [0, 8, 40, 16] } as unknown as DeckProfile;
-  const deck = { profile, z: line(() => 4), ends: [4, 4], span: [0, 40], ease: 0 } as unknown as GroundSurface['decks'][number];
+  const deck = { profile, z: line(() => top), ends: [top, top], span: [0, 40], ease: 0 } as unknown as GroundSurface['decks'][number];
   const surface = { decks: [deck], ground: () => 0, height: () => 0 } as unknown as GroundSurface;
   const without = (not: ReadonlySet<GroundSurface['decks'][number]>): HeightFn => deckLevelHeight(surface, [0, -60, 40, 40], 60, true, () => 0, not);
   return { deck, surface, without };
@@ -24,6 +24,11 @@ test('a low bridge that ends beside a high one keeps its own level (Korte Prinse
   const not = foreignDecks(surface.decks, p.flat, p.tris, without);
   assert.deepEqual([...not], [deck]);
   assert.equal(without(not)(19, 0), 0);
+});
+
+test('a carriageway beside it, less than a passage higher, is no bridge over it (Westrandweg, OSM 1093974657)', () => {
+  const p = rect(18, -40, 21, 6);
+  assert.deepEqual([1.9, 2.6].map(top => { const { surface, without } = highBridge(top); return foreignDecks(surface.decks, p.flat, p.tris, without).size; }), [0, 1]);
 });
 
 test('the high bridge\'s own pieces keep its level: on it, and the pavement beside it', () => {
