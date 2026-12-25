@@ -81,7 +81,8 @@ export function readBays(c: ExtraContext): ReadBay[] {
   return out;
 }
 export function windowSpans(c: ExtraContext, s: number): Span[] {
-  const all = gridSpans(c, s), cells = c.glassCells;
+  const grid = gridSpans(c, s), cells = c.glassCells;
+  const all = c.bareStart || c.bareEnd ? grid.filter(w => !(c.bareStart && w.x - w.hw < 0 || c.bareEnd && w.x + w.hw > c.f.len)) : grid;
   return cells ? all.filter(w => { const z = (w.z0 + w.z1) / 2; return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1); }) : all;
 }
 /** The bay grid's windows, drawn on the wall or not. */

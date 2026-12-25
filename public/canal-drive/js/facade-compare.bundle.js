@@ -14290,7 +14290,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return out;
   }
   function windowSpans(c2, s2) {
-    const all = gridSpans(c2, s2), cells = c2.glassCells;
+    const grid = gridSpans(c2, s2), cells = c2.glassCells;
+    const all = c2.bareStart || c2.bareEnd ? grid.filter((w) => !(c2.bareStart && w.x - w.hw < 0 || c2.bareEnd && w.x + w.hw > c2.f.len)) : grid;
     return cells ? all.filter((w) => {
       const z = (w.z0 + w.z1) / 2;
       return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1);
