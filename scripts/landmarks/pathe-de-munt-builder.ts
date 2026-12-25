@@ -16,7 +16,7 @@ export type PatheRole='shell'|'facade'|'detail'|'sign';
  * Facade coordinates: U metres along the wall from its north end (left as seen from the
  * street), y up, d metres inward from the street line.
  */
-export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Decal,tag?:(g:T.BufferGeometry,role:PatheRole)=>void){
+export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,tag?:(g:T.BufferGeometry,role:PatheRole)=>void){
  const ring=data.ring[0],A=ring[1],C=ring[2];
  const L=Math.hypot(C[0]-A[0],C[1]-A[1]),t=[(C[0]-A[0])/L,(C[1]-A[1])/L],inward=[t[1],-t[0]];
  // inward must point away from Vijzelstraat (east); the front edge runs north -> south.
@@ -48,7 +48,6 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
  // Flat quad lying on a facade-space plane (corner + two edge vectors), lifted `lift` along the normal toward hint.
  const quadOn=(o:T.Vector3,e1:T.Vector3,e2:T.Vector3,hint:T.Vector3,lift=.02)=>{const n=e1.clone().cross(e2).normalize();if(n.dot(hint)<0)n.negate();const q=o.clone().addScaledVector(n,lift);
   const v=[q,q.clone().add(e1),q.clone().add(e1).add(e2),q.clone().add(e2)];return fromTris([[v[0],v[1],v[2]],[v[0],v[2],v[3]]],hint)};
- const light=(g:T.BufferGeometry,hex:string,fallback:Colour)=>{role(g,'detail');if(decal)decal(g,hex);else b.add(g,fallback)};
 
  // ---- 3DBAG massing without its street wall; the leaning wall and the foyer below close that opening edge to edge.
  const uOf=(p:number[])=>(p[0]-A[0])*t[0]+(p[2]-A[1])*t[1],dOf=(p:number[])=>(p[0]-A[0])*inward[0]+(p[2]-A[1])*inward[1];
@@ -75,11 +74,11 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
     const a=q.array;for(let k=0;k<a.length;k+=9)for(let m=0;m<3;m++){const keep=a[k+3+m];a[k+3+m]=a[k+6+m];a[k+6+m]=keep}
     solid.deleteAttribute('uv');solid.computeVertexNormals();b.add(role(solid,'facade'),'greyBrick');
    },
-   box:(x0:number,x1:number,y0:number,y1:number,n0:number,n1:number,c:Colour,hex?:string)=>{
+   box:(x0:number,x1:number,y0:number,y1:number,n0:number,n1:number,c:Colour)=>{
     const v=(i:number)=>at(i&1?x1:x0,i&2?y1:y0,i&4?n1:n0),mid=at((x0+x1)/2,(y0+y1)/2,(n0+n1)/2),tris:T.Vector3[][][]=[];
     for(const q of [[4,5,7,6],[0,1,3,2],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]]){const w=q.map(v);tris.push([[w[0],w[1],w[2]],[w[0],w[2],w[3]]])}
     const g=joined(tris.map(t=>fromTris(t,t[0][0].clone().add(t[0][2]).multiplyScalar(.5).sub(mid))));
-    if(hex)light(g,hex,c);else b.add(role(g,'detail'),c);
+    b.add(role(g,'detail'),c);
    }};
  };
 
@@ -150,14 +149,14 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
 
  // Rows of small lit slits: they follow the sloping tops and flatten towards the street.
  const slits=(f:ReturnType<typeof plane>,x0:number,x1:number,rows:number[][],from=0)=>{for(const [y0,y1] of rows)for(let x=x0;x<x1-.18;x+=.36){
-  const y=y0+(y1-y0)*(x-x0)/(x1-x0);f.box(x,x+.18,y,y+.05,from,from+.045,'white','#e9dfc4');}};
+  const y=y0+(y1-y0)*(x-x0)/(x1-x0);f.box(x,x+.18,y,y+.05,from,from+.045,'white');}};
  slits(north,.2,5.8,[[12.3,10.6],[9.8,8.3],[7.5,6.3],[5.4,4.9]]);
  slits(middle,.15,2.95,[[8.45,7.0],[7.2,6.0],[5.75,5.1],[4.3,3.95]]);
  slits(low,.1,1.6,[[5.2,4.5],[4,3.6]]);
- for(const y of [4.2,6,7.8,9.6,11.4,13.2,14.8])south.box(.02,sw-.02,y,y+.045,0,.045,'white','#b9b1a0');
+ for(const y of [4.2,6,7.8,9.6,11.4,13.2,14.8])south.box(.02,sw-.02,y,y+.045,0,.045,'stone');
  for(const y of [8.3,10.1,11.9,13.7,15.5])for(let U=1.2+(y%3)*.5;U<RIGHT;U+=2.05){
   const q=NT+(NE-NT)*U/LEFT;if(U<LEFT+.3&&y<q+.4)continue;
-  const p=P(U,y,lean(y)),q1=P(U,y+.12,lean(y+.12));light(quadOn(p,dirOf(.12,0,0),q1.sub(p),dirOf(0,-.4,-1),.045),'#e9dfc4','white');}
+  const p=P(U,y,lean(y)),q1=P(U,y+.12,lean(y+.12));b.add(role(quadOn(p,dirOf(.12,0,0),q1.sub(p),dirOf(0,-.4,-1),.045),'detail'),'white');}
 
  // ---- Vertical PATHÉ blade sign on brackets in front of the south block.
  const SU0=16.05,SU1=17.45,SY0=6.4,SY1=22.6,SD0=-.9,SD1=-.5;

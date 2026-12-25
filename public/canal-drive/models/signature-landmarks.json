@@ -28247,14 +28247,20 @@
         "depthMetres": 40.11100101470947,
         "depthCoverage": 1.0032766636995867
       },
-      "triangles": 3030,
-      "bytes": 74560,
+      "triangles": 3118,
+      "bytes": 80056,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e7bde303cd31c3cf",
+        "sourceHash": "d974ff093811487f",
         "buildVersion": 2,
-        "bytes": 48852,
-        "triangles": 953
+        "bytes": 47224,
+        "triangles": 941
+      },
+      "lod2": {
+        "sourceHash": "d974ff093811487f",
+        "buildVersion": 6,
+        "bytes": 9968,
+        "triangles": 298
       }
     },
     "houseboat-museum": {
