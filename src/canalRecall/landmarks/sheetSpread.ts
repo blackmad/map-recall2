@@ -12,7 +12,7 @@ export interface FrontMoves {/** By vertex number: how far it moves (m). */ shif
 /** A piece with more triangles is a building or a wing, not a part mounted on one: its fronts stay where they are. */
 const PART_MAX_TRIANGLES = 300;
 
-export function spreadSheets(s: ResolverSoup, options: Partial<ResolverOptions> & {most?: number; inside?: {min: V3; max: V3}} = {}): FrontMoves {
+export function spreadSheets(s: ResolverSoup, options: Partial<ResolverOptions> & {most?: number; inside?: {min: V3; max: V3}; /** Fronts at these places stay: moving them made a window read wrongly (resolve-file.ts). */ hold?: {at: V3; /** How near a front has to be to stay (m). */ reach: number}[]} = {}): FrontMoves {
   const o = {...RESOLVER_DEFAULTS, most: 0.1, ...options}, cosTol = Math.cos((o.angle * Math.PI) / 180), none: FrontMoves = {shift: new Map(), distances: []};
   const tris = readTriangles(s), patchArea = labelPatches(tris, cosTol), flat = Math.max(o.tie, 0.002);
   // Connected pieces, whatever their material.
@@ -54,6 +54,10 @@ export function spreadSheets(s: ResolverSoup, options: Partial<ResolverOptions> 
   });
 
   const move = new Map<number, number>(), blocked = new Set<number>(stuck);
+  if (o.hold?.length) for (const [id, {corners}] of fronts) {
+    const lo = [0, 1, 2].map(k => Math.min(...corners.map(q => q[k]))), hi = [0, 1, 2].map(k => Math.max(...corners.map(q => q[k])));
+    if (o.hold.some(h => h.at.every((x, k) => x >= lo[k] - h.reach && x <= hi[k] + h.reach))) blocked.add(id);
+  }
   // Longest path from the wall outwards. A front that cannot move puts its neighbours back in question, so repeat until nothing changes.
   for (let round = 0; round < 200; round++) {
     let changed = false, restart = false;

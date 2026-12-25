@@ -87,6 +87,16 @@ test('the hole test sees a missing piece of wall', async () => {
   } finally { fs.rmSync(file, {force: true}); }
 });
 
+test('on a large building the hole test tells a bar that moved 3 cm from one that is gone', async () => {
+  const file = temp('bars'), bars = (z: number, n = 30): Box[] => Array.from({length: n}, (_, i): Box => ['bronze', [4 + i * 5, 4, 10.1], [4.08 + i * 5, 54, z]]), tower: Box = ['stone', [0, 0, 0], [160, 60, 10]];
+  const soupOf = async (...boxes: Box[]) => { fs.writeFileSync(file, await glbOf(...boxes)); return loadMaterialSoup(file); };
+  try {
+    const whole = await soupOf(tower, ...bars(10.2)), moved = findHoles(whole, await soupOf(tower, ...bars(10.23))), gone = findHoles(whole, await soupOf(tower, ...bars(10.2, 20)));
+    assert.ok(moved.worstArea <= 0.1, `${moved.worstArea} m2 for bars that only moved`);
+    assert.ok(gone.worstArea > 5, `${gone.worstArea} m2 for ten missing bars`);
+  } finally { fs.rmSync(file, {force: true}); }
+});
+
 test('the check lists only models over the limit', () => {
   assert.deepEqual(faults({b: 2.04, a: 0.61, clean: 0, small: FLICKER_LIMIT_M2}), {a: 0.6, b: 2});
 });

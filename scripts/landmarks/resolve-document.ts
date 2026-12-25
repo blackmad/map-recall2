@@ -11,7 +11,7 @@ import {resolveFaces, type Corner} from '../../src/canalRecall/landmarks/faceRes
 
 export interface ResolveReport {/** Fronts of small parts moved out. */ moved: number; trianglesBefore: number; trianglesAfter: number; cut: number; removedArea: number; seeThroughPairs: number; failed: number}
 
-export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean; /** Also cut behind fronts that rounding brought back a millimetre or two after their move. */ recut?: boolean} = {}): ResolveReport {
+export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean; /** Also cut behind fronts that rounding brought back a millimetre or two after their move. */ recut?: boolean; /** Fronts at these places stay where they are, and the wall is cut behind them. */ hold?: {at: V3; reach: number}[]} = {}): ResolveReport {
   const root = doc.getRoot(), mats = root.listMaterials();
   const materials = mats.map(m => {
     const slot = (m.getExtras() as {materialSlot?: string} | null)?.materialSlot;
