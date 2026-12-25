@@ -72,6 +72,8 @@ export function outlineBlock(b: BuildingTools, o: Block, look: Look) {
       continue;
     }
     const k = w.k ?? 1, mid = w.mid ?? L / 2, X = (x: number) => (x - (w.o ?? 0.5) - mid) * k + mid, bands: Range[] = [];
+    /** How far the wall stands back at `t` metres along and `y` up: a lintel goes on that wall, not on the front line. */
+    const back = (t: number, y: number) => Math.max(0, ...(o.notches ?? []).filter(n => n.e === e && t > n.t[0] && t < n.t[1] && y > n.y[0] && y < n.y[1]).map(n => n.d));
     for (const [x0, x1, floors, kind] of w.items) {
       const t0 = Math.max(0.12, X(x0)), t1 = Math.min(L - 0.12, X(x1)); if (t1 - t0 < 0.25) continue;
       const put = (y0: number, y1: number, l: Partial<Light>) => ls.push(span(t0, t1, y0, y1 - y0, l)), K = kind[0];
@@ -85,7 +87,7 @@ export function outlineBlock(b: BuildingTools, o: Block, look: Look) {
       }
       for (const r of [...floors].map(Number)) {
         const [y0, y1] = rows[r], fl = floor(r);
-        if (look.lintel && 'bpn'.includes(K)) later.push(() => slab(b, F.f, (t0 + t1) / 2, y1 + 0.04, t1 - t0 + 0.3, 0.2, 0.05, 'concrete', -0.005));
+        if (look.lintel && 'bpn'.includes(K)) later.push(() => slab(b, F.f, (t0 + t1) / 2, y1 + 0.04, t1 - t0 + 0.3, 0.2, 0.05, 'concrete', -0.005 - back((t0 + t1) / 2, y1)));
         if (K === 'b') put(y0, y1, {...S, ...(look.sideLight ? {at: [look.sideLight, t1 - t0 - look.sideLight]} : {cols: 3, bars: [0.4]})}); else if (K === 'p') put(y0, y1, {...S, cols: 2, bars: [0.4]}); else if (K === 'n') put(y0, y1, {...S, bars: [0.4]});
         else if (K === 'P') { put(y0, y1, {...S, ...(look.sideLight ? {at: [look.sideLight, t1 - t0 - look.sideLight]} : {cols: 3}), sill: false}); later.push(() => slab(b, F.f, (t0 + t1) / 2, y0 - 0.95, t1 - t0, 0.87, 0.06, rail, -0.01)); }
         else if (K === 'h') put(y1 - 0.42, y1, {...S, cols: 2, sill: false}); else if (K === 's') put(y0, y0 + 1.2, S);

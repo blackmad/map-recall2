@@ -1662,8 +1662,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord": {
-      "updatedAt": "2026-12-23T00:02:40.967Z",
-      "version": "a6a107d407589594",
+      "updatedAt": "2026-12-25T09:48:29.907Z",
+      "version": "13e917e15c925598",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord.lod1": {
@@ -1677,8 +1677,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost": {
-      "updatedAt": "2026-12-23T06:45:28.075Z",
-      "version": "7551cb65001e79a0",
+      "updatedAt": "2026-12-25T09:48:29.983Z",
+      "version": "4bbd11d4de0dd26b",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost.lod1": {
@@ -2472,7 +2472,7 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod2": {
-      "updatedAt": "2026-12-25T08:30:50.410Z",
+      "updatedAt": "2026-12-25T09:41:27.187Z",
       "version": "b9cfb98340ea647e",
       "dateSource": "asset-update"
     },
@@ -19587,7 +19587,7 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod1": {
-      "updatedAt": "2026-12-25T08:30:49.594Z",
+      "updatedAt": "2026-12-25T09:41:27.187Z",
       "version": "df7b1022b75b7640",
       "dateSource": "asset-update"
     },
@@ -20557,12 +20557,12 @@
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod1": {
-      "updatedAt": "2026-12-25T09:46:36.524Z",
+      "updatedAt": "2026-12-25T09:41:27.167Z",
       "version": "e87764fc35c9e58b",
       "dateSource": "asset-update"
     },
     "clercq-43-51.lod2": {
-      "updatedAt": "2026-12-25T09:46:36.524Z",
+      "updatedAt": "2026-12-25T09:41:27.167Z",
       "version": "9b30ddf5b020390f",
       "dateSource": "asset-update"
     },
@@ -21652,12 +21652,12 @@
       "dateSource": "asset-update"
     },
     "wet-113-129.lod1": {
-      "updatedAt": "2026-12-25T09:46:36.968Z",
+      "updatedAt": "2026-12-25T09:41:27.415Z",
       "version": "f9d7838157f06ed1",
       "dateSource": "asset-update"
     },
     "wet-113-129.lod2": {
-      "updatedAt": "2026-12-25T09:46:36.968Z",
+      "updatedAt": "2026-12-25T09:41:27.415Z",
       "version": "c0d006c9ef804b5c",
       "dateSource": "asset-update"
     },

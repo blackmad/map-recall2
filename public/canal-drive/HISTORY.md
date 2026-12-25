@@ -83,6 +83,7 @@ and `wibautstraat-singel-builder.ts`; ten more models sit in builders of the ent
   (`blank-walls-confirmed.json`, with the photo), and where no photo sees a wall its windows follow the storeys of the rest and the file says so. The south corners of the Ferdinand Bolstraat got the round balconies the photo shows.
 - **A window that crosses the roof of a lower block** in front fails the openings check: rows stop below or start above it. Old panes that fail only after a cut are rounding: `CUT_14BIT_IDS`.
 - **The sticker check** picked a trim band 1 cm in the wall as the wall itself: trim now starts at the wall face or well behind the glass.
+- **Pale lintels over set-back top windows** hung 2.2 m in front of them on the Ferdinand Bolstraat blocks of 1986: the outline kit now lays a lintel on the wall its window stands in (`check:floating-parts` found one of them).
 - **Built twice:** five buildings of this batch (Haarlemmerplein 2, Haarlemmerstraat 165, Sarphatistraat 131-141, Spaarndammerdijk 3, Tweede Nassaustraat 23) and Zeeburgerpad 94 had meanwhile landed from other threads. Those versions stay, ours are
   gone, so entries below that mention them speak of the landed ones. 207 models remain; count with everything on main: 19,859 of 133,613 (14.9 %).
 - **Guessed:** courts and rear walls, and what trees or scaffolding hid; each builder's header says which. **Not live:** shops are plain glass.

@@ -15897,12 +15897,12 @@
     }
   },
   "bolstraat-1986-noord": {
-    "sourceHash": "a6a107d407589594",
+    "sourceHash": "13e917e15c925598",
     "buildVersion": 2,
     "bytes": 55408,
     "triangles": 3550,
     "lod2": {
-      "sourceHash": "a6a107d407589594",
+      "sourceHash": "13e917e15c925598",
       "buildVersion": 6,
       "bytes": 10468,
       "triangles": 450,
@@ -15910,12 +15910,12 @@
     }
   },
   "bolstraat-1986-oost": {
-    "sourceHash": "7551cb65001e79a0",
+    "sourceHash": "4bbd11d4de0dd26b",
     "buildVersion": 2,
     "bytes": 56564,
     "triangles": 3376,
     "lod2": {
-      "sourceHash": "7551cb65001e79a0",
+      "sourceHash": "4bbd11d4de0dd26b",
       "buildVersion": 6,
       "bytes": 11412,
       "triangles": 448,
