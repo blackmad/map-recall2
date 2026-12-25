@@ -488,8 +488,9 @@ the pane nearest its point (`POINT_TENANT_REACH_M`; Heinekenplein is one pand an
 a tall, narrow pane at the model's lowest sill is a door, not a shop window (a separate reviewer caught a lit side door on
 the Haarlemmerplein). 13 models matched no tenant (list in TODO 11c); 6 were refused (open mode needs a builder void, or
 protected). 613 -> 533.
-Group 14 (integrator): gunters-meuser (PR 749) opens GUNTERS EN MEUSER through its own shop glass (allGlass). eden-hotel's
-Brasserie Flo stays hidden: the allow list refuses the hotel as protected until David clears that one name.
+Group 14 (integrator): gunters-meuser (PR 749) opens GUNTERS EN MEUSER through its own shop glass (allGlass). eden-hotel
+shows Brasserie Flo, Wagamama and Slagerij de Beurs behind its own ground glass (David's card 2026-12-25: "Yes, open Flo",
+`nameCleared`); the two hotel entrances are `skipApertures`, so the lobby stays as built.
 Group B, first batch (row by row against 2025 street photos, a separate reviewer reading game beside photo): 12 rows tried,
 4 open (prinsengracht-186-192, singel-480-500, keizersgracht-431-453, keizersgracht-486-506). `skipApertures` in an allow
 entry drops an opening the photo shows is not shop glass (Mister B's blue garage doors). Held: epen-roelof-hartstraat (the
