@@ -49,6 +49,7 @@ export function lookLayer(from: string, look: SurfaceLook, cls: string | null = 
   // Setts and slabs are what they are, whatever the survey calls the surface.
   if (look.bond === 'sett') return 'pavingSett';
   if (look.bond === 'slab') return 'pavingSlab';
+  if (look.bond === 'pentagon') return 'pavingPentagon';
   if (look.bond === 'gravel') return from === 'paving' ? 'gravel' : null;
   // A cycle path is red until the register or the photo says otherwise.
   if (from === 'cycle') return look.bond === 'herringbone' ? 'klinker' : look.bond === 'tile' ? 'pavingTile' : null;

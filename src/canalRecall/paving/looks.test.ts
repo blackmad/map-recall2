@@ -6,7 +6,7 @@ import type { PackedMesh } from '../ownGround/groundCell.js';
 import { slabScan, tileScan } from '../look/tileScan.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { applyLooks, lookLayer } from './applyLooks.js';
-import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
+import { type RGB, BONDS, NUDGE_MAX, PENTAGON_LOOK, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -114,4 +114,10 @@ test('the drawn setts and slabs are neutral too, and every stone is closed by a 
 test('every look in the installed city names its surface', () => {
   const dir = 'public/data/extracts/amsterdam/paving-v1/cells', bad = readdirSync(dir).filter(f => (JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString()) as { looks: unknown[][] }).looks.some(l => !Number.isInteger(l[0])));
   assert.deepEqual(bad, []);
+});
+test('the Funenpark\'s five-sided tiles have a layer of their own, one pattern over the whole park', () => {
+  assert.equal(lookLayer('paving', PENTAGON_LOOK), 'pavingPentagon');
+  const paths = ['1_-1', '2_-1', '2_0'].flatMap(k => (JSON.parse(gunzipSync(readFileSync(`public/data/extracts/amsterdam/paving-v1/cells/${k}.json.gz`)).toString()) as { looks: number[][] }).looks.filter(l => BONDS[l[5]] === 'pentagon'));
+  assert.ok(paths.length >= 30, `${paths.length} paths: run scripts/street-life/lay-pentagons.ts after a build of paving-v1`);
+  assert.equal(new Set(paths.map(l => l.slice(1).join())).size, 1);
 });

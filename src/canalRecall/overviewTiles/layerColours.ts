@@ -27,7 +27,7 @@ export function flatLayerTones(palette: GroundPalette): Partial<Record<GroundLay
   const T = groundTokens(palette), { street: S, tones: G } = palette;
   return {
     land: T.land, klinker: T.klinker, brick: S.brick.base, asphalt: T.road, cycle: T.cycle,
-    paving: T.pavement, klinkerRun: T.pavement, pavingTile: T.pavement, pavingSett: T.pavement, pavingSlab: T.pavement, gravel: T.gravel, kerb: S.kerb, paint: T.road, tram: T.road,
+    paving: T.pavement, klinkerRun: T.pavement, pavingTile: T.pavement, pavingSett: T.pavement, pavingSlab: T.pavement, pavingPentagon: T.pavement, gravel: T.gravel, kerb: S.kerb, paint: T.road, tram: T.road,
     bollard: T.pavement, park: T.park, wood: T.wood, square: G.square.base, parking: G.parking, water: T.water,
     lawn: G.lawn, garden: gardenTone(G.lawn), bed: G.bed.soil, shrub: G.shrub.base, bark: G.bark, sand: G.sand, parkGravel: G.parkGravel, parkPath: G.parkPath, pond: G.pond, bare: G.bare.base,
     ballast: [...RAIL_TONES.ballast], track: [...RAIL_TONES.track],
