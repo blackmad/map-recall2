@@ -3375,10 +3375,16 @@
   }
  },
  "pathe-de-munt": {
-  "sourceHash": "e7bde303cd31c3cf",
+  "sourceHash": "d974ff093811487f",
   "buildVersion": 2,
-  "bytes": 48852,
-  "triangles": 953
+  "bytes": 47224,
+  "triangles": 941,
+  "lod2": {
+   "sourceHash": "d974ff093811487f",
+   "buildVersion": 6,
+   "bytes": 9968,
+   "triangles": 298
+  }
  },
  "houseboat-museum": {
   "sourceHash": "0b697b217650dd3e",
@@ -3650,16 +3656,16 @@
   }
  },
  "zevenlandenhuizen": {
-  "sourceHash": "a0904ad19d3c88f8",
+  "sourceHash": "ea10c9ab39f2d0e2",
   "buildVersion": 3,
-  "bytes": 166912,
-  "triangles": 8168,
+  "bytes": 169000,
+  "triangles": 8312,
   "far": true,
   "lod2": {
-   "sourceHash": "a0904ad19d3c88f8",
+   "sourceHash": "ea10c9ab39f2d0e2",
    "buildVersion": 6,
-   "bytes": 13804,
-   "triangles": 445,
+   "bytes": 14880,
+   "triangles": 503,
    "cap": 600
   }
  },
