@@ -46,7 +46,7 @@ async function worker() {
     const keys = batches[next++];
     try {
       const {stdout, seconds} = await call(keys), got = photosOf(stdout).map(p => ({...p, photo: path.basename(p.photo, '.jpg')})).filter(p => keys.includes(p.photo));
-      for (const p of got) answers[p.photo] = p.signs ?? p;
+      for (const p of got) answers[p.photo] = p;
       fs.writeFileSync(`${out}.part`, JSON.stringify(answers, null, 1)); fs.renameSync(`${out}.part`, out);
       const usage = /"usage"\s*:\s*(\{[^}]*\})/.exec(stdout)?.[1]?.replace(/\s+/g, '') ?? '';
       say(`${keys.join(' ')}: ${got.length} of ${keys.length} in ${seconds.toFixed(0)} s ${usage}`);

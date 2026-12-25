@@ -76,25 +76,29 @@ for (const w of order) try {
   const fp = found.get(normId(w.pand));
   if (!fp) { nothing[w.key] = 'not in the building tiles'; continue; }
   const mid = {x: fp.ring.reduce((t, p) => t + p.x, 0) / fp.ring.length, y: fp.ring.reduce((t, p) => t + p.y, 0) / fp.ring.length}, near = await neighbourhood(mid), rings = near.map(o => o.ring);
-  let wall: Wall | null, rec: any;
+  let wall: Wall | null, recs: any[];
   if (w.pano) {
-    rec = await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/${w.pano}/?format=json`);
-    const at = rdOf(rec);
+    recs = [await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/${w.pano}/?format=json`)];
+    const at = rdOf(recs[0]);
     wall = exposedWalls(fp, near).sort((p, q) => seenWidth(q, at) - seenWidth(p, at))[0] ?? null;
   } else {
     const spot = w.at && lngLatToRd(w.at);
     wall = spot ? exposedWalls(fp, near).sort((p, q) => nearestOnSeg(spot, p).d - nearestOnSeg(spot, q).d)[0] ?? null : (await pickWall(fp, near)).wall;
     const ranked = wall ? rankPanos(wall, await listPanos(wall.mid), {minD: 4, maxD: 25, strict: [5, 16], maxObliquityDeg: 50, usableObliquityDeg: 35}) : [];
-    rec = ranked.filter(p => p.surface !== 'W').find(p => !hidden(rdOf(p.record), wall!.mid, rings))?.record;
+    recs = ranked.filter(p => p.surface !== 'W' && !hidden(rdOf(p.record), wall!.mid, rings)).slice(0, 4).map(p => p.record);
   }
-  if (!wall || !rec) { nothing[w.key] = wall ? 'no photo' : 'no wall'; continue; }
+  if (!wall || !recs.length) { nothing[w.key] = wall ? 'no photo' : 'no wall'; continue; }
   const line = [w.pand, wall.a.x, wall.a.y].join();
   if (!w.pano && walls.has(line)) { nothing[w.key] = 'same wall as another shop'; continue; }
   walls.add(line);
+  // some old pictures are listed but gone (404): the next best then
+  let img: Panorama | null = null, rec = recs[0];
+  for (const r of recs) if (img = await pano(r).catch(() => null)) { rec = r; break; }
+  if (!img) { nothing[w.key] = 'photo gone'; continue; }
   const f = localFrame(rdToLngLat(mid)), a = f.fromRd(wall.a), b = f.fromRd(wall.b), c = f.fromRd(rdOf(rec)), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
-  const img = await pano(rec), parts = Math.ceil(len / MAX_M);
+  const parts = Math.ceil(len / MAX_M);
   for (let k = 0; k < parts; k++) {
-    const s0 = len * k / parts - PAD, s1 = len * (k + 1) / parts + PAD, W = Math.round((s1 - s0) * PX), H = Math.round(TOP * PX), rgb = flat(img, W, H, i => { const s = s0 + (i + 0.5) / PX; return [a[0] + u[0] * s - c[0], -(a[1] + u[1] * s - c[1])]; });
+    const s0 = len * k / parts - PAD, s1 = len * (k + 1) / parts + PAD, W = Math.round((s1 - s0) * PX), H = Math.round(TOP * PX), rgb = flat(img!, W, H, i => { const s = s0 + (i + 0.5) / PX; return [a[0] + u[0] * s - c[0], -(a[1] + u[1] * s - c[1])]; });
     const key = parts > 1 ? `${w.key}-${k + 1}` : w.key, file = path.join(out, `${key}.jpg`);
     await sharp(rgb, {raw: {width: W, height: H, channels: 3}}).extend({bottom: RULER, background: '#fff'}).composite([{input: overlay(W, H, [-s0 * PX, (len - s0) * PX])}]).jpeg({quality: 90}).toFile(file);
     const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = [-u[1], u[0]];
