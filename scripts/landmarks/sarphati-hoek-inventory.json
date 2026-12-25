@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-hoek",
+ "pand": "0363100012170472",
+ "brief": "scripts/landmarks/sarphati-hoek-brief.md",
+ "signature": [
+  "tall-slots",
+  "picture-windows",
+  "top-box",
+  "glass-base"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 40.1,
+   "centre": [
+    4.911371,
+    52.3622115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02737",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-253",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      40.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03199",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-162",
+   "bearing": 162,
+   "lengthM": 17.6,
+   "centre": [
+    4.911583,
+    52.3620655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03199",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-slots",
+     "kind": "other",
+     "where": "tall slots over two floors with dark panels between",
+     "approxSizeM": [
+      1.25,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03199",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "picture-windows",
+     "kind": "other",
+     "where": "two-storey picture windows in a pale frame",
+     "approxSizeM": [
+      4.5,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03199",
+     "how": "openings"
+    },
+    {
+     "id": "top-box",
+     "kind": "other",
+     "where": "top floor standing out over the street",
+     "approxSizeM": [
+      17.6,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03199",
+     "how": "tier()"
+    },
+    {
+     "id": "glass-base",
+     "kind": "other",
+     "where": "two floors of glass under the brick with a pale band",
+     "approxSizeM": [
+      38,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03199",
+     "how": "tier() and slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

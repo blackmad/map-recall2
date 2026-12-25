@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-110-106",
+ "pand": "0363100012140839",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "broad-windows",
+  "white-bays",
+  "chequered-bands",
+  "tiled-roofs",
+  "attic-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 95,
+   "lengthM": 31.6,
+   "centre": [
+    4.8766112,
+    52.3465866
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02447",
+   "capturedAt": "2025-07-15T10:50:25Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in three lights with white frames",
+     "approxSizeM": [
+      3.0,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "brick bays with white windows on every side",
+     "approxSizeM": [
+      2.9,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "chequered-bands",
+     "kind": "other",
+     "where": "chequered bands of yellow and dark brick beside the small windows",
+     "approxSizeM": [
+      2,
+      0.8
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tiled-roofs",
+     "kind": "other",
+     "where": "dark tiled roofs over a deep white gutter",
+     "approxSizeM": [
+      8.5,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "attic-windows",
+     "kind": "other",
+     "where": "row of low attic windows under the gutter",
+     "approxSizeM": [
+      1.2,
+      0.55
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02447",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

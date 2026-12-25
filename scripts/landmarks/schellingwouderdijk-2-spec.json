@@ -1,0 +1,33 @@
+{
+ "id": "schellingwouderdijk-2",
+ "name": "Schellingwouderdijk: white pairs with kinked gables",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1933,
+ "surveyedSource": "BAG pand 0363100012162360 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012162360, 0363100012162356, 0363100012164870, 0363100012167380, 0363100012162563, 0363100012165266, 0363100012158198, 0363100012163059 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6f5f57",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "green": "#2f3a34",
+  "blue": "#3c4f68",
+  "red": "#7d3b33"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: white pairs with kinked gables",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Eight BAG panden in four separate pairs, 2 m apart (footprints file; panoramas of 2025-10-01)."
+}

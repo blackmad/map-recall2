@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-terras-oost",
+ "pand": "0363100012080525",
+ "brief": "scripts/landmarks/zeeburgerdijk-terras-oost-brief.md",
+ "signature": [
+  "towers",
+  "dormers",
+  "ribbon",
+  "arch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 15,
+   "centre": [
+    4.941952,
+    52.3662695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00316",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "brick tower with a white window band and a hipped tiled roof",
+     "approxSizeM": [
+      8.5,
+      14.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00316",
+     "how": "plain() with a pitched roof"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "long cream dormers with paired windows on the red roof",
+     "approxSizeM": [
+      7.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00316",
+     "how": "closed boxes with openings"
+    },
+    {
+     "id": "ribbon",
+     "kind": "other",
+     "where": "ribbon of sash windows under a cream gutter",
+     "approxSizeM": [
+      24,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00316",
+     "how": "openings"
+    },
+    {
+     "id": "arch",
+     "kind": "other",
+     "where": "paired front doors under a brick arch",
+     "approxSizeM": [
+      3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00316",
+     "how": "opening with an arched head"
+    }
+   ]
+  },
+  {
+   "tag": "w02-359",
+   "bearing": 359,
+   "lengthM": 5,
+   "centre": [
+    4.941913,
+    52.3663635
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

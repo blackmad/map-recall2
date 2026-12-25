@@ -11,6 +11,7 @@
  */
 import { poolSize } from './worldStreamer.js';
 import { markLoadStep } from '../loadSteps';
+import { roomKitOn } from '../roomKit/roomKitOn';
 
 export type PoolMessage = (data: unknown, worker: number) => boolean;
 export type PoolFailure = (worker: number, error: unknown) => void;
@@ -109,6 +110,8 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   // Lane canal-stoops (`?stoops=1`, canalStoops.ts): the hardstone is drawn in the worker; the page global reaches it too.
   const st = (globalThis as { __canalRecallStoops?: unknown }).__canalRecallStoops;
   if (typeof st === 'boolean') fwd('stoops', st);
+  // The shop interiors differ between touch and desktop (roomKit/roomKitOn.ts), and a worker can't see the pointer.
+  if (!roomKitOn() || typeof (globalThis as { __canalRecallRoomKit?: unknown }).__canalRecallRoomKit === 'boolean') fwd('roomKit', roomKitOn());
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
 

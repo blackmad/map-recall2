@@ -5,6 +5,7 @@
 import * as T from 'three';
 import {wordOutlines} from './letter-outlines';
 import {Front, type Col, type Hole, type P2} from './masonry-front-kit';
+import type {BuildingTools} from './cultural-builders';
 import type {Surface} from './worship-shell';
 
 type P3 = [number, number, number];
@@ -44,4 +45,14 @@ export function setBackShell(surfaces: readonly Surface[], lines: readonly P2[][
     return [x, p[1], z];
   };
   return surfaces.map(s => ({...s, rings: s.rings.map(r => r.map(move))}));
+}
+
+/** A closed solid through native points: each face is a ring, turned away from the middle of all points (so the solid must be roughly convex). */
+export function hull(b: BuildingTools, faces: readonly (readonly [P3[], Col])[]) {
+  const all = faces.flatMap(([r]) => r), m = [0, 1, 2].map(i => all.reduce((s, p) => s + p[i], 0) / all.length), f = new Front(b, [0, 0], [1, 0]);
+  for (const [r, c] of faces) for (let i = 1; i + 1 < r.length; i++) {
+    const [p, q, s] = [r[0], r[i], r[i + 1]], u = q.map((v, k) => v - p[k]), w = s.map((v, k) => v - p[k]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    if (Math.hypot(...n) < 1e-6) continue;
+    f.tris(n.reduce((a, v, k) => a + v * (p[k] - m[k]), 0) >= 0 ? [p, q, s] : [p, s, q], c);
+  }
 }

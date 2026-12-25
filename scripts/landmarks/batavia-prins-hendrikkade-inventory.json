@@ -20,11 +20,72 @@
     52.3764985
    ],
    "evidence": "photo",
-   "panoId": "b_20250108_1349_Track19_Sphere_00447",
+   "panoId": "b_20250108_1349_Track19_Sphere_00446",
    "capturedAt": "2025-01-08",
    "checked": true,
-   "items": [],
-   "note": "Occluded rear wall. The 2025 crop and aimed view show a cream-stuccoed building with a rounded corner, shutters and the GELDERSEKADE street sign; the pand's 6.1 m rear wall is straight in the BAG ring (no rounding), so that is the neighbouring building in front of it. Nothing of this pand is visible."
+   "items": [
+    {
+     "id": "k-window-grid",
+     "kind": "window-shape",
+     "where": "five axes at 0.85 m on four storeys, the lower three in tall bays between piers with leaded, coloured upper lights",
+     "approxSizeM": [
+      4.3,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track19_Sphere_00446",
+     "how": "kolk() and bays(): windows cut in, leaded strips of green and yellow glass in the upper lights"
+    },
+    {
+     "id": "k-ornament",
+     "kind": "relief",
+     "where": "stepped brick ornament at 7.5-8.7 m, carved heads at 11.1-12.3 m, pleated brick at 14.5-15.2 m",
+     "approxSizeM": [
+      4.3,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1349_Track19_Sphere_00446",
+     "how": "bays(): the same parts as on the Prins Hendrikkade"
+    },
+    {
+     "id": "k-lettering",
+     "kind": "lettering",
+     "where": "GEBOUW BATAVIA in gilt capitals on a ribbed brick band at 3.3-5.0 m",
+     "approxSizeM": [
+      4.4,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track19_Sphere_00446",
+     "how": "solid letters on the band between two toothed courses"
+    },
+    {
+     "id": "k-cafe",
+     "kind": "other",
+     "where": "ground storey and cellar: cream window frames, dark name board, green Grolsch sign, the wall going down into the water with wooden fenders",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track19_Sphere_00446",
+     "how": "kolk(): framed windows, boards with letters, cellar windows, fenders"
+    },
+    {
+     "id": "k-gutter",
+     "kind": "other",
+     "where": "white gutter pipe across the wall under the roof edge with two hoppers and a pipe to the water at the left corner",
+     "approxSizeM": [
+      5.1,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track19_Sphere_00446",
+     "how": "round pipes and hopper boxes"
+    }
+   ],
+   "note": "The front on the Oudezijds Kolk, seen across the water from the Geldersekade: the red house with shutters stands left of it and the cream house right of it. An earlier reading took this wall for hidden; the straightened photo shows the whole front with its own GEBOUW BATAVIA band. Heights from the 3DBAG eave at 19.05 m."
   },
   {
    "tag": "w02-237",
@@ -62,9 +123,9 @@
       0.9,
       20
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "stairShaft(): a half-round brick shaft 0.9 m wide standing 0.25 m proud, thin banded courses every 0.5 m, four tall glazed slot lights and the small top light; the iron gate as a dark grille panel"
+     "how": "shaft(): a round bay of curved glass and ribbed brick by turns, the zinc box at its head and the stepped gateway with black iron doors at its foot"
     },
     {
      "id": "b-west-pier",
@@ -104,7 +165,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "windowGrid(): per storey five glazed windows with frame rings and a transom, the brick piers between them proud of the glass"
+     "how": "kade() and bays(): five windows per storey cut into the wall, 0.22 m deep, between slender brick piers standing proud"
     },
     {
      "id": "b-reliefs",
@@ -116,7 +177,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "a raised brick panel per axis with a rounded boss and a projecting head block, darker sandstone"
+     "how": "bays(): a carved head on its shoulders below hanging ribs in each bay"
     },
     {
      "id": "b-spandrel-panels",
@@ -128,7 +189,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "a raised panel per axis with three vertical ribs"
+     "how": "bays(): stacked, stepped brick ornament in each bay"
     },
     {
      "id": "b-corbel-bands",
@@ -140,7 +201,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "projecting brick bands with a block bracket per axis; the parapet arch row as dark arch recesses between brackets"
+     "how": "bays(): pleated brick over the top windows stepping outward under a band; eleven round brick tongues under the eave"
     },
     {
      "id": "b-parapet",
@@ -152,7 +213,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "a coping band slab on the parapet, the corner pier cap"
+     "how": "kade(): the steep red-tiled roof edge with its courses and the corner pier with a rounded head"
     },
     {
      "id": "b-lettering",
@@ -164,7 +225,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "glyphRuns() capitals in two lines on the hood face"
+     "how": "solid gilt letters GEBOUW / BATAVIA on the panel of the hood"
     },
     {
      "id": "b-entrance-hood",
@@ -176,7 +237,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "a brick slab 0.35 m proud with a stepped corbel under it"
+     "how": "entrance(): the brick hood with ribbed, swelling ends, a toothed lower edge and a lion on each end"
     },
     {
      "id": "b-door",
@@ -186,9 +247,9 @@
       1.9,
       3.2
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-17_08-04-10_03815",
-     "how": "an oak slab with two glazed panels and a transom, in the 0.48 m porch recess"
+     "how": "oak doors with six panes a leaf over solid panels, between two slits with iron grilles"
     }
    ],
    "note": "East part of the Prins Hendrikkade front (ring t 0-4.04 m; the BAG ring sets the 2.43 m entrance bay back 0.48 m, which in the photo is only the ground-storey porch: above it the front is flush), rectified 2025 crop w04-341.jpg with the 2024 alt and the aimed view. Amsterdam School: very dark purple-brown brick, a grid of five tall windows per storey between slender brick mullion-piers, four storeys, brick spandrel panels with sculpted reliefs, corbelled bands, a heavy parapet."

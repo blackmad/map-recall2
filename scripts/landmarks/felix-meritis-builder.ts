@@ -30,7 +30,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {archOpeningWall, type ArchOpening, type Tri} from '../../src/canalRecall/landmarks/archOpeningWall';
-import {balustrade} from '../../src/canalRecall/landmarks/balustrade';
+import {keizersgracht, prinsengracht471, prinsengracht473} from './felix-meritis-fronts';
 import {bellRoofAt, bellRoofRings, evenFacetIndices, ovalFacets, ovalNormal, type BellRoofOptions, type OvalPlan, type XZ} from '../../src/canalRecall/landmarks/ovalDrum';
 
 type C = Parameters<BuildingTools['add']>[1];
@@ -222,112 +222,26 @@ function dormer(m: NativeMesh, a: number, t: number, w: number, h: number) {
 function buildCourtAndRear(m: NativeMesh) {
   prism(m, COURT, 0, 5.5, 'brick', 'slate');
   prism(m, COURT_BACK, 0, 11, 'brick', 'slate');
-  // Prinsengracht 471-473: walls (party flanks plain), flat roof; the canal front drawn bay by bay below.
-  const body: XZ[] = REAR.map(([x, z], i) => (i >= 1 && i <= 3 ? [x + 0.35, z] : [x, z]) as XZ);
-  prism(m, body, 0, REAR_H, 'greyBrick', 'slate');
-  // 471 (north half): white modern front, two wide lights a storey over a recessed ground floor with a blue column.
-  {
-    const a: XZ = [-49.0, -5.3], b: XZ = [-49.4, 0.4], f = frame(a, b, normalOut(a, b));
-    const storeys = [3.6, 6.6, 9.6, 12.6, 15.4];
-    const ops: ArchOpening[] = [{t0: 0.5, t1: 1.9, y0: 0.2, y1: 2.6, depth: 0.25, arch: 0}, {t0: 3.2, t1: 5.2, y0: 0.9, y1: 2.9, depth: 0.25, arch: 0}];
-    for (const y of storeys) ops.push({t0: 0.55, t1: 2.55, y0: y + 0.45, y1: y + 2.35, depth: 0.25, arch: 0}, {t0: 3.15, t1: 5.15, y0: y + 0.45, y1: y + 2.35, depth: 0.25, arch: 0});
-    openingWall(m, f, 0, REAR_H, ops, 'white', 'white', 'dark');
-    wallBox(m, f, 'blue', 2.75, 3.0, 0, 3.4, 0.05, 0.3);
-    for (const y of storeys.slice(0, 2)) wallBox(m, f, 'dark', 0.45, 2.65, y + 0.25, y + 0.35, -0.05, 0.7);   // balconies
-    wallBox(m, f, 'white', -0.05, f.len + 0.05, REAR_H - 0.35, REAR_H, -0.34, 0.2);
-  }
-  // 473 (south half): dark brick, three bays, white shop surround and cornice.
-  {
-    const a: XZ = [-49.4, 0.4], b: XZ = [-49.6, 6.1], f = frame(a, b, normalOut(a, b));
-    const ops: ArchOpening[] = [{t0: 0.45, t1: 3.35, y0: 0.6, y1: 3.0, depth: 0.25, arch: 0}, {t0: 4.1, t1: 5.15, y0: 0.15, y1: 3.0, depth: 0.25, arch: 0}];
-    [3.6, 6.4, 9.1, 11.8, 14.4].forEach((y, k) => { for (const c of [1.0, 2.85, 4.7]) ops.push({t0: c - 0.5, t1: c + 0.5, y0: y + 0.5, y1: y + 2.3 - k * 0.1, depth: 0.25, arch: 0}); });
-    openingWall(m, f, 0, REAR_H, ops, 'greyBrick', 'white', 'dark');
-    wallBox(m, f, 'white', -0.05, f.len + 0.05, 3.15, 3.5, -0.05, 0.25);
-    wallBox(m, f, 'white', 3.5, 4.0, 0, 3.15, -0.05, 0.18);
-    wallBox(m, f, 'white', -0.05, f.len + 0.05, REAR_H - 0.45, REAR_H + 0.15, -0.34, 0.35);
-  }
-}
-
-/** Outward normal of the Prinsengracht front a -> b (viewer's left, north, to right, south): it faces west. */
-function normalOut(a: XZ, b: XZ): XZ {
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const n: XZ = [(b[1] - a[1]) / len, -(b[0] - a[0]) / len];
-  return n[0] < 0 ? n : [-n[0], -n[1]];
+  // Prinsengracht 471 (north half, with its deep two-storey opening, roof terrace and set-back top) and 473 (south half): plain party
+  // walls and flat roofs, 0.95 m behind the fronts drawn in felix-meritis-fronts.ts.
+  const back: XZ = [-23.5, 2.05], half = (d: number): XZ[] => [[-23.5, -3.67], [-49.0 + d, -5.3 + d * 0.064], [-49.4 + d, 0.4 + d * 0.064], back];
+  prism(m, half(2), 0, 6.46, 'greyBrick', null); prism(m, half(0.95), 6.45, 14.1, 'greyBrick', 'slate'); prism(m, half(1.7), 14.1, 16.0, 'greyBrick', 'slate');
+  prism(m, [back, [-49.4 + 0.95, 0.4 + 0.02], [-49.6 + 0.95, 6.1 + 0.02], [-23.5, 7.76]], 0, REAR_H - 0.25, 'greyBrick', 'slate');
 }
 
 /**
- * The front house on the Keizersgracht. Body and stone front face in the model frame (the front line is x' 43.19, z' 7.25 at
- * the south end to -11.38 at the north end: 18.63 m, within 0.03 m of square to the model axes); the openings are cut
- * through the face (archOpeningWall) so the lod2 simplifier keeps them as dark patches, as it does on the drum. Ornament
- * (bands, half-columns, frieze lettering, pediment, balustrades) in the theater-builders local frame (x = -z', z = x').
+ * The front house on the Keizersgracht: a brick body 0.34 m behind the stone front (felix-meritis-fronts.ts), in the model frame. The
+ * front line is x' 43.45, z' 7.25 at the south end to -11.38 at the north end: 18.63 m, within 0.03 m of square to the model axes.
  */
 function buildFrontHouse(b: BuildingTools) {
-  function add(g: T.BufferGeometry, c: C, x = 0, y = 0, z = 0) { g.translate(x, y, z); g.rotateY(Math.PI / 2); b.add(g, c); }
-  function box(x: number, y: number, z: number, a: number, h: number, c: number, colour: C) { add(new T.BoxGeometry(a, h, c), colour, x, y + h / 2, z); }
-  function gable(x: number, y: number, z: number, a: number, h: number, c: number, colour: C) { const s = new T.Shape(); s.moveTo(-a / 2, 0); s.lineTo(a / 2, 0); s.lineTo(0, h); s.closePath(); add(new T.ExtrudeGeometry(s, {depth: c, bevelEnabled: false}), colour, x, y, z - c / 2); }
-  function cylinder(x: number, y: number, z: number, r: number, h: number, c: C) { add(new T.CylinderGeometry(r, r, h, 12), c, x, y + h / 2, z); }
-  function hip(x: number, y: number, z: number, w: number, d: number, h: number, ridge: number, c: C) {
-    const g = new T.BufferGeometry(), p = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2], [0, h, -ridge / 2], [0, h, ridge / 2]];
-    g.setAttribute('position', new T.Float32BufferAttribute([0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 3, 5, 4, 3, 4, 0].flatMap(i => p[i]), 3)); g.computeVertexNormals(); add(g, c, x, y, z);
-  }
-  /** A name on a front, in the crisp label face; `p` is a fifth of the letter height. */
-  function text(t: string, x: number, y: number, z: number, p: number, c: C) { b.sign(t, z, y, -x, p * 5 / 7, c, undefined, Math.PI / 2); }
-
-  const W = 18.63, X0 = 2.065, F = 43.19, Fs = F + 0.26, back = 25.0, cornice = 20.2, zS = 7.25, zN = -11.38;
-  const tx = (t: number) => X0 - W / 2 + t;   // local x of a point t metres from the viewer's left (south) end of the front
-  // Body (brick) and the stone face's returns and top. The body's front edge is skipped and ends on the face's back
-  // plane (Fs - 0.3), full width, so its flanks meet the returns edge to edge and the top strip closes the slab: the
-  // audit saw two 59 m open loops when the body stopped 4 cm short and 5 cm inside the returns.
-  const mm = new NativeMesh(false);
-  prism(mm, [[back, zS], [Fs - 0.3, zS], [Fs - 0.3, zN], [back, zN]], 0, cornice, 'brick', 'slate', 1);
-  const f = frame([Fs, zS], [Fs, zN], [1, 0]);
-  for (const [t, dir] of [[0, -1], [W, 1]] as const) mm.quad('stone', f.at(t, 0, -0.3), f.at(t, 0, 0), f.at(t, cornice, 0), f.at(t, cornice, -0.3), f.dir(dir, 0, 0));
-  mm.quad('stone', f.at(0, cornice, -0.3), f.at(W, cornice, -0.3), f.at(W, cornice, 0), f.at(0, cornice, 0), [0, 1, 0]);
-  // Openings (rectified crop, 50 px/m): bays at 2.9, 6.1, 9.3, 12.5, 15.7 m from the south end; four ground-floor windows and
-  // the arched door, five arched first-floor windows, five square second-floor windows.
-  const bays = [2.9, 6.1, 9.3, 12.5, 15.7], ops: ArchOpening[] = [];
-  const op = (c: number, w: number, y0: number, y1: number, arch: number) => ops.push({t0: c - w / 2, t1: c + w / 2, y0, y1, depth: 0.3, arch, segments: 5});
-  bays.forEach((c, i) => {
-    if (i === 2) op(c, 1.55, 0.3, 4.6, 0.5); else op(c, 1.7, 1.2, 4.6, 0);
-    op(c, 1.5, 6.6, 10.9, 0.5);
-    op(c, 1.55, 12.9, 15.9, 0);
-  });
-  openingWall(mm, f, 0, cornice, ops, 'stone', 'stone', 'dark');
-  for (const o of ops) {
-    const c = (o.t0 + o.t1) / 2, door = o.y0 < 1;
-    // No glazing bars: the lod2 bake gives a collapsed window the material of its nearest source face, and a white bar
-    // there turned every window grey (tested 2026-12-01); plain dark lights keep the rows at lod2.
-    if (!door) {
-      wallBox(mm, f, 'stone', o.t0 - 0.25, o.t1 + 0.25, o.y0 - 0.16, o.y0 - 0.01, -0.04, 0.22);   // sill
-    } else wallBox(mm, f, 'white', c - 0.22, c + 0.22, o.y1 + 0.01, o.y1 + 0.55, -0.04, 0.2);     // keystone over the door
-  }
+  const line = 43.45, zS = 7.25, zN = -11.38, back = 25.0, eave = 20.05, mm = new NativeMesh(false), face = line - 0.34;
+  prism(mm, [[back, zS], [face, zS], [face, zN], [back, zN]], 0, eave, 'brick', 'slate');
+  // hipped roof, its ridge along the street front's depth; the 24 m block behind (3DBAG, model x' 19 .. 25, z' -6.2 .. 4.2)
+  const [x0, x1, z0, z1, m] = [back + 0.6, face - 0.6, zN + 0.3, zS - 0.3, (zN + zS) / 2], ridge = 25.95, A: V3 = [x0 + 6, ridge, m], B: V3 = [x1 - 6, ridge, m], c: V3[] = [[x0, eave + 0.02, z0], [x1, eave + 0.02, z0], [x1, eave + 0.02, z1], [x0, eave + 0.02, z1]], up: V3 = [0, 1, 0];
+  mm.quad('slate', c[0], c[1], B, A, up); mm.quad('slate', c[3], c[2], B, A, up); mm.tri('slate', c[1], c[2], B, up); mm.tri('slate', c[0], c[3], A, up);
+  prism(mm, [[18.9, -6.2], [25.3, -6.2], [25.3, 4.2], [18.9, 4.2]], 0, 24.2, 'brick', 'slate');
   mm.flush(b);
-  hip(X0, cornice, (F + back) / 2 - 0.4, W - 0.6, F - back - 1.2, 5.8, 6, 'slate');
-  // 24 m block behind the front house (3DBAG, model x' 19 .. 25, z' -6.2 .. 4.2)
-  box(1.0, 0, 22.1, 10.4, 23.9, 6.4, 'brick'); box(1.0, 23.9, 22.1, 10.6, .3, 6.6, 'slate');
-  const z = F + .06;
-  for (const [y, h, d] of [[.2, .4, .6], [6.0, .4, .6], [17.2, .4, .6], [19.8, .5, .9]] as const) box(X0, y, z + .3, W + .3, h, d, 'white');
-  // frieze lettering (rectified crop: letters ~0.6 m tall across ~7.5 m)
-  box(X0, 17.75, z + .3, W - 1.2, 1.95, .6, 'stone'); text('FELIX MERITIS', X0, 18.35, z + .64, .14, 'dark');
-  // relief panels between the arched and square windows (simplified), half-columns with white bases and capitals
-  for (const c of bays) box(tx(c), 11.45, z + .3, 1.45, .95, .14, 'white');
-  for (const t of [4.4, 7.7, 10.9, 14.2]) {
-    const x = tx(t);
-    box(x, 6.2, z + .58, 1.2, .5, 1.2, 'white'); cylinder(x, 6.7, z + .58, .45, 9.5, 'stone'); box(x, 16.2, z + .58, 1.3, 1.0, 1.3, 'white');
-  }
-  // pediment over the column bays (crop: 13 m wide, apex ~23 m), tympanum cartouche
-  gable(X0, 20.3, z + .3, 13.0, 2.8, 1.2, 'stone'); gable(X0, 20.55, z + .96, 11.6, 2.15, .16, 'white');
-  box(X0, 20.95, z + 1.1, 1.3, .95, .12, 'stone');
-  // balustrades with corner pedestals over the outer bays
-  for (const [t0, t1] of [[0, 2.8], [15.8, W]]) {
-    const L = balustrade({width: t1 - t0, height: 1.05, post: .45, plinth: .15, rail: .15, baluster: .16, pitch: .32});
-    const cx = tx((t0 + t1) / 2), y = 20.3;
-    // sandstone like the front (stone, not white: the openings gate reads white as window trim)
-    box(cx, y, z + .06, t1 - t0, L.plinth.h, .5, 'stone');
-    box(cx, y + L.rail.y, z + .06, t1 - t0, L.rail.h, .5, 'stone');
-    for (const p of L.posts) box(cx + p.x, y, z + .06, p.w, 1.35, .55, 'stone');
-    for (const q of L.balusters) box(cx + q.x, y + q.y, z + .06, q.w, q.h, .16, 'stone');
-  }
+  keizersgracht(b, [line, zS], [line, zN]);
 }
 
 export function buildFelixMeritis(_w: number, _d: number, b: BuildingTools) {
@@ -336,4 +250,6 @@ export function buildFelixMeritis(_w: number, _d: number, b: BuildingTools) {
   buildHall(m);
   buildCourtAndRear(m);
   m.flush(b);
+  prinsengracht471(b, nativeToModel([-49.0, -5.3]), nativeToModel([-49.4, 0.4]), 14.35);
+  prinsengracht473(b, nativeToModel([-49.4, 0.4]), nativeToModel([-49.6, 6.1]), REAR_H);
 }

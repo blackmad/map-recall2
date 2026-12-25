@@ -1,0 +1,32 @@
+{
+ "id": "sarphati-dubbelgevel",
+ "name": "Sarphatistraat: double house under two white scrolled gables",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2000,
+ "surveyedSource": "BAG pand 0363100012181695 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012181695 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5147",
+  "stone": "#e4e0d4",
+  "bronze": "#2b2d31",
+  "slate": "#5d5a58",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#45474a",
+  "concrete": "#bdb8ab",
+  "sandstone": "#c9bda5"
+ },
+ "attribution": {
+  "title": "Sarphatistraat: double house under two white scrolled gables",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

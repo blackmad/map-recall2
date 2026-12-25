@@ -10,6 +10,7 @@
  */
 export const PAINTED_NOT_BRICK: Readonly<Record<string, readonly string[]>> = {
   'adam-tower': ['red'],
+  'conservatorium-van-amsterdam': ['greyBrick'],
   'arti-et-amicitiae': ['red'],
   'banana-bar': ['red'],
   'barbizon-palace': ['red'],

@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-dijkeind-1",
+ "pand": "0363100012156216",
+ "brief": "scripts/landmarks/nieuwendammerdijk-dijkeind-1-brief.md",
+ "signature": [
+  "gabled-dormer",
+  "white-pair",
+  "wide-eave"
+ ],
+ "walls": [
+  {
+   "tag": "w01-321",
+   "bearing": 321,
+   "lengthM": 11.9,
+   "centre": [
+    4.9469135,
+    52.387424
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00335",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-321",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04083",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-229",
+   "bearing": 229,
+   "lengthM": 6.1,
+   "centre": [
+    4.9468755,
+    52.3873695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-08-29_08-32-17_04083",
+   "capturedAt": "2024-08-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "gabled-dormer",
+     "kind": "other",
+     "where": "tall white dormer with a gable and a finial over two doors",
+     "approxSizeM": [
+      2.3,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04083",
+     "how": "pair1931()"
+    },
+    {
+     "id": "white-pair",
+     "kind": "other",
+     "where": "low white pair under a dark gutter",
+     "approxSizeM": [
+      12,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04083",
+     "how": "pair1931()"
+    },
+    {
+     "id": "wide-eave",
+     "kind": "other",
+     "where": "two-storey pair under a wide white eave with two flat dormers",
+     "approxSizeM": [
+      11.5,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04083",
+     "how": "prism and tier"
+    }
+   ]
+  },
+  {
+   "tag": "w03-49",
+   "bearing": 49,
+   "lengthM": 5.8,
+   "centre": [
+    4.9470095,
+    52.3874385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00230",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-49",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-08-29_08-32-17_04083",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -104,7 +104,8 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitOn, roomKitAll } from './roomKit/slots.js';
+import { roomKitAll } from './roomKit/slots.js';
+import { roomKitOn } from './roomKit/roomKitOn.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */

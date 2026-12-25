@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-10",
+ "pand": "0363100012114727",
+ "brief": "scripts/landmarks/schellingwouderdijk-10-brief.md",
+ "signature": [
+  "white-balconies",
+  "grey-door-frames",
+  "bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-214",
+   "bearing": 214,
+   "lengthM": 6.2,
+   "centre": [
+    4.96089,
+    52.3848485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00020",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies on the brick pairs of 1960",
+     "approxSizeM": [
+      2.15,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00020",
+     "how": "balcony()"
+    },
+    {
+     "id": "grey-door-frames",
+     "kind": "other",
+     "where": "heavy grey frames round the doors",
+     "approxSizeM": [
+      1.45,
+      2.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00020",
+     "how": "slabs"
+    },
+    {
+     "id": "bays",
+     "kind": "other",
+     "where": "white bays under French balconies on the hipped pair",
+     "approxSizeM": [
+      2.9,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00020",
+     "how": "tier() and balcony()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-34",
+   "bearing": 34,
+   "lengthM": 6,
+   "centre": [
+    4.960998,
+    52.384947
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

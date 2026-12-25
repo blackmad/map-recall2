@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-singel-munt",
+ "pand": "0363100012175221",
+ "brief": "scripts/landmarks/modern-singel-munt-brief.md",
+ "signature": [
+  "concrete-fins",
+  "hoods",
+  "stair-bays",
+  "kalver-piers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-182",
+   "bearing": 182,
+   "lengthM": 36.4,
+   "centre": [
+    4.8923385,
+    52.367127
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01574",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "concrete-fins",
+     "kind": "other",
+     "where": "strips of concrete fins over the shops",
+     "approxSizeM": [
+      4.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "slabs"
+    },
+    {
+     "id": "hoods",
+     "kind": "other",
+     "where": "tall concrete hoods over the French windows",
+     "approxSizeM": [
+      2.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "closed bodies"
+    },
+    {
+     "id": "stair-bays",
+     "kind": "other",
+     "where": "three concrete stair bays",
+     "approxSizeM": [
+      2.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "closed bodies"
+    },
+    {
+     "id": "kalver-piers",
+     "kind": "other",
+     "where": "pale piers with a gallery of fins",
+     "approxSizeM": [
+      17,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-36",
+   "bearing": 36,
+   "lengthM": 18.6,
+   "centre": [
+    4.8926955,
+    52.367313
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track04_Sphere_00025",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-36",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-151",
+   "bearing": 151,
+   "lengthM": 5.2,
+   "centre": [
+    4.892639,
+    52.3671345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01579",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-151",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01574",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

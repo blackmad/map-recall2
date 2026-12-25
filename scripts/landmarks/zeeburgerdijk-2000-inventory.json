@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-2000",
+ "pand": "0363100012103210",
+ "brief": "scripts/landmarks/zeeburgerdijk-2000-brief.md",
+ "signature": [
+  "pierced-brim",
+  "tower",
+  "deep-balconies",
+  "red-ground"
+ ],
+ "walls": [
+  {
+   "tag": "w01-0",
+   "bearing": 0,
+   "lengthM": 13.1,
+   "centre": [
+    4.944655,
+    52.3660585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00982",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pierced-brim",
+     "kind": "other",
+     "where": "dark brim leaning out with round holes",
+     "approxSizeM": [
+      25,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00982",
+     "how": "brim()"
+    },
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "dark brick top over grey panels, with an overhang",
+     "approxSizeM": [
+      27,
+      22.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00982",
+     "how": "tiers"
+    },
+    {
+     "id": "deep-balconies",
+     "kind": "other",
+     "where": "three wide balconies cut into the front",
+     "approxSizeM": [
+      6.5,
+      2.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00982",
+     "how": "deep openings"
+    },
+    {
+     "id": "red-ground",
+     "kind": "other",
+     "where": "red-brown boards on the ground floor",
+     "approxSizeM": [
+      12,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00982",
+     "how": "tier"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 9.7,
+   "centre": [
+    4.944736,
+    52.3660165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00895",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-103",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00982",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

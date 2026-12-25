@@ -581,13 +581,6 @@
       "evidence": "pano TMX7316010203-001981_pano_0000_000434 (2021, 26 m, rectified on the 79-83 front) artifacts/landmark-abutters/crops/geldersekade-75-83__NL_IMBAG_Pand_0363100012165696__pano1.jpg (artifacts/mon-gk/r5/G2.jpg): 81 is the four-storey brick house with the white top storey left of 83's neck gable; BAG WFS verblijfsobject query by pandidentificatie"
     }
   },
-  "van-gogh-museum": {
-    "w754324681": {
-      "verdict": "fold-in",
-      "reason": "Low 6 m NE building:part of the Van Gogh Museum (BAG 0363100012098679) on Paulus Potterstraat; 86% (293 m²) lies outside the current 2026-10-03 low-poly GLB so it stays drawn by the city layer until the museum is remodelled.",
-      "evidence": "scripts/landmarks/landmark-abutters-facts.json (tilePands w754324681 -> 0363100012098679, osm building:part); audit-building-overlaps.ts (48 m² / 14.1% of 341 m² inside GLB)"
-    }
-  },
   "oude-waal-34-43": {
     "NL.IMBAG.Pand.0363100012170379": {
       "verdict": "fine",

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-460",
+ "pand": "0363100012160377",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "white-window-frames",
+  "street-gables",
+  "balustrades",
+  "stone-ground-floor",
+  "stone-course"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 244,
+   "lengthM": 18.3,
+   "centre": [
+    4.8801685,
+    52.3886578
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00718",
+   "capturedAt": "2025-09-29T07:03:46Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-window-frames",
+     "kind": "other",
+     "where": "three cream Italian window frames of one round-headed and two narrow windows",
+     "approxSizeM": [
+      5.2,
+      4.0
+     ],
+     "seenIn": "2025_09_29_05_45_16_00718",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "timber gable in cream and dark red with a round window",
+     "approxSizeM": [
+      6.6,
+      7.4
+     ],
+     "seenIn": "2025_09_29_05_45_16_00718",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "balustrades",
+     "kind": "other",
+     "where": "cream balustrades on the roof edge",
+     "approxSizeM": [
+      4.6,
+      1.0
+     ],
+     "seenIn": "2025_09_29_05_45_16_00718",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-ground-floor",
+     "kind": "other",
+     "where": "cream ground floor with red doors",
+     "approxSizeM": [
+      18.3,
+      4.0
+     ],
+     "seenIn": "2025_09_29_05_45_16_00718",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-course",
+     "kind": "other",
+     "where": "stone course over the ground floor",
+     "approxSizeM": [
+      18.3,
+      0.3
+     ],
+     "seenIn": "2025_09_29_05_45_16_00718",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

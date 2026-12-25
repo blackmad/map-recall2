@@ -1,0 +1,30 @@
+{
+ "id": "modern-bosrankstraat",
+ "name": "Noord: red brick tower of 2015 with jumping windows and deep end balconies, and a low block behind",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2015,
+ "surveyedSource": "BAG pand 0363100012243788 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012243788 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6e473e",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e"
+ },
+ "attribution": {
+  "title": "Noord: red brick tower of 2015 with jumping windows and deep end balconies, and a low block behind",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

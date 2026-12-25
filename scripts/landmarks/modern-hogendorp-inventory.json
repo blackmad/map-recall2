@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-hogendorp",
+ "pand": "0363100012148089",
+ "brief": "scripts/landmarks/modern-hogendorp-brief.md",
+ "signature": [
+  "round-bay",
+  "pale-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-45",
+   "bearing": 45,
+   "lengthM": 30.9,
+   "centre": [
+    4.8754055,
+    52.384064
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01722",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-bay",
+     "kind": "other",
+     "where": "round glass bay on the corner",
+     "approxSizeM": [
+      4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "closed bodies"
+    },
+    {
+     "id": "pale-bands",
+     "kind": "other",
+     "where": "bands of pale brick over the shops",
+     "approxSizeM": [
+      20,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-225",
+   "bearing": 225,
+   "lengthM": 29.1,
+   "centre": [
+    4.875109,
+    52.384007
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_02774",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-225",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      29.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-135",
+   "bearing": 135,
+   "lengthM": 22.8,
+   "centre": [
+    4.875421,
+    52.3838745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_02796",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-135",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-349",
+   "bearing": 349,
+   "lengthM": 15.9,
+   "centre": [
+    4.8751255,
+    52.3841465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01744",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-349",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-315",
+   "bearing": 315,
+   "lengthM": 7.2,
+   "centre": [
+    4.875225,
+    52.383893
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_02785",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-315",
+   "bearing": 315,
+   "lengthM": 5.1,
+   "centre": [
+    4.8749825,
+    52.3841145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_01740",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_07-44-47_01722",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

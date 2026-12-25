@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-oost",
+ "pand": "0363100012061701",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-oost-brief.md",
+ "signature": [
+  "big-clock",
+  "black-clock",
+  "scroll-clock",
+  "green-clock",
+  "round-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-274",
+   "bearing": 274,
+   "lengthM": 14.4,
+   "centre": [
+    4.938625,
+    52.3912685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00698",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-274",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 14.2,
+   "centre": [
+    4.9387125,
+    52.3912655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00689",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-182",
+   "bearing": 182,
+   "lengthM": 6,
+   "centre": [
+    4.938662,
+    52.391203
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002179_pano_0000_001229",
+   "capturedAt": "2021-06-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "big-clock",
+     "kind": "other",
+     "where": "white house of two storeys under a broad clock gable with a flat cap",
+     "approxSizeM": [
+      9.1,
+      11.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "body() and clock()"
+    },
+    {
+     "id": "black-clock",
+     "kind": "other",
+     "where": "black clock gable with white panes and a round top",
+     "approxSizeM": [
+      6,
+      10.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "zaan()"
+    },
+    {
+     "id": "scroll-clock",
+     "kind": "other",
+     "where": "grey and white clock gable with scrolls at the shoulders",
+     "approxSizeM": [
+      7,
+      10.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "zaan() and discs"
+    },
+    {
+     "id": "green-clock",
+     "kind": "other",
+     "where": "dark green clock gable over white casings",
+     "approxSizeM": [
+      6,
+      9.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "zaan()"
+    },
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "cream boarded house with a rounded corner under a deep cornice",
+     "approxSizeM": [
+      8,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002179_pano_0000_001229",
+     "how": "tier() on a six-sided plan"
+    }
+   ]
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 5.9,
+   "centre": [
+    4.9386755,
+    52.391331
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

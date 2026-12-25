@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "id": "wet-71-77",
+ "pand": "0363100012172724",
+ "brief": "scripts/landmarks/weteringschans-2-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-cornices",
+  "white-courses",
+  "iron-balconies",
+  "yellow-fields",
+  "corner-stones"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 218,
+   "lengthM": 20.0,
+   "centre": [
+    4.8863158,
+    52.3614248
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00065",
+   "capturedAt": "2025-07-14T06:45:39Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "curved brick bell gable",
+     "approxSizeM": [
+      5.4,
+      4
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "yellow arched fields over the top windows",
+     "approxSizeM": [
+      1.3,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "corner-stones",
+     "kind": "other",
+     "where": "white blocks up the corners of the front",
+     "approxSizeM": [
+      0.4,
+      9
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "low basement windows in the stone foot",
+     "approxSizeM": [
+      1.1,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_00065",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-trafohuisje",
+ "pand": "0363100012176829",
+ "brief": "scripts/landmarks/weteringschans-trafohuisje-brief.md",
+ "signature": [
+  "doors",
+  "roof-edge"
+ ],
+ "walls": [
+  {
+   "tag": "w01-129",
+   "bearing": 129,
+   "lengthM": 8,
+   "centre": [
+    4.888155,
+    52.360267
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track24_Sphere_00062",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-129",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-40",
+   "bearing": 40,
+   "lengthM": 6.1,
+   "centre": [
+    4.8881575,
+    52.3603125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01215",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "white-framed windows between two thin columns",
+     "approxSizeM": [
+      1.4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "roof-edge",
+     "kind": "other",
+     "where": "low hipped roof over a white edge",
+     "approxSizeM": [
+      8.4,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-219",
+   "bearing": 219,
+   "lengthM": 6.1,
+   "centre": [
+    4.888083,
+    52.360256
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

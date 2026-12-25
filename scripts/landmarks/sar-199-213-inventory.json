@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-199-213",
+ "pand": "0363100012181385",
+ "brief": "scripts/landmarks/sarphatistraat-builder.ts",
+ "signature": [
+  "gabled-pairs",
+  "stair-towers",
+  "yellow-bands",
+  "arched-door-pairs",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 32.3,
+   "centre": [
+    4.9152647,
+    52.3628251
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00171",
+   "capturedAt": "2025-06-19T10:26:04Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "gabled-pairs",
+     "kind": "other",
+     "where": "brick gable with a flat top behind a lower stair block that stands forward",
+     "approxSizeM": [
+      12.5,
+      2.1
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00171",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-towers",
+     "kind": "other",
+     "where": "stair bays rising as towers in pairs, white eaves on brackets",
+     "approxSizeM": [
+      5.9,
+      2.4
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00171",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "thin yellow brick bands across every front",
+     "approxSizeM": [
+      6.4,
+      0.08
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00171",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "arched-door-pairs",
+     "kind": "other",
+     "where": "pairs of front doors under one round brick arch",
+     "approxSizeM": [
+      1.7,
+      3.9
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00171",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00171",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    }
+   ]
+  }
+ ]
+}

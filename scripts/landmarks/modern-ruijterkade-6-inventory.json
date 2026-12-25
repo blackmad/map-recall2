@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-ruijterkade-6",
+ "pand": "0363100012165120",
+ "brief": "scripts/landmarks/modern-ruijterkade-6-brief.md",
+ "signature": [
+  "concrete-bands",
+  "glass-boxes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-50",
+   "bearing": 50,
+   "lengthM": 41.5,
+   "centre": [
+    4.895238,
+    52.3820375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01733",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "concrete-bands",
+     "kind": "other",
+     "where": "concrete bands between strips of glass",
+     "approxSizeM": [
+      41,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01733",
+     "how": "slabs"
+    },
+    {
+     "id": "glass-boxes",
+     "kind": "other",
+     "where": "glass boxes hung before the front at different heights",
+     "approxSizeM": [
+      6,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01733",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-230",
+   "bearing": 230,
+   "lengthM": 29,
+   "centre": [
+    4.895029,
+    52.382001
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-121",
+   "bearing": 121,
+   "lengthM": 27.1,
+   "centre": [
+    4.8953365,
+    52.381791
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00447",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-121",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      27.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01733",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-301",
+   "bearing": 301,
+   "lengthM": 14.6,
+   "centre": [
+    4.89512,
+    52.3818035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-211",
+   "bearing": 211,
+   "lengthM": 5.8,
+   "centre": [
+    4.8951015,
+    52.381734
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-211",
+   "bearing": 211,
+   "lengthM": 4.4,
+   "centre": [
+    4.895208,
+    52.381696
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
