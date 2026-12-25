@@ -5,7 +5,7 @@
  *   nohup node --import tsx scripts/sign-reading/overnight.ts --dir=~/Code/_agy-photo-reading/bulk > /dev/null 2>&1 &
  *     --queue=<jsonl>  data/sign-reading/queue.jsonl.gz: {kind: 'front', cut}, or {kind, key} for a ready photo, in the order to read
  *     --photos=<dir>   the ready photos, <kind>/<key>.jpg (default --dir)     --only=<kind>
- *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> stop below this (default 12)
+ *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> stop below this (default 15)
  *     --model=gemini-4-neon-low --per=5 --at-once=2 --max=<pictures>
  *
  * A kind other than front is asked with its own <kind>-brief.md and <kind>-schema.json beside this file (panes: window panes of old houses).
@@ -25,7 +25,7 @@ import {recut, type Cut} from './cutWall.ts';
 
 type Item = {kind: 'front'; cut: Cut} | {kind: string; key: string};
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3), here = import.meta.dirname, home = (p: string) => p.replace(/^~(?=\/)/, os.homedir());
-const dir = home(arg('dir')!), ready = home(arg('photos') ?? dir), FLOOR = Number(arg('week-floor') ?? 25), FREE = Number(arg('free-gb') ?? 12), PER = Number(arg('per') ?? 5), AT_ONCE = Number(arg('at-once') ?? 2);
+const dir = home(arg('dir')!), ready = home(arg('photos') ?? dir), FLOOR = Number(arg('week-floor') ?? 25), FREE = Number(arg('free-gb') ?? 15), PER = Number(arg('per') ?? 5), AT_ONCE = Number(arg('at-once') ?? 2);
 const model = arg('model') ?? 'gemini-4-neon-low', read = (f: string) => fs.readFileSync(path.join(here, f), 'utf8');
 const asked = (kind: string) => { const pre = kind === 'front' ? '' : `${kind}-`; return {model, brief: read(`${pre}brief.md`), schema: path.join(here, `${pre}schema.json`)}; };
 http.userAgent = 'street-photo-reader/1.0';
