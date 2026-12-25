@@ -79,13 +79,14 @@ export function buildModernHobbemakade122(tools: BuildingTools) {
     if (i) continue; for (const y of [2.75, 3.2]) slab(b, l.F.f, L / 2, y, L - 0.2, 0.05, 0.05, 'ochre', 0.12); for (let k = 0; k < 24; k++) slab(b, l.F.f, 0.2 + k * 1.51, DECK + 0.05, 0.05, 0.9, 0.05, 'ochre', 0.12);
   }
   // the middle of the pavilion in brick, with the zinc wings that rise to both ends
-  s.body([[10.35, 9.6], [25.0, 9.6], [25.0, 18.4], [10.35, 18.4]], DECK, 5.05, 'brick', {0: [span(0.6, 2.7, 2.95, 1.3, {...pale, cols: 3}), span(12.4, 14.2, 2.95, 1.3, {...pale, cols: 3})], 2: [span(0.8, 2.7, 2.7, 1.5, {...pale, cols: 1}), span(10.2, 11.4, 2.9, 1.2, pale), span(12.6, 13.7, 2.4, 2.1, {...pale, back: 'stone'})]});
+  s.body([[10.35, 9.6], [25.0, 9.6], [25.0, 18.4], [10.35, 18.4]], DECK, 5.05, 'brick', {0: [span(0.6, 2.7, 2.95, 1.3, {...pale, cols: 3}), span(12.4, 14.2, 2.95, 1.3, {...pale, cols: 3})], 2: [span(0.35, 5.1, 2.4, 2.2, {...pale, cols: 4, bars: [1.45]}), span(5.5, 10.4, 2.4, 2.2, {...pale, cols: 4, bars: [1.45]}), span(11.8, 13.3, 2.8, 1.4, {...pale, cols: 1})]});
+  const mid = side(b, s, [25.0, 18.4], [10.35, 18.4]); for (const t of [0.12, 5.3, 10.65]) mid.body(mid.box(t - 0.13, t + 0.13, -0.35, 0.02), DECK, 5.04, 'stone');
   s.body([[10.4, 9.35], [24.95, 9.35], [24.95, 18.65], [10.4, 18.65]], 5.03, 5.25, 'stone');
   for (const [p, q, v0, v1, hi, k] of [[1.1, 10.37, 0.75, 18.6, 6.4, 0], [24.98, 35.05, 1.95, 19.0, 6.4, 1]]) {
     const W = q - p, glassy = k ? span(2.1, W - 0.3, 2.45, 2.4, {...dark, cols: 6}) : span(0.3, W - 2.9, 2.45, 2.4, {...dark, cols: 5});
     s.body([[p, v0], [q, v0], [q, v1], [p, v1]], DECK, 5.0, 'concrete', {0: [glassy], 1: k ? [span(5.2, 6.1, 2.5, 2.3, dark), span(8.3, 10.2, 2.5, 2.3, {...dark, cols: 2}), span(13.0, 13.9, 2.5, 2.3, dark)] : [], 3: k ? [] : [span(4.0, 6.0, 2.6, 2.0, {...dark, cols: 2}), span(10.0, 12.0, 2.6, 2.0, {...dark, cols: 2})]});
     // on the street side these ends are brick
-    const l = side(b, s, [q, v1], [p, v1]); l.body(l.box(k ? 3.6 : 0.05, k ? W - 0.05 : W - 0.1, -0.28, 0.02), DECK, 4.98, 'brick', {0: k ? [span(1.4, 2.6, 2.95, 1.3, pale)] : [span(1.4, 2.5, 2.9, 1.3, pale), span(4.4, 5.3, 2.35, 2.1, {...pale, back: 'greyBrick'})]});
+    const l = side(b, s, [q, v1], [p, v1]); l.body(l.box(k ? 0.9 : 0.05, k ? W - 0.05 : 6.1, -0.28, 0.02), DECK, 4.98, 'brick', {0: k ? [span(2.1, 2.9, 2.35, 2.1, {...pale, back: 'greyBrick'}), span(3.5, 4.4, 2.95, 1.2, pale), span(7.75, 8.1, 2.5, 1.6, pale)] : [span(1.6, 2.65, 2.9, 1.3, pale), span(3.1, 3.9, 2.35, 2.1, {...pale, back: 'greyBrick'})]});
     extrude(b, s.P, k ? [[p, 4.99], [q, 4.99], [q, hi], [p, 5.2]] : [[p, 4.99], [q, 4.99], [q, 5.2], [p, hi]], 'v', v0, v1, 'concrete');
     const f = s.fr([p, v0], [q, v0]).f; for (let i = 0; i < 6; i++) slab(b, f, k ? 0.25 + i * 0.3 : W - 2.6 + i * 0.45, DECK + 0.1, 0.06, 2.6, 0.06, 'greyBrick', -0.01);
     if (k) for (const v of [6.2, 13.0]) s.body(s.box(34.9, 35.25, v, v + 0.3), DECK, 7.2, 'concrete');
@@ -97,7 +98,8 @@ export function buildModernHobbemakade122(tools: BuildingTools) {
   const at = (r: number, y: number) => ringAt(r).map((p): [number, number, number] => { const q = s.P.A(...p); return [q[0], y, q[1]]; });
   for (const [[r0, y0], [r1, y1]] of [[[5.05, 6.68], [4.1, 7.55]], [[4.1, 7.55], [2.7, 8.3]], [[2.7, 8.3], [0.35, 8.8]]] as [P2, P2][]) solid(b, at(r0, y0), at(r1, y1), 'slate');
   // the little gabled porch and the fence along the street
-  const f = side(b, s, R[2], R[3]); f.body(f.box(26.9, 29.0, 1.6, 3.9), DECK, 4.5, 'stone', {0: [span(0.4, 1.7, 2.35, 2.0, {...pale, cols: 2, back: 'greyBrick'})]}); pitched(b, f.P, [26.8, 29.1, 1.4, 3.95], 4.48, {kind: 'pitched', ridge: 5.1, c: 'concrete', across: true, over: 0.05}, 'stone');
+  const f = side(b, s, R[2], R[3]); f.body(f.box(6.45, 8.55, 1.6, 3.9), DECK, 4.5, 'stone', {0: [span(0.4, 1.7, 2.35, 2.0, {...pale, cols: 2, back: 'greyBrick'})]}); pitched(b, f.P, [6.35, 8.65, 1.4, 3.95], 4.48, {kind: 'pitched', ridge: 5.1, c: 'concrete', across: true, over: 0.05}, 'stone');
+  slab(b, f.F.f, 17.8, DECK - 0.3, 35.5, 0.22, 0.2, 'stone', -0.03); slab(b, f.F.f, 17.8, -2.0, 35.5, DECK + 1.75, 0.12, 'concrete', -0.02);
   for (const y of [2.8, 3.2]) slab(b, f.F.f, 17.8, y, 35.2, 0.05, 0.05, 'stone', -0.06); for (let k = 0; k < 24; k++) slab(b, f.F.f, 0.2 + k * 1.51, DECK - 0.02, 0.05, 0.95, 0.05, 'stone', -0.06);
 }
 

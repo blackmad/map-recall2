@@ -21852,18 +21852,18 @@
       "dateSource": "asset-update"
     },
     "modern-hobbemakade-122": {
-      "updatedAt": "2026-12-23T07:30:08.947Z",
-      "version": "dedb0e73d9dacb62",
+      "updatedAt": "2026-12-25T11:44:30.234Z",
+      "version": "9a7582771a5437da",
       "dateSource": "asset-update"
     },
     "modern-hobbemakade-122.lod1": {
-      "updatedAt": "2026-12-23T07:30:46.503Z",
-      "version": "d1b04f6a7e7f5cab",
+      "updatedAt": "2026-12-25T11:42:25.254Z",
+      "version": "06e7d10f941fe82c",
       "dateSource": "asset-update"
     },
     "modern-hobbemakade-122.lod2": {
-      "updatedAt": "2026-12-23T07:30:47.583Z",
-      "version": "2f4234699dd01d70",
+      "updatedAt": "2026-12-25T11:42:25.922Z",
+      "version": "f09199807d21f6b2",
       "dateSource": "asset-update"
     },
     "modern-marcantilaan-57": {
@@ -21942,13 +21942,13 @@
       "dateSource": "asset-update"
     },
     "modern-zaandijkstraat.lod1": {
-      "updatedAt": "2026-12-25T11:15:30.962Z",
-      "version": "126d94675b54e9c1",
+      "updatedAt": "2026-12-25T11:31:29.506Z",
+      "version": "4de193f9995db41d",
       "dateSource": "asset-update"
     },
     "modern-zaandijkstraat.lod2": {
-      "updatedAt": "2026-12-25T11:15:31.982Z",
-      "version": "e462f1b3e48af55d",
+      "updatedAt": "2026-12-25T11:31:30.506Z",
+      "version": "93fc6449b56a5e5c",
       "dateSource": "asset-update"
     }
   }

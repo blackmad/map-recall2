@@ -19495,15 +19495,15 @@
     }
   },
   "modern-hobbemakade-122": {
-    "sourceHash": "dedb0e73d9dacb62",
+    "sourceHash": "9a7582771a5437da",
     "buildVersion": 2,
-    "bytes": 24324,
-    "triangles": 1000,
+    "bytes": 24704,
+    "triangles": 1027,
     "lod2": {
-      "sourceHash": "dedb0e73d9dacb62",
+      "sourceHash": "9a7582771a5437da",
       "buildVersion": 6,
-      "bytes": 12916,
-      "triangles": 501
+      "bytes": 13392,
+      "triangles": 529
     }
   },
   "modern-marcantilaan-57": {
