@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Feedback buttons in What's New (2026-12-25)
+
+- **Why:** David, 2026-12-25: "Add a feedback button per what's new. On every photo in what's new. Etc."
+- Every entry, every photo (also opened large) and every 3D model card has a Feedback button. It opens the ride's own form, so the notes land
+  in the same queue (`scripts/feedback/queue.mjs pull`). `src/canalRecall/whatsNewFeedback.ts` names what a note is about: target ids start
+  with `whats-new:`, `whats-new-photo:` or `whats-new-model:`, and `context.whatsNew` holds the entry, photo or model.
+- A photo's note carries the picture and the marked spot. That needs the thumbnail loaded with CORS, which raw.githubusercontent.com allows.
+- "Report a problem" stands in this page's footer, not floating, so it does not cover the buttons on a phone.
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut

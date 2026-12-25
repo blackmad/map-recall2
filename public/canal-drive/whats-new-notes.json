@@ -180,6 +180,32 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Say what you think of each change",
+      "text": "Every entry on this page now has a Feedback button, and so does every photo and every 3D model. On a photo you can tap the spot you mean. It works on photos opened large too.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-before.jpg",
+          "alt": "An entry on this page on a phone: text and two photos, no buttons",
+          "caption": "This page on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-after.jpg",
+          "alt": "The same entry with a Feedback button under each photo and one under the entry",
+          "caption": "This page on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-whats-new-feedback-form.jpg",
+          "alt": "The feedback form with the chosen photo in it",
+          "caption": "The form for one photo",
+          "guard": {
+            "kind": "single",
+            "reason": "the feedback form itself, which this page did not have before"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
       "where": [
