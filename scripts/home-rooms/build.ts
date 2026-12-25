@@ -25,6 +25,7 @@ fs.writeFileSync(path.join(out, 'rooms.js'), `window.ROOMS = ${JSON.stringify(ro
 fs.copyFileSync(path.join(here, 'page.js'), path.join(out, 'page.js'));
 await build({ entryPoints: [path.join(here, '../room-kit/preview.ts')], bundle: true, minify: true, format: 'esm', outfile: path.join(out, 'shops.js'), define: { __KIT_BASE__: site ? '"./room-kit"' : '"./kit"' } });
 
+const SEARCH = '<meta name="claude:search" content="A preview tool for generated interiors seen through a street window. Shuffle to get a new home or shop room, drag the picture to walk past it, lock the parts you like, and save a verdict with a note. A brick wall with a big window fills the top; controls sit below. Also: interior generator, room randomiser.">';
 const FONT = '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">';
 const sheets = ['css/enamel.css', 'css/tool-page.css'];
 const fill = (parts: Record<string, string>): string => Object.entries(parts).reduce((html, [name, text]) => {
@@ -52,7 +53,7 @@ window.CanalFeedbackPage = () => {
   fs.writeFileSync(path.join(drive, 'room-shuffler.html'), page);
 } else {
   const css = sheets.map(f => fs.readFileSync(path.join(drive, f), 'utf8')).join('\n');
-  fs.writeFileSync(path.join(out, 'index.html'), fill({ look: `${FONT}\n<style>\n${css}</style>\n<script>document.documentElement.classList.add('tool')</script>`, bar: '', after: '' }));
+  fs.writeFileSync(path.join(out, 'index.html'), fill({ look: `${SEARCH}\n${FONT}\n<style>\n${css}</style>\n<script>document.documentElement.classList.add('tool')</script>`, bar: '', after: '' }));
   fs.copyFileSync(path.join(drive, HOME_ART.file), path.join(out, rooms.art));
   fs.mkdirSync(path.join(out, 'kit'), { recursive: true });
   const kit = path.join(drive, 'room-kit');
