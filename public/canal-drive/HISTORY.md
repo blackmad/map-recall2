@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Livelier canal water
+
+- David asked for "some water shaders" and picked "Breeze" from three looks shown beside his photo from the Leliegracht bridge.
+- `livelyWater.ts`: ripples from one tileable texture made at load, dark green-brown water, darker within 3.4 m of a quay (the cell's own shore
+  mask), and patches of wind that roughen one stretch and leave the next calm. The ripples' lost slope is kept in the texture's mips, so far water is soft and does not flicker.
+- **House colours without a mirror** (his rule of 13 October: no reflection, no sun disc): on a computer the ripples break up an earlier frame,
+  shrunk eight times and smeared up and down (`canalSeen.ts`). No second render of the city. A copy serves three frames; it remembers which way it looked,
+  so turning does not drag the colours along (4 degrees on an old copy differ from a fresh one by 0.4 of 255). Touch devices never copy.
+- **Cost**, M4 Pro, 3024 x 1800, ms for a full screen of water: before 1.54, now 0.61 (0.48 without the copied frame), plus 1.0 for each copy.
+  With water over half the view that is 0.65 on average against 0.77. Not timed on a phone.
+- Off: `?water=0`. From the air the water keeps the tone the far ring draws.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

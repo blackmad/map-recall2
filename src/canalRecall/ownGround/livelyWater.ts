@@ -1,30 +1,26 @@
 /**
- * Trial looks for livelier canal water (David, 2026-12-25: "Do we want to do some water shaders?"). Off unless asked:
+ * The canal water (David, 2026-12-25: "Do we want to do some water shaders?"; of three looks he picked this one, "Breeze").
+ * `?water=0` (or `window.__canalRecallWater = false`) draws the water of canalSurfaces.ts it replaced.
  *
- *  - `?water=ripples`: small ripples that drift, murky green-brown water, darker towards the quay. Three texture reads and
- *    no noise in the shader, so it is what a phone draws whichever look is asked for.
- *  - `?water=colours`: the same, and the ripples break up the colours of what really stands across the water. Those come
- *    from the frame before (canalSeen.ts), blurred: no second render of the city, and too soft to be a mirror.
- *  - `?water=breeze`: the same again, with patches of wind that roughen the water and leave others calm.
+ * Small ripples that drift, murky green-brown water that darkens towards the quay, and patches of wind that roughen one
+ * stretch and leave the next calm. On a computer the ripples also break up the colours of what really stands across the
+ * water. Those come from an earlier frame (canalSeen.ts), blurred: no second render of the city. Four or five texture reads and no
+ * noise in the shader, so it costs less than the water before it.
  *
  * David asked for no mirror and no sun disc on the water (2026-10-13): nothing here draws the sun, and what is copied has
  * lost its windows and edges before the water reads it.
  */
 import type { SurfaceEdit, Uniform } from './groundMaterial.js';
 
-export type WaterLook = 'ripples' | 'colours' | 'breeze';
-const LOOKS: readonly WaterLook[] = ['ripples', 'colours', 'breeze'];
-
-/** `?water=` (or `window.__canalRecallWater`); null is the water of canalSurfaces.ts. */
-export function waterLook(search?: string): WaterLook | null {
+export function livelyWaterOn(search?: string): boolean {
   const g = globalThis as { __canalRecallWater?: unknown; location?: { search?: string } };
-  const asked = (search === undefined ? g.__canalRecallWater : undefined) ?? /[?&]water=([^&]*)/.exec(search ?? g.location?.search ?? '')?.[1];
-  return LOOKS.find(l => l === asked) ?? null;
+  if (search === undefined && g.__canalRecallWater !== undefined) return g.__canalRecallWater !== false;
+  return !/[?&]water=(0|false|off)\b/.test(search ?? g.location?.search ?? '');
 }
 
 const coarsePointer = (): boolean => !!(globalThis as { matchMedia?: (query: string) => { matches: boolean } }).matchMedia?.('(pointer: coarse)').matches;
-/** Whether a look copies the frame. A touch device never does: on a tiled GPU the copy costs more than the water. */
-export const copiesFrame = (look: WaterLook | null, touch = coarsePointer()): boolean => !touch && (look === 'colours' || look === 'breeze');
+/** Whether the water copies the frame. A touch device never does: on a tiled GPU the copy costs more than the water. */
+export const copiesFrame = (on = livelyWaterOn(), touch = coarsePointer()): boolean => on && !touch;
 
 type RGB = readonly [number, number, number];
 export interface LivelyWater {
@@ -40,7 +36,7 @@ export interface LivelyWater {
   readonly acrossM: number; readonly smear: number;
 }
 export const LIVELY_WATER: LivelyWater = {
-  body: '#302f1f', above: '#3a4a47',
+  body: '#302f1f', above: '#3b5661',
   bank: [0.085, 0.082, 0.045], horizon: [0.44, 0.52, 0.5], zenith: [0.22, 0.34, 0.42],
   foot: [0.03, 0.026, 0.016], footM: 3.4,
   ripple: 0.26, drift: 1, acrossM: 26, smear: 0.85,
@@ -99,8 +95,8 @@ const SHEETS = [
   { m: 6.7, turn: 2.2, go: [-0.012, 0.019], share: 0.55 },
 ] as const;
 
-export function livelyGlsl(look: WaterLook, copied: boolean, w: LivelyWater = LIVELY_WATER): { pars: string; light: string } {
-  const above = linear(w.above), body = linear(w.body), wind = look === 'breeze';
+export function livelyGlsl(copied: boolean, w: LivelyWater = LIVELY_WATER): { pars: string; light: string } {
+  const above = linear(w.above), body = linear(w.body);
   return {
     pars: /* glsl */ `
 uniform float canalTime;
@@ -119,11 +115,11 @@ void canalSheet(inout vec3 sum, vec2 p, vec2 turn, vec2 at, float share) {
   float gap = length(vCanalEye);
   vec3 eye = vCanalEye / gap, sum = vec3(0.0);
 ${SHEETS.map(s => `  canalSheet(sum, vCanalAt.xy / ${n(s.m)}, vec2(${n(Math.cos(s.turn))}, ${n(Math.sin(s.turn))}), canalTime * vec2(${n(s.go[0] * w.drift)}, ${n(s.go[1] * w.drift)}), ${n(s.share)});`).join('\n')}
-  // Silt, slowly turning over tens of metres${wind ? '; and the wind, in patches that cross the canal' : ''}.
+  // Silt, slowly turning over tens of metres; and the wind, in patches that cross the canal.
   float silt = texture2D(canalRipple, vCanalAt.xy / 83.0 + canalTime * vec2(0.0009, 0.0005)).a;
   float amp = ${n(w.ripple)};
-${wind ? `  float gust = smoothstep(0.42, 0.62, texture2D(canalRipple, vCanalAt.yx / vec2(97.0, 61.0) + canalTime * vec2(0.012, 0.008)).a);
-  amp *= mix(0.5, 2.0, gust);` : ''}
+  float gust = smoothstep(0.42, 0.62, texture2D(canalRipple, vCanalAt.yx / vec2(97.0, 61.0) + canalTime * vec2(0.012, 0.008)).a);
+  amp *= mix(0.5, 2.0, gust);
   float rough = sqrt(sum.z) * amp;
   vec3 up = normalize(vec3(-sum.xy * amp, 1.0));
   // Ripples too far off to see show mostly their near faces, which look less glancing than flat water.
@@ -155,11 +151,11 @@ const VERTEX_PARS = 'varying highp vec3 vCanalAt;\nvarying highp vec3 vCanalEye;
 const VERTEX = 'vCanalAt = transformed;\nvCanalEye = -(transpose(mat3(modelViewMatrix)) * mvPosition.xyz);';
 
 /** `seen`: the copied frame, or null for a page that copies none. */
-export function livelyWaterSurface(look: WaterLook, time: Uniform<number>, ripple: Uniform<unknown>, seen: SeenUniforms | null, w: LivelyWater = LIVELY_WATER): SurfaceEdit {
-  const copied = !!seen && look !== 'ripples', { pars, light } = livelyGlsl(look, copied, w);
+export function livelyWaterSurface(time: Uniform<number>, ripple: Uniform<unknown>, seen: SeenUniforms | null, w: LivelyWater = LIVELY_WATER): SurfaceEdit {
+  const { pars, light } = livelyGlsl(!!seen, w);
   return {
-    key: `water-${look}${copied ? '-seen' : ''}`,
-    uniforms: { canalTime: time, canalRipple: ripple, ...(copied ? seen : {}) } as Record<string, Uniform>,
+    key: seen ? 'water-seen' : 'water',
+    uniforms: { canalTime: time, canalRipple: ripple, ...seen } as Record<string, Uniform>,
     vertexPars: VERTEX_PARS, vertex: VERTEX, fragmentPars: pars, light,
   };
 }

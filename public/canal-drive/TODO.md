@@ -612,13 +612,10 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - The Westerpark's sandy paths are drawn as grey tiles (seen round the climbing frame, 52.38616, 4.87783).
 - About 900 mapped play pieces are still drawn in generic shapes.
 
-## Livelier canal water: three looks waiting for David's pick (P2, 2026-12-25, thread "Make the canal water look alive")
+## Canal water: what is left (P3, 2026-12-25) — HISTORY "Livelier canal water"
 
-- Off by default: `?water=ripples|colours|breeze` (`src/canalRecall/ownGround/livelyWater.ts`, the frame copy in `canalSeen.ts`). Without the
-  flag the water of `canalSurfaces.ts` draws as before. Touch devices never copy the frame: there `colours` draws as `ripples`.
-- M4 Pro, 3024 x 1800, ms a full screen of water: today 1.54, ripples 0.47, colours 0.59, breeze 0.61, plus 1.0 for each copy (one frame in three).
-- After the pick: make it the default, delete the other looks and the old water GLSL, retune `CANAL_WATER.above` for the far ring (farRing.ts)
-  and the water under bridges, then the What's New pair and HISTORY. Not timed on a phone yet.
+- Not timed on a real phone (there it draws without the copied house colours, which should cost less than the water before it).
+- Once it has been live a while: remove `?water=0` and the water shader of `canalSurfaces.ts` it replaced.
 
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 

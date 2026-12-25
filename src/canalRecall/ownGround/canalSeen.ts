@@ -1,7 +1,7 @@
 /**
- * What the water of `?water=colours|breeze` (livelyWater.ts) smears: the frame just drawn, shrunk eight times and blurred
+ * What the canal water (livelyWater.ts) smears: the frame just drawn, shrunk eight times and blurred
  * four times as far up and down as sideways, for the next frame's water to read. One copy of the buffer and two small
- * passes; nothing is drawn twice. The pattern is engine/postAA.ts's. Built only for those looks, never on a touch device.
+ * passes; nothing is drawn twice. The pattern is engine/postAA.ts's. Never built on a touch device.
  */
 import type { SeenUniforms } from './livelyWater.js';
 
@@ -27,6 +27,7 @@ export class CanalSeen {
   private readonly shrink: any;
   private readonly smear: any;
   private readonly turn: any;
+  private readonly none: any;
   private size = '';
 
   constructor(private readonly THREE: any) {
@@ -37,8 +38,8 @@ export class CanalSeen {
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.shrink); this.quad.frustumCulled = false; this.scene.add(this.quad);
     this.turn = new THREE.Matrix4();
     // Alpha 0 until a frame has been copied: the water keeps its own tones.
-    const none = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat); none.needsUpdate = true;
-    this.uniforms = { canalSeen: { value: none }, canalSeenClip: { value: new THREE.Matrix4() } };
+    this.none = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat); this.none.needsUpdate = true;
+    this.uniforms = { canalSeen: { value: this.none }, canalSeenClip: { value: new THREE.Matrix4() } };
   }
 
   /** Both programs, linked before a frame needs them. */
@@ -89,5 +90,9 @@ export class CanalSeen {
     (this.uniforms.canalSeenClip.value as any).multiplyMatrices(camera.projectionMatrix, this.turn);
   }
 
-  dispose(): void { this.frame?.dispose(); this.small?.dispose(); this.smeared?.dispose(); this.shrink.dispose(); this.smear.dispose(); this.quad.geometry.dispose(); }
+  /** Frees the copies; a later `take` makes them again. Until then the water keeps its own tones. */
+  dispose(): void {
+    this.frame?.dispose(); this.small?.dispose(); this.smeared?.dispose();
+    this.size = ''; this.uniforms.canalSeen.value = this.none;
+  }
 }

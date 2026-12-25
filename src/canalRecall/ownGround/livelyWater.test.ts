@@ -1,33 +1,36 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { copiesFrame, livelyGlsl, livelyWaterSurface, RIPPLE_PX, rippleTile, waterLook, type SeenUniforms } from './livelyWater.ts';
-import { canalSeconds } from './canalSurfaces.ts';
+import { copiesFrame, LIVELY_WATER, livelyGlsl, livelyWaterOn, livelyWaterSurface, RIPPLE_PX, rippleTile, type SeenUniforms } from './livelyWater.ts';
+import { CANAL_WATER, canalSeconds } from './canalSurfaces.ts';
 import { MASK_CHANNEL } from './groundMaterial.ts';
 
 const seen: SeenUniforms = { canalSeen: { value: null }, canalSeenClip: { value: null } };
 
-test('the trial water is off unless a known look is asked for', () => {
-  assert.equal(waterLook(''), null);
-  assert.equal(waterLook('?water=1'), null);
-  assert.equal(waterLook('?world=1&water=breeze'), 'breeze');
+test('the lively water is on by default and ?water=0 is the one before it', () => {
+  assert.equal(livelyWaterOn(''), true);
+  assert.equal(livelyWaterOn('?water=0'), false);
+  assert.equal(livelyWaterOn('?world=1&water=breeze'), true);
 });
 
-test('a touch device never copies the frame, and the plain ripples never do', () => {
-  for (const look of ['colours', 'breeze'] as const) { assert.equal(copiesFrame(look, true), false); assert.equal(copiesFrame(look, false), true); }
-  assert.equal(copiesFrame('ripples', false), false);
-  assert.equal(copiesFrame(null, false), false);
-  assert.doesNotMatch(livelyWaterSurface('breeze', { value: 0 }, { value: null }, null).fragmentPars, /canalSeen/);
+test('a touch device never copies the frame, nor does the old water', () => {
+  assert.equal(copiesFrame(true, true), false);
+  assert.equal(copiesFrame(true, false), true);
+  assert.equal(copiesFrame(false, false), false);
+  assert.doesNotMatch(livelyWaterSurface({ value: 0 }, { value: null }, null).fragmentPars, /canalSeen/);
 });
 
-test('each look is a program of its own', () => {
-  const keys = (['ripples', 'colours', 'breeze'] as const).flatMap(l => [seen, null].map(s => livelyWaterSurface(l, { value: 0 }, { value: null }, s).key));
-  assert.deepEqual(new Set(keys), new Set(['water-ripples', 'water-colours', 'water-colours-seen', 'water-breeze', 'water-breeze-seen']));
+test('with and without the copied frame are two programs', () => {
+  assert.notEqual(livelyWaterSurface({ value: 0 }, { value: null }, null).key, livelyWaterSurface({ value: 0 }, { value: null }, seen).key);
 });
 
-test('the ripples read three textures a pixel, and the shore: no noise in the shader', () => {
-  const { pars, light } = livelyGlsl('ripples', false);
-  assert.equal(light.match(/canalSheet\(|texture2D\(/g)!.length, 4);
+test('a phone reads five textures a pixel, the shore among them, and computes no noise', () => {
+  const { pars, light } = livelyGlsl(false);
+  assert.equal(light.match(/canalSheet\(|texture2D\(/g)!.length, 5);
   assert.doesNotMatch(pars + light, /canalNoise|canalHash/);
+});
+
+test('from the air the water keeps the tone the far ring draws', () => {
+  assert.equal(LIVELY_WATER.above, CANAL_WATER.above);
 });
 
 test('the ripple tile repeats without a seam and leans no way', () => {

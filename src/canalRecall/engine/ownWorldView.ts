@@ -67,7 +67,7 @@ import { fpsCap, fpsCapFromQuery } from './frameCap';
 import { BASE_REFRESH_BUDGET_MS, baseBudgetHzFlag, baseRefreshBudgetMs } from '../rendererShared/baseRefreshBudget';
 import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
-import { copiesFrame, waterLook } from '../ownGround/livelyWater';
+import { copiesFrame } from '../ownGround/livelyWater';
 import { BIKE_HUD_REST, bikeHudFromQuery, bikeHudMoving, stepBikeHudMotion, type BikeHudMotion } from './bikeHud';
 import { BikeHudLayer } from './bikeHudLayer';
 import { boatHudFromQuery } from './boatHud';
@@ -408,7 +408,7 @@ export class OwnWorldView implements WorldViewOracles {
     // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones cap at 1.25× (PHONE_PIXEL_RATIO).
     const memory = Number(W().navigator?.deviceMemory);
     const antialias = flag('msaa', '__canalRecallMsaa', !(Number.isFinite(memory) && memory > 0 && memory <= 3));
-    const smaa = smaaFlag(), water = copiesFrame(waterLook());
+    const smaa = smaaFlag(), water = copiesFrame();
     const dpr = W().devicePixelRatio || 1;
     let cap = coarse() ? 1.25 : dpr;
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
@@ -427,7 +427,7 @@ export class OwnWorldView implements WorldViewOracles {
       coveredFrameMs: () => (this._startPose || this._startShellsBusy) && W().canalRecallGame?.state === LOADING_STATE
         ? startSettleCoveredFrameMs(isTouchPointer(W()))
         : coveredFrameMs({ loading: W().canalRecallGame?.state === LOADING_STATE, waiting: !!this.cameraMap?.idleWaiting, touch: isTouchPointer(W()), framesOn: this.startHoldFramesOn, idleMs: COVERED_FRAME_MS }),
-      // The trial water that smears the last frame (ownGround/livelyWater.ts); without it or SMAA there is no pass after the frame.
+      // Canal water smears an earlier frame (ownGround/livelyWater.ts), so it copies this one.
       ...(smaa || corridor || water ? { post: (renderer: any, width: number, height: number) => {
         if (smaa) (this.smaaPost ??= new SmaaPost(THREE)).apply(renderer, width, height);
         if (water) this._ownGround?.afterFrame?.(renderer, width, height);

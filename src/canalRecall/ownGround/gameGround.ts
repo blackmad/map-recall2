@@ -73,7 +73,7 @@ import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLook
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
-import { copiesFrame, LIVELY_WATER, livelyWaterSurface, rippleTexture, waterLook } from './livelyWater.js';
+import { copiesFrame, LIVELY_WATER, livelyWaterOn, livelyWaterSurface, rippleTexture } from './livelyWater.js';
 import { CanalSeen, SEEN_EVERY } from './canalSeen.js';
 import { QUAY } from './water.js';
 import { paintNoise } from './groundNoise.js';
@@ -782,6 +782,7 @@ export class OwnGround {
     this.workerReady = false;
     this.stopPrefetch();
     this.gen++;
+    this.canalSeen?.dispose();
     if (full) { this.unregister?.(); this.unregister = null; this.setBasemapHidden(false); this.precompiled = false; this.precompileQueue = null; }
   }
 
@@ -887,7 +888,7 @@ export class OwnGround {
   /** Per frame, from the shared frame's main pass. */
   /** Seconds the canal ripples have drifted (canalSurfaces.ts); a page nothing moves on draws no frame for them. */
   private readonly canalTime = { value: 0 };
-  /** The trial water looks (livelyWater.ts): the frame its ripples smear, whether water was drawn since the last copy, and whether water reads the shore's distance. */
+  /** The canal water (livelyWater.ts): the frame its ripples smear, whether water was drawn since the last copy, and whether water reads the shore's distance. */
   private canalSeen: CanalSeen | null = null;
   private waterDrawn = false;
   private waterFrames = 0;
@@ -1521,12 +1522,11 @@ export class OwnGround {
       surfaces.water = surfaces.pond = waterSurface(this.canalTime);
       surfaces.quay = quaySurface({ value: brick }, QUAY);
       M.water.color.set(CANAL_WATER.body); M.pond.color.set(CANAL_WATER.body);
-      // The trial looks (livelyWater.ts, `?water=`), instead of the water above.
-      const look = waterLook();
-      if (look) {
-        if (copiesFrame(look)) this.canalSeen = new CanalSeen(THREE);
+      // The water of livelyWater.ts instead (`?water=0`: the one above).
+      if (livelyWaterOn()) {
+        if (copiesFrame()) this.canalSeen = new CanalSeen(THREE);
         this.shoreWater = true;
-        surfaces.water = surfaces.pond = livelyWaterSurface(look, this.canalTime, { value: rippleTexture(THREE, pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy) }, this.canalSeen?.uniforms ?? null);
+        surfaces.water = surfaces.pond = livelyWaterSurface(this.canalTime, { value: rippleTexture(THREE, pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy) }, this.canalSeen?.uniforms ?? null);
         M.water.color.set(LIVELY_WATER.body); M.pond.color.set(LIVELY_WATER.body);
       }
       for (const layer of ['water', 'pond']) { M[layer].roughness = 1; M[layer].envMapIntensity = 0; }
