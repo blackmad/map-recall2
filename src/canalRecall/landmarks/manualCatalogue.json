@@ -448129,5 +448129,170 @@
       "red": "#c03426",
       "green": "#7f9a92"
     }
+  },
+  {
+    "id": "hogeweg-61",
+    "name": "Hogeweg 61, primary school Frankendael",
+    "modelUrl": "./models/hogeweg-61.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012113669",
+      "tower:0363100012113669"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.93447788,
+        52.35626177
+      ],
+      "headingDegrees": 46.3,
+      "lengthMetres": 52.2,
+      "widthMetres": 24.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.934479,
+        52.356264
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012113669 (CC0, built 1921) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 and 2023 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Hogeweg 61, primary school Frankendael, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001602_pano_0003_000571/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012113669 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1921,
+    "heightMetres": 13.9,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#695a52",
+      "greyBrick": "#544741",
+      "white": "#e9e5da",
+      "stone": "#e4e0d6",
+      "concrete": "#8f8a80",
+      "red": "#5a2320",
+      "copper": "#8f9496",
+      "ochre": "#8a5140",
+      "slate": "#4c4b49",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "lastageweg-50",
+    "name": "St. Antoniusschool, Lastageweg 50",
+    "modelUrl": "./models/lastageweg-50.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012171760",
+      "tower:0363100012171760"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90217432,
+        52.37322681
+      ],
+      "headingDegrees": 132.7,
+      "lengthMetres": 29.4,
+      "widthMetres": 29.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.902175,
+        52.373167
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012171760 (CC0, built 1988) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2023 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "St. Antoniusschool, Lastageweg 50, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002949_pano_0000_000230/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012171760 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1988,
+    "heightMetres": 13.4,
+    "galleryView": {
+      "yawDeg": 140,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "ochre": "#a5633f",
+      "concrete": "#8d8c86",
+      "brick": "#675b52",
+      "white": "#d6d6d0",
+      "red": "#5e2427",
+      "copper": "#8d9193",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#46545c"
+    }
+  },
+  {
+    "id": "cornelis-krusemanstraat-10",
+    "name": "De Kleine Nicolaas, Cornelis Krusemanstraat 10",
+    "modelUrl": "./models/cornelis-krusemanstraat-10.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012102419",
+      "tower:0363100012102419"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86320983,
+        52.35160673
+      ],
+      "headingDegrees": 66.7,
+      "lengthMetres": 28,
+      "widthMetres": 23.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.863221,
+        52.35159
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012102419 (CC0, built 1922) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022, 2023 and 2024 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "De Kleine Nicolaas, Cornelis Krusemanstraat 10, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002920_pano_0002_000001/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012102419 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1922,
+    "heightMetres": 19,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#6d6053",
+      "greyBrick": "#55504a",
+      "white": "#ebe8de",
+      "stone": "#d6d0c2",
+      "bronze": "#6b3f25",
+      "red": "#cf6a3c",
+      "copper": "#7f8482",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
   }
 ]

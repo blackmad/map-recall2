@@ -2,6 +2,63 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Three schools rebuilt from street photos",
+      "text": "The Frankendael school on the Hogeweg has its white blocks over the windows, red doors and higher middle part. The St. Antonius school on the Lastageweg has its concrete frame, tall windows with red edges and cut-off corner on the canal. De Kleine Nicolaas on the Cornelis Krusemanstraat has its stepped brown-brick walls, small balcony and arched door. All three were plain boxes with equal windows before.",
+      "where": [
+        4.902175,
+        52.373167
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-lastageweg-school-before.jpg",
+          "alt": "A brown box with rows of equal windows behind a small canal bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-lastageweg-school-after.jpg",
+          "alt": "The same school with a pale concrete frame and tall windows with red edges",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-hogeweg-school-before.jpg",
+          "alt": "A plain brick box with small square windows in three rows",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.08,
+              0.37,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hogeweg-school-after.jpg",
+          "alt": "The same school with tall windows, white blocks and a white roof edge",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kleine-nicolaas-school-before.jpg",
+          "alt": "A box with wide dark window bands on the street corner",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.06,
+              0.57,
+              0.41
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kleine-nicolaas-school-after.jpg",
+          "alt": "The same corner with stepped brown-brick walls and white grid windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Three more schools that look like themselves",
       "text": "The Montessori school on the Willem Witsenstraat has its pale concrete blocks, hanging window bays and red awnings. The 1927 school at the Wognumerplantsoen has its long white row of windows, stepped towers and chimneys. The gym hall on the Rode Kruisstraat has its dark green roof edge over a band of high windows. All three were plain boxes before; they are built from street photos and measured roof heights.",
