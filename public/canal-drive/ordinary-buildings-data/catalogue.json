@@ -88039,10 +88039,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182711",
       "name": "Zeedijk 54",
-      "hash": "5c413289d67eb0f2f848e5ae09c6e1beb0be94e6c40d6e1aae31a5da871bf17d",
-      "sha256": "5c413289d67eb0f2f848e5ae09c6e1beb0be94e6c40d6e1aae31a5da871bf17d",
-      "bytes": 166992,
-      "triangles": 2377,
+      "hash": "c616ed74c8f082b425555e606ec87b8aab74acb7af27668d75f4f9754b86fa8a",
+      "sha256": "c616ed74c8f082b425555e606ec87b8aab74acb7af27668d75f4f9754b86fa8a",
+      "bytes": 168764,
+      "triangles": 2402,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88110,8 +88110,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "shareFootprintIoU": 1,
-        "shareFrontZoneIoU": 1,
+        "footprintIoU": 1,
+        "frontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -88126,7 +88126,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -88136,7 +88136,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182711",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T12:43:55.304Z"
+      "updatedAt": "2026-11-13T07:04:13.272Z"
     },
     {
       "id": "ordinary-0363100012182712",

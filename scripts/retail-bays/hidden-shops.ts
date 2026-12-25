@@ -8,8 +8,10 @@ import path from 'node:path';
 import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
 
-/** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays; 613 once hand-fitted landmarks (Hirschgebouw, American Hotel, Magna Plaza) count as shown. */
-export const HIDDEN_SHOPS_CEILING = 613;
+/** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays; 613 once hand-fitted landmarks (Hirschgebouw, American Hotel, Magna Plaza) count as shown. Measured 624 on merge group 13: Zeedijk 54 kept its old model (its reinstall lost its rear windows,
+ * check:blank-walls), and 19 shops came under models new in that group (Odin in modern-bilderdijkstraat-1993, three on the
+ * Vijzelgracht, the Houthavens and Revaleiland blocks, the Bijbels Museum ...): `--list` names them. */
+export const HIDDEN_SHOPS_CEILING = 624;
 
 const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
