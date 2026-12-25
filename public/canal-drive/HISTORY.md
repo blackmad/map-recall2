@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The ground count no longer takes a verge on a bridge for torn ground
+
+- `cut` counts places where one ground layer comes through another. It let a street lie over a deck's hidden top, but counted the grass
+  between two carriageways, 14 cm above that top (Daalwijkdreef, 52.325633, 4.962258).
+- A surveyed verge 10 to 33 cm above the top is now left out (`groundSurvey.ts` `vergeOnDeck`). Where the grass anywhere comes down to the
+  top, the whole patch still counts. Nothing drawn has changed, and no ceiling moves.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
