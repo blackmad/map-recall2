@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-marcantilaan-57",
+ "pand": "0363100012064133",
+ "brief": "scripts/landmarks/modern-marcantilaan-57-brief.md",
+ "signature": [
+  "tulip",
+  "round-balconies",
+  "terrace-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-172",
+   "bearing": 172,
+   "lengthM": 13.8,
+   "centre": [
+    4.869193,
+    52.3752015
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001952_pano_0000_000183",
+   "capturedAt": "2021-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tulip",
+     "kind": "other",
+     "where": "white steel tulip on the side wall",
+     "approxSizeM": [
+      2.3,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "extrude()"
+    },
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "white balconies with round corners on one post",
+     "approxSizeM": [
+      2.95,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "balcony()"
+    },
+    {
+     "id": "terrace-floor",
+     "kind": "other",
+     "where": "top floor that stands back behind a terrace",
+     "approxSizeM": [
+      13.4,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-82",
+   "bearing": 82,
+   "lengthM": 10,
+   "centre": [
+    4.869325,
+    52.3752775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-37-16_00297",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-82",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-352",
+   "bearing": 352,
+   "lengthM": 9.4,
+   "centre": [
+    4.869095,
+    52.3753015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00343",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-352",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-352",
+   "bearing": 352,
+   "lengthM": 7.3,
+   "centre": [
+    4.869261,
+    52.375317
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-37-16_00291",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-352",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001952_pano_0000_000183",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -50,6 +50,9 @@ export interface RetailBay {
   /** The pavement before this bay, metres over the model's zero: the streets round one building can lie at different heights
    *  (the Jodenbreestraat side of Waterlooplein 131 is 1.5 m above the square). Absent: 0. */
   pavementM?: number;
+  /** How the photo divides this bay's glass, where the live front's own bars would stand elsewhere (or cut through a name
+   *  the building letters on that glass). */
+  glass?: BayGlass;
   /** `false`: the photos show glass here and no way in, so the live front draws none. Absent: the front decides. */
   door?: false;
 }
@@ -74,6 +77,11 @@ export interface SignSlot {
   behindHex?: string;
 }
 export interface SignSlots { main?: SignSlot; /** The small one under a canopy or beside an entrance. */ under?: SignSlot }
+/** `paneM`: the widest pane between two upright bars. `headM`: the bar under the top lights, `riserM`: the foot of the glass,
+ *  both in metres over the pavement at the bay. Each absent: the live front's own rule. */
+export interface BayGlass { paneM?: number; headM?: number; riserM?: number;
+  /** The frame colour on the photo, over the chain's own. */ frame?: string;
+  /** The glass over the crossbar, where it is dark behind a light name. */ lights?: string }
 /** The slots with their heights carried through `y` (a frame change or a rounding); outward distances rounded alike. */
 export function mapSignSlots(s: SignSlots, y: (v: number) => number): SignSlots {
   const slot = (q: SignSlot): SignSlot => ({ ...q, y0: y(q.y0), y1: y(q.y1), ...(q.footM !== undefined ? { footM: y(q.footM) } : {}) });
@@ -121,6 +129,12 @@ export interface RetailBaysAllowList {
     hostSigns?: boolean;
     /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
     nameCleared?: string;
+    /** Aperture mode: every eligible ground glass of the model is a candidate opening, not only builder-tagged shop glass
+     *  (hidden shops plan, David 2026-12-25: "Sounds good"). A pane shows a room only where it matches a live tenant of its pand. */
+    allGlass?: boolean;
+    /** Aperture mode: opening ids (`<pane>:<u>`, as retail-apertures.json writes them) that a street photo shows are not
+     *  shop glass, such as Mister B's blue garage doors; each with the reason. */
+    skipApertures?: Record<string, string>;
   }>;
 }
 

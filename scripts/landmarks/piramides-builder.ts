@@ -89,5 +89,6 @@ export function buildPiramides(_width: number, _depth: number, b: BuildingTools)
   for (const x of [-16.5, -13, -9.5]) b.box(x, 0, 13.0, .15, 27.7, .15, 'white');
   b.box(-13, 4.52, 12.22, 7.5, .28, 1.9, 'white');
   b.box(-13, 0, 11.62, 5.7, 4.45, .13, 'glass');
-  b.sign('DE PIRAMIDES', -13, 4.64, 13.2, .13, 'dark');
+  // on the brick over the ground-floor windows, before the entrance: behind it the balconies hid the lower half
+  b.sign('DE PIRAMIDES', -13, 3.98, 13.56, .085, 'white');
 }

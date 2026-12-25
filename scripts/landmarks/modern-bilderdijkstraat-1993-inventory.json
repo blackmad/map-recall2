@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-bilderdijkstraat-1993",
+ "pand": "0363100012143235",
+ "brief": "scripts/landmarks/modern-bilderdijkstraat-1993-brief.md",
+ "signature": [
+  "square-windows",
+  "zinc-eave",
+  "columns"
+ ],
+ "walls": [
+  {
+   "tag": "w01-340",
+   "bearing": 340,
+   "lengthM": 34.9,
+   "centre": [
+    4.869904,
+    52.3707235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02640",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "square-windows",
+     "kind": "other",
+     "where": "square windows in broad white frames",
+     "approxSizeM": [
+      1.55,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "openings"
+    },
+    {
+     "id": "zinc-eave",
+     "kind": "other",
+     "where": "grey metal eave that leans out",
+     "approxSizeM": [
+      34.8,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "extrude()"
+    },
+    {
+     "id": "columns",
+     "kind": "other",
+     "where": "round columns in the pale shop floor",
+     "approxSizeM": [
+      0.54,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 28.5,
+   "centre": [
+    4.8701735,
+    52.370464
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00560",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-90",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      28.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-160",
+   "bearing": 160,
+   "lengthM": 19.3,
+   "centre": [
+    4.870042,
+    52.3703065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_01934",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      19.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 18.4,
+   "centre": [
+    4.87018,
+    52.3706745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00564",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02640",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -140,7 +140,7 @@ function houses(b: BuildingTools, decal: Decal) {
   opening(b, G, 1.85, 0.03, 2.55, 2.55, {depth: 0.5, edge: 0, back: 'concrete'}); for (const y of [0.5, 0.95, 1.4, 1.85]) ledgeStrip(b, G.f, 1.85, y, 2.5, 0.03, 0.04, 'copper', -0.5);
   opening(b, G, 4.2, 0.25, 0.85, 2.45, {...white, bars: [0.6]});
   faceRetailBay(b, G, 5.5, 9.75, [0.3, 2.75], {front: 'spaarndammer', paint: '#e4e2db', door: false, signs: {}});
-  storeSign(decal, 'ah', '#1f9fdc', G.f, 7.05, 1.25, 0.6, 0.03, 0.03);
+  storeSign(decal, 'ah', '#1f9fdc', G.f, 7.05, 1.25, 0.6, 0.11, 0.03);
   // sides and back
   const q: P2[] = [A0, [-1.7, -13.6], [0.04, -23.65], H0]; for (let i = 0; i < 3; i++) wall(b, fr(q[i], q[i + 1]), i ? -0.3 : 3.55, 13.5, 'gold');
   capUp(b, [k0, k1, q[1], q[2]], 15, 'slate'); wall(b, fr(q[1], q[2]), 13.5, 15, 'slate');

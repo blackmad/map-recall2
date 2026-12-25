@@ -1,0 +1,21 @@
+{
+  "id": "gunters-meuser",
+  "pand": "0363100012172993",
+  "replaces": "nothing: the generated house",
+  "identity": {
+    "addresses": "Egelantiersgracht 2-6",
+    "bouwjaar": 1918,
+    "architect": "P. Vorkink and Jac. Ph. Wormser, 1917 (rijksmonument 518321)",
+    "tenantsChecked": "25 December 2026: Gunters en Meuser, part of Isero"
+  },
+  "streetNAP": 1.15,
+  "partyWallBearings": [
+    72,
+    252,
+    342
+  ],
+  "zeroAt": [
+    4.884556,
+    52.376774
+  ]
+}

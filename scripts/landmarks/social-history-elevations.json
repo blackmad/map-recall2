@@ -1,16 +1,41 @@
 {
   "id": "social-history",
-  "countedBy": "pending blind count",
+  "countedBy": "lane landmarks 2026-12-23, counted on straightened Gemeente Amsterdam panoramas (CC BY 4.0) before the model was drawn. The windows stand in groups of three with a blank panel between the groups, so each face is cropped to a stretch whose rhythm is regular.",
   "facades": [
     {
-      "name": "north (water)",
+      "name": "north (water): square windows under the window band",
       "bearing": 2.5,
-      "photo": "artifacts/landmark-lanes/social-history/ref-n.jpg"
+      "photo": "TMX7316010203-001587_pano_0000_001575",
+      "symmetric": false,
+      "heightM": [
+        4.6,
+        6.7
+      ],
+      "alongM": [
+        6,
+        48
+      ],
+      "rows": [
+        22
+      ]
     },
     {
-      "name": "south (front)",
+      "name": "south (front): first window group, two storeys",
       "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/social-history/ref-s.jpg"
+      "photo": "TMX7316010203-001475_pano_0003_000571",
+      "symmetric": false,
+      "heightM": [
+        8.1,
+        15
+      ],
+      "alongM": [
+        4.5,
+        11.6
+      ],
+      "rows": [
+        3,
+        3
+      ]
     }
   ]
 }

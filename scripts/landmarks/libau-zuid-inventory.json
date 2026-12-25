@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "libau-zuid",
+ "pand": "0363100100091376",
+ "brief": "scripts/landmarks/libau-zuid-brief.md",
+ "signature": [
+  "libau-zuid-roofs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 38.2,
+   "centre": [
+    4.882953,
+    52.392053
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00046",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 32.9,
+   "centre": [
+    4.882853,
+    52.392126
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001129_pano_0001_001393",
+   "capturedAt": "2019-04-16",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-49",
+   "bearing": 49,
+   "lengthM": 9.1,
+   "centre": [
+    4.883123,
+    52.392195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00050",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "libau-zuid-roofs",
+     "kind": "other",
+     "where": "low pitched metal roofs with wide eaves, high and low in turn",
+     "approxSizeM": [
+      84,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_10-48-55_00045",
+     "how": "yard() of the timber warehouses"
+    }
+   ]
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 9,
+   "centre": [
+    4.8826965,
+    52.391973
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0002_000446",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

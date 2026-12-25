@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-21-25",
+ "pand": "0363100012252762",
+ "brief": "scripts/landmarks/vijzelgracht-21-25-brief.md",
+ "signature": [
+  "bays",
+  "corner",
+  "gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 24.3,
+   "centre": [
+    4.891937,
+    52.3613285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 22.3,
+   "centre": [
+    4.8916405,
+    52.36136
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00145",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays",
+     "kind": "other",
+     "where": "five bays of tall lights between sandstone piers, three floors high",
+     "approxSizeM": [
+      22.3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "at, slab"
+    },
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "rounded corner to the Nieuwe Looiersstraat",
+     "approxSizeM": [
+      3.2,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "prisms"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "low cream gable over the middle bay",
+     "approxSizeM": [
+      4.6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "poly"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 18.2,
+   "centre": [
+    4.8918435,
+    52.361455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

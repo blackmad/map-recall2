@@ -22,6 +22,7 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
+import { DOOR_FOOT, doorFeet } from './doorFoot.js';
 import { POSTWAR_FRONT_COMPONENTS, POSTWAR_FRONT_REPLACES, postwarFrontsOn } from './postwarKit/fronts.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, ironBalconyPlaces, fitBandToSpandrel, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
@@ -261,7 +262,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
     // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
     // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
-    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) (stoopsOn() ? raisedDoorDesigned : raisedDoor)(c, s, c.base + g.plan.landing.top); } return; }
+    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) { if (stoopsOn()) raisedDoorDesigned(c, s, c.base + g.plan.landing.top); else if (raisedDoor(c, s, c.base + g.plan.landing.top)) plainlyRaised.add(c); } } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
     // A read "no stoop" (`?stoops=1`, c.noStoop) keeps the painted door's own doorstep and never the slab stoop.
     if (stoopDoorOn()) { doorStep(c, s); return; }
@@ -432,7 +433,16 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Street life ------------------------------------------------------------------
   // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
   // wall as dark pickets on the pavement (user: "bunch of weird artifacts here too").
-  { id: 'bench', styles: ['canal', 'c19'], p: 0.1, build: (c, s) => { if (!c.groundLevel || c.shopfront) return; const x = c.f.len * 0.3; s.box(c.f, x - 0.8, x + 0.8, 0.1, 0.5, c.base, c.base + 0.45, WOOD); s.box(c.f, x - 0.8, x + 0.8, 0.05, 0.12, c.base + 0.45, c.base + 0.9, WOOD); } },
+  // Two boards on two legs, for no more triangles than the lump had (a wall's allowance is tight): a seat box down to the pavement read as a lump of wood (note d4525726 "what is this").
+  { id: 'bench', styles: ['canal', 'c19'], p: 0.1, build: (c, s) => {
+    if (!c.groundLevel || c.shopfront) return;
+    const x = c.f.len * 0.3, z = c.base;
+    s.begin();
+    s.box(c.f, x - 0.8, x + 0.8, 0.08, 0.5, z + 0.39, z + 0.45, WOOD);
+    s.strip(c.f, x - 0.8, x + 0.8, 0.1, z + 0.6, z + 0.85, WOOD);
+    for (const a of [x - 0.7, x + 0.6]) s.strip(c.f, a, a + 0.1, 0.42, z, z + 0.39, IRON);
+    s.commit();
+  } },
   { id: 'door-lantern', styles: ['canal', 'c19'], p: 0.3, build: (c, s) => {
     // A small black lantern on its bracket with a warm pane; a 20 cm yellow block read as a box (user 2026-10-03).
     const x = doorX(c); if (x == null) return; const z = c.base + 2.3; s.box(c.f, x + 0.6, x + 0.63, 0, 0.22, z + 0.26, z + 0.29, IRON);
@@ -488,7 +498,7 @@ export const ROOF_COMPONENTS: readonly RoofComponent[] = [
  */
 /** `stoopWall`: what a spec stoop's street wall (K-stoep #360) may spend past `wall`, still inside `building`: a double
  *  flight is 15 tread/landing boxes (120 triangles) before its iron, 188 with plain rails, 212 with bars. */
-export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 } as const;
+export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600, /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */ balconyStacks: 500 } as const;
 
 /** Everything a wall can get: the architecture first (it is what reads from down the street), then the furniture. */
 // The budget runs out in this order, so the parts that read from down the street come first:
@@ -667,16 +677,28 @@ function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: b
 type Replay = ZerosWall | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
-export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
+export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): readonly (readonly string[])[] {
   // `?stoops=1` (canalStoops.ts): a stated stoop is the only difference it makes. The walls dress as they would with no
   // stoop stated (same order, budgets and dice), then each stoop and its raised door are drawn on their own allowance.
   // Dressed first, the stoop wall had spent the building budget before the other walls, so they won different dice
   // parts (blind read 2026-12-12, Singel 296: shutters, flower boxes and a doorcase the photo does not have).
   const stoops = stoopsOn() ? contexts.filter(c => c.stoop) : [];
   const dressed = stoops.length ? contexts.map(c => withoutStoop(c, liftOf(c))) : contexts;
-  if (!dressed.some(flaggedWall)) dressBuilding(dressed, sink, null);
-  else dressBuilding(dressed, sink, zerosPlan(dressed, sink, false));
+  const states = dressBuilding(dressed, sink, dressed.some(flaggedWall) ? zerosPlan(dressed, sink, false) : null);
   for (const c of stoops) statedStoopAfter(c, sink);
+  return states.map(st => st.used);
+}
+/** The doors' steps, after everything else and on their own allowance (doorFoot.ts): no wall dresses differently for them. `used`: each wall's parts. */
+export function buildingDoorFeet(contexts: readonly ExtraContext[], used: readonly (readonly string[])[], sink: ExtraSink): void {
+  const outer = sink.budget;
+  contexts.forEach((c, i) => {
+    const doors = isStreetWall(c) ? doorSpans(c) : [], before = sink.tris.length;
+    if (!doors.length) return;
+    sink.budget = before + doors.length * DOOR_FOOT.tris;
+    doorFeet(c, sink, doors, used[i] ?? []);
+    if (sink.tris.length > before) extraUsage.built?.('door-foot', 'stoop', sink.tris.slice(before));
+  });
+  sink.budget = outer;
 }
 /** A context as it is with no stoop stated: no `stoop`, no pavement reach, no register-forced stoop. */
 function withoutStoop(c: ExtraContext, lift: ExtraContext['liftDoorFrame'] | null): ExtraContext {
@@ -690,6 +712,19 @@ function liftOf(c: ExtraContext): ExtraContext['liftDoorFrame'] | null {
   if (!c.stoop || !stoopDoorOn()) return null;
   const g = genericStoopPlan(c);
   return g ? raisedDoorSpan(c, c.base + g.plan.landing.top) : null;
+}
+/** A stated stoop draws before the first door-frame part, which has to know whether the stoop raised the door. */
+function stoopBeforeDoorFrame(list: readonly WallComponent[], c: ExtraContext): readonly WallComponent[] {
+  if (!c.stoop || !stoopDoorOn()) return list;
+  const stoop = list.findIndex(comp => comp.id === 'stoop'), frame = list.findIndex(comp => comp.group === 'door-frame');
+  return stoop < 0 || frame < 0 || stoop < frame ? list : [...list.slice(0, frame), list[stoop], ...list.slice(frame, stoop), ...list.slice(stoop + 1)];
+}
+/** Walls whose drawn stoop raised the door the plain way (`raisedDoor`), so the parts drawn after it frame that door. */
+const plainlyRaised = new WeakSet<ExtraContext>();
+/** Where the default stoop's door stands (stoopDoorStep.ts `raisedDoor`: the painted door's whole width on the landing). */
+function plainLiftOf(c: ExtraContext): ExtraContext['liftDoorFrame'] | null {
+  const lift = liftOf(c);
+  return lift && { z0: lift.z0, z1: lift.z1 };
 }
 /** The stoop wall's allowance for its stoop alone (`?stoops=1`): what a street wall plus its stoop share had. */
 export const STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
@@ -724,6 +759,7 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   const rowWalls = ordered.filter(({ c }) => (c.rowDress || c.designMember || c.postwarKit || c.postwarFront) && isStreetWall(c)).length;
   // Stated joinery (row-sash, round 5) draws every upper window's frame and bars: its walls get that much more.
   const glazed = ordered.filter(({ c }) => c.rowDress?.glazing && isStreetWall(c)).length * EXTRA_BUDGET.rowGlazing;
+  const stacks = ordered.filter(({ c }) => c.postwarFront?.balcony && isStreetWall(c)).length * EXTRA_BUDGET.balconyStacks;
   // Stated 3D warehouse bays (row-warehouse-bay): scale budget by sub-fronts x sideBays so 7-bay warehouses (sideBays: 3)
   // and 5-gable pands never overflow and roll back their 3D frames, arches, sills, shutters and railings.
   const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0), 0) * EXTRA_BUDGET.rowWarehouseBay;
@@ -731,7 +767,7 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   // and the gable axes' arch rings on its last wall never drew (round 4): the cap grows with the row walls past two.
   // Read bay windows (houseLine/readFronts.ts) come on top of the dice's trim, on the street walls that carry them.
   sink.budget += ordered.filter(({ c }) => c.readBay && isStreetWall(c)).length * EXTRA_BUDGET.readBay;
-  if (rowWalls) sink.budget = Math.max(sink.budget, Math.min(sink.tris.length + rowWalls * EXTRA_BUDGET.rowWall + glazed + warehouseBays, EXTRA_BUDGET.building + Math.max(2, rowWalls) * EXTRA_BUDGET.rowWall + glazed + warehouseBays));
+  if (rowWalls) sink.budget = Math.max(sink.budget, Math.min(sink.tris.length + rowWalls * EXTRA_BUDGET.rowWall + glazed + stacks + warehouseBays, EXTRA_BUDGET.building + Math.max(2, rowWalls) * EXTRA_BUDGET.rowWall + glazed + stacks + warehouseBays));
   // A HouseSpec's stated parts (route A fields, houseSpec/routeAFields.ts) dress on every wall before any wall's dice trim
   // spends the building budget: Weteringschans 171192's stated bands never reached its 6.3 m front after two short street
   // walls had spent it (lane WG step 3). Absent `statedFirst`, nothing changes.
@@ -812,7 +848,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
-  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
+  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) + (c.postwarFront?.balcony ? EXTRA_BUDGET.balconyStacks : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);
@@ -865,7 +901,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const historicAssembly = c.recipe?.facadeAssembly === 'stacked-iron-balcony';
   const defaultComponents = c.recipe?.trim ? PROFILE_COMPONENTS : WALL_COMPONENTS;
   const components = assembly ? [WALL_COMPONENTS.find(comp => comp.id === 'glass-balconies')!, ...defaultComponents.filter(comp => !['glass-balconies', 'balcony-slabs', 'gallery-walkway', 'vertical-fins'].includes(comp.id))] : historicAssembly ? [WALL_COMPONENTS.find(comp => comp.id === 'historic-balcony-stack')!, ...defaultComponents.filter(comp => !['historic-balcony-stack','iron-balconies','glass-balconies','balcony-slabs','gallery-walkway'].includes(comp.id))] : defaultComponents;
-  for (const comp of runBandsFirst(crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly), c)) {
+  for (const comp of stoopBeforeDoorFrame(runBandsFirst(crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly), c), c)) {
     const definingComponent = assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack';
     if (c.recipe?.balconyPolicy === 'assembly-only' && !definingComponent && (comp.group === 'balcony' || ['glass-balconies','balcony-slabs','gallery-walkway','brick-balcony','juliet-balcony'].includes(comp.id))) continue;
     if (c.recipe?.detailPolicy === 'architectural' && !definingComponent && !DEFINING_TRIM.has(comp.id) && !['door-surround','hoist-beam','wall-anchors'].includes(comp.id)) continue;
@@ -936,8 +972,11 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
-    // `?stoops=1`: a door-frame part on a stoop wall frames the raised door (the same primitives, so the same triangles).
-    const cc = comp.group === 'door-frame' && c.liftDoorFrame ? { ...c, doorAt: c.liftDoorFrame } : c;
+    // A door-frame part on a stoop wall frames the raised door (the same primitives, so the same triangles): the lift
+    // `?stoops=1` planned, else the door the drawn stoop just raised (feedback 4e6f7a9b: the surround's lintel crossed the
+    // raised door at the painted door's height).
+    const lift = comp.group !== 'door-frame' ? null : c.liftDoorFrame ?? (plainlyRaised.has(c) ? plainLiftOf(c) : null);
+    const cc = lift ? { ...c, doorAt: lift } : c;
     sink.floorZ = shopFloor(comp.id);
     comp.build(onWindow ? { ...cc, windowFit: true } : cc, sink, r);
     sink.floorZ = null;
