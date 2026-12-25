@@ -308864,7 +308864,7 @@
       "gold": "#5b5d5f",
       "sandstone": "#9b9aa2",
       "copper": "#8f6a47",
-      "pink": "#7a4038",
+      "pink": "#734941",
       "frame": "#ece9e0",
       "dark": "#2a2f2b",
       "slate": "#5a4a45",
@@ -451791,7 +451791,7 @@
   "bagYear": 1992,
   "materialOverrides": {
    "brick": "#a2907a",
-   "red": "#7a4038",
+   "red": "#734941",
    "pink": "#d6cfb8",
    "white": "#ecebe5",
    "glass": "#56636b",
