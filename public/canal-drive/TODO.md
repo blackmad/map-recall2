@@ -231,10 +231,16 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
-11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 613 on 2026-12-25, may only fall; David said yes to
-    cutting them all). Left: 60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b,
-    14 with no intent), 26 block faces, 530 in 431 hand-made models. The hand-made ones wait for David's yes on the plan
-    (groups: ordinary shop floor, careful opening, inside a landmark, own interior; Stedelijk pilot).
+11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 530 on 2026-12-25 with merge group 13, may only fall; David said yes to
+    cutting them all and approved the plan, 2026-12-25 14:44 UTC). Done: group A, 72 ordinary shop floors (allGlass); group B batch 1, 4 rows (HISTORY). Left:
+    60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b, 14 with no intent), 26 block
+    faces, 447 in hand-made models: group B row by row with photo pairs (8 held from batch 1, reasons in HISTORY), group D own
+    rooms (Stedelijk pilot branch claude/stedelijk-rooms-179820375831881 waits for David), group C name on the building's card,
+    42 records that are not shops to drop (groups in /mnt/project-files/retail-bays/tenants-20261225/handmade-groups.json).
+    Group A models that matched no tenant: byzantium, europarking-marnixstraat, haarlemmerdijk-139, haarlemmerplein-2,
+    oba-reigersbos, republica, sameplace, snackbar-constantijn, tweede-atjehstraat-2, tweede-hugo-de-grootstraat-43,
+    voc-kade-600, wet-91-99, xavier-zuidas (check on photos where the shop's glass is). Refused for open mode (needs a
+    builder void): adr-98-116, haarlemmerdijk-163-175, kinkerstraat-386-392, ove-558-576.
 
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
