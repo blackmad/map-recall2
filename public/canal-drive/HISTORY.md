@@ -5,10 +5,11 @@
 - **Declared ends** (step 7; `deckEnds.json`, made by `stage-deck-ends.ts`). AHN has no ground under a bridge, and the hole it leaves runs
   on past the measured deck, 1 to 5 m at most ends. The road behind the bridge fell into it. Each end that goes to ground now has a line,
   placed where the ground is sound again across the street, with the one height both sides take. The deck keeps its level up to it.
-- 533 of the 1,066 ends of measured decks have one. 460 go on into another deck. At 69 the ground never comes back to the road's level
-  within 12 m, and at 4 no street is surveyed where it does; those stay as they were.
-- Read on the level alone, at the 137 declared ends on the list of streets that jump over 1 m: 103 jumped before, 4 do now. The drawn ground
-  has not been counted yet.
+- 501 of the 1,066 ends of measured decks have one. 460 go on into another deck. At 69 the ground never comes back to the road's level
+  within 12 m, at 32 there is no hole and the street lies on a slope of its own, and at 4 no street is surveyed there; those stay as they were.
+- Measured on the drawn triangles at 449 of them, in 59 squares, with the lines and without: street that jumps over 1 m went from 183 m
+  of width to 14.5 m, over 30 cm from 498.5 m to 44.5 m. In 57 squares: steep paving -1,485 m2, holes -25, gaps -70, hanging edges -107;
+  crossing layers +498 m2 and small broken pieces +198 m2, still to be solved.
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
   touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
 

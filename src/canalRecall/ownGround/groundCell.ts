@@ -1308,7 +1308,10 @@ export function buildCell(input: CellInput): BuiltCell {
     const covered = roadsOnDeck(deck);
     if (covered && roads) roads.decksCovered++;
     const topWidths = bespoke ? { left: deck.profile.halfWidth, right: deck.profile.halfWidth } : covered ? (deck.profile.edges ? deckWidths(deck, overWater) : capWidths(deck, { left: deck.profile.halfWidth, right: deck.profile.halfWidth })) : clip ? deckWidths(deck, overWater, onBridgeBand) : undefined;
-    const top = measuredDeckTop(deck, surface.height, lod === 0 ? 4 : 2, lod === 0 ? 2 : 4, reach, topWidths, covered && input.deckEnds !== false ? COVERED_TOP_SINK_M : 0);
+    // Past the measured deck, on the way to a declared end (DeckProfile.landing), the street is the ground's own: only the body runs on
+    // under it. A deck top there lay just under the grass and gardens beside the road.
+    const land = deck.profile.landing, topReach: [number, number] = land ? [Math.max(reach[0], land[0]), Math.min(reach[1], deck.profile.s[deck.profile.s.length - 1] - land[1])] : reach;
+    const top = measuredDeckTop(deck, surface.height, lod === 0 ? 4 : 2, lod === 0 ? 2 : 4, topReach, topWidths, covered && input.deckEnds !== false ? COVERED_TOP_SINK_M : 0);
     // coveredTopTone (coveredTop.ts, lane fb-bridges-20261119): a covered top in the material the survey draws at the deck's
     // edges. Not on a deck with streets under its hole ranges (a viaduct: its top in a road layer counts as a street over the relief).
     const topLayer = covered && !bespoke && !deck.profile.under && roadIndex && topWidths && input.coveredTopTone !== false ? (coveredTopLayer(deck.profile, topWidths, roadIndex, (c, m) => surfaceLayer(c as RoadClass, m as RoadMesh)) as GroundLayer | null) : null;

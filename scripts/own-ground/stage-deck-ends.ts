@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { STACK_DECKS, type DeckEnd, type DeckSide } from '../../src/canalRecall/ownGround/stackDecks.ts';
-import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
+import { LANDING_TAIL_M, type Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 
 export const STEP_M = 0.5, REACH_M = 12, /** Sound: it stays so for this long. */ SOUND_M = 8, /** Steeper than this per metre is the side of a hole. */ SOUND_SLOPE = 0.12;
 /** The road may come down (or up) to the ground this fast on its way to the line, and never needs less room than MEET_M of height. */
@@ -38,7 +38,7 @@ export function landingAt(z: number, ground: readonly number[]): number | null {
 }
 
 /** The road may lie this much higher or lower at its side than in its middle, metres; and the whole width stays so for ACROSS_M. */
-export const CAMBER_M = 0.4, ACROSS_M = 4;
+export const CAMBER_M = 0.4, ACROSS_M = 4, /** Off by this much over TILT_LANES lanes just past the line, the road there lies on a bank of its own: a level line across it would end in a wall. */ TILT_M = 1, TILT_LANES = 3, /** Unless there is a hole to carry it over: the ground on the centreline this far below the deck's end. */ HOLE_M = 0.5;
 /**
  * The hole often ends at a slant: the line moves on from `m` until the ground is sound over the whole width. `columns[c][i]`: the ground
  * i * STEP_M past the end in one lane, `middle` the same on the centreline. Null: it never is within REACH_M.
@@ -126,6 +126,8 @@ async function main(): Promise<void> {
     const wide = soundAcross(m, ground, lanes); if (wide === null) slanted.push({ id: d.id, end, name: d.name, at: where });
     const line = Math.max(wide ?? m, STEP_M), [lx, ly] = past(line);
     if (!street(lx, ly)) { leave('no surveyed street where the ground is sound'); continue; }
+    const after = Math.round((line + LANDING_TAIL_M) / STEP_M);
+    if (wide === null && z - Math.min(...ground.slice(0, Math.round(line / STEP_M) + 1)) < HOLE_M && lanes.filter(c => Math.abs(c[after] - ground[after]) > TILT_M).length >= TILT_LANES) { leave('no hole there, and the street lies on a slope across the line'); continue; }
     const pin = store.surface.relief(lx, ly), ll = (x: number, y: number): [number, number] => { const p = fromLocal(x, y); return [+p[0].toFixed(7), +p[1].toFixed(7)]; };
     ends.push({ id: d.id, end, p: levelsTo(z, pin, line).map(s => { const [x, y] = past(s.d); return [...ll(x, y), +(s.z + datum).toFixed(3)] as [number, number, number]; }), line: [ll(lx - uy * wl, ly + ux * wl), ll(lx + uy * wr, ly - ux * wr)], pin: +(pin + datum).toFixed(3), basis: line <= 5 && wide !== null ? 'measured' : 'derived', joins: 'ground' });
   }
