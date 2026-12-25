@@ -123,8 +123,9 @@ test('Balenciaga 99 (428d7b28): the Van Baerlestraat-side return of the main blo
   const {validateBlockFace} = await import('./intent.ts');
   const {fileTypeLoader} = await import('./typeLibrary.ts');
   const face = validateBlockFace(read('hooft-67-99', 'intent.json'), read('hooft-67-99', 'discovery.json').members, fileTypeLoader());
-  // The last two houses keep the compile quick: Loewe 97 and Balenciaga 99, the corner.
-  const small = {...face, houses: face.houses.slice(-2), continuity: {...face.continuity, corniceGroups: [], measuredEaves: [], crownFromPhoto: [], canopy: [], streetLevelPands: undefined, shopRooms: undefined}};
+  // The last two houses keep the compile quick: Loewe 97 and Balenciaga 99, the corner. Without its photo read (`upper`), which
+  // places the real openings from wall-windows.json instead of a grid.
+  const small = {...face, houses: face.houses.slice(-2).map(h => ({...h, ...(h.returns ? {returns: {...h.returns, upper: undefined}} : {})})), continuity: {...face.continuity, corniceGroups: [], measuredEaves: [], crownFromPhoto: [], canopy: [], streetLevelPands: undefined, shopRooms: undefined}};
   const facts = new Map(small.houses.map(h => [h.pandId, read('hooft-67-99', `pands/${h.pandId}/facts.json`)]));
   const r = await compileBlockFace(small as any, facts, 'face-t', {roofSource: 'survey'});
   const ret = r.returns?.find(x => x.pandId === '0363100012158770');

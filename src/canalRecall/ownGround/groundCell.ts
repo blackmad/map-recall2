@@ -49,7 +49,9 @@ import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats 
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { dropCoveredLand, keepsLandCulled, UnderDeckQuads } from './levels/underDeckLand.js';
-import { carryUnderBridges, finerUnderDecks } from './underBridgeWater.js';
+import { drawnPieces, inOpenings, nearFeet, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet.js';
+import { onSurveyEdge } from './deckLine.js';
+import { carryUnderBridges, cutLandUnderBridges, finerUnderDecks, type UnderBridge } from './underBridgeWater.js';
 import { dropCliffs, dropSlots, runOn, sealUnderDeck } from './underDeckSeal.js';
 import { isDryOverpass } from './dryOverpasses.js';
 import { beforeWalls, underRailWalls, type UnderRailFloor } from './underRail.js';
@@ -157,7 +159,7 @@ export interface BuiltCell {
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
-export interface BridgeStats { tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[] }
+export interface BridgeStats { tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[]; /** Quays carried on to a bridge face (bridgeFeet.ts quayJoins). */ quayJoins?: number }
 
 export interface CellInput {
   key: string;
@@ -170,6 +172,8 @@ export interface CellInput {
   /** Water of the 3×3 neighbourhood (for the mask's distances at seams). */
   waterAround: WaterGeometry[];
   decks: readonly DeckSurface[];
+  /** The neighbour cells' measured decks that reach into this cell: their owners draw them, the quays here still meet them. */
+  decksAround?: readonly DeckSurface[];
   /** Tunnel cuts near the cell (tunnels.ts, placed on `surface`): their strips cut the land, their walls are drawn here. */
   cuts?: readonly Cut[];
   /** Every placed deck's footprint near the cell (street mask exceptions). */
@@ -233,6 +237,12 @@ export interface CellInput {
   bridgeGaps?: boolean;
   /** Real banks under a bridge deck keep their quay wall (decks.ts quayUnderDeck); false leaves every shore there out. */
   quayUnderDeck?: boolean;
+  /** The land is cut over the water carried under the bridges (underBridgeWater.ts cutLandUnderBridges); false: the land sheet stays there. */
+  cutUnderBridges?: boolean;
+  /** Bridge faces and railings stand on the survey's own deck edge, in straight lines (deckLine.ts); false: on the half-metre walk's steps. */
+  deckLines?: boolean;
+  /** The quays run on to the bridges' faces and leave the arches open (bridgeFeet.ts); false: each stops where its own source does. */
+  bridgeFeet?: boolean;
   /** Road surfaces carried across bridges (deckCarry.ts, lane R5-C1 issue #262); default on (with bridgeGaps: `?bridgeGaps=0` turns both off), false: the build before it (`?bridgeCarry=0`). */
   bridgeCarry?: boolean;
   /** One red owner per junction mouth and the red on its own plane (lane R5-C1 issue #262); default on, false: before (`?redDedupe=0`). */
@@ -697,12 +707,12 @@ export function buildCell(input: CellInput): BuiltCell {
   // undrawn), so their probes must miss the holes. A ring narrower than a quad and its probes cannot hold one, so it is
   // not tested (same result, fewer tests: a Jordaan cell holds over a thousand courtyard rings).
   const courtyardRings = [input.courtyards, ...(input.courtyardsAround ?? [])].filter((c, i, all): c is CourtyardsCell => !!c && all.indexOf(c) === i)
-    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1) }; }));
+    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1), soil: a.k === 'sand' }; }));
   // Open ground (open-ground-v1) likewise: drawn with its holes, so the land under it goes too.
   const openRings = [input.openGround, ...(input.openGroundAround ?? [])].filter((c, i, all): c is OpenGroundCell => !!c && all.indexOf(c) === i)
-    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1), bare: OPEN_GROUND_LAYER[a.k] === 'bare' }; }));
-  const drawnRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][], bare: false }))), ...courtyardRings.map(r => ({ ...r, bare: false })), ...openRings]
-    .filter(r => r.pts.length >= 3).map(({ pts, holes, bare }) => ({ pts, holes, bare, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
+    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1), bare: OPEN_GROUND_LAYER[a.k] === 'bare', soil: OPEN_GROUND_LAYER[a.k] === 'bare' }; }));
+  const drawnRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][], bare: false, soil: false }))), ...courtyardRings.map(r => ({ ...r, bare: false })), ...openRings]
+    .filter(r => r.pts.length >= 3).map(({ pts, holes, bare, soil }) => ({ pts, holes, bare, soil, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
     .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1);
   const greenRings = drawnRings.filter(g => g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
@@ -811,14 +821,15 @@ export function buildCell(input: CellInput): BuiltCell {
   }
   // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
   if (greenEdges && landMesh.indices.length) {
-    const grass = greenRings.filter(g => !g.bare), kept = new Set(greenRings), other = drawnRings.filter(g => g.bare || !kept.has(g)), grassAt = ringAtOf(grass), otherAt = ringAtOf(other);
+    const grass = greenRings.filter(g => !g.bare), kept = new Set(greenRings), other = drawnRings.filter(g => g.bare || !kept.has(g)), grassAt = ringAtOf(grass), otherAt = ringAtOf(other), soilAt = ringAtOf(drawnRings.filter(g => g.soil));
     const split = splitGreenStrips(landMesh, step, {
       green: (x, y) => grassAt(x, y) >= 0,
       covered: (x, y) => otherAt(x, y) >= 0 || (roadCover?.find(x, y) ?? -1) >= 0 || (cover?.find(x, y) ?? -1) >= 0,
       raised: (x, y) => { const k = roadCover?.find(x, y) ?? -1; return k >= 0 && !!roadIndex?.raised(k); },
-      edge: greenEdges, under: (x, y) => surface.height(x, y) - STRIP_SINK_M,
+      soil: (x, y) => { if (soilAt(x, y) >= 0) return true; const k = cover?.find(x, y) ?? -1; return k >= 0 && SURFACE_LAYER[surveyed!.records[k].k] === 'sand'; }, edge: greenEdges, under: (x, y) => surface.height(x, y) - STRIP_SINK_M,
     });
     landMesh = split.land;
+    if (split.buried) add('land', split.buried, 'land');
     if (split.strips) add('garden', split.strips, 'land'); // under the greens (STRIP_SINK_M): where one covers it, it does not show
   }
   // Under a flush road piece the land and the grass fills go down (sinkUnderFlush.ts).
@@ -1177,42 +1188,76 @@ export function buildCell(input: CellInput): BuiltCell {
   }
 
   // Water, quays, decks.
+  let carried: UnderBridge | null = null;
+  /** The quays wait for the bridges: they run on to the bridges' faces (bridgeFeet.ts). */
+  let drawQuays: (() => void) | null = null, cutBanks: Vec2[][] | null = null;
+  const feetAround: DeckBuildInfo[] = [];
   if (input.water) {
     add('water', waterSurfaceMesh(input.water, CANAL_WATER_Z), 'water');
     // No municipal quay wall under a bridge deck (its arches) or across a landed platform (the Homomonument's steps bring their own walls).
-    const underDecks = input.decks.length ? underDrawnDeck(underDeck(input.decks), input.deckRingsAround) : undefined, onPlatform = inLandedPlatform(input.landedPlatforms ?? []);
+    const decksHere = [...input.decks, ...(input.bridgeFeet !== false ? input.decksAround ?? [] : [])];
+    const underDecks = decksHere.length ? underDrawnDeck(underDeck(decksHere), input.deckRingsAround) : undefined, onPlatform = inLandedPlatform(input.landedPlatforms ?? []);
     // wetFaces (wetGroundEdges.ts, lane fb-ground2-20261120): the OSM shore under a wet-ground ring is buried, and the
     // ring's own edges over open water get the quay face (the Doelensluis terrace, 4c1344ce).
     const wetFaces = input.wetFaces !== false && !!input.wetGround?.length, inWet = wetFaces ? insideRings(input.wetGround!) : null;
-    const banks = input.decks.length ? bankUnderDeck(input.decks) : null;
+    const banks = decksHere.length ? bankUnderDeck(decksHere) : null;
     const quayStep = fine ? 4 : touch ? TOUCH_QUAY_STEP_M : 8;
     // The coping lies on the pavement and the land as drawn: at the relief's height it was buried along half of the quays (quayCap.ts).
     const drawnAs = (ls: readonly GroundLayer[]) => ls.flatMap(l => parts[l] ?? []);
     // A baked surface has no pavement here to lie on: at the relief's height there, as before.
     const coping = (shores: readonly Vec2[][]) => (input.copingOnPaving === false || input.bakedSurface ? undefined : copingBase(drawnAs(COPING_ON), drawnAs(COPING_UNDER), shores, surface.height));
-    const wholeShores = wetFaces ? splitShoresAtRings(input.water.shores, input.wetGround!) : input.water.shores, carry = !!underDecks && input.quayUnderDeck !== false;
+    const mapShores = input.bridgeFeet === false ? input.water.shores : input.water.shores.map((l, k) => withoutSpikes(l, (a, b, c) => { const z = input.water!.shoreLevels?.[k] ?? CANAL_WATER_Z; for (const t of [[a, b, c], [a, c, b]]) add('water', { positions: t.flatMap(q => [q[0], q[1], z]), uvs: t.flatMap(q => [q[0], q[1]]), indices: [0, 1, 2] }, 'water'); }));
+    const wholeShores = wetFaces ? splitShoresAtRings(mapShores, input.wetGround!) : mapShores, carry = !!underDecks && input.quayUnderDeck !== false;
     const quayShores = carry ? finerUnderDecks(wholeShores, underDecks!) : wholeShores;
     // Under a deck: a shore the canal goes on behind is left out, a bank gets its wall up into the deck (decks.ts quayUnderDeck).
     const quayUnder: ReturnType<typeof quayUnderDeck> | undefined = carry ? quayUnderDeck(underDecks!, overWater) : underDecks, underTop = underDeckTop(surface.height, surface.ground);
-    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y, nx, ny) => onPlatform(x, y) || !!inWet?.(x, y) || (quayUnder?.(x, y, nx, ny) ?? false), (x, y, nx, ny) => !!banks?.(x, y, nx, ny) || (!!roadIndex && streetOver(roadIndex, x, y, nx, ny)), banks ? (x, y, nx, ny) => !onPlatform(x, y) && !inWet?.(x, y) && banks(x, y, nx, ny) : undefined, coping(quayShores), underTop), 'quay');
-    if (carry) {
-      const carried = carryUnderBridges({ shores: quayShores, shoreLevels: input.water.shoreLevels }, (x, y, nx, ny) => quayUnder!(x, y, nx, ny) === true && !banks?.(x, y, nx, ny), overWater, CANAL_WATER_Z, DECK_ACROSS_MAX_M);
-      add('water', carried.water, 'water');
-      if (carried.shores.length) add('quay', quayWallMesh({ polygons: [], shores: carried.shores, shoreLevels: carried.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, 0, () => 'under', undefined, undefined, undefined, underTop), 'quay');
-    }
-    if (wetFaces) {
-      // Tiny h ≥ 1 BGT quay overhangs/landings (< 12 m², e.g. the 3.5 m² pad beside Torensluis) carry no bridge kit
-      // body underneath; letting them suppress wetGroundShores punches a vertical sky gap into the quay wall behind them.
-      const ringArea = (r: readonly Vec2[]) => {
-        let a = 0;
-        for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1];
-        return Math.abs(a) * 0.5;
-      };
-      const onDeckRing = insideRings(input.deckRingsAround.filter(r => ringArea(r) >= 12));
-      const open = (x: number, y: number) => overWater(x, y) && !onDeckRing(x, y) && !(roadIndex && roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0 || ringArea(roadIndex.ringsOf(k)[0]) >= 12)) && !onPlatform(x, y);
-      const shores = wetGroundShores(input.wetGround!, open);
-      if (shores.length) add('quay', quayWallMesh({ polygons: [], shores, shoreLevels: shores.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, Math.min(quayStep, 2), QUAY_CAP_M, (x, y) => !!underDecks?.(x, y), undefined, undefined, coping(shores)), 'quay');
-    }
+    drawQuays = () => {
+      const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], opened = openingRings(feet, roadIndex ? (x, y) => roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0) : undefined), inOpening = inOpenings(opened.rings), atFoot = nearFeet(feet);
+      // Cut alike for the walls and for the joins: whether a piece is drawn is asked at its middle.
+      const banksOf = feet.length ? finerUnderDecks(quayShores, atFoot) : quayShores;
+      const leftOut = (x: number, y: number, nx: number, ny: number) => onPlatform(x, y) || inOpening(x, y) || (!!inWet?.(x, y) && (atFoot(x, y) ? 'under' : true)) || (quayUnder?.(x, y, nx, ny) ?? false);
+      const underStreet = (x: number, y: number, nx: number, ny: number) => !!banks?.(x, y, nx, ny) || (!!roadIndex && streetOver(roadIndex, x, y, nx, ny));
+      const kept = banks ? (x: number, y: number, nx: number, ny: number) => !onPlatform(x, y) && !inWet?.(x, y) && !inOpening(x, y) && banks(x, y, nx, ny) : undefined;
+      add('quay', quayWallMesh({ polygons: [], shores: banksOf, shoreLevels: input.water!.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, leftOut, underStreet, kept, coping(banksOf), underTop), 'quay');
+      if (carry) {
+        carried = carryUnderBridges({ shores: banksOf, shoreLevels: input.water!.shoreLevels }, (x, y, nx, ny) => quayUnder!(x, y, nx, ny) === true && !banks?.(x, y, nx, ny), overWater, CANAL_WATER_Z, DECK_ACROSS_MAX_M);
+        if (opened.rings.length) carried.shores = finerUnderDecks(carried.shores, () => true);
+        add('water', carried.water, 'water');
+        if (opened.rings.length) {
+          for (const r of opened.rings) {
+            const x = (r[0][0] + r[2][0]) / 2, y = (r[0][1] + r[2][1]) / 2;
+            if (inCell(x, y)) add('water', waterSurfaceMesh({ polygons: [[r]], shores: [] }, waterZAt(input.waterAround, r[0][0], r[0][1], CANAL_WATER_Z)), 'water');
+          }
+          carried.rings.push(...opened.rings);
+          cutBanks = [...carried.shores, ...opened.banks];
+        }
+        if (carried.shores.length) add('quay', quayWallMesh({ polygons: [], shores: carried.shores, shoreLevels: carried.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, 0, (x, y) => (inOpening(x, y) ? true : 'under'), undefined, undefined, undefined, underTop), 'quay');
+      }
+      let wetEdges: Vec2[][] = [];
+      if (wetFaces) {
+        // Tiny h ≥ 1 BGT quay overhangs/landings (< 12 m², e.g. the 3.5 m² pad beside Torensluis) carry no bridge kit
+        // body underneath; letting them suppress wetGroundShores punches a vertical sky gap into the quay wall behind them.
+        const ringArea = (r: readonly Vec2[]) => {
+          let a = 0;
+          for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1];
+          return Math.abs(a) * 0.5;
+        };
+        const onDeckRing = insideRings(input.deckRingsAround.filter(r => ringArea(r) >= 12));
+        const open = (x: number, y: number) => overWater(x, y) && !onDeckRing(x, y) && !(roadIndex && roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0 || ringArea(roadIndex.ringsOf(k)[0]) >= 12)) && !onPlatform(x, y);
+        const shores = wetGroundShores(input.wetGround!, open);
+        wetEdges = shores;
+        if (shores.length) add('quay', quayWallMesh({ polygons: [], shores, shoreLevels: shores.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, Math.min(quayStep, 2), QUAY_CAP_M, (x, y) => !!underDecks?.(x, y), undefined, undefined, coping(shores)), 'quay');
+      }
+      if (carry && input.bridgeFeet !== false) {
+        const walls = [...drawnPieces(banksOf, (x, y, nx, ny) => leftOut(x, y, nx, ny) !== true || !!kept?.(x, y, nx, ny)), ...drawnPieces(carried?.shores ?? [], (x, y) => !inOpening(x, y))];
+        const joins = [
+          ...quayJoins(feet, walls, (x, y) => !!mask && maskDistance(mask, x, y) > 1.5),
+          ...shoreBreaks(banksOf, atFoot, (x, y) => overWater(x, y) && !inWet?.(x, y)), ...sidesteps(wetEdges, walls),
+        ].filter(([a, b]) => { const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2; return inCell(x, y) && !inOpening(x, y); });
+        if (joins.length) add('quay', quayWallMesh({ polygons: [], shores: joins, shoreLevels: joins.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, undefined, underStreet, undefined, coping(joins)), 'quay');
+        bridges.quayJoins = joins.length;
+      }
+    };
   }
   // Piers and pontoons over the water (piers.ts, feedback ee2b30): only their parts over the cell's own water.
   if (input.water && input.piers?.length) {
@@ -1287,6 +1332,18 @@ export function buildCell(input: CellInput): BuiltCell {
   // Where no street is drawn beside the ones on the dry way decks (decks.ts sinkCoveredTop `bare`).
   const dryBoxes = streetOn ? input.decks.filter(d => d.profile.family === DRY_WAY_DECK).map(d => d.profile.bbox) : [];
   const bare = dryBoxes.length ? bareBeside(STREET_TOPS.flatMap(l => parts[l] ?? []), [0, 1, 2, 3].map(k => (k < 2 ? Math.min(...dryBoxes.map(b => b[k])) - 5 : Math.max(...dryBoxes.map(b => b[k])) + 5)), surface.height) : undefined;
+  // A bridge's kit and its top end on the survey's own edge, in straight lines (deckLine.ts). Not a viaduct's over dry land: its streets
+  // are fitted to the walk's width, and the paving beside them showed through the wider top (Hoogoorddreef, 3_-7).
+  const onSurvey = (deck: DeckSurface, w: ReturnType<typeof deckWidths>) => (roadIndex?.hasDecks && input.deckLines !== false && deck.profile.family !== DRY_WAY_DECK ? onSurveyEdge(deck.profile, w, (x, y) => roadIndex.onDeck(x, y)) : w);
+  const bodyOf = (deck: DeckSurface, reach: [number, number], info: DeckBuildInfo[]) => {
+    const p = deck.profile, mid = p.x.length >> 1;
+    return measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, p.x[mid], p.y[mid], CANAL_WATER_Z), surface.height, info, lod === 0, reach, clip ? onSurvey(deck, deckWidths(deck, overWater)) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) });
+  };
+  for (const placed of input.bridgeFeet !== false && lod === 0 ? input.decksAround ?? [] : []) {
+    if (placed.profile.overFlat || placed.profile.family === DRY_WAY_DECK || bespokeBridge(placed.profile.id)) continue;
+    const deck = kitDeck(placed);
+    bodyOf(deck, deckReach(deck, overWater, input.reachDeckWidth !== false).reach, feetAround);
+  }
   for (const placed of input.decks) {
     // An overFlat way deck (wayDecks.ts WAY_END_DIP_M) only lifts the surface: its flat footprint draws the bridge on it.
     if (placed.profile.overFlat) continue;
@@ -1296,18 +1353,19 @@ export function buildCell(input: CellInput): BuiltCell {
     const xs = deck.profile.x, ys = deck.profile.y, mid = xs.length >> 1;
     const reachWidth = input.reachDeckWidth !== false;
     const { reach } = deckReach(deck, overWater, reachWidth);
+    const onEdge = (w: ReturnType<typeof deckWidths>) => onSurvey(deck, w);
     for (const f of floatingEnds(deck, overWater, surface.height, surface.ground, reachWidth)) bridges.floating.push(`${deck.profile.id}:${f.end}:${f.reason}`);
     const bespoke = !!bespokeBridge(deck.profile.id);
     if (bespoke) (bridges.bespoke ??= []).push(deck.profile.id);
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
     // A registered one (registeredDecks.ts, `?dryWayDecks=registered`) has: its parapets stand over the streets under it.
     // So has one with streets passing under it (wayDecks.ts passesUnder): the rider below looks up at its underside.
-    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered || deck.profile.under) add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
+    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered || deck.profile.under) add('deckBody', bodyOf(deck, reach, bridges.decks), 'deck');
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);
     if (covered && roads) roads.decksCovered++;
-    const topWidths = bespoke ? { left: deck.profile.halfWidth, right: deck.profile.halfWidth } : covered ? (deck.profile.edges ? deckWidths(deck, overWater) : capWidths(deck, { left: deck.profile.halfWidth, right: deck.profile.halfWidth })) : clip ? deckWidths(deck, overWater, onBridgeBand) : undefined;
+    const topWidths = bespoke ? { left: deck.profile.halfWidth, right: deck.profile.halfWidth } : covered ? (deck.profile.edges ? onEdge(deckWidths(deck, overWater)) : capWidths(deck, { left: deck.profile.halfWidth, right: deck.profile.halfWidth })) : clip ? deckWidths(deck, overWater, onBridgeBand) : undefined;
     const top = measuredDeckTop(deck, surface.height, lod === 0 ? 4 : 2, lod === 0 ? 2 : 4, reach, topWidths, covered && input.deckEnds !== false ? COVERED_TOP_SINK_M : 0);
     // coveredTopTone (coveredTop.ts, lane fb-bridges-20261119): a covered top in the material the survey draws at the deck's
     // edges. Not on a deck with streets under its hole ranges (a viaduct: its top in a road layer counts as a street over the relief).
@@ -1315,6 +1373,7 @@ export function buildCell(input: CellInput): BuiltCell {
     if ((streetOn || drawnStreet) && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn ?? (() => false), surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined, drawnStreet, deck.profile.family !== DRY_WAY_DECK);
     if (top.indices.length) { add(topLayer ?? 'deckTop', topLayer ? { positions: top.positions, uvs: top.uvs, indices: top.indices } : top, 'deck'); bridges.tops++; if (topLayer) (bridges.toned ??= []).push(`${deck.profile.id}:${topLayer}`); }
   }
+  (drawQuays as (() => void) | null)?.();
   for (const d of bridges.decks) { bridges.railingPosts += d.railingPosts; bridges.piers += d.piers; bridges.arches += d.arches; bridges.abutments += d.abutments; if (d.railingPosts) bridges.railed++; }
   // Bridge ways near the flat footprints give their crossing axis (movable frames).
   const bridgeLines = ways.filter(isBridgeWay).map(w => w.points);
@@ -1482,7 +1541,9 @@ export function buildCell(input: CellInput): BuiltCell {
   }
   // wetHoles (wetGroundEdges.ts, lane fb-ground2-20261120): the land is not cut inside a wet-ground ring (a hole in a plein
   // over the water, the slivers between its polygons), only the water test (overWater) keeps the mapped water.
-  const wetLand = mask && input.wetHoles !== false && input.wetGround?.length ? { ...mask, sdf: liftLandInRings(mask, input.wetGround, roadIndex ? { covered: (x, y) => roadIndex.findAll(x, y).length > 0, clear: (x, y) => surface.ground(x, y) - waterZAt(input.waterAround, x, y, CANAL_WATER_Z) >= WET_CLEAR_M } : undefined) } : mask;
+  let wetLand = mask && input.wetHoles !== false && input.wetGround?.length ? { ...mask, sdf: liftLandInRings(mask, input.wetGround, roadIndex ? { covered: (x, y) => roadIndex.findAll(x, y).length > 0, clear: (x, y) => surface.ground(x, y) - waterZAt(input.waterAround, x, y, CANAL_WATER_Z) >= WET_CLEAR_M } : undefined) } : mask;
+  const carriedCut = carried as UnderBridge | null;
+  if (wetLand && carriedCut && input.cutUnderBridges !== false) wetLand = { ...wetLand, sdf: cutLandUnderBridges(wetLand, carriedCut.rings, cutBanks ?? carriedCut.shores) };
   const landMask = cutMask ? { ...cutMask, sdf: wetLand ? cutMask.sdf.map((d, k) => Math.min(d, wetLand.sdf[k])) : cutMask.sdf, sdfStreets: mask ? mask.sdfStreets : new Float32Array(cutMask.sdf.length).fill(MASK_RANGE_M) } : wetLand;
   const maskOut: GroundMask | null = landMask ? { x0: landMask.x0, y0: landMask.y0, res: landMask.res, width: landMask.width, height: landMask.height, texels: maskTexels(landMask) } : null;
   if (maskOut) bytes += maskOut.texels.byteLength;

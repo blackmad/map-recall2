@@ -20,6 +20,8 @@ const LEAVES = ['#5f7349', '#6d8150', '#4e6a3c'];
 
 /** Triangles a planter costs (tested against the builder). */
 export const STOREFRONT_PLANTER_TRIS = 92;
+/** Its stem's two browns and the triangles of the crown after it: how freePlants/housePlants.ts finds the crown to put leaves there. */
+export const STOREFRONT_PLANTER_STEM = ['#5b5245', '#4a4238'], STOREFRONT_PLANTER_CROWN_TRIS = 72;
 
 /**
  * One planter with its tree, in the shop-props frame: x along the wall, y out towards the street, z up, origin on the
@@ -39,8 +41,8 @@ export function storefrontPlanter(key: string): PropTri[] {
   m.quad([-t + 0.03, -t + 0.03, H + 0.03], [t - 0.03, -t + 0.03, H + 0.03], [t - 0.03, t - 0.03, H + 0.03], [-t + 0.03, t - 0.03, H + 0.03], '#3a2f25', [0, 0, 1]);
   // Trunk: two crossed strips, so it reads from the side as well as head-on.
   const z0 = H + 0.03, zc = z0 + 0.6 * tall, top: V3 = [lean, 0.02, zc];
-  m.strip([0, 0, z0], top, 0.06, '#5b5245', [0, 1, 0]);
-  m.strip([0, 0, z0], top, 0.06, '#4a4238', [1, 0, 0]);
+  m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
+  m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
   // Crown: three faceted clumps (a main one and two smaller, offset up and down) so the outline is loose like an olive
   // tree's, not a ball on a stick. Each clump has 6 sectors on two rings closing to a point above and below; each
   // facet takes its own tone of the leaf colour so it reads as foliage, not a painted solid.

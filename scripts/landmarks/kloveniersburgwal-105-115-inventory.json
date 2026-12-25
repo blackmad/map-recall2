@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-105-115",
+ "pand": "0363100012177858",
+ "brief": "scripts/landmarks/kloveniersburgwal-105-115-brief.md",
+ "signature": [
+  "k105-blocks",
+  "k107-frieze",
+  "k113-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-301",
+   "bearing": 301,
+   "lengthM": 8.6,
+   "centre": [
+    4.897028,
+    52.3687595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03506",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k105-blocks",
+     "kind": "other",
+     "where": "105: white stone blocks beside every window and set like rays over it",
+     "approxSizeM": [
+      4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "slab"
+    },
+    {
+     "id": "k105-lunette",
+     "kind": "window-shape",
+     "where": "105: half-round window under an arched cornice",
+     "approxSizeM": [
+      4.2,
+      11.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "poly, ribbon"
+    },
+    {
+     "id": "k107-frieze",
+     "kind": "other",
+     "where": "107: deep white cornice on three scrolled brackets, toothed moulding",
+     "approxSizeM": [
+      12.4,
+      11.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "entablature"
+    },
+    {
+     "id": "k107-door",
+     "kind": "other",
+     "where": "107: door case with brackets and a balcony with an iron rail",
+     "approxSizeM": [
+      15.2,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "slab, ironRail"
+    },
+    {
+     "id": "k109-sashes",
+     "kind": "window-shape",
+     "where": "109: dark red sashes of small panes in cream frames",
+     "approxSizeM": [
+      19.8,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "windowKinds"
+    },
+    {
+     "id": "k109-doors",
+     "kind": "other",
+     "where": "109: pair of red doors on a high stoop",
+     "approxSizeM": [
+      21.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "doorLeaf, stoop"
+    },
+    {
+     "id": "k111-foot",
+     "kind": "other",
+     "where": "111: grey stone foot with three wide openings",
+     "approxSizeM": [
+      25.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "slab"
+    },
+    {
+     "id": "k113-dormer",
+     "kind": "other",
+     "where": "113: white bell-shaped dormer before a hipped roof",
+     "approxSizeM": [
+      31.5,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "poly"
+    },
+    {
+     "id": "k113-rails",
+     "kind": "other",
+     "where": "113: iron rails before the second-floor windows",
+     "approxSizeM": [
+      31.6,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "ironRail"
+    },
+    {
+     "id": "k115-garage",
+     "kind": "other",
+     "where": "115: dark garage door and house door in one cream frame",
+     "approxSizeM": [
+      36.9,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001266",
+     "how": "slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 5,
+   "centre": [
+    4.8972315,
+    52.368678
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
