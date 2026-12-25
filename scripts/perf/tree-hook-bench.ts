@@ -28,7 +28,7 @@ const trees = Array.from({ length: N }, (_, i) => ({ id: i, lng: 4.9 + (rnd() - 
 const key = tileKey(4.9, 52.37);
 g.fetch = async (url: URL | string) => {
   if (String(url).endsWith('index.json')) return { ok: true, json: async () => ({ version: 1, zoom: 15, sourceUrl: 'https://maps.amsterdam.nl/bomen/', tiles: [{ key, url: 'tiles/t.json' }] }) };
-  return { ok: true, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify({ version: 1, key, trees })).buffer };
+  return { ok: true, arrayBuffer: async () => new TextEncoder().encode(`${key}\t${JSON.stringify({ version: 1, key, trees })}\n`).buffer };
 };
 const view = { zoom: 17.9 };
 const camera = { zoom: () => view.zoom, pitch: () => 50, center: () => ({ lng: 4.9, lat: 52.37 }), bounds: () => ({ getWest: () => 4.895, getEast: () => 4.905, getSouth: () => 52.367, getNorth: () => 52.373 }) };

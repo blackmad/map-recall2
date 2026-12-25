@@ -49,7 +49,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "the gables are the 3DBAG LoD2.2 gable walls (mergeGableHalves joins the halves cut at the apex); the kit rebuilds each to the eaves with its windows, the gable window drawn by hand on the kept triangle: white frame and bars over dark glass on a dark brick sill"
+     "how": "symmetric gable outlines in one piece with the wall, attic sash cut in, dark coped rakes and shoulder blocks, a saddle roof into the slope and a hoisting beam"
     },
     {
      "id": "nb-eaves",
@@ -61,7 +61,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "per wall piece under the gable height: a white box 0.36 m tall from 0.3 m inside the wall to 0.65 m out, white brackets 0.34 m tall every 0.9 m under it, carried 0.6 m past the line ends"
+     "how": "white box 0.4 m tall, 0.6-0.7 m out, on brackets every 0.75 m, broken at each gable"
     },
     {
      "id": "nb-sashes",
@@ -71,9 +71,9 @@
       1.1,
       1.9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "set in 0.22 m with white frames; the meeting rail and one upper glazing bar drawn, the upper sash's vertical bars left out (too fine at riding distance)"
+     "how": "cut in 0.2 m with cream frames, meeting rail and six small panes in the upper sash"
     },
     {
      "id": "nb-stair",
@@ -85,7 +85,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "0.9 x 0.95 m lights set in, heads on the storey head line"
+     "how": "1.0 x 1.05 m lights cut in, heads on the storey head line"
     },
     {
      "id": "nb-tiles",
@@ -97,7 +97,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "five glazed slabs 3 cm proud, 1.95 m under each small light's head"
+     "how": "five glazed tiles 5 cm proud, 1 m under each small light"
     },
     {
      "id": "nb-doors",
@@ -107,9 +107,9 @@
       1.85,
       3.0
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "door pairs set in 0.25 m, a white mullion and a transom at 2.55 m; panels and top-light bars not drawn"
+     "how": "single and paired green doors with glazed panes and letter plates in cream frames, barred top lights"
     },
     {
      "id": "nb-course",
@@ -121,7 +121,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "a darker brick band 3.78-3.92 m, 5 cm proud"
+     "how": "the shadow line where the bays between the gables step back 0.14 m over the ground floor"
     },
     {
      "id": "nb-dormers",
@@ -133,7 +133,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01312",
-     "how": "stripDormer: white front and cheeks, a sash light; placed where the roof slope fits"
+     "how": "white dormers with flat caps on the street slope, placed as photographed; the corner ones two lights wide with a hoisting beam"
     },
     {
      "id": "nb-guards",
@@ -204,7 +204,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-000789_pano_0000_000458",
-     "how": "a 2.9 m grid of set-in sash windows on four storeys; the stair lights and tiles of the court are not read per house (the court is closed to riders)"
+     "how": "a 2.9 m rhythm of set-in sash windows on four storeys (the court is closed to riders)"
     }
    ],
    "note": "court side, seen over the garden fence"

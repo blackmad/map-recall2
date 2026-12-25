@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "stettineiland-south",
+ "pand": "0363100012252872",
+ "brief": "scripts/landmarks/stettineiland-south-brief.md",
+ "signature": [
+  "stettineiland-south-tower",
+  "stettineiland-south-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-230",
+   "bearing": 230,
+   "lengthM": 8.8,
+   "centre": [
+    4.877767,
+    52.393088
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002051_pano_0000_000375",
+   "capturedAt": "2021-03-19",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-141",
+   "bearing": 141,
+   "lengthM": 8,
+   "centre": [
+    4.877854,
+    52.393081
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002051_pano_0000_000370",
+   "capturedAt": "2021-03-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "stettineiland-south-tower",
+     "kind": "other",
+     "where": "tower at the water end with a wrap-round window band and roofed terrace",
+     "approxSizeM": [
+      8,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "masses and slabs"
+    },
+    {
+     "id": "stettineiland-south-band",
+     "kind": "other",
+     "where": "white glazed band and narrow lights between piers under a wide eave",
+     "approxSizeM": [
+      14,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_000077",
+     "how": "D water"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

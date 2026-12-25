@@ -56,3 +56,11 @@ export function hull(b: BuildingTools, faces: readonly (readonly [P3[], Col])[])
     f.tris(n.reduce((a, v, k) => a + v * (p[k] - m[k]), 0) >= 0 ? [p, q, s] : [p, s, q], c);
   }
 }
+
+/** Tools that move every height with `map`: for a front whose street the game lays at another level than the photograph shows. */
+export function reheight(b: BuildingTools, map: (y: number) => number): BuildingTools {
+  return {...b, add(g, c) {
+    const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setY(i, map(p.getY(i)));
+    p.needsUpdate = true; g.computeVertexNormals(); b.add(g, c);
+  }};
+}

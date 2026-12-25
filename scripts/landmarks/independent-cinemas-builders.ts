@@ -108,21 +108,6 @@ export function buildIndependentCinemaLandmark(id:string,_w:number,_d:number,b:B
   buildOcciiBanner(b,cx,f,faceAngle);
   // Rear stable/forge stays on the same individual parent without filling neighboring courtyards.
   for(let z=-24;z<18;z+=6)box(-5.95,1.2,z,.15,1.65,1.4,'glass');
- }else if(id==='ketelhuis'){
-  body(ring,7.35);const knee=5.6;
-  // Two broken pitches of the slate mansard. Ridge follows the seven-bay long elevation.
-  for(const [min,max] of [[-9.1,-knee],[-knee,0],[0,knee],[knee,9.1]]){
-   const r=clip(clip(ring,'y',min,true),'y',max,false);roof(r,7.35,(_x,z)=>Math.abs(z)>knee?(9.1-Math.abs(z))/(9.1-knee)*3.9:3.9+(1-Math.abs(z)/knee)*2.15);
-  }
-  // Brick short-end mansard profiles close the actual hall volume below its broken roof.
-  for(const side of [-1,1]){const sh=new T.Shape();sh.moveTo(-9.02,7.35);sh.lineTo(-5.6,11.25);sh.lineTo(0,13.4);sh.lineTo(5.6,11.25);sh.lineTo(9.02,7.35);sh.closePath();const g=new T.ShapeGeometry(sh);g.rotateY(side*Math.PI/2);add(g,'brick',side*11.59,0,0);for(const [z0,y0,z1,y1] of [[-9,7.35,-5.6,11.25],[-5.6,11.25,0,13.4],[0,13.4,5.6,11.25],[5.6,11.25,9,7.35]])beam(side*11.72,y0,z0,side*11.72,y1,z1,.23,'stone');}
-  for(const back of [false,true]){const z=back?-9.14:9.14,d=back?-1:1;
-   for(let i=0;i<7;i++){const cx=-9.6+i*3.2;for(const dx of [-.67,.67]){const x=cx+dx;arch(x,.7,z+d*.02,1.12,4.4,'gold',back);arch(x,.84,z+d*.07,.9,4.1,'glass',back);box(x,.88,z+d*.13,.045,3.9,.06,'frame');for(const y of [1.9,3.15])box(x,y,z+d*.13,.9,.045,.06,'frame');}box(cx+1.4,0,z+d*.07,.45,7.2,.32,'brick');}
-   for(const y of [.4,2.0,5.7,6.8,7.15])box(0,y,z,23.1,.18,.25,'gold');for(let x=-11;x<11;x+=.6)box(x,6.45,z+d*.12,.24,.26,.25,'gold');
-  }
-  // Three coupled round-arched windows on each short end; geometry follows the side plane.
-  for(const side of [-1,1])for(const z of [-5,0,5]){const sh=new T.Shape();sh.moveTo(-1.7,0);sh.lineTo(1.7,0);sh.lineTo(1.7,3.5);sh.absarc(0,3.5,1.7,0,Math.PI,false);sh.closePath();const g=new T.ShapeGeometry(sh);g.rotateY(side*Math.PI/2);add(g,'glass',side*11.66,1.0,z);box(side*11.74,1.0,z,.08,5.0,.08,'frame');}
-  box(0,0,9.3,2.55,4.75,.14,'dark');box(0,4.7,9.5,3.15,.25,.8,'stone');sign('HET KETELHUIS',-4.25,6.0,9.43,.19,'white');
  }
  else throw new Error(`No independent cinema builder for ${id}`);
 }

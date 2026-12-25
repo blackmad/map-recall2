@@ -25,6 +25,23 @@
       ],
       "northOffsetDegrees": 184.5
     },
+    "materialOverrides": {
+      "stone": "#d1cdbf",
+      "concrete": "#aba28d",
+      "greyBrick": "#b9b09b",
+      "ochre": "#a99f88",
+      "bronze": "#66777d",
+      "dark": "#4a4943",
+      "green": "#33373a",
+      "glass": "#5b7482",
+      "slate": "#74786a",
+      "copper": "#6fae97",
+      "gold": "#e2b54a",
+      "red": "#cc3b33",
+      "pink": "#8e2f3c",
+      "blue": "#4a6078",
+      "white": "#efebe0"
+    },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 180.396240533217,
     "attribution": {
