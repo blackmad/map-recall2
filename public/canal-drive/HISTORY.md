@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## The first 45 building models without flicker (2026-12-25)
+
+- The resolver ran on 45 heavily flickering models that no open pull request changes: 6,308 m2 of flicker to 0, 783,454 to 810,913 triangles, 12.55 to 12.94 MB. The known list goes from 468 models and
+  19,042 m2 to 423 and 12,733 m2.
+- **What you see:** nearly all look the same. On Overtoom 250-262 the slate arches over three shops stood 3 mm before a dark front and were lost in it; they show now, as on the street photo.
+- **Not switched:** Valley (over the size budget afterwards), Frascati (two materials claim one side wall), and models whose windows would then read as stuck on the wall. No limit was raised.
+
+## No two faces of a building on one plane (2026-12-25)
+
+- **Why:** two faces a hair apart flip in the picture as you ride past. 961 of 1,907 building models had some, 20,462 m2 in all (20,059 m2 in 477 models once measured exactly, over the 0.5 m2 limit; 19,042 m2 in 468 after group 13); the list of known cases named models that were long fixed.
+- Every model export now ends with a resolver (`scripts/landmarks/resolve-file.ts`): fronts of small parts move out until they stand 3 cm clear, what still overlaps is cut away
+  behind the face in front, and the result counts only when no flicker, no hole and no worse window reading is left. 3 cm is what holds at 200 m with today's camera
+  (`scripts/landmarks/depth-probe.ts`).
+- `npm run check:model-flicker`, in the gate, gives new models no allowance; `model-flicker.known.json` may only shrink. Report: `docs/reports/face-resolver.md`.
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door

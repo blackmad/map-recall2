@@ -169,6 +169,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "45 buildings stop flickering",
+      "text": "On many building models two surfaces lay almost on top of each other, so walls and windows flipped between two colours as you rode past. On 45 of them, such as the Royal Palace, Symphony and the Schutterstoren, every surface now has its own place. On the Overtoom the arched windows above three shops, lost behind the dark front before, show again. More buildings follow.",
+      "where": [
+        4.86986,
+        52.36155
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-no-flicker-before.jpg",
+          "alt": "Dark shop fronts on the Overtoom with the arches above the doors filled in black",
+          "caption": "Overtoom 250-262 — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.22,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-no-flicker-after.jpg",
+          "alt": "The same fronts with grey arched windows above the doors",
+          "caption": "Overtoom 250-262 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
       "images": [
