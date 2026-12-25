@@ -2,7 +2,7 @@
  * How well the bridges meet the quays, counted in the built cells (thread bridges, David 2026-12-25: "gaps, doesn't look
  * continuous"). Read from the meshes alone, so an older checkout is counted alike:
  *  - open: ends of the walls (quays and bridge bodies, cut level 0.6 m over the water) within 8 m of a bridge that meet nothing:
- *    a slit with the sky in it;
+ *    a slit with the sky in it. Counted for the arch bridges: a girder's or footbridge's free-standing piers end like that too;
  *  - land: bridges with the land's sheet drawn over the water under them;
  *  - stairs: corners of more than 35 degrees in a bridge's railing (parapetTrace), away from its ends.
  *
@@ -97,6 +97,6 @@ function covers(m: { positions: ArrayLike<number>; indices: ArrayLike<number> } 
   }
   return false;
 }
-const all = Object.values(out), n = (f: (b: (typeof all)[number]) => boolean) => all.filter(f).length;
-console.log(`${all.length} bridges: ${n(b => b.open > 0)} with an open wall end (${all.reduce((a, b) => a + b.open, 0)} ends), ${n(b => b.land)} with land drawn under them, ${n(b => b.stairs > 1)} with a stepped railing`);
+const all = Object.values(out), arches = all.filter(b => b.kind === 'arch'), n = (f: (b: (typeof all)[number]) => boolean) => all.filter(f).length;
+console.log(`${all.length} bridges, ${arches.length} of them arches: ${arches.filter(b => b.open > 0).length} arches with an open wall end (${arches.reduce((a, b) => a + b.open, 0)} ends); ${n(b => b.land)} with land drawn under them, ${n(b => b.stairs > 1)} with a stepped railing`);
 if (arg('json')) writeFileSync(arg('json')!, JSON.stringify(out));

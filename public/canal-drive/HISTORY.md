@@ -23,7 +23,12 @@ continuous". Each fault had its own cause, and each cause is fixed for every bri
 - **Sky through a skewed bridge.** Its two faces could get a different number of arches; now both take the wider one's.
 - **Loose walls in the canal.** The shoreline runs out along a line and straight back in 309 places in the city; both ways got a wall (`withoutSpikes`).
 
-`scripts/own-ground/bridge-join-faults.ts` counts them per bridge: COUNTS
+`scripts/own-ground/bridge-join-faults.ts` counts them per bridge. All 949 bridges with a measured or
+registered body, before and after: open wall ends at the 154 arch bridges 662 → 267 (fewer at 128 of them, more at 8), land under the bridge 38 → 19 (arches
+21 → 2), a stepped railing 350 → 236. Not every open end left is a slit one can see; BRU0073 and BRU0051 are the arches with land still under them.
+Two things that went wrong on the way, both pinned in `bridgeFeet.test.ts`: a line laid inside the walk's edge no longer "saw" the water and the railing
+stopped (so the water is asked for at the walk's own edge, `Widths.walked`), and a path along the bank under a bridge (Haarlemmer Houttuinen, BRU0095) lies
+inside its openings, so there the map's own bank stays.
 Each part has an off switch in `buildCell` (`cutUnderBridges`, `deckLines`, `bridgeFeet`), so a check can build the ground as it was.
 A lab or a check that builds cells must open `GroundStore` with `{parks: true, roads: true, rails: true}`: without the surveyed streets the bridge ends
 show faults the game doesn't have.
