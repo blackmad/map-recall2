@@ -76,6 +76,14 @@ Rules for every packet:
 - **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
   or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
 
+### Beside the railway arches (P1, 2026-12-25; David's notes d78b9d53, b5131096, 96773f34, f6a26c49)
+
+- **Tussen de Bogen / Haarlemmer Houttuinen** (52.38282, 4.88923): the pavement below the ramp climbs from 0 to 2.8 m over about 6 m; the photo shows a wall there and a
+  level alley. A strip of the railway's own path (roads-v1 -1_1 no. 2006, level 2) hangs at 3.2 m, half-way up the arches, and sky shows beside it.
+- **The alley behind the arches** (52.38487, 4.88572) lies half under water: land and water overlap in patches.
+- **Bus station side of Centraal** (52.38092, 4.89724, looking 215): a heap of paving where the photo has a brick wall with a stair.
+- Not looked at yet: pale strips over the water at the Westerdokskade (74f82954), dark patches on an alley floor in the Museumkwartier (9b6ab131).
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.

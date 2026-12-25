@@ -2,6 +2,71 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The Funenpark's own tiles, and lawns without ditches",
+      "text": "The paths in the Funenpark are laid in big five-sided tiles in three greys, and now you ride over them: the ragged edge is real, and it lies level with the grass. All over the city, narrow ditches between two lawns are closed (roughly 360 km of them), and bridges no longer borrow the bricks of the street underneath.",
+      "where": [
+        4.92935,
+        52.36795
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-funenpark-tiles-before.jpg",
+          "alt": "A path of square tiles with a torn edge",
+          "caption": "Funenpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0.55,
+              1,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-funenpark-tiles-after.jpg",
+          "alt": "The same path in five-sided tiles, level with the grass",
+          "caption": "Funenpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-houttuinen-bridge-before.jpg",
+          "alt": "An asphalt road that turns pale halfway",
+          "caption": "Haarlemmer Houttuinen — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.4,
+              0.6,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-houttuinen-bridge-after.jpg",
+          "alt": "The same road in asphalt all the way",
+          "caption": "Haarlemmer Houttuinen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-rietzangerweg-lawn-before.jpg",
+          "alt": "A dark ditch across a lawn beside a wall",
+          "caption": "Rietzangerweg — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.25,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-rietzangerweg-lawn-after.jpg",
+          "alt": "The same lawn, whole",
+          "caption": "Rietzangerweg — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",

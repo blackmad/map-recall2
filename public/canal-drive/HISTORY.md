@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Slits between lawns, tooth-edged paths, and bridges in the wrong bricks (2026-12-25)
+
+David on two What's New pictures: "still weird ground, needs a lane" (Rietzangerweg) and "is the path really this ragged?" (Funenpark);
+the bridge turned up at the notes of the Haarlemmer Houttuinen ("why still look bad").
+
+- **Slits:** verges, open ground and OSM greens come from different maps, so two lawns that touch in the city lie 3 to 80 cm apart in the drawing. Main had
+  closed the sky in that slit with faces, which left a ditch 20 cm deep through the lawn. `greenCracks.ts` gives each side a strip to the middle, at the mean
+  height. About 360 km of such slits in the city, 58,000 m² (estimated from 29 random squares of 291). Paths, kerbs and water in between stay. `?greenCracks=0`.
+  What lies in the slit is measured from the strip, not from the lower side: on a slope the first version closed only half of it.
+- **The Funenpark path is really that ragged.** It is laid in five-sided concrete tiles of 0.63 m² in three greys, level with the grass, and its edge is the
+  edge of the tiles (panorama TMX7316010203-001908_pano_0000_003258). Our square tiles and a 14 cm rim made the true outline look torn. `pentagonScan.ts`
+  draws the pattern (eight positions on a lattice of 2.42 m; computed, no download); `scripts/street-life/lay-pentagons.ts` lays it on the park's 30 paths:
+  run it after any build of paving-v1. Of 131,449 footpaths in the city 254 have a toothed outline; the 74 that lie in grass away from a street are
+  now level with it (`toothed` in `roadVerges.ts`).
+- **A bridge took the bricks of the street below.** Paving looks were found by position alone, so a bridge over a parking bay with known bricks was drawn in those.
+  `crossingLevel` (paving/applyLooks.ts) reads off the triangles which of the two lies above. At least 7,300 m² of street at 99 spots, counted in the 54 squares measured, the likeliest among them.
+- **Left:** at Tussen de Bogen the pavement beside the ramp is still a heap where a wall stands (TODO).
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut
