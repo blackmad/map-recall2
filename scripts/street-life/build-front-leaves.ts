@@ -5,7 +5,7 @@
 // Kept: what plant-model.py is sure enough is a plant. Left out besides: what only hangs in the air under a street tree,
 // moss at the foot of a wall, and what a plant read by eye already stands for. A plant in front of a door the game
 // draws moves beside it, and what still covers the door goes.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { decodeGreens, type GreenTile } from '../../src/canalRecall/frontGreens/extract.ts';
 import { CELL_M } from '../../src/canalRecall/frontGreens/frontMask.ts';
@@ -13,6 +13,7 @@ import { encodeFronts, grounded, leafTone, tuftsOf, type Tuft } from '../../src/
 import { GREEN_SHADE } from '../../src/canalRecall/frontGreens/models.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import type { FrontMasks } from './read-fronts.ts';
+import { writeTiles } from './write-tiles.js';
 
 type P2 = readonly [number, number];
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/front-leaves-v1';
@@ -70,10 +71,7 @@ for (const f of readdirSync(READ).filter(n => n.endsWith('.json') && existsSync(
     if (tufts.length) fronts.push({ a, b, tufts });
   }
 }
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
-mkdirSync(OUT, { recursive: true });
-let bytes = 0; const tiles = encodeFronts(fronts);
-for (const [k, t] of tiles) { const s = JSON.stringify(t); bytes += s.length; writeFileSync(`${OUT}/${k}.json`, s); }
-writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 1, tiles: [...tiles.keys()].sort(), attribution: 'Read from panorama images © Gemeente Amsterdam' })}\n`);
+const tiles = encodeFronts(fronts);
+const bytes = writeTiles(OUT, tiles, { attribution: 'Read from panorama images © Gemeente Amsterdam' });
 if (LIST) writeFileSync('artifacts/street-life/front-leaves-list.json', JSON.stringify(list));
 console.log(count, { fronts: fronts.length, tufts: fronts.reduce((n, f) => n + f.tufts.length, 0), tiles: tiles.size, KB: Math.round(bytes / 1024) });
