@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, ringAreaM2, shedHeightM, shedWallHex, streetWithin, shedEavesEnabled } from './gardenSheds.ts';
+import { SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, isStreetShed, ringAreaM2, shedHeightM, shedWallHex, streetWithin, shedEavesEnabled } from './gardenSheds.ts';
 import { SegmentGrid } from './streetFronts.ts';
 import { ORIGIN, buildFeatureChunk, meshBuildingFor, type Feature } from './threeBuildingFeatures.ts';
 
@@ -80,4 +80,21 @@ test('shedEaves (feedback a31904f5, stair tower 0363100012218959): a tall small 
   assert.equal(shedEavesEnabled(null, null), true, 'default on');
   assert.equal(shedEavesEnabled('?shedEaves=0', null), false);
   assert.equal(shedEavesEnabled(null, '0'), false);
+});
+
+test('a shed on a street takes the brick of the house it stands free of, one with none near a weathered colour', () => {
+  const guess = { height: 2.7, sideColour: '#2f6b4a', wallAppearanceStyleSource: 'citywide-identity-palette-v3-not-measured' };
+  const house = feature('house', box(0, 14, 6, 9), { height: 8, sideColour: '#8a4b3a', facade: 'postwar-priorBrickRed', facadeStyle: 'postwar', constructionYear: 1978 });
+  const shed = feature('shed', box(0, 3, 3, 3), guess), lone = feature('lone', box(70, 3, 3, 3), guess);
+  assert.equal(isGardenShed(shed, street, ORIGIN), false, 'on a street: not a garden shed');
+  assert.equal(isStreetShed(shed, street), true);
+  assert.equal(isStreetShed(feature('kiosk', box(0, 3, 3, 3), { ...guess, shopKind: 'kiosk' }), street), false);
+  assert.equal(isStreetShed(feature('read', box(0, 3, 3, 3), { height: 2.7, sideColour: '#2f6b4a' }), street), false, 'a measured wall stays');
+  assert.equal(isStreetShed(feature('era', box(0, 3, 3, 3), { ...guess, facade: 'postwar-priorBrickRed', facadeStyle: 'postwar' }), street), true, 'a facade guessed from the year is no reading');
+  assert.equal(isStreetShed(feature('tall', box(0, 3, 3, 3), { ...guess, height: 6 }), street), false);
+  const chunk = buildFeatureChunk([house, shed, lone], 'photo', 'walls', Float32Array.from([-100, 0, 100, 0]));
+  const hexes = (id: string) => new Set(chunk.ranges.filter(r => r.id === id).flatMap(r => Array.from({ length: r.count }, (_, i) => Array.from(chunk.tints.slice((r.start + i) * 4, (r.start + i) * 4 + 3)).join())));
+  const own = hexes('house');
+  assert.ok([...hexes('shed')].some(h => own.has(h)), 'the house\'s wall');
+  assert.ok(![...hexes('lone')].some(h => own.has(h)), 'too far from it');
 });

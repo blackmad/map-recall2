@@ -193,7 +193,7 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
@@ -219,7 +219,7 @@ export const REST_CHECKS = [
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
-  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */

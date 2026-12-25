@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCanvas } from '@napi-rs/canvas';
-import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
+import { BAY_ENTRIES, BAY_STYLES, bayVariant } from '../bayLook.js';
 import { bayTextures, releaseBayTextures, SHOP_KINDS } from '../bayTextures.js';
 import { BAY_PX } from '../bayTextures.js';
 import { MUNTIN, WINDOW_TABLE_MAX, WINDOW_TABLE_WIDTH, calmInk, canvasWindows, lookWindowLayers, windowTableData } from './windowTable.js';
@@ -121,8 +121,8 @@ test('calm lift matches the atlas pass: dark ink lifts, pale stays', () => {
 });
 
 test('the 1962-type modern punched cells: rect windows with the cross muntin', () => {
-  const modern = BAY_ENTRIES.find(e => e.archetype === 'modern' && e.kind === 'upper' && bayVariant(e).family === 'punched' && !bayVariant(e).sash)!;
-  const w = canvasWindows(bayVariant(modern)).windows;
+  // The listed preset: with `?postwarWindows` on (the default) its cell paints a post-war window instead.
+  const w = canvasWindows({ archetype: 'modern', kind: 'upper', ...BAY_STYLES.modern[4] }).windows;
   assert.ok(w.length >= 1);
   assert.equal(w[0].muntin, MUNTIN.cross);
 });

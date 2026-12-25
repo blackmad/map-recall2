@@ -1,7 +1,7 @@
 {
- "uitdammerdijk": {"at": [52.38309, 5.0088, 63], "pct": 2.81},
- "golfbaanpad": {"at": [52.28129, 4.95413, 314], "pct": 0.33},
- "e-goli-park": {"at": [52.32377, 4.96054, 241], "pct": 0.01},
- "buikslotermeerdijk": {"at": [52.40903, 4.94619, 18], "pct": 0.03},
- "erasmusgracht": {"at": [52.37512, 4.84325, 284], "pct": 0.15}
+ "uitdammerdijk": {"at":[52.38309,5.0088,63],"pct":0},
+ "golfbaanpad": {"at":[52.28129,4.95413,314],"pct":0},
+ "e-goli-park": {"at":[52.32377,4.96054,241],"pct":0},
+ "buikslotermeerdijk": {"at":[52.40903,4.94619,18],"pct":0.03},
+ "erasmusgracht": {"at":[52.37512,4.84325,284],"pct":0}
 }
