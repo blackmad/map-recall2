@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Windows on the walls that waited for measured places (2026-12-25)
+
+- 27 landmarks, 14 large ordinary buildings and 5 shop blocks had walls whose windows were read from photos on 23 December but could only be placed once `at` (measured centres) and
+  `setInOnly` were in `wall-windows.ts`. All of them are cut into the wall. `check:blank-walls`: 529 to 520 models with debt.
+- Not placed, because the wall in the model is not the wall in the photo (uneven, a porch in front, or it ends inside the window): De Nieuwe Liefde, Fire station Victor, Sportstraat 1,
+  Engelsesteeg 165098, Weesperstraat 100 and Cornelis Schuytstraat 8-16. They need their builder changed, not another windows file.
+- A landmark that main redraws keeps far-away records in `signature-landmarks.json`; after a merge take main's rows there too, `modelLods.json` is only its copy.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end

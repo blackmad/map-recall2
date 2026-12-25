@@ -1123,7 +1123,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
   colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
   Which flat has balconies is still drawn by share, except on the 100 or so fronts read by eye: reading them per building from photos is the next real gain.
-- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 2,549 plain walls on custom models are not yet compared with a photo. Next: the
+- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 1,895 plain walls on 520 custom models are not yet compared with a photo (25 Dec). Six buildings need their builder changed first (HISTORY 2026-12-25). Next: the
   large ordinary buildings left in `held-installs.json` (halls and car parks need their own wall type, not the window grid); polderweg-3's openings
   land out of sight; pand-137174's tower has no intent. pand-094874 (De Boelelaan, 52.3343, 4.8838) looks demolished on the 2025 photos.
   Shop-street blocks that wait for the install gate, all on older faults: utrechtse-48-76 (black brick over roof tile on the gables of 169207 and
