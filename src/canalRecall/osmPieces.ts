@@ -37,6 +37,8 @@ export interface PieceInput {
   host: PieceHost | null;
   /** The underside of a raised part over or within CARRIES_WITHIN_M of a column. */
   raisedM: number | null;
+  /** The lowest raised part right over a column, for one that stands against a building: it ends there. */
+  overM?: number | null;
   /** Drawn from its storeys alone (3 m each, no stated height), nothing else mapped on or over it: that height. */
   storeysM?: number | null;
   /** Share of the outline covered by other mapped outlines inside it. */
@@ -58,6 +60,8 @@ export function settlePiece(p: PieceInput): PieceFix | null {
   }
   if (!osmHeightGuessed(p.tags) || isRoof(p.tags) || p.partsShare >= DRAWN_BY_PARTS) return null;
   if (p.areaM2 < COLUMN_M2 && !p.host) return p.raisedM ? { height: r2(p.raisedM), heightSource: 'osm-column' } : { drop: 'loose column' };
+  // Eleven columns ran up their building's whole front, 28 m through a canopy at 4 m (Overhoeks, 2026-12-25).
+  if (p.areaM2 < COLUMN_M2 && p.host && p.overM && p.overM < p.host.height) return { height: r2(p.overM), heightSource: 'osm-column' };
   const own = p.areaM2 < COLUMN_M2 ? null : chooseGuessedHeight({ tags: p.tags, built: p.built, areaM2: p.areaM2, ahn4: p.ahn4, ahn5: null, ahn5Year: 2023 });
   const measured: PieceFix | null = own
     ? { height: own.height, heightSource: own.source === 'low' ? 'ahn-low' : 'ahn-dsm-p70', ...(own.eaves ? { eaves: own.eaves } : {}), ...(own.ridge ? { ridge: own.ridge } : {}) }

@@ -124,8 +124,9 @@ async function survey(): Promise<void> {
     const row: Row = {};
     if (guessed(o) || byStoreys.has(o.id) || t.building === 'lock_wall') {
       const raised = o.m2 < COLUMN_M2 ? by.filter(n => Number(n.f.properties.minHeight) >= 2 && gap(o, n) <= CARRIES_WITHIN_M).map(n => Number(n.f.properties.minHeight)) : [];
+      const over = o.m2 < COLUMN_M2 ? by.filter(n => Number(n.f.properties.minHeight) >= 2 && holds(n, o.mid)).map(n => Number(n.f.properties.minHeight)) : [];
       const inside = o.m2 < COLUMN_M2 ? 0 : by.filter(n => n.m2 < o.m2 && holds(o, n.mid)).reduce((s, n) => s + n.m2, 0) / o.m2;
-      const fix = settlePiece({ tags: t, areaM2: o.m2, built: facts.get(o.id)?.built ?? Number.NaN, ahn4: facts.get(o.id)?.ahn4 ?? null, bag3d: facts.get(o.id)?.bag3d ?? null, host: host ? { id: host.id, height: settledTop(host) } : null, storeysM: byStoreys.get(o.id) ?? null, raisedM: raised.length ? Math.min(...raised) : null, partsShare: inside });
+      const fix = settlePiece({ tags: t, areaM2: o.m2, built: facts.get(o.id)?.built ?? Number.NaN, ahn4: facts.get(o.id)?.ahn4 ?? null, bag3d: facts.get(o.id)?.bag3d ?? null, host: host ? { id: host.id, height: settledTop(host) } : null, storeysM: byStoreys.get(o.id) ?? null, overM: over.length ? Math.min(...over) : null, raisedM: raised.length ? Math.min(...raised) : null, partsShare: inside });
       if (fix) Object.assign(row, fix);
       const kind = byStoreys.has(o.id) ? (fix ? 'storeys too low' : 'storeys fit') : !fix ? 'kept at 9 m' : 'drop' in fix ? fix.drop : `${fix.heightSource}${fix.minHeight ? ', raised' : ''}`;
       tally[kind] = (tally[kind] ?? 0) + 1;

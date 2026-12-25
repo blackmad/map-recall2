@@ -23,6 +23,8 @@ test('lock walls and columns with nothing on them are no buildings; a column und
   assert.deepEqual(settlePiece(piece({ tags: { building: 'lock_wall' }, ahn4: roof(1) })), { drop: 'lock wall' });
   assert.deepEqual(settlePiece(piece({ areaM2: 0.3 })), { drop: 'loose column' });
   assert.deepEqual(settlePiece(piece({ areaM2: 0.3, raisedM: 4 })), { height: 4, heightSource: 'osm-column' });
+  // Against a building it ends under the canopy over it, not at the building's roof (w1204842016: 28 m through one at 4 m).
+  assert.deepEqual(settlePiece(piece({ areaM2: 0.5, host: { id: 'w1', height: 28.1 }, raisedM: 4, overM: 4 })), { height: 4, heightSource: 'osm-column' });
 });
 test('a stated height, a roof and an outline drawn by its parts are left alone; so is a building nobody measured', () => {
   for (const over of [{ tags: { building: 'yes', height: '9' } }, { tags: { building: 'roof' } }, { partsShare: 0.8 }]) assert.equal(settlePiece(piece({ ahn4: roof(20), ...over })), null);
