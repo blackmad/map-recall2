@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: No more walls under the motorways where two pieces of a deck meet
+
+- **Repairs PR 689.** Its long decks are kept in pieces of about 95 to 120 m. Exactly on the line between two pieces, neither had the
+  point: the level fell to the ground there, and a corner of the deck top on that line was drawn 10 m down. A thin wall hung across the
+  underside of the road at the joint (Basisweg, 52.391846, 4.818400; the A10 at the Diemerzeedijk).
+- A piece's held end now has its own line, and a little beside it where two pieces meet at a bend (`surface.ts` `onHeldEnd`).
+- `check:deck-joints`, in the gate, reads the level across every joint: 172 of 172 dropped before, none may now.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end

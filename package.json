@@ -719,6 +719,7 @@
     "audit:window-grid": "node --import tsx scripts/landmarks/window-grid-audit.ts",
     "check:window-stickers": "node --import tsx scripts/landmarks/check-window-stickers.ts",
     "check:deck-cliffs": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-cliffs.ts",
+    "check:deck-joints": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-joints.ts",
     "check:stack-ends": "node --max-old-space-size=9000 --import tsx scripts/own-ground/check-stack-ends.ts",
     "stage:stack-decks": "node --import tsx scripts/own-ground/stage-stack-decks.ts",
     "stage:stack-floors": "node --import tsx scripts/own-ground/stage-stack-floors.ts",
