@@ -6925,7 +6925,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'door', measured: '#2b3030', why: 'church doors'},
   },
   'haarlemmerweg-63-89': {
-    brick: {slot: 'brick', measured: '#94826c', why: 'buff brick'},
+    brick: {slot: 'brick', measured: '#8b8176', why: 'buff brick'},
     pink: {slot: 'paint', measured: '#cfccc2', why: 'white panels of the top storeys'},
     white: {slot: 'paint', measured: '#ecebe5', why: 'window frames'},
     glass: {slot: 'glass', why: 'window glass'},

@@ -20415,15 +20415,15 @@
   }
  },
  "haarlemmerweg-63-89": {
-  "sourceHash": "fdef16095cf05ab3",
+  "sourceHash": "2f6151896089d9c3",
   "buildVersion": 3,
   "bytes": 165940,
   "triangles": 10036,
   "far": true,
   "lod2": {
-   "sourceHash": "fdef16095cf05ab3",
+   "sourceHash": "2f6151896089d9c3",
    "buildVersion": 6,
-   "bytes": 31684,
+   "bytes": 31688,
    "triangles": 1491
   }
  },
