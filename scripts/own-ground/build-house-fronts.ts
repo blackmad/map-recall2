@@ -37,7 +37,7 @@ const all = buildings.reduce((m, b) => [Math.min(m[0], b.bb[0]), Math.min(m[1], 
 
 import { SegmentGrid, streetDistance, streetSegments } from '../../src/canalRecall/streetFronts.ts';
 import { HOUSE_FRONTS_FILE } from '../../src/canalRecall/houseFronts.ts';
-import { frontPointsOf, shopFrontBase } from '../../src/canalRecall/ownGround/shopBase.ts';
+import { frontPointsOf, shopFrontBase, YARD_BURY_M } from '../../src/canalRecall/ownGround/shopBase.ts';
 const shops = JSON.parse(readFileSync(join(ROOT, 'shop-templates.json'), 'utf8')) as any;
 const routing = JSON.parse(readFileSync(join(ROOT, 'streets-routing.json'), 'utf8')) as any; const ways = (Array.isArray(routing) ? routing : routing.streets ?? routing.ways) as any[];
 const O = { lng: 4.9, lat: 52.37 }, raw = streetSegments(ways.flatMap(w => (w.paths ?? (w.path ? [w.path] : [])).map((p: any) => ({ highway: w.highway, points: p.map(([la, ln]: number[]) => [ln, la]) }))), O);
@@ -66,7 +66,7 @@ for (const [bi, b] of buildings.entries()) {
   });
   if (!fronts.length) continue;
   n++;
-  const base = frontBase(b.ring, g).base, drop = base - shopFrontBase(b.ring, fronts.map(f => f.p), base, g);
+  const base = frontBase(b.ring, g).base, drop = base - shopFrontBase(b.ring, fronts.map(f => f.p), base, g, YARD_BURY_M);
   if (drop > DROP_MIN_M) rows.push({ id: b.id, drop, at: fronts.flatMap(f => fromLocal(f.p[0], f.p[1]).map(v => +v.toFixed(6))) });
 }
 console.log(shopN, 'shops; set down more than 0.15 m:', shopDown);

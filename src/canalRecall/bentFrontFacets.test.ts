@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, stripsBesideParty, windowlessFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -93,6 +93,22 @@ test('the shell spreads whole cells over a curve instead of one squeezed cell pe
   assert.equal(shellCurveCells(lens, 2, new Set()).size, 0);
 });
 
+test('flattenRecesses: a short piece a hand behind a level front is one flat wall (Nieuwezijds Voorburgwal, note f46f3753)', () => {
+  // 0.9 m, 13 cm back, 1.1 m, out again, 7.2 m; the front faces +y
+  const front = (depth: number, middle = 1.1, end = 0) => {
+    const pts = [[0, end], [0.9, end], [0.9, -depth], [0.9 + middle, -depth], [0.9 + middle, 0], [9.2, 0]];
+    return pts.slice(1).map(([x1, y1], k) => { const [x0, y0] = pts[k], len = Math.hypot(x1 - x0, y1 - y0); return [{ e: { x0, y0, x1, y1, len, nx: -(y1 - y0) / len, ny: (x1 - x0) / len } }]; });
+  };
+  const cos = Math.cos(25 * Math.PI / 180), flat = flattenRecesses(front(0.13), cos);
+  assert.equal(flat.length, 1);
+  assert.deepEqual([flat[0].length, flat[0][0].e.x0, flat[0][0].e.x1, flat[0][0].e.len], [1, 0, 9.2, 9.2]);
+  assert.equal(flattenRecesses(front(0.13), cos, e => e.len > 7).length, 5, 'a wall a neighbour cuts stays');
+  assert.equal(flattenRecesses(front(0.4), cos).length, 5, 'a deep recess stays');
+  assert.equal(flattenRecesses(front(-0.13), cos).length, 5, 'a piece that stands out stays');
+  assert.equal(flattenRecesses(front(0.13, 2.4), cos).length, 5, 'a piece that holds its own window stays');
+  assert.equal(flattenRecesses(front(0.13, 1.1, -0.2), cos).length, 5, 'a step at the end of the front stays');
+});
+
 // Ride note 2ff4eeb2 (2026-12-22, Damrak): a flat front traced in pieces drew an empty column on its short piece.
 test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer does not join it', () => {
   const row = { axes: [0.5], width: 0.5, sill: 0.2, head: 0.9 } as unknown as Parameters<typeof straightPieces>[2];
@@ -100,6 +116,17 @@ test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [8.1, 0.04]]), 2, row)], [0, 1]);
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [7.8, 0.8]]), 2, row)], []);
   assert.equal(straightPieces(wall([[0, 0], [7, 0]]), 2, row).size, 0, 'one piece is judged by straightPieces, windowlessFacet');
+});
+
+// Ride note 0c70aa89 (Lauriergracht): a house 1.1 m forward of its neighbour showed half a window on that strip.
+test('stripsBesideParty: the narrow strip beside a covered party wall is bare; beside an open wall it is not', () => {
+  const row = { axes: [0.5], width: 0.5, sill: 0.2, head: 0.9 } as unknown as Parameters<typeof stripsBesideParty>[2];
+  const wall = (pts: [number, number][]) => pts.slice(1).map(([x1, y1], i) => ({ x0: pts[i][0], y0: pts[i][1], x1, y1, len: Math.hypot(x1 - pts[i][0], y1 - pts[i][1]) }));
+  const strip = wall([[0, 0], [4.5, 0], [5.6, 0.02]]);
+  assert.deepEqual([...stripsBesideParty(strip, 2.8, row, k => k === 0)], [1]);
+  assert.deepEqual([...stripsBesideParty(strip, 2.8, row, () => false)], [], 'no neighbour: straightPieces decides');
+  assert.deepEqual([...stripsBesideParty(wall([[0, 0], [4.5, 0], [5.3, 0.8]]), 2.8, row, k => k === 0)], [], 'a corner is not a strip');
+  assert.deepEqual([...stripsBesideParty(wall([[0, 0], [4.5, 0], [9, 0]]), 2.8, row, k => k === 0)], [], 'room for a window');
 });
 
 test('a window band is cut by a narrow facet, never blanked', () => {

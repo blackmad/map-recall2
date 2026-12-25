@@ -1,252 +1,109 @@
+/**
+ * REVALEILAND, the block between the Revaleiland and Memeleiland streets (BAG pand 0363100012253889, 2023, 110 homes), redone 2026-12-23
+ * (it was an old 3DBAG shell with patches). Grey-brown brick round a raised court: two rounded corners of curved brick parapets on
+ * concrete columns, a quay front of proud bays with recessed brick balconies over a concrete colonnade, a street front with an open
+ * gallery between concrete fins, a green-side front with long steel balconies, a side front in a concrete grid, and open balconies
+ * hung on two sharp corners. Read off straightened Gemeente Amsterdam panoramas (2024-2025, CC BY 4.0), heights 3DBAG (CC BY 4.0).
+ */
 import type {BuildingTools} from './cultural-builders';
-import {addShell, type Surface} from './worship-shell';
-import {ledgeStrip, roofHeightAt, slab, type Frame} from './nearbar-kit';
-import {balcony, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
+import {strut, type P2} from './modern-front-kit';
+import {beginParts, box, buildMass, endParts, front, grid, placer, prow, rail, slice, storeys, type Design, type Item, type MassWall} from './newbuild-kit';
 import source from './revaleiland-121-footprints.json';
 
-/**
- * REVALEILAND 121-286 (Houthavens; BAG pand 0363100012253889, 2023): a perimeter housing block whose 83 m south-east quay
- * wall is three fronts in one buff brick family, and whose north-east wall is a grey brick gallery block between two
- * punched towers (lane hand-blocks-b-20261121; the triage routed it to hand because one wall carries three window systems).
- * Massing: the 3DBAG LoD2.2 shell (revaleiland-121-footprints.json, bag-shell-prepare.ts); every vertical rectangular wall
- * is rebuilt as a holed face (modern-front-kit.ts), the rest of the shell drawn as it is. Fronts are measured off the
- * rectified Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-2025 (the brief's own 2016-2021 crops show the building
- * site): each front below is the crop's wall line in native metres (x east, z south from the BAG ring's vertex average),
- * `s` metres along it from the viewer's left, heights over the 3DBAG ground read from the crop's street line:
- *  - SE quay (2025_09_29_07_54_42_00066 2025-09-29, 82.7 m at 34.6 px/m; segments _00060.._00074): the banded west block
- *    (s 0-19.3: framed window groups of a slatted dark-brick panel beside a window, between proud brick bands), the bay
- *    front (s 19.3-63.4: six proud buff bays with one window per storey, recesses between them with cantilevered
- *    brick-parapet balconies, a pale-columned shop colonnade under it), and the taller pinkish east block (s 63.4-80.3:
- *    small punched windows, a balcony stack, a covered gateway in the ground storey);
- *  - NE (recording_2024-10-16_06-25-31_02863/02868/02872, 59 m at 50 px/m): two grey brick towers with punched windows
- *    either side of a three-storey grey brick base under two open gallery storeys, pale concrete fins in front.
- * The W and NW walls have no post-completion panorama within reach (the 2016-2020 captures show the site): they and the
- * courtyard faces get an inferred buff window grid.
- */
-type Src = {surfaces: Surface[]; nativeRing: number[][]};
-const src = source as unknown as Src;
+const TOP = 16.8, SET = 13.7, FOOT = 3.3, ST = 3.08;
+const Y = storeys(4.6, 6.3, ST, 3), Y4: [number, number] = [13.95, 15.6], ALL: [number, number][] = [...Y, Y4];
+/** the parapet bands of the balcony stacks, from the first floor up */
+const BANDS: [number, number][] = [[3.3, 4.85], [6.4, 7.93], [9.5, 11.01], [12.55, 14.1], [15.65, TOP]];
+const dist = (a: P2, z: P2) => Math.hypot(z[0] - a[0], z[1] - a[1]);
+const on = (a: P2, z: P2, t: number, o = 0): P2 => { const L = dist(a, z), u: P2 = [(z[0] - a[0]) / L, (z[1] - a[1]) / L]; return [a[0] + u[0] * t - u[1] * o, a[1] + u[1] * t + u[0] * o]; };
+const D = (items: Item[], more: Partial<Design> = {}): Design => ({wall: 'brick', floors: [0, 4], cols: [], frame: 'frame', railC: 'green', door: 'dark', gate: 'bronze', edge: 0.09, items, ...more});
+const win = (ts: number[], w: number, ys: [number, number][], cols = 1): Item[] => grid(ts.map(t => [t, w]), ys, {cols});
+/** the narrow windows with a dark strip under them */
+const slits = (ts: number[], ys: [number, number][]): Item[] => ts.flatMap(t => ys.map(([a, z]): Item => ({t, w: 0.9, y: [a - 0.3, z], bars: [0.17]})));
+const glazed = (piers: number[]): Item[] => piers.slice(1).map((p, k): Item => ({t: (p + piers[k]) / 2, w: p - piers[k] - 0.5, y: [0.1, 3], cols: Math.max(2, Math.round((p - piers[k]) / 1.1)), bars: [0.78], frame: 'bronze', ...(k % 4 === 2 ? {c: 'dark', kind: 'door'} as const : {})}));
+const pierBoxes = (piers: number[]): NonNullable<Design['boxes']> => [...piers.map(p => [p - 0.24, p + 0.24, 0, 3.2, 0.12, 'concrete'] as [number, number, number, number, number, 'concrete']), [piers[0] - 0.2, piers[piers.length - 1] + 0.24, 3.2, 3.55, 0.16, 'concrete']];
 
-// palette names; materialOverrides in the spec give the measured colours
-const BUFF: Col = 'brick', BUFF_A: Col = 'sandstone', PINK: Col = 'red', GREY: Col = 'greyBrick', STONE: Col = 'stone';
-const CONC: Col = 'concrete', DARK: Col = 'dark', PANEL: Col = 'ochre', DARKBRICK: Col = 'bronze';
+const E: P2 = [-266.24, -37.36], N: P2 = [-304.35, 7.61], W0: P2 = [-347.27, -28.81], W1: P2 = [-348.71, -33.26], S0: P2 = [-332.35, -89.38], S1: P2 = [-328.6, -90.46];
+const NWC: P2[] = [[-347.75, -29.35], [-348.75, -31.9]], SWC: P2[] = [[-332, -90.1], [-331.1, -90.87], [-329.6, -91]];
+const cN: P2 = [-308, -17], cW: P2 = [-334, -36.5], cS: P2 = [-324.5, -67.5], cE: P2 = [-287, -40];
 
-type P2 = [number, number];
-type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts};
-type Seg = {s: [number, number]; bands: [number, Col][]; wins: Win[]};
-type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: BuildingTools, F: FR) => void};
+// the quay front, t from the rounded corner
+const PIERS = [6.2, 10.3, 14.5, 18.8, 23.2, 27.3, 31, 34.6, 39.2, 42.5, 46.4, 50.1, 53.9, 57.9, 62, 65.4];
+const GAPS: [number, number][] = [[23.2, 27.3], [31.8, 34.3], [39.9, 41.9], [46, 50], [55, 57.9], [62.8, 65.7]], BAYS: [number, number][] = [[18.4, 23.2], [27.3, 31.8], [34.3, 39.9], [41.9, 46], [50, 55], [57.9, 62.8]];
+const ENDS = [67.3, 69.3, 71.8, 74.4, 76.4];
+const SE = D([...grid([[6, 4.2], [12.9, 4.2]], Y, {cols: 4}), ...grid([[9.7, 1.9], [16.7, 2.4]], Y, {cols: 2}), ...grid([[21.1, 1.6], [29.2, 2.1], [37.2, 2.3], [44.4, 2.1], [52.5, 1.6], [60.2, 2.1]], Y.map(([a, z]) => [a - 0.25, z]), {cols: 2, bars: [0.14]}),
+  ...GAPS.flatMap(([a, z]) => BANDS.slice(0, 3).map(([, y], k): Item => ({t: (a + z) / 2, w: z - a - 0.06, y: [y, BANDS[k + 1][0] + 0.12], kind: 'loggia', deep: 1.9, c: 'brick', rail: 'none'}))),
+  ...slits(ENDS, Y), ...grid([[80, 2.9]], BANDS.slice(0, 3).map(([, y], k) => [y + 0.03, BANDS[k + 1][0] - 0.03]), {cols: 3}), {t: 4.1, w: 3.2, y: [0.1, 3], cols: 3, bars: [0.78], frame: 'bronze'}, ...glazed(PIERS),
+  {t: 67.4, w: 2.8, y: [0.05, 3], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 71.2, w: 3.1, y: [0.05, 2.9], kind: 'gate'}, {t: 75.8, w: 1.1, y: [0.4, 2.2]}, {t: 79.9, w: 2.4, y: [0.05, 2.9], kind: 'door', c: 'glass', frame: 'bronze'}], {boxes: pierBoxes([2.2, ...PIERS])});
+// the street front, t from the east corner
+const HIGH = [2.1, 4, 8, 9.9, 11.9, 54.8, 56.8], FINS = [18.6, 22.5, 26.4, 30.3, 34.3, 38.2, 42.1, 46.1];
+const NE = D([...slits(HIGH, Y.slice(1)), ...win([...HIGH, 13.9, 15.8, 17.7, 19.7, 21.5, 23.6, 25.6, 27.5, 29.4, 31.5, 33.4, 35.2, 37.2, 39.2, 41.2, 43.1, 45, 47, 49, 50.9], 0.9, [Y[0]]),
+  ...[[7.93, 9.7], [11.01, 12.8]].map(([a, z]): Item => ({t: 32.4, w: 34.2, y: [a, z], kind: 'loggia', deep: 1.8, c: 'brick', rail: 'none', cols: 18})),
+  {t: 5, w: 2, y: [0.95, 3.1], cols: 2, frame: 'bronze'}, {t: 8.8, w: 1.8, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 13, w: 1.8, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 16.7, w: 2.3, y: [0.95, 3.1], cols: 2, frame: 'bronze'}, {t: 20.6, w: 2, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'},
+  {t: 24.7, w: 3.4, y: [0.05, 3.1], kind: 'gate', depth: 0.6}, {t: 28.9, w: 1.3, y: [0.05, 3.1], kind: 'gate'}, {t: 32, w: 1.8, y: [0.95, 3.1], cols: 2, frame: 'bronze'}, {t: 36, w: 2.6, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 39.8, w: 1.7, y: [0.95, 3.1], cols: 2, frame: 'bronze'}, {t: 41.7, w: 1, y: [0.95, 3.1], frame: 'bronze'}, {t: 44.4, w: 1.6, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 49.9, w: 2.4, y: [0.05, 3.1], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 55.7, w: 2, y: [0.95, 3.1], cols: 2, frame: 'bronze'}]);
+// the green side, t from the north corner
+const NWT = [...Array.from({length: 23}, (_, k) => 6.6 + 2 * k)], RUNS: [number, number][] = [[5.3, 7.36], [7.84, 15.36], [15.84, 23.36], [23.84, 31.36], [31.84, 39.36], [39.84, 47.36]];
+const NW = D([...win(NWT, 0.95, Y.map(([a, z]) => [a - 0.85, z])), ...grid([[2.6, 3.6]], BANDS.slice(0, 3).map(([, y], k) => [y + 0.03, BANDS[k + 1][0] - 0.03]), {cols: 3}), {t: 1.9, w: 1.9, y: [0.05, 2.95], kind: 'door', c: 'glass', frame: 'bronze'}, {t: 5.8, w: 1.9, y: [0.1, 2.95], cols: 2, frame: 'bronze'},
+  ...[8.8, 16.8, 24.8, 32.8, 40.8].map((t): Item => ({t, w: 1.3, y: [0.05, 2.95], kind: 'door', c: 'glass', frame: 'bronze'})), ...[13, 21, 29, 37, 45].map((t): Item => ({t, w: 2.3, y: [0.1, 2.95], cols: 2, frame: 'bronze'})), {t: 49.6, w: 2.2, y: [0.1, 2.95], cols: 2, frame: 'bronze'}]);
+// the side street, t from the north-west corner: the concrete grid, then wide windows
+const CELL = 2.64, G0 = 8.9, CELLS = 11, WP = [...Array.from({length: 12}, (_, k) => G0 + CELL * k), 40.6, 47.8, 55];
+const WEST = D([...Array.from({length: CELLS}, (_, k) => G0 + CELL * (k + 0.5)).flatMap(t => win([t], 1.25, Y.map(([a, z]) => [a - 0.05, z]), 1)), ...grid([[6.6, 2.2]], Y, {cols: 2}), ...grid([[42.4, 2.1], [45.6, 2.8], [49.6, 2.9], [53, 2.7]], Y, {cols: 3}),
+  {t: 6.7, w: 3.2, y: [0.1, 3], cols: 3, frame: 'bronze'}, ...glazed(WP)], {boxes: pierBoxes(WP)});
 
-const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
-const shop = (s: number, w: number, y: [number, number] = [0.1, 3.2]): Win => ({s, w, y, o: {depth: 0.45, cols: Math.max(1, Math.round(w / 1.5)), frame: DARK, edge: 0.07}});
-const door = (s: number, w: number, back: Col, h = 2.5): Win => ({s, w, y: [0.05, h], o: {depth: 0.3, back, frame: 'frame'}});
-
-// ---- SE quay wall (w01-140, 2025-09-29) -------------------------------------------------------------------------------
-const A_ROWS: [number, number][] = [[4.75, 6.4], [7.85, 9.5], [10.9, 12.5], [13.9, 15.5]];
-const B_ROWS: [number, number][] = [[4.9, 6.4], [7.9, 9.45], [10.9, 12.4]];
-const C_ROWS: [number, number][] = [[5.2, 6.5], [8.3, 9.6], [11.5, 12.8], [14.5, 15.8]];
-const BAYS = [19.3, 27.0, 34.7, 42.5, 50.4, 58.4];          // proud bays 4.8 m wide; recesses between
-const RECESS: [number, number][] = [[24.1, 27.0], [31.8, 34.7], [39.5, 42.5], [47.3, 50.4], [55.2, 58.4]];
-const COLS = [21.3, 24.4, 27.9, 31.8, 35.3, 39.2, 43.0, 46.9, 50.7, 54.6, 58.4, 62.3, 65.5];
-const SLABS = [3.6, 6.8, 10.0];
-/** One framed window group of the banded block: a dark slatted brick panel beside a two-light window. */
-const group = (c: number, w: number): Win[] => A_ROWS.flatMap(y => [
-  {s: c - w / 2 + w * 0.19, w: w * 0.38 - 0.08, y, o: {depth: 0.12, back: PANEL, edge: 0}},
-  {s: c + w * 0.19, w: w * 0.62 - 0.08, y, o: {depth: 0.2, cols: 2}},
-]);
-const SE: Front = {
-  tag: 'w01-140', a: [-13.85, 53.71], b: [49.55, 0.64], n: [0.6419, 0.7668],
-  segs: [
-    {s: [0, 19.3], bands: [[99, BUFF_A]], wins: [
-      shop(4.3, 6.4), shop(10.5, 5.0), shop(16.2, 5.6),
-      ...group(2.4, 2.6), ...group(6.3, 3.0), ...group(10.0, 3.0), ...group(14.0, 3.0), ...group(17.5, 3.0),
-    ]},
-    {s: [19.3, 63.4], bands: [[99, BUFF]], wins: [
-      ...COLS.slice(0, -1).map((c, k) => shop((c + COLS[k + 1]) / 2, COLS[k + 1] - c - 0.5)).filter(w => w.s < 63),
-      ...rows(21.75, 1.8, B_ROWS, {cols: 2}),
-      ...BAYS.slice(1).flatMap(t => rows(t + 2.5, 1.8, B_ROWS, {cols: 2})),
-      // the recesses between the bays: shadowed loggia backs with the balcony doors
-      ...RECESS.map(([t0, t1]) => ({s: (t0 + t1) / 2, w: t1 - t0, y: [3.45, 13.0] as [number, number], o: {depth: 0.8, back: DARKBRICK, edge: 0}})),
-    ]},
-    {s: [63.4, 80.3], bands: [[99, PINK]], wins: [
-      door(68.45, 1.7, DARK, 2.6), {s: 73.2, w: 6.2, y: [0.05, 2.8], o: {depth: 2.0, back: DARK, edge: 0}}, door(77.8, 1.6, DARK, 2.6),
-      ...[68.1, 71.9, 73.8, 75.9, 77.8].flatMap(s => rows(s, 1.0, C_ROWS)),
-      ...rows(65.9, 1.8, B_ROWS.map(([y0, y1]) => [y0 - 1.0, y1] as [number, number]), {cols: 2}),
-    ]},
-    {s: [80.3, 82.7], bands: [[99, GREY]], wins: []},
-  ],
-  extra: (b, F) => {
-    // proud brick bands of the banded block, in two pieces (strips stay under 15 m)
-    for (const y of [3.35, 6.6, 9.65, 12.65, 15.6]) for (const [t0, t1] of [[0.4, 9.8], [9.8, 19.2]]) ledgeStrip(b, F.f, (t0 + t1) / 2, y, t1 - t0, 0.28, 0.08, BUFF_A);
-    // the six proud bays: buff boxes 0.35 m out, from the colonnade beam to their crown
-    for (const t of BAYS) {
-      band(b, F, t + 0.05, t + 0.55, 3.45, 14.1, 0.35, BUFF);
-      band(b, F, t + 4.25, t + 4.75, 3.45, 14.1, 0.35, BUFF);
-      band(b, F, t + 0.55, t + 4.25, 13.45, 14.1, 0.35, BUFF, [false, false]);
-    }
-    // cantilevered balconies with solid brick parapets in each recess and at the east block
-    for (const [t0, t1] of RECESS) for (const y of SLABS) balcony(b, F, t0 - 0.3, t1 - t0 + 0.6, 1.5, y, {slab: CONC, parapet: BUFF, railH: 1.1});
-    for (const y of SLABS) balcony(b, F, 63.6, 4.8, 1.5, y, {slab: CONC, parapet: PINK, railH: 1.1});
-    // pale stone colonnade: columns and the beam over the shops
-    for (const c of COLS) slab(b, F.f, c, 0, 0.45, 3.35, 0.35, STONE);
-    for (const [t0, t1] of [[21.0, 31.6], [31.6, 42.2], [42.2, 52.8], [52.8, 63.4]]) slab(b, F.f, (t0 + t1) / 2, 3.2, t1 - t0 - 0.03, 0.25, 0.36, STONE);
-  },
-};
-
-// ---- NE wall (w03-50, 2024-10-16) -------------------------------------------------------------------------------------
-const T_ROWS: [number, number][] = [[4.4, 6.0], [7.7, 9.1], [10.6, 11.9], [13.6, 14.9]];
-const NE: Front = {
-  tag: 'w03-50', a: [49.55, 0.64], b: [11.68, -44.58], n: [0.7666, -0.6421],
-  segs: [
-    {s: [0, 14.7], bands: [[99, GREY]], wins: [
-      ...[2.25, 4.05, 7.9, 9.75, 11.55].flatMap(s => rows(s, 0.9, T_ROWS)),
-      {s: 4.6, w: 1.8, y: [0.9, 3.1], o: {cols: 2}}, {s: 8.55, w: 1.7, y: [0.9, 3.1], o: {cols: 2}},
-    ]},
-    {s: [14.7, 49.6], bands: [[99, GREY]], wins: [
-      ...Array.from({length: 19}, (_, k) => ({s: 15.4 + k * 1.83, w: 0.85, y: [4.4, 6.0] as [number, number]})),
-      // the two open gallery storeys behind the parapets
-      ...[[18.3, 28.7], [28.7, 39.0], [39.0, 49.5]].flatMap(([t0, t1]) => [[7.5, 9.4], [10.5, 12.2]].map(y => ({s: (t0 + t1) / 2, w: t1 - t0 - 0.3, y: y as [number, number], o: {depth: 1.8, back: DARK, edge: 0}}))),
-      door(17.5, 1.8, DARK, 2.7), {s: 25.3, w: 4.0, y: [0.05, 2.9], o: {depth: 2.0, back: DARK, edge: 0}}, door(32.2, 1.8, DARK, 2.7),
-      {s: 35.8, w: 1.9, y: [0.9, 3.0], o: {cols: 2}}, {s: 41.5, w: 1.8, y: [0.9, 3.0], o: {cols: 2}}, door(44.8, 1.2, DARK, 2.7),
-    ]},
-    {s: [49.6, 59.0], bands: [[99, GREY]], wins: [
-      ...[54.85, 56.65].flatMap(s => rows(s, 0.9, T_ROWS)), door(50.0, 2.1, DARK, 2.8), {s: 55.6, w: 1.8, y: [0.9, 3.0], o: {cols: 2}},
-    ]},
-  ],
-  extra: (b, F) => {
-    // pale concrete fins standing in front of the galleries, up past the parapet
-    for (const s of [18.7, 22.7, 26.7, 30.4, 34.2, 37.9, 42.5, 46.3]) slab(b, F.f, s, 6.5, 0.45, 9.0, 1.0, CONC, -0.5);
-  },
-};
-const FRONTS: Front[] = [SE, NE];
-
-// ---- the shell's walls (machinery from valkenburgerstraat-69-builder.ts) --------------------------------------------
-type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean};
-function wallInfo(s: Surface, i: number): WallInfo | null {
-  const r = s.rings[0], ys = r.map(p => p[1]), yt = Math.max(...ys), yb = Math.min(...ys);
-  let nx = 0, nz = 0;
-  for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
-  const nl = Math.hypot(nx, nz);
-  if (nl < 1e-6) return null;
-  let n: P2 = [nx / nl, nz / nl];
-  const cx = r.reduce((a, p) => a + p[0], 0) / r.length, cz = r.reduce((a, p) => a + p[2], 0) / r.length;
-  const front = roofHeightAt(src.surfaces, cx + n[0] * 0.5, cz + n[1] * 0.5) ?? -1, back = roofHeightAt(src.surfaces, cx - n[0] * 0.5, cz - n[1] * 0.5) ?? -1;
-  if (front > back) n = [-n[0], -n[1]];
-  const tangent: P2 = [n[1], -n[0]];
-  const ts = r.map(p => p[0] * tangent[0] + p[2] * tangent[1]), t0 = Math.min(...ts), t1 = Math.max(...ts), len = t1 - t0;
-  const off = cx * n[0] + cz * n[1];
-  const f: Frame = {origin: [tangent[0] * t0 + n[0] * off, tangent[1] * t0 + n[1] * off], tangent, n};
-  let area = 0;
-  for (let k = 0; k < r.length; k++) { const c = (k + 1) % r.length; area += ts[k] * r[c][1] - ts[c] * r[k][1]; }
-  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05)
-    && Math.abs(area / 2) > 0.985 * len * (yt - yb) && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08);
-  return {i, f, len, yb, yt, cx, cz, rect};
-}
-
-/** The front a wall belongs to: facing the same way (within ~14 deg), its plane within 1.2 m of the crop's wall line. */
-function frontOf(w: WallInfo): {F: Front; s0: number} | null {
-  for (const F of FRONTS) {
-    if (w.f.n[0] * F.n[0] + w.f.n[1] * F.n[1] < 0.97) continue;
-    const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
-    const d = (w.cx - F.a[0]) * F.n[0] + (w.cz - F.a[1]) * F.n[1];
-    if (Math.abs(d) > 1.2) continue;
-    const s0 = (w.f.origin[0] - F.a[0]) * u[0] + (w.f.origin[1] - F.a[1]) * u[1];
-    if (s0 + w.len < 0.3 || s0 > L - 0.3) continue;
-    return {F, s0};
-  }
-  return null;
-}
-
-const frOf = (w: WallInfo): FR => ({f: w.f, len: w.len});
-/** Faces of one wall piece (t0..t1) split into colour bands; returns the face covering y. */
-function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): (y: number) => Face {
-  const F = sub(frOf(w), t0, t1 - t0), faces: Face[] = [];
-  let y = w.yb;
-  for (const [top, c] of cuts) {
-    const y1 = Math.min(top, w.yt);
-    if (y1 - y > 0.02) faces.push(face(F, y, y1, c));
-    y = Math.max(y, y1);
-    if (y >= w.yt - 1e-6) break;
-  }
-  if (w.yt - y > 0.02) faces.push(face(F, y, w.yt, cuts[cuts.length - 1][1]));
-  return yy => faces.find(f => yy >= f.y0 - 1e-6 && yy < f.y1 - 1e-6) ?? faces[faces.length - 1];
-}
-/** An opening at front position s cut into whichever band face holds its sill, when it fits the piece. */
-function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win) {
-  const F = faceAt(win.y[0] + 0.01), w = win.w;
-  if (win.y[0] < F.y0 - 1e-6 || win.y[1] > F.y1 + 1e-6 || t - w / 2 < 0.05 || t + w / 2 > F.len - 0.05) return;
-  // the first opening listed wins where two measured ones would touch (a door under a shopfront, a window in a recess)
-  if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
-  opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], {depth: 0.18, frame: 'frame', sill: false, ...win.o});
-}
-/** Coping at the wall head, lifted 5 cm over the 3DBAG roof line so it never z-fights the roof edge. */
-const coping = (b: BuildingTools, w: WallInfo, c: Col) => {
-  if (w.yt - w.yb <= 2) return;
-  // in separate pieces of at most 10 m (3 cm apart, end-capped), so no open band edge chains along a long wall
-  const n = Math.ceil(w.len / 10), step = w.len / n;
-  for (let k = 0; k < n; k++) band(b, frOf(w), k * step + 0.015, (k + 1) * step - 0.015, w.yt - 0.15, w.yt + 0.05, 0.08, c);
-};
-
-function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number) {
-  for (const seg of F.segs) {
-    const p0 = Math.max(0, seg.s[0] - s0), p1 = Math.min(w.len, seg.s[1] - s0);
-    if (p1 - p0 < 0.05) continue;
-    const faceAt = bandFaces(w, p0, p1, seg.bands);
-    // a measured opening that crosses a 3DBAG seam is cut in each piece it reaches, keeping its share of the lights
-    const lo = s0 + p0 + 0.08, hi = s0 + p1 - 0.08;
-    for (const win of seg.wins) {
-      const a = Math.max(lo, win.s - win.w / 2), c = Math.min(hi, win.s + win.w / 2);
-      if (c - a < Math.min(0.45, win.w * 0.6)) continue;
-      const share = (c - a) / win.w, cols = win.o?.cols ? Math.max(1, Math.round(win.o.cols * share)) : undefined;
-      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}});
-    }
-  }
-  // wall beyond the measured front (corners): plain in the nearest segment's colour
-  const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]);
-  if (s0 < 0) bandFaces(w, 0, Math.min(w.len, -s0), F.segs[0].bands);
-  if (s0 + w.len > L) bandFaces(w, Math.max(0, L - s0), w.len, F.segs[F.segs.length - 1].bands);
-  coping(b, w, CONC);
-}
-
-/** W, NW (no post-completion panorama), courtyard and set-back faces: an inferred buff window grid on 3.15 m storeys. */
-function gridWall(b: BuildingTools, w: WallInfo) {
-  const grey = (w.cx - NE.a[0]) * NE.n[0] + (w.cz - NE.a[1]) * NE.n[1] > -6;
-  const faceAt = bandFaces(w, 0, w.len, [[99, grey ? GREY : BUFF]]);
-  if (w.len >= 2.2) {
-    const n = Math.max(1, Math.floor(w.len / 3.2)), pitch = w.len / n;
-    for (const f of [0, 3.45, 6.6, 9.75, 12.9]) {
-      const y0 = f < 1 ? 0.6 : f + 1.0, y1 = f < 1 ? 3.0 : f + 2.5;
-      if (y0 < w.yb + 0.4 || y1 > w.yt - 0.35) continue;
-      for (let k = 0; k < n; k++) cut(b, faceAt, (k + 0.5) * pitch, {s: 0, w: Math.min(1.6, pitch - 0.7), y: [y0, y1], o: {cols: 2}});
-    }
-  }
-  coping(b, w, CONC);
-}
+const hang = [14.13, 15.62] as [number, number];
+type WingDef = {a: P2; z: P2; ia: P2; iz: P2; d: Design; top: Item[]; notch?: [number, number, number]; skip?: [number, number]};
+const WINGS: WingDef[] = [
+  {a: S1, z: E, ia: cS, iz: cE, d: SE, notch: [18.4, 65.7, 4.4], skip: [2.4, 0], top: [...grid([[6, 4.2], [12.9, 4.2]], [Y4], {cols: 4}), ...grid([[9.7, 1.9], [16.7, 1.9]], [Y4], {cols: 2}), ...slits(ENDS, [[14.1, 15.6]]), {t: 80, w: 2.9, y: hang, cols: 3}]},
+  {a: E, z: N, ia: cE, iz: cN, d: NE, notch: [15.2, 49.6, 4], top: slits(HIGH, [[14.1, 15.6]])},
+  {a: N, z: W0, ia: cN, iz: cW, d: NW, skip: [0, 2.6], top: [...win(NWT, 0.95, [Y4]), {t: 2.6, w: 3.6, y: hang, cols: 3}]},
+  {a: W1, z: S0, ia: cW, iz: cS, d: WEST, skip: [2.6, 3.3], top: [...Array.from({length: CELLS}, (_, k): Item => ({t: G0 + CELL * (k + 0.5), w: 1.25, y: Y4})), ...grid([[6.6, 2.2]], [Y4], {cols: 2}), ...grid([[42.4, 2.1], [45.6, 2.8], [49.6, 2.9], [53, 2.7]], [Y4], {cols: 3})]},
+];
+/** The court has the fronts' own rhythm: a window and a balcony a home (inferred). */
+const court = (L: number, ys: [number, number][]): Design => { const n = Math.max(1, Math.round(L / 6.4)); return D(Array.from({length: n}, (_, k) => L * (k + 0.5) / n).flatMap(t => ys.flatMap((y): Item[] => [{t: t - 1.5, w: 1.4, y, cols: 2}, {t: t + 1.3, w: 1.9, y: [y[0] > SET ? 14.05 : y[0] - 0.4, y[1]], kind: 'balcony', bw: 2.7, deep: 1.3, cols: 2, slab: 'white'}])), {wall: 'white'}); };
 
 export function buildRevaleiland121(_w: number, _d: number, b: BuildingTools) {
-  const infos = src.surfaces.map((s, i) => (s.type === 'WallSurface' ? wallInfo(s, i) : null));
-  const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));
-  const owner = new Map<number, {F: Front; s0: number} | null>(infos.filter((w): w is WallInfo => !!w).map(w => [w.i, frontOf(w)]));
-  addShell(b, src as never, {
-    wall: BUFF, roof: 'slate',
-    skip: (_s, i) => rebuilt.has(i),
-    wallFor: (_s, i) => (owner.get(i)?.F === NE ? GREY : BUFF),
-  });
-  resetFaces();
-  const planes = new Map<Front, {sum: number; area: number}>();
-  for (const w of infos) {
-    if (!w || !rebuilt.has(w.i)) continue;
-    const o = owner.get(w.i);
-    if (o && w.yb < 1) {
-      frontWall(b, w, o.F, o.s0);
-      const d = (w.cx - o.F.a[0]) * o.F.n[0] + (w.cz - o.F.a[1]) * o.F.n[1], area = w.len * (w.yt - w.yb), p = planes.get(o.F) ?? {sum: 0, area: 0};
-      planes.set(o.F, {sum: p.sum + d * area, area: p.area + area});
-    } else gridWall(b, w);
+  const at = placer(source.anchor);
+  beginParts();
+  for (const w of WINGS) {
+    const L = dist(w.a, w.z), [s0, s1] = w.skip ?? [0, 0], a = on(w.a, w.z, s0), z = on(w.a, w.z, L - s1), ia2 = s0 ? [on(w.a, w.z, s0, 2.2)] : [], iz2 = s1 ? [on(w.a, w.z, L - s1, 2.2)] : [];
+    const cheek = (yes: number, y0: number): MassWall[] => yes ? [{d: 'plain', from: y0}] : [];
+    // walls: front, (cheek), none, court, none, (cheek)
+    buildMass(b, at, {ring: [a, z, ...iz2, w.iz, w.ia, ...ia2], top: SET, c: 'brick', walls: [slice(w.d, s0, L - s1), ...cheek(s1, FOOT), 'none', {d: court(dist(w.iz, w.ia), Y), from: 3.8}, 'none', ...cheek(s0, FOOT)]});
+    const T = (t0: number, t1: number) => slice(D(w.top), t0, t1), n = w.notch;
+    const ring: P2[] = [a], walls: MassWall[] = [];
+    if (n) {
+      ring.push(on(w.a, w.z, n[0]), on(w.a, w.z, n[0], n[2]), on(w.a, w.z, n[1], n[2]), on(w.a, w.z, n[1]));
+      const len = n[1] - n[0], k = Math.round(len / 3.9); walls.push(T(s0, n[0]), 'plain', D(Array.from({length: k}, (_, i) => ({t: len * (i + 0.5) / k, w: 2.7, y: [13.85, 15.9] as [number, number], cols: 3}))), 'plain', T(n[1], L - s1));
+    } else walls.push(T(s0, L - s1));
+    ring.push(z, ...iz2, w.iz, w.ia, ...ia2); walls.push(...cheek(s1, SET), 'none', court(dist(w.iz, w.ia), [Y4]), 'none', ...cheek(s0, SET));
+    buildMass(b, at, {ring, y0: SET - 0.01, top: TOP, c: 'brick', walls});
   }
-  flushFaces(b);
-  // projecting parts on each front's measured plane (area-weighted offset of its rebuilt walls from the crop line)
-  for (const F of FRONTS) {
-    const p = planes.get(F);
-    if (!F.extra || !p) continue;
-    const off = p.sum / p.area, L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
-    F.extra(b, {f: {origin: [F.a[0] + F.n[0] * off, F.a[1] + F.n[1] * off], tangent: u, n: F.n}, len: L});
+  buildMass(b, at, {ring: [cN, cW, cS, cE], top: 3.8, c: 'brick', roof: 'green', walls: ['none', 'none', 'none', 'none']});
+  // the two rounded corners: shop glass below, four curved parapets and a roof band over open loggias, concrete columns between
+  for (const [c, prev, next, inner] of [[NWC, WINGS[2], WINGS[3], cW], [SWC, WINGS[3], WINGS[0], cS]] as [P2[], WingDef, WingDef, P2][]) {
+    const Lp = dist(prev.a, prev.z), p = on(prev.a, prev.z, Lp - prev.skip![1]), p2 = on(prev.a, prev.z, Lp - prev.skip![1], 2.2), q = on(next.a, next.z, next.skip![0]), q2 = on(next.a, next.z, next.skip![0], 2.2), ring = [p, ...c, q], none = ['none', 'none', 'none'] as MassWall[];
+    const pane = (y0: number, y1: number) => ring.slice(0, -1).map((r, i): MassWall => { const L = dist(r, ring[i + 1]); return D((L > 1.05 ? [L * 0.27, L * 0.73] : [L / 2]).flatMap(t => ([[y0, y1 - 0.66], [y1 - 0.58, y1]] as [number, number][]).map(y => ({t, w: L > 2 ? L * 0.46 - 0.4 : L > 1.05 ? L * 0.46 - 0.08 : L - 0.16, y, cols: 1, frame: 'bronze', edge: 0.06}))), {wall: L > 2 ? 'concrete' : 'bronze'}); });
+    buildMass(b, at, {ring: [...ring, q2, p2], top: FOOT, c: 'concrete', walls: [...pane(0.25, 2.95), ...none]});
+    for (const [y0, y1] of BANDS) buildMass(b, at, {ring: [...ring, q2, p2], y0: y0 + (y0 < 4 ? -0.01 : 0), top: y1, c: 'brick', roof: y1 === TOP ? 'slate' : 'brick', soffit: 'concrete', walls: [...ring.slice(0, -1).map((): MassWall => 'plain'), ...none]});
+    const L = dist(p2, q2);
+    for (const [y0, y1] of [[FOOT, SET], [SET - 0.01, TOP]]) buildMass(b, at, {ring: [p2, q2, inner], y0, top: y1, c: 'brick', walls: [D(BANDS.slice(0, 4).map(([, y], k): Item => ({t: L / 2, w: L - 0.8, y: [y + 0.02, BANDS[k + 1][0] - 0.03], cols: 4})).filter(i => (i.y[0] > SET) === (y0 > FOOT))), 'none', 'none']});
+    const mid = (i: number): P2 => { const r = ring[i], f = 0.35 / dist(r, inner); return at([r[0] + (inner[0] - r[0]) * f, r[1] + (inner[1] - r[1]) * f]); };
+    for (const i of [1, Math.floor(ring.length / 2), ring.length - 2]) { const [x, zz] = mid(i); for (let k = 0; k < 4; k++) strut(b, [x, BANDS[k][1] - 0.02, zz], [x, BANDS[k + 1][0] + 0.02, zz], 0.19, 'concrete', 8); }
   }
+  const FS = front(at, S1, E), FN = front(at, E, N), FG = front(at, N, W0), FW = front(at, W1, S0);
+  // the quay front: brick parapets before the loggias, one end further out, and the bays' parapets over the terrace with a beam between
+  GAPS.forEach(([a, z], i) => { for (const [y0, y1] of BANDS.slice(0, 3)) prow(b, FS, i % 2 ? [[a + 0.03, 0], [a + 0.03, 0.8], [z - 0.03, 0.35], [z - 0.03, 0]] : [[a + 0.03, 0], [a + 0.03, 0.35], [z - 0.03, 0.8], [z - 0.03, 0]], y0 + (y0 < 4 ? 0.3 : 0), y1, 'stone'); box(b, FS, a, z, 14.25, 14.45, -0.35, -0.15, 'bronze'); });
+  for (const [a, z] of BAYS) { const p = (t: number, o: number) => on(S1, E, t, o); buildMass(b, at, {ring: [p(a, 0), p(z, 0), p(z, 1.1), p(a, 1.1)], y0: SET - 0.01, top: 14.7, c: 'brick', roof: 'bronze', walls: ['plain', 'plain', 'plain', 'plain']}); }
+  // open balconies on the two sharp corners
+  for (const [F, t0, t1] of [[FS, 78.1, 81.88], [FG, 0.02, 5.1]] as [typeof FS, number, number][]) for (const [y0, y1] of BANDS) prow(b, F, [[t0, 0], [t0, 1.3], [t1, 1.3], [t1, 0]], y0, y1, 'stone', {top: y1 === TOP ? 'slate' : 'stone'});
+  // concrete fins of the gallery
+  for (const t of FINS) { box(b, FN, t - 0.14, t + 0.14, 6.9, SET, 0, 0.42, 'concrete'); box(b, FN, t - 0.14, t + 0.14, SET, 16.2, -0.5, 0.42, 'concrete'); }
+  // long steel balconies on the green side
+  for (const [a, z] of RUNS) for (const [y] of Y) { box(b, FG, a, z, y - 1.08, y - 0.88, 0, 1, 'concrete'); rail(b, FG, a + 0.04, z - 0.04, y - 0.88, 0.96, 'bars', 'green'); }
+  for (const t of [7.6, 15.6, 23.6, 31.6, 39.6, 47.6]) box(b, FG, t - 0.2, t + 0.2, 0, 12.2, 0, 0.5, 'brick');
+  // the concrete grid of the side street
+  const g1 = G0 + CELL * CELLS;
+  for (let k = 0; k <= CELLS; k++) box(b, FW, G0 + CELL * k - 0.1, G0 + CELL * k + 0.1, 4.3, 15.95, 0, 0.42, 'concrete');
+  for (const y of [4.08, 7, 10.08, 13.16, 15.95]) box(b, FW, G0 - 0.1, g1 + 0.1, y, y + 0.22, 0, 0.45, 'concrete');
+  endParts(b);
 }

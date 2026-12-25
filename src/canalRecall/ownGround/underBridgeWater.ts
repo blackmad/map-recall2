@@ -7,13 +7,15 @@
  */
 import { densify, emptyMesh, vertex, type MeshArrays } from './drape.js';
 import type { Vec2 } from './surface.js';
-import type { WaterGeometry } from './water.js';
+import { rasterInside, segmentDistances, type WaterGeometry, type WaterMask } from './water.js';
 
 type Test = (x: number, y: number) => boolean;
 export interface UnderBridge {
   water: MeshArrays;
   /** The banks along the carried water, as shores (water on the left), one per side. */
   shores: Vec2[][]; shoreLevels: number[];
+  /** The carried water's outlines: one bank, the far face, the other bank, the near face (cutLandUnderBridges). */
+  rings: Vec2[][];
 }
 
 /** A shore piece this long is tested as one: as short as quayWallMesh cuts any, so both ask about the same pieces. */
@@ -84,7 +86,21 @@ export function carryUnderBridges(geo: Pick<WaterGeometry, 'shores' | 'shoreLeve
     }
     close();
   });
-  return { water, shores, shoreLevels };
+  return { water, shores, shoreLevels, rings: done };
+}
+
+/**
+ * The land's cut carried on under the bridges. The mask knows only the extract's polygons, so the land went on under every
+ * deck whose canal they stop at, a sheet at quay height across the arches: the pale lines and slabs seen from a boat.
+ * Only the banks bound the cut (a ring's edges between its two faces); the faces have water on both sides.
+ */
+export function cutLandUnderBridges(mask: Pick<WaterMask, 'x0' | 'y0' | 'res' | 'width' | 'height' | 'range' | 'sdf'>, rings: readonly Vec2[][], banks: readonly Vec2[][]): Float32Array {
+  const { x0, y0, res, width, height, range } = mask, out = mask.sdf.slice();
+  if (!rings.length) return out;
+  const wet = rasterInside({ polygons: rings.map(r => [r]), shores: [] }, x0, y0, res, width, height), dist = new Float32Array(width * height).fill(range);
+  segmentDistances(dist, banks, false, x0, y0, res, width, height, range);
+  for (let k = 0; k < out.length; k++) if (wet[k]) out[k] = Math.min(out[k], -dist[k]);
+  return out;
 }
 
 function within(ring: readonly Vec2[], x: number, y: number): boolean {

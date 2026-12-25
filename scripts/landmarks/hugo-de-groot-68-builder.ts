@@ -146,7 +146,7 @@ function upper(b: BuildingTools) {
 
 // ---- the street's ground floors ---------------------------------------------------------------------------------------------
 function ground(b: BuildingTools, decal: Decal) {
-  const name = (F: FR, key: string, t: number, y: number, w: number, o = 0.03) => storeSign(decal, key, '#efece2', F.f, t, y, w, o, 0.02);
+  const name = (F: FR, key: string, t: number, y: number, w: number, o = 0.11) => storeSign(decal, key, '#efece2', F.f, t, y, w, o, 0.02);
   const kringloop = {front: 'hugo', paint: '#5b2e22', signs: {}};
   // west section
   const A = face(fr(V[0], A_END), -0.3, 4.7, 'brick');

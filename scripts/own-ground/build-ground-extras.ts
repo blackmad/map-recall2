@@ -15,6 +15,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { elevationIndex } from './game-cells.ts';
+import { readAlleyGates } from './alley-gates.ts';
 import { cellKey, lngLatToLocal } from '../../src/canalRecall/elevation/elevationData.ts';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { encodeLine, interiorPoint, polygonArea } from '../../src/canalRecall/ownGround/parks.ts';
@@ -241,6 +242,9 @@ for (const f of readdirSync(SCHEIDING_DIR).filter(f => f.endsWith('.json.gz'))) 
     }
   }
 }
+
+// The closed alleys (build-alley-gates.ts keeps the list).
+for (const g of readAlleyGates()) { const l = g.line.map(([lng, lat]) => toLocal(lng, lat) as Vec2), key = cellOfLocal(l[0]); if (osmCells.has(key)) cellFor(key).lines.push({ k: g.k, g: enc(l), id: g.id }); }
 
 // ------------------------------------------------------------------ write
 

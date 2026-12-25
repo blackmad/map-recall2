@@ -1,0 +1,39 @@
+{
+ "id": "vijzelgracht-21-25",
+ "name": "Vijzelgracht 21-25",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1910,
+ "surveyedSource": "BAG pand 0363100012252762 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012252762 Vijzelgracht 21-25 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8f6048",
+  "sandstone": "#bda77f",
+  "ochre": "#d8bf8b",
+  "blue": "#74767a",
+  "green": "#33231c",
+  "bronze": "#5f4436"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 21-25",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  193,
+  13
+ ]
+}

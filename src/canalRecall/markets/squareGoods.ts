@@ -6,7 +6,7 @@
  * tables and clothes rails without any canvas (Waterlooplein). And the single-trade markets: books on the Spui, plants
  * on the Amstelveld. Each kind of goods has a plain far model and a close-up one, like stallKit.ts and stallGoodsNear.ts.
  */
-import { FABRIC, FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, Soup, WAGON, shadeOf, type MarketMesh } from './stallKit.js';
+import { FABRIC, FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, SKIRT_FOOT, SKIRT_X, Soup, WAGON, WAGON_GOODS_M, shadeOf, type MarketMesh } from './stallKit.js';
 import { card, crate, dome, drum, gem, jit, rail } from './stallGoodsNear.js';
 
 const S = STALL, L = S.length / 2, T = MARKET_TONES, TOP = S.counterH;
@@ -16,9 +16,10 @@ const S = STALL, L = S.length / 2, T = MARKET_TONES, TOP = S.counterH;
  * its edge (where `sign-top` hangs), the counter runs the whole length, the inside is pale. Paint takes the instance tone.
  */
 export function wagonModel(): MarketMesh {
-  const b = new Soup(), l = WAGON.length / 2, y1 = 0.06, y0 = y1 - WAGON.width, z0 = 0.32, zr = WAGON.height, open = 2.42, inside = '#e9e6dc', out = S.overhang;
+  const b = new Soup(), l = WAGON.length / 2, y1 = 0.075, y0 = y1 - WAGON.width, z0 = SKIRT_FOOT, zr = WAGON.height, open = 2.42, inside = '#e9e6dc', out = S.overhang;
   // Outside: apron under the counter, back, ends, roof, and the panel over the opening.
-  b.box(-l, y0, z0, l, y1, TOP - 0.03, SLOT, false, true);
+  const la = WAGON_GOODS_M + SKIRT_X + 0.008;
+  b.box(-la, y0, z0, la, y1, TOP - 0.03, SLOT, false);
   b.quad([-l, y0, TOP - 0.03], [l, y0, TOP - 0.03], [l, y0, zr], [-l, y0, zr], SLOT);
   b.quad([l, y0, TOP - 0.03], [l, y1, TOP - 0.03], [l, y1, zr], [l, y0, zr], SLOT);
   b.quad([-l, y1, TOP - 0.03], [-l, y0, TOP - 0.03], [-l, y0, zr], [-l, y1, zr], SLOT);
@@ -31,13 +32,11 @@ export function wagonModel(): MarketMesh {
   b.quad([l - e, y1, TOP], [l - e, y0 + e, TOP], [l - e, y0 + e, open], [l - e, y1, open], shadeOf(inside, 0.86));
   b.quad([-l, y1, open], [l, y1, open], [l, y0, open], [-l, y0, open], '#f7f3e4');
   for (const x of [-l + e / 2, l - e / 2]) b.box(x - e / 2, y1 - e, TOP - 0.03, x + e / 2, y1, open, T.steel, false);
-  b.box(-l, y0 + e, TOP - 0.05, l, y1 + 0.05, TOP, T.steel, true, true);
+  b.box(-la, y0 + e, TOP - 0.05, la, y1 + 0.05, TOP, T.steel, true, true);
   // The flap: a thin slab from the roof edge out over the aisle, its fascia, two struts.
   b.quad2([-l, y1, zr - 0.04], [l, y1, zr - 0.04], [l, out, 2.6], [-l, out, 2.6], T.white);
   b.quad2([-l, out, 2.27], [l, out, 2.27], [l, out, 2.65], [-l, out, 2.65], SLOT);
-  // Wheels under a skirt, the drawbar's jockey wheel at one end.
-  for (const x of [-0.75, 0.15]) b.box(x, y1 - 0.3, 0, x + 0.62, y1 - 0.08, 0.6, T.tyre, true);
-  for (const x of [-l + 0.3, l - 0.4]) for (const y of [y0 + 0.2, y1 - 0.3]) b.box(x, y, 0, x + 0.08, y + 0.08, z0, T.steelDark, false);
+  // Skirted to the ground all round: no wheels to see.
   return b.done('wagon');
 }
 

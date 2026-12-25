@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-952-1002",
+ "pand": "0363100012244592",
+ "brief": "scripts/landmarks/haparandaweg-952-1002-brief.md",
+ "signature": [
+  "red-grid",
+  "quay-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 30.3,
+   "centre": [
+    4.8784675,
+    52.395426
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00145",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-grid",
+     "kind": "other",
+     "where": "wine-red grid of cells two storeys high with thin ledges",
+     "approxSizeM": [
+      18,
+      28.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00721",
+     "how": "gridHouse()"
+    },
+    {
+     "id": "quay-houses",
+     "kind": "other",
+     "where": "beige, white and taupe quay houses with dark window groups",
+     "approxSizeM": [
+      30.3,
+      12.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00721",
+     "how": "group() and surround()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 30.1,
+   "centre": [
+    4.8788585,
+    52.3951455
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00876",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 10,
+   "centre": [
+    4.8789795,
+    52.395267
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00869",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

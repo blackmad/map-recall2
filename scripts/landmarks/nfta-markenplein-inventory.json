@@ -59,7 +59,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002310_pano_0001_001370",
-     "how": "ribbon(): dark glass box 6 cm proud of the channel glass with head/sill rails and mullions 5 cm in front, per-bay table WALLS in the builder (from the rectified crops)"
+     "how": "ribbon(): glass 10 cm back in a hole in the channel glass with head/sill rails and mullions, per-bay table WALLS in the builder (from the rectified crops)"
     },
     {
      "id": "sw-lettering",
@@ -155,7 +155,7 @@
     {
      "id": "ne-ribbons",
      "kind": "window-shape",
-     "where": "bays 6-17: clear ribbon windows at the measured levels with vent grilles above",
+     "where": "bays 2-17: clear ribbon windows at the measured levels with vent grilles above",
      "approxSizeM": [
       2.7,
       1.1
@@ -167,7 +167,7 @@
     {
      "id": "ne-loggia",
      "kind": "other",
-     "where": "east end, bays 1-5 above about 11.7 m: the infill stops and the frame stands free in front of a recessed roof terrace; grey slatted screens and a railing behind the piers, the roof slab oversailing it; the sky shows through",
+     "where": "east end, bays 1-2 above about 11.7 m: the infill stops and the frame stands free in front of a recessed roof terrace; grey slatted screens and a railing behind the piers, the roof slab oversailing it; the sky shows through",
      "approxSizeM": [
       18,
       7.7
@@ -186,7 +186,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_06-21-49_00946",
-     "how": "dark panels in the infill plane over bays 11-15 to 3.3 m under a dark-green band 3.3-5.0 m over bays 8-16; the gates are not slatted in the model"
+     "how": "dark panels in the infill plane over bays 11-15 to 3.3 m under a dark-green band 3.3-5.0 m over bays 6-16; the gates are not slatted in the model"
     },
     {
      "id": "ne-container-sign",

@@ -1,0 +1,92 @@
+// Where bridges meet the quays (thread bridges, David 2026-12-25: "mixing with the street, gaps, doesn't look continuous").
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import type { KitFeet } from './bridgeKit';
+import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
+import { LINE_TOL_M, onSurveyEdge } from './deckLine';
+import { cutLandUnderBridges } from './underBridgeWater';
+import type { Vec2 } from './surface';
+
+/** A bridge along +x over a canal 0 < x < 20, 8 m wide; its opening from x = 2 to 18. */
+const feet: KitFeet = { face: [[[0, 4], [20, 4]], [[0, -4], [20, -4]]], open: [[[2, 4], [18, 4]], [[2, -4], [18, -4]]] };
+const near = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6;
+
+test('a quay that stops short of the bridge is carried on to its face, with the water on the left', () => {
+  // West bank north of the bridge, 3 m short of it; the other three corners have none.
+  const joins = quayJoins([feet], [[[0, 30], [0, 7]]], () => false);
+  assert.equal(joins.length, 1);
+  assert.ok(near(joins[0][0], [0, 7]) && near(joins[0][1], [0, 4]), JSON.stringify(joins));
+  const [a, b] = joins[0];
+  assert.ok(-(b[1] - a[1]) > 0, 'the canal (+x) is on its left');
+});
+
+test('no join where the quay meets the face, lies too far off, or something stands there already', () => {
+  assert.deepEqual(quayJoins([feet], [[[0, 30], [0, 4]]], () => false), []);
+  assert.deepEqual(quayJoins([feet], [[[0, 30], [0, 4.5 + JOIN_MAX_M]]], () => false), []);
+  assert.deepEqual(quayJoins([feet], [[[0, 30], [0, 7]]], () => true), []);
+});
+
+test('a street\'s edge over the water steps over to the quay it goes on as, once', () => {
+  const quay: [Vec2, Vec2][] = [[[0, 30], [0, 10]]];
+  const joins = sidesteps([[[0.9, 10], [0.9, 4]]], quay);
+  assert.equal(joins.length, 1);
+  assert.ok(near(joins[0][0], [0, 10]) && near(joins[0][1], [0.9, 10]));
+  assert.equal(sidesteps([[[0.9, 10], [0.9, 7]], [[0.9, 7], [0.9, 4]]], quay).length, 1, 'not where the next edge goes on');
+});
+
+test('the water under the openings reaches past both faces and stops at the abutments', () => {
+  const { rings, banks } = openingRings([feet, { ...feet, open: null }]);
+  assert.equal(rings.length, 1);
+  assert.equal(banks.length, 2);
+  const inside = inOpenings(rings);
+  // A path along the bank under the bridge, 5 m inside the openings: the map's bank stays. A pavement's edge 1 m in does not count.
+  assert.equal(openingRings([feet], x => x < 7).rings.length, 0);
+  assert.equal(openingRings([feet], x => x < 3).rings.length, 1);
+  assert.ok(inside(10, 0) && inside(10, 4.5) && inside(2.3, 0));
+  assert.ok(!inside(1.9, 0) && !inside(2.05, 0) && !inside(10, 6));
+});
+
+test('land under a bridge is cut from bank to bank, and the banks stay land', () => {
+  const { rings, banks } = openingRings([feet]), res = 0.5, width = 60, height = 40, range = 4;
+  const mask = { x0: -5, y0: -10, res, width, height, range, sdf: new Float32Array(width * height).fill(range) };
+  const cut = cutLandUnderBridges(mask, rings, banks), at = (x: number, y: number) => cut[Math.round((y - mask.y0) / res) * width + Math.round((x - mask.x0) / res)];
+  assert.ok(at(10, 0) < 0 && at(3, 0) < 0, 'water under the arches');
+  assert.ok(at(0, 0) > 0 && at(20, 0) > 0 && at(10, 8) > 0, 'land elsewhere');
+  assert.ok(mask.sdf.every(v => v === range), 'the mask itself is left alone');
+});
+
+test('a spike in the shoreline is no wall in the canal, a corner and a narrow inlet stay', () => {
+  const spike: Vec2[] = [[0, 0], [10, 0], [10, 8], [10.1, 0.05], [20, 0]];
+  const dropped: Vec2[] = [];
+  const out = withoutSpikes(spike, (_a, b) => dropped.push(b));
+  assert.ok(out.every(p => p[1] < 1) && dropped.length === 1 && dropped[0][1] === 8, JSON.stringify(out));
+  const inlet: Vec2[] = [[0, 0], [10, 0], [10, 8], [11, 8], [11, 0], [20, 0]];
+  assert.deepEqual(withoutSpikes(inlet), inlet);
+});
+
+test('a shoreline broken off beside a bridge is closed where it is bank, not where it is an opening', () => {
+  const shores: Vec2[][] = [[[0, 30], [0, 6]], [[0, 3], [0, -20]]], water = (x: number) => x > 0;
+  assert.deepEqual(shoreBreaks(shores, () => true, water), [[[0, 6], [0, 3]]]);
+  assert.deepEqual(shoreBreaks(shores, () => true, () => true), []);
+  assert.deepEqual(shoreBreaks(shores, () => false, water), []);
+  assert.equal(drawnPieces([...shores, ...shoreBreaks(shores, () => true, water)], () => true).length, 3);
+});
+
+test('a bridge\'s edge in stairs is laid on the survey\'s straight edge, a real corner stays', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i * 0.5), x = s, y = new Float64Array(n), deck: [number, number] = [0, 20];
+  // The deck's left edge runs off at a slant; the walk in half-metre steps found it in stairs.
+  const edge = (u: number) => 4 + 0.08 * u, stairs = Float64Array.from(s, u => Math.ceil(edge(u) * 2) / 2);
+  const right = Float64Array.from(s, () => 4);
+  const got = onSurveyEdge({ x, y, s, deck }, { left: stairs, right }, (px, py) => py < edge(px) && py > (px < 10 ? -4 : -6));
+  for (let i = 1; i < n - 1; i++) assert.ok(Math.abs(got.left[i] - edge(s[i])) <= LINE_TOL_M + 0.03, `station ${i}: ${got.left[i]}`);
+  for (let i = 2; i < n; i++) assert.ok(Math.abs(got.left[i] - 2 * got.left[i - 1] + got.left[i - 2]) < 0.1, 'no stairs');
+  assert.ok(got.right[4] < 4.1 && got.right[30] === 4, 'where the deck goes on past the width it was held in on purpose');
+});
+
+test('a notch in the survey\'s polygon is not the deck\'s edge, and the water is asked for at the walk\'s own edge', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i * 0.5), wide = Float64Array.from(s, () => 5), deck: [number, number] = [0, 20];
+  const got = onSurveyEdge({ x: s, y: new Float64Array(n), s, deck }, { left: wide, right: wide }, (px, py) => Math.abs(py) < (px > 8 && px < 13 ? 3.6 : 4.8));
+  assert.ok(got.left[4] < 4.9 && got.left[4] > 4.7, `${got.left[4]}`);
+  assert.equal(got.left[20], 5);
+  assert.equal(got.walked!.left, wide);
+});

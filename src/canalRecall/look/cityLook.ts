@@ -511,6 +511,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -788,9 +789,31 @@ const LINING_PUSH = /* glsl */ `
   if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
 }
 #endif`;
+/**
+ * Which of two surfaces in one plane shows (notes d8fff53b, 7fae2c25: "flicker"). Many models lay a frame, a band or a pane
+ * flat on a wall (660 of 1,424, zfight-survey.ts): neither is in front, so the pair changed places as the camera moved.
+ * Each slot cell has a fixed rank here, the thing laid on before what it is laid on; two tints of one cell go by lightness.
+ */
+const SLOT_RANK: Readonly<Record<SlotLayer['cell'], number>> = { brick: 0, brick20: 0, tile: 1, slate: 1, flat: 1, stucco: 1, whiteStucco: 1, stone: 2, glass: 3, glassTint: 3, door: 4, white: 5, frame: 5 };
+/**
+ * Share of its distance a face comes forward per rank: 3 mm at 30 m between a wall and the frame on it. Just over what the
+ * depth buffer resolves (24 bits, near plane 0.17 m: 0.3 mm at 30 m, 1.2 mm at 60 m), because surfaces a millimetre apart
+ * lie either way round (frame before glass 5,700 m2, behind it 5,800) and a larger share would swap those. A constant in
+ * clip z does exactly this (z / w is linear in 1 / distance), so a flat face stays flat whatever its triangles.
+ */
+const SLOT_RANK_DEPTH = 2e-5;
+const slotRankOn = (): boolean => !/[?&]slotRank=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+const SLOT_RANK_PUSH = /* glsl */ `
+#ifdef CITY_SLOT_RANK
+if (layer < 128.0) {
+  const float slotRank[${SLOT_LAYER_COUNT}] = float[${SLOT_LAYER_COUNT}](${SLOT_LAYERS.map(l => glslFloat(SLOT_RANK[l.cell])).join(', ')});
+  gl_Position.z += projectionMatrix[3][2] * ${SLOT_RANK_DEPTH.toExponential()} * (slotRank[int(vLayer - slotBase + 0.5)] + 0.8 * dot(tint.rgb, vec3(0.333)));
+}
+#endif`;
 const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
+${SLOT_RANK_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
 /**

@@ -81,7 +81,8 @@ export function readBays(c: ExtraContext): ReadBay[] {
   return out;
 }
 export function windowSpans(c: ExtraContext, s: number): Span[] {
-  const all = gridSpans(c, s), cells = c.glassCells;
+  const grid = gridSpans(c, s), cells = c.glassCells;
+  const all = c.bareStart || c.bareEnd ? grid.filter(w => !(c.bareStart && w.x - w.hw < 0 || c.bareEnd && w.x + w.hw > c.f.len)) : grid;
   return cells ? all.filter(w => { const z = (w.z0 + w.z1) / 2; return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1); }) : all;
 }
 /** The bay grid's windows, drawn on the wall or not. */
@@ -1425,6 +1426,8 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     s.box(c.f, d.x - 0.12, d.x + 0.12, 0, 0.22, top - 0.32, top + 0.16, WHITE, true);
     // The steps meet the painted door's sill (stoopDoorStep.ts, `?stoopDoor=0` off): four 0.2 m steps to 0.8 m hid the
     // lower third of the door (feedback 94a6ec37, 6b3aa469).
+    // A raised door (doorAt) already stands on its stoop.
+    if (c.doorAt) return;
     if (stoopDoorOn()) { const h = d.z0 - c.base, n = h >= DOOR_STEP.minM ? Math.max(1, Math.round(h / DOOR_STEP.riseM)) : 0; for (let k = 0; k < n; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, DOOR_STEP.topM + (n - 1 - k) * DOOR_STEP.treadM, c.base + k * h / n, c.base + (k + 1) * h / n, STONE); return; }
     for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE);
   } },
