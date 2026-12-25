@@ -190807,9 +190807,9 @@
       "lod2": {
         "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
-        "bytes": 18988,
-        "triangles": 695,
-        "cap": 700
+        "bytes": 18624,
+        "triangles": 661,
+        "cap": 600
       }
     },
     "sportstraat-gratama-oost": {
@@ -524142,6 +524142,156 @@
         "buildVersion": 6,
         "bytes": 28952,
         "triangles": 1212
+      }
+    },
+    "de-verbinding": {
+      "id": "de-verbinding",
+      "name": "De Verbinding, Louis Couperusstraat 133",
+      "modelUrl": "./models/de-verbinding.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012078085"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.82415933,
+          52.37610039
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 37.3,
+        "widthMetres": 26.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.82415933,
+          52.37610039
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012078085 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.5,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1964,
+      "materialOverrides": {
+        "brick": "#8d8172",
+        "white": "#ecebe5",
+        "stone": "#cfccc2",
+        "glass": "#55626a",
+        "blue": "#5d6675",
+        "pink": "#f1f0ec",
+        "bronze": "#9a6a3a",
+        "copper": "#d9661f",
+        "slate": "#9b9a95",
+        "dark": "#55565a",
+        "concrete": "#dddbd2"
+      },
+      "attribution": {
+        "title": "De Verbinding, Louis Couperusstraat 133",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8242971,
+              52.37618
+            ],
+            [
+              4.824321,
+              52.3762375
+            ],
+            [
+              4.824048,
+              52.3762801
+            ],
+            [
+              4.823981,
+              52.3761182
+            ],
+            [
+              4.8239853,
+              52.3761176
+            ],
+            [
+              4.8239306,
+              52.3759872
+            ],
+            [
+              4.8241951,
+              52.3759453
+            ],
+            [
+              4.8242242,
+              52.3760154
+            ],
+            [
+              4.8242378,
+              52.3760483
+            ],
+            [
+              4.8242494,
+              52.3760761
+            ],
+            [
+              4.8242536,
+              52.3760755
+            ],
+            [
+              4.8242971,
+              52.37618
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.547816276550293,
+          0,
+          -20.342802047729492
+        ],
+        "max": [
+          13.385526657104492,
+          16.209999084472656,
+          17.0306396484375
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.82415933,
+          52.37610039
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 37.37344169616699,
+        "heightMetres": 16.209999084472656,
+        "depthMetres": 28.933342933654785,
+        "depthCoverage": 1.079602348270701
+      },
+      "triangles": 4002,
+      "bytes": 88884,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f4e90914db630385",
+        "buildVersion": 2,
+        "bytes": 54548,
+        "triangles": 1225
+      },
+      "lod2": {
+        "sourceHash": "f4e90914db630385",
+        "buildVersion": 6,
+        "bytes": 15612,
+        "triangles": 506
       }
     }
   }

@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Three churches and a mosque get real models, and twelve houses stop being one (2026-12-25)
+
+- **Models:** `de-bron` (Middenweg, 1939, 10,700 triangles), `schellingwouderkerk` (1866, 5,000), `de-verbinding` (Slotermeer, 1964, 4,000) and `taibah-mosque`
+  (Kraaiennest, 21,800). Fourteen of the 392 are done. Every side measured on panoramas laid flat, roofs on the national height scan, plans on the register.
+- **Twelve wrong kits:** the street photos of the 71 non-school kits in the list that have one were looked at. Five "churches" (Javastraat 116-120, Beulingstraat 11, Waterschapstraat 1,
+  Krimpertplein, Kamerpalmhof) and seven "halls" (among them Weesperzijde 110, Jan van Galenstraat 400 and Cliffordstraat 36-38) are ordinary houses, shops or offices. The register only says that people
+  gather there. They are in `src/canalRecall/kitTypeOverrides.ts` and draw as the building they are, shops included.
+- **Eight-sided towers:** build them with the same turn as the building; 1.3 degrees off is enough for a slit window to sink into the wall. A thick roof plate whose edge
+  lies in the wall flickers and leaves the whole wall outline open; a flat sheet that shares the wall's top corners does neither.
+- **Two birds in lines:** the relief on De Verbinding is one list of lines read off a flat photo, drawn twice in mirror image as thin bars. The panels under its vaults sit 14 cm
+  back between the white ribs.
+- **Seen from one side only:** the mosque stands under the metro; its round stair and the bare concrete wall behind it are drawn from one photo.
+
 ## Haarlemmerweg 63 to 109 are two real models (2026-12-25)
 
 - **Models:** `haarlemmerweg-63-89` (1983, five register buildings, 27,400 triangles) and `haarlemmerweg-91-109` (1992, four, 13,900). They replace eight installed
