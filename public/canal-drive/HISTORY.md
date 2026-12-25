@@ -17,7 +17,7 @@
   kerb. Only a cycle passage gets a foot side: the Overschiestraat, a road, had paving laid over it in an earlier version of this change.
 - **`npm run check:bores`:** looks along every tunnel's lane, and its foot side, for faces standing across it. 67 bores; what is
   still in the way is recorded in `bores-known.json` and may only fall.
-  On main's code it finds 20 faces across the Cuyperspassage and 23 bores with something in the way; now none there and 18.
+  On main's code it finds 20 faces across the Cuyperspassage and 23 bores with something in the way; now none there and 18 (9 on 2026-12-25, with main's groups 6 to 10 and the measured decks in).
 
 ## 2026-12-25: Three faults the landing group's gate found in the random rides
 
