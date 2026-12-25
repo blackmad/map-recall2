@@ -32,6 +32,10 @@ export type WallLayout = {
 
 /** Walls shorter than this get no facade cells (chamfers, notches). */
 export const MIN_FACADE_EDGE_M = 1.1;
+/** From this height a new-build wall has two floors, though its style's ground floor is 3.8 m high: a wall of 5.5 m was one floor
+ *  with a door of 4 m (Noord, 52.4057,4.9308, 2026-12-25). Most new-build walls under a
+ *  measured roof are 5 to 6 m, in one row with some of 4.6 m (Gaasperdam, 52.2985,4.9964): the same two floors. */
+export const TWO_FLOORS_M = 4.6;
 /** Walls with less exposed height than this get none either (sheds). */
 export const MIN_FACADE_WALL_M = 2.6;
 
@@ -56,7 +60,8 @@ export function layoutWall(style: FacadeStyle, lengthM: number, exposedM: number
   // Ground floor: nominal height, but never more than the wall allows, and a
   // wall barely taller than a ground floor is all ground floor.
   let groundM = Math.min(dims.ground, exposedM);
-  if (exposedM - groundM < dims.storey * 0.6) groundM = exposedM;
+  if (style === 'modern' && groundLevel && exposedM >= TWO_FLOORS_M && exposedM - groundM < dims.storey * 0.8) groundM = exposedM * 0.53;
+  else if (exposedM - groundM < dims.storey * 0.6) groundM = exposedM;
   const upperM = exposedM - groundM;
   const storeys = upperM > 0 ? Math.max(1, Math.round(upperM / dims.storey)) : 0;
   const storeyM = storeys ? upperM / storeys : dims.storey;
