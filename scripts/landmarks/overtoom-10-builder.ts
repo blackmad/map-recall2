@@ -27,7 +27,7 @@ const box = (b: BuildingTools, t: number, w: number, lights: Light[], y0: number
 function banded(W: number, left: boolean, store: boolean): Line {
   const e = 15.0, m = W / 2, T = [m - 1.85, m, m + 1.85], d = left ? T[0] : T[2], g = left ? [T[1], T[2]] : [T[0], T[1]];
   return {k: BROWN, S: storeys([4.75, 8.15, 11.55], [7.05, 10.35, 13.35]), e, slope: roof(e, 1.5, 0.9), foot: 3.9, heads: FLAT, bays: [{t: T[0], w: 1.2}, {t: m, w: 1.2, door: 0, wide: 1.8, floors: [0, 1]}, {t: m, w: 1.2, floors: [2]}, {t: T[2], w: 1.2}],
-    more: all(cornice(e, 1.1, 0.8), course([3.95], TRIM, 0.3, 0.12), course([7.7, 11.1], TRIM, 0.2, 0.12), stripes(T, [5.3, 6.1, 6.85, 8.7, 9.45, 10.15, 12.1, 12.9], 1.5), stripes(T, [1.2, 2.0, 2.9], 1.5), hoist(m, e, 1.6, 1.3), p => { for (const t of [T[0], T[2]]) p.slab([[t - 0.75, 7.25], [t + 0.75, 7.25], [t, 7.75]], 0, 0.16, TRIM); }),
+    more: all(cornice(e, 1.1, 0.8), course([3.95], TRIM, 0.3, 0.12), course([7.7, 11.1], TRIM, 0.2, 0.12), stripes(T, [5.3, 6.1, 6.85, 8.7, 9.45, 10.15, 12.1, 12.9], 1.5), stripes(T, store ? [] : [1.2, 2.0, 2.9], 1.5), hoist(m, e, 1.6, 1.3), p => { for (const t of [T[0], T[2]]) p.slab([[t - 0.75, 7.25], [t + 0.75, 7.25], [t, 7.75]], 0, 0.16, TRIM); }),
     g: store ? {shops: [shop(2.3, 5.4, TRIM, 0.6, 3.2, 0.3)], doors: doors(d - 0.62, 2, WOOD, 0.58)} : {windows: g.map(t => win(t, 1.2, 1.1, 3.3)), doors: doors(d - 0.62, 2, WOOD, 0.58)}, doorTop: 3.2};
 }
 /* Nos. 32 and 34 (1879): brick painted black, white frames, white pilasters at both ends, a raised ground floor. */

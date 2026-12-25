@@ -1902,8 +1902,8 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-23T06:30:13.748Z",
-      "version": "50cd330ec74d38c7",
+      "updatedAt": "2026-12-25T13:01:22.224Z",
+      "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod2": {
@@ -21804,6 +21804,136 @@
     "zee-43-49.lod2": {
       "updatedAt": "2026-12-22T18:37:59.937Z",
       "version": "a6903bc136953a7c",
+      "dateSource": "asset-update"
+    },
+    "ove-10-36": {
+      "updatedAt": "2026-12-25T13:09:48.616Z",
+      "version": "2249b1f508629eac",
+      "dateSource": "asset-update"
+    },
+    "ove-109-121": {
+      "updatedAt": "2026-12-25T13:02:56.528Z",
+      "version": "492dadc5a529217b",
+      "dateSource": "asset-update"
+    },
+    "ove-112-146": {
+      "updatedAt": "2026-12-25T13:02:56.052Z",
+      "version": "2af5ea670ed5e045",
+      "dateSource": "asset-update"
+    },
+    "ove-123-133": {
+      "updatedAt": "2026-12-25T13:02:56.600Z",
+      "version": "b6f5930cc11b865b",
+      "dateSource": "asset-update"
+    },
+    "ove-135-149": {
+      "updatedAt": "2026-12-25T13:02:56.496Z",
+      "version": "fdbd59e3a4942582",
+      "dateSource": "asset-update"
+    },
+    "ove-148-176": {
+      "updatedAt": "2026-12-25T13:02:56.400Z",
+      "version": "89797925ec447915",
+      "dateSource": "asset-update"
+    },
+    "ove-182-198": {
+      "updatedAt": "2026-12-25T13:02:56.240Z",
+      "version": "988a4736a8be6074",
+      "dateSource": "asset-update"
+    },
+    "ove-207-217": {
+      "updatedAt": "2026-12-25T13:02:56.756Z",
+      "version": "137bfdc6af347203",
+      "dateSource": "asset-update"
+    },
+    "ove-219-227": {
+      "updatedAt": "2026-12-25T13:02:56.668Z",
+      "version": "0bc43c0adfb0b24b",
+      "dateSource": "asset-update"
+    },
+    "ove-237-261": {
+      "updatedAt": "2026-12-25T13:02:56.640Z",
+      "version": "acc1b4be296724e2",
+      "dateSource": "asset-update"
+    },
+    "ove-305-325": {
+      "updatedAt": "2026-12-25T13:02:56.912Z",
+      "version": "fbf3e1d9ad22539e",
+      "dateSource": "asset-update"
+    },
+    "ove-337-355": {
+      "updatedAt": "2026-12-25T13:02:56.848Z",
+      "version": "5db564f72338f551",
+      "dateSource": "asset-update"
+    },
+    "ove-367-387": {
+      "updatedAt": "2026-12-25T13:02:56.696Z",
+      "version": "eefdf1d888efef66",
+      "dateSource": "asset-update"
+    },
+    "ove-391-395": {
+      "updatedAt": "2026-12-25T13:02:56.972Z",
+      "version": "3f5619ca1b9dd834",
+      "dateSource": "asset-update"
+    },
+    "ove-401-411": {
+      "updatedAt": "2026-12-25T13:10:41.608Z",
+      "version": "f394fca7eb8406f7",
+      "dateSource": "asset-update"
+    },
+    "ove-415-427": {
+      "updatedAt": "2026-12-25T13:02:56.776Z",
+      "version": "6993b9463f4af910",
+      "dateSource": "asset-update"
+    },
+    "ove-429-439": {
+      "updatedAt": "2026-12-25T13:10:41.784Z",
+      "version": "5e76584ca53da5df",
+      "dateSource": "asset-update"
+    },
+    "ove-441-447": {
+      "updatedAt": "2026-12-25T13:10:41.756Z",
+      "version": "0e45df14ff6d4d6b",
+      "dateSource": "asset-update"
+    },
+    "ove-451-467": {
+      "updatedAt": "2026-12-25T13:07:44.748Z",
+      "version": "aa7f8628459efc14",
+      "dateSource": "asset-update"
+    },
+    "ove-47-55": {
+      "updatedAt": "2026-12-25T13:07:44.700Z",
+      "version": "f86b30de7b1261ca",
+      "dateSource": "asset-update"
+    },
+    "ove-471-489": {
+      "updatedAt": "2026-12-25T13:02:57.272Z",
+      "version": "0cfa9c96096f631a",
+      "dateSource": "asset-update"
+    },
+    "ove-491-499": {
+      "updatedAt": "2026-12-25T13:02:57.272Z",
+      "version": "ca466cc58f079247",
+      "dateSource": "asset-update"
+    },
+    "ove-5-35": {
+      "updatedAt": "2026-12-25T13:02:56.428Z",
+      "version": "f30b295d6945caca",
+      "dateSource": "asset-update"
+    },
+    "ove-50-80": {
+      "updatedAt": "2026-12-25T13:02:56.052Z",
+      "version": "a66d6c23c510e6ea",
+      "dateSource": "asset-update"
+    },
+    "ove-501-519": {
+      "updatedAt": "2026-12-25T13:11:32.776Z",
+      "version": "7483e0a81b363698",
+      "dateSource": "asset-update"
+    },
+    "ove-89-91": {
+      "updatedAt": "2026-12-25T13:02:56.420Z",
+      "version": "277d992ffbd88a20",
       "dateSource": "asset-update"
     }
   }
