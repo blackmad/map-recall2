@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The Shopfronts page draws the game's own fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The page had 1,600 lines of its own 3D shopfront, so work on the game's fronts never showed there.
+- `shopfrontScene.ts` builds one house between two neighbours with the front in its shop row, through the game's decoration and chunk builder; `shopfrontGallery.ts`
+  draws it with the game's materials and room kit. On a computer the cards in view are redrawn live; phones show the stored pictures.
+- `npm run shopfronts:gallery` writes the index (353 fronts; the counts were a week old), `npm run shopfronts:thumbs3d` the pictures. A full set takes about 4 minutes.
+- The pages that share `galleryGl.ts` (building and landmark galleries, house playground) did not set six of the wall shader's newer uniforms, and walls without them are not drawn. It sets them now.
+- Found by looking at all fronts together, and fixed: Claudia Straeter's logo was white on white; Dirck III had no room. A test now asks for a room behind every chain's own front.
+
 ## 2026-12-25: Labels on the packs, and calmer shelves
 
 - **Why:** David of the Albert Heijn: "the boxes don't have labels? looks a little too chaotic". Shelves drew four random kinds of pack in eight bright colours.

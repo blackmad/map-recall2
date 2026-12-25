@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The Shopfronts page shows the shops as they are in the game",
+      "text": "The Shopfronts page had its own drawings, and they had drifted away from the shops you pass on a ride. Every front there now comes from the game itself: the sign, the windows, the door and the room behind. Open a 3D preview to see it on a narrow house, an ordinary one or a wide building. It lists 353 fronts, and the building counts are up to date.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shopfront-gallery-before.jpg",
+          "alt": "Four shopfront drawings on plain brick walls: Albert Heijn, Kruidvat, a florist and a brown cafe",
+          "caption": "Shopfronts page — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-shopfront-gallery-after.jpg",
+          "alt": "The same four fronts as the game draws them, in a row of houses with furnished rooms behind the glass",
+          "caption": "Shopfronts page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Calmer shelves with labels in supermarkets and drugstores",
       "text": "Packs in shops were plain boxes in loud colours. They have labels now, koffie, thee and shampoo among them, and each shelf holds whole blocks of one product in fewer colours. It shows at about 2,300 shops: supermarkets, night shops, tokos, drugstores, pharmacies, hairdressers and discount shops.",
       "where": [
