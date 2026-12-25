@@ -591,20 +591,20 @@
     {
       "date": "2026-12-23",
       "title": "Zeeburgerdijk with its real rows",
-      "text": "The rows of 1889, 1914 and 1927, two old schools and the blocks at the corners are drawn from their photos, with the stone blocks round the windows and the small iron balconies.",
+      "text": "The rows of 1889 and 1927, two old schools and the blocks at the corners are drawn from their photos. Look for the brick arches and the yellow name board on the school of 1900.",
       "where": [
-        4.929932,
-        52.3662
+        4.928889,
+        52.365977
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-23-zeeburgerdijk-before.jpg",
-          "alt": "A plain brick row with evenly spaced windows",
+          "src": "whats-new/2026-12-23-zeeburgerdijk-school-before.jpg",
+          "alt": "A row of brick homes that does not stand there",
           "caption": "Zeeburgerdijk — Before"
         },
         {
-          "src": "whats-new/2026-12-23-zeeburgerdijk-after.jpg",
-          "alt": "The row of 1914 with paired narrow windows, iron balconies and pale stone blocks",
+          "src": "whats-new/2026-12-23-zeeburgerdijk-school-after.jpg",
+          "alt": "The old school with brick arches, a yellow name board and dark double doors",
           "caption": "Zeeburgerdijk — After"
         }
       ]
