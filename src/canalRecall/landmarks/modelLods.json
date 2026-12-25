@@ -20554,12 +20554,12 @@
   }
  },
  "el-hijra-mosque": {
-  "sourceHash": "1eb8519672c0bdea",
+  "sourceHash": "e7b9893dea2d9582",
   "buildVersion": 2,
   "bytes": 50480,
   "triangles": 2027,
   "lod2": {
-   "sourceHash": "1eb8519672c0bdea",
+   "sourceHash": "e7b9893dea2d9582",
    "buildVersion": 6,
    "bytes": 18620,
    "triangles": 667,
@@ -20567,14 +20567,14 @@
   }
  },
  "mor-sharbil-church": {
-  "sourceHash": "887ec1840b620e2d",
+  "sourceHash": "16f1f911c81d344a",
   "buildVersion": 2,
   "bytes": 55140,
   "triangles": 2441,
   "lod2": {
-   "sourceHash": "887ec1840b620e2d",
+   "sourceHash": "16f1f911c81d344a",
    "buildVersion": 6,
-   "bytes": 19608,
+   "bytes": 19604,
    "triangles": 796,
    "cap": 800
   }

@@ -454252,7 +454252,7 @@
   },
   "bagYear": 1956,
   "materialOverrides": {
-   "brick": "#948975",
+   "brick": "#776b5d",
    "greyBrick": "#b39c6f",
    "stone": "#a9a69c",
    "white": "#e8e6df",
@@ -454491,8 +454491,8 @@
   },
   "bagYear": 1958,
   "materialOverrides": {
-   "brick": "#b39b72",
-   "greyBrick": "#958264",
+   "brick": "#98866a",
+   "greyBrick": "#7b6c58",
    "stone": "#77716a",
    "concrete": "#a79d8b",
    "slate": "#6a655d",

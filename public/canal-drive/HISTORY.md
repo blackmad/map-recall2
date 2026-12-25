@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Three more churches and the El Hijra mosque get real models (2026-12-25)
+
+- **Models:** `nieuwe-augustinus` (Noord, 1934, church and presbytery, 6,100 triangles), `el-hijra-mosque` (the former church De Olijftak, 1956, 6,200), `mor-sharbil-church`
+  (Slotermeer, 1958, church and presbytery, 8,600) and `heilige-familiekerk` (Betondorp, 1952, 6,800). Twenty-two of the 392 are done. Sides measured on panoramas of 2020 to 2025
+  laid flat, roofs on the national height scan, plans on the register.
+- **El Hijra:** the round hall beside the old church was rebuilt from 2021 on and is younger than the height scan, so its heights come from the photographs of June 2025. The south-eastern
+  sides of the brick hall are behind trees now; the photographs of February 2020 show them.
+- **Not on any photo:** the yard sides of De Nieuwe Augustinus, the garden sides of Mor Sharbil and the courtyard of the Heilige Familiekerk repeat the windows of the sides that can be seen.
+- **Ironwork on a door:** studs in a `bitumen` colour count as a roof that cuts through the door (`opening-outside`, "pierces a roof"). Give them the door's own colour. The same goes for a
+  dormer's cheeks.
+
 ## Three churches and the Taqwa mosque get real models (2026-12-25)
 
 - **Models:** `bunk-stephanuskerk` (the hotel in the former St Stephanus church, Hagedoornplein, 14,100 triangles), `christus-koningkerk` (James Wattstraat, 1958, 14,400),
