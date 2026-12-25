@@ -11,6 +11,7 @@
 import earcut from 'earcut';
 import { emptyMesh, vertex, densify, type MeshArrays } from './drape.js';
 import type { HeightFn, Vec2 } from './surface.js';
+import type { CopingBase } from './quayCap.js';
 
 /** Polygons as rings of scene coords (outer then holes), shorelines with water on their left. */
 export interface WaterGeometry {
@@ -228,6 +229,18 @@ export const DITCH_BANK_M = 1.2;
  * the relief at the bank down past the water plane: coping, brick, algae band.
  * Banks that are not above the water (beaches, reed edges) get no wall.
  */
+/** Between two stations the coping's chord may lie this far (m) under what it should lie on, and this far over it. */
+const CHORD_UNDER_M = 0.006, CHORD_OVER_M = 0.03;
+/** Which of these evenly spaced heights the line must be cut at to keep within that: only where it bends, not all of them for one bump. */
+function bends(z: readonly number[], from = 0, to = z.length - 1): number[] {
+  let worst = 1, at = -1;
+  for (let k = from + 1; k < to; k++) {
+    const off = z[k] - (z[from] + (z[to] - z[from]) * (k - from) / (to - from)), part = off > 0 ? off / CHORD_UNDER_M : -off / CHORD_OVER_M;
+    if (part > worst) { worst = part; at = k; }
+  }
+  return at < 0 ? [] : [...bends(z, from, at), at, ...bends(z, at, to)];
+}
+
 /** Where the coping asks what lies under it: along the shore (m) and across its width (a share of it). */
 const COPING_ALONG_M = [-0.25, 0, 0.25], COPING_ACROSS = [0.1, 0.5, 1];
 /** How far under the street a wall ends where a street runs over it, m (`crossed`). */
@@ -239,14 +252,20 @@ const UNDER_STREET_M = 0.03;
  * `kept(x, y, nx, ny)`: drawn although `skip` holds (the bank a beam bridge lands on, decks.ts bankUnderDeck).
  * `base(x, y)`: the height of what is drawn along the bank (quayCap.ts copingBase): the coping lies on that, not only on the relief.
  */
-export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean, crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: HeightFn): MeshArrays {
+export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean, crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: CopingBase): MeshArrays {
   const m = emptyMesh(true);
-  /** The highest thing drawn under the coping round this point of the shore; a paving's edge counts from a little before it. */
-  const baseAt = (p: Vec2, nx: number, ny: number) => {
-    let z = -Infinity;
-    if (base) for (const t of COPING_ALONG_M) for (const o of COPING_ACROSS) z = Math.max(z, base(p[0] + nx * capM * o - ny * t, p[1] + ny * capM * o + nx * t));
+  // Neighbouring pieces ask for the same points; a height of the relief is dear (a third of a far cell's build, 2026-12-25).
+  const known = new Map<number, Map<number, number>>();
+  const ground: HeightFn = (x, y) => {
+    let row = known.get(x);
+    if (!row) known.set(x, row = new Map());
+    let z = row.get(y);
+    if (z === undefined) row.set(y, z = relief(x, y));
     return z;
   };
+  /** The highest thing drawn under the coping round this point of the shore, or `z` when that is higher; a paving's edge counts from a little before it. */
+  const baseAt = (p: Vec2, nx: number, ny: number, z: number) => (base
+    ? base.highest(COPING_ALONG_M.flatMap(t => COPING_ACROSS.map((o): Vec2 => [p[0] + nx * capM * o - ny * t, p[1] + ny * capM * o + nx * t])), z) : z);
   const topAt = (p: Vec2, nx: number, ny: number) => Math.max(ground(p[0] + nx * 0.5, p[1] + ny * 0.5), ground(p[0], p[1]));
   for (let li = 0; li < geo.shores.length; li++) {
     const line = geo.shores[li], waterZ = geo.shoreLevels?.[li] ?? defaultWaterZ;
@@ -267,7 +286,7 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       }
       pts.push(b);
     }
-    // What the coping lies on steps where a pavement begins: there, and where the land bulges over the chord, half a metre a piece.
+    // What the coping lies on steps where a pavement begins: there, and where the land bulges over the chord, at one of its half metres.
     const line2 = base && capM > 0 ? pts.splice(0) : [];
     for (let i = 0; i < line2.length; i++) {
       const a = line2[i], b = line2[i + 1];
@@ -276,8 +295,8 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), n = Math.ceil(len / 0.5);
       if (len <= 0.6) continue;
       const nx = dy / len, ny = -dx / len, z: number[] = [];
-      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; z.push(Math.max(topAt(p, nx, ny), baseAt(p, nx, ny))); }
-      if (z.some((v, k) => { const chord = z[0] + (z[n] - z[0]) * k / n; return v > chord + 0.006 || v < chord - 0.03; })) for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
+      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; z.push(baseAt(p, nx, ny, topAt(p, nx, ny))); }
+      for (const k of bends(z)) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
     }
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
@@ -290,7 +309,7 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
-      if (base && !under && !ditch) { ta = Math.max(ta, baseAt(a, nx, ny)); tb = Math.max(tb, baseAt(b, nx, ny)); }
+      if (base && !under && !ditch) { ta = baseAt(a, nx, ny, ta); tb = baseAt(b, nx, ny, tb); }
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];

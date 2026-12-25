@@ -26,3 +26,11 @@ test('a bank that ends in grass keeps its soft edge, and nothing high lifts the 
   const track = copingBase([land, flat(10, 25, 0, 10, 5)], [], [shore], relief);
   assert.ok(quay(track)(17, 0.17) < 0.52);
 });
+
+test('one pavement beside a long quay cuts the stone edge where it begins and ends, not every half metre', () => {
+  // One coping cap (two triangles facing up) per piece of the shore.
+  const long: Vec2[] = [[40, 0], [0, 0]], m = quayWallMesh({ polygons: [], shores: [long] }, relief, WATER, 8, CAP, undefined, undefined, undefined, base);
+  const xs = new Set(m.positions.filter((_, i) => i % 3 === 0));
+  assert.ok(xs.size > 6 && xs.size <= 16, `${xs.size} stations`);
+  assert.equal(buriedCoping([long], drawnOver([m], [-5, -5, 45, 10]), base, CAP).buriedM, 0);
+});
