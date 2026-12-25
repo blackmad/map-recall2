@@ -40,6 +40,15 @@ test('what is described, mapped or built otherwise keeps its roof', () => {
   assert.ok(!decorateRoof(house({}, 5, 6)).properties.roofSaddleDrawn, 'a shed');
 });
 
+test('a flat of 1945 or later without a measured saddle keeps its wall up to its height', () => {
+  const flats = (year: number, height = 13.52, over: Record<string, unknown> = {}) => Array.from({ length: 200 }, (_, i) =>
+    decorateRoof(house({ id: `NL.IMBAG.Pand.03631000121${String(i).padStart(5, '0')}`, facadeStyle: 'postwar', constructionYear: year, height, roofSaddle: undefined, ...over }, 30, 11)).properties);
+  const steep = (list: Record<string, unknown>[]) => list.filter(p => p.roofShape === 'pitched' || p.roofShape === 'hipped').length;
+  assert.equal(steep(flats(1957)), 0);
+  assert.ok(steep(flats(1957, 10)) > 0, 'a low house still draws one');
+  assert.equal(steep(flats(1957, 13.52, { roofShape: 'hipped' })), 200, 'a mapped roof stays');
+});
+
 test('ridge tiles stamp the heights in the order of their ridges', () => {
   const at = (id: string): { properties: Record<string, unknown> } => ({ properties: { id: `NL.IMBAG.Pand.${id}` } }), a = at('0363100000000001'), b = at('0394100000000002');
   applyRidgeAxes([a, b], { '0363100000000001': 10, '0394100000000002': 20 }, { eaves: [0, 26], top: [0, 71] });

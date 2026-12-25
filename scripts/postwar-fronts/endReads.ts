@@ -1,5 +1,5 @@
 /** From the detector's boxes on a straightened end-wall photo to openings the game can draw (end-wall-reads.ts). */
-import type { EndOpening } from '../../src/canalRecall/postwarKit/endWalls.ts';
+import type { EndOpening, ReadEnd } from '../../src/canalRecall/postwarKit/endWalls.ts';
 
 /** Class (w window, d door), sureness, left, top, right, bottom in pixels of the crop. */
 export type FoundBox = [string, number, number, number, number, number];
@@ -82,4 +82,31 @@ function separate(list: EndOpening[]): EndOpening[] {
     if (o.a1 - o.a0 >= 0.3 && o.headM - o.sillM >= 0.3) out.push(o);
   }
   return out;
+}
+
+export type PlacedWall = { id: string; left: { x: number; y: number }; right: { x: number; y: number }; lenM: number; topM: number; year: number | null };
+/** A twin stands within this reach (m), is as long and high within these (m), and is as old. */
+const TWIN_REACH_M = 150, TWIN_LEN_M = 0.3, TWIN_TOP_M = 0.6;
+/**
+ * The nearest read wall of the same design, for a wall no photo shows: `mirrored` when it looks the other way, as the two
+ * ends of a row do. null without one. How far twins agree is measured by end-wall-reads.ts.
+ */
+export function twinOf(wall: PlacedWall, read: Iterable<PlacedWall>): { twin: PlacedWall; mirrored: boolean } | null {
+  let best: PlacedWall | null = null, bestM = TWIN_REACH_M;
+  for (const w of read) {
+    if (w.id === wall.id || w.year === null || w.year !== wall.year || Math.abs(w.lenM - wall.lenM) > TWIN_LEN_M || Math.abs(w.topM - wall.topM) > TWIN_TOP_M) continue;
+    const d = Math.hypot(w.left.x - wall.left.x, w.left.y - wall.left.y);
+    if (d < bestM) { best = w; bestM = d; }
+  }
+  if (!best) return null;
+  const dot = (best.right.x - best.left.x) * (wall.right.x - wall.left.x) + (best.right.y - best.left.y) * (wall.right.y - wall.left.y);
+  return { twin: best, mirrored: dot < 0 };
+}
+export const mirror = (r: ReadEnd): ReadEnd => ({ lenM: r.lenM, openings: r.openings.map(o => ({ ...o, a0: r.lenM - o.a1, a1: r.lenM - o.a0 })) });
+
+/** Share of the openings of two walls that stand in the same place (a quarter of their joint area shared); two blank walls agree. */
+export function agreement(p: ReadEnd, q: ReadEnd): number {
+  if (!p.openings.length && !q.openings.length) return 1;
+  const same = p.openings.filter(o => q.openings.some(r => { const both = shared(o, r); return both / (area(o) + area(r) - both) > 0.25; })).length;
+  return (2 * same) / (p.openings.length + q.openings.length);
 }

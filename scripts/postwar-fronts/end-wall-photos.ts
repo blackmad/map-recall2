@@ -2,7 +2,7 @@
  * A straightened street photo of every end wall in end-list-*.json (end-walls-list.ts) that a city panorama shows
  * (Gemeente Amsterdam, CC BY 4.0), for the window reader (end-wall-model.py).
  *
- *   node --import tsx scripts/postwar-fronts/end-wall-photos.ts [--town=0363]
+ *   node --import tsx scripts/postwar-fronts/end-wall-photos.ts [--town=0363] [--first=<pand>,...]
  *
  * Writes artifacts/postwar-fronts/end-photos/<pand>.jpg, the wall from its left end to its right one, 40 pixels a metre,
  * with the pavement at the bottom, and end-photos.jsonl with one line per wall, or why it has none. Goes on where it stopped.
@@ -25,6 +25,8 @@ const short = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, '');
 const done = new Set(fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').trim().split('\n').filter(Boolean).map(l => (JSON.parse(l) as { id: string }).id) : []);
 const items = fs.readdirSync(OUT).filter(f => /^end-list-\d+\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')) as EndWallItem[])
   .filter(w => short(w.id).startsWith(town) && !done.has(short(w.id))).sort((p, q) => p.left.x - q.left.x);
+const first = process.argv.find(a => a.startsWith('--first='))?.slice(8).split(',') ?? [];
+items.sort((p, q) => Number(first.includes(short(q.id))) - Number(first.includes(short(p.id))));
 console.log(`${items.length} walls to look for, ${done.size} done`);
 
 async function shoot(w: EndWallItem): Promise<Record<string, unknown>> {
