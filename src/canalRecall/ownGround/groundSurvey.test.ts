@@ -72,6 +72,20 @@ test('layers level within 2 cm go by draw rank, and levels over 1 m apart do not
   assert.equal(judge(r, survey([]), drawn({ lawn: quad(all, 3), asphalt: quad(all, 0) }), flat).m2.cut, 0);
 });
 
+test('a surveyed verge clear above a deck\'s hidden top is no crossing; a bank through the top is', () => {
+  const verge = survey([{ c: 'verge', k: 'grass', h: 1, b: all }]), cut = (s: typeof verge, w: number, e = w) => judge(r, s, drawn({ deckTop: quad(all, 0), lawn: quad(all, w, e) }), flat).m2.cut;
+  assert.equal(cut(verge, 0.14), 0);
+  assert.ok(cut(verge, -0.4, 0.4) > 740, 'the whole bank above the top counts, not only where it is within 10 cm');
+  assert.equal(cut(verge, -7.9, 8.1), 80, 'a steep bank too: the nearest sample is 20 cm above the top, and counts');
+  assert.ok(cut(verge, 0, 0.3) > 1400, 'and one that only comes down to it');
+  assert.equal(cut(verge, 0.05), 1600, 'nearer than a verge is drawn');
+  assert.equal(cut(verge, 0.4), 1600, 'over STREET_OVER_TOP_M it is another level');
+  assert.equal(cut(survey([{ c: 'carriage', k: 'asphalt', h: 1, b: all }]), 0.14), 1600, 'grass over a surveyed road');
+  assert.equal(cut(survey([]), 0.14), 1600, 'grass the survey does not know');
+  const meadow = surveyRaster({ key: '0_0', waterAround: [], openGroundAround: [{ version: 1, key: '0_0', areas: [{ id: 'a', k: 'meadow', r: [encodeLine(all)] }] }] } as never, r);
+  assert.equal(cut(meadow, 0.14), 1600, 'open ground over a deck is no verge of the road');
+});
+
 test('a track bed on surveyed gravel is right, on a road it is not', () => {
   const on = (k: string) => judge(r, survey([{ c: 'carriage', k, b: all }]), drawn({ [k]: quad(all, 0), ballast: quad(all, 0.2) }), flat).m2;
   assert.deepEqual([on('gravel').mismatch, on('gravel').cut], [0, 0]); assert.deepEqual([on('asphalt').mismatch, on('asphalt').cut], [1600, 1600]);
