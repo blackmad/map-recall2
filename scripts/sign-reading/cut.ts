@@ -75,7 +75,7 @@ for (const w of order) try {
   if (++done % 40 === 0) { save(); console.log(`${done} of ${order.length}`); }
   const fp = found.get(normId(w.pand));
   if (!fp) { nothing[w.key] = 'not in the building tiles'; continue; }
-  const mid = {x: fp.ring.reduce((t, p) => t + p.x, 0) / fp.ring.length, y: fp.ring.reduce((t, p) => t + p.y, 0) / fp.ring.length}, near = await neighbourhood(mid), rings = near.map(o => o.ring);
+  const mid = {x: fp.ring.reduce((t, p) => t + p.x, 0) / fp.ring.length, y: fp.ring.reduce((t, p) => t + p.y, 0) / fp.ring.length}, near = await neighbourhood(mid), around = near.filter(o => o.ring.some(q => Math.hypot(q.x - mid.x, q.y - mid.y) < 80));
   let wall: Wall | null, recs: any[];
   if (w.pano) {
     recs = [await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/${w.pano}/?format=json`)];
@@ -85,7 +85,8 @@ for (const w of order) try {
     const spot = w.at && lngLatToRd(w.at);
     wall = spot ? exposedWalls(fp, near).sort((p, q) => nearestOnSeg(spot, p).d - nearestOnSeg(spot, q).d)[0] ?? null : (await pickWall(fp, near)).wall;
     const ranked = wall ? rankPanos(wall, await listPanos(wall.mid), {minD: 4, maxD: 25, strict: [5, 16], maxObliquityDeg: 50, usableObliquityDeg: 35}) : [];
-    recs = ranked.filter(p => p.surface !== 'W' && !hidden(rdOf(p.record), wall!.mid, rings)).slice(0, 4).map(p => p.record);
+    recs = [];
+    for (const p of ranked) { if (recs.length === 3) break; if (p.surface !== 'W' && !hidden(rdOf(p.record), wall!.mid, around.map(o => o.ring))) recs.push(p.record); }
   }
   if (!wall || !recs.length) { nothing[w.key] = wall ? 'no photo' : 'no wall'; continue; }
   const line = [w.pand, wall.a.x, wall.a.y].join();
