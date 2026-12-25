@@ -139,14 +139,14 @@ export function buildPatheDeMunt(_w:number,_d:number,b:BuildingTools,decal?:Deca
  for(const [p,q] of [[4.35,4.4],[5.7,5.75]])south.box(p,q,0,2.55,-.4,.02,'frame');south.box(4.35,5.75,2.5,2.55,-.4,.02,'frame');
 
  // Film posters, three by two in a pale case, and the yellow notices in the entrance.
- const posterHex=['#31404e','#8c5a3a','#b9b2a2','#5d6f86','#a8452f','#3a3f3a','#c79a3c','#54708a'];
+ const posterCol=['blue','ochre','pink','green','red','dark','ochre','blue'] as const;
  const posters=(f:ReturnType<typeof plane>,x0:number,y0:number,first:number)=>{
   f.box(x0,x0+2.55,y0,y0+2.1,0,.1,'stone');
-  for(let r=0;r<2;r++)for(let k=0;k<3;k++)f.box(x0+.1+k*.8,x0+.85+k*.8,y0+.1+r*.98,y0+1.02+r*.98,.1,.145,'dark',posterHex[(first+r*3+k)%8]);
+  for(let r=0;r<2;r++)for(let k=0;k<3;k++)f.box(x0+.1+k*.8,x0+.85+k*.8,y0+.1+r*.98,y0+1.02+r*.98,.1,.145,posterCol[(first+r*3+k)%8]);
  };
  posters(north,.3,1.25,0);posters(south,.15,1.25,3);
- middle.box(.72,1.5,1,1.98,0,.07,'dark');middle.box(.78,1.44,1.06,1.92,.07,.115,'dark','#e8c43c');
- low.box(.1,.55,1,1.95,0,.07,'dark');low.box(.15,.5,1.05,1.9,.07,.115,'dark','#e8c43c');
+ middle.box(.72,1.5,1,1.98,0,.07,'dark');middle.box(.78,1.44,1.06,1.92,.07,.115,'gold');
+ low.box(.1,.55,1,1.95,0,.07,'dark');low.box(.15,.5,1.05,1.9,.07,.115,'gold');
 
  // Rows of small lit slits: they follow the sloping tops and flatten towards the street.
  const slits=(f:ReturnType<typeof plane>,x0:number,x1:number,rows:number[][],from=0)=>{for(const [y0,y1] of rows)for(let x=x0;x<x1-.18;x+=.36){

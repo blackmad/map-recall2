@@ -20300,10 +20300,10 @@
   }
  },
  "pathe-de-munt": {
-  "sourceHash": "72d51fb8881a51d2",
+  "sourceHash": "e7bde303cd31c3cf",
   "buildVersion": 2,
-  "bytes": 50656,
-  "triangles": 1023
+  "bytes": 48852,
+  "triangles": 953
  },
  "waterlooplein-205": {
   "lod2": {
@@ -20326,15 +20326,28 @@
   }
  },
  "nieuwendammerdijk-437": {
-  "sourceHash": "4b15a45a9462e160",
+  "sourceHash": "f1e9793481d1c05e",
   "buildVersion": 2,
   "bytes": 40540,
   "triangles": 1592,
   "lod2": {
-   "sourceHash": "4b15a45a9462e160",
+   "sourceHash": "f1e9793481d1c05e",
    "buildVersion": 6,
    "bytes": 20240,
    "triangles": 812
+  }
+ },
+ "montessori-lyceum-hobbemakade": {
+  "sourceHash": "b0a1b4c805ded5c5",
+  "buildVersion": 3,
+  "bytes": 175480,
+  "triangles": 11025,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b0a1b4c805ded5c5",
+   "buildVersion": 6,
+   "bytes": 30316,
+   "triangles": 1494
   }
  }
 }

@@ -15007,8 +15007,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
-      "updatedAt": "2026-12-25T16:33:14.672Z",
-      "version": "72d51fb8881a51d2",
+      "updatedAt": "2026-12-25T17:16:42.344Z",
+      "version": "e7bde303cd31c3cf",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -22797,33 +22797,48 @@
       "dateSource": "asset-update"
     },
     "augustinuskerk-nieuwendam.lod1": {
-      "updatedAt": "2026-12-25T16:48:21.956Z",
-      "version": "d917c728fcb6642b",
+      "updatedAt": "2026-12-25T17:05:58.516Z",
+      "version": "5de809610e5dcd3d",
       "dateSource": "asset-update"
     },
     "augustinuskerk-nieuwendam.lod2": {
-      "updatedAt": "2026-12-25T16:48:26.196Z",
-      "version": "701d29067efb19bc",
+      "updatedAt": "2026-12-25T17:06:04.052Z",
+      "version": "4f5190560a86b2ff",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade": {
+      "updatedAt": "2026-12-25T17:35:48.628Z",
+      "version": "b0a1b4c805ded5c5",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade.lod1": {
+      "updatedAt": "2026-12-25T17:34:40.840Z",
+      "version": "c0906f5506f5f2c1",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade.lod2": {
+      "updatedAt": "2026-12-25T17:34:46.628Z",
+      "version": "2080ba2be547eca6",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437": {
-      "updatedAt": "2026-12-25T16:56:49.148Z",
-      "version": "4b15a45a9462e160",
+      "updatedAt": "2026-12-25T17:34:12.092Z",
+      "version": "f1e9793481d1c05e",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod1": {
-      "updatedAt": "2026-12-25T16:57:17.368Z",
-      "version": "6977025766f31fea",
+      "updatedAt": "2026-12-25T17:34:40.680Z",
+      "version": "a6c634518498f9b6",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod2": {
-      "updatedAt": "2026-12-25T16:57:18.660Z",
-      "version": "21cf503686f28bd9",
+      "updatedAt": "2026-12-25T17:34:44.312Z",
+      "version": "f8f8989ff3b68d72",
       "dateSource": "asset-update"
     },
     "pathe-de-munt.lod1": {
-      "updatedAt": "2026-12-25T16:33:43.648Z",
-      "version": "5f563748fb172357",
+      "updatedAt": "2026-12-25T17:34:40.044Z",
+      "version": "17b1f02fb717d929",
       "dateSource": "asset-update"
     },
     "waterlooplein-205": {
