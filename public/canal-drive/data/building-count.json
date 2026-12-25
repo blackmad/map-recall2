@@ -1,24 +1,24 @@
 {
  "city": 133709,
- "covered": 20844,
+ "covered": 20846,
  "kinds": {
   "landmarks": {
    "models": 351,
    "buildings": 484
   },
   "ordinary": {
-   "models": 1277,
-   "buildings": 5371
+   "models": 1279,
+   "buildings": 5378
   },
   "rows": {
-   "models": 389,
-   "buildings": 1491
+   "models": 385,
+   "buildings": 1487
   },
   "designs": {
    "buildings": 13282
   },
   "fronts": {
-   "buildings": 216
+   "buildings": 215
   }
  }
 }
