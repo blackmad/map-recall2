@@ -3,6 +3,68 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Houseboats get their own windows",
+      "text": "About 1,800 houseboats now have the windows, doors and portholes you see in photos taken from the water, in the right place and size. Before, they were made up. The side facing away from the photo is still made up, and so are the other 1,060 boats, most of which have no clear photo. Rows of flower boxes on roofs are rarer now, because the photos hardly show any.",
+      "where": [
+        4.79073,
+        52.34189
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-nieuwemeerdijk-before.jpg",
+          "alt": "A white houseboat with an even row of windows",
+          "caption": "Nieuwemeerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-nieuwemeerdijk-after.jpg",
+          "alt": "The same houseboat with a glass door at one end, a wide window and a second door",
+          "caption": "Nieuwemeerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-sarphatistraat-before.jpg",
+          "alt": "A dark blue houseboat with windows along the whole wall",
+          "caption": "By the Sarphatistraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-windows-sarphatistraat-after.jpg",
+          "alt": "The same houseboat with a blank left half and three white windows on the right",
+          "caption": "By the Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Houseboats with the right number of floors",
+      "text": "You asked if there are really that many two-storey houseboats. There aren't. Tree branches over a boat were counted as another floor, so one in five single-storey boats got a raised part or a big step in the roof that isn't there. Now photos taken from the water decide which boats are ships, and which have an upper floor or a wheelhouse, for about 1,900 boats. The other 930 or so have no clear photo and are estimated. 248 boats also changed to the colour in their photo. Windows and plants are still made up.",
+      "where": [
+        4.88945,
+        52.37925
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-prinsengracht-before.jpg",
+          "alt": "Barges with tall stacked cabins and wheelhouses",
+          "caption": "Prinsengracht, from the Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-prinsengracht-after.jpg",
+          "alt": "The same barges with one low cabin each, one white on a green hull and one red",
+          "caption": "Prinsengracht, from the Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-noord-before.jpg",
+          "alt": "An ark with two tall towers in the middle of its roof",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-houseboat-levels-noord-after.jpg",
+          "alt": "The same ark as one long low cabin with a row of windows",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Ducks, pigeons, gulls and things on deck",
       "text": "On a computer the canals have life on them: mallards and coots drift on the water, gulls circle over it and rest on houseboat roofs, and pigeons stand about on the squares. Houseboat decks and quays have planters, watering cans, lifebuoys and the odd garden gnome. They are free models by a dozen makers, all named on the credits page. Phones follow once we know they stay smooth.",
       "images": [
@@ -1716,13 +1778,13 @@
       "images": [
         {
           "src": "whats-new/2026-12-24-houseboats-brouwersgracht-before.jpg",
-          "alt": "Barges on the Brouwersgracht with the same hold and small wheelhouse each",
-          "caption": "Brouwersgracht — Before"
+          "alt": "Barges on the Prinsengracht with the same hold and small wheelhouse each",
+          "caption": "Prinsengracht, from the Brouwersgracht — Before"
         },
         {
           "src": "whats-new/2026-12-24-houseboats-brouwersgracht-after.jpg",
           "alt": "The same barges with wheelhouses of different heights and places, hatches and painted bands",
-          "caption": "Brouwersgracht — After"
+          "caption": "Prinsengracht, from the Brouwersgracht — After"
         },
         {
           "src": "whats-new/2026-12-24-houseboats-noord-before.jpg",
