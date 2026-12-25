@@ -72,7 +72,8 @@ import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
-import { CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
+import { BRIDGE_TONES } from './bridgeKit.js';
+import { bridgeSurface, CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
 import { QUAY } from './water.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
@@ -1506,6 +1507,7 @@ export class OwnGround {
       const brick = scanTexture(THREE, 'brick', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
       surfaces.water = surfaces.pond = waterSurface(this.canalTime);
       surfaces.quay = quaySurface({ value: brick }, QUAY);
+      surfaces.deckBody = bridgeSurface({ value: brick }, BRIDGE_TONES);
       M.water.color.set(CANAL_WATER.body); M.pond.color.set(CANAL_WATER.body);
       for (const layer of ['water', 'pond']) { M[layer].roughness = 1; M[layer].envMapIntensity = 0; }
     }

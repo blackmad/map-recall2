@@ -36,7 +36,7 @@ import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintB
 import { CAP_M, RAIL_VIADUCTS, STRIP_M, TOP_LIFT_M, capViaductFloor, floorZone, insideRing, planarRing, viaductMesh, type RailViaduct } from './railViaducts';
 import { routeAhead } from './route';
 import { PINNED_CROWNS, crownOverHigherEnd } from './bridgeCrowns';
-import { FLUSH_PARAPET } from './bridgeKit';
+import { FLUSH_PARAPET, KIT_BUDGET } from './bridgeKit';
 import { fillPockets, POCKET_LIFT, SURVEY_GAP_MAX_R } from './pockets';
 import { berthRect, openUnderHouseboats, MOORING_MARGIN_M } from './moorings';
 import { houseboatsOnLand, HOUSEBOAT_LAND_CELLS } from './houseboatLand';
@@ -366,7 +366,7 @@ test('measured deck: the top fills the footprint, railings on both edges, abutme
   assert.equal(info.length, 1);
   // The kit (bridgeKit.ts): a masonry deck is an arch bridge, within the near budget, stone pillars at the ends and at least one between on each side (the iron railing runs between them).
   assert.equal(info[0].kind, 'arch');
-  assert.ok(info[0].triangles <= 600, `triangles ${info[0].triangles}`);
+  assert.ok(info[0].triangles <= KIT_BUDGET.near, `triangles ${info[0].triangles}`);
   assert.ok(info[0].railingPosts >= 2 * 3, `posts ${info[0].railingPosts}`);
   const f = faces(body);
   const railTop = f.filter(x => x.n[2] > 0 && Math.abs(x.c[0] - 20) < 1 && Math.abs(x.c[1]) > 3.5);

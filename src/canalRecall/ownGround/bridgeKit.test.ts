@@ -1,10 +1,11 @@
 // Bridge kit tests (lane bridge-kit 2026-10-13); imported by ownGround.test.ts so `npm run test:own-ground` runs them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ARCH_BRACE_RISE_M, BRIDGE_TOWER, PORTAL_FIT, PORTAL_PIER, TRUSS_FAR_TRIS, type RGB, basculeColour, basculeStyle, basculeUnit, BASCULE_TRIM, LATTICE_FRAME, SWING, SWING_PIER, swingPivot, swingTriangles, TRUSS_SHAPE, KIT_COLOURS, TRUSS, trussTriangles, basementEnd, MAST, bridgeFacts, buildKit, buildKitAtLevel, decodeFacts, encodeFacts, FAMILY_PALETTE, flatHintAt, flatKind, measuredKind, registerHint, KIT_BUDGET, COPE_M, FRAME, type BridgeFacts, type BridgeKind, type KitRow } from './bridgeKit';
+import { ARCH_BRACE_RISE_M, BRIDGE_TOWER, PORTAL_FIT, PORTAL_PIER, TRUSS_FAR_TRIS, type RGB, basculeColour, basculeStyle, basculeUnit, BASCULE_TRIM, LATTICE_FRAME, SWING, SWING_PIER, swingPivot, swingTriangles, TRUSS_SHAPE, KIT_COLOURS, TRUSS, trussTriangles, basementEnd, MAST, BRIDGE_TONES, bridgeFacts, buildKit, buildKitAtLevel, decodeFacts, encodeFacts, FAMILY_PALETTE, flatHintAt, flatKind, measuredKind, registerHint, KIT_BUDGET, COPE_M, FRAME, type BridgeFacts, type BridgeKind, type KitRow } from './bridgeKit';
 import { FLAT_HINTS } from './bridgeHints';
 import { ABUTMENT_DEPTH_M, deckReach, flatDeckBody, floatingEnds, measuredDeckTop, movableFrame, underDeck } from './decks';
 import { decodeProfile, sideWidths } from '../elevation/bridgeDeck';
+import { steelFacts } from './decks';
 import type { DeckSurface, Vec2 } from './surface';
 
 /** A 24 m humped deck along +x, 8 m wide, over `water` metres of canal centred at x = 20. */
@@ -119,7 +120,8 @@ test('bridge facts: the kit honours count, shape, family and the named budget', 
   const facts: BridgeFacts = { arches: 3, shapes: ['segmental', 'flat', 'segmental'], family: 'stone', parapet: 'stone-balustrade', named: true };
   const { mesh, info } = buildKit({ ...base, facts });
   assert.equal(info.arches, 3);
-  assert.ok(info.triangles <= KIT_BUDGET.named && info.triangles > plain.triangles, `named ${info.triangles} vs ${plain.triangles}`);
+  assert.ok(info.triangles <= KIT_BUDGET.named, `named ${info.triangles}`);
+  assert.equal(plain.level, 0, 'an ordinary arch bridge keeps the finest level');
   assert.ok(info.lamps >= 2, 'named: lamps back');
   const stone = FAMILY_PALETTE.stone.spandrel, c = mesh.colors!;
   let hits = 0;
@@ -421,4 +423,35 @@ test('skewed wide arch bridges lay out arches per face over each face open-water
   }
   assert.equal(buriedL, 0, `no buried south-face vertices in x=[10.5, 15.5] (got ${buriedL})`);
   assert.equal(buriedR, 0, `no buried north-face vertices in x=[24.5, 29.5] (got ${buriedR})`);
+});
+
+// David 2026-12-25 ("lack of texture, weird colors"): a belt deck of steel is girders on brick piers, as 110 of the 159 read
+// faces are; what was read from a photo stays.
+test('bridge look: steel belt decks are girders, read faces stay, masonry is brick', () => {
+  assert.deepEqual(steelFacts(null, 'steel', 12), { named: false, family: 'steel', arches: 1, shapes: ['flat'] });
+  assert.equal(steelFacts(null, 'steel', 30)?.arches, 3);
+  assert.equal(steelFacts(null, 'masonry', 12), null);
+  const read: BridgeFacts = { named: true, family: 'brick-red', arches: 3 };
+  assert.equal(steelFacts(read, 'steel', 20), read);
+});
+
+test('bridge look: every masonry face has a tone the brick and stone texture knows, and no two are alike', () => {
+  const tones = [...BRIDGE_TONES.brick, ...BRIDGE_TONES.stone, BRIDGE_TONES.wet], apart = (a: RGB, b: RGB) => Math.hypot(...a.map((v, i) => v ** 2.2 - b[i] ** 2.2));
+  for (let i = 0; i < tones.length; i++) for (let j = 0; j < i; j++) assert.ok(apart(tones[i], tones[j]) < 1e-9 || apart(tones[i], tones[j]) > 0.006, `${i} and ${j}`);
+  const c = buildKit(input('arch', 0)).mesh.colors!;
+  const known = (k: number, of: readonly RGB[]) => of.some(t => Math.abs(c[k] - t[0]) + Math.abs(c[k + 1] - t[1]) + Math.abs(c[k + 2] - t[2]) < 1e-5);
+  let brick = 0, stone = 0;
+  for (let k = 0; k < c.length; k += 3) { if (known(k, BRIDGE_TONES.brick)) brick++; if (known(k, BRIDGE_TONES.stone)) stone++; }
+  assert.ok(brick > 100 && stone > 50, `${brick} brick, ${stone} stone`);
+});
+
+test('bridge feet: the kit says where its faces stand and its openings end; a skewed bridge has as many arches on both sides', () => {
+  const f = buildKit(input('arch', 0)).info.feet!;
+  assert.ok(f.open && f.open[0][0][0] < f.open[0][1][0] && f.face[0][0][0] <= f.open[0][0][0] && f.face[0][1][0] >= f.open[0][1][0]);
+  assert.ok(Math.abs(f.face[0][0][1] - 4) < 0.6 && Math.abs(f.face[1][0][1] + 4) < 0.6, 'left and right');
+  // Two arches fit the left face and one the right: unequal, one saw the sky through them (BRU0028).
+  const skew = buildKit({ ...input('arch', 0, 20), rows: rows(20).map(r => ({ ...r, wL: r.s > 10 && r.s < 30, wR: r.s > 16 && r.s < 30 })) }).mesh;
+  const rings = [0, 0], [r, g, b] = BRIDGE_TONES.stone[1];
+  for (let k = 0; k < skew.colors!.length; k += 3) if (Math.abs(skew.colors![k] - r) + Math.abs(skew.colors![k + 1] - g) + Math.abs(skew.colors![k + 2] - b) < 1e-5) rings[skew.positions[k + 1] > 0 ? 0 : 1]++;
+  assert.ok(rings[0] > 0 && Math.abs(rings[0] - rings[1]) <= 0.2 * rings[0], `ring stones left and right: ${rings}`);
 });
