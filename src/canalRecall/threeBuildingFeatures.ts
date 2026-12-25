@@ -4,6 +4,7 @@ import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
+import { straightenJoggedPolygons } from './joggedFronts.js';
 import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
@@ -35,7 +36,7 @@ import type { ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import { CELL_LAYER_COUNT, STYLE_DIMS, cellLayer } from './facadeCells.js';
 import { ROOF_CELL_M } from './roofCells.js';
 import { designUnitOf } from './designUnits/drawProps.js';
-import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
+import { planOnOutline, replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
 import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw, type RowWarehouseBayDraw } from './houseLine/rowFront.js';
@@ -350,21 +351,25 @@ function unitChainLook(template: string, word: string | undefined, id: string): 
 type UnitLogo = { layer: number; rect: readonly [number, number, number, number]; aspect: number };
 type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
- * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts). Not where walls were read
+ * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts), a flat front filed as short
+ * steps as one line (joggedFronts.ts). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
  * another of `pool` (the chunk's features and its context) stands on.
  */
 export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = []): number[][][][] {
   const p = feature.properties, filed = asPolygons(feature.geometry);
-  if (p.specRecipe || p.houseSpec || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
+  if (p.specRecipe || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
-  return smoothJaggedPolygons(filed, () => {
+  const neighbours = () => {
     const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
     return pool.filter(f => f.properties.id !== p.id).map(f => asPolygons(f.geometry)).filter(q => {
       const [a0, b0, a1, b1] = lngLatBox(q);
       return a0 <= x1 + pad && a1 >= x0 - pad && b0 <= y1 + pad && b1 >= y0 - pad;
     });
-  });
+  };
+  // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
+  const straight = straightenJoggedPolygons(filed, neighbours);
+  return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
 }
 function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -415,7 +420,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
-  if (bay.postwarGrid) building.postwarGrid = bay.postwarGrid;
+  // With the measured ridge, so an end wall is told from a front (postwarKit/endWalls.ts).
+  if (bay.postwarGrid) building.postwarGrid = typeof p.roofRidgeDeg === 'number' ? { ...bay.postwarGrid, ridgeDeg: p.roofRidgeDeg } : bay.postwarGrid;
   // Over a passage the building starts on one of its own floor lines (passageFloors.ts).
   if (building.postwarGrid && wholeWindowsOn() && isPassageDeck(id, minHeightM)) building.minHeightM = deckFloorM(heightM, postwarStoreys(heightM), minHeightM);
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
@@ -630,6 +636,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // The decorator's own plan, recomputed from the same feature (pure), so the two agree.
     let plan = sourceRoofPlan ?? roofPlanForFeature(feature);
     if (plan) {
+      if (outline) plan = planOnOutline(plan, asPolygons(feature.geometry)[0]?.[0]?.[0], polygons[0]?.[0]?.[0]);
       const dims = STYLE_DIMS[layout];
       // A measured pitched slot picks the cell (pantile or slate) and the tint; other slots keep the planned tone.
       // A row roof (rowRoof: rowDormers set) keeps its stated material: the stamp's pantile drew Herengracht 51's slate red.

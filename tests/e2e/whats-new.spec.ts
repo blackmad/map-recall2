@@ -6,7 +6,7 @@ test('whats-new landing page shows counts, a drawn 3D card, and fits the viewpor
   await page.goto('/canal-drive/whats-new.html');
   await page.waitForFunction(() => (window as any).whatsNew?.ready === true, undefined, { timeout: 30_000 });
 
-  for (const key of ['landmarks', 'ordinary', 'tris', 'week']) {
+  for (const key of ['covered', 'landmarks', 'ordinary', 'rows', 'designs', 'fronts', 'tris', 'week']) {
     const text = (await page.locator(`[data-k="${key}"]`).textContent()) ?? '';
     expect(text, key).toMatch(/\d/);
   }

@@ -8,7 +8,10 @@
  *                                                   # write every seen building to artifacts/coverage/ride-buildings.json
  *
  * Reads what the game loads: allSpecs() with models/covers.json, building-types/instances.json, landmark kits, and the
- * house-specs extract. Per-house recipe models are left out: the game does not draw them by default.
+ * house-specs extract. A per-house recipe model counts while no block face replaces it.
+ *
+ * The same run keeps public/canal-drive/data/building-count.json, the totals on the What's New page: `--update` writes it
+ * and the check fails while it is out of date.
  */
 import { fork } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,12 +23,14 @@ import { addFeatures, emptyIndex, resolveSuppressed } from '../../src/canalRecal
 import { fullPandId } from '../../src/canalRecall/bagTiles';
 import { bboxOf, buurtLocator, polygonsOf, ringAreaM2, type Buurt } from '../../src/canalRecall/coverage/coverage';
 import type { ViewLike } from '../../src/canalRecall/coverage/described';
-import { countsAsBuilding, onlyRises, specEvidence, tally, type Evidence } from '../../src/canalRecall/coverage/evidence';
+import { buildingCount, countsAsBuilding, onlyRises, type ModelKind, specEvidence, tally, type Evidence } from '../../src/canalRecall/coverage/evidence';
+import { DEFAULT_HELD_CHUNKS } from '../../src/canalRecall/landmarks/ordinaryChunks';
 import { KITS, kitIds } from '../../src/canalRecall/landmarkKits';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam'), GAME = path.join(ROOT, 'public/canal-drive');
 const KNOWN = path.join(import.meta.dirname, 'evidence.known.json');
+const PAGE = path.join(GAME, 'data/building-count.json');
 const ROUTES = 600, SEED = 7, SHARDS = 4;
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const readGz = (p: string) => JSON.parse(zlib.gunzipSync(fs.readFileSync(p)).toString('utf8'));
@@ -35,9 +40,22 @@ function* tiles(dir: string) {
     for (const f of fs.readdirSync(path.join(dir, x)).filter(n => n.endsWith('.gz')).sort()) yield readGz(path.join(dir, x, f));
 }
 
+/** The models the game draws by default: held block faces and houses a block face replaced are not. */
+function gameDrawn() {
+  const chunks = (readJson(path.join(GAME, 'ordinary-buildings-data/chunks.json')).chunks as { id: string; replaces?: string[] }[]);
+  const left = new Set([...DEFAULT_HELD_CHUNKS, ...chunks.flatMap(c => c.replaces ?? [])]);
+  return allSpecs().filter(s => !left.has(s.id));
+}
+
 export interface Building { id: string; evidence: Evidence; source: string; area: string; at: [number, number]; year?: number; heightM: number; areaM2: number }
 
-export function buildings(): Building[] {
+/** Models that stand for a building the register tiles do not hold (Paleis op de Dam, Rijksmuseum: only an OSM outline there). */
+interface OutlineOnly { source: string }
+
+export function buildings(): Building[] { return survey().list; }
+
+function survey(): { list: Building[]; outlineOnly: OutlineOnly[] } {
+  const outlineOnly: OutlineOnly[] = [];
   const index = emptyIndex(), props = new Map<string, { height?: number; year?: number }>();
   for (const tile of tiles(path.join(EXTRACT, 'bag-tiles/14'))) {
     addFeatures(index, tile.features);
@@ -45,12 +63,11 @@ export function buildings(): Building[] {
   }
   const drawn = new Map<string, { evidence: Evidence; source: string }>();
   const claim = (pand: string, evidence: Evidence, source: string) => { if (!drawn.has(pand)) drawn.set(pand, { evidence, source }); };
-  const recipes = new Set<string>((readJson(path.join(GAME, 'ordinary-buildings-data/catalogue.json')).models as { id: string; source?: string; category?: string }[])
-    .filter(m => m.category === 'street-survey' || m.source === 'building-recipes').map(m => m.id));
-  const covers = readJson(path.join(GAME, 'models/covers.json')).models as Record<string, { p: string[] }>;
-  for (const spec of allSpecs()) {
-    if (recipes.has(spec.id)) continue;
-    for (const p of [...(covers[spec.id]?.p ?? []).map(fullPandId), ...resolveSuppressed(index, spec.suppressOsmIds.map(String)).pands]) claim(p, 'model', spec.id);
+  const covers = readJson(path.join(GAME, 'models/covers.json')).models as Record<string, { p: string[]; o?: string[] }>;
+  for (const spec of gameDrawn()) {
+    const pands = [...(covers[spec.id]?.p ?? []).map(fullPandId), ...resolveSuppressed(index, spec.suppressOsmIds.map(String)).pands];
+    for (const p of pands) claim(p, 'model', spec.id);
+    if (!pands.length && covers[spec.id]?.o?.length) outlineOnly.push({ source: spec.id });
   }
   for (const i of readJson(path.join(GAME, 'building-types/instances.json')) as { pand: string; unit: string }[]) claim(fullPandId(i.pand), 'design', i.unit);
   for (const kit of KITS) for (const p of resolveSuppressed(index, kitIds(kit)).pands) claim(p, 'kit', kit.name);
@@ -68,7 +85,18 @@ export function buildings(): Building[] {
     if (!code) continue;
     out.push({ id, ...(drawn.get(id) ?? { evidence: 'generic' as const, source: '' }), area: areaOf.get(code)!, at: p.centroid, year: props.get(id)?.year, heightM, areaM2: Math.round(areaM2) });
   }
-  return out;
+  return { list: out, outlineOnly };
+}
+
+/** What kind of model an id is, as the What's New page groups them; null for what is no building on land (a houseboat). */
+function modelKind(): (id: string) => ModelKind | null {
+  const signature = readJson(path.join(GAME, 'models/signature-landmarks.json')).models as Record<string, { category?: string; landmarkId?: string }>;
+  const single = new Set(gameDrawn().filter(s => s.buildingCategory !== 'street-survey').map(s => s.id));
+  return id => {
+    if (/^houseboat-/.test(id) || signature[id]?.category === 'houseboat') return null;
+    if (!single.has(id)) return 'rows';
+    return signature[id]?.landmarkId && (signature[id].category ?? 'landmark') === 'landmark' ? 'landmarks' : 'ordinary';
+  };
 }
 
 /** Ride score and route count of every `of`-th building from `slot`. */
@@ -92,7 +120,7 @@ const pct = (n: number, d: number) => `${(d ? 100 * n / d : 0).toFixed(1)}%`;
 
 async function main() {
   const withRides = process.argv.includes('--rides'), update = process.argv.includes('--update');
-  const list = buildings(), seen = withRides ? await rides() : null;
+  const { list, outlineOnly } = survey(), seen = withRides ? await rides() : null;
   const { total, areas } = tally(list.map(b => ({ area: b.area, evidence: b.evidence, ride: seen?.get(b.id)?.score ?? 0 })));
   console.log(`${total.covered} of ${total.buildings} buildings drawn from evidence (${pct(total.covered, total.buildings)})${seen ? `; ${pct(total.rideCovered, total.ride)} of what riders see on ${ROUTES} planned routes` : ''}`);
   if (seen) {
@@ -104,6 +132,10 @@ async function main() {
     fs.writeFileSync(out, `[\n${rows.map(r => JSON.stringify(r)).join(',\n')}\n]\n`);
     console.log(`${rows.length} buildings seen from a route: ${path.relative(ROOT, out)}`);
   }
+  const page = `${JSON.stringify(buildingCount(list, outlineOnly, modelKind()), null, 1)}\n`;
+  const pageStale = !fs.existsSync(PAGE) || fs.readFileSync(PAGE, 'utf8') !== page;
+  if (update) fs.writeFileSync(PAGE, page);
+  else if (pageStale) { console.error(`FAIL ${path.relative(ROOT, PAGE)} (the totals on whats-new.html) is out of date, run with --update`); process.exitCode = 1; }
   const now = Object.fromEntries(Object.entries(areas).map(([k, t]) => [k, t.covered]).sort(([a], [b]) => String(a).localeCompare(String(b))));
   const { fails, next } = onlyRises(fs.existsSync(KNOWN) ? readJson(KNOWN) : null, now);
   if (update || !fs.existsSync(KNOWN)) fs.writeFileSync(KNOWN, `${JSON.stringify(next, null, 1)}\n`);
