@@ -1,0 +1,32 @@
+{
+ "id": "purmerweg-116",
+ "name": "Purmerweg 116, former school",
+ "heightMetres": 15,
+ "bagYear": 1931,
+ "galleryView": {
+  "yawDeg": 25,
+  "pitchDeg": 14
+ },
+ "surveyedSource": "BAG pand 0363100012086684 (CC0, built 1931) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2018, 2020 and 2025 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#75614f",
+  "slate": "#8a4a36",
+  "white": "#eeeae0",
+  "dark": "#24272a",
+  "glass": "#4a5a66",
+  "green": "#6b3520",
+  "stone": "#8d8579",
+  "copper": "#9aa0a3",
+  "pink": "#f1efe9"
+ },
+ "attribution": {
+  "title": "Purmerweg 116, the former school on the Purmerplein, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001025_pano_0000_000015/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012086684 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ },
+ "belowGroundMetres": -1.05,
+ "belowGroundReason": "The yard behind lies 0.9 m below the Purmerplein pavement (AHN)"
+}

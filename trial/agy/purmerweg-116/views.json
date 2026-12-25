@@ -1,0 +1,190 @@
+[
+ {
+  "name": "street-corner-east-sun",
+  "kind": "street",
+  "x": 43.6,
+  "z": 6.74,
+  "h": 230,
+  "fov": 80,
+  "eye": 1.6,
+  "pitch": 11.4,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/corner-east-sun.jpg"
+ },
+ {
+  "name": "street-corner-north",
+  "kind": "street",
+  "x": 41.59,
+  "z": -0.3,
+  "h": 239,
+  "fov": 85,
+  "eye": 1.6,
+  "pitch": 12.1,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/corner-north.jpg"
+ },
+ {
+  "name": "street-front-2025",
+  "kind": "street",
+  "x": 11.72,
+  "z": -9.18,
+  "h": 174,
+  "fov": 80,
+  "eye": 1.6,
+  "pitch": 11.4,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-2025.jpg"
+ },
+ {
+  "name": "street-west-end",
+  "kind": "street",
+  "x": -2.72,
+  "z": -15.78,
+  "h": 157,
+  "fov": 80,
+  "eye": 1.6,
+  "pitch": 11.4,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/west-end.jpg"
+ },
+ {
+  "name": "street-west-far",
+  "kind": "street",
+  "x": -12.0,
+  "z": -19.89,
+  "h": 155,
+  "fov": 70,
+  "eye": 1.6,
+  "pitch": 10.0,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/west-far.jpg"
+ },
+ {
+  "name": "street-east",
+  "kind": "street",
+  "x": 48.97,
+  "z": 24.43,
+  "h": 281,
+  "fov": 70,
+  "eye": 1.6,
+  "pitch": 10.0,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/east.jpg"
+ },
+ {
+  "name": "street-east-2025",
+  "kind": "street",
+  "x": 50.97,
+  "z": 28.73,
+  "h": 292,
+  "fov": 60,
+  "eye": 1.6,
+  "pitch": 8.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/east-2025.jpg"
+ },
+ {
+  "name": "rect-front-gable",
+  "kind": "front",
+  "a": [
+   33.148,
+   16.574
+  ],
+  "b": [
+   25.796,
+   12.986
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 14.5,
+  "pad": 0,
+  "photo": "rect/front-gable.jpg"
+ },
+ {
+  "name": "rect-front-left",
+  "kind": "front",
+  "a": [
+   25.796,
+   12.986
+  ],
+  "b": [
+   12.343,
+   6.421
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 13,
+  "pad": 0,
+  "photo": "rect/front-left.jpg"
+ },
+ {
+  "name": "rect-front-right",
+  "kind": "front",
+  "a": [
+   14.14,
+   7.298
+  ],
+  "b": [
+   -0.238,
+   0.28
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 12,
+  "pad": 0,
+  "photo": "rect/front-right.jpg"
+ },
+ {
+  "name": "rect-west-gable",
+  "kind": "front",
+  "a": [
+   -0.238,
+   0.28
+  ],
+  "b": [
+   -5.949,
+   11.981
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 14.5,
+  "pad": 0,
+  "photo": "rect/west-gable.jpg"
+ },
+ {
+  "name": "rect-east",
+  "kind": "front",
+  "a": [
+   27.174,
+   28.814
+  ],
+  "b": [
+   33.148,
+   16.574
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 13,
+  "pad": 0,
+  "photo": "rect/east.jpg"
+ },
+ {
+  "name": "orbit-front",
+  "kind": "orbit",
+  "theta": 2.6,
+  "phi": 1.0
+ },
+ {
+  "name": "orbit-back",
+  "kind": "orbit",
+  "theta": 5.7,
+  "phi": 1.0
+ }
+]
