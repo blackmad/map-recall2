@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-521-527",
+ "pand": "0363100012176166",
+ "brief": "scripts/landmarks/keizersgracht-521-527-brief.md",
+ "signature": [
+  "k521-neck",
+  "k523-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 28.4,
+   "centre": [
+    4.8891345,
+    52.3649045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 18.1,
+   "centre": [
+    4.88909,
+    52.3647555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00396",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k521-neck",
+     "kind": "crest",
+     "where": "521: black neck gable with leafy white edges, garlands round the loft light",
+     "approxSizeM": [
+      6,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0018_000081",
+     "how": "scrollNeckGable, volute, garland"
+    },
+    {
+     "id": "k521-shop",
+     "kind": "other",
+     "where": "521: cream shop front under a broken pediment with a vase",
+     "approxSizeM": [
+      6,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003011_pano_0004_000010",
+     "how": "slabs, poly, urn"
+    },
+    {
+     "id": "k523-attic",
+     "kind": "crest",
+     "where": "523: white wooden attic with a pedimented dormer over a bracketed lijst",
+     "approxSizeM": [
+      6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000081",
+     "how": "cornice, faceWindow, poly"
+    },
+    {
+     "id": "k523-balcony",
+     "kind": "other",
+     "where": "523: balcony on stone brackets",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0002_000103",
+     "how": "cantedBalcony"
+    },
+    {
+     "id": "k525-awnings",
+     "kind": "canopy",
+     "where": "525 and 527: green and white striped awnings",
+     "approxSizeM": [
+      1.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003011_pano_0004_000010",
+     "how": "slabs"
+    },
+    {
+     "id": "k527-mansard",
+     "kind": "crest",
+     "where": "527: tiled mansard with two white dormers over a white lijst",
+     "approxSizeM": [
+      6.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000081",
+     "how": "cornice, faceWindow"
+    }
+   ]
+  },
+  {
+   "tag": "w03-45",
+   "bearing": 45,
+   "lengthM": 12,
+   "centre": [
+    4.8893385,
+    52.36496
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 8.1,
+   "centre": [
+    4.8893607,
+    52.3648954
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-134",
+   "bearing": 134,
+   "lengthM": 5.4,
+   "centre": [
+    4.889325,
+    52.3648335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

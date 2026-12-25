@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-581-585",
+ "pand": "0363100012178941",
+ "brief": "scripts/landmarks/herengracht-581-585-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 13.4,
+   "centre": [
+    4.897403,
+    52.365271
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02176",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 10.2,
+   "centre": [
+    4.8972775,
+    52.3654605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 9.6,
+   "centre": [
+    4.8974765,
+    52.3653305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02358",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 4.8,
+   "centre": [
+    4.8974205,
+    52.3653875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02360",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

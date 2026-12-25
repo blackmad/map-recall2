@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-550-558",
+ "pand": "0363100012171437",
+ "brief": "scripts/landmarks/keizersgracht-550-558-brief.md",
+ "signature": [
+  "k558-door",
+  "k556-gable",
+  "k554-balcony",
+  "k550-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 25.5,
+   "centre": [
+    4.8876395,
+    52.364814
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 14.8,
+   "centre": [
+    4.8876876,
+    52.3649435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00197",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k558-door",
+     "kind": "other",
+     "where": "558: stone doorcase on a high stoop",
+     "approxSizeM": [
+      2.2,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000113",
+     "how": "slab"
+    },
+    {
+     "id": "k556-gable",
+     "kind": "crest",
+     "where": "556: neck gable under a round head with red shutters",
+     "approxSizeM": [
+      4.9,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000113",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k554-balcony",
+     "kind": "other",
+     "where": "554: stone balcony over three arched windows",
+     "approxSizeM": [
+      1.9,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000113",
+     "how": "slab, poly"
+    },
+    {
+     "id": "k554-gable",
+     "kind": "crest",
+     "where": "554: neck gable under a pediment",
+     "approxSizeM": [
+      4.8,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000113",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k550-gable",
+     "kind": "crest",
+     "where": "550-552: small neck gable with a carved head",
+     "approxSizeM": [
+      5.0,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000113",
+     "how": "scrollNeckGable, crest"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 6,
+   "centre": [
+    4.8874591,
+    52.3647608
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 5.8,
+   "centre": [
+    4.8874029,
+    52.364757
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-224",
+   "bearing": 224,
+   "lengthM": 4.9,
+   "centre": [
+    4.887364,
+    52.364796
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-313",
+   "bearing": 313,
+   "lengthM": 4.2,
+   "centre": [
+    4.88737,
+    52.364767
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

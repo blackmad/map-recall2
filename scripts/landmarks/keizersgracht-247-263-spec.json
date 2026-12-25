@@ -1,0 +1,40 @@
+{
+ "id": "keizersgracht-247-263",
+ "name": "Keizersgracht 247-263",
+ "heightMetres": 21.4,
+ "galleryView": {
+  "yawDeg": -87,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012172182 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012172182 Keizersgracht 263; 0363100012172183 Keizersgracht 261; 0363100012172229 Keizersgracht 259; 0363100012172237 Keizersgracht 257; 0363100012172236 Keizersgracht 255; 0363100012172230 Keizersgracht 253; 0363100012172231 Keizersgracht 251; 0363100012172233 Keizersgracht 247-249",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "bronze": "#43424a",
+  "greyBrick": "#735b50",
+  "red": "#6d6462",
+  "pink": "#b4614a",
+  "blue": "#3a4543"
+ },
+ "attribution": {
+  "title": "Keizersgracht 247-263",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  4,
+  93,
+  94,
+  183
+ ]
+}

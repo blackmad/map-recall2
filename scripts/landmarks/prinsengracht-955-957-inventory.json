@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-955-957",
+ "pand": "0363100012180190",
+ "brief": "scripts/landmarks/prinsengracht-955-957-brief.md",
+ "signature": [
+  "corner-957",
+  "arches-955"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 17.7,
+   "centre": [
+    4.89213,
+    52.362327
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00162",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-957",
+     "kind": "crest",
+     "where": "957: black house, corner cut off, deep white lijst, slate mansard with a temple dormer, keystones",
+     "approxSizeM": [
+      5,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003011_pano_0001_000051",
+     "how": "mansardRoof, lidDormer, poly"
+    },
+    {
+     "id": "arches-955",
+     "kind": "other",
+     "where": "955: two arches at the street, a balcony on brackets, a broad dormer",
+     "approxSizeM": [
+      15,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003011_pano_0001_000051",
+     "how": "slab, lidDormer, SASH"
+    }
+   ]
+  },
+  {
+   "tag": "w02-284",
+   "bearing": 284,
+   "lengthM": 4.7,
+   "centre": [
+    4.891996,
+    52.3623785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

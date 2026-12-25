@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-607-615",
+ "pand": "0363100012182432",
+ "brief": "scripts/landmarks/herengracht-607-615-brief.md",
+ "signature": [
+  "h607-gable",
+  "h609-attic",
+  "h615-pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 26,
+   "centre": [
+    4.899409,
+    52.3657715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 23.7,
+   "centre": [
+    4.8993005,
+    52.3656285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02149",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h607-gable",
+     "kind": "crest",
+     "where": "607: red bell gable with lights that follow its sweep",
+     "approxSizeM": [
+      6,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000016",
+     "how": "stepGable, poly, volute"
+    },
+    {
+     "id": "h609-attic",
+     "kind": "crest",
+     "where": "609 and 611: one carved attic with balustrades and a crest with two round lights",
+     "approxSizeM": [
+      17.7,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000015",
+     "how": "balustradeRun, poly, oculus, volute"
+    },
+    {
+     "id": "h609-door",
+     "kind": "sculpture",
+     "where": "609: stone door bay under a cornice",
+     "approxSizeM": [
+      2.9,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000015",
+     "how": "slabs"
+    },
+    {
+     "id": "h609-letting",
+     "kind": "sign",
+     "where": "609: to-let boards in the windows",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000015",
+     "skip": {
+      "reason": "temporary",
+      "note": "temporary"
+     }
+    },
+    {
+     "id": "h613-loggia",
+     "kind": "other",
+     "where": "613: attic windows behind a white rail",
+     "approxSizeM": [
+      6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000634",
+     "how": "balustradeRun"
+    },
+    {
+     "id": "h615-pediment",
+     "kind": "crest",
+     "where": "615: great white pediment, running on over the next house",
+     "approxSizeM": [
+      8.5,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002958_pano_0001_000161",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "h615-doors",
+     "kind": "sculpture",
+     "where": "615: two doors between consoles in a hardstone ground storey",
+     "approxSizeM": [
+      3.3,
+      4.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002958_pano_0001_000161",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 13.8,
+   "centre": [
+    4.8992655,
+    52.3657895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-255",
+   "bearing": 255,
+   "lengthM": 8.3,
+   "centre": [
+    4.899347,
+    52.365843
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 6.1,
+   "centre": [
+    4.899074,
+    52.365813
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-74",
+   "bearing": 74,
+   "lengthM": 6,
+   "centre": [
+    4.8991535,
+    52.365841
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-253",
+   "bearing": 253,
+   "lengthM": 4.4,
+   "centre": [
+    4.899107,
+    52.36584
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

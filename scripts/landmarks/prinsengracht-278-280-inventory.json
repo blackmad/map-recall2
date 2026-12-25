@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-278-280",
+ "pand": "0363100012173901",
+ "brief": "scripts/landmarks/prinsengracht-278-280-brief.md",
+ "signature": [
+  "p278-gable",
+  "p280-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 18.8,
+   "centre": [
+    4.8824555,
+    52.3708045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_000615",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "p280-lijst",
+     "kind": "crest",
+     "where": "280: deep white lijst with dentils and carved ends",
+     "approxSizeM": [
+      6.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001136",
+     "how": "cornice, lumps"
+    },
+    {
+     "id": "p278-gable",
+     "kind": "crest",
+     "where": "278: one broad gable with sloping shoulders over a double warehouse",
+     "approxSizeM": [
+      11.9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001136",
+     "how": "step gable, swept"
+    },
+    {
+     "id": "p278-hoist-doors",
+     "kind": "other",
+     "where": "278: two tiers of three hoist doors in white frames with iron rails",
+     "approxSizeM": [
+      1.9,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001136",
+     "how": "slabs, faceWindow, windowRail"
+    },
+    {
+     "id": "p278-puien",
+     "kind": "other",
+     "where": "278: two wide doors under white cornices",
+     "approxSizeM": [
+      4.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000785",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

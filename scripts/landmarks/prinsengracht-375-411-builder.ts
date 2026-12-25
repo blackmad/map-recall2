@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, stripesBetween, windowKinds} from './canal-monument-row-kit';
 import {crest} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -44,7 +44,7 @@ export function buildPrinsengracht375411(_w: number, _d: number, b: BuildingTool
   { // ---- 377: red brick of 1890 laced with white stone, a stepped gable under a round white head, the brown wooden cafe front
     const c = [1.0, 2.85, 4.7], wins = [...cells([1.0, 4.7], 1.2, [pair(4.85, 7.2), pair(7.95, 10.2), pair(11.6, 13.2)], SASH(2, 2, DF)), ...cells([2.85], 1.5, [pair(4.85, 7.2), pair(7.95, 10.4), pair(11.6, 13.3)], SASH(2, 2, DF))];
     houses.push({k: 10, tag, at: line([-11.82, -64.35], [-12.29, -58.47]), wall: C.red, pui: [4.2, C.wood],
-      wins: [...wins, at(1.6, 1.9, [0.12, 3.0], SASH(2, 1, {...DF, back: C.wood, depth: 0.22})), at(4.15, 2.3, [1.1, 3.0], SHOP(2, {frame: C.wood})), ...cells([0.95, 2.1, 3.25, 4.35, 5.3], 0.8, [pair(3.2, 3.8)], SASH(3, 1, {frame: C.wood}))],
+      wins: [...wins, at(1.6, 1.9, [0.12, 3.0], SASH(2, 1, {...DF, back: C.wood, depth: 0.22})), retailBay(4.15, 2.3, [1.1, 3.0], {signs: {main: {y0: 3.86, y1: 4.16, outM: 0.08}}}), ...cells([0.95, 2.1, 3.25, 4.35, 5.3], 0.8, [pair(3.2, 3.8)], SASH(3, 1, {frame: C.wood}))],
       shell: {ridge: 15.2, eaves: 13.7, rear: 14}, 
       gable: {axis: 2.93, neckHalf: 1, shoulderY: 13.7, footY: 13.65, clawTopY: 15, corniceY: 15, corniceH: 0.1, corniceHalf: 1, apexY: 15.8, crown: 'segment', step: {steps: [[2.9, 14.0], [2.45, 14.3], [2.0, 14.6], [1.5, 14.9], [1.05, 15.2]], coping: 0.09}},
       extra: (t, f) => {
@@ -155,7 +155,7 @@ export function buildPrinsengracht375411(_w: number, _d: number, b: BuildingTool
   { // ---- 411: red brick between eared white window surrounds, a white lijst, a slate mansard with one broad dormer, the cream shop front
     const c = [1.42, 3.68], rows: [number, number][] = [[4.4, 6.9], [8.2, 10.6]];
     houses.push({k: 0, tag, at: line([-15.81, -3.65], [-16.32, 1.43]), wall: C.red, pui: [4.15, C.stone],
-      wins: [...cells(c, 1.35, rows, SASH(2, 2, DF)), at(1.35, 1.75, [1.05, 2.9], SHOP(1, DF)), at(3.05, 1.1, [0.12, 2.9], DOOR()), at(4.4, 0.9, [1.05, 2.9], SHOP(1, DF))],
+      wins: [...cells(c, 1.35, rows, SASH(2, 2, DF)), retailBay(1.35, 1.75, [1.05, 2.9], {signs: {main: {y0: 3.76, y1: 4.08, outM: 0.1}}}), at(3.05, 1.1, [0.12, 2.9], DOOR()), at(4.4, 0.9, [1.05, 2.9], SHOP(1, DF))],
       shell: {ridge: 14.55, eaves: 12.05, run: 0.75, rear: 13}, cornice: {y: [11.05, 11.75, 12.1], proj: 0.5, dentils: 0.42},
       extra: (t, f) => {
         for (const s of c) for (const [y0, y1] of rows) { for (const e of [-1, 1]) { slab(t, f.f, s + e * 0.8, y0 - 0.1, 0.24, y1 - y0 + 0.15, 0.09, C.stone, 0); slab(t, f.f, s + e * 0.92, y1 - 0.45, 0.2, 0.45, 0.09, C.stone, 0); } slab(t, f.f, s, y1 + 0.02, 2.05, 0.3, 0.12, C.stone, 0); slab(t, f.f, s, y1 + 0.32, 1.5, 0.12, 0.18, C.stone, 0); slab(t, f.f, s, y0 - 0.25, 1.85, 0.17, 0.14, C.stone, 0); }

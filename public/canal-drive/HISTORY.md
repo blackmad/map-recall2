@@ -1,5 +1,47 @@
 # Canal Recall — what is built
 
+## 359 more canal buildings, 100 models (2026-12-23)
+
+The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
+
+- One outline behind several old fronts (Herengracht 574-584, Keizersgracht 341-343) is cut into one ring per house at the party line; every ring gets
+  the outline's surfaces.
+- A porch, stoop or shallow jog that the map draws as house: `onOnePlane` (`canal-house.ts`) lays the front's corners on the line the photo shows
+  (Prinsengracht 580 stood 1.1 m forward on the map because of its stoop).
+- Bays come from the shared `cantedBayOn` (Keizersgracht 355, Herengracht 357); wall ornaments the photos show are drawn: the red deer of
+  Prinsengracht 357, the gilt crown of Keizersgracht 353, ANNO 1683 on Herengracht 219.
+- Prinsengracht 681-693, De Zeven Provincien, is one gable design drawn seven times from a table (`SIX` in the builder): only the wall, panes, door side and
+  province name differ. The small parts all rows share (sills, casings, door cases, straight steps) are `rowParts` in `canal-house.ts`.
+- Beursstraat 3 and 5 stand between two streets: low halves on the Beursstraat, tall halves on the Warmoesstraat (68 and 70), each front from its own
+  photo. An outline between two streets is cut at mid depth, one ring per front.
+- Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
+  `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
+- Shops in these rows are live: David said yes to live shop fronts in rebuilt rows on the four main canals (card, 2026-12-23). The window is a
+  `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First eight rows:
+  Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 367-373, 413-419 and 426-428. A shop or cafe whose window stands more than
+  1.6 m over the pavement keeps plain glass.
+- Twelve rows built before that yes got the same treatment: 30 shop windows (Singel 238-240, 381-385, 387-401, 390-408 and 480-500, Prinsengracht 186-192,
+  255-261, 375-411 and 646-652, Keizersgracht 431-453 and 486-506, Herengracht 441-453). Small-paned fronts (Prinsengracht 124
+  and 287) keep their measured panes: the front is the architecture there.
+- Shops in rebuilt rows had no name: a sign place took a board's 18 cm margin off its height and then a letter of at least 35 cm, so a beam under 53 cm stayed
+  empty. That was 54 of the 160 sign places in the city. `signBay.ts` now thins the margin on a thin beam (`boardPadZ`) and letters down to 19 cm
+  (`letterMinM`); boards of 53 cm and more are as before. A name still stays off where the bay is too narrow for it (Herengracht 445).
+- The street before a house can stand a metre over the ground 3DBAG gives it (Singel 426, beside a bridge). Heights then come from the street car, whose
+  camera is 2.44 m over the pavement; the boat and the car across the water count from the map's ground.
+- 3DBAG has no Prinsengracht 180. Its body is the BAG outline as a flat block and the row's own shell in front (`sources` in the footprints file says so).
+
+## A cornice on the second street of a house between two streets (2026-12-23)
+
+Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursstraat 3 and 5 also front the Warmoesstraat.
+
+- Cause: `streetGableEnds` crowns only the nearer street (so no house shows its ornate gable twice) and treated the other street as
+  a rear: a bare brick triangle, whatever the house's stated cornice. 276 houses in the city stand between two streets.
+- Now `secondStreetFront` marks that end and `roofMesh.ts` draws a level cornice front there with the roof hipped behind it: the
+  cornice's own line on a cornice house, at most 1.2 m above the eaves under any other gable. `trimCutRoof` puts it back after a cut.
+- The random bracket belt and gutter no longer cross a front the roof crowns (`roofs/crownOnWall.ts`).
+- Count: `npx tsx scripts/audit-rear-crowns.ts` prints the through-lots and the street fronts without a full crown. Pinned in
+  `streetGableEnds.test.ts` with both houses' outlines.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-536-540",
+ "pand": "0363100012171365",
+ "brief": "scripts/landmarks/keizersgracht-536-540-brief.md",
+ "signature": [
+  "k536-gable",
+  "k536-ovals",
+  "k538-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 18.4,
+   "centre": [
+    4.8872259,
+    52.3652065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00188",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k536-gable",
+     "kind": "crest",
+     "where": "536: long swept gable under a round white head",
+     "approxSizeM": [
+      7.0,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000118",
+     "how": "stepGable, poly"
+    },
+    {
+     "id": "k536-ovals",
+     "kind": "other",
+     "where": "536: two oval lights in the shoulders",
+     "approxSizeM": [
+      0.7,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000118",
+     "how": "ovalLight"
+    },
+    {
+     "id": "k538-dormer",
+     "kind": "other",
+     "where": "538: scrolled dormer in the tiled roof",
+     "approxSizeM": [
+      1.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000118",
+     "how": "slab, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 9.1,
+   "centre": [
+    4.887021,
+    52.365011
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 6.8,
+   "centre": [
+    4.8869107,
+    52.3650742
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

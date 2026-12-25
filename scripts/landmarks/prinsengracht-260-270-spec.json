@@ -1,0 +1,39 @@
+{
+ "id": "prinsengracht-260-270",
+ "name": "Prinsengracht 260-270",
+ "heightMetres": 18.6,
+ "galleryView": {
+  "yawDeg": 94,
+  "pitchDeg": 10
+ },
+ "bagYear": 1850,
+ "surveyedSource": "BAG pand 0363100012173911 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012173911 Prinsengracht 264; 0363100012173912 Prinsengracht 262; 0363100012173931 Prinsengracht 260; 0363100012173935 Prinsengracht 266-268; 0363100012168595 Prinsengracht 270",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "bronze": "#5f4a42",
+  "greyBrick": "#84604f",
+  "pink": "#93604d",
+  "red": "#d9cfb0",
+  "blue": "#23272a"
+ },
+ "attribution": {
+  "title": "Prinsengracht 260-270",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  157,
+  250,
+  337
+ ]
+}

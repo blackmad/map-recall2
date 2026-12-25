@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-164-168",
+ "pand": "0363100012571486",
+ "brief": "scripts/landmarks/prinsengracht-164-168-brief.md",
+ "signature": [
+  "p168-shutters",
+  "p168-gable",
+  "p166-frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 17.8,
+   "centre": [
+    4.8828125,
+    52.374712
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0007_000104",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p168-shutters",
+     "kind": "other",
+     "where": "168: four arched hoist doors between red shutters",
+     "approxSizeM": [
+      4.8,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000289",
+     "how": "segmental heads, poly shutters, slabs"
+    },
+    {
+     "id": "p168-gable",
+     "kind": "crest",
+     "where": "168: pointed gable with a white pedimented top",
+     "approxSizeM": [
+      6.3,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000289",
+     "how": "step gable swept, slabs, poly"
+    },
+    {
+     "id": "p166-frieze",
+     "kind": "crest",
+     "where": "166: white lijst with small lights between brackets",
+     "approxSizeM": [
+      5.8,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000290",
+     "how": "cornice consoles, slabs"
+    },
+    {
+     "id": "p164-pui",
+     "kind": "other",
+     "where": "164: white wooden front with small panes over dark cellar doors",
+     "approxSizeM": [
+      5.6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000566",
+     "how": "slabs, stoop"
+    }
+   ]
+  },
+  {
+   "tag": "w02-250",
+   "bearing": 250,
+   "lengthM": 10.4,
+   "centre": [
+    4.882582,
+    52.3746865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

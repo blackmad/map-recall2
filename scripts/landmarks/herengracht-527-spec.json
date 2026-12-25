@@ -1,0 +1,35 @@
+{
+ "id": "herengracht-527",
+ "name": "Herengracht 527",
+ "heightMetres": 19.6,
+ "galleryView": {
+  "yawDeg": 167,
+  "pitchDeg": 10
+ },
+ "bagYear": 1770,
+ "surveyedSource": "BAG pand 0363100012179345 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179345 Herengracht 527",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#d8cdb4",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#8a5f4c",
+  "sandstone": "#cbb893",
+  "red": "#7c3d2a"
+ },
+ "attribution": {
+  "title": "Herengracht 527",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  13,
+  103
+ ]
+}

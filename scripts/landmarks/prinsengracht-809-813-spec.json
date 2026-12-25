@@ -1,0 +1,37 @@
+{
+ "id": "prinsengracht-809-813",
+ "name": "Prinsengracht 809-813",
+ "heightMetres": 14.3,
+ "galleryView": {
+  "yawDeg": 168,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012177625 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012177625 Prinsengracht 809; 0363100012177628 Prinsengracht 811; 0363100012177075 Prinsengracht 813",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#77594d",
+  "pink": "#85523f",
+  "bronze": "#bdb5a2",
+  "red": "#64748a",
+  "green": "#96632f"
+ },
+ "attribution": {
+  "title": "Prinsengracht 809-813",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  103,
+  282
+ ]
+}

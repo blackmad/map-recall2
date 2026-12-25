@@ -1,11 +1,11 @@
 import type {BuildingTools} from './cultural-builders';
-import type {Col, FR} from './modern-front-kit';
+import type {Col, FR, OpenOpts} from './modern-front-kit';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Front, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
-import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, type Line} from './canal-monument-row-kit';
+import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, windowKinds, type Line} from './canal-monument-row-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
-import {stoop} from './canal-front-kit';
+import {clipRing, lumps, stoop} from './canal-front-kit';
 import type {NeckGableSpec} from './neck-gable';
 
 /**
@@ -24,6 +24,7 @@ export type CanalHouse = {
   /** index of the house's outline in the footprints file; a second front of one outline names it again, with `shell: null` */ k: number;
   tag: string; at: Line; wall: Col;
   /** what the ground storey is made of, up to this height */ pui?: [number, Col];
+  /** or the whole front in layers, from the pavement up: each one's top and its colour (`wall` above the last): an attic storey over the lijst */ layers?: [number, Col][];
   wins: Win[];
   shell: Partial<HouseShell> & {ridge: number; eaves?: number; depth?: number} | null;
   /** a gabled house; without it `cornice` */ gable?: HouseGable;
@@ -128,10 +129,10 @@ export const photoGrid = (ds: number, dy: number) => {
   return {s: (v: number) => r(v + ds), y: (v: number) => Math.max(0.06, r(v + dy)), p: (a: number, z: number): [number, number] => [Math.max(0.06, r(a + dy)), r(z + dy)], ss: (...v: number[]) => v.map(x => r(x + ds))};
 };
 /** An oval light in its carved cartouche, as beside the attic window of a neck gable. */
-export function ovalLight(b: BuildingTools, F: FR, s: number, y: number, c: {stone: Col; dark: Col}, h = 0.8) {
+export function ovalLight(b: BuildingTools, F: FR, s: number, y: number, c: {stone: Col; dark: Col}, h = 0.8, proud = 0.02) {
   const w = h * 0.68;
   poly(b, F.f, s, y, [[-0.36, -0.5], [0.36, -0.5], [0.5, -0.3], [0.42, 0], [0.5, 0.32], [0.3, 0.5], [-0.3, 0.5], [-0.5, 0.32], [-0.42, 0], [-0.5, -0.3]].map(([x, v]): [number, number] => [x * w, v * h]), 0.07, c.stone, 0);
-  poly(b, F.f, s, y, Array.from({length: 14}, (_, i): [number, number] => [0.23 * w * Math.cos(Math.PI * i / 7), 0.27 * h * Math.sin(Math.PI * i / 7)]), 0.02, c.dark, 0.07);
+  poly(b, F.f, s, y, Array.from({length: 14}, (_, i): [number, number] => [0.23 * w * Math.cos(Math.PI * i / 7), 0.27 * h * Math.sin(Math.PI * i / 7)]), proud, c.dark, 0.07);
   ringSlab(b, F.f, s, y - 0.42 * h, 0.04, 0.08, 0.04, c.stone, 0.07, 8);
 }
 /** The gable that stands on a house's cut-down front. */
@@ -154,7 +155,7 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
       ...(g ? {across: true, acrossOnFront: true, steps: [gableSeat(along(h.at, -0.3), along(h.at, h.at.L + 0.3), foot)]} : {}), ...h.shell};
   });
   const shells = houseShells(feet, source.surfacePand, rings, {a: houses[0].at.A, n: houses[0].at.N}, shell), partyWall = isParty(shells.party);
-  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, h.pui ? [h.pui, [99, h.wall]] : [[99, h.wall]], h.wins.map(w => ({...w, across: true})), (t, F) => {
+  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, [...(h.layers ?? (h.pui ? [h.pui] : [])), [99, h.wall]], h.wins.map(w => ({...w, across: true})), (t, F) => {
     if (h.cornice) lijst(t, F, h.cornice, c.stone);
     if (h.gable) standGable(t, F, h, h.gable, c);
     h.extra?.(t, F);
@@ -168,3 +169,121 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
     plain: w => partyWall(w) || !exposed(w) || w.len < 1.2,
   });
 }
+
+/**
+ * A front the map draws with a porch, a stoop or a shallow jog, which the photo shows as one plane: every corner of outline `k` that stands within
+ * `tol` metres of its line is laid on it.
+ */
+export function onOnePlane(src: RowSource, fronts: {k: number; at: Line; tol?: number}[]): RowSource {
+  const fix = (k: number, x: number, z: number): [number, number] => {
+    for (const {k: own, at: F, tol = 0.45} of fronts) {
+      if (own !== k) continue;
+      const s = (x - F.A[0]) * F.U[0] + (z - F.A[1]) * F.U[1], out = (x - F.A[0]) * F.N[0] + (z - F.A[1]) * F.N[1];
+      if (s > -0.3 && s < F.L + 0.3 && Math.abs(out) < tol) return along(F, Math.min(F.L, Math.max(0, s)));
+    }
+    return [x, z];
+  };
+  return {...src, nativeRings: src.nativeRings.map((r, k) => r.map(([x, z]) => fix(k, x, z))),
+    surfaces: src.surfaces.map((q, i) => ({...q, rings: q.rings.map(r => r.map(([x, y, z]) => { const [a, c] = fix(src.surfacePand[i], x, z); return [a, y, c]; }))}))};
+}
+
+/** White casings round openings whose sashes are painted dark: two posts and a lintel on the wall's face, 6 cm proud. */
+export function casings(b: BuildingTools, F: FR, wins: Win[], col: Col, w = 0.12, d = 0.06) {
+  for (const o of wins) {
+    for (const e of [-1, 1]) slab(b, F.f, o.s + e * (o.w + w) / 2, o.y[0], w, o.y[1] - o.y[0], d, col, 0);
+    slab(b, F.f, o.s, o.y[1], o.w + 2 * w, w, d, col, 0);
+  }
+}
+/** A dormer standing on the lijst under a round lid, its hatch or window on the front, a hoist beam in the lid; `foot` its curled sides. */
+export function lidDormer(b: BuildingTools, F: FR, s: number, y: number, w: number, h: number, c: {stone: Col; fill: Col; dark: Col}, o: {out?: number; back?: number; rise?: number; foot?: number; bars?: [number, number]; beam?: number} = {}) {
+  const out = o.out ?? -0.05, back = o.back ?? 2, r = w / 2 + 0.16, rise = o.rise ?? 0.42, foot = o.foot ?? 0.3, iw = w - 0.36, ih = h - 0.3;
+  slab(b, F.f, s, y, w, h, back, c.stone, out - back);
+  poly(b, F.f, s, y + h, [[r, 0], [r, 0.12], ...Array.from({length: 9}, (_, i): [number, number] => [r * Math.cos(Math.PI * (i + 0.5) / 9), 0.12 + rise * Math.sin(Math.PI * (i + 0.5) / 9)]), [-r, 0.12], [-r, 0]], back + 0.14, c.stone, out - back - 0.02);
+  slab(b, F.f, s, y + 0.14, iw, ih, 0.04, c.fill, out);
+  const [nx, ny] = o.bars ?? [2, 1];
+  for (let k = 1; k < nx; k++) slab(b, F.f, s - iw / 2 + iw * k / nx, y + 0.14, 0.045, ih, 0.035, c.stone, out + 0.04);
+  for (let k = 1; k < ny; k++) slab(b, F.f, s, y + 0.14 + ih * k / ny, iw, 0.045, 0.045, c.stone, out + 0.04);
+  for (const e of [-1, 1]) poly(b, F.f, s + e * (w / 2 - 0.01), y, ([[0, 0], [foot, 0], [foot * 0.95, 0.2], [foot * 0.45, h * 0.35], [foot * 0.25, h * 0.7], [0, h * 0.85]] as [number, number][]).map(([x, v]): [number, number] => [e * x, v]), 0.14, c.stone, out - 0.16);
+  if (o.beam) drawHoistBeam(b, F, s, y + h + rise * 0.55, {c: c.stone, hookC: c.dark, reach: o.beam, out: out + 0.1, hook: {}});
+}
+/** Amsterdam's arms: the red shield with its black pale and three white crosses between two lions, under the crown. `h` over all. */
+export function cityArms(b: BuildingTools, F: FR, s: number, y: number, h: number, out: number, c: {red: Col; pale: Col; white: Col; gold: Col}) {
+  const sw = h * 0.3, sh = h * 0.6;
+  poly(b, F.f, s, y + h * 0.1, [[-sw / 2, sh], [-sw / 2, sh * 0.25], [0, 0], [sw / 2, sh * 0.25], [sw / 2, sh]], 0.1, c.red, out);
+  slab(b, F.f, s, y + h * 0.16, sw * 0.46, sh * 0.89, 0.05, c.pale, out + 0.1);
+  for (let k = 0; k < 3; k++) for (const e of [-1, 1]) { const a = sw * 0.16, t = sw * 0.045; poly(b, F.f, s, y + h * (0.28 + 0.155 * k), ([[-a - t, -a + t], [-a + t, -a - t], [a + t, a - t], [a - t, a + t]] as [number, number][]).map(([x, v]): [number, number] => [e * x, v]).sort(() => 0), 0.04, c.white, out + 0.15); }
+  slab(b, F.f, s, y + h * 0.71, sw * 0.95, h * 0.06, 0.16, c.gold, out);
+  for (const x of [-0.36, 0, 0.36]) poly(b, F.f, s + x * sw, y + h * 0.77, [[-sw * 0.15, 0], [sw * 0.15, 0], [0, h * 0.13]], 0.12, c.gold, out);
+  // the lions stand on their hind legs, a paw on the shield, tails out
+  for (const e of [-1, 1]) lumps(b, F.f, s + e * h * 0.3, y, out, [[0, h * 0.36, h * 0.12, 0.8, 1.7, 0.6], [-e * h * 0.03, h * 0.62, h * 0.09, 1, 1, 0.8], [-e * h * 0.1, h * 0.46, h * 0.045, 1.9, 0.8, 0.8], [e * h * 0.03, h * 0.12, h * 0.07, 0.9, 1.7, 0.7], [-e * h * 0.06, h * 0.08, h * 0.05, 1, 1.7, 0.7], [e * h * 0.13, h * 0.3, h * 0.035, 0.8, 3.2, 0.8]], c.gold);
+}
+/** One outline the map draws round several houses, cut at these places along its front (square to it): a ring per house, every ring with all the outline's surfaces. */
+export function cutOutline(src: RowSource, k: number, F: Line, cuts: number[]): RowSource {
+  const s = (p: number[]) => (p[0] - F.A[0]) * F.U[0] + (p[1] - F.A[1]) * F.U[1], ends = [-1e3, ...cuts, 1e3], own = src.surfaces.filter((_, i) => src.surfacePand[i] === k);
+  const rings = ends.slice(1).map((z, i) => { const left = i ? clipRing(src.nativeRings[k], p => s(p) - ends[i]) : src.nativeRings[k]; return z < 1e3 ? clipRing(left, p => z - s(p)) : left; });
+  return {nativeRings: rings, surfaces: rings.flatMap(() => own), surfacePand: rings.flatMap((_, r) => own.map(() => r))};
+}
+/** The stretch `s0..s1` of a front as a front of its own. */
+export const stretch = (F: Line, s0: number, s1: number): Line => ({...F, A: along(F, s0), L: s1 - s0});
+
+/** Half a disc on the front, `r` its half width and `h` its rise, for `poly`. */
+export const dome = (r: number, h: number, n = 12): [number, number][] => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
+/** A panelled door leaf in its opening: the leaf and two raised panels. */
+export const leafDoor = (b: BuildingTools, F: FR, s: number, w: number, y: [number, number], col: Col, /** how much narrower the leaf is than its opening */ inset = 0.14) => {
+  slab(b, F.f, s, y[0] + 0.05, w - inset, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(b, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
+};
+/** The stoop of one door, its flight to the `side`, kept inside the front. */
+export const doorSteps = (b: BuildingTools, F: FR, s: number, w: number, top: number, side: -1 | 1, c: {hard: Col; iron: Col}) => {
+  const t0 = Math.max(0.05, s - w / 2 - 0.3), t1 = Math.min(F.len - 0.05, s + w / 2 + 0.3);
+  stoop(b, F.f, {t0, t1, top, depth: 1.15, flights: [{t: side > 0 ? t1 : t0, dir: side, n: 5}], stone: c.hard, rail: c.iron});
+};
+
+/** The small parts every front of a row wears, in the row's own colours; `Y` turns a height read off the photo into metres above the pavement. */
+export function rowParts(Y: (y: number) => number, C: {stone: Col; hard: Col; iron: Col; door: Col}) {
+  /** a sill under each window */
+  const sill = (t: BuildingTools, f: FR, c: number[], w: number, ys: number[], col: Col = C.stone) => { for (const y of ys) for (const s of c) slab(t, f.f, s, Y(y) - 0.13, w + 0.14, 0.12, 0.12, col, 0); };
+  /** the hardstone band over the foot of the wall */
+  const cap = (t: BuildingTools, f: FR, a: number, z: number, y: number) => longBand(t, f, a, z, y, y + 0.18, 0.12, C.hard);
+  /** white casings round dark sashes */
+  const cased = (t: BuildingTools, f: FR, c: number[], w: number, ys: [number, number][]) => { for (const [a, z] of ys) for (const s of c) for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 + 0.06), a, 0.12, z - a, 0.06, C.stone, 0); };
+  /** a door in its white case: posts, frieze and lid from `foot` to `top`, the leaf up to `leaf`, and its stoop */
+  const doorcase = (t: BuildingTools, f: FR, s: number, w: number, foot: number, leaf: number, top: number, /** the side the stairs go down; 0: straight to the street */ side: -1 | 0 | 1) => {
+    puiPosts(t, f, [[s - w / 2 - 0.26, 0.42], [s + w / 2 + 0.26, 0.42]], foot - 0.05, top, C.stone, 0.2); slab(t, f.f, s, top, w + 1.0, 0.32, 0.24, C.stone, 0); slab(t, f.f, s, top + 0.32, w + 1.3, 0.16, 0.46, C.stone, 0);
+    slab(t, f.f, s, leaf, w + 0.1, 0.18, 0.08, C.stone, 0); leafDoor(t, f, s, w, [foot, leaf], C.door, 0.22);
+    if (side) doorSteps(t, f, s, w + 0.5, foot - 0.05, side, C);
+    else { const n = Math.max(2, Math.round(foot / 0.19)), h = (foot - 0.05) / n; for (let k = 0; k < n; k++) slab(t, f.f, s, h * k, w + 0.6, h, 0.45 + (n - 1 - k) * 0.22, C.hard, 0); }
+  };
+  return {sill, cap, cased, doorcase};
+}
+
+/** Neighbours' shared corners, which the map gives a millimetre apart, made one: such a gap can leave a party wall drawn twice. */
+export function weldCorners(source: RowSource, tol = 0.02): RowSource {
+  const seen: number[][] = [];
+  return {...source, nativeRings: source.nativeRings.map(r => r.map(p => { const q = seen.find(s => Math.hypot(s[0] - p[0], s[1] - p[1]) < tol); if (!q) seen.push(p); return q ?? p; }))};
+}
+
+/** Outlines without the little piers and porches the map draws along a front: every corner within `tol` metres of a house's own front line and between its ends goes. */
+export function plainFronts(source: RowSource, fronts: {k: number; at: Line}[], tol = 0.5): RowSource {
+  return {...source, nativeRings: source.nativeRings.map((r, k) => r.filter(p => !fronts.some(({k: own, at: F}) => {
+    const x = p[0] - F.A[0], z = p[1] - F.A[1], s = x * F.U[0] + z * F.U[1];
+    return own === k && s > 0.12 && s < F.L - 0.12 && Math.abs(x * F.N[0] + z * F.N[1]) < tol;
+  })))};
+}
+
+/** Curled leaves that stand out along either claw of a neck gable, from the shoulder up to the head. */
+export function clawLeaves(b: BuildingTools, F: FR, q: HouseGable, n: number, col: Col) {
+  const H = q.clawTopY - q.shoulderY;
+  for (const e of [-1, 1]) for (let k = 0; k < n; k++) {
+    const v = (k + 0.5) / n, out = 0.16 + (1 - v) ** 2.2 * 0.95;
+    lumps(b, F.f, q.axis + e * (q.neckHalf + out), q.shoulderY + 0.1 + v * (H - 0.2), -0.12, [[0, 0, 0.12, 1.25, 0.8, 1.1]], col);
+  }
+}
+
+/**
+ * The window kinds of these rows, with the thin bars the flat street photos show (2026-12-25): where a sash has six small panes or more its
+ * bars are 3 cm, or 3.5 cm at most when a builder states one up to 6 cm. A wider bar stated is a real mullion and stays, as do big lights.
+ */
+export const paneKinds = (frame: Col, dark: Col) => {
+  const kinds = windowKinds(frame, dark);
+  return {...kinds, SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => kinds.SASH(cols, rows, cols < 2 || rows < 2 || cols * rows < 6 || (more.bar ?? 0) > 0.06 ? more : {...more, bar: Math.min(more.bar ?? 0.03, 0.035)})};
+};

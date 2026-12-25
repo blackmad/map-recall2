@@ -106,7 +106,7 @@ export function sash(b: BuildingTools, F: Frame, t: number, y0: number, y1: numb
 }
 
 /** Stone balustrade (plinth, turned balusters between dies, handrail) along the wall at height y. */
-export function balustradeRun(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, o: {h: number; col: Col; out: number; depth?: number; pitch?: number; bays?: number; post?: number; seg?: number}) {
+export function balustradeRun(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, o: {h: number; col: Col; out: number; depth?: number; pitch?: number; bays?: number; post?: number; seg?: number; /** no caps on the balusters, whose ends stand in the plinth and the rail */ open?: boolean}) {
   const W = t1 - t0, d = o.depth ?? 0.32, mid = (t0 + t1) / 2;
   const L = balustradeLayout({width: W, height: o.h, post: o.post ?? 0.32, plinth: o.h * 0.16, rail: o.h * 0.14, baluster: 0.16, pitch: o.pitch ?? 0.26, bays: o.bays ?? 1});
   slab(b, F, mid, y + L.plinth.y, W, L.plinth.h, d + 0.04, o.col, o.out - 0.02);
@@ -115,7 +115,7 @@ export function balustradeRun(b: BuildingTools, F: Frame, t0: number, t1: number
   for (const q of L.balusters) {
     const r = q.w / 2, hh = q.h;
     const prof = [[0.001, 0], [r * 0.8, 0], [r * 0.55, hh * 0.12], [r, hh * 0.4], [r * 0.45, hh * 0.78], [r * 0.7, hh * 0.9], [r * 0.7, hh], [0.001, hh]];
-    put(b, F, new T.LatheGeometry(prof.map(([x, yy]) => new T.Vector2(x, yy)), o.seg ?? 6), mid + q.x, y + q.y, o.out + d / 2, o.col);
+    put(b, F, new T.LatheGeometry((o.open ? prof.slice(1, -1) : prof).map(([x, yy]) => new T.Vector2(x, yy)), o.seg ?? 6), mid + q.x, y + q.y, o.out + d / 2, o.col);
   }
 }
 

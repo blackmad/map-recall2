@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-572-574",
+ "pand": "0363100012177160",
+ "brief": "scripts/landmarks/prinsengracht-572-574-brief.md",
+ "signature": [
+  "p574-gable",
+  "p572-bay",
+  "p572-pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 17.4,
+   "centre": [
+    4.8881661,
+    52.3623785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 6.5,
+   "centre": [
+    4.8880775,
+    52.3622805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 6.4,
+   "centre": [
+    4.888148,
+    52.362461
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02514",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p574-gable",
+     "kind": "crest",
+     "where": "574: steep pointed gable with white key stones, corner discs and a small pedimented top",
+     "approxSizeM": [
+      6.2,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001152",
+     "how": "step gable swept, sweptEdge, ringSlab"
+    },
+    {
+     "id": "p574-front",
+     "kind": "other",
+     "where": "574: white ground floor with red doors and a red balcony",
+     "approxSizeM": [
+      6.2,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001152",
+     "how": "slabs, windowRail"
+    },
+    {
+     "id": "p572-bay",
+     "kind": "other",
+     "where": "572: white bay window of two storeys with rounded corners",
+     "approxSizeM": [
+      2.5,
+      7.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001151",
+     "how": "slabs"
+    },
+    {
+     "id": "p572-pediment",
+     "kind": "crest",
+     "where": "572: toothed pediment with a round light",
+     "approxSizeM": [
+      6.4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001151",
+     "how": "cornice dentils, poly, ringSlab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

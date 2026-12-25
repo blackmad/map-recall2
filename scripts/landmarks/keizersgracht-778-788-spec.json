@@ -1,0 +1,43 @@
+{
+ "id": "keizersgracht-778-788",
+ "name": "Keizersgracht 778-788",
+ "heightMetres": 19.8,
+ "galleryView": {
+  "yawDeg": -17,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012169209 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012169209 Keizersgracht 778; 0363100012169279 Keizersgracht 780; 0363100012178132 Keizersgracht 782; 0363100012178131 Keizersgracht 784; 0363100012178133 Keizersgracht 786; 0363100012178134 Keizersgracht 788",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#78655a",
+  "bronze": "#45444a",
+  "red": "#55565b",
+  "blue": "#2c3135"
+ },
+ "attribution": {
+  "title": "Keizersgracht 778-788",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  73,
+  74,
+  162,
+  163,
+  171,
+  252,
+  253,
+  256
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-578-580",
+ "pand": "0363100012177078",
+ "brief": "scripts/landmarks/prinsengracht-578-580-brief.md",
+ "signature": [
+  "k580-gable",
+  "k578-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 10.3,
+   "centre": [
+    4.888447,
+    52.362419
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02518",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k580-gable",
+     "kind": "crest",
+     "where": "580: tall gable with scrolled feet",
+     "approxSizeM": [
+      6.1,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001154",
+     "how": "bellGable"
+    },
+    {
+     "id": "k578-attic",
+     "kind": "crest",
+     "where": "578: deep white attic with a half-round light, consoles and vases",
+     "approxSizeM": [
+      6.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001153",
+     "how": "poly, slabs, lumps, crest"
+    },
+    {
+     "id": "k578-hood",
+     "kind": "sculpture",
+     "where": "578: carved hood over the door",
+     "approxSizeM": [
+      1.6,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001153",
+     "how": "poly, lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 5.1,
+   "centre": [
+    4.8883625,
+    52.3622795
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 5,
+   "centre": [
+    4.8884101,
+    52.362272
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

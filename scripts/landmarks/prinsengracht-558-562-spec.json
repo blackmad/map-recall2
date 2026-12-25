@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-558-562",
+ "name": "Prinsengracht 558-562",
+ "heightMetres": 16.1,
+ "galleryView": {
+  "yawDeg": 46,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012177621 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012177621 Prinsengracht 562; 0363100012170879 Prinsengracht 560; 0363100012170878 Prinsengracht 558",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6d5a51",
+  "pink": "#6c4f49",
+  "bronze": "#434448"
+ },
+ "attribution": {
+  "title": "Prinsengracht 558-562",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  137,
+  227,
+  317
+ ]
+}

@@ -208,7 +208,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20250114_1026_Track01_Sphere_00068",
-     "how": "concave claw pieces ending in scrolls (kit claws plus spheres for the scroll knots)"
+     "how": "concave claw solids with carvedClaws() (canal-gables.ts): a rim of carved leaves along the outline and a second row on the face"
     },
     {
      "id": "ph72-crown-cartouche",
@@ -499,7 +499,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20250114_1026_Track08_Sphere_00136",
-     "how": "kit claw pieces with scroll knots"
+     "how": "concave claw solids with carvedClaws() (canal-gables.ts): a rim of carved leaves along the outline and a second row on the face"
     },
     {
      "id": "ph66-shopfront",

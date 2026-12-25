@@ -5207,7 +5207,7 @@
       "sourceHash": "2668dc064f14122a",
       "buildVersion": 6,
       "bytes": 7108,
-      "triangles": 162,
+      "triangles": 184,
       "lod1SourceHash": "9fa8433ffef8bbdb"
     }
   },
@@ -5255,7 +5255,7 @@
     "sourceHash": "caa86cb9de0d8249",
     "buildVersion": 3,
     "bytes": 132928,
-    "triangles": 6411,
+    "triangles": 6607,
     "far": true,
     "lod2": {
       "sourceHash": "caa86cb9de0d8249",
@@ -13367,29 +13367,29 @@
     }
   },
   "singel-480-500": {
-    "sourceHash": "8d5a8e430007527c",
+    "sourceHash": "ef246aa3e7ef93a8",
     "buildVersion": 3,
-    "bytes": 107864,
-    "triangles": 5964,
+    "bytes": 109448,
+    "triangles": 5985,
     "far": true,
     "lod2": {
-      "sourceHash": "8d5a8e430007527c",
+      "sourceHash": "ef246aa3e7ef93a8",
       "buildVersion": 6,
-      "bytes": 14472,
-      "triangles": 316,
+      "bytes": 32836,
+      "triangles": 1468,
       "cap": 320
     }
   },
   "keizersgracht-486-506": {
-    "sourceHash": "4afd0a7e39efb7e3",
+    "sourceHash": "5ef4e36f3b2b9160",
     "buildVersion": 3,
-    "bytes": 123212,
-    "triangles": 6997,
+    "bytes": 124528,
+    "triangles": 7001,
     "far": true,
     "lod2": {
-      "sourceHash": "4afd0a7e39efb7e3",
+      "sourceHash": "5ef4e36f3b2b9160",
       "buildVersion": 6,
-      "bytes": 12316,
+      "bytes": 12320,
       "triangles": 320,
       "cap": 320
     }
@@ -13416,19 +13416,20 @@
       "sourceHash": "7161893b8c1dbb57",
       "buildVersion": 6,
       "bytes": 14404,
-      "triangles": 483
+      "triangles": 483,
+      "cap": 320
     }
   },
   "prinsengracht-186-192": {
-    "sourceHash": "eb6f05fcbe00d1cf",
+    "sourceHash": "332d9c3416bf2cd8",
     "buildVersion": 2,
-    "bytes": 42236,
-    "triangles": 1671,
+    "bytes": 43304,
+    "triangles": 1657,
     "lod2": {
-      "sourceHash": "eb6f05fcbe00d1cf",
+      "sourceHash": "332d9c3416bf2cd8",
       "buildVersion": 6,
-      "bytes": 11752,
-      "triangles": 319,
+      "bytes": 12128,
+      "triangles": 320,
       "cap": 320
     }
   },
@@ -13479,43 +13480,43 @@
     }
   },
   "keizersgracht-431-453": {
-    "sourceHash": "1fe04a0649c2fdf8",
+    "sourceHash": "65088acb62acf426",
     "buildVersion": 3,
-    "bytes": 120784,
-    "triangles": 7150,
+    "bytes": 121988,
+    "triangles": 7145,
     "far": true,
     "lod2": {
-      "sourceHash": "1fe04a0649c2fdf8",
+      "sourceHash": "65088acb62acf426",
       "buildVersion": 6,
-      "bytes": 13168,
-      "triangles": 315,
+      "bytes": 37084,
+      "triangles": 1741,
       "cap": 320
     }
   },
   "herengracht-441-453": {
-    "sourceHash": "5119f0e4ac5162e5",
+    "sourceHash": "4989234bef667bcd",
     "buildVersion": 3,
-    "bytes": 89668,
-    "triangles": 4805,
+    "bytes": 90968,
+    "triangles": 4801,
     "far": true,
     "lod2": {
-      "sourceHash": "5119f0e4ac5162e5",
+      "sourceHash": "4989234bef667bcd",
       "buildVersion": 6,
-      "bytes": 12564,
-      "triangles": 320,
+      "bytes": 12976,
+      "triangles": 319,
       "cap": 320
     }
   },
   "prinsengracht-375-411": {
-    "sourceHash": "bc6ce4194c3a942f",
+    "sourceHash": "93aaf3593bb356a3",
     "buildVersion": 3,
-    "bytes": 87052,
-    "triangles": 4832,
+    "bytes": 88480,
+    "triangles": 4841,
     "far": true,
     "lod2": {
-      "sourceHash": "bc6ce4194c3a942f",
+      "sourceHash": "93aaf3593bb356a3",
       "buildVersion": 6,
-      "bytes": 13352,
+      "bytes": 13336,
       "triangles": 315,
       "cap": 320
     }
@@ -13557,14 +13558,14 @@
     }
   },
   "prinsengracht-646-652-vijzelgracht-1-7": {
-    "sourceHash": "c09c52760bcd880e",
+    "sourceHash": "ede0c2d38424f24a",
     "buildVersion": 2,
-    "bytes": 59012,
-    "triangles": 2816,
+    "bytes": 60296,
+    "triangles": 2823,
     "lod2": {
-      "sourceHash": "c09c52760bcd880e",
+      "sourceHash": "ede0c2d38424f24a",
       "buildVersion": 6,
-      "bytes": 10804,
+      "bytes": 11248,
       "triangles": 319,
       "cap": 320
     }
@@ -17203,19 +17204,6 @@
       "cap": 700
     }
   },
-  "modern-herengracht-205": {
-    "sourceHash": "9dae638bacf7ab76",
-    "buildVersion": 2,
-    "bytes": 48016,
-    "triangles": 2615,
-    "lod2": {
-      "sourceHash": "9dae638bacf7ab76",
-      "buildVersion": 6,
-      "bytes": 14804,
-      "triangles": 599,
-      "cap": 600
-    }
-  },
   "modern-hogendorp": {
     "sourceHash": "2ee8206de4e6947a",
     "buildVersion": 2,
@@ -17291,21 +17279,6 @@
       "bytes": 16520,
       "triangles": 700,
       "lod1SourceHash": "5a3e7e915b2fa857",
-      "cap": 700
-    }
-  },
-  "modern-herengracht-293": {
-    "sourceHash": "fa983d7c3ae7495b",
-    "buildVersion": 2,
-    "bytes": 58032,
-    "triangles": 3455,
-    "lod1SourceHash": "d9838c5001b84f88",
-    "lod2": {
-      "sourceHash": "fa983d7c3ae7495b",
-      "buildVersion": 6,
-      "bytes": 17408,
-      "triangles": 699,
-      "lod1SourceHash": "d9838c5001b84f88",
       "cap": 700
     }
   },
@@ -19419,6 +19392,1288 @@
       "buildVersion": 6,
       "bytes": 14784,
       "triangles": 363,
+      "cap": 320
+    }
+  },
+  "prinsengracht-289-293": {
+    "sourceHash": "90fd3cd40116f7df",
+    "buildVersion": 2,
+    "bytes": 49784,
+    "triangles": 2320,
+    "lod2": {
+      "sourceHash": "90fd3cd40116f7df",
+      "buildVersion": 6,
+      "bytes": 11204,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-241": {
+    "sourceHash": "d1e2556ec0092212",
+    "buildVersion": 2,
+    "bytes": 34704,
+    "triangles": 1614,
+    "lod2": {
+      "sourceHash": "d1e2556ec0092212",
+      "buildVersion": 6,
+      "bytes": 11028,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-205": {
+    "sourceHash": "dd6c97325fb088cf",
+    "buildVersion": 2,
+    "bytes": 50628,
+    "triangles": 2795,
+    "lod2": {
+      "sourceHash": "dd6c97325fb088cf",
+      "buildVersion": 6,
+      "bytes": 9836,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-238-240": {
+    "sourceHash": "870bfc1b6990cf72",
+    "buildVersion": 2,
+    "bytes": 43728,
+    "triangles": 1787,
+    "lod2": {
+      "sourceHash": "870bfc1b6990cf72",
+      "buildVersion": 6,
+      "bytes": 11616,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-390-408": {
+    "sourceHash": "71e163198a6e8b4f",
+    "buildVersion": 3,
+    "bytes": 94572,
+    "triangles": 5020,
+    "far": true,
+    "lod2": {
+      "sourceHash": "71e163198a6e8b4f",
+      "buildVersion": 6,
+      "bytes": 11980,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-406-416": {
+    "sourceHash": "a66e03643b0d0dd9",
+    "buildVersion": 2,
+    "bytes": 58572,
+    "triangles": 2771,
+    "lod2": {
+      "sourceHash": "a66e03643b0d0dd9",
+      "buildVersion": 6,
+      "bytes": 11548,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-574-584": {
+    "sourceHash": "a73370eda773be50",
+    "buildVersion": 2,
+    "bytes": 65620,
+    "triangles": 3513,
+    "lod2": {
+      "sourceHash": "a73370eda773be50",
+      "buildVersion": 6,
+      "bytes": 11012,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-293-297": {
+    "sourceHash": "684c7bc7b779d183",
+    "buildVersion": 2,
+    "bytes": 57840,
+    "triangles": 3085,
+    "lod2": {
+      "sourceHash": "684c7bc7b779d183",
+      "buildVersion": 6,
+      "bytes": 10472,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-448-456": {
+    "sourceHash": "a25058cde5a1376d",
+    "buildVersion": 2,
+    "bytes": 55508,
+    "triangles": 2673,
+    "lod2": {
+      "sourceHash": "a25058cde5a1376d",
+      "buildVersion": 6,
+      "bytes": 11488,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-551-561": {
+    "sourceHash": "a66725c7a12a6a77",
+    "buildVersion": 2,
+    "bytes": 51820,
+    "triangles": 2470,
+    "lod2": {
+      "sourceHash": "a66725c7a12a6a77",
+      "buildVersion": 6,
+      "bytes": 10844,
+      "triangles": 317,
+      "cap": 320
+    }
+  },
+  "herengracht-607-615": {
+    "sourceHash": "0fa0cf295174e158",
+    "buildVersion": 2,
+    "bytes": 68700,
+    "triangles": 3591,
+    "lod2": {
+      "sourceHash": "0fa0cf295174e158",
+      "buildVersion": 6,
+      "bytes": 11164,
+      "triangles": 317,
+      "cap": 320
+    }
+  },
+  "keizersgracht-385-397": {
+    "sourceHash": "b6cac93a9ad09811",
+    "buildVersion": 3,
+    "bytes": 93500,
+    "triangles": 5267,
+    "far": true,
+    "lod2": {
+      "sourceHash": "b6cac93a9ad09811",
+      "buildVersion": 6,
+      "bytes": 11344,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "prinsengracht-194-204": {
+    "sourceHash": "def7057b480bb6aa",
+    "buildVersion": 2,
+    "bytes": 44624,
+    "triangles": 2032,
+    "lod2": {
+      "sourceHash": "def7057b480bb6aa",
+      "buildVersion": 6,
+      "bytes": 11164,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-373-377": {
+    "sourceHash": "29652f494cbdbc5e",
+    "buildVersion": 2,
+    "bytes": 30204,
+    "triangles": 1169,
+    "lod2": {
+      "sourceHash": "29652f494cbdbc5e",
+      "buildVersion": 6,
+      "bytes": 11056,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "singel-420-424": {
+    "sourceHash": "9a525041cd20d1b3",
+    "buildVersion": 2,
+    "bytes": 46820,
+    "triangles": 1996,
+    "lod2": {
+      "sourceHash": "9a525041cd20d1b3",
+      "buildVersion": 6,
+      "bytes": 10852,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-487-491": {
+    "sourceHash": "987963616487f5f2",
+    "buildVersion": 2,
+    "bytes": 49496,
+    "triangles": 2196,
+    "lod2": {
+      "sourceHash": "987963616487f5f2",
+      "buildVersion": 6,
+      "bytes": 11400,
+      "triangles": 317,
+      "cap": 320
+    }
+  },
+  "keizersgracht-202-206": {
+    "sourceHash": "c1d9dbde92264b17",
+    "buildVersion": 2,
+    "bytes": 38636,
+    "triangles": 1607,
+    "lod2": {
+      "sourceHash": "c1d9dbde92264b17",
+      "buildVersion": 6,
+      "bytes": 11268,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-416-420": {
+    "sourceHash": "eb4de4a17f45e980",
+    "buildVersion": 2,
+    "bytes": 69476,
+    "triangles": 3525,
+    "lod2": {
+      "sourceHash": "eb4de4a17f45e980",
+      "buildVersion": 6,
+      "bytes": 11528,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "prinsengracht-218-224": {
+    "sourceHash": "1e260702896e214a",
+    "buildVersion": 2,
+    "bytes": 51804,
+    "triangles": 2407,
+    "lod2": {
+      "sourceHash": "1e260702896e214a",
+      "buildVersion": 6,
+      "bytes": 11040,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "prinsengracht-278-280": {
+    "sourceHash": "a768265a4e792ed1",
+    "buildVersion": 2,
+    "bytes": 31316,
+    "triangles": 1093,
+    "lod2": {
+      "sourceHash": "a768265a4e792ed1",
+      "buildVersion": 6,
+      "bytes": 10784,
+      "triangles": 306,
+      "cap": 320
+    }
+  },
+  "prinsengracht-285-287": {
+    "sourceHash": "83c4f8326a802c28",
+    "buildVersion": 2,
+    "bytes": 22884,
+    "triangles": 726,
+    "lod2": {
+      "sourceHash": "83c4f8326a802c28",
+      "buildVersion": 6,
+      "bytes": 9656,
+      "triangles": 300,
+      "cap": 320
+    }
+  },
+  "keizersgracht-640-646": {
+    "sourceHash": "56dc375d6e97de8b",
+    "buildVersion": 2,
+    "bytes": 59152,
+    "triangles": 2778,
+    "lod2": {
+      "sourceHash": "56dc375d6e97de8b",
+      "buildVersion": 6,
+      "bytes": 11708,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "keizersgracht-390-396": {
+    "sourceHash": "83dad51f7619f1bd",
+    "buildVersion": 2,
+    "bytes": 43312,
+    "triangles": 1765,
+    "lod2": {
+      "sourceHash": "83dad51f7619f1bd",
+      "buildVersion": 6,
+      "bytes": 11988,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-598-602": {
+    "sourceHash": "12e9f480325314df",
+    "buildVersion": 2,
+    "bytes": 35856,
+    "triangles": 1468,
+    "lod2": {
+      "sourceHash": "12e9f480325314df",
+      "buildVersion": 6,
+      "bytes": 10772,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-521-527": {
+    "sourceHash": "e8716e0a7fb7320a",
+    "buildVersion": 2,
+    "bytes": 73832,
+    "triangles": 3602,
+    "lod2": {
+      "sourceHash": "e8716e0a7fb7320a",
+      "buildVersion": 6,
+      "bytes": 11468,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-506-510": {
+    "sourceHash": "95c30c3461c3906c",
+    "buildVersion": 3,
+    "bytes": 77664,
+    "triangles": 4285,
+    "far": true,
+    "lod2": {
+      "sourceHash": "95c30c3461c3906c",
+      "buildVersion": 6,
+      "bytes": 10288,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-563-567": {
+    "sourceHash": "6a90bf4d618ccb10",
+    "buildVersion": 2,
+    "bytes": 45696,
+    "triangles": 2081,
+    "lod2": {
+      "sourceHash": "6a90bf4d618ccb10",
+      "buildVersion": 6,
+      "bytes": 10976,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "keizersgracht-403-409": {
+    "sourceHash": "b1648a5ea1c186ab",
+    "buildVersion": 2,
+    "bytes": 46496,
+    "triangles": 2178,
+    "lod2": {
+      "sourceHash": "b1648a5ea1c186ab",
+      "buildVersion": 6,
+      "bytes": 10404,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-448-450": {
+    "sourceHash": "edb0808a262bd9df",
+    "buildVersion": 2,
+    "bytes": 31044,
+    "triangles": 1115,
+    "lod2": {
+      "sourceHash": "edb0808a262bd9df",
+      "buildVersion": 6,
+      "bytes": 9296,
+      "triangles": 246,
+      "cap": 320
+    }
+  },
+  "singel-512-514": {
+    "sourceHash": "cab7351427c8bb24",
+    "buildVersion": 2,
+    "bytes": 33080,
+    "triangles": 1264,
+    "lod2": {
+      "sourceHash": "cab7351427c8bb24",
+      "buildVersion": 6,
+      "bytes": 11056,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "prinsengracht-558-562": {
+    "sourceHash": "f2631a56a574d878",
+    "buildVersion": 2,
+    "bytes": 30200,
+    "triangles": 1064,
+    "lod2": {
+      "sourceHash": "f2631a56a574d878",
+      "buildVersion": 6,
+      "bytes": 10852,
+      "triangles": 314,
+      "cap": 320
+    }
+  },
+  "prinsengracht-809-813": {
+    "sourceHash": "2e64c2fac0f1511f",
+    "buildVersion": 2,
+    "bytes": 34100,
+    "triangles": 1117,
+    "lod2": {
+      "sourceHash": "2e64c2fac0f1511f",
+      "buildVersion": 6,
+      "bytes": 11140,
+      "triangles": 290,
+      "cap": 320
+    }
+  },
+  "prinsengracht-572-574": {
+    "sourceHash": "10a33680a43cdc5e",
+    "buildVersion": 2,
+    "bytes": 40112,
+    "triangles": 1577,
+    "lod2": {
+      "sourceHash": "10a33680a43cdc5e",
+      "buildVersion": 6,
+      "bytes": 9576,
+      "triangles": 204,
+      "cap": 320
+    }
+  },
+  "prinsengracht-457-461": {
+    "sourceHash": "0e0dc16826ba125e",
+    "buildVersion": 2,
+    "bytes": 28708,
+    "triangles": 1098,
+    "lod2": {
+      "sourceHash": "0e0dc16826ba125e",
+      "buildVersion": 6,
+      "bytes": 10840,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-164-168": {
+    "sourceHash": "ea4455192229cffa",
+    "buildVersion": 2,
+    "bytes": 33884,
+    "triangles": 1189,
+    "lod2": {
+      "sourceHash": "ea4455192229cffa",
+      "buildVersion": 6,
+      "bytes": 11364,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-337-343": {
+    "sourceHash": "33858b0d93da78f4",
+    "buildVersion": 2,
+    "bytes": 44944,
+    "triangles": 2007,
+    "lod2": {
+      "sourceHash": "33858b0d93da78f4",
+      "buildVersion": 6,
+      "bytes": 11564,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-351-355": {
+    "sourceHash": "ea95622273b17deb",
+    "buildVersion": 2,
+    "bytes": 43888,
+    "triangles": 1738,
+    "lod2": {
+      "sourceHash": "ea95622273b17deb",
+      "buildVersion": 6,
+      "bytes": 11720,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-357-361": {
+    "sourceHash": "a55ee5111fc63979",
+    "buildVersion": 2,
+    "bytes": 44456,
+    "triangles": 1855,
+    "lod2": {
+      "sourceHash": "a55ee5111fc63979",
+      "buildVersion": 6,
+      "bytes": 11572,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-120-124": {
+    "sourceHash": "83c147b563c1cfe9",
+    "buildVersion": 2,
+    "bytes": 39848,
+    "triangles": 1551,
+    "lod2": {
+      "sourceHash": "83c147b563c1cfe9",
+      "buildVersion": 6,
+      "bytes": 12164,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-578-580": {
+    "sourceHash": "9161dfe2073782ed",
+    "buildVersion": 2,
+    "bytes": 34508,
+    "triangles": 1400,
+    "lod2": {
+      "sourceHash": "9161dfe2073782ed",
+      "buildVersion": 6,
+      "bytes": 9868,
+      "triangles": 265,
+      "cap": 320
+    }
+  },
+  "herengracht-219-221": {
+    "sourceHash": "f89aa1ac9f40cfb2",
+    "buildVersion": 2,
+    "bytes": 29212,
+    "triangles": 1033,
+    "lod2": {
+      "sourceHash": "f89aa1ac9f40cfb2",
+      "buildVersion": 6,
+      "bytes": 9788,
+      "triangles": 245,
+      "cap": 320
+    }
+  },
+  "prinsengracht-355-357": {
+    "sourceHash": "5ce67b3b3929d269",
+    "buildVersion": 2,
+    "bytes": 46024,
+    "triangles": 2016,
+    "lod2": {
+      "sourceHash": "5ce67b3b3929d269",
+      "buildVersion": 6,
+      "bytes": 10828,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-463-465": {
+    "sourceHash": "2589a82535c2f8c3",
+    "buildVersion": 2,
+    "bytes": 49004,
+    "triangles": 2230,
+    "lod2": {
+      "sourceHash": "2589a82535c2f8c3",
+      "buildVersion": 6,
+      "bytes": 10104,
+      "triangles": 276,
+      "cap": 320
+    }
+  },
+  "keizersgracht-345-349": {
+    "sourceHash": "4b40607cb880d977",
+    "buildVersion": 2,
+    "bytes": 31292,
+    "triangles": 1159,
+    "lod2": {
+      "sourceHash": "4b40607cb880d977",
+      "buildVersion": 6,
+      "bytes": 11916,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-211": {
+    "sourceHash": "1dcccea31e15a882",
+    "buildVersion": 2,
+    "bytes": 26576,
+    "triangles": 943,
+    "lod2": {
+      "sourceHash": "1dcccea31e15a882",
+      "buildVersion": 6,
+      "bytes": 6844,
+      "triangles": 152,
+      "cap": 320
+    }
+  },
+  "herengracht-339-351": {
+    "sourceHash": "4d5d1e6f70891bd0",
+    "buildVersion": 2,
+    "bytes": 53928,
+    "triangles": 2364,
+    "lod2": {
+      "sourceHash": "4d5d1e6f70891bd0",
+      "buildVersion": 6,
+      "bytes": 11912,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-353-355": {
+    "lod2": {
+      "sourceHash": "167ad4c5af2ec7cf",
+      "buildVersion": 6,
+      "bytes": 9544,
+      "triangles": 223,
+      "cap": 320
+    }
+  },
+  "herengracht-331-335": {
+    "sourceHash": "59cd4813de26c358",
+    "buildVersion": 2,
+    "bytes": 43468,
+    "triangles": 1942,
+    "lod2": {
+      "sourceHash": "59cd4813de26c358",
+      "buildVersion": 6,
+      "bytes": 10800,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "herengracht-325-329": {
+    "sourceHash": "a75b84457065e4ba",
+    "buildVersion": 2,
+    "bytes": 44696,
+    "triangles": 1906,
+    "lod2": {
+      "sourceHash": "a75b84457065e4ba",
+      "buildVersion": 6,
+      "bytes": 11064,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-255-261": {
+    "sourceHash": "572630b2dbb4ac18",
+    "buildVersion": 2,
+    "bytes": 42420,
+    "triangles": 1719,
+    "lod2": {
+      "sourceHash": "572630b2dbb4ac18",
+      "buildVersion": 6,
+      "bytes": 11472,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-596": {
+    "sourceHash": "1e5bae562e1dab2d",
+    "buildVersion": 2,
+    "bytes": 30024,
+    "triangles": 1210,
+    "lod2": {
+      "sourceHash": "1e5bae562e1dab2d",
+      "buildVersion": 6,
+      "bytes": 8712,
+      "triangles": 225,
+      "cap": 320
+    }
+  },
+  "keizersgracht-550-558": {
+    "sourceHash": "3c24fe886baee6c4",
+    "buildVersion": 2,
+    "bytes": 59664,
+    "triangles": 2887,
+    "lod2": {
+      "sourceHash": "3c24fe886baee6c4",
+      "buildVersion": 6,
+      "bytes": 11212,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-536-540": {
+    "sourceHash": "1485957cf174187d",
+    "buildVersion": 2,
+    "bytes": 35424,
+    "triangles": 1546,
+    "lod2": {
+      "sourceHash": "1485957cf174187d",
+      "buildVersion": 6,
+      "bytes": 10376,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-249-253": {
+    "sourceHash": "864ee6c2cfdbca6d",
+    "buildVersion": 2,
+    "bytes": 34836,
+    "triangles": 1335,
+    "lod2": {
+      "sourceHash": "864ee6c2cfdbca6d",
+      "buildVersion": 6,
+      "bytes": 11856,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-542-548": {
+    "sourceHash": "68e663c9a024a544",
+    "buildVersion": 2,
+    "bytes": 68816,
+    "triangles": 3474,
+    "lod2": {
+      "sourceHash": "68e663c9a024a544",
+      "buildVersion": 6,
+      "bytes": 10860,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-421": {
+    "sourceHash": "ec6c4c6959983cd8",
+    "buildVersion": 2,
+    "bytes": 32164,
+    "triangles": 1230,
+    "lod2": {
+      "sourceHash": "ec6c4c6959983cd8",
+      "buildVersion": 6,
+      "bytes": 7796,
+      "triangles": 196,
+      "cap": 320
+    }
+  },
+  "herengracht-480": {
+    "sourceHash": "d015632f80461a14",
+    "buildVersion": 2,
+    "bytes": 32528,
+    "triangles": 1305,
+    "lod2": {
+      "sourceHash": "d015632f80461a14",
+      "buildVersion": 6,
+      "bytes": 9600,
+      "triangles": 283,
+      "cap": 320
+    }
+  },
+  "herengracht-527": {
+    "sourceHash": "0ca71ee822f4faa4",
+    "buildVersion": 2,
+    "bytes": 27948,
+    "triangles": 971,
+    "lod2": {
+      "sourceHash": "0ca71ee822f4faa4",
+      "buildVersion": 6,
+      "bytes": 6480,
+      "triangles": 144,
+      "cap": 320
+    }
+  },
+  "herengracht-539-541": {
+    "sourceHash": "86ea1ef55f30f301",
+    "buildVersion": 2,
+    "bytes": 41188,
+    "triangles": 1791,
+    "lod2": {
+      "sourceHash": "86ea1ef55f30f301",
+      "buildVersion": 6,
+      "bytes": 10232,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-662-668": {
+    "sourceHash": "dfc2862a5497e6d1",
+    "buildVersion": 2,
+    "bytes": 53636,
+    "triangles": 2503,
+    "lod2": {
+      "sourceHash": "dfc2862a5497e6d1",
+      "buildVersion": 6,
+      "bytes": 10680,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "beursstraat-3-5": {
+    "sourceHash": "67334a0998979c8a",
+    "buildVersion": 2,
+    "bytes": 35416,
+    "triangles": 1327,
+    "lod2": {
+      "sourceHash": "67334a0998979c8a",
+      "buildVersion": 6,
+      "bytes": 11780,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-360-372": {
+    "sourceHash": "45c79289e4ba1432",
+    "buildVersion": 2,
+    "bytes": 75752,
+    "triangles": 2604,
+    "lod2": {
+      "sourceHash": "45c79289e4ba1432",
+      "buildVersion": 6,
+      "bytes": 29708,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-382-398": {
+    "sourceHash": "81175009aac23bc2",
+    "buildVersion": 2,
+    "bytes": 59728,
+    "triangles": 2667,
+    "lod2": {
+      "sourceHash": "81175009aac23bc2",
+      "buildVersion": 6,
+      "bytes": 12576,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "herengracht-304-318": {
+    "sourceHash": "64149dd7c290c3f1",
+    "buildVersion": 2,
+    "bytes": 98288,
+    "triangles": 4114,
+    "lod2": {
+      "sourceHash": "64149dd7c290c3f1",
+      "buildVersion": 6,
+      "bytes": 12584,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-133-149": {
+    "sourceHash": "77f8363d11bab460",
+    "buildVersion": 2,
+    "bytes": 81796,
+    "triangles": 4196,
+    "lod2": {
+      "sourceHash": "77f8363d11bab460",
+      "buildVersion": 6,
+      "bytes": 12372,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "keizersgracht-247-263": {
+    "sourceHash": "34c3bdab63e208ab",
+    "buildVersion": 2,
+    "bytes": 89104,
+    "triangles": 4142,
+    "lod2": {
+      "sourceHash": "34c3bdab63e208ab",
+      "buildVersion": 6,
+      "bytes": 12600,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-699-705": {
+    "sourceHash": "11394f71d0d8edef",
+    "buildVersion": 2,
+    "bytes": 69652,
+    "triangles": 2294,
+    "lod2": {
+      "sourceHash": "11394f71d0d8edef",
+      "buildVersion": 6,
+      "bytes": 12108,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "prinsengracht-677-693": {
+    "sourceHash": "c088926fdea616d8",
+    "buildVersion": 3,
+    "bytes": 144980,
+    "triangles": 7627,
+    "far": true,
+    "lod2": {
+      "sourceHash": "c088926fdea616d8",
+      "buildVersion": 6,
+      "bytes": 34324,
+      "triangles": 1688,
+      "cap": 320
+    }
+  },
+  "keizersgracht-421-429": {
+    "sourceHash": "2027abecea5613df",
+    "buildVersion": 2,
+    "bytes": 47420,
+    "triangles": 2016,
+    "lod2": {
+      "sourceHash": "2027abecea5613df",
+      "buildVersion": 6,
+      "bytes": 11808,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "prinsengracht-1049-1053": {
+    "sourceHash": "da7a9107299986c8",
+    "buildVersion": 2,
+    "bytes": 58256,
+    "triangles": 1633,
+    "lod2": {
+      "sourceHash": "da7a9107299986c8",
+      "buildVersion": 6,
+      "bytes": 12144,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-778-788": {
+    "sourceHash": "6649337c696dd5f7",
+    "buildVersion": 3,
+    "bytes": 88668,
+    "triangles": 4687,
+    "far": true,
+    "lod2": {
+      "sourceHash": "6649337c696dd5f7",
+      "buildVersion": 6,
+      "bytes": 11244,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-768-776": {
+    "sourceHash": "ed451aa2f6327e40",
+    "buildVersion": 2,
+    "bytes": 54892,
+    "triangles": 1414,
+    "lod2": {
+      "sourceHash": "ed451aa2f6327e40",
+      "buildVersion": 6,
+      "bytes": 12412,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-790-802": {
+    "sourceHash": "3b816e335e66add0",
+    "buildVersion": 2,
+    "bytes": 62336,
+    "triangles": 3110,
+    "lod2": {
+      "sourceHash": "3b816e335e66add0",
+      "buildVersion": 6,
+      "bytes": 10928,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-672-686": {
+    "sourceHash": "40c29d09d195f8c7",
+    "buildVersion": 2,
+    "bytes": 61224,
+    "triangles": 3045,
+    "lod2": {
+      "sourceHash": "40c29d09d195f8c7",
+      "buildVersion": 6,
+      "bytes": 10580,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "prinsengracht-652-670": {
+    "sourceHash": "f14525fd7b19e588",
+    "buildVersion": 2,
+    "bytes": 70080,
+    "triangles": 3447,
+    "lod2": {
+      "sourceHash": "f14525fd7b19e588",
+      "buildVersion": 6,
+      "bytes": 11416,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "singel-133-149": {
+    "sourceHash": "dbdc1c8cac59ba4c",
+    "buildVersion": 2,
+    "bytes": 67432,
+    "triangles": 3389,
+    "lod2": {
+      "sourceHash": "dbdc1c8cac59ba4c",
+      "buildVersion": 6,
+      "bytes": 11156,
+      "triangles": 318,
+      "cap": 320
+    }
+  },
+  "singel-129-131": {
+    "lod2": {
+      "sourceHash": "3ce8592618549586",
+      "buildVersion": 6,
+      "bytes": 7600,
+      "triangles": 136,
+      "cap": 320
+    }
+  },
+  "singel-374-388": {
+    "sourceHash": "761dce5b62a7491e",
+    "buildVersion": 2,
+    "bytes": 70272,
+    "triangles": 3373,
+    "lod2": {
+      "sourceHash": "761dce5b62a7491e",
+      "buildVersion": 6,
+      "bytes": 12036,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-364-372": {
+    "sourceHash": "a71508a4325d8e18",
+    "buildVersion": 2,
+    "bytes": 57868,
+    "triangles": 2716,
+    "lod2": {
+      "sourceHash": "a71508a4325d8e18",
+      "buildVersion": 6,
+      "bytes": 10940,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-290-294": {
+    "sourceHash": "599618b74a31df62",
+    "buildVersion": 2,
+    "bytes": 34008,
+    "triangles": 1093,
+    "lod2": {
+      "sourceHash": "599618b74a31df62",
+      "buildVersion": 6,
+      "bytes": 11692,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-284-288": {
+    "lod2": {
+      "sourceHash": "54f50ee20d45fab6",
+      "buildVersion": 6,
+      "bytes": 10928,
+      "triangles": 306,
+      "cap": 320
+    }
+  },
+  "prinsengracht-260-270": {
+    "sourceHash": "4b4634f724d34e7f",
+    "buildVersion": 2,
+    "bytes": 41872,
+    "triangles": 1550,
+    "lod2": {
+      "sourceHash": "4b4634f724d34e7f",
+      "buildVersion": 6,
+      "bytes": 12872,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "singel-413-419": {
+    "sourceHash": "8c21a7ef420b9211",
+    "buildVersion": 2,
+    "bytes": 56808,
+    "triangles": 2452,
+    "lod2": {
+      "sourceHash": "8c21a7ef420b9211",
+      "buildVersion": 6,
+      "bytes": 12184,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-467-471": {
+    "sourceHash": "ba4eea77351ce151",
+    "buildVersion": 2,
+    "bytes": 29956,
+    "triangles": 969,
+    "lod2": {
+      "sourceHash": "ba4eea77351ce151",
+      "buildVersion": 6,
+      "bytes": 10700,
+      "triangles": 281,
+      "cap": 320
+    }
+  },
+  "singel-426-428": {
+    "sourceHash": "afa6cb6eeec7a79e",
+    "buildVersion": 2,
+    "bytes": 41912,
+    "triangles": 1473,
+    "lod2": {
+      "sourceHash": "afa6cb6eeec7a79e",
+      "buildVersion": 6,
+      "bytes": 13604,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-176-182": {
+    "sourceHash": "dc0b2bbf1a68917f",
+    "buildVersion": 2,
+    "bytes": 64224,
+    "triangles": 1726,
+    "lod2": {
+      "sourceHash": "dc0b2bbf1a68917f",
+      "buildVersion": 6,
+      "bytes": 12728,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-247": {
+    "sourceHash": "23363b5154e8f79d",
+    "buildVersion": 2,
+    "bytes": 53788,
+    "triangles": 1410,
+    "lod2": {
+      "sourceHash": "23363b5154e8f79d",
+      "buildVersion": 6,
+      "bytes": 11980,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-280-294": {
+    "sourceHash": "ee2cf9393bccba4e",
+    "buildVersion": 3,
+    "bytes": 93468,
+    "triangles": 4967,
+    "far": true,
+    "lod2": {
+      "sourceHash": "ee2cf9393bccba4e",
+      "buildVersion": 6,
+      "bytes": 11860,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-370-376": {
+    "sourceHash": "96cc7160b9880d41",
+    "buildVersion": 2,
+    "bytes": 41208,
+    "triangles": 1428,
+    "lod2": {
+      "sourceHash": "96cc7160b9880d41",
+      "buildVersion": 6,
+      "bytes": 13280,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "singel-367-373": {
+    "sourceHash": "e28848bf18f52b53",
+    "buildVersion": 2,
+    "bytes": 53264,
+    "triangles": 2187,
+    "lod2": {
+      "sourceHash": "e28848bf18f52b53",
+      "buildVersion": 6,
+      "bytes": 11880,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "keizersgracht-328-332": {
+    "sourceHash": "4b5be89b66759f64",
+    "buildVersion": 2,
+    "bytes": 37788,
+    "triangles": 1415,
+    "lod2": {
+      "sourceHash": "4b5be89b66759f64",
+      "buildVersion": 6,
+      "bytes": 11820,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "prinsengracht-697-699": {
+    "sourceHash": "af1fa1e018ab03f5",
+    "buildVersion": 2,
+    "bytes": 34816,
+    "triangles": 1210,
+    "lod2": {
+      "sourceHash": "af1fa1e018ab03f5",
+      "buildVersion": 6,
+      "bytes": 12520,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-434-446": {
+    "sourceHash": "77a779ead03f9ec8",
+    "buildVersion": 3,
+    "bytes": 108580,
+    "triangles": 6092,
+    "far": true,
+    "lod2": {
+      "sourceHash": "77a779ead03f9ec8",
+      "buildVersion": 6,
+      "bytes": 12632,
+      "triangles": 316,
+      "cap": 320
+    }
+  },
+  "herengracht-623-627": {
+    "sourceHash": "7b5744556d2807ca",
+    "buildVersion": 2,
+    "bytes": 60436,
+    "triangles": 2838,
+    "lod2": {
+      "sourceHash": "7b5744556d2807ca",
+      "buildVersion": 6,
+      "bytes": 12272,
+      "triangles": 319,
+      "cap": 320
+    }
+  },
+  "keizersgracht-508-512": {
+    "sourceHash": "7c13c37d6a88745b",
+    "buildVersion": 2,
+    "bytes": 41224,
+    "triangles": 1654,
+    "lod2": {
+      "sourceHash": "7c13c37d6a88745b",
+      "buildVersion": 6,
+      "bytes": 11724,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-299-309": {
+    "sourceHash": "b367aeaea1e9491b",
+    "buildVersion": 2,
+    "bytes": 79620,
+    "triangles": 4011,
+    "lod2": {
+      "sourceHash": "b367aeaea1e9491b",
+      "buildVersion": 6,
+      "bytes": 11856,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "herengracht-478": {
+    "sourceHash": "fb0bc0f1c794ac0a",
+    "buildVersion": 2,
+    "bytes": 31292,
+    "triangles": 1170,
+    "lod2": {
+      "sourceHash": "fb0bc0f1c794ac0a",
+      "buildVersion": 6,
+      "bytes": 8348,
+      "triangles": 176,
+      "cap": 320
+    }
+  },
+  "keizersgracht-307-313": {
+    "sourceHash": "51bf88bd3efe5830",
+    "buildVersion": 2,
+    "bytes": 72912,
+    "triangles": 3671,
+    "lod2": {
+      "sourceHash": "51bf88bd3efe5830",
+      "buildVersion": 6,
+      "bytes": 11828,
+      "triangles": 320,
+      "cap": 320
+    }
+  },
+  "prinsengracht-955-957": {
+    "sourceHash": "0b99a0951bcb6c7e",
+    "buildVersion": 2,
+    "bytes": 41400,
+    "triangles": 1637,
+    "lod2": {
+      "sourceHash": "0b99a0951bcb6c7e",
+      "buildVersion": 6,
+      "bytes": 11668,
+      "triangles": 320,
       "cap": 320
     }
   }

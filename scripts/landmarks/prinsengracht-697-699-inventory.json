@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-697-699",
+ "pand": "0363100012169238",
+ "brief": "scripts/landmarks/prinsengracht-697-699-brief.md",
+ "signature": [
+  "hoods-697",
+  "lijst-697"
+ ],
+ "walls": [
+  {
+   "tag": "w01-227",
+   "bearing": 227,
+   "lengthM": 19.3,
+   "centre": [
+    4.884255,
+    52.3654605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02699",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hoods-697",
+     "kind": "other",
+     "where": "the middle house: white cases, hoods and brackets round every window",
+     "approxSizeM": [
+      6.4,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001042",
+     "how": "slab"
+    },
+    {
+     "id": "lijst-697",
+     "kind": "crest",
+     "where": "the black house: deep white dentilled lijst with a hoist beam",
+     "approxSizeM": [
+      6.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00277",
+     "how": "canalRow cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w02-47",
+   "bearing": 47,
+   "lengthM": 12.4,
+   "centre": [
+    4.884537,
+    52.3655855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-135",
+   "bearing": 135,
+   "lengthM": 6.9,
+   "centre": [
+    4.88451,
+    52.365648
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

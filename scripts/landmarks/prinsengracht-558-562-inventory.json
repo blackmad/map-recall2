@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-558-562",
+ "pand": "0363100012177621",
+ "brief": "scripts/landmarks/prinsengracht-558-562-brief.md",
+ "signature": [
+  "p562-bell",
+  "p558-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-317",
+   "bearing": 317,
+   "lengthM": 11.9,
+   "centre": [
+    4.8872118,
+    52.3626866
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-47",
+   "bearing": 47,
+   "lengthM": 8.8,
+   "centre": [
+    4.8874115,
+    52.36279
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02501",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p562-bell",
+     "kind": "crest",
+     "where": "562: slim bell gable edged in white with a scrolled top",
+     "approxSizeM": [
+      4.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "step gable swept, sweptEdge, volute, lumps"
+    },
+    {
+     "id": "p562-pui",
+     "kind": "other",
+     "where": "562: white wooden front under a moulded lid",
+     "approxSizeM": [
+      4.2,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "slabs"
+    },
+    {
+     "id": "p558-dormer",
+     "kind": "crest",
+     "where": "558: round-headed dormer over a white lijst",
+     "approxSizeM": [
+      3.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001078",
+     "how": "poly, cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-137",
+   "bearing": 137,
+   "lengthM": 5.6,
+   "centre": [
+    4.887224,
+    52.3627205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-227",
+   "bearing": 227,
+   "lengthM": 5.4,
+   "centre": [
+    4.887175,
+    52.3626325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

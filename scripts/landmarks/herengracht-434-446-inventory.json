@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-434-446",
+ "pand": "0363100012171661",
+ "brief": "scripts/landmarks/herengracht-434-446-brief.md",
+ "signature": [
+  "eagle-436",
+  "crest-446",
+  "bow-442"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 81.4,
+   "centre": [
+    4.8886615,
+    52.3662665
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002976_pano_0006_000179",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "eagle-436",
+     "kind": "crest",
+     "where": "436: carved parapet with the arms, vases and an eagle, over a stone portal with a balcony",
+     "approxSizeM": [
+      14.8,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0022_000073",
+     "how": "poly, lumps, balustradeRun"
+    },
+    {
+     "id": "crest-446",
+     "kind": "crest",
+     "where": "446: balustrade with urns and a round crest with red arms",
+     "approxSizeM": [
+      16.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000558",
+     "how": "balustradeRun, crest, poly"
+    },
+    {
+     "id": "bow-442",
+     "kind": "other",
+     "where": "442: grey brick bow with varnished frames, pale stone bands and ground floor",
+     "approxSizeM": [
+      6.9,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000556",
+     "how": "cantedBayOn"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 69.4,
+   "centre": [
+    4.8882675,
+    52.3661415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-133",
+   "bearing": 133,
+   "lengthM": 11,
+   "centre": [
+    4.888695,
+    52.3659655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-130",
+   "bearing": 130,
+   "lengthM": 7.3,
+   "centre": [
+    4.888834,
+    52.3659095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-318",
+   "bearing": 318,
+   "lengthM": 7.2,
+   "centre": [
+    4.888768,
+    52.365947
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-224",
+   "bearing": 224,
+   "lengthM": 5.3,
+   "centre": [
+    4.8887785,
+    52.3659855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 5.3,
+   "centre": [
+    4.888896,
+    52.3659185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-223",
+   "bearing": 223,
+   "lengthM": 4.6,
+   "centre": [
+    4.888755,
+    52.365898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

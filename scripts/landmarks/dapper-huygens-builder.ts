@@ -1,10 +1,9 @@
 /**
- * Four blocks read from the street: the Dapperstraat corner with its portrait panels, the long block with slanting balconies on the Woltera
- * van Reesstraat, Herengracht 293 with the older front behind it on the Singel, and the brick towers on a shop floor in the Huygensstraat.
+ * Three blocks read from the street: the Dapperstraat corner with its portrait panels, the long block with slanting balconies on the Woltera
+ * van Reesstraat, and the brick towers on a shop floor in the Huygensstraat.
  *
  * Metres read off grids over the panoramas of 2016 to 2025, CC BY 4.0, heights counted from the street in front, scaled on the AHN roofs and
- * the BAG outlines. Guessed: courts and rear walls, the two thirds of the Herengracht front that no panorama shows square on (drawn as the
- * same grid), and the open decks between the Huygensstraat towers, which stood in scaffolding in 2025.
+ * the BAG outlines. Guessed: courts and rear walls, and the open decks between the Huygensstraat towers, which stood in scaffolding in 2025.
  */
 import type {BuildingTools} from './cultural-builders';
 import {slab, type P2} from './modern-front-kit';
@@ -60,27 +59,6 @@ export function buildModernReesstraat(tools: BuildingTools) {
   // brick terrace over the ground floor, garages at the far end
   s.body([[A, 0.45], [Z, 0.0], [69.5, 5.4], [67.0, 15.7], [4.4, 15.7], [4.35, 18.7], [-21.1, 18.75], [-22.3, 14.2], [-22.3, 6.95], [A + 0.06, 6.95]], -9, 5.92, 'red', {0: each(20, i => span(0.5 + i * 4.35, 4.1 + i * 4.35, i > 17 ? 0.3 : 1.5, i > 17 ? 2.7 : 2.9, {...pale, cols: 4, ...(i > 17 ? {back: 'greyBrick' as const} : {})})), 3: yard(62, [2.6]), 5: yard(25, [2.4]), 7: [span(0.4, 6.8, 0.5, 3.4, {...dark, cols: 5, bars: [2.4]})]});
   { const l = side(b, s, [A, 0.45], [Z, 0]); slab(b, l.F.f, l.L / 2, 5.0, l.L - 0.1, 0.12, 0.1, 'stone', -0.03); }
-}
-
-export function buildModernHerengracht293(tools: BuildingTools) {
-  const b = up(tools, -0.13, 0), O: P2 = [-3031.469, 485.609], s = lineAt(b, O)([-3049.52, 506.56], [-3051.88, 463.71]), n = 14, P = 42.91 / n, TOP = 18.7, m = (i: number) => (i + 0.5) * P, big = [1, 6, 11];
-  s.body([[0, 0], [42.91, 0], [42.91, 11.83], [31.73, 11.83], [31.73, 16.6], [7.1, 17.0], [6.82, 12.68], [0.79, 12.09]], -9, TOP, 'brick', {0: each(n, i => { const w = (y: number, h: number, bars: number[] = []) => span(m(i) - 0.58, m(i) + 0.58, y, h, {...pale, cols: 1, bars, sill: 'stone'}); return [w(2.2, 1.35), w(5.75, 2.55, [1.7]), w(15.05, 1.3), ...(big.includes(i) ? [] : [i % 3 ? w(10.95, 1.3) : w(10.1, 2.4, [1.5])])]; }).flat(), 2: yard(11, [3, 6, 11]), 3: yard(4.7, [11, 15]), 4: yard(24, [15.1]), 6: yard(6, [6, 11, 15])});
-  // the concrete frame over the brick: posts, three floors and a wavy cornice
-  for (let i = 0; i <= n; i++) slab(b, s.F.f, Math.min(42.65, Math.max(0.26, i * P)), 0.02, 0.42, TOP - 0.1, 0.16, 'concrete', -0.04); for (const [y, h] of [[1.0, 0.25], [4.3, 0.4], [9.2, 0.4], [13.85, 0.4]] as P2[]) slab(b, s.F.f, 21.455, y, 42.85, h, 0.11, 'concrete', -0.04);
-  for (let i = 0; i < n; i++) extrude(b, s.P, [[i * P + 0.24, 17.75], [m(i), 18.15], [m(i) + 0.01, 18.95], [i * P + 0.24, 18.62]], 'v', -0.24, 0.1, 'concrete'); for (let i = 0; i < n; i++) extrude(b, s.P, [[m(i) + 0.01, 18.15], [(i + 1) * P - 0.24, 17.75], [(i + 1) * P - 0.24, 18.62], [m(i) + 0.01, 18.95]], 'v', -0.24, 0.1, 'concrete');
-  // tall glass bays over two floors
-  for (const i of big) s.body(s.box(m(i) - 1.15, m(i) + 1.15, -0.5, 0.1), 10.0, 14.75, 'greyBrick', {0: [span(0.12, 2.18, 10.45, 3.95, {frame: 'greyBrick', edge: 0.06, cols: 3, bars: [1.3, 2.7]})]});
-  extrude(b, s.P, [[0.25, TOP - 0.02], [11.6, TOP - 0.02], [9.6, 22.4], [4.6, 22.4]], 'u', 0.15, 42.75, 'slate');
-  // the higher middle and the low roof beside it
-  s.body([[13.0, 16.9], [26.7, 16.8], [26.4, 30.9], [13.4, 31.7]], -9, 20.7, 'sandstone', {3: yard(11, [4, 7, 10, 13, 16.5]).map(l => ({...l, t: l.t + 1.6})), 1: yard(14, [16])}); s.body([[26.6, 16.65], [32.3, 16.6], [32.5, 30.5], [26.3, 30.9]], -9, 13.9, 'sandstone', {1: yard(10, [4, 7, 10])});
-  // the red front of the 1920s on the Singel: brick piers and rows of three over a rough stone foot
-  const q: P2[] = [[38.97, 38.57], [8.78, 40.7], [8.3, 31.4], [38.4, 27.0]], ring: P2[] = [q[3], q[0], q[1], q[2]], r = side(b, s, q[0], q[1]), PP = 5.5, c0 = 1.35, E = 14.1, three = (i: number): number[] => [0.75, 2.12, 3.49].map(d => c0 + 0.5 + i * PP + d - 0.35);
-  const lights = each(5, i => three(i).flatMap(t => [span(t, t + 1.05, 5.4, 1.85, {...pale, cols: 1, bars: [1.0]}), span(t, t + 1.05, 7.85, 0.95, {...pale, cols: 1}), span(t, t + 1.05, 10.1, 1.95, {...pale, cols: 1, bars: [1.2]})])).flat();
-  s.body(ring, 4.9, E, 'red', {1: lights, 0: yard(11, [6, 9.5]), 3: yard(30, [6, 9.5]), 2: yard(9, [6, 9.5])}); s.body([[38.3, 27.1], [38.86, 38.5], [8.86, 40.6], [8.4, 31.5]], -9, 4.92, 'concrete', {1: each(5, i => [span(c0 + i * PP + 0.95, c0 + i * PP + 2.5, 1.9, 1.8, {...dark, cols: 4, bars: [0.6, 1.2]}), span(c0 + i * PP + 3.2, c0 + i * PP + 4.75, 1.9, 1.8, {...dark, cols: 4, bars: [0.6, 1.2]})]).flat()});
-  for (let i = 0; i < 6; i++) { const t = c0 + i * PP; r.body(r.box(t - 0.55, t + 0.55, -0.32, 0.05), 5.2, 12.9, 'red'); r.body([[t - 0.4, -0.45], [t + 0.4, -0.45], [t + 0.55, 0.1], [t - 0.55, 0.1]], 4.3, 6.1, 'concrete'); extrude(b, r.P, [[0.06, 12.4], [0.06, 14.12], [-0.62, 14.12], [-0.45, 13.2]], 'u', t - 0.7, t + 0.7, 'concrete'); }
-  slab(b, r.F.f, r.L / 2, 4.7, r.L - 0.1, 0.36, 0.2, 'concrete', -0.05);
-  r.body([[-0.05, -0.62], [30.2, -0.62], [30.2, 9], [0, 11]], E, 18.0, 'red', {0: each(5, i => [span(c0 + 1.45 + i * PP, c0 + 2.05 + i * PP, 14.45, 1.3, {...pale, cols: 1}), span(c0 + 2.35 + i * PP, c0 + 3.45 + i * PP, 14.45, 1.3, {...pale, cols: 2}), span(c0 + 3.75 + i * PP, c0 + 4.35 + i * PP, 14.45, 1.3, {...pale, cols: 1})]).flat()}, 'slate');
-  slab(b, r.fr([0, -0.62], [30.2, -0.62]).f, 15.1, 16.1, 30.1, 0.22, 0.14, 'concrete', -0.04);
 }
 
 export function buildModernHuygensstraat(tools: BuildingTools) {

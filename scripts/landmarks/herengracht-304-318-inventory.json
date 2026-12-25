@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-304-318",
+ "pand": "0363100012176668",
+ "brief": "scripts/landmarks/herengracht-304-318-brief.md",
+ "signature": [
+  "crown-314",
+  "neck-308",
+  "bands-318"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 30.5,
+   "centre": [
+    4.8863045,
+    52.3700115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-93",
+   "bearing": 93,
+   "lengthM": 23.2,
+   "centre": [
+    4.886519,
+    52.3699
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01708",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "crown-314",
+     "kind": "crest",
+     "where": "314: half-round crown on a wide neck, carved figures on its shoulders",
+     "approxSizeM": [
+      6.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000481",
+     "how": "step gable, poly"
+    },
+    {
+     "id": "neck-308",
+     "kind": "crest",
+     "where": "308: neck gable between carved wings, an hourglass on its loft doors",
+     "approxSizeM": [
+      4.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000479",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "bands-318",
+     "kind": "other",
+     "where": "318: white bands and voussoirs, stepped gable with a pediment",
+     "approxSizeM": [
+      5.1,
+      15.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000482",
+     "how": "longBand, step gable"
+    },
+    {
+     "id": "name-314",
+     "kind": "sign",
+     "where": "314: La Cuisine Francaise on the glass",
+     "approxSizeM": [
+      1.2,
+      0.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000481",
+     "how": "letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-184",
+   "bearing": 184,
+   "lengthM": 9.3,
+   "centre": [
+    4.886136,
+    52.3699025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-4",
+   "bearing": 4,
+   "lengthM": 8.8,
+   "centre": [
+    4.8861835,
+    52.3699007
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-274",
+   "bearing": 274,
+   "lengthM": 6.2,
+   "centre": [
+    4.886078,
+    52.369991
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-273",
+   "bearing": 273,
+   "lengthM": 5.1,
+   "centre": [
+    4.886112,
+    52.369833
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

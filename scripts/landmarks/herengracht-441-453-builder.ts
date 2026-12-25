@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, dormer, faceWindow, line, pair, stripesBetween, windowKinds} from './canal-monument-row-kit';
 import {bellGable, crest} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -48,7 +48,7 @@ export function buildHerengracht441453(_w: number, _d: number, b: BuildingTools)
   { // ---- 441 of about 1885 on the corner: yellow brick laced with white stone, an oriel on the canal, a balcony on the square, a slate mansard with stone dormers
     const cols = [2.6, 3.85], wins = yellow(cols, 0.95, [1.95, 4.25], 1.15);
     houses.push({k: 4, tag, at: line([-28.57, -13.48], [-24.08, -9.21]), wall: C.yellow, pui: [4.5, C.iron],
-      wins: [...wins, at(2.15, 2.7, [0.75, 2.95], SASH(3, 2, {...RF, depth: 0.2})), at(2.15, 2.7, [3.05, 4.25], SASH(1, 1, {...DF})), at(5.25, 0.95, [0.15, 2.95], DOOR()), at(5.25, 0.95, [3.1, 4.25], SASH(1, 1, DF))],
+      wins: [...wins, retailBay(2.15, 2.7, [0.75, 2.95], {signs: {main: {y0: 4.27, y1: 4.48, outM: 0.1}}}), at(2.15, 2.7, [3.05, 4.25], SASH(1, 1, {...DF})), at(5.25, 0.95, [0.15, 2.95], DOOR()), at(5.25, 0.95, [3.1, 4.25], SASH(1, 1, DF))],
       shell: {ridge: 21.0, eaves: 18.45, run: 1.1, depth: 11, hip: {left: 1.1}}, cornice: crown,
       extra: (t, f) => {
         dress(t, f, wins); puiPosts(t, f, [[0.3, 0.36], [4.15, 0.4], [f.len - 0.15, 0.26]], 0.06, 4.35, C.iron, 0.2); pinnacle(t, f, 3.1);
@@ -68,8 +68,8 @@ export function buildHerengracht441453(_w: number, _d: number, b: BuildingTools)
     const a = [0.75, 2.0, 3.3], m = [5.1, 6.95], c = [8.85, 10.1, 11.35], g1 = 6.05, g2 = 10.1;
     houses.push({k: 3, tag, at: line([-24.08, -9.21], [-15.32, -0.94]), wall: C.black, pui: [3.85, C.hard],
       shell: {ridge: 16.9, eaves: 14.35, run: 4.5, depth: 10.4, rear: 12.6, across: false, acrossOnFront: false}, cornice: {y: [14.45, 15.7, 16.15], proj: 0.45, t: [0, 4.05]},
-      wins: [...cells(a, 1.0, [pair(4.05, 5.95), pair(6.75, 9.0), pair(9.7, 11.85), pair(12.45, 14.1)], SASH(1, 2)), at(1.0, 0.95, [0.6, 3.1], SHOP(1, DF)), at(2.95, 1.7, [0.75, 3.2], SHOP(1, DF)), ...cells(m, 1.35, [pair(4.5, 6.1), pair(7.0, 9.2), pair(9.8, 11.8)], SASH(1, 2)), ...cells([4.9, 7.2], 0.72, [pair(12.85, 13.85)], SASH(2, 2)), at(g1, 1.2, [12.35, 13.85], SASH(2, 2)),
-        ...cells(c, 0.95, [pair(4.95, 6.05), pair(7.35, 9.15), pair(9.95, 11.45), pair(12.15, 13.4)], SASH(2, 2)), at(5.55, 2.1, [0.75, 3.2], SHOP(1, DF)), at(7.35, 0.95, [0.12, 3.2], DOOR()), at(9.2, 1.9, [0.55, 3.7], SHOP(1, DF)), at(11.0, 0.95, [0.12, 3.0], DOOR())],
+      wins: [...cells(a, 1.0, [pair(4.05, 5.95), pair(6.75, 9.0), pair(9.7, 11.85), pair(12.45, 14.1)], SASH(1, 2)), at(1.0, 0.95, [0.6, 3.1], SHOP(1, DF)), retailBay(2.95, 1.7, [0.75, 3.2], {signs: {main: {y0: 3.05, y1: 3.45, outM: 0.14}}}), ...cells(m, 1.35, [pair(4.5, 6.1), pair(7.0, 9.2), pair(9.8, 11.8)], SASH(1, 2)), ...cells([4.9, 7.2], 0.72, [pair(12.85, 13.85)], SASH(2, 2)), at(g1, 1.2, [12.35, 13.85], SASH(2, 2)),
+        ...cells(c, 0.95, [pair(4.95, 6.05), pair(7.35, 9.15), pair(9.95, 11.45), pair(12.15, 13.4)], SASH(2, 2)), retailBay(5.55, 2.1, [0.75, 3.2], {signs: {}}), at(7.35, 0.95, [0.12, 3.2], DOOR()), retailBay(9.2, 1.9, [0.55, 3.7], {signs: {main: {y0: 3.92, y1: 4.45, outM: 0.14}}}), at(11.0, 0.95, [0.12, 3.0], DOOR())],
       gable: {axis: g1, neckHalf: 1.2, x0: 4.08, x1: 8.03, shoulderY: 14.4, footY: 14.35, clawTopY: 15.55, corniceY: 15.95, corniceH: 0.16, corniceHalf: 1.5, apexY: 16.6, crown: 'segment', hoist: 15.55,
         bell: {feet: {kind: 'scroll', r: 0.24}, crest: {kind: 'palmette', h: 0.55}, lights: [{s: g1, w: 0.75, y: [14.5, 15.25]}]}},
       extra: (t, f) => {

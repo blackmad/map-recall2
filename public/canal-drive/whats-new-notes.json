@@ -2,6 +2,56 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "359 more canal houses, with their own gables",
+      "text": "More of the Keizersgracht, Prinsengracht, Herengracht and Singel now looks like the real street: 359 more buildings, each drawn from photos of its own front. Look for De Zeven Provinciën, seven matching gables on the Prinsengracht with the name of a province on each, for the two red deer further along it, the gilt crown and red shutters on the Keizersgracht, and the bell, neck and step gables above them.",
+      "where": [
+        4.88503,
+        52.36915
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-more-canal-houses-before.jpg",
+          "alt": "A canal row of mostly red brick houses with plain flat tops behind trees",
+          "caption": "Keizersgracht 337-355, from across the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-more-canal-houses-after.jpg",
+          "alt": "The same row with dark brick houses under carved white cornices and a white house with a neck gable and red shutters",
+          "caption": "Keizersgracht 337-355, from across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Straight cornices on both streets",
+      "text": "Some old houses run through from one street to the next. The game gave them a proper top on one street and a bare brick point on the other, for example on the Beursstraat. All 276 of them now end in a straight cornice on their second street too.",
+      "where": [
+        4.89728,
+        52.37543
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-second-street-cornice-before.jpg",
+          "alt": "Beursstraat with two brick houses that end in a flat brick point",
+          "caption": "Beursstraat 3 and 5 — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.13,
+              0.4,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-second-street-cornice-after.jpg",
+          "alt": "The same two houses with a straight cream cornice",
+          "caption": "Beursstraat 3 and 5 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",

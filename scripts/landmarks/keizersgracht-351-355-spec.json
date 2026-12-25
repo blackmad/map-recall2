@@ -1,0 +1,38 @@
+{
+ "id": "keizersgracht-351-355",
+ "name": "Keizersgracht 351-355",
+ "heightMetres": 17.0,
+ "galleryView": {
+  "yawDeg": -93,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012172409 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012172409 Keizersgracht 351; 0363100012172408 Keizersgracht 353; 0363100012172407 Keizersgracht 355",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#c79a35",
+  "glass": "#4e5f68",
+  "brick": "#74564f",
+  "pink": "#d9d5c9",
+  "ochre": "#5b4a45",
+  "red": "#b3262b",
+  "bronze": "#2a2c2d"
+ },
+ "attribution": {
+  "title": "Keizersgracht 351-355",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  4,
+  90,
+  184
+ ]
+}

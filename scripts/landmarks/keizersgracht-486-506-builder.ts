@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {crest, garland, leaf} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -76,7 +76,7 @@ export function buildKeizersgracht486506(_w: number, _d: number, b: BuildingTool
     houses.push({k: 3, tag: 'w01-44', at: line([-4.41, -12.39], [-10.38, -18.09]), wall: C.pale, pui: [5.35, C.frame],
       wins: [...cells(cols, 1.4, [u.p(5.75, 7.45), u.p(8.55, 9.7)], SASH(1, 2)),
         at(1.45, 1.3, d.p(3.95, 5.2), SHOP(2)), at(5.05, 5.5, d.p(3.95, 5.2), SHOP(9)), at(1.45, 1.2, d.p(3.3, 3.82), SHOP(1)), at(4.0, 3.45, d.p(3.3, 3.82), SHOP(1)), at(6.75, 1.6, d.p(3.3, 3.82), SHOP(1)),
-        at(1.45, 0.95, d.p(0.62, 2.95), DOOR()), at(3.85, 3.3, d.p(1.1, 2.95), SHOP(1)), at(6.42, 0.9, d.p(0.65, 2.95), DOOR())],
+        at(1.45, 0.95, d.p(0.62, 2.95), DOOR()), retailBay(3.85, 3.3, d.p(1.1, 2.95), {signs: {main: {y0: 4.9, y1: 5.3, outM: 0.16}}}), at(6.42, 0.9, d.p(0.65, 2.95), DOOR())],
       shell: {ridge: 13.8, eaves: 11.0, run: 1.1, rear: 9}, cornice: {y: [10.35, 10.65, 11.0], proj: 0.4, colour: C.pale},
       extra: (t, F) => {
         slab(t, F.f, 6.42, 0.3, 0.82, 1.85, 0.05, C.door, -0.1);

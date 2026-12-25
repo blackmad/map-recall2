@@ -1,0 +1,41 @@
+{
+ "id": "prinsengracht-382-398",
+ "name": "Prinsengracht 382-398",
+ "heightMetres": 17.7,
+ "galleryView": {
+  "yawDeg": 86,
+  "pitchDeg": 10
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012173794 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012173794 Prinsengracht 396-398; 0363100012173795 Prinsengracht 394; 0363100012173797 Prinsengracht 392; 0363100012173798 Prinsengracht 390; 0363100012173799 Prinsengracht 384-386; 0363100012173802 Prinsengracht 382",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#7a6156",
+  "ochre": "#a9664a",
+  "red": "#8f6a56",
+  "greyBrick": "#bd9360",
+  "bronze": "#434449",
+  "pink": "#b0623f",
+  "blue": "#31433c",
+  "green": "#d8c79a"
+ },
+ "attribution": {
+  "title": "Prinsengracht 382-398",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  156,
+  243,
+  334
+ ]
+}

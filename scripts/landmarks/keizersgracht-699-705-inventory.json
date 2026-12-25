@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-699-705",
+ "pand": "0363100012171087",
+ "brief": "scripts/landmarks/keizersgracht-699-705-brief.md",
+ "signature": [
+  "neck-699",
+  "dormer-701",
+  "awning-703"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 28.4,
+   "centre": [
+    4.8977244,
+    52.364068
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 6.8,
+   "centre": [
+    4.8976205,
+    52.3641815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 6.8,
+   "centre": [
+    4.8977335,
+    52.363936
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00053",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-699",
+     "kind": "crest",
+     "where": "699: neck gable between white wings under a segment crown",
+     "approxSizeM": [
+      6.4,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002040_pano_0001_002487",
+     "how": "scrollNeckGable, ovalLight"
+    },
+    {
+     "id": "dormer-701",
+     "kind": "crest",
+     "where": "701: balustrade with a round dormer",
+     "approxSizeM": [
+      5.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002040_pano_0001_002487",
+     "how": "poly, slab"
+    },
+    {
+     "id": "awning-703",
+     "kind": "sign",
+     "where": "703: awning of F. Vork's Groenten & Fruit Traiteur",
+     "approxSizeM": [
+      4.6,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001530_pano_0002_000071",
+     "how": "letters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

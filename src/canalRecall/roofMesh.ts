@@ -31,7 +31,7 @@ import { findChamfer, inscribedRects, insetRing, openRing, parapetRingOk, perime
 import { gableAccents, outlineBand, vergeBoards } from './gableTrim.js';
 import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
-import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
+import { secondStreetFront, streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
@@ -61,6 +61,9 @@ export type RoofPlan = {
   /** Ends that face a street (streetGableEnds.ts): an ornamental crown stands only there, the other end is a plain
    *  gable under the saddle. Absent = unknown, both ends crowned as before. */
   streetEnds?: [boolean, boolean];
+  /** The end that is a second street front (streetGableEnds.ts secondStreetFront): a through-lot's other street gets a
+   *  plain cornice front, not the crown and not the rear's bare triangle. Absent = none. */
+  secondFront?: [boolean, boolean];
   /** A pre-1940 saddle (canal, c19) whose ridge turns across its street front when a long side is the front
    *  (streetRidge.ts); `gables` are the crowns of the second and later split saddles. Absent = never turned. */
   streetRidge?: { gables: GableShape[] };
@@ -478,6 +481,12 @@ function finishFlat(id: string, style: string, heightM: number, pts: readonly Ve
 
 /** Height of the flat top of a cornice front (lijstgevel) above the eaves. */
 export const corniceHeight = (roofRiseM: number) => roofRiseM * 0.5 + 0.3;
+/** A second street front's cornice under a crown of another shape: the same line, but at most this high above the eaves
+ *  (nothing is stated about that front, so it gets no tall blank wall). */
+const SECOND_FRONT_CORNICE_M = 1.2;
+const secondFrontHeight = (roofRiseM: number) => Math.min(corniceHeight(roofRiseM), SECOND_FRONT_CORNICE_M);
+/** The rise whose `corniceHeight` is that line (gableProfile and gableAccents take a rise). */
+const secondFrontRise = (roofRiseM: number) => 2 * (secondFrontHeight(roofRiseM) - 0.3);
 
 /** The raised neck gable's claw arcs (left, then right), for the white claw pieces. */
 function raisedNeckDims(widthM: number, R: number) {
@@ -888,6 +897,13 @@ function halfHipSlopes(s: RoofSink, L: number, W: number, R: number, zc: number,
   for (const su of [-1, 1]) s.slopeTri([su * L / 2, -vc, zc], [su * L / 2, vc, zc], [su * (L / 2 - d), 0, R], [su, 0, 1]);
 }
 
+/** A saddle hipped at one end only (`e`), its other end a full gable. */
+function oneHipSlopes(s: RoofSink, L: number, W: number, R: number, zc: number, ov: number, e: -1 | 1): void {
+  const drop = ov * (R / (W / 2)), E = W / 2 + ov, vc = (W / 2) * (1 - zc / R), f = e * L / 2, tip = f - e * Math.min(vc, L / 2);
+  for (const sv of [-1, 1]) s.slopePoly([[-f, sv * E, -drop], [f, sv * E, -drop], [f, sv * vc, zc], [tip, 0, R], [-f, 0, R]], [0, sv * R, W / 2]);
+  s.slopeTri([f, -vc, zc], [f, vc, zc], [tip, 0, R], [e, 0, 1]);
+}
+
 function buildSawtooth(s: RoofSink, plan: RoofPlan, L: number, W: number, R: number): void {
   const n = Math.max(2, Math.round(L / 7)), p = L / n;
   for (let k = 0; k < n; k++) {
@@ -930,17 +946,18 @@ function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], p
   if (!trimmed || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
   let out = [...cut]; const crowned: FrontChord[] = [];
   for (const { rect, plan } of pieces) {
-    if (plan.kind !== 'gable' || !plan.accents || plan.rowCrown || plan.gable === 'plain') continue;
+    if (plan.kind !== 'gable' || !plan.accents) continue;
     for (const e of [-1, 1]) {
-      const i = e < 0 ? 0 : 1;
-      if (plan.gableEnds?.[i] === false || plan.streetEnds?.[i] === false) continue;
+      const i = e < 0 ? 0 : 1, second = !!plan.secondFront?.[i];
+      if (plan.gableEnds?.[i] === false || (!second && (plan.streetEnds?.[i] === false || plan.rowCrown || plan.gable === 'plain'))) continue;
+      const shape = second ? 'cornice' : plan.gable, riseM = second && plan.gable !== 'cornice' ? secondFrontRise(plan.riseM) : plan.riseM;
       const c = frontChord(ring, rect, e);
       if (!c || crowned.some(k => k.a === c.a && k.b === c.b)) continue;
       const atEnd = (t: RoofTri) => (t.part === 'plate' || t.part === 'trim' || t.part === 'decal') && onChord(t.p, c, 0.6, 0.6);
       const s = new RoofSink({ cx: (c.a[0] + c.b[0]) / 2 - c.n[0] * 0.16, cy: (c.a[1] + c.b[1]) / 2 - c.n[1] * 0.16, ux: c.n[0], uy: c.n[1], len: 0.32, wid: c.len, coverage: 1, maxDev: 0 }, h0, dims);
-      const prof = gableProfile(plan.gable, c.len, plan.riseM), trim = plan.trimHex ?? TRIM_WHITE;
+      const prof = gableProfile(shape, c.len, riseM), trim = plan.trimHex ?? TRIM_WHITE;
       gableSlab(s, prof, 1, 0.32, 'trim', trim);
-      gableAccents(s, { shape: plan.gable, prof, f: 0.16, e: 1, W: c.len, R: plan.riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !!plan.shutters, claws: plan.gable === 'raisedNeck' ? clawArcs(c.len, plan.riseM) : undefined, crownBase: crownBaseOf(plan.gable, c.len, plan.riseM) });
+      gableAccents(s, { shape, prof, f: 0.16, e: 1, W: c.len, R: riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !second && !!plan.shutters, claws: shape === 'raisedNeck' ? clawArcs(c.len, riseM) : undefined, crownBase: crownBaseOf(shape, c.len, riseM) });
       out = [...out.filter(t => !atEnd(t)), ...s.out];
       crowned.push(c);
     }
@@ -986,7 +1003,7 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
     halfHipSlopes(s, L, W, R, zc, ov);
     for (const e of [-1, 1]) {
       const f = e * L / 2;
-      if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
+      if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && (plan.streetEnds?.[e < 0 ? 0 : 1] !== false || plan.secondFront?.[e < 0 ? 0 : 1])) {
         const prof = gableProfile('cornice', W, R);
         gableSlab(s, prof, e, L, accents ? 'trim' : 'plate', trim);
         if (accents) gableAccents(s, { shape: 'cornice', prof, f, e, W, R, trimHex: trim, shutterHex: '', shutters: false });
@@ -1006,11 +1023,22 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
 
   // gable and pitched: two slopes about a ridge along u.
   // The slope runs on past the wall: a 0.3 m eave overhang that casts the shadow line a roof needs.
-  for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W / 2]);
+  const second = plan.kind === 'gable' && plan.secondFront ? ([-1, 1] as const).find((e, i) => plan.secondFront![i] && plan.gableEnds?.[i] !== false) : undefined;
+  const zs = secondFrontHeight(R);
+  const hipped = second !== undefined && zs < R;
+  if (hipped) oneHipSlopes(s, L, W, R, zs, ov, second);
+  else for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W / 2]);
   if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [0, sv, 0], trim);
-  chimney(s, plan, L, W, R, (_u, v) => surfV(v));
+  chimney(s, plan, L, W, R, (u, v) => hipped ? Math.min(surfV(v), zs + (L / 2 - u * second) * R / (W / 2)) : surfV(v));
   for (const e of [-1, 1]) {
     const f = e * L / 2;
+    if (e === second) {
+      // A through-lot's other street: a plain cornice front, the saddle hipped behind it.
+      const rise = secondFrontRise(R), prof = gableProfile('cornice', W, rise);
+      gableSlab(s, prof, e, L, accents ? 'trim' : 'plate', trim);
+      if (accents) gableAccents(s, { shape: 'cornice', prof, f, e, W, R: rise, trimHex: trim, shutterHex: '', shutters: false });
+      continue;
+    }
     const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
     // A gable roof's rear end (not on a street) is a plain brick triangle under the saddle: no crown, no trim.
     const rear = plan.kind === 'gable' && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
@@ -1546,7 +1574,9 @@ function rowRoofFacing(rect: Rect, facing: StreetFacing | undefined): Rect {
 function withStreetEnds(plan: RoofPlan, rect: Rect, facing: StreetFacing | undefined): RoofPlan {
   if (!facing || (plan.kind !== 'gable' && !plan.rowDormers) || plan.streetEnds) return plan;
   const streetEnds = streetGableEnds(rect, facing);
-  return streetEnds ? { ...plan, streetEnds } : plan;
+  if (!streetEnds) return plan;
+  const secondFront = plan.kind === 'gable' && !plan.rowDormers && !plan.buurtKit ? secondStreetFront(rect, facing) : undefined;
+  return secondFront ? { ...plan, streetEnds, secondFront } : { ...plan, streetEnds };
 }
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
