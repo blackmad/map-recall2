@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Each tree its own leaves",
+      "text": "Planes, elms, maples, willows, alders and limes now have their own leaves, each where the city's tree register has that species. On a phone the old trees stay for now.",
+      "where": [
+        4.90103,
+        52.37436
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-tree-leaves-before.jpg",
+          "alt": "Canal elm with fine feathery ash leaves",
+          "caption": "Geldersekade — Before",
+          "guard": {
+            "target": [
+              0.78,
+              0.0,
+              0.2,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-tree-leaves-after.jpg",
+          "alt": "The same elm with oval toothed leaves",
+          "caption": "Geldersekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Trees with real branches and leaves",
       "text": "Most trees in the city have grown branches and small leaves instead of big folded green shapes. On a phone the old trees stay for now.",
       "where": [

@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The common trees have their own leaves (2026-12-25)
+
+- **Why:** David asked whether the trees still follow the city's survey. Place, size and shape did; the leaf did not: every grown tree had an ash's or an oak's, a plane an oak's.
+- **Now:** eight leaves in `trees.webp` (206 kB, was 131): ash, oak, plane, elm, maple, willow, alder and lime. `leafOf` in `freePlants/grownTrees.ts` gives a genus its own leaf or the nearest one;
+  a tree of unknown species keeps its shape's. The six new ones are drawn by `scripts/free-plants/build-leaves.ts` (outline, veins, twigs), so they need no licence.
+- **How it costs no draws:** shapes are shared (a maple and a cherry are both `round`), so the leaf goes with the tree, not the shape. It travels in the red of the instance colour
+  (`withLeaf`), which stays under 1: two for each cell. `LEAF_GLSL` takes it out again; every tree material goes through `barkColours`, which has it. Triangles and cards are unchanged.
+- Judge a leaf on a whole tree, not on the sheet: large leaves without a dark edge read as flat cut paper from the road.
+
 ## The free trees and bushes, made cheaper (2026-12-25)
 
 - **Why:** beside the Sarphatipark on David's Mac the free bushes cost 0.9 ms a frame and the free trees 2.4 ms. Timed again: trees 0.1 ms and small plants 0.7 ms, so the trees are on, except on a touch device
