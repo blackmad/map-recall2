@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Calmer shelves with labels in supermarkets and drugstores",
+      "text": "Packs in shops were plain boxes in loud colours. They have labels now, koffie, thee and shampoo among them, and each shelf holds whole blocks of one product in fewer colours. It shows at about 2,300 shops: supermarkets, night shops, tokos, drugstores, pharmacies, hairdressers and discount shops.",
+      "where": [
+        4.893913,
+        52.37386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-calm-shelves-ah-before.jpg",
+          "alt": "An Albert Heijn window full of plain boxes in red, blue, green, orange and purple",
+          "caption": "Albert Heijn, Damrak 89 — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.36,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-calm-shelves-ah-after.jpg",
+          "alt": "The same window with rows of labelled packs, one product to a block",
+          "caption": "Albert Heijn, Damrak 89 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [

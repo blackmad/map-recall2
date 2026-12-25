@@ -1,6 +1,7 @@
 /** Hair, skin and nails: styling places before lit mirrors, wash basins, product shelves, a nail table, a treatment bed. */
 import { ACC, ACC2, backPanel, FIX, g, GLOW, SOFT, type Module } from '../common.js';
 import { dice, KitMesh, paint } from '../mesh.js';
+import { LABEL } from '../labels.js';
 import { BLACK, board, CHROME, DARK, plant, WHITE } from '../pieces.js';
 
 const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `salon-${id}`, trade: 'salon', w, d, h, at, build });
@@ -8,10 +9,15 @@ const MIRROR = paint('#c5d4d6', { gloss: true }), LEATHER = paint(3, { gloss: tr
 
 /** Bottles, tubes and jars along a shelf. */
 export function bottles(m: KitMesh, x0: number, x1: number, y: number, z: number, roll: () => number, step = 0.1, s = 1.08): void {
-  const n = Math.floor((x1 - x0) / step); let c = Math.floor(roll() * 8);
-  for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * (x1 - x0) / n, h = (0.12 + (Math.floor(i / 3) % 3) * 0.035) * s; if (i % 3 === 0) c++; const p = g(c, { gloss: true });
+  // Five or so of one bottle, then five of another: two colours a shelf, one height each.
+  const n = Math.floor((x1 - x0) / step), c = Math.floor(roll() * 8), run = Math.max(3, Math.ceil(n / Math.max(1, Math.round(n / 5))));
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) * (x1 - x0) / n, k = Math.floor(i / run), h = (0.16 + (k % 2) * 0.03) * s, p = g(c + (k % 2) * 3, { gloss: true });
     if (m.lod === 2) { m.box(x - 0.028 * s, x + 0.028 * s, y - 0.02, y + 0.028, z, z + h, p, { skip: '-y-z' }); continue; }
-    m.lathe(x, y, [[0.028 * s, z], [0.03 * s, z + h * 0.74], [0.012 * s, z + h * 0.8], [0.013 * s, z + h]], p, { seg: m.lod ? 4 : 7 }); if (m.lod === 0) { m.lathe(x, y, [[0.0315 * s, z + h * 0.2], [0.0315 * s, z + h * 0.55]], CHINA, { cap0: false, cap1: false, seg: 7 }); m.lathe(x, y, [[0.015 * s, z + h * 0.82], [0.015 * s, z + h * 1.01]], i % 2 ? GOLD : DARK, { seg: 5, cap0: false }); } }
+    m.lathe(x, y, [[0.03 * s, z], [0.032 * s, z + h * 0.74], [0.012 * s, z + h * 0.8], [0.013 * s, z + h]], p, { seg: m.lod ? 4 : 7 });
+    m.label([x + 0.028 * s, y + 0.0325 * s, z + h * 0.06], [-0.056 * s, 0, 0], [0, 0, h * 0.64], [LABEL.shampoo, LABEL.douche, LABEL.zeep][(c + k) % 3].cell, p);
+    if (m.lod === 0) m.lathe(x, y, [[0.015 * s, z + h * 0.82], [0.015 * s, z + h * 1.01]], k % 2 ? GOLD : DARK, { seg: 5, cap0: false });
+  }
 }
 /** A hydraulic chair facing -y (the mirror), its foot at the origin. */
 function barberChair(m: KitMesh, y: number): void {

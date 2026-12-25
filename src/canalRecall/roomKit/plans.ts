@@ -220,7 +220,7 @@ const PLAN_LIST = {
     { palette: P('#dfe6e4', '#c49a6a', '#23606a', '#d8893a', '#c8b89c', ['#23606a', '#d8893a', '#2a2a2c', '#e9e2d2', '#b8503a', '#7a9a8a', '#e8c25a', '#4a3a30'], '#eceeea'), floor: 'board', wall: 'panels' },
   ] },
   grocery: { ...GROCERY, looks: [
-    { palette: P('#eef2ee', '#d8dcd8', '#2f86c0', '#f0a030', '#d8d6cc', ['#d83a34', '#f0a030', '#2f86c0', '#4fa050', '#f7f2e2', '#8a4a9a', '#f0d040', '#5a3a2a'], '#f5f6f2'), floor: 'tiles', wall: 'plain' },
+    { palette: P('#eef2ee', '#d8dcd8', '#2f86c0', '#f0a030', '#d8d6cc', ['#c9473d', '#e59a3e', '#2f86c0', '#5f9a58', '#f7f2e2', '#7f5a90', '#e9c652', '#66442f'], '#f5f6f2'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f3eee0', '#c49a68', '#3f8a4a', '#e86a3a', '#d6ccb8', ['#e86a3a', '#3f8a4a', '#f2c840', '#3a78b0', '#f7f1e0', '#b8344a', '#8ab050', '#6a4a8a'], '#f8f3e6'), floor: 'tiles', wall: 'plain' },
     { palette: P('#e8edf2', '#cfd6da', '#d8443a', '#2f6aa8', '#d4d6d4', ['#2f6aa8', '#d8443a', '#f2c23a', '#f5f1e6', '#48a070', '#e88a4a', '#7a5aa0', '#3a3a44'], '#f2f4f5'), floor: 'tiles', wall: 'panels' },
   ] },
@@ -404,7 +404,7 @@ const PLAN_LIST = {
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f2f1ec', '#d8c2a0', '#2f4f7a', '#e8a03a', '#d5d0c6', ['#2f4f7a', '#e8a03a', '#c8443a', '#f7f3ea', '#4f9a8a', '#e8b8a0', '#8a94b0', '#3a3a40'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },
   ] },
-  drugstore: { packs: ['care', 'salon', 'grocer'], back: ['care-packs', 'salon-products'], sides: ['care-packs', 'salon-products'], wallH: 2.3, floor: [['grocer-gondola', 1.5, 0.75], ['care-cross-counter', 1.7, 0.7]], window: baskets('grocer-window-packs'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+  drugstore: { packs: ['care', 'salon'], back: ['care-packs', 'salon-products'], sides: ['care-packs', 'salon-products'], wallH: 2.3, floor: [['care-gondola', 1.5, 0.75], ['care-cross-counter', 1.7, 0.7]], window: baskets('care-window-packs'), lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f2f1ec', '#d8c2a0', '#2f4f7a', '#e8a03a', '#d5d0c6', ['#2f4f7a', '#e8a03a', '#c8443a', '#f7f3ea', '#4f9a8a', '#e8b8a0', '#8a94b0', '#3a3a40'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },

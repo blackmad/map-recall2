@@ -8,6 +8,7 @@
  */
 import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
 import type { Trade } from './common.js';
+import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, paintLabels } from './labels.js';
 import { PLANS } from './plans.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
 import type { KitRoom } from './slots.js';
@@ -28,12 +29,14 @@ const NEW_MESHES = 6;
 const VERTEX = /* glsl */`
 attribute vec4 packN; attribute vec4 packC; attribute float row;
 uniform sampler2D palette; uniform float unitM;
-varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags;
+varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags; varying vec3 vLabel;
 void main() {
   float s = packC.a * 255.0 + 0.5, down = step(128.0, s); s -= 128.0 * down;
-  float glow = step(32.0, s); s -= 32.0 * glow; float gloss = step(16.0, s); s -= 16.0 * gloss;
+  float label = step(64.0, s); s -= 64.0 * label; float glow = step(32.0, s); s -= 32.0 * glow; float gloss = step(16.0, s); s -= 16.0 * gloss;
   vec3 lit = packC.rgb * packC.rgb * ${LIGHT_MAX.toFixed(1)};
   vec3 pal = texture2D(palette, vec2((floor(s) + 0.5) / 16.0, (row + 0.5) / ${PALETTE_ROWS}.0)).rgb;
+  // A label (labels.ts): red is its light, green and blue its place on the sheet.
+  vLabel = vec3(packC.gb, label * lit.r); lit = mix(lit, lit.rrr, label);
   vCol = lit * pal * pal; // the palette is stored as a square root of linear light
   vFlags = glow * 2.0 + gloss;
   vec3 n = vec3(packN.xy, sqrt(max(0.0, 1.0 - dot(packN.xy, packN.xy))) * (1.0 - 2.0 * down));
@@ -44,10 +47,11 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * w;
 }`;
 const FRAGMENT = /* glsl */`
-uniform vec3 eye; uniform float exposure;
-varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags;
+uniform vec3 eye; uniform float exposure; uniform sampler2D labels;
+varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags; varying vec3 vLabel;
 void main() {
-  vec3 c = vCol;
+  vec4 art = texture2D(labels, vLabel.xy) * step(0.0001, vLabel.z);
+  vec3 c = vCol * (1.0 - art.a) + art.rgb * vLabel.z;
   float gloss = step(0.5, mod(vFlags, 2.0)), glow = step(1.5, vFlags);
   // Lacquer and wrappers catch the ceiling lamps and a little of the bright street behind the rider.
   vec3 v = normalize(eye - vW), n = normalize(vN), h = normalize(v + vec3(0.0, 0.0, 1.0));
@@ -126,6 +130,16 @@ function shellGeometry(THREE: any): any {
   return g;
 }
 
+/** The label sheet, painted once; where there is no page to paint on (tests) every label is its bare colour. */
+function labelTexture(THREE: any): any {
+  const page = typeof document === 'undefined' ? null : document.createElement('canvas'), ink = page?.getContext('2d') ?? null;
+  if (!page || !ink) { const t = new THREE.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; return t; }
+  page.width = CELL_W * LABEL_COLS; page.height = CELL_H * LABEL_ROWS; paintLabels(ink);
+  const t = new THREE.CanvasTexture(page);
+  t.flipY = false; t.premultiplyAlpha = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
+  return t;
+}
+
 export class RoomKitLayer {
   readonly root: any;
   private readonly rooms = new Map<string, Placed[]>();
@@ -133,14 +147,14 @@ export class RoomKitLayer {
   private readonly batches = new Map<string, Batch>();
   private readonly module = new Map<string, { pack: Pack; m: PackModule }>();
   private readonly palette: any; private readonly material: any; private readonly shell: any; private readonly shadow: any; private readonly glass: any;
-  private readonly uniforms: { palette: { value: any }; eye: { value: any }; exposure: { value: number }; unitM: { value: number } };
+  private readonly uniforms: { palette: { value: any }; labels: { value: any }; eye: { value: any }; exposure: { value: number }; unitM: { value: number } };
   private rows = 0; private readonly rowOf = new Map<string, number>(); private dirty = true; private shown = '';
   readonly stats = { rooms: 0, drawnRooms: 0, instances: 0, draws: 0, triangles: 0, bytes: 0, packKB: 0, packMs: 0, fillMs: 0, levels: [0, 0, 0] };
 
   constructor(private readonly THREE: any, private readonly opts: { base: string; liftOf: (chunk: string, id: string) => number | undefined; repaint: () => void; exposure?: number; /** Full detail within this of the rider (NEAR_M). */ nearM?: number }) {
     this.root = new THREE.Group(); this.root.name = 'room-kit';
     this.palette = new THREE.DataTexture(new Uint8Array(16 * PALETTE_ROWS * 4), 16, PALETTE_ROWS); this.palette.needsUpdate = true;
-    this.uniforms = { palette: { value: this.palette }, eye: { value: new THREE.Vector3() }, exposure: { value: opts.exposure ?? 1 }, unitM: { value: 1 / UNITS_PER_M } };
+    this.uniforms = { palette: { value: this.palette }, labels: { value: labelTexture(THREE) }, eye: { value: new THREE.Vector3() }, exposure: { value: opts.exposure ?? 1 }, unitM: { value: 1 / UNITS_PER_M } };
     const make = (vertexShader: string, fragmentShader: string, more: object = {}): any => new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms: this.uniforms, ...more });
     this.material = make(VERTEX, FRAGMENT); this.shell = this.instanced(shellGeometry(THREE), make(SHELL_VERTEX, SHELL_FRAGMENT), 'shell', true);
     const flat = (vertices: number[], n: number[]): any => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
