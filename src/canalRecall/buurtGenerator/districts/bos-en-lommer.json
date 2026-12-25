@@ -1,0 +1,975 @@
+{
+ "district": "bos-en-lommer",
+ "title": "Bos en Lommer (Landlust, Gibraltarbuurt, Erasmusparkbuurt, Robert Scottbuurt)",
+ "buurten": [
+  "EE01",
+  "EE02",
+  "EE04",
+  "EE05",
+  "EE06",
+  "EF01",
+  "EF02"
+ ],
+ "years": [
+  1915,
+  1942
+ ],
+ "evidence": [
+  "34 random fronts and one front per row for 151 rows (2025-12-25, municipal panoramas straightened on the front, 45 px/m): 1922-1928 rows of brown or red brick with a bare parapet or a low attic storey with small lights; 1932-1936 rows with red or dark tiles behind a white gutter; 1934-1942 rows under a broad white eaves slab, many with an attic storey under it; white frames throughout",
+  "AHN4 against 3DBAG on the same rows: 34 of 46 rows whose photo shows an attic storey stand 1.2-2.6 m over 3DBAG's line at a flat front, the median 2.35 m; rows without one stand within 0.3 m"
+ ],
+ "design": {
+  "groundM": 3.1,
+  "storeyM": 3.0,
+  "axisM": 2.03,
+  "windowShare": 0.71,
+  "windows": "casement-toplight",
+  "whiteFrames": true,
+  "heads": {
+   "shape": "flat",
+   "dressing": "none"
+  },
+  "sills": false,
+  "cornice": "simple",
+  "crown": "cornice",
+  "wall": {
+   "material": "brick",
+   "family": "brown-brick",
+   "hex": "#5b4e47",
+   "evidence": "pool of the four brown-brick rows sheeted here (Achillesstraat #352d2a, Herculesstraat #665c57, Minervalaan #56443a, Sportstraat #7b6b5f, each calibrated through the renderer on its sheet), averaged; a row with its own photo draws its own (rowNotes)"
+  },
+  "roofStorey": {
+   "kind": "none",
+   "dormersPerFront": 0
+  },
+  "extras": []
+ },
+ "families": [
+  {
+   "id": "landlust-three",
+   "storeys": 3,
+   "label": "three-storey row (eaves 8.4-10.6 m)"
+  },
+  {
+   "id": "landlust-four",
+   "storeys": 4,
+   "label": "four-storey block (eaves 10.6-13.6 m)"
+  },
+  {
+   "id": "landlust-five",
+   "storeys": 5,
+   "label": "five-storey block (eaves 13.6-16.6 m)"
+  }
+ ],
+ "notDrawn": [
+  {
+   "component": "balconies",
+   "what": "stacked balconies with white slabs on the 1939-1941 rows (about 15 rows) are not stated yet: their place differs per member"
+  },
+  {
+   "component": "stair-lights",
+   "what": "the 1940s rows' glazed stair strip and the 1924 rows' brick lattice strip in the middle of the front are not stated"
+  },
+  {
+   "component": "loggias",
+   "what": "the 1922 rows' stacked arched loggias (three rows) are not stated"
+  }
+ ],
+ "rowNotes": {
+  "orteliusstraat-109453": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 2.02,
+   "evidence": "straightened panorama front of 083059 (sheet 2025-12-25, no. 0), the row's middle member: attic, 4 full storeys, 3 windows a storey",
+   "atticLightM": 1.9
+  },
+  "admiraal-de-ruijterweg-161925": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 3.54,
+   "evidence": "straightened panorama front of 091751 (sheet 2025-12-25, no. 1), the row's middle member: attic, 4 full storeys, 2 windows a storey",
+   "atticLightM": 1.7
+  },
+  "admiraal-de-ruijterweg-156943": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.76,
+   "evidence": "straightened panorama front of 089748 (sheet 2025-12-25, no. 2), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-130031": {
+   "top": "tile",
+   "axisM": 1.57,
+   "evidence": "straightened panorama front of 123161 (sheet 2025-12-25, no. 3), the row's middle member: tile, 3 full storeys, 4 windows a storey"
+  },
+  "admiraal-de-ruijterweg-061757": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "axisM": 2.26,
+   "evidence": "straightened panorama front of 065552 (sheet 2025-12-25, no. 4), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "admiraal-de-ruijterweg-123277": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 4.31,
+   "evidence": "straightened panorama front of 066528 (sheet 2025-12-25, no. 5), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "joos-banckersweg-063549": {
+   "top": "eaves",
+   "axisM": 3.71,
+   "evidence": "straightened panorama front of 104676 (sheet 2025-12-25, no. 6), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "kijkduinstraat-113670": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 2.07,
+   "evidence": "straightened panorama front of 096660 (sheet 2025-12-25, no. 7), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "orteliusstraat-084154": {
+   "top": "tile",
+   "axisM": 3.02,
+   "evidence": "straightened panorama front of 142528 (sheet 2025-12-25, no. 8), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "bos-en-lommerweg-116830": {
+   "top": "eaves",
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 085449 (sheet 2025-12-25, no. 9), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "vier-heemskinderenstraat-146594": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "slab": true,
+   "axisM": 2.99,
+   "evidence": "straightened panorama front of 149726 (sheet 2025-12-25, no. 10), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "mercatorstraat-150067": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "slab": true,
+   "axisM": 2.01,
+   "evidence": "straightened panorama front of 077768 (sheet 2025-12-25, no. 11), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "mercatorstraat-136509": {
+   "top": "tile",
+   "axisM": 2.94,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 132578 (sheet 2025-12-25, no. 12), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "esmoreitstraat-090588": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 129705 (sheet 2025-12-25, no. 13), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "ferguutstraat-105411": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "slab": true,
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 093261 (sheet 2025-12-25, no. 14), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "admiraal-de-ruijterweg-237134": {
+   "top": "parapet",
+   "evidence": "straightened panorama front of 070395 (sheet 2025-12-25, no. 15), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "egidiusstraat-133174": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 7,
+   "slab": true,
+   "axisM": 3.5,
+   "evidence": "straightened panorama front of 144965 (sheet 2025-12-25, no. 16), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "lucellestraat-155270": {
+   "top": "eaves",
+   "evidence": "straightened panorama front of 069495 (sheet 2025-12-25, no. 17), the row's middle member: eaves, 5 full storeys, 1 windows a storey"
+  },
+  "admiraal-de-ruijterweg-149596": {
+   "top": "parapet",
+   "evidence": "straightened panorama front of 146167 (sheet 2025-12-25, no. 18), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "solebaystraat-120879": {
+   "top": "eaves",
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 127476 (sheet 2025-12-25, no. 20), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "kijkduinstraat-095482": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 150024 (sheet 2025-12-25, no. 21), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "van-gentstraat-097824": {
+   "top": "tile",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 127378 (sheet 2025-12-25, no. 22), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "van-gentstraat-150251": {
+   "top": "tile",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 063804 (sheet 2025-12-25, no. 23), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "admiraal-de-ruijterweg-154605": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "axisM": 3.42,
+   "evidence": "straightened panorama front of 135157 (sheet 2025-12-25, no. 24), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "de-rijpgracht-149837": {
+   "top": "tile",
+   "axisM": 2.07,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 154479 (sheet 2025-12-25, no. 25), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "doggersbankstraat-126119": {
+   "top": "tile",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 095665 (sheet 2025-12-25, no. 26), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "granidastraat-145301": {
+   "top": "eaves",
+   "axisM": 3.21,
+   "evidence": "straightened panorama front of 137757 (sheet 2025-12-25, no. 27), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "hoofdweg-141472": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 2.84,
+   "evidence": "straightened panorama front of 061606 (sheet 2025-12-25, no. 28), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "lucellestraat-064757": {
+   "top": "eaves",
+   "axisM": 3.21,
+   "evidence": "straightened panorama front of 124099 (sheet 2025-12-25, no. 30), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "admiraal-de-ruijterweg-080513": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.93,
+   "evidence": "straightened panorama front of 118257 (sheet 2025-12-25, no. 31), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "admiraal-de-ruijterweg-151221": {
+   "top": "parapet",
+   "evidence": "straightened panorama front of 124987 (sheet 2025-12-25, no. 32), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-134150": {
+   "top": "parapet",
+   "axisM": 3.1,
+   "evidence": "straightened panorama front of 115201 (sheet 2025-12-25, no. 33), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "blancefloorstraat-093833": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 094394 (sheet 2025-12-25, no. 34), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "bos-en-lommerweg-069225": {
+   "top": "eaves",
+   "axisM": 1.93,
+   "evidence": "straightened panorama front of 124022 (sheet 2025-12-25, no. 35), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "elegaststraat-114492": {
+   "top": "eaves",
+   "axisM": 2.39,
+   "evidence": "straightened panorama front of 155042 (sheet 2025-12-25, no. 36), the row's middle member: eaves, 5 full storeys, 5 windows a storey"
+  },
+  "adolf-van-nassaustraat-062925": {
+   "top": "eaves",
+   "axisM": 1.92,
+   "evidence": "straightened panorama front of 147209 (sheet 2025-12-25, no. 37), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "bestev-erstraat-100100": {
+   "top": "parapet",
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 136297 (sheet 2025-12-25, no. 38), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "blancefloorstraat-116806": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 3.1,
+   "evidence": "straightened panorama front of 117098 (sheet 2025-12-25, no. 39), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "heer-halewijnstraat-076802": {
+   "top": "eaves",
+   "axisM": 1.84,
+   "evidence": "straightened panorama front of 064378 (sheet 2025-12-25, no. 40), the row's middle member: eaves, 5 full storeys, 3 windows a storey"
+  },
+  "kijkduinstraat-108680": {
+   "top": "tile",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 092440 (sheet 2025-12-25, no. 41), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "lucellestraat-117186": {
+   "top": "eaves",
+   "axisM": 3.23,
+   "evidence": "straightened panorama front of 131251 (sheet 2025-12-25, no. 43), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "willem-de-zwijgerlaan-076356": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.06,
+   "evidence": "straightened panorama front of 145217 (sheet 2025-12-25, no. 44), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "admiraal-de-ruijterweg-110300": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 3.96,
+   "evidence": "straightened panorama front of 115794 (sheet 2025-12-25, no. 45), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "bloys-van-treslongstraat-114190": {
+   "top": "tile",
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 093140 (sheet 2025-12-25, no. 47), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "de-rijpgracht-083007": {
+   "top": "tile",
+   "axisM": 2.06,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 063203 (sheet 2025-12-25, no. 48), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "gloriantstraat-073995": {
+   "top": "eaves",
+   "axisM": 2.85,
+   "evidence": "straightened panorama front of 148262 (sheet 2025-12-25, no. 49), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "haarlemmerweg-102782": {
+   "top": "tile",
+   "axisM": 2.79,
+   "evidence": "straightened panorama front of 107945 (sheet 2025-12-25, no. 50), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "hofwijckstraat-061190": {
+   "top": "eaves",
+   "axisM": 3.23,
+   "evidence": "straightened panorama front of 144995 (sheet 2025-12-25, no. 51), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "hoofdweg-127048": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 1.48,
+   "evidence": "straightened panorama front of 111525 (sheet 2025-12-25, no. 52), the row's middle member: attic, 4 full storeys, 4 windows a storey"
+  },
+  "jan-haringstraat-066992": {
+   "top": "tile",
+   "axisM": 2.0,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 117681 (sheet 2025-12-25, no. 53), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "sanderijnstraat-065902": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.06,
+   "evidence": "straightened panorama front of 078727 (sheet 2025-12-25, no. 54), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "doggersbankstraat-084356": {
+   "top": "tile",
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 081367 (sheet 2025-12-25, no. 55), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "esmoreitstraat-072888": {
+   "top": "eaves",
+   "axisM": 3.02,
+   "evidence": "straightened panorama front of 100213 (sheet 2025-12-25, no. 56), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "kijkduinstraat-127696": {
+   "top": "tile",
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 091842 (sheet 2025-12-25, no. 59), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-070415": {
+   "top": "parapet",
+   "axisM": 2.93,
+   "evidence": "straightened panorama front of 084116 (sheet 2025-12-25, no. 60), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-073127": {
+   "top": "parapet",
+   "axisM": 2.99,
+   "evidence": "straightened panorama front of 105791 (sheet 2025-12-25, no. 61), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "bos-en-lommerweg-119218": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "slab": true,
+   "axisM": 2.05,
+   "evidence": "straightened panorama front of 142156 (sheet 2025-12-25, no. 62), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "coppelstockstraat-121115": {
+   "top": "tile",
+   "axisM": 2.03,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 080535 (sheet 2025-12-25, no. 63), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "elckerlijcstraat-096686": {
+   "top": "eaves",
+   "axisM": 3.09,
+   "evidence": "straightened panorama front of 083503 (sheet 2025-12-25, no. 64), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "esmoreitstraat-125416": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "slab": true,
+   "evidence": "straightened panorama front of 090691 (sheet 2025-12-25, no. 65), the row's middle member: attic, 4 full storeys, 1 windows a storey",
+   "atticLightM": 1.3
+  },
+  "griseldestraat-072227": {
+   "top": "eaves",
+   "axisM": 3.02,
+   "evidence": "straightened panorama front of 075224 (sheet 2025-12-25, no. 66), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "gulden-winckelplantsoen-086408": {
+   "top": "eaves",
+   "axisM": 3.03,
+   "evidence": "straightened panorama front of 114594 (sheet 2025-12-25, no. 67), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "merlijnstraat-119863": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 3.08,
+   "evidence": "straightened panorama front of 140272 (sheet 2025-12-25, no. 68), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "theophilusstraat-107459": {
+   "top": "eaves",
+   "axisM": 3.0,
+   "evidence": "straightened panorama front of 125492 (sheet 2025-12-25, no. 69), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "baetostraat-144918": {
+   "top": "eaves",
+   "evidence": "straightened panorama front of 073523 (sheet 2025-12-25, no. 70), the row's middle member: eaves, 5 full storeys, 1 windows a storey"
+  },
+  "bestev-erstraat-064126": {
+   "top": "parapet",
+   "axisM": 3.06,
+   "evidence": "straightened panorama front of 109160 (sheet 2025-12-25, no. 71), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "bestev-erstraat-065696": {
+   "top": "parapet",
+   "axisM": 3.1,
+   "evidence": "straightened panorama front of 126627 (sheet 2025-12-25, no. 72), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-080563": {
+   "top": "parapet",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 119151 (sheet 2025-12-25, no. 73), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-112971": {
+   "top": "parapet",
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 133883 (sheet 2025-12-25, no. 74), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-151012": {
+   "top": "parapet",
+   "axisM": 3.35,
+   "evidence": "straightened panorama front of 147479 (sheet 2025-12-25, no. 75), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "griseldestraat-100207": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "evidence": "straightened panorama front of 141035 (sheet 2025-12-25, no. 76), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "hondiusstraat-073978": {
+   "top": "tile",
+   "axisM": 2.02,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 071290 (sheet 2025-12-25, no. 77), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "joris-van-andringastraat-066203": {
+   "top": "parapet",
+   "axisM": 3.18,
+   "evidence": "straightened panorama front of 148995 (sheet 2025-12-25, no. 78), the row's middle member: parapet, 3 full storeys, 4 windows a storey"
+  },
+  "kijkduinstraat-081691": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 2.04,
+   "evidence": "straightened panorama front of 139838 (sheet 2025-12-25, no. 79), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "lanseloetstraat-091280": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.06,
+   "evidence": "straightened panorama front of 100129 (sheet 2025-12-25, no. 80), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "lorreinenstraat-068132": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "axisM": 3.02,
+   "evidence": "straightened panorama front of 076995 (sheet 2025-12-25, no. 81), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "sanderijnstraat-114208": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 2.79,
+   "evidence": "straightened panorama front of 073980 (sheet 2025-12-25, no. 82), the row's middle member: attic, 4 full storeys, 2 windows a storey",
+   "atticLightM": 1.3
+  },
+  "solebaystraat-101817": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 12,
+   "slab": true,
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 144911 (sheet 2025-12-25, no. 83), the row's middle member: attic, 4 full storeys, 6 windows a storey"
+  },
+  "van-gentstraat-090430": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 5,
+   "slab": true,
+   "axisM": 1.62,
+   "evidence": "straightened panorama front of 108357 (sheet 2025-12-25, no. 84), the row's middle member: attic, 4 full storeys, 4 windows a storey"
+  },
+  "baetostraat-065284": {
+   "top": "eaves",
+   "evidence": "straightened panorama front of 089882 (sheet 2025-12-25, no. 85), the row's middle member: eaves, 5 full storeys, 1 windows a storey"
+  },
+  "bestev-erstraat-115653": {
+   "top": "parapet",
+   "axisM": 2.97,
+   "evidence": "straightened panorama front of 100977 (sheet 2025-12-25, no. 86), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "doggersbankstraat-144147": {
+   "top": "tile",
+   "axisM": 3.03,
+   "evidence": "straightened panorama front of 061994 (sheet 2025-12-25, no. 88), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "gibraltarstraat-115945": {
+   "top": "tile",
+   "axisM": 3.08,
+   "evidence": "straightened panorama front of 155185 (sheet 2025-12-25, no. 90), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "gibraltarstraat-116206": {
+   "top": "tile",
+   "axisM": 3.71,
+   "evidence": "straightened panorama front of 135689 (sheet 2025-12-25, no. 91), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "hoofdweg-154455": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 1.49,
+   "evidence": "straightened panorama front of 093645 (sheet 2025-12-25, no. 93), the row's middle member: attic, 4 full storeys, 4 windows a storey"
+  },
+  "jan-haringstraat-148081": {
+   "top": "tile",
+   "axisM": 1.55,
+   "evidence": "straightened panorama front of 063321 (sheet 2025-12-25, no. 94), the row's middle member: tile, 3 full storeys, 4 windows a storey"
+  },
+  "joris-van-andringastraat-095737": {
+   "top": "parapet",
+   "axisM": 3.18,
+   "evidence": "straightened panorama front of 101492 (sheet 2025-12-25, no. 95), the row's middle member: parapet, 3 full storeys, 4 windows a storey"
+  },
+  "merlijnstraat-141124": {
+   "top": "eaves",
+   "axisM": 2.85,
+   "evidence": "straightened panorama front of 085522 (sheet 2025-12-25, no. 96), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "trouringhstraat-085696": {
+   "top": "eaves",
+   "axisM": 3.03,
+   "evidence": "straightened panorama front of 095249 (sheet 2025-12-25, no. 97), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "van-gentstraat-094451": {
+   "top": "tile",
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 140221 (sheet 2025-12-25, no. 98), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "van-gentstraat-132661": {
+   "top": "tile",
+   "axisM": 2.98,
+   "evidence": "straightened panorama front of 140153 (sheet 2025-12-25, no. 99), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "willem-de-zwijgerlaan-072083": {
+   "top": "tile",
+   "axisM": 3.01,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 077971 (sheet 2025-12-25, no. 100), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "willem-de-zwijgerlaan-072970": {
+   "top": "tile",
+   "axisM": 3.17,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 136106 (sheet 2025-12-25, no. 101), the row's middle member: tile, 4 full storeys, 4 windows a storey"
+  },
+  "willem-de-zwijgerlaan-099392": {
+   "top": "tile",
+   "axisM": 2.25,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 067779 (sheet 2025-12-25, no. 102), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "willem-leevendstraat-142594": {
+   "top": "tile",
+   "axisM": 2.82,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 116192 (sheet 2025-12-25, no. 103), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "bestev-erstraat-083670": {
+   "top": "tile",
+   "axisM": 1.54,
+   "evidence": "straightened panorama front of 107718 (sheet 2025-12-25, no. 104), the row's middle member: tile, 3 full storeys, 5 windows a storey"
+  },
+  "bestev-erstraat-111926": {
+   "top": "parapet",
+   "axisM": 3.67,
+   "evidence": "straightened panorama front of 074374 (sheet 2025-12-25, no. 105), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bloys-van-treslongstraat-077211": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "slab": true,
+   "axisM": 3.04,
+   "evidence": "straightened panorama front of 142006 (sheet 2025-12-25, no. 106), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "bloys-van-treslongstraat-131030": {
+   "top": "parapet",
+   "axisM": 3.12,
+   "evidence": "straightened panorama front of 152115 (sheet 2025-12-25, no. 107), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bos-en-lommerweg-087656": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "axisM": 1.93,
+   "evidence": "straightened panorama front of 104940 (sheet 2025-12-25, no. 108), the row's middle member: attic, 4 full storeys, 4 windows a storey"
+  },
+  "bos-en-lommerweg-145424": {
+   "top": "eaves",
+   "axisM": 2.01,
+   "evidence": "straightened panorama front of 093380 (sheet 2025-12-25, no. 109), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "buskenblaserstraat-124564": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 6,
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 104683 (sheet 2025-12-25, no. 110), the row's middle member: attic, 4 full storeys, 5 windows a storey"
+  },
+  "de-rijpgracht-073277": {
+   "top": "tile",
+   "axisM": 2.35,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 074974 (sheet 2025-12-25, no. 111), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "de-rijpgracht-128075": {
+   "top": "parapet",
+   "axisM": 2.13,
+   "evidence": "straightened panorama front of 103314 (sheet 2025-12-25, no. 112), the row's middle member: parapet, 3 full storeys, 3 windows a storey"
+  },
+  "de-rijpstraat-151749": {
+   "top": "parapet",
+   "axisM": 3.15,
+   "evidence": "straightened panorama front of 087956 (sheet 2025-12-25, no. 114), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "egidiusstraat-080828": {
+   "top": "eaves",
+   "axisM": 3.4,
+   "evidence": "straightened panorama front of 125302 (sheet 2025-12-25, no. 115), the row's middle member: eaves, 5 full storeys, 4 windows a storey"
+  },
+  "gibraltarstraat-144518": {
+   "top": "tile",
+   "axisM": 3.6,
+   "evidence": "straightened panorama front of 124653 (sheet 2025-12-25, no. 116), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+  },
+  "grianestraat-076896": {
+   "top": "eaves",
+   "evidence": "straightened panorama front of 094860 (sheet 2025-12-25, no. 117), the row's middle member: eaves, 5 full storeys, 1 windows a storey"
+  },
+  "haarlemmerweg-120419": {
+   "top": "tile",
+   "axisM": 3.6,
+   "evidence": "straightened panorama front of 144993 (sheet 2025-12-25, no. 118), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "haarlemmerweg-126143": {
+   "top": "tile",
+   "axisM": 3.6,
+   "evidence": "straightened panorama front of 110767 (sheet 2025-12-25, no. 119), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "hondiusstraat-068285": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 2.04,
+   "evidence": "straightened panorama front of 131997 (sheet 2025-12-25, no. 120), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "jan-van-galenstraat-127480": {
+   "top": "eaves",
+   "axisM": 3.05,
+   "evidence": "straightened panorama front of 132103 (sheet 2025-12-25, no. 122), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "juliana-van-stolbergstraat-064824": {
+   "top": "tile",
+   "axisM": 2.04,
+   "evidence": "straightened panorama front of 124654 (sheet 2025-12-25, no. 124), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+  },
+  "kijkduinstraat-082178": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 12,
+   "slab": true,
+   "axisM": 2.07,
+   "evidence": "straightened panorama front of 131564 (sheet 2025-12-25, no. 126), the row's middle member: attic, 4 full storeys, 6 windows a storey"
+  },
+  "tijl-uilenspiegelstraat-080553": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 6,
+   "slab": true,
+   "axisM": 2.58,
+   "evidence": "straightened panorama front of 118571 (sheet 2025-12-25, no. 128), the row's middle member: attic, 4 full storeys, 4 windows a storey"
+  },
+  "tijl-uilenspiegelstraat-142513": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "slab": true,
+   "evidence": "straightened panorama front of 073808 (sheet 2025-12-25, no. 129), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "willem-de-zwijgerlaan-062712": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "axisM": 3.0,
+   "evidence": "straightened panorama front of 103635 (sheet 2025-12-25, no. 130), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "willem-de-zwijgerlaan-113440": {
+   "top": "tile",
+   "axisM": 1.53,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 118131 (sheet 2025-12-25, no. 131), the row's middle member: tile, 4 full storeys, 4 windows a storey"
+  },
+  "willem-leevendstraat-090324": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 1,
+   "axisM": 3.25,
+   "evidence": "straightened panorama front of 101959 (sheet 2025-12-25, no. 132), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "admiraal-de-ruijterweg-073116": {
+   "top": "parapet",
+   "axisM": 2.97,
+   "evidence": "straightened panorama front of 141413 (sheet 2025-12-25, no. 133), the row's middle member: parapet, 4 full storeys, 3 windows a storey"
+  },
+  "bloys-van-treslongstraat-141390": {
+   "top": "parapet",
+   "axisM": 3.48,
+   "evidence": "straightened panorama front of 095569 (sheet 2025-12-25, no. 134), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "bos-en-lommerweg-076595": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "slab": true,
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 143278 (sheet 2025-12-25, no. 135), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "bos-en-lommerweg-107206": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 4,
+   "axisM": 2.58,
+   "evidence": "straightened panorama front of 103884 (sheet 2025-12-25, no. 136), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "bos-en-lommerweg-140780": {
+   "top": "tile",
+   "axisM": 3.03,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 118645 (sheet 2025-12-25, no. 137), the row's middle member: tile, 4 full storeys, 4 windows a storey"
+  },
+  "de-rijpgracht-146058": {
+   "top": "parapet",
+   "axisM": 3.2,
+   "evidence": "straightened panorama front of 072724 (sheet 2025-12-25, no. 138), the row's middle member: parapet, 3 full storeys, 4 windows a storey"
+  },
+  "doggersbankstraat-072978": {
+   "top": "tile",
+   "axisM": 4.08,
+   "evidence": "straightened panorama front of 107647 (sheet 2025-12-25, no. 139), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+  },
+  "erasmusgracht-089277": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 3,
+   "axisM": 2.09,
+   "evidence": "straightened panorama front of 122826 (sheet 2025-12-25, no. 140), the row's middle member: attic, 4 full storeys, 3 windows a storey"
+  },
+  "hofwijckstraat-138355": {
+   "top": "eaves",
+   "axisM": 3.38,
+   "evidence": "straightened panorama front of 099877 (sheet 2025-12-25, no. 143), the row's middle member: eaves, 5 full storeys, 2 windows a storey"
+  },
+  "jan-van-galenstraat-096652": {
+   "top": "parapet",
+   "axisM": 1.48,
+   "evidence": "straightened panorama front of 093419 (sheet 2025-12-25, no. 144), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "jasper-leijnsenstraat-125953": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 2,
+   "slab": true,
+   "axisM": 3.05,
+   "evidence": "straightened panorama front of 140401 (sheet 2025-12-25, no. 146), the row's middle member: attic, 4 full storeys, 2 windows a storey"
+  },
+  "juliana-van-stolbergstraat-068656": {
+   "top": "tile",
+   "axisM": 2.03,
+   "evidence": "straightened panorama front of 068655 (sheet 2025-12-25, no. 148), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "juliana-van-stolbergstraat-094985": {
+   "top": "tile",
+   "axisM": 2.01,
+   "evidence": "straightened panorama front of 100521 (sheet 2025-12-25, no. 149), the row's middle member: tile, 3 full storeys, 3 windows a storey"
+  },
+  "karel-doormanstraat-098338": {
+   "top": "parapet",
+   "axisM": 3.07,
+   "evidence": "straightened panorama front of 114345 (sheet 2025-12-25, no. 150), the row's middle member: parapet, 4 full storeys, 2 windows a storey"
+  },
+  "kijkduinstraat-146572": {
+   "top": "attic",
+   "storeys": 4,
+   "atticLights": 12,
+   "slab": true,
+   "axisM": 2.06,
+   "evidence": "straightened panorama front of 128791 (sheet 2025-12-25, no. 151), the row's middle member: attic, 4 full storeys, 6 windows a storey"
+  },
+  "nieuwpoortstraat-086802": {
+   "top": "eaves",
+   "axisM": 2.04,
+   "evidence": "straightened panorama front of 080113 (sheet 2025-12-25, no. 153), the row's middle member: eaves, 5 full storeys, 6 windows a storey"
+  },
+  "tjerk-hiddes-de-vriesstraat-085871": {
+   "top": "parapet",
+   "axisM": 3.21,
+   "evidence": "straightened panorama front of 129691 (sheet 2025-12-25, no. 154), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "tjerk-hiddes-de-vriesstraat-099589": {
+   "top": "parapet",
+   "axisM": 3.2,
+   "evidence": "straightened panorama front of 070361 (sheet 2025-12-25, no. 155), the row's middle member: parapet, 4 full storeys, 4 windows a storey"
+  },
+  "willem-de-zwijgerlaan-135820": {
+   "top": "tile",
+   "axisM": 3.17,
+   "roof": {
+    "hex": "#4c4846",
+    "evidence": "dark tiles on the photo"
+   },
+   "evidence": "straightened panorama front of 154608 (sheet 2025-12-25, no. 156), the row's middle member: tile, 4 full storeys, 4 windows a storey"
+  }
+ },
+ "pitched": {
+  "minRiseM": 2.0,
+  "maxRiseM": 6,
+  "pitchDeg": 55,
+  "material": "tile",
+  "dormersPerFront": 1,
+  "dormerKind": "plain",
+  "hoist": false,
+  "evidence": "22 rows of 1927-1939 show tiles behind the cornice with one box dormer a front; AHN4 reads the front pitched",
+  "roofHex": "#8f4a3a",
+  "roofHexEvidence": "the red tiles of the 1934-1936 rows (Orteliusstraat side) read by eye on the photo sheet; dark-tiled rows carry their own",
+  "eavesM": 0.4,
+  "eavesFrieze": false,
+  "capRiseM": 2.0,
+  "capRiseEvidence": "1.5-2 m of tile seen over the gutter on the straightened photos",
+  "kneeM": 1.5
+ },
+ "atticBand": {
+  "minM": 1.5,
+  "maxM": 3,
+  "heightM": 2.3,
+  "band": {
+   "pattern": "plain",
+   "cellM": 0.14,
+   "lightHex": "#c9b37f",
+   "lights": {
+    "widthM": 0.75,
+    "heightM": 0.75,
+    "pitchM": 2.4,
+    "footM": 0.75
+   }
+  },
+  "evidence": "AHN4 against 3DBAG on the same rows: 34 of 46 rows whose photo shows an attic storey stand 1.2-2.6 m over 3DBAG's line at a flat front, the median 2.35 m; rows without one stand within 0.3 m"
+ },
+ "flatEaves": {
+  "eavesM": 0.9,
+  "frieze": false,
+  "fasciaM": 0.22,
+  "fromYear": 1934,
+  "evidence": "28 rows of 1934-1942 end in a broad white slab with its soffit in view (photo list above); none of the 1920s rows does"
+ }
+}
