@@ -411,7 +411,8 @@ export class GameLandmarkQuestionRuntime {
    *  landmark, and "Noted" once it has been tapped. */
   _landmarkCardAction(): { label: string; done: boolean } | null {
     const notice = this._landmarkNotice;
-    if (!notice || this._landmarkNoticeSource !== 'drive-by') return null;
+    // Free Ride keeps no score and no passport (David, 2026-11-09), so its cards only tell.
+    if (!notice || this._landmarkNoticeSource !== 'drive-by' || this.freeRide) return null;
     if (!this.landmarks.some(item => item.id === notice.id)) return null;
     // `?landmarkQuestions=0` is today's drive-by card, untouched.
     if (/[?&]landmarkQuestions=(0|false|off)(&|$)/.test(search())) return null;

@@ -66,7 +66,7 @@ async function main(o: Options): Promise<boolean> {
       const site = await serveSite(ROOT, j.side === 'before' ? swapped! : undefined);
       let ride: Ride | null = null;
       try {
-        ride = await Ride.open(browser, { site, device: j.device, cam: o.cam, query: o.query, hud: o.hud, boat: o.boat, timeoutMs: o.timeoutS * 1000 }, o.poses[0]);
+        ride = await Ride.open(browser, { site, device: j.device, cam: o.cam, query: o.query, hud: o.hud, tap: o.tap, boat: o.boat, timeoutMs: o.timeoutS * 1000 }, o.poses[0]);
         for (const p of o.poses) {
           const shot = await ride.shoot(p);
           shots.set(key(p, j), shot);
@@ -84,7 +84,7 @@ async function main(o: Options): Promise<boolean> {
     const size = await sharp(pair[0].shot.image).metadata(), row: Tile[] = [];
     if (o.photo) {
       let photo: Photo | null = null, why = 'no street photo within 30 m';
-      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
+      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!, o.boat); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
       if (photo) fs.writeFileSync(path.join(out, `${p.name}-${device}-photo.jpg`), photo.image); else console.log(`${p.name}: ${why}`);
       row.push({ image: photo?.image ?? null, caption: photo ? `street ${photo.year}, taken ${photo.distM.toFixed(0)} m away` : why });
     }

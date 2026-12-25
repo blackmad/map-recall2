@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, flushFront, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, corniceRun, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './keizersgracht-557-565-footprints.json';
 
@@ -95,11 +95,14 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
   rings[1] = clipSlab(ring1, uOf, -99, S_563)[0][0];
   rings[4] = clipSlab(ring1, uOf, S_563, 99)[0][0];
   const street = {a: A, n: norm2(-U[1], U[0])};
+  // the gables stand on their houses' cut-down fronts, 0.3 m past the party lines; their roofs run back from them
+  const on = (s: number): P2 => [A[0] + U[0] * s, A[1] + U[1] * s];
+  const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat(on(s0 - 0.3), on(s1 + 0.3), y)]});
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     3: {depth: 99, eaves: 14.5, ridge: 16.3},
-    2: {depth: 99, eaves: 12.9, ridge: 14.8},
-    1: {depth: 99, eaves: 16.3, ridge: 18.3},
-    4: {depth: 99, eaves: 15.55, ridge: 18.3},
+    2: {depth: 99, eaves: 12.85, ridge: 15.0, ...seat(3.75, 8.42, 12.6)},
+    1: {depth: 99, eaves: 16.0, ridge: 18.0, ...seat(8.42, S_563, 15.55)},
+    4: {depth: 99, eaves: 14.1, ridge: 17.4, ...seat(S_563, 18.67, 13.4)},
     0: {depth: 13.8, eaves: 14.5, ridge: 18.2, rear: 3.0},
   });
   const partyWall = isParty(roofs.party);
@@ -111,7 +114,7 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
     a: A,
     b: B,
     n: norm2(-U[1], U[0]),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // #557: two bays; door with a traceried fanlight and a tall window over the stoop; three storeys of sashes
         s: [0, 3.75],
@@ -134,7 +137,9 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
           ...cells([4.72, 6.13], 0.95, [[1.0, 4.2]], SASH(2, 4)),
           {s: 7.59, w: 0.85, y: [0.4, 3.2], o: DOOR()},
           {s: 7.59, w: 0.85, y: [3.35, 4.4], o: SASH(2, 1)},
-          ...cells([4.72, 6.13, 7.59], 0.95, [[5.2, 7.4], [8.6, 10.5], [11.3, 12.75]], SASH(2, 3)),
+          ...cells([4.72, 6.13, 7.59], 0.95, [[5.2, 7.4], [8.2, 10.2]], SASH(2, 3)),
+          ...cells([4.72, 7.59], 0.95, [[11.05, 12.45]], SASH(2, 2)),
+          {s: 6.13, w: 1.0, y: [10.9, 12.45], o: DOOR([], C.stone)},
         ],
       },
       { // #561: three bays (the middle narrower) on five storeys; tall transomed ground windows, the door up the stoop
@@ -147,8 +152,8 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
           {s: 9.45, w: 1.1, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
           {s: 11.1, w: 0.8, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
           {s: 12.4, w: 0.85, y: [1.65, 5.8], o: DOOR([3.1])},
-          ...cells([9.45, 12.4], 1.05, [[8.9, 10.9], [11.9, 13.4], [14.4, 15.9]], SASH(2, 3)),
-          ...cells([11.1], 0.8, [[8.9, 10.9], [11.9, 13.4], [14.4, 15.9]], SASH(2, 3)),
+          ...cells([9.4, 10.95, 12.5], 1.12, [[8.05, 10.1], [11.0, 12.6]], SASH(2, 3)),
+          ...cells([9.4, 10.95, 12.5], 1.12, [[13.8, 15.15]], SASH(2, 2)),
         ],
       },
       { // #563: a pui of three bays under the console frieze; narrow, wide, narrow on two storeys; the gable-foot window
@@ -159,9 +164,8 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
           {s: 17.24, w: 1.1, y: [0.3, 1.4], o: SASH(3, 2)},
           {s: 14.12, w: 0.9, y: [1.7, 7.0], o: DOOR([2.95, 3.65])},
           ...cells([15.71, 17.24], 1.15, [[2.4, 7.0]], {...SASH(2, 4), bars: [3.1]}),
-          ...cells([14.12, 17.24], 0.75, [[8.3, 10.3], [11.5, 13.0]], SASH(2, 3)),
-          ...cells([15.71], 1.25, [[8.3, 10.3], [11.5, 13.0]], SASH(3, 3)),
-          {s: 15.8, w: 1.35, y: [14.2, 15.4], o: SASH(3, 2)},
+          ...cells([14.12, 17.24], 0.75, [[8.1, 10.2], [11.1, 12.75]], SASH(2, 3)),
+          ...cells([15.71], 1.25, [[8.1, 10.2], [11.1, 12.75]], SASH(3, 3)),
         ],
       },
       { // #565: the overbuilt passage: carriage doors, one window column with shutters
@@ -192,22 +196,24 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       // #559: the white door surround, the neck gable with white claws, its light and segmental crown
       for (const t of [6.98, 8.2]) slab(tools, F.f, t, 0.3, 0.16, 4.3, 0.12, C.stone, 0);
       slab(tools, F.f, 7.59, 4.55, 1.45, 0.3, 0.18, C.stone, 0);
-      neckGable(tools, F.f, {x0: 3.85, x1: 8.32, axis: 5.98, neckHalf: 1.27, shoulderY: 12.9, clawTopY: 14.2, corniceY: 14.9, corniceH: 0.2,
-        corniceHalf: 1.45, apexY: 16.0, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      gableLight(tools, F, 5.98, 0.85, 13.2, 14.2);
+      const dress = (brick: Col) => ({flush: true, brick, stone: C.stone, frame: C.frame});
+      const hoist = (s: number, y: number) => drawHoistBeam(tools, F, s, y, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      scrollNeckGable(tools, F.f, {x0: 3.77, x1: 8.4, axis: 6.05, neckHalf: 1.14, shoulderY: 12.85, clawTopY: 14.7, corniceY: 15.3, corniceH: 0.22, corniceHalf: 1.36, apexY: 16.15, crown: 'segment', thick: 0.45},
+        {...dress(C.brick), footY: 12.6, scroll: 0.28, wingTop: 0.2, crownHalf: 1.3, tympanum: C.brick, lights: [{s: 6.05, w: 0.9, y: [12.75, 13.6], glass: C.stone}]});
+      hoist(6.05, 13.95);
       // #561 and #563: the shared landing before both doors, a flight down each way along the front, rails (00385)
       stoop(tools, F.f, {t0: 11.85, t1: 14.75, top: 1.6, depth: 1.4, flights: [{t: 11.85, dir: -1, n: 5}, {t: 14.75, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof});
       // #561: neck gable with white claws, its light
-      neckGable(tools, F.f, {x0: 8.5, x1: 13.4, axis: 11.05, neckHalf: 0.95, shoulderY: 16.3, clawTopY: 17.5, corniceY: 18.45, corniceH: 0.2,
-        corniceHalf: 1.1, apexY: 19.2, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.umber, trim: C.stone});
-      gableLight(tools, F, 11.05, 0.85, 16.5, 17.6);
+      bellGable(tools, F.f, {x0: 8.44, x1: 13.43, axis: 10.95, neckHalf: 0.94, shoulderY: 16.0, clawTopY: 17.75, corniceY: 18.15, corniceH: 0.2, corniceHalf: 1.22, apexY: 18.9, thick: 0.45},
+        {...dress(C.umber), footY: 15.55, band: 0.2, feet: {kind: 'carved', w: 0.95, h: 0.75}, crest: {kind: 'palmette', h: 0.5}, lights: [{s: 10.95, w: 1.15, y: [15.7, 17.05], cols: 2, glass: C.stone}]});
+      hoist(10.95, 17.45);
       // #563: the white console frieze over the pui, the tall neck gable, its light and hoist beam
       longBand(tools, F, S_563, 18.67, 7.0, 7.6, 0.3, C.stone);
       for (const t of [13.65, 14.9, 16.48, 18.5]) slab(tools, F.f, t, 6.55, 0.22, 0.45, 0.24, C.stone, 0);
-      neckGable(tools, F.f, {x0: 13.5, x1: 18.6, axis: 15.8, neckHalf: 1.13, shoulderY: 15.55, clawTopY: 16.8, corniceY: 18.9, corniceH: 0.25,
-        corniceHalf: 1.45, apexY: 19.8, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.umber, trim: C.stone});
-      gableLight(tools, F, 15.8, 0.7, 16.65, 17.6);
-      slab(tools, F.f, 15.8, 17.85, 0.18, 0.18, 0.7, C.door, 0);
+      bellGable(tools, F.f, {x0: 13.47, x1: 18.65, axis: 15.95, neckHalf: 1.16, shoulderY: 14.1, clawTopY: 17.9, corniceY: 18.45, corniceH: 0.24, corniceHalf: 1.46, apexY: 19.8, thick: 0.45},
+        {...dress(C.umber), footY: 13.4, band: 0.16, headIn: 0.16, feet: {kind: 'scroll', r: 0.16}, lights: [{s: 15.95, w: 1.35, y: [13.55, 15.1], cols: 3, rows: 3, sill: C.stone}, {s: 15.95, w: 0.85, y: [15.75, 17.1], cols: 2, rows: 2, sill: C.stone}]});
+      corniceRun(tools, F.f, 14.78, 17.12, 18.45, 0.24, 0.22, C.stone);
+      hoist(15.95, 17.6);
       // #565: the carriage doors' white stone surround, the shutters, the passage dormer
       for (const t of [18.95, 22.05]) slab(tools, F.f, t, 0, 0.25, 3.95, 0.12, C.stone, 0);
       slab(tools, F.f, 20.5, 3.6, 3.35, 0.35, 0.14, C.stone, 0);
@@ -230,6 +236,8 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
     return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2, 2), depth: 0.10}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fCanal]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal],

@@ -1,0 +1,22 @@
+{
+  "id": "haarlemmerdijk-1",
+  "pand": "0363100012165204",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Haarlemmerdijk 1 and on, Korte Prinsengracht, Vinkenstraat; 27 verblijfsobjecten in the BAG",
+    "bouwjaar": 1967,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Albert Heijn at Haarlemmerdijk 1 (ah.nl store 1425, openingstijden.nl); Kaasland lettered on 2025-07-03, no newer listing found"
+  },
+  "streetNAP": 1.0,
+  "belowGroundMetres": -1.7,
+  "belowGroundEvidence": "The Haarlemmerdijk is a dike: the same window sills stand 5.3 m over its pavement and 6.65 m over that of the side street at its far end (b_20241211_1256_Track12_Sphere_00661 against b_20241121_1354_Track01_Sphere_00520).",
+  "partyWallBearings": [
+    313
+  ],
+  "partyWallNote": "The north-west side adjoins blocks of 14 and 17 m.",
+  "zeroAt": [
+    4.88893,
+    52.38167
+  ]
+}

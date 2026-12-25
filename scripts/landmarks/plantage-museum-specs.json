@@ -36,6 +36,25 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction guided by Office Winhov and museum official imagery; current BAG contours fetched 2026-10-04, no imported meshes/textures."
+    },
+    "materialOverrides": {
+      "brick": "#8f6f62",
+      "red": "#8a6152",
+      "ochre": "#f4eddc",
+      "frame": "#a39a89",
+      "dark": "#666155",
+      "glass": "#5f8290",
+      "canopyGlass": "#b7c8c9",
+      "slate": "#7f8a91",
+      "greyBrick": "#f0eadf",
+      "stone": "#dfd9cc",
+      "concrete": "#b5ab9e",
+      "bronze": "#76675b",
+      "pink": "#8f918d",
+      "blue": "#4279b5",
+      "green": "#58ac8b",
+      "gold": "#ecc63f",
+      "copper": "#8fc455"
     }
   },
   {

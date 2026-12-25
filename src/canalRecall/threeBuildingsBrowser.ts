@@ -1,6 +1,6 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { glassCutGlsl } from './signFlush.js';
-import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
+import { drapeRange, FRONT_MAX_RAISE_M, pieceBase, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
@@ -57,6 +57,7 @@ import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
+import { houseboatFormsOn, houseboatLookOn } from './houseboatLook.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
@@ -1405,7 +1406,9 @@ export class ThreeBuildings {
     const previousContext=this.contextGroups.get(key);
     this.contextGroups.set(key,context);
     const flying = this.inflight.get(key);
-    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) return;
+    // Built and waiting its turn to install (`staged`) counts as built: without it every regroup in that wait built the
+    // same chunk again, and the copy took the waiting one's place at the back of the queue.
+    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
     this.pending.push(key, () => this.rebuild(key, list));
   }
   /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
@@ -1619,15 +1622,22 @@ export class ThreeBuildings {
   /** The baked tier's per-frame step (its dissolves), run with this layer's own fades in prepareFrame. */
   private bakedFrame: (() => void) | null = null;
   /** Resident feature by id (the baked tier's ground lift), indexed lazily per resident list. */
-  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature> } | null = null;
-  private featureById(id: string): Feature | undefined {
-    if (this.featureIndex?.list !== this.lastFeatures) {
-      const byId = new Map<string, Feature>();
-      for (const f of this.lastFeatures) byId.set(String(f.properties.id ?? ''), f);
-      this.featureIndex = { list: this.lastFeatures, byId };
+  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature>; pieces: Map<string, Feature[]> } | null = null;
+  private residentIndex(): { byId: Map<string, Feature>; pieces: Map<string, Feature[]> } {
+    if (this.featureIndex?.list === this.lastFeatures) return this.featureIndex;
+    const byId = new Map<string, Feature>(), pieces = new Map<string, Feature[]>();
+    for (const f of this.lastFeatures) {
+      byId.set(String(f.properties.id ?? ''), f);
+      if (f.properties.passage !== true) continue;
+      const pand = String(f.properties.pand), list = pieces.get(pand);
+      if (list) list.push(f); else pieces.set(pand, [f]);
     }
-    return this.featureIndex.byId.get(id);
+    this.featureIndex = { list: this.lastFeatures, byId, pieces };
+    return this.featureIndex;
   }
+  private featureById(id: string): Feature | undefined { return this.residentIndex().byId.get(id); }
+  /** The resident pieces of a building cut open for a street (`passage:` features), this one among them. */
+  private piecesOf(feature: Feature): readonly Feature[] | undefined { return this.residentIndex().pieces.get(String(feature.properties.pand)); }
 
   /**
    * Hide these buildings' facades for one `reason`: the answer building draws
@@ -2173,7 +2183,7 @@ export class ThreeBuildings {
   private boatsOf(key: string): Houseboat[] {
     return isNearBoatKey(key) ? this.boatNearTiles.get(key.slice(BOAT_NEAR_PREFIX.length)) ?? [] : this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [];
   }
-  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn() }; }
+  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn(), look: houseboatLookOn(), forms: houseboatFormsOn() }; }
   /** Far boat chunks hide the boats a settled near-tier chunk draws (as coarse shells hide a detail tile's buildings). */
   private refreshNearBoatOwnership(): void {
     const next = new Set<string>();
@@ -2350,13 +2360,18 @@ export class ThreeBuildings {
    */
   setGroundBase(fn: GroundBaseFn | null): void {
     const had = !!this.groundBase;
-    this.groundBase = fn;
+    this.groundBase = fn && (feature => {
+      const pieces = feature.properties.passage === true ? this.piecesOf(feature) : undefined;
+      return pieces ? pieceBase(feature, pieces, fn) : fn(standsOn(feature, id => this.featureById(id)));
+    });
     // Lane R4-A (#243): a chunk installed before the ground was known has no lift and no CPU positions left, so it
     // would stay at z 0 under lifted neighbours for good (the swap-zfight excess at s1-hoftuin: the slab's extras sat
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.
+    // Kit chunks too (note 0560d7e1, Hazenstraat: "business crashing into window"): left out here, the kit fronts of the
+    // tile a ride starts in stood at z 0 all ride long, up to 0.9 m off the house behind them.
     if (fn && !had) {
       let queued = 0;
-      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && !isKitKey(key) && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
+      for (const [key, entry] of this.chunks) if (entry.mesh && !entry.lift && !key.startsWith(BOAT_PREFIX)) { this.pending.push(key, () => this.rebuild(key, entry.source)); queued++; }
       this.groundLateRebuilds += queued;
       if (queued) this.pump();
     }

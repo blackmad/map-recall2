@@ -1,8 +1,31 @@
 {
   "id": "zuiderkerk",
   "facades": [
-    {"name": "east (long side, tower behind)", "bearing": 117.5, "photo": "artifacts/landmark-lanes/zuiderkerk/ref-east.jpg"},
-    {"name": "south (tower front)", "bearing": 207.5, "photo": "artifacts/landmark-lanes/zuiderkerk/ref-south.jpg"},
-    {"name": "west (long side, inferred: no photo)", "bearing": 297.5}
+    {
+      "name": "east, to the square: row of tall windows",
+      "bearing": 118.9,
+      "heightM": [
+        4.2,
+        9.6
+      ],
+      "photo": "panorama TMX7316010203-002031_pano_0000_001305",
+      "alongM": [
+        0,
+        27
+      ]
+    },
+    {
+      "name": "tower, paired openings under the gallery",
+      "bearing": 208.9,
+      "heightM": [
+        24.7,
+        27.6
+      ],
+      "alongM": [
+        3,
+        6.6
+      ],
+      "photo": "panorama TMX7316010203-002031_pano_0000_001313"
+    }
   ]
 }

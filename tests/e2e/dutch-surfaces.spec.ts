@@ -42,7 +42,7 @@ function report(name: string, canvas: string[], dom = '') {
 }
 
 // Words that must not appear (English UI vocabulary of these surfaces).
-export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARRIVED|TOUR COMPLETE|PAUSED|Resume|Route setup|named|DESTINATION|NEIGHBOURHOOD|Share route|Link copied|landmarks?\b)/;
+export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARRIVED|Arrived|TOUR COMPLETE|Tour complete|PAUSED|Resume|Route setup|named|DESTINATION|Destination|NEIGHBOURHOOD|Neighbourhood|Share route|Link copied|landmarks?\b)/;
 
 test('Dutch: HUD, pause, landmark question, arrival', async ({ page }) => {
   test.setTimeout(300_000);
@@ -116,6 +116,6 @@ test('Dutch: Free Ride plaque', async ({ page }) => {
   await page.goto('/canal-drive/?ride=free');
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame?.state), { timeout: 120_000 }).toBe(4);
   await page.waitForTimeout(2500);
-  report('FREERIDE', await drawnText(page), await domText(page, '#free-ride-bar, [id*="free"], [class*="free-ride"]'));
+  report('FREERIDE', await drawnText(page), await domText(page, '[id*="free"], [class*="free-ride"]'));
   await page.screenshot({ path: shot('05-freeride') });
 });

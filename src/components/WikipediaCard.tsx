@@ -18,7 +18,7 @@ const Source: React.FC<{ href?: string; children: React.ReactNode }> = ({ href, 
   : <span className="mt-0.5 inline-block text-[11px] font-bold text-white/60">{children}</span>;
 
 const Chip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="enamel-chip mr-1.5 inline-block px-1.5 py-0.5 align-[1px] text-[10px] font-black uppercase tracking-wide text-[#8a4a18]">{children}</span>
+  <span className="enamel-chip mr-1.5 inline-block px-1.5 py-0.5 align-[1px] text-[10px] font-black text-[#8a4a18]">{children}</span>
 );
 
 /**
@@ -31,7 +31,7 @@ const PlacesHere: React.FC<{ places?: StreetFeature['notablePlaces']; showPhotos
   const withPhoto = showPhotos ? places.filter((place) => place.photo).slice(0, 3) : [];
   const rest = places.filter((place) => !withPhoto.includes(place));
   return <div className="space-y-1" data-testid="answer-places">
-    <div className="text-[10px] font-black uppercase tracking-wide text-[#8a4a18]">Around here</div>
+    <div className="text-[10px] font-black text-[#8a4a18]">Around here</div>
     {withPhoto.length > 0 && <div className="grid grid-cols-3 gap-1.5" data-testid="answer-place-photos">
       {withPhoto.map((place) => <a key={place.name} href={place.photo!.sourceUrl} target="_blank" rel="noreferrer" title={`${place.name} · ${place.photo!.imageAttribution}`} className="block min-w-0">
         <img src={place.photo!.imageUrl} referrerPolicy="no-referrer" loading="lazy" alt="" className="h-14 w-full rounded-md object-cover sm:h-16" />

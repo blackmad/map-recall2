@@ -6,7 +6,7 @@
  * Reads the flat logo drawings the shopfronts already use (data/retail-ground/chain-logos, sources in chain-logo-sources*.json),
  * walks the edge of the wanted ink and simplifies it. Shapes are in logo widths: x 0..1 to the right, y up from the baseline
  * of the ink's box. `rings[0]` of a shape is its outline, the rest are its holes.
- * `WORDS` are plain sans names on the building itself, drawn from the installed Inter font.
+ * `WORDS` are plain sans names on the building itself, drawn from an installed font (Inter unless named).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,13 +18,30 @@ export type LogoOutline = {aspect: number; shapes: LogoShape[]};
 
 const DIR = 'data/retail-ground/chain-logos', OUT = path.resolve(import.meta.dirname, 'chain-logo-outlines.json');
 /** `ink`: which pixels belong to the sign. Decathlon's drawing carries coloured bars the shop signs do not have. */
-const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number) => boolean}> = {
+const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number, x: number, y: number) => boolean}> = {
   decathlon: {file: 'decathlon.png', ink: (r, g, b) => Math.max(r, g, b) < 90},
   mediamarkt: {file: 'mediamarkt.png', ink: () => true},
+  'dirk-wordmark': {file: 'dirk-wordmark.png', ink: () => true},
+  etos: {file: 'etos.png', ink: () => true},
   kfc: {file: 'kfc.png', ink: () => true},
+  jumbo: {file: 'jumbo-wordmark.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
+  praxis: {file: 'praxis.png', ink: (r, g) => r > 200 && g > 120}, 'praxis-roof': {file: 'praxis.png', ink: (r, g) => r > 150 && g < 90},
+  lidl: {file: 'lidl.png', ink: (r, g, b, x, y) => r < 60 && x > 0.1 && x < 0.9 && y > 0.4 && y < 0.6}, 'lidl-red': {file: 'lidl.png', ink: (r, g) => r > 180 && g < 90},
+  hema: {file: 'hema.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
+  jysk: {file: 'jysk.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
+  kruidvat: {file: 'kruidvat.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
+  ekoplaza: {file: 'ekoplaza.png', ink: (r, g, b) => g < 80 && b > 90}, 'ekoplaza-leaf': {file: 'ekoplaza.png', ink: (r, g) => g > r},
 };
 
-const WORDS: Record<string, string> = {'de-opgang': 'De Opgang', passage: 'Passage'};
+/** `stacked`: one letter under the other, for an upright sign. */
+const WORDS: Record<string, string | {text: string; font?: string; stacked?: true; italic?: true}> = {'de-opgang': 'De Opgang', 'dirk-van-den-broek': {text: 'Dirk van den Broek'}, 'praxis-old': {text: 'praxis'}, sanidirect: {text: 'sanidirect'}, 'q-park': {text: 'Q-PARK'}, westergasfabriek: {text: 'WESTERGASFABRIEK'}, warmteservice: {text: 'WARMTESERVICE'}, 'the-nail-spot': {text: 'THE NAIL SPOT'}, 'depot-der': 'DEPOT DER', 'zuidhollandsche-bierbrouwerij': 'ZUIDHOLLANDSCHE BIERBROUWERIJ', 'den-haag': 'DEN HAAG.', coolblue: {text: 'COOLBLUE.'}, cool: 'cool', blue: 'blue', 'cane-and-grain': {text: 'Cane & Grain', font: 'Liberation Serif'}, kaasland: {text: 'Kaasland', font: 'Liberation Serif'}, fromage: 'FROMAGE', cheese: 'CHEESE', 'belegde-broodjes': 'BELEGDE BROODJES', kase: 'KÄSE', 'lemon-scented-tea': 'Lemon Scented Tea', 'carl-denig': 'CARL DENIG', 'since-1912': 'SINCE 1912', 'centrale-vishandel': 'Centrale Vishandel', alexanderhoeve: {text: 'Alexanderhoeve', font: 'Liberation Serif', italic: true}, 'holland-barrett': {text: 'HOLLAND &amp; BARRETT', font: 'Liberation Serif'}, pearle: 'Pearle', 'componisten-quartier': {text: 'COMPONISTEN QUARTIER', font: 'Liberation Serif'}, treffers: {text: 'Treffers', font: 'Liberation Serif', italic: true}, passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', 'screaming-beans': 'SCREAMING BEANS', kringloop: 'KRINGLOOP West', 'koffie-bar-prut': 'KOFFIE BAR Prut', marktzicht: 'Café Marktzicht', 'amafitness-aa': 'AA', ah: 'ah', 'sports-world': 'SPORTS WORLD', 'hotel-abba': 'HOTEL ABBA', 'urban-e-bikes': 'Urban E-bikes', coffeeshop: 'COFFEESHOP', amafitness: 'AMAFITNESS', 'personal-training': 'Personal Training', hyrox: 'HYROX', 'hyrox-official': 'OFFICIAL', 'hyrox-gym': 'GYM', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
+
+const wordSvg = (word: string, font: string, weight: number, stacked: boolean, italic = false) => {
+  const text = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}"${italic ? ' font-style="italic"' : ''} font-size="110">${t.replace(/&/g, '&amp;')}</text>`;
+  return stacked
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="${word.length * 105 + 40}">${[...word].map((c, i) => text(90, 105 + i * 105, c, 'middle')).join('')}</svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80 + 60}" height="180">${text(20, 125, word)}</svg>`;
+};
 
 const area = (r: Pt[]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
 export function inside(p: Pt, r: Pt[]): boolean {
@@ -64,10 +81,10 @@ export function traceRings(on: (x: number, y: number) => boolean, w: number, h: 
 }
 
 async function outline(key: string): Promise<LogoOutline> {
-  const word = WORDS[key], ink = word ? () => true : LOGOS[key].ink;
-  const {data, info} = await sharp(word ? Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180"><text x="20" y="125" font-family="Inter" font-weight="600" font-size="110">${word}</text></svg>`) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+  const entry = WORDS[key], word = typeof entry === 'string' ? entry : entry?.text, font = (typeof entry === 'object' && entry.font) || 'Inter', weight = typeof entry === 'object' ? 700 : 600, stacked = typeof entry === 'object' && entry.stacked, ink = word ? () => true : LOGOS[key].ink;
+  const {data, info} = await sharp(word ? Buffer.from(wordSvg(word, font, weight, !!stacked, typeof entry === 'object' && !!entry.italic)) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
   const {width: w, height: h} = info;
-  const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2]); };
+  const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2], x / w, y / h); };
   const rings = traceRings(on, w, h).filter(r => Math.abs(area(r)) > 40).map(r => {
     // start at the point furthest from the first, so the simplification never flattens a corner at the seam
     let far = 0; r.forEach((p, i) => { if (Math.hypot(p[0] - r[0][0], p[1] - r[0][1]) > Math.hypot(r[far][0] - r[0][0], r[far][1] - r[0][1])) far = i; });

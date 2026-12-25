@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-115-121",
+ "pand": "0363100012176701",
+ "brief": "scripts/landmarks/haarlemmerdijk-115-121-brief.md",
+ "signature": [
+  "h115-gable",
+  "h119-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 7.5,
+   "centre": [
+    4.885887,
+    52.38327
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 4.7,
+   "centre": [
+    4.885909,
+    52.3833165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00008",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h115-gable",
+     "kind": "other",
+     "where": "115: tall bell gable with small scrolls and a crest",
+     "approxSizeM": [
+      4.7,
+      13.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "bellGable"
+    },
+    {
+     "id": "h119-gables",
+     "kind": "other",
+     "where": "119 and 121: a pair of white-edged bell gables with carved feet and crests over two wide sashes",
+     "approxSizeM": [
+      8.4,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "bellGable, crest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

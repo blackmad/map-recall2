@@ -20,6 +20,7 @@ import {buildPortVanCleve} from './port-van-cleve-builder';
 import {buildMauritskade61} from './mauritskade-61-builder';
 import {buildReinwardtAcademie} from './reinwardt-academie-builder';
 import {buildDeJaren} from './de-jaren-builder';
+import {buildSchreierstoren} from './schreierstoren-builder';
 import {buildHandelsbank} from './handelsbank-singel-250-builder';
 import {buildHollandCasino} from './holland-casino-amsterdam-builder';
 import {buildTolstraat160Tempel} from './tolstraat-160-tempel-builder';
@@ -62,6 +63,7 @@ import {buildHerengracht464474} from './herengracht-464-474-builder';
 import {buildNieuweSpiegelstraat218} from './nieuwe-spiegelstraat-2-18-builder';
 import {buildHerengracht458460} from './herengracht-458-460-builder';
 import {buildKeizersgracht529537} from './keizersgracht-529-537-builder';
+import {buildPrinseneilandWorkshops} from './prinseneiland-workshops-builder';
 import {buildPrinsengracht318332} from './prinsengracht-318-332-builder';
 import {buildPrinsengracht791807} from './prinsengracht-791-807-builder';
 import {buildHerengracht155165} from './herengracht-155-165-builder';
@@ -127,7 +129,7 @@ import {buildBeethovenstraatHotel} from './beethovenstraat-west-builder';
 import {buildWeteringschansBoogbalkonsNoord, buildWeteringschansBoogbalkonsZuid} from './weteringschans-boogbalkons-builder';
 import {buildWeteringschansHuis2003, buildWeteringschansHuis2004, buildWeteringschansHuisWeteringplein, buildWeteringschansMuseumplaza, buildWeteringschansTrafohuisje, buildWeteringschansVilla} from './weteringschans-huizen-builder';
 import {buildSarphatiNescio, buildSarphatiVillaSingel1, buildSarphatiVillaSingel2, buildSarphatiVillaSingel3, buildSarphatiVillaSingel4, buildSarphatiVillaSingel5, buildSarphatiVillaStraat} from './sarphatistraat-villas-builder';
-import {buildSarphatiHoek, buildSarphatiPillen, buildSarphatiToren} from './sarphatistraat-blokken-builder';
+import {buildSarphatiHoek, buildSarphatiToren} from './sarphatistraat-blokken-builder';
 import {buildSarphatiKadehuis, buildSarphatiRoeterhoek, buildSarphatiSpinozahuis} from './sarphatistraat-hoeken-builder';
 import {buildSarphatiDubbelgevel, buildSarphatiGolfdak, buildSarphatiGrachtenpand, buildSarphatiHuis1954} from './sarphatistraat-huizen-builder';
 import {buildSarphatiHyatt} from './sarphatistraat-hyatt-builder';
@@ -137,7 +139,6 @@ import {buildAntonies1954} from './antoniesbreestraat-blokken-builder';
 import {buildPleinMuiderstraat, buildPleinPannen, buildPleinRaster, buildPleinWeesper} from './weesperstraat-blokken-builder';
 import {buildPleinEuro, buildPleinHendrikkade, buildPleinHerengracht, buildPleinUva, buildPleinWillemspoort} from './plantage-haarlemmerplein-builder';
 import {buildHotelNieuwezijds} from './nieuwendijk-houttuinen-builder';
-import {buildHouttuinenGevelrij} from './nieuwendijk-houttuinen-builder';
 import {buildModernDapper1997, buildModernHoogteKadijk, buildModernKadijk1990, buildModernKadijksplein, buildModernWaterlooplein, buildModernWeesperstraat105, buildModernWesterpark} from './waterlooplein-kadijken-builder';
 import {buildFrontsMartelaarsgracht, buildFrontsVijzelstraat, buildFrontsWijttenbachstraat} from './vijzelstraat-wijttenbachstraat-builder';
 import {buildModernPanamalaan} from './panamalaan-roomtuintjes-builder';
@@ -156,7 +157,6 @@ import {buildModernMosplein} from './mosplein-ndsm-builder';
 import {buildModernVermeerstraat} from './mosplein-ndsm-builder';
 import {buildModernDanzigerkade} from './mosplein-ndsm-builder';
 import {buildModernNdsmSmederij} from './mosplein-ndsm-builder';
-import {buildModernHaarlemmerpleinBank} from './wibautstraat-singel-builder';
 import {buildModernSarphatistraat1} from './hogesluis-offices-builder';
 import {buildModernPapaverweg} from './noord-irenestraat-builder';
 import {buildModernWesterdok} from './westerdok-ruijterkade-builder';
@@ -166,7 +166,6 @@ import {buildModernWibautstraat87} from './westerdok-ruijterkade-builder';
 import {buildModernMiddenlaan4} from './westerdok-ruijterkade-builder';
 import {buildModernVijzelgracht51} from './vijzelgracht-herengracht-205-builder';
 import {buildModernWibautstraat31} from './vijzelgracht-herengracht-205-builder';
-import {buildModernNassaukade} from './vijzelgracht-herengracht-205-builder';
 import {buildModernHerengracht205} from './vijzelgracht-herengracht-205-builder';
 import {buildModernHogendorp} from './amsteldijk-stirumstraat-builder';
 import {buildModernWibautstraat12} from './amsteldijk-stirumstraat-builder';
@@ -178,7 +177,6 @@ import {buildModernHerengracht293} from './dapper-huygens-builder';
 import {buildModernHuygensstraat} from './dapper-huygens-builder';
 import {buildModernBolstraat146} from './bolstraat-bernhardplein-builder';
 import {buildModernBolstraat131} from './bolstraat-bernhardplein-builder';
-import {buildModernSpaarndammerstraat} from './bolstraat-bernhardplein-builder';
 import {buildModernHerengracht537} from './bolstraat-bernhardplein-builder';
 import {buildModernReesstraat} from './dapper-huygens-builder';
 import {buildModernBloemstraat3} from './bolstraat-bernhardplein-builder';
@@ -212,10 +210,85 @@ import {buildNieuweHoogstraat2729} from './nieuwe-hoogstraat-27-29-builder';
 import {buildHaarlemmerdijk614} from './haarlemmerdijk-6-14-builder';
 import {buildHaarlemmerdijk2230} from './haarlemmerdijk-22-30-builder';
 import {buildHaarlemmerdijk2129} from './haarlemmerdijk-21-29-builder';
+import {buildHaarlemmerdijk3539} from './haarlemmerdijk-35-39-builder';
+import {buildHaarlemmerdijk5258} from './haarlemmerdijk-52-58-builder';
+import {buildHaarlemmerdijk4048} from './haarlemmerdijk-40-48-builder';
+import {buildHaarlemmerdijk5561} from './haarlemmerdijk-55-61-builder';
+import {buildHaarlemmerdijk6365} from './haarlemmerdijk-63-65-builder';
+import {buildHaarlemmerdijk6478} from './haarlemmerdijk-64-78-builder';
+import {buildHaarlemmerdijk1319} from './haarlemmerdijk-13-19-builder';
+import {buildHaarlemmerdijk90102} from './haarlemmerdijk-90-102-builder';
+import {buildHaarlemmerdijk3236} from './haarlemmerdijk-32-36-builder';
+import {buildHaarlemmerdijk8086} from './haarlemmerdijk-80-86-builder';
+import {buildHaarlemmerdijk115121} from './haarlemmerdijk-115-121-builder';
+import {buildHaarlemmerdijk104118} from './haarlemmerdijk-104-118-builder';
+import {buildHaarlemmerdijk125131} from './haarlemmerdijk-125-131-builder';
+import {buildHaarlemmerdijk124128} from './haarlemmerdijk-124-128-builder';
+import {buildHaarlemmerdijk120122} from './haarlemmerdijk-120-122-builder';
+import {buildHaarlemmerdijk132134} from './haarlemmerdijk-132-134-builder';
+import {buildHaarlemmerdijk135} from './haarlemmerdijk-135-builder';
+import {buildHaarlemmerdijk136142} from './haarlemmerdijk-136-142-builder';
+import {buildHaarlemmerdijk144150} from './haarlemmerdijk-144-150-builder';
+import {buildHaarlemmerdijk152162} from './haarlemmerdijk-152-162-builder';
+import {buildHaarlemmerdijk172180} from './haarlemmerdijk-172-180-builder';
+import {buildHaarlemmerdijk186188} from './haarlemmerdijk-186-188-builder';
+import {buildHaarlemmerplein2} from './haarlemmerplein-2-builder';
+import {buildHaarlemmerdijk164168} from './haarlemmerdijk-164-168-builder';
+import {buildHaarlemmerdijk147155} from './haarlemmerdijk-147-155-builder';
+import {buildHaarlemmerdijk163175} from './haarlemmerdijk-163-175-builder';
+import {buildHaarlemmerdijk139} from './haarlemmerdijk-139-builder';
+import {buildHaarlemmerdijk145} from './haarlemmerdijk-145-builder';
+import {buildNieuweHoogstraat48} from './nieuwe-hoogstraat-4-8-builder';
+import {buildNieuweHoogstraat2226} from './nieuwe-hoogstraat-22-26-builder';
+import {buildHaarlemmerstraat5759} from './haarlemmerstraat-57-59-builder';
+import {buildHaarlemmerstraat6971} from './haarlemmerstraat-69-71-builder';
+import {buildHaarlemmerstraat131139} from './haarlemmerstraat-131-139-builder';
+import {buildHaarlemmerdijk18} from './haarlemmerdijk-18-builder';
+import {buildHaarlemmerdijk43} from './haarlemmerdijk-43-builder';
+import {buildHaarlemmerdijk4953} from './haarlemmerdijk-49-53-builder';
+import {buildHaarlemmerdijk93} from './haarlemmerdijk-93-builder';
+import {buildOudezijdsVoorburgwal181} from './oudezijds-voorburgwal-181-builder';
+import {buildDam15} from './dam-15-builder';
+import {buildTheMovies} from './the-movies-builder';
+import {buildBinnenkant4350} from './binnenkant-43-50-builder';
+import {buildKalkmarkt713} from './kalkmarkt-7-13-builder';
+import {buildKalkmarkt16} from './kalkmarkt-1-6-builder';
+import {buildPrinsHendrikkade153156} from './prins-hendrikkade-153-156-builder';
+import {buildOudeWaal1721} from './oude-waal-17-21-builder';
+import {buildOudeWaal1316} from './oude-waal-13-16-builder';
+import {buildOudeWaal212} from './oude-waal-2-12-builder';
+import {buildOudeWaal3443} from './oude-waal-34-43-builder';
+import {buildOudeWaal2433} from './oude-waal-24-33-builder';
+import {buildRapenburg119} from './rapenburg-1-19-builder';
+import {buildRapenburg2139} from './rapenburg-21-39-builder';
+import {buildBrouwersgracht104120} from './brouwersgracht-104-120-builder';
+import {buildBrouwersgracht8898} from './brouwersgracht-88-98-builder';
+import {buildBrouwersgracht8286} from './brouwersgracht-82-86-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
 import {buildGeldersekade355} from './geldersekade-3-55-builder';
+import {buildSingel480500} from './singel-480-500-builder';
+import {buildKeizersgracht486506} from './keizersgracht-486-506-builder';
+import {buildSingel387401} from './singel-387-401-builder';
+import {buildSingel381385} from './singel-381-385-builder';
+import {buildPrinsengracht186192} from './prinsengracht-186-192-builder';
+import {buildKeizersgracht464484} from './keizersgracht-464-484-builder';
+import {buildPrinsengracht533551} from './prinsengracht-533-551-builder';
+import {buildPrinsengracht555} from './prinsengracht-555-builder';
+import {buildPrinsengracht571573} from './prinsengracht-571-573-builder';
+import {buildKeizersgracht431453} from './keizersgracht-431-453-builder';
+import {buildHerengracht441453} from './herengracht-441-453-builder';
+import {buildPrinsengracht375411} from './prinsengracht-375-411-builder';
+import {buildPrinsengracht525531} from './prinsengracht-525-531-builder';
+import {buildPrinsengracht505509} from './prinsengracht-505-509-builder';
+import {buildPrinsengracht499} from './prinsengracht-499-builder';
+import {buildPrinsengracht646652Vijzelgracht17} from './prinsengracht-646-652-vijzelgracht-1-7-builder';
+import {buildPrinsengracht336350} from './prinsengracht-336-350-builder';
+import {buildKeizersgracht574590} from './keizersgracht-574-590-builder';
+import {buildPrinsengracht230246} from './prinsengracht-230-246-builder';
+import {buildKeizersgracht514524} from './keizersgracht-514-524-builder';
+import {buildKeizersgracht160172} from './keizersgracht-160-172-builder';
 import {buildKrommeWaal938} from './kromme-waal-9-38-builder';
 import {buildBinnenBantammerstraat327} from './binnen-bantammerstraat-3-27-builder';
 import {buildGeldersekade7583} from './geldersekade-75-83-builder';
@@ -234,6 +307,7 @@ import {buildRaadhuisstraat3850} from './raadhuisstraat-38-50-builder';
 import {buildKeizersgracht181183} from './keizersgracht-181-183-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
+import {buildOudeKerk} from './oude-kerk-builder';
 import {buildWaag} from './waag-builder';
 import {inferredSlotExtras} from '../../src/canalRecall/look/materialSlotInference';
 import {slotTagFor, statedOverrideExtras, tagExtras} from './material-slot-tags';
@@ -263,6 +337,7 @@ import {buildWestIndischPakhuis} from './west-indisch-pakhuis-builder';
 import {buildDeSchool} from './de-school-builder';
 import {buildSeaPalace} from './sea-palace-builder';
 import {buildZuiderkerk} from './zuiderkerk-builder';
+import {buildWalloonChurch} from './walloon-church-builder';
 import {buildAronSchusterSynagoge} from './aron-schuster-synagoge-builder';
 import {buildMuiderkerk} from './muiderkerk-builder';
 import {buildWillemDeZwijgerkerk} from './willem-de-zwijgerkerk-builder';
@@ -422,10 +497,12 @@ import {buildSignLabelGeometry, getSignFontAtlas, type SignFontAtlas} from './si
 const signLabelAtlas: SignFontAtlas | null = process.env.SIGN_LABEL !== '0' ? await getSignFontAtlas() : null;
 import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
-import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
+import {buildStadhuis} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
-import {SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
+import {SET_IN_BITS, SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
+import {buildKleineKomedie} from './kleine-komedie-builder';
+import {buildHuisMarseille} from './huis-marseille-builder';
 import {buildFaralda} from './faralda-builder';
 import {buildIngHouse} from './ing-house-builder';
 import {buildMuiderpoort} from './muiderpoort-builder';
@@ -446,6 +523,7 @@ import {buildTheaterLandmark} from './theater-builders';
 import {buildHouseMuseumLandmark} from './house-museum-builders';
 import {buildCivicLandmark} from './civic-builders';
 import {buildAmsterdamSchoolLandmark} from './amsterdam-school-builders';
+import {buildScheepvaarthuis} from './scheepvaarthuis-builder';
 import {buildRetailCinemaLandmark} from './retail-cinema-builders';
 import {buildIndustrialTheaterLandmark} from './industrial-theater-builders';
 import {buildCinemaPalaceLandmark} from './cinema-palace-builders';
@@ -454,8 +532,10 @@ import {buildHistoricChurchLandmark} from './historic-church-builders';
 import {buildSecondaryChurchLandmark} from './secondary-church-builders';
 import {buildHallenHouseLandmark} from './hallen-house-builders';
 import {buildHistoricMuseumLandmark} from './historic-museum-builders';
+import {buildHartMuseum} from './hart-museum-builder';
 import {buildPlantageMuseumLandmark} from './plantage-museum-builders';
 import {buildJewishQuarterLandmark} from './jewish-quarter-builders';
+import {buildPortugueseSynagogue} from './portuguese-synagogue-builder';
 import {buildMemorialLandmark} from './memorial-builders';
 import {buildArtisEntryLandmark} from './artis-entry-builders';
 import {buildHortusLandmark} from './hortus-builders';
@@ -463,6 +543,8 @@ import {buildBegijnhofkapel} from './begijnhofkapel-builder';
 import {buildHoutenHuys} from './houten-huys-builder';
 import {buildHerepoort} from './herepoort-builder';
 import {buildCarreLandmark} from './carre-builder';
+import {buildAdamTower} from './adam-tower-builder';
+import {buildBijenkorf} from './bijenkorf-builder';
 import {buildSintNicolaas} from './sint-nicolaas-builder';
 import {buildEye} from './eye-builder';
 import {buildRijksmuseum} from './rijksmuseum-builder';
@@ -511,6 +593,7 @@ import {buildAgnietenkapel} from './agnieten-builder';
 import {buildIndependentCinemaLandmark} from './independent-cinemas-builders';
 import {buildEasternBankMuseumLandmark} from './eastern-bank-museum-builders';
 import {buildArtisHeritageLandmark} from './artis-heritage-builders';
+import {buildArtisLibrary} from './artis-library-builder';
 import {buildNeoChurchLandmark} from './neo-church-builders';
 import {buildNeighbourhoodVenueLandmark} from './neighbourhood-venues-builders';
 import {buildNesRozentheaterLandmark} from './nes-rozentheater-builders';
@@ -536,7 +619,6 @@ import {buildHolocaustNamenmonument} from './holocaust-namenmonument-builder';
 import {buildSchouwburgpoort} from './voormalige-schouwburgpoort-builder';
 import {buildHomoSapiensColonnade} from './homo-sapiens-colonnade-builder';
 import {buildAcademieTheaterDans} from './academie-theater-dans-builder';
-import hospitals from './hospital-footprints.json';
 import {ALL_MANUAL_LANDMARKS as MANUAL_LANDMARKS} from '../../src/canalRecall/landmarks/manualModels';
 import {placementFor, scaledExtent} from '../../src/canalRecall/landmarks/signaturePlacement';
 // Landmark queue lane 5 (2026-10-13)
@@ -609,15 +691,22 @@ import {buildNassaubioscoop} from './nassaubioscoop-builder';
 import {buildAdmiraliteitslijnbaan} from './admiraliteitslijnbaan-builder';
 import {buildTheCurve} from './the-curve-builder';
 import {buildHillehuis} from './hillehuis-builder';
+import {buildMovenpickHotel} from './movenpick-hotel-builder';
 import {buildCarrouselCasino} from './carrousel-casino-builder';
 import {buildDePapegaai} from './de-papegaai-builder';
+import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildParadiso} from './paradiso-builder';
+import {buildAllardPierson} from './allard-pierson-builder';
+import {buildMelkweg} from './melkweg-builder';
+import {buildHuizeLydia} from './huize-lydia-builder';
+import {buildMicropiaLedenlokalen} from './micropia-ledenlokalen-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
 import {buildHugoDeVriesLaboratorium} from './hugo-de-vries-laboratorium-builder';
 import {buildRaadhuisNieuwerAmstel} from './raadhuis-nieuwer-amstel-builder';
 import {buildSoundgarden} from './soundgarden-builder';
 import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
 import {buildOlvgWest} from './olvg-west-builder';
+import {buildOlvgOost} from './olvg-oost-builder';
 import {buildFoodCenterGate} from './food-center-gate-builder';
 import {buildRedLightSecrets} from './red-light-secrets-builder';
 import {buildBananaBar} from './banana-bar-builder';
@@ -639,9 +728,12 @@ import {buildHoofdwegKramer} from './hoofdweg-kramer-builder';
 import {buildHoofdwegWijdeveldOost, buildHoofdwegWijdeveldWest} from './hoofdweg-wijdeveld-builder';
 import {buildZaandammerpleinBlokC} from './zaandammerplein-blok-c-builder';
 import {buildVanHallstraatBlock} from './van-hallstraat-de-bazel-builder';
-import {buildSportstraatGratamaNoord, buildSportstraatGratamaOost, buildSportstraatGratamaWest, buildTheseusstraatGratamaNoord, buildTheseusstraatGratamaZuid} from './gratama-haga-builder';
+import {buildSportstraatGratamaNoord, buildSportstraatGratamaWest, buildTheseusstraatGratamaNoord, buildTheseusstraatGratamaZuid} from './gratama-haga-builder';
+import {buildSportstraatGratamaOost} from './sportstraat-gratama-oost-builder';
 import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder';
-import {buildHarmoniehofCoenen, buildHarmoniehofStaal, buildHarmoniehofWest} from './harmoniehof-flats-builder';
+import {buildHarmoniehofWest} from './harmoniehof-flats-builder';
+import {buildHarmoniehofStaal} from './harmoniehof-staal-builder';
+import {buildHarmoniehofCoenen} from './harmoniehof-coenen-builder';
 import {buildKuipers} from './kuipers-ingwersen-builder';
 import {buildWalenkampBontekoestraat, buildWalenkampNovaZemblastraat, buildWalenkampTasmanstraat} from './walenkamp-tasman-builder';
 import {buildHamersDiamantstraat, buildHamersGranaatstraat, buildHamersIsraelskade, buildHamersJanLievensstraat} from './hamers-granaat-builder';
@@ -1005,6 +1097,33 @@ import {buildSquashCity} from './squash-city-builder';
 import {buildDaCostakade49} from './da-costakade-49-builder';
 import {buildWestereindflat} from './westereindflat-builder';
 import {buildDeOpgang} from './de-opgang-builder';
+import {buildWeteringschans165} from './weteringschans-165-builder';
+import {buildHaarlemmerstraat165} from './haarlemmerstraat-165-builder';
+import {buildHugoDeGroot68} from './hugo-de-groot-68-builder';
+import {buildZeeburgerpad94} from './zeeburgerpad-94-builder';
+import {buildSpaarndammerdijk3} from './spaarndammerdijk-3-builder';
+import {buildOvertoom2} from './overtoom-2-builder';
+import {buildOvertoom120} from './overtoom-120-builder';
+import {buildBilderdijkstraat37} from './bilderdijkstraat-37-builder';
+import {buildWillemDeZwijgerlaan17} from './willem-de-zwijgerlaan-17-builder';
+import {buildBosEnLommerplein1} from './bos-en-lommerplein-1-builder';
+import {buildGerritVanDerVeenstraat57} from './gerrit-van-der-veenstraat-57-builder';
+import {buildWolvenstraat32} from './wolvenstraat-32-builder';
+import {buildWeteringschans113} from './weteringschans-113-builder';
+import {buildHaarlemmerdijk1} from './haarlemmerdijk-1-builder';
+import {buildBilderdijkstraat91} from './bilderdijkstraat-91-builder';
+import {buildFunenpark427} from './funenpark-427-builder';
+import {buildVanBleiswijkstraat10} from './van-bleiswijkstraat-10-builder';
+import {buildMolukkenstraat190} from './molukkenstraat-190-builder';
+import {buildDraaierweg9} from './draaierweg-9-builder';
+import {buildSoerabajastraat4} from './soerabajastraat-4-builder';
+import {buildNobelweg27} from './nobelweg-27-builder';
+import {buildBosEnLommerweg357} from './bos-en-lommerweg-357-builder';
+import {buildBosEnLommerweg369} from './bos-en-lommerweg-369-builder';
+import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
+import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
+import {buildWaterlooplein131} from './waterlooplein-131-builder';
+import {buildSarphatistraat141} from './sarphatistraat-141-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Black-painted ironwork: stoop rails, lettering, dark shop timber (quay-row-kit.ts). Its own name because the openings gate reads `dark`
@@ -1073,26 +1192,13 @@ function music(){box(0,0,0,70,1.1,43,'stone');box(0,1.1,0,66,18.7,40,'glass');bo
  sign('BIMHUIS',-18,17.2,41.9,.19);
  for(let i=0;i<7;i++)box(22,0,23+i*.9,22,(7-i)*.28,.95,'stone');box(25,1.2,23,13,.3,7,'slate');
 }
-function hospital(id:string){let s=hospitals.sites.find(s=>s.id===id)!;let spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;let anchor=spec.surveyed!.anchor;let west=id==='olvg-west';let lon=111320*Math.cos(anchor[1]*Math.PI/180);let coord=(p:number[])=>new T.Vector2((p[0]-anchor[0])*lon,-(p[1]-anchor[1])*110540);
- for(let f of s.buildings){if(f.properties.building==='construction')continue;let main=f.properties.building==='hospital'||f.id==='w44451612';let height=Number(f.properties.height)|| (main?(west?9.5:19):4);for(let poly of f.geometry.coordinates){let shape=new T.Shape(poly[0].slice(0,-1).map(coord));shape.holes=poly.slice(1).map(r=>new T.Path(r.slice(0,-1).map(coord)));add(openTopPrism(shape,0,height),west?'white':'brick');
- add(upwardRoofPlane(shape,height+.04),'slate');
- for(let ring of poly){let r=ring.map(coord);for(let i=0;i<r.length-1;i++){let a=r[i],b=r[i+1],dx=b.x-a.x,dz=b.y-a.y,L=Math.hypot(dx,dz);if(L<3)continue;let angle=-Math.atan2(dz,dx);for(let y=2;y<height-1;y+=3.3){for(let u=1.7;u<L-1;u+=3.6){box(a.x+u*dx/L,y,a.y+u*dz/L,2.1,1.5,.24,west?'blue':'glass',angle);}}}}}}
- if(west){sign('OLVG WEST',66,6,46,.22,'blue'); // High ward wings around the rear courtyard; lower fingers retained from OSM outline.
- let angle=15*Math.PI/180;for(let [x,z,w,d] of [[68,6,17,48],[35,-15,53,15],[52,28,44,14]]){box(x,9.5,z,w,23,d,'white',angle);box(x,32.5,z,w+1,.45,d+1,'slate',angle);for(let y=11;y<31;y+=3.2)for(let u=-w/2+2;u<w/2-1;u+=3.3){let xx=x+u*Math.cos(angle),zz=z-u*Math.sin(angle);for(let side of [-1,1])box(xx+side*d/2*Math.sin(angle),y,zz+side*d/2*Math.cos(angle),1.8,1.45,.25,'blue',angle);}}
- }else{ // Oosterpark entrance: tall glazed hall framed by pale concrete columns.
- let p=coord([4.91615,52.35875]);sign('OLVG',p.x+18,9,p.y+6,.25,'blue');let angle=-24*Math.PI/180;box(p.x,0,p.y,33,12,8,'glass',angle);for(let u=-15;u<=15;u+=5)box(p.x+u*Math.cos(angle),0,p.y-u*Math.sin(angle),.9,13,8.5,'stone',angle);box(p.x,12.7,p.y,34,.6,9,'stone',angle);}
-}
 // Landmarks whose window/door assemblies are snapped onto their walls before export (src/canalRecall/landmarks/snapOpenings.ts): builder-time,
 // on the builder's own geometry. Batch 1 of the GLB cleanup pass (2026-10-13); extend as further batches are audited.
 // Windows placed across a wall step/corner of the survey outline are dropped for these (see snapOpenings dropOverhang); listed so the removals are deliberate.
 const DROP_OVERHANG_IDS=new Map<string,number>([['fire-station-willem',4],['mountain-network',14],['valley',16],['rai-amsterdam',13],['beta-boulders',5],['stadhuis',6],['straat-museum',8],['hilton-amsterdam',5],['max-euwe-centrum',4]]); // id -> largest assembly (m) that may be dropped
 const DROP_MIN_OUTSIDE=new Map<string,number>([['beta-boulders',.25],['mountain-network',.15],['rai-amsterdam',.3],['max-euwe-centrum',.2]]); // default .35
-const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number;clearMargin?:number;keepLiftOverhang?:boolean;dropBuried?:{minHidden:number;maxExtent:number}}>([['oudemanhuispoort',{clearMargin:.08}],['haparandaweg-2-4',{maxBuried:1.2,keepLiftOverhang:true}],['american-hotel',{clearMargin:.08,keepLiftOverhang:true,dropBuried:{minHidden:.95,maxExtent:4}}],['hilton-amsterdam',{maxBuried:1.5,keepLiftOverhang:true}],['valley',{dropBuried:{minHidden:.95,maxExtent:14}}],
-  // Allard Pierson stands on the 4.5 cm layered sheets: its window frames are snapped to rest 5.5 cm proud of the brick. Embedded the
-  // default 2 cm they sat 2.1-2.8 cm off it after quantisation, 221 m2 of tight-band z-fight (2026-10-24, audit-regen review; the
-  // accepted 2026-10-13 export audits 1.9 m2, this one 1.9).
-  ['allard-pierson',{embed:-.055}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number;clearMargin?:number;keepLiftOverhang?:boolean;dropBuried?:{minHidden:number;maxExtent:number}}>([['oudemanhuispoort',{clearMargin:.08}],['haparandaweg-2-4',{maxBuried:1.2,keepLiftOverhang:true}],['american-hotel',{clearMargin:.08,keepLiftOverhang:true,dropBuried:{minHidden:.95,maxExtent:4}}],['hilton-amsterdam',{maxBuried:1.5,keepLiftOverhang:true}],['valley',{dropBuried:{minHidden:.95,maxExtent:14}}]]); // per-model snapOpenings overrides
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1104,7 +1210,7 @@ function snapPartOpenings(id:string){
   for(let t=0;t<attr.count/3;t++){indices.push(base+t*3,base+t*3+1,base+t*3+2);triMaterial.push(m);}
  }
  const soup={positions,indices,triMaterial,materials:names.map(name=>({name,rgb:[128,128,128] as [number,number,number]}))};
- const detached=process.env.SNAP_NO_DETACHED?{moved:0,skipped:0}:snapDetachedParts(soup,{maxGap:id==='rai-amsterdam'?1.5:undefined}),report=snapOpenings(soup,{...SNAP_OPTS.get(id),clearMargin:id==='dominicuskerk'?.08:SNAP_OPTS.get(id)?.clearMargin,dropOverhang:DROP_OVERHANG_IDS.has(id)?{minOutside:DROP_MIN_OUTSIDE.get(id)??.35,maxExtent:DROP_OVERHANG_IDS.get(id)!}:undefined});
+ const detached=process.env.SNAP_NO_DETACHED?{moved:0,skipped:0}:snapDetachedParts(soup,{maxGap:id==='rai-amsterdam'?1.5:undefined}),report=snapOpenings(soup,{...SNAP_OPTS.get(id),dropOverhang:DROP_OVERHANG_IDS.has(id)?{minOutside:DROP_MIN_OUTSIDE.get(id)??.35,maxExtent:DROP_OVERHANG_IDS.get(id)!}:undefined});
  // Valley: the opening pass moves hundreds of panes, which leaves a few large panes hovering; close them once more.
  if(id==='valley'&&!process.env.SNAP_NO_DETACHED){detached.moved+=snapDetachedParts(soup,{}).moved;const r2=snapOpenings(soup,{dropBuried:{minHidden:.95,maxExtent:14},passes:0});report.dropped.push(...r2.dropped);}
  const dropped=new Set(report.dropped);
@@ -1121,7 +1227,7 @@ function snapPartOpenings(id:string){
 }
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
-const NORMAL8_IDS=new Set(['stadhuis']);
+const NORMAL8_IDS=new Set<string>([]);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
 const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
@@ -1179,7 +1285,7 @@ function dropNeedles(id:string){
 // Models built in this run with holes cut in their walls: their far stand-ins are simplified from the wall without the holes (lod1-sources.ts), or
 // the simplifier drops the glass before the hole and the street shows through (zwembad-bijlmer, 2026-12-22).
 const cutModels=new Set<string>();
-const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer','antonies-roze','beethovenstraat-west-wit','houttuinen-gevelrij','oostenburgergracht-werkspoor','zeeburgerpad-oost','plein-uva']);
+const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer','antonies-roze','beethovenstraat-west-wit','oostenburgergracht-werkspoor','zeeburgerpad-oost','plein-uva']);
 async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
  if(snap)dropNeedles(id);
@@ -1246,7 +1352,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   await quantizeOrdinaryMesh(doc,mesh,ordinaryNode);
   await doc.transform(quantize({pattern:/^(?!POSITION$).+/,patternTargets:/^(?!POSITION$).+/}));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
- }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','zeeburgerdijk-59-109','geldersekade-3-55','kromme-waal-9-38','binnen-bantammerstraat-3-27','geldersekade-75-83','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS,...KRAMER_GIBRALTAR_IDS,...STAALK_IDS,...ROODENBURGH_VESPUCCI_IDS,...LOOGMAN_IDS,...LAMMERS_IDS,...LOOY_IDS,...ROODENBURGH_SURINAME_IDS,...DEJONG_LAIRESSE_IDS].includes(id)||cutWalls&&!CUT_14BIT_IDS.has(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
+ }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','zeeburgerdijk-59-109','geldersekade-3-55','kromme-waal-9-38','binnen-bantammerstraat-3-27','geldersekade-75-83','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS,...KRAMER_GIBRALTAR_IDS,...STAALK_IDS,...ROODENBURGH_VESPUCCI_IDS,...LOOGMAN_IDS,...LAMMERS_IDS,...LOOY_IDS,...ROODENBURGH_SURINAME_IDS,...DEJONG_LAIRESSE_IDS].includes(id)||cutWalls&&!CUT_14BIT_IDS.has(id)?{quantizePosition:16}:{}),...(SET_IN_IDS.get(id)?.positionBits?{quantizePosition:SET_IN_IDS.get(id)!.positionBits}:{}),...(NORMAL8_IDS.has(id)||SET_IN_BITS.has(id)?{quantizeNormal:8}:{})}));
  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}).write(dest,doc);
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<all.length;i++){const axis=i%3;bounds.min[axis]=Math.min(bounds.min[axis],all[i]);bounds.max[axis]=Math.max(bounds.max[axis],all[i]);}
@@ -1256,20 +1362,20 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
 }
 const manifest=JSON.parse(fs.readFileSync(path.join(out,'signature-landmarks.json'),'utf8'));
 const helpers={add,box,prism,gableRoof,hip,window,clock,sign};
-const venueIds=new Set(['embassy-free-mind','the-movies']);
-const theaterIds=new Set(['felix-meritis','kleine-komedie','de-balie']);
+const venueIds=new Set(['embassy-free-mind']);
+const theaterIds=new Set(['felix-meritis','de-balie']);
 const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
-const amsterdamSchoolIds=new Set(['het-schip','scheepvaarthuis']);
-const retailCinemaIds=new Set(['rialto','kriterion','de-bijenkorf']);
+const amsterdamSchoolIds=new Set(['het-schip']);
+const retailCinemaIds=new Set(['rialto','kriterion']);
 const industrialTheaterIds=new Set(['gashouder']);
 const cinemaPalaceIds=new Set(['pathe-city']);
 const historicChurchIds=new Set(['oude-kerk','nieuwe-kerk']);
 const secondaryChurchIds=new Set(['buiksloterkerk','english-reformed-church']);
 const hallenHouseIds=new Set(['de-hallen','huis-bartolotti']);
-const historicMuseumIds=new Set(['hart-museum','amsterdam-museum']);
+const historicMuseumIds=new Set(['amsterdam-museum']);
 const plantageMuseumIds=new Set(['national-holocaust-museum','hollandsche-schouwburg']);
-const jewishQuarterIds=new Set(['jewish-museum','portuguese-synagogue']);
+const jewishQuarterIds=new Set(['jewish-museum']);
 const selectedIds = process.argv.flatMap((arg, index, args) => arg === '--only' ? (args[index + 1] ?? '').split(',').filter(Boolean) : arg.startsWith('--only=') ? arg.slice(7).split(',').filter(Boolean) : []);
 if (process.argv.includes('--help')) {
   console.log('Usage: build-manual-landmarks.ts [--only model-id[,model-id]] [--no-skip]');
@@ -1312,9 +1418,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(id==='centraal-station'){buildCentraalCuypers(helpers);buildCentraalComplex(helpers);}
   // Replaced 2026-11-14 (venues round 3): measured fronts and the cantilevered Bimhuis on the 3DBAG shell; music() is kept unused.
   else if(id==='muziekgebouw-bimhuis')buildMuziekgebouwBimhuis(0,0,helpers);
-  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24); hospital() keeps OLVG Oost.
+  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24).
   else if(id==='olvg-west')buildOlvgWest(0,0,helpers);
-  else if(id.startsWith('olvg-'))hospital(id);
+  else if(id==='olvg-oost')buildOlvgOost(0,0,helpers);
   else {
     const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;
     if(id==='radion')buildRadion(w,d,helpers);
@@ -1348,6 +1454,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='conservatorium-van-amsterdam')buildConservatoriumVanAmsterdam(w,d,helpers);
     else if(id==='toekomstmuziek')buildToekomstmuziek(w,d,helpers);
     else if(id==='waag')buildWaag(w,d,helpers);
+    else if(id==='oude-kerk')buildOudeKerk(w,d,helpers);
     else if(id==='scheepvaartmuseum')buildScheepvaartmuseum(w,d,helpers);
     else if(id==='odessa')buildOdessa(w,d,helpers);
     else if(id==='hotel-jakarta')buildHotelJakarta(w,d,helpers);
@@ -1447,7 +1554,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-kerk')buildNieuweKerk(w,d,helpers);
     else if(id==='concertgebouw')buildConcertgebouw(w,d,helpers);
     else if(id==='stadhuis')buildStadhuis(w,d,helpers);
-    else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(id,w,d,helpers);
+    else if(id==='kleine-komedie')buildKleineKomedie(helpers);
+    else if(id==='huis-marseille')buildHuisMarseille(helpers);
+    else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(helpers);
     else if(id==='faralda-crane-hotel')buildFaralda(w,d,helpers);
     else if(id==='canals-museum')buildCanalsMuseum(w,d,helpers);
     else if(id==='ing-house')buildIngHouse(w,d,helpers);
@@ -1468,6 +1577,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(theaterIds.has(id))buildTheaterLandmark(id,w,d,helpers);
     else if(houseMuseumIds.has(id))buildHouseMuseumLandmark(id,w,d,helpers);
     else if(civicIds.has(id))buildCivicLandmark(id,w,d,helpers);
+    else if(id==='scheepvaarthuis')buildScheepvaarthuis(helpers);
     else if(amsterdamSchoolIds.has(id))buildAmsterdamSchoolLandmark(id,w,d,helpers);
     else if(retailCinemaIds.has(id))buildRetailCinemaLandmark(id,w,d,helpers);
     else if(industrialTheaterIds.has(id))buildIndustrialTheaterLandmark(id,w,d,helpers);
@@ -1476,13 +1586,17 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(historicChurchIds.has(id))buildHistoricChurchLandmark(id,w,d,helpers);
     else if(secondaryChurchIds.has(id))buildSecondaryChurchLandmark(id,w,d,helpers);
     else if(hallenHouseIds.has(id))buildHallenHouseLandmark(id,w,d,helpers);
+    else if(id==='hart-museum')buildHartMuseum(helpers);
     else if(historicMuseumIds.has(id))buildHistoricMuseumLandmark(id,w,d,helpers);
     else if(plantageMuseumIds.has(id))buildPlantageMuseumLandmark(id,w,d,helpers);
+    else if(id==='portuguese-synagogue')buildPortugueseSynagogue(helpers);
     else if(jewishQuarterIds.has(id))buildJewishQuarterLandmark(id,w,d,helpers);
     else if(id==='begijnhofkapel')buildBegijnhofkapel(w,d,helpers);
     else if(id==='houten-huys')buildHoutenHuys(w,d,helpers);
     else if(id==='herepoort-bergpoort')buildHerepoort(w,d,helpers);
     else if(id==='royal-theater-carre')buildCarreLandmark(id,w,d,helpers);
+    else if(id==='adam-tower')buildAdamTower(w,d,helpers);
+    else if(id==='de-bijenkorf')buildBijenkorf(w,d,helpers);
     else if(id==='sint-nicolaas')buildSintNicolaas(w,d,helpers);
     else if(id==='eye-filmmuseum')buildEye(w,d,helpers);
     else if(id==='rijksmuseum')buildRijksmuseum(w,d,helpers);
@@ -1506,11 +1620,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['sloterdijk-station','hnk-sloterdijk'].includes(id))buildSloterdijkLandmark(id,w,d,helpers);
     else if(['machinegebouw','de-wester'].includes(id))buildWestergasHall(id,w,d,helpers);
     else if(id==='amstel-hotel')buildAmstelHotel(id,w,d,helpers);
-    else if(['zuiveringshal-west','amsterdam-in-motion','de-krakeling'].includes(id))buildZuiveringshallen(id,w,d,helpers);
+    else if(id==='de-krakeling')buildDeKrakeling(helpers);
+    else if(['zuiveringshal-west','amsterdam-in-motion'].includes(id))buildZuiveringshallen(id,w,d,helpers);
     else if(['sexmuseum-venustempel','oude-lutherse-kerk'].includes(id))buildPendingVenueLandmark(id,w,d,helpers);
     else if(['kattenkabinet','pianola-museum'].includes(id))buildSmallMuseumLandmark(id,w,d,helpers);
     else if(id==='sint-jorishof')buildSintJorishof(w,d,helpers);
-    else if(['walloon-church','schreierstoren','huize-lydia'].includes(id))buildHistoricCivicLandmark(id,w,d,helpers);
+    else if(id==='schreierstoren')buildSchreierstoren(helpers);
+    else if(id==='walloon-church')buildWalloonChurch(w,d,helpers);
     else if(id==='amsterdam-dungeon')buildDungeonLandmark(id,w,d,helpers);
     else if(id==='madame-tussauds')buildTussaudsLandmark(id,w,d,helpers);
     else if(['hash-marihuana-hemp-museum','hemp-gallery'].includes(id))buildHashHempLandmark(id,w,d,helpers);
@@ -1523,13 +1639,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['ot301','cavia','orgelpark'].includes(id))buildCommunityMusicLandmark(id,w,d,helpers);
     else if(id==='de-dokwerker')buildDokwerker(w,d,helpers);
     else if(id==='homomonument')buildMemorialLandmark(id,w,d,helpers);
-    else if(id==='micropia-ledenlokalen'||id==='artis-entrance')buildArtisEntryLandmark(id,w,d,helpers);
+    else if(id==='artis-entrance')buildArtisEntryLandmark(id,w,d,helpers);
     else if(id==='hortus-greenhouses')buildHortusLandmark(id,w,d,helpers);
     else if(id==='arcam')buildArcam(w,d,helpers);
     else if(id==='agnietenkapel')buildAgnietenkapel(w,d,helpers);
     else if(['athenaeum','scheltema','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
     else if(['willet-holthuysen','amsterdam-pipe-museum'].includes(id))buildCanalCollectionLandmark(id,w,d,helpers);
-    else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
+    else if(id==='artis-library')buildArtisLibrary(helpers);
+    else if(id==='groote-museum')buildArtisHeritageLandmark(id,w,d,helpers);
     else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);
     else if(id==='vredeskerk')buildNeoChurchLandmark(id,w,d,helpers);
     else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
@@ -1538,9 +1655,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
     else if(id==='wg-pesthuislaan-2-88')buildWgPesthuislaan288(w,d,helpers);
     else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
-    else if(['wereldmuseum-amsterdam','dutch-resistance-museum','allard-pierson'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
+    else if(['wereldmuseum-amsterdam','dutch-resistance-museum'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
-    else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
+    else if(['foam','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
     else if(id==='rem-eiland')buildRemEiland(w,d,helpers);
     else if(id==='midwest')buildMidwest(w,d,helpers);
     else if(id==='de-gooyer')buildDeGooyer(w,d,helpers);
@@ -1861,9 +1978,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='admiraliteitslijnbaan')buildAdmiraliteitslijnbaan(helpers);
     else if(id==='the-curve')buildTheCurve(helpers);
     else if(id==='hillehuis')buildHillehuis(helpers);
+    else if(id==='movenpick-hotel')buildMovenpickHotel(helpers);
     else if(id==='carrousel-casino')buildCarrouselCasino(helpers);
     else if(id==='de-papegaai')buildDePapegaai(helpers);
     else if(id==='paradiso')buildParadiso(helpers);
+    else if(id==='allard-pierson')buildAllardPierson(helpers);
+    else if(id==='melkweg')buildMelkweg(helpers);
+    else if(id==='huize-lydia')buildHuizeLydia(helpers);
+    else if(id==='micropia-ledenlokalen')buildMicropiaLedenlokalen(helpers);
     else if(id==='stadsschouwburg')buildStadsschouwburg(helpers);
     else if(id==='hugo-de-vries-laboratorium')buildHugoDeVriesLaboratorium(helpers);
     else if(id==='raadhuis-nieuwer-amstel')buildRaadhuisNieuwerAmstel(w,d,helpers);
@@ -2090,6 +2212,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-spiegelstraat-2-18')buildNieuweSpiegelstraat218(w,d,helpers);
     else if(id==='herengracht-458-460')buildHerengracht458460(w,d,helpers);
     else if(id==='keizersgracht-529-537')buildKeizersgracht529537(w,d,helpers);
+    else if(id==='prinseneiland-workshops')buildPrinseneilandWorkshops(w,d,helpers);
     else if(id==='prinsengracht-318-332')buildPrinsengracht318332(w,d,helpers);
     else if(id==='prinsengracht-791-807')buildPrinsengracht791807(w,d,helpers);
     else if(id==='herengracht-155-165')buildHerengracht155165(w,d,helpers);
@@ -2238,7 +2361,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='sarphati-villa-singel-4')buildSarphatiVillaSingel4(helpers);
     else if(id==='sarphati-villa-singel-5')buildSarphatiVillaSingel5(helpers);
     else if(id==='sarphati-nescio')buildSarphatiNescio(helpers);
-    else if(id==='sarphati-pillen')buildSarphatiPillen(helpers);
     else if(id==='sarphati-toren')buildSarphatiToren(helpers);
     else if(id==='sarphati-hoek')buildSarphatiHoek(helpers);
     else if(id==='sarphati-roeterhoek')buildSarphatiRoeterhoek(helpers);
@@ -2265,7 +2387,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='plein-herengracht')buildPleinHerengracht(helpers);
     else if(id==='plein-hendrikkade')buildPleinHendrikkade(helpers);
     else if(id==='hotel-nieuwezijds')buildHotelNieuwezijds(helpers);
-    else if(id==='houttuinen-gevelrij')buildHouttuinenGevelrij(helpers);
     else if(id==='modern-waterlooplein')buildModernWaterlooplein(helpers);
     else if(id==='modern-hoogte-kadijk')buildModernHoogteKadijk(helpers);
     else if(id==='modern-weesperstraat-105')buildModernWeesperstraat105(helpers);
@@ -2282,7 +2403,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='modern-wibautstraat-198')buildModernWibautstraat198(helpers);
     else if(id==='modern-geuzenkade')buildModernGeuzenkade(helpers);
     else if(id==='modern-nassauplein')buildModernNassauplein(helpers);
-    else if(id==='modern-haarlemmerplein-bank')buildModernHaarlemmerpleinBank(helpers);
     else if(id==='modern-singel-munt')buildModernSingelMunt(helpers);
     else if(id==='modern-amstel-344')buildModernAmstel344(helpers);
     else if(id==='modern-sarphatistraat-1')buildModernSarphatistraat1(helpers);
@@ -2302,7 +2422,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='modern-middenlaan-4')buildModernMiddenlaan4(helpers);
     else if(id==='modern-vijzelgracht-51')buildModernVijzelgracht51(helpers);
     else if(id==='modern-wibautstraat-31')buildModernWibautstraat31(helpers);
-    else if(id==='modern-nassaukade')buildModernNassaukade(helpers);
     else if(id==='modern-herengracht-205')buildModernHerengracht205(helpers);
     else if(id==='modern-hogendorp')buildModernHogendorp(helpers);
     else if(id==='modern-wibautstraat-12')buildModernWibautstraat12(helpers);
@@ -2315,7 +2434,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='modern-huygensstraat')buildModernHuygensstraat(helpers);
     else if(id==='modern-bolstraat-146')buildModernBolstraat146(helpers);
     else if(id==='modern-bolstraat-131')buildModernBolstraat131(helpers);
-    else if(id==='modern-spaarndammerstraat')buildModernSpaarndammerstraat(helpers);
     else if(id==='modern-bloemstraat-3')buildModernBloemstraat3(helpers);
     else if(id==='modern-herengracht-537')buildModernHerengracht537(helpers);
     else if(id==='modern-bernhardplein')buildModernBernhardplein(helpers);
@@ -2348,10 +2466,85 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='haarlemmerdijk-6-14')buildHaarlemmerdijk614(w,d,helpers);
     else if(id==='haarlemmerdijk-22-30')buildHaarlemmerdijk2230(w,d,helpers);
     else if(id==='haarlemmerdijk-21-29')buildHaarlemmerdijk2129(w,d,helpers);
+    else if(id==='haarlemmerdijk-35-39')buildHaarlemmerdijk3539(w,d,helpers);
+    else if(id==='haarlemmerdijk-52-58')buildHaarlemmerdijk5258(w,d,helpers);
+    else if(id==='haarlemmerdijk-40-48')buildHaarlemmerdijk4048(w,d,helpers);
+    else if(id==='haarlemmerdijk-55-61')buildHaarlemmerdijk5561(w,d,helpers);
+    else if(id==='haarlemmerdijk-63-65')buildHaarlemmerdijk6365(w,d,helpers);
+    else if(id==='haarlemmerdijk-64-78')buildHaarlemmerdijk6478(w,d,helpers);
+    else if(id==='haarlemmerdijk-13-19')buildHaarlemmerdijk1319(w,d,helpers);
+    else if(id==='haarlemmerdijk-90-102')buildHaarlemmerdijk90102(w,d,helpers);
+    else if(id==='haarlemmerdijk-32-36')buildHaarlemmerdijk3236(w,d,helpers);
+    else if(id==='haarlemmerdijk-80-86')buildHaarlemmerdijk8086(w,d,helpers);
+    else if(id==='haarlemmerdijk-115-121')buildHaarlemmerdijk115121(w,d,helpers);
+    else if(id==='haarlemmerdijk-104-118')buildHaarlemmerdijk104118(w,d,helpers);
+    else if(id==='haarlemmerdijk-125-131')buildHaarlemmerdijk125131(w,d,helpers);
+    else if(id==='haarlemmerdijk-124-128')buildHaarlemmerdijk124128(w,d,helpers);
+    else if(id==='haarlemmerdijk-120-122')buildHaarlemmerdijk120122(w,d,helpers);
+    else if(id==='haarlemmerdijk-132-134')buildHaarlemmerdijk132134(w,d,helpers);
+    else if(id==='haarlemmerdijk-135')buildHaarlemmerdijk135(w,d,helpers);
+    else if(id==='haarlemmerdijk-136-142')buildHaarlemmerdijk136142(w,d,helpers);
+    else if(id==='haarlemmerdijk-144-150')buildHaarlemmerdijk144150(w,d,helpers);
+    else if(id==='haarlemmerdijk-152-162')buildHaarlemmerdijk152162(w,d,helpers);
+    else if(id==='haarlemmerdijk-172-180')buildHaarlemmerdijk172180(w,d,helpers);
+    else if(id==='haarlemmerdijk-186-188')buildHaarlemmerdijk186188(w,d,helpers);
+    else if(id==='haarlemmerplein-2')buildHaarlemmerplein2(w,d,helpers);
+    else if(id==='haarlemmerdijk-164-168')buildHaarlemmerdijk164168(w,d,helpers);
+    else if(id==='haarlemmerdijk-147-155')buildHaarlemmerdijk147155(w,d,helpers);
+    else if(id==='haarlemmerdijk-163-175')buildHaarlemmerdijk163175(w,d,helpers);
+    else if(id==='haarlemmerdijk-139')buildHaarlemmerdijk139(w,d,helpers);
+    else if(id==='haarlemmerdijk-145')buildHaarlemmerdijk145(w,d,helpers);
+    else if(id==='nieuwe-hoogstraat-4-8')buildNieuweHoogstraat48(w,d,helpers);
+    else if(id==='nieuwe-hoogstraat-22-26')buildNieuweHoogstraat2226(w,d,helpers);
+    else if(id==='haarlemmerstraat-57-59')buildHaarlemmerstraat5759(w,d,helpers);
+    else if(id==='haarlemmerstraat-69-71')buildHaarlemmerstraat6971(w,d,helpers);
+    else if(id==='haarlemmerstraat-131-139')buildHaarlemmerstraat131139(w,d,helpers);
+    else if(id==='haarlemmerdijk-18')buildHaarlemmerdijk18(w,d,helpers);
+    else if(id==='haarlemmerdijk-43')buildHaarlemmerdijk43(w,d,helpers);
+    else if(id==='haarlemmerdijk-49-53')buildHaarlemmerdijk4953(w,d,helpers);
+    else if(id==='haarlemmerdijk-93')buildHaarlemmerdijk93(w,d,helpers);
+    else if(id==='oudezijds-voorburgwal-181')buildOudezijdsVoorburgwal181(w,d,helpers);
+    else if(id==='dam-15')buildDam15(w,d,helpers);
+    else if(id==='the-movies')buildTheMovies(w,d,helpers);
+    else if(id==='binnenkant-43-50')buildBinnenkant4350(w,d,helpers);
+    else if(id==='kalkmarkt-7-13')buildKalkmarkt713(w,d,helpers);
+    else if(id==='kalkmarkt-1-6')buildKalkmarkt16(w,d,helpers);
+    else if(id==='prins-hendrikkade-153-156')buildPrinsHendrikkade153156(w,d,helpers);
+    else if(id==='oude-waal-17-21')buildOudeWaal1721(w,d,helpers);
+    else if(id==='oude-waal-13-16')buildOudeWaal1316(w,d,helpers);
+    else if(id==='oude-waal-2-12')buildOudeWaal212(w,d,helpers);
+    else if(id==='oude-waal-34-43')buildOudeWaal3443(w,d,helpers);
+    else if(id==='oude-waal-24-33')buildOudeWaal2433(w,d,helpers);
+    else if(id==='rapenburg-1-19')buildRapenburg119(w,d,helpers);
+    else if(id==='rapenburg-21-39')buildRapenburg2139(w,d,helpers);
+    else if(id==='brouwersgracht-104-120')buildBrouwersgracht104120(w,d,helpers);
+    else if(id==='brouwersgracht-88-98')buildBrouwersgracht8898(w,d,helpers);
+    else if(id==='brouwersgracht-82-86')buildBrouwersgracht8286(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);
     else if(id==='geldersekade-3-55')buildGeldersekade355(w,d,helpers);
+    else if(id==='singel-480-500')buildSingel480500(w,d,helpers);
+    else if(id==='keizersgracht-486-506')buildKeizersgracht486506(w,d,helpers);
+    else if(id==='singel-387-401')buildSingel387401(w,d,helpers);
+    else if(id==='singel-381-385')buildSingel381385(w,d,helpers);
+    else if(id==='prinsengracht-186-192')buildPrinsengracht186192(w,d,helpers);
+    else if(id==='keizersgracht-464-484')buildKeizersgracht464484(w,d,helpers);
+    else if(id==='prinsengracht-533-551')buildPrinsengracht533551(w,d,helpers);
+    else if(id==='prinsengracht-555')buildPrinsengracht555(w,d,helpers);
+    else if(id==='prinsengracht-571-573')buildPrinsengracht571573(w,d,helpers);
+    else if(id==='keizersgracht-431-453')buildKeizersgracht431453(w,d,helpers);
+    else if(id==='herengracht-441-453')buildHerengracht441453(w,d,helpers);
+    else if(id==='prinsengracht-375-411')buildPrinsengracht375411(w,d,helpers);
+    else if(id==='prinsengracht-525-531')buildPrinsengracht525531(w,d,helpers);
+    else if(id==='prinsengracht-505-509')buildPrinsengracht505509(w,d,helpers);
+    else if(id==='prinsengracht-499')buildPrinsengracht499(w,d,helpers);
+    else if(id==='prinsengracht-646-652-vijzelgracht-1-7')buildPrinsengracht646652Vijzelgracht17(w,d,helpers);
+    else if(id==='prinsengracht-336-350')buildPrinsengracht336350(w,d,helpers);
+    else if(id==='keizersgracht-574-590')buildKeizersgracht574590(w,d,helpers);
+    else if(id==='prinsengracht-230-246')buildPrinsengracht230246(w,d,helpers);
+    else if(id==='keizersgracht-514-524')buildKeizersgracht514524(w,d,helpers);
+    else if(id==='keizersgracht-160-172')buildKeizersgracht160172(w,d,helpers);
     else if(id==='kromme-waal-9-38')buildKrommeWaal938(w,d,helpers);
     else if(id==='binnen-bantammerstraat-3-27')buildBinnenBantammerstraat327(w,d,helpers);
     else if(id==='geldersekade-75-83')buildGeldersekade7583(w,d,helpers);
@@ -2421,6 +2614,33 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='da-costakade-49')buildDaCostakade49(w,d,helpers);
     else if(id==='westereindflat')buildWestereindflat(helpers);
     else if(id==='de-opgang')buildDeOpgang(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='sarphatistraat-141')buildSarphatistraat141(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='hugo-de-groot-68')buildHugoDeGroot68(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='zeeburgerpad-94')buildZeeburgerpad94(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='spaarndammerdijk-3')buildSpaarndammerdijk3(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='overtoom-2')buildOvertoom2(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='overtoom-120')buildOvertoom120(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bilderdijkstraat-37')buildBilderdijkstraat37(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='willem-de-zwijgerlaan-17')buildWillemDeZwijgerlaan17(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bos-en-lommerplein-1')buildBosEnLommerplein1(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='gerrit-van-der-veenstraat-57')buildGerritVanDerVeenstraat57(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='wolvenstraat-32')buildWolvenstraat32(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='weteringschans-113')buildWeteringschans113(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='haarlemmerdijk-1')buildHaarlemmerdijk1(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bilderdijkstraat-91')buildBilderdijkstraat91(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='funenpark-427')buildFunenpark427(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='van-bleiswijkstraat-10')buildVanBleiswijkstraat10(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='molukkenstraat-190')buildMolukkenstraat190(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='draaierweg-9')buildDraaierweg9(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='soerabajastraat-4')buildSoerabajastraat4(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='nobelweg-27')buildNobelweg27(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bos-en-lommerweg-357')buildBosEnLommerweg357(helpers);
+    else if(id==='bos-en-lommerweg-369')buildBosEnLommerweg369(helpers);
+    else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='haarlemmerstraat-165')buildHaarlemmerstraat165(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='weteringschans-165')buildWeteringschans165(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(isIconicHouseboat(id))buildIconicHouseboat(id,w,d,helpers);
     else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
     else if(id==='pollux')buildPollux(w,d,helpers);
@@ -2445,7 +2665,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
   if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
-  if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.
 {

@@ -86,24 +86,6 @@ export function buildModernNassauplein(tools: BuildingTools) {
   { const e = side(b, s, [41.4, 7.62], [41.4, 17.8]), h = side(b, s, [-2, 18.8], [-2, 7.62]); for (const y of low.slice(1)) { balcony(b, e.F, 2.9, 2.3, 1.1, y - 0.64, {o0: -0.4, slab: 'concrete', slabT: 0.2, railH: 0.95, rail: 'greyBrick', rLeft: 0.8, rRight: 0.8, steps: 4}); balcony(b, h.F, 1.5, 2.9, 1.1, y - 0.64, {o0: -0.4, slab: 'concrete', slabT: 0.2, railH: 0.95, rail: 'greyBrick'}); } slab(b, e.F.f, 1.4, -0.4, 2.6, 2.3, 0.08, 'blue', -0.02); slab(b, e.F.f, 7.75, -0.4, 4.7, 2.3, 0.08, 'blue', -0.02); }
 }
 
-export function buildModernHaarlemmerpleinBank(tools: BuildingTools) {
-  const b = up(tools, 0.75, 0), s = lineAt(b, [-3226.315, 2018.886])([-3236.0, 2016.4], [-3225.1, 2006.4]), F = s.F, H = 12.35, W = side(b, s, [-3.1, 12], [-3.1, 0.35]);
-  // glass and grey below, a brick band, then two rows of windows between concrete edges
-  s.body([[-3.1, 0.35], [11.55, 0.02], [11.55, 11.95], [-3.1, 12]], 5.0, H, 'brick', {0: [span(0.35, 2.95, 7.0, 1.85, {...pale, cols: 2}), span(3.2, 6.3, 7.0, 1.85, {...pale, cols: 2}), span(6.6, 9.7, 7.0, 1.85, {...pale, cols: 2}), span(10.75, 14.4, 7.0, 1.85, {...pale, cols: 3}), span(0.35, 2.75, 10.0, 1.7, {...pale, cols: 2}), span(3.2, 5.3, 10.0, 1.7, {...pale, cols: 2}), span(12.75, 14.4, 10.0, 1.7, {...pale, cols: 1})], 3: [span(0.35, 1.7, 6.6, 1.9, pale), span(2.5, 5.4, 6.6, 1.9, {...pale, cols: 2}), span(0.35, 1.7, 10.0, 1.7, pale), span(2.5, 5.4, 10.0, 1.7, {...pale, cols: 2})]});
-  s.body([[-2.9, 0.9], [11.55, 0.6], [11.55, 11.8], [-2.9, 11.8]], -9, 5.02, 'greyBrick', {0: [span(0.4, 3.0, 1.3, 3.4, {...dark, cols: 2, shop: true}), span(3.2, 6.2, 1.3, 3.4, {...dark, cols: 2, shop: true}), span(6.4, 9.4, 1.3, 3.4, {...dark, cols: 2, shop: true})], 3: [span(1.9, 5.3, 1.5, 3.1, {...dark, cols: 2, shop: true}), span(5.5, 9.0, 1.5, 3.1, {...dark, cols: 2, shop: true})]});
-  s.body(s.box(6.75, 7.45, -0.06, 0.8), -9, 9.0, 'concrete'); s.body(s.box(-3.05, -2.4, 0.4, 1.1), -9, 5.02, 'concrete'); s.body(s.box(7.4, 11.5, 0.12, 0.8), -9, 5.02, 'sandstone'); for (const t of [8.75, 9.75, 10.7]) { slab(b, F.f, t, 1.75, 0.62, 0.95, 0.07, 'stone', -0.14); slab(b, F.f, t, 2.0, 0.36, 0.3, 0.05, 'blue', -0.07); }
-  const edge = (l: Line, t0: number, t1: number, y: number, h: number, d: number) => slab(b, l.F.f, (t0 + t1) / 2, y, t1 - t0, h, d, 'concrete', -0.36);
-  for (const [y, h, d] of [[5.95, 0.9, 0.44], [8.92, 0.34, 0.6], [11.85, 0.62, 0.6]] as const) { edge(s, -3.0, y > 11 ? 2.4 : 11.5, y, h, d); if (y > 11) edge(s, 10.1, 11.5, y, h, d); edge(W, 0.05, 5.6, y, h, d); }
-  // three pointed brick bays, each with one glazed side and white boards along its edges
-  for (const [p, c, q] of [[2.5, 3.85, 5.05], [5.1, 6.2, 7.25], [7.85, 8.95, 10.0]] as const) {
-    s.body([[p, 0.15], [c, -1.2], [q, 0.15]], 8.95, 12.2, 'brick', {1: [span(0.3, 1.45, 9.5, 2.3, pale)]});
-    for (const y of [8.85, 12.15]) s.body([[p - 0.1, 0.2], [c, -1.32], [q + 0.1, 0.2]], y, y + 0.24, 'stone', {}, 'stone');
-  }
-  // the brick stack at the right and the curved wall at the left end
-  s.body(s.box(11.58, 13.7, -0.25, 6), -9, 13.75, 'brick'); s.body([[13.72, 0.3], [14.8, 0.3], [14.9, 11.85], [11.6, 11.9], [11.6, 6.05], [13.72, 6.05]], -9, 12.3, 'brick', {1: yard(11, [6.8, 9.8])});
-  W.body(W.box(5.65, 9.2, -0.2, 1.2), 4.95, 13.4, 'brick'); W.body(W.box(9.25, 11.6, -0.2, 0.28), 4.95, H - 0.05, 'brick'); W.body(W.box(9.25, 11.6, -0.2, 2.2), H - 0.07, 14.2, 'brick'); s.body(s.box(11.05, 14.88, 11.92, 17.3), -9, 5.7, 'greyBrick', {1: yard(5.2, [2.2])});
-}
-
 export function buildModernSingelMunt(tools: BuildingTools) {
   const b = up(tools, -0.45, 0), L = lineAt(b, [-2688.248, 107.943]), s = L([-2723.2, 98.0], [-2686.6, 96.8]), F = s.F, D = 9;
   const win = (t: number, y: number, h = 1.35, w = 1.75): Light => span(t, t + w, y, h, {...pale, cols: 2}), top = [[12.35, 1], [14.15, 1], [16.7, 0], [19.0, 0], [21.4, 1], [23.9, 1], [26.1, 0], [28.35, 0], [30.7, 1], [33.0, 1]] as const;

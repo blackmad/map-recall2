@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-230-246",
+ "pand": "0363100012173974",
+ "brief": "scripts/landmarks/prinsengracht-230-246-brief.md",
+ "signature": [
+  "p242-gable",
+  "p242-front",
+  "p236-gable",
+  "p246-parapet",
+  "p230-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 38.4,
+   "centre": [
+    4.882588,
+    52.3722985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01061",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p246-parapet",
+     "kind": "crest",
+     "where": "246: stepped brick parapet with stone caps",
+     "approxSizeM": [
+      6.8,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0011_000072",
+     "how": "slabs"
+    },
+    {
+     "id": "p246-balconies",
+     "kind": "other",
+     "where": "246: three iron balconies up the middle",
+     "approxSizeM": [
+      1.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0011_000072",
+     "how": "cantedBalcony"
+    },
+    {
+     "id": "p242-gable",
+     "kind": "crest",
+     "where": "242: black swept gable with a crest",
+     "approxSizeM": [
+      5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000264",
+     "how": "stepGable, sweptEdge, crest"
+    },
+    {
+     "id": "p242-statues",
+     "kind": "sculpture",
+     "where": "242: seated figures on the gable's shoulders",
+     "approxSizeM": [
+      0.8,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000264",
+     "how": "vases on pedestals of the same size"
+    },
+    {
+     "id": "p242-front",
+     "kind": "other",
+     "where": "242: white wooden shop front of two storeys, five bays",
+     "approxSizeM": [
+      6.5,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000264",
+     "how": "slabs, longBand"
+    },
+    {
+     "id": "p238-dormer",
+     "kind": "crest",
+     "where": "238-240: white swept dormer in red tiles, bracketed lijst",
+     "approxSizeM": [
+      2.4,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000265",
+     "how": "slab, polys, lijst consoles"
+    },
+    {
+     "id": "p236-gable",
+     "kind": "crest",
+     "where": "236: orange-brown bell gable",
+     "approxSizeM": [
+      5.4,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000594",
+     "how": "stepGable, sweptEdge"
+    },
+    {
+     "id": "p236-shop",
+     "kind": "other",
+     "where": "236: cast-iron shop front",
+     "approxSizeM": [
+      6,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0011_000072",
+     "how": "puiPosts, longBand"
+    },
+    {
+     "id": "p234-terrace",
+     "kind": "other",
+     "where": "234: terrace cut out of the top storey",
+     "approxSizeM": [
+      3,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002989_pano_0011_000072",
+     "how": "dark opening with a sill"
+    },
+    {
+     "id": "p232-gable",
+     "kind": "crest",
+     "where": "232: flat-topped gable with small steps",
+     "approxSizeM": [
+      6.1,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002996_pano_0011_000054",
+     "how": "stepGable"
+    },
+    {
+     "id": "p230-bay",
+     "kind": "other",
+     "where": "230: canted bay of two storeys under a balcony",
+     "approxSizeM": [
+      3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000267",
+     "how": "cantedBayOn, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-244",
+   "bearing": 244,
+   "lengthM": 23.4,
+   "centre": [
+    4.8823035,
+    52.3721705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w03-338",
+   "bearing": 338,
+   "lengthM": 4.1,
+   "centre": [
+    4.8823465,
+    52.372308
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

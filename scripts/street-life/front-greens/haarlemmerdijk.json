@@ -1,0 +1,70 @@
+{"street": "Haarlemmerdijk", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_06-23-16_00286", "at": [4.884909, 52.3839726], "items": [
+  [215,"pot-tree",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00283", "at": [4.8850784, 52.3838864], "items": [
+  [4,"pot-bamboo"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00278", "at": [4.8853511, 52.3837361], "items": [
+  [201,"climber-up",{"scale":1.2}],
+  [232,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00276", "at": [4.8854571, 52.3836743], "items": [
+  [30,"pot-bamboo",{"scale":1.2}],
+  [42,"pot-flowers"],
+  [77,"grass-plume",{"scale":0.9}],
+  [220,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00274", "at": [4.8855586, 52.3836097], "items": [
+  [10,"climber-up",{"scale":1.1}],
+  [76,"climber-up",{"scale":1.1}],
+  [193,"climber-up",{"scale":0.9}],
+  [219,"climber-up"],
+  [250,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00271", "at": [4.885722, 52.3835192], "items": [
+  [199,"climber-up",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00269", "at": [4.8858302, 52.3834584], "items": [
+  [4,"pot-flowers",{"scale":0.9}],
+  [8,"pot-tree",{"scale":0.8}],
+  [24,"grass-plume",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00266", "at": [4.8859922, 52.3833672], "items": [
+  [265,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00185", "at": [4.88644, 52.3831141], "items": [
+  [8,"climber-up",{"scale":1.2}],
+  [183,"pot-conifer",{"scale":0.9}],
+  [211,"pot-tree",{"scale":0.8}],
+  [253,"pot-tree",{"scale":0.8}],
+  [261,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00169", "at": [4.887305, 52.3826277], "items": [
+  [206,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00166", "at": [4.8874629, 52.3825341], "items": [
+  [13,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00695", "at": [4.8876095, 52.3824538], "items": [
+  [207,"bench"],
+  [222,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00691", "at": [4.8878301, 52.3823352], "items": [
+  [17,"bench"],
+  [57,"pot-bamboo",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00688", "at": [4.8879918, 52.3822438], "items": [
+  [18,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00684", "at": [4.8882093, 52.3821227], "items": [
+  [195,"bench"],
+  [213,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_06-23-16_00675", "at": [4.8886954, 52.3818486], "items": [
+  [34,"climber"],
+  [211,"pot-conifer",{"scale":0.9}],
+  [221,"pot-conifer",{"scale":0.9}],
+  [227,"bench"]
+ ]}
+]}

@@ -1,0 +1,405 @@
+{
+ "schemaVersion": 1,
+ "id": "wolvenstraat-32",
+ "pand": "0363100012169023",
+ "brief": "scripts/landmarks/wolvenstraat-32-brief.md",
+ "signature": [
+  "gable",
+  "tiles",
+  "crest",
+  "double-stoop",
+  "jumbo"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 11.42,
+   "centre": [
+    4.88512,
+    52.37097
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002361_pano_0006_000055",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "double pointed gable with two windows, flush with the wall",
+     "approxSizeM": [
+      4.35,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000055",
+     "how": "first()"
+    },
+    {
+     "id": "star",
+     "kind": "window-shape",
+     "where": "star-shaped window in the roof",
+     "approxSizeM": [
+      1.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000055",
+     "how": "first()"
+    },
+    {
+     "id": "tall-windows",
+     "kind": "window-shape",
+     "where": "five tall windows a floor",
+     "approxSizeM": [
+      1.66,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000055",
+     "how": "first()"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "low wide opening at the pavement",
+     "approxSizeM": [
+      3.5,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000055",
+     "how": "first()"
+    },
+    {
+     "id": "stoop",
+     "kind": "other",
+     "where": "steps to the door at the south end",
+     "approxSizeM": [
+      2.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000055",
+     "how": "stoop()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 17.5,
+   "centre": [
+    4.8851,
+    52.37084
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002361_pano_0006_000051",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "tiles",
+     "kind": "other",
+     "where": "red tiled roof behind a white cornice",
+     "approxSizeM": [
+      17.5,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000051",
+     "how": "second()"
+    },
+    {
+     "id": "arched",
+     "kind": "window-shape",
+     "where": "five arched roof windows, the middle one wider",
+     "approxSizeM": [
+      1.45,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000051",
+     "how": "dormer()"
+    },
+    {
+     "id": "sevens",
+     "kind": "window-shape",
+     "where": "seven windows a floor in three narrow panes",
+     "approxSizeM": [
+      1.5,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000051",
+     "how": "second()"
+    },
+    {
+     "id": "doorcase",
+     "kind": "other",
+     "where": "stone door case with two lamps and low steps",
+     "approxSizeM": [
+      3.06,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000051",
+     "how": "second()"
+    },
+    {
+     "id": "flagpole",
+     "kind": "other",
+     "where": "flagpole over the door",
+     "approxSizeM": [
+      1,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000051",
+     "how": "second()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-274",
+   "bearing": 274,
+   "lengthM": 17.35,
+   "centre": [
+    4.88508,
+    52.37068
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002361_pano_0006_000047",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "crest",
+     "kind": "other",
+     "where": "white door piece running up to a gilded crest",
+     "approxSizeM": [
+      2.1,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000047",
+     "how": "third()"
+    },
+    {
+     "id": "double-stoop",
+     "kind": "other",
+     "where": "stoop with a flight of steps to both sides",
+     "approxSizeM": [
+      7,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000047",
+     "how": "stoop()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep white cornice",
+     "approxSizeM": [
+      17.35,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000047",
+     "how": "third()"
+    },
+    {
+     "id": "crowned",
+     "kind": "window-shape",
+     "where": "three crowned roof windows",
+     "approxSizeM": [
+      1.75,
+      1.75
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000047",
+     "how": "dormer()"
+    },
+    {
+     "id": "ovals",
+     "kind": "window-shape",
+     "where": "small oval roof windows",
+     "approxSizeM": [
+      0.75,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000047",
+     "how": "third()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-274",
+   "bearing": 274,
+   "lengthM": 25.03,
+   "centre": [
+    4.88506,
+    52.37049
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002361_pano_0006_000043",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stoop-2",
+     "kind": "other",
+     "where": "stoop with a flight of steps to both sides, green door",
+     "approxSizeM": [
+      8,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000043",
+     "how": "stoop()"
+    },
+    {
+     "id": "triple",
+     "kind": "window-shape",
+     "where": "windows with a wide middle and two narrow side panes",
+     "approxSizeM": [
+      1.4,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000043",
+     "how": "fourth()"
+    },
+    {
+     "id": "hip",
+     "kind": "other",
+     "where": "hipped dark roof with pedimented roof windows",
+     "approxSizeM": [
+      25,
+      3.65
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000043",
+     "how": "fourth()"
+    },
+    {
+     "id": "relief",
+     "kind": "other",
+     "where": "small stone relief over the door",
+     "approxSizeM": [
+      1.35,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0006_000043",
+     "how": "fourth(), as plain blocks"
+    },
+    {
+     "id": "yellow-box",
+     "kind": "lettering",
+     "where": "yellow Jumbo box on the corner",
+     "approxSizeM": [
+      0.9,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_02032",
+     "how": "fourth()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-184",
+   "bearing": 184,
+   "lengthM": 31.34,
+   "centre": [
+    4.88528,
+    52.37037
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250109_1300_Track06_Sphere_00041",
+   "capturedAt": "2025-01-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "jumbo",
+     "kind": "lettering",
+     "where": "yellow JUMBO letters over the door",
+     "approxSizeM": [
+      2.5,
+      0.46
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track06_Sphere_00041",
+     "how": "storeSign()"
+    },
+    {
+     "id": "steel",
+     "kind": "other",
+     "where": "two wide steel framed shopfronts",
+     "approxSizeM": [
+      3.85,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track06_Sphere_00041",
+     "how": "fourth()"
+    },
+    {
+     "id": "stone-strips",
+     "kind": "other",
+     "where": "narrow grey stone fronts with small square holes under the edge",
+     "approxSizeM": [
+      3.4,
+      12.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track06_Sphere_00041",
+     "how": "lane()"
+    },
+    {
+     "id": "low",
+     "kind": "other",
+     "where": "two lower brick fronts, one wide roof window each",
+     "approxSizeM": [
+      5.8,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track06_Sphere_00041",
+     "how": "lane()"
+    },
+    {
+     "id": "plates",
+     "kind": "lettering",
+     "where": "street and house number plates",
+     "approxSizeM": [
+      1,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track06_Sphere_00041",
+     "how": "lane(), blank"
+    },
+    {
+     "id": "goods",
+     "kind": "other",
+     "where": "crates, bikes and rubbish on the street",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_04-42-37_02032",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  }
+ ]
+}

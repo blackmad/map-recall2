@@ -20,6 +20,8 @@ const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slic
 const READINGS = 'scripts/look/prewar-front-readings.json';
 /** Rows of one year stand shoulder to shoulder; a street of 1890 changes builder every few houses. */
 const SAME = { m: 25, heightM: 1.5 };
+/** How far a read house speaks for an unread one, a year of age counting as 2 m. */
+const NEAREST_M = 100;
 
 const covers = JSON.parse(fs.readFileSync('public/canal-drive/models/covers.json', 'utf8')) as { models: Record<string, { p: string[] }>; buildingTypes: string[] };
 /** A hand-made model or a building type draws its own front. */
@@ -64,6 +66,19 @@ if (process.argv.includes('--publish')) {
     const wall = readings[h.id][0], one = h.year >= 1906;
     for (const n of one || wall === 'B' || wall === 'R' ? row : [h]) if (n === h || !readings[n.id]) add(one ? `${wall}${Number(h.id.slice(-6)) % 8}` : wall, n.id);
   }
+  // A row nobody could read takes the family of the nearest read house of about its age: right for 66 % of 4,327 read
+  // houses tried that way, where the draw by chance was right for 70 of 212 others (2026-12-23). Never its bays or balconies.
+  const read = all.filter(h => /^[BRYD]/.test(readings[h.id] ?? ''));
+  let near = 0;
+  for (const row of groups) {
+    if (row.some(h => /^[BRYDP]/.test(readings[h.id] ?? ''))) continue;
+    const h = middleHome(row), away = (n: (typeof read)[number]) => Math.hypot(n.x - h.x, n.y - h.y) + 2 * Math.abs(n.year - h.year);
+    const beside = read.reduce((a, b) => away(b) < away(a) ? b : a);
+    if (away(beside) > NEAREST_M) continue;
+    for (const n of row) add(h.year >= 1906 ? `${readings[beside.id][0]}${Number(h.id.slice(-6)) % 8}` : readings[beside.id][0], n.id);
+    near += row.length;
+  }
+  console.log(`${near} unread homes take the nearest read house's brick`);
   fs.writeFileSync('src/canalRecall/look/prewar-walls.json', `${JSON.stringify({ walls: Object.fromEntries([...walls].sort(([a], [b]) => a.localeCompare(b)).map(([k, ids]) => [k, packIds([...new Set(ids)])])) })}\n`);
   console.log(Object.fromEntries([...'BRYD'].map(f => [f, [...walls].filter(([k]) => k[0] === f).reduce((s, [, v]) => s + v.length, 0)])));
   const file = path.join(EXTRACT, 'read-fronts.json'), table: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));

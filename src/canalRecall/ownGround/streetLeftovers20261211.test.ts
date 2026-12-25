@@ -12,7 +12,7 @@ import { buildStreets, prepareWays, RAIL_GROOVE_M } from './streets.js';
 import { CLASSIC_ONE_SPAN_M } from './bridgeBelt.js';
 import { GroundStore } from './groundStore.js';
 import { buildCell } from './groundCell.js';
-import { RoadIndex, buildRoadSurfaces, kerbShadowTint, kerbShadowEnds, KERB_GUTTER, KERB_FACE_BOTTOM } from './roadSurfaces.js';
+import { RoadIndex, buildRoadSurfaces, kerbShadowTint, kerbShadowEnds, KERB_GUTTER, KERB_FACE_BOTTOM, DRAPE_MISS_M } from './roadSurfaces.js';
 import { LIFT } from './streets.js';
 import { clearFurniture, furnitureClearOn, DUPLICATE_M, FOOTPRINT_M, CLEAR_GAP_M, type ClearanceStats } from '../streetFurniture/clearance.js';
 import type { FurnitureInstance } from '../streetFurniture/placement.js';
@@ -78,7 +78,7 @@ async function kerbShadowArea(lng: number, lat: number, kerbGutter: boolean, r =
   return { area, faceBottom };
 }
 
-test('92c11038 De Clercqstraat / 82a2c4e9 Nicolaas Beetsstraat: the kerb wedge is the old shadow ramp; kerbGutter (default) keeps it a gutter wide, and the kerb face never reaches below the low side', async () => {
+test('92c11038 De Clercqstraat / 82a2c4e9 Nicolaas Beetsstraat: the kerb wedge is the old shadow ramp; kerbGutter (default) keeps it a gutter wide, and the kerb face ends in the ground', async () => {
   assert.equal(trialOn(undefined, 'kerbGutter'), true);
   // The note poses' rider points (the note's camera centre plus the rider's offset, note-pose-shots.mjs).
   for (const [name, lng, lat] of [['92c11038', 4.872798, 52.371568], ['82a2c4e9', 4.867557, 52.362581]] as const) {
@@ -87,8 +87,8 @@ test('92c11038 De Clercqstraat / 82a2c4e9 Nicolaas Beetsstraat: the kerb wedge i
     // The ramp was KERB_SHADOW_M (0.45 m) of darkening; the gutter is KERB_GUTTER.coreM (0.2 m): measured 27.8 against 52.0 m² at 92c11038.
     assert.ok(KERB_GUTTER.coreM < 0.45);
     assert.ok(on.area < off.area * 0.6, `${name}: ${on.area.toFixed(1)} m² vs ${off.area.toFixed(1)} m²`);
-    // The face stops a centimetre under the carriageway's lift (hidden by it), never below the low side's plane.
-    assert.ok(on.faceBottom >= KERB_FACE_BOTTOM - 1e-6 && KERB_FACE_BOTTOM < LIFT.carriageway && LIFT.carriageway - KERB_FACE_BOTTOM <= 0.011, `${name}: face bottom ${on.faceBottom}`);
+    // The face goes on into the ground, hidden by the street, so no sky shows under it where a triangle lies a little low.
+    assert.ok(on.faceBottom >= KERB_FACE_BOTTOM - 1e-6 && LIFT.carriageway - KERB_FACE_BOTTOM >= DRAPE_MISS_M && LIFT.carriageway - KERB_FACE_BOTTOM <= 0.12, `${name}: face bottom ${on.faceBottom}`);
   }
 });
 

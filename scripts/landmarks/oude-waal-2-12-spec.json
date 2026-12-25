@@ -1,0 +1,42 @@
+{
+ "id": "oude-waal-2-12",
+ "name": "Oude Waal 2-12",
+ "heightMetres": 17.4,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012171909 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012171909 Oude Waal 11-12; 0363100012171843 Oude Waal 9-11; 0363100012171752 Oude Waal 8; 0363100012171753 Oude Waal 8; 0363100012181791 Oude Waal 7; 0363100012181792 Oude Waal 6; 0363100012183029 Oude Waal 4-5; 0363100012183031 Oude Waal 2-3 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#5f4136",
+  "bronze": "#46372f",
+  "pink": "#84492f",
+  "brick": "#33302e",
+  "sandstone": "#8f8472",
+  "greyBrick": "#8a857d",
+  "ochre": "#e2dccb",
+  "blue": "#2a6fa8",
+  "green": "#1c2623"
+ },
+ "attribution": {
+  "title": "Oude Waal 2-12",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313
+ ]
+}

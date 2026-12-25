@@ -148,7 +148,7 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
       slab(b, f, c, 6.35, 0.07, 3.2, 0.1, 'sandstone');
       slab(b, f, c, 9.55, 2.0, 0.08, 0.1, 'sandstone');
       archBand(b, f, c, 8.75, 2.6, 2.3, 0.3, 0.1, 'sandstone');
-      slab(b, f, c, 10.55, 0.42, 0.6, 0.15, 'sandstone');
+      slab(b, f, c, 10.7, 0.42, 0.45, 0.15, 'sandstone'); // from the crown of the glass up, so the window can stand back in the wall
     }
     for (let i = -1; i < bays.length; i++) {
       const a = i < 0 ? t0 : bays[i] + 1.36, z = i + 1 < bays.length ? bays[i + 1] - 1.36 : t1;
@@ -171,7 +171,7 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
         archSlab(b, f, c, 12.5, 2.0, 3.1, 0.05, 'white');
         archSlab(b, f, c, 12.6, 1.6, 2.85, 0.1, 'glass');
         slab(b, f, c, 12.6, 0.06, 2.0, 0.15, 'sandstone');
-        slab(b, f, c, 14.6, 0.36, 0.95, 0.14, 'sandstone', 0.01);
+        slab(b, f, c, 15.45, 0.36, 0.3, 0.14, 'sandstone', 0.01);
       }
     });
     for (let i = 0; i <= bays.length; i++) {
@@ -233,14 +233,43 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
     const {f} = ringFrame(ring, e);
     const {a, z, ua, uz, win, g} = FACETS[e];
     const c = (a + z) / 2, w = z - a, uc = (ua + uz) / 2, uw = uz - ua;
-    slab(b, f, c, 0, w, 0.7, 0.06, 'stone');
-    slab(b, f, c, 0.7, w, 4.9, 0.05, 'brick');
-    if (g !== null) slab(b, f, g, 1.0, 1.0, 3.4, 0.1, 'glass');
+    // as the 2025 panoramas show it: a grey stone foot, a white band at the sills, a small window under its own awning on three
+    // facets and the corner door up four steps on the fourth
+    const door = e === 6, half = 0.6;
+    const runs: [number, number][] = door ? [[a, c - half], [c + half, z]] : [[a, z]];
+    for (const [p, q] of runs) {
+      slab(b, f, (p + q) / 2, 0, q - p, 1.1, 0.12, 'stone');
+      slab(b, f, (p + q) / 2, 1.1, q - p, 0.3, 0.09, 'sandstone');
+    }
+    slab(b, f, c, 1.4, w, 4.2, 0.05, 'brick');
+    if (g !== null && !door) {
+      slab(b, f, c, 1.4, 1.16, 1.85, 0.07, 'white');
+      slab(b, f, c, 1.5, 0.94, 1.65, 0.1, 'glass');
+      awning(b, f, c, 3.3, 1.2);
+    }
+    if (door) {
+      slab(b, f, c, 0.72, 1.16, 2.5, 0.07, 'white');
+      slab(b, f, c, 1.75, 0.86, 1.35, 0.1, 'glass');
+      slab(b, f, c, 1.75, 0.05, 1.35, 0.13, 'white');
+      slab(b, f, c, 2.4, 0.86, 0.05, 0.13, 'white');
+      for (let k = 0; k < 4; k++) slab(b, f, c, 0, 1.3 + 0.12 * k, 0.72 - 0.18 * k, 0.45 + 0.27 * k, 'sandstone');
+      awning(b, f, c, 3.3, 1.2);
+      canopy(b, f, c, 3.55);
+    }
+    // the white stones at the springing of each flat brick arch
+    if (g !== null) for (const s of [-1, 1]) slab(b, f, c + s * 0.67, 3.15, 0.14, 0.45, 0.09, 'sandstone');
     slab(b, f, c, 5.6, w, 0.75, 0.3, 'sandstone');
     slab(b, f, uc, 11.45, uw, 0.5, 0.14, 'sandstone');
     if (win !== null) {
+      // a cream slab and an iron rail before each tower window
+      slab(b, f, win, 6.2, 1.5, 0.2, 0.55, 'sandstone');
+      slab(b, f, win, 7.32, 1.44, 0.05, 0.05, 'bronze', 0.46);
+      slab(b, f, win, 6.5, 1.44, 0.05, 0.05, 'bronze', 0.46);
+      for (let k = 0; k <= 7; k++) slab(b, f, win - 0.7 + (k * 1.4) / 7, 6.4, 0.025, 0.92, 0.025, 'bronze', 0.47);
+      for (const s of [-1, 1]) slab(b, f, win + s * 0.71, 6.4, 0.04, 0.95, 0.46, 'bronze', 0.03);
       slab(b, f, win, 6.45, 1.1, 2.7, 0.05, 'white');
       slab(b, f, win, 6.55, 0.9, 2.5, 0.1, 'glass');
+      slab(b, f, win, 8.3, 0.9, 0.07, 0.13, 'white');
       slab(b, f, win, 12.5, 1.1, 2.5, 0.05, 'white');
       slab(b, f, win, 12.6, 0.9, 2.3, 0.1, 'glass');
       slab(b, f, win, 15.1, 1.3, 0.22, 0.18, 'sandstone');
@@ -319,6 +348,41 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
     slab(b, f, (S + len) / 2, 17.3, len - S - 0.1, 0.45, 1.0, 'concrete');
   }
   setSink(sink0);
+}
+
+/** A solid from its corner points (t, y, out of the wall) and outward faces. */
+function solid(b: BuildingTools, f: Frame, pts: V3[], faces: number[][], colour: string) {
+  const at = ([t, y, o]: V3) => [f.origin[0] + f.tangent[0] * t + f.n[0] * o, y, f.origin[1] + f.tangent[1] * t + f.n[1] * o];
+  const mid = [0, 1, 2].map(k => pts.reduce((s, p) => s + at(p)[k], 0) / pts.length), out: number[] = [];
+  for (const face of faces) for (let i = 1; i + 1 < face.length; i++) {
+    const [p, q, r] = [face[0], face[i], face[i + 1]].map(k => new T.Vector3(...at(pts[k]) as V3));
+    const n = q.clone().sub(p).cross(r.clone().sub(p)), away = p.clone().sub(new T.Vector3(...mid as V3)).dot(n) >= 0;
+    for (const v of away ? [p, q, r] : [p, r, q]) out.push(v.x, v.y, v.z);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(out, 3));
+  g.computeVertexNormals();
+  b.add(g, colour as never);
+}
+type V3 = [number, number, number];
+
+/** A sloping black awning on the wall with its lettered valance; `y` is where it leaves the wall. */
+function awning(b: BuildingTools, f: Frame, t: number, y: number, w: number) {
+  const O = 0.75, D = 0.75, V = 0.22, h = w / 2, k = 0.02;
+  solid(b, f, [[t - h, y, k], [t + h, y, k], [t - h, y - D, O], [t + h, y - D, O], [t - h, y - D - V, O], [t + h, y - D - V, O], [t - h, y - D - V, O - 0.04], [t + h, y - D - V, O - 0.04], [t - h, y - 0.06, k], [t + h, y - 0.06, k]],
+    [[0, 1, 3, 2], [2, 3, 5, 4], [4, 5, 7, 6], [6, 7, 9, 8], [8, 9, 1, 0], [0, 2, 4, 6, 8], [1, 3, 5, 7, 9]], 'dark');
+  letters(b, f, 'MOMO', t, y - D - V + 0.04, O, 0.02, 0.02, 'sandstone');
+}
+
+/** The black tent-shaped canopy over the corner door: a low skirt and a pointed roof on half an octagon. */
+function canopy(b: BuildingTools, f: Frame, t: number, y: number) {
+  const plan: [number, number][] = [[-1, 0.02], [-1, 0.45], [-0.6, 0.95], [0.6, 0.95], [1, 0.45], [1, 0.02]], n = plan.length;
+  const ringAt = (yy: number, k: number): V3[] => plan.map(([x, o]) => [t + x * k, yy, 0.02 + (o - 0.02) * k]);
+  const side = (i: number, lower: number, upper: number) => [lower + i, lower + (i + 1) % n, upper + (i + 1) % n, upper + i];
+  const all = Array.from({length: n}, (_, i) => i);
+  solid(b, f, [...ringAt(y, 1), ...ringAt(y + 0.35, 1)], [all, all.map(i => n + i), ...all.map(i => side(i, 0, n))], 'dark');
+  solid(b, f, [...ringAt(y + 0.35, 0.9), ...ringAt(y + 0.75, 0.38)], [all, all.map(i => n + i), ...all.map(i => side(i, 0, n))], 'dark');
+  solid(b, f, [...ringAt(y + 0.75, 0.38), ...ringAt(y + 1.2, 0.04)], [all, all.map(i => n + i), ...all.map(i => side(i, 0, n))], 'dark');
 }
 
 /** A white pedimented dormer on the mansard behind the cornice: a box, its window, and a triangular pediment. */

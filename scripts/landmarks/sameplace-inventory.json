@@ -218,7 +218,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2024-09-11_07-28-02_01942",
-     "how": "dark board slab with CAFE and SAMEPLACE in the 5x7 kit capitals, cream, 5 cm proud of the board; the typeface is a decorative serif, approximated by block capitals"
+     "how": "ox-blood board with CAFE and SAMEPLACE as cream sign labels; the decorative serif of the real board is approximated by block capitals"
     },
     {
      "id": "c-chamfer-balconies",
@@ -235,14 +235,14 @@
     {
      "id": "c-door",
      "kind": "window-shape",
-     "where": "corner door under the sign, with a 2x3 clerestory over the sign",
+     "where": "double corner door under the name board, with a three-light grid over the board",
      "approxSizeM": [
       0.95,
       2.25
      ],
      "plan": "modelled",
-     "seenIn": "recording_2024-09-11_07-28-02_01942",
-     "how": "cut door and grid opening in the timber section"
+     "seenIn": "recording_2025-06-18_08-56-14_01067",
+     "how": "timberDoor (venue-kit): a pair of panelled leaves in their own ox-blood, lighter than the timber round them"
     }
    ]
   },

@@ -275,8 +275,6 @@
     "setup.freeRideLandmarkQuiz": "Quiz me on landmarks",
     "setup.freeRideLandmarkQuizHint": "A modelled building in view, four names, one right",
     "freeRide.badge": "Free ride",
-    "freeRide.exit": "Exit",
-    "freeRide.exitLabel": "Leave free ride and go back to setup",
     "freeRide.wayCyclePath": "Cycle path",
     "freeRide.wayFootbridge": "Footbridge",
     "freeRide.wayPath": "Path",
@@ -412,8 +410,8 @@
     "stamps.new": "New stamp",
     "stamps.stamped": "Stamped",
     "stamps.notYet": "Not yet",
-    "stamps.cardLabel": "NEW PASSPORT STAMP",
-    "stamps.cardLabelAgain": "PASSPORT STAMP",
+    "stamps.cardLabel": "New passport stamp",
+    "stamps.cardLabelAgain": "Passport stamp",
     "stamps.more": "+{count} more",
     "stamps.held.one": "{count} stamp in the passport",
     "stamps.held.other": "{count} stamps in the passport",
@@ -472,14 +470,14 @@
     "hud.rideToDue": "Ride to a street you have met",
     "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
-    "hud.lap": "LAP {current} / {total}",
-    "hud.complete": "{percent}% COMPLETE",
+    "hud.lap": "Lap {current} / {total}",
+    "hud.complete": "{percent}% complete",
     "hud.ordinal.one": "{position}st",
     "hud.ordinal.two": "{position}nd",
     "hud.ordinal.three": "{position}rd",
     "hud.ordinal.other": "{position}th",
-    "hud.recall": "RECALL",
-    "hud.street": "STREET",
+    "hud.recall": "Recall",
+    "hud.street": "Street",
     // --- Quiz card ------------------------------------------------------------
     "card.noIdea": "No idea",
     "card.submit": "Check",
@@ -902,14 +900,14 @@
     "ride.linkCopied": "Link copied",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} of {total} buurt stamps",
-    "ride.arrival.placeNew": "FIRST VISIT",
-    "ride.arrival.placeAgain": "VISITED AGAIN",
+    "ride.arrival.placeNew": "First visit",
+    "ride.arrival.placeAgain": "Visited again",
     "ride.arrival.placeTally": "{earned} of {total} places",
-    "ride.arrival.tourDone": "TOUR COMPLETE",
-    "ride.arrival.tourAgain": "TOUR AGAIN",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} OF {count}",
-    "ride.arrival.run": "RUN",
-    "ride.arrival.cityKnowledge": "CITY KNOWLEDGE",
+    "ride.arrival.tourDone": "Tour complete",
+    "ride.arrival.tourAgain": "Tour again",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} of {count}",
+    "ride.arrival.run": "Run",
+    "ride.arrival.cityKnowledge": "City knowledge",
     "ride.arrival.firstTime": "+{bits} first-time",
     "ride.endRun": "End run",
     "ride.endRunShort": "End run",
@@ -931,9 +929,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} points",
     "run.chain": "chain +{percent} %",
-    "run.complete": "RUN COMPLETE",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAST {shown} OF {count}",
+    "run.complete": "Run complete",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Last {shown} of {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " from {name}",
     "run.storyTo": " to {name}",
@@ -995,54 +993,84 @@
     "finish.streakFirst": "First new place today",
     "finish.streakDays": "{count}-day place streak",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOLD RIBBON",
-    "ribbon.silver": "SILVER RIBBON",
-    "ribbon.bronze": "BRONZE RIBBON",
-    "ribbon.none": "ROUTE COMPLETE",
+    "ribbon.gold": "Gold ribbon",
+    "ribbon.silver": "Silver ribbon",
+    "ribbon.bronze": "Bronze ribbon",
+    "ribbon.none": "Route complete",
     "ribbon.axis.recall": "Recall",
     "ribbon.axis.aids": "Unaided",
     "ribbon.axis.efficiency": "Efficiency",
-    "ride.arrival.header": "ARRIVED",
+    "ride.arrival.header": "Arrived",
     "ride.personalBest.new": "\u2605  New personal best",
     "ride.personalBest.old": "Personal best  {time}",
-    "ride.arrival.neighborhoodWiki": "NEIGHBOURHOOD  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUSED",
+    "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
+    "ride.paused": "Paused",
+    "ferry.docked": "Docked",
+    "ferry.boatFrom": "Canal boat from {name}",
+    "ferry.ferryFrom": "Ferry from {name}",
+    "ferry.pier": "the pier",
+    "ferry.boatDock": "dock",
+    "ferry.otherSide": "the other side",
+    "ferry.steerIn": "{name}, {metres} m: steer in to get back on your bike",
+    "ferry.anyDock": "Steer to any canal dock or ferry pier to get back on your bike",
+    "ferry.dockAt": "Dock at {name} or any ferry pier",
+    "ferry.boat": "Boat",
+    "ferry.bike": "Bike",
+    "ride.recenter": "Re-center",
+    "ride.you": "You",
+    "ride.tapToStart": "Tap to start riding",
+    "ride.keyToStart": "Press any key to start",
+    "ride.startTag": "Start",
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
-    "hud.destination": "DESTINATION",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  SOURCE",
-    "card.more": "MORE \u203A",
-    "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
-    "postcard.entering": "ENTERING {kind}",
+    "hud.destination": "Destination",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Source",
+    "card.more": "Read more",
+    "card.notTranslated": "{lang}, not translated yet",
+    "postcard.stamp": "Passport stamp",
+    "postcard.enteringNeighborhood": "Entering neighbourhood",
+    "postcard.entering": "Entering {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
-    "kind.landmark": "LANDMARK",
-    "kind.museum": "MUSEUM",
-    "kind.library": "LIBRARY",
-    "kind.university": "UNIVERSITY",
-    "kind.cinema": "CINEMA",
-    "kind.musicVenue": "MUSIC VENUE",
-    "kind.bridge": "BRIDGE",
-    "kind.church": "CHURCH",
+    "kind.landmark": "Landmark",
+    "kind.museum": "Museum",
+    "kind.library": "Library",
+    "kind.university": "University",
+    "kind.cinema": "Cinema",
+    "kind.musicVenue": "Music venue",
+    "kind.bridge": "Bridge",
+    "kind.church": "Church",
     // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
     // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
-    "kind.neighborhood": "NEIGHBOURHOOD",
-    "kind.neighbourhood": "NEIGHBOURHOOD",
-    "kind.quarter": "NEIGHBOURHOOD",
-    "kind.cityBlock": "NEIGHBOURHOOD",
-    "kind.locality": "NEIGHBOURHOOD",
-    "kind.suburb": "DISTRICT",
+    "kind.neighborhood": "Neighbourhood",
+    "kind.neighbourhood": "Neighbourhood",
+    "kind.quarter": "Neighbourhood",
+    "kind.cityBlock": "Neighbourhood",
+    "kind.locality": "Neighbourhood",
+    "kind.suburb": "District",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
-    "arrival.signsEarned": "SIGNS YOU EARNED",
-    "arrival.streetsMet": "STREETS YOU MET",
+    "arrival.signsEarned": "Signs you earned",
+    "arrival.streetsMet": "Streets you met",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -1088,9 +1116,9 @@
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
     "delivery.door.sign": "On your sign wall",
-    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
-    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.kicker": "Your shift",
     "delivery.shift.story": "From the stand on {stand} to {streets}.",
     "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
     "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
@@ -1142,8 +1170,6 @@
     "setup.freeRideLandmarkQuiz": "Overhoor me op gebouwen",
     "setup.freeRideLandmarkQuizHint": "Een gemodelleerd gebouw in zicht, vier namen, \xE9\xE9n goed",
     "freeRide.badge": "Vrij rijden",
-    "freeRide.exit": "Stoppen",
-    "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
     "freeRide.wayCyclePath": "Fietspad",
     "freeRide.wayFootbridge": "Voetbrug",
     "freeRide.wayPath": "Pad",
@@ -1279,8 +1305,8 @@
     "stamps.new": "Nieuwe stempel",
     "stamps.stamped": "Gestempeld",
     "stamps.notYet": "Nog niet",
-    "stamps.cardLabel": "NIEUWE PASPOORTSTEMPEL",
-    "stamps.cardLabelAgain": "PASPOORTSTEMPEL",
+    "stamps.cardLabel": "Nieuwe paspoortstempel",
+    "stamps.cardLabelAgain": "Paspoortstempel",
     "stamps.more": "+{count} meer",
     "stamps.held.one": "{count} stempel in het paspoort",
     "stamps.held.other": "{count} stempels in het paspoort",
@@ -1339,14 +1365,14 @@
     "hud.rideToDue": "Rijd naar een straat die je al kent",
     "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
-    "hud.lap": "RONDE {current} / {total}",
-    "hud.complete": "{percent}% VOLTOOID",
+    "hud.lap": "Ronde {current} / {total}",
+    "hud.complete": "{percent}% voltooid",
     "hud.ordinal.one": "{position}e",
     "hud.ordinal.two": "{position}e",
     "hud.ordinal.three": "{position}e",
     "hud.ordinal.other": "{position}e",
-    "hud.recall": "NOEM",
-    "hud.street": "STRAAT",
+    "hud.recall": "Noem",
+    "hud.street": "Straat",
     // --- Vraagkaart -----------------------------------------------------------
     "card.noIdea": "Geen idee",
     "card.submit": "Controleer",
@@ -1769,14 +1795,14 @@
     "ride.linkCopied": "Link gekopieerd",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} van {total} buurtstempels",
-    "ride.arrival.placeNew": "EERSTE BEZOEK",
-    "ride.arrival.placeAgain": "WEER BEZOCHT",
+    "ride.arrival.placeNew": "Eerste bezoek",
+    "ride.arrival.placeAgain": "Weer bezocht",
     "ride.arrival.placeTally": "{earned} van {total} plekken",
-    "ride.arrival.tourDone": "TOCHT VOLTOOID",
-    "ride.arrival.tourAgain": "TOCHT OPNIEUW",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} VAN {count}",
-    "ride.arrival.run": "REEKS",
-    "ride.arrival.cityKnowledge": "KENNIS VAN DE STAD",
+    "ride.arrival.tourDone": "Tocht voltooid",
+    "ride.arrival.tourAgain": "Tocht opnieuw",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} van {count}",
+    "ride.arrival.run": "Reeks",
+    "ride.arrival.cityKnowledge": "Kennis van de stad",
     "ride.arrival.firstTime": "+{bits} voor het eerst",
     "ride.endRun": "Reeks be\xEBindigen",
     "ride.endRunShort": "Stop reeks",
@@ -1798,9 +1824,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} punten",
     "run.chain": "keten +{percent} %",
-    "run.complete": "REEKS VOLTOOID",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAATSTE {shown} VAN {count}",
+    "run.complete": "Reeks voltooid",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Laatste {shown} van {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " van {name}",
     "run.storyTo": " naar {name}",
@@ -1862,52 +1888,82 @@
     "finish.streakFirst": "Eerste nieuwe plek vandaag",
     "finish.streakDays": "{count} dagen op rij nieuwe plekken",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOUDEN LINT",
-    "ribbon.silver": "ZILVEREN LINT",
-    "ribbon.bronze": "BRONZEN LINT",
-    "ribbon.none": "ROUTE VOLTOOID",
+    "ribbon.gold": "Gouden lint",
+    "ribbon.silver": "Zilveren lint",
+    "ribbon.bronze": "Bronzen lint",
+    "ribbon.none": "Route voltooid",
     "ribbon.axis.recall": "Herinnering",
     "ribbon.axis.aids": "Zonder hulp",
     "ribbon.axis.efficiency": "Effici\xEBntie",
-    "ride.arrival.header": "AANGEKOMEN",
+    "ride.arrival.header": "Aangekomen",
     "ride.personalBest.new": "\u2605  Nieuw persoonlijk record",
     "ride.personalBest.old": "Persoonlijk record  {time}",
-    "ride.arrival.neighborhoodWiki": "BUURT  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUZE",
+    "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
+    "ride.paused": "Pauze",
+    "ferry.docked": "Aangemeerd",
+    "ferry.boatFrom": "Grachtenboot vanaf {name}",
+    "ferry.ferryFrom": "Pont vanaf {name}",
+    "ferry.pier": "de steiger",
+    "ferry.boatDock": "aanlegplaats",
+    "ferry.otherSide": "de overkant",
+    "ferry.steerIn": "{name}, {metres} m: stuur ernaartoe en je fietst weer",
+    "ferry.anyDock": "Vaar naar een aanlegplaats of pontsteiger om weer te fietsen",
+    "ferry.dockAt": "Meer aan bij {name} of een andere pontsteiger",
+    "ferry.boat": "Boot",
+    "ferry.bike": "Fiets",
+    "ride.recenter": "Centreer",
+    "ride.you": "Jij",
+    "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.keyToStart": "Druk op een toets om te beginnen",
+    "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
-    "hud.destination": "BESTEMMING",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  BRON",
-    "card.more": "MEER \u203A",
-    "postcard.stamp": "PASPOORTSTEMPEL",
-    "postcard.enteringNeighborhood": "JE BETREEDT DE BUURT",
-    "postcard.entering": "JE BETREEDT: {kind}",
+    "hud.destination": "Bestemming",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Bron",
+    "card.more": "Lees meer",
+    "card.notTranslated": "{lang}, nog niet vertaald",
+    "postcard.stamp": "Paspoortstempel",
+    "postcard.enteringNeighborhood": "Je betreedt de buurt",
+    "postcard.entering": "Je betreedt: {kind}",
     "postcard.photo": "Foto: {area} \xB7 {city}",
-    "kind.landmark": "BEZIENSWAARDIGHEID",
-    "kind.museum": "MUSEUM",
-    "kind.library": "BIBLIOTHEEK",
-    "kind.university": "UNIVERSITEIT",
-    "kind.cinema": "BIOSCOOP",
-    "kind.musicVenue": "MUZIEKPODIUM",
-    "kind.bridge": "BRUG",
-    "kind.church": "KERK",
-    "kind.neighborhood": "BUURT",
-    "kind.neighbourhood": "BUURT",
-    "kind.quarter": "BUURT",
-    "kind.cityBlock": "BUURT",
-    "kind.locality": "BUURT",
-    "kind.suburb": "STADSDEEL",
+    "kind.landmark": "Bezienswaardigheid",
+    "kind.museum": "Museum",
+    "kind.library": "Bibliotheek",
+    "kind.university": "Universiteit",
+    "kind.cinema": "Bioscoop",
+    "kind.musicVenue": "Muziekpodium",
+    "kind.bridge": "Brug",
+    "kind.church": "Kerk",
+    "kind.neighborhood": "Buurt",
+    "kind.neighbourhood": "Buurt",
+    "kind.quarter": "Buurt",
+    "kind.cityBlock": "Buurt",
+    "kind.locality": "Buurt",
+    "kind.suburb": "Stadsdeel",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
-    "arrival.signsEarned": "VERDIENDE BORDJES",
-    "arrival.streetsMet": "NIEUWE STRATEN",
+    "arrival.signsEarned": "Verdiende bordjes",
+    "arrival.streetsMet": "Nieuwe straten",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -1953,9 +2009,9 @@
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
     "delivery.door.sign": "Aan je bordenmuur",
-    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
-    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.kicker": "Je ronde",
     "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
     "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
     "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
@@ -3162,6 +3218,40 @@
     return { point, inside: true, moved: false };
   }
 
+  // src/canalRecall/game/teachingSurface.ts
+  function canShowMiniMap(enabled, input2) {
+    return enabled && !input2.utilityOpen;
+  }
+  function canShowPoiLabels(labelsWanted, input2) {
+    return labelsWanted && !input2.quizOpen && !input2.promptVisible;
+  }
+
+  // src/canalRecall/game/freeRideTrivia.ts
+  var STREET_ORIGIN_AFTER_SECONDS = 3;
+  var StreetOriginCue = class {
+    name = "";
+    since = 0;
+    told = /* @__PURE__ */ new Set();
+    /** The name to explain now, or ''. It stays due until `tell` says its card had its turn. */
+    due(name, now) {
+      if (name !== this.name) {
+        this.name = name;
+        this.since = now;
+      }
+      return name && !this.told.has(name) && now - this.since >= STREET_ORIGIN_AFTER_SECONDS ? name : "";
+    }
+    tell(name) {
+      this.told.add(name);
+    }
+  };
+
+  // src/canalRecall/game/routeKnowledge.ts
+  function routeKnowledgeFor(index2, name, type, normalise2) {
+    const key = normalise2(name);
+    if (type === "bridge") return index2.get(`bridge:${key}`);
+    return index2.get(`${type}:${key}`) || index2.get(`${type === "street" ? "water" : "street"}:${key}`);
+  }
+
   // src/canalRecall/game/landmarkNotice.ts
   var DEFAULT_NOTICE_CONFIG = {
     exitRadius: 480,
@@ -3629,7 +3719,7 @@
     // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
     klinker: { base: [122, 90, 80], joint: "#4b3d38" },
     pavement: { base: [174, 162, 152], joint: "#7f756b" },
-    kerb: "#cfcac0",
+    kerb: "#b3b1aa",
     paint: "#f2f0ea",
     rail: "#6c6e72",
     bollard: "#5a2a26"
@@ -3670,9 +3760,11 @@
 
   // src/canalRecall/hudTheme.ts
   var enamelTheme = {
-    enamel: "#0b3a8c",
-    enamelBright: "#1450b8",
-    enamelDeep: "#072861",
+    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+    enamel: "#1d2877",
+    enamelBright: "#2a378f",
+    enamelDeep: "#151d59",
     night: "#071430",
     ink: "#ffffff",
     inkMuted: "rgba(255,255,255,0.72)",
@@ -3686,7 +3778,12 @@
     copperHi: "#d9a05b",
     copperDeep: "#8a5524",
     copperMid: "#c9844a",
-    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif'
+    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+    /**
+     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+     */
+    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
   };
   var daylightTheme = {
     paper: "#f4efe5",
@@ -3912,6 +4009,7 @@
       this._freeRideMarkers = [];
       this._freeRideRefresh = 0;
       this._freeRideOpened = /* @__PURE__ */ new Set();
+      this._freeRideOriginCue = null;
       this._freeRideCollection = null;
       if (this._freeRideLists) this._freeRideLists.reach = void 0;
       if (collectionEnabled(typeof location === "undefined" ? "" : location.search)) {
@@ -3928,7 +4026,6 @@
           collected: null
         };
       }
-      this._showFreeRideBar(true);
     }
     /** Back to the quiz rules: spoiler screening and the player's own label
      *  setting return. Safe to call when no free ride is running. */
@@ -3944,7 +4041,6 @@
       if (restore && !restore.labels) map?.setLabelsVisible?.(false);
       this._freeRideRestore = null;
       if (this.track) this.track.hideStartTag = false;
-      this._showFreeRideBar(false);
     }
     /** Every street and canal name is labelled in Free Ride. The anchors are
      *  indexed once per network and only those near the camera are tested. */
@@ -4170,8 +4266,7 @@
         this.showMiniMap ? rect(layout.minimap) : null,
         layout.dpad ? rect(layout.dpad.bounds) : null,
         this._landmarkCardBounds,
-        { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
-        this._freeRideBarRect()
+        { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 }
       ].filter((r) => !!r);
       const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
       const activeId = this._landmarkNotice?.id || "";
@@ -4292,16 +4387,6 @@
       drawDiscoveryToken(this.ctx, at.x, at.y, size, alpha);
       collection.tokenScreen = { key: token.key, x: at.x, y: at.y, size, alpha };
     }
-    /** The Free ride · Exit bar in canvas units, so markers keep off it. */
-    _freeRideBarRect() {
-      const bar = this._freeRideBar;
-      if (!bar || bar.hidden) return null;
-      const box = bar.getBoundingClientRect();
-      const canvas = this.canvas.getBoundingClientRect();
-      if (!box.width || !canvas.width) return null;
-      const sx = CANVAS_W / canvas.width, sy = CANVAS_H / canvas.height;
-      return { x: (box.left - canvas.left) * sx, y: (box.top - canvas.top) * sy, w: box.width * sx, h: box.height * sy };
-    }
     /** The engine's water test (water.json), or null before the water index is up. */
     _freeRideIsWater() {
       const map = this.vectorMap;
@@ -4419,6 +4504,18 @@
       this._noteFreeRideOpened(this._landmarkNotice?.id || name);
       return true;
     }
+    /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+    _freeRideStreetOrigin() {
+      const cue = this._freeRideOriginCue ||= new StreetOriginCue();
+      const name = cue.due(this._lastPlaqueName || "", this.raceTime);
+      if (!name) return;
+      const before = this._landmarkNotice;
+      cue.tell(name);
+      const type = isBoat(this.travelMode) ? "water" : "street";
+      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))?.nameOrigin) return;
+      this._showStreetKnowledge(name, type, true);
+      if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
+    }
     /** Open the shipped origin/register card for a name, even if it was shown
      *  earlier this ride (a tap is a request, not a drive-by). */
     _openKnowledgeCard(name, type) {
@@ -4459,59 +4556,6 @@
         }
       }
       saveCollection(store, collection.state);
-    }
-    /** The "Free ride · Exit" bar: where the destination card sits on a wide
-     *  screen, under the plaque on a phone. */
-    _showFreeRideBar(visible) {
-      let bar = this._freeRideBar ?? document.getElementById("free-ride-bar");
-      if (!bar && visible) {
-        bar = document.createElement("div");
-        bar.id = "free-ride-bar";
-        bar.setAttribute("role", "group");
-        bar.innerHTML = '<span class="free-ride-badge enamel-plaque"></span><button id="free-ride-exit" type="button"></button>';
-        bar.querySelector("button").addEventListener("click", () => {
-          this._openRouteSetup?.();
-        });
-        document.body.appendChild(bar);
-      }
-      this._freeRideBar = bar;
-      if (!bar) return;
-      bar.hidden = !visible;
-      this._freeRideBarKey = "";
-      if (!visible) return;
-      bar.setAttribute("aria-label", t("freeRide.badge"));
-      bar.querySelector(".free-ride-badge").textContent = t("freeRide.badge");
-      const exit = bar.querySelector("button");
-      exit.textContent = t("freeRide.exit");
-      exit.setAttribute("aria-label", t("freeRide.exitLabel"));
-    }
-    /** Called each frame while riding free; moves the bar only when the layout
-     *  moved. Hidden while a card or panel owns the screen. */
-    _placeFreeRideBar() {
-      const bar = this._freeRideBar;
-      if (!bar || !this.freeRide) return;
-      const layout = this._hudRects();
-      const rect = this.canvas.getBoundingClientRect();
-      const sx = rect.width / CANVAS_W;
-      const sy = rect.height / CANVAS_H;
-      const hidden = !!this._utilityOpen || this.state !== GameState.RACING;
-      let key;
-      let style;
-      if (layout.destinationInRecall) {
-        const top = (layout.recall.y + layout.recall.height + 10) * sy + rect.top;
-        key = `c|${top.toFixed(1)}|${hidden}`;
-        style = { top: `${top}px`, left: "50%", right: "", transform: "translateX(-50%)" };
-      } else {
-        const d = layout.destination;
-        const top = d.y * sy + rect.top;
-        const right = window.innerWidth - ((d.x + d.width) * sx + rect.left);
-        key = `w|${top.toFixed(1)}|${right.toFixed(1)}|${hidden}`;
-        style = { top: `${top}px`, right: `${right}px`, left: "", transform: "" };
-      }
-      if (key === this._freeRideBarKey) return;
-      this._freeRideBarKey = key;
-      Object.assign(bar.style, style);
-      bar.hidden = hidden;
     }
   };
   function installFreeRide(target) {
@@ -8855,26 +8899,6 @@
     if (hover) ctx.fillRect(captionX, at.top + 21, captionW, 1);
     return { bounds, endX: captionX + captionW };
   }
-  var KEYCAP_CAPTION_FONT = "12px system-ui, sans-serif";
-  var keycapKeyFont = (fontMono) => `700 11px ${fontMono}`;
-  function keycapActionWidth(measure, action, fontMono) {
-    return measure(action.key, keycapKeyFont(fontMono)) + 14 + GAP + measure(action.caption, KEYCAP_CAPTION_FONT);
-  }
-  function wrapKeycapRows(widths, maxW, gap) {
-    const rows = [];
-    let used = 0;
-    widths.forEach((width, index2) => {
-      const row = rows[rows.length - 1];
-      if (row && used + gap + width <= maxW) {
-        row.push(index2);
-        used += gap + width;
-      } else {
-        rows.push([index2]);
-        used = width;
-      }
-    });
-    return rows;
-  }
 
   // src/canalRecall/game/chainedRunRuntime.ts
   var RUN_TOUCH_MS = 15e3;
@@ -9162,19 +9186,19 @@
       ctx.font = "13px system-ui, sans-serif";
       const story = wrapText(ctx, runStory(run), innerW, 2);
       const ROW = 30;
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
       const BUTTON_H = 44;
       const canShare = !!this._shareUrl;
       const actionsH = compact ? BUTTON_H * (canShare ? 3 : 2) + 8 * (canShare ? 2 : 1) : 34;
       const fixedH = 30 + 74 + story.length * 18 + 16 + 24 + 64 + 24 + actionsH + 26;
-      const room = H - MARGIN - bottomReserve;
+      const room = H - MARGIN2 - bottomReserve;
       const listRows = Math.max(1, Math.min(run.stops.length, Math.floor((room - fixedH) / ROW)));
       const hidden = run.stopCount - listRows;
       const shown = run.stops.slice(-listRows);
       const cardH = fixedH + listRows * ROW;
       const scale = Math.min(1, room / cardH);
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
       ctx.save();
       if (scale < 1) {
         ctx.translate(cx, cardY);
@@ -9611,38 +9635,16 @@
   }
 
   // src/canalRecall/enamelSign.ts
-  var SIGN_REVEAL_MS = 1e3;
-  var REST = { scale: 1, alpha: 1, screwAngle: Math.PI / 4, running: false };
-  function signRevealPose(elapsedMs, reducedMotion = false) {
-    if (elapsedMs == null || !Number.isFinite(elapsedMs) || elapsedMs < 0 || elapsedMs >= SIGN_REVEAL_MS) return REST;
-    if (reducedMotion) return { ...REST, running: true };
-    const t2 = elapsedMs / SIGN_REVEAL_MS;
-    const ease = (x) => 1 - (1 - x) ** 3;
-    let scale = 1;
-    let alpha = 1;
-    if (t2 < 0.35) {
-      const p = ease(t2 / 0.35);
-      scale = 1.18 - 0.22 * p;
-      alpha = Math.min(1, 0.15 + p);
-    } else if (t2 < 0.55) {
-      const p = (t2 - 0.35) / 0.2;
-      scale = 0.96 + 0.04 * Math.sin(p * Math.PI / 2);
-    }
-    const screwT = t2 < 0.55 ? 0 : ease((t2 - 0.55) / 0.45);
-    return { scale, alpha, screwAngle: Math.PI / 4 - (1 - screwT) * Math.PI * 2, running: true };
-  }
-  function enamelSignFont(size, family = enamelTheme.fontPlaque) {
-    return `700 ${size}px ${family}`;
+  function enamelSignFont(size, family = enamelTheme.fontSign) {
+    return `500 condensed ${size}px ${family}`;
   }
   function enamelSignLayout(measure, opts) {
     const { x, top, height } = opts;
-    const family = opts.family ?? enamelTheme.fontPlaque;
-    const screwRadius = Math.max(1.6, height * 0.075);
-    const padX = Math.round(height * 0.32) + screwRadius * 2;
-    const inset = Math.max(2, Math.round(height * 0.09));
-    const maxFont = Math.round(height * 0.66);
+    const family = opts.family ?? enamelTheme.fontSign;
+    const padX = Math.round(height * 0.38);
+    const maxFont = Math.round(height * 0.68);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "");
+    let text = String(opts.text || "").toLocaleUpperCase("nl");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -9652,22 +9654,16 @@
       text = `${cut.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
-    const midY = top + height / 2;
     return {
       x,
       y: top,
       width,
       height,
-      baseline: Math.round(midY + size * 0.36),
+      // Capitals are 0.7 of the type size.
+      baseline: Math.round(top + height / 2 + size * 0.35),
       fontSize: size,
       text,
-      screws: [
-        { x: x + inset + screwRadius * 2.1, y: midY },
-        { x: x + width - inset - screwRadius * 2.1, y: midY }
-      ],
-      screwRadius,
-      radius: Math.max(3, Math.round(height * 0.16)),
-      inset
+      radius: Math.max(3, Math.round(height * 0.17))
     };
   }
   function roundedPath(ctx, x, y, w, h, r) {
@@ -9680,52 +9676,35 @@
     ctx.arcTo(x, y, x + w, y, rr);
     ctx.closePath();
   }
-  function drawEnamelSign(ctx, layout, pose = REST, family = enamelTheme.fontPlaque) {
-    const { x, y, width: w, height: h } = layout;
+  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
+    const { x, y, width: w, height: h, radius } = layout;
     ctx.save();
-    ctx.globalAlpha *= pose.alpha;
-    if (pose.scale !== 1) {
-      const cx = x + w / 2;
-      const cy = y + h / 2;
-      ctx.translate(cx, cy);
-      ctx.scale(pose.scale, pose.scale);
-      ctx.translate(-cx, -cy);
-    }
-    ctx.shadowColor = "rgba(7,20,48,0.28)";
-    ctx.shadowBlur = Math.max(2, h * 0.12);
-    ctx.shadowOffsetY = Math.max(1, h * 0.05);
-    const grad = ctx.createLinearGradient(0, y, 0, y + h);
-    grad.addColorStop(0, enamelTheme.enamelBright);
-    grad.addColorStop(1, enamelTheme.enamel);
-    ctx.fillStyle = grad;
-    roundedPath(ctx, x, y, w, h, layout.radius);
+    ctx.shadowColor = "rgba(31,28,23,0.4)";
+    ctx.shadowBlur = Math.max(2, h * 0.14);
+    ctx.shadowOffsetY = Math.max(1, h * 0.06);
+    ctx.fillStyle = enamelTheme.enamel;
+    roundedPath(ctx, x, y, w, h, radius);
     ctx.fill();
     ctx.shadowColor = "transparent";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = "rgba(255,255,255,0.92)";
-    ctx.lineWidth = Math.max(1, h * 0.045);
-    roundedPath(ctx, x + layout.inset, y + layout.inset, w - layout.inset * 2, h - layout.inset * 2, Math.max(2, layout.radius - layout.inset));
+    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
+    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fill();
+    const edge = ctx.createLinearGradient(0, y, 0, y + h);
+    edge.addColorStop(0, "rgba(255,255,255,0.3)");
+    edge.addColorStop(0.4, "rgba(255,255,255,0)");
+    edge.addColorStop(0.8, "rgba(0,0,0,0)");
+    edge.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 1;
+    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
     ctx.stroke();
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = enamelTheme.ink;
     ctx.font = enamelSignFont(layout.fontSize, family);
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(layout.text, x + w / 2, layout.baseline);
-    for (const screw of layout.screws) {
-      ctx.fillStyle = "#d9dde6";
-      ctx.beginPath();
-      ctx.arc(screw.x, screw.y, layout.screwRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(7,20,48,0.55)";
-      ctx.lineWidth = Math.max(0.8, layout.screwRadius * 0.35);
-      const dx = Math.cos(pose.screwAngle) * layout.screwRadius * 0.75;
-      const dy = Math.sin(pose.screwAngle) * layout.screwRadius * 0.75;
-      ctx.beginPath();
-      ctx.moveTo(screw.x - dx, screw.y - dy);
-      ctx.lineTo(screw.x + dx, screw.y + dy);
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
@@ -10311,7 +10290,7 @@
           ctx.lineTo(at.x, at.y);
           ctx.stroke();
           ctx.restore();
-          drawEnamelSign(ctx, layout, signRevealPose(null));
+          drawEnamelSign(ctx, layout);
           top += height + 2;
         }
       }
@@ -12188,14 +12167,6 @@
     }
   };
 
-  // src/canalRecall/game/teachingSurface.ts
-  function canShowMiniMap(enabled, input2) {
-    return enabled && !input2.utilityOpen;
-  }
-  function canShowPoiLabels(labelsWanted, input2) {
-    return labelsWanted && !input2.quizOpen && !input2.promptVisible;
-  }
-
   // src/canalRecall/game/trackpadTwist.ts
   var TWIST_DEADZONE_DEG = 6;
   var WHEEL_TWIST_DEG_PER_PX = 0.25;
@@ -12840,7 +12811,7 @@
     const text = String(raw || "").trim();
     if (!text) return "";
     const key = `kind.${camel(text)}`;
-    return key in CATALOGS.en ? t(key) : text.toUpperCase();
+    return key in CATALOGS.en ? t(key) : text.charAt(0).toUpperCase() + text.slice(1);
   }
 
   // src/canalRecall/game/footerFit.ts
@@ -12964,6 +12935,63 @@
     }
   }
 
+  // src/canalRecall/game/mapMarker.ts
+  var TAG_HEIGHT = 30;
+  var PAD = 11;
+  var GAP2 = 6;
+  var MARGIN = 12;
+  function tagBox(tag, textWidth) {
+    const w = Math.min(tag.maxWidth, Math.ceil(textWidth) + PAD * 2);
+    return { x: Math.max(MARGIN, Math.min(tag.within - w - MARGIN, tag.x - w / 2)), y: tag.y - TAG_HEIGHT / 2, w, h: TAG_HEIGHT };
+  }
+  function drawMapTag(ctx, tag) {
+    const lead = tag.lead ? `500 13px ${hudSurface.fontUi}` : "", main = `600 14px ${hudSurface.fontUi}`;
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = lead || main;
+    const leadWidth = tag.lead ? ctx.measureText(tag.lead).width + GAP2 : 0;
+    ctx.font = main;
+    const box = tagBox(tag, leadWidth + ctx.measureText(tag.text).width);
+    if (tag.anchor) {
+      ctx.strokeStyle = hudSurface.cardSolid;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tag.anchor.x, box.y + box.h);
+      ctx.lineTo(tag.anchor.x, tag.anchor.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tag.anchor.x, tag.anchor.y, tag.strong ? 6 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = tag.strong ? hudSurface.accent : hudSurface.ink;
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.shadowColor = hudSurface.shadow;
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = hudSurface.cardSolid;
+    ctx.beginPath();
+    ctx.roundRect(box.x, box.y, box.w, box.h, 6);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    if (tag.strong) {
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = hudSurface.accent;
+      ctx.stroke();
+    }
+    const middle = box.y + box.h / 2 + 0.5;
+    if (tag.lead) {
+      ctx.font = lead;
+      ctx.fillStyle = hudSurface.inkMuted;
+      ctx.fillText(tag.lead, box.x + PAD, middle);
+    }
+    ctx.font = main;
+    ctx.fillStyle = hudSurface.ink;
+    ctx.fillText(tag.text, box.x + PAD + leadWidth, middle, box.w - PAD * 2 - leadWidth);
+    ctx.restore();
+    return box;
+  }
+
   // src/canalRecall/game/rideHud.ts
   var NEEDLE_STEP = 4;
   function needleDegrees(screenAngle) {
@@ -12971,13 +12999,17 @@
     const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
     return (deg % 360 + 360) % 360;
   }
+  function signSub(name, neighborhood) {
+    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
+  }
   function rideHudModel(input2) {
     const notes = [];
     if (input2.rule) notes.push({ id: "rule", text: input2.rule });
     if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
     if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
-    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
-    return { compact: input2.compact, stacked: input2.stacked, here, notes, goal: input2.goal };
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
   }
   function rideHudOn() {
     if (cachedOn === null) {
@@ -12996,139 +13028,18 @@
     if (!root || !box?.width || !box.height) return null;
     const sx = canvasW / box.width, sy = canvasH / box.height;
     const rectOf = (selector) => {
-      const r = root.querySelector(selector)?.getBoundingClientRect();
-      return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+      if (!shown.length) return null;
+      const left = Math.min(...shown.map((r) => r.left)), top = Math.min(...shown.map((r) => r.top));
+      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
+      return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
     };
-    const here = rectOf(".ride-here");
+    const here = rectOf(".ride-here > *");
     const goal = rectOf(".ride-goal");
     return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
   }
 
   // src/canalRecall/game/pauseCard.ts
-  var PAUSE_DESKTOP = {
-    padX: 32,
-    padTop: 22,
-    padBottom: 20,
-    maxCardW: 520,
-    minInnerW: 240,
-    titleSize: 30,
-    subtitleSize: 13,
-    statsSize: 12,
-    keyGap: 22,
-    rowGap: 6
-  };
-  var PAUSE_PHONE = {
-    padX: 18,
-    padTop: 18,
-    padBottom: 16,
-    maxCardW: 360,
-    minInnerW: 260,
-    titleSize: 26,
-    subtitleSize: 13,
-    statsSize: 12,
-    buttonH: 44,
-    rowGap: 8,
-    buttonPadX: 24
-  };
-  var EDGE = 12;
-  var ELLIPSIS2 = "\u2026";
-  function pauseFonts(fonts, compact) {
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    return {
-      title: `800 ${spec.titleSize}px ${fonts.plaque}`,
-      subtitle: `500 ${spec.subtitleSize}px ${fonts.ui}`,
-      stats: `500 ${spec.statsSize}px ${fonts.ui}`,
-      button: "700 14px system-ui, sans-serif"
-    };
-  }
-  function fitLine(measure, text, font, maxW) {
-    if (!text || measure(text, font) <= maxW) return text;
-    let cut = text;
-    while (cut.length > 1) {
-      const space = cut.lastIndexOf(" ", cut.length - 2);
-      cut = space > 0 && measure(cut.slice(0, space) + ELLIPSIS2, font) <= maxW ? cut.slice(0, space) : cut.slice(0, -1);
-      if (measure(cut.trimEnd() + ELLIPSIS2, font) <= maxW) return cut.trimEnd() + ELLIPSIS2;
-    }
-    return ELLIPSIS2;
-  }
-  function pauseCardLayout(measure, strings, viewport, fonts) {
-    const compact = viewport.compact;
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    const font = pauseFonts(fonts, compact);
-    const maxCardW = Math.max(160, Math.min(spec.maxCardW, viewport.width - EDGE * 2));
-    const maxInner = maxCardW - spec.padX * 2;
-    let actionRows;
-    let rowH;
-    if (compact) {
-      rowH = PAUSE_PHONE.buttonH;
-      actionRows = strings.actions.map((action, index2) => ({
-        indices: [index2],
-        w: Math.min(maxInner, measure(action.caption, font.button) + PAUSE_PHONE.buttonPadX * 2)
-      }));
-    } else {
-      rowH = KEYCAP_ROW_H;
-      const widths = strings.actions.map((action) => keycapActionWidth(measure, action, fonts.mono));
-      actionRows = wrapKeycapRows(widths, maxInner, PAUSE_DESKTOP.keyGap).map((indices) => ({
-        indices,
-        w: indices.reduce((sum, i) => sum + widths[i], 0) + (indices.length - 1) * PAUSE_DESKTOP.keyGap
-      }));
-    }
-    const titleText = fitLine(measure, strings.title, font.title, maxInner);
-    const statsText = fitLine(measure, strings.stats, font.stats, maxInner);
-    const subtitleText = fitLine(measure, strings.subtitle, font.subtitle, maxInner);
-    const titleW = measure(titleText, font.title);
-    const statsW = statsText ? measure(statsText, font.stats) : 0;
-    const subtitleW = subtitleText ? measure(subtitleText, font.subtitle) : 0;
-    const innerW = Math.min(maxInner, Math.max(spec.minInnerW, titleW, statsW, subtitleW, ...actionRows.map((row) => row.w)));
-    const cardW = Math.ceil(innerW + spec.padX * 2);
-    let y = spec.padTop;
-    const titleBaseline = y + Math.round(spec.titleSize * 0.8);
-    y += spec.titleSize;
-    let subtitleBaseline = 0;
-    if (subtitleText) {
-      y += 6;
-      subtitleBaseline = y + Math.round(spec.subtitleSize * 0.85);
-      y += spec.subtitleSize + 3;
-    }
-    y += compact ? 14 : 16;
-    const actionsTop = y;
-    y += actionRows.length * rowH + Math.max(0, actionRows.length - 1) * spec.rowGap;
-    let statsBaseline = 0;
-    if (statsText) {
-      y += compact ? 12 : 14;
-      statsBaseline = y + Math.round(spec.statsSize * 0.85);
-      y += spec.statsSize + 3;
-    }
-    y += spec.padBottom;
-    const cardH = Math.round(y);
-    const cardX = Math.round((viewport.width - cardW) / 2);
-    const cardY = Math.round((viewport.height - cardH) / 2);
-    const cx = cardX + cardW / 2;
-    const line = (text, f, width, baseline) => ({ text, font: f, x: cx, baseline: cardY + baseline, width });
-    const rows = actionRows.map((row, r) => {
-      const w = compact ? innerW : row.w;
-      const x = cx - w / 2;
-      const top = cardY + actionsTop + r * (rowH + spec.rowGap);
-      let ax = x;
-      const items = row.indices.map((index2) => {
-        const iw = compact ? w : keycapActionWidth(measure, strings.actions[index2], fonts.mono);
-        const item = { index: index2, x: ax, w: iw };
-        ax += iw + (compact ? 0 : PAUSE_DESKTOP.keyGap);
-        return item;
-      });
-      return { x, top, w, h: rowH, items };
-    });
-    return {
-      compact,
-      card: { x: cardX, y: cardY, w: cardW, h: cardH },
-      inner: { left: cardX + spec.padX, right: cardX + cardW - spec.padX },
-      cx,
-      title: line(titleText, font.title, titleW, titleBaseline),
-      subtitle: subtitleText ? line(subtitleText, font.subtitle, subtitleW, subtitleBaseline) : null,
-      rows,
-      stats: statsText ? line(statsText, font.stats, statsW, statsBaseline) : null
-    };
-  }
   function formatPauseTime(seconds) {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
     const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
@@ -13138,58 +13049,6 @@
   function pauseStatsText(t2, ride) {
     const vars = { time: formatPauseTime(ride.timeS), km: formatRideDistance(ride.km, { routed: true }).replace(/ km$/, "") };
     return !ride.freeRide && ride.attempts > 0 ? t2("ride.pauseSummary", { ...vars, correct: ride.correct, attempts: ride.attempts }) : t2("ride.pauseStats", vars);
-  }
-  function drawPauseCard(ctx, layout, actions, paint) {
-    paint.paper(layout.card);
-    ctx.textAlign = "center";
-    ctx.fillStyle = paint.ink;
-    ctx.font = layout.title.font;
-    ctx.fillText(layout.title.text, layout.cx, layout.title.baseline);
-    if (layout.subtitle) {
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.subtitle.font;
-      ctx.fillText(layout.subtitle.text, layout.cx, layout.subtitle.baseline);
-    }
-    const bounds = [];
-    for (const row of layout.rows) {
-      for (const item of row.items) {
-        const action = actions[item.index];
-        const done = paint.doneId === action.id;
-        if (layout.compact) {
-          const primary = action.id === "resume";
-          const box = { x: item.x, y: row.top, w: item.w, h: row.h };
-          ctx.fillStyle = primary ? paint.copper : "rgba(31,28,23,.05)";
-          paint.roundRect(ctx, box.x, box.y, box.w, box.h, 12);
-          ctx.fill();
-          if (!primary) {
-            ctx.strokeStyle = paint.rule;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-          ctx.textAlign = "center";
-          ctx.fillStyle = primary ? "#1f1c17" : done ? paint.good : paint.ink;
-          ctx.font = "700 14px system-ui, sans-serif";
-          ctx.fillText(action.caption, box.x + box.w / 2, box.y + 28);
-          bounds.push({ ...box, id: action.id });
-        } else {
-          ctx.textAlign = "left";
-          const drawn = drawKeycapAction(ctx, paint.roundRect, { x: item.x, top: row.top }, action, {
-            ink: paint.ink,
-            muted: paint.muted,
-            fontMono: paint.fontMono,
-            captionColour: done ? paint.good : void 0
-          }, paint.mouse);
-          bounds.push({ ...drawn.bounds, id: action.id });
-        }
-      }
-    }
-    if (layout.stats) {
-      ctx.textAlign = "center";
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.stats.font;
-      ctx.fillText(layout.stats.text, layout.cx, layout.stats.baseline);
-    }
-    return bounds;
   }
 
   // src/canalRecall/game/presentationRuntime.ts
@@ -13519,21 +13378,15 @@
       ctx.arc(here.x, here.y, 7, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      const tag = "YOU";
-      ctx.font = `800 12px ${surface.fontPlaque}`;
-      const tagWidth = ctx.measureText(tag).width + 16;
-      const tagRect = { x: Math.round(here.x - tagWidth / 2), y: Math.round(here.y - 38), width: tagWidth, height: 20 };
-      this.hud.paperCard(ctx, tagRect, { solid: true, radius: 6 });
-      ctx.fillStyle = surface.ink;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(tag, here.x, tagRect.y + 11);
+      drawMapTag(ctx, { x: here.x, y: here.y - 32, text: t("ride.you"), maxWidth: 120, within: CANVAS_W });
       const layout = this._hudRects();
       const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-      const hint2 = layout.mode === "compact" ? "tap to start riding" : "press any key to start";
-      ctx.font = `600 12px ${surface.fontUi}`;
+      const hint2 = t(layout.mode === "compact" ? "ride.tapToStart" : "ride.keyToStart");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `500 14px ${surface.fontUi}`;
       const hintWidth = ctx.measureText(hint2).width + 24;
-      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
+      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 16, width: hintWidth, height: 32 }, { radius: 6 });
       ctx.fillStyle = surface.inkMuted;
       ctx.fillText(hint2, CANVAS_W / 2, hintY + 1);
       ctx.restore();
@@ -13707,9 +13560,7 @@
           const { x, y } = this._eventPoint(event);
           const hit = (bounds) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
           const finish = this.state === GameState.FINISHED && this._finishButtonBounds?.find(hit);
-          const pause = this.state === GameState.PAUSED && this._pauseButtonBounds?.find(hit);
           if (finish) this._runFinishTap(finish.id);
-          else if (pause && this._runPauseAction) this._runPauseAction(pause.id);
           else if (this._recenterBtnBounds && hit(this._recenterBtnBounds)) this._recenterCamera();
           else if (this._landmarkCloseBounds && hit(this._landmarkCloseBounds)) this._clearLandmarkNotice();
           else if (this._landmarkActionBounds && hit(this._landmarkActionBounds)) this._noticeLandmark();
@@ -13720,10 +13571,10 @@
         dragging = false;
       });
     }
-    /** The arrival or pause card action under a canvas point (logical units, as `_eventPoint` returns), or null. */
+    /** The canvas arrival card's action under a canvas point (logical units, as `_eventPoint` returns), or null. */
     _overCardAction(point) {
       if (!point) return null;
-      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : this.state === GameState.PAUSED ? this._pauseButtonBounds : null;
+      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : null;
       const hit = bounds?.find((b) => point.x >= b.x && point.x <= b.x + b.w && point.y >= b.y && point.y <= b.y + b.h);
       return hit ? hit.id : null;
     }
@@ -13825,39 +13676,52 @@
      * sits below the plaque and minimap; on desktop between the top cards.
      */
     _renderFerryNotice(player, showMiniMap) {
+      this._ferryNoticeBottom = 0;
       if (this.freeRide) return;
       const handoverNotice = !player.ferryOrigin ? handoverNoticeState(player.ferryHandover) : null;
       if (!player.ferryOrigin && !handoverNotice) return;
       const ctx = this.ctx;
       const layout = this._hudRects();
-      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : 72;
+      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
       let title;
-      let destination;
+      let line;
       let alpha = 1;
       if (handoverNotice) {
-        title = this._placeNameNow(handoverNotice.title, "Docked");
-        destination = handoverNotice.subtitle;
+        title = this._placeNameNow(handoverNotice.title, t("ferry.docked"));
+        line = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
-        title = isCanalBoat ? `Canalboat from ${this._placeNameNow(origin.name, "the dock")}` : `Ferry from ${this._placeNameNow(origin.name, "the pier")}`;
+        title = t(isCanalBoat ? "ferry.boatFrom" : "ferry.ferryFrom", { name: this._placeNameNow(origin.name, t("ferry.pier")) });
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        destination = near ? `${this._placeNameNow(near.name, "Pier")} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${this._placeNameNow(player.ferryDestinations || "the connected terminal", "the other side")} or any ferry pier`;
+        line = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
       }
+      const surface = window.CanalRecallUi.hudSurface;
+      const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = "600 15px sans-serif";
-      const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
-      ctx.fillStyle = "#f3ecdd";
-      ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
-      ctx.fillStyle = "#243a47";
-      ctx.textAlign = "center";
-      ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
-      ctx.font = "13px sans-serif";
-      ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = titleFont;
+      const titleWidth = ctx.measureText(title).width;
+      ctx.font = lineFont;
+      const room = CANVAS_W - 24 - 28;
+      const lines = wrapText(ctx, line, Math.min(room, 420), 2);
+      const width = Math.min(room, Math.max(titleWidth, ...lines.map((text) => ctx.measureText(text).width))) + 28;
+      const height = 38 + lines.length * 19;
+      const x = Math.round((CANVAS_W - width) / 2);
+      this.hud.paperCard(ctx, { x, y: top, width, height }, { solid: true, radius: 10 });
+      this._ferryNoticeBottom = top + height;
+      ctx.fillStyle = surface.ink;
+      ctx.font = titleFont;
+      ctx.fillText(title, x + 14, top + 25, width - 28);
+      ctx.font = lineFont;
+      ctx.fillStyle = surface.inkMuted;
+      lines.forEach((text, i) => ctx.fillText(text, x + 14, top + 45 + i * 19, width - 28));
       ctx.restore();
     }
+    _ferryNoticeBottom;
     /**
      * Horizon & shoreline docking beacons:
      * - Aboard a ferry or canalboat (both routed and Free Ride): clear shoreline
@@ -13873,7 +13737,7 @@
       if (!piers.length) return;
       const layout = this._hudRects();
       const hudBottom = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14 : 78;
-      const topMargin = player.ferryOrigin && !this.freeRide ? hudBottom + 60 : hudBottom + 12;
+      const topMargin = Math.max(hudBottom, this._ferryNoticeBottom || 0) + 12;
       const viewport = {
         width: CANVAS_W,
         height: CANVAS_H,
@@ -13898,81 +13762,31 @@
       }
       if (!beacons.length && !edgeHint) return;
       const formatDist = (m) => m >= 1e3 ? `${(m / 1e3).toFixed(1)} km` : `${m} m`;
-      const drawPill = (x, y, w, h, r) => {
-        const ctx2 = this.ctx;
-        ctx2.beginPath();
-        ctx2.roundRect(x, y, w, h, r);
-      };
-      const ctx = this.ctx;
-      ctx.save();
       for (const b of beacons) {
-        const strong = b.primary || b.close;
         const isBoard = b.action === "board-boat";
-        const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
-        const label = `${icon} ${this._placeNameNow(b.name, isBoard ? "Boat dock" : "Pier")} \xB7 ${formatDist(b.distanceM)}`;
-        ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
-        const textW = ctx.measureText(label).width;
-        const padX = 11;
-        const pillW = Math.min(240, textW + padX * 2);
-        const pillH = strong ? 26 : 24;
-        const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
-        const pillY = b.badgeY - pillH / 2;
-        const fill2 = isBoard ? b.close ? "#185b73" : "rgba(24, 72, 92, 0.90)" : strong ? "#1d4f60" : "rgba(243, 236, 221, 0.94)";
-        const border = isBoard ? "#f3ecdd" : strong ? "#f3ecdd" : "#243a47";
-        const textColor = isBoard || strong ? "#fffaf0" : "#1d3240";
-        ctx.strokeStyle = strong || isBoard ? "rgba(255, 250, 240, 0.92)" : "rgba(36, 58, 71, 0.72)";
-        ctx.lineWidth = strong ? 2.5 : 1.75;
-        ctx.beginPath();
-        ctx.moveTo(b.anchorX, pillY + pillH);
-        ctx.lineTo(b.anchorX, b.anchorY);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.shadowColor = "rgba(12, 24, 34, 0.28)";
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = strong ? 2 : 1.25;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.fillStyle = textColor;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        drawMapTag(this.ctx, {
+          x: b.anchorX,
+          y: b.badgeY,
+          anchor: { x: b.anchorX, y: b.anchorY },
+          strong: b.primary || b.close,
+          lead: isBoard ? t("ferry.boat") : t("ferry.bike"),
+          text: `${this._placeNameNow(b.name, isBoard ? t("ferry.boatDock") : t("ferry.pier"))}  \xB7  ${formatDist(b.distanceM)}`,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
       if (edgeHint) {
-        const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
-        const core = `\u{1F6B2} ${this._placeNameNow(edgeHint.name, "Pier")} \xB7 ${formatDist(edgeHint.distanceM)}`;
-        const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
-        ctx.font = "700 13px sans-serif";
-        const pillW = Math.min(250, ctx.measureText(label).width + 22);
-        const pillH = 28;
-        const pillX = edgeHint.side === "left" ? 14 : CANVAS_W - pillW - 14;
-        const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
-        ctx.shadowColor = "rgba(12, 24, 34, 0.32)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = "#1d4f60";
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#f3ecdd";
-        ctx.stroke();
-        ctx.fillStyle = "#fffaf0";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        const left = edgeHint.side === "left";
+        const name = `${this._placeNameNow(edgeHint.name, t("ferry.pier"))}  \xB7  ${formatDist(edgeHint.distanceM)}`;
+        drawMapTag(this.ctx, {
+          x: left ? 0 : CANVAS_W,
+          y: Math.max(topMargin + 26, Math.min(CANVAS_H * 0.42, CANVAS_H - 120)),
+          text: left ? `\u2190  ${name}` : `${name}  \u2192`,
+          strong: true,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
-      ctx.restore();
     }
     /**
      * Chase view: look up at a tall highlighted landmark ahead (game/landmarkSightline.ts, ride review J3). Desktop
@@ -14014,6 +13828,7 @@
       if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
       if (this._delivery) this._deliveryTick();
       if (this.state !== GameState.RACING && this.state !== GameState.PAUSED || this._intro) this._clearRideHud();
+      if (this.state !== GameState.PAUSED) this._clearPauseCard();
       this._syncViewportSize();
       const ctx = this.ctx;
       const backingScale = this.viewport?.backingScale || 1;
@@ -14170,7 +13985,7 @@
         vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
       }
       this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
-      this.track.startTagGone = !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+      this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
       const asked = this.quizPromptName || this.quizCandidateName || "";
       const withheld = withheldNames(this);
       const shownText = (text) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), text);
@@ -14273,7 +14088,8 @@
       const distanceToFinish = this._hudDistanceToFinishPx();
       const merged = this._hudRects().destinationInRecall;
       const called = this._junctionAsked();
-      const signName = called ? t("ride.call.plaque", { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName;
+      const calledName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : "";
+      const signName = !called ? visibleRouteName : rideHudOn() ? calledName : t("ride.call.plaque", { name: calledName });
       const signHidden = !called && routeAnswerHidden;
       const signRevealed = !!this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName);
       const neighborhood = called ? "" : this.currentNeighborhood;
@@ -14284,7 +14100,8 @@
           answerHidden: signHidden,
           signRevealed,
           neighborhood,
-          tally: teachTally,
+          tally: called ? "" : teachTally,
+          lead: called ? t("ride.call.tally") : "",
           feedback: free ? "" : feedback,
           restrictionNote,
           finishAngle,
@@ -14325,10 +14142,7 @@
       if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
-      if (free) {
-        this._renderFreeRideMarkers();
-        this._placeFreeRideBar();
-      }
+      if (free) this._renderFreeRideMarkers();
       this._renderLandmarkNotice();
       this._renderNeighborhoodNotice();
       this._renderZoomBadge();
@@ -14379,6 +14193,7 @@
         street: view.routeName,
         hidden: view.answerHidden,
         neighborhood: this._placeNameNow(view.neighborhood || "", ""),
+        lead: view.lead,
         reveal: view.signRevealed,
         // On a ride that teaches, the streets met; it has nothing to say before the first one.
         score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
@@ -14403,6 +14218,7 @@
       for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
     }
     _clearRideHud() {
+      this._syncNotice(null);
       if (!this._rideHudKey) return;
       this._rideHudKey = "";
       this._rideCards = null;
@@ -14496,17 +14312,17 @@
       const ctx = this.ctx;
       const layout = this._hudRects();
       const compact = layout.mode === "compact";
-      const width = compact ? 132 : 110, height = compact ? 44 : 28;
+      const width = compact ? 132 : 116, height = compact ? 44 : 36;
       const x = Math.round(CANVAS_W / 2 - width / 2);
       const y = Math.round(compact ? layout.destination.y + layout.destination.height + 10 : 70);
       const surface = window.CanalRecallUi.hudSurface;
-      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: compact ? 14 : 8 });
+      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: 6 });
       ctx.save();
-      ctx.fillStyle = surface.accent;
-      ctx.font = `700 12px ${surface.fontPlaque}`;
+      ctx.fillStyle = surface.ink;
+      ctx.font = `600 14px ${surface.fontUi}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      const label = "RE-CENTER";
+      const label = t("ride.recenter");
       const metrics = ctx.measureText(label);
       const textY = y + height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
       ctx.fillText(label, CANVAS_W / 2, textY);
@@ -14627,47 +14443,40 @@
       this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     // ---- Pause ----
+    _pauseKey;
     _renderPaused() {
-      const ctx = this.ctx;
-      const compact = this.viewport.mode === "compact";
-      ctx.fillStyle = "rgba(28,24,18,0.34)";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       const actions = [
-        { id: "resume", key: "P / ESC", caption: t("ride.resume") },
+        { id: "resume", key: "P", caption: t("ride.resume"), primary: true },
         { id: "route", key: "M", caption: t("ride.routeSetup") }
       ];
       const copied = this._copiedTimer > 0;
       if (this._shareUrl) actions.push({ id: "copy", key: "C", caption: copied ? t("ride.linkCopied") : t("ride.shareRoute") });
       const free = !!this.freeRide;
-      const destination = free ? "" : this._destinationLabel();
-      const subtitle = free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : destination ? t("hud.toDestination", { name: destination }) : "";
-      const stats = pauseStatsText((key, vars) => t(key, vars), {
-        timeS: this._rideSeconds(),
-        km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
-        correct: this.quizCorrect,
-        attempts: this.quizAttempts,
-        freeRide: free
-      });
-      const surface = window.CanalRecallUi.hudSurface;
-      const fonts = { plaque: surface.fontPlaque, ui: surface.fontUi, mono: surface.fontMono };
-      const measure = (text, font) => {
-        ctx.font = font;
-        return ctx.measureText(text).width;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const name = free || stop ? "" : this._destinationLabel();
+      const model = {
+        title: t("ride.paused"),
+        destination: name ? { label: t("hud.rideTo"), name } : null,
+        subtitle: free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : stop ? t("hud.rideToDue") : "",
+        stats: pauseStatsText((key2, vars) => t(key2, vars), {
+          timeS: this._rideSeconds(),
+          km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
+          correct: this.quizCorrect,
+          attempts: this.quizAttempts,
+          freeRide: free || !!this._delivery
+        }),
+        actions,
+        compact: this.viewport.mode === "compact"
       };
-      const layout = pauseCardLayout(measure, { title: t("ride.paused"), subtitle, stats, actions }, { width: CANVAS_W, height: CANVAS_H, compact }, fonts);
-      this._pauseCardLayout = layout;
-      this._pauseButtonBounds = drawPauseCard(ctx, layout, actions, {
-        ink: INK2,
-        muted: MUTED2,
-        copper: COPPER2,
-        rule: RULE2,
-        good: GOOD,
-        fontMono: surface.fontMono,
-        paper: (rect) => this.hud.paperCard(ctx, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }, { solid: true, radius: 12 }),
-        roundRect,
-        doneId: copied ? "copy" : null,
-        mouse: compact ? null : this.hud.hoverPoint
-      });
+      const key = JSON.stringify(model);
+      if (key === this._pauseKey) return;
+      this._pauseKey = key;
+      this._overlay?.store.setPause?.(model);
+    }
+    _clearPauseCard() {
+      if (!this._pauseKey) return;
+      this._pauseKey = "";
+      this._overlay?.store.setPause?.(null);
     }
     // ---- The arrival card ----
     /**
@@ -14751,7 +14560,7 @@
       const photoUrl = image && image.complete && image.naturalWidth > 0 ? image.src : null;
       let story = null;
       if (tour) {
-        const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+        const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
         story = { kicker: where, text: tour.why, photoUrl: null };
       } else if (buurt?.text) {
         story = { kicker: t("ride.arrival.neighborhoodWiki"), text: buurt.text, photoUrl: null };
@@ -14932,9 +14741,9 @@
             ctx.fillStyle = MUTED2;
             ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
             if (tour) {
-              const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+              const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
               const credit = [tour.sourceHost, tour.checked].filter(Boolean).join("  \xB7  ");
-              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit.toUpperCase()}` : where, textW, 1)[0], textX, top + 10);
+              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit}` : where, textW, 1)[0], textX, top + 10);
             } else if (buurt) {
               ctx.fillText(t("ride.arrival.neighborhoodWiki"), textX, top + 10);
             } else {
@@ -15214,9 +15023,9 @@
         });
         return blocks2;
       };
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
-      const room = CANVAS_H - MARGIN - bottomReserve;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
+      const room = CANVAS_H - MARGIN2 - bottomReserve;
       const spacing = (level2) => ({
         GAP: [16, 12, 10, 8][level2],
         PAD_TOP: [30, 24, 20, 18][level2],
@@ -15225,10 +15034,10 @@
       let level = 0;
       let blocks = buildBlocks(0);
       const measureCard = (lv, list2) => {
-        const { GAP: GAP3, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
+        const { GAP: GAP4, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
         let height = PAD_TOP2 + PAD_BOTTOM;
         list2.forEach((block, index2) => {
-          height += (index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3) + block.height;
+          height += (index2 === 0 ? 0 : block.rule ? GAP4 * 2 : GAP4) + block.height;
         });
         return height;
       };
@@ -15238,8 +15047,8 @@
         blocks = buildBlocks(level);
         cardH = measureCard(level, blocks);
       }
-      const { GAP: GAP2, PAD_TOP } = spacing(level);
-      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
+      const { GAP: GAP3, PAD_TOP } = spacing(level);
+      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3;
       let scale = Math.min(1, room / cardH);
       for (let pass = 0; compact && scale < 1 && touchButtonH * scale < 44 && pass < 4; pass++) {
         touchButtonH = Math.ceil(44 / scale * 4) / 4;
@@ -15247,7 +15056,7 @@
         cardH = measureCard(level, blocks);
         scale = Math.min(1, room / cardH);
       }
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(
         Math.round((CANVAS_H - cardH) / 2),
         CANVAS_H - cardH - bottomReserve
       ));

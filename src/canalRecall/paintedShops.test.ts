@@ -12,6 +12,8 @@ import { SHOP_KINDS } from './bayTextures.js';
 
 const EX = 'public/data/extracts/amsterdam';
 const templates = JSON.parse(readFileSync(`${EX}/shop-templates.json`, 'utf8')) as ShopTemplateExtract;
+// The two examples have a verdict since settle-trades.ts (a name, a house); here they stand as they did, a painted kind and no more.
+for (const p of ['NL.IMBAG.Pand.0363100012171479', 'NL.IMBAG.Pand.0363100012161366']) { delete templates.buildings[p]; templates.quiet = templates.quiet?.filter(q => q !== p); }
 const shopfronts = JSON.parse(readFileSync(`${EX}/shopfronts.json`, 'utf8')) as ShopfrontExtract;
 const g = globalThis as Record<string, unknown>;
 

@@ -28,7 +28,7 @@ const EXTRACT = 'public/data/extracts/amsterdam';
 /** Which mask channel cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
 export const CUT_CHANNEL: Record<string, 0 | 1> = Object.fromEntries([
   ...['land', 'park', 'garden', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'bare'].map(l => [l, 0 as const]),
-  ...['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard'].map(l => [l, 1 as const]),
+  ...['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab', 'gravel', 'kerb', 'paint', 'tram', 'bollard'].map(l => [l, 1 as const]),
 ]);
 
 /** The cut test of one cell's mask for a channel: true where the layer is discarded (inside the extent, channel < 0.5). */

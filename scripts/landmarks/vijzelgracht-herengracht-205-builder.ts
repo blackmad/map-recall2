@@ -46,27 +46,6 @@ export function buildModernWibautstraat31(tools: BuildingTools) {
   for (const [p, q] of [[0.3, 5.0], [36.6, 41.0]]) s.body(s.box(p, q, 4.4, 9.4), TOP - 0.05, 18.0, 'greyBrick'); for (const [p, q] of [[29.2, 37.0], [4.1, 11.9]]) s.body(s.box(p, q, 31.55, 34.6), -9, 12.6, 'brick', {1: yard(3, [5.35, 7.8]), 2: yard(7.8, [5.35, 7.8, 10.4]), 3: yard(3, [5.35, 7.8])});
 }
 
-export function buildModernNassaukade(tools: BuildingTools) {
-  const b = up(tools, -0.09, 0), s = lineAt(b, [-3673.604, 1810.203])([-3649.02, 1798.69], [-3672.72, 1821.86]), TOP = 14.9, rows = [5.4, 8.1, 10.75], FOOT = 4.4;
-  const w = (p: number, q = p + 1.55): Light[] => rows.map(y => span(p, q, y, 1.75, {...pale, cols: 2, sill: 'stone'})), log = (p: number, q: number): Light[] => rows.map(y => span(p, q, y - 0.15, 2.05, {...dark, depth: 1.2, cols: 2})), stair = (t: number): Light => span(t, t + 1.8, 5.1, 6.9, {frame: 'greyBrick', edge: 0.13, back: 'ochre', bars: [1.3, 2.6, 3.9, 5.4]});
-  const R: P2[] = [[0, 0], [33.14, 0], [33.82, -0.69], [35.45, -0.7], [36.18, 0.02], [42.08, 0.05], [42.07, 5.95], [42.79, 6.65], [42.78, 8.26], [42.07, 8.98], [42.02, 22.85], [31.3, 22.8], [31.3, 11.7], [0, 12.4]];
-  const long = [1.3, 3.45, 8.0, 10.1, 13.0, 15.1, 19.6, 21.8, 24.5, 26.6, 31.2], stairs = [5.65, 17.05];
-  s.body(R, FOOT, 13.25, 'brick', {0: [...long.flatMap(t => w(t)), ...stairs.map(stair), ...rows.map(y => span(28.5, 30.1, y - 0.2, 2.2, {...dark, cols: 2, depth: 0.8}))], 2: rows.map(y => span(0.25, 1.4, y, 1.75, {...dark, cols: 2})), 4: [...w(0.8), ...w(3.5)], 5: [...log(0.6, 2.2), ...w(2.8, 4.4)], 7: rows.map(y => span(0.25, 1.35, y, 1.75, {...dark, cols: 2})), 9: [0.7, 2.9, 5.6, 7.8, 10.5].flatMap(t => w(t)).concat(rows.map(y => span(12.4, 13.4, y, 1.75, pale))), 10: yard(10.5, rows), 11: yard(11, rows), 12: yard(31, rows)});
-  for (const t of stairs) archHead(b, s.F, t + 0.9, 1.8, 12.0, 0.9, 'brick');
-  // the white attic with its small windows under a dark edge that stands out
-  const inset: P2[] = [[0.12, 0.12], [33.2, 0.12], [33.9, -0.55], [35.4, -0.55], [36.1, 0.14], [41.95, 0.17], [41.95, 6.0], [42.6, 6.7], [42.6, 8.2], [41.9, 8.9], [41.9, 22.7], [31.4, 22.7], [31.4, 11.6], [0.12, 12.3]];
-  s.body(inset, 13.2, TOP, 'stone', {0: [3.4, 6.55, 9.9, 14.7, 18.0, 21.4, 25.6, 28.4, 31.0].map(t => span(t - 0.55, t + 0.55, 13.6, 1.05, {...pale, cols: 1})), 4: [1.6, 4.3].map(t => span(t - 0.55, t + 0.55, 13.6, 1.05, pale)), 5: [1.4, 3.6].map(t => span(t - 0.55, t + 0.55, 13.6, 1.05, pale)), 9: each(4, i => span(1.2 + i * 3.4, 2.3 + i * 3.4, 13.6, 1.05, pale))}, 'slate');
-  s.body([[-0.02, -0.55], [32.9, -0.55], [33.6, -1.25], [35.7, -1.25], [36.4, -0.55], [42.65, -0.5], [42.65, 5.7], [43.35, 6.4], [43.35, 8.5], [42.65, 9.2], [42.65, 22.85], [31.3, 22.85], [31.3, 11.8], [-0.02, 12.45]], TOP - 0.05, 15.75, 'greyBrick', {}, 'slate');
-  // pointed blue balconies
-  for (const y of rows) { const v = (d: number): P2[] => [[28.35 - d, 0.05], [29.3, -1.0 - d], [30.25 + d, 0.05]]; s.body(v(0.04), y - 0.62, y - 0.3, 'stone'); s.body(v(-0.05), y - 0.32, y + 0.55, 'blue', {}, 'greyBrick'); }
-  // the supermarket under a dark edge, set back behind round-the-corner posts
-  s.body(R.slice(0, 11).concat([[31.3, 22.8], [31.3, 11.7], [0, 12.4]]), 3.4, FOOT, 'greyBrick'); const back: P2[] = [[0.05, 1.6], [40.4, 1.6], [40.4, 22.7], [31.4, 22.7], [31.4, 11.6], [0.05, 12.3]];
-  s.body(back, -9, 3.42, 'greyBrick', {0: each(9, i => span(0.4 + i * 4.4, 4.4 + i * 4.4, 0.4, 2.6, {frame: i % 3 ? 'greyBrick' : 'red', cols: 3, bars: [2.0], shop: true})), 1: each(4, i => span(0.8 + i * 5, 5 + i * 5, 0.4, 2.6, {...dark, cols: 3, bars: [2.0], shop: true}))});
-  for (const t of each(8, i => 0.2 + i * 5.4)) s.body(s.box(t, t + 0.4, 0.1, 0.5), -9, 3.42, 'greyBrick'); for (const v of [5.5, 10.5, 16, 22]) s.body(s.box(41.4, 41.8, v, v + 0.4), -9, 3.42, 'greyBrick');
-  s.body(s.box(18.0, 24.4, -0.2, 0.3), 3.05, 3.95, 'red'); slab(b, s.F.f, 21.2, 3.25, 5.4, 0.45, 0.05, 'stone', 0.19); slab(b, side(b, s, R[5], R[6]).F.f, 3.0, 3.1, 4.8, 0.8, 0.15, 'red', -0.02);
-  for (const t of [1.0, 12.55, 23.8, 32.95]) slab(b, s.F.f, t, FOOT, 0.1, 9.0, 0.12, 'greyBrick', -0.02); s.body([[0.05, 12.25], [31.55, 11.6], [31.55, 22.6], [0.05, 22.9]], -9, 4.3, 'brick', {}, 'slate');
-}
-
 export function buildModernHerengracht205(tools: BuildingTools) {
   const b = up(tools, 0.34, 0), O: P2 = [-2972.907, 820.236], L = lineAt(b, O), s = L([-3024.08, 841.51], [-3025.48, 824.35]), TOP = 19.8, n = 8, p = 17.2 / n;
   // the canal front: grey steel posts and floors with glass set back between them

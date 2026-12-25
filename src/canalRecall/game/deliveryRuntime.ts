@@ -17,7 +17,7 @@ import {
   type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type RouteWay, type Stand, type WaySay,
 } from './delivery';
 import { inkMap, signStrip, type ArrivalCardModel } from './arrivalCard';
-import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign';
+import { drawEnamelSign, enamelSignLayout } from '../enamelSign';
 import { worldToLatLng } from '../runShareCard';
 import type { DeliveryScene, ScenePlace } from '../engine/deliveryLayer';
 import type { RideHudGoal } from './rideHud';
@@ -599,7 +599,7 @@ class GameDeliveryRuntime {
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(at.x, top + height); ctx.lineTo(at.x, at.y); ctx.stroke();
         ctx.restore();
-        drawEnamelSign(ctx, layout, signRevealPose(null));
+        drawEnamelSign(ctx, layout);
         top += height + 2;
       }
     }

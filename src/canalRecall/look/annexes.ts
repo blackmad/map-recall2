@@ -85,3 +85,26 @@ export function annexHostOf(feature: LinkFeature, others: readonly LinkFeature[]
   }
   return best?.id ?? null;
 }
+
+/** How far a street shed (gardenSheds.ts isStreetShed) looks for its house, metres: a back garden's length. */
+export const SHED_HOUSE = { reachM: 25, tallM: 5 } as const;
+/** The id of the nearest house to a shed that stands free of it, or null: a grounded pand of `tallM` or more within `reachM`. */
+export function houseNear(feature: LinkFeature, others: readonly LinkFeature[], origin: { lng: number; lat: number }): string | null {
+  const ring = outerRing(feature.geometry);
+  if (!ring || ring.length < 4) return null;
+  const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180), n = ring.length - 1;
+  let cx = 0, cy = 0;
+  for (let i = 0; i < n; i++) { cx += ring[i][0] / n; cy += ring[i][1] / n; }
+  let best: { id: string; d: number } | null = null;
+  for (const o of others) {
+    if (o === feature || o.properties.id === feature.properties.id || !(Number(o.properties.height) >= SHED_HOUSE.tallM) || Number(o.properties.minHeight) > 0.5) continue;
+    const r = outerRing(o.geometry);
+    // A first corner two city blocks off: no house of this shed.
+    if (!r || Math.abs(r[0][0] - cx) * kx > 150 || Math.abs(r[0][1] - cy) * M_PER_DEG_LAT > 150) continue;
+    for (let i = 0; i + 1 < r.length; i++) {
+      const d = segDist([0, 0], [(r[i][0] - cx) * kx, (r[i][1] - cy) * M_PER_DEG_LAT], [(r[i + 1][0] - cx) * kx, (r[i + 1][1] - cy) * M_PER_DEG_LAT]);
+      if (d <= SHED_HOUSE.reachM && (!best || d < best.d)) best = { id: String(o.properties.id), d };
+    }
+  }
+  return best?.id ?? null;
+}

@@ -1,0 +1,37 @@
+{
+ "id": "prinsengracht-186-192",
+ "name": "Prinsengracht 186-192",
+ "heightMetres": 19.4,
+ "galleryView": {
+  "yawDeg": 5,
+  "pitchDeg": 10
+ },
+ "bagYear": 1925,
+ "surveyedSource": "BAG pand 0363100012173981 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012173981 Prinsengracht 188; 0363100012173982 Rozengracht 1; 0363100012173983 Prinsengracht 186; 0363100012173990 Prinsengracht 190-192",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "pink": "#86655a",
+  "brick": "#6b5650",
+  "greyBrick": "#ebe8dc",
+  "red": "#8c2030",
+  "blue": "#2c3a63",
+  "concrete": "#a8a49c",
+  "stone": "#e9e5da",
+  "frame": "#efece4",
+  "dark": "#24272a",
+  "slate": "#5a4a44",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Prinsengracht 186-192",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  158,
+  338
+ ]
+}

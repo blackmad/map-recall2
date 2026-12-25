@@ -1,0 +1,30 @@
+{
+ "id": "willem-de-zwijgerlaan-17",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas recording_2025-06-18_10-07-55_00147 to 152 and TMX7316010203-002058_pano_0000_004591 to 4597 (2021-03-24); not a blind count",
+ "facades": [
+  {
+   "name": "Admiraal de Ruijterweg, long front (south end)",
+   "bearing": 91,
+   "photo": "recording_2025-06-18_10-07-55_00149 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    5.5,
+    14.2
+   ],
+   "rows": [
+    2,
+    2,
+    2
+   ],
+   "columns": 2,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The three storeys of wide windows at the southern end.",
+   "alongM": [
+    10.9,
+    19.1
+   ]
+  }
+ ]
+}

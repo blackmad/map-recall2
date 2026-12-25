@@ -22,7 +22,7 @@ export interface TriSoup {
   /**
    * Per-triangle: 1 on the lining of a declared open retail bay (buildingRecipe/retailSlot.ts, material extras
    * `canalhouseSurface: 'void'`). A street ray whose first hit is such a lining is closed (the bay is a lined room the
-   * live shop layer fills, not a hole into the house). Absent = no bays, every check unchanged.
+   * live shop layer fills, not a hole into the house), and the lining is no blank wall. Absent = no bays, every check unchanged.
    */
   retailBay?: Uint8Array;
 }
@@ -450,7 +450,9 @@ export function findBlankWalls(soup: TriSoup, th: Thresholds = DEFAULT_THRESHOLD
   const P = soup.positions, I = soup.indices, nTri = I.length / 3;
   const out: BlankWall[] = [];
   const CELL = 0.25;
-  const candidates = walls.filter(w => w.area >= th.blankWallMinArea && !th.blankWallExemptBearings.some(b => bearingDelta(b, w.bearingDeg) <= 15));
+  // The backs of a row of open retail bays lie in one plane 4 m in: rooms the live shops fill, not a wall (Bos en Lommerweg 369, ten bays).
+  const lining = (w: WallSegment) => !!soup.retailBay && w.tris.filter(t => soup.retailBay![t]).length > w.tris.length / 2;
+  const candidates = walls.filter(w => w.area >= th.blankWallMinArea && !lining(w) && !th.blankWallExemptBearings.some(b => bearingDelta(b, w.bearingDeg) <= 15));
   if (!candidates.length) return out;
   // Per-triangle centroid, area and horizontality for evidence lookup.
   const cen = new Float32Array(nTri * 3), area = new Float32Array(nTri), horiz = new Uint8Array(nTri);
@@ -1167,7 +1169,7 @@ export interface SlotCoverage {
   /** Total triangle area, m^2 (double-sided surfaces once). */
   area: number;
   slottedArea: number;
-  /** Unlit (KHR_materials_unlit) decals and printed signs: deliberately outside the lit look, not counted either way. */
+  /** Unlit (KHR_materials_unlit) decals, printed signs and sign lettering: deliberately outside the lit look, not counted either way. */
   exemptArea: number;
   /** Slotted area whose slot was inferred (`materialSlotSource: 'inferred'`), not authored by a recipe pipeline. */
   inferredArea: number;
@@ -1197,9 +1199,10 @@ export function materialSlotCoverage(soup: MaterialSoup): SlotCoverage {
     area += a;
     const slotted = !!m.materialSlot && SLOT_NAMES.has(m.materialSlot) && typeof m.tint === 'string';
     const inferred = slotted && m.materialSlotSource === 'inferred';
-    if (m.unlit) exemptArea += a;
+    const exempt = m.unlit || m.signLabel;
+    if (exempt) exemptArea += a;
     else if (slotted) { slottedArea += a; if (inferred) inferredArea += a; }
-    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(m.unlit ? {exempt: true} : {})});
+    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(exempt ? {exempt: true} : {})});
   });
   for (const m of materials) m.share = area ? +(m.area / area).toFixed(4) : 0;
   materials.sort((x, y) => y.area - x.area);
