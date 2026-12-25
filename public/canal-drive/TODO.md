@@ -268,6 +268,11 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
+## Buildings without a front door: what is left (P2, 2026-12-25) — HISTORY "Real doors on 44 landmarks"
+
+- 58 large ordinary buildings and 11 block faces that the triage calls doorless: same method (`<id>-doors.json`), once their installers call `addPhotoDoors`.
+- 12 landmarks whose walls do not take the photographed door; their builders need the doorway (list in HISTORY).
+
 ## Tunnels under tracks: what is left (P1, 2026-12-22) — HISTORY "Cuyperspassage"
 
 - 20 of 67 bores still have something in the way (2026-12-23): 15 in the lane, 5 at head height only (`scripts/own-ground/bores-known.json`;

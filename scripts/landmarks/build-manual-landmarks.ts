@@ -985,6 +985,7 @@ import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
 import {addWallWindows,wallWindowsFile} from './wall-windows';
+import {addPhotoDoors} from './photo-doors';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
@@ -1161,7 +1162,7 @@ const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525
  // openings gate reads that as glazing. Unused, every export is unchanged.
  paintBlack:'#232527'};
 type Colour=keyof typeof palette;
-let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
+let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean,named?:string}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
 function addDecal(g:T.BufferGeometry,hex:string,unlit=true){
  if(!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid decal color: ${hex}`);
@@ -1317,6 +1318,8 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
    const {setInGateReading}=await import('./set-in-gate'),scratch=path.join(os.tmpdir(),`set-in-${process.pid}-${id}.glb`),kept=parts;
    const gate=async(trial:typeof parts)=>{parts=trial;try{await save(id,scratch,false,false);return await setInGateReading(id,scratch);}finally{parts=kept;fs.rmSync(scratch,{force:true});}};
    console.log(id,'setIn',JSON.stringify(await setInPartsGated(parts,slotOf,SET_IN_IDS.get(id)!,gate)));}
+ // Doors a street photo shows where the builder drew none (photo-doors.ts, `<id>-doors.json`; none: unchanged). After the set-in pass, whose cut walls they close.
+ if(snap){const doors=addPhotoDoors(process.cwd(),spec as never,parts);if(doors){const {at,...counts}=doors;console.log(id,'doors',JSON.stringify(counts));if(process.env.DOORS_AT)fs.appendFileSync(process.env.DOORS_AT,JSON.stringify({id,at})+'\n');}}
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
   if(!Object.hasOwn(palette,name)||!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid ${id} material override: ${name}`);
  }
@@ -1327,7 +1330,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  const groups=new Map<string,{colour:Colour;hex:string;unlit:boolean;precise:boolean;label:boolean;geometries:T.BufferGeometry[]}>();
  for(const part of parts){
   const hex=part.hex??spec.materialOverrides?.[part.c]??(part.c==='glassShop'?spec.materialOverrides?.glass:undefined)??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
-  const materialName=label?`sign-label-${part.c}`:part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
+  const materialName=label?`sign-label-${part.c}`:part.hex&&part.named?`${part.named}-${hex.slice(1)}`:part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
   const split=spec.preservePositionPrecision?(unlit?{precise:part.g}:splitGraphicSupportGeometry(part.g,protection)):{ordinary:part.g};
   for(const [precision,g]of Object.entries(split)){
    if(!g)continue;
@@ -1353,7 +1356,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   else if(!group.label){const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
    // Reflective glass (glass-finish-tags.ts, `?glassReflect=1`): an extra on tagged materials only.
    material.setExtras({...glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)),...(name==='glassShop'?{canalhouseSurface:'shop'}:name==='voidLining'?{canalhouseSurface:'void'}:{})});}
-  if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
+  if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='canopyGlass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
   const opacity=(spec as {materialOpacity?:Record<string,number>}).materialOpacity?.[group.colour];
   if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-')&&!group.label)material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');
   const prim=doc.createPrimitive().setExtras(spec.preservePositionPrecision?{positionPrecision:group.precise?'exact':'ordinary'}:{}).setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(positions).setBuffer(buffer)).setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(normals).setBuffer(buffer)).setMaterial(material);

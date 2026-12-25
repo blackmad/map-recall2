@@ -22,10 +22,6 @@
    "poke": 2,
    "outside": 1
   },
-  "amstel-hotel": {
-   "poke": 14,
-   "outside": 58
-  },
   "amstelkerk": {
    "float": 2
   },
@@ -121,8 +117,7 @@
    "outside": 2
   },
   "conservatorium": {
-   "poke": 6,
-   "outside": 32
+   "poke": 1
   },
   "coymanshuis": {
    "poke": 1,
@@ -163,7 +158,7 @@
    "outside": 18
   },
   "fatih-moskee": {
-   "outside": 7
+   "outside": 1
   },
   "fire-station-anton": {
    "poke": 1,
@@ -290,7 +285,7 @@
    "outside": 1
   },
   "hotel-jakarta": {
-   "outside": 15
+   "poke": 3
   },
   "huize-frankendael": {
    "outside": 4
@@ -409,9 +404,6 @@
   "ndsm-container-arch": {
    "poke": 1,
    "outside": 8
-  },
-  "ndsm-warehouse-complex": {
-   "outside": 1
   },
   "nieuwendammerkerk": {
    "poke": 2
@@ -532,11 +524,6 @@
   },
   "sint-olofskapel": {
    "poke": 1
-  },
-  "social-history": {
-   "float": 20,
-   "poke": 3,
-   "outside": 9
   },
   "stadhuis": {
    "outside": 1

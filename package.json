@@ -35,7 +35,7 @@
     "audit:glb": "node --import tsx scripts/audit-glb-quality.ts",
     "compare:facades": "node --import tsx scripts/landmarks/facade-compare.ts",
     "check:blank-walls": "node --import tsx scripts/landmarks/blank-walls.ts",
-    "test:blank-walls": "node --import tsx --test src/canalRecall/landmarks/blankElevation.test.ts src/canalRecall/landmarks/cutOpening.test.ts src/canalRecall/blockFace/photoOpenings.test.ts scripts/landmarks/blank-walls.test.ts scripts/landmarks/spiegelgracht-6-20-corner.test.ts",
+    "test:blank-walls": "node --import tsx --test src/canalRecall/landmarks/blankElevation.test.ts src/canalRecall/landmarks/cutOpening.test.ts src/canalRecall/blockFace/photoOpenings.test.ts scripts/landmarks/blank-walls.test.ts scripts/landmarks/spiegelgracht-6-20-corner.test.ts scripts/landmarks/photo-doors.test.ts",
     "check:landmark-lods": "node --import tsx scripts/landmarks/check-landmark-lods.ts",
     "build:landmark-lods": "node --import tsx scripts/landmarks/build-landmark-lods.ts",
     "test:rose-gardens": "node --import tsx --test src/canalRecall/roseBeds.test.ts && node --import tsx scripts/check-rose-gardens.mjs",

@@ -7890,13 +7890,30 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90,
+    "materialOverrides": {
+      "brick": "#7a5146",
+      "ochre": "#b79a68",
+      "stone": "#d3c6a4",
+      "concrete": "#8f8a7c",
+      "bronze": "#3b403c",
+      "green": "#7c8279",
+      "frame": "#4a2a24",
+      "pink": "#ddd8c4",
+      "copper": "#5f7469",
+      "slate": "#5a6068",
+      "glass": "#3c4a50",
+      "white": "#dfddd0",
+      "gold": "#d8a83a",
+      "red": "#a8322c",
+      "canopyGlass": "#7f979b"
+    },
     "attribution": {
       "title": "Amstel Hotel",
       "author": "Map Recall",
       "sourceUrl": "https://www.amstelhotel.com/history/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly architecture calibrated to the current canonical PDOK parent and large AHN5/3DBAG roof levels. Principal mansard roofs25.3–27.1m, end pavilions28.35m and central pavilion29.54m retain low3.5m terrace and8.5–11.5m river conservatory. Primary hotel/Intercontinental photos guide original masonry/window/dormer rhythm and simplified corner lion sculptures. Ornament and turrets approximate from photographs; no imported mesh or texture and no neighboring suppression."
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides drawn from straightened Gemeente Amsterdam panoramas (CC BY 4.0): red-brown brick with cream stone frames, yellow brick columns, iron balconies, the entrance porch, the river terrace and its glass lounge. The lions, capitals and city arms are simplified."
     },
     "bagYear": 1867
   },
@@ -8278,13 +8295,28 @@
       "northOffsetDegrees": 0,
       "source": "Native current BAG0363100012164130 footprint, current OSMw57859743. Facade assemblies and relative vertical dimensions from AtelierPRO references."
     },
+    "materialOverrides": {
+      "concrete": "#ddd6c8",
+      "stone": "#8d8078",
+      "brick": "#7c7672",
+      "ochre": "#4d4542",
+      "frame": "#393a3c",
+      "white": "#e6e6e2",
+      "glass": "#56666f",
+      "slate": "#6d7073",
+      "red": "#7f2434",
+      "green": "#9aa1a9",
+      "bronze": "#8a8f92",
+      "copper": "#6e7a4c",
+      "pink": "#e6e6e2"
+    },
     "attribution": {
       "title": "International Institute of Social History",
       "author": "Map Recall",
       "sourceUrl": "https://www.atelierpro.nl/projecten/internationaal-instituut-voor-sociale-geschiedenis",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of the1961 concrete cocoa warehouse transformed by AtelierPRO in1989; off-white vertical ribs, blind archives, raised entrance, library cantilever, tall harbour atrium and rounded glass pavilion. No imported meshes or image pixels. Exact BAG/OSM suppression preserves the adjacent historic warehouse and waterfront."
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): ribbed concrete panels, the name band on round columns, the entrance steps, the window band along the water, the tall glass hall, the red-capped lobby and the red spiral stair."
     },
     "bagYear": 1905
   },
@@ -8733,13 +8765,28 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90,
+    "materialOverrides": {
+      "brick": "#8e6d5c",
+      "stone": "#cdc2a4",
+      "concrete": "#9b998c",
+      "ochre": "#8f7a63",
+      "frame": "#6b3322",
+      "white": "#e4e2d6",
+      "bronze": "#34383a",
+      "red": "#7a3020",
+      "slate": "#555b62",
+      "glass": "#46555c",
+      "dark": "#2b2a28",
+      "canopyGlass": "#9fb4b8",
+      "green": "#e4e2d6"
+    },
     "attribution": {
       "title": "Mandarin Oriental Conservatorium, Amsterdam",
       "author": "Map Recall",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/287",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-color architecture built at native surveyed BAG scope and scale1 with coherent footprint-clipped gable, hip and flattened-tent roofs calibrated to major AHN5 measurements, exposed arches and dormers, pale stone main gable, open polygonal corner turret and transparent courtyard frame. Thin ornament heights/spacing approximate from source photos. No neighboring rectangular suppression."
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). The three street sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): brown brick with stone bands and hoods, the stone middle with its tall gable, the two corner towers and the open bell turret, the plainer rear wing and the house beside it. The walls round the rear court are plain."
     },
     "bagYear": 1902
   },
@@ -9067,13 +9114,34 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "greyBrick": "#6c5850",
+      "brick": "#5e4642",
+      "pink": "#e6e4dc",
+      "frame": "#a8a69a",
+      "glass": "#535f67",
+      "blue": "#2f76b0",
+      "sandstone": "#5b9ccc",
+      "stone": "#a18d82",
+      "white": "#ecebe4",
+      "concrete": "#aeb2b3",
+      "ochre": "#a1987f",
+      "copper": "#d3793b",
+      "bronze": "#3d3f42",
+      "red": "#c2463d",
+      "green": "#4f9a69",
+      "gold": "#e2b33a",
+      "slate": "#4d4f52",
+      "canopyGlass": "#a5b1b5",
+      "voidLining": "#1d1f22"
+    },
     "attribution": {
       "title": "NDSM Scheepsbouwloods",
       "author": "Map Recall",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/528251",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-color native shipbuilding warehouse; survey-derived six-bay rooflights, high transverse mallenzolder and low attached halls. Brick/steel grid, tall glazed groups and blue doors, physical open entry. Independent shipyard buildings and existing Faralda/Treehouse retained; no downloaded mesh or photo pixels."
+      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 roofs; all four sides, the yard office and the transformer house measured on straightened 2021-2025 municipal panoramas; graffiti invented; no pixels or meshes imported."
     },
     "bagYear": 1900
   },
@@ -26792,15 +26860,25 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#6f4437",
-      "greyBrick": "#5f392f",
-      "stone": "#d3c8ae",
-      "slate": "#4b5159",
+      "brick": "#7a5344",
+      "greyBrick": "#574239",
+      "stone": "#d9d2c0",
+      "slate": "#555c64",
       "glass": "#566672",
-      "frame": "#d9d3c2",
+      "frame": "#e4dfd2",
       "dark": "#22262a",
       "white": "#e8e2d2",
-      "concrete": "#8e8f8c"
+      "concrete": "#6d7376",
+      "bronze": "#3a3532",
+      "ochre": "#a06a35",
+      "red": "#a8322c",
+      "pink": "#e6dcc8",
+      "blue": "#2446a8",
+      "gold": "#e8b53a",
+      "paintBlack": "#1f2022",
+      "copper": "#4c5f55",
+      "green": "#4d6b45",
+      "voidLining": "#17191a"
     },
     "attribution": {
       "title": "Fatih Mosque",
@@ -26808,7 +26886,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Fatih-moskee_(Amsterdam)",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the twin-tower front, pointed door arches, blind arcade, rose window, tower window pairs, belfries and caps measured by eye from the 2024-2025 municipal panoramas, no pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Rozengracht, Bloemstraat and Akoleienstraat walls measured on straightened 2018-2025 municipal panoramas, no pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -28423,18 +28501,16 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "slate": "#34383d",
-      "copper": "#8d7a5a",
-      "ochre": "#c99a5b",
-      "bronze": "#9a6f3e",
-      "glass": "#6e8497",
-      "green": "#6f8f84",
-      "frame": "#1f2226",
-      "dark": "#1a1c1f",
-      "concrete": "#8d8d89",
-      "red": "#7a4328",
-      "white": "#e8e4d8",
-      "greyBrick": "#6f6044"
+      "greyBrick": "#54585d",
+      "bronze": "#4b4640",
+      "ochre": "#b98b58",
+      "frame": "#26292c",
+      "glass": "#5d6f7a",
+      "dark": "#1c1d1f",
+      "stone": "#77787a",
+      "concrete": "#8b8c8a",
+      "canopyGlass": "#93aeb3",
+      "green": "#dfe2e2"
     },
     "attribution": {
       "title": "Hotel Jakarta",
@@ -28442,7 +28518,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Hotel_Jakarta",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG footprint and 3DBAG LoD2.2 massing; glazed plinth, timber-lined loggia grid, perforated copper-coloured panels, rotating-door drum and timber-and-glass atrium roof measured by eye from Commons photographs (2022, 2023) and municipal panoramas (2024, 2025), no pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on 3DBAG wall lines and roof heights (CC BY 4.0). All sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): stepped timber room boxes behind glass in grey and brown panels, the two-storey glass ground floor, the winter garden, the glass prow with its timber roof, the shaft with the name."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -82015,12 +82091,19 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#6f5247",
-      "red": "#8b5040",
-      "white": "#eeebe2",
-      "stone": "#c9c4b6",
-      "glass": "#3d474c",
-      "dark": "#2c2f30"
+      "brick": "#7a665a",
+      "greyBrick": "#564a43",
+      "stone": "#93846c",
+      "slate": "#5a514c",
+      "glass": "#4a555c",
+      "frame": "#e9e7de",
+      "pink": "#e4e1d6",
+      "concrete": "#8b8f90",
+      "bronze": "#3b3d3e",
+      "ochre": "#e2ddcf",
+      "copper": "#8d7c68",
+      "canopyGlass": "#a9b6ba",
+      "voidLining": "#1c1e1f"
     },
     "attribution": {
       "title": "Rijksakademie van beeldende kunsten (Cavaleriekazerne)",
@@ -82028,7 +82111,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Sarphatistraat_470",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat ranges, entrance pavilion, north-east gable and Singelgracht range laid out from the 2016-2021 municipal panoramas; no pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat range, the riding hall, the Singelgracht range and the glass pavilion measured on straightened 2019-2021 municipal panoramas; no pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -109365,15 +109448,17 @@
     },
     "bagYear": 1890,
     "materialOverrides": {
-      "brick": "#7b4b49",
-      "stone": "#dccaa2",
-      "sandstone": "#c2b08a",
-      "white": "#ece8de",
-      "glass": "#7f9fa8",
-      "slate": "#6f7470",
-      "dark": "#2e3230",
-      "bronze": "#2e3230",
-      "greyBrick": "#7a7d7a"
+      "brick": "#7d4d47",
+      "greyBrick": "#6a4039",
+      "stone": "#b3a68e",
+      "sandstone": "#c6bba4",
+      "frame": "#ebe8de",
+      "pink": "#e2ded2",
+      "glass": "#5d6e78",
+      "slate": "#54585b",
+      "bronze": "#2f3331",
+      "copper": "#6d3a2a",
+      "concrete": "#8c8c86"
     },
     "attribution": {
       "title": "Kantoorgebouw Nieuwe Doelenstraat 12 / Binnen-Amstel, Amsterdam (F.W.M. Poggenbeek for Labouchere Oyens, 1889-1890)",

@@ -67,7 +67,7 @@ export const SET_IN_BITS = new Map<string, number>([
   ['nieuwe-kerk', 16], ['peters-amstelveenseweg', 16], ['stuyt-hilligaert-noord', 16], ['symphony', 16], ['vorkink-burenstraat', 16],
   ['vorkink-doormanstraat', 16],
   ['concertgebouw', 15], ['industrieele-groote-club', 15],
-  ['de-bijenkorf', 14], ['oba-staatsliedenbuurt', 14], ['prins-hendrikkade-176', 14], ['sint-nicolaas', 14], ['social-history', 14],
+  ['de-bijenkorf', 14], ['oba-staatsliedenbuurt', 14], ['prins-hendrikkade-176', 14], ['sint-nicolaas', 14],
   ['tropenmuseum', 14],
 ]);
 /**

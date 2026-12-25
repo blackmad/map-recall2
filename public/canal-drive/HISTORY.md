@@ -1,5 +1,33 @@
 # Canal Recall — what is built
 
+## Real doors on 44 landmarks that had none (2026-12-25)
+
+David's ride note "doors look weird" at De Ateliers. The triage of 22 December names a missing door on 189 of 1,562 custom models: 120 landmarks, 58 large
+ordinary buildings, 11 block faces. This does 44 of the landmarks, 126 doors.
+
+- **Reading** (`scripts/landmarks/door-from-photo.ts`): each door is a point on the wall, a size, leaves, colours and the panorama it was read on, in
+  `<id>-doors.json`.
+- **Building** (`scripts/landmarks/photo-doors.ts`, after the set-in pass): the wall is cut open and the door stands 24 cm back in it. On the wall it would count as
+  a sticker. A 6 cm strip of wall stays under the door, or the openings check reads it as past the wall.
+- **Left out**, the doors do not fit the wall their builder draws: Jeruzalemkerk, De Dolphijn, Hemp Gallery, Rialto, Sexmuseum, Burgerweeshuis, the Osdorp fire station,
+  the Leonardo Rembrandtpark, the Amsterdam Museum, the Witte Boei, Jacob Bontiusplaats 9, the Granaatstraat. The Conservatorium van Amsterdam got its own rebuild.
+
+## Eight more landmarks rebuilt from photos: Amstel Hotel, Fatih Mosque, NDSM warehouse, Nieuwe Doelenstraat 12 and more (2026-12-23)
+
+The next eight from the 22 December triage, measured like the two groups below. Per building, what the old model had wrong or what is special now:
+
+- **Amstel Hotel, Conservatorium Hotel:** every window cut in, courses and cornices from `street-course-kit.ts`; the Conservatorium's glass hall is see-through.
+- **Institute of Social History, Hotel Jakarta:** the plain walls are plain on the photos too and are confirmed in `blank-walls-confirmed.json`.
+- **Fatih Mosque:** pointed openings (`Hole.pointed` in `masonry-front-kit.ts`). The church is cut out of the 3DBAG shell and the rest closed again with `capCut` in
+  `shell-carve.ts`. The dark brick houses beside it were one bare red wall.
+- **Rijksakademie:** 3DBAG puts the eaves of the front range a metre too high, so that range is drawn by hand. The Singelgracht side was one blank wall. Its west side and
+  the courts cannot be seen from a street and stay plain.
+- **NDSM warehouse:** all four sides, 570 m of front, are measured. The footprint file was turned 0.4 degrees against true north, up to 0.7 m at the corners; it is fetched
+  again. The faded company names, the four white letters N D S M, the Vervako sign and the round sign on the water side are real. The graffiti is invented on purpose: the
+  real walls are painted over all the time. The old geometry script tested the earlier shape and was run by no gate, so it is gone.
+- **Far models:** all have a cap in `LOD2_MAX_TRIANGLES_BY_ID`.
+- **Nieuwe Doelenstraat 12:** the street front was drawn mirrored. It is measured from the water side, 1.2 m under the pavement of the street, and the game lays both sides
+  level; `reheight` in `shell-front-kit.ts` stretches its storeys down to the ground, so the stone portal stands on the pavement.
 ## Post-war balconies with a door and a railing you can see (2026-12-25)
 
 David, on the What's New picture of the Burgemeester De Vlugtlaan: "balconies look too low".
@@ -1805,10 +1833,10 @@ ones stood, pediment and frieze, and every window of that front cut into the wal
 was wrong, but the fault is common: the triage of 22 December notes "no door where the photo shows one" on 189 of 1,562 custom models (120 landmarks, 58
 large ordinary buildings, 11 block faces). Those follow in their own change.
 
-## Eleven landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, Rembrandt House and more (2026-12-23)
-Eleven well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
 ## Eight more landmarks rebuilt from photos: He Hua Temple, Tuschinski, Anne Frank House and more (2026-12-23)
+
 The next eight from the 22 December triage, measured the same way as the eleven below. Per building, what the old model had wrong:
+
 - **He Hua Temple** (`he-hua-temple-builder.ts`): the gate had red cubes for characters and rafters through its sign. It now has three arches, painted beams, tiled roofs
   with swept corners (`chineseRoof`), the characters as solid glyphs (LXGW WenKai TC, `he-hua-temple-glyphs.json`), two wings, the red hall on its terrace and the brick
   house beside it. The rear house on the Molensteeg (pand 0363100012177927) is a building of its own: the ordinary map draws it again. The hall's upper storey and the
@@ -1818,6 +1846,9 @@ The next eight from the 22 December triage, measured the same way as the eleven 
 - **In 't Aepjen:** every timber storey leans out over the one below, up to the hoisting hatch.
 - **Far models:** the set was at its average limit. Felix Meritis lost its own error limit (made for flat windows) and got a triangle cap like the others; three plain housing
   blocks (Rapenburgerstraat 4 and 220, Stadhouderskade 105-114) went from 1,500 to 780 triangles to pay for the new ones.
+
+## Eleven landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, Rembrandt House and more (2026-12-23)
+Eleven well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
 - **Van Gogh Museum, EYE:** taken over from branch `claude/project-thread-8v15la`, finished and checked.
 - **De Gooyer:** the smock was a round tower. It is now the thatched octagon on the square brick foot, with gallery, tail poles and sails. The far
   models dropped the sails and lattice, so the mill has its own error limits in `landmarkLod.ts` (`LOD1_MAX_ERROR_BY_ID`, `LOD2_MAX_ERROR_M_BY_ID`).
@@ -1834,6 +1865,7 @@ The next eight from the 22 December triage, measured the same way as the eleven 
   `LOD2_MAX_TRIANGLES_BY_ID`.
 - Counts that went down with them: window stickers (eight models, five of them to 0), openings off their wall, blank walls, two hidden houses. The Van
   Gogh Museum's four plain walls are confirmed on photos in `blank-walls-confirmed.json`.
+
 ## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
 
 David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
