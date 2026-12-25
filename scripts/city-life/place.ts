@@ -8,7 +8,7 @@
 // cycle path or parking bay, the inside of a permitted terrace, open water, the paving of a square.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { BORROWED } from '../../src/canalRecall/cityLife/models.ts';
+import { LIFE_KINDS } from '../../src/canalRecall/cityLife/models.ts';
 import { LEVELS, type CityLifeExtract, type Level } from '../../src/canalRecall/cityLife/extract.ts';
 import { deckMap, floorUnder, wallSpots } from '../../src/canalRecall/cityLife/deckRoom.ts';
 import { houseboatFrame, houseboatGeometry, type Houseboat } from '../../src/canalRecall/houseboats.ts';
@@ -24,7 +24,7 @@ import { surfaceAt, riddenNear, toRoad } from '../street-life/riddenGround.ts';
 import { waterTests } from '../street-furniture/drop-over-water.ts';
 
 type P2 = [number, number];
-const AMS = 'public/data/extracts/amsterdam', has = new Set(BORROWED.map(m => m.id));
+const AMS = 'public/data/extracts/amsterdam', has = LIFE_KINDS;
 const json = (f: string) => { const b = readFileSync(`${AMS}/${f}`); return JSON.parse((f.endsWith('.gz') ? gunzipSync(b) : b).toString()); };
 const items: { model: string; x: number; y: number; deg: number; level: Level; z: number; lean: number }[] = [], tally: Record<string, number> = {};
 const put = (why: string, model: string, at: P2, yaw: number, level: Level, z = 0, lean = 0) => {
@@ -144,7 +144,7 @@ if (has.has('mallard')) {
   }
 }
 
-const models = BORROWED.map(m => m.id), ex: CityLifeExtract = { version: 1, models, items: items.sort((a, b) => a.x - b.x || a.y - b.y).map(i => {
+const models = [...LIFE_KINDS.keys()], ex: CityLifeExtract = { version: 1, models, items: items.sort((a, b) => a.x - b.x || a.y - b.y).map(i => {
   const row: number[] = [models.indexOf(i.model), Math.round(i.x * 100), Math.round(i.y * 100), ((Math.round(i.deg) % 360) + 360) % 360, LEVELS.indexOf(i.level)];
   if (i.z || i.lean) row.push(Math.round(i.z * 100)); if (i.lean) row.push(Math.round(i.lean));
   return row as CityLifeExtract['items'][number];
