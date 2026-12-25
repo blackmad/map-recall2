@@ -6,6 +6,9 @@
   Zaandijkstraat, the boat club on the Hobbemakade, the flats with the steel tulip on the Marcantilaan, the garages on the Veemarkt and the workshop at Papaverweg 36. Same
   method and kits as "Fifty-three modern buildings" below. Count: 20,548 of 133,613 (15.4 %).
 - **Letters:** `wallWord` in `zaandijkstraat-hobbemakade-builder.ts` sets lower-case letters on a wall from the outlines of `letter-outlines.ts`; the other wall lettering knows capitals only.
+- **Goods of a hidden shop:** the shared-goods rooms asked whether `<pand>:part1` was hidden, while hiding goes by the pand. So a shop in the second piece of a building of two
+  heights kept its stools and walls inside the model that replaced it (seen at Hobbemakade 122; about 67 replaced buildings), and never took its building's lift (266 shops).
+  `roomOwnerId` in `roomKit/slots.ts` names the pand; `layer.test.ts` holds it.
 - **Left out:** the car hall at Johan van Hasseltweg 51 builds, but eight of its walls are plain without a photo that proves it. It waits on branch `claude/coverage-batch-5`.
 
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)

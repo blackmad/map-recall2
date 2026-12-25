@@ -2,6 +2,71 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Ten more modern buildings as they really look",
+      "text": "Ten newer buildings that rides pass often are drawn from their photos: a school with its name in loose letters across the wall, the garages on the Veemarkt, the boat club on the Hobbemakade, flats with round balconies on the Marcantilaan and offices and shops from Buitenveldert to Noord.",
+      "where": [
+        4.880571,
+        52.388061
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-zaandijkstraat-school-before.jpg",
+          "alt": "A plain brown block with even rows of windows",
+          "caption": "School on the Zaandijkstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-zaandijkstraat-school-after.jpg",
+          "alt": "Grey-brown brick with red pipes, tall windows and the school name in big letters",
+          "caption": "School on the Zaandijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-veemarkt-garages-before.jpg",
+          "alt": "A bare brown wall with three grey panels",
+          "caption": "Veemarkt — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-veemarkt-garages-after.jpg",
+          "alt": "Orange brick with tall windows and four pale garage doors",
+          "caption": "Veemarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-marcantilaan-flats-before.jpg",
+          "alt": "A yellow-brown block with even windows",
+          "caption": "Marcantilaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-marcantilaan-flats-after.jpg",
+          "alt": "Brown flats with round white balconies on tall posts",
+          "caption": "Marcantilaan — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
