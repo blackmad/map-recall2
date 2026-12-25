@@ -32,7 +32,7 @@ test('a bed in view is drawn standing on its ground; one behind the rider is not
   const { layer } = await layerAt(20, () => -2.1);
   assert.equal(layer.debug.beds, 2); assert.equal(layer.debug.waiting, 0); assert.ok(!layer.busy);
   const drawn = [...layer.batches].filter(([, b]: any) => b.mesh.visible).map(([k]: any) => k);
-  assert.ok(drawn.length && drawn.every((k: string) => k.startsWith('bush') || k === 'soil/near') && drawn.includes('soil/near'), drawn.join());
+  assert.ok(drawn.length && drawn.every((k: string) => /^(bush|leafy|bloom)/.test(k) || k === 'soil/near') && drawn.includes('soil/near'), drawn.join());
   for (const [, b] of layer.batches) if (b.mesh.visible) for (let i = 0; i < b.mesh.count; i++) assert.ok(Math.abs(b.mesh.instanceMatrix.array[16 * i + 14] + 2.1) < 1e-5);
   assert.equal(layer.part.value.z, 0, 'beside a bed nothing lies down');
   layer.remove();

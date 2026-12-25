@@ -18,7 +18,7 @@ import { fromLocal, toLocal } from '../ownGround/gameFrame';
 import { LEAF_ALPHA_TEST, leafAtlas } from '../trees/leafAtlas';
 import { KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantPack } from '../freePlants/pack';
 import { PLANTING_CELL_M, PLANTING_DIR, decodeArea, plantArea, type EncodedArea, type Plant, type PlantArea, type PlantingCell, type PlantingIndex } from '../planting/plantingData';
-import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh, type PlantLod, type PlantModel } from '../planting/plantingModels';
+import { PLANT_LODS, PLANT_MODELS, plantMesh, plantTone, type PlantLod, type PlantModel } from '../planting/plantingModels';
 import { SOIL_EDGE_GLSL, SOIL_PARS_GLSL, SOIL_QUAD, SOIL_VERTEX_GLSL } from '../planting/soil';
 
 const W = () => globalThis as any;
@@ -31,7 +31,8 @@ const LOW_NEAR = 0.6;
 /** What is drawn: the plants, and the earth of their beds. */
 type Drawn = PlantModel | 'soil';
 const DRAWN: readonly Drawn[] = [...PLANT_MODELS, 'soil'];
-const lodAt = (model: Drawn, d: number, r: { near: number; mid: number }): PlantLod => (d < r.near * (model === 'mound' || model === 'flower' ? LOW_NEAR : 1) ? 'near' : d < r.mid ? 'mid' : 'wide');
+const LOW: ReadonlySet<Drawn> = new Set<Drawn>(['leafy', 'bloom', 'spike', 'tussock']);
+const lodAt = (model: Drawn, d: number, r: { near: number; mid: number }): PlantLod => (d < r.near * (LOW.has(model) ? LOW_NEAR : 1) ? 'near' : d < r.mid ? 'mid' : 'wide');
 /** Work on new beds in one frame at most, ms. */
 export const SLICE_MS = 1.5;
 export const GROUND_RETRY_MS = 400;
@@ -211,9 +212,9 @@ export class PlantingLayer {
   }
   /** A bed's plants into the tiles they stand in, as instance arrays (heights come with the ground, in `lift`). */
   private file(bed: { id: number; area: PlantArea }, plants: Plant[]): void {
-    const { kind, seed } = bed.area, by = new Map<number, Map<Drawn, Plant[]>>();
+    const by = new Map<number, Map<Drawn, Plant[]>>();
     for (const p of plants) {
-      const k = (Math.floor(p.x / TILE_M) + 0x8000) * 0x10000 + Math.floor(p.y / TILE_M) + 0x8000, model = modelFor(kind, p.u);
+      const k = (Math.floor(p.x / TILE_M) + 0x8000) * 0x10000 + Math.floor(p.y / TILE_M) + 0x8000, { model } = p.species;
       let m = by.get(k); if (!m) by.set(k, (m = new Map()));
       for (const d of p.soil ? [model, 'soil' as const] : [model]) { const l = m.get(d); if (l) l.push(p); else m.set(d, [p]); }
     }
@@ -233,8 +234,7 @@ export class PlantingLayer {
           r.lngLat[2 * i] = lng; r.lngLat[2 * i + 1] = lat;
           if (e) { const cs = Math.cos(e.turn), sn = Math.sin(e.turn), a = 2 * e.along, b = 2 * e.across; m.set([a * cs, a * sn, 0, 0, -b * sn, b * cs, 0, 0, 0, 0, 1], o); r.colours.fill(1, 3 * i, 3 * i + 3); r.ends!.set([...fromLocal(e.x + SLOPE_M, e.y), ...fromLocal(e.x, e.y + SLOPE_M)], 4 * i); return; }
           if (model === 'hedge') for (const k of [0, 1]) r.ends!.set(fromLocal(p.x + (k - 0.5) * c, p.y + (k - 0.5) * s), 4 * i + 2 * k);
-          const { hex, tone } = plantColour(kind, seed, p.u);
-          this.tint.set(hex).multiplyScalar(tone).toArray(r.colours, 3 * i);
+          this.tint.set(p.species.hex).multiplyScalar(plantTone(model === 'hedge', p.u)).toArray(r.colours, 3 * i);
         });
         runs.push(r); this.debug.plants += n;
       }
@@ -302,7 +302,7 @@ export class PlantingLayer {
       tiles.push({ t, d });
     }
     tiles.sort((a, b) => a.d - b.d || a.t.key - b.t.key);
-    return { sig: tiles.map(({ t, d }) => `${t.key}.${t.version}${lodAt('flower', d, this.range)[0]}${lodAt('bush0', d, this.range)[0]}`).sort().join(), tiles };
+    return { sig: tiles.map(({ t, d }) => `${t.key}.${t.version}${lodAt('leafy', d, this.range)[0]}${lodAt('bush0', d, this.range)[0]}`).sort().join(), tiles };
   }
   /** Copy the listed tiles' instances into the batches. */
   private fill(list: { sig: string; tiles: { t: Tile; d: number }[] }): void {

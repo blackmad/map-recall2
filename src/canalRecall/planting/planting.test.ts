@@ -4,7 +4,8 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { PLANT_KINDS, PLANT_SPEC, SOIL_SPILL_M, SPILL_M, decodeArea, plantArea, plantingKey, type Plant, type PlantArea, type PlantKind, type PlantingCell, type PlantingIndex, type Pt } from './plantingData.ts';
 import { hedgeDecimetres, hedgeHeight } from './hedgeHeight.ts';
-import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh } from './plantingModels.ts';
+import { PLANT_LODS, PLANT_MODELS, plantMesh, plantTone } from './plantingModels.ts';
+import { SPECIES } from './species.ts';
 import { SOIL_FRAY } from './soil.ts';
 
 const bed = (kind: PlantKind, ring: Pt[], height = 0): PlantArea => ({ kind, height, rings: [ring], seed: 5, box: [Math.min(...ring.map(p => p[0])), Math.min(...ring.map(p => p[1])), Math.max(...ring.map(p => p[0])), Math.max(...ring.map(p => p[1]))] });
@@ -69,12 +70,27 @@ test('every shape is 1 by 1 on the ground, textured, and light enough to draw by
   }
 });
 
-test('leaves stay fresh: no plant is near black', () => {
-  for (const kind of PLANT_KINDS) for (let seed = 0; seed < 9; seed++) for (let u = 0.02; u < 1; u += 0.07) {
-    const { hex, tone } = plantColour(kind, seed, u), v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-    assert.ok(Math.max(...v) > 110 && tone > 0.85 && tone < 1.15, `${kind} ${hex}`);
-    assert.ok(PLANT_MODELS.includes(modelFor(kind, u)));
+test('leaves stay fresh: no plant is near black, and every species has a shape and a height', () => {
+  for (const kind of PLANT_KINDS) for (const q of SPECIES[kind]) {
+    const v = [1, 3, 5].map(i => parseInt(q.hex.slice(i, i + 2), 16));
+    assert.ok(/^#[0-9a-f]{6}$/.test(q.hex) && Math.max(...v) > 110, `${q.name} ${q.hex}`);
+    assert.ok(PLANT_MODELS.includes(q.model) && (q.model === 'hedge') === (kind === 'hedge') && q.share > 0, q.name);
+    if (kind !== 'hedge') assert.ok(q.h[0] > 0.1 && q.h[1] >= q.h[0] && q.h[1] < 3.5, q.name);
   }
+  for (let u = 0; u < 1; u += 0.03) for (const hedge of [true, false]) { const t = plantTone(hedge, u); assert.ok(t > 0.85 && t < 1.15); }
+});
+
+test('beds are planted as the city plants them: few kinds, in patches, mostly green', () => {
+  let flowers = 0, all = 0;
+  for (const kind of PLANT_KINDS) for (let seed = 0; seed < 60; seed++) {
+    const p = plants({ ...bed(kind, box(12, 9)), seed: seed * 7919 }), names = new Set(p.map(q => q.species));
+    if (kind === 'wood') continue;
+    assert.ok(names.size <= (kind === 'prairie' ? 6 : 4), `${kind}: ${names.size} species`);
+    // Neighbours are mostly of one species: a plant stands in its patch.
+    if (kind === 'shrub' || kind === 'perennial') { let same = 0; for (const q of p) { let near = p[0], d = Infinity; for (const o of p) { const e = Math.hypot(o.x - q.x, o.y - q.y); if (o !== q && e < d) { d = e; near = o; } } if (near.species === q.species) same++; } assert.ok(same > 0.6 * p.length, `${kind} ${seed}: ${same} of ${p.length}`); }
+    if (['shrub', 'cover', 'perennial', 'mat', 'grass'].includes(kind)) { all += p.length; flowers += p.filter(q => q.species.model === 'bloom' || q.species.model === 'spike').length; }
+  }
+  assert.ok(flowers < 0.3 * all && flowers > 0.05 * all, `${flowers} of ${all} in flower`);
 });
 
 const DIR = 'public/data/extracts/amsterdam/planting-v1';

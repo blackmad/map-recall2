@@ -1,8 +1,9 @@
 /**
- * The shapes of planting (plantingData.ts): two bushes, a low mound, a flowering mound and a hedge piece, made of the
- * same leaf clumps and drawn from the same leaf atlas as the trees' crowns (trees/treeModels.ts, style C "Leafy").
+ * The shapes of planting (plantingData.ts): two bushes, low leaves, low leaves with flowers, a clump with flower spikes, a
+ * tussock of grass and a hedge piece, made of the same leaf clumps and drawn from the same leaf atlas as the trees' crowns (trees/treeModels.ts, style C "Leafy").
  * Each is 1 wide and 1 high, standing on 0; an instance scales it. `bark` 1 keeps the vertex colour, 0 multiplies it by
- * the instance colour: on a bush that is the leaf colour, on a flowering mound the flowers' (its leaves are fixed).
+ * the instance colour: on a bush that is the leaf colour, on a flowering plant the flowers' (its leaves are fixed). Which plant has which shape
+ * and colour: species.ts.
  *
  * Three levels: near (leaf sprays), mid (closed clumps, a few sprays), wide (mid, WIDEN times as wide: beyond that one
  * plant in three is drawn and each covers for its neighbours).
@@ -11,25 +12,16 @@
  */
 import { BARK_UV } from '../trees/leafAtlas.ts';
 import { clumpMesh, type ClumpDetail, type Clump, type MeshData, type TreeModel } from '../trees/treeModels.ts';
-import type { PlantKind } from './plantingData.ts';
 
-export const PLANT_MODELS = ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const;
+/** bush0: small leaves (cotoneaster, snowberry); bush1: broad ones (laurel, mahonia). */
+export const PLANT_MODELS = ['bush0', 'bush1', 'leafy', 'bloom', 'spike', 'tussock', 'hedge'] as const;
 export type PlantModel = (typeof PLANT_MODELS)[number];
+/** Shapes of the free models that only stand in pots (freePlants/housePlants.ts, modelPlants.ts). */
+export const POT_MODELS = ['mound', 'flower'] as const;
 export const PLANT_LODS = ['near', 'mid', 'wide'] as const;
 export type PlantLod = (typeof PLANT_LODS)[number];
 export const WIDEN = 1.55;
 type V3 = [number, number, number];
-
-/** The model a plant of `kind` is drawn with; `u` its own 0..1. */
-export function modelFor(kind: PlantKind, u: number): PlantModel {
-  switch (kind) {
-    case 'hedge': return 'hedge';
-    case 'cover': return 'mound';
-    case 'perennial': return u < 0.55 ? 'mound' : 'flower'; // mostly green, as in the street photos
-    case 'rose': case 'annual': return 'flower';
-    default: return u < 0.5 ? 'bush0' : 'bush1';
-  }
-}
 
 function rng(seed: number): () => number {
   let a = seed >>> 0;
@@ -115,23 +107,56 @@ function hedge(sprays: number, spray: number): MeshData {
   return mesh(p, n, c, 0, uv);
 }
 
-/** Leaves of the flowering mound (linear RGB): a fresh mid green. */
-const FLOWER_LEAF: V3 = [0.13, 0.3, 0.06];
+/** Flower spikes over the leaves, leaning out: three thin faces each. */
+function spikes(count: number, wide: number): MeshData {
+  const p: number[] = [], n: number[] = [], c: number[] = [], uv: number[] = [], rand = rng(515);
+  for (let i = 0; i < count; i++) {
+    const a = i * 2.39996, r = 0.4 * Math.sqrt((i + 0.5) / count), dx = Math.cos(a), dy = Math.sin(a), lean = 0.26 * r / 0.4, z0 = 0.46, z1 = 0.84 + 0.2 * rand(), turn = rand() * 6, tone = 0.8 + 0.35 * rand();
+    const foot = (k: number): V3 => [dx * r + wide * Math.cos(turn + k * 2.094), dy * r + wide * Math.sin(turn + k * 2.094), z0], tip: V3 = [dx * (r + lean), dy * (r + lean), z1];
+    for (let k = 0; k < 3; k++) { const m = turn + (k + 0.5) * 2.094; for (const [q, l] of [[foot(k), 0.7], [foot(k + 1), 0.7], [tip, 1.15]] as [V3, number][]) { p.push(...q); n.push(Math.cos(m), Math.sin(m), 0.5); c.push(tone * l, tone * l, tone * l); uv.push(BARK_UV, BARK_UV); } }
+  }
+  return mesh(p, n, c, 0, uv);
+}
+
+/** One blade of grass, as triangles: up from `at`, arching over towards `a`, seen from above. `parts` straight pieces. */
+export function blade(at: V3, a: number, out: number, high: number, wide: number, droop: number, parts = 2): V3[] {
+  const c = Math.cos(a), s = Math.sin(a), on = (t: number, side: number): V3 => { const r = out * t * t, w = side * wide * (1 - t * 0.55); return [at[0] + c * r - s * w, at[1] + s * r + c * w, at[2] + high * (t - droop * t * t * t)]; }, all: V3[] = [];
+  for (let k = 0; k < parts; k++) {
+    const t0 = 1 - (1 - k / parts) ** 1.25, t1 = 1 - (1 - (k + 1) / parts) ** 1.25;
+    if (k === parts - 1) all.push(on(t0, -1), on(1, 0), on(t0, 1)); else all.push(on(t0, -1), on(t1, 1), on(t0, 1), on(t0, -1), on(t1, -1), on(t1, 1));
+  }
+  return all;
+}
+/** Grass: blades that rise from one foot and arch over to all sides. */
+function tussock(count: number, wide: number): MeshData {
+  const p: number[] = [], n: number[] = [], c: number[] = [], uv: number[] = [], rand = rng(88);
+  for (let i = 0; i < count; i++) {
+    const a = i * 2.39996 + rand() * 0.6, k = (i + 0.5) / count, tone = 0.75 + 0.4 * rand();
+    for (const q of blade([Math.cos(a) * 0.1 * k, Math.sin(a) * 0.1 * k, 0], a, 0.16 + 0.42 * k, 1.3 - 0.35 * k, wide, 0.24 + 0.3 * k)) { p.push(...q); n.push(Math.cos(a) * 0.4, Math.sin(a) * 0.4, 1); const l = tone * (0.45 + 0.75 * Math.min(1, q[2])); c.push(l, l, l * 0.92); uv.push(BARK_UV, BARK_UV); }
+  }
+  return mesh(p, n, c, 0, uv);
+}
+
+const LOW: ReadonlySet<PlantModel> = new Set<PlantModel>(['leafy', 'bloom', 'spike']);
+/** Leaves of the flowering plants (linear RGB): a mid green. */
+const FLOWER_LEAF: V3 = [0.17, 0.32, 0.1];
 const cache = new Map<string, MeshData>();
 export function plantMesh(model: PlantModel, lod: PlantLod): MeshData {
   const id = `${model}/${lod}`;
   let m = cache.get(id);
   if (m) return m;
-  const low = model === 'mound' || model === 'flower';
-  if (model === 'hedge') m = lod === 'near' ? hedge(6, 0.17) : hedge(0, 0);
+  const low = LOW.has(model);
+  if (model === 'tussock') m = tussock({ near: 44, mid: 16, wide: 9 }[lod], { near: 0.03, mid: 0.07, wide: 0.12 }[lod]);
+  else if (model === 'hedge') m = lod === 'near' ? hedge(6, 0.17) : hedge(0, 0);
   else {
     // The low plants stand closest together: far off, one clump each does.
     const ring = low ? { near: 2, mid: 0, wide: 0 }[lod] : { near: 4, mid: 4, wide: 2 }[lod], shape = bush(low ? 2 : model === 'bush1' ? 1 : 0, ring);
     m = groundShade(clumpMesh(shape, lod === 'near' ? 'near' : 'far', DETAIL[low ? 'low' : 'bush'][lod]));
-    if (model === 'flower') {
+    if (model === 'bloom' || model === 'spike') {
       m.bark.fill(1);
       for (let i = 0; i < m.colours.length; i++) m.colours[i] *= FLOWER_LEAF[i % 3];
-      m = join([m, flowers({ near: 18, mid: 6, wide: 4 }[lod], { near: 0.044, mid: 0.08, wide: 0.12 }[lod], lod === 'near')]);
+      if (model === 'spike') for (let i = 2; i < m.positions.length; i += 3) m.positions[i] *= 0.62;
+      m = join([m, model === 'spike' ? spikes({ near: 22, mid: 9, wide: 5 }[lod], { near: 0.022, mid: 0.045, wide: 0.07 }[lod]) : flowers({ near: 10, mid: 4, wide: 3 }[lod], { near: 0.026, mid: 0.045, wide: 0.065 }[lod], lod === 'near')]);
     }
   }
   if (lod === 'wide') m = { ...m, positions: m.positions.map((v, i) => (i % 3 === 2 || (model === 'hedge' && i % 3 === 1) ? v : v * (model === 'hedge' ? 3 : WIDEN))) };
@@ -139,23 +164,5 @@ export function plantMesh(model: PlantModel, lod: PlantLod): MeshData {
   return m;
 }
 
-/** sRGB leaf colours by kind; a bed takes one, each plant a shade of it. Fresh greens, never near black. */
-const LEAVES: Partial<Record<PlantKind, readonly string[]>> = {
-  wood: ['#6d9a48', '#7aa552', '#5f8f49', '#86ab57'],
-  tall: ['#6f9c4b', '#7fa956', '#5d8c4c', '#92b060', '#8a5a4e'],
-  shrub: ['#76a24e', '#8bb35b', '#5f934f', '#9ab765', '#6c9c5d', '#a8bb6a'],
-  cover: ['#5f9150', '#6f9f55', '#558a55', '#7fa85c'],
-  perennial: ['#7fae58', '#93b765', '#729f5e'],
-  hedge: ['#6c9c4a', '#5c8d47', '#7ca652', '#4f8246', '#88ad58'],
-};
-/** Flower colours; a perennial bed mixes them, roses and annuals keep to one per bed. */
-const FLOWERS = ['#f2f0e6', '#e5588f', '#8c63c4', '#f2c531', '#5b7fd6', '#ef7d3b', '#d93a4c', '#c79be0'];
-/** A plant's colour, sRGB hex, with a brightness of about 1. `seed` is its bed's. */
-export function plantColour(kind: PlantKind, seed: number, u: number): { hex: string; tone: number } {
-  const tone = 0.88 + 0.24 * ((u * 7.3) % 1);
-  if (modelFor(kind, u) === 'flower') return { hex: FLOWERS[(kind === 'perennial' ? seed + Math.floor(((u * 13.7) % 1) * 3) * 3 : seed) % FLOWERS.length], tone };
-  const list = LEAVES[kind] ?? LEAVES.shrub!;
-  // Woodland shrub is mixed; a planted bed is mostly one kind, with a few of another.
-  const pick = kind === 'wood' ? Math.floor(((u * 9.1) % 1) * list.length) : kind === 'hedge' || (u * 5.7) % 1 < 0.75 ? seed : seed + 2;
-  return { hex: list[pick % list.length], tone: kind === 'hedge' ? 0.96 + 0.08 * u : tone };
-}
+/** A plant's own brightness, about 1; a hedge is one surface and varies less. */
+export const plantTone = (hedge: boolean, u: number): number => (hedge ? 0.96 + 0.08 * u : 0.88 + 0.24 * ((u * 7.3) % 1));

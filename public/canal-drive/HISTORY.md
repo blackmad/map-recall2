@@ -4,9 +4,13 @@
 
 David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four causes, each mended for the whole city:
 
-- **Flat flowers** (334,000 flowering plants in 9,309 beds): `flowers()` drew each as one five-cornered plate, and the free models copied them. Close by they are
-  the kit's five-petalled flower in small groups (`blooms` in `build-fronts.ts`); our own shape, which phones draw, has petals too. The kit's pale flower was peach, so pink beds
-  and window boxes came out red: its petals are white in the sheet now.
+- **Flat flowers**: `flowers()` drew each as one five-cornered plate, and the free models copied them. Our own shape, which phones draw, has petals now.
+- **The wrong plants** (David: "those plants don't really look like the kinds of stuff we plant here"): beds were anonymous mounds with bright mixed flowers. `planting/species.ts` holds about 60
+  plants from the city's own purchase list, tree-pit guide and a neighbourhood's planting plan (links in the file). The register gives a bed's kind, never its species, so which plant
+  stands where is a rule: one kind in a block for shrubs, a handful in patches for perennials. 1,631 beds became ornamental grass, prairie planting or ground-covering perennials, which the
+  register does tell apart (`build-planting.ts --kinds`). Shapes: small-leaved and broad-leaved shrub, leafy mat, mat with a few flowers, flower spikes, tussock; their leaves are drawn in
+  `scripts/free-plants/bed-leaves.ts`. 85 street photos were the yardstick: closed green mats, few and muted flowers. Photos of 420 beds are cut in `/mnt/project-files/plant-beds`, to
+  read what really stands there; panoramas can be 3 m out, so a bed may lie beside its outline.
 - **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
   a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.
 - **Hedges in steps** (13,801 hedges, 633,000 pieces): each piece stood flat on the ground under its middle. It leans between the ground at its two ends now.

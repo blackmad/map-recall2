@@ -11,7 +11,8 @@ import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { greenModel, type GreenModelId } from '../../src/canalRecall/frontGreens/models.ts';
 import { TUFTS, TUFT_R, tuftModel } from '../../src/canalRecall/frontGreens/tuft.ts';
-import { plantMesh } from '../../src/canalRecall/planting/plantingModels.ts';
+import { blade, plantMesh, PLANT_MODELS } from '../../src/canalRecall/planting/plantingModels.ts';
+import { bedLeaves, SPRIGS, type Sprig } from './bed-leaves.ts';
 import { encodePack, FREE_PLANTS_EXTRACT, type IndexedMesh } from '../../src/canalRecall/freePlants/pack.ts';
 
 const { values } = parseArgs({ options: { kit: { type: 'string' }, out: { type: 'string', default: `public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}` } } });
@@ -19,7 +20,7 @@ if (!values.kit) throw new Error('--kit is needed');
 type V3 = [number, number, number];
 const lin = (hex: string): V3 => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as V3;
 const GREEN = { mid: '#6f9d48', deep: '#56833f', lime: '#8fb352', vine: '#6b9544' }, HEDGE = '#64883f', WHITE_UV = 0.999;
-/** The four cells of the picture: the kit's round leaves, its pointed leaves (both as white shapes, tinted here), its single leaves and its flowers. */
+/** The four cells of the picture: the kit's round leaves, its pointed leaves (both as white shapes, tinted here), the leaves of our beds (bed-leaves.ts) and the kit's flowers. */
 const CELLS: Record<string, [number, number]> = { Leaves_TwistedTree: [0, 0], Leaves_NormalTree: [1, 0], Leaves: [0, 1], Flowers: [1, 1] };
 const cellOf = (m: string, u: number, v: number): [number, number] => { const [cx, cy] = CELLS[m], f = (t: number) => 0.004 + 0.992 * (t - Math.floor(t)); return [(cx + f(u)) / 2, (cy + f(v)) / 2]; };
 
@@ -75,6 +76,10 @@ function trimmed(p: V3[], uv: [number, number][]): { p: V3[]; uv: [number, numbe
   return { uv: cut, p: cut.map(([u, v]) => { const a = (u - u0) / (u1 - u0), b = (v - v0) / (v1 - v0), w = [(1 - a) * (1 - b), a * (1 - b), (1 - a) * b, a * b]; return [0, 1, 2].map(k => w.reduce((t, x, i) => t + x * p[corner[i]][k], 0)) as V3; }) };
 }
 
+/** A place in the closed middle of a sprig, u and v 0..1. */
+const inSprig = (id: Sprig, u: number, v: number): [number, number] => { const [x, y, w, h] = SPRIGS[id], [cx, cy] = CELLS.Leaves; return [(cx + x + w * (0.32 + 0.36 * u)) / 2, (cy + y + h * (0.32 + 0.36 * v)) / 2]; };
+/** A sprig's place in the sheet, as a card's four corners. */
+const sprigUv = (id: Sprig): [number, number][] => { const [x, y, w, h] = SPRIGS[id], [cx, cy] = CELLS.Leaves, e = 1 / 512; return [[x + e, y + h - e], [x + w - e, y + h - e], [x + w - e, y + e], [x + e, y + e]].map(([u, v]) => [(cx + u) / 2, (cy + v) / 2]); };
 const unit = (v: number[]): V3 => { const l = Math.hypot(...v) || 1; return v.map(q => q / l) as V3; };
 const turned = (tris: number[]) => tris.map((_, i) => tris[i % 3 === 0 ? i : i % 3 === 1 ? i + 1 : i - 1]);
 /** Above 0 where a triangle's front lies on the side its normals point to. */
@@ -122,12 +127,12 @@ class Bed {
   card(p: V3[], n: V3, c: V3, uv: [number, number][], own: number): this {
     const first = this.m.bark.length; this.put(p, p.map(() => n), p.map(() => c), uv, [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first); return this;
   }
-  /** A dark body behind the leaves. */
-  core(at: V3, r: V3, green: string, dark = 0.3, sides = 8): this {
+  /** A dark body behind the leaves; `leaves`: itself covered in them, so a gap between the cards is no hole. */
+  core(at: V3, r: V3, green: string, dark = 0.3, sides = 8, leaves: Sprig | null = null): this {
     const base = (this.bark ? lin(green) : [1, 1, 1]).map(v => v * dark) as V3, rings = [-0.9, -0.3, 0.4, 0.95], p: V3[] = [], n: V3[] = [], tris: number[] = [];
     rings.forEach(h => { for (let k = 0; k < sides; k++) { const a = k / sides * Math.PI * 2, w = Math.sqrt(1 - h * h); p.push([at[0] + Math.cos(a) * w * r[0], Math.max(0.03, at[1] + Math.sin(a) * w * r[1]), Math.max(0.03, at[2] + h * r[2])]); n.push([Math.cos(a) * w, Math.sin(a) * w, h + 0.3]); } });
     for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < sides; k++) { const a = i * sides + k, b = i * sides + (k + 1) % sides; tris.push(a, b, b + sides, a, b + sides, a + sides); }
-    this.put(p, n, p.map(() => base), p.map(() => [WHITE_UV, WHITE_UV]), tris); return this;
+    this.put(p, n, p.map(() => base), p.map((_, i) => (leaves ? inSprig(leaves, 1 - Math.abs(2 * ((i % sides) / sides) - 1), Math.floor(i / sides) / 3) : [WHITE_UV, WHITE_UV])), tris); return this;
   }
   box(x: number, y: number, z: number, green: string, dark: number): this {
     const c = (this.bark ? lin(green) : [1, 1, 1]).map(v => v * dark) as V3, face = (a: V3, b: V3, d: V3, e: V3, n: V3) => this.put([a, b, d, e], [n, n, n, n], [c, c, c, c], [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], [0, 1, 2, 0, 2, 3]);
@@ -151,6 +156,50 @@ class Bed {
       const tone = (0.55 + 0.6 * up) * (0.6 + 0.45 * near) * (0.9 + 0.2 * ((i * 0.618) % 1)), col: V3 = c.leaf ? [tint[0] * tone * (0.92 + 0.14 * up), tint[1] * tone, tint[2] * tone * (1.05 - 0.2 * up)] : [1, 1, 1];
       this.put(p, p.map(() => (c.leaf ? [out[0], out[1], out[2] + 0.35] : [out[0], out[1], out[2] + 0.6])), p.map(() => col), c.uv, c.tris);
     });
+    return this;
+  }
+  /**
+   * Sprigs of our own beds' leaves (bed-leaves.ts) over a dome 1 wide: `count` of them, `size` half their width, lying like
+   * roof tiles from the foot up. `low`, `top`: where the dome starts and ends.
+   */
+  sprigs(kinds: readonly Sprig[], count: number, size: number, top: number, r = 0.5, own = 0, tint: V3 = [1, 1, 1]): this {
+    let seed = 57; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const h = -0.25 + 1.24 * ((i + 0.5) / count), w = Math.sqrt(Math.max(0, 1 - h * h)), a = i * 2.39996 + rnd() * 0.5, deep = (size > 0.2 ? 0.8 : 0.88) + 0.16 * rnd(), foot = top * 0.42;
+      const at: V3 = [Math.cos(a) * w * r * deep, Math.sin(a) * w * r * deep, foot + h * (top - foot) * deep];
+      const round: V3 = [Math.cos(a) * w, Math.sin(a) * w, Math.max(0, h) + 0.35], out = unit([round[0] * 1.2 + (rnd() - 0.5) * 1.1, round[1] * 1.2 + (rnd() - 0.5) * 1.1, h * 0.8 + 0.4 * rnd()]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]];
+      const s = size * (0.8 + 0.4 * rnd()), spin = rnd() * 6.28, up = (h + 0.25) / 1.24, tone = (0.62 + 0.58 * up) * (0.86 + 0.28 * rnd()), warm = 0.94 + 0.12 * rnd();
+      const corner = (p: number, q: number): V3 => { const c = p * Math.cos(spin) - q * Math.sin(spin), d = p * Math.sin(spin) + q * Math.cos(spin); return [0, 1, 2].map(k => at[k] + s * (u[k] * c + v[k] * d)).map((z, k) => (k === 2 ? Math.max(0.02, z) : z)) as V3; };
+      this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit(round), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]), own);
+    }
+    return this;
+  }
+  /** Flower spikes standing out of the leaves, each a card seen from both sides. */
+  spikes(count: number, half: number): this {
+    let seed = 19; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996, r = 0.42 * Math.sqrt((i + 0.5) / count), t = rnd() * 6.28, z0 = 0.4, z1 = 0.86 + 0.2 * rnd() - 0.25 * r, l = 0.17 * r / 0.42, x = Math.cos(a), y = Math.sin(a), wx = Math.cos(t) * half, wy = Math.sin(t) * half, tone = 0.85 + 0.35 * rnd(), first = this.m.bark.length;
+      this.put([[x * r - wx, y * r - wy, z0], [x * r + wx, y * r + wy, z0], [x * (r + l) + wx, y * (r + l) + wy, z1], [x * (r + l) - wx, y * (r + l) - wy, z1]], Array(4).fill([x * 0.5, y * 0.5, 1]), [0.85, 0.85, 1.1, 1.1].map(k => [tone * k, tone * k, tone * k] as V3), sprigUv('spike'), [0, 1, 2, 0, 2, 3], true); this.m.bark.fill(0, first);
+    }
+    return this;
+  }
+  /** Heads of small flowers just over the leaves. */
+  heads(count: number, size: number, top: number): this {
+    let seed = 43; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const h = 0.25 + 0.72 * ((i * 0.618 + 0.3) % 1), w = Math.sqrt(1 - h * h), a = i * 2.39996 + rnd(), at: V3 = [Math.cos(a) * w * 0.53, Math.sin(a) * w * 0.53, top * (0.45 + 0.6 * h)], out = unit([Math.cos(a) * w * 0.8, Math.sin(a) * w * 0.8, h + 0.5]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = 0.95 + 0.25 * rnd();
+      const corner = (p: number, q: number): V3 => { const c = p * Math.cos(spin) - q * Math.sin(spin), d = p * Math.sin(spin) + q * Math.cos(spin); return [0, 1, 2].map(k => at[k] + s * (u[k] * c + v[k] * d)) as V3; };
+      this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], out, [tone, tone, tone], sprigUv(i % 3 ? 'blossom' : 'single'), 0);
+    }
+    return this;
+  }
+  /** A tussock: long blades arching out from one foot, pale to the tip. */
+  tussock(count: number, wide: number, parts: number): this {
+    let seed = 71; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996 + rnd() * 0.7, k = Math.sqrt((i + 0.5) / count), tone = 0.72 + 0.5 * rnd(), p = blade([Math.cos(a) * 0.24 * k, Math.sin(a) * 0.24 * k, 0], a, 0.1 + 0.4 * k, 1.36 - 0.4 * k * (0.7 + 0.6 * rnd()), wide, 0.2 + 0.34 * k, parts);
+      this.put(p, p.map(() => [Math.cos(a) * 0.5, Math.sin(a) * 0.5, 1]), p.map(q => { const l = tone * (0.4 + 0.85 * Math.min(1, q[2])); return [l * 1.03, l, l * 0.9]; }), p.map(() => [WHITE_UV, WHITE_UV]), p.map((_, i) => i));
+    }
     return this;
   }
   /** A clipped hedge: the kit's leaf cards laid evenly over a box of half sizes x, y and height z, each tipped a little. `size`: half a card's width. */
@@ -247,21 +296,31 @@ TUFTS.forEach((id, i) => { for (const lo of [false, true]) {
   meshes.set(`${id}/${lo ? 'far' : 'near'}`, b.m); line(`${id}/${lo ? 'far' : 'near'}`, b.m.index.length / 3, tuftModel(id, lo).triangles);
 } });
 
-// The city's own beds and hedges (planting/plantingModels.ts): 1 wide and 1 high, tinted by the bed. The widest level stays ours.
-for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (const lod of ['near', 'mid'] as const) {
-  // The leaves of a flowering mound are always green: its colour is the flowers'.
-  const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
+// The city's own beds and hedges (planting/plantingModels.ts, species.ts): 1 wide and 1 high, tinted by the species. The widest level stays ours.
+for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
+  // The leaves of a flowering plant are always green: its colour is the flowers'.
+  const flowers = id === 'bloom' || id === 'spike', b = new Bed(flowers ? 1 : 0), far = lod === 'mid', sides = far ? 5 : 8, leaf = lin(id === 'spike' ? '#8ea67c' : '#86a95a').map(v => v * 1.15) as V3;
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
-  else b.core([0, 0, 0.38], [0.36, 0.36, 0.38], GREEN.mid, 0.46, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t })
-    // The crown, which is what a rider sees of a low plant, has no gap.
-    .grow(BUSH, [0, 0, 0.7], [0.3, 0.3, 0.24], GREEN.mid, { keep: far ? 45 : 16, card: far ? 3.2 : 2.4, turn: t + 2 });
-  if (id === 'flower') b.blooms(far ? 14 : 54, far ? 0.062 : 0.038, far ? 1 : 3);
+  else if (id === 'tussock') b.tussock(far ? 40 : 88, far ? 0.034 : 0.019, far ? 2 : 3);
+  else {
+    const top = id === 'spike' ? 0.66 : id === 'bloom' ? 0.94 : 1, big = id === 'bush0' || id === 'bush1', kinds: Sprig[] = id === 'bush1' ? ['broad'] : id === 'bush0' ? ['small'] : id === 'leafy' ? ['lobed', 'small'] : id === 'bloom' ? ['lobed'] : ['narrow'];
+    b.core([0, 0, top * 0.42], [0.43, 0.43, top * (far ? 0.54 : 0.5)], id === 'spike' ? '#8ea67c' : '#86a95a', 0.52, sides, kinds[0]).sprigs(kinds, far ? (big ? 22 : 13) : big ? 96 : 60, far ? (big ? 0.24 : 0.3) : big ? 0.13 : 0.16, top, 0.48, flowers ? 1 : 0, flowers ? leaf : [1.04, 1.04, 1.04]);
+    if (id === 'spike') b.spikes(far ? 10 : 22, far ? 0.05 : 0.03);
+    if (id === 'bloom') b.heads(far ? 6 : 16, far ? 0.055 : 0.034, top);
+  }
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
+}
+// Plants in pots (freePlants/housePlants.ts, modelPlants.ts).
+for (const id of ['mound', 'flower'] as const) for (const lod of id === 'mound' ? (['near', 'mid'] as const) : (['near'] as const)) {
+  const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid';
+  b.core([0, 0, 0.38], [0.36, 0.36, 0.38], GREEN.mid, 0.46, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: 4 }).grow(BUSH, [0, 0, 0.7], [0.3, 0.3, 0.24], GREEN.mid, { keep: far ? 45 : 16, card: far ? 3.2 : 2.4, turn: 6 });
+  if (id === 'flower') b.blooms(54, 0.038, 3);
+  meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, 0);
 }
 
 const W = 1024, H = W / 2, px = Buffer.alloc(W * W * 4);
 for (const [name, [cx, cy]] of Object.entries(CELLS)) {
-  const raw = await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().resize(H, H, { fit: 'fill' }).raw().toBuffer(), white = name.includes('Tree');
+  const raw = name === 'Leaves' ? await bedLeaves(H) : await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().resize(H, H, { fit: 'fill' }).raw().toBuffer(), white = name.includes('Tree');
   for (let y = 0; y < H; y++) for (let x = 0; x < H; x++) for (let q = 0; q < 4; q++) px[4 * ((cy * H + y) * W + cx * H + x) + q] = q < 3 && white ? 255 : raw[4 * (y * H + x) + q];
 }
 // The pale flower is a peach one, which turned every pink red and every blue grey: its petals become white, its heart stays.
