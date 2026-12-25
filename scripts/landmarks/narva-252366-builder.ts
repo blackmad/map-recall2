@@ -68,12 +68,14 @@ const joined = (cols: [number, number][], four: boolean): Item[] => [...grid(col
   ...cols.flatMap(([t, w]): Item[] => [{t, w, y: [0.35, 2.75], cols: 1, bars: [0.3]}, {t, w, y: [2.77, 3.36], kind: 'panel', c: 'bronze'}, {t, w, y: [3.38, 5.75], cols: 1, bars: [0.3]}])];
 const joinedBand = (cols: [number, number][]): NonNullable<Design['boxes']> => cols.flatMap(([t, w]) => [[t - w / 2 - 0.13, t - w / 2, 0.22, 5.88, 0.05, 'stone'], [t + w / 2, t + w / 2 + 0.13, 0.22, 5.88, 0.05, 'stone'], [t - w / 2, t + w / 2, 5.75, 5.88, 0.05, 'stone'], [t - w / 2, t + w / 2, 0.22, 0.35, 0.05, 'stone']] as NonNullable<Design['boxes']>);
 
+/** How far the street walls run on under the floor: the inner street lies lower than the road. */
+const SINK = 0.7;
 const G = planFrame([0, 0], [1, 0], [0, 1]);
 export function buildNarva252366(_w: number, _d: number, b: BuildingTools) {
   const at = placer(source.anchor);
   for (const [R, plots] of [[NW, NW_PLOTS], [SE, SE_PLOTS]] as [Row0, Plot[]][]) {
     const L0 = 6.5, W = plots.reduce((m, p) => m + p.w, 0), end = L0 + W, T = 107.2;
-    buildRow(b, at, {front: [loc(R, L0, 0), loc(R, end, 0)], rear: [loc(R, L0, R.D), loc(R, end, R.D)], left: 'plain', right: 'none', foot: 0, ...(R.quayFront ? {frontFoot: -2.1} : {rearFoot: -2.1}),
+    buildRow(b, at, {front: [loc(R, L0, 0), loc(R, end, 0)], rear: [loc(R, L0, R.D), loc(R, end, R.D)], left: 'plain', right: 'none', foot: 0, sink: SINK, ...(R.quayFront ? {frontFoot: -2.1} : {rearFoot: -2.1}),
       houses: plots.map((p, i): House => { const top = p.top ?? 12.6; return {w: p.w, top, front: p.face(R.quayFront ? 'quay' : 'street'), rear: mirror(p.face(R.quayFront ? 'street' : 'quay'), p.w), pent: pent(R.f, R.r, top, p.pentWall ?? p.wall, i === 0 ? {glazed: 0.85} : {})}; })});
     // the end on the road, five storeys to the quay and four along the inner street
     beginParts();
@@ -83,10 +85,10 @@ export function buildNarva252366(_w: number, _d: number, b: BuildingTools) {
     const bandD = (cols: [number, number][], four: boolean, more: Item[] = []): Design => ({wall, floors: [0], cols: [], frame: 'frame', items: [...joined(cols, four), ...more], boxes: joinedBand(cols), extra: dots(four ? 16.05 : low)});
     if (R.quayFront) {
       buildMass(b, at, {ring: [loc(R, end, i0), loc(R, T, i0), loc(R, T, i1), loc(R, end, i1)], y0: -2.1, top: 16.05, c: wall, walls: [pinkD(duo, true, bas), {d: pinkD([[2.1, 0.95], [4.6, 0.95], [7.3, 0.95], [10.2, 0.95]], true), from: 0}, {d: 'plain', from: low - 0.02}, {d: 'plain', from: 12.55}]});
-      buildMass(b, at, {ring: [loc(R, end, i1), loc(R, T, i1), loc(R, T, R.D), loc(R, end, R.D)], top: low, c: wall, walls: ['none', pinkD([[0.55, 0.95]], false), pinkD(duo.map(([t, ww]) => [w - t, ww]), false), {d: 'plain', from: 12.55}]});
+      buildMass(b, at, {ring: [loc(R, end, i1), loc(R, T, i1), loc(R, T, R.D), loc(R, end, R.D)], top: low, sink: SINK, c: wall, walls: ['none', pinkD([[0.55, 0.95]], false), pinkD(duo.map(([t, ww]) => [w - t, ww]), false), {d: 'plain', from: 12.55}]});
     } else {
       buildMass(b, at, {ring: [loc(R, end, i0), loc(R, T, i0), loc(R, T, i1), loc(R, end, i1)], y0: -2.1, top: 16.05, c: wall, walls: [{d: 'plain', from: low - 0.02}, {d: bandD([[0.95, 0.9], [4, 0.9], [5.4, 0.9], [8.6, 0.9], [10, 0.9]], true), from: 0}, bandD(tri.map(([t, ww]) => [w - t, ww]), true, bas), {d: 'plain', from: 12.55}]});
-      buildMass(b, at, {ring: [loc(R, end, 0), loc(R, T, 0), loc(R, T, i0), loc(R, end, i0)], top: low, c: wall, walls: [bandD(tri, false), bandD([[0.62, 0.9]], false), 'none', {d: 'plain', from: 12.55}]});
+      buildMass(b, at, {ring: [loc(R, end, 0), loc(R, T, 0), loc(R, T, i0), loc(R, end, i0)], top: low, sink: SINK, c: wall, walls: [bandD(tri, false), bandD([[0.62, 0.9]], false), 'none', {d: 'plain', from: 12.55}]});
     }
     // the end over the water: a glass core behind slabs with glass rails
     const D = R.D, floors = [0.1, 3.1, 6.1, 9.1, 12.1], ring = (t0: number, c: number, t1: number, e: number, q = e): P2[] => [loc(R, t0 + c, e), loc(R, t1, e), loc(R, t1, D - q), loc(R, t0 + c, D - q), loc(R, t0, D - q - c), loc(R, t0, e + c)];

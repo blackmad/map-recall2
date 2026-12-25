@@ -69,7 +69,7 @@ export type House = {
 };
 export type Side = Design | 'plain' | 'none';
 export type Row = {front: [P2, P2]; rear: [P2, P2]; houses: House[]; left?: Side; right?: Side; roof?: Col; /** foot of the walls, when a quay wall drops to the water */ foot?: number; /** foot of the rear wall when it differs */ rearFoot?: number;
-  /** foot of the front wall when it differs */ frontFoot?: number};
+  /** foot of the front wall when it differs */ frontFoot?: number; /** metres the street walls run on under `foot`, for a street that falls away */ sink?: number};
 
 const lerp = (a: P2, c: P2, u: number): P2 => [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u];
 const G = planFrame([0, 0], [1, 0], [0, 1]);
@@ -320,6 +320,13 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
       if (what === undefined || what === 'plain') { wall(b, Q, foot, h.top, h.front.wall); return; }
       dress(b, Q, what, foot, h.top);
     };
+    if (r.sink) {
+      G.capDown(b, [c.f0, c.f1, c.r1, c.r0], foot - r.sink, h.front.wall);
+      if (r.frontFoot === undefined) wall(b, F, foot - r.sink, foot, h.front.wall);
+      if (r.rearFoot === undefined) wall(b, R, foot - r.sink, foot, back.wall);
+      if (!prev && r.left !== 'none') wall(b, G.fr(c.r0, c.f0), foot - r.sink, foot, h.front.wall);
+      if (!next && r.right !== 'none') wall(b, G.fr(c.f1, c.r1), foot - r.sink, foot, h.front.wall);
+    }
     side(G.fr(c.r0, c.f0), r.left, prev); side(G.fr(c.f1, c.r1), r.right, next);
     G.capUp(b, [c.f0, c.r0, c.r1, c.f1].map(p => p) as P2[], h.top, roof);
     if (h.gable) {
@@ -364,7 +371,7 @@ export type MassWall = Design | 'plain' | 'none' | {d: Design | 'plain'; from: n
 export type Mass = {
   /** the outline, walls read left to right from outside (counter-clockwise seen from above) */ ring: P2[]; y0?: number; top: number; c: Col;
   /** one entry a wall: its design, `plain` brick, `none` where another part covers it, or a design from a height up */ walls: MassWall[];
-  roof?: Col; /** the underside when it hangs over open ground */ soffit?: Col;
+  roof?: Col; /** the underside when it hangs over open ground */ soffit?: Col; /** metres its walls run on under y0, for a street that falls away, closed below; 0 only closes it */ sink?: number;
   /** an open passage right through: from wall i (metres from its left) to wall j, clear height, colour of its sides and ceiling */
   passage?: {i: number; t: [number, number]; j: number; s: [number, number]; h: number; side: Col; ceiling: Col};
 };
@@ -375,10 +382,12 @@ export function buildMass(b: BuildingTools, at: (p: P2) => P2, m: Mass) {
   m.walls.forEach((w, i) => {
     if (w === 'none') return;
     const F = G.fr(r[i], r[(i + 1) % r.length]), from = typeof w === 'object' && 'from' in w ? w.from : y0, d = typeof w === 'object' && 'from' in w ? w.d : w;
+    if (m.sink && from === y0) wall(b, F, y0 - m.sink, y0, d === 'plain' ? m.c : d.wall);
     if (d === 'plain') { wall(b, F, from, m.top, m.c); return; }
     dress(b, F, d, from, m.top, p && (p.i === i || p.j === i) ? {passage: [...(p.i === i ? p.t : p.s), p.h] as [number, number, number]} : {});
   });
   G.capUp(b, r, m.top, m.roof ?? 'slate');
+  if (m.sink !== undefined) G.capDown(b, r, y0 - m.sink, m.c); // closed below: the backs of low windows stand over a floor, not over daylight
   if (y0 > 0 && m.soffit) G.capDown(b, r, y0, m.soffit);
   if (p) {
     const e = (i: number, t: number): P2 => { const F = G.fr(r[i], r[(i + 1) % r.length]); return [F.f.origin[0] + F.f.tangent[0] * t, F.f.origin[1] + F.f.tangent[1] * t]; };
