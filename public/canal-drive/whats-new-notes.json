@@ -3571,6 +3571,37 @@
     },
     {
       "date": "2026-12-23",
+      "title": "The cycle tunnel under Central Station is open",
+      "text": "In the Cuyperspassage, grey walls stood across the cycle path, one after another, and the footpath beside it was missing. You can now ride and walk right through, from the city side to the water. The tiles on the wall are still plain, and the foot of one wall is still ragged at the end by the water.",
+      "where": [
+        4.89833,
+        52.37945
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-before.jpg",
+          "alt": "The tunnel mouth ends in a grey wall, with paving heaped up beside it",
+          "caption": "City side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-after.jpg",
+          "alt": "The tunnel is open to the water at the far end, with a footpath beside the road",
+          "caption": "City side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-before.jpg",
+          "alt": "A grey wall right across the tunnel",
+          "caption": "Inside the tunnel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-after.jpg",
+          "alt": "A clear road and a footpath, with daylight at the far end",
+          "caption": "Inside the tunnel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [

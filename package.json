@@ -621,6 +621,7 @@
     "check:footbridge-ends": "node --import tsx scripts/own-ground/check-footbridge-ends.ts",
     "check:rider-level": "node --import tsx scripts/own-ground/rider-level-rides.ts",
     "check:ground-spots": "node --import tsx scripts/own-ground/check-ground-spots.ts",
+    "check:bores": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-bores.ts",
     "check:viaducts": "node --import tsx scripts/own-ground/check-viaducts.ts",
     "build:road-paving": "node --import tsx scripts/own-ground/build-road-paving.ts",
     "check:brand-looks": "node --import tsx scripts/retail-ground/check-brand-looks.ts",

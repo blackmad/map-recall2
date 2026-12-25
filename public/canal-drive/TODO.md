@@ -268,6 +268,15 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
+## Tunnels under tracks: what is left (P1, 2026-12-22) — HISTORY "Cuyperspassage"
+
+- 20 of 67 bores still have something in the way (2026-12-23): 15 in the lane, 5 at head height only (`scripts/own-ground/bores-known.json`;
+  `npm run check:bores` prints each place and layer).
+  Track parts at six places (425316696, 513872539, 529707940/1, 405890309, 553813489); at the rest kerbs and paving of a street nearby.
+- Cuyperspassage: posts stand on the kerb line (from a station model, not the ground), a slit of sky above the west wall, a small
+  scrap of paving on the tiled wall at the IJ side, the other wall's foot there in broken shards at the path's edge with red through it (the worst), a hairline seam in the road at the city side, a black strip
+  along the wall foot, a plain slab where the city entrance has a brick front with a round concrete frame, no tile pattern and no lamps.
+- Not counted yet: passages whose second way has no bore, and street highlights drawn well over or under the riding floor.
 ## Hand-built models: true north and leftover outlines (P2, 2026-12-22) — HISTORY "De Clercqstraat 1-136"
 
 - **True north:** 597 of the 1,000 models have a native frame on the RD grid, and all but the De Clercqstraat rows are placed with
