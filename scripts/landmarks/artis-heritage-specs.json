@@ -64,6 +64,21 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0.3640842642053599,
+    "materialOverrides": {
+      "brick": "#7f6b66",
+      "greyBrick": "#6b5b57",
+      "pink": "#c9b88e",
+      "white": "#f1ecdd",
+      "stone": "#e9e3d2",
+      "concrete": "#aaa59a",
+      "bronze": "#b89c91",
+      "blue": "#a8a298",
+      "gold": "#cbbfae",
+      "slate": "#74777a",
+      "glass": "#6f8f9b",
+      "dark": "#2d3536",
+      "paintBlack": "#3b3936"
+    },
     "attribution": {
       "title": "ARTIS Library — Fauna Building",
       "author": "Map Recall",

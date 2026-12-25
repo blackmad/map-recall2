@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-571-573",
+ "pand": "0363100012174847",
+ "brief": "scripts/landmarks/prinsengracht-571-573-brief.md",
+ "signature": [
+  "p571-gable",
+  "p573-point"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 13.4,
+   "centre": [
+    4.882985,
+    52.3683675
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 11.5,
+   "centre": [
+    4.8828825,
+    52.3683205
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0009_000015",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p571-gable",
+     "kind": "crest",
+     "where": "571: neck gable between scrolls, carved round head",
+     "approxSizeM": [
+      5.7,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001109",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p571-stoop",
+     "kind": "other",
+     "where": "571: double door on a hardstone stoop with iron rail",
+     "approxSizeM": [
+      2.2,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001109",
+     "how": "stoop"
+    },
+    {
+     "id": "p573-point",
+     "kind": "crest",
+     "where": "573: tall brick point ending in a chimney",
+     "approxSizeM": [
+      5.7,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000919",
+     "how": "stepGable, swept"
+    },
+    {
+     "id": "p573-rails",
+     "kind": "balcony-ironwork",
+     "where": "573: low iron rails before the French windows",
+     "approxSizeM": [
+      1.15,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000919",
+     "how": "windowRail"
+    }
+   ]
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 5.6,
+   "centre": [
+    4.8830805,
+    52.3683377
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

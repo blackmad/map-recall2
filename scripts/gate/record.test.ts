@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import type { Part } from '../check-canal/steps.ts';
-import { failingLines, judge, readRecords, sharedDir, writeRecord, type Failure, type PartRecord } from './record.ts';
+import { failingLines, judge, readRecords, sharedDir, syncResults, writeRecord, type Failure, type PartRecord } from './record.ts';
 
 const record = (part: Part, failures: Failure[] = [], extra: Partial<PartRecord> = {}): PartRecord => ({
   tree: 't', commit: 'c', part, at: '2026-12-22T10:00:00.000Z', host: 'h', node: 'v24', minutes: 1, units: 2, unchanged: 0, failures, ...extra,
@@ -47,4 +47,19 @@ test('failing lines: test names and FAIL lines, without their timings', () => {
 test('an empty GATE_SHARED keeps records on this machine', () => {
   assert.equal(sharedDir({ GATE_SHARED: '' }), undefined);
   assert.equal(sharedDir({ GATE_SHARED: '/x' }), '/x');
+});
+
+test('results fetched from the shared folder are not sent back, and an old one never replaces a newer one', async () => {
+  const shared = mkdtempSync(join(tmpdir(), 'shared-')), here = mkdtempSync(join(tmpdir(), 'here-'));
+  const put = (dir: string, name: string, text: string, at: number) => { writeFileSync(join(dir, name), text); utimesSync(join(dir, name), at, at); };
+  for (let i = 0; i < 60; i++) put(shared, `${i}.json`, 'theirs', 1000.123456 + i);
+  assert.equal(await syncResults(shared, here), 60);
+  assert.equal(await syncResults(here, shared), 0, 'nothing new here');
+  assert.equal(await syncResults(shared, here), 0, 'nothing new there');
+  put(here, '7.json', 'ours', 5000);
+  put(shared, '8.json', 'newer', 5000);
+  assert.equal(await syncResults(here, shared), 1);
+  assert.equal(readFileSync(join(shared, '7.json'), 'utf8'), 'ours');
+  assert.equal(readFileSync(join(shared, '8.json'), 'utf8'), 'newer');
+  assert.equal(await syncResults(join(shared, 'none'), here), 0);
 });

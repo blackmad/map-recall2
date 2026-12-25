@@ -8,6 +8,8 @@ import { rasteriseWorld, type WorldDraw, type WorldMaterial } from './worldRaste
 import { maskCut } from './ground.ts';
 import { modelMatrix } from './models.ts';
 import { fogFor } from './fog.ts';
+import { depthFadeRange } from '../look/depthFade.ts';
+import { drawLimitM } from '../engine/drawLimit.ts';
 import { shadowMap } from './shadow.ts';
 import { dfgApprox, surfaceMaterial } from './surfaceMaterial.ts';
 
@@ -137,11 +139,12 @@ test('modelMatrix: GLB +y is up, bearing 90 keeps GLB +x east, a mirror flips ha
   assert.ok(det(M) > 0 && det(Mm) < 0);
 });
 
-test('fog: street ranges as the shared frame (gentle 180 to 400 m, opaque at the 2 km limit)', () => {
+test('fog: street ranges as the shared frame (the gentle fade from where the depth fade starts, opaque at the draw limit)', () => {
   const f = fogFor({ frame: { distance: 20 } });
-  assert.equal(f.near, 180);
-  assert.ok(Math.abs(f.gentleFar - 400) < 1);
-  assert.equal(f.limit, 2000);
+  const gentle = depthFadeRange(20);
+  assert.equal(f.near, gentle.near);
+  assert.ok(Math.abs(f.gentleFar - gentle.far) < 1, `${f.gentleFar} m, the depth fade ends at ${gentle.far} m`);
+  assert.equal(f.limit, Math.floor(drawLimitM(false, 20)));
   const rgb = new Float64Array([1, 0, 0]);
   f.full(10, rgb); assert.deepEqual([...rgb], [1, 0, 0]);
   f.full(5000, rgb); assert.ok(Math.abs(rgb[2] - hexLinear('#a1c6e5')[2]) < 1e-9);

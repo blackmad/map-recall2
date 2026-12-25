@@ -45,6 +45,7 @@ async function driveByCard(page: Page) {
       const rect = g.canvas.getBoundingClientRect();
       const kx = rect.width / g.viewport.width, ky = rect.height / g.viewport.height;
       const css = (b: any): Box | null => b ? { x: rect.left + b.x * kx, y: rect.top + b.y * ky, w: (b.w ?? b.width) * kx, h: (b.h ?? b.height) * ky } : null;
+      const dom = (selector: string): Box | null => { const r = document.querySelector(selector)?.getBoundingClientRect(); return r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; };
       const pad = g.hud.layout?.dpad;
       const padRects = pad ? Object.values(window.CanalRecallUi.streetPadRects(pad)).map(css) : [];
       const hint = g.hud._touchHintDrawn && performance.now() - g.hud._touchHintDrawn.at < 200 ? css(g.hud._touchHintDrawn) : null;
@@ -55,8 +56,8 @@ async function driveByCard(page: Page) {
       return {
         name,
         viewport: { w: window.innerWidth, h: window.innerHeight, canvasPerCss: 1 / kx },
-        pill: css(g._landmarkActionBounds),
-        card: css(g._landmarkCardBounds),
+        pill: dom('#notice-card [data-notice-action]'),
+        card: dom('#notice-card'),
         hint,
         pad: pad ? css(pad.bounds) : null,
         padRects,
@@ -128,13 +129,6 @@ test('collecting a buurt on the phone draws the stamped postcard', async ({ page
     const g = (window as any).canalRecallGame;
     const lists = [...g._freeRideChecklists().values()] as Array<{ hood: string; places: Array<{ key: string; x: number; y: number }> }>;
     const list = lists.find(l => /marineterrein/i.test(l.hood)) ?? lists.sort((a, b) => a.places.length - b.places.length)[0];
-    // Count every stamped postcard the renderer draws.
-    (window as any).__l4Postcards = [];
-    const draw = g.renderer.drawPostcard.bind(g.renderer);
-    g.renderer.drawPostcard = (ctx: unknown, card: any, x: number, y: number, img: unknown) => {
-      (window as any).__l4Postcards.push({ stamped: !!g._neighborhoodNotice?.stamped, name: g._neighborhoodNotice?.name, x, y, w: card.width, h: card.height });
-      return draw(ctx, card, x, y, img);
-    };
     return { hood: list.hood, places: list.places.map(p => ({ key: p.key, x: p.x, y: p.y })) };
   });
   // Ride through every place but the last (the phone collects without a card).
@@ -152,21 +146,16 @@ test('collecting a buurt on the phone draws the stamped postcard', async ({ page
       return g._freeRideCollection.opened.has(key);
     }, place.key), { timeout: 10_000 }).toBe(true);
   }
-  await expect.poll(() => page.evaluate(() => (window as any).__l4Postcards.filter((c: any) => c.stamped).length), { timeout: 15_000 }).toBeGreaterThan(0);
-  await page.waitForTimeout(500);
-  const drawn = await page.evaluate(() => {
-    const g = (window as any).canalRecallGame;
-    const rect = g.canvas.getBoundingClientRect();
-    const last = (window as any).__l4Postcards.filter((c: any) => c.stamped).at(-1);
-    return { last, hood: g._neighborhoodNotice?.name, landmarkCard: !!g._landmarkNotice, vh: rect.height, kx: rect.width / g.viewport.width };
-  });
-  console.log('L4 stamp postcard', list.hood, JSON.stringify(drawn));
+  const card = page.locator('#notice-card.neighbourhood');
+  await expect(card.locator('.notice-seal')).toBeVisible({ timeout: 15_000 });
+  const box = (await card.boundingBox())!;
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/stamp-postcard.png` });
-  expect(drawn.hood).toBe(list.hood);
-  expect(drawn.landmarkCard, 'one card at a time').toBe(false);
+  await expect(card.locator('.street-sign-name')).toHaveText(list.hood);
+  await expect(page.locator('#notice-card'), 'one card at a time').toHaveCount(1);
   // On screen, in the bottom half (the corridor above it stays clear).
-  expect(drawn.last.y * drawn.kx).toBeGreaterThan(drawn.vh / 2);
-  expect((drawn.last.y + drawn.last.h) * drawn.kx).toBeLessThanOrEqual(drawn.vh);
+  const height = page.viewportSize()!.height;
+  expect(box.y).toBeGreaterThan(height / 2);
+  expect(box.y + box.height).toBeLessThanOrEqual(height);
 });
 
 test('the coin is in frame or on the radar at every frame of a ride past it', async ({ page }, testInfo) => {

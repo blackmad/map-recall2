@@ -53,6 +53,7 @@ import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
 import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scanOn } from './scannedSurfaces.ts';
+import { FOOT_FADE_M, FOOT_M, FOOT_PER_M, FOOT_ZERO_M, softEdgesOn } from './brickFoot.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
@@ -505,6 +506,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     d.CITY_VARIANT_UNIFORMS = '';
     // `?scans=` (scannedSurfaces.ts): brick with relief on lit walls; a chunk needs the window table to know its brick.
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
+    // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
+    if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -683,6 +686,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+attribute float foot;
+varying float vFoot;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -713,6 +720,9 @@ vHighlight = 1.0;
 vHighlight = 2.0;
 #endif
 vGrid = 0.0;
+#ifdef CITY_FOOT
+vFoot = foot;
+#endif
 #ifdef CITY_SLOT
   if (layer >= 128.0) {
     // Storefronts 2.0: direct atlas layer (ShopRoomAtlas / lettering) inside the shared slot program (0 extra programs).
@@ -794,6 +804,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+varying float vFoot;
+float footK = 0.0;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -868,6 +882,9 @@ scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toF
 #else
 scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat(PHOTO_WALL_CELL_MEAN / 255)});
 #endif
+#endif
+#ifdef CITY_FOOT
+if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.006, vFoot / ${glslFloat(FOOT_PER_M)} - ${glslFloat(FOOT_ZERO_M + FOOT_M)})) * (1.0 - smoothstep(${FOOT_FADE_M.map(glslFloat).join(', ')}, vFacDist));
 #endif
 cityG = cityGrain(cityC);
 ${glassCutGlsl('cityM')}
@@ -1059,7 +1076,10 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
 }
 
 /** Attribute values used when a mesh does not carry the attribute (GLB meshes: no accent, never hidden). */
-const DEFAULT_ATTRIBUTES = { accent: [1, 1, 1, 1], hidden: [0], color: [1, 1, 1], uv: [0, 0], uv1: [0, 0], swapSlot: [0] };
+const DEFAULT_ATTRIBUTES = { accent: [1, 1, 1, 1], hidden: [0], color: [1, 1, 1], uv: [0, 0], uv1: [0, 0], swapSlot: [0], foot: [0] };
+
+/** What the foot multiplies brick by (linear): a good deal darker, a touch cooler. */
+const FOOT_TINT_GLSL = 'vec3(0.58, 0.55, 0.56)';
 
 /** Mark shared by every city-look material (and the recipe look's, so landmark disposal leaves them). */
 export const CITY_LOOK_SHARED = 'recipeLookShared';
@@ -1122,6 +1142,9 @@ diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIG
 diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}
 #ifdef CITY_SCAN
 diffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, scanK);
+#endif
+#ifdef CITY_FOOT
+if (!(HL_PAINT(vHighlight))) diffuseColor.rgb *= mix(vec3(1.0), ${FOOT_TINT_GLSL}, footK);
 #endif`)
         // After three's own declarations: it reads vViewPosition.
         .replace('#include <lights_lambert_pars_fragment>', `#include <lights_lambert_pars_fragment>\n${SCAN_WALL_DECLS}`)

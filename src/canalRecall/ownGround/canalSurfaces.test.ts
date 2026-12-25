@@ -39,7 +39,7 @@ test('the shader text holds together: whole numbers get a point, braces close, a
 test('the edits reach the ground program at the slots three offers', () => {
   const m = {} as { onBeforeCompile: (s: unknown) => void; customProgramCacheKey: () => string }, plain = {} as typeof m;
   const time = { value: 0 }, edit = waterSurface(time);
-  groundProgram(m as never, null, null, false, edit);
+  groundProgram(m as never, null, null, false, false, edit);
   groundProgram(plain as never, null);
   assert.notEqual(m.customProgramCacheKey(), plain.customProgramCacheKey());
   const shader = {
