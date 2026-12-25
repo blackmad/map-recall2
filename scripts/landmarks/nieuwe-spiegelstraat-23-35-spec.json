@@ -1,0 +1,42 @@
+{
+ "id": "nieuwe-spiegelstraat-23-35",
+ "name": "Nieuwe Spiegelstraat 23-35",
+ "heightMetres": 15.2,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012176069 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012176069 Nieuwe Spiegelstraat 23; 0363100012176152 Nieuwe Spiegelstraat 25; 0363100012176151 Nieuwe Spiegelstraat 27-29; 0363100012176150 Nieuwe Spiegelstraat 31; 0363100012176158 Nieuwe Spiegelstraat 33-35 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#34373b",
+  "ochre": "#e6e2d6",
+  "brick": "#6d5750",
+  "bronze": "#64493c",
+  "red": "#94604a",
+  "blue": "#4a5870",
+  "gold": "#b06a24",
+  "sandstone": "#c8b288",
+  "green": "#2b2f2e",
+  "pink": "#a3a29b"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 23-35",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  209
+ ]
+}

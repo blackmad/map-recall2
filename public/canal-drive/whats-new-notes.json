@@ -1229,6 +1229,100 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Stone blocks set right, and no more black shop windows",
+      "text": "The red stepped gable at Prins Hendrikkade 101 has its white blocks where the street photos show them: tilted in the arches, stacked at the corner. Next door the black windows are open shops. The same fix gives real glass to shop windows, and takes stray white strips out of windows, in about 140 other rows across the city.",
+      "where": [
+        4.9029,
+        52.3757
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-prins-hendrikkade-101-before.jpg",
+          "alt": "A red stepped gable with scattered white blocks beside black shop windows",
+          "caption": "Prins Hendrikkade 99-102 — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-prins-hendrikkade-101-after.jpg",
+          "alt": "White blocks tilted in arches over the windows, and open shops beside it",
+          "caption": "Prins Hendrikkade 99-102 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-prins-hendrikkade-99-before.jpg",
+          "alt": "A black shop window in a brick wall",
+          "caption": "Prins Hendrikkade 99 — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.2,
+              0.6,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-prins-hendrikkade-99-after.jpg",
+          "alt": "The same window as a lit clothes shop",
+          "caption": "Prins Hendrikkade 99 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Nieuwe Spiegelstraat, house by house",
+      "text": "Thirty-eight houses on the antiques street now look like themselves, from the Keizersgracht to the Prinsengracht: dark brick corners, yellow and red shop fronts, stoops and awnings, drawn from street photos. Their shops are open, with today's names.",
+      "where": [
+        4.8887,
+        52.3634
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-nieuwe-spiegelstraat-46-before.jpg",
+          "alt": "A plain brick corner house over a black shop front",
+          "caption": "Nieuwe Spiegelstraat 52 — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.7,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-nieuwe-spiegelstraat-46-after.jpg",
+          "alt": "The dark brick corner house with its white cornice, a yellow shop front beside it",
+          "caption": "Nieuwe Spiegelstraat 52 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-nieuwe-spiegelstraat-57-before.jpg",
+          "alt": "A brick corner house over a dark shop front",
+          "caption": "Nieuwe Spiegelstraat 57-67 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.7,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-nieuwe-spiegelstraat-57-after.jpg",
+          "alt": "White corner house with red awnings and a rounded door",
+          "caption": "Nieuwe Spiegelstraat 57-67 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Seven shop names brought up to date",
       "text": "Seven shops still showed the wrong name. Checked on the newest street photos and listings, they now read Salumeria Italiana (Kinkerstraat 21), VILA (Kinkerstraat 161), Kapsalon Manous (Haarlemmerstraat 142), Beauty Hair & Cosmetics (Jan Evertsenstraat 129) Samsoe Samsoe (Utrechtsestraat 34), Balenciaga (P.C. Hooftstraat 99) and Lombardo's, where a third Stach stood on the Nieuwe Spiegelstraat.",
       "where": [
