@@ -2822,13 +2822,13 @@
       "dateSource": "asset-update"
     },
     "brouwersgracht-82-86.lod1": {
-      "updatedAt": "2026-12-23T04:22:19.549Z",
-      "version": "036912332c506bad",
+      "updatedAt": "2026-12-25T11:47:06.693Z",
+      "version": "2850590d50fefc80",
       "dateSource": "asset-update"
     },
     "brouwersgracht-82-86.lod2": {
-      "updatedAt": "2026-12-23T04:22:23.357Z",
-      "version": "00ed355c3948d3f2",
+      "updatedAt": "2026-12-25T11:47:09.173Z",
+      "version": "60d2b1b960533f85",
       "dateSource": "asset-update"
     },
     "brouwersgracht-88-98": {
@@ -8967,13 +8967,13 @@
       "dateSource": "asset-update"
     },
     "kalkmarkt-1-6.lod1": {
-      "updatedAt": "2026-12-23T02:33:57.377Z",
-      "version": "aebc6c26f7597427",
+      "updatedAt": "2026-12-25T14:39:28.673Z",
+      "version": "b0265e46b3794a83",
       "dateSource": "asset-update"
     },
     "kalkmarkt-1-6.lod2": {
-      "updatedAt": "2026-12-23T02:33:58.441Z",
-      "version": "07950554f39889f9",
+      "updatedAt": "2026-12-25T14:39:28.673Z",
+      "version": "d96b9c133031efe5",
       "dateSource": "asset-update"
     },
     "kalkmarkt-7-13": {
@@ -14312,13 +14312,13 @@
       "dateSource": "asset-update"
     },
     "oude-waal-17-21.lod1": {
-      "updatedAt": "2026-12-23T03:30:21.125Z",
-      "version": "0f91965001c3c572",
+      "updatedAt": "2026-12-25T11:47:06.581Z",
+      "version": "5d142d1fc2feb6a1",
       "dateSource": "asset-update"
     },
     "oude-waal-17-21.lod2": {
-      "updatedAt": "2026-12-23T03:30:23.717Z",
-      "version": "0a7dc3bee358275f",
+      "updatedAt": "2026-12-25T11:47:08.757Z",
+      "version": "4eb4725ce80bc072",
       "dateSource": "asset-update"
     },
     "oude-waal-2-12": {
@@ -17452,33 +17452,33 @@
       "dateSource": "asset-update"
     },
     "singel-381-385": {
-      "updatedAt": "2026-12-22T18:04:02.051Z",
-      "version": "1b6066c7fea32a28",
+      "updatedAt": "2026-12-25T08:30:44.388Z",
+      "version": "7161893b8c1dbb57",
       "dateSource": "asset-update"
     },
     "singel-381-385.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.247Z",
-      "version": "149a7d1923107da9",
+      "updatedAt": "2026-12-25T08:32:19.224Z",
+      "version": "4f08797a5bbfec6a",
       "dateSource": "asset-update"
     },
     "singel-381-385.lod2": {
-      "updatedAt": "2026-12-22T19:26:49.479Z",
-      "version": "d11c70cb22f26217",
+      "updatedAt": "2026-12-25T08:32:21.860Z",
+      "version": "2322d3a6c308d677",
       "dateSource": "asset-update"
     },
     "singel-387-401": {
-      "updatedAt": "2026-12-22T18:04:41.807Z",
-      "version": "e40647dd5d9cd0c6",
+      "updatedAt": "2026-12-25T08:35:25.256Z",
+      "version": "0d199e0c642ac914",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.079Z",
-      "version": "8ea0d513eb8fb626",
+      "updatedAt": "2026-12-25T14:39:31.725Z",
+      "version": "e0e286d001b6ec87",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.635Z",
-      "version": "ab137dcbb0075c00",
+      "updatedAt": "2026-12-25T14:39:31.725Z",
+      "version": "da6750ee83e2170c",
       "dateSource": "asset-update"
     },
     "singel-480-500": {
@@ -18207,18 +18207,18 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
-      "updatedAt": "2026-12-22T16:43:13.783Z",
-      "version": "22854906e9ee5fb4",
+      "updatedAt": "2026-12-25T08:30:55.724Z",
+      "version": "7337a1db6a552bbf",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2026-12-22T19:26:12.011Z",
-      "version": "268c6c05a3009668",
+      "updatedAt": "2026-12-25T08:32:19.012Z",
+      "version": "7cd6b19027019dc3",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2026-12-22T19:26:25.907Z",
-      "version": "e094a93403434f7d",
+      "updatedAt": "2026-12-25T08:32:19.736Z",
+      "version": "00702740aebbd6fa",
       "dateSource": "asset-update"
     },
     "spiegelhof": {
