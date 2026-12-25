@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "This page counts buildings",
+      "text": "The numbers above used to count model files, and one file often holds a whole row. They count real buildings now, each one once, with the number of models beside it and the share of the city on top.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-building-count-before.jpg",
+          "alt": "The old boxes: 401 landmarks modelled, 1,297 ordinary buildings, 407 landmark kits",
+          "caption": "The numbers on this page — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-building-count-after.jpg",
+          "alt": "The new boxes: 20,629 real buildings, 15.4 % of the city, then landmarks, other buildings, rows and repeated designs",
+          "caption": "The numbers on this page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
