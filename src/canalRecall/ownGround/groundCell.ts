@@ -35,8 +35,9 @@ import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, RO
 import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, DECK_ACROSS_MAX_M, quayUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
+import { cutPastMask } from './maskOverhang.js';
 import { foreignDecks, ownSlabHeight } from './ownDeck.js';
-import { pierBankZ, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
+import { gangwayMesh, pierBankZ, pierDeckZ, pierGangways, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
 import { pavedAreaSurface, type OsmGroundExtract } from './osmGround.js';
 import { BARRIER_BLOCKED_ROAD_CLASSES, buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, wayBarrierBlocker, type ExtraLineKind, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
 import { buildParks, cullCovered, decodeLine, drapeBisect, flatten, CULL_MARGIN_M, CULL_RES_M, CLEARANCE_M, CLEARANCE_FAR_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParkBuildStats, type ParksCell, type SurfaceRaster } from './parks.js';
@@ -875,6 +876,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // neighbour with a baked surface draws them only in its own zone (the Overschiestraat cap's corners, a garden of -5_-4).
   const around = <T,>(own: T[], more: T[]): T[] => v2Keep ? [...new Set([...own, ...more])] : own;
   const ownFills = new Set<unknown>(input.bakedSurface ? [...areas, ...(input.courtyards?.areas ?? []), ...(input.openGround?.areas ?? [])] : []);
+  const maskBox = mask ? [mask.x0, mask.y0, mask.x0 + mask.width * mask.res, mask.y0 + mask.height * mask.res] as const : null;
   for (const a of input.bakedSurface ? around(areas, (input.osmAround ?? []).flatMap(o => o.areas)) : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
@@ -901,6 +903,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     if (cover && (layer === 'park' || layer === 'garden')) { const r = cullCovered(m, cover); m = r.mesh; parkFillCulled += r.dropped; }
     m = cullUnderRoads(m);
+    m = cutPastMask(m, maskBox, input.waterAround).mesh;
     if (underFlush && m.indices.length && (layer === 'park' || layer === 'wood' || layer === 'garden')) m = sinkUnderFlush(m, flushRoadAt, roadDrawnAt, FILL_SINK_VISIBLE_M, fillMost);
     add(layer, m, 'osmArea');
   }
@@ -1186,9 +1189,19 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.water && input.piers?.length) {
     const parts = input.piers.flatMap(p => {
       const bankZ = pierBankZ(p.ring, surface.height, overWater);
-      return pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating, bankZ }));
+      return pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating, jetty: p.jetty, bankZ }));
     });
-    if (parts.length) { const m = pierMesh(parts); add('deckTop', m.top, 'deck'); add('deckBody', m.body, 'deck'); }
+    if (parts.length) {
+      const m = pierMesh(parts, !fine);
+      for (const g of pierGangways(input.piers, input.water.shores, overWater)) {
+        // The cell its shore end lies in draws it.
+        if (input.rect && (g.to[0] < input.rect[0] || g.to[0] >= input.rect[2] || g.to[1] < input.rect[1] || g.to[1] >= input.rect[3])) continue;
+        const l = Math.hypot(g.to[0] - g.from[0], g.to[1] - g.from[1]), z1 = surface.height(g.to[0] + (g.to[0] - g.from[0]) / l * 0.5, g.to[1] + (g.to[1] - g.from[1]) / l * 0.5);
+        const z0 = pierDeckZ(g.pier.floating, waterZAt(input.waterAround, g.from[0], g.from[1], CANAL_WATER_Z), pierBankZ(g.pier.ring, surface.height, overWater), g.pier.jetty);
+        if (Number.isFinite(z1)) gangwayMesh(g, z0, z1, m);
+      }
+      add('deckTop', m.top, 'deck'); add('deckBody', m.body, 'deck');
+    }
   }
   const bridges: BridgeStats = { tops: 0, railed: 0, railingPosts: 0, piers: 0, arches: 0, abutments: 0, frames: 0, decks: [], flat: [], floating: [] };
   // The street bands of the bridge ways: on land the deck top stays under them (decks.ts deckWidths, ride review J6).

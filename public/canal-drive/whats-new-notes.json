@@ -782,6 +782,176 @@
     },
     {
       "date": "2026-12-23",
+      "title": "Bikes with proper tyres",
+      "text": "Bikes parked outside bike shops, in the racks and on houseboats had wheels as flat as paper: seen from the front they almost vanished. All of them are now the same Dutch city bike, with thick tyres, mudguards and a chain case. The bikes inside the shops got thicker tyres too.",
+      "where": [
+        4.887461,
+        52.352439
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bike-tyres-before.jpg",
+          "alt": "A parked bike seen from the front, its wheel a thin line, in front of a Swapfiets shop",
+          "caption": "Swapfiets, Ceintuurbaan — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.3,
+              0.4,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bike-tyres-after.jpg",
+          "alt": "The same bike with a thick black tyre",
+          "caption": "Swapfiets, Ceintuurbaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bikes in the bike racks",
+      "text": "The city's outdoor bike racks are full of bikes: about 74,000 places on the map, three in four taken. Most bikes are black, some have a crate on the front. Look at the long rows on the Rokin, or the bike deck on the water at Koningsplein.",
+      "where": [
+        4.89312,
+        52.371599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-racks-before.jpg",
+          "alt": "The Rokin with an empty pavement",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.45,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-racks-after.jpg",
+          "alt": "The same pavement full of parked bikes in long rows",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Sloops, a canal cruise and the I amsterdam letters",
+      "text": "The rental sloops lie at 11 of the city's boat hirers, 115 of them. At Leidseplein a glass-roofed canal cruise boat waits at its jetty beside the ticket booth. And the red and white I amsterdam letters stand by the Sloterplas.",
+      "where": [
+        4.880995,
+        52.363698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-before.jpg",
+          "alt": "A quay at Leidseplein with empty water beside it",
+          "caption": "Leidseplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.1,
+              0.45,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-after.jpg",
+          "alt": "The same quay with a jetty, an orange flag, a cruise boat and a ticket booth",
+          "caption": "Leidseplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-before.jpg",
+          "alt": "An empty square by the Sloterplas",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-after.jpg",
+          "alt": "Red and white letters as tall as a person on a dark rubber floor, with the lake behind",
+          "caption": "Sloterplas — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-before.jpg",
+          "alt": "A solid brown block in the Singelgracht and no boats",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.45,
+              0.85,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-after.jpg",
+          "alt": "A low plank jetty with white open boats side by side, each with an outboard motor",
+          "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plank jetties, and the Sloterplas is water again",
+      "text": "The city's 4,000 small jetties were solid brown blocks. They are now low plank decks on posts, with a gangway where they lie clear of the quay. The Sloterplas had grass drawn over its south side; it is a lake again, and so are 38 smaller stretches of water that grass or paving covered.",
+      "where": [
+        4.813527,
+        52.357804
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-jetty-before.jpg",
+          "alt": "A solid brown block standing in the canal",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.4,
+              0.8,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-jetty-after.jpg",
+          "alt": "A low deck of planks on posts, with a gangway to the quay",
+          "caption": "Singelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-before.jpg",
+          "alt": "Grass up to the horizon behind an empty square",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-after.jpg",
+          "alt": "Blue water behind the I amsterdam letters, up to the far shore",
+          "caption": "Sloterplas — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shops that sell what they really sell",
       "text": "About 640 shops had the wrong goods inside. A coffee bar now has beans in the window, an art supplier has paint and easels, a tanning studio has a sunbed, and a warung has hot dishes behind glass. Butchers, fishmongers, delis, wine shops and tobacconists no longer share one window of jars. Of the 391 shops with an empty sign, 79 now show their name and 78 turned out to be houses.",
       "where": [

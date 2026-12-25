@@ -1,5 +1,44 @@
 # Canal Recall — what is built
 
+## Parked bikes have real tyres (2026-12-23)
+
+David, on a Swapfiets shop: "bike wheels too thin". Every parked bike's wheel was a flat ring: from the front there was nothing to see.
+
+- **One bike (`bikes/cityBike.ts`)** for the racks (56,301 bikes), the pavement and windows of 256 bike shops, and houseboat decks. Tyres 7 cm wide and
+  5.5 deep, closed solids, near and far (508 and 200 triangles). It replaces the rider's bike simplified by machine, whose skirt guard and chain case came
+  out as loose scraps, and whose faces towards the wall were cut away: one bike in seven is parked tail first and showed the holes.
+- The rider's own bikes had 8 to 10 cm tyres already. Those in the room kit's workshop (`trades/wheels.ts`) went from 4 to 6.4 cm.
+- **Cost:** round bikes only within 14 m (9 on touch), at most 150 (60). At the worst racks 283,000 triangles against 249,000 before (133,000 against
+  119,000 on touch); beside a typical rack 36,000 against 21,000. Draw calls unchanged. Not timed on a graphics card.
+- Compiled world cells carry the old shop bikes until the next world compile.
+
+## Jetties of planks, and water that grass had covered (2026-12-22)
+
+David on the boat hirer at the Singelgracht: "wtf is this?" It was a jetty: `ownGround/piers.ts` drew all 4,006 of OpenStreetMap's as solid blocks 0.9 m high.
+
+- **Jetties:** a deck 14 cm thick in boards of two tones, on posts, or on a float where the map says floating. The 3,883 narrow ones (mean width up to
+  4 m) lie 0.45 m over the water, harbour piers stay at 0.9 m. A group of touching piers that reaches no shore gets one gangway, or steps where a plank
+  would be too steep, about the middle of its stretch nearest the quay: 147 in the city. The heaviest cell (`-1_3`, 197 jetties) was 45,000 triangles with
+  0.6 m boards; boards are now 0.8 m. Far cells draw one tone and no posts. The 464 houseboats moored at a narrow jetty have their quay record lowered with it (`houseboats.json`, `houseboat-kinds/quays.ts`).
+- **Water under grass (`ownGround/maskOverhang.ts`):** a park or square is drawn whole by the cell that owns it, and the shader's water mask ends 150 m past
+  that cell, so the Sloterpark laid grass over the south of the Sloterplas. Counted over all 294 cells: 39 areas in 36 cells, 72 ha of water. Past the mask
+  the triangles themselves are now cut to the shore.
+
+## Full bike racks, rental sloops, a cruise mooring and the I amsterdam letters (2026-12-22)
+
+David picked from the list of street objects: "bike racks, iamsterdam, renal sloops"; the one cruise mooring is a sample for him to judge.
+
+- **Racks (`streetIcons/parkedBikes.ts`, `engine/parkedBikeLayer.ts`):** OpenStreetMap's 3,949 bicycle parkings become 3,936 rows with 73,893 places
+  (`scripts/parked-bikes/build-parked-bikes.ts`); three places in four hold a bike. Racks indoors, roofed or below ground are left out. Every place is
+  tested on its own: 1,109 fell in a building, 2,797 within 2.8 m of a carriageway's middle or 1.9 m of a cycle path's, 535 over open water. The rack
+  on the Singel at Koningsplein is wholly over water and gets its deck. A parking mapped as a point runs along the nearest street (a guess).
+  Instanced: round bikes within 14 m (9 on touch), flat-strip bikes to 170 m (100), at most 900 (350) nearest first, rebuilt every 6 m. `?parkedBikes=0`.
+- **Sloops (`streetIcons/rentalSloops.ts`):** 115 hulls at 11 hirers, each read off the 2026 aerial, which also shows how a fleet steers: a wheel on a
+  stand, or an outboard with a tiller (Singelgracht, Adams). The first stands were blank white boxes. `?rentalSloops=0`.
+- **Cruise mooring (`streetIcons/cruiseMooring.ts`):** the Lovers boat, jetty and booth at Leidseplein, from the aerial and the 2025 panoramas. `?cruiseMoorings=0`.
+- **Letters (`streetIcons/cityLetters.ts`):** a red "I am", "ster" lying flat, a white "dam", with the concrete
+  blocks and bars of the exercise ground round them and its dark rubber floor. The 2025-09-24 panorama and the 2026 aerial show the same layout. `?cityLetters=0`.
+
 ## Souvenir shops letter their own names; 77 that were another trade moved (2026-12-22)
 
 A ride frame of the Ceintuurbaan drew O MY BAG's second front as SOUVENIRS with clogs and tulips in the window. Its nameless
