@@ -1,10 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
-import type {Col} from './modern-front-kit';
+import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps} from './canal-front-kit';
-import {canalRow, dome, leafDoor, lijst, paneKinds, photoGrid, plainFronts, puiPosts, rowParts, weldCorners, windowRail, type CanalHouse, type RowSource} from './canal-house';
+import {canalRow, dome, leafDoor, lijst, litBox, paneKinds, photoGrid, plainFronts, puiPosts, rowParts, weldCorners, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-290-294-footprints.json';
 
 /**
@@ -12,6 +12,8 @@ import source from './prinsengracht-290-294-footprints.json';
  * brick with white bands of about 1890 under a mansard with an iron cresting; 292 blue-black, three iron balconies up its middle and a stepped gable through
  * the lijst; 290 dark brown with small panes and a white attic. Read off the car on the bridge of 8 January 2020 (TMX7316010203-001543_pano_0000_000000);
  * the pavement rises to the bridge, so its grid stands on the ground here as published.
+ * 294 turns the corner: its side on the Berenstraat (three balconies, one bay of blind panels, a hoist dormer) and the narrow cut corner, off the car of
+ * 16 June 2025, in the front's own storey heights.
  */
 const C = {brick: 'greyBrick', ink: 'pink', brown: 'bronze', stone: 'stone', frame: 'frame', dark: 'dark', tile: 'slate', hard: 'concrete', iron: 'gold', glass: 'glass', door: 'blue'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = paneKinds(C.frame, C.dark), DF = {frame: C.dark, edge: 0.07}, S = {edge: 0.12, bar: 0.05};
@@ -60,6 +62,27 @@ export function buildPrinsengracht290294(_w: number, _d: number, b: BuildingTool
         ...cells(c, w, [[5.4, 7.4]], SASH(2, 1, {...S, bars: [1.45]}), 0.06), ...cells(c, w, [[8.25, 9.98], [10.95, 12.65]], SASH(2, 2, S), 0.06), ...cells([c[0], c[2]], w, [[13.55, 14.9]], SASH(4, 3, {...S, bar: 0.035}), 0.05), at(m, w, [13.55, 14.9], SASH(1, 1, {frame: C.stone, edge: 0.05}))],
       shell: {ridge: 17.8, eaves: y[2] - 0.05, run: 1.4, depth: 9.9}, cornice: {y, proj: 0.6},
       extra: (t, f) => { slab(t, f.f, m, 13.62, w - 0.12, 1.22, 0.06, C.brown, -0.1); for (const s of [1.05, 4.5]) { slab(t, f.f, s, 16.0, 1.15, 0.36, 0.04, C.dark, 0.06); slab(t, f.f, s, 15.9, 1.3, 0.09, 0.1, C.stone, 0.05); } drawHoistBeam(t, f, m + 0.15, 16.75, {c: C.stone, hookC: C.dark, hook: {}}); sill(t, f, c, w, [5.4, 8.25, 10.95, 13.55]); puiPosts(t, f, [[0.18, 0.28], [4.14, 0.2], [L - 0.18, 0.3]], 0, 4.4, C.stone, 0.14); longBand(t, f, 0, L, 4.38, 4.7, 0.1, C.stone); longBand(t, f, 0, L, 4.7, 4.88, 0.36, C.stone); longBand(t, f, 0.32, 4.05, 2.95, 3.1, 0.16, C.stone); leafDoor(t, f, 4.72, 0.92, [0.15, 2.95], C.door, 0.22); }});
+  }
+  { // ---- 294 round the corner: the Berenstraat side, then the cut corner
+    const Q = near(-0.007, 13.356), M = near(6.625, 9.894), y: [number, number, number] = [12.05, 12.85, 13.15], rows: P2[] = [[4.0, 5.8], [6.75, 8.6], [9.55, 11.45]];
+    const heads = (t: BuildingTools, f: FR, q: P2[]) => { for (const [s, w] of q) { poly(t, f.f, s, 5.86, [...dome(w / 2 + 0.16, 0.5), ...dome(w / 2, 0.36).reverse()], 0.07, C.brick, 0); slab(t, f.f, s, 6.16, 0.2, 0.32, 0.12, C.stone, 0); for (const v of [8.62, 11.47]) for (const [x, h] of [[0, 0.42], [-w / 2 + 0.05, 0.26], [w / 2 - 0.05, 0.26]] as P2[]) slab(t, f.f, s + x, v, 0.18, h, 0.1, C.stone, 0); } };
+    const balcony = (t: BuildingTools, f: FR, s: number, w: number) => { for (const v of [3.98, 6.73, 9.53]) { slab(t, f.f, s, v - 0.14, w + 0.1, 0.14, 0.72, C.stone, 0); for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 - 0.12), v - 0.42, 0.16, 0.28, 0.45, C.stone, 0); windowRail(t, f, s, w, v + 0.06, 0.62, C.iron, {out: 0.66, bars: Math.round(w / 0.14)}); } };
+    const F = line(Q, M), L = F.L, a = 1.23, z = 3.74, p = 6.3;
+    houses.push({k: 2, tag: 'w03-152', at: F, wall: C.tile, layers: [[3.85, C.stone], [13.1, C.brick]], shell: null, cornice: {y, proj: 0.5},
+      wins: [at(a, 1.2, [1.3, 3.15], SASH(1, 1, S)), at(z, 1.95, [1.3, 3.15], SASH(2, 1, S)), at(p, 1.1, [0.85, 3.15], SASH(1, 1, S)), ...rows.flatMap(([u, v]): Win[] => [at(a, 1.25, [u, v], SASH(2, 1, {...S, bars: [1.25]})), at(z, 2.1, [u, v], SASH(3, 1, {...S, bars: [1.25]}))])],
+      extra: (t, f) => {
+        heads(t, f, [[a, 1.25], [z, 2.1], [p, 1.25]]); for (const [u, v] of rows) slab(t, f.f, p, u, 1.25, v - u, 0.05, C.stone, 0);
+        for (const v of [4.8, 7.35, 10.15]) for (const [q, r] of [[0, a - 0.66], [a + 0.66, z - 1.1], [z + 1.1, p - 0.66], [p + 0.66, L]] as P2[]) longBand(t, f, q, r, v, v + 0.13, 0.04, C.stone);
+        balcony(t, f, z, 2.75); for (const [s, w] of [[a, 1.3], [z, 2.2], [p, 1.25]] as P2[]) slab(t, f.f, s, 12.22, w, 0.22, 0.05, C.brick, 0.06);
+        puiPosts(t, f, [[0.14, 0.24], [2.3, 0.24], [5.3, 0.24], [L - 0.16, 0.28]], 0, 3.2, C.stone, 0.14); longBand(t, f, 0, L, 3.2, 3.72, 0.1, C.stone); longBand(t, f, 0, L, 3.72, 3.84, 0.3, C.stone);
+        // the hoist dormer over the balconies
+        const A = y[2]; litBox(t, f, [z - 0.75, z + 0.75], [A, A + 1.6], 0.16, 1.5, {wall: C.stone, frame: C.stone}, [-1, 1].map(e => ({s: z + e * 0.32, w: 0.46, y: [A + 0.2, A + 1.25] as P2, cols: 1, rows: 1, depth: 0.06}))); poly(t, f.f, z, A + 1.6, [[1.0, 0], [1.0, 0.12], [0.1, 0.62], [-0.1, 0.62], [-1.0, 0.12], [-1.0, 0]], 1.65, C.stone, -1.39); drawHoistBeam(t, f, z, A + 1.85, {c: C.stone, hookC: C.dark, hook: {}});
+        longBand(t, f, 0.3, z - 0.9, 14.38, 14.42, 0.03, C.iron); longBand(t, f, z + 0.9, L - 0.3, 14.38, 14.42, 0.03, C.iron);
+      }});
+    const N = line(M, P[0]), n = N.L, m = n / 2;
+    houses.push({k: 2, tag: 'w04-120', at: N, wall: C.tile, layers: [[3.85, C.stone], [13.1, C.brick]], shell: null, cornice: {y, proj: 0.5},
+      wins: [at(m, 0.85, [0.2, 3.05], DOOR()), ...rows.map(([u, v]): Win => at(m, 0.85, [u, v], SASH(1, 1, {...S, bars: [1.25]})))],
+      extra: (t, f) => { heads(t, f, [[m, 0.85]]); balcony(t, f, m, 1.3); longBand(t, f, 0, n, 3.2, 3.72, 0.1, C.stone); longBand(t, f, 0, n, 3.72, 3.84, 0.3, C.stone); }});
   }
   canalRow(b, raw, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.tile});
 }

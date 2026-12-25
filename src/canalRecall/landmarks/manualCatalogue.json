@@ -437103,7 +437103,9 @@
       "gold": "#2b2d2e",
       "glass": "#4e5f68",
       "brick": "#584845",
-      "green": "#6f7f8c"
+      "green": "#6f7f8c",
+      "copper": "#35452b",
+      "ochre": "#46562f"
     },
     "attribution": {
       "title": "Herengracht 211",

@@ -16,6 +16,7 @@ import source from './herengracht-434-446-footprints.json';
  * sandstone front with a round pediment. Read off the boat of 22 January 2021 (TMX7316010203-001975_pano_0000_000554 to 558), raised 0.4 m for the
  * three on the left and 0.75 m for the next two, and the cars on the other quay of January 2020 and March 2023 (TMX7316010203-001543_pano_0000_003528,
  * TMX7316010203-002988_pano_0022_000073); stoops off the street cars of January and February 2023.
+ * No photo shows the backs, which a path in the garden block looks at: they get the plain sashes such a back has, at the storeys of the fronts.
  */
 const C = {black: 'greyBrick', red: 'pink', grey: 'green', brown: 'bronze', bank: 'brick', sand: 'ochre', stone: 'stone', frame: 'frame', dark: 'dark', tile: 'slate', hard: 'concrete', iron: 'gold', glass: 'glass', door: 'blue', wood: 'copper'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = paneKinds(C.frame, C.dark), S = {edge: 0.1, bar: 0.045}, DF = {frame: C.dark, edge: 0.07}, WF = {frame: C.wood, edge: 0.09};
@@ -141,5 +142,13 @@ export function buildHerengracht434446(_w: number, _d: number, b: BuildingTools)
         for (const e of [-1, 1]) slab(t, f.f, m + e * 0.45, 0.2, 0.76, 1.95, 0.05, C.iron, -0.1);
       }});
   }
+  // ---- the backs on the garden, a plain sash every 3.4 m or so
+  const back = (k: number, a: P2, z: P2, ends: [number, number] = [0, 1e3]) => {
+    const all = line(a, z), F = stretch(all, Math.max(0, ends[0]), Math.min(all.L, ends[1])), n = Math.max(1, Math.round(F.L / 3.4)), c = Array.from({length: n}, (_, i) => F.L * (i + 0.5) / n);
+    houses.push({k, tag: `back-${houses.length}`, at: F, wall: k === 1 || k === 3 ? C.brown : houses.find(h => h.k === k)!.wall, shell: null, wins: cells(c, 1.35, [[2.9, 5.6], [7.9, 10.4], [12.2, 13.8]], SASH(1, 2, S))});
+  };
+  const R0: P2 = [-34.669, -4.907], R1: P2 = [7.648, 35.012], R = line(R0, R1), onR = (s: number) => { const p = stretch(A, s, s + 1).A; return (p[0] - R.A[0]) * R.U[0] + (p[1] - R.A[1]) * R.U[1]; };
+  for (let k = 2; k < 7; k++) back(k, R0, R1, [k < 6 ? onR(CUTS[k]) : 0, onR(CUTS[k - 1])]);
+  back(1, R1, [15.769, 42.672]); back(1, [23.316, 34.669], [27.172, 38.306]); back(0, [21.875, 44.651], [25.239, 47.824]); back(0, [31.263, 42.165], [35.118, 45.802]);
   canalRow(b, raw, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.tile});
 }

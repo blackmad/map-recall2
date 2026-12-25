@@ -506654,7 +506654,9 @@
         "gold": "#2b2d2e",
         "glass": "#4e5f68",
         "brick": "#584845",
-        "green": "#6f7f8c"
+        "green": "#6f7f8c",
+        "copper": "#35452b",
+        "ochre": "#46562f"
       },
       "attribution": {
         "title": "Herengracht 211",
@@ -506711,13 +506713,13 @@
       "bounds": {
         "min": [
           -4.37522554397583,
-          -2.7656554824062596e-9,
+          -0.02760579064488411,
           -3.896723508834839
         ],
         "max": [
           7.165872573852539,
           18.200000762939453,
-          3.6679999828338623
+          4.110259056091309
         ]
       },
       "placement": {
@@ -506725,31 +506727,31 @@
           4.88758205,
           52.37349855
         ],
-        "altitudeMetres": -2.7656554824062596e-9,
+        "altitudeMetres": -0.02760579064488411,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 11.54109811782837,
-        "heightMetres": 18.20000076570511,
-        "depthMetres": 7.564723491668701,
-        "depthCoverage": 0.7204498563494001
+        "heightMetres": 18.227606553584337,
+        "depthMetres": 8.006982564926147,
+        "depthCoverage": 0.7625697680882045
       },
-      "triangles": 4319,
-      "bytes": 75880,
+      "triangles": 8475,
+      "bytes": 158284,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8ab38c5514ebaa67",
+        "sourceHash": "c7f4e81339350419",
         "buildVersion": 2,
-        "bytes": 26184,
-        "triangles": 916
+        "bytes": 43004,
+        "triangles": 1735
       },
       "lod2": {
-        "sourceHash": "8ab38c5514ebaa67",
+        "sourceHash": "c7f4e81339350419",
         "buildVersion": 6,
-        "bytes": 6932,
-        "triangles": 157,
+        "bytes": 8396,
+        "triangles": 236,
         "cap": 320
       }
     },
@@ -518287,7 +518289,7 @@
         "max": [
           9.207439422607422,
           17.799999237060547,
-          13.4268217086792
+          13.793166160583496
         ]
       },
       "placement": {
@@ -518301,24 +518303,24 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 20.622788429260254,
+        "widthMetres": 20.98913288116455,
         "heightMetres": 17.799999284744263,
         "depthMetres": 15.922022819519043,
         "depthCoverage": 1.0475015012841475
       },
-      "triangles": 5456,
-      "bytes": 94984,
+      "triangles": 8860,
+      "bytes": 143540,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b1ca7052fdb8e524",
+        "sourceHash": "2ba250f69296074a",
         "buildVersion": 2,
-        "bytes": 32704,
-        "triangles": 1045
+        "bytes": 42996,
+        "triangles": 1617
       },
       "lod2": {
-        "sourceHash": "b1ca7052fdb8e524",
+        "sourceHash": "2ba250f69296074a",
         "buildVersion": 6,
-        "bytes": 11692,
+        "bytes": 12188,
         "triangles": 320,
         "cap": 320
       }
@@ -521776,14 +521778,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -34.723899841308594,
+          -34.717628479003906,
           -5.7220457705398076e-8,
           -23.17123794555664
         ],
         "max": [
           47.52001953125,
           21.700000762939453,
-          47.882198333740234
+          47.83687973022461
         ]
       },
       "placement": {
@@ -521797,26 +521799,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 82.2439193725586,
+        "widthMetres": 82.2376480102539,
         "heightMetres": 21.70000082015991,
-        "depthMetres": 71.05343627929688,
-        "depthCoverage": 0.8686239153948273
+        "depthMetres": 71.00811767578125,
+        "depthCoverage": 0.8680698982369346
       },
-      "triangles": 26378,
-      "bytes": 309016,
+      "triangles": 28686,
+      "bytes": 339384,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "923cd5715e6635c6",
+        "sourceHash": "25fa4c163f4e8ceb",
         "buildVersion": 3,
-        "bytes": 104060,
-        "triangles": 5909,
+        "bytes": 119700,
+        "triangles": 7090,
         "far": true
       },
       "lod2": {
-        "sourceHash": "923cd5715e6635c6",
+        "sourceHash": "25fa4c163f4e8ceb",
         "buildVersion": 6,
-        "bytes": 12452,
-        "triangles": 319,
+        "bytes": 12992,
+        "triangles": 318,
         "cap": 320
       }
     },

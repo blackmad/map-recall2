@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 359 more canal buildings, 100 models (2026-12-23)
+## 338 more canal buildings, 100 models (2026-12-25)
 
 The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
 
@@ -23,14 +23,19 @@ The next stretches of block D on the four canals, from the most-seen list down, 
 - Twelve rows built before that yes got the same treatment: 30 shop windows (Singel 238-240, 381-385, 387-401, 390-408 and 480-500, Prinsengracht 186-192,
   255-261, 375-411 and 646-652, Keizersgracht 431-453 and 486-506, Herengracht 441-453). Small-paned fronts (Prinsengracht 124
   and 287) keep their measured panes: the front is the architecture there.
-- Shops in rebuilt rows had no name: a sign place took a board's 18 cm margin off its height and then a letter of at least 35 cm, so a beam under 53 cm stayed
-  empty. That was 54 of the 160 sign places in the city. `signBay.ts` now thins the margin on a thin beam (`boardPadZ`) and letters down to 19 cm
-  (`letterMinM`); boards of 53 cm and more are as before. A name still stays off where the bay is too narrow for it (Herengracht 445).
 - The street before a house can stand a metre over the ground 3DBAG gives it (Singel 426, beside a bridge). Heights then come from the street car, whose
   camera is 2.44 m over the pavement; the boat and the car across the water count from the map's ground.
+- Window bars are 3 cm (3.5 at most) in every sash or gable light of six panes or more: `paneKinds` in `canal-house.ts`, from David's note on heavy fronts of
+  25 December. The older rows built with `canalRow` got them too.
+- Weight: a slab is a whole box, so pilasters and bands carried faces that look into the wall. `withoutBacks` leaves those off (about 5 % a model). The 100
+  models are 13.8 MB, 138 KB and 9,700 triangles on average (41 KB a building); the largest is Prinsengracht 677-693, 415 KB.
+- Glass in lofts, attics and step gables stands in a cut opening now (`litBox`, `cut` on a step gable) instead of on the wall.
+- A corner house needs its second street: Prinsengracht 294 has its Berenstraat side with three balconies, Herengracht 211 its long side on the Raadhuisstraat
+  with the ivy. The backs of Herengracht 434-446 have plain sashes that no photo shows. `check:blank-walls` found all three.
+- Another lane had built Herengracht 205 and 293-297 in the meantime; these versions replace them. Its Keizersgracht 281 (Wolvenstraat 32, with a live shop) stays.
 - 3DBAG has no Prinsengracht 180. Its body is the BAG outline as a flat block and the row's own shell in front (`sources` in the footprints file says so).
 
-## A cornice on the second street of a house between two streets (2026-12-23)
+## A cornice on the second street of a house between two streets (2026-12-25)
 
 Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursstraat 3 and 5 also front the Warmoesstraat.
 
