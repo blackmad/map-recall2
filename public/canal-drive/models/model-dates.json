@@ -1662,8 +1662,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord": {
-      "updatedAt": "2026-12-23T00:02:40.967Z",
-      "version": "a6a107d407589594",
+      "updatedAt": "2026-12-25T09:59:35.111Z",
+      "version": "13e917e15c925598",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-noord.lod1": {
@@ -1677,8 +1677,8 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost": {
-      "updatedAt": "2026-12-23T06:45:28.075Z",
-      "version": "7551cb65001e79a0",
+      "updatedAt": "2026-12-25T09:59:35.211Z",
+      "version": "4bbd11d4de0dd26b",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost.lod1": {
@@ -21417,13 +21417,13 @@
       "dateSource": "asset-update"
     },
     "sar-56-68.lod1": {
-      "updatedAt": "2026-12-23T07:03:10.285Z",
-      "version": "4d2c4e95592be57a",
+      "updatedAt": "2026-12-25T09:58:54.855Z",
+      "version": "2ad8582c8bdc8211",
       "dateSource": "asset-update"
     },
     "sar-56-68.lod2": {
-      "updatedAt": "2026-12-23T07:04:26.317Z",
-      "version": "1f3a5e585e31e2ee",
+      "updatedAt": "2026-12-25T09:58:54.855Z",
+      "version": "2836993499230a2b",
       "dateSource": "asset-update"
     },
     "spa-11-13": {

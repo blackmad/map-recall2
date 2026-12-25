@@ -2059,27 +2059,27 @@
     "buildVersion": 3,
     "bytes": 245820,
     "triangles": 18850,
+    "far": true,
     "lod2": {
       "sourceHash": "7cd54d4e929f4b0f",
       "buildVersion": 6,
       "bytes": 36040,
       "triangles": 1914
-    },
-    "far": true
+    }
   },
   "breitner-tower": {
     "sourceHash": "3f93f1ca1707c283",
     "buildVersion": 2,
     "bytes": 45756,
     "triangles": 2444,
+    "lod1SourceHash": "789b686b04397eb3",
     "lod2": {
       "sourceHash": "3f93f1ca1707c283",
       "buildVersion": 6,
       "bytes": 24728,
       "triangles": 1188,
       "lod1SourceHash": "789b686b04397eb3"
-    },
-    "lod1SourceHash": "789b686b04397eb3"
+    }
   },
   "mondriaan-tower": {
     "sourceHash": "8da44fbd515f40f0",
@@ -2898,13 +2898,13 @@
     "buildVersion": 3,
     "bytes": 106116,
     "triangles": 5862,
+    "far": true,
     "lod2": {
       "sourceHash": "3c2fe81ab756e3c8",
       "buildVersion": 6,
       "bytes": 25604,
       "triangles": 1161
-    },
-    "far": true
+    }
   },
   "podium-mozaiek": {
     "sourceHash": "c759556f16122968",
@@ -6339,16 +6339,16 @@
     }
   },
   "conservatorium-van-amsterdam": {
+    "sourceHash": "10910c054ae3ef32",
+    "buildVersion": 2,
+    "bytes": 61136,
+    "triangles": 3528,
     "lod2": {
       "sourceHash": "10910c054ae3ef32",
       "buildVersion": 6,
       "bytes": 18100,
       "triangles": 913
-    },
-    "sourceHash": "10910c054ae3ef32",
-    "buildVersion": 2,
-    "bytes": 61136,
-    "triangles": 3528
+    }
   },
   "arti-et-amicitiae": {
     "sourceHash": "d9d29b6ae2899662",
@@ -15897,12 +15897,12 @@
     }
   },
   "bolstraat-1986-noord": {
-    "sourceHash": "a6a107d407589594",
+    "sourceHash": "13e917e15c925598",
     "buildVersion": 2,
     "bytes": 55408,
     "triangles": 3550,
     "lod2": {
-      "sourceHash": "a6a107d407589594",
+      "sourceHash": "13e917e15c925598",
       "buildVersion": 6,
       "bytes": 10468,
       "triangles": 450,
@@ -15910,12 +15910,12 @@
     }
   },
   "bolstraat-1986-oost": {
-    "sourceHash": "7551cb65001e79a0",
+    "sourceHash": "4bbd11d4de0dd26b",
     "buildVersion": 2,
     "bytes": 56564,
     "triangles": 3376,
     "lod2": {
-      "sourceHash": "7551cb65001e79a0",
+      "sourceHash": "4bbd11d4de0dd26b",
       "buildVersion": 6,
       "bytes": 11412,
       "triangles": 448,
