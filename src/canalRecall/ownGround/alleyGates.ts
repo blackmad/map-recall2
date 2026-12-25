@@ -4,7 +4,7 @@
 // `scripts/own-ground/build-alley-gates.ts` picks those lines and stores them as `gate` / `bars` lines in ground-extras.
 //
 // Known: where the wall stands and how wide it is. Not known: its height and its door, so those are plain defaults read
-// off the street photos of 20 of them (2026-12-25): head-high or more, a door in every one that could be read.
+// off the street photos of 20 of them (2026-12-25): head-high or more, most with a door.
 
 import type { MeshArrays } from './drape.js';
 import { beam } from './parks.js';

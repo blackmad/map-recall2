@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Gates across alleys, the Nieuwe Kerk's porch, a black slab on the Stadhouderskade (2026-12-25)
+
+- **"is there really an alley here?" (0019fa3d, Lauriergracht):** no, a wall with a green double door closes it. The game drew every gap between two houses as an
+  open passage to the yards. The city's base map (BGT `scheiding`, muur or hek) has the wall as a line from the corner of one house to the next.
+  `scripts/own-ground/build-alley-gates.ts` takes a line 0.6 to 5 m long that ends at two different houses, opens on a street within 18 m on one side only,
+  and that no mapped way crosses: 602 in the city, 343 walls and 259 iron gates (`alley-gates.json`, drawn by `alleyGates.ts` with the ground extras).
+  - **Checked:** 20 of them against street photos. A wall or gate shows in 10, one is open in real life, the rest are hidden or unclear.
+  - **Not known:** height and door. They are defaults read off those photos: a wall of 2.5 m, one door or two leaves by width, door paint by the line's id.
+  - **Not covered:** gaps under 0.6 m, and closed alleys the base map has no line for (6f5ad74e, at 52.38079,4.88268).
+- **"brick walls cutting off the arch" (c8ad4d7a, Nieuwe Kerk):** the west porch was a 13 m brick block with a notch open to the sky and two church windows on it.
+  It is one sandstone front in three bays now: the middle an open pointed arch, the outer two blind niches between stepped buttresses, a balustrade with pinnacles on
+  top. Beside it the end window of the aisle, the small white-fronted room under it, and stone courses in the brick of the aisles and nave (panorama
+  recording_2025-06-16_06-42-40_02393). The exhibition posters in the niches are not drawn.
+- **"what's this black?" (c0c2f0d0, Park Centraal):** a 8 m black slab stood for a roller shutter and an open passage. Both are built. The sky line in the corner
+  beside it (fe988c08) was a 1 cm gap between the shell and the first pier.
+- **The Node renderer** (`node-frame.ts`) failed on every pose since the paving became a data texture; it reads those pixels now.
+
 ## Walls that flicker, containers in the road, brick kiosks, a bench like a crate (2026-12-23)
 
 - **Flicker on walls (d8fff53b, 7fae2c25, e9563738, b5cc9728):** two causes. In the first-person view the near plane stood 17 cm
