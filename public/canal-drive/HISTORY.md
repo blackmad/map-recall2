@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The shared-goods shop interiors are on again, on computers (2026-12-25)
+
+- **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut
+  ("Ground workers keep their triangles outside the JavaScript heap") and finished walls are no longer built again. Four rides through the centre on David's Mac on main at
+  625a471c6a: none crashed; peak 3,424 and 3,386 MB with the rooms, 3,260 and 3,256 without. Report: `room-kit/mac-crash-20261224.md` in the project files.
+- **Touch devices keep the triangle rooms** until a real phone has been ridden with the new ones: on a phone-sized page the full view came about 4 s later, with 15 MB more to download.
+- `roomKit/roomKitOn.ts` is the one default. A worker can't see the pointer, so `withWorkerFlags` writes a touch page's `roomKit=0` into its address (tested). `?roomKit=0` / `1` decide on any device.
+
 ## Ten streets of repeated houses, front by front (2026-12-23)
 
 136 models, about 610 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,

@@ -133,6 +133,53 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The bright shop interiors are back on computers",
+      "text": "The fault that stopped the page on some rides through the centre is solved, so shops, cafés and restaurants show their new interiors again, with more room between the goods. Music shops have their own: guitars in the window and on the wall. Phones keep the plainer rooms until we have tried the new ones there.",
+      "where": [
+        4.889052,
+        52.362193
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-shop-interiors-back-guitars-before.jpg",
+          "alt": "A dark shop window with a few dim shelves under the sign Fern's Guitars",
+          "caption": "Fern's Guitars, Weteringstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.33,
+              0.18,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-interiors-back-guitars-after.jpg",
+          "alt": "The same window, brightly lit: three guitars on stands and three more hanging on the wall",
+          "caption": "Fern's Guitars, Weteringstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-interiors-back-bikes-before.jpg",
+          "alt": "A bike shop with a dim interior and a dark door",
+          "caption": "Het Zwarte Fietsenplan, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.37,
+              0.26,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-shop-interiors-back-bikes-after.jpg",
+          "alt": "The same shop, brightly lit: bikes in the window, wheels and helmets on the walls, the shop seen through its glass door",
+          "caption": "Het Zwarte Fietsenplan, Nieuwezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
       "where": [
