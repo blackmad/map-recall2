@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Walls that ended 46 cm down reach the ground too (2026-12-25)
+
+- `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end
+  their walls 0.46 m down, so their long fronts on a sloping street stood over it by up to 0.6 m. The limit is 0.49 m now (`FOOT.ownFootM`); about 190 such models go down.
+- `check:hovering-models`: five new blocks no longer hover, 50 older entries leave the known list (203 to 153) and 11 get smaller. No model was rebuilt or moved.
+
 ## Gates across alleys, the Nieuwe Kerk's porch, a black slab on the Stadhouderskade (2026-12-25)
 
 - **"is there really an alley here?" (0019fa3d, Lauriergracht):** no, a wall with a green double door closes it. The game drew every gap between two houses as an
