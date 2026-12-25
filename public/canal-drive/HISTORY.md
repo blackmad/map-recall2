@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Four more buildings that had only a rule-made kit are real models (2026-12-25)
+
+- **Models:** `varenweg-schools` (Varenweg 2-6), `fons-vitae-lyceum` (Reijnier Vinkeleskade 53), `ransdorp-church`, `laurenskerk-weesp`. Ten of the 392 are done.
+  7,000 to 26,000 triangles each. Fronts measured on panoramas laid flat, roofs on the national height scan (AHN), plans on the register.
+- **Ransdorp:** the kit came from an OpenStreetMap outline as well as from the register, so the model also hides that way (`extraSuppressOsmIds`).
+- **Weesp, far away:** some 400 loose stones on the buttresses kept the far model at 8,300 triangles. The builder has a `plain` version of itself (flat glass, no
+  stones) that is saved as the source of the far models (`lod1-sources/`): 19 KB, and the windows and lantern read better than before.
+- **Sloping streets:** `deepFoot` (`flat-block-kit.ts`) takes walls that end at the pavement 0.46 m further down. Without it the churches of Ransdorp and Nieuwendammerdijk 437
+  stood 0.2 and 0.4 m above the low end of their street (`check:hovering-models` counts 0 such models again).
+- **Not on any photo, so inferred:** the south aisle of the Laurenskerk stands behind trees and repeats the bays of the north one; the inner yards of the schools; three
+  small dormers in the yard of the Fons Vitae are left out.
+
 ## Pitched roofs cross-checked against the raw laser (David: "did you cross check?", 2026-12-25)
 
 - **Asked about** the steep Gaasperdam gable in the note "72,000 houses get their real pitched roof" (52.2972,4.9938). That one is right: 50 degrees in the game, in AHN's own
@@ -204,7 +216,7 @@ is with the sign-reading thread; the block faces and hand-made models follow fro
 
 - **Question (David):** "landmark kits [...] should we make those all real models?" Counted: 548 buildings carry a rule-made tower, dome, hall or roof; 156 also have
   a model of their own, 392 do not. The list, ranked by rides, height and register text, is `building-triage/rule-made-only.json` in the project files. The first six are
-  built here; Varenweg 2-6, Reijnier Vinkeleskade 53, the Ransdorp tower and the Laurenskerk in Weesp come next.
+  built here.
 - **Models:** `pathe-de-munt` (was on hold for review), `waterlooplein-205`, `augustinuskerk-nieuwendam`, `nieuwendammerdijk-437`, `montessori-lyceum-hobbemakade`,
   `metis-montessori-mauritskade`. 2,300 to 21,800 triangles each. Fronts measured on panoramas laid flat, roofs on the national height scan (AHN).
 - **Not on any photo, so inferred:** the yard sides of both schools. The third wing of the Montessori Lyceum in the register is a building site on the photos of July

@@ -410,6 +410,8 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
+  // Laurenskerk in Weesp (2026-12-25, from its plain source): at the default bound the lantern folds and the high windows go.
+  'laurenskerk-weesp': 0.7,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source

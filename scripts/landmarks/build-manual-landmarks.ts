@@ -345,6 +345,10 @@ import {buildAugustinuskerkNieuwendam} from './augustinuskerk-nieuwendam-builder
 import {buildNieuwendammerdijk437} from './nieuwendammerdijk-437-builder';
 import {buildMontessoriLyceumHobbemakade} from './montessori-lyceum-hobbemakade-builder';
 import {buildMetisMontessoriMauritskade} from './metis-montessori-mauritskade-builder';
+import {buildVarenwegSchools} from './varenweg-schools-builder';
+import {buildFonsVitaeLyceum} from './fons-vitae-lyceum-builder';
+import {buildRansdorpChurch} from './ransdorp-church-builder';
+import {buildLaurenskerkWeesp} from './laurenskerk-weesp-builder';
 import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
@@ -2763,6 +2767,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwendammerdijk-437')buildNieuwendammerdijk437(w,d,helpers);
     else if(id==='montessori-lyceum-hobbemakade')buildMontessoriLyceumHobbemakade(w,d,helpers);
     else if(id==='metis-montessori-mauritskade')buildMetisMontessoriMauritskade(w,d,helpers);
+    else if(id==='varenweg-schools')buildVarenwegSchools(w,d,helpers);
+    else if(id==='fons-vitae-lyceum')buildFonsVitaeLyceum(w,d,helpers);
+    else if(id==='ransdorp-church')buildRansdorpChurch(w,d,helpers);
+    else if(id==='laurenskerk-weesp')buildLaurenskerkWeesp(w,d,helpers);
     else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
@@ -2911,6 +2919,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)||fs.existsSync(wallWindowsFile(process.cwd(),id))?parts.map(p=>({...p,g:p.g.clone()})):null;
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
   if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
+  // A builder with a plain version of itself for the far models.
+  if(id==='laurenskerk-weesp'){parts=[];buildLaurenskerkWeesp(0,0,helpers,true);await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.

@@ -13992,8 +13992,8 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437": {
-      "updatedAt": "2026-12-25T17:34:12.092Z",
-      "version": "f1e9793481d1c05e",
+      "updatedAt": "2026-12-25T19:30:37.876Z",
+      "version": "f81449e86f00405a",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod1": {
@@ -23494,6 +23494,66 @@
     "wognumerplantsoen-2": {
       "updatedAt": "2026-12-25T19:23:50.095Z",
       "version": "b0071085f6c4439e",
+      "dateSource": "asset-update"
+    },
+    "fons-vitae-lyceum": {
+      "updatedAt": "2026-12-25T18:51:12.208Z",
+      "version": "fe1ed2b1f1a40cda",
+      "dateSource": "asset-update"
+    },
+    "fons-vitae-lyceum.lod1": {
+      "updatedAt": "2026-12-25T18:52:15.512Z",
+      "version": "4d1a7968d56f9916",
+      "dateSource": "asset-update"
+    },
+    "fons-vitae-lyceum.lod2": {
+      "updatedAt": "2026-12-25T18:52:20.400Z",
+      "version": "6376532d6c318d1f",
+      "dateSource": "asset-update"
+    },
+    "laurenskerk-weesp": {
+      "updatedAt": "2026-12-25T19:17:25.576Z",
+      "version": "82e684db412db83b",
+      "dateSource": "asset-update"
+    },
+    "laurenskerk-weesp.lod1": {
+      "updatedAt": "2026-12-25T19:17:31.012Z",
+      "version": "937e249069f7aab4",
+      "dateSource": "asset-update"
+    },
+    "laurenskerk-weesp.lod2": {
+      "updatedAt": "2026-12-25T19:17:33.876Z",
+      "version": "ce8c0d7ba71e12e2",
+      "dateSource": "asset-update"
+    },
+    "ransdorp-church": {
+      "updatedAt": "2026-12-25T19:30:57.640Z",
+      "version": "8bf01934fb07cc39",
+      "dateSource": "asset-update"
+    },
+    "ransdorp-church.lod1": {
+      "updatedAt": "2026-12-25T18:47:02.964Z",
+      "version": "30ce6d95689b50ea",
+      "dateSource": "asset-update"
+    },
+    "ransdorp-church.lod2": {
+      "updatedAt": "2026-12-25T18:47:05.960Z",
+      "version": "85d380e638415213",
+      "dateSource": "asset-update"
+    },
+    "varenweg-schools": {
+      "updatedAt": "2026-12-25T18:05:38.656Z",
+      "version": "01d431a74e72e067",
+      "dateSource": "asset-update"
+    },
+    "varenweg-schools.lod1": {
+      "updatedAt": "2026-12-25T18:06:28.456Z",
+      "version": "9799e26701c2a26c",
+      "dateSource": "asset-update"
+    },
+    "varenweg-schools.lod2": {
+      "updatedAt": "2026-12-25T18:06:33.484Z",
+      "version": "c244f85150e72024",
       "dateSource": "asset-update"
     }
   }

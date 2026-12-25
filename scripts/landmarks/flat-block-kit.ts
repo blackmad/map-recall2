@@ -29,6 +29,16 @@ export function volume(b: BuildingTools, v: Volume) {
   deck(b, ring, y1, roof);
 }
 
+/**
+ * Tools for a building on a dike or a mound, where one side of the ground lies lower than the 0.6 m every model's walls run on by themselves
+ * (modelFoot.ts): whatever ends at the ground ends `depth` metres lower. Keep it under 0.49 m, or the model counts as having its own foot.
+ */
+export const deepFoot = (tools: BuildingTools, depth = 0.46): BuildingTools => ({...tools, add: ((g, c, x = 0, y = 0, z = 0, a = 0) => {
+  const p = g.getAttribute('position') as T.BufferAttribute, n = g.getAttribute('normal') as T.BufferAttribute | undefined;
+  for (let i = 0; i < p.count; i++) if (Math.abs(p.getY(i) + y) < 0.03 && !(n && n.getY(i) > 0.5)) p.setY(i, p.getY(i) - depth);
+  tools.add(g, c, x, y, z, a);
+}) as BuildingTools['add']});
+
 /** Openings of one storey: pairs of left and right edges, read off a photo laid flat on the wall. */
 export const row = (y0: number, y1: number, edges: readonly (readonly [number, number])[]): Hole[] => edges.map(([a, z]) => opening(a, z, y0, y1));
 
