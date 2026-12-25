@@ -19,6 +19,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
+## Borrowed free models: clutter and birds (P3, 2026-12-25, thread free models)
+`?cityLife=1` (`=clutter`, `=birds`) draws free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
+and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Off until David has seen it. Re-run
+`npm run city-life:place` after any change to the houseboats' shapes, then `cityLife.test.ts`.
+- Left: the birds (Sketchfab needs David's sign-in), frame time on a phone, David's yes or no.
+
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
