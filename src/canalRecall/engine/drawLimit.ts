@@ -25,6 +25,8 @@ export const DRAW_LIMIT_AIR_MULT = 6;
 /** ...never under this and never over this, metres. */
 export const DRAW_LIMIT_AIR_MIN_M = 4000;
 export const DRAW_LIMIT_AIR_MAX_M = 9000;
+/** The limit is never nearer than this many times the eye-to-centre distance: the ramp starts past the view's corners. */
+export const DRAW_LIMIT_CENTRE_CLEAR = 1.75;
 /** The opaque ramp: the full-haze share climbs from this fraction of the limit to the limit (~2016 m on desktop). */
 export const DRAW_LIMIT_RAMP_FROM = 0.72;
 /** The gentle fade's far/near ratio is packed in [1, 1 + RATIO_SPAN). */
@@ -66,7 +68,16 @@ export function drawLimitAirMinM(): number { const n = num((globalThis as G).__c
 export function drawLimitM(aerial: boolean, eyeToCentreM: number, streetM = drawLimitStreetM(), airMinM = drawLimitAirMinM()): number {
   if (!aerial) return Math.round(streetM);
   const d = Number.isFinite(eyeToCentreM) && eyeToCentreM > 0 ? eyeToCentreM : 0;
-  return Math.round(Math.max(airMinM, Math.min(DRAW_LIMIT_AIR_MAX_M, d * DRAW_LIMIT_AIR_MULT)));
+  return Math.round(Math.max(airMinM, Math.min(DRAW_LIMIT_AIR_MAX_M, d * DRAW_LIMIT_AIR_MULT), d * DRAW_LIMIT_CENTRE_CLEAR));
+}
+
+/**
+ * Whether the street's fixed limit is too near for this view: the eye stands so far from what it looks at that the
+ * haze would be in between. The start's flat overview is such a view and is not "aerial" (it reaches no horizon): from
+ * 2.8 km up the whole map was opaque haze, so every desktop ride over about 1 km opened on a blank blue screen.
+ */
+export function highView(eyeToCentreM: number, streetM = drawLimitStreetM()): boolean {
+  return eyeToCentreM * DRAW_LIMIT_AIR_MULT > streetM;
 }
 
 /**

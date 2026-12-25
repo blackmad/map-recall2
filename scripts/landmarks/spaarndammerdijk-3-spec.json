@@ -1,0 +1,21 @@
+{
+  "id": "spaarndammerdijk-3",
+  "pand": "0363100012095236",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Spaarndammerdijk 3 and the houses beside it on the Spaarndammerstraat, 28 verblijfsobjecten in the BAG",
+    "bouwjaar": 2005,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Albert Heijn lettered on the panoramas of 2024-10-16 and 2025-10-02"
+  },
+  "streetNAP": 2.6,
+  "partyWallBearings": [
+    320,
+    152
+  ],
+  "partyWallNote": "The north end and the south house adjoin their neighbours (BAG 0363100012161965 and 0363100012236797).",
+  "zeroAt": [
+    4.87802,
+    52.39168
+  ]
+}

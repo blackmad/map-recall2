@@ -516,7 +516,7 @@ export function measurePostcard(
     textLeft,
     nameFontSize,
     name: props.name || '',
-    heading: props.stamped ? t('postcard.stamp') : props.kind ? t('postcard.entering', { kind: kindLabel(props.kind) }) : t('postcard.enteringNeighborhood'),
+    heading: props.stamped ? t('postcard.stamp') : props.kind ? t('postcard.entering', { kind: kindLabel(props.kind).toLowerCase() }) : t('postcard.enteringNeighborhood'),
     // Crediting the photo matters when it was borrowed from the containing
     // district rather than taken in this neighborhood.
     caption: props.checklist

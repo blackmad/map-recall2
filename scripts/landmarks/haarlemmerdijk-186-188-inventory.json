@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-186-188",
+ "pand": "0363100012172841",
+ "brief": "scripts/landmarks/haarlemmerdijk-186-188-brief.md",
+ "signature": [
+  "h188-gable",
+  "h186-shop",
+  "h186-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 4.1,
+   "centre": [
+    4.884527,
+    52.3842395
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00579",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h188-gable",
+     "kind": "other",
+     "where": "188: neck gable with scrolls and a carved crest over three rows of small-paned sashes",
+     "approxSizeM": [
+      4.1,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00585",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h186-shop",
+     "kind": "other",
+     "where": "186: tall cream shop front over two storeys between pilasters",
+     "approxSizeM": [
+      3.9,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00585",
+     "how": "shopBay, lightRow"
+    },
+    {
+     "id": "h186-cornice",
+     "kind": "other",
+     "where": "186: cream cornice on carved brackets with two hoist beams",
+     "approxSizeM": [
+      3.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00585",
+     "how": "entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 3.9,
+   "centre": [
+    4.884697,
+    52.3843535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

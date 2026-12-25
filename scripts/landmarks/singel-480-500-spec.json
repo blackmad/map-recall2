@@ -1,0 +1,40 @@
+{
+ "id": "singel-480-500",
+ "name": "Singel 480-500",
+ "heightMetres": 18.5,
+ "galleryView": {
+  "yawDeg": 20,
+  "pitchDeg": 10
+ },
+ "bagYear": 1735,
+ "surveyedSource": "BAG pand 0363100012168479 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 10 panden",
+ "identity": {
+  "addresses": "panden 0363100012168479 Singel 500; 0363100012168334 Singel 498; 0363100012168333 Singel 496; 0363100012175029 Singel 494; 0363100012175028 Singel 492; 0363100012175027 Singel 490; 0363100012175026 Singel 488; 0363100012176253 Singel 486; 0363100012176255 Singel 484; 0363100012176252 Singel 480-482",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6d5449",
+  "pink": "#7a5145",
+  "bronze": "#463a36",
+  "greyBrick": "#4b4d55",
+  "red": "#6a3b34",
+  "ochre": "#5b3b29",
+  "blue": "#5f7f9f",
+  "green": "#4a4d50",
+  "concrete": "#8b8a86",
+  "stone": "#e6e2d6",
+  "frame": "#ece8de",
+  "dark": "#262927",
+  "slate": "#4a4f54",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Singel 480-500",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  110,
+  290
+ ]
+}

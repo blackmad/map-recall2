@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import data from './canal-museum-footprints.json';
+import {buildFoamFronts,FODOR_TOP,FRONT_Z,HOUSE_TOP,SHELL_BACK} from './foam-fronts';
 type Colour=Parameters<BuildingTools['add']>[1];
 
 /** Original canal museums, with surveyed houses, light courts and public alley. */
@@ -25,41 +26,16 @@ export function buildCanalMuseumLandmark(id:string,w:number,d:number,b:BuildingT
   // Close the surveyed end gables and lightwell reveals up to the roof
   // profile; no open triangular faces are left on the rear elevations.
   const walls:number[]=[];for(const r of poly)for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],ts=[0,1,...cuts.filter(x=>x>Math.min(a.x,c.x)&&x<Math.max(a.x,c.x)).map(x=>(x-a.x)/(c.x-a.x))].sort((a,c)=>a-c);for(let k=1;k<ts.length;k++){const p=a.clone().lerp(c,ts[k-1]),q=a.clone().lerp(c,ts[k]);walls.push(p.x,h,p.y,q.x,h,q.y,q.x,height(q.x),q.y,p.x,h,p.y,q.x,height(q.x),q.y,p.x,height(p.x),p.y);}}
-  geometry(walls,id==='foam'&&h===17.7?'stone':'brick');
+  geometry(walls,id==='foam'&&h===FODOR_TOP?'stone':'brick');
  }
- function rearWindows(poly:T.Vector2[][],h:number){for(let ri=0;ri<poly.length;ri++){const r=poly[ri];let area=0;for(let i=0;i<r.length;i++)area+=r[i].x*r[(i+1)%r.length].y-r[(i+1)%r.length].x*r[i].y;for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],v=c.clone().sub(a),l=v.length();if(l<3.0)continue;v.normalize();const n=new T.Vector2(v.y,-v.x).multiplyScalar((area>0?1:-1)*(ri?-1:1)),angle=Math.atan2(n.x,n.y);if(!ri&&n.y>.8)continue;const count=Math.max(1,Math.round(l/3.6));for(let k=0;k<count;k++){const q=a.clone().addScaledVector(v,l*(k+.5)/count).addScaledVector(n,.05);for(let y=1.6;y<h-1.5;y+=3.6)pane(q.x,y,q.y,1.35,2.35,angle);}}}}
- /** A canal stoop along the front (note e7e3e669): steps up to a landing before the front door, iron posts joined by a handrail
-  *  on the street side. Foam's own is on the panorama of 2025-06-16. */
- function stair(x:number,z:number,height:number,width=1.7,side=1,door=false){
-  const rail0:Colour=door?'bronze':'dark',count=10,run=.25,depth=door?1.2:.45,zc=z+(depth-.45)/2,edge=zc+depth/2-.08;
-  for(let k=0;k<count;k++)if(door)box(x+side*(width/2+(count-k-.5)*run),0,zc,run,(k+1)*height/count,depth,'stone');else box(x+side*(count-k)*run,k*height/count,zc,width,run,depth,'stone');
-  if(door)box(x,0,zc,width,height,depth,'stone');
-  const start=door?width/2-run/2:0;for(let k=0;k<count;k+=2)box(x+side*(start+(count-k)*run),k*height/count+.25,edge,.07,.9,.07,rail0);
-  box(x,height,zc,width,.25,door?depth+.1:.65,'stone');
-  if(!door)return;
-  // the handrail over the posts, then level round the landing
-  const foot=[x+side*(start+count*run),1.15],top=[x+side*(start+2*run),.8*height+1.15],len=Math.hypot(top[0]-foot[0],top[1]-foot[1]);
-  const rail=new T.BoxGeometry(len,.07,.07);rail.rotateZ(Math.atan2(top[1]-foot[1],top[0]-foot[0]));add(rail,rail0,(foot[0]+top[0])/2,(foot[1]+top[1])/2,edge);
-  const far=x-side*width/2+side*.08,railY=height+1.1;
-  for(const px of [top[0],far])box(px,height+.25,edge,.07,railY-height-.25,.07,rail0);
-  box((top[0]+far)/2,railY,edge,Math.abs(top[0]-far),.07,.07,rail0);box(far,railY,zc,.07,.07,depth-.1,rail0);
-  // the front door: dark leaves under a fanlight in a pale frame
-  box(x,height+.25,z-.43,1.5,3.15,.8,'stone');box(x,height+.25,z,1.12,2.25,.08,'bronze');box(x,height+2.62,z,1.12,.6,.08,'glass');
- }
+ function rearWindows(poly:T.Vector2[][],h:number){for(let ri=0;ri<poly.length;ri++){const r=poly[ri];let area=0;for(let i=0;i<r.length;i++)area+=r[i].x*r[(i+1)%r.length].y-r[(i+1)%r.length].x*r[i].y;for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],v=c.clone().sub(a),l=v.length();if(l<3.0)continue;if(id==='foam'&&!ri&&Math.abs(v.x)<.2)continue;v.normalize();const n=new T.Vector2(v.y,-v.x).multiplyScalar((area>0?1:-1)*(ri?-1:1)),angle=Math.atan2(n.x,n.y);if(!ri&&n.y>.8)continue;const count=Math.max(1,Math.round(l/3.6));for(let k=0;k<count;k++){const q=a.clone().addScaledVector(v,l*(k+.5)/count).addScaledVector(n,.05);for(let y=1.6;y<h-1.5;y+=3.6)pane(q.x,y,q.y,1.35,2.35,angle);}}}}
+ function stair(x:number,z:number,height:number,width=1.7,side=1){const count=10;for(let k=0;k<count;k++)box(x+side*(count-k)*.25,k*height/count,z,width,.25,.45,'stone');for(let k=0;k<count;k+=2)box(x+side*(count-k)*.25,k*height/count+.3,z+.21,.07,.85,.07,'dark');box(x,height,z,width,.25,.65,'stone');}
  function neck(x:number,y:number,z:number,width:number,h:number,colour:Colour='brick',style='round'){
   const sh=new T.Shape();sh.moveTo(-width/2,0);sh.lineTo(width/2,0);if(style==='triangle'){sh.lineTo(0,h);sh.lineTo(-width/2,0);}else{sh.lineTo(width/2,.25);sh.quadraticCurveTo(width*.22,.55,width*.23,h-.75);sh.quadraticCurveTo(0,h+.35,-width*.23,h-.75);sh.quadraticCurveTo(-width*.22,.55,-width/2,.25);}sh.closePath();add(new T.ExtrudeGeometry(sh,{depth:.28,bevelEnabled:false,curveSegments:8}),colour,x,y,z);const pts=sh.getPoints(24);for(let i=1;i<pts.length;i++){const a=pts[i-1],c=pts[i],v=new T.Vector3(c.x-a.x,c.y-a.y,0),g=new T.CylinderGeometry(.09,.09,v.length(),4);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.normalize()));add(g,'stone',x+(a.x+c.x)/2,y+(a.y+c.y)/2,z+.3);}}
  if(id==='foam'){
-  for(let i=0;i<polygons.length;i++)for(const p of polygons[i]){const h=i?16.5:17.7;shell(p,h,i?'brick':'stone');roof(p,h,i?4.1:2.9);rearWindows(p,h);if(i)for(const r of p.slice(1)){const sh=new T.Shape(r),g=new T.ShapeGeometry(sh);g.rotateX(Math.PI/2);add(g,'glass',0,10.3,0);}}
-  const x=-7.55,z=14.98;
-  // Outshoorn's eclectic Fodor frontage has three bays, rustication, a
-  // monumental round-headed portal, balcony and open top balustrade.
-  for(let y of [.45,4.95,10.2,16.7,17.7])box(x,y,z,7.8,.28,.45,'stone');for(let y=1.1;y<17;y+=.62)box(x,y,z,7.5,.04,.045,'frame');
-  for(let yy of [5.5,11.0])for(let u of [-2.55,0,2.55]){pane(x+u,yy,z+.08,1.65,4.1,0,'stone');box(x+u,yy+4.12,z+.12,2.0,.21,.28,'stone');add(new T.IcosahedronGeometry(.23,0),'stone',x+u,yy+4.6,z+.22);}
-  arch(x,.15,z+.15,2.65,4.55);for(let u of [-2.65,2.65])pane(x+u,.6,z+.09,1.6,2.7,0,'stone');sign('FOAM',x,1.25,z+.25,.10,'red');
-  for(let side of [-1,1]){box(x+side*1.0,5.5,z+.2,.23,4.45,.3,'stone');box(x+side*1.0,9.9,z+.2,.48,.28,.4,'stone');}arch(x,10.45,z+.2,2.35,1.6);box(x,10.35,z+.25,2.7,.3,.45,'stone');
-  box(x,5.1,z+.35,2.7,.24,.95,'stone');for(let u=-1.2;u<=1.2;u+=.35)box(x+u,5.3,z+.76,.14,.9,.15,'stone');box(x,6.2,z+.75,2.8,.12,.2,'stone');
-  for(let u=-3.3;u<=3.3;u+=.55)box(x+u,18,z+.1,.17,.9,.22,'stone');box(x,18.9,z+.1,7.8,.2,.55,'stone');box(x,18.1,13.6,2.35,2.25,2.3,'stone');arch(x,18.4,14.82,1.25,1.6);box(x,20.4,13.6,2.5,.25,2.6,'slate');add(new T.ConeGeometry(.48,1.15,6),'dark',x,21.25,13.6);box(x,21.8,13.6,.04,1.6,.04,'dark');
-  for(let i=1;i<=2;i++){const cx=i===1?0:7.4;for(let y of [2.7,6.6,10.4,14.1])for(let u of [-2.3,0,2.3])if(y!==2.7||u>-2)pane(cx+u,y,14.45,1.6,y===14.1?1.9:2.9);neck(cx,16.5,14.4,7.3,5.4,'brick');pane(cx,18.0,14.74,2.25,2.15);box(cx,20.7,14.8,.4,.6,.85,'stone');stair(cx-2.3,14.6,2.4,1.5,1,true);box(cx,1.1,14.53,7.3,.4,.4,'stone');}
+  // The survey rings carry the step blocks and door niches; the shell ends in one line behind the fronts of foam-fronts.ts.
+  for(let i=0;i<polygons.length;i++)for(const q of polygons[i]){const p=q.map((r,k)=>k?r:r.map(v=>v.y>13?new T.Vector2(v.x,FRONT_Z-SHELL_BACK):v).filter((v,n,a)=>v.y<13||a[(n+a.length-1)%a.length].y<13||a[(n+1)%a.length].y<13)),h=i?HOUSE_TOP:FODOR_TOP;shell(p,h,i?'brick':'stone');roof(p,h,i?0:1.0,!!i);rearWindows(p,h);if(i)for(const r of p.slice(1)){const sh=new T.Shape(r),g=new T.ShapeGeometry(sh);g.rotateX(Math.PI/2);add(g,'glass',0,10.3,0);}}
+  buildFoamFronts(b);
  }else if(id==='huis-marseille'){
   for(let i=0;i<polygons.length;i++)for(const p of polygons[i]){const h=i?12.8:13.0;shell(p,h,'brick');roof(p,h,3.5);rearWindows(p,h);}
   // Two distinct classicist neck facades. The courtyard rings above stay

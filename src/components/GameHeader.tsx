@@ -298,7 +298,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
               <button
                 onClick={onToggleBlindMap}
                 title={t('quiz.blindMapOn')}
-                className="enamel-chip active flex items-center gap-1 px-1.5 py-1 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="enamel-chip active flex items-center gap-1 px-1.5 py-1 text-xs font-bold cursor-pointer"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t('quiz.noLabels')}</span>
@@ -447,11 +447,11 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             {/* Location Scope Selector (Neighborhood vs Whole City) */}
             <div className="hidden">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-white/70 flex items-center gap-1.5">
                   <Compass className="w-3 h-3 text-[#8a4a18]" />
                   <span>Location Scope</span>
                 </label>
-                <span className="text-xs text-[#8a4a18] font-semibold uppercase">
+                <span className="text-xs text-[#8a4a18] font-semibold">
                   {locationScope === 'neighborhood' ? 'Neighborhood' : locationScope === 'region' ? 'Region' : 'City'}
                 </span>
               </div>
@@ -496,7 +496,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             {/* Feature Type Category Filter */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-white/70 flex items-center gap-1.5">
                   <Filter className="w-3 h-3 text-[#8a4a18]" />
                   <span>{t('quiz.questionPool')}</span>
                 </label>
@@ -552,7 +552,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
 
             {/* Game Mode Selection */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-white/70">{t('quiz.gameMode')}</label>
+              <label className="text-xs font-bold text-white/70">{t('quiz.gameMode')}</label>
               <p className="text-xs text-white/70 leading-relaxed">
                 {t('quiz.modeExplainer')}
               </p>
@@ -588,7 +588,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             {/* City Selector & Geolocation */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-white/70">{t('quiz.cityLocation')}</label>
+                <label className="text-xs font-bold text-white/70">{t('quiz.cityLocation')}</label>
                 {onLocateUser && (
                   <button
                     onClick={() => {
@@ -643,7 +643,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
 
             {/* Tile Style Theme */}
             <div className="hidden">
-              <label className="text-xs font-bold uppercase tracking-wider text-white/70">{t('quiz.mapStyle')}</label>
+              <label className="text-xs font-bold text-white/70">{t('quiz.mapStyle')}</label>
               <div className="grid grid-cols-2 gap-1.5">
                 {(
                   [

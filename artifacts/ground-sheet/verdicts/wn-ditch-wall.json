@@ -1,0 +1,18 @@
+{
+ "pair": "wn-ditch-wall",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the left ditch bank meets the water properly; the other has a pale, sky-coloured gap along the foot of that bank and a long white crack in the grass left of the path",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "89e9920725b6fdb473ee94bc1199d50948ffdabe",
+   "after": "cf94ae14d3ff892d85d858e5d41bc020a1f8da3d"
+  }
+ ],
+ "answer": "05 2: the left ditch bank meets the water properly; the other has a pale, sky-coloured gap along the foot of that bank and a long white crack in the grass left of the path"
+}

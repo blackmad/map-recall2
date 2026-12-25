@@ -32,7 +32,7 @@ export function tourHref(id: string, pathname = typeof location === 'undefined' 
 
 const TOUR_CARD_CSS = `/* Injected by TourCards.tsx (G7): the setup styles live in index.html, the integrator's file. */
 .setup-tours { margin: 4px 0 14px; }
-.setup-tours-title { margin: 0 0 6px; font: 700 11px/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted, #5f584d); }
+.setup-tours-title { margin: 0 0 6px; font: 500 14px/1.3 var(--font-ui, system-ui, sans-serif); color: var(--ink-muted, #5f584d); }
 .setup-tour-row { display: flex; gap: 10px; margin: 0; padding: 2px 2px 8px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
 .setup-tour-row > li { flex: 0 0 132px; scroll-snap-align: start; }
 .setup-tour-card { display: flex; flex-direction: column; gap: 3px; height: 100%; box-sizing: border-box; padding: 6px 6px 8px; border: 1px solid var(--day-line, rgba(40,36,30,.18)); border-radius: 10px; background: var(--day-paper-raised, #fbf8f2); color: inherit; text-decoration: none; }

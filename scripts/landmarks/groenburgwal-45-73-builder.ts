@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './groenburgwal-45-73-footprints.json';
 
@@ -89,14 +89,15 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
   const U = norm2(-0.5016, 0.8651);
   const street = {a: A, n: N};
   const rings = raw0.nativeRings.map((r, i) => (i === 1 || i === 5 ? cutStoops(r, A, N) : r));
-  // each house whole from its BAG footprint: a saddle behind its cornice or gable; #49's and #55's rear wings flat
+  const seat = (s0: number, s1: number, y: number) => gableSeat([A[0] + U[0] * (s0 - 0.3), A[1] + U[1] * (s0 - 0.3)], [A[0] + U[0] * (s1 + 0.3), A[1] + U[1] * (s1 + 0.3)], y);
+  // each house whole from its BAG footprint: a saddle behind its cornice, running back from its gable; #49's and #55's rear wings flat
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     3: {depth: 99, eaves: 18.9, ridge: 21.6},
     1: {depth: 99, eaves: 18.9, ridge: 21.6},
-    0: {depth: 12, eaves: 11.2, ridge: 13.8, rear: 9.4},
-    2: {depth: 99, eaves: 7.6, ridge: 10.5},
-    4: {depth: 99, eaves: 10.9, ridge: 12.4},
-    5: {depth: 8.5, eaves: 14.4, ridge: 18.0, rear: 12.4},
+    0: {depth: 12, eaves: 11.3, ridge: 13.6, rear: 9.4, across: true, steps: [seat(12.7, 18.6, 10.0)]},
+    2: {depth: 99, eaves: 7.9, ridge: 10.4, across: true, steps: [seat(18.6, 22.8, 7.05)]},
+    4: {depth: 99, eaves: 11.25, ridge: 12.4, across: true, steps: [seat(22.8, 27.3, 11.2)]},
+    5: {depth: 8.5, eaves: 14.4, ridge: 17.4, rear: 12.4, across: true, steps: [seat(27.3, 33.9, 14.1)]},
     6: {depth: 99, eaves: 13.2, ridge: 17.0},
   });
   const partyWall = isParty(roofs.party);
@@ -113,6 +114,7 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
     b: [A[0] + U[0] * 39.6, A[1] + U[1] * 39.6],
     n: N,
     ownEdge: true,
+    joinSplit: true,
     segs: [
       { // #45: door + transom light, the arched double doorway, a tall window; small sashes; the loading-door column
         s: [0, 6.6],
@@ -150,7 +152,6 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
           ...cells([13.75, 14.7, 15.7, 16.7, 17.7], 0.9, [[4.2, 5.9]], SASH(2, 3)),
           ...cells([13.98, 17.53], 1.0, [[6.8, 8.6]], SASH(2, 3)),
           {s: 15.73, w: 1.45, y: [6.8, 8.6], o: SASH(3, 3)},
-          {s: 15.73, w: 1.45, y: [9.8, 11.05], o: SASH(3, 2)},
         ],
       },
       { // #51: near-black; the double door with its transom over the stoop, a window over a basement light; three windows
@@ -160,8 +161,8 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
           {s: 19.86, w: 1.75, y: [0.9, 3.95], o: DOOR(C.dark, 2.1, 2)},
           {s: 21.83, w: 1.25, y: [1.7, 3.8], o: {...SASH(2, 2), bars: [1.3]}},
           {s: 21.85, w: 1.0, y: [0.1, 1.1], o: SASH(2, 1)},
-          ...cells([19.33, 22.0], 0.85, [[4.4, 6.0]], SASH(2, 2)),
-          {s: 20.7, w: 1.2, y: [4.4, 6.0], o: SASH(3, 2)},
+          ...cells([19.4, 22.1], 0.92, [[4.95, 6.65]], SASH(2, 2)),
+          {s: 20.8, w: 1.3, y: [4.95, 6.65], o: SASH(3, 2)},
         ],
       },
       { // #53: red double doors with a transom light, a window; two bays on two storeys
@@ -170,7 +171,7 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
         wins: [
           {s: 23.73, w: 1.4, y: [0.45, 3.75], o: DOOR(C.redDoor, 2.3, 2)},
           {s: 25.95, w: 1.4, y: [1.45, 3.65], o: SASH(2, 2)},
-          ...cells([24.1, 26.1], 1.4, [[4.35, 6.45], [7.2, 9.3]], SASH(2, 2)),
+          ...cells([24.1, 26.1], 1.4, [[4.95, 7.0], [7.7, 9.7]], SASH(2, 2)),
         ],
       },
       { // #55: grey basement with lights, three bays on four storeys, the door up the stoop in the third bay
@@ -213,33 +214,34 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
       longBand(tools, F, 13.2, 18.25, 4.0, 4.14, 0.22, C.stone);
       longBand(tools, F, 13.2, 18.25, 5.9, 6.02, 0.2, C.stone);
       slab(tools, F.f, 15.8, 3.0, 0.55, 0.42, 0.18, C.stone, 0);
-      neckGable(tools, F.f, {x0: 12.88, x1: 18.38, axis: 15.63, neckHalf: 1.1, shoulderY: 11.2, clawTopY: 12.6, corniceY: 13.25, corniceH: 0.15,
-        corniceHalf: 1.25, apexY: 14.0, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      for (const s of [13.1, 18.15]) slab(tools, F.f, s, 11.1, 0.5, 0.45, 0.3, C.stone, -0.15);
-      slab(tools, F.f, 15.7, 12.15, 0.16, 0.16, 0.6, C.dark, 0);
+      // the gables read off TMX7316010203-000222_pano_0000_000145 (2017-03-23, 22 m off, front-pair.ts --lift=1.94: this quay lies half a
+      // metre under the camera's) laid flat beside the model
+      bellGable(tools, F.f, {x0: 12.72, x1: 18.58, axis: 15.8, neckHalf: 1.02, shoulderY: 11.3, clawTopY: 13.0, corniceY: 13.4, corniceH: 0.18, corniceHalf: 1.24, apexY: 14.25, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 10.0, band: 0.16, headIn: 0.16, feet: {kind: 'scroll', r: 0.2}, crest: {kind: 'palmette', h: 0.28},
+          lights: [{s: 15.8, w: 1.5, y: [10.15, 12.0], cols: 3, rows: 3, sill: C.stone}]});
+      drawHoistBeam(tools, F, 15.8, 12.75, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #51: two stone steps up to the double door (03768)
       slab(tools, F.f, 19.86, 0, 2.0, 0.85, 0.6, C.plinth, 0);
       slab(tools, F.f, 19.86, 0, 2.0, 0.42, 0.3, C.plinth, 0.6);
       // #51: white door cornice, neck gable with white sandstone claws, the attic light, the hoist hood
       slab(tools, F.f, 19.86, 3.98, 2.3, 0.15, 0.12, C.stone, 0);
-      neckGable(tools, F.f, {x0: 18.63, x1: 22.78, axis: 20.68, neckHalf: 1.1, shoulderY: 7.6, clawTopY: 9.0, corniceY: 10.0, corniceH: 0.15,
-        corniceHalf: 1.25, apexY: 10.85, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, trim: C.stone, neck: C.charcoal});
-      gableLight(tools, F, 20.7, 1.2, 7.8, 9.0, 0, 2);
-      slab(tools, F.f, 20.7, 9.2, 0.35, 0.35, 0.3, C.stone, 0);
+      scrollNeckGable(tools, F.f, {x0: 18.62, x1: 22.78, axis: 20.8, neckHalf: 1.08, shoulderY: 7.9, clawTopY: 10.4, corniceY: 10.5, corniceH: 0.16, corniceHalf: 1.24, apexY: 11.25, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, footY: 7.05, scroll: 0.28, wingTop: 0.22, crownHalf: 0.9, shell: true, lights: [{s: 20.8, w: 1.38, y: [7.25, 8.95], cols: 3, rows: 3, sill: C.stone}]});
+      drawHoistBeam(tools, F, 20.8, 9.45, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #53: the cream cornice and the bell dormer with its small window
-      longBand(tools, F, 22.8, 27.3, 9.9, 10.9, 0.3, C.stone);
-      neckGable(tools, F.f, {x0: 23.95, x1: 26.25, axis: 25.1, neckHalf: 0.75, shoulderY: 10.9, clawTopY: 11.8, corniceY: 12.45, corniceH: 0.12,
-        corniceHalf: 0.85, apexY: 13.1, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.red, trim: C.stone});
-      gableLight(tools, F, 25.1, 0.6, 10.95, 11.6, 0, 0);
+      longBand(tools, F, 22.8, 27.3, 10.1, 10.95, 0.12, C.stone);
+      longBand(tools, F, 22.8, 27.3, 10.95, 11.25, 0.35, C.stone);
+      bellGable(tools, F.f, {x0: 23.5, x1: 26.7, axis: 25.1, neckHalf: 0.92, shoulderY: 11.25, clawTopY: 12.25, corniceY: 12.55, corniceH: 0.14, corniceHalf: 1.06, apexY: 13.4, thick: 0.45},
+        {flush: true, brick: C.red, stone: C.stone, frame: C.frame, band: 0.12, headIn: 0.12, feet: {kind: 'scroll', r: 0.13}, lights: [{s: 25.1, w: 0.75, y: [11.3, 11.95]}]});
+      drawHoistBeam(tools, F, 25.1, 12.35, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #55: the stoop, the string course under the gable, the neck gable with white claw feet, the attic light, hoist beam
       // the landing at the plinth top, its flight down north along the front, iron rails (03766)
       stoop(tools, F.f, {t0: 31.95, t1: 33.85, top: 2.0, depth: 1.4, flights: [{t: 31.95, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 27.3, 33.9, 13.75, 13.88, 0.08, C.stone);
-      neckGable(tools, F.f, {x0: 27.5, x1: 33.85, axis: 30.68, neckHalf: 1.3, shoulderY: 14.4, clawTopY: 17.0, corniceY: 17.65, corniceH: 0.15,
-        corniceHalf: 1.45, apexY: 18.35, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      for (const s of [27.9, 33.45]) slab(tools, F.f, s, 14.2, 0.8, 0.9, 0.38, C.stone, -0.15);
-      gableLight(tools, F, 30.73, 1.4, 14.5, 15.5, 0, 1);
-      slab(tools, F.f, 30.9, 16.4, 0.16, 0.16, 0.6, C.flatRoof, 0);
+      bellGable(tools, F.f, {x0: 27.32, x1: 33.88, axis: 30.8, neckHalf: 1.4, shoulderY: 14.4, clawTopY: 16.6, corniceY: 17.15, corniceH: 0.2, corniceHalf: 1.6, apexY: 18.45, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 14.1, band: 0.18, headIn: 0.17, feet: {kind: 'carved', w: 0.8, h: 1.0}, crest: {kind: 'palmette', h: 0.35},
+          lights: [{s: 30.8, w: 1.5, y: [14.25, 15.8], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, 30.8, 16.8, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #57: the string course, the deep white cornice, the pointed brick dormer and its light
       longBand(tools, F, 33.9, 39.6, 3.95, 4.08, 0.08, C.stone);
       longBand(tools, F, 33.9, 39.6, 12.1, 13.2, 0.35, C.stone);
@@ -262,6 +264,8 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
     return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.5, w: 1.05, o: {...SASH(2), depth: 0.15}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const g of fCanal.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal],

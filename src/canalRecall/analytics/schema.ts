@@ -37,9 +37,9 @@ export const ANSWERED = ['0', '1-2', '3-5', '6-10', '11+'] as const;
 export const MINUTES = ['lt1min', '1-3min', '3-5min', '5-10min', '10-20min', '20min+'] as const;
 export const DISTANCES = ['lt500m', '500m-1km', '1-2km', '2-4km', '4-8km', '8km+'] as const;
 /** The game's QUIZ_SUBJECT_NAMES. */
-export const QUESTION_KINDS = ['street', 'waterway', 'water', 'bridge', 'line', 'stop'] as const;
+export const QUESTION_KINDS = ['street', 'waterway', 'water', 'bridge', 'line', 'stop', 'landmark'] as const;
 /** The game's QUIZ_PROMPT_KINDS. */
-export const PROMPTS = ['route', 'crossing-water', 'bridge'] as const;
+export const PROMPTS = ['route', 'crossing-water', 'bridge', 'landmark'] as const;
 export const ANSWER_INPUTS = ['multiple', 'typing'] as const;
 export const ANSWER_OUTCOMES = ['correct', 'wrong', 'no-idea'] as const;
 /** From the render governor: no step taken, stepped down, or at the pixel-ratio floor. */

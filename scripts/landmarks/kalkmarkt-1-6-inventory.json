@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "kalkmarkt-1-6",
+ "pand": "0363100012182748",
+ "brief": "scripts/landmarks/kalkmarkt-1-6-brief.md",
+ "signature": [
+  "corner",
+  "necks",
+  "cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-50",
+   "bearing": 50,
+   "lengthM": 12.4,
+   "centre": [
+    4.9067085,
+    52.3728695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-353",
+   "bearing": 353,
+   "lengthM": 5,
+   "centre": [
+    4.9066135,
+    52.372909
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-144",
+   "bearing": 144,
+   "lengthM": 4.1,
+   "centre": [
+    4.906851,
+    52.372729
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03949",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "1 and 2: one front with a cream dentil cornice, white framed windows, round dormers and a cream shop front cut off at the corner",
+     "approxSizeM": [
+      62.5,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "entablature, dormer, planPrism"
+    },
+    {
+     "id": "necks",
+     "kind": "other",
+     "where": "6 and 3: neck gables, 6 with a round pediment, 3 in plain brick under a straight cornice",
+     "approxSizeM": [
+      39.7,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "scrollNeckGable, gableFace"
+    },
+    {
+     "id": "cornices",
+     "kind": "other",
+     "where": "5 and 4: deep white cornices, one with dentils, one on consoles",
+     "approxSizeM": [
+      46,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w04-231",
+   "bearing": 231,
+   "lengthM": 3.7,
+   "centre": [
+    4.9067245,
+    52.37283
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

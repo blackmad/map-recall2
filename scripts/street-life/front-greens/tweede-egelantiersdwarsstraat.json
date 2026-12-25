@@ -1,0 +1,25 @@
+{"street": "Tweede Egelantiersdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_07-31-54_01187", "at": [4.8823305, 52.37635], "items": [
+  [230,"bench"],
+  [285,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01185", "at": [4.8822852, 52.3764277], "items": [
+  [45,"pot-tree",{"scale":0.9}],
+  [85,"shrub-big",{"scale":0.9}],
+  [103,"shrub-wall"],
+  [256,"pot-tree"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01182", "at": [4.8822257, 52.3765341], "items": [
+  [37,"climber-up"],
+  [73,"climber-up",{"scale":0.9}],
+  [92,"shrub-wall"],
+  [107,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01173", "at": [4.8819814, 52.3769408], "items": [
+  [68,"pot-flowers",{"scale":0.9}],
+  [105,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01175", "at": [4.8820425, 52.3768409], "items": [
+  [214,"pot-tree"]
+ ]}
+]}

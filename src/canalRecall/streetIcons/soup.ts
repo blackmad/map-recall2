@@ -67,10 +67,10 @@ export class IconSoup {
       else if (i === m - 1 && m > 1) this.tri(at(i, k), at(i, k + 1), at(m, 0), hex);
     }
   }
-  /** Another soup set down at x, y, z and turned by `yaw`. */
-  add(part: IconSoup, x: number, y: number, z = 0, yaw = 0): void {
+  /** Another soup set down at x, y, z and turned by `yaw`; `rise` lifts it by so much a metre to the east, over ground that slopes a little. */
+  add(part: IconSoup, x: number, y: number, z = 0, yaw = 0, rise = 0): void {
     const c = Math.cos(yaw), s = Math.sin(yaw), q = part.p;
-    for (let i = 0; i < q.length; i += 3) this.p.push(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
+    for (let i = 0; i < q.length; i += 3) { const e = x + q[i] * c - q[i + 1] * s; this.p.push(e, y + q[i] * s + q[i + 1] * c, z + q[i + 2] + e * rise); }
     for (const v of part.c) this.c.push(v);
   }
   done(): IconArrays { return { positions: Float32Array.from(this.p), colours: Float32Array.from(this.c), triangles: this.p.length / 9 }; }

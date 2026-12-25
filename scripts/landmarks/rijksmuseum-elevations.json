@@ -1,11 +1,58 @@
 {
   "id": "rijksmuseum",
-  "countedBy": "pending blind count",
+  "countedBy": "read beside panoramas TMX7316010203-002461_pano_0000_001032 and _001041 (23 Dec 2026)",
   "facades": [
     {
-      "name": "south (GLB frame)",
+      "name": "street front, left, lower storey",
       "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/rijksmuseum/ref-south.jpg"
+      "heightM": [
+        4.9,
+        9.9
+      ],
+      "alongM": [
+        0,
+        47
+      ],
+      "photo": "panoramas TMX7316010203-002461_pano_0000_001032 and _001041, laid on the wall plane"
+    },
+    {
+      "name": "street front, left, upper storey",
+      "bearing": 182.5,
+      "heightM": [
+        12.4,
+        17.4
+      ],
+      "alongM": [
+        0,
+        47
+      ],
+      "photo": "panoramas TMX7316010203-002461_pano_0000_001032 and _001041, laid on the wall plane"
+    },
+    {
+      "name": "street front, right, lower storey",
+      "bearing": 182.5,
+      "heightM": [
+        4.9,
+        9.9
+      ],
+      "alongM": [
+        94.5,
+        118
+      ],
+      "photo": "panoramas TMX7316010203-002461_pano_0000_001032 and _001041, laid on the wall plane"
+    },
+    {
+      "name": "street front, right, upper storey",
+      "bearing": 182.5,
+      "heightM": [
+        12.4,
+        17.4
+      ],
+      "alongM": [
+        94.5,
+        118
+      ],
+      "photo": "panoramas TMX7316010203-002461_pano_0000_001032 and _001041, laid on the wall plane"
     }
   ]
 }

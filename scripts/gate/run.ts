@@ -14,11 +14,11 @@
  * passes are kept per Node version).
  */
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PARTS, type Part } from '../check-canal/steps.ts';
-import { recordsDir, sharedDir, thisHost, writeRecord, type Failure } from './record.ts';
+import { recordsDir, sharedDir, syncResults, thisHost, writeRecord, type Failure } from './record.ts';
 
 const NODE = 24;
 const args = process.argv.slice(2);
@@ -41,25 +41,8 @@ const before = dirt();
 if (before && !planOnly) { process.stderr.write(`gate: commit first, a record names a commit and this checkout differs from it:\n${before}\n`); process.exit(2); }
 const commit = git('rev-parse', 'HEAD'), tree = git('rev-parse', 'HEAD^{tree}');
 
-/** Copy the files `to` lacks or has older. Each arrives whole: another machine may be reading. */
-function sync(from: string, to: string) {
-  let names: string[];
-  try { names = readdirSync(from); } catch { return 0; }
-  mkdirSync(to, { recursive: true });
-  let count = 0;
-  for (const name of names) {
-    if (!name.endsWith('.json')) continue;
-    const source = join(from, name), target = join(to, name);
-    try {
-      if (existsSync(target) && statSync(target).mtimeMs >= statSync(source).mtimeMs) continue;
-      const part = `${target}.${process.pid}`;
-      copyFileSync(source, part); renameSync(part, target); count += 1;
-    } catch { /* gone or being written: the next sync has it */ }
-  }
-  return count;
-}
 const shared = sharedDir(), local = join('.cache', 'gate', 'results');
-if (shared) process.stdout.write(`gate: ${sync(join(shared, 'results'), local)} remembered checks taken from ${shared}\n`);
+if (shared) process.stdout.write(`gate: ${await syncResults(join(shared, 'results'), local)} remembered checks taken from ${shared}\n`);
 
 // How long each check takes and how much memory, for the order on a machine that never ran them.
 for (const name of ['check-canal-times.json', 'check-canal-memory.json']) if (shared && !existsSync(join('.cache', name)) && existsSync(join(shared, name))) copyFileSync(join(shared, name), join('.cache', name));
@@ -79,12 +62,14 @@ if (!env.PW_CHROME && existsSync(carried)) {
 const summary = join(mkdtempSync(join(tmpdir(), 'gate-')), 'summary.json');
 const child = spawn(process.execPath, ['--import', 'tsx', join(import.meta.dirname, '..', 'check-canal.ts'), `--part=${parts.join(',')}`, `--summary=${summary}`, ...args.filter(value => !value.startsWith('--part='))], { stdio: 'inherit', env });
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { child.kill(signal); });
-const sharing = shared && !planOnly ? setInterval(() => sync(local, join(shared, 'results')), 120_000) : undefined;
+let sending: Promise<unknown> = Promise.resolve();
+const sharing = shared && !planOnly ? setInterval(() => { sending = sending.then(() => syncResults(local, join(shared, 'results'))); }, 120_000) : undefined;
 const code = await new Promise<number>(resolve => child.on('close', value => resolve(value ?? 1)));
 clearInterval(sharing);
 if (planOnly) process.exit(code);
 if (shared) {
-  sync(local, join(shared, 'results'));
+  await sending;
+  await syncResults(local, join(shared, 'results'));
   for (const name of ['check-canal-times.json', 'check-canal-memory.json']) if (existsSync(join('.cache', name))) copyFileSync(join('.cache', name), join(shared, name));
 }
 

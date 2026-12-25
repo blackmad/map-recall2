@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-35-39",
+ "name": "Haarlemmerdijk 35-39",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012167805 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012167805 Haarlemmerdijk 35; 0363100012253818 Haarlemmerdijk 37; 0363100012167804 Haarlemmerdijk 39 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8a4540",
+  "pink": "#a55a48",
+  "ochre": "#e8dfc6",
+  "gold": "#c43c22",
+  "greyBrick": "#8f8a80",
+  "green": "#23413f",
+  "blue": "#3f7f8a"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 35-39",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

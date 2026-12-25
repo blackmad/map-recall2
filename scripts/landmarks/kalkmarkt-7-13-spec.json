@@ -1,0 +1,42 @@
+{
+ "id": "kalkmarkt-7-13",
+ "name": "Kalkmarkt 7-13",
+ "heightMetres": 19.8,
+ "galleryView": {
+  "yawDeg": 144,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012164960 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012164960 Kalkmarkt 12-13; 0363100012182751 Kalkmarkt 11; 0363100012182744 Kalkmarkt 10; 0363100012182745 Kalkmarkt 9; 0363100012182829 Kalkmarkt 8; 0363100012182830 Kalkmarkt 7 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "pink": "#4a3830",
+  "bronze": "#5f4639",
+  "red": "#6f2c22",
+  "brick": "#6c5145",
+  "greyBrick": "#6f4b41",
+  "ochre": "#d6c598",
+  "blue": "#9aa6b8",
+  "green": "#1f2a28",
+  "sandstone": "#64823f"
+ },
+ "attribution": {
+  "title": "Kalkmarkt 7-13",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  234,
+  54
+ ]
+}

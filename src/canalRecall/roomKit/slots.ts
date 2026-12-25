@@ -73,8 +73,9 @@ export const bayScope = (): BayScope | null => bay;
 export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
-/** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers. */
-export const BAY_MERGE_GAP_M = 8;
+/** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers (18: the brick
+ *  between the two groups of windows of the Lidl on Nobelweg 27 is 17.4 m). */
+export const BAY_MERGE_GAP_M = 18;
 /** Window bays of such a shop that stand forward of its entrances by up to this much still look into its one room. */
 export const BAY_STEP_M = 1;
 

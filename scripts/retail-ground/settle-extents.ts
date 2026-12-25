@@ -8,6 +8,8 @@
  */
 import fs from 'node:fs';
 import { shopReachM, soleTenant, spanFits } from '../../src/canalRecall/shopFit.ts';
+import { NOTE_FIXES } from '../../src/canalRecall/shopNoteFixes.ts';
+import { applyNoteFixes } from '../../src/canalRecall/shopNoteFixesApply.ts';
 import { fullSignWord } from '../../src/canalRecall/shopTrades.ts';
 
 const EXTRACT = 'public/data/extracts/amsterdam/shop-templates.json', SPANS = 'data/retail-ground/shop-spans.json', write = process.argv.includes('--write');
@@ -39,6 +41,8 @@ for (const [id, us] of Object.entries(ext.units)) {
   let word = ''; for (const w of name.split(/\s+/)) { const next = `${word} ${w}`.trim(); if (!fullSignWord(next)) break; word = next; }
   ext.buildings[id] = [u[0], +((u[1] + u[3]) / 2).toFixed(6), +((u[2] + u[4]) / 2).toFixed(6), word || name.split(' ')[0]]; ext.names[id] = name; ext.fill = ext.fill.filter(f => f !== id); delete ext.units[id];
 }
+// A shop read off a photo stands over what the register left of the building (Ferdinand Bolstraat 90).
+applyNoteFixes(ext as never, NOTE_FIXES);
 // The one named shop of a building with other shop addresses fills its own width of wall, not all of them.
 ext.reach = {};
 for (const [id, row] of Object.entries(ext.buildings)) {

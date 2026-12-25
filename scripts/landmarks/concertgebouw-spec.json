@@ -37,7 +37,7 @@
       52.35621988842513
     ],
     "northOffsetDegrees": 247.3,
-    "source": "Current BAG whole parent with both inner courts retained, current OSM mapped parts and primary Concertgebouw facade/restoration photographs. Native front axis337.3 degrees, +Z faces northeast. AHN5 roof plane envelopes guide original low-poly roof surfaces; old OSM25m pavilion tags rejected for measured21.6m caps."
+    "source": "Registered outline with both inner courts, roof planes of the national height survey, and the fronts read on 23 December 2026 off panoramas TMX7316010203-002411_pano_0012_000342 and _000343 (Van Baerlestraat), TMX7316010203-001061_pano_0001_001256, _001258 and _001261 (Jan Willem Brouwersstraat) and TMX7316010203-002118_pano_0000_004793, _004794 and _004797 (Concertgebouwplein). +z faces the Van Baerlestraat."
   },
   "attribution": {
     "title": "Royal Concertgebouw",
@@ -45,6 +45,70 @@
     "sourceUrl": "https://www.concertgebouw.nl/en/our-history/history",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original project-native pale-stone/red-brick classical facade, columned pediment, golden lyre, four roof pavilions and Pi de Bruijn glass promenade. No imported legacy mesh or textures; roof contours derived from open surveyed data."
-  }
+    "modifications": "Rebuilt by hand on 23 December 2026 from street panoramas and the height survey: temple front with six Corinthian columns, carved pediment and gilt lyre, four corner pavilions with slate roofs, banded brick side fronts, the oval Small Hall and Pi de Bruijn's glass foyer. No imported mesh or textures."
+  },
+  "materialOverrides": {
+    "brick": "#74503f",
+    "stone": "#cbbfa8",
+    "sandstone": "#b9ab91",
+    "concrete": "#77746e",
+    "slate": "#4d5258",
+    "frame": "#a3a9ab",
+    "pink": "#a4766a",
+    "copper": "#6e7f78",
+    "greyBrick": "#6b7078",
+    "bronze": "#4a5a4e",
+    "ochre": "#a08467",
+    "gold": "#d9b24c"
+  },
+  "standoffDecks": [
+    {
+      "bearing": 90,
+      "span": [
+        [
+          -15.9,
+          -16
+        ],
+        [
+          -15.9,
+          35
+        ]
+      ],
+      "reach": 9.6,
+      "lateral": true,
+      "evidence": "The 1988 foyer hovers on round columns at 5.6 m, its glass wall 4 to 7 m further in (panoramas TMX7316010203-002118_pano_0000_004793, _004794 and _004797, 26 April 2021)."
+    },
+    {
+      "bearing": 61,
+      "span": [
+        [
+          -30.8,
+          -33.8
+        ],
+        [
+          -20.4,
+          -14.2
+        ]
+      ],
+      "reach": 5.5,
+      "lateral": true,
+      "evidence": "The 1988 foyer hovers on round columns at 5.6 m, its glass wall 4 to 7 m further in (panoramas TMX7316010203-002118_pano_0000_004793, _004794 and _004797, 26 April 2021)."
+    },
+    {
+      "bearing": 152,
+      "span": [
+        [
+          -17.5,
+          -37.3
+        ],
+        [
+          -32,
+          -29.7
+        ]
+      ],
+      "reach": 5.5,
+      "lateral": true,
+      "evidence": "The 1988 foyer hovers on round columns at 5.6 m, its glass wall 4 to 7 m further in (panoramas TMX7316010203-002118_pano_0000_004793, _004794 and _004797, 26 April 2021)."
+    }
+  ]
 }

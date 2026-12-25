@@ -14,7 +14,7 @@ const STAND_INS = ['shoes', 'sports', 'candy', 'cafe'] as const;
 /** The room its listings give a shop (listedRooms.ts), by front template and name. */
 const LISTED = new Map(Object.entries(LISTED_ROOMS).flatMap(([t, by]) => (Object.entries(by) as Array<[Kind, string]>).flatMap(([k, names]) => names.split(' ').map(n => [`${t}|${n}`, k] as const))));
 export const listedKind = (template: string, key: string): Kind | undefined => LISTED.get(`${template}|${key}`);
-const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.shop ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const tradeOf = (input: RetailFrontInput, key: string): Kind | null => CHAIN_ROOMS[key || input.template]?.kind ?? listedKind(input.template, key) ?? tradeOfArchetype(archetypeFor(input.template, key)) ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null);
 /** An aisle shorter than this shows its back wall right behind the door. */
 const MIN_AISLE_M = 1.2;

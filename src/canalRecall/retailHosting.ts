@@ -238,3 +238,22 @@ export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: re
   }
   return best?.e ?? null;
 }
+
+/** A front keeps at least this much wall when it makes way for a neighbour's (m); less, and it stays as it was. */
+export const CLEAR_WALL_MIN_M = 2;
+/**
+ * The stretch [s0, s1] of a front without the pieces of its run that another building's wall covers at street level
+ * (coplanarSurfaces.ts sharedWallCuts): the free stretch nearest the shop's point. Unchanged when nothing covers it;
+ * null when what is left is too narrow for a front (a twin outline).
+ */
+export function clearOfOtherWalls<E extends { len: number }>(parts: readonly { e: E; t0: number; t1: number }[], cuts: { get(e: E): readonly { a0: number; a1: number; z0: number; z1: number; other: string }[] | undefined }, id: string, s0: number, s1: number, along: number, base: number): [number, number] | null {
+  const taken = parts.flatMap(p => (cuts.get(p.e) ?? []).filter(c => c.other !== id && c.z0 <= base + 0.3 && c.z1 >= base + 2.2)
+    .map(c => [p.t0 + Math.max(0, c.a0) * p.e.len, p.t0 + Math.min(1, c.a1) * p.e.len] as [number, number])).filter(([a, z]) => z - a > 0.05 && a < s1 && z > s0).sort((a, b) => a[0] - b[0]);
+  if (!taken.length) return [s0, s1];
+  const free: [number, number][] = [];
+  let at = s0;
+  for (const [a, z] of taken) { if (a > at) free.push([at, a]); at = Math.max(at, z); }
+  if (at < s1) free.push([at, s1]);
+  const miss = ([a, z]: [number, number]) => Math.max(0, a - along, along - z);
+  return free.filter(([a, z]) => z - a >= CLEAR_WALL_MIN_M).sort((p, q) => miss(p) - miss(q) || (q[1] - q[0]) - (p[1] - p[0]))[0] ?? null;
+}

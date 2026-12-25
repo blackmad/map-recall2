@@ -44,5 +44,327 @@
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Original texture-free reconstruction from current mapped parent/ten parts and primary architect/museum exterior photographs. Copper-green flared wedge, ascending roof stairs, mapped green roof and glazed lobby. Curvature and ornaments approximate; no downloaded mesh or photo pixels. Bridge, tunnel approaches and nearby buildings retained."
-  }
+  },
+  "standoffDecks": [
+    {
+      "bearing": 263.1,
+      "span": [
+        [
+          13.52,
+          -14.17
+        ],
+        [
+          10.2,
+          -41.79
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 244.0,
+      "span": [
+        [
+          11.78,
+          -36.4
+        ],
+        [
+          6.61,
+          -47.03
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 228.9,
+      "span": [
+        [
+          9.42,
+          -42.79
+        ],
+        [
+          1.31,
+          -52.07
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 211.1,
+      "span": [
+        [
+          5.48,
+          -48.58
+        ],
+        [
+          -0.42,
+          -52.13
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 193.8,
+      "span": [
+        [
+          4.55,
+          -50.08
+        ],
+        [
+          -1.72,
+          -51.62
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 177.6,
+      "span": [
+        [
+          3.48,
+          -51.1
+        ],
+        [
+          -2.96,
+          -50.83
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 161.3,
+      "span": [
+        [
+          2.18,
+          -51.79
+        ],
+        [
+          -3.95,
+          -49.72
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 147.4,
+      "span": [
+        [
+          0.48,
+          -51.84
+        ],
+        [
+          -4.03,
+          -48.96
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 129.8,
+      "span": [
+        [
+          0.03,
+          -52.54
+        ],
+        [
+          -8.52,
+          -42.27
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 174.4,
+      "span": [
+        [
+          -11.43,
+          -40.72
+        ],
+        [
+          -14.76,
+          -40.39
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 85.5,
+      "span": [
+        [
+          -6.19,
+          -50.62
+        ],
+        [
+          -5.92,
+          -47.2
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 115.5,
+      "span": [
+        [
+          -6.15,
+          -45.97
+        ],
+        [
+          -12.73,
+          -32.2
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 100.4,
+      "span": [
+        [
+          -11.16,
+          -37.04
+        ],
+        [
+          -14.05,
+          -21.29
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 89.6,
+      "span": [
+        [
+          -13.66,
+          -25.77
+        ],
+        [
+          -13.6,
+          -16.62
+        ]
+      ],
+      "reach": 8.6,
+      "lateral": true,
+      "evidence": "the bow leans out over its foot, 4 m at the sides and 12 m at the tip, open beneath, over the glazed drum and the low brick building (panoramas TMX7316010203-001982_pano_0000_000366, _000376, _000378, _000387 and _000389, 26 January 2021)"
+    },
+    {
+      "bearing": 89.6,
+      "span": [
+        [
+          -15.41,
+          -14.54
+        ],
+        [
+          -15.19,
+          16.46
+        ]
+      ],
+      "reach": 5.6,
+      "lateral": true,
+      "evidence": "the stern's copper walls lean out 3 to 7 m over the glazed ground floor behind brick piers, open beneath (panoramas TMX7316010203-001982_pano_0000_000360 and _000398, recording_2025-10-01_11-02-55_00938 and _00941)"
+    },
+    {
+      "bearing": 96.2,
+      "span": [
+        [
+          -15.17,
+          14.05
+        ],
+        [
+          -18.79,
+          47.43
+        ]
+      ],
+      "reach": 5.6,
+      "lateral": true,
+      "evidence": "the stern's copper walls lean out 3 to 7 m over the glazed ground floor behind brick piers, open beneath (panoramas TMX7316010203-001982_pano_0000_000360 and _000398, recording_2025-10-01_11-02-55_00938 and _00941)"
+    },
+    {
+      "bearing": 17.3,
+      "span": [
+        [
+          -22.21,
+          35.88
+        ],
+        [
+          21.85,
+          49.57
+        ]
+      ],
+      "reach": 10.1,
+      "lateral": true,
+      "evidence": "the stern's copper walls lean out 3 to 7 m over the glazed ground floor behind brick piers, open beneath (panoramas TMX7316010203-001982_pano_0000_000360 and _000398, recording_2025-10-01_11-02-55_00938 and _00941)"
+    },
+    {
+      "bearing": 272.9,
+      "span": [
+        [
+          10.53,
+          59.34
+        ],
+        [
+          14.29,
+          -14.35
+        ]
+      ],
+      "reach": 7.6,
+      "lateral": true,
+      "evidence": "the stern's copper walls lean out 3 to 7 m over the glazed ground floor behind brick piers, open beneath (panoramas TMX7316010203-001982_pano_0000_000360 and _000398, recording_2025-10-01_11-02-55_00938 and _00941)"
+    },
+    {
+      "bearing": 315,
+      "span": [
+        [
+          1.64,
+          53.86
+        ],
+        [
+          14.36,
+          41.14
+        ]
+      ],
+      "reach": 14,
+      "lateral": true,
+      "evidence": "the south-east corner of the stern, where both leaning walls meet 8 m out from the glass (panorama TMX7316010203-001982_pano_0000_000398)"
+    },
+    {
+      "bearing": 60,
+      "span": [
+        [
+          -21.0,
+          36.54
+        ],
+        [
+          -17.0,
+          43.46
+        ]
+      ],
+      "reach": 5.5,
+      "lateral": true,
+      "evidence": "the south-west corner of the stern, where both leaning walls meet 4 m out from the glass (panorama recording_2025-10-01_11-02-55_00941)"
+    }
+  ]
 }

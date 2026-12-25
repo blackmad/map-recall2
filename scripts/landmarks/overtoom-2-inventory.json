@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "id": "overtoom-2",
+ "pand": "0363100012072136",
+ "brief": "scripts/landmarks/overtoom-2-brief.md",
+ "signature": [
+  "eave",
+  "bays",
+  "round",
+  "balconies",
+  "canopy"
+ ],
+ "walls": [
+  {
+   "tag": "w01-153",
+   "bearing": 153,
+   "lengthM": 34,
+   "centre": [
+    4.87827,
+    52.3638
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01758",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "white eave more than a metre over the street, all round",
+     "approxSizeM": [
+      34,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "ledge()"
+    },
+    {
+     "id": "bays",
+     "kind": "window-shape",
+     "where": "square brick bays through three storeys, in pairs",
+     "approxSizeM": [
+      3.3,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "bay()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "wide windows of a big and a small light under a transom",
+     "approxSizeM": [
+      2.4,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "opening()"
+    },
+    {
+     "id": "meander",
+     "kind": "other",
+     "where": "stair windows behind an iron meander",
+     "approxSizeM": [
+      0.72,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "meander()"
+    },
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "row of attic windows between raised brick courses",
+     "approxSizeM": [
+      33,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001039_pano_0002_002243",
+     "how": "opening(), courses()"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "sloping grey canopy over the shops",
+     "approxSizeM": [
+      34,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01753",
+     "how": "ledge()"
+    },
+    {
+     "id": "sports-world",
+     "kind": "lettering",
+     "where": "Sports World in white on a black fascia, its entrance beside the corner",
+     "approxSizeM": [
+      4,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01753",
+     "how": "storeSign(), live bays"
+    },
+    {
+     "id": "e-bikes",
+     "kind": "lettering",
+     "where": "Urban E-bikes in white on an orange fascia, twice",
+     "approxSizeM": [
+      5.5,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "storeSign(), live bays"
+    },
+    {
+     "id": "stairs",
+     "kind": "other",
+     "where": "open stairs between dark stone piers",
+     "approxSizeM": [
+      1.15,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "how": "stairs(); depth inferred"
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "flags, bicycles, lamp post with flowers, roller shutters before opening time",
+     "approxSizeM": [
+      2,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_06-59-14_01758",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-112",
+   "bearing": 112,
+   "lengthM": 8,
+   "centre": [
+    4.87852,
+    52.36389
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01751",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "round",
+     "kind": "other",
+     "where": "round corner with glass and a black fascia",
+     "approxSizeM": [
+      8,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002377_pano_0001_000013",
+     "how": "ARC: four flat walls, eight for ledges"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "three balconies from bay to bay round the corner, iron rails",
+     "approxSizeM": [
+      18,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002377_pano_0001_000013",
+     "how": "balconies()"
+    },
+    {
+     "id": "french",
+     "kind": "window-shape",
+     "where": "white French doors on the balconies",
+     "approxSizeM": [
+      1.2,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002377_pano_0001_000013",
+     "how": "french()"
+    },
+    {
+     "id": "plants",
+     "kind": "other",
+     "where": "plants on the balconies",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002377_pano_0001_000013",
+     "skip": {
+      "reason": "temporary",
+      "note": "plants"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-074",
+   "bearing": 74,
+   "lengthM": 12.6,
+   "centre": [
+    4.8785,
+    52.36399
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001039_pano_0002_002234",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "nassaukade",
+     "kind": "other",
+     "where": "French doors, a meander window and one bay over two shop windows and stairs",
+     "approxSizeM": [
+      12.6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001039_pano_0002_002234",
+     "how": "upper(), ground()"
+    },
+    {
+     "id": "blind",
+     "kind": "other",
+     "where": "sun blinds, street name plate",
+     "approxSizeM": [
+      1.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001039_pano_0002_002234",
+     "skip": {
+      "reason": "temporary",
+      "note": "blinds of one flat"
+     }
+    }
+   ]
+  }
+ ]
+}

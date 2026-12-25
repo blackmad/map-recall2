@@ -79,9 +79,9 @@ function addNeckGable(b: BuildingTools, f: Frame, sCenter: number, yBase: number
     [neckW, height * 0.28], [neckW, height * 0.85], [0, height],
     [-neckW, height * 0.85], [-neckW, height * 0.28], [-halfW, height * 0.22],
   ], 0.30, brickCol, off);
-  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.10, 0.24]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.10, 0.02], [halfW + 0.10, 0.24], [neckW, height * 0.42]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.08, 0], [neckW + 0.08, 0], [neckW, height * 0.22], [0, height * 0.30], [-neckW, height * 0.22]], 0.34, C.stone, off - 0.02);
+  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0.02], [-neckW, 0.02], [-neckW, height * 0.42], [-halfW - 0.10, 0.24]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase, [[neckW, 0.02], [halfW + 0.10, 0.02], [halfW + 0.10, 0.24], [neckW, height * 0.42]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase + height * 0.80, [[-neckW - 0.08, 0], [neckW + 0.08, 0], [neckW, height * 0.22], [0, height * 0.30], [-neckW, height * 0.22]], 0.40, C.stone, off - 0.05);
   slab(b, f, sCenter, yBase + height * 0.46, neckW * 0.88, Math.min(1.10, height * 0.36), 0.06, C.frame, off + 0.30);
 }
 
@@ -91,8 +91,8 @@ function addSpoutGable(b: BuildingTools, f: Frame, sCenter: number, yBase: numbe
     [-halfW, 0], [halfW, 0], [spoutW, height * 0.72], [spoutW, height * 0.94],
     [0, height], [-spoutW, height * 0.94], [-spoutW, height * 0.72],
   ], 0.30, brickCol, off);
-  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0], [-spoutW, height * 0.72], [-spoutW, height * 0.79], [-halfW - 0.10, 0.08]], 0.34, C.stone, off - 0.02);
-  poly(b, f, sCenter, yBase, [[spoutW, height * 0.72], [halfW + 0.10, 0], [halfW + 0.10, 0.08], [spoutW, height * 0.79]], 0.34, C.stone, off - 0.02);
+  poly(b, f, sCenter, yBase, [[-halfW - 0.10, 0], [-spoutW, height * 0.72], [-spoutW, height * 0.79], [-halfW - 0.10, 0.08]], 0.40, C.stone, off - 0.05);
+  poly(b, f, sCenter, yBase, [[spoutW, height * 0.72], [halfW + 0.10, 0], [halfW + 0.10, 0.08], [spoutW, height * 0.79]], 0.40, C.stone, off - 0.05);
   slab(b, f, sCenter, yBase + height * 0.28, spoutW * 1.4, 1.35, 0.06, C.frame, off + 0.30);
   slab(b, f, sCenter, yBase + height * 0.82, 0.16, 0.18, 0.95, C.crimson, off + 0.32);
 }
@@ -378,9 +378,11 @@ export function buildBloemgracht6387(_w: number, _d: number, b: BuildingTools) {
   const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
     if (isPlain(w)) return null;
     const baseWall: Col = w.cx < -8 ? C.brick : C.red;
+    // Bloemgracht 87's court side: its third row stood three quarters behind the next wall (openings gate)
+    const courtSide = w.n[0] < -0.9 && w.cx > -3 && w.len > 9;
     return {
       bands: [[99, baseWall]],
-      rows: [R1, R2, ...(w.yt > 12.2 ? [R3] : [])].map(y => ({y, pitch: 2.7, w: 1.00, o: {...SASH(2), depth: 0.10}})),
+      rows: [R1, R2, ...(w.yt > 12.2 && !courtSide ? [R3] : [])].map(y => ({y, pitch: 2.7, w: 1.00, o: {...SASH(2), depth: 0.10}})),
     };
   };
 

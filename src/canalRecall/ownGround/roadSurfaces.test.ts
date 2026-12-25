@@ -7,10 +7,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeLine } from './parks';
 import { densifyOnRelief, emptyMesh, type MeshArrays } from './drape';
-import { buildRoadSurfaces, coveredShare, drapeAdaptive, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
+import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
 import { buildStreets, carriageGrid, crossCuts, discOnSurvey, junctionGeometry, prepareWays, LIFT, PAINT_ON_SURVEY, ROAD_MARK_LIFT, type LocalWay } from './streets';
 import { stations } from './drape';
 import { cycleThrough } from './cycleThrough';
+import { calmZones } from './wayDecks';
 import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, luma709, ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId } from './groundLook';
 import type { RoadCell, RoadClass, RoadMesh } from './roadCells';
 import type { Vec2 } from './surface';
@@ -87,7 +88,8 @@ test('road surfaces: the partition drapes without coplanar overlaps, at the clas
   // low side's own surface tone (over the kerb tone) at its outer edge, never the light kerb tone on the road.
   const kc = layers.kerb!.colors!, tint = kerbShadowTint(), ends = Object.values(kerbShadowEnds());
   assert.ok(tint.every(v => v < 0.6), `tint ${tint}`);
-  assert.ok(ends.every(e => e.every(v => v < 1) && e.some((v, c) => v > tint[c])), `ramp ends ${JSON.stringify(ends)}`);
+  // The weathered kerb (2026-12-22) has less red than the red path and the gravel: that channel stops at the kerb's own.
+  assert.ok(ends.every(e => e.some(v => v < 1) && e.every(v => v <= 1) && e.some((v, c) => v > tint[c])), `ramp ends ${JSON.stringify(ends)}`);
   let tinted = 0, faces = 0, outer = 0;
   for (let i = 0; i < kp.length; i += 3) {
     const t = [kc[i], kc[i + 1], kc[i + 2]];
@@ -107,6 +109,22 @@ test('road surfaces: the partition drapes without coplanar overlaps, at the clas
   assert.equal(index.meshAt(20, 0), 'klinker'); assert.equal(index.heightAt(0, 0), 0);
   assert.ok(index.onRoad(0, 0) && index.onRoad(80, 80) && !index.onRoad(5, 20) && !index.onRoad(-20, 20));
   assert.ok(index.coversBand(5, 20, 'cycle') && !index.coversBand(0, 20, 'cycle') && index.coversBand(-20, 20, 'paving') && index.coversBand(0, 20, 'paving') && index.coversBand(0, 20, 'asphalt') && index.coversBand(5, 20, 'asphalt') && !index.coversBand(80, 80, 'asphalt'));
+});
+
+test('road surfaces: beside a measured deck a parking bay follows the ramp as the road does (Wielingenstraat 52.344544, 4.885958)', () => {
+  // The ramp: 1.2 m at the deck (y 0), down 10 % to 0.8 m at y 4, level after it. A bay of 30 m beside it.
+  const ramp = (_x: number, y: number) => Math.max(0.8, 1.2 - 0.1 * y);
+  const over = (decksNear: boolean, c: Poly['c'] = 'parking'): number => {
+    const index = new RoadIndex([cellOf([{ c, k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }])]);
+    const m = buildRoadSurfaces(cellOf([{ c, k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }]), index, { ...input, height: ramp, deckHeight: ramp, ...(decksNear ? { decksNear: () => true } : {}) }).layers.klinker!;
+    // Along the edges too: a triangle's middle can lie right while its long side floats.
+    const p = m.positions; let worst = 0;
+    for (let t = 0; t < m.indices.length; t += 3) for (let e = 0; e < 3; e++) { const a = m.indices[t + e] * 3, b = m.indices[t + (e + 1) % 3] * 3; for (const f of [0.25, 0.5, 0.75]) { const y = p[a + 1] + (p[b + 1] - p[a + 1]) * f; worst = Math.max(worst, p[a + 2] + (p[b + 2] - p[a + 2]) * f - ROAD_LIFT.parking - ramp(0, y)); } }
+    return worst;
+  };
+  assert.ok(over(true) < 0.06, `${over(true)} m over the ramp`);
+  // Nor anywhere else: an 80 m bay on an embankment tore by 37 cm between two of its own triangles (Erasmusgracht 52.375707, 4.843696).
+  assert.ok(over(false) < 0.06, `${over(false)} m over the slope`);
 });
 
 test('road surfaces: a deck polygon over no deck and no water is skipped and counted; over water it is drawn on the deck surface', () => {
@@ -233,6 +251,14 @@ test('roads R1 triangles: kerb stations follow the relief, coarse relief caps th
   assert.ok(capped.indices.length < fine.indices.length, `capped ${capped.indices.length / 3} < ${fine.indices.length / 3}`);
   const byLength = emptyMesh(); drapeAdaptive(byLength, coords, tris, flat, 0, 24, 0.05, 4);
   assert.equal(capped.indices.length, byLength.indices.length, 'split by maxEdge alone');
+  // A long triangle over a steep bend on coarse relief: the area floor kept it whole, up to 0.2 m under the strip beside it
+  // (sky over the kerb at the Erasmusgracht, 52.37512, 4.84325). With a miss edge it is halved until it lies on the bend.
+  const bend = (x: number) => Math.max(0, x - 17) * 0.1, gated = emptyMesh(), lying = emptyMesh();
+  drapeAdaptive(gated, coords, tris, bend, 0, 24, 0.05, 4, 0.05, 8);
+  drapeAdaptive(lying, coords, tris, bend, 0, 24, 0.05, 4, 0.05, 8, Infinity, undefined, undefined, 0.75);
+  const worst = (m: MeshArrays) => Math.max(...centroids(m).map(([x, , z]) => Math.abs(z - bend(x))));
+  assert.ok(worst(gated) > 0.1, `gated ${worst(gated)}`);
+  assert.ok(worst(lying) <= 0.05, `lying ${worst(lying)}`);
   // Posts along the pavement's kerb, not along the berm's: a street between a footway (y > 4) and a berm (y < -4).
   const polys: Poly[] = [
     { c: 'carriage', k: 'asphalt', ring: [[0, -4], [40, -4], [40, 4], [0, 4]] },
@@ -381,4 +407,24 @@ test('road surfaces: a big asphalt square is a carriageway filed as terrain and 
   assert.ok(inside(layers.paving, 200, 240) > 0, 'a big paving square stays paving');
   assert.ok(inside(layers.paving, 300, 340) > 0 && inside(layers.asphalt, 300, 340) === 0, 'a big island stays paving');
   for (const c of centroids(layers.asphalt!).filter(c => c[0] <= 40)) assert.ok(Math.abs(c[2] - SIDEWALK_TOP) < 1e-6, 'the square keeps its own lift');
+});
+
+test('at a deck over dry land the ground is cut less fine: roads at its end, pavements all along it, squares close to its end', () => {
+  // A deck from x = 0 to 80, 8 m wide.
+  const at = [-10, 0, 20, 40, 60, 80, 90], line = (v: (x: number) => number) => Float64Array.from(at, v);
+  const zones = calmZones([{ profile: { x: line(x => x), y: line(() => 0), s: line(x => x), halfWidth: line(() => 4), deck: [0, 80] } }])!;
+  const calm = (x: number, y: number) => [zones.road(x, y), zones.walk(x, y), zones.square(x, y)];
+  assert.deepEqual(calm(5, 0.2), [true, true, true]);
+  assert.deepEqual(calm(12, 0.2), [true, true, false]);
+  assert.deepEqual(calm(40, 0.2), [false, true, false]);
+  assert.deepEqual(calm(40, 6.2), [false, true, false], 'the pavement beside the deck');
+  assert.deepEqual(calm(5, 6.2), [false, true, false], 'the slope beside its end stays fine for roads and squares');
+  assert.deepEqual(calm(40, 9.2), [false, false, false]);
+  assert.equal(calmZones([]), null);
+  // A 6 m piece over a bend: a road there is cut (edges over 4 m), a pavement is not (under 8 m).
+  const coords = [0, 0, 6, 0, 0, 2], bend = (x: number) => Math.max(0, x - 3) * 0.3, road = emptyMesh(), walk = emptyMesh();
+  drapeAdaptive(road, coords, [0, 1, 2], bend, 0, 24, 0.05, 24, 0.05, 0, Infinity, undefined, undefined, 0.75, zones.road);
+  drapeAdaptive(walk, coords, [0, 1, 2], bend, 0, 24, 0.05, 24, 0.05, 0, Infinity, undefined, undefined, 0.75, zones.walk, DRAPE_CALM_WALK_EDGE_M);
+  assert.ok(road.indices.length > 3, 'the road is cut');
+  assert.equal(walk.indices.length, 3, 'the pavement is not');
 });

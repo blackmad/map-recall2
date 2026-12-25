@@ -1,0 +1,374 @@
+{
+ "schemaVersion": 1,
+ "id": "willem-de-zwijgerlaan-17",
+ "pand": "0363100012104696",
+ "brief": "scripts/landmarks/willem-de-zwijgerlaan-17-brief.md",
+ "signature": [
+  "oriel",
+  "corner-windows",
+  "eave",
+  "porches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-198",
+   "bearing": 198,
+   "lengthM": 14,
+   "centre": [
+    4.86306,
+    52.37102
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_11-43-48_00240",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "purple",
+     "kind": "window-shape",
+     "where": "purple front set back behind a terrace, white sash windows",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_11-43-48_00240",
+     "how": "purple()"
+    },
+    {
+     "id": "oriel",
+     "kind": "window-shape",
+     "where": "round oriel over three storeys on a concrete foot",
+     "approxSizeM": [
+      2.2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "purple()"
+    },
+    {
+     "id": "fin",
+     "kind": "other",
+     "where": "concrete fin between the two houses",
+     "approxSizeM": [
+      0.26,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "purple()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "terrace over the shop with an iron rail",
+     "approxSizeM": [
+      4.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002439_pano_0006_000007",
+     "how": "purple()"
+    },
+    {
+     "id": "corner-windows",
+     "kind": "window-shape",
+     "where": "white corner windows under a white cap",
+     "approxSizeM": [
+      2.2,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "corner()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "deep eave with a white edge",
+     "approxSizeM": [
+      8,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_11-43-48_00240",
+     "how": "eave()"
+    },
+    {
+     "id": "awning",
+     "kind": "other",
+     "where": "blue awning of the supermarket, crates of fruit below",
+     "approxSizeM": [
+      5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "ground()"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "open stair between two round columns",
+     "approxSizeM": [
+      1.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002439_pano_0006_000007",
+     "how": "ground()"
+    },
+    {
+     "id": "cafe",
+     "kind": "other",
+     "where": "black cafe front, bar window, white blind box, bench",
+     "approxSizeM": [
+      4,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "ground()"
+    },
+    {
+     "id": "treffers",
+     "kind": "lettering",
+     "where": "Treffers in white script on a green board",
+     "approxSizeM": [
+      1.95,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "storeSign(), a stock italic"
+    },
+    {
+     "id": "oval",
+     "kind": "other",
+     "where": "oval beer sign, street name plate",
+     "approxSizeM": [
+      0.7,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_01146",
+     "how": "ground()"
+    },
+    {
+     "id": "small",
+     "kind": "other",
+     "where": "hoisting bars, air bricks, cables, blind arm",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_11-43-48_00240",
+     "skip": {
+      "reason": "too-small",
+      "note": "small fittings"
+     }
+    },
+    {
+     "id": "loose",
+     "kind": "other",
+     "where": "parasols, benches, bicycles, plants",
+     "approxSizeM": [
+      3,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_11-43-48_00240",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-108",
+   "bearing": 108,
+   "lengthM": 10,
+   "centre": [
+    4.86318,
+    52.37104
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00147",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "three balconies toward the park, the middle one behind boards",
+     "approxSizeM": [
+      7.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00147",
+     "how": "corner()"
+    },
+    {
+     "id": "glass-room",
+     "kind": "other",
+     "where": "glass room of the cafe",
+     "approxSizeM": [
+      7.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002439_pano_0006_000007",
+     "how": "ground()"
+    },
+    {
+     "id": "banner",
+     "kind": "other",
+     "where": "banner and parasols of the cafe",
+     "approxSizeM": [
+      2,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_10-07-55_00147",
+     "skip": {
+      "reason": "temporary",
+      "note": "hung out"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-91",
+   "bearing": 91,
+   "lengthM": 29.9,
+   "centre": [
+    4.86322,
+    52.37122
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-07-55_00149",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "wide",
+     "kind": "window-shape",
+     "where": "wide windows with side lights",
+     "approxSizeM": [
+      3.36,
+      1.86
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "wide()"
+    },
+    {
+     "id": "arched",
+     "kind": "window-shape",
+     "where": "small windows with a low arch",
+     "approxSizeM": [
+      1.02,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "arched()"
+    },
+    {
+     "id": "porches",
+     "kind": "other",
+     "where": "two arched stair porches",
+     "approxSizeM": [
+      1.16,
+      4.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "long()"
+    },
+    {
+     "id": "shop-windows",
+     "kind": "window-shape",
+     "where": "shop windows, dark green top lights in five parts",
+     "approxSizeM": [
+      3.36,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "long()"
+    },
+    {
+     "id": "front-doors",
+     "kind": "other",
+     "where": "arched doors under a white panel",
+     "approxSizeM": [
+      0.94,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "long()"
+    },
+    {
+     "id": "top",
+     "kind": "window-shape",
+     "where": "row of small windows under the eave",
+     "approxSizeM": [
+      29.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "long()"
+    },
+    {
+     "id": "eave-long",
+     "kind": "other",
+     "where": "deep white eave",
+     "approxSizeM": [
+      29.9,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "how": "eave()"
+    },
+    {
+     "id": "awning-flat",
+     "kind": "other",
+     "where": "orange blind on the second floor",
+     "approxSizeM": [
+      3.8,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "skip": {
+      "reason": "temporary",
+      "note": "one flat's own blind"
+     }
+    },
+    {
+     "id": "grey-men",
+     "kind": "lettering",
+     "where": "Grey Men on the glass",
+     "approxSizeM": [
+      1.5,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-18_10-07-55_00149",
+     "skip": {
+      "reason": "too-small",
+      "note": "window lettering"
+     }
+    }
+   ]
+  }
+ ]
+}

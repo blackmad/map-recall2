@@ -73,12 +73,12 @@ export function densify(pts: readonly Vec2[], step: number): Vec2[] {
  * twice `minStep` with the surface at its midpoint or quarter points more than `tol` off the chord (keeps original
  * vertices). A graded street's kerb keeps its own corners; a hump or a quay ramp gets the stations.
  */
-export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: number, minStep: number, maxStep: number): Vec2[] {
+export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: number, minStep: number, maxStep: number, /** No cuts for the height here (the end of a deck over dry land). */ calm?: (x: number, y: number) => boolean): Vec2[] {
   const out: Vec2[] = [];
   const off = (a: Vec2, za: number, b: Vec2, zb: number, t: number) => Math.abs(height(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) - (za + (zb - za) * t)) > tol;
   const run = (a: Vec2, za: number, b: Vec2, zb: number): void => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (len > maxStep || (len >= 2 * minStep && (off(a, za, b, zb, 0.5) || off(a, za, b, zb, 0.25) || off(a, za, b, zb, 0.75)))) {
+    if (len > maxStep || (len >= 2 * minStep && !calm?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) && (off(a, za, b, zb, 0.5) || off(a, za, b, zb, 0.25) || off(a, za, b, zb, 0.75)))) {
       const m: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], zm = height(m[0], m[1]);
       run(a, za, m, zm); out.push(m); run(m, zm, b, zb);
     }
@@ -89,6 +89,25 @@ export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: num
     out.push(pts[i]); run(pts[i], za, pts[i + 1], zb); za = zb;
   }
   if (pts.length) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/** A line this steep that rises this far between two of its points follows a jump in the ground, not a slope. */
+export const JUMP_GRADE = 0.6, JUMP_M = 1;
+/**
+ * The pieces of a draped line without the segments that jump between two levels: a street that clips the corner of a
+ * bridge's lift had one kerb point 4 m up, drawn as a spike (the canal bridge at the Provincialeweg, 52.33191, 4.97540).
+ */
+export function withoutJumps(line: Vec2[], height: HeightFn): Vec2[][] {
+  const out: Vec2[][] = [];
+  let from = 0, za = line.length ? height(line[0][0], line[0][1]) : 0;
+  for (let i = 1; i < line.length; i++) {
+    const zb = height(line[i][0], line[i][1]), rise = Math.abs(zb - za);
+    if (rise > JUMP_M && rise > JUMP_GRADE * Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1])) { if (i - from > 1) out.push(line.slice(from, i)); from = i; }
+    za = zb;
+  }
+  if (from === 0) return [line];
+  if (line.length - from > 1) out.push(line.slice(from));
   return out;
 }
 

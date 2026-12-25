@@ -13,8 +13,7 @@
     8,
     8,
     8,
-    4,
-    3
+    4
    ],
    "columns": 8,
    "symmetric": false,
@@ -25,64 +24,239 @@
    ],
    "mixedRows": [
     {
-     "row": 1,
+     "row": 0,
      "rowSizes": "mixed",
-     "evidence": "TMX7316010203-002031_pano_0001_001692: five cross windows in the stone frontispiece (0.9 m), a brick pier, then the three tower lights (0.68 m); the pier is the frontispiece edge, not a missing window",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: the shop window on its plinth, the shop door to the ground and the round club gateway",
      "openings": [
       {
-       "kind": "club",
-       "w": 0.9
+       "kind": "shop",
+       "w": 3.3
       },
       {
-       "kind": "club",
-       "w": 0.9
+       "kind": "shopDoor",
+       "w": 3.3
       },
       {
-       "kind": "club",
-       "w": 0.9
+       "kind": "gate",
+       "w": 2.9
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: five equal cross windows in the stone frontispiece, then the tower's narrow-wide-narrow three-light window",
+     "openings": [
+      {
+       "kind": "frontispiece",
+       "w": 1.02
       },
       {
-       "kind": "club",
-       "w": 0.9
+       "kind": "frontispiece",
+       "w": 1.02
       },
       {
-       "kind": "club",
-       "w": 0.9
+       "kind": "frontispiece",
+       "w": 1.02
+      },
+      {
+       "kind": "frontispiece",
+       "w": 1.02
+      },
+      {
+       "kind": "frontispiece",
+       "w": 1.02
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
       },
       {
        "kind": "tower",
-       "w": 0.68
+       "w": 0.82
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: the outer two of the five club windows are narrower; the tower's three-light window has a wider middle light",
+     "openings": [
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
       },
       {
        "kind": "tower",
-       "w": 0.68
+       "w": 0.82
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: the outer two of the five club windows are narrower; the tower's three-light window has a wider middle light",
+     "openings": [
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
       },
       {
        "kind": "tower",
-       "w": 0.68
+       "w": 0.82
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: the outer two of the five club windows are narrower; the tower's three-light window has a wider middle light",
+     "openings": [
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "club",
+       "w": 0.82
+      },
+      {
+       "kind": "clubEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      },
+      {
+       "kind": "tower",
+       "w": 0.82
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: low attic lights under the gable beside the tower's fifth tall three-light window",
+     "openings": [
+      {
+       "kind": "atticEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "attic",
+       "w": 0.82
+      },
+      {
+       "kind": "attic",
+       "w": 0.82
+      },
+      {
+       "kind": "attic",
+       "w": 0.82
+      },
+      {
+       "kind": "atticEdge",
+       "w": 0.56
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
+      },
+      {
+       "kind": "tower",
+       "w": 0.82
+      },
+      {
+       "kind": "towerSide",
+       "w": 0.6
       }
      ]
     },
     {
      "row": 6,
      "rowSizes": "mixed",
-     "evidence": "TMX7316010203-002031_pano_0001_001692: the round window in the gable beside the three tall louvred lights of the tower",
+     "evidence": "TMX7316010203-002031_pano_0001_001692 and b_20250108_1349_Track19_Sphere_00169: the round window in the gable beside the tower's three narrow lights",
      "openings": [
       {
        "kind": "oculus",
-       "w": 1.04
+       "w": 1.44
       },
       {
-       "kind": "louvre",
-       "w": 0.34
+       "kind": "narrow",
+       "w": 0.44
       },
       {
-       "kind": "louvre",
-       "w": 0.34
+       "kind": "narrow",
+       "w": 0.44
       },
       {
-       "kind": "louvre",
-       "w": 0.34
+       "kind": "narrow",
+       "w": 0.44
       }
      ]
     }

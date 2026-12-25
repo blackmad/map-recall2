@@ -14,6 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import TABLE from '../../../public/data/extracts/amsterdam/staging/painted-fronts/painted-fronts-v1.json' with { type: 'json' };
 import { resetPaintedFrontsFlag, type PaintedFrontsTable } from './paintedFrontsWall.ts';
+import { prewarWall } from './prewarWalls.ts';
 import { wallFamilyFor } from './wallFamilies.ts';
 
 const T = TABLE as unknown as PaintedFrontsTable;
@@ -33,7 +34,9 @@ for (const [spot, ids] of Object.entries(BLACK)) test(`${spot}: black-painted fr
     assert.deepEqual(on, { hex: T.pands[id][0], family: 'dark-paint', painted: false, source: 'measured' });
     resetPaintedFrontsFlag(false);
     const off = wallFamilyFor(id, id, 1721, 'canal', AT, `run:${spot}`, '#8f4833:0');
-    assert.equal(off?.hex, '#8f4833', `${id} draws its run's red without the flag`);
+    // The run's red, or the brick somebody read off a photo of its row (look/prewarWalls.ts).
+    assert.ok(off && off.family !== 'dark-paint' && off.hex !== T.pands[id][0], `${id} draws brick without the flag`);
+    if (!prewarWall(id)) assert.equal(off?.hex, '#8f4833', `${id} draws its run's red without the flag`);
   }
   resetPaintedFrontsFlag(undefined);
 });

@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-52-58",
+ "name": "Haarlemmerdijk 52-58",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012177590 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012177590 Haarlemmerdijk 52; 0363100012177584 Haarlemmerdijk 54; 0363100012177585 Haarlemmerdijk 56-58 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6b5146",
+  "red": "#7c5347",
+  "ochre": "#58443b",
+  "blue": "#7f8792",
+  "pink": "#a02a2a",
+  "sandstone": "#dcd6bf",
+  "green": "#2c6b4c"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 52-58",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

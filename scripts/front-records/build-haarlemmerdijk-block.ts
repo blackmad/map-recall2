@@ -55,6 +55,8 @@ function build(): FrontRecordTable {
     const uses = exists(`${dir}/uses.json`) ? json(`${dir}/uses.json`) : null;
     const order: string[] = strip.spans.map((s: {pandId: string}) => s.pandId);
     for (const m of disc.members as string[]) if (!order.includes(m)) order.push(m);
+    // A front since trimmed off the face (0363100012165105) keeps its record: its reads and its facts still stand.
+    for (const id of reads.keys()) if (!order.includes(id) && exists(`${dir}/pands/${id}/facts.json`)) order.push(id);
     for (const pandId of order) {
       if (seen.has(pandId)) continue;
       seen.add(pandId);

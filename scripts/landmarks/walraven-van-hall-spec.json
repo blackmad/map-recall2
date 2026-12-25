@@ -7,29 +7,31 @@
   "spatialSuppression": false,
   "footprint": {
     "centre": [
-      4.8996307,
-      52.359946
+      4.8996629,
+      52.3599465
     ],
     "headingDegrees": 0,
-    "lengthMetres": 11.0,
-    "widthMetres": 11.0
+    "lengthMetres": 15.4,
+    "widthMetres": 15.4
   },
   "surveyed": {
     "anchor": [
-      4.8996307,
-      52.359946
+      4.8996629,
+      52.3599465
     ],
     "northOffsetDegrees": 0,
-    "source": "Backlog destination point (OSM memorial) in the Frederiksplein park; orientation read from Gemeente Amsterdam panoramas recording_2025-06-19_04-38-42_02947 and recording_2025-07-14_06-43-08_01048; the facing is a visual estimate"
+    "source": "Middle of the brick round, fitted to 13 points of its kerb sighted from three panoramas of the City of Amsterdam (TMX7316010203-001176_pano_0000_001373 to 001375, May 2019); fits within 0.2 m"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "assetKind": "memorial",
   "materialOverrides": {
     "bronze": "#37403f",
-    "brick": "#8a4b40",
+    "brick": "#8a4b45",
     "concrete": "#8f8c75",
-    "gold": "#9aa39a"
+    "gold": "#9aa39a",
+    "stone": "#8b8884",
+    "greyBrick": "#5f5b52"
   },
   "attribution": {
     "title": "Monument Walraven van Hall - original low-poly reconstruction",
@@ -37,6 +39,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Monument_Walraven_van_Hall",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free low-poly fallen tree, stump, paving, wall and plaque. Layout and proportions from Commons photographs (CC BY-SA 4.0) and Gemeente Amsterdam panoramas (CC BY 4.0); the branch pattern is procedural. No pixels or third-party meshes imported."
+    "modifications": "Original texture-free reconstruction. The round, the wall and every branch of the tree measured on 23 December 2026 from panoramas of the City of Amsterdam (2017 and 2019, CC BY 4.0); the plaque from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0), its direction is a guess. No pixels or third-party meshes imported."
   }
 }

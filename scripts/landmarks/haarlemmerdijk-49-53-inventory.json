@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-49-53",
+ "pand": "0363100012177583",
+ "brief": "scripts/landmarks/haarlemmerdijk-49-53-brief.md",
+ "signature": [
+  "gable",
+  "bands",
+  "canopy",
+  "stair"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 8.1,
+   "centre": [
+    4.887791,
+    52.3822625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00691",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "stepped gable with stone copings, a pair of windows and a small hoist window",
+     "approxSizeM": [
+      3.7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "gableFace"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "white stone bands and keys over brick arches",
+     "approxSizeM": [
+      3.7,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "archBand, longBand"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "51: red brick, white panels, a ribbed white canopy over attic windows",
+     "approxSizeM": [
+      4.7,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "slab"
+    },
+    {
+     "id": "stair",
+     "kind": "other",
+     "where": "glass stair beside a tall dark grey house with four blue windows",
+     "approxSizeM": [
+      4.4,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "slab, surround"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 6.8,
+   "centre": [
+    4.887647,
+    52.3821605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-133",
+   "bearing": 133,
+   "lengthM": 4.1,
+   "centre": [
+    4.887704,
+    52.3821535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-313",
+   "bearing": 313,
+   "lengthM": 4.1,
+   "centre": [
+    4.88763,
+    52.3821945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-43",
+   "bearing": 43,
+   "lengthM": 3.8,
+   "centre": [
+    4.8878695,
+    52.3822195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -43,9 +43,9 @@
       5.0,
       3.4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002951_pano_0012_000014",
-     "how": "neck-gable kit: white claws from the party lines, brick neck, segmental crown, a white block for the palmette, the hoist window and beam"
+     "how": "canal-gables.ts scrollNeckGable: scrolled wings, window cut through the neck, segmental crown under a palmette, hooded hoist beam"
     },
     {
      "id": "b126-neck-gable",
@@ -55,9 +55,9 @@
       3.4,
       3.9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-003013_pano_0009_000105",
-     "how": "neck-gable kit with narrow claws standing for the garlands up the neck sides, segmental crown with a white block for the shell, white-ringed oculi"
+     "how": "canal-gables.ts scrollNeckGable with carved garlands down the neck, segmental crown; the two oculi are real oval openings"
     },
     {
      "id": "b126-pui",
