@@ -57,6 +57,12 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 - **Buildings under 250 m2** were not read. `scripts/roof-parts/read-3dbag.ts` takes them from the same 3DBAG tiles (on David's Mac; `data.3dbag.nl` is not
   reachable from the cloud).
 - **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
+## Ornate gables and small panes (Claude, lane ornate-gables)
+
+- Read the panes of the other houses from before 1860 without a model (canal belt and Jordaan, about 3,000) from street photos, and which of the
+  82 houses with a cornice and register-named carving have a carved attic. Results go in `scripts/look/build-read-fronts.ts` (`w`, `carving`).
+- 16 stepped fronts are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+
 ## Canal houses from photos (Claude, lane canal-gables)
 
 136 plain houses are done (HISTORY 2026-12-22). Left of block D, about 470 most-seen houses, list in the project's `coverage/block-D.json`: first Prinsengracht
