@@ -2,6 +2,58 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The NDSM warehouse, painted over and proud of it",
+      "text": "The huge shipyard hall in Noord has its tall steel windows, its blue sliding doors and the faded name of the old shipyard along the roof. The four letters N, D, S and M are still white. The spray paint along the foot is our own, because the real walls change every week.",
+      "where": [
+        4.8951745,
+        52.400743
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-ndsm-gate-before.jpg",
+          "alt": "A plain red brick hall with an open gate",
+          "caption": "NDSM-plein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-ndsm-gate-after.jpg",
+          "alt": "A brown brick hall with the shipyard name, blue doors and spray paint",
+          "caption": "NDSM-plein — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-ndsm-south-before.jpg",
+          "alt": "A long red brick wall with grey windows",
+          "caption": "South side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-ndsm-south-after.jpg",
+          "alt": "The same wall with white lines, blue doors and big faded letters",
+          "caption": "South side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Nieuwe Doelenstraat 12 finds its door",
+      "text": "This bankers' office of 1890 was drawn as a mirror image. Its stone porch with the wooden double door is now at the right end, where it belongs, with small barred cellar windows along the rest of the front.",
+      "where": [
+        4.8947638,
+        52.3679632
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-doelenstraat-12-before.jpg",
+          "alt": "A pale stone front with a black hole for a door on the left",
+          "caption": "Nieuwe Doelenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-doelenstraat-12-after.jpg",
+          "alt": "A stone front with a columned porch and a wooden door on the right",
+          "caption": "Nieuwe Doelenstraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "The Rijksakademie, a real cavalry barracks again",
       "text": "The art academy on the Sarphatistraat has its dark tiled roofs, its pairs of arched windows and its iron outside stairs. The old riding hall beside it has the grey doors and the round window under the gable. Look at it from across the Singelgracht as well: there was one long blank wall, and now there are windows and the glass canteen.",
