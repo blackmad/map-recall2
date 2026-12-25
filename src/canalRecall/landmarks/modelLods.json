@@ -7557,17 +7557,17 @@
   }
  },
  "klapmutsenveem-30": {
-  "sourceHash": "a851c0f4d52a3c72",
+  "sourceHash": "356189fba50c4223",
   "buildVersion": 2,
-  "bytes": 289088,
+  "bytes": 289188,
   "triangles": 21780,
-  "lod1SourceHash": "5618de503f8eff23",
+  "lod1SourceHash": "2ff0b206dc31b88b",
   "lod2": {
-   "sourceHash": "a851c0f4d52a3c72",
+   "sourceHash": "356189fba50c4223",
    "buildVersion": 6,
    "bytes": 25024,
    "triangles": 1500,
-   "lod1SourceHash": "5618de503f8eff23"
+   "lod1SourceHash": "2ff0b206dc31b88b"
   }
  },
  "depot-scheepvaartmuseum": {
@@ -20297,6 +20297,136 @@
    "buildVersion": 6,
    "bytes": 11028,
    "triangles": 405
+  }
+ },
+ "nieuwe-spiegelstraat-20-22": {
+  "sourceHash": "0e64487077dc4055",
+  "buildVersion": 2,
+  "bytes": 68904,
+  "triangles": 2904,
+  "lod2": {
+   "sourceHash": "0e64487077dc4055",
+   "buildVersion": 6,
+   "bytes": 12120,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-23-35": {
+  "sourceHash": "a106c765437c49f4",
+  "buildVersion": 2,
+  "bytes": 80656,
+  "triangles": 3621,
+  "lod2": {
+   "sourceHash": "a106c765437c49f4",
+   "buildVersion": 6,
+   "bytes": 13112,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-26-32": {
+  "sourceHash": "4f5b4b3d6c0f2ff3",
+  "buildVersion": 2,
+  "bytes": 67208,
+  "triangles": 2899,
+  "lod2": {
+   "sourceHash": "4f5b4b3d6c0f2ff3",
+   "buildVersion": 6,
+   "bytes": 12616,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-34-44": {
+  "sourceHash": "9cdaf63d109fd2e9",
+  "buildVersion": 2,
+  "bytes": 63312,
+  "triangles": 2535,
+  "lod2": {
+   "sourceHash": "9cdaf63d109fd2e9",
+   "buildVersion": 6,
+   "bytes": 12156,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-37-45": {
+  "sourceHash": "e2db623897874087",
+  "buildVersion": 2,
+  "bytes": 73144,
+  "triangles": 3095,
+  "lod2": {
+   "sourceHash": "e2db623897874087",
+   "buildVersion": 6,
+   "bytes": 12640,
+   "triangles": 299,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-46-52": {
+  "sourceHash": "a25f2ed84ce28ed2",
+  "buildVersion": 2,
+  "bytes": 61560,
+  "triangles": 2303,
+  "lod2": {
+   "sourceHash": "a25f2ed84ce28ed2",
+   "buildVersion": 6,
+   "bytes": 11868,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-54-58": {
+  "sourceHash": "440db6a10a9dc628",
+  "buildVersion": 2,
+  "bytes": 49292,
+  "triangles": 1739,
+  "lod2": {
+   "sourceHash": "440db6a10a9dc628",
+   "buildVersion": 6,
+   "bytes": 9496,
+   "triangles": 194,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-57-67": {
+  "sourceHash": "94db0eef5b8dba56",
+  "buildVersion": 2,
+  "bytes": 68384,
+  "triangles": 2826,
+  "lod2": {
+   "sourceHash": "94db0eef5b8dba56",
+   "buildVersion": 6,
+   "bytes": 12020,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-70-74": {
+  "sourceHash": "09bc28a3eaab089a",
+  "buildVersion": 2,
+  "bytes": 35556,
+  "triangles": 1034,
+  "lod2": {
+   "sourceHash": "09bc28a3eaab089a",
+   "buildVersion": 6,
+   "bytes": 10836,
+   "triangles": 236,
+   "cap": 300
+  }
+ },
+ "nieuwe-spiegelstraat-47-55": {
+  "sourceHash": "055ff6b09a40142a",
+  "buildVersion": 2,
+  "bytes": 87804,
+  "triangles": 3119,
+  "lod2": {
+   "sourceHash": "055ff6b09a40142a",
+   "buildVersion": 6,
+   "bytes": 12056,
+   "triangles": 300,
+   "cap": 300
   }
  }
 }

@@ -3862,13 +3862,13 @@
       "dateSource": "asset-update"
     },
     "damstraat-1-7.lod1": {
-      "updatedAt": "2026-12-25T17:57:35.744Z",
-      "version": "76ce271763123224",
+      "updatedAt": "2026-12-25T18:14:46.680Z",
+      "version": "181f9d4e0677c6d6",
       "dateSource": "asset-update"
     },
     "damstraat-1-7.lod2": {
-      "updatedAt": "2026-12-22T19:56:09.624Z",
-      "version": "e105b91f7eb529f1",
+      "updatedAt": "2026-12-25T18:14:49.028Z",
+      "version": "5eef1828db4142c6",
       "dateSource": "asset-update"
     },
     "damstraat-18-20": {
@@ -6682,8 +6682,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-80-86.lod2": {
-      "updatedAt": "2026-12-23T01:19:23.935Z",
-      "version": "5d3afc5357cdab92",
+      "updatedAt": "2026-12-25T18:14:49.464Z",
+      "version": "21d66f1109414c1a",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102": {
@@ -10007,13 +10007,13 @@
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30": {
-      "updatedAt": "2026-12-25T18:12:23.644Z",
-      "version": "baecc387f88729a2",
+      "updatedAt": "2026-12-23T03:36:56.496Z",
+      "version": "356189fba50c4223",
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30.lod1": {
-      "updatedAt": "2026-12-25T17:57:22.932Z",
-      "version": "1d34ec8698edb0ec",
+      "updatedAt": "2026-12-25T18:14:45.748Z",
+      "version": "aeb888558159e56a",
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30.lod2": {
@@ -13676,6 +13676,156 @@
       "version": "cad758d78bdf1dd2",
       "dateSource": "asset-update"
     },
+    "nieuwe-spiegelstraat-20-22": {
+      "updatedAt": "2026-12-25T18:16:47.440Z",
+      "version": "0e64487077dc4055",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-20-22.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.222Z",
+      "version": "b685cdf87355e984",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-20-22.lod2": {
+      "updatedAt": "2026-12-25T17:11:27.700Z",
+      "version": "d6e7e0d6ad93a1ad",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-23-35": {
+      "updatedAt": "2026-12-25T18:16:47.592Z",
+      "version": "a106c765437c49f4",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-23-35.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.362Z",
+      "version": "f2403c78b5a759c6",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-23-35.lod2": {
+      "updatedAt": "2026-12-25T17:11:27.792Z",
+      "version": "cb6ccd1e41046dbd",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-26-32": {
+      "updatedAt": "2026-12-25T18:16:47.712Z",
+      "version": "4f5b4b3d6c0f2ff3",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-26-32.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.498Z",
+      "version": "f24f27f7f383975c",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-26-32.lod2": {
+      "updatedAt": "2026-12-25T17:11:27.792Z",
+      "version": "80d47068b22f614a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-34-44": {
+      "updatedAt": "2026-12-25T18:16:47.812Z",
+      "version": "9cdaf63d109fd2e9",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-34-44.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.618Z",
+      "version": "bf5b12f1f6b237b4",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-34-44.lod2": {
+      "updatedAt": "2026-12-25T17:11:27.956Z",
+      "version": "70235031e1fd6e6b",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-37-45": {
+      "updatedAt": "2026-12-25T18:16:47.904Z",
+      "version": "e2db623897874087",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-37-45.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.730Z",
+      "version": "858c0456ad75dcea",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-37-45.lod2": {
+      "updatedAt": "2026-12-25T17:11:27.996Z",
+      "version": "5b9faa080652ad25",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-46-52": {
+      "updatedAt": "2026-12-25T18:16:47.972Z",
+      "version": "a25f2ed84ce28ed2",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-46-52.lod1": {
+      "updatedAt": "2026-12-25T18:16:25.000Z",
+      "version": "63ed0130f942b258",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-46-52.lod2": {
+      "updatedAt": "2026-12-25T18:16:25.000Z",
+      "version": "63ba6ea8e0aea39b",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-47-55": {
+      "updatedAt": "2026-12-25T18:16:48.068Z",
+      "version": "055ff6b09a40142a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-47-55.lod1": {
+      "updatedAt": "2026-12-25T17:11:28.028Z",
+      "version": "79a5742a99794c00",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-47-55.lod2": {
+      "updatedAt": "2026-12-25T17:11:28.028Z",
+      "version": "e7a089d91114eea8",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-54-58": {
+      "updatedAt": "2026-12-23T07:26:13.506Z",
+      "version": "440db6a10a9dc628",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-54-58.lod1": {
+      "updatedAt": "2026-12-23T07:26:42.974Z",
+      "version": "e9274a945654492d",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-54-58.lod2": {
+      "updatedAt": "2026-12-25T17:11:28.028Z",
+      "version": "1fc10742a49ed943",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-57-67": {
+      "updatedAt": "2026-12-25T18:16:48.248Z",
+      "version": "94db0eef5b8dba56",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-57-67.lod1": {
+      "updatedAt": "2026-12-23T07:26:43.094Z",
+      "version": "e8c66471e1ff0c51",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-57-67.lod2": {
+      "updatedAt": "2026-12-25T17:11:28.064Z",
+      "version": "a118c504a33fb4b1",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-70-74": {
+      "updatedAt": "2026-12-23T07:26:39.198Z",
+      "version": "09bc28a3eaab089a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-70-74.lod1": {
+      "updatedAt": "2026-12-23T07:26:43.206Z",
+      "version": "1413475272d7d93b",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-70-74.lod2": {
+      "updatedAt": "2026-12-23T07:26:49.246Z",
+      "version": "b4072fe4710cbade",
+      "dateSource": "asset-update"
+    },
     "nieuwe-waalse-kerk": {
       "updatedAt": "2026-12-17T23:05:42.054Z",
       "version": "9aabd93f40281ca5",
@@ -16317,13 +16467,13 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107.lod1": {
-      "updatedAt": "2026-12-25T17:57:30.788Z",
-      "version": "1219b954fa6fc806",
+      "updatedAt": "2026-12-25T18:14:46.528Z",
+      "version": "a71fc657e7afc6a3",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107.lod2": {
-      "updatedAt": "2026-12-25T17:59:11.876Z",
-      "version": "32b9644663d4cc34",
+      "updatedAt": "2026-12-25T18:14:48.408Z",
+      "version": "f8195f1e998f270c",
       "dateSource": "asset-update"
     },
     "prinseneiland-workshops": {
@@ -20437,13 +20587,13 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod1": {
-      "updatedAt": "2026-12-25T17:57:41.536Z",
-      "version": "11511ca5e96ea36f",
+      "updatedAt": "2026-12-25T18:14:46.820Z",
+      "version": "7dcb8e2e5b31b3a9",
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod2": {
-      "updatedAt": "2026-12-25T17:11:57.140Z",
-      "version": "4a3949f408fdb6e2",
+      "updatedAt": "2026-12-25T18:14:50.452Z",
+      "version": "bd8fde2fd282162e",
       "dateSource": "asset-update"
     },
     "vijzelgracht-12-18": {

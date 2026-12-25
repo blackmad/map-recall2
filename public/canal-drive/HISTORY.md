@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Nieuwe Spiegelstraat, both sides, house by house (2026-12-23)
+
+- **10 models, 38 buildings:** the odd side from the Keizersgracht to the Prinsengracht (23–67) and the even side at 20–58 and 70–74, with Keizersgracht 539–543
+  on the corner, because the register counts those three old fronts and number 22 as one building. Measured on straightened panoramas from the street,
+  heights checked against 3DBAG. A photo taken 5 m from a front can read up to 20 % short at the far end, so every row has its own scale.
+- **Live shops** (David's yes of 23 December 2026 for this street): every shop window of 1.8 m or more in these rows is open, with today's name over it.
+  Number 22 keeps plain windows: its gallery stands a metre above the pavement behind windows of 1.8 m with awnings.
+- **`nieuwe-spiegelstraat-kit.ts`:** what the rows share: window trims, the high white cornice, awnings, `oldNeck` (a neck gable under a straight cornice).
+  `hippedPrism` puts one hip over a corner house of any outline, `joinShells` joins it to the row; `doorLeaf` takes how far its fields stand out.
+- With `nieuwe-spiegelstraat-2-18` and `prinsengracht-791-807` (which holds 60–68) every house on the street now has a hand-made model.
+- **Left out:** rear walls are inferred; the hanging signs and the clock of 74 are not drawn.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end

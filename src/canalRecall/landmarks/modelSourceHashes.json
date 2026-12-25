@@ -1,5 +1,5 @@
 {
-  "toolchain": "a4d572dfca63643178ae70897dd7e54845d0a2d869eebb8274822c176e2ab017",
+  "toolchain": "e3a23691ca9efd323438dee360a429b3c89ad78b087c7535ee7f108d793c6b72",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -938,6 +938,16 @@
     "nieuwe-hoogstraat-4-8": "65145e0863a578d11b59f9859d413ef1e5d49a36ae515271e96a20d0e2b6f9a9",
     "nieuwe-kerk": "34c4887260a60544ae1d1cac892b16a980e5d4ed918c38731f6d2e04019277f8",
     "nieuwe-spiegelstraat-2-18": "9f16286a08350e7e15e0ce1c15735ebf89e54bb30724e7c7a71dbe8513b32e5e",
+    "nieuwe-spiegelstraat-20-22": "d8bfabffd2fb6130b0dbddc34d289f936ace85edce69bc436aacf8489634653f",
+    "nieuwe-spiegelstraat-23-35": "23f4bfa19293d028bd479d461582203ed993ab82aee21bc7de23a79b9c342d60",
+    "nieuwe-spiegelstraat-26-32": "01835d9c4b6575581433b4a19a3381279f3d331b7ab63176a600f1eb2216ad2f",
+    "nieuwe-spiegelstraat-34-44": "2abacc565320425c9c15c249cd81dd2193c80cee5cf933d27897274ecf4eb05a",
+    "nieuwe-spiegelstraat-37-45": "b283970b3e2e5fa19a70fb3ca641922ed6fef778e8d8773256c8b3df182fcee1",
+    "nieuwe-spiegelstraat-46-52": "1a8a66f8e0346d6f48f591262c52a2274944d874bf9dc812d4fa14364c412065",
+    "nieuwe-spiegelstraat-47-55": "b3d08d0b18d414a9d9563eaf865fc1c075b45dae70f57d370403b32b20266247",
+    "nieuwe-spiegelstraat-54-58": "25ca80fad715eebe622cbd0335161fc3acf30d408a6eb7c78f92779a553df223",
+    "nieuwe-spiegelstraat-57-67": "0bdfbc23fbb7fdf74d11fdb4bc775f71ee7b91d52317cbebbec7261915162282",
+    "nieuwe-spiegelstraat-70-74": "75d45e1998bee8ae44da1d71477fd10d2ab960e18fd4938d690f140fc21f352e",
     "nieuwe-waalse-kerk": "563ffc8356e1a50df5bafbe2e55da4194df09fde18a26160835760f3c9c05264",
     "nieuwen-amstel-churchill-oost": "89f3f2448352c0071ce05aa3b57db076fe96d4e9695ba30e9b28d210649494f7",
     "nieuwen-amstel-churchill-west": "2a27528d3102a910ead2eb7e7d01ff3053049d8a3954ad723fba54f1f4f02ed2",
