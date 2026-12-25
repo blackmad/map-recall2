@@ -250,8 +250,33 @@ function bends(z: readonly number[], from = 0, to = z.length - 1): number[] {
   return at < 0 ? [] : [...bends(z, from, at), at, ...bends(z, at, to)];
 }
 
+/** Per point of a shore the way inland (right of the line), as long as it takes for the two edges beside it to meet at 1 m. */
+function cornersInland(pts: readonly Vec2[]): Vec2[] {
+  const n = pts.length, closed = Math.hypot(pts[0][0] - pts[n - 1][0], pts[0][1] - pts[n - 1][1]) < 1e-6;
+  const normal = (i: number, step: 1 | -1): Vec2 | null => {
+    for (let k = i, left = n; left > 0; left--) {
+      const j = k + step;
+      if (j < 0 || j >= n) { if (!closed) return null; k = j < 0 ? n - 1 : 0; continue; }
+      const [p, q] = step > 0 ? [pts[k], pts[j]] : [pts[j], pts[k]], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len >= 1e-3) return [(q[1] - p[1]) / len, -(q[0] - p[0]) / len];
+      k = j;
+    }
+    return null;
+  };
+  return pts.map((_, i) => {
+    const before = normal(i, -1), after = normal(i, 1), one = after ?? before ?? [0, 0];
+    if (!before || !after) return one;
+    const x = before[0] + after[0], y = before[1] + after[1], len = Math.hypot(x, y), cos = len / 2;
+    return cos < MITRE_MIN_COS ? one : [x / len / cos, y / len / cos];
+  });
+}
+
 /** Where the coping asks what lies under it: along the shore (m) and across its width (a share of it). */
 const COPING_ALONG_M = [-0.25, 0, 0.25], COPING_ACROSS = [0.1, 0.5, 1];
+/** How far (m) the coping's inland edge goes down under a green that lies on it: the stone draws over what is level with it (gameGround.ts OFFSET), so a level one would show through the grass from some metres off. */
+const COPING_SUNK_M = 0.15;
+/** Two pieces of coping meet in one mitred corner up to this turn (the cosine of half of it). */
+const MITRE_MIN_COS = 0.6;
 /** How far under the street a wall ends where a street runs over it, m (`crossed`). */
 const UNDER_STREET_M = 0.03;
 /**
@@ -308,6 +333,8 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; z.push(baseAt(p, nx, ny, topAt(p, nx, ny))); }
       for (const k of bends(z)) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
     }
+    // Neighbouring pieces share their corners: each took its own inland direction, and a hairline of pavement showed at every bend.
+    const inland = pts.length > 1 ? cornersInland(pts) : [];
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
       if (len < 1e-3) continue;
@@ -320,7 +347,10 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
-      if (base && !under && !below && !ditch) { ta = baseAt(a, nx, ny, ta); tb = baseAt(b, nx, ny, tb); }
+      if (base && !under && !below && !ditch) {
+        const [ma, mb] = [inland[i], inland[i + 1]];
+        ta = baseAt(a, ma[0], ma[1], topAt(a, ma[0], ma[1])); tb = baseAt(b, mb[0], mb[1], topAt(b, mb[0], mb[1]));
+      }
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];
@@ -331,10 +361,12 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       // wall top that showed the clear colour through it (phones, DPR 1.5);
       // the cap covers that seam with real geometry, smooth at any zoom.
       if (capM > 0 && !under && !below) {
-        const ia: Vec2 = [a[0] + nx * capM, a[1] + ny * capM], ib: Vec2 = [b[0] + nx * capM, b[1] + ny * capM];
-        const lies = (p: Vec2) => Math.max(ground(p[0], p[1]), base && !ditch ? base(p[0] + nx * 0.02, p[1] + ny * 0.02) : -Infinity);
-        const gia = lies(ia), gib = lies(ib);
-        const za = Math.max(ta, gia) + 0.012, zb = Math.max(tb, gib) + 0.012;
+        const [ma, mb] = [inland[i], inland[i + 1]];
+        const ia: Vec2 = [a[0] + ma[0] * capM, a[1] + ma[1] * capM], ib: Vec2 = [b[0] + mb[0] * capM, b[1] + mb[1] * capM];
+        const lies = (p: Vec2, n: Vec2) => Math.max(ground(p[0], p[1]), base && !ditch ? base(p[0] + n[0] * 0.02, p[1] + n[1] * 0.02) : -Infinity);
+        const gia = lies(ia, ma), gib = lies(ib, mb);
+        const sunk = !!base && !ditch && [a, b].every((p, e) => COPING_ACROSS.every(o => { const m = e ? mb : ma; return base.green(p[0] + m[0] * capM * o, p[1] + m[1] * capM * o); }));
+        const za = sunk ? ta - COPING_SUNK_M : Math.max(ta, gia) + 0.012, zb = sunk ? tb - COPING_SUNK_M : Math.max(tb, gib) + 0.012;
         const c0 = vertex(m, a[0], a[1], ta + 0.012, cap), c1 = vertex(m, b[0], b[1], tb + 0.012, cap);
         const c2 = vertex(m, ib[0], ib[1], zb, cap), c3 = vertex(m, ia[0], ia[1], za, cap);
         // Facing up: land (and the cap) lies right of a→b, so a, b, ib, ia runs clockwise from above.

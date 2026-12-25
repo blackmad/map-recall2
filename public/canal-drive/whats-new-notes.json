@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The stone edge of a quay is whole",
+      "text": "Along the canals the pavement ran over the stone edge of the quay from a few metres away, in a jagged point that moved along with you, and thin cracks crossed the stone where the quay bends. The stone is now one straight band on every quay.",
+      "where": [
+        4.88392,
+        52.37535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-quay-stone-edge-before.jpg",
+          "alt": "A quay on the Prinsengracht: a sharp point of stone sticks into the paving and a crack crosses the edge",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.48,
+              0.09,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-quay-stone-edge-after.jpg",
+          "alt": "The same quay: the stone edge is one even band beside the paving",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
