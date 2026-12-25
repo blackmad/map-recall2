@@ -971,5 +971,9 @@
   "fasciaM": 0.22,
   "fromYear": 1934,
   "evidence": "28 rows of 1934-1942 end in a broad white slab with its soffit in view (photo list above); none of the 1920s rows does"
- }
+ },
+ "wallRange": [
+  0.42,
+  0.66
+ ]
 }

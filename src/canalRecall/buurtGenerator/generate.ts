@@ -150,6 +150,9 @@ export interface DistrictLibrary {
     chequer?: unknown;
     evidence: string }>;
   notDrawn: Array<{ component: string; what: string }>;
+  /** Bos en Lommer: the OKLab lightness a measured brick is held in. A read under it is a wall in deep shade (Bloys van
+   *  Treslongstraat 114190: #3d2e22 on an ordinary red-brown front); over 0.8 it is plaster and stands. Absent: as read. */
+  wallRange?: [number, number];
   /** Round 9: the per-row measurements (`districts/measured/<district>.json`, staged by scripts/buurt-generators/
    *  measure-walls.ts and measure-roofs.ts), under the row and street notes and over the family and district. */
   measured?: DistrictMeasured;
@@ -282,7 +285,12 @@ export function wallHexOf(lib: DistrictLibrary, fam: DistrictFamily | null, rowI
   if (own) return { hex: own.hex, evidence: `the row's own photo: ${own.evidence}` };
   const stated = lib.rowNotes?.[rowId]?.wallFamily;
   if (stated) return { hex: variedTone(stated.family, `${rowId}:${stated.family}`), family: stated.family, evidence: `the row's own photo states ${stated.family}: ${stated.evidence}` };
-  const warmed = (hex: string) => { const w = warmWall(hex); return w === hex ? { hex, note: '' } : { hex: w, note: ` (warmed from ${hex}: brick is never drawn grey)` }; };
+  const held = (hex: string) => {
+    const r = lib.wallRange; if (!r) return hex;
+    const n = parseInt(hex.slice(1), 16), [L, a, b] = oklab(n >> 16, (n >> 8) & 255, n & 255);
+    return L > 0.8 || (L >= r[0] && L <= r[1]) ? hex : labHex([Math.min(r[1], Math.max(r[0], L)), a, b]);
+  };
+  const warmed = (hex: string) => { const w = warmWall(held(hex)); return w === hex ? { hex, note: '' } : { hex: w, note: ` (warmed from ${hex}: brick is never drawn grey)` }; };
   const m = lib.measured?.walls?.[rowId];
   if (m) { const w = warmed(m.hex); return { hex: w.hex, evidence: `the row's panoramas: ${m.n} of ${m.of} reads agree (${m.dates} capture date${m.dates === 1 ? '' : 's'}; ${m.reads.map(r => `${r.pano} ${r.date} ${r.hex}`).join(', ')})${w.note}` }; }
   const street = streetWallOf(lib, rowId);
