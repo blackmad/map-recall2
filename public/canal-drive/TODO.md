@@ -23,7 +23,11 @@ On for desktop, off on touch devices: nobody has ridden with them on a real phon
 `?cityLife=1` (`=clutter`, `=birds`) draws free models by other makers (`src/canalRecall/cityLife/`): planters, watering cans, cats, gnomes
 and lifebuoys on houseboat decks and quays, blackboards at a third of the café terraces. Off until David has seen it. Re-run
 `npm run city-life:place` after any change to the houseboats' shapes, then `cityLife.test.ts`.
-- Left: the birds (Sketchfab needs David's sign-in), frame time on a phone, David's yes or no.
+Birds, in the same list: ducks and coots drift on the water, pigeons stand on squares, gulls on houseboat roofs and circling. An animated
+file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of 6,400 triangles, at most 37,000 (counted, not timed).
+- Left: frame time on a phone, David's yes or no. All ducks are drakes, and nothing flaps or walks.
+- A photo scan of Hildo Krop's "Hands of the Creator" on the Joep Langebrug (bridge 417), CC BY 4.0, is not in the game yet:
+  https://sketchfab.com/3d-models/c53918c8cf5e4055ab673d51ccd44e00
 
 ## Street life: one street first (Claude, lane street-realism)
 
