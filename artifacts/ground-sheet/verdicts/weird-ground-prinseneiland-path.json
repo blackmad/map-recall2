@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-prinseneiland-path",
+ "sheet": "weird-ground-20261225b",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2: raised paved strip crosses the grass and runs straight into the orange building's wall",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "ba68b80fbe9fbeaf5a03c7c9caaa07bac47155df",
+   "after": "734f84809627221263bd7296e0893eeefc875586"
+  }
+ ],
+ "answer": "weird-ground-20261225b"
+}

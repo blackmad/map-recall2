@@ -428,3 +428,29 @@ test('at a deck over dry land the ground is cut less fine: roads at its end, pav
   assert.ok(road.indices.length > 3, 'the road is cut');
   assert.equal(walk.indices.length, 3, 'the pavement is not');
 });
+
+// Ride note 365ab938, Prinseneiland (52.38516, 4.88652): the open map's street line ran 2.8 m beside the surveyed street, on
+// its pavement, and the line's own pavement came out past the survey as a second path into a workshop's wall.
+test('a street line that runs on the survey draws no guessed pavement beside it; a mapped one, or one off the survey, stays', () => {
+  const survey: Poly[] = [{ c: 'carriage', k: 'klinker', ring: [[1, -45], [5, -45], [5, 45], [1, 45]] }, { c: 'foot', k: 'paving', ring: [[-2, -45], [1, -45], [1, 45], [-2, 45]] }];
+  const paving = (polys: Poly[], tags = {}) => centroids(buildStreets(prepareWays([{ id: 1, tags: { highway: 'residential', ...tags }, g: [[0, -40], [0, 40]] }], p => ll(p as Vec2)) as LocalWay[], flat, { roads: { index: new RoadIndex([cellOf(polys)]), covered: new Set() } }).paving).length;
+  assert.equal(paving(survey), 0);
+  assert.ok(paving(survey, { sidewalk: 'both' }) > 0);
+  assert.ok(paving(survey.map(p => ({ ...p, ring: p.ring.map(([x, y]) => [x + 60, y] as Vec2) }))) > 0);
+});
+
+// Ride notes 76b10d46 and 8dcca1ef, the cycle bridge at the Eenhoornsluis (52.382463, 4.889924): the survey cuts it into
+// pieces, and the one wholly under the Haarlemmer Houttuinen was drawn on that road's deck, 3.6 m up.
+test('a piece of a low bridge wholly under a high one takes the level of the path it is part of', () => {
+  const path: Poly[] = [{ c: 'cycle', k: 'cycle', h: 1, ring: [[0, 0], [3, 0], [3, 30], [0, 30]] }, { c: 'cycle', k: 'cycle', h: 1, ring: [[0, 30], [3, 30], [3, 36], [0, 36]] }];
+  const heights = (polys: Poly[]) => {
+    const cell = cellOf(polys);
+    // The high deck lies over everything past y = 29: only a polygon that also runs out from under it tells it is not on it.
+    const deckHeightFor = (at: readonly number[]) => (Math.min(...at.filter((_, i) => i % 2)) < 20 ? flat : null);
+    const { layers } = buildRoadSurfaces(cell, new RoadIndex([cell]), { ...input, deckWeight: () => 1, deckHeight: (_x: number, y: number) => (y > 29 ? 4 : 0), deckHeightFor });
+    return centroids(layers.cycle!).filter(c => c[1] > 31).map(c => c[2]);
+  };
+  assert.ok(heights(path).length > 0 && heights(path).every(z => z < 0.5));
+  assert.ok(heights([path[1]]).every(z => z > 3.5), 'alone it lies on the deck above');
+  assert.ok(heights([path[0], { ...path[1], c: 'foot', k: 'paving' }, { ...path[1], ring: path[1].ring.map(([x, y]) => [x + 10, y] as Vec2) }]).every(z => z > 3.5), 'another path beside it says nothing');
+});

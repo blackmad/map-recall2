@@ -1,5 +1,44 @@
 # Canal Recall — what is built
 
+## Railway strips over the water, and pavements that were only guessed (2026-12-25)
+
+David's ride notes 74f82954 ("what's this hanging in air?"), 96773f34, b5131096, 76b10d46 and 365ab938. No new kind of ground patch: three things are no longer drawn.
+
+- **Railway strips.** The city survey files the margins of a railway bridge as bare paved ground on level 1 or higher. The railway drawing has the whole deck
+  already, so the strips lay at street level, 3 to 7 m under their own tracks: over the water at the Westerdokskade and behind the arches of Tussen de Bogen,
+  and as a ledge half-way up those arches. 428 pieces, 4 ha, in 49 squares, are out of roads-v1 (`build:rail-strips`, list `rail-strips.json`). Run it after a
+  road rebuild, before `build:flush-verges`; `check:rail-strips` fails when one is back. The rule: a `square` on level 1+, within 5 m of a track that is no tram,
+  drawn below 2 m and 3 m or more under the deck. Two pieces between the spans of the Westerdokskade were found by eye.
+- **The cycle bridge at the Eenhoornsluis** (52.382463, 4.889924): the survey cuts it into pieces, and the one wholly under the Haarlemmer Houttuinen lay on that
+  road's deck, 3.6 m up. `foreignDecks` needs a corner outside the high deck; such a piece now asks it together with the pieces it shares an edge with
+  (`deckMates`, roadSurfaces.ts). Two pieces change, both here: 256 squares with bridge paths were built to count them.
+- **Guessed pavements.** A street without a sidewalk tag gets a pavement by its class. On Prinseneiland (52.38516, 4.88652) the open map's line runs 2.8 m beside
+  the surveyed street, so the guess came out as a second path into a workshop's wall. A guess now yields wherever the line itself lies on the survey, which has
+  the pavement the street really has. In 59 of the 291 squares 106 streets lose one, 1.5 ha. Tagged pavements stay.
+- **Rounder triangles under railway bridges too.** With the strips gone, the streets under the railway bridges are whole again, and seven of the 209 bridge
+  records went over their edge ceiling on needles: earcut cuts a long street into a fan of them, and the drape only splits a needle along its length. The rule
+  for streets under canal bridges (`flipThin.ts`) now also holds within 12 m of a railway bridge (`underRail`, `nearRailBridge`). It has looser limits
+  (`RAIL_FLIPS`), because such a street dips. A second round turns what leaves fewer needles: in a narrow strip the rounder pair can be the worse one. Not citywide: that put four
+  of nine squares 6 to 13 m² over their count of steep or crossing paving.
+
+## Slits between lawns, tooth-edged paths, and bridges in the wrong bricks (2026-12-25)
+
+David on two What's New pictures: "still weird ground, needs a lane" (Rietzangerweg) and "is the path really this ragged?" (Funenpark);
+the bridge turned up at the notes of the Haarlemmer Houttuinen ("why still look bad").
+
+- **Slits:** verges, open ground and OSM greens come from different maps, so two lawns that touch in the city lie 3 to 80 cm apart in the drawing. Main had
+  closed the sky in that slit with faces, which left a ditch 20 cm deep through the lawn. `greenCracks.ts` gives each side a strip to the middle, at the mean
+  height. About 360 km of such slits in the city, 58,000 m² (estimated from 29 random squares of 291). Paths, kerbs and water in between stay. `?greenCracks=0`.
+  What lies in the slit is measured from the strip, not from the lower side: on a slope the first version closed only half of it.
+- **The Funenpark path is really that ragged.** It is laid in five-sided concrete tiles of 0.63 m² in three greys, level with the grass, and its edge is the
+  edge of the tiles (panorama TMX7316010203-001908_pano_0000_003258). Our square tiles and a 14 cm rim made the true outline look torn. `pentagonScan.ts`
+  draws the pattern (eight positions on a lattice of 2.42 m; computed, no download); `scripts/street-life/lay-pentagons.ts` lays it on the park's 30 paths:
+  run it after any build of paving-v1. Of 131,449 footpaths in the city 254 have a toothed outline; the 74 that lie in grass away from a street are
+  now level with it (`toothed` in `roadVerges.ts`).
+- **A bridge took the bricks of the street below.** Paving looks were found by position alone, so a bridge over a parking bay with known bricks was drawn in those.
+  `crossingLevel` (paving/applyLooks.ts) reads off the triangles which of the two lies above. At least 7,300 m² of street at 99 spots, counted in the 54 squares measured, the likeliest among them.
+- **Left:** at Tussen de Bogen the pavement beside the ramp is still a heap where a wall stands (TODO).
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door

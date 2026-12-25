@@ -26,7 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
-import { flipThin } from './flipThin.js';
+import { flipThin, RAIL_FLIPS } from './flipThin.js';
 import { darkLanePieces, type DarkLane } from './darkLanes.js';
 import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
@@ -230,6 +230,16 @@ export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75, DRAPE_CALM_EDGE_M = 
 export const DRAPE_CALM_WALK_EDGE_M = 8;
 /** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
 export const KERB_MISS_STEP_M = 0.5;
+
+const ALONG_M = 4;
+/** Does any triangle edge pass a place where `at` holds (tried every ALONG_M)? */
+function alongEdges(xy: ArrayLike<number>, tris: ArrayLike<number>, at: (x: number, y: number) => boolean): boolean {
+  for (let t = 0; t < tris.length; t++) {
+    const a = tris[t] * 2, b = tris[t % 3 === 2 ? t - 2 : t + 1] * 2, n = Math.max(1, Math.ceil(Math.hypot(xy[b] - xy[a], xy[b + 1] - xy[a + 1]) / ALONG_M));
+    for (let k = 0; k < n; k++) if (at(xy[a] + ((xy[b] - xy[a]) * k) / n, xy[a + 1] + ((xy[b + 1] - xy[a + 1]) * k) / n)) return true;
+  }
+  return false;
+}
 
 /**
  * Earcut triangles draped where the relief needs it: a triangle is split at its longest edge while that edge is
@@ -728,6 +738,8 @@ const COVER_EDGE_REACH_M = 0.5;
 export interface RoadBuildInput {
   /** Where a ground triangle is split for DRAPE_MISS_M only down to DRAPE_CALM_EDGE_M, and a kerb not at all: the road at the ends of decks over dry land; a pavement or a square down to DRAPE_CALM_WALK_EDGE_M (wayDecks.ts calmZones). */
   calm?: CalmZones;
+  /** Under or beside a railway's bridge: the ground there gets rounder triangles too (flipThin.ts). */
+  underRail?: (x: number, y: number) => boolean;
   /** false: nothing is split for DRAPE_MISS_M (groundFixes.ts `drapeMiss`). */
   drapeMiss?: boolean;
   /** The land surface the h = 0 polygons drape on (groundCell `onLand`). */
@@ -905,9 +917,34 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const ownDeck = (k: number): HeightFn | null => {
     if (!input.deckHeightFor || index.records[k].h < 1) return null;
     let f = ownDecks.get(k);
-    if (f === undefined) { const { flat, tris } = index.flatOf(k), own = input.deckHeightFor(flat, tris); ownDecks.set(k, f = own && memoHeight(own)); }
+    if (f === undefined) {
+      const { flat, tris } = index.flatOf(k);
+      let own = input.deckHeightFor(flat, tris);
+      // The survey cuts one path over a bridge into pieces. A piece that lies wholly under a higher bridge shows no jump of
+      // its own, the path it is part of does (the Eenhoornsluis cycle bridge, 52.382463, 4.889924: 7 m of it lay on the
+      // Haarlemmer Houttuinen above, notes 76b10d46 and 8dcca1ef).
+      const mates = own ? [] : deckMates(k);
+      if (mates.length) {
+        const all = [...flat], at = [...tris];
+        for (const j of mates) { const m = index.flatOf(j), base = all.length / 2; for (const v of m.flat) all.push(v); for (const t of m.tris) at.push(t + base); }
+        own = input.deckHeightFor(all, at);
+      }
+      ownDecks.set(k, f = own && memoHeight(own));
+    }
     return f;
   };
+  /** The deck polygons of the same class and level that share an edge (two corners) with this one. */
+  let deckCorners: Map<string, number[]> | null = null;
+  const cornerKey = (p: Vec2) => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+  function deckMates(k: number): number[] {
+    if (!deckCorners) {
+      deckCorners = new Map();
+      for (let j = 0; j < index.records.length; j++) if (index.records[j].h >= 1) for (const p of index.ringsOf(j)[0] ?? []) { const key = cornerKey(p), list = deckCorners.get(key); if (!list) deckCorners.set(key, [j]); else if (!list.includes(j)) list.push(j); }
+    }
+    const rec = index.records[k], shared = new Map<number, number>();
+    for (const p of index.ringsOf(k)[0] ?? []) for (const j of deckCorners.get(cornerKey(p)) ?? []) if (j !== k && index.records[j].h === rec.h && index.drawClass(j) === index.drawClass(k)) shared.set(j, (shared.get(j) ?? 0) + 1);
+    return [...shared].filter(([, n]) => n >= 2).map(([j]) => j).sort((a, b) => a - b);
+  }
   /** A bridge kerb's: its polygons' own deck where every deck polygon beside it has one. */
   const ownDeckAt = (x: number, y: number): HeightFn | null => {
     if (!input.deckHeightFor) return null;
@@ -1098,8 +1135,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const flush = rec.f === 1 && !isLow(cls), lift = surfaceLift(cls, flush);
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
-    // The street under a canal bridge and the ground beside it (rounderNear).
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
+    // The street under a canal bridge (rounderNear) or a railway's (underRail) and the ground beside it.
+    const byCanal = rec.h === 0 && atBridge(flat), byRail = rec.h === 0 && !far && !byCanal && !!input.underRail && alongEdges(flat, tris, input.underRail);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (byCanal ? flipThin(c, q, height) : byRail ? flipThin(c, q, height, RAIL_FLIPS) : q);
     const walked = cls === 'foot' || cls === 'pedestrian', calmHere = walked ? input.calm?.walk : cls === 'square' ? input.calm?.square : input.calm?.road;
     const calmEdge = walked || cls === 'square' ? DRAPE_CALM_WALK_EDGE_M : DRAPE_CALM_EDGE_M;
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).

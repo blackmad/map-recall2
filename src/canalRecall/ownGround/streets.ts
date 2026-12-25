@@ -491,9 +491,10 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
       // rijbaan for the rest fails the 80 % coverWays rule) keeps its band only off the survey: inside it the polygons
       // of any class are the surface (lane roads-lanes 2026-10-23, R2: a red band kept over the rijbaan drew a second
       // cycle lane across De Clercqstraat's east arm, 133 m² of band and 98 m² of red pieces the photo shows grey).
-      if (bgt) { const cc = coverCuts(w, band, bgt.index); if (cc.length) { clipped.bandStations += cc.length; cuts = [...cuts, ...cc]; } }
+      let scraps = false;
+      if (bgt) { const cc = coverCuts(w, band, bgt.index); if (cc.length) { scraps = guessedPavement(w, band); clipped.bandStations += cc.length; cuts = [...cuts, ...cc]; } }
       out.stats.trims += cuts.length;
-      const pieces = cuts.length ? cutIntervals(w.points, cuts).filter(pc => carriage || keepPathPiece(w, pc)) : [w.points];
+      const pieces = cuts.length ? cutIntervals(w.points, cuts).filter(pc => (carriage || keepPathPiece(w, pc)) && !(scraps && stations(pc)[pc.length - 1] < SCRAP_M)) : [w.points];
       const from = m.indices.length;
       if (band.raised > 0) {
         const top = LIFT.raisedBase + band.raised;
@@ -738,16 +739,25 @@ function chop(pts: readonly Vec2[], len: number): Vec2[][] {
   return cutIntervals(pts, cuts);
 }
 
+/** A pavement no tag speaks of: a street of its class usually has one. */
+const guessedPavement = (w: LocalWay, band: Band) => band.kind === 'sidewalk' && band.offset !== 0 && (w.section.source.sidewalkSides ?? w.section.source.sidewalk) === 'prior';
+/** What the survey leaves of a guessed pavement is dropped when it is shorter than this, metres: loose tiles. */
+const SCRAP_M = 2;
+
 /**
  * roads-v1: station intervals (1 m) of a band of a way the polygons cover only in part, where a polygon of any class
  * lies under the band (dropOnSurvey then takes the triangles still reaching over a polygon): the survey is the surface there (R2, 2026-10-23: before, a red band yielded only to
  * a polygon of its own kind and lay over the rijbaan as a second lane).
  */
 function coverCuts(w: LocalWay, band: Band, index: RoadIndex): [number, number][] {
-  const st = stations(w.points), total = st[st.length - 1], bridge = isBridgeWay(w), cuts: [number, number][] = [];
+  const st = stations(w.points), total = st[st.length - 1], bridge = isBridgeWay(w), guessed = guessedPavement(w, band), cuts: [number, number][] = [];
   for (let s = 0; s <= total; s += 1) {
     const t = Math.min(s, total), p = pointAt(w.points, st, t), q = pointAt(w.points, st, Math.min(total, t + 0.5)), r = pointAt(w.points, st, Math.max(0, t - 0.5));
     const nl = leftOf(dirOf(r, q));
+    // A guessed pavement (no sidewalk tag) of a street whose own axis lies on the survey here: the survey has the street and
+    // the pavement it really has, so the guess only adds a second one beside it (Prinseneiland, 52.38516, 4.88652, note
+    // 365ab938: the line runs 2.8 m beside the street and its pavement came out as a path into a workshop's wall).
+    if (guessed && index.classAt(p[0], p[1], bridge) !== null) { cuts.push([s - 0.5, s + 0.5]); continue; }
     // The axis and the lines a sixth and a third of the width either side: a band whose axis runs in a survey gap
     // beside a polygon (De Clercqstraat's east arm, between the tram rijbaan and the fietspad) is not drawn half over it.
     if ([0, 1 / 6, -1 / 6, 1 / 3, -1 / 3].some(k => index.classAt(p[0] + nl[0] * (band.offset + k * band.width), p[1] + nl[1] * (band.offset + k * band.width), bridge) !== null)) cuts.push([s - 0.5, s + 0.5]);

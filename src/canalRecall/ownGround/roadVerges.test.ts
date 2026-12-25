@@ -4,7 +4,7 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { toLocal } from './gameFrame.js';
 import type { EncodedLine, RoadCell, RoadClass, RoadSurface } from './roadCells.js';
-import { flushVerges } from './roadVerges.js';
+import { flushVerges, toothed } from './roadVerges.js';
 import { ROAD_LIFT, surfaceLift } from './roadSurfaces.js';
 
 const CELLS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL_M = 1000;
@@ -86,4 +86,16 @@ test('the published dykes have no kerb in the grass; a street with footways keep
   assert.equal(kerbNear(5.007675, 52.382787, 25), 0, 'Uitdammerdijk');
   assert.equal(kerbNear(4.941023, 52.410523, 25), 0, 'Buikslotermeerdijk');
   assert.ok(kerbNear(5.003402, 52.349415, 25) > 50, 'Jan Vrijmanstraat');
+});
+
+test('a path whose edge is toothed by its tiles lies level in the grass; a plain path and one along a street keep their kerb', () => {
+  /** Along x, 20 m, its two long sides toothed by tiles of half a metre. */
+  const teeth = (y: number): [number, number][] => [...Array.from({ length: 41 }, (_, i): [number, number] => [i * 5, y + (i % 2 ? 3 : 0)]), ...Array.from({ length: 41 }, (_, i): [number, number] => [200 - i * 5, y + 30 + (i % 2 ? 3 : 0)])];
+  const path = (pts: [number, number][]): RoadSurface => ({ k: 'paving', c: 'foot', h: 0, r: [line(pts)] });
+  assert.ok(toothed([teeth(0)])); assert.ok(!toothed([[[0, 0], [400, 0], [400, 30], [0, 30]]]));
+  const { cells: [c], stats } = flushVerges([cell('0_0', [path(teeth(0)), box('foot', 0, 40, 40, 43)], [])]);
+  assert.deepEqual(c.surfaces.map(s => s.f), [1, undefined]); assert.equal(stats.toothedPaths, 1);
+  // A street along its smooth end side: the same path keeps its kerb.
+  const street = box('carriage', -10, 0, 0, 3), touching = flushVerges([cell('0_0', [path(teeth(0)), street], [])]);
+  assert.equal(touching.stats.toothedPaths, 0);
 });

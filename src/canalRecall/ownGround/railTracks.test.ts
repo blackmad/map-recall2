@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import './railBridge.test.ts';
 import './railSpans.test.ts';
 import '../railInfraBuildings.test.ts';
-import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, MIN_SLAB_DEPTH_M, PLATFORM_HEIGHT_M, platformMeshes, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, SLAB_CLEAR_TARGET_M, tightSoffit, yardReach, type RailPlatform, type RailWay } from './railTracks.ts';
+import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, MIN_SLAB_DEPTH_M, nearRailBridge, PLATFORM_HEIGHT_M, platformMeshes, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, SLAB_CLEAR_TARGET_M, tightSoffit, yardReach, type RailPlatform, type RailWay } from './railTracks.ts';
 
 const track = (y: number, extra: Partial<RailWay> = {}): RailWay => ({ kind: 'rail', bridge: false, service: false, points: [[0, y], [60, y]], ...extra });
 const topAt = (m: { positions: number[] }, x: number, y: number, tol = 0.3) => {
@@ -302,4 +302,10 @@ test('a tram bridge on a paved street deck draws its rails on that deck, without
   // No street deck, or one at another level (a tram viaduct over a street's bridge): the tram's own deck stays.
   assert.ok(none.slab.indices.length > 0);
   assert.deepEqual(high.slab, none.slab);
+});
+
+test('nearRailBridge: beside a railway bridge, not beside a track on the ground or a tram bridge', () => {
+  const near = nearRailBridge([track(0, { bridge: true }), track(200), track(400, { bridge: true, kind: 'tram' })], 12)!;
+  assert.deepEqual([[30, 11], [30, 13], [70, 0], [73, 0], [30, 200], [30, 400]].map(([x, y]) => near(x, y)), [true, false, true, false, false, false]);
+  assert.equal(nearRailBridge([track(0)], 12), undefined);
 });
