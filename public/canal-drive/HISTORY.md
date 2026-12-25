@@ -16,7 +16,7 @@ continuous". Each fault had its own cause, and each cause is fixed for every bri
 - **Pale sheets across the arches.** The land under a deck was cut only where the map draws water, and the map stops its water at a bridge
   (`underBridgeWater.ts cutLandUnderBridges`).
 - **Railings and edges in stairs.** The deck's width came from walks in half-metre steps. `deckLine.ts` finds the survey's edge itself and lays the
-  stations on straight lines through it.
+  stations on straight lines through it. Bridges over water only: a dry viaduct's streets are fitted to the walk's width, and paving showed through its wider top.
 - **Gaps between quay and bridge.** The quays come from the map's shoreline, the bridge from the height survey, and neither knew of the other. The kit now
   reports where its faces stand in the water (`KitInfo.feet`), and `bridgeFeet.ts` runs the quay on to them, opens the water to the arches' own width,
   and closes shorelines that break off beside a bridge. It works across the borders of the city's squares (`CellInput.decksAround`).
