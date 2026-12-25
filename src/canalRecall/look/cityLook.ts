@@ -63,11 +63,12 @@ import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
-import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
+import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { CLEAR_WINDOWS } from './clearWindows.js';
 import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
+import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -1068,7 +1069,8 @@ export type CityLookUniforms = {
   /** The window grid's box and frame (cityGridUniforms); a grid material's own override these. */
   cityGridBox: { value: number[] };
   cityGridFrame: { value: number[] };
-};
+  /** The pictures in the living rooms (homeArt.ts), one sheet for every material of the page. */
+} & HomeArtUniforms;
 
 let brickScanShared: any;
 /** The page's one scanned brick, or null with the flag off (nothing is fetched). */
@@ -1104,6 +1106,8 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     letterMasks: init.letterMasks ?? { value: null },
     brickScan: init.brickScan ?? { value: brickScanTexture(THREE) },
     letterMap: init.letterMap ?? { value: [-1, 0, 0, 0] },
+    // Touch devices draw painted windows and so no rooms: they don't fetch the sheet.
+    ...homeArtUniforms(THREE, HOME_ROOMS && windowSdfEnabled(!!(globalThis as any).matchMedia?.('(pointer: coarse)').matches)),
     ...cityGridUniforms(),
     ...windowSdfBandUniforms(),
     ...(init.windowSdfBand ? { windowSdfBand: init.windowSdfBand } : {}),
