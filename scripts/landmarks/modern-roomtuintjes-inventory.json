@@ -1,0 +1,260 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-roomtuintjes",
+ "pand": "0363100012067912",
+ "brief": "scripts/landmarks/modern-roomtuintjes-brief.md",
+ "signature": [
+  "pale-loggias",
+  "deep-eaves",
+  "french-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 69,
+   "centre": [
+    4.9298625,
+    52.3656285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002138_pano_0000_004153",
+   "capturedAt": "2021-05-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "pale-loggias",
+     "kind": "other",
+     "where": "recessed balconies with cream fronts",
+     "approxSizeM": [
+      7.4,
+      10.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "deep-eaves",
+     "kind": "other",
+     "where": "deep cream eaves under slate roofs",
+     "approxSizeM": [
+      77,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "closed bodies"
+    },
+    {
+     "id": "french-windows",
+     "kind": "other",
+     "where": "French windows with white rails",
+     "approxSizeM": [
+      1.1,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-274",
+   "bearing": 274,
+   "lengthM": 18.1,
+   "centre": [
+    4.930359,
+    52.365526
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002138_pano_0000_004148",
+   "capturedAt": "2021-05-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-274",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 15.6,
+   "centre": [
+    4.930468,
+    52.36565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01076",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 15.5,
+   "centre": [
+    4.930549,
+    52.3655065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002138_pano_0000_004178",
+   "capturedAt": "2021-05-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-94",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-341",
+   "bearing": 341,
+   "lengthM": 7.8,
+   "centre": [
+    4.929219,
+    52.3657545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01113",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-4",
+   "bearing": 4,
+   "lengthM": 7.8,
+   "centre": [
+    4.929425,
+    52.365772
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01117",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-4",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-4",
+   "bearing": 4,
+   "lengthM": 6.6,
+   "centre": [
+    4.9305085,
+    52.365578
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01071",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-4",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-353",
+   "bearing": 353,
+   "lengthM": 6,
+   "centre": [
+    4.9293225,
+    52.3657585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_01115",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-353",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002138_pano_0000_004153",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

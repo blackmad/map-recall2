@@ -1,0 +1,32 @@
+{
+ "id": "plein-willemspoort",
+ "name": "Centre: brick block of 2012 with scattered white window frames",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2012,
+ "surveyedSource": "BAG pand 0363100012237434 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012237434 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6e605b",
+  "stone": "#d9d8d3",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5254",
+  "sandstone": "#8e7460",
+  "blue": "#50606b"
+ },
+ "attribution": {
+  "title": "Centre: brick block of 2012 with scattered white window frames",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

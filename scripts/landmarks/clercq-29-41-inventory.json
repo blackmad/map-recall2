@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-29-41",
+ "pand": "0363100012166685",
+ "brief": "scripts/landmarks/clercq-odd-builder.ts",
+ "signature": [
+  "street-gables",
+  "stone-window-blocks",
+  "iron-balconies",
+  "side-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 340,
+   "lengthM": 36.6,
+   "centre": [
+    4.8713331,
+    52.371047
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00438",
+   "capturedAt": "2025-07-03T08:54:01Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gables with an arched attic window",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00438",
+     "plan": "modelled",
+     "how": "pieces.ts gable and archedLight"
+    },
+    {
+     "id": "stone-window-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the corners of the brick window heads",
+     "approxSizeM": [
+      1.3,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00438",
+     "plan": "modelled",
+     "how": "pieces.ts sashWindow and the heads of the builder"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "pale stone and iron balconies",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00438",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00438",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  },
+  {
+   "tag": "w02-side",
+   "bearing": 105,
+   "lengthM": 7.4,
+   "centre": [
+    4.871616,
+    52.3710537
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00590",
+   "capturedAt": "2025-07-31T11:08:09Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-gable",
+     "kind": "other",
+     "where": "pointed gable on the side street",
+     "approxSizeM": [
+      4.4,
+      4.2
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00590",
+     "plan": "modelled",
+     "how": "pieces.ts gable"
+    }
+   ]
+  }
+ ]
+}

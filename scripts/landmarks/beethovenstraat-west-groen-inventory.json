@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-west-groen",
+ "pand": "0363100012120734",
+ "brief": "scripts/landmarks/beethovenstraat-west-groen-brief.md",
+ "signature": [
+  "round-balconies",
+  "white-frames",
+  "stair-windows",
+  "eave",
+  "deck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 54.9,
+   "centre": [
+    4.8758495,
+    52.343315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00586",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      54.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 48.3,
+   "centre": [
+    4.875805,
+    52.3434455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00695",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "green half-round balconies",
+     "approxSizeM": [
+      2.7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "white-frames",
+     "kind": "other",
+     "where": "white posts and head round every stack of balconies",
+     "approxSizeM": [
+      3.1,
+      11.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "slabs"
+    },
+    {
+     "id": "stair-windows",
+     "kind": "other",
+     "where": "stair windows half a floor up",
+     "approxSizeM": [
+      1.1,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "openings"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "flat roof standing far out",
+     "approxSizeM": [
+      45,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "slabs"
+    },
+    {
+     "id": "deck",
+     "kind": "other",
+     "where": "low deck of garages along the garden",
+     "approxSizeM": [
+      55,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "separate low block"
+    }
+   ]
+  },
+  {
+   "tag": "w03-87",
+   "bearing": 87,
+   "lengthM": 14.4,
+   "centre": [
+    4.876302,
+    52.3434105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00830",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 9.4,
+   "centre": [
+    4.8762265,
+    52.3434725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00689",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-357",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00695",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-267",
+   "bearing": 267,
+   "lengthM": 9.3,
+   "centre": [
+    4.8754555,
+    52.3433905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-267",
+   "bearing": 267,
+   "lengthM": 5.2,
+   "centre": [
+    4.8754445,
+    52.3433255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

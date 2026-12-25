@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1975",
+ "pand": "0363100012119910",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1975-brief.md",
+ "signature": [
+  "balcony-stacks",
+  "shops",
+  "blue-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-244",
+   "bearing": 244,
+   "lengthM": 40.7,
+   "centre": [
+    4.8803705,
+    52.388423
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00724",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stacks",
+     "kind": "other",
+     "where": "wide balconies with bar rails before sunken glass",
+     "approxSizeM": [
+      8,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00724",
+     "how": "balcony() before deep openings"
+    },
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "shop fronts below the flats",
+     "approxSizeM": [
+      5.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00724",
+     "how": "openings with shop glass"
+    },
+    {
+     "id": "blue-doors",
+     "kind": "other",
+     "where": "blue doors between shops and storerooms",
+     "approxSizeM": [
+      1.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_05_45_16_00724",
+     "how": "openings with a coloured back"
+    }
+   ]
+  },
+  {
+   "tag": "w02-64",
+   "bearing": 64,
+   "lengthM": 40.7,
+   "centre": [
+    4.880545,
+    52.388475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

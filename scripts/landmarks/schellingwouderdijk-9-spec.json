@@ -1,0 +1,30 @@
+{
+ "id": "schellingwouderdijk-9",
+ "name": "Schellingwouderdijk: two brown-tiled pairs of 1988",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012085397 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012085397, 0363100012075900, 0363100012092762, 0363100012061618 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d685a",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#6d5143",
+  "greyBrick": "#6c6f6e"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: two brown-tiled pairs of 1988",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Four BAG panden in two pairs (footprints file; panoramas of 2016 to 2025)."
+}

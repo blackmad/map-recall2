@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-dapper-1997",
+ "pand": "0363100012118584",
+ "brief": "scripts/landmarks/modern-dapper-1997-brief.md",
+ "signature": [
+  "gallery",
+  "outside-stair",
+  "glass-bay",
+  "top-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-31",
+   "bearing": 31,
+   "lengthM": 32.8,
+   "centre": [
+    4.9268265,
+    52.365565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_12-26-58_00973",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "gallery",
+     "kind": "other",
+     "where": "deep green gallery with purple and yellow doors",
+     "approxSizeM": [
+      17.8,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "box set back with openings"
+    },
+    {
+     "id": "outside-stair",
+     "kind": "other",
+     "where": "stair wall with a white edge up to the gallery",
+     "approxSizeM": [
+      6,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "extrude()"
+    },
+    {
+     "id": "glass-bay",
+     "kind": "other",
+     "where": "white glass bay over four floors on the Dappermarkt",
+     "approxSizeM": [
+      3.15,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "closed box with openings"
+    },
+    {
+     "id": "top-floor",
+     "kind": "other",
+     "where": "top floor that bridges the gallery",
+     "approxSizeM": [
+      14.5,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "tier() with openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-211",
+   "bearing": 211,
+   "lengthM": 22,
+   "centre": [
+    4.9268035,
+    52.3654415
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001674_pano_0000_003701",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-211",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      22,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-319",
+   "bearing": 319,
+   "lengthM": 15.5,
+   "centre": [
+    4.926535,
+    52.3655945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00750",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-319",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_12-26-58_00973",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-139",
+   "bearing": 139,
+   "lengthM": 9.3,
+   "centre": [
+    4.926615,
+    52.3654935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

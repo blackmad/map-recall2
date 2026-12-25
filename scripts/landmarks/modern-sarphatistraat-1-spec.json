@@ -1,0 +1,33 @@
+{
+ "id": "modern-sarphatistraat-1",
+ "name": "Oost and Centre: bank office of 1974 with a bronze grid hung before its glass between dark columns",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1974,
+ "surveyedSource": "BAG pand 0363100012165431 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012165431 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4a4745",
+  "sandstone": "#8a7460",
+  "ochre": "#b8a587",
+  "concrete": "#a3a099"
+ },
+ "attribution": {
+  "title": "Oost and Centre: bank office of 1974 with a bronze grid hung before its glass between dark columns",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

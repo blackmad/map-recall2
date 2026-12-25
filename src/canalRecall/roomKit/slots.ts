@@ -17,16 +17,7 @@ export type RoomSlot = {
   /** The shop's door: its leaf's distance behind the front, and the slant of the building's walls beside it (fit.ts). */ door?: { recess: number; tl: number; tr: number };
 };
 
-type G = { __canalRecallRoomKit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-/**
- * Off by default since 2026-12-25: on David's Mac 12 of 16 rides through the centre with these rooms crashed the page (out of
- * JavaScript memory, where logged) and 0 of 6 with the triangle rooms of before (HISTORY). `?roomKit=1` (ROOM_KIT=1) turns them on, `?roomKit=all` too.
- */
-export function roomKitOn(): boolean {
-  const g = globalThis as G;
-  if (typeof g.__canalRecallRoomKit === 'boolean') return g.__canalRecallRoomKit;
-  return /[?&]roomKit=(1|all)\b/.test(g.location?.search ?? '') || g.process?.env?.ROOM_KIT === '1';
-}
+type G = { location?: { search?: string } };
 /**
  * `?roomKit=all` (measuring, scripts/room-kit/cost.mjs): every shop takes one of the kit's trades, whatever it sells, and no
  * rooms chunk is built: the load and the drawing of a city whose trades are all in the kit, before they are made.

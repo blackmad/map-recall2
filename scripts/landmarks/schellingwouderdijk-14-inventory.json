@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-14",
+ "pand": "0363100012073871",
+ "brief": "scripts/landmarks/schellingwouderdijk-14-brief.md",
+ "signature": [
+  "fretted-boards",
+  "flared-dormers",
+  "white-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-311",
+   "bearing": 311,
+   "lengthM": 12,
+   "centre": [
+    4.9638805,
+    52.383599
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00106",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-311",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00101",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-220",
+   "bearing": 220,
+   "lengthM": 6.2,
+   "centre": [
+    4.963858,
+    52.38354
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00101",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "fretted-boards",
+     "kind": "other",
+     "where": "white gable with fretted boards and a tall finial",
+     "approxSizeM": [
+      6,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00101",
+     "how": "steep(), deep() and small extrudes"
+    },
+    {
+     "id": "flared-dormers",
+     "kind": "other",
+     "where": "wide dormers under flared dark roofs",
+     "approxSizeM": [
+      4.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00101",
+     "how": "dormers and two prisms"
+    },
+    {
+     "id": "white-cornice",
+     "kind": "other",
+     "where": "deep white cornice on the large brick pair",
+     "approxSizeM": [
+      12.6,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00101",
+     "how": "slab and pitched()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-41",
+   "bearing": 41,
+   "lengthM": 6.2,
+   "centre": [
+    4.9639725,
+    52.383622
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

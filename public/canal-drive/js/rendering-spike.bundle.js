@@ -28238,7 +28238,7 @@ void main() {
     cheese: { fascia: "#f2c230", letters: "#3b2a12", word: "KAAS", content: "cheese", lit: true },
     waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
     pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
-    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
+    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", ownName: true, content: "souvenirs", lit: true, pavement: "racks" },
     books: { fascia: "#1e382e", letters: "#f4ede0", word: "name", content: "books", lit: true, frame: "#22362e", pavement: "boards" },
     tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
     phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },

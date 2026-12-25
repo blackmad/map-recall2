@@ -8,6 +8,7 @@
 
 import earcut from 'earcut';
 import type { Boarding } from './look/boards.js';
+import { cityBike } from './bikes/cityBike.js';
 import type { KitTri } from './landmarkKits.js';
 import { camberY, hullLoft, railingBays, smoothHullOutline, solarFit, solarLayout, type Pt2 } from './houseboatKit.js';
 
@@ -326,17 +327,13 @@ export function dinghy(s: TriSink, f: BoatXY, a: number, b: number, len: number,
   box(s, f, a - 0.12, a + 0.12, b - 0.5, b + 0.5, zl + 0.16, zl + 0.3, '#b08a5c', '#b08a5c');
 }
 
-/** A city bike standing at (a, b) on a deck at z, leaning along a: two hexagonal wheels, frame struts, saddle and bars. */
+/** The city bike every parked bike is (bikes/cityBike.ts), standing at (a, b) on a deck at z along a. */
 export function bike(s: TriSink, f: BoatXY, a: number, b: number, z: number, frameHex: string) {
-  const r = 0.33, wheels = [a - 0.52, a + 0.52];
-  for (const wa of wheels) {
-    const ring = Array.from({ length: 6 }, (_, k) => { const t = k * Math.PI / 3; return f.at(wa + Math.cos(t) * r, b, z + r + Math.sin(t) * r); });
-    for (const side of [-1, 1]) for (let k = 1; k < 5; k++) s.tri(ring[0], ring[k], ring[k + 1], PART_COLOURS.bike, f.dir(0, side, 0));
+  for (const t of cityBike('far')) {
+    const [p, q, r] = t.p, u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+    const n = f.dir(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]);
+    s.tri(...t.p.map(c => f.at(a + c[0], b + c[1], z + c[2])) as [V3, V3, V3], t.part === 'frame' ? frameHex : PART_COLOURS.bike, n);
   }
-  const hub0 = f.at(wheels[0], b, z + r), hub1 = f.at(wheels[1], b, z + r), seat = f.at(a - 0.2, b, z + 0.95), head = f.at(a + 0.38, b, z + 0.98);
-  strut(s, hub0, seat, 0.04, frameHex); strut(s, seat, head, 0.04, frameHex); strut(s, hub1, head, 0.04, frameHex); strut(s, hub0, f.at(a, b, z + r), 0.04, frameHex);
-  box(s, f, a - 0.32, a - 0.08, b - 0.08, b + 0.08, z + 0.95, z + 1.0, PART_COLOURS.bike, PART_COLOURS.bike);
-  box(s, f, a + 0.34, a + 0.42, b - 0.3, b + 0.3, z + 1.0, z + 1.05, PART_COLOURS.bike, PART_COLOURS.bike);
 }
 
 /** A railing from (a0, b0) to (a1, b1) on a surface at z: stanchions every ~1.35 m, a top rail and a mid rail. */

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1984-noord-1",
+ "pand": "0363100012101170",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1984-noord-1-brief.md",
+ "signature": [
+  "cut-balconies",
+  "set-back-ends",
+  "pale-line",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 15.7,
+   "centre": [
+    4.880721,
+    52.39012
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-282",
+   "bearing": 282,
+   "lengthM": 15.7,
+   "centre": [
+    4.880547,
+    52.390142
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00227",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "cut-balconies",
+     "kind": "other",
+     "where": "pale balconies with cut corners",
+     "approxSizeM": [
+      3.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00227",
+     "how": "balcony() with one step"
+    },
+    {
+     "id": "set-back-ends",
+     "kind": "other",
+     "where": "top floor set back at both ends",
+     "approxSizeM": [
+      4,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00227",
+     "how": "notches in the outline"
+    },
+    {
+     "id": "pale-line",
+     "kind": "other",
+     "where": "pale line over the ground floor",
+     "approxSizeM": [
+      16,
+      0.18
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00227",
+     "how": "slab"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00227",
+     "how": "one tall opening with bars"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

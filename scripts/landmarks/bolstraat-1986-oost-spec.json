@@ -1,0 +1,32 @@
+{
+ "id": "bolstraat-1986-oost",
+ "name": "Ferdinand Bolstraat: the quiet side of 1986 with glass stairs between curved balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1986,
+ "surveyedSource": "BAG pand 0363100012130758 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012130758, 0363100012145027, 0363100012072356, 0363100012079535 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#b5a68c",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#8f9a96",
+  "concrete": "#b5b0a4",
+  "ochre": "#d8b94a"
+ },
+ "attribution": {
+  "title": "Ferdinand Bolstraat: the quiet side of 1986 with glass stairs between curved balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "4 BAG panden of one closed block"
+}

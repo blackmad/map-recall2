@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-wibautstraat-12",
+ "pand": "0363100012116088",
+ "brief": "scripts/landmarks/modern-wibautstraat-12-brief.md",
+ "signature": [
+  "window-strips",
+  "glass-box",
+  "steel-walk"
+ ],
+ "walls": [
+  {
+   "tag": "w01-70",
+   "bearing": 70,
+   "lengthM": 48.1,
+   "centre": [
+    4.9091825,
+    52.3582385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_08-12-25_00921",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-strips",
+     "kind": "other",
+     "where": "strips of windows from end to end",
+     "approxSizeM": [
+      40,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "openings"
+    },
+    {
+     "id": "glass-box",
+     "kind": "other",
+     "where": "glass box on the second floor",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "closed bodies"
+    },
+    {
+     "id": "steel-walk",
+     "kind": "other",
+     "where": "dark steel walk before the front",
+     "approxSizeM": [
+      20,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-250",
+   "bearing": 250,
+   "lengthM": 48,
+   "centre": [
+    4.90899,
+    52.3581945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00595",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-250",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      48,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-160",
+   "bearing": 160,
+   "lengthM": 14,
+   "centre": [
+    4.9092085,
+    52.358014
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00576",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-340",
+   "bearing": 340,
+   "lengthM": 14,
+   "centre": [
+    4.908964,
+    52.358419
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00521",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-340",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_08-12-25_00921",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

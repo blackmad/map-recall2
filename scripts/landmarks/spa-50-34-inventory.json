@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-50-34",
+ "pand": "0363100012107171",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "long-lintels",
+  "stair-tower",
+  "window-railings",
+  "arched-door-pairs",
+  "gutter-blocks",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 244,
+   "lengthM": 44.9,
+   "centre": [
+    4.8811211,
+    52.3874745
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00642",
+   "capturedAt": "2025-09-29T07:01:41Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "long-lintels",
+     "kind": "other",
+     "where": "long white lintels over every pair of windows, their ends turned down",
+     "approxSizeM": [
+      2.4,
+      0.4
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-tower",
+     "kind": "other",
+     "where": "square stair tower with two narrow windows, by turns with a dormer",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "window-railings",
+     "kind": "other",
+     "where": "low iron railings before tall windows",
+     "approxSizeM": [
+      1.3,
+      0.9
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "arched-door-pairs",
+     "kind": "other",
+     "where": "pairs of front doors under one round arch with a white key stone",
+     "approxSizeM": [
+      1.6,
+      3.2
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "gutter-blocks",
+     "kind": "other",
+     "where": "white gutter on small blocks",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "2025_09_29_05_45_16_00642",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1988-zuid-2",
+ "pand": "0363100012098195",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1988-zuid-2-brief.md",
+ "signature": [
+  "long-balconies",
+  "round-balconies",
+  "yellow-doors",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-237",
+   "bearing": 237,
+   "lengthM": 14.6,
+   "centre": [
+    4.8809895,
+    52.388589
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-57",
+   "bearing": 57,
+   "lengthM": 12.5,
+   "centre": [
+    4.8811305,
+    52.388656
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00062",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "long-balconies",
+     "kind": "other",
+     "where": "long balconies along the west wall",
+     "approxSizeM": [
+      17.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00062",
+     "how": "balcony()"
+    },
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "long pale balconies with round ends",
+     "approxSizeM": [
+      8.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00062",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "yellow-doors",
+     "kind": "other",
+     "where": "wide yellow entrance doors",
+     "approxSizeM": [
+      3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00062",
+     "how": "openings with a coloured back"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00062",
+     "how": "one tall opening with bars"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-372-382",
+ "pand": "0363100012174367",
+ "brief": "scripts/landmarks/marnixstraat-2-builder.ts",
+ "signature": [
+  "maroon-hotel",
+  "warehouse-top",
+  "iron-balconies",
+  "white-cornices",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 74,
+   "lengthM": 20.1,
+   "centre": [
+    4.8798457,
+    52.3656439
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00210",
+   "capturedAt": "2025-07-03T11:06:20Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "maroon-hotel",
+     "kind": "other",
+     "where": "two dark red painted fronts with white stone blocks",
+     "approxSizeM": [
+      12.8,
+      14
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "warehouse-top",
+     "kind": "other",
+     "where": "white front with a wavy top line",
+     "approxSizeM": [
+      7.2,
+      4.7
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00210",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

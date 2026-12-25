@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-huis-1954",
+ "pand": "0363100012181020",
+ "brief": "scripts/landmarks/sarphati-huis-1954-brief.md",
+ "signature": [
+  "railed-roof",
+  "windows",
+  "orange-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 7,
+   "centre": [
+    4.9098405,
+    52.361699
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03119",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "railed-roof",
+     "kind": "other",
+     "where": "railed terrace before a white top floor under a flat lid",
+     "approxSizeM": [
+      6.9,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "how": "tier() and slabs"
+    },
+    {
+     "id": "windows",
+     "kind": "other",
+     "where": "three windows on every floor",
+     "approxSizeM": [
+      1.4,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "how": "openings"
+    },
+    {
+     "id": "orange-door",
+     "kind": "other",
+     "where": "orange door under a thin canopy",
+     "approxSizeM": [
+      1.55,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "how": "opening and slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 7,
+   "centre": [
+    4.9097635,
+    52.361837
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

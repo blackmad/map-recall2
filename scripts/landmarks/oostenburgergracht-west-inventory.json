@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "id": "oostenburgergracht-west",
+ "pand": "0363100012170321",
+ "brief": "scripts/landmarks/oostenburgergracht-west-brief.md",
+ "signature": [
+  "round-dormer",
+  "deep-cornices",
+  "white-surrounds",
+  "pointed-gable",
+  "round-arches",
+  "neck-gable",
+  "stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-315",
+   "bearing": 315,
+   "lengthM": 15.4,
+   "centre": [
+    4.920863,
+    52.3693395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000054_pano_0001_000030",
+   "capturedAt": "2016-05-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 11.7,
+   "centre": [
+    4.920857,
+    52.369262
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00090",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-dormer",
+     "kind": "other",
+     "where": "round-headed white dormer standing in the cornice of the cleaner's",
+     "approxSizeM": [
+      2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "closed shape"
+    },
+    {
+     "id": "deep-cornices",
+     "kind": "other",
+     "where": "deep white cornices with brackets",
+     "approxSizeM": [
+      5.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "slabs"
+    },
+    {
+     "id": "white-surrounds",
+     "kind": "other",
+     "where": "white surrounds round the tall windows of the second and sixth house",
+     "approxSizeM": [
+      1.5,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "slabs"
+    },
+    {
+     "id": "pointed-gable",
+     "kind": "other",
+     "where": "pointed gable with hollow sides and two small windows",
+     "approxSizeM": [
+      5.9,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "extrude and gableMiddle"
+    },
+    {
+     "id": "round-arches",
+     "kind": "other",
+     "where": "white round arches with keystones on the white house",
+     "approxSizeM": [
+      1.25,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "closed shapes"
+    },
+    {
+     "id": "neck-gable",
+     "kind": "other",
+     "where": "neck gable with white claws and a round pediment over IL FORNO",
+     "approxSizeM": [
+      5,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "extrude"
+    },
+    {
+     "id": "stoops",
+     "kind": "other",
+     "where": "stone steps to the raised doors",
+     "approxSizeM": [
+      1.8,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00090",
+     "how": "steps()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-32",
+   "bearing": 32,
+   "lengthM": 10,
+   "centre": [
+    4.9210045,
+    52.3693655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

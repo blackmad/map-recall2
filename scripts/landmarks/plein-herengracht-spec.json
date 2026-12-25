@@ -1,0 +1,31 @@
+{
+ "id": "plein-herengracht",
+ "name": "Centre: brick house with a deep white cornice, rebuilt in 1988",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1988,
+ "surveyedSource": "BAG pand 0363100012181981 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012181981 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#64504a",
+  "stone": "#e2dfd6",
+  "bronze": "#2b2d31",
+  "slate": "#6a655e",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#2b2f31",
+  "sandstone": "#77736c"
+ },
+ "attribution": {
+  "title": "Centre: brick house with a deep white cornice, rebuilt in 1988",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

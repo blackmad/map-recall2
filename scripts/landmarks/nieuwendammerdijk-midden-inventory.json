@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-midden",
+ "pand": "0363100012154258",
+ "brief": "scripts/landmarks/nieuwendammerdijk-midden-brief.md",
+ "signature": [
+  "corner-canopy",
+  "yellow-bands",
+  "gabled-middle",
+  "long-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-35",
+   "bearing": 35,
+   "lengthM": 8.2,
+   "centre": [
+    4.9414195,
+    52.390557
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00621",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-canopy",
+     "kind": "other",
+     "where": "dark canopy round the corner shop with a bowed glass corner",
+     "approxSizeM": [
+      9,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00621",
+     "how": "prism and tier"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "brick house with yellow bands, green frames and a mansard roof",
+     "approxSizeM": [
+      9.4,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00621",
+     "how": "slabs and pitched()"
+    },
+    {
+     "id": "gabled-middle",
+     "kind": "other",
+     "where": "low house with a brick bay running up through the roof",
+     "approxSizeM": [
+      9.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00621",
+     "how": "tier"
+    },
+    {
+     "id": "long-roof",
+     "kind": "other",
+     "where": "long low pair under one hipped tiled roof with a white dormer",
+     "approxSizeM": [
+      16.3,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00621",
+     "how": "pitched() and lidDormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-214",
+   "bearing": 214,
+   "lengthM": 4.6,
+   "centre": [
+    4.941335,
+    52.3905105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-305",
+   "bearing": 305,
+   "lengthM": 4.6,
+   "centre": [
+    4.941328,
+    52.390561
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00627",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-305",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00621",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "adr-251-261",
+ "pand": "0363100012108020",
+ "brief": "scripts/landmarks/admiraal-west-builder.ts",
+ "signature": [
+  "street-gables",
+  "round-porches",
+  "ochre-house",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 70,
+   "lengthM": 39.2,
+   "centre": [
+    4.857032,
+    52.3784898
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_49_44_00461",
+   "capturedAt": "2025-09-25T12:04:25Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gables with three lights on the first and last of four",
+     "approxSizeM": [
+      3.6,
+      2.6
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "round-porches",
+     "kind": "other",
+     "where": "round arches over the pairs of front doors",
+     "approxSizeM": [
+      1.5,
+      3.2
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "ochre-house",
+     "kind": "other",
+     "where": "ochre brick house with a balustrade between two posts",
+     "approxSizeM": [
+      6.5,
+      16
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "2025_09_25_11_49_44_00461",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

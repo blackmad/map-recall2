@@ -15,14 +15,15 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
-## The new shop interiors crash the page (P0, 2026-12-25) — HISTORY "The shared-goods shop interiors are off by default again"
+## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 
-Off by default until repeated rides on David's Mac finish with `?roomKit=1`. The page runs out of its ~4 GB of JavaScript memory; the old interiors come nearly as close. The ground workers' share is cut since (HISTORY "Ground workers keep their triangles outside the JavaScript heap"); ride it again with that in.
+On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
-Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt on 12,854 sights; the game draws about 0.9, which also tells riders where the path is: a choice for David), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), and a panorama reader for what stands in front of the houses elsewhere.
+Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt on 12,854 sights; the game draws about 0.9, which also tells riders where the path is: a choice for David), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt).
+Read from photos and registers so far (HISTORY 2026-12-23): plants, bollards and bins within 5 km of the Dam; containers, hanging lamps and covers everywhere. Next: the same beyond 5 km, red and white posts on cycle paths (`fietspaaltjes`), utility cabinets (BGT `kasten`), wall lamps, and a frame timing with all of it on a real phone.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
 
 ## Building heights: what is left (P2, 2026-12-22) — HISTORY "Buildings with more than one height"
@@ -208,6 +209,16 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
+11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
+    /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
+    whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
+    re-lay the units from photos), the Bos en Lommerplein pharmacy unit of 113 m, and 8 models a landmark draws over
+    (Apollohal, Kinkerstraat 32 and 89, Europarking, Park Centraal, Westerdok 748, Weteringschans corner, Van Oldenbarneveldtstraat 48):
+    their shops would need bays in the landmark itself.
+12. **One P.C. Hooftstraat model installed with the geometry audit skipped** (David's card, 2026-12-22; red on main too).
+    hooft-29-63: 0.7 m2 of doubled surfaces (0.3 glass/frame coplanar around the 157173 pediment dormer at (-16.2, 14.8),
+    0.4 frame 2-3 cm over brick on 068180|159316 at (19.1, 15.9)) against 0.5 allowed. 67-99 and 114-142 pass since the
+    follow-up to #621 (HISTORY 2026-12-22). Report: staging/block-face/hooft-29-63/report.json after `compile.ts --face=hooft-29-63`.
 
 12. **Second round of shop rooms, left over** (2026-12-23): 21 other hand-built hotels still have flat glass on the ground floor (Hotel V's builder shows how: a lobby,
     a sidecar and an allow entry); Hotel V itself stands about 1 m too deep until the sunken-buildings work lands; NK Thai Noodles has blue painted bays beside
@@ -242,7 +253,7 @@ Free for Antigravity:
     street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
     of the bar (there: ground-floor glass too dark, red brick too orange).
     Ranked by how often they are ridden past and how well known they are (2026-12-22):
-    Van Gogh Museum, EYE (both built on branch claude/project-thread-8v15la). De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
+    De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
     2025 photos) and its walls towards the Kinkerstraat and the Ten Katestraat are plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
     The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The model is at its size limit (499 of 500 KB), so that side needs a second
@@ -251,6 +262,20 @@ Free for Antigravity:
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
 
+
+## Hand-built models: true north and leftover outlines (P2, 2026-12-22) — HISTORY "De Clercqstraat 1-136"
+
+- **True north:** 597 of the 1,000 models have a native frame on the RD grid, and all but the De Clercqstraat rows are placed with
+  `northOffsetDegrees: 0`, 0.41 degrees off. 381 reach further than 28 m from their anchor (0.2 m off at the end), 305 further than 42 m (0.3 m).
+  Set -0.41 on those, rebuild their retail-bay sidecars, and check the ones that were lined up by hand against a neighbour.
+- **Leftover outlines:** 25 OSM building outlines still lie inside 11 models without being suppressed (booking-hq 11, room-mate-aitana 5, and one or
+  two each in noorderkerk, volkshotel, nieuw-engeland, conservatorium, mauritskade-61, pentagon, jan-swammerdam-complex, villa-heineken). Counted from
+  the outlines only; look at each in the game first.
+- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses"):** Overtoom 10-198 and the odd side; then Javastraat, Eerste Constantijn
+  Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg. Each new street needs David's yes for live shops. Left out so far: Weteringschans 24,
+  140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
+  52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.
+- **De Clercqstraat 2-22:** rebuild with `clercq-odd-builder.ts` `house()` and retire `chunk-face-clercq-236681`.
 
 ## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)
 
@@ -517,8 +542,20 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
-- **Next, east:** Zeeburgerpad (46 low workshops, 1.5 % of ride view), the 1913 and 1927 rows of the Zeeburgerdijk (one design each), Oostenburgergracht, Mary van der
-  Sluisstraat, then the timber dyke houses of the Nieuwendammerdijk and Schellingwouderdijk (ten first). Use `scripts/landmarks/plain-front-kit.ts`.
+- **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
+- **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
+- **Sint Antoniesbreestraat:** main blocks done; neighbours left: panden 171628 (Pentagon), 182986-182988, 183056, 182579, 182578, 182320, 182329-182331, 182909, 185844, 171311.
+- **Beethovenstraat:** both sides between the Stadionkade and the De Boelelaan are done (HISTORY). Left: 088744, 126552, 105329, number 1 and Apollolaan 86.
+- **Ferdinand Bolstraat:** 1985 to 1987 is done (HISTORY). Left: 098285, 130876, 086323 (1993), 244385 (2016), and the hall 116974, 114096, 135128.
+- **Spaarndammerbuurt:** the blocks of 1975 to 1991 are done (HISTORY). Left: 156474, 162590, 153400 (old fronts), 245770 (2017), 127052 (1981), 134214, 130356, 089186, and the care home 065969.
+  New blocks with a complicated outline: use `outline-block-kit.ts`.
+- **Marnixstraat:** 1 to 199 done (HISTORY). Left: 185421 (1972), 169858 (2010), 251648 (2021), 170795 and 170732 (1962), 172600 (old front of 1956), 168446, 169798, and the 27 equal
+  houses of 1872. Reuse `slice`, `ribbon` and `strip` in `scripts/landmarks/marnixstraat-1980-1999-builder.ts`.
+- **Nieuwendammerdijk and Schellingwouderdijk:** 267 houses done (HISTORY). Left: the churches 0363100012166825 and 0363100012120986, set-back houses (145275, 190082, 249729,
+  249109, 156716, 135532, 135081, 159747) and 085551 behind a tree. Parts to reuse: `row`, `kink`, `dorm`, `banded` in `scripts/landmarks/schellingwouderdijk-kit.ts`, `clock`, `steep`, `boards`, `casing`, `body` in `scripts/landmarks/nieuwendammerdijk-builder.ts`, `pediment`,
+  `scale` in `-oost-builder.ts`, `mansard`, `crown` in `-dorp-builder.ts`, `zaan`, `low1888` in `-begin-builder.ts`.
+- **Demolished buildings still drawn (citywide, not counted yet):** five on the Zeeburgerpad are gone from the BAG but still in our extract (HISTORY "Zeeburgerpad"). Compare
+  every pand of the extract with the BAG's current list and drop the ones that are gone.
 - **The kit cannot say yet:** corrugated sheets (drawn as flat colour with seams), painted murals (flat shapes), hedges and gardens in front of the timber rows.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
@@ -563,10 +600,10 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
-- David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats with their departure booths. One mooring comes first;
-  the other moorings and sailing boats wait until he has seen it.
-- Ideas not yet answered: full bike racks (3,951 mapped parkings, 107 racks drawn), pedal boats across from Leidseplein, rental sloops, barges on the IJ,
-  a cruise ship at the passenger terminal, planes to Schiphol, the I amsterdam letters at the Sloterplas, climbing frames, post boxes, book cases, clocks.
+- David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats. One mooring (Leidseplein) is built for him to judge;
+  the others (Damrak, Prins Hendrikkade, Rokin, Stadhouderskade) and sailing boats wait for his answer.
+- Bike racks: OpenStreetMap maps few in some quarters, so those stay bare; look for a city register. Parkings mapped as a point follow the street as a guess.
+- He did not pick pedal boats, barges, a cruise ship, planes, climbing frames, post boxes, book cases or clocks.
 - 22 mapped cranes were left out because no photo confirmed them.
 
 ## Checks that only let faults fall: what is left (P1, 2026-12-22) — HISTORY "Random rides, round 4"
