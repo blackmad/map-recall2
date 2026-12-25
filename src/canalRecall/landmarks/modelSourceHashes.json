@@ -1,5 +1,5 @@
 {
-  "toolchain": "ea4872e82bb2021bf074bdb98ae8e6be2a49ee723afba8f0eeca3988a5f9bbc0",
+  "toolchain": "e1924bd4166e66d5d61dc3cf808d97259babab00bcbc2df04ea59346b26220fb",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1561,6 +1561,7 @@
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "gunters-meuser": "4b78927c4f969be4f9eae9eff66350a0cd248b099f890fd24268fcd473210644"
   }
 }

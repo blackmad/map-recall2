@@ -447913,5 +447913,107 @@
         ]
       ]
     }
+  },
+  {
+    "id": "gunters-meuser",
+    "name": "Gunters & Meuser",
+    "modelUrl": "./models/gunters-meuser.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012172993"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88450218,
+        52.37688685
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 20.7,
+      "widthMetres": 17.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.88450218,
+        52.37688685
+      ],
+      "northOffsetDegrees": -0.399,
+      "source": "Vertex average of the BAG 0363100012172993 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 1.15 m NAP (scripts/landmarks/gunters-meuser-footprints.json). Pavement and roof from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas of 16 June 2025 (CC BY 4.0), listed in scripts/landmarks/gunters-meuser-inventory.json. Moved 0.3 m north-east, on to the outline the game's own neighbours were cut from, so no slit opens beside them. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 16.3,
+    "bagYear": 1918,
+    "materialOverrides": {
+      "brick": "#524745",
+      "greyBrick": "#433a38",
+      "frame": "#e6e8e4",
+      "stone": "#e9ebe7",
+      "slate": "#23272a",
+      "concrete": "#8c8d8b",
+      "sandstone": "#d6dde0",
+      "bronze": "#1c1f20",
+      "ochre": "#7d8083",
+      "copper": "#3f3534",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Gunters & Meuser, Egelantiersgracht 2-6 (1917)",
+      "author": "Map Recall",
+      "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518321",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the ironmongers' shop in Amsterdam School brick with its pointed windows, loading doors, iron rods and names in bent iron, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8845593,
+            52.37695944
+          ],
+          [
+            4.8845525,
+            52.37695801
+          ],
+          [
+            4.88446309,
+            52.37693903
+          ],
+          [
+            4.88446956,
+            52.3769276
+          ],
+          [
+            4.88444811,
+            52.37691998
+          ],
+          [
+            4.88438201,
+            52.37690517
+          ],
+          [
+            4.88441092,
+            52.37685415
+          ],
+          [
+            4.8844571,
+            52.37677267
+          ],
+          [
+            4.88460589,
+            52.37680251
+          ],
+          [
+            4.88464392,
+            52.37681014
+          ],
+          [
+            4.8845593,
+            52.37695944
+          ]
+        ]
+      ]
+    }
   }
 ]

@@ -2722,7 +2722,7 @@
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-25T11:10:56.286Z",
+      "updatedAt": "2026-12-25T14:41:10.471Z",
       "version": "50ee1d908a9cd029",
       "dateSource": "asset-update"
     },
@@ -17457,12 +17457,12 @@
       "dateSource": "asset-update"
     },
     "singel-387-401.lod1": {
-      "updatedAt": "2026-12-25T11:02:15.760Z",
+      "updatedAt": "2026-12-25T14:41:12.695Z",
       "version": "e0e286d001b6ec87",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod2": {
-      "updatedAt": "2026-12-25T11:02:15.760Z",
+      "updatedAt": "2026-12-25T14:41:12.695Z",
       "version": "da6750ee83e2170c",
       "dateSource": "asset-update"
     },
@@ -22789,6 +22789,21 @@
     "modern-zaandijkstraat.lod2": {
       "updatedAt": "2026-12-25T11:31:30.506Z",
       "version": "93fc6449b56a5e5c",
+      "dateSource": "asset-update"
+    },
+    "gunters-meuser": {
+      "updatedAt": "2026-12-25T15:07:29.699Z",
+      "version": "64c14ed5f78f7ffc",
+      "dateSource": "asset-update"
+    },
+    "gunters-meuser.lod1": {
+      "updatedAt": "2026-12-25T14:59:36.107Z",
+      "version": "6b977758b39f1759",
+      "dateSource": "asset-update"
+    },
+    "gunters-meuser.lod2": {
+      "updatedAt": "2026-12-25T14:59:37.943Z",
+      "version": "1ff6b4330f3627cf",
       "dateSource": "asset-update"
     }
   }
