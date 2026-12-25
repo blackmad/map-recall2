@@ -3,8 +3,8 @@
   "notes": [
     {
       "date": "2026-12-25",
-      "title": "Buildings no longer hang in the air while the ground loads",
-      "text": "Hand-made buildings waited for a whole square kilometre of ground to finish before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own ground is known.",
+      "title": "Buildings no longer hang in the air while a place loads",
+      "text": "Hand-made buildings waited until a whole square kilometre around them was finished before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own street is known.",
       "where": [
         5.019412,
         52.307
@@ -25,7 +25,7 @@
         },
         {
           "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
-          "alt": "The same fire station standing on the ground",
+          "alt": "The same fire station standing on the bank",
           "caption": "Fire station, Driemond — After"
         }
       ]
