@@ -121,6 +121,37 @@
     },
     {
       "date": "2026-12-24",
+      "title": "No two houseboats alike",
+      "text": "You asked for more realistic, varied houseboats. Every boat was one box with one flat roof. Now each has its own cabins, heights and roof, measured from the city's height map: upper floors, roof terraces, tiled roofs, and wheelhouses where they really stand. Walls are boards, metal, brick or panels, with five kinds of windows. All 2,857 houseboats changed. 2,573 are measured; the other 284 borrow the shape of a similar boat.",
+      "where": [
+        4.88945,
+        52.37925
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-before.jpg",
+          "alt": "Barges on the Brouwersgracht with the same hold and small wheelhouse each",
+          "caption": "Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-after.jpg",
+          "alt": "The same barges with wheelhouses of different heights and places, hatches and painted bands",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-noord-before.jpg",
+          "alt": "Box-shaped arks of one height with flat roofs",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-noord-after.jpg",
+          "alt": "The same arks with upper floors, a tiled roof, roof terraces and different walls and windows",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
       "title": "Windows you can look at",
       "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
       "where": [
@@ -195,6 +226,66 @@
           "src": "whats-new/2026-12-24-street-signs-after.jpg",
           "alt": "The same sign in deep blue, in open capitals on two lines, with Weesperbuurt small at the lower right",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Houseboats look like houseboats",
+      "text": "You said the boats looked flat and heavy. They were smooth boxes in random candy colours with a thin white roof. Now they have boarded walls, a deep roof edge, windows that stand out from the wall with curtains, and covered decks. Their colours come from the city's own photos taken from the water, for 1,834 boats; the others take colours in the same mix. All 2,857 houseboats changed.",
+      "where": [
+        4.892945,
+        52.358025
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houseboats-before.jpg",
+          "alt": "Two smooth pastel houseboats beside the quay, others in pink and blue behind them",
+          "caption": "Singelgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houseboats-after.jpg",
+          "alt": "The same boats with white boards, deep red and blue roof edges and a covered deck",
+          "caption": "Singelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-houseboat-row-before.jpg",
+          "alt": "A row of flat pink, blue and ochre houseboats across the road",
+          "caption": "Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.01,
+              0.38,
+              0.96,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-houseboat-row-after.jpg",
+          "alt": "The same row in dark stained boards with set-out window frames",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Canal water and brick quays",
+      "text": "The canals were one flat blue between plain grey walls. The water is dark green now, with small ripples that drift, and the quays are weathered brick with moss and stone blocks on top. Under many bridges the water stopped at the arches and you saw sky from the boat; it runs on now. All canals in the city.",
+      "where": [
+        4.88462,
+        52.36905
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-canal-water-before.jpg",
+          "alt": "Flat blue water, plain quays, and pale sky showing under the arches of a bridge",
+          "caption": "Leidsegracht, from the boat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-canal-water-after.jpg",
+          "alt": "The same bridge with dark rippled water running under it, between brick quays",
+          "caption": "Leidsegracht, from the boat — After"
         }
       ]
     },

@@ -62,6 +62,7 @@ import { capModelBrick, fitStockBrick, readHouseWall, readStockBrick } from './w
 import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
+import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
@@ -762,7 +763,7 @@ vFoot = foot;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
 #endif
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
@@ -923,6 +924,8 @@ if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.0
 cityG = cityGrain(cityC);
 ${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`;
 
 const UNLIT_VERTEX = /* glsl */ `

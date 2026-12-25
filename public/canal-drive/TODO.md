@@ -919,6 +919,8 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 
+- Read per boat from the photos from the water what is still chosen by its id (`houseboatVolumes.ts`): the wall's make, the kind and place of
+  windows. Measure frame time with the measured cabins (`?boatForms=0` compares) on a real graphics card and a phone.
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
@@ -928,6 +930,8 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
   (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
   hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
   AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
+- After the stained boards (2026-12-23): 1,109 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
+  a boat repainted since shows its old colour. Small private boats along the quays are not drawn yet (reading them from the 2026 aerial).
 - Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
   on the shape classifier.

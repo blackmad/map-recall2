@@ -72,6 +72,8 @@ import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { litCycle, gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
+import { CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
+import { QUAY } from './water.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
@@ -82,7 +84,7 @@ import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTrac
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
 import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, repeatedLoad, sharedNeighbours } from './groundWorkers.js';
-import { cutClone, fadeClone, groundProgram, type GroundMarking, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
+import { cutClone, fadeClone, groundProgram, type GroundMarking, type SurfaceEdit, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
@@ -878,7 +880,10 @@ export class OwnGround {
   }
 
   /** Per frame, from the shared frame's main pass. */
+  /** Seconds the canal ripples have drifted (canalSurfaces.ts); a page nothing moves on draws no frame for them. */
+  private readonly canalTime = { value: 0 };
   private beforeRender(zoom: number): boolean {
+    this.canalTime.value = canalSeconds();
     this.zoom = zoom;
     // Not in the first moments after a covering card goes (sharedFrame.warmupDue, #109): the first draw compiles then.
     if (typeof this.frame?.warmupDue === 'function' && !this.frame.warmupDue()) { if (!this.precompiled || this.precompileQueue) this.host.repaint(); }
@@ -1483,8 +1488,17 @@ export class OwnGround {
     // Lever 2 of the #161 design note (look/markingFade.ts, `?markingFade=1`): far paint and cycle-path red fade into the
     // asphalt's albedo (its texture averages to the base tone; the material colour carries the ground gain).
     const asphaltAlbedo = new THREE.Color(`rgb(${asphaltBase.map(Math.round).join(',')})`).multiplyScalar(UNGAINED.has('asphalt') ? 1 : FLAT_GROUND_GAIN).toArray();
+    // Canal water and quay walls (canalSurfaces.ts, `?canalLook=0`: one flat colour each).
+    const surfaces: Record<string, SurfaceEdit> = {};
+    if (canalLookOn()) {
+      const brick = scanTexture(THREE, 'brick', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
+      surfaces.water = surfaces.pond = waterSurface(this.canalTime);
+      surfaces.quay = quaySurface({ value: brick }, QUAY);
+      M.water.color.set(CANAL_WATER.body); M.pond.color.set(CANAL_WATER.body);
+      for (const layer of ['water', 'pond']) { M[layer].roughness = 1; M[layer].envMapIntensity = 0; }
+    }
     const marking = (layer: string) => (layer in MARKING_FADE_STRENGTH ? { tone: asphaltAlbedo, strength: MARKING_FADE_STRENGTH[layer as keyof typeof MARKING_FADE_STRENGTH] } : null);
-    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer), layer === 'paint');
+    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer), layer === 'paint', surfaces[layer] ?? null);
     // Rails as their own layer on the bed (railStripes.ts, lane R1-B #224); off: the baked tile above, nothing installed.
     installRailStripes(M.ballast, this.railStripes);
     // Overlays: the game's own route / active-street colours (vector-map.js), draped.
@@ -1579,10 +1593,10 @@ export class OwnGround {
    * (`presenceOf(b)`, blended only while `setGroundTransparent`), and its output colour mixes from `flat` (the palette tone the basemap draws, sRGB; 'vertex' =
    * its own vertex colour) to the lit, textured ground by `b`.
    */
-  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false, bays = false): void {
-    if (!this.opts.transition) { groundProgram(m, null, marking, scan, bays); return; }
+  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false, bays = false, surface: SurfaceEdit | null = null): void {
+    if (!this.opts.transition) { groundProgram(m, null, marking, scan, bays, surface); return; }
     const rgb = flat === 'vertex' ? 'vertex' : typeof flat === 'string' ? new this.THREE.Color(flat).convertLinearToSRGB().toArray() : (flat as number[]).map(v => v / 255);
-    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan, bays);
+    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan, bays, surface);
   }
 
   /**
