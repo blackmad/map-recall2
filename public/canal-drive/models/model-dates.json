@@ -21807,8 +21807,13 @@
       "dateSource": "asset-update"
     },
     "man-with-violin-case": {
-      "updatedAt": "2026-12-25T12:22:29.523Z",
-      "version": "7b2324d5cbc2822f",
+      "updatedAt": "2026-12-25T12:33:46.699Z",
+      "version": "779b8110797138f3",
+      "dateSource": "asset-update"
+    },
+    "man-with-violin-case.lod2": {
+      "updatedAt": "2026-12-25T12:22:33.927Z",
+      "version": "8ca0666e20a3a71d",
       "dateSource": "asset-update"
     }
   }

@@ -495524,7 +495524,7 @@
     },
     "man-with-violin-case": {
       "id": "man-with-violin-case",
-      "name": "Man with a violin case (De blauwe vioolspeler)",
+      "name": "Man met vioolkist (The Blue Violin Player)",
       "landmarkId": "extract_street_art_n5949735385",
       "modelUrl": "./models/man-with-violin-case.glb",
       "suppressOsmIds": [],
@@ -495566,7 +495566,7 @@
       "bounds": {
         "min": [
           -0.3678281903266907,
-          -0.25,
+          -0.6000000238418579,
           -0.3440948724746704
         ],
         "max": [
@@ -495580,25 +495580,25 @@
           4.8761058,
           52.3741895
         ],
-        "altitudeMetres": -0.25,
+        "altitudeMetres": -0.6000000238418579,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 0.9153647422790527,
-        "heightMetres": 1.6311366558074951,
+        "heightMetres": 1.981136679649353,
         "depthMetres": 0.8722567558288574,
         "depthCoverage": 0.7268806298573812
       },
       "triangles": 1696,
-      "bytes": 42324,
+      "bytes": 41656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "7b2324d5cbc2822f",
+        "sourceHash": "779b8110797138f3",
         "buildVersion": 6,
-        "bytes": 3420,
-        "triangles": 33
+        "bytes": 3368,
+        "triangles": 30
       }
     }
   }

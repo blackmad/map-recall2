@@ -19424,10 +19424,10 @@
   },
   "man-with-violin-case": {
     "lod2": {
-      "sourceHash": "7b2324d5cbc2822f",
+      "sourceHash": "779b8110797138f3",
       "buildVersion": 6,
-      "bytes": 3420,
-      "triangles": 33
+      "bytes": 3368,
+      "triangles": 30
     }
   }
 }

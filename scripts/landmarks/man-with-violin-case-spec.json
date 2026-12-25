@@ -1,6 +1,6 @@
 {
   "id": "man-with-violin-case",
-  "name": "Man with a violin case (De blauwe vioolspeler)",
+  "name": "Man met vioolkist (The Blue Violin Player)",
   "landmarkId": "extract_street_art_n5949735385",
   "modelUrl": "./models/man-with-violin-case.glb",
   "suppressOsmIds": [],

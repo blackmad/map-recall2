@@ -31,8 +31,8 @@ function tube(rings: Ring[], across: P3, seg: number, open = false): T.BufferGeo
 export function buildManWithViolinCase(_w: number, _d: number, b: BuildingTools) {
   const {put, box} = memorialFrame(b, FACING), BLUE = 'bronze' as const, SHADE = 'dark' as const, X: P3 = [1, 0, 0];
   const add = (g: T.BufferGeometry, c: typeof BLUE | typeof SHADE) => put(g, 0, 0, 0, c);
-  // a low brown-red plinth in the grass
-  box(0, -0.25, 0.04, 0.6, 0.33, 0.5, 'stone');
+  // a low brown-red plinth, deep enough for the game's lower lawn (stage-model-bases.ts)
+  box(0, -0.6, 0.04, 0.6, 0.68, 0.5, 'stone');
   // the standing leg, and the other thrown back with its sole to the rear
   add(tube([[[0.03, 0.12, 0.0], 0.065, 0.075], [[0.03, 0.17, 0.0], 0.075, 0.085], [[0.03, 0.34, -0.03], 0.06, 0.075], [[0.02, 0.5, 0.03], 0.075, 0.085]], X, 10), BLUE);
   add(tube([[[0.03, 0.11, -0.08], 0.04, 0.035], [[0.03, 0.1, 0.04], 0.05, 0.03], [[0.03, 0.09, 0.13], 0.035, 0.02]], X, 8), BLUE);
