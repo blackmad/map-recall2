@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "note": "Sticker share per model (windowGridAudit stickerFrac, 3 dp). Ratchet: lowered by --write only; a new model may ship at most 0.2. scripts/landmarks/check-window-stickers.ts westermarkt-1-17 raised by hand 2026-12-22 (0.072 to 0.083): PR 639 gave Westermarkt 11 its lost top window back; it is set 17 cm in, but the audit measured it from the back of the wall skin. Raised by hand 2026-12-23 (PR 639): dominicuskerk, oude-kerk, stadhuis, de-bijenkorf and rijksmuseum were rebuilt with every window cut 16 to 45 cm into a wall skin of its own, and the audit measures those panes from the back of the skin; adam-tower has two glazed doors flush with its concrete end.",
  "models": {
   "abn-amro-hoofdkantoor": 0,
@@ -97,6 +97,8 @@
   "boomkerk": 0.985,
   "bos-en-lommerplein-1": 0,
   "bos-en-lommerplein-kantoor": 0,
+  "bos-en-lommerweg-357": 0,
+  "bos-en-lommerweg-369": 0,
   "brakke-grond": 0.96,
   "brand-bij-ca": 0.09,
   "brede-school-kinkerbuurt": 0,
@@ -260,6 +262,7 @@
   "faralda-crane-hotel": 0,
   "fatih-moskee": 1,
   "felix-meritis": 0,
+  "ferdinand-bolstraat-93": 0,
   "figure-decoupee": 0,
   "fire-station-anton": 1,
   "fire-station-dirk": 0.397,
@@ -441,7 +444,7 @@
   "hotel-jakarta": 0.5,
   "hotel-notting-hill": 0.557,
   "hotel-okura": 1,
-  "hotel-v-frederiksplein": 0.325,
+  "hotel-v-frederiksplein": 0.237,
   "houseboat-angeline": 0,
   "houseboat-ark-van-amstel": 1,
   "houseboat-bonte-zwaan": 0,
