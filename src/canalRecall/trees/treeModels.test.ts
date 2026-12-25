@@ -51,9 +51,9 @@ test('the speck: one closed crown about the size of the far tree, in a fraction 
   const box = (p: Float32Array) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < p.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p[i]); hi[i % 3] = Math.max(hi[i % 3], p[i]); } return hi.map((v, q) => v - lo[q]); };
   for (const kind of TREE_KINDS) for (let v = 0; v < variantsOf(kind); v++) {
     const far = modelMesh(`tree-${kind}-${v}`, 'lush', 'far'), speck = modelMesh(`tree-${kind}-${v}`, 'lush', 'speck'), a = box(far.positions), b = box(speck.positions);
-    assert.ok(speck.triangles <= 72 && !speck.uvs, `${kind}: ${speck.triangles} triangles`);
+    assert.ok(speck.triangles <= 74 && speck.uvs?.length === speck.triangles * 6, `${kind}: ${speck.triangles} triangles`);
     assert.ok(speck.positions.every(Number.isFinite) && speck.colours.every(c => Number.isFinite(c) && c >= 0 && c < 1.6), kind);
-    for (let q = 0; q < 3; q++) assert.ok(b[q] > a[q] * 0.6 && b[q] < a[q] * 1.1, `${kind}-${v} axis ${q}: ${b[q].toFixed(2)} of ${a[q].toFixed(2)}`);
+    for (let q = 0; q < 3; q++) assert.ok(b[q] > a[q] * 0.6 && b[q] < a[q] * 1.25, `${kind}-${v} axis ${q}: ${b[q].toFixed(2)} of ${a[q].toFixed(2)}`);
   }
 });
 

@@ -713,7 +713,7 @@ export class InventoryTrees {
   groupDrawing(key,lod='far') {
     if(/^tree-/.test(key)){
       // One material a model: each knows between which distances it is drawn.
-      const leaves=this.style==='lush'&&(lod==='near'||lod==='far'),name=`tree-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
+      const leaves=this.style==='lush'&&lod!=='shadow',name=`tree-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
       if(!this.materials.has(name)){
         const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
         barkColours(mat);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
