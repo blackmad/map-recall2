@@ -12,13 +12,14 @@
  * Readings: per line `<shard>/<sheet>` and one letter per cell (look/postwarWalls.ts), `-` where no wall shows. They are
  * kept per photographed building in scripts/look/postwar-wall-readings.json, so a new building tile set only needs --publish.
  *
- * A complex nobody could read takes the wall of the nearest read complex within NEAR_M built within NEAR_YEARS: checked
+ * A complex can hold rows of different brick (12 of the 20 complexes read twice, 2026-12-23), so a row takes its own reading and
+ * only an unread row that of the nearest read row in its complex. A complex nobody could read takes the wall of the nearest read complex within NEAR_M built within NEAR_YEARS: checked
  * against the readings themselves (2026-12-22, 1945-84) that is the right colour for 47 %, where a draw from the city's mix is for 23 %.
  */
 import fs from 'node:fs';
 import { packIds } from '../../src/canalRecall/look/packedIds.ts';
 import { isPostwarCode, POSTWAR_WALLS } from '../../src/canalRecall/look/postwarWalls.ts';
-import { complexes, homes, middle, middleHome, type Home } from './complexes.ts';
+import { complexes, homes, middle, middleHome, readByRow, type Home } from './complexes.ts';
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const READINGS = 'scripts/look/postwar-wall-readings.json', OUT = 'src/canalRecall/look/postwar-walls.json';
@@ -54,13 +55,16 @@ if (arg('list') || process.argv.includes('--publish')) {
     const unread = groups.filter(c => !c.some(h => readings[h.id]) && c[0].height >= Number(arg('tall') ?? 0)).sort((a, b) => mass(b) - mass(a)).slice(0, Number(arg('list')));
     console.log(unread.map(c => middleHome(c).id).join(','));
   } else {
-    const placed = groups.map(c => ({ c, ...middle(c), code: c.map(h => readings[h.id]).find(r => r && r !== '-') }));
-    const read = placed.filter(p => p.code), byCode = new Map<string, string[]>(), tally = { read: 0, near: 0, none: 0 };
+    const seen = (id: string) => readings[id] === '-' ? undefined : readings[id];
+    const placed = groups.map(c => ({ c, ...middle(c), codes: readByRow(c, seen) }));
+    const read = placed.filter(p => p.codes.size), byCode = new Map<string, string[]>(), tally = { read: 0, near: 0, none: 0 };
+    const add = (code: string, id: string) => { const list = byCode.get(code); if (list) list.push(id); else byCode.set(code, [id]); };
     for (const p of placed) {
-      let code = p.code, best = NEAR_M;
-      if (!code) for (const r of read) { const d = Math.hypot(r.x - p.x, r.y - p.y); if (d < best && Math.abs(r.c[0].year - p.c[0].year) <= NEAR_YEARS) { best = d; code = r.code; } }
-      tally[p.code ? 'read' : code ? 'near' : 'none'] += p.c.length;
-      if (code) byCode.set(code, [...byCode.get(code) ?? [], ...p.c.map(h => h.id).filter(id => p.code || !trusted(id))]);
+      if (p.codes.size) { tally.read += p.c.length; for (const [id, code] of p.codes) add(code, id); continue; }
+      let from: (typeof placed)[number] | null = null, best = NEAR_M;
+      for (const r of read) { const d = Math.hypot(r.x - p.x, r.y - p.y); if (d < best && Math.abs(r.c[0].year - p.c[0].year) <= NEAR_YEARS) { best = d; from = r; } }
+      tally[from ? 'near' : 'none'] += p.c.length;
+      if (from) for (const h of p.c) if (!trusted(h.id)) add(from.codes.get(middleHome(from.c).id)!, h.id);
     }
     const walls = Object.fromEntries(Object.keys(POSTWAR_WALLS).filter(k => byCode.has(k)).map(k => [k, packIds(byCode.get(k)!)]));
     fs.writeFileSync(OUT, `${JSON.stringify({ walls })}\n`);

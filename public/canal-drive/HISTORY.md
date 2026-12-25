@@ -1,5 +1,52 @@
 # Canal Recall — what is built
 
+## Windows that belong to their house (2026-12-23)
+
+- **David on the Potvisstraat: "windows weird here".** Three causes. Homes of 1985-2004 took their design per house, so one
+  complex drew fourteen: a complex is now one reading (`scripts/look/complexes.ts`, `housing-blocks.ts`; 44,410 homes in read
+  complexes, 12,505 of them take a neighbour's reading). Rows of these homes are told apart from complexes by height as well as
+  distance (`HEIGHT_AS_M`). And the storeys of a house over a passage stood off its neighbours'.
+- **Half windows at a party wall.** A wall split where a neighbour's roof ends cut the painted window grid anywhere;
+  `wholeColumnPieces` / `cutSides` (`partyWallStoreys.ts`) cut only between windows. City count: 2,878 houses before, 86 after
+  (nearly all a ground storey over a slope). `check:cut-house-windows` holds four tiles; its count may only fall.
+- **"These windows look real bad" (Ruysdaelkade).** The generated 1912 school: 166 schools and 7 cinemas had no frame colour
+  read off a photo and drew bare dark slabs. They get slim white crossbarred windows, and pre-war ones at most 1.6 m wide.
+- **"Half-window" (beside Brut de Mer).** A front read off a photo ends where its span ends, and the house's own window grid
+  showed in the strip left over. `STRIP` (`storefronts.ts`): under 0.8 m the shop runs to the corner (31 strips); up to 1.7 m
+  the strip gets one whole stair door (76); wider strips keep the house.
+- **"Something weird about the look of windows everywhere".** Beside street photos: foggy grey glass on every window, thin
+  cream frames, an almost black line down the reveal, and one teal paint for the upper windows of described rows.
+  `look/clearWindows.ts` draws dark glass with some sky, curtains drawn back, half blinds and 9 cm white
+  frames. On for the whole city since David's yes (card, 2026-12-23); `?clearWindows=0` draws the old ones. Six tests that pinned the
+  grey glass and thin bars follow the new look; the earlier limits against black holes and harsh contrast still hold.
+- Street recipes' own balcony stacks are never skipped by the post-war fronts (`facadeExtras.ts`, `definingComponent`).
+
+## Closed ground floors under post-war flats (2026-12-23)
+
+- 35 of the 72 sampled flats of 1945-1984 whose ground floor could be read have no homes there: garages (10), storage doors (7), small high
+  windows or bare brick (18). The game drew living-room windows on all of them. `withClosedGround` (`postwarKit/fronts.ts`) draws a closed
+  street side per block at the read rate per decade (`GROUND_SHARES`): the wall is the bare brick cell between the doors, and the doors
+  and small windows stand on the window axes above. Never on a shop, a low row or the back wall. The 8 bare ones draw small windows.
+- City count: 5,642 flats (1,760 garages, 892 storage doors, 2,990 small windows). `?postwarFronts=0` turns it off.
+
+## Post-war housing drawn from street photos (2026-12-23)
+
+- **What was wrong:** generated housing of 1945-1984 took the "modern" windows, about 1.1 m wide and upright, 2.1 m apart, with the
+  canal belt's ornaments. A seeded sample of 150 such houses beside city panoramas (`scripts/postwar-fronts/`, 106 fronts
+  readable, 28 straightened and measured): flats have windows 2.2 m wide and 1.6 m high, 3.0 m apart; low rows 1.55 by 1.35 m.
+- **Windows (`look/postwarWindows.ts`, `?postwarWindows=0`):** two divided windows, a wide pane beside a narrow one and two equal
+  lights, one draw per block. The atlas is full (256 layers), so they take the place of modern presets 4 and 5, which 19 of
+  23,894 modern buildings drew. Storeys come from the height at 3.15 m each: right on 28 of 33 counted fronts.
+- **Fronts (`postwarKit/fronts.ts`, `?postwarFronts=0`):** balcony stacks beside the stair door, free on their slabs or between side
+  walls, with bars or panels; a balustrade along every storey of a long slab of six storeys or more; thin floor bands; panels
+  under windows. Shares are the photos' own, per period (`FRONT_SHARES`). A read balcony always wins, described houses are untouched.
+- **City count** (`scripts/postwar-fronts/census.ts`; buildings on a tile edge can count twice): 68,018 buildings get the windows,
+  22,910 panels, 3,156 bands, 7,312 balconies; none is an office read off its photo. 31,251 sheds and garages of the period keep their bare walls.
+- **Terraces share a front:** the draw is per terrace (`wallRun`), and floor bands stay only when every house of the run has them at one
+  height (`levelRunBands`), which leaves 3,156 of about 9,100. `check:band-steps` now counts this band too: 262 steps on main, 218 with it.
+- **Preview fix:** the Node preview (`houseSpec/softRaster.ts`) interpolated depth without perspective, so a band 6 cm off a wall
+  came and went. Depth is now perspective-correct, with a test.
+
 ## Wall colours of tall blocks since 1945 (random ride 13, 2026-12-23)
 
 - **Why:** a white block on the Naritaweg (52.38729,4.83272) drew dark brown brick. Its complex had no reading, nor had one within 300 m, so the wall was a draw from the city's mix.
@@ -1342,6 +1389,10 @@ missing, hedges inside them plain boxes.
   45,011 homes 4,090 now have a bay window, 6,148 a balcony, 241 both and 24,403 neither, and 32,768 draw their row's brick. A blind
   second reading of 100 rows gave another brick for one in five, so the 1,329 rows with anything but plain brown were read twice and the 530 disagreements
   a third time: 317 changed, mostly yellow that is brown. A blind second reading of 60 halls agreed on brick or panel for all 60, on hall or office for 53 and on the exact shade for 45; the misses are mostly one grey for the next.
+- **Homes nobody read (7,501):** single houses and rows hidden from the street take the brick of the nearest read house within 100 m (a year of age counts
+  as 2 m). Of 252 single houses photographed and read once, chance had the brick right for 70 of 212 and the nearest read house for 111 of 160; tried on all
+  4,327 read houses the neighbour is right for 66 %. A fresh sheet of 30, read before looking, gave 16 for the neighbour and 10 for chance. "Always brown" scores 70 % but draws one colour. The other 6,500 photos stay unread for that reason.
+  Bays and balconies are never taken from a neighbour.
 - `paintedFronts.regression.test.ts` allows a read brick where the painted front is switched off: a house beside 0363100012172624 was read as brown brick.
 ## Stair doors read on 2,900 more shops (2026-12-22)
 

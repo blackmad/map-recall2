@@ -9,7 +9,7 @@
  * buildings (the digits after `0363`), sorted, each written as its distance from the one before, in base 36.
  * `?postwarWalls=0` draws the measured mix again. Pure, no DOM.
  */
-import { unpackIds } from './packedIds.js';
+import { pandDigits, unpackIds } from './packedIds.js';
 import SET from './postwar-walls.json' with { type: 'json' };
 
 type FlagGlobals = { __canalRecallPostwarWalls?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -29,6 +29,7 @@ export const POSTWAR_WALLS = {
   P: { hex: '#e4e2dc', painted: true, what: 'painted, rendered or white panel' },
   C: { hex: '#cfc6b2', painted: true, what: 'concrete or cream' },
   K: { hex: '#54585c', painted: false, what: 'anthracite brick or cladding' },
+  G: { hex: '#8fa58c', painted: true, what: 'sage green render or boards' },
   T: { hex: '#94714f', painted: true, what: 'timber boards' },
 } as const;
 export type PostwarCode = keyof typeof POSTWAR_WALLS;
@@ -41,8 +42,8 @@ function table(): Map<string, PostwarCode> {
   for (const [code, packed] of Object.entries((SET as { walls: Record<string, string> }).walls)) if (isPostwarCode(code)) for (const id of unpackIds(packed)) codes.set(id, code);
   return codes;
 }
-/** The read wall of a building, or null. Accepts a full `NL.IMBAG.Pand.` id or its 16 digits. */
+/** The read wall of a building, or null. Accepts a full `NL.IMBAG.Pand.` id, its 16 digits or a drawn piece of it. */
 export function postwarWall(id: string): { hex: string; painted: boolean } | null {
-  const code = postwarWallsOn() ? table().get(id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id) : undefined;
+  const code = postwarWallsOn() ? table().get(pandDigits(id)) : undefined;
   return code ? { hex: POSTWAR_WALLS[code].hex, painted: POSTWAR_WALLS[code].painted } : null;
 }
