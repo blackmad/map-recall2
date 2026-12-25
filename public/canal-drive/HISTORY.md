@@ -181,14 +181,13 @@ models are held (2026-12-25).
 ## Twelve more weak landmarks rebuilt, round 9 (2026-12-23)
 
 - `madame-tussauds`, `nfta-markenplein`, `roeterseiland-rec-a`, `fire-station-willem`, `zeeburgerdijk-59-109`, `republica`, `ketelhuis`, `muiderkerk`,
-  `westerdok-4`, `de-balie`, `sint-nicolaaslyceum` and `monk-amsterdam`, from municipal panoramas.
+  `westerdok-4`, `de-balie` and `sint-nicolaaslyceum`, from municipal panoramas. The new `monk-amsterdam` follows in its own change, with its yard wall.
 - **Roeterseiland:** the round canal corner is grey metal with diamond windows (photo of 2021-03-18), not a blank dark wall. The towers' short sides have
   one bar per light, to stay under 500 KB.
-- **Monk:** `check-monk-amsterdam-geometry.ts` asserted the old black box. It now asserts the photographed fronts.
 - **Westerdok:** the three raised boxes are `standoffDecks`. The court side of the east box partly follows the 3D BAG edge, no photo shows it. Shopfronts moved:
   world cells and `retail-bays.json` need their rebuild.
 - **Zeeburgerdijk:** the brick colours are medians from the photos. A flat review sheet shows the shaded north front much darker than the game does.
-- **Blank walls:** twelve patches at Monk, Republica and the lyceum are confirmed, each with the panorama that shows it.
+- **Blank walls:** five patches at Republica and the lyceum are confirmed, each with the panorama that shows it.
 - **Far forms:** caps for ten of the twelve; the silhouette guard is skipped for the Muiderkerk.
 
 ## Eight more weak landmarks rebuilt, round 8 (2026-12-23)

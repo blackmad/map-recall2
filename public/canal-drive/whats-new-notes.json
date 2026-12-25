@@ -447,7 +447,7 @@
     {
       "date": "2026-12-25",
       "title": "Floating boxes on the Westerdok",
-      "text": "The Westerdok block has its three raised white boxes. Republica in Noord has all six of its buildings, and the Willem fire station and the shared factory of Monk have their real fronts.",
+      "text": "The Westerdok block has its three raised white boxes. Republica in Noord has all six of its buildings, and the Willem fire station has its real front.",
       "where": [
         4.8925,
         52.3839
@@ -482,16 +482,6 @@
           "src": "whats-new/2026-12-23-fire-station-willem-after.jpg",
           "alt": "A light brick front with blue glass and red engine doors",
           "caption": "Willem fire station — After"
-        },
-        {
-          "src": "whats-new/2026-12-23-monk-amsterdam-before.jpg",
-          "alt": "A black wall without windows",
-          "caption": "The factory of Monk, Noord — Before"
-        },
-        {
-          "src": "whats-new/2026-12-23-monk-amsterdam-after.jpg",
-          "alt": "Shop windows, a white roller door and a yellow sign",
-          "caption": "The factory of Monk, Noord — After"
         }
       ]
     },
