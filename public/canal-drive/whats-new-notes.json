@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Windows sit in the wall at Momo and 104 more landmarks",
+      "text": "Many landmark windows were stuck on the outside of the wall and looked painted on. At Momo on the Stadhouderskade and 104 other buildings they now stand back in a real opening. Momo's corner was redrawn from street photos too, with its low windows, sloped awnings and small balconies.",
+      "where": [
+        4.88254,
+        52.36155
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-momo-windows-before.jpg",
+          "alt": "Momo's corner with tall flat panes on the brick",
+          "caption": "Momo, Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.57,
+              0,
+              0.16,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-momo-windows-after.jpg",
+          "alt": "The same corner with framed windows set into the brick, black awnings and balconies",
+          "caption": "Momo, Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Every tree at its real size",
       "text": "More than 220,000 trees now have the height and spread that a laser survey of the city measured for them, so old lanes close overhead and young trees are small. Palms, trained rows and the trees of the allotments have leafy crowns of their own too.",
       "where": [
