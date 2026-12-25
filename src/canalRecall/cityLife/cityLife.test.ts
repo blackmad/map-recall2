@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 import * as THREE from 'three';
-import { BORROWED, LICENCE_URL } from './models';
+import { BORROWED, LICENCE_URL, STATUES } from './models';
 import { CITY_LIFE_DEFAULT, decodeLife, lifeParts, type CityLifeExtract } from './extract';
 import { deckMap, floorUnder, wallSpots } from './deckRoom';
-import { SWIM_R, swim } from './motion';
+import { SOAR_R, SWIM_R, soar, swim } from './motion';
 import type { KitTri } from '../landmarkKits';
 
 const DIR = 'public/canal-drive/models/borrowed', ex = JSON.parse(readFileSync('public/data/extracts/amsterdam/city-life-v1.json', 'utf8')) as CityLifeExtract;
@@ -19,10 +19,11 @@ test('every borrowed file is on the list, every one on the list is there, small,
     for (const part of [m.source, m.maker, m.changes, LICENCE_URL[m.licence]]) assert.ok(page.includes(part), `credits.html lacks "${part}" for ${m.id}: npx tsx scripts/city-life/credits.ts`);
   }
 });
-test('off unless the address asks, and by halves', () => {
-  assert.equal(CITY_LIFE_DEFAULT, false);
-  assert.equal(lifeParts('').size, 0); assert.equal(lifeParts('?cityLife=0', true).size, 0);
-  assert.deepEqual([...lifeParts('?cityLife=1')], ['clutter', 'bird']); assert.deepEqual([...lifeParts('?a=1&cityLife=birds')], ['bird']);
+test('statues always, the rest on computers or when the address asks, and by halves', () => {
+  assert.deepEqual(CITY_LIFE_DEFAULT, { desk: true, touch: false });
+  assert.deepEqual([...lifeParts('', false)], ['statue']); assert.equal(lifeParts('', true).size, 3); assert.equal(lifeParts('?cityLife=0', true).size, 0);
+  assert.deepEqual([...lifeParts('?cityLife=1')], ['clutter', 'bird', 'statue']); assert.deepEqual([...lifeParts('?a=1&cityLife=birds')], ['bird', 'statue']);
+  assert.deepEqual(STATUES.map(s => s.model).sort(), BORROWED.filter(m => m.kind === 'statue').map(m => m.id).sort());
 });
 test('the places: known models, in the city, nothing on top of anything else', () => {
   const items = decodeLife(ex), ids = new Set(BORROWED.map(m => m.id));
@@ -46,12 +47,22 @@ test('a swimming bird keeps to its round and looks where it goes', () => {
   assert.ok(Math.abs(Math.hypot(a.x - 100, a.y - 50) - SWIM_R) < 1e-9);
   assert.ok(Math.cos(Math.atan2(b.y - a.y, b.x - a.x) - a.yaw) > 0.99);
 });
+test('a circling gull keeps to its round, looks where it goes and lowers the wing on the inside', () => {
+  for (const x of [100, 101]) {
+    const a = soar(x, 50, 10), b = soar(x, 50, 10.02), left = Math.cos(a.yaw) * (50 - a.y) - Math.sin(a.yaw) * (x - a.x);
+    assert.ok(Math.abs(Math.hypot(a.x - x, a.y - 50) - SOAR_R) < 1e-9);
+    assert.ok(Math.cos(Math.atan2(b.y - a.y, b.x - a.x) - a.yaw) > 0.99);
+    // The middle of its round on its left: the left wing (+y of the model) goes down, a turn about +x below zero.
+    assert.ok(left > 0 ? a.bank < 0 : a.bank > 0);
+  }
+});
 test('the layer: nothing at a guessed height, then everything near once the ground is known', async () => {
   const g = globalThis as any; g.window ??= g; g.window.CanalRecallThree = { THREE }; g.location ??= { href: 'http://localhost/canal-drive/', search: '' };
   const { CityLifeLayer, modelParts } = await import('../engine/cityLifeLayer');
   const box = new THREE.Group(); box.add(new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial()));
   const [part] = modelParts(THREE, box, { height: 0.5 }); part.geometry.computeBoundingBox();
   assert.ok(Math.abs(part.geometry.boundingBox.max.z - part.geometry.boundingBox.min.z - 0.5) < 1e-6);
+  const [duck] = modelParts(THREE, box, { height: 0.5, sink: 0.1 }); assert.ok(Math.abs(duck.geometry.boundingBox.min.z + 0.1) < 1e-6);
   const at = { x: 0.5, y: 0.5 }, k = 1 / 40_000_000, mercator = { MercatorCoordinate: { fromLngLat: ([lng, lat]: number[]) => ({ x: at.x + (lng - 4.9) * 68000 * k, y: at.y - (lat - 52.37) * 110540 * k, z: 0, meterInMercatorCoordinateUnits: () => k }) } };
   const layer = new CityLifeLayer({ triggerRepaint() {} }, mercator, { rider: () => [4.9, 52.37] }); (layer as any).fetchModel = function (this: any, id: string) { this.models.set(id, [part]); };
   layer.setGroundBase(() => undefined); layer.take({ version: 1, models: ['garden_gnome', 'lifebuoy'], items: [[0, 300, 0, 0, 0], [1, 500, 0, 90, 2, 80, 12], [0, 90000, 0, 0, 0]] }, new Set(['clutter']));

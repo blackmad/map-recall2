@@ -262,7 +262,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
     // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
     // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
-    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) (stoopsOn() ? raisedDoorDesigned : raisedDoor)(c, s, c.base + g.plan.landing.top); } return; }
+    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) { if (stoopsOn()) raisedDoorDesigned(c, s, c.base + g.plan.landing.top); else if (raisedDoor(c, s, c.base + g.plan.landing.top)) plainlyRaised.add(c); } } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
     // A read "no stoop" (`?stoops=1`, c.noStoop) keeps the painted door's own doorstep and never the slab stoop.
     if (stoopDoorOn()) { doorStep(c, s); return; }
@@ -713,6 +713,19 @@ function liftOf(c: ExtraContext): ExtraContext['liftDoorFrame'] | null {
   const g = genericStoopPlan(c);
   return g ? raisedDoorSpan(c, c.base + g.plan.landing.top) : null;
 }
+/** A stated stoop draws before the first door-frame part, which has to know whether the stoop raised the door. */
+function stoopBeforeDoorFrame(list: readonly WallComponent[], c: ExtraContext): readonly WallComponent[] {
+  if (!c.stoop || !stoopDoorOn()) return list;
+  const stoop = list.findIndex(comp => comp.id === 'stoop'), frame = list.findIndex(comp => comp.group === 'door-frame');
+  return stoop < 0 || frame < 0 || stoop < frame ? list : [...list.slice(0, frame), list[stoop], ...list.slice(frame, stoop), ...list.slice(stoop + 1)];
+}
+/** Walls whose drawn stoop raised the door the plain way (`raisedDoor`), so the parts drawn after it frame that door. */
+const plainlyRaised = new WeakSet<ExtraContext>();
+/** Where the default stoop's door stands (stoopDoorStep.ts `raisedDoor`: the painted door's whole width on the landing). */
+function plainLiftOf(c: ExtraContext): ExtraContext['liftDoorFrame'] | null {
+  const lift = liftOf(c);
+  return lift && { z0: lift.z0, z1: lift.z1 };
+}
 /** The stoop wall's allowance for its stoop alone (`?stoops=1`): what a street wall plus its stoop share had. */
 export const STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
 function statedStoopAfter(c: ExtraContext, sink: ExtraSink): void {
@@ -888,7 +901,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const historicAssembly = c.recipe?.facadeAssembly === 'stacked-iron-balcony';
   const defaultComponents = c.recipe?.trim ? PROFILE_COMPONENTS : WALL_COMPONENTS;
   const components = assembly ? [WALL_COMPONENTS.find(comp => comp.id === 'glass-balconies')!, ...defaultComponents.filter(comp => !['glass-balconies', 'balcony-slabs', 'gallery-walkway', 'vertical-fins'].includes(comp.id))] : historicAssembly ? [WALL_COMPONENTS.find(comp => comp.id === 'historic-balcony-stack')!, ...defaultComponents.filter(comp => !['historic-balcony-stack','iron-balconies','glass-balconies','balcony-slabs','gallery-walkway'].includes(comp.id))] : defaultComponents;
-  for (const comp of runBandsFirst(crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly), c)) {
+  for (const comp of stoopBeforeDoorFrame(runBandsFirst(crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly), c), c)) {
     const definingComponent = assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack';
     if (c.recipe?.balconyPolicy === 'assembly-only' && !definingComponent && (comp.group === 'balcony' || ['glass-balconies','balcony-slabs','gallery-walkway','brick-balcony','juliet-balcony'].includes(comp.id))) continue;
     if (c.recipe?.detailPolicy === 'architectural' && !definingComponent && !DEFINING_TRIM.has(comp.id) && !['door-surround','hoist-beam','wall-anchors'].includes(comp.id)) continue;
@@ -959,8 +972,11 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
-    // `?stoops=1`: a door-frame part on a stoop wall frames the raised door (the same primitives, so the same triangles).
-    const cc = comp.group === 'door-frame' && c.liftDoorFrame ? { ...c, doorAt: c.liftDoorFrame } : c;
+    // A door-frame part on a stoop wall frames the raised door (the same primitives, so the same triangles): the lift
+    // `?stoops=1` planned, else the door the drawn stoop just raised (feedback 4e6f7a9b: the surround's lintel crossed the
+    // raised door at the painted door's height).
+    const lift = comp.group !== 'door-frame' ? null : c.liftDoorFrame ?? (plainlyRaised.has(c) ? plainLiftOf(c) : null);
+    const cc = lift ? { ...c, doorAt: lift } : c;
     sink.floorZ = shopFloor(comp.id);
     comp.build(onWindow ? { ...cc, windowFit: true } : cc, sink, r);
     sink.floorZ = null;
