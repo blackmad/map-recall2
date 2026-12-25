@@ -19759,15 +19759,15 @@
     }
   },
   "ove-501-519": {
-    "sourceHash": "7483e0a81b363698",
+    "sourceHash": "1a84856cd3c20994",
     "buildVersion": 2,
-    "bytes": 63324,
-    "triangles": 2647,
+    "bytes": 81704,
+    "triangles": 3784,
     "lod2": {
-      "sourceHash": "7483e0a81b363698",
+      "sourceHash": "1a84856cd3c20994",
       "buildVersion": 6,
-      "bytes": 12596,
-      "triangles": 296,
+      "bytes": 12368,
+      "triangles": 273,
       "cap": 320
     }
   }
