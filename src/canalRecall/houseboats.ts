@@ -81,7 +81,7 @@ const ROOF_EDGE = { out: 0.3, down: 0.12, up: 0.24, under: '#4a4640', trim: '#c3
 /** Share of arks whose roof runs on over the open deck. */
 const VERANDA_SHARE = 0.35;
 
-function hash(text: string): number {
+export function hash(text: string): number {
   let h = 2166136261;
   for (const c of text) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
   return (h >>> 0) / 4294967296;

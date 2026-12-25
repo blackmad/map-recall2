@@ -7,7 +7,7 @@
  * wall; panes lay in the wall's own plane.
  *
  * Colours are read per boat from the city's panoramas taken from the water (houseboat-looks.json, made by
- * scripts/houseboat-kinds/looks/): 1,834 boats have one. A boat nobody photographed takes a colour from the boats that
+ * scripts/houseboat-kinds/looks/; a second look by eye, colours.py, corrected 248 of them): 1,894 boats have one. A boat nobody photographed takes a colour from the boats that
  * were, in the shares they have, so an unread row looks like a read one. `?boatLook=0` draws the boats of before.
  */
 import type { Houseboat, HouseboatKind } from './houseboats.js';
@@ -94,9 +94,14 @@ const FASCIA_ON_LIGHT = ['#2f5f52', '#39424a', '#2f4f72', '#7a3b30', '#5a4a3c', 
 const FASCIA_ON_DARK = ['#ece7da', '#3f7a68', '#d9d3c4', '#a9a498', '#8a5a3a', '#4f6f8c'] as const;
 const at = <T>(list: readonly T[], r: number): T => list[Math.min(list.length - 1, Math.floor(r * list.length))];
 
+/** The colours before the game's light is allowed for: as photographed, else by the shares of the boats that were. */
+export function houseboatColours(boat: Pick<Houseboat, 'colours'>, kind: HouseboatKind, rnd: (salt: string) => number): Required<HouseboatColours> {
+  return { wall: boat.colours?.wall ?? fromShares(WALLS[kind], rnd('wall-share')), hull: boat.colours?.hull ?? fromShares(HULLS, rnd('hull-share')) };
+}
+
 export function houseboatDress(boat: Pick<Houseboat, 'colours'>, kind: HouseboatKind, rnd: (salt: string) => number): HouseboatDress {
-  const read = boat.colours?.wall, wall = drawnWall(read ?? fromShares(WALLS[kind], rnd('wall-share'))), light = luma(wall) > 0.6;
-  const hull = kind === 'ark' ? at(PONTOONS, rnd('pontoon')) : drawnHull(boat.colours?.hull ?? fromShares(HULLS, rnd('hull-share')));
+  const read = boat.colours?.wall, raw = houseboatColours(boat, kind, rnd), wall = drawnWall(raw.wall), light = luma(wall) > 0.6;
+  const hull = kind === 'ark' ? at(PONTOONS, rnd('pontoon')) : drawnHull(raw.hull);
   const r = rnd('frame');
   const frame = light ? (r < 0.68 ? '#f6f3ea' : at(['#3b4a52', '#2f5f52', '#7a3b30'], rnd('frame2'))) : r < 0.86 ? '#f3efe4' : at(['#a24a34', '#3f7a68', '#c9a25a'], rnd('frame2'));
   return { wall, hull, boards: kind === 'ark' ? rnd('boards') < 0.9 : kind === 'hullbox' && rnd('boards') < 0.6, frame, fascia: at(light ? FASCIA_ON_LIGHT : FASCIA_ON_DARK, rnd('fascia')), from: read ? 'photo' : 'shares' };
