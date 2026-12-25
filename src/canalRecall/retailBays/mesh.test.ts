@@ -115,6 +115,14 @@ test('raised bay (Baarsjesweg 310-312, 1.0 m sill): the front stands on its sill
   } finally { delete g.__canalRecallRetailBays; }
 });
 
+test('pavementM: a bay on a street above the model\'s zero stands on that pavement, not on a 1.5 m sill (Waterlooplein 131, Jodenbreestraat side)', () => {
+  const front = { template: 'clothes', at: ll(6, -0.3), word: 'X' } as const;
+  const [level] = bayFronts([{ ...bay, y0: 1.56, y1: 3.98, pavementM: 1.5 }], front, origin);
+  assert.equal(level.y0, 1.56); assert.equal(level.front.sillM, undefined, 'a 6 cm step is no sill');
+  const [sill] = bayFronts([{ ...bay, y0: 2.5, y1: 4.5, pavementM: 1.5 }], front, origin);
+  assert.equal(sill.y0, 1.5); assert.ok(Math.abs(Number(sill.front.sillM) - 1) < 1e-9, 'the sill counts from the pavement');
+});
+
 test('a raised front: no street door; without a sill the front is byte-identical', async () => {
   const { retailDoor, retailFrontTris } = await import('../retailFront.js');
   assert.ok(retailDoor({ template: 'clothes', seed: 'x' }, 0, 4));
@@ -161,4 +169,14 @@ test('Kinkerstraat 227 (David 2026-12-21, "phone phone phone"): bays no unit rea
     const old = bayFronts(five, front, origin);
     assert.deepEqual(old.map(x => x.front.template), ['phone', 'phone', 'phone', 'phone', 'phone'], 'off: the pand\'s one business in every bay, as before');
   } finally { delete g.__canalRecallRetailBays; delete gt.__canalRecallBayTenants; }
+});
+
+test('an empty shop beside a named one stays empty: its unit has no word, but it is not the pand\'s own business', () => {
+  g.__canalRecallRetailBays = true;
+  try {
+    const u = (template: string, x0: number, x1: number, word: string) => ({ template, s: [...ll(x0, -0.1), ...ll(x1, -0.1)] as [number, number, number, number], word });
+    const two = [0, 1].map(i => ({ ...bay, a: ll(1 + i * 4.2, 0), b: ll(5 + i * 4.2, 0) }));
+    const p = bayFronts(two, { template: 'bakery', word: 'BAKKER', at: ll(2, -0.2), units: [u('bakery', 1, 5, 'BAKKER'), u('vacant', 5.2, 9.2, '')] }, origin);
+    assert.deepEqual(p.map(x => x.front.template), ['bakery', 'vacant']);
+  } finally { delete g.__canalRecallRetailBays; }
 });

@@ -6,6 +6,7 @@
  * its chunk worker.
  */
 import SET from './modern-pand-walls.json' with { type: 'json' };
+import { pandDigits } from '../look/packedIds.js';
 import { postwarWall } from '../look/postwarWalls.js';
 import CORRECTIONS from './modern-pand-wall-corrections.json' with { type: 'json' };
 
@@ -38,14 +39,18 @@ export function validate(set: ModernPandWallSet): ModernPandWallSet {
 
 /**
  * The building's own wall, or null: a hand correction, else the colour read by eye off its complex (1945-84 housing,
- * look/postwarWalls.ts), else the measured one. Accepts a full `NL.IMBAG.Pand.` id or the 16-digit tail.
+ * look/postwarWalls.ts), else the measured one. Accepts a full `NL.IMBAG.Pand.` id, a drawn piece of it
+ * (`passage:…:1`) or its 16 digits.
  */
 export function modernPandWall(id: string): OwnWall | null {
-  const key = id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id, corrected = CORRECTED[key], read = corrected ? null : postwarWall(key);
+  const key = pandDigits(id), corrected = CORRECTED[key], read = corrected ? null : postwarWall(key);
   if (read) return read;
   const code = corrected ?? walls[key];
   return code ? { hex: `#${code.slice(1)}`, painted: code[0] === 'p' } : null;
 }
+
+/** Was the pand's wall read by hand? Then no rule about its neighbours may repaint it (wallRows.ts unifyComplexWalls). */
+export const handReadWall = (id: string): boolean => (id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id) in CORRECTED;
 
 /** Tests and tools: replace the set. */
 export function setModernPandWalls(set: ModernPandWallSet): void { walls = validate(set).walls; }

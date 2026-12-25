@@ -1,0 +1,41 @@
+{"street": "Bloemstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_08-35-58_00553", "at": [4.8768438, 52.3731329], "items": [
+  [9,"bench"],
+  [17,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00560", "at": [4.877324, 52.3732447], "items": [
+  [126,"scooter"],
+  [303,"pot-bamboo",{"scale":0.9}],
+  [334,"pot-flowers",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00562", "at": [4.8774611, 52.373277], "items": [
+  [153,"scooter"],
+  [326,"pot-bamboo",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00564", "at": [4.8775983, 52.3733088], "items": [
+  [18,"pot-bamboo",{"scale":1.1}],
+  [351,"climber-up",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00567", "at": [4.877805, 52.3733555], "items": [
+  [9,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00569", "at": [4.8779413, 52.3733881], "items": [
+  [194,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00572", "at": [4.8781488, 52.3734332], "items": [
+  [178,"pot-bamboo",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00593", "at": [4.8795848, 52.3737735], "items": [
+  [132,"shrub-wall",{"scale":0.6}],
+  [187,"climber-up",{"scale":0.9}],
+  [335,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00866", "at": [4.8814589, 52.3741952], "items": [
+  [307,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_01161", "at": [4.8816144, 52.3742312], "items": [
+  [20,"climber-up",{"scale":0.9}],
+  [144,"shrub-wall",{"scale":0.5}],
+  [159,"shrub-tall",{"scale":1.4}]
+ ]}
+]}

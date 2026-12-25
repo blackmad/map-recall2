@@ -323,16 +323,16 @@
     "9_8",
     "9_9"
   ],
-  "buildings": 350894,
-  "sourceFeatures": 349858,
-  "droppedNested": 700,
+  "buildings": 350910,
+  "sourceFeatures": 349877,
+  "droppedNested": 703,
   "noCell": 0,
   "geometryChangedByDecorator": 0,
-  "styledChanged": 350894,
-  "pipelineMs": 15371,
-  "roofMs": 31,
-  "hiddenIds": 6756,
-  "hiddenPlaced": 6528,
+  "styledChanged": 350910,
+  "pipelineMs": 13417,
+  "roofMs": 37,
+  "hiddenIds": 6962,
+  "hiddenPlaced": 6752,
   "against": {
     "dir": null,
     "referenceFormat": null,
@@ -346,8 +346,8 @@
   },
   "policy": {
     "policy": "world-policy-1",
-    "buildings": 350894,
-    "heightsRounded": 118512,
+    "buildings": 350910,
+    "heightsRounded": 118103,
     "footprintsSimplified": 0,
     "keptForArea": 0,
     "verticesBefore": 0,
@@ -369,44 +369,44 @@
     "sha256": "f3fcb68126b7a0803cae9293c27e23d8ddcefaf5757e3167c85da5ebde50b821"
   },
   "bytes": {
-    "writtenRaw": 25246711,
-    "writtenGz": 11907885,
-    "maxCellGz": 237720,
-    "allCellsGz": 11907885,
+    "writtenRaw": 25352627,
+    "writtenGz": 11956341,
+    "maxCellGz": 239782,
+    "allCellsGz": 11956341,
     "stringsGz": 25090,
-    "cityTotalGz": 11932975,
+    "cityTotalGz": 11981431,
     "perStream": {
       "STRS": {
-        "raw": 1270946,
-        "gz": 593745
+        "raw": 1305704,
+        "gz": 611012
       },
       "FOOT": {
-        "raw": 10924854,
-        "gz": 5696999
+        "raw": 10925907,
+        "gz": 5697776
       },
       "STYL": {
-        "raw": 11411514,
-        "gz": 4849559
+        "raw": 11480146,
+        "gz": 4880524
       },
       "ROOF": {
         "raw": 603,
         "gz": 12663
       },
       "GRP": {
-        "raw": 1569556,
-        "gz": 615681
+        "raw": 1569678,
+        "gz": 615816
       },
       "HIDE": {
-        "raw": 39831,
-        "gz": 29109
+        "raw": 41175,
+        "gz": 29765
       },
       "SHEL": {
-        "raw": 314173080,
-        "gz": 97184611
+        "raw": 317278905,
+        "gz": 98323344
       },
       "SHL1": {
-        "raw": 6923369,
-        "gz": 4788002
+        "raw": 6916537,
+        "gz": 4782526
       }
     }
   },
@@ -417,18 +417,18 @@
     "baked": 603,
     "groupsBaked": 295,
     "jobs": 4,
-    "bakeCode": "6b1e2d63cb081941fa676852f699c533",
+    "bakeCode": "eb6eff7436dbd9bd8f22bf70f3ec36e0",
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 13555643,
-    "farPrisms": 282450,
-    "wallMs": 185693,
-    "shelGzMedian": 49787,
-    "shelGzMax": 2958687,
-    "shelGzTotal": 97194242,
-    "farGzMedian": 2281,
-    "farGzMax": 70868,
-    "farGzTotal": 4796802
+    "coarseTriangles": 13712667,
+    "farPrisms": 282189,
+    "wallMs": 197476,
+    "shelGzMedian": 50221,
+    "shelGzMax": 3009675,
+    "shelGzTotal": 98332952,
+    "farGzMedian": 2287,
+    "farGzMax": 70887,
+    "farGzTotal": 4791304
   },
-  "ms": 231149
+  "ms": 234101
 }

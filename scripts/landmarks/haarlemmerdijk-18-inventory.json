@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-18",
+ "pand": "0363100012167817",
+ "brief": "scripts/landmarks/haarlemmerdijk-18-brief.md",
+ "signature": [
+  "cornice",
+  "climber"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 3.9,
+   "centre": [
+    4.8887165,
+    52.381887
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00676",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white cornice with dentils and a hoist beam",
+     "approxSizeM": [
+      3.9,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "entablature"
+    },
+    {
+     "id": "climber",
+     "kind": "other",
+     "where": "green climber over the small top lights of the shop front",
+     "approxSizeM": [
+      3.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

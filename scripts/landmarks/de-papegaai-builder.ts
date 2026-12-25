@@ -30,7 +30,11 @@ export function buildDePapegaai(b: BuildingTools) {
   const shoulders: P2[] = [[0, 5.85], [L, 5.85], ...top(0, L).reverse()];
   f.face(shoulders, [outline(win, 0.3)], G, 'brick'); f.rim(shoulders, -0.6, G, 'brick', false, (p, q) => p[1] < 5.9 && q[1] < 5.9);
   f.surround({...win, w: win.w, y0: 5.85}, 'stone', 0.3, 0.1, G); f.rim(outline(win), -0.12, G + 0.1, 'stone', true);
-  f.wall(rect(0, L, 0, 5.85), [door], 'stone', G, 0.42); f.rim(rect(0, L, 0, 5.85), -0.6, G, 'stone', false, (p, q) => p[1] === q[1]);
+  // the lights in the entrance gable: a middle window between two quarter rounds, let into the wall behind the gable
+  const sq: Hole = {t: C, w: 0.62, y0: 3.62, y1: 4.72};
+  const quarter = (s: number, g: number): P2[] => { const p: P2[] = [[C + s * (0.45 - g), 3.62], [C + s * (1.0 + g), 3.62], ...Array.from({length: 6}, (_, k) => { const u = Math.PI / 2 * k / 5; return [C + s * (0.45 + (0.55 + g) * Math.cos(u)), 3.7 + (0.68 + g) * Math.sin(u)] as P2; }), [C + s * (0.45 - g), 4.38 + g]]; return s > 0 ? p : p.reverse(); };
+  const lights = [outline(sq), quarter(-1, 0), quarter(1, 0)];
+  f.face(rect(0, L, 0, 5.85), [outline(door), ...lights], G, 'stone'); f.rim(outline(door), G - 0.42, G, 'stone', true); f.rim(rect(0, L, 0, 5.85), -0.6, G, 'stone', false, (p, q) => p[1] === q[1]);
   for (const s of [-1, 1]) { const e = s < 0 ? 0 : L, i = C + s * 1.7; for (const y of [7.35, 5.85]) f.box(Math.min(e, i), Math.max(e, i), y, y + 0.34, G, G + 0.03, 'stone'); f.slab(ellipse(C + s * 1.68, 8.3, 0.26, 0.15), G, G + 0.07, 'stone', [ellipse(C + s * 1.68, 8.3, 0.17, 0.08)]); }
   // moulded coping with its cross flower
   { const n = 16, a = top(-0.06, L + 0.06, 0, n); for (let k = 0; k < n; k++) { const [p, q] = [a[k], a[k + 1]]; f.slab([[p[0], p[1] - 0.05], [q[0], q[1] - 0.05], [q[0], q[1] + 0.17], [p[0], p[1] + 0.17]], -0.3, G + 0.2, 'stone'); } }
@@ -56,14 +60,12 @@ export function buildDePapegaai(b: BuildingTools) {
 
   // --- the entrance gable ---------------------------------------------------------------------------------------------------------------------------
   const gy = 3.42, gt = 5.95, gw = 1.72, tri = (d: number): P2[] => [[C - gw + d * 1.75, gy + d * 0.6], [C + gw - d * 1.75, gy + d * 0.6], [C, gt - d * 1.72]];
-  f.slab(tri(0), G, G + 0.42, 'stone', [tri(0.17)]); f.face(tri(0.12), [], G + 0.14, 'concrete');
-  const tz = G + 0.14, sq: Hole = {t: C, w: 0.62, y0: 3.62, y1: 4.72};
-  f.face(outline(sq), [], tz + 0.035, 'glass'); f.surround(sq, 'stone', 0.09, 0.2, tz); f.slab([[C - 0.17, 4.02], [C, 3.84], [C + 0.17, 4.02], [C + 0.17, 4.4], [C - 0.17, 4.4]], tz + 0.035, tz + 0.07, 'gold'); f.face([[C - 0.11, 4.04], [C, 3.92], [C + 0.11, 4.04], [C + 0.11, 4.34], [C - 0.11, 4.34]], [], tz + 0.1, 'blue');
+  f.slab(tri(0), G, G + 0.42, 'stone', [tri(0.17)]); const tz = G + 0.14;
+  f.face(tri(0.12), lights, tz, 'concrete'); for (const l of lights) { f.face(l, [], G - 0.08, 'glass'); f.rim(l, G - 0.08, tz, 'stone', true); }
+  f.surround(sq, 'stone', 0.09, 0.2, tz); f.slab([[C - 0.17, 4.02], [C, 3.84], [C + 0.17, 4.02], [C + 0.17, 4.4], [C - 0.17, 4.4]], tz + 0.035, tz + 0.07, 'gold'); f.face([[C - 0.11, 4.04], [C, 3.92], [C + 0.11, 4.04], [C + 0.11, 4.34], [C - 0.11, 4.34]], [], tz + 0.1, 'blue');
   { const a = pointed(C, 0.42, 4.84, 4.96, 5.22), o = pointed(C, 0.42, 4.84, 4.96, 5.22, 0.07); f.slab(o, tz, tz + 0.16, 'stone', [a]); }
   for (const s of [-1, 1]) {
-    // quarter lights left and right of the middle window
-    const q = (g: number): P2[] => { const p: P2[] = [[C + s * (0.45 - g), 3.62], [C + s * (1.0 + g), 3.62], ...Array.from({length: 6}, (_, k) => { const u = Math.PI / 2 * k / 5; return [C + s * (0.45 + (0.55 + g) * Math.cos(u)), 3.7 + (0.68 + g) * Math.sin(u)] as P2; }), [C + s * (0.45 - g), 4.38 + g]]; return s > 0 ? p : p.reverse(); };
-    f.slab(q(0.07), tz, tz + 0.14, 'stone', [q(0)]); f.face(q(0), [], tz + 0.035, 'glass');
+    f.slab(quarter(s, 0.07), tz, tz + 0.14, 'stone', [quarter(s, 0)]);
     // crockets up the rake
     for (let i = 1; i < 6; i++) { const u = i / 6.4, t = C + s * gw * (1 - u), y = gy + (gt - gy) * u; f.put(new T.IcosahedronGeometry(0.085, 0).translate(t + s * 0.05, y + 0.07, G + 0.32), 'stone'); }
   }
@@ -117,4 +119,9 @@ export function buildDePapegaai(b: BuildingTools) {
   for (const [p, q] of [[E1, W1], [W2, E2]] as const) { const w = new Front(b, p, q); w.run([[0, EAVE - 0.35], [0.12, EAVE - 0.35], [0.3, EAVE - 0.08], [0.3, EAVE + 0.02], [0, EAVE + 0.02]], 0, w.len, 'stone'); }
   // low sacristy buildings at the west end
   const west: P2[] = [[-13.0, -2.0], [-22.47, 1.49], [-20.65, 6.84], [-22.0, 11.5], [-18.78, 14.89], [-11.5, 12.2]]; wallOf(west, 13.4, 'brick'); roof(b, west.map(([x, z]) => [x, 13.4, z]), 'slate');
+  // three lower back wings, seen only over the roofs (3DBAG: 7.7, 9 and 11.9 m)
+  const wing = (r: P2[], y: number) => { wallOf(r, y, 'brick'); roof(b, r.map(([x, z]) => [x, y, z]), 'slate'); };
+  wing([[-5.3, -1.4], [-8.0, -9.0], [-13.4, -6.97], [-11.4, -1.0]], 7.7);
+  wing([[-21.0, 13.3], [-18.6, 14.7], [-16.8, 19.9], [-12.0, 18.0], [-13.6, 12.3]], 9.0);
+  wing([[-13.0, 14.6], [-12.0, 18.0], [-4.4, 14.9], [-5.3, 11.6], [-12.0, 12.0]], 11.9);
 }

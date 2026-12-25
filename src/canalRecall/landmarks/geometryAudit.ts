@@ -735,6 +735,21 @@ export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEO
       }
     }
 
+    // Third reading, kept when it is better: only the walls the opening is parallel to (5 degrees), and of those the ones facing the
+    // way the larger wall does, seen from outside. A window set into its wall stands behind that wall's face, so the back of the same
+    // wall (Museum Van Loon) or of the panes and bands beside it (Andaz Prinsengracht) can be nearer than the wall it is in. A part that
+    // touches nothing keeps its plain verdict, and neither share may rise (Rasphuispoort, OBA Oosterdok).
+    if (best && gap <= tol && (outside > 0 || buried > 0)) {
+      const [ax, az] = axisStrength > 0.3 ? axis : best.n;
+      const own3 = cands.filter(x => !x.bare && Math.abs(x.w.n[0] * ax + x.w.n[1] * az) > 0.996 && !enclosed(c, [x.w.n[0], 0, x.w.n[1]])).map(x => x.w);
+      const large = own3.reduce<WallSegment | undefined>((a, w) => (a && a.area >= w.area ? a : w), undefined);
+      const side = large ? own3.filter(w => w.n[0] * large.n[0] + w.n[1] * large.n[1] > 0) : [];
+      if (large && side[0] !== best) {
+        const r = sample(side[0], side, 0.8);
+        if (r.outside <= outside && r.buried <= buried && r.outside + r.buried < outside + buried) ({outside, buried, clearance} = r);
+      }
+    }
+
     // Balcony: trim sitting on a small distinct horizontal slab (within 8 cm of it: rail bars stand a little proud) that sticks out from the wall past 0.8 m.
     // Only consulted where the plain rule has nothing to say or says overhang (a rail face standing in front of the wall
     // can otherwise read as the wall). The slab must touch the wall plane (else the whole balcony floats off it), its
@@ -1149,6 +1164,15 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       const pane = panes.find(x => [0, 1, 2].every(a => x.p.min[a] >= p.min[a] - 0.03 && x.p.max[a] <= p.max[a] + 0.03));
       const again = pane ? readHost(pane.f.axis, pane.f.strength) : undefined;
       if (pane && (!again || again.fit.outsideM2 < host.fit.outsideM2)) host = again ?? null;
+    }
+    // The jamb or head board of a frame deeper than it is wide faces its pane, not the street: with the window set in, the reveals of the
+    // holes above and below it line up into a "wall" beside it that ends at every sill (Huis met de Kabouters). It is read again
+    // facing as the pane it runs along, kept only when better.
+    if (host && host.fit.outsideM2 > opt.failM2 && !glazed && axisStrength > 0.3) {
+      const beside = panes.find(x => Math.abs(x.f.axis[0] * axis[0] + x.f.axis[1] * axis[1]) < 0.2 && [0, 1, 2].every(a => x.p.min[a] <= p.max[a] + 0.03 && x.p.max[a] >= p.min[a] - 0.03)
+        && Math.min(x.p.max[1], p.max[1]) - Math.max(x.p.min[1], p.min[1]) > 0.8 * (p.max[1] - p.min[1]));
+      const again = beside ? readHost(beside.f.axis, beside.f.strength) : undefined;
+      if (again && again.fit.outsideM2 < host.fit.outsideM2) host = again;
     }
     /** Guard rail on the wall's top edge: low (<= 1.8 m), its foot within 15 cm below to 10 cm above `w`'s top along its whole length. */
     const restsOnTop = (w: WallSegment): boolean => {
@@ -1861,8 +1885,9 @@ export function materialSlotCoverage(s: MaterialSoup): MaterialSlotCoverage {
   let area = 0, tagged = 0;
   const untagged: {material: string; area: number}[] = [];
   for (const [m, a] of byMat) {
-    area += a;
     const mat = s.materials[m];
+    if (mat?.signLabel) continue; // lettering draws from the sign-font atlas: it must not carry a wall slot
+    area += a;
     if (mat?.slot && mat.tint) tagged += a; else untagged.push({material: mat?.name ?? 'unnamed', area: +a.toFixed(1)});
   }
   untagged.sort((p, q) => q.area - p.area);

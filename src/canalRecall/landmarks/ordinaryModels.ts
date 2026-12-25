@@ -32,6 +32,12 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // Van Bleiswijkstraat 10 (large recipe): the hand landmark draws its shops, printed glass screens and concrete drums.
+  'ordinary-0363100012110408': 'van-bleiswijkstraat-10',
+  // Het Funen, Cruquiuskade 45-309 (large recipe, ribbon windows): the hand landmark draws its shutters, shopfronts and toothed glass screen.
+  'ordinary-0363100012184743': 'funenpark-427',
+  // Haarlemmerdijk 1 (simple block of October): the hand landmark draws its three street sides with the shops of Albert Heijn and Kaasland.
+  'ordinary-0363100012165204': 'haarlemmerdijk-1',
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',

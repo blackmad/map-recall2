@@ -5,6 +5,7 @@ import { FeatureCategory, FeatureType, StreetFeature } from '../src/types.ts';
 import { pickNearestDistractors } from '../src/canalRecall/bridgeDistractors.ts';
 import { supplementBridges, type RoutingWay } from '../src/canalRecall/askableBridges.ts';
 import { renamedPoi, unusedPoiRenames } from '../src/canalRecall/poiRenames.ts';
+import { beforeRoadworks } from '../src/canalRecall/routing/roadworks.ts';
 import { isBikeRoutingHighway, isBicycleRestricted, isRideablePathAdmission, RIDEABLE_PATH_HIGHWAYS } from '../src/canalRecall/routing/bikeAccess.ts';
 import { ROUTING_GRAPH_REVISION } from '../src/canalRecall/routing/rideablePaths.ts';
 import { findMunicipality, hasAreaGeometry } from './lib/municipality.ts';
@@ -233,7 +234,7 @@ const brandedCandidates: Array<Omit<OrientationPoi, 'kind'> & { brand: string }>
 const localFoodCandidates: OrientationPoi[] = [];
 
 for (const item of source.features) {
-  const tags = item.properties || {};
+  const tags = beforeRoadworks(item.properties || {});
   // Streets, squares, waterways and bridges keep the local name; landmarks and
   // parks keep English (scripts/lib/extractNaming.ts says why).
   const classification = classify(tags);

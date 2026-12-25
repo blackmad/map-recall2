@@ -117,6 +117,11 @@ export function layHomeDoors(L: number, s0: number, s1: number, doors: readonly 
   return n(tight) > n(lay) ? tight : lay;
 }
 
+/** Homes' doors in a wall that has no shopfront: each at its own place, clear of the wall's ends and of the door before it. */
+export function doorsInWall(L: number, doors: readonly LaidDoor[]): HomeBay[] {
+  return layHomeDoors(L, -HOME_DOOR.postM, -HOME_DOOR.postM, doors.map(d => ({ ...d, along: Math.max(0, Math.min(L, d.along)) }))).wall;
+}
+
 /** A row of red-light windows has no pui to stand a door in: the row gives way and the homes' doors stand in the wall beside it. */
 function besideRow(L: number, s0: number, s1: number, doors: readonly LaidDoor[]): LaidFront {
   const { bayM, pairM, postM, besideM } = HOME_DOOR, out: LaidDoor[] = [];

@@ -3,6 +3,7 @@ import facts from './manual-poi-data.json' with { type: 'json' };
 import nativeKitPois from './native-kit-pois.json' with { type: 'json' };
 import manualWikidata from './manual-poi-wikidata.json' with { type: 'json' };
 import type { LandmarkFeature } from './extracts';
+import { onModel } from './modelCentre';
 
 type SupplementalFact = Omit<typeof facts[number], 'destinations'> & {
   aliases?: readonly string[];
@@ -56,7 +57,7 @@ export function mergeManualPoiFeatures(features: readonly LandmarkFeature[], cit
         id,
         name: existing?.name || specific?.name || model.name,
         // Explicit sourced corrections fix mislabeled neighbors or use a public entrance.
-        center: (specific?.destinationOverride?.center as LandmarkFeature['center'] | undefined) ?? existing?.center ?? (specific?.center as LandmarkFeature['center'] | undefined) ?? [anchor[1], anchor[0]],
+        center: (specific?.destinationOverride?.center as LandmarkFeature['center'] | undefined) ?? (existing?.center && (id === model.landmarkId ? onModel(existing.center, model.footprint) : existing.center)) ?? (specific?.center as LandmarkFeature['center'] | undefined) ?? [anchor[1], anchor[0]],
         routeCenter: ((venue?.routeDestination?.center ?? (id===model.landmarkId ? fallback?.routeDestination?.center : undefined)) as LandmarkFeature['routeCenter'] | undefined) ?? existing?.routeCenter,
         type: existing?.type || 'landmark',
         // Opt-in researched descriptions can improve generic address summaries while retaining extract history.
