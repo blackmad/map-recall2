@@ -78,7 +78,7 @@ export function buildOve491Row(_w: number, _d: number, b: BuildingTools) {
   ]);
 }
 /** The café's dark cloth awning. */
-function awn(t0: number, t1: number): Piece { return p => { p.quad([t0, 3.65, 0.9], [t1, 3.65, 0.9], [t1, 4.35, 0.03], [t0, 4.35, 0.03], 'dark'); p.quad([t1, 3.65, 0.9], [t0, 3.65, 0.9], [t0, 4.35, 0.02], [t1, 4.35, 0.02], 'dark'); p.box(t0, t1, 3.45, 3.65, 0.86, 0.9, 'dark'); }; }
+function awn(t0: number, t1: number): Piece { return p => { p.quad([t0, 3.98, 0.9], [t1, 3.98, 0.9], [t1, 4.65, 0.03], [t0, 4.65, 0.03], 'dark'); p.quad([t1, 3.98, 0.9], [t0, 3.98, 0.9], [t0, 4.65, 0.02], [t1, 4.65, 0.02], 'dark'); p.box(t0, t1, 3.8, 3.98, 0.86, 0.9, 'dark'); }; }
 
 /* Nos. 501 and 503 (1903): one broad and one narrow window under a clipped gable, white blocks at the heads. */
 function clipped(W: number, wide: number, narrow: number, nw: number, g: Line['g']): Line {
