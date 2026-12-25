@@ -151,6 +151,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Monk's shared factory with its photographed fronts (2026-12-25)
+  'monk-amsterdam': 550,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average

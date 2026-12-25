@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Monk's factory in Noord gets its real walls",
+      "text": "The shared factory of Monk, FC Hyena and the Skatecafe was a plain black box. It has its real fronts now, from street photos: long window bands, roller doors and signs. On the square behind it are the brown brick offices with their outside stair, and the Skatecafe's glass front.",
+      "where": [
+        4.92878,
+        52.38466
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-skatecafe-square-before.jpg",
+          "alt": "A black wall without windows behind a paved square",
+          "caption": "The square by the Skatecafe — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-skatecafe-square-after.jpg",
+          "alt": "A brown brick building with two rows of white-framed windows and a steel stair with a yellow rail",
+          "caption": "The square by the Skatecafe — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-before.jpg",
+          "alt": "A black wall without windows",
+          "caption": "The factory of Monk, Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-after.jpg",
+          "alt": "Shop windows, a white roller door and a yellow sign",
+          "caption": "The factory of Monk, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
