@@ -14,7 +14,7 @@ export interface Recorded { views: Record<string, Counts>; history: { date: stri
 /** What a measure may grow without a word: a share of it, and at least `plus`. */
 export const SLACK: Readonly<Record<Measure, { share: number; plus: number }>> = {
   triangles: { share: 0.05, plus: 0 }, draws: { share: 0.05, plus: 0 }, programs: { share: 0, plus: 2 },
-  linksInFrame: { share: 0, plus: 2 }, gpuMB: { share: 0.08, plus: 0 }, loadMB: { share: 0.05, plus: 0 },
+  linksInFrame: { share: 0, plus: 2 }, gpuMB: { share: 0.06, plus: 0 }, loadMB: { share: 0.05, plus: 0 },
 };
 export const NAMES: Readonly<Record<Measure, string>> = {
   triangles: 'triangles a frame', draws: 'draw calls a frame', programs: 'shader programs', linksInFrame: 'shaders built inside a frame', gpuMB: 'graphics memory, MB', loadMB: 'files loaded, MB (unpacked)',

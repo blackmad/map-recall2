@@ -251,7 +251,7 @@ export const NO_CACHE = new Set<string>(['check:bundles-fresh', 'check:site-file
 /** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
 export const MEMORY_MB: Readonly<Record<string, number>> = {
   'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
-  'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 5000,
+  'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500,
 };
 
 export interface StepOptions {
