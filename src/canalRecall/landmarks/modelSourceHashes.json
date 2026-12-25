@@ -1,5 +1,5 @@
 {
-  "toolchain": "ea4872e82bb2021bf074bdb98ae8e6be2a49ee723afba8f0eeca3988a5f9bbc0",
+  "toolchain": "913eba194ab036ce869ebdd92faef01f1477328c34b7d447fdca9565c396c2e9",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1445,6 +1445,7 @@
     "walraven-van-hall": "9e7888be7a0caa96b7e2a5473d734f47fc77d4d48f8d9764162ad074564b21c4",
     "waterdraagster-bellamyplein": "e31d35480e660994f984485dc3148fb5cc852a7c55a53aa2cf37b87254c025ae",
     "waterlooplein-131": "07ca67cb71aae64ad708dde5c962c65e64179f02ad940ec3a48289e13cdc3b01",
+    "waterlooplein-205": "26caa33f976ff560614636b78965efc5cd2fa77d3016bfc3996f9b0ac542edd1",
     "watertoren-amstelveenseweg": "b536200360439deb445e5f9dc927afe71a8febbc6518389d72c86f5cd7e507b5",
     "weesperplein-4": "9c7fe981d50a21def6ae5bb44ae4d8ef8f2ceaf67d6227718f4a1c53c55bd61f",
     "weesperstraat-284": "65caf428c760a535c972731603fe1abdc49d97fa042757e5abbdcb1424309710",
