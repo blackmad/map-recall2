@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
+
+- The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
+  software. It now has the same patience as the wait for the rider after it (60 to 90 s). What the drives must achieve is unchanged.
+- The nightly job's log now names the failed test and line. Before, only the bare error reached it and the rest sat in the artifact.
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.
