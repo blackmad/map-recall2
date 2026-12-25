@@ -4,6 +4,7 @@ import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
+import { straightenJoggedPolygons } from './joggedFronts.js';
 import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
@@ -350,21 +351,25 @@ function unitChainLook(template: string, word: string | undefined, id: string): 
 type UnitLogo = { layer: number; rect: readonly [number, number, number, number]; aspect: number };
 type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
- * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts). Not where walls were read
+ * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts), a flat front filed as short
+ * steps as one line (joggedFronts.ts). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
  * another of `pool` (the chunk's features and its context) stands on.
  */
 export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = []): number[][][][] {
   const p = feature.properties, filed = asPolygons(feature.geometry);
-  if (p.specRecipe || p.houseSpec || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
+  if (p.specRecipe || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
-  return smoothJaggedPolygons(filed, () => {
+  const neighbours = () => {
     const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
     return pool.filter(f => f.properties.id !== p.id).map(f => asPolygons(f.geometry)).filter(q => {
       const [a0, b0, a1, b1] = lngLatBox(q);
       return a0 <= x1 + pad && a1 >= x0 - pad && b0 <= y1 + pad && b1 >= y0 - pad;
     });
-  });
+  };
+  // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
+  const straight = straightenJoggedPolygons(filed, neighbours);
+  return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
 }
 function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
