@@ -10,7 +10,7 @@ import { paint, type KitMesh, type Paint } from './mesh.js';
 export type Product = { label: Label; /** Palette goods column (0-7) of its colour; OWN: the shop's own brand, in its accent colour. */ col: number; /** One pack (m). */ w: number; h: number };
 export const OWN = -1;
 const GROUND = paint('#f1eee5'), CAP = paint('#f4f1ea', { gloss: true });
-const SIZE: Record<Label['art'], [number, number]> = { box: [0.115, 0.24], bag: [0.12, 0.235], carton: [0.09, 0.26], bottle: [0.078, 0.28], can: [0.08, 0.12], tube: [0.13, 0.06], pack: [0.14, 0.17], jar: [0.085, 0.13], crate: [0.3, 0.27] };
+const SIZE: Record<Label['art'], [number, number]> = { box: [0.115, 0.24], bag: [0.12, 0.235], carton: [0.09, 0.26], bottle: [0.078, 0.28], can: [0.08, 0.12], tube: [0.13, 0.06], pack: [0.14, 0.17], jar: [0.085, 0.13], crate: [0.15, 0.27] };
 export const product = (name: keyof typeof LABEL, col: number, k = 1): Product => { const label: Label = LABEL[name], [w, h] = SIZE[label.art]; return { label, col, w, h: h * k }; };
 
 /** One product over [x0, x1], its packs' front at y1, the shelf `room` metres high: cans and tubes are stacked to fill it. */

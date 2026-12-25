@@ -11,8 +11,8 @@
 - The ground is one sheet that also fills in under buildings; at Damrak 89 it stood 0.2 m over the floor 9 m in, and the back of the shop had grey street for a floor. A room's floor now climbs just enough
   to stay over it, at most 5 cm a metre (`floorClimb.ts`). This holds for every furnished shop.
 - The label sheet is 1024 x 2048 now, 8 x 8 cells: 56 packs and seven signs, which lie on their side (`KitMesh.sign`). More rows change every baked label, so all packs with labels were baked again.
-- The packs' fronts are pictures of invented products made with Antigravity's image model (`pack-art.webp`; prompts in `sources/pack-art/prompts.md` of the screenshots repository, cut by `scripts/room-kit/pack-art.py`). `PACK_ART_READY` in `labels.ts` is off until the pictures
-  are in the repository; without them the painted labels show.
+- The packs' fronts are pictures of invented products made with Antigravity's image model (`pack-art.webp`; prompts in `sources/pack-art/prompts.md` of the screenshots repository, cut by `scripts/room-kit/pack-art.py`). Until they
+  arrive (253 KB, once, with the first shop's room) the painted labels show.
 
 ## 2026-12-25: Real doors and glass on the chains' fronts
 

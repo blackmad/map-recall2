@@ -508,8 +508,6 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit: every shop, on by default"
 
 - Seen on the Shopfronts page (2026-12-25): the logos of Printerette, D-reizen, Mr Sushi and Doppio Espresso are too small to read; the generic hotel is an empty dark window.
-- Pack pictures on the shelves: 56 fronts of invented products wait on David's Mac (`_pack-labels/`). Once in the screenshots repository (`sources/pack-art/`): `python3 -I scripts/room-kit/pack-art.py <dir>`,
-  set `PACK_ART_READY`, and look at a drugstore and a hairdresser too.
 - Chain records for the chains with most shops that have none: New York Pizza, IJscuypje, Benu, Coffee Company, Lidl, Action, Bruna. Only supermarkets have one room behind windows and
   doors together; other shops still show a separate aisle through the door.
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
