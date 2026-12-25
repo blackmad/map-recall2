@@ -11,9 +11,10 @@ import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
 import {prune, reorder} from '@gltf-transform/functions';
 import {MeshoptDecoder, MeshoptEncoder} from 'meshoptimizer';
 import {auditZFight} from '../../src/canalRecall/landmarks/geometryAudit';
+import type {V3} from '../../src/canalRecall/landmarks/faceGeometry';
 import type {MaterialSoup} from '../../src/canalRecall/landmarks/facadeCompare';
 import {GATED, measureSoup, type Counts} from './check-glb-openings';
-import {measureWindowGrid} from '../../src/canalRecall/landmarks/windowGridAudit';
+import {measureWindowGrid, WINDOW_GRID_OPTIONS} from '../../src/canalRecall/landmarks/windowGridAudit';
 import signatureModels from '../../public/canal-drive/models/signature-landmarks.json';
 import {share, verdict} from './check-window-stickers';
 import stickerBaseline from './window-sticker-baseline.json';
@@ -27,14 +28,35 @@ export interface FileReport extends ResolveReport {bytesBefore: number; bytesAft
 /** Tried in turn until one passes: fronts of small parts moved out first (fewest triangles), the same with a cut behind those that stand only just clear, cuts alone, and the last two again with every slot closed and a thinner lip. */
 const ATTEMPTS = [{sheets: true}, {sheets: true, recut: true}, {sheets: false, recut: true}, {sheets: true, recut: true, seal: true, lip: 0.002}, {sheets: false, recut: true, seal: true, lip: 0.002}];
 
+const HOLD_ROUNDS = 4;
+
+/** What the two window checks read on a model, and where: check-glb-openings.ts and the sticker windows of windowGridAudit.ts. */
+interface Reading {counts: Counts; offenders: {kind: string; at: V3}[]; stickers: V3[]}
+function readWindows(id: string, soup: MaterialSoup): Reading {
+  const {counts, offenders} = measureSoup(id, soup), stickers: V3[] = [];
+  for (const {normal: [nx, nz], d, panes} of measureWindowGrid(soup).runs) for (const {u, y, reveal} of panes) {
+    if (reveal >= WINDOW_GRID_OPTIONS.insetBelow) stickers.push([nx * (d + reveal) - nz * u, y, nz * (d + reveal) + nx * u]);
+  }
+  return {counts, offenders, stickers};
+}
+const near = (a: V3, b: V3, m: number): boolean => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < m;
+/** The windows that read wrongly now and did not before. */
+function newPlaces(before: Reading | undefined, now: Reading): V3[] {
+  const known = (l: V3[], q: V3) => l.some(p => near(p, q, 0.2));
+  return [...now.offenders.filter(o => !known((before?.offenders ?? []).filter(b => b.kind === o.kind).map(b => b.at), o.at)).map(o => o.at), ...now.stickers.filter(q => !known(before?.stickers ?? [], q))];
+}
+
 /** Resolves one GLB, writes the best attempt to `dest` and returns its proof. */
 export async function resolveFile(id: string, file: string, dest: string): Promise<FileReport> {
   await MeshoptDecoder.ready; await MeshoptEncoder.ready;
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder}).setLogger(new Logger(Logger.Verbosity.ERROR));
   const source = fs.readFileSync(file), whole = await loadMaterialSoup(file), before = flicker(whole), bytesBefore = source.length;
-  let counts: Counts | undefined;
   let best: {report: FileReport; bytes: Uint8Array} | undefined;
-  for (const attempt of ATTEMPTS) {
+  let reading: Reading | undefined;
+  // An attempt that is sound but makes a window read worse is tried again with the fronts of those windows left in place.
+  const queue: {attempt: (typeof ATTEMPTS)[number]; hold: {at: V3; reach: number}[]; round: number}[] = ATTEMPTS.map(attempt => ({attempt, hold: [], round: 0}));
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const {hold, round} = next, attempt = {...next.attempt, hold};
     const doc = (await io.readBinary(source)).setLogger(new Logger(Logger.Verbosity.ERROR)), report = resolveDocument(doc, attempt);
     let bytes: Uint8Array = source, after = before, holes: Holes = {pixels: 0, worstArea: 0, worstPixels: 0, paintedOver: 0, paintedPixels: 0}, openingsWorse: string[] = [], overLimit: string[] = [];
     if (report.cut || report.moved) {
@@ -48,14 +70,19 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
       fs.rmSync(tmp);
       after = flicker(soup); holes = findHoles(whole, soup);
       if (after <= FLICKER_LEFT_M2 && holds(holes)) {
-        const next = measureSoup(id, soup).counts;
-        if (GATED.some(k => next[k])) counts ??= measureSoup(id, whole).counts;
-        openingsWorse = GATED.filter(k => next[k] > (counts?.[k] ?? 0)).map(k => `${k} ${counts?.[k] ?? 0} -> ${next[k]}`);
+        const now = readWindows(id, soup);
+        if (GATED.some(k => now.counts[k]) || now.stickers.length) reading ??= readWindows(id, whole);
+        openingsWorse = GATED.filter(k => now.counts[k] > (reading?.counts[k] ?? 0)).map(k => `${k} ${reading?.counts[k] ?? 0} -> ${now.counts[k]}`);
         overLimit = limitsBroken(id, soup, bytes.length, report.trianglesAfter);
+        if (attempt.sheets && round < HOLD_ROUNDS && (openingsWorse.length || overLimit.some(l => l.startsWith('sticker')))) {
+          // A place that still reads wrongly holds what is around it as well.
+          const wrong = newPlaces(reading, now), old = hold.filter(h => !wrong.some(q => near(h.at, q, 0.2)));
+          if (wrong.length) queue.unshift({attempt: next.attempt, hold: [...old, ...wrong.map(at => ({at, reach: Math.max(0.4, 3 * Math.max(0, ...hold.filter(h => near(h.at, at, 0.2)).map(h => h.reach)))}))], round: round + 1});
+        }
       }
     }
-    const next = {report: {...report, before, after, holes, openingsWorse, overLimit, bytesBefore, bytesAfter: bytes.length}, bytes};
-    if (!best || score(next.report) < score(best.report)) best = next;
+    const result = {report: {...report, before, after, holes, openingsWorse, overLimit, bytesBefore, bytesAfter: bytes.length}, bytes};
+    if (!best || score(result.report) < score(best.report)) best = result;
     if (proven(best.report)) break;
   }
   if (best!.bytes !== source || file !== dest) fs.writeFileSync(dest, best!.bytes);
