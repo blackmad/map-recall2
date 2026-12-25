@@ -190819,9 +190819,9 @@
       "lod2": {
         "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
-        "bytes": 18988,
-        "triangles": 695,
-        "cap": 700
+        "bytes": 18624,
+        "triangles": 661,
+        "cap": 600
       }
     },
     "sportstraat-gratama-oost": {
@@ -500125,16 +500125,16 @@
         "depthCoverage": 1.0017600756012992
       },
       "triangles": 6762,
-      "bytes": 101112,
+      "bytes": 101108,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bb58c0434a66e3fa",
+        "sourceHash": "07059a90da8326bd",
         "buildVersion": 2,
         "bytes": 66400,
         "triangles": 3563
       },
       "lod2": {
-        "sourceHash": "bb58c0434a66e3fa",
+        "sourceHash": "07059a90da8326bd",
         "buildVersion": 6,
         "bytes": 13280,
         "triangles": 420,
@@ -500459,16 +500459,16 @@
         "depthCoverage": 0.3860555437510599
       },
       "triangles": 9024,
-      "bytes": 128732,
+      "bytes": 128692,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "28ea1190df3deabc",
+        "sourceHash": "5e877b945d352be5",
         "buildVersion": 2,
-        "bytes": 85884,
+        "bytes": 85856,
         "triangles": 4840
       },
       "lod2": {
-        "sourceHash": "28ea1190df3deabc",
+        "sourceHash": "5e877b945d352be5",
         "buildVersion": 6,
         "bytes": 13268,
         "triangles": 400,
@@ -500790,16 +500790,16 @@
         "depthCoverage": 0.804190568204196
       },
       "triangles": 6528,
-      "bytes": 98824,
+      "bytes": 98812,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1c389ba3b466f0e5",
+        "sourceHash": "8e2422e92dbb96a9",
         "buildVersion": 2,
-        "bytes": 66928,
+        "bytes": 66924,
         "triangles": 3424
       },
       "lod2": {
-        "sourceHash": "1c389ba3b466f0e5",
+        "sourceHash": "8e2422e92dbb96a9",
         "buildVersion": 6,
         "bytes": 13368,
         "triangles": 419,

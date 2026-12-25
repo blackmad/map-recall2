@@ -459,6 +459,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'boutique', word: 'SAMSOE SAMSOE' } },
   { note: '6a3bae59', place: 'Nieuwe Spiegelstraat (Lombardo\'s)', pand: P('012177099'), why: 'David: "are there really two staches right next to each other?" Street photo 2025-06: three Stach fronts were drawn in 31 m; this one is LOMBARDO\'S, the corner (177098) and 177102 do carry a STACH sign',
     row: { template: 'eatery', word: "LOMBARDO'S" } },
+  { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
+    row: { template: 'boutique', word: 'BALENCIAGA' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];
