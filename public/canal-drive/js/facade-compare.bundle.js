@@ -3835,14 +3835,28 @@
     [`${OVR}0363100012233557`]: "Vincentiuskerk in a 1990 housing block (69 live VBOs, 94% living area); review row 175 photo a 6-storey residential block",
     [`${OVR}0363100012246231`]: "Gerardus Majellakerk OSM tag on a building registered as offices; review row 234 photo a 3-storey house-type front with an arcaded base",
     [`${OVR}0363100012142532`]: "1896 canal house (149 m2) holding a mosque; review row 293 photo a 4-storey house front with sash windows",
-    [`${OVR}0363100012237290`]: "Masjid Al-Karam in a 1904 building registered for industry; review row 307 photo a residential block front with sash windows"
+    [`${OVR}0363100012237290`]: "Masjid Al-Karam in a 1904 building registered for industry; review row 307 photo a residential block front with sash windows",
+    // 2026-12-25: every worship and film kit without a model of its own beside its street photos (71 in the city); BAG uses of the same day.
+    [`${OVR}0363100012097084`]: "Javastraat 116-120: 1914 housing row (10 live VBOs, 66% living area) with a church hall behind the doors; street photos show a four-storey brick front with white windows",
+    [`${OVR}0363100012176840`]: "Beulingstraat 11: 1907 house front in a narrow canal street, meeting rooms inside; street photos show an ordinary house row with a shopfront",
+    [`${OVR}0363100012080392`]: "Waterschapstraat 1: mosque in a 1965 school-type building; street photos show two flat-roofed storeys of brick with window bands",
+    [`${OVR}0363100012126000`]: "Krimpertplein / Kloekhorststraat: 1985 housing block (11 live VBOs, 59% living area); street photo shows four storeys with balconies",
+    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row"
   };
   var NOT_PUBLIC_FORM = {
     [`${OVR}0363100012090063`]: "SOB school tag on a 1976 housing block (39 live VBOs, 63% living area); review row 284 photo a housing/shop front with balconies",
     // Kit review round 4 (GitHub #43, row 316): planPublic's height escape took a 20 m2 part of the Bijlmerbios complex as a
     // film house; publicBuildings.ts CINEMA_MIN_PART_AREA_M2 now refuses it, and this drops it until publicBuildingData.ts
     // is regenerated (the generator's other output has drifted, so it is not regenerated here).
-    w1488019256: "Bijlmerbios cinema tag on a 20 m2, 30 m OSM building part (a core or pylon of pand 0363100012079990, 0 kit triangles); drawn as a free-standing windowless pillar in review row 316"
+    w1488019256: "Bijlmerbios cinema tag on a 20 m2, 30 m OSM building part (a core or pylon of pand 0363100012079990, 0 kit triangles); drawn as a free-standing windowless pillar in review row 316",
+    // 2026-12-25, the same round: windowless film-house bodies on buildings full of windows.
+    [`${OVR}0363100012240368`]: "Jan van Galenstraat 400: 2014 school and health building of eight storeys, white-framed windows in red brick all round; the theatre is one room in it",
+    [`${OVR}0363100012236544`]: "Weesperzijde 110 / Marcusstraat: hotel, homes and offices (32 live VBOs); street photos show five storeys of brown brick with window rows; the cinema is in its basement",
+    [`${OVR}0363100012116155`]: "Burgemeester De Vlugtlaan 125: 1967 flat-roofed building of four storeys with window bands on both long sides",
+    [`${OVR}0363100012094391`]: "WG-plein / Ketelhuisplein: 1936 hospital wing, now homes (73 live VBOs, 59% living area); street photos show brick storeys with windows and balconies",
+    [`${OVR}0363100012246190`]: "Cullinanplein / Dora Tamanaplein: 2018 housing block (17 live VBOs, 57% living area) with a theatre at the foot",
+    [`${OVR}0363100012236988`]: "Cliffordstraat 36-38: 1909 street front of four storeys with bays and sash windows",
+    [`${OVR}0363100012168547`]: "Elandsstraat 152 / Lauriergracht 99: 1905 houses and studios (30 live VBOs, 51% living area); street photos show canal-house fronts"
   };
   var PUBLIC_RETYPE = {
     // planPublic({kind: 's', heightM: 11.2, year: 1932, ...}) -> flat plan, era e; the 3DBAG roof (type 3, eaves 4.1,

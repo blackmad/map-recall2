@@ -20438,5 +20438,17 @@
    "bytes": 30228,
    "triangles": 1473
   }
+ },
+ "de-bron": {
+  "sourceHash": "619a72b0cb0e0da7",
+  "buildVersion": 2,
+  "bytes": 55248,
+  "triangles": 2351,
+  "lod2": {
+   "sourceHash": "619a72b0cb0e0da7",
+   "buildVersion": 6,
+   "bytes": 26480,
+   "triangles": 1155
+  }
  }
 }
