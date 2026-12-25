@@ -1,5 +1,6 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
 import { type Outcome, STATE_KEY, type TestState, VARIANTS, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, verdict } from './model.ts';
+import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
 const read = () => parseState(localStorage.getItem(STATE_KEY));
@@ -46,8 +47,19 @@ function card(o: Outcome, n: number, again: boolean): HTMLElement {
   return box;
 }
 
+const device = () => deviceLabel({ userAgent: navigator.userAgent, width: screen.width, height: screen.height, ratio: devicePixelRatio });
+const version = async (): Promise<string> => { try { return (await (await fetch('deployment.json')).json() as { short?: string }).short ?? ''; } catch { return ''; /* a local page has none */ } };
+
+/** Sends the rides not sent yet; true once all are. A ride page may have opened meanwhile, so only the count is written. */
+async function send(s: TestState): Promise<boolean> {
+  if (!sends(location.hostname)) return false;
+  const sent = await sendResults(s, device(), await version()), now = read();
+  if (now?.startedAt === s.startedAt) write({ ...now, sent });
+  return sent === s.results.length;
+}
+
 async function show(s: TestState): Promise<void> {
-  const next = nextRide(s);
+  const next = nextRide(s), sending = send(s);
   $('intro').hidden = true;
   $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
   if (next) {
@@ -56,16 +68,15 @@ async function show(s: TestState): Promise<void> {
     tick();
     return;
   }
-  $('status').textContent = 'Done. Please send a screenshot of this page.';
+  $('status').textContent = 'Done.';
   $('again').hidden = false;
-  const about = [`${screen.width} × ${screen.height} points, ${devicePixelRatio}×`];
-  const os = /(?:iPhone )?OS (\d+[_.]\d+)|Android (\d+)|Mac OS X/.exec(navigator.userAgent);
-  // Safari freezes the number after `OS` at an old one; its own version is the phone's.
-  const safari = /Version\/(\d+\.\d+)/.exec(navigator.userAgent)?.[1];
-  if (os) about.unshift(os[2] ? `Android ${os[2]}` : os[1] ? `iOS ${safari ?? os[1].replace('_', '.')}` : 'Mac or iPad');
-  try { const d = await (await fetch('deployment.json')).json() as { short?: string }; if (d.short) about.push(`version ${d.short}`); } catch { /* a local page has none */ }
+  const about = [device()], v = await version();
+  if (v) about.push(`version ${v}`);
   about.push(new Date(s.startedAt).toLocaleString());
   $('about').textContent = about.join(' · ');
+  if (!s.tells || !sends(location.hostname)) return;
+  $('status').textContent = 'Done. Sending the result…';
+  $('status').textContent = await sending ? 'Done, and the result is sent.' : 'Done, but the result could not be sent. It tries again when you open this page. A screenshot works too.';
 }
 
 $('quick').addEventListener('click', () => void start('quick'));

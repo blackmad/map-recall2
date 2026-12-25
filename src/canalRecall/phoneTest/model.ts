@@ -1,8 +1,8 @@
 /**
  * The phone test (phone-test.html, David 2026-12-25 "any idea how phone performance is going?"): a fixed ride that
- * measures itself on whatever device opens it and shows the numbers on screen, for a screenshot. Pure logic: which
+ * measures itself on whatever device opens it, shows the numbers on screen and sends them (send.ts). Pure logic: which
  * rides to make, what a page left behind says about a crash, and the figures. The ride itself is ride.ts, the page
- * page.ts. Nothing leaves the device: the state is one localStorage entry.
+ * page.ts. The state is one localStorage entry.
  */
 export const STATE_KEY = 'canalRecall.phoneTest.v1';
 /** The ride page writes a beat this often; the last one says where a page that died was. */
@@ -71,9 +71,13 @@ export interface TestState {
   left?: boolean;
   /** Attempts at the ride under way that were interrupted. */
   retries?: number;
+  /** The page said that results are sent when this test began. */
+  tells?: true;
+  /** Rides of `results` already sent. */
+  sent?: number;
 }
 
-export const newTest = (kind: TestState['kind'], plan: string[], now: number): TestState => ({ v: 1, kind, plan, results: [], startedAt: now });
+export const newTest = (kind: TestState['kind'], plan: string[], now: number): TestState => ({ v: 1, kind, plan, results: [], startedAt: now, tells: true });
 export const nextRide = (s: TestState): string | null => s.plan[s.results.length] ?? null;
 
 export function parseState(raw: string | null): TestState | null {
@@ -84,7 +88,7 @@ export function parseState(raw: string | null): TestState | null {
 }
 
 export function withOutcome(s: TestState, o: Outcome): TestState {
-  return { v: 1, kind: s.kind, plan: s.plan, results: [...s.results, o], startedAt: s.startedAt };
+  return { v: 1, kind: s.kind, plan: s.plan, results: [...s.results, o], startedAt: s.startedAt, ...(s.tells && { tells: s.tells }), ...(s.sent && { sent: s.sent }) };
 }
 
 /**
