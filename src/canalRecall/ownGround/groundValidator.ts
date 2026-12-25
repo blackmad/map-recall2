@@ -291,7 +291,9 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     if (!inside(e.x, e.y, JOIN_REACH_M + RIM_M) || !(e.left + e.right > 0)) continue;
     /** Paving at the deck's height at t along the line, s past it. */
     const paved = (s: number, t: number): boolean => { const x = e.x + e.ox * s - e.oy * t, y = e.y + e.oy * s + e.ox * t; return flat.at(x, y).some(i => PAVED.has(names[flat.layer[i]]) && Math.abs(flat.z(i, x, y) - e.z) < 2 * LEVEL_M && !cut(flat.layer[i], x, y)); };
-    const run = (from: number, way: number): number => { let t = from; while (t < from + JOIN_BESIDE_M && paved(-1, way * (t + EDGE_STEP_M)) && paved(1, way * (t + EDGE_STEP_M))) t += EDGE_STEP_M; return t; };
+    // Beside the deck the line may run along the quay, with the canal behind it: it goes on only where there is ground the whole way over it.
+    const whole = (t: number): boolean => { for (let s = -JOIN_REACH_M; s <= JOIN_REACH_M + 1e-6; s += JOIN_STEP_M) { const x = e.x + e.ox * s - e.oy * t, y = e.y + e.oy * s + e.ox * t; if (!flat.at(x, y).some(i => names[flat.layer[i]] !== 'water' && Math.abs(flat.z(i, x, y) - e.z) < 2 * LEVEL_M && !cut(flat.layer[i], x, y))) return false; } return true; };
+    const run = (from: number, way: number): number => { let t = from; while (t < from + JOIN_BESIDE_M && paved(-1, way * (t + EDGE_STEP_M)) && paved(1, way * (t + EDGE_STEP_M)) && whole(way * (t + EDGE_STEP_M))) t += EDGE_STEP_M; return t; };
     const lo = -run(e.right, -1), hi = run(e.left, 1), n = Math.max(1, Math.round((hi - lo) / EDGE_STEP_M)), w = (hi - lo) / n;
     for (let k = 0; k < n; k++) {
       const t = lo + (k + 0.5) * w; let z = e.z, worst = 0, gone = false;

@@ -44,6 +44,7 @@ test('a deck end the street does not meet', () => {
   assert.equal(size({ deckTop: deck, klinker: pad(10, 0, 20, 20, 1.05) }, { ends: end }).join, undefined);
   assert.equal(size({ deckTop: deck, klinker: pad(10, 0, 20, 20, 0.6) }, { ends: end }).join, 20, 'the whole width of paving, not the deck alone');
   assert.equal(size({ deckTop: deck, klinker: pad(10, 10, 20, 20, 1) }, { ends: end }).join, 4, 'nothing past half of the deck');
+  assert.equal(size({ deckTop: pad(0, 6, 10, 14, 1), klinker: pad(10, 0, 20, 20, 1), paving: pad(8.5, 14, 10, 20, 1) }, { ends: end }).join, undefined, 'the canal beside a bridge is no gap in the way over it');
 });
 test('what the water mask leaves out is not drawn, and its line is an edge', () => {
   const w = 21, texels = new Uint8Array(w * w * 2).map((_, k) => ((k >> 1) % w >= 10 ? 0 : 255)), mask = { x0: -0.5, y0: -0.5, res: 1, width: w, height: w, texels };
