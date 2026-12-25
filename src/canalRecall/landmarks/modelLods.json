@@ -20566,15 +20566,15 @@
   }
  },
  "ove-50-80": {
-  "sourceHash": "4612219a77edf08c",
+  "sourceHash": "d016beca2a1ff150",
   "buildVersion": 2,
-  "bytes": 94848,
-  "triangles": 4542,
+  "bytes": 99340,
+  "triangles": 4830,
   "lod2": {
-   "sourceHash": "4612219a77edf08c",
+   "sourceHash": "d016beca2a1ff150",
    "buildVersion": 6,
-   "bytes": 16780,
-   "triangles": 502,
+   "bytes": 17336,
+   "triangles": 527,
    "cap": 320
   }
  },
@@ -20673,15 +20673,15 @@
   }
  },
  "ove-123-133": {
-  "sourceHash": "fad17e6cc4092aa4",
+  "sourceHash": "75803f1a4cfb97a5",
   "buildVersion": 2,
-  "bytes": 66716,
-  "triangles": 2733,
+  "bytes": 75244,
+  "triangles": 3309,
   "lod2": {
-   "sourceHash": "fad17e6cc4092aa4",
+   "sourceHash": "75803f1a4cfb97a5",
    "buildVersion": 6,
-   "bytes": 13096,
-   "triangles": 291,
+   "bytes": 13736,
+   "triangles": 312,
    "cap": 320
   }
  },
@@ -20727,17 +20727,17 @@
   }
  },
  "ove-237-261": {
-  "sourceHash": "9eb0440f4d953efe",
+  "sourceHash": "e60044c81684e1e7",
   "buildVersion": 2,
-  "bytes": 84196,
-  "triangles": 4007,
-  "lod1SourceHash": "f03e445af845ba90",
+  "bytes": 86920,
+  "triangles": 4081,
+  "lod1SourceHash": "c018be04d30a5ccf",
   "lod2": {
-   "sourceHash": "9eb0440f4d953efe",
+   "sourceHash": "e60044c81684e1e7",
    "buildVersion": 6,
-   "bytes": 13900,
-   "triangles": 348,
-   "lod1SourceHash": "f03e445af845ba90",
+   "bytes": 15076,
+   "triangles": 363,
+   "lod1SourceHash": "c018be04d30a5ccf",
    "cap": 320
   }
  },
@@ -20757,19 +20757,19 @@
   }
  },
  "ove-337-355": {
-  "sourceHash": "b99ff98a1c3d54ed",
+  "sourceHash": "459cabafad497ddf",
   "buildVersion": 2,
-  "bytes": 99520,
-  "triangles": 4911,
+  "bytes": 109516,
+  "triangles": 5493,
   "lod2": {
-   "sourceHash": "b99ff98a1c3d54ed",
+   "sourceHash": "459cabafad497ddf",
    "buildVersion": 6,
-   "bytes": 14396,
-   "triangles": 357,
+   "bytes": 16208,
+   "triangles": 421,
    "cap": 320,
-   "lod1SourceHash": "49e938b3518a75fd"
+   "lod1SourceHash": "5862c184634d1c3f"
   },
-  "lod1SourceHash": "49e938b3518a75fd"
+  "lod1SourceHash": "5862c184634d1c3f"
  },
  "ove-367-387": {
   "sourceHash": "a6f6b4075c2bdebc",
@@ -20878,15 +20878,15 @@
   }
  },
  "ove-491-499": {
-  "sourceHash": "d09a172c758418a9",
+  "sourceHash": "90f2203630da7e40",
   "buildVersion": 2,
-  "bytes": 82828,
-  "triangles": 4064,
+  "bytes": 96072,
+  "triangles": 4845,
   "lod2": {
-   "sourceHash": "d09a172c758418a9",
+   "sourceHash": "90f2203630da7e40",
    "buildVersion": 6,
-   "bytes": 11980,
-   "triangles": 329,
+   "bytes": 13244,
+   "triangles": 389,
    "cap": 320
   }
  },

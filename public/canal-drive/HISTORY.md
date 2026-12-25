@@ -83,6 +83,9 @@ whole street has its own houses, but for the ones that already had their own mod
 - **Bands stop at a shop:** white bands and stone courses at street height ran across the shop glass on five fronts. Write them per wall piece there.
 - **Hotel windows (no. 519):** drawn as flat panels on raised strips they failed `check:window-stickers`; real openings between raised strips pass.
 - **Back walls:** four rows have openings read from the photo; 24 pieces of wall are confirmed blank or hidden, each with its panorama.
+- **Eight fronts that were missing.** Some registered buildings have two street fronts, or run on round a corner, and only one was built, so the
+  street had a hole: nos. 29 (Umami), 31 (half of it), 72, 353 and 363, and three side-street fronts at nos. 123, 255 and 499. Found by walking each
+  building outline along the row's front line and measuring what no front covers (at least 3 m); the older rows show ten more small readings of 3 to 7 m, not looked at.
 ## Kerbs meet the street (2026-12-25)
 
 David, Saltetstraat: "notice kerb on the left looks like part meets the street, parts doesn't"; 23 December, Burgemeester De Vlugtlaan: the shadow "is non-continuous on the bike path".
