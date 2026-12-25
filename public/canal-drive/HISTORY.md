@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Two ground workers instead of three (2026-12-25)
+
+- The page's shared heap (about 4 GB) peaked at 3.5 to 4.1 GB on 88 m/s rides through the centre (David's Mac). Typed buffers (entry below) brought that
+  to 3.1-3.3; two workers bring it to 2.6-2.9. `?groundWorkers=3` is the old count.
+- A second load in the same tab starts with less room: the old page's workers are gone before the new ones start (threads followed by id), but about
+  300 MB of the old page's own objects wait for Chrome's next full collection (14 s in one run, over 38 s in another). Stopping the workers on `pagehide`
+  changes nothing.
+
 ## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
 
 - **Cause of the crashes on fast rides through the centre** ("V8 javascript OOM", always in a worker): all workers of a page share one heap of about

@@ -102,7 +102,7 @@ export interface GroundHost {
 
 export interface OwnGroundOptions {
   workerUrl: string;
-  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 3 on desktop, 1 on touch; 0 = that default). */
+  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 2 on desktop, 1 on touch; 0 = that default). */
   workers?: number;
   /** Resident radius from the rider to a cell's nearest edge, metres. */
   radiusM?: number;

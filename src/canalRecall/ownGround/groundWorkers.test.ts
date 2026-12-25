@@ -19,7 +19,7 @@ test('inFocusBlock: the focus cell and its 8 neighbours', () => {
 });
 
 test('defaults: three workers on desktop, one on touch', () => {
-  assert.equal(defaultGroundWorkers('full'), 3);
+  assert.equal(defaultGroundWorkers('full'), 2);
   assert.equal(defaultGroundWorkers('touch'), 1);
 });
 

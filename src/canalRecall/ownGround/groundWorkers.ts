@@ -32,8 +32,11 @@ export function inFocusBlock(key: string, focus: string | null): boolean {
 /** Ranks below every ring rank (metres or the look-ahead's score) for a focus-block cell: its look-at distance first. */
 export const FOCUS_RANK_BASE = -1e9;
 
-/** Default ground workers: 3 on a desktop (the ring in about half the time, measured), 1 on a touch device (unmeasured). */
-export function defaultGroundWorkers(detail: 'full' | 'touch'): number { return detail === 'touch' ? 1 : 3; }
+/**
+ * Default ground workers: 2 on a desktop, 1 on a touch device (unmeasured). It was 3 until 2026-12-25: all workers of a page share one JavaScript
+ * heap of about 4 GB, and three building at once took 1.7-1.9 GB of it (two: 1.3-1.6), which crashed the page on fast rides and second loads.
+ */
+export function defaultGroundWorkers(detail: 'full' | 'touch'): number { return detail === 'touch' ? 1 : 2; }
 
 /**
  * Cells handed to the workers as they free up (lane R5-A #260 step 2). Measured 2026-11-08 (quiet machine, 3 cold
