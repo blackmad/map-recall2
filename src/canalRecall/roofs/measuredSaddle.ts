@@ -45,6 +45,13 @@ export function saddleRiseM(eavesM: number, ridgeM: number, spanM: number): numb
   return rise >= 1.2 ? rise : null;
 }
 
+/**
+ * How many roofs of a building decade carry a chimney, counted in the laser raster: cells more than 0.6 m above the ridge on
+ * 14,500 one-ridge roofs (2026-12-25). The dice gave 62 % of every age a brick stack, also the rows of 1986 with a thin flue.
+ */
+const CHIMNEY_SHARE: ReadonlyArray<readonly [before: number, share: number]> = [[1950, 0.38], [1960, 0.62], [1970, 0.49], [1980, 0.29], [1990, 0.17]];
+export const chimneyShare = (year: number | null): number => (year === null ? 0.38 : CHIMNEY_SHARE.find(([before]) => year < before)?.[1] ?? 0.11);
+
 /** `[eaves, ridge]`, and where the saddle stands on part of the outline only: from, to, across the ridge from its middle (saddleReachM). */
 export type SaddleStamp = readonly [eavesM: number, ridgeM: number, fromM?: number, toM?: number];
 export const saddleOf = (v: unknown): SaddleStamp | null =>

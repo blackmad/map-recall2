@@ -1,7 +1,7 @@
 // The dike houses of Zwanenburg stood as flat-topped city blocks (random city ride, 2026-12-23).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawnEavesM, isSaddle, saddleReachM, saddleRiseM } from './measuredSaddle.ts';
+import { chimneyShare, drawnEavesM, isSaddle, saddleReachM, saddleRiseM } from './measuredSaddle.ts';
 import { applyRidgeAxes } from './ridgeFacts.ts';
 import { decorateRoof, roofPlanForFeature } from '../roofMesh.ts';
 
@@ -61,6 +61,12 @@ test('the saddle stands on the house and not on the kitchen behind it', () => {
   assert.ok(Math.abs(rect.wid - 4) < 0.01 && Math.abs(rect.cy - 2) < 0.05 && Math.abs(rect.len - 9) < 0.05, JSON.stringify(rect));
   assert.equal(plan.keepLid, true); assert.ok(Math.abs(plan.riseM - 2.6) < 0.01);
   assert.equal(roofPlanForFeature(decorateRoof(house()))!.keepLid, undefined);
+});
+
+test('a house gets a chimney as often as the laser sees one on its decade', () => {
+  assert.equal(chimneyShare(1955), 0.62); assert.equal(chimneyShare(1986), 0.17); assert.equal(chimneyShare(2015), 0.11);
+  const share = (year: number) => { let n = 0; for (let i = 0; i < 400; i++) if (roofPlanForFeature(decorateRoof(house({ id: `NL.IMBAG.Pand.0363100012${100000 + i}`, constructionYear: year })))!.chimney !== false) n++; return n / 400; };
+  assert.ok(Math.abs(share(1925) - 0.38) < 0.09, String(share(1925))); assert.ok(share(2015) < 0.2, String(share(2015)));
 });
 
 test('ridge tiles stamp the heights in the order of their ridges', () => {

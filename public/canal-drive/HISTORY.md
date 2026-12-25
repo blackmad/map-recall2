@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Pitched roofs cross-checked against the raw laser (David: "did you cross check?", 2026-12-25)
+
+- **Asked about** the steep Gaasperdam gable in the note "72,000 houses get their real pitched roof" (52.2972,4.9938). That one is right: 50 degrees in the game, in AHN's own
+  height raster and in the photo. The note had one source, 3DBAG, and nobody had compared it with a second.
+- **Found:** of 59,300 roofs compared with the raster, ridge height was within 1 m for 97 % and the direction for all, but 19,000 had walls more than 1 m off and 8,100 a slope more than
+  10 degrees too steep. 3DBAG's eaves are the lowest roof edge under a register number, so a kitchen of 2.9 m took the upper floor off the house in front of it.
+- **Fix:** `scripts/roofs/laser-saddles.ts` reads both slopes of 123,000 one-ridge roofs from PDOK's AHN raster (`roofs/laserSaddle.ts`: the cells that share one slope and one plane, so
+  dormers, chimneys and back rooms do not count; 102,000 read, 12 minutes in three parts, kept in `scripts/data/laser-saddles.json.gz`). `stamp-saddles.ts` writes the eaves those slopes
+  end at and, for 32,000 houses, the part of the outline the saddle stands on (`from`, `to` in the ridge-axes tiles): the roof stays off the kitchen, which keeps a flat lid.
+- **After:** walls more than 1 m off 19,000 to 162; slope within 10 degrees 84 to 94 %. 17,000 houses get an upper floor back (Watergraafsmeer 1924, 52.3407,4.9450).
+- **Chimneys:** 62 % of these roofs drew a brick stack, whatever the age. The raster shows one on 62 % of the 1950s, 49 % of the 1960s, 29 % of the 1970s, 17 % of the 1980s and 11 % since
+  (14,500 roofs, `chimneyShare`).
+- **Never the mean of two eaves:** a house with a long and a short side got a wall of one and a half storeys with stretched doors. It takes the wall one side has.
+- **Wall colours:** a blind second look at 98 read post-war complexes gave another colour for 31, mostly neighbours on the scale (tan or yellow); 7 were plainly wrong and are corrected, with
+  the white brick rows at the Gaasperdam spot.
+- **Checks:** `laserSaddle.test.ts`, `measuredSaddle.test.ts`, `check:saddles`. **Needs a world recompile.**
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut

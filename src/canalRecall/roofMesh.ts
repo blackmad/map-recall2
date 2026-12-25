@@ -35,7 +35,7 @@ import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
-import { SADDLE_MIN_M2, saddleOf, saddleRiseM, type SaddleStamp } from './roofs/measuredSaddle.js';
+import { chimneyShare, SADDLE_MIN_M2, saddleOf, saddleRiseM, type SaddleStamp } from './roofs/measuredSaddle.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
 import { runDesignOf } from './look/runDesign.js';
@@ -475,7 +475,7 @@ export function measuredSaddlePlan(seed: string, saddle: SaddleStamp, ring: read
   }
   const riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
   if (riseM === null) return null;
-  const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg };
+  const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg, ...(hash01(`${seed}:chim`) < chimneyShare(year) ? {} : { chimney: false }) };
   return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }), ...(part ? { keepLid: true } : {}) };
 }
 
