@@ -76,6 +76,7 @@ test('a file for other settings, a broken file and a missing one are refused', a
   assert.equal(on.off, null);
   assert.equal(on.ask('0_0.lod0.full'), false);
   assert.equal(on.ask(name), true);
+  assert.deepEqual([on.has('-1_2'), on.has('0_0')], [true, false]);
   assert.deepEqual(compareCells(cell(), await on.take(name, MeshoptDecoder)), []);
   assert.equal(asked.filter(p => p === `finished-ground/b1/${name}.bin.gz`).length, 1);
   await assert.rejects(on.take('gone.lod0.full', MeshoptDecoder));

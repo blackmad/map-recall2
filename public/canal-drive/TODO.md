@@ -76,7 +76,7 @@ Rules for every packet:
 
 ### Finished ground squares (P2, a trial, 2026-12-25) — HISTORY "Ground that arrives finished"
 
-- Time `?finishedGround=1` against today on David's Mac (`/mnt/project-files/load-speed/finished-ground-rides.sh`), then David decides on it: smaller or larger download, and where the files live.
+- Timed on David's Mac (HISTORY). David decides whether it becomes the standard on computers (asked 2026-12-25), and where the files live. `scripts/perf/finished-ground-rides.sh` needs the `LAB=1` harness of PR 752.
 - Before it can go on: a check that the files match the current ground data and code, `touch` squares for phones, and the repair pass (`groundWhole`) in the builder once that is approved.
 
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"

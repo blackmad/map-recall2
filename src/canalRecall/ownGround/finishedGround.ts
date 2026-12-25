@@ -43,6 +43,9 @@ export class FinishedGround {
     } catch (error) { this.off = String((error as Error)?.message ?? error); }
   }
 
+  /** Whether cell `key` has a file for near or far, at either detail. */
+  has(key: string): boolean { return [0, 1].some(lod => this.names.has(finishedName(key, lod as 0 | 1, 'full')) || this.names.has(finishedName(key, lod as 0 | 1, 'touch'))); }
+
   /** Starts fetching a cell's file ahead of its turn. False: there is none, build it. */
   ask(name: string): boolean {
     if (!this.names.has(name)) return false;

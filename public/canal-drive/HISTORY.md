@@ -7,6 +7,9 @@
   centre is 2.6 MB on average over 25 squares, a far one 0.7 MB. The same squares with ordinary vertices, packed with the same codec, were 5.6 to 10.9 MB.
 - **The builder** (`npx tsx scripts/own-ground/build-finished-ground.ts --near=0_0 --reach=2 --check`) runs the game's own ground worker in Node with the settings it reads from the page. `--check`
   reads each file back and compares every triangle: 50 of 50 the same. A file built with other settings is refused, and the square is built as always.
+- **David's Mac, four rides of 50 s, 100 Mbit/s and 243 ms, empty cache (today / finished):** all ground around 8.8 and 10.7 s after the start / 0.2 and 0.2 s; nearby ground missing 18 and 26 % / none;
+  the ride can start after 14.4 and 14.5 s / 11.6 and 11.6 s; whole download 111 to 115 MB / 146 to 148 MB. Long frames were rare in both.
+- The raw heights, roads and OSM files are still fetched: the page plans the decks and heights the rider stands on from them. Brotli would take 15 % off the files; a tighter code for the points hardly more.
 - **Not decided, not on:** the files are not in git and not on the site. The host takes 20,000 files and has about 1,000 left. Nothing notices yet when the ground's data changes under the files.
 - Only desktop detail is built; touch devices ask for `touch` squares and still build them.
 

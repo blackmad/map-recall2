@@ -157,7 +157,8 @@ function rawFetch(root: string): (path: string) => Promise<Uint8Array> {
 async function buildStandIn(s: GroundStore, job: RoadsJob): Promise<void> {
   try {
     const r0 = performance.now();
-    const input = await s.standInInput(job.key);
+    // A finished cell is here before a stand-in could be built from its raw data: null, nothing to draw.
+    const input = finished?.has(job.key) ? null : await s.standInInput(job.key);
     const r1 = performance.now();
     // A cell build may be awaiting its data meanwhile (pumpRoads): leave its phase events as they were.
     const phases = phaseEvents.length;
