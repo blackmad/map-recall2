@@ -29,7 +29,7 @@ export const VIADUCT_FRONT = {
   mullionM: 0.09, railM: 0.06, nameM: 0.24,
 } as const;
 export const VIADUCT_FRONT_HEX = {
-  panel: '#c4c7c5', panelJoint: '#a3a7a5', band: '#b4b7b4', concrete: '#aca799', concreteDark: '#8a867a', shade: '#6f6b61', rail: '#66594d', frame: '#e4e6e2',
+  panel: '#c4c7c5', panelJoint: '#a3a7a5', band: '#b4b7b4', concrete: '#9d9c97', concreteDark: '#7e7d79', shade: '#63625e', rail: '#66594d', frame: '#e4e6e2',
   door: '#4b5257', glass: '#36434c', frosted: '#a3b1ab', lamp: '#fff3cf', poster: ['#c9742c', '#2f5f73', '#a33a3a', '#d9b23c'], posterInk: '#f1ebdc', name: '#f4f3ee',
 } as const;
 
@@ -81,15 +81,17 @@ export function viaductFrontTris(f: ViaductFront, tenant?: ViaductTenant): ArchT
     face(a, b, -V.footM, 0.28, o, H.door); face(a, b, head - w, head, o, H.door); if (head > 2.45) face(a, b, 2.1, 2.1 + w, o, H.door);
     for (let i = 0; i <= leaves; i++) { const x = a + (b - a) * i / leaves, c = i === 0 ? x + w / 2 : i === leaves ? x - w / 2 : x; face(c - w / 2 - (i % leaves ? 0.05 : 0), c + w / 2 + (i % leaves ? 0.05 : 0), 0.28, Math.min(head, 2.1), o + 0.002, H.door); }
   };
-  const name = (a: number, b: number, foot: number) => {
+  /** The name on the glass over [a, b]; `down` letters it from the top of the pane to its foot, as the sport studio's is. */
+  const name = (a: number, b: number, foot: number, down = 0) => {
     if (!tenant?.word || tenant.letters === undefined) return;
     const lines = nameLines(tenant.word).map(glyphLayout).filter(l => l.quads.length); if (!lines.length) return;
-    const h = Math.min(V.nameM, (b - a - 0.2) / Math.max(...lines.map(l => l.width))); if (h < 0.07) return;
+    const along = down || b - a - 0.2, across = down ? b - a - 0.2 : Infinity, h = Math.min(down ? 0.34 : V.nameM, along / Math.max(...lines.map(l => l.width)), across / lines.length); if (h < 0.07) return;
     lines.forEach((l, k) => {
-      const z0 = foot + (lines.length - 1 - k) * h, from = (a + b - l.width * h) / 2;
+      const z0 = down ? (a + b) / 2 + (lines.length / 2 - 1 - k) * h : foot + (lines.length - 1 - k) * h, from = down ? (down - l.width * h) / 2 : (a + b - l.width * h) / 2;
+      const Q = (x: number, o: number, z: number) => down ? P(z, o, foot + down - x) : P(x, o, z);
       for (const q of l.quads) {
         const [m0, m1] = q.z ?? [0, 1], [u0, v0, u1, v1] = q.rect, o = O + (q.z ? 0.015 : 0.012), first = out.length;
-        const at: V3[] = [P(from + q.a0 * h, o, z0 + m0 * h), P(from + q.a1 * h, o, z0 + m0 * h), P(from + q.a1 * h, o, z0 + m1 * h), P(from + q.a0 * h, o, z0 + m1 * h)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+        const at: V3[] = [Q(from + q.a0 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m1 * h), Q(from + q.a0 * h, o, z0 + m1 * h)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
         quad(at, N(0, 1, 0), H.name);
         for (const t of out.slice(first)) { t.layer = tenant.letters; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
       }
@@ -113,15 +115,15 @@ export function viaductFrontTris(f: ViaductFront, tenant?: ViaductTenant): ArchT
       const a = p.doorHalfM + 0.05, b = end - (end > half ? p.frameInM - 0.2 : 0.1);
       for (const x of [a, (a + b - p.postM) / 2, b - p.postM]) box(...span(x, x + p.postM), -V.footM, p.headM - p.beamM, O, W, H.concrete);
       box(...span(a, b), p.headM - p.beamM, p.headM, O, W, H.concrete, H.shade);
-      // Half the poster pier; a unit at the row's end has none.
-      if (end > half) {
-        const c = end - p.pierHalfM, v = Math.abs(Math.round(mid[0] / 7)) + (s > 0 ? 1 : 0);
-        box(...span(c, end), -V.footM, p.bandTopM, 0, W + 0.05, H.concrete);
-        face(...span(end - 0.62, end), 0.12, 2.32, W + 0.056, H.concreteDark); face(...span(end - 0.5, end), 0.24, 2.2, W + 0.062, H.concrete);
-        const hex = H.poster[v % H.poster.length]; face(...span(end - 0.42, end), 0.5, 1.95, W + 0.068, hex); face(...span(end - 0.32, end), 1.55, 1.78, W + 0.074, H.posterInk); face(...span(end - 0.26, end), 0.66, 1.2, W + 0.074, H.posterInk);
+      // The poster pier over the gap, whole on the unit left of it.
+      if (s > 0 && f.right) {
+        const c = end, slab = (w: number, z0: number, z1: number, o: number, hex: string) => face(c - w, c + w, z0, z1, W + 0.05 + o, hex);
+        box(c - p.pierHalfM, c + p.pierHalfM, -V.footM, p.bandTopM, 0, W + 0.05, H.concrete);
+        slab(0.62, 0.12, 2.32, 0.006, H.concreteDark); slab(0.5, 0.24, 2.2, 0.012, H.concrete); slab(0.42, 0.5, 1.95, 0.018, H.poster[Math.abs(Math.round(mid[0] / 7)) % H.poster.length]);
+        slab(0.32, 1.55, 1.78, 0.024, H.posterInk); slab(0.26, 0.66, 1.2, 0.024, H.posterInk);
       }
     }
-    glass(-d, d, 0.06, p.headM); door(-d, d, p.headM); panels(x0, x1, p.headM, p.bandTopM, H.band); name(d + 0.05, p.doorHalfM, 1.35); beams(p.bandTopM, W + 0.15);
+    glass(-d, d, 0.06, p.headM); door(-d, d, p.headM); panels(x0, x1, p.headM, p.bandTopM, H.band); for (const x of [-d - 0.97, d]) name(x, x + 0.97, 0.2, 1.9); beams(p.bandTopM, W + 0.15);
   } else if (f.kind === 'panel') {
     const p = V.panel, g = viaductRoomOpening(f)!.half, d = g / p.panes, sill = f.low ? 0.08 : p.sillM;
     panels(x0, -g, -V.footM, p.bandTopM); panels(g, x1, -V.footM, p.bandTopM); panels(-g, g, p.headM, p.bandTopM, H.band);
