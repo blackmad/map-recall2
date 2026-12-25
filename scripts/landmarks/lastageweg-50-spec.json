@@ -1,0 +1,29 @@
+{
+ "id": "lastageweg-50",
+ "name": "St. Antoniusschool, Lastageweg 50",
+ "heightMetres": 13.4,
+ "bagYear": 1988,
+ "galleryView": {
+  "yawDeg": 140,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012171760 (CC0, built 1988) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2023 (CC BY 4.0)",
+ "materialOverrides": {
+  "concrete": "#a3a097",
+  "brick": "#75675c",
+  "white": "#d6d6d0",
+  "red": "#74262a",
+  "copper": "#8d9193",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#46545c"
+ },
+ "attribution": {
+  "title": "St. Antoniusschool, Lastageweg 50, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002949_pano_0000_000230/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012171760 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

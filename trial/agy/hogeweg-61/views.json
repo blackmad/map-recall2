@@ -1,0 +1,250 @@
+[
+ {
+  "name": "rect-front-left",
+  "kind": "front",
+  "a": [
+   -10.59,
+   26.884
+  ],
+  "b": [
+   4.597,
+   12.379
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/front-left.jpg"
+ },
+ {
+  "name": "rect-front-left-2",
+  "kind": "front",
+  "a": [
+   -10.59,
+   26.884
+  ],
+  "b": [
+   4.597,
+   12.379
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/front-left-2.jpg"
+ },
+ {
+  "name": "rect-front-middle",
+  "kind": "front",
+  "a": [
+   3.15,
+   13.761
+  ],
+  "b": [
+   11.828,
+   5.472
+  ],
+  "ppm": 80,
+  "v0": -0.3,
+  "v1": 14.5,
+  "pad": 0,
+  "photo": "rect/front-middle.jpg"
+ },
+ {
+  "name": "rect-front-right",
+  "kind": "front",
+  "a": [
+   10.382,
+   6.854
+  ],
+  "b": [
+   27.087,
+   -9.101
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/front-right.jpg"
+ },
+ {
+  "name": "rect-front-right-2",
+  "kind": "front",
+  "a": [
+   10.382,
+   6.854
+  ],
+  "b": [
+   27.087,
+   -9.101
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/front-right-2.jpg"
+ },
+ {
+  "name": "rect-west",
+  "kind": "front",
+  "a": [
+   -26.89,
+   9.817
+  ],
+  "b": [
+   -10.59,
+   26.884
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/west.jpg"
+ },
+ {
+  "name": "rect-west-2",
+  "kind": "front",
+  "a": [
+   -26.89,
+   9.817
+  ],
+  "b": [
+   -10.59,
+   26.884
+  ],
+  "ppm": 60,
+  "v0": -0.3,
+  "v1": 11.5,
+  "pad": 0,
+  "photo": "rect/west-2.jpg"
+ },
+ {
+  "name": "street-corner-west",
+  "kind": "street",
+  "x": -14.41,
+  "z": 49.48,
+  "h": 12,
+  "fov": 80,
+  "eye": 1.6,
+  "pitch": 11.4,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/corner-west.jpg"
+ },
+ {
+  "name": "street-west",
+  "kind": "street",
+  "x": -30.26,
+  "z": 29.21,
+  "h": 46,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/west.jpg"
+ },
+ {
+  "name": "street-north-west",
+  "kind": "street",
+  "x": -41.16,
+  "z": 17.87,
+  "h": 83,
+  "fov": 85,
+  "eye": 1.6,
+  "pitch": 12.1,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/north-west.jpg"
+ },
+ {
+  "name": "street-front-west",
+  "kind": "street",
+  "x": 2.25,
+  "z": 28.23,
+  "h": 303,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-west.jpg"
+ },
+ {
+  "name": "street-front-1",
+  "kind": "street",
+  "x": 5.27,
+  "z": 24.99,
+  "h": 345,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-1.jpg"
+ },
+ {
+  "name": "street-entrance",
+  "kind": "street",
+  "x": 14.91,
+  "z": 15.54,
+  "h": 309,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/entrance.jpg"
+ },
+ {
+  "name": "street-front-2",
+  "kind": "street",
+  "x": 25.12,
+  "z": 4.9,
+  "h": 297,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-2.jpg"
+ },
+ {
+  "name": "street-east-end",
+  "kind": "street",
+  "x": 35.76,
+  "z": -5.54,
+  "h": 267,
+  "fov": 85,
+  "eye": 1.6,
+  "pitch": 12.1,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/east-end.jpg"
+ },
+ {
+  "name": "street-long-view",
+  "kind": "street",
+  "x": 47.48,
+  "z": 1.4,
+  "h": 271,
+  "fov": 75,
+  "eye": 1.6,
+  "pitch": 10.7,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/long-view.jpg"
+ },
+ {
+  "name": "orbit-front",
+  "kind": "orbit",
+  "theta": 0.5,
+  "phi": 1.0
+ },
+ {
+  "name": "orbit-back",
+  "kind": "orbit",
+  "theta": 3.6,
+  "phi": 1.0
+ }
+]
