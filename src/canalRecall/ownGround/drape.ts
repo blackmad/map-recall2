@@ -135,6 +135,8 @@ export function vertexNormals(pts: readonly Vec2[], miterLimit = 2.5): [number, 
 }
 
 export interface RibbonOptions {
+  /** edgeWall: the colour of the wall's foot (`colour` at its top). */
+  footColour?: [number, number, number];
   /** Max segment length along the ribbon before draping, metres. */
   step?: number;
   /** Extra vertices across (for wide bands on cambered/sloped ground). */
@@ -184,7 +186,7 @@ export function edgeWall(m: MeshArrays, pts: readonly Vec2[], offset: number, he
   for (let i = 0; i < dense.length; i++) {
     const [nx, ny, k] = normals[i];
     const x = dense[i][0] + nx * offset * k, y = dense[i][1] + ny * offset * k, h = height(x, y);
-    const t = vertex(m, x, y, h + top, opts.colour), b = vertex(m, x, y, h + bottom, opts.colour);
+    const t = vertex(m, x, y, h + top, opts.colour), b = vertex(m, x, y, h + bottom, opts.footColour ?? opts.colour);
     if (prev) {
       if (facing === 1) m.indices.push(prev[0], b, prev[1], prev[0], t, b);
       else m.indices.push(prev[0], prev[1], b, prev[0], b, t);

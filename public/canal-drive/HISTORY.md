@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Kerbs meet the street (2026-12-25)
+
+David, Saltetstraat: "notice kerb on the left looks like part meets the street, parts doesn't"; 23 December, Burgemeester De Vlugtlaan: the shadow "is non-continuous on the bike path".
+Three causes, counted over all 291 cells (4,400 km of kerb) with `kerbContact.ts` / `check:kerb-contact`:
+
+| | before | after |
+|---|---|---|
+| pavement sticking out in front of the stone | 501 km | 76 km |
+| dark strip hanging 1 to 5 cm over the street / hidden by something higher | 3,905 / 236 km | none, there is no strip |
+| air under the stone | 20 km | 18 km |
+| kerb triangles | 5.41 million | 4.26 million |
+
+- **The kerb was simplified to 0.2 m, the pavement's edge was not.** `KERB_SIMPLIFY_M` is 0.05 now. The far ring on touch devices keeps its 1 m.
+- **The shade was a ribbon on the road** (`KERB_GUTTER`), 2 to 4 cm over it because the road's own drawing offset hides anything laid flat on it. It is a grey on the
+  kerb's face now, from the stone's colour at the top to 42 % at the street. It cannot hang loose and costs no triangles. The idea is the ground thread's (c3aebc87c8).
+- **Every raised tram stop and refuge was inside out:** `ringArea` in `stopIslands.ts` had the wrong sign. The slab's kerb faced inwards, so it hung in the air from the road; the
+  white line lay outside it, over the rails; and the test "road on most of its edge" probed the inside, so it always passed.
+- What is left of the 76 km: runs with pavement on both sides, mostly the survey's own outlines crossing, and deck kerbs. For the ground resolver (TODO "Gaps and flicker").
 ## The man with the violin case (2026-12-25)
 
 - **Why:** David's ride note bcabc93e, "can we model the man met viooolkist here?". The statue on the Tweede Marnixplantsoen had a name in the ride and nothing to see.

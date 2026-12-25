@@ -117,6 +117,15 @@ Rules for every packet:
 - **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
   or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
 
+### Kerbs after 2026-12-25 (P2) — HISTORY "Kerbs meet the street"
+
+- 76 km of kerb still has pavement in front of the stone and 18 km has air under it (`check:kerb-contact -- --all`, 45 minutes). The gate holds two cells.
+- **A raised tram stop ends in a step where a refuge or a pavement joins it** (Burgemeester De Vlugtlaan 52.38047, 4.82707). Now that the platform's kerb faces outwards the step
+  has a face; a real stop slopes down there. The blind reviewer narrowly preferred the before (`verdicts/wn-kerbs-tram-stop.json`), where the slab hung open and the white line lay
+  over the rails. Repair: slope the platform's last metres, in the resolver's levels, not as another patch.
+- **Manhole and hydrant lids half sunk under a red cycle path** (Burgemeester De Vlugtlaan 52.37972, 4.83304): `roadCovers/extract.ts` lays them at the path's level, but the
+  crossing path over the survey's is 2 to 4 cm higher there. Not counted.
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.
@@ -786,9 +795,7 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Open in ground v2:** raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
   ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
   crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
-- **Seam tears leftovers (P2, after seam skirts 2026-12-18, HISTORY "Seam skirts").** Two pale wedges remain on the road
-  in front of the Vossiusstraat lamp-post slab (0497d907): the kerb's gutter strip lies 3-4 cm over the klinker beside
-  it, not a slit `seamTears` sees. 1,519 m² of slit is left over the A10 ring (steps over 0.3 m and seams beside
+- **Seam tears leftovers (P2, after seam skirts 2026-12-18, HISTORY "Seam skirts").** 1,519 m² of slit is left over the A10 ring (steps over 0.3 m and seams beside
   furniture are not skirted). Build-time cost: +0.4-0.6 s per nearby (LOD 0) cell build, in the ground worker (buildCell),
   not on the main thread. Ride A/B (free-ride-hitches `--route vondel`, two runs each, order swapped): frames > 33 ms
   171 / 252 off against 221 / 235 on, within run-to-run noise; own-ground main-thread script time 1374 / 1943 ms off,
