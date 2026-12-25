@@ -9,7 +9,9 @@
  * focus restored to the thumbnail that opened it. No third-party library.
  */
 
-export interface LightboxImage { src: string; alt?: string; caption?: string }
+import { entryFeedback, modelFeedback } from './whatsNewFeedback';
+
+export interface LightboxImage { src: string; alt?: string; caption?: string; /** Shows a Feedback button on this image. */ onFeedback?: () => void }
 
 export interface LightboxState { images: readonly LightboxImage[]; index: number; open: boolean }
 
@@ -98,6 +100,8 @@ const CSS = `
 .wn-lb button:hover{background:rgba(255,255,255,.26)}
 .wn-lb button:focus-visible{outline:2px solid #e08a5c;outline-offset:2px}
 .wn-lb .wn-lb-close{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+.wn-lb .wn-lb-feedback{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:auto;padding:0 16px;font-size:14px}
+.wn-lb .wn-lb-feedback[hidden]{display:none}
 .wn-lb .wn-lb-prev{left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
 .wn-lb .wn-lb-next{right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
 .wn-lb .wn-lb-prev[hidden],.wn-lb .wn-lb-next[hidden]{display:none}
@@ -132,7 +136,8 @@ export function mountLightbox(doc: Document = document): LightboxController {
   const prev = button('wn-lb-prev', 'Previous image', '‹');
   const next = button('wn-lb-next', 'Next image', '›');
   const close = button('wn-lb-close', 'Close', '×');
-  root.append(fig, prev, next, close);
+  const feedback = button('wn-lb-feedback', 'Feedback on this photo', 'Feedback');
+  root.append(fig, prev, next, feedback, close);
   img.setAttribute('aria-describedby', cap.id);
   doc.body.append(root);
 
@@ -150,6 +155,7 @@ export function mountLightbox(doc: Document = document): LightboxController {
     count.textContent = counterLabel(state);
     const multi = state.images.length > 1;
     prev.hidden = !multi; next.hidden = !multi;
+    feedback.hidden = !cur.onFeedback;
   };
   const dispatch = (action: LightboxAction): void => {
     const was = state.open;
@@ -161,7 +167,7 @@ export function mountLightbox(doc: Document = document): LightboxController {
       if (back && back.isConnected) back.focus();
     }
   };
-  const focusables = (): HTMLElement[] => [prev, next, close].filter(b => !b.hidden);
+  const focusables = (): HTMLElement[] => [prev, next, feedback, close].filter(b => !b.hidden);
 
   const onKey = (e: KeyboardEvent): void => {
     if (!state.open) return;
@@ -180,6 +186,7 @@ export function mountLightbox(doc: Document = document): LightboxController {
   close.addEventListener('click', () => dispatch({ type: 'close' }));
   prev.addEventListener('click', () => dispatch({ type: 'prev' }));
   next.addEventListener('click', () => dispatch({ type: 'next' }));
+  feedback.addEventListener('click', () => state.images[state.index]?.onFeedback?.());
   let start: { x: number; y: number } | null = null;
   root.addEventListener('touchstart', e => { const t = e.touches[0]; start = t ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
   root.addEventListener('touchend', e => {
@@ -205,7 +212,8 @@ export function mountLightbox(doc: Document = document): LightboxController {
 }
 
 // Browser adapter for whats-new.html (legacy inline script).
-declare global { interface Window { CanalWhatsNewLightbox?: { open: LightboxController['open'] } } }
+declare global { interface Window { CanalWhatsNewLightbox?: { open: LightboxController['open'] }; CanalWhatsNewFeedback?: { entryFeedback: typeof entryFeedback; modelFeedback: typeof modelFeedback } } }
+if (typeof window !== 'undefined') window.CanalWhatsNewFeedback = { entryFeedback, modelFeedback };
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.CanalWhatsNewLightbox) {
   let ctl: LightboxController | null = null;
   window.CanalWhatsNewLightbox = { open: (images, index, from) => { ctl ??= mountLightbox(document); ctl.open(images, index, from); } };
