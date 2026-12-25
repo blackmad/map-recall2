@@ -335,6 +335,7 @@ import {buildWaterlooplein205} from './waterlooplein-205-builder';
 import {buildAugustinuskerkNieuwendam} from './augustinuskerk-nieuwendam-builder';
 import {buildNieuwendammerdijk437} from './nieuwendammerdijk-437-builder';
 import {buildMontessoriLyceumHobbemakade} from './montessori-lyceum-hobbemakade-builder';
+import {buildMetisMontessoriMauritskade} from './metis-montessori-mauritskade-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2718,6 +2719,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='augustinuskerk-nieuwendam')buildAugustinuskerkNieuwendam(w,d,helpers);
     else if(id==='nieuwendammerdijk-437')buildNieuwendammerdijk437(w,d,helpers);
     else if(id==='montessori-lyceum-hobbemakade')buildMontessoriLyceumHobbemakade(w,d,helpers);
+    else if(id==='metis-montessori-mauritskade')buildMetisMontessoriMauritskade(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

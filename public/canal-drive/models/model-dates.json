@@ -22806,14 +22806,29 @@
       "version": "4f5190560a86b2ff",
       "dateSource": "asset-update"
     },
+    "metis-montessori-mauritskade": {
+      "updatedAt": "2026-12-25T17:48:14.268Z",
+      "version": "8ec53b2c4896389a",
+      "dateSource": "asset-update"
+    },
+    "metis-montessori-mauritskade.lod1": {
+      "updatedAt": "2026-12-25T17:49:07.324Z",
+      "version": "987c2595b9bf467f",
+      "dateSource": "asset-update"
+    },
+    "metis-montessori-mauritskade.lod2": {
+      "updatedAt": "2026-12-25T17:49:12.360Z",
+      "version": "3330817dd1e9f3ed",
+      "dateSource": "asset-update"
+    },
     "montessori-lyceum-hobbemakade": {
       "updatedAt": "2026-12-25T17:35:48.628Z",
       "version": "b0a1b4c805ded5c5",
       "dateSource": "asset-update"
     },
     "montessori-lyceum-hobbemakade.lod1": {
-      "updatedAt": "2026-12-25T17:34:40.840Z",
-      "version": "c0906f5506f5f2c1",
+      "updatedAt": "2026-12-25T17:36:28.568Z",
+      "version": "09fd7a64227cd371",
       "dateSource": "asset-update"
     },
     "montessori-lyceum-hobbemakade.lod2": {

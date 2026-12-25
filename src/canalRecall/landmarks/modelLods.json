@@ -20349,5 +20349,18 @@
    "bytes": 30316,
    "triangles": 1494
   }
+ },
+ "metis-montessori-mauritskade": {
+  "sourceHash": "8ec53b2c4896389a",
+  "buildVersion": 3,
+  "bytes": 141240,
+  "triangles": 7778,
+  "far": true,
+  "lod2": {
+   "sourceHash": "8ec53b2c4896389a",
+   "buildVersion": 6,
+   "bytes": 33712,
+   "triangles": 1499
+  }
  }
 }
