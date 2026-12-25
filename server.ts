@@ -55,6 +55,11 @@ async function startServer() {
     app.use('/canal-drive/local-shopfronts-thumbs', express.static(path.join(process.cwd(), 'artifacts', 'shopfronts', 'thumbs'), {
       setHeaders: (response) => response.setHeader('Cache-Control', 'no-cache'),
     }));
+    // `NO_DRAW=1`: WebGL draws do nothing (scripts/perf/no-draw.js), for browser tests that read the game's state and no pixels.
+    if (process.env.NO_DRAW) app.get(['/canal-drive/', '/canal-drive/index.html'], async (_req, res) => {
+      const [page, script] = await Promise.all([fs.readFile(path.join(canalDrivePath, 'index.html'), 'utf8'), fs.readFile(path.join(process.cwd(), 'scripts/perf/no-draw.js'), 'utf8')]);
+      res.type('html').send(page.replace('<head>', () => `<head><script>${script}</script>`));
+    });
     app.use('/canal-drive', express.static(canalDrivePath, {
       index: 'index.html',
       // Canal Recall still uses unversioned browser bundles. Require

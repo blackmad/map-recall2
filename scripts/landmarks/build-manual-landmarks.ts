@@ -331,6 +331,7 @@ import {buildVijzelgracht3749} from './vijzelgracht-37-49-builder';
 import {buildVijzelgracht5163} from './vijzelgracht-51-63-builder';
 import {buildVijzelgracht2026, buildVijzelgracht1218, buildVijzelgracht410} from './vijzelgracht-4-26-builder';
 import {buildVijzelgracht2} from './vijzelgracht-2-builder';
+import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -426,6 +427,7 @@ import {buildPetrusEnPaulusKerk} from './petrus-en-paulus-kerk-builder';
 import {buildLekstraatSynagoge} from './lekstraat-synagoge-builder';
 import {buildGerardDouSynagogue} from './gerard-dou-synagogue-builder';
 import {buildKeizersgrachtkerk} from './keizersgrachtkerk-builder';
+import {takePlants,writeModelPlants} from './plant-marks';
 import {buildHouseboatMuseum} from './houseboat-museum-builder';
 import {isIconicHouseboat,buildIconicHouseboat} from './iconic-houseboats-builder';
 import {buildVocAmsterdam} from './voc-amsterdam-builder';
@@ -1214,6 +1216,7 @@ import {buildNobelweg27} from './nobelweg-27-builder';
 import {buildBosEnLommerweg357} from './bos-en-lommerweg-357-builder';
 import {buildBosEnLommerweg369} from './bos-en-lommerweg-369-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
+import {buildGuntersMeuser} from './gunters-meuser-builder';
 import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
 import {buildWaterlooplein131} from './waterlooplein-131-builder';
 import {buildSarphatistraat141} from './sarphatistraat-141-builder';
@@ -2718,6 +2721,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='vijzelgracht-12-18')buildVijzelgracht1218(w,d,helpers);
     else if(id==='vijzelgracht-4-10')buildVijzelgracht410(w,d,helpers);
     else if(id==='vijzelgracht-2')buildVijzelgracht2(w,d,helpers);
+    else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);
@@ -2835,6 +2839,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='bos-en-lommerweg-357')buildBosEnLommerweg357(helpers);
     else if(id==='bos-en-lommerweg-369')buildBosEnLommerweg369(helpers);
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='gunters-meuser')buildGuntersMeuser(helpers);
     else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='haarlemmerstraat-165')buildHaarlemmerstraat165(helpers,(g,hex)=>addDecal(g,hex,false));
@@ -2854,6 +2859,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(external){built.pop();externals.push(id);console.log(id,'no in-driver builder; GLB kept from its own pipeline');continue;}
   // A builder that cut open retail bays declares them beside its model (scripts/landmarks/<id>-retail-bays.json, read by scripts/retail-bays/build.ts).
   {const bays=takeRetailBays();if(bays.length)writeRetailBaySidecar(process.cwd(),spec as never,bays,c=>(spec as {materialOverrides?:Record<string,string>}).materialOverrides?.[c]??palette[c as Colour]);}
+  // Where its flowers stand (plant-marks.ts): the game plants them.
+  writeModelPlants(process.cwd(),id,takePlants());
   // Installed statue reconstructions (installed-figures.ts): the kit figure is swapped for the user-picked TRELLIS.2/TripoSR mesh.
   {const swap=await applyInstalledFigures(id,parts);if(swap)console.log(id,'installed figures',JSON.stringify(swap));}
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);

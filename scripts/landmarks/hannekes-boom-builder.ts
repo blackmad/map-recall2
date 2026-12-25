@@ -1,3 +1,4 @@
+import {markPlant,PETALS} from './plant-marks';
 import * as T from 'three';
 import type { BuildingTools } from './cultural-builders';
 import { openTopPrism, upwardRoofPlane } from './house-geometry';
@@ -81,7 +82,7 @@ export function buildHannekesBoom(_w: number, _d: number, b: BuildingTools) {
   for(const t of [.33,.48,.63]){const p=solarA.clone().lerp(solarQ,t).addScaledVector(solarN,.55),g=new T.BoxGeometry(1.35,.025,.65);g.applyMatrix4(new T.Matrix4().makeBasis(solarAlong,solarUp,solarSlope));b.add(g,'blue',p.x,2.99-(.55-.12)*.35/.83+.035,p.y);}
   // Photo-backed roof-terrace picnic tables and small parapet flower boxes.
   for(const [x,z]of [[0,1],[2,4],[-4,4]]){b.box(x,4.49,z,1.7,.08,.85,'ochre');for(const dx of [-.65,.65])b.box(x+dx,3.82,z,.075,.67,.6,'dark');for(const dz of [-.72,.72]){b.box(x,4.13,z+dz,1.7,.075,.24,'ochre');for(const dx of [-.65,.65])b.box(x+dx,3.82,z+dz,.07,.31,.07,'dark');}}
-  const frontA=ring[13],frontQ=ring[0],frontT=frontQ.clone().sub(frontA).normalize(),frontAngle=-Math.atan2(frontT.y,frontT.x);for(const t of [.18,.48,.78]){const p=frontA.clone().lerp(frontQ,t);b.box(p.x,4.87,p.y,.95,.18,.27,'dark',frontAngle);b.box(p.x,5.05,p.y,.96,.10,.30,'green',frontAngle);for(let k=0;k<5;k++)b.add(new T.IcosahedronGeometry(.09,0),'red',p.x+frontT.x*(k-2)*.16,5.18,p.y+frontT.y*(k-2)*.16);}
+  const frontA=ring[13],frontQ=ring[0],frontT=frontQ.clone().sub(frontA).normalize(),frontAngle=-Math.atan2(frontT.y,frontT.x),frontN=new T.Vector2(frontT.y,-frontT.x).multiplyScalar(winding);for(const t of [.18,.48,.78]){const p=frontA.clone().lerp(frontQ,t);b.box(p.x,4.87,p.y,.95,.18,.27,'dark',frontAngle);markPlant({kind:'box',at:[p.x+frontN.x*.12,5.04,p.y+frontN.y*.12],size:[.92,1,1],out:[frontN.x,frontN.y],colour:PETALS.red});}
   // Four slender supports under the north-west covered roof bay.
   for(const p of [canopy[0],canopy[2],canopy[4],canopy[6]])b.box(p[0],3.77,p[2],.09,p[1]-3.77,.09,'frame');
   // External east approach to the deck. Current/context views support one
