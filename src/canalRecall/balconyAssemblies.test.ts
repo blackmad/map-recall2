@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ExtraSink, openBalconyStack, wallExtras, type ExtraContext } from './facadeExtras.js';
+import { THIN_CLASS, thinCm, thinFadeCoverage } from './look/thinFade.js';
+import { FPS_FOV_DEG } from './engine/fpsCamera.js';
 
 const wall = (over: Partial<ExtraContext> = {}): ExtraContext => ({
   id: 'stack', style: 'modern', period: 'modern', wallKey: 'front',
@@ -18,7 +20,7 @@ const wall = (over: Partial<ExtraContext> = {}): ExtraContext => ({
 test('joint balcony stacks align decks and access leaves on one real opening axis', () => {
   const c = wall(), sink = new ExtraSink(180);
   openBalconyStack(c, sink);
-  assert.equal(sink.tris.length, 150, 'three complete levels under the 52-triangle reserve fit the standard wall budget');
+  assert.equal(sink.tris.length, 144, 'three complete levels under the 52-triangle reserve fit the standard wall budget');
   const decks = sink.tris.filter(t => t.hex === '#b9b5ac');
   assert.equal(decks.length, 30);
   for (let k = 0; k < 3; k++) {
@@ -29,16 +31,26 @@ test('joint balcony stacks align decks and access leaves on one real opening axi
     assert.ok(Math.abs(top - (3.2 + 3 * k + .04)) < 1e-9, 'deck at floor, not floating below window sill');
   }
   const glass = sink.tris.filter(t => t.hex === '#5d6f7c');
-  assert.equal(glass.length, 12);
+  assert.equal(glass.length, 6);
   for (const t of glass) for (const p of t.p) {
-    assert.ok(p[0] > 1.62 && p[0] < 2.38, 'access leaf inside original opening width');
+    assert.ok(p[0] > 1.62 - 1e-9 && p[0] < 2.38 + 1e-9, 'access leaf inside original opening width');
     assert.ok(-p[1] <= .013, 'access glazing flush to wall');
   }
   const rail = sink.tris.filter(t => t.hex === '#26282b');
   for (const t of rail) {
     const xs = t.p.map(p => p[0]), zs = t.p.map(p => p[2]);
-    assert.ok(Math.max(...xs) - Math.min(...xs) < .05 || Math.max(...zs) - Math.min(...zs) < .05, 'railing contains narrow bars, no opaque parapet plate');
+    assert.ok(Math.max(...xs) - Math.min(...xs) < .07 || Math.max(...zs) - Math.min(...zs) < .07, 'railing contains narrow bars, no opaque parapet plate');
   }
+});
+
+test('every railing bar is wide enough to be drawn solid across a street, on the sides too', () => {
+  const sink = new ExtraSink(60);
+  openBalconyStack(wall(), sink);
+  const iron = sink.tris.filter(t => t.hex === '#26282b' && Math.abs(t.n[2]) < .5), thin = iron.map(t => thinCm(t.p[0], t.p[1], t.p[2]));
+  const pxAt = (m: number) => 450 / Math.tan(FPS_FOV_DEG / 2 * Math.PI / 180) * Math.min(...thin) / 100 / m;
+  assert.equal(thinFadeCoverage(pxAt(25), THIN_CLASS.extrasOther), 1, `${Math.min(...thin)} cm is dotted 25 m away on a 900 px screen`);
+  const side = iron.filter(t => Math.abs(t.n[0]) > .9);
+  assert.equal(side.length, 2 * (2 + 4), 'a rail and two bars on either side, not an open edge');
 });
 
 test('balcony assembly is atomic per complete level and keeps finite contained geometry', () => {
@@ -47,7 +59,7 @@ test('balcony assembly is atomic per complete level and keeps finite contained g
     const sink = new ExtraSink(budget);
     openBalconyStack(c, sink);
     assert.ok(sink.tris.length <= budget);
-    assert.equal(sink.tris.length % 50, 0, 'no deck emitted without its access leaf and rail');
+    assert.equal(sink.tris.length % 48, 0, 'no deck emitted without its access leaf and rail');
     for (const t of sink.tris) {
       assert.ok(t.p.flat().every(Number.isFinite));
       assert.ok(Math.abs(Math.hypot(...t.n) - 1) < 1e-8);
@@ -84,9 +96,9 @@ test('supported pale stack retains three complete levels, fine bars and continuo
     assert.ok(Math.max(...t.p.map(p => p[0])) - Math.min(...t.p.map(p => p[0])) < .1);
   }
   const frontBars = sink.tris.filter(t => t.hex === pale && t.p.every(p => Math.abs(-p[1] - .83) < 1e-9) &&
-    Math.max(...t.p.map(p => p[0])) - Math.min(...t.p.map(p => p[0])) < .021 &&
+    Math.max(...t.p.map(p => p[0])) - Math.min(...t.p.map(p => p[0])) < .041 &&
     Math.max(...t.p.map(p => p[2])) - Math.min(...t.p.map(p => p[2])) > .9);
-  assert.equal(frontBars.length, 48, 'eight fine two-triangle front bars per level');
+  assert.equal(frontBars.length, 48, 'eight two-triangle front bars per level');
 });
 
 test('a multi-bay joint stack follows the wide central access opening above its ground entrance', () => {

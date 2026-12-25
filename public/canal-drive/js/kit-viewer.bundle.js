@@ -6517,6 +6517,57 @@
     return out;
   }
 
+  // src/canalRecall/look/boards.ts
+  var BOARDS_ACCENT = [255, 0, 255];
+  var BOARD_M = 0.19;
+  var EAVES_SHADE = { reach: 0.42, dark: 0.42 };
+  var GREEN_STEP = 10;
+  var boardingGreen = (b) => (b - 1) * GREEN_STEP;
+  var BOARDS_VERTEX = (
+    /* glsl */
+    `
+vGrid = step(distance(accent.rb, vec2(1.0)), 0.003) * step(accent.g, 0.22) * (1.0 + floor(accent.g * 255.0 / ${GREEN_STEP.toFixed(1)} + 0.5));`
+  );
+  var BOARDS_FRAGMENT = (
+    /* glsl */
+    `
+if (vGrid > 1.5) {
+  vec2 wallPx = max(fwidth(vFacUv), vec2(1e-5));
+  float wallK = 1.0, wallMean = 1.0;
+  // Each course or strip: its place across, a tone of its own, and a line at its edge that fades out far off.
+  bool tiles = vGrid > 4.5 && vGrid < 5.5, brick = vGrid > 3.5 && vGrid < 4.5, panels = vGrid > 5.5, seams = vGrid > 2.5 && vGrid < 3.5;
+  vec2 cell = brick ? vec2(0.22, 0.075) : tiles ? vec2(0.24, 0.32) : panels ? vec2(1.25, 2.6) : seams ? vec2(0.5, 60.0) : vec2(0.17, 60.0);
+  vec2 wallAt = vFacUv / cell;
+  float course = floor(wallAt.y);
+  if (brick) wallAt.x += 0.5 * mod(course, 2.0);
+  vec2 wallF = fract(wallAt), px = wallPx / cell;
+  float seenX = 1.0 - smoothstep(0.16, 0.45, px.x), seenY = 1.0 - smoothstep(0.16, 0.45, px.y);
+  float tone = fract(sin(dot(vec2(floor(wallAt.x), course), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  vec2 line = max(brick ? vec2(0.05, 0.14) : tiles ? vec2(0.10, 0.12) : panels ? vec2(0.012, 0.006) : seams ? vec2(0.06, 0.0) : vec2(0.10, 0.0), 1.3 * px);
+  float lineX = 1.0 - smoothstep(0.4 * line.x, line.x, min(wallF.x, 1.0 - wallF.x) * 2.0), lineY = smoothstep(1.0 - line.y, 1.0 - 0.4 * line.y, wallF.y);
+  if (brick) { wallK = 1.0 + 0.16 * tone; wallK = mix(wallK, 1.22, max(lineX * seenX, lineY * seenY)); }
+  else if (tiles) { wallK = 1.0 + 0.12 * tone + 0.14 * (cos(wallF.x * 6.2832) * 0.5) * seenX - 0.40 * lineY * seenY; wallMean = 0.95; }
+  else if (panels) wallK = 1.0 + 0.04 * tone - 0.30 * max(lineX, lineY);
+  else if (seams) wallK = 1.0 + 0.05 * tone + 0.16 * smoothstep(0.86, 0.94, wallF.x) * seenX - 0.34 * lineX;
+  else { wallK = 1.0 + 0.13 * tone - 0.42 * lineX; wallMean = 0.96; }
+  cityC *= mix(wallMean, wallK, min(seenX, brick || tiles ? seenY : 1.0));
+  if (!tiles) cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+} else if (vGrid > 0.5) {
+  float boardPx = max(fwidth(vFacUv.y), 1e-5), boardAt = vFacUv.y / ${BOARD_M.toFixed(2)};
+  float boardI = floor(boardAt), boardF = boardAt - boardI;
+  float boardSeen = 1.0 - smoothstep(0.16, 0.42, boardPx / ${BOARD_M.toFixed(2)});
+  float boardLen = 3.1, boardU = vFacUv.x / boardLen + fract(sin(boardI * 12.9898) * 43758.547);
+  float boardTone = fract(sin(dot(vec2(boardI, floor(boardU)), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  float boardW = max(0.09, 1.3 * boardPx / ${BOARD_M.toFixed(2)});
+  // The dark gap under each board, and the board's face leaning out to catch a little more light at its foot.
+  float boardGap = smoothstep(1.0 - boardW, 1.0 - 0.45 * boardW, boardF);
+  float boardButt = 1.0 - smoothstep(0.004, 0.004 + max(0.006, fwidth(vFacUv.x)), min(fract(boardU), 1.0 - fract(boardU)) * boardLen);
+  float boardK = 1.0 + 0.07 * boardTone + 0.07 * (boardF - 0.5) - 0.42 * boardGap - 0.09 * boardButt;
+  cityC *= mix(1.0 - 0.42 * 0.07, boardK, boardSeen);
+  cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+}`
+  );
+
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
   function guardRun(box, r, y, top, kind, guardM) {
@@ -16323,6 +16374,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_FADE_EXTRAS_FROM_PX = 0.5;
+  var THIN_FADE_EXTRAS_TO_PX = 1;
   var THIN_SMOOTH_FROM_PX = 0.375;
   var THIN_SMOOTH_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
@@ -16356,7 +16409,10 @@ float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f4(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f4(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f4(THIN_FADE_EXTRAS_FROM_PX)}) / ${f4(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
 #if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
   thinCover = clamp((thinPx - ${f4(THIN_SMOOTH_FROM_PX)}) / ${f4(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
 #endif
@@ -17915,7 +17971,7 @@ vFoot = foot;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
 #endif
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
@@ -18083,6 +18139,8 @@ if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.0
 cityG = cityGrain(cityC);
 ${glassCutGlsl("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`
   );
   var UNLIT_VERTEX = (
@@ -19773,6 +19831,7 @@ ${HIGHLIGHT_GLSL}`
   ];
 
   // src/canalRecall/facadeExtras.ts
+  var BAR = 0.04;
   function openBalconyStack(c2, s2, depth = 0.85) {
     if (!c2.layout.storeys || c2.recipe?.facadeAssembly && c2.assemblyOwner === false) return;
     const joint = c2.recipe?.facadeAssembly === "stacked-open-balcony";
@@ -19821,19 +19880,21 @@ ${HIGHLIGHT_GLSL}`
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
         const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c2.recipe?.frameHex ?? WHITE2;
-        s2.strip(c2.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
-        s2.strip(c2.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        s2.strip(c2.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        if (divided) s2.strip(c2.f, opening2.x - 0.015, opening2.x + 0.015, 0.02, deck + 0.035, glass, frame, 0.01);
+        const flat = (from, to, out, z0, hex) => s2.slope(c2.f, from, to, out, out, glass, z0, hex);
+        const sides = c2.recipe?.frameHex ? BAR / 2 : 0;
+        flat(l + sides, right - sides, 0.012, deck + 0.035, GLASS3);
+        if (sides) for (const x of [l, right]) flat(x - sides, x + sides, 0.018, deck + 0.025, frame);
+        if (divided) flat(opening2.x - BAR / 2, opening2.x + BAR / 2, 0.02, deck + 0.035, frame);
       }
-      s2.strip(c2.f, a0, a1, depth - 0.02, rail3, rail3 + 0.04, railHex, 0.025);
+      s2.strip(c2.f, a0, a1, depth - 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
       for (let i = 0; i < 8; i++) {
-        const x = a0 + 0.035 + (a1 - a0 - 0.07) * i / 7;
-        s2.slope(c2.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
+        const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+        s2.slope(c2.f, x - BAR / 2, x + BAR / 2, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
         const side = { x0: c2.f.x0 + c2.f.ux * x, y0: c2.f.y0 + c2.f.uy * x, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth };
-        s2.strip(side, 0.02, depth - 0.02, 0.015, rail3, rail3 + 0.04, railHex, 0.025);
+        s2.strip(side, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
+        for (const t of [1 / 3, 2 / 3]) s2.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
       }
       s2.commit();
     }
@@ -20283,6 +20344,7 @@ ${HIGHLIGHT_GLSL}`
       for (let z = 2; z < h; z += 2) s2.box(c2.f, 0, L, 0.3, 1, c2.base + z, c2.base + z + 0.05, "#c9a76a", true);
     } }
   ];
+  var LIFT_FROM_M = 14;
   var ROOF_COMPONENTS = [
     { id: "roof-terrace", styles: ["canal", "c19", "school", "postwar"], p: 0.18, build: (c2, s2, r) => {
       const { len, wid } = c2.rect, u = len * 0.25, v = wid * 0.25;
@@ -20297,6 +20359,7 @@ ${HIGHLIGHT_GLSL}`
       roofBox(c2, s2, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c2.z + 0.3, c2.z + 2.2, GLASS3);
     } },
     { id: "ac-units", styles: ["postwar", "modern", "tower", "school"], p: 0.35, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M && !c2.notHome) return;
       for (let k = 0; k < 3; k++) {
         const u = (hash012(`${c2.id}:ac${k}`) - 0.5) * c2.rect.len * 0.7, v = (hash012(`${c2.id}:av${k}`) - 0.5) * c2.rect.wid * 0.7;
         roofBox(c2, s2, u - 0.5, u + 0.5, v - 0.4, v + 0.4, c2.z, c2.z + 0.9, "#c9cbcd");
@@ -20309,9 +20372,9 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "solar-panels", styles: ["c19", "school", "postwar", "modern"], p: 0.25, build: (c2, s2) => {
-      const { len, wid } = c2.rect;
-      for (let k = 0; k < Math.min(5, Math.floor(len / 2.2)); k++) {
-        const u = -len * 0.35 + k * 2.2;
+      const { len, wid } = c2.rect, n = Math.min(5, Math.floor((len - 0.5) / 2.2));
+      for (let k = 0; k < n; k++) {
+        const u = -(n * 2.2 - 0.5) / 2 + k * 2.2;
         roofBox(c2, s2, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1, c2.z + 0.2, c2.z + 0.45, "#2b3a55");
       }
     } },
@@ -20322,9 +20385,9 @@ ${HIGHLIGHT_GLSL}`
     { id: "roof-garden", styles: ["postwar", "modern", "school"], p: 0.15, build: (c2, s2) => {
       const { len, wid } = c2.rect;
       roofBox(c2, s2, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c2.z, c2.z + 0.08, "#5f8a4a");
-      roofBox(c2, s2, -0.6, 0.6, -0.6, 0.6, c2.z + 0.08, c2.z + 1.4, GREEN);
     } },
     { id: "lift-housing", styles: ["postwar", "modern", "tower"], p: 0.4, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M) return;
       const u = c2.rect.len * 0.2;
       roofBox(c2, s2, u - 1.2, u + 1.2, -1.2, 1.2, c2.z, c2.z + 2.4, "#a7a49c");
     } },
@@ -20334,7 +20397,8 @@ ${HIGHLIGHT_GLSL}`
         roofBox(c2, s2, u - 0.1, u + 0.1, -0.1 + k * 0.4, 0.1 + k * 0.4, c2.z, c2.z + 0.9, "#6a6d70");
       }
     } },
-    { id: "water-tank", styles: ["school", "postwar"], p: 0.06, build: (c2, s2) => {
+    // Never dice (p 0): a tank on legs is a New York roof. Register-stated only.
+    { id: "water-tank", styles: ["school", "postwar"], p: 0, build: (c2, s2) => {
       roofBox(c2, s2, -1.2, 1.2, -1.2, 1.2, c2.z + 1.6, c2.z + 3.6, "#7c6a58");
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c2, s2, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c2.z, c2.z + 1.6, IRON2);
     } }
@@ -20530,6 +20594,11 @@ ${HIGHLIGHT_GLSL}`
           tints[v * 4 + 1] = g3;
           tints[v * 4 + 2] = b;
           tints[v * 4 + 3] = shade4 * 255;
+          if (t.boards) {
+            accents[v * 4] = BOARDS_ACCENT[0];
+            accents[v * 4 + 1] = boardingGreen(t.boards);
+            accents[v * 4 + 2] = BOARDS_ACCENT[2];
+          }
           indices[v] = v;
           v++;
         }

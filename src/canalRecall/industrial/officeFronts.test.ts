@@ -16,10 +16,11 @@ const block = (id: string): Feature => {
 const find = (kind: string, code: string) => Object.keys(FRONTS).find(k => FRONTS[k] === code && KINDS[`NL.IMBAG.Pand.${k}`] === kind)!;
 const flag = globalThis as { __canalRecallOfficeFronts?: boolean };
 
-test('every reading is a code, for an office, a shed or a workshop', () => {
+test('every reading is a code, for an office, a shed, a workshop or a shed that is really a greenhouse', () => {
   for (const [id, code] of Object.entries(FRONTS)) {
     assert.ok(frontOf(code), `${id}: ${code}`);
-    assert.ok(['office', 'shed', 'works'].includes(KINDS[`NL.IMBAG.Pand.${id}`]), id);
+    // 25 sheds read from the street turned out to be greenhouses from above; those stay glass and leave the reading unused.
+    assert.ok(['office', 'shed', 'works', 'greenhouse'].includes(KINDS[`NL.IMBAG.Pand.${id}`]), id);
   }
 });
 
