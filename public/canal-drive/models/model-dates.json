@@ -326,9 +326,14 @@
       "version": "476d33d57909257b",
       "dateSource": "asset-update"
     },
+    "amsterdam-pipe-museum.lod1": {
+      "updatedAt": "2026-12-25T02:51:25.572Z",
+      "version": "42d89ac59388da66",
+      "dateSource": "asset-update"
+    },
     "amsterdam-pipe-museum.lod2": {
-      "updatedAt": "2026-12-13T22:08:59.652Z",
-      "version": "19d7bf524ab82203",
+      "updatedAt": "2026-12-25T02:51:25.592Z",
+      "version": "7db687a8ef88ebe6",
       "dateSource": "asset-update"
     },
     "amsterdam-tulip-museum": {
@@ -337,13 +342,13 @@
       "dateSource": "asset-update"
     },
     "amsterdam-tulip-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.865Z",
-      "version": "35c7b9b6bdd4930b",
+      "updatedAt": "2026-12-25T02:51:25.632Z",
+      "version": "98e82998bf55a29d",
       "dateSource": "asset-update"
     },
     "amsterdam-tulip-museum.lod2": {
-      "updatedAt": "2026-12-13T22:09:00.057Z",
-      "version": "e5fc776847f15a7a",
+      "updatedAt": "2026-12-25T02:51:25.636Z",
+      "version": "86ce2f813eca824c",
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum": {
@@ -367,13 +372,13 @@
       "dateSource": "asset-update"
     },
     "andaz-prinsengracht.lod1": {
-      "updatedAt": "2026-11-02T01:18:48.364Z",
-      "version": "48f17e8cdd38ee10",
+      "updatedAt": "2026-12-25T02:51:25.640Z",
+      "version": "263c53902b247c5d",
       "dateSource": "asset-update"
     },
     "andaz-prinsengracht.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.131Z",
-      "version": "6350c7a0778e01ad",
+      "updatedAt": "2026-12-25T02:51:25.652Z",
+      "version": "4faa7cab5269a327",
       "dateSource": "asset-update"
     },
     "andreas-ensemble": {
@@ -497,8 +502,8 @@
       "dateSource": "asset-update"
     },
     "aron-schuster-synagoge.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.310Z",
-      "version": "dd60c628647a823f",
+      "updatedAt": "2026-12-25T02:51:25.652Z",
+      "version": "a1322146f1f20845",
       "dateSource": "asset-update"
     },
     "aron-schuster-synagoge.lod2": {
@@ -607,13 +612,13 @@
       "dateSource": "asset-update"
     },
     "astoria.lod1": {
-      "updatedAt": "2026-12-17T15:01:43.759Z",
-      "version": "909bc01bd338828b",
+      "updatedAt": "2026-12-25T02:51:25.692Z",
+      "version": "d97cc514b7ed454e",
       "dateSource": "asset-update"
     },
     "astoria.lod2": {
-      "updatedAt": "2026-12-22T20:13:03.197Z",
-      "version": "995ecdc759773cc4",
+      "updatedAt": "2026-12-25T02:51:25.692Z",
+      "version": "06f4adb9edcc5475",
       "dateSource": "asset-update"
     },
     "athenaeum": {
@@ -797,13 +802,13 @@
       "dateSource": "asset-update"
     },
     "banks-mansion.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.307Z",
-      "version": "ef803654eafd60c5",
+      "updatedAt": "2026-12-25T02:51:25.696Z",
+      "version": "55127216a35a80c2",
       "dateSource": "asset-update"
     },
     "banks-mansion.lod2": {
-      "updatedAt": "2026-12-13T22:09:26.974Z",
-      "version": "78466eae9f31401c",
+      "updatedAt": "2026-12-25T02:51:25.700Z",
+      "version": "03e3b964a2af0ca0",
       "dateSource": "asset-update"
     },
     "barbizon-palace": {
@@ -1277,13 +1282,13 @@
       "dateSource": "asset-update"
     },
     "blok0-ij4you.lod1": {
-      "updatedAt": "2026-11-14T04:50:27.481Z",
-      "version": "271b1e1df497dc3d",
+      "updatedAt": "2026-12-25T02:51:25.748Z",
+      "version": "bc7e34065f7d4c41",
       "dateSource": "asset-update"
     },
     "blok0-ij4you.lod2": {
-      "updatedAt": "2026-11-14T04:50:32.582Z",
-      "version": "e71d6e8787b3109c",
+      "updatedAt": "2026-12-25T02:51:25.748Z",
+      "version": "1e4a3c672930f612",
       "dateSource": "asset-update"
     },
     "bogortuin-101": {
@@ -1497,8 +1502,8 @@
       "dateSource": "asset-update"
     },
     "brouwerij-het-ij.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.138Z",
-      "version": "3d957855e80e407d",
+      "updatedAt": "2026-12-25T02:51:25.760Z",
+      "version": "6df5827e4651de95",
       "dateSource": "asset-update"
     },
     "brouwersgracht-104-120": {
@@ -1627,13 +1632,13 @@
       "dateSource": "asset-update"
     },
     "bungehuis.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.224Z",
-      "version": "462f8152baebdadd",
+      "updatedAt": "2026-12-25T02:51:25.768Z",
+      "version": "f58a206cdbc8e05a",
       "dateSource": "asset-update"
     },
     "bungehuis.lod2": {
-      "updatedAt": "2026-12-01T12:31:40.261Z",
-      "version": "7372f717240f741c",
+      "updatedAt": "2026-12-25T02:51:25.768Z",
+      "version": "e51d8005354d4af6",
       "dateSource": "asset-update"
     },
     "bunkerstation-slurink": {
@@ -1727,13 +1732,13 @@
       "dateSource": "asset-update"
     },
     "canals-museum.lod1": {
-      "updatedAt": "2026-12-01T23:50:19.567Z",
-      "version": "235882125f9fab10",
+      "updatedAt": "2026-12-25T02:51:25.768Z",
+      "version": "b4257d82fb617d1c",
       "dateSource": "asset-update"
     },
     "canals-museum.lod2": {
-      "updatedAt": "2026-12-01T23:50:23.638Z",
-      "version": "7a87388ff7cb1de4",
+      "updatedAt": "2026-12-25T02:51:25.768Z",
+      "version": "3a62273348cf4660",
       "dateSource": "asset-update"
     },
     "carlton-hotel": {
@@ -1802,13 +1807,13 @@
       "dateSource": "asset-update"
     },
     "cavia.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.963Z",
-      "version": "170f614a849d5af8",
+      "updatedAt": "2026-12-25T02:51:25.772Z",
+      "version": "75b3adb0cbf141c8",
       "dateSource": "asset-update"
     },
     "cavia.lod2": {
-      "updatedAt": "2026-12-13T22:09:00.245Z",
-      "version": "9857116afac11d97",
+      "updatedAt": "2026-12-25T02:51:25.772Z",
+      "version": "a6980f9875ecf52a",
       "dateSource": "asset-update"
     },
     "centraal-station": {
@@ -1832,13 +1837,13 @@
       "dateSource": "asset-update"
     },
     "centrale-markthal.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.158Z",
-      "version": "0d5e50f9d825915d",
+      "updatedAt": "2026-12-25T02:51:25.772Z",
+      "version": "d105159ba68f7af4",
       "dateSource": "asset-update"
     },
     "centrale-markthal.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.162Z",
-      "version": "73321696f196721f",
+      "updatedAt": "2026-12-25T02:51:25.772Z",
+      "version": "ed4bc0096eba9774",
       "dateSource": "asset-update"
     },
     "ceramiquelaan-437": {
@@ -2167,13 +2172,13 @@
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod1": {
-      "updatedAt": "2026-12-05T17:33:09.947Z",
-      "version": "7f07453047dd6d92",
+      "updatedAt": "2026-12-25T02:51:25.776Z",
+      "version": "d0faa392b0de3355",
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.142Z",
-      "version": "2e649cc3d8e45753",
+      "updatedAt": "2026-12-25T02:51:25.776Z",
+      "version": "d0979b12a17a33be",
       "dateSource": "asset-update"
     },
     "d-admiraal": {
@@ -2242,13 +2247,13 @@
       "dateSource": "asset-update"
     },
     "dageraad.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.336Z",
-      "version": "6cc965e714b87c49",
+      "updatedAt": "2026-12-25T02:51:25.776Z",
+      "version": "bc6fd6b2893c2e8c",
       "dateSource": "asset-update"
     },
     "dageraad.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "48024e8407c737c7",
+      "updatedAt": "2026-12-25T02:51:25.776Z",
+      "version": "4eb242fa614713ae",
       "dateSource": "asset-update"
     },
     "dam-15": {
@@ -2272,13 +2277,13 @@
       "dateSource": "asset-update"
     },
     "damrak-37.lod1": {
-      "updatedAt": "2026-11-27T20:55:01.049Z",
-      "version": "7cfcfb423e62d821",
+      "updatedAt": "2026-12-25T02:51:25.780Z",
+      "version": "925fffd9ac41351d",
       "dateSource": "asset-update"
     },
     "damrak-37.lod2": {
-      "updatedAt": "2026-11-27T20:55:01.049Z",
-      "version": "47743bb515419e70",
+      "updatedAt": "2026-12-25T02:51:25.780Z",
+      "version": "3d79799c195d0e25",
       "dateSource": "asset-update"
     },
     "damstraat-1-7": {
@@ -2497,13 +2502,13 @@
       "dateSource": "asset-update"
     },
     "de-bloem.lod1": {
-      "updatedAt": "2026-10-25T08:13:16.642Z",
-      "version": "e859596fb2b3e791",
+      "updatedAt": "2026-12-25T02:51:25.780Z",
+      "version": "7311c957d94d8f94",
       "dateSource": "asset-update"
     },
     "de-bloem.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "a86f1820eeee2afc",
+      "updatedAt": "2026-12-25T02:51:25.780Z",
+      "version": "7ecd92e35a198112",
       "dateSource": "asset-update"
     },
     "de-bonte-zwaan": {
@@ -2527,13 +2532,13 @@
       "dateSource": "asset-update"
     },
     "de-burcht.lod1": {
-      "updatedAt": "2026-12-22T12:42:20.995Z",
-      "version": "95b8093ab5a22df9",
+      "updatedAt": "2026-12-25T02:51:25.780Z",
+      "version": "f11f72d21e5156a8",
       "dateSource": "asset-update"
     },
     "de-burcht.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "f819ef7d2f87b181",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "d7a96a6d2d57464b",
       "dateSource": "asset-update"
     },
     "de-ceuvel": {
@@ -2542,13 +2547,13 @@
       "dateSource": "asset-update"
     },
     "de-ceuvel.lod1": {
-      "updatedAt": "2026-12-17T15:14:29.793Z",
-      "version": "1242ae172223283c",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "234789508350e2d1",
       "dateSource": "asset-update"
     },
     "de-ceuvel.lod2": {
-      "updatedAt": "2026-12-17T15:14:32.617Z",
-      "version": "a332c3f11f3e52cd",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "ae387d117e44197c",
       "dateSource": "asset-update"
     },
     "de-coenen-coenenstraat": {
@@ -2557,13 +2562,13 @@
       "dateSource": "asset-update"
     },
     "de-coenen-coenenstraat.lod1": {
-      "updatedAt": "2026-12-13T22:08:49.083Z",
-      "version": "87521d3ec0aad19f",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "eab657bbea476d1f",
       "dateSource": "asset-update"
     },
     "de-coenen-coenenstraat.lod2": {
-      "updatedAt": "2026-12-13T22:09:32.385Z",
-      "version": "7c6c1ad23543bac6",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "872338d564254648",
       "dateSource": "asset-update"
     },
     "de-dokwerker": {
@@ -2587,13 +2592,13 @@
       "dateSource": "asset-update"
     },
     "de-dolphijn.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.339Z",
-      "version": "8e4bb143ffe26cc8",
+      "updatedAt": "2026-12-25T02:51:25.784Z",
+      "version": "b4bada6a1c88f89c",
       "dateSource": "asset-update"
     },
     "de-dolphijn.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.144Z",
-      "version": "63f6197daecae689",
+      "updatedAt": "2026-12-25T02:51:25.788Z",
+      "version": "5c7b9f75fffb52f8",
       "dateSource": "asset-update"
     },
     "de-duif": {
@@ -2822,13 +2827,13 @@
       "dateSource": "asset-update"
     },
     "de-rede.lod1": {
-      "updatedAt": "2026-11-14T04:50:27.885Z",
-      "version": "17c649b1f2428a31",
+      "updatedAt": "2026-12-25T02:51:25.788Z",
+      "version": "d6418108f858d26b",
       "dateSource": "asset-update"
     },
     "de-rede.lod2": {
-      "updatedAt": "2026-11-14T04:50:33.582Z",
-      "version": "1c27649d9a498aba",
+      "updatedAt": "2026-12-25T02:51:25.788Z",
+      "version": "cef32aa2c3a1793e",
       "dateSource": "asset-update"
     },
     "de-roos": {
@@ -3002,13 +3007,13 @@
       "dateSource": "asset-update"
     },
     "diamant-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.259Z",
-      "version": "94e6faa7fd84e204",
+      "updatedAt": "2026-12-25T02:51:25.788Z",
+      "version": "f73c1c0d8975023c",
       "dateSource": "asset-update"
     },
     "diamant-museum.lod2": {
-      "updatedAt": "2026-12-13T22:09:26.863Z",
-      "version": "2a6de803c5ff2cdd",
+      "updatedAt": "2026-12-25T02:51:25.808Z",
+      "version": "66432209fbd47897",
       "dateSource": "asset-update"
     },
     "diamantbuurt-amsteldijk": {
@@ -3287,13 +3292,13 @@
       "dateSource": "asset-update"
     },
     "dutch-resistance-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.416Z",
-      "version": "a1358e2ac24bb02f",
+      "updatedAt": "2026-12-25T02:51:25.808Z",
+      "version": "21180ef402d64438",
       "dateSource": "asset-update"
     },
     "dutch-resistance-museum.lod2": {
-      "updatedAt": "2026-12-13T22:08:58.465Z",
-      "version": "e5bf3dedddc67926",
+      "updatedAt": "2026-12-25T02:51:25.808Z",
+      "version": "3792961f76e485c5",
       "dateSource": "asset-update"
     },
     "eden-hotel": {
@@ -3842,8 +3847,8 @@
       "dateSource": "asset-update"
     },
     "fire-station-dirk.lod1": {
-      "updatedAt": "2026-12-01T12:31:39.518Z",
-      "version": "e825dedf117e823e",
+      "updatedAt": "2026-12-25T02:51:25.808Z",
+      "version": "1ed8f196b0134d87",
       "dateSource": "asset-update"
     },
     "fire-station-dirk.lod2": {
@@ -3972,13 +3977,13 @@
       "dateSource": "asset-update"
     },
     "fire-station-weesp.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.007Z",
-      "version": "8678a301ef2ca3ed",
+      "updatedAt": "2026-12-25T02:51:25.812Z",
+      "version": "61d93693759e7850",
       "dateSource": "asset-update"
     },
     "fire-station-weesp.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.150Z",
-      "version": "90307397b6f1d084",
+      "updatedAt": "2026-12-25T02:51:25.812Z",
+      "version": "38b493d58fbaa258",
       "dateSource": "asset-update"
     },
     "fire-station-willem": {
@@ -5057,13 +5062,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmermeerstation.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.767Z",
-      "version": "db0b83087e3b5349",
+      "updatedAt": "2026-12-25T02:51:25.816Z",
+      "version": "dcbf8326d0657266",
       "dateSource": "asset-update"
     },
     "haarlemmermeerstation.lod2": {
-      "updatedAt": "2026-12-13T22:08:59.946Z",
-      "version": "710cdf90a7fd8d01",
+      "updatedAt": "2026-12-25T02:51:25.816Z",
+      "version": "66c6d007ffe0c95c",
       "dateSource": "asset-update"
     },
     "haarlemmerplein-2": {
@@ -5797,13 +5802,13 @@
       "dateSource": "asset-update"
     },
     "henrick-de-keijser-buurtgebouw.lod1": {
-      "updatedAt": "2026-11-22T19:54:00.870Z",
-      "version": "04a60cdbbdd272ea",
+      "updatedAt": "2026-12-25T02:51:25.816Z",
+      "version": "d43aaed02b8dea10",
       "dateSource": "asset-update"
     },
     "henrick-de-keijser-buurtgebouw.lod2": {
-      "updatedAt": "2026-11-22T19:54:00.870Z",
-      "version": "d192f84ad45a9ec1",
+      "updatedAt": "2026-12-25T02:51:25.820Z",
+      "version": "3dcb71590f126522",
       "dateSource": "asset-update"
     },
     "herberg-zeeburg": {
@@ -5962,13 +5967,13 @@
       "dateSource": "asset-update"
     },
     "herengracht-475.lod1": {
-      "updatedAt": "2026-12-07T18:58:23.000Z",
-      "version": "6f7b06c5f72ebd35",
+      "updatedAt": "2026-12-25T02:51:25.820Z",
+      "version": "cfc5b143c73baf91",
       "dateSource": "asset-update"
     },
     "herengracht-475.lod2": {
-      "updatedAt": "2026-12-07T18:58:23.000Z",
-      "version": "2260a5ed72848fd5",
+      "updatedAt": "2026-12-25T02:51:25.820Z",
+      "version": "0769c81708cf05ee",
       "dateSource": "asset-update"
     },
     "herengracht-476": {
@@ -6017,13 +6022,13 @@
       "dateSource": "asset-update"
     },
     "het-nieuwe-huis.lod1": {
-      "updatedAt": "2026-11-01T17:52:36.355Z",
-      "version": "68f3947337fb4765",
+      "updatedAt": "2026-12-25T02:51:25.824Z",
+      "version": "7e01fb3af154f318",
       "dateSource": "asset-update"
     },
     "het-nieuwe-huis.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.156Z",
-      "version": "2c28b0553f7e1e89",
+      "updatedAt": "2026-12-25T02:51:25.836Z",
+      "version": "c6661053cf68eb5c",
       "dateSource": "asset-update"
     },
     "het-schip": {
@@ -6107,13 +6112,13 @@
       "dateSource": "asset-update"
     },
     "hirschgebouw.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.447Z",
-      "version": "005f4b566d57af96",
+      "updatedAt": "2026-12-25T02:51:25.840Z",
+      "version": "5eda4b1517b135fd",
       "dateSource": "asset-update"
     },
     "hirschgebouw.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.157Z",
-      "version": "94c7d69ba0e3afb7",
+      "updatedAt": "2026-12-25T02:51:25.840Z",
+      "version": "e51bc46a45fae408",
       "dateSource": "asset-update"
     },
     "hnk-sloterdijk": {
@@ -6152,13 +6157,13 @@
       "dateSource": "asset-update"
     },
     "holland-casino-amsterdam.lod1": {
-      "updatedAt": "2026-12-22T12:42:20.915Z",
-      "version": "52f34e13fc27a9b6",
+      "updatedAt": "2026-12-25T02:51:25.860Z",
+      "version": "d07502819cc7570c",
       "dateSource": "asset-update"
     },
     "holland-casino-amsterdam.lod2": {
-      "updatedAt": "2026-12-13T22:09:27.572Z",
-      "version": "e6ad8c48502eb07f",
+      "updatedAt": "2026-12-25T02:51:25.860Z",
+      "version": "de923ffd9ab403ed",
       "dateSource": "asset-update"
     },
     "hollandsche-manege": {
@@ -6167,13 +6172,13 @@
       "dateSource": "asset-update"
     },
     "hollandsche-manege.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.186Z",
-      "version": "e4a0a61f3d3bee5a",
+      "updatedAt": "2026-12-25T02:51:25.864Z",
+      "version": "f5fcabf31ab66b29",
       "dateSource": "asset-update"
     },
     "hollandsche-manege.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.186Z",
-      "version": "603c97eea3aec868",
+      "updatedAt": "2026-12-25T02:51:25.864Z",
+      "version": "b2d5e933ed7fcd69",
       "dateSource": "asset-update"
     },
     "hollandsche-schouwburg": {
@@ -6372,13 +6377,13 @@
       "dateSource": "asset-update"
     },
     "hotel-notting-hill.lod1": {
-      "updatedAt": "2026-11-22T21:28:44.042Z",
-      "version": "4937c7229d75bb42",
+      "updatedAt": "2026-12-25T02:51:25.864Z",
+      "version": "0fd0f0127c2d7797",
       "dateSource": "asset-update"
     },
     "hotel-notting-hill.lod2": {
-      "updatedAt": "2026-11-22T21:28:44.042Z",
-      "version": "cfc32194b0c5d895",
+      "updatedAt": "2026-12-25T02:51:25.864Z",
+      "version": "2e7966cabd84bad2",
       "dateSource": "asset-update"
     },
     "hotel-okura": {
@@ -6397,18 +6402,18 @@
       "dateSource": "asset-update"
     },
     "hotel-v-frederiksplein": {
-      "updatedAt": "2026-12-25T01:47:32.162Z",
-      "version": "bc80fab14aec037b",
+      "updatedAt": "2026-12-25T02:54:07.944Z",
+      "version": "d0345913b641c06f",
       "dateSource": "asset-update"
     },
     "hotel-v-frederiksplein.lod1": {
-      "updatedAt": "2026-11-22T21:28:44.044Z",
-      "version": "b517a1ec1ea2df4f",
+      "updatedAt": "2026-12-25T02:53:37.300Z",
+      "version": "22567d0ff617cc54",
       "dateSource": "asset-update"
     },
     "hotel-v-frederiksplein.lod2": {
-      "updatedAt": "2026-11-22T21:28:44.044Z",
-      "version": "b1e03ee8023c2e13",
+      "updatedAt": "2026-12-25T02:53:37.300Z",
+      "version": "b74ea3b7473e4763",
       "dateSource": "asset-update"
     },
     "houseboat-angeline": {
@@ -6462,13 +6467,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-botel.lod1": {
-      "updatedAt": "2026-12-22T12:42:20.959Z",
-      "version": "4a5394c6682293a3",
+      "updatedAt": "2026-12-25T02:51:25.872Z",
+      "version": "3ca24119291b5568",
       "dateSource": "asset-update"
     },
     "houseboat-botel.lod2": {
-      "updatedAt": "2026-12-22T12:58:11.475Z",
-      "version": "0a4f9f48d2859a2e",
+      "updatedAt": "2026-12-25T02:51:25.872Z",
+      "version": "609a3ff7ad06cf81",
       "dateSource": "asset-update"
     },
     "houseboat-car-roof": {
@@ -6522,13 +6527,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-gewoonboot.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.015Z",
-      "version": "922402617c74deb5",
+      "updatedAt": "2026-12-25T02:51:25.872Z",
+      "version": "071660f1e195becb",
       "dateSource": "asset-update"
     },
     "houseboat-gewoonboot.lod2": {
-      "updatedAt": "2026-12-14T19:00:53.041Z",
-      "version": "8f8e867d0de55609",
+      "updatedAt": "2026-12-25T02:51:25.872Z",
+      "version": "fa7f1160cd5a89d3",
       "dateSource": "asset-update"
     },
     "houseboat-haddock": {
@@ -6537,13 +6542,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-haddock.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.019Z",
-      "version": "a27f1cfd21e777f1",
+      "updatedAt": "2026-12-25T02:51:25.904Z",
+      "version": "23f117b12d705305",
       "dateSource": "asset-update"
     },
     "houseboat-haddock.lod2": {
-      "updatedAt": "2026-12-22T12:58:31.119Z",
-      "version": "b06ced4e7c8fe89c",
+      "updatedAt": "2026-12-25T02:51:25.904Z",
+      "version": "185645e8c00a7cea",
       "dateSource": "asset-update"
     },
     "houseboat-kapitein-anna": {
@@ -6552,13 +6557,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-kapitein-anna.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.019Z",
-      "version": "e51f76b774732595",
+      "updatedAt": "2026-12-25T02:51:25.908Z",
+      "version": "9695d2e63a5299bc",
       "dateSource": "asset-update"
     },
     "houseboat-kapitein-anna.lod2": {
-      "updatedAt": "2026-12-22T12:58:12.835Z",
-      "version": "7ff2f3273be495dc",
+      "updatedAt": "2026-12-25T02:51:25.908Z",
+      "version": "232051bd1dea92ba",
       "dateSource": "asset-update"
     },
     "houseboat-lightship": {
@@ -6567,13 +6572,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-lightship.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.019Z",
-      "version": "affc25caf67db860",
+      "updatedAt": "2026-12-25T02:51:25.912Z",
+      "version": "04140108bb00518b",
       "dateSource": "asset-update"
     },
     "houseboat-lightship.lod2": {
-      "updatedAt": "2026-12-22T12:58:25.603Z",
-      "version": "378f86762966ae1f",
+      "updatedAt": "2026-12-25T02:51:25.912Z",
+      "version": "c07e1d134a27ee97",
       "dateSource": "asset-update"
     },
     "houseboat-martini": {
@@ -6672,13 +6677,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-prins-van-oranje.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.023Z",
-      "version": "4d6ce450391d859f",
+      "updatedAt": "2026-12-25T02:51:25.912Z",
+      "version": "8feac50c4049ab52",
       "dateSource": "asset-update"
     },
     "houseboat-prins-van-oranje.lod2": {
-      "updatedAt": "2026-12-22T12:58:29.307Z",
-      "version": "adfd4409669f68c8",
+      "updatedAt": "2026-12-25T02:51:25.912Z",
+      "version": "e72c308486f3f94f",
       "dateSource": "asset-update"
     },
     "houseboat-schoonschip-north": {
@@ -6717,13 +6722,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-svalbard.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.027Z",
-      "version": "b15246b157def7b3",
+      "updatedAt": "2026-12-25T02:51:25.916Z",
+      "version": "ddd1e49c32571545",
       "dateSource": "asset-update"
     },
     "houseboat-svalbard.lod2": {
-      "updatedAt": "2026-12-22T12:58:28.399Z",
-      "version": "9666f68741b5977a",
+      "updatedAt": "2026-12-25T02:51:25.916Z",
+      "version": "6ffbe1580bc46d7a",
       "dateSource": "asset-update"
     },
     "houseboat-veronica": {
@@ -6732,13 +6737,13 @@
       "dateSource": "asset-update"
     },
     "houseboat-veronica.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.027Z",
-      "version": "2e42d29b92bb4c16",
+      "updatedAt": "2026-12-25T02:51:25.944Z",
+      "version": "6a35007d84a9360a",
       "dateSource": "asset-update"
     },
     "houseboat-veronica.lod2": {
-      "updatedAt": "2026-12-22T12:58:19.971Z",
-      "version": "b4776e3d7de1ab2d",
+      "updatedAt": "2026-12-25T02:51:25.944Z",
+      "version": "a19ea2d037fde53f",
       "dateSource": "asset-update"
     },
     "houseboat-waternet-office": {
@@ -6907,13 +6912,13 @@
       "dateSource": "asset-update"
     },
     "huis-met-de-hoofden.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.477Z",
-      "version": "a7401c351a3ff110",
+      "updatedAt": "2026-12-25T02:51:25.944Z",
+      "version": "865b1b705a405a3b",
       "dateSource": "asset-update"
     },
     "huis-met-de-hoofden.lod2": {
-      "updatedAt": "2026-11-23T01:27:11.832Z",
-      "version": "ba15195477df0868",
+      "updatedAt": "2026-12-25T02:51:25.944Z",
+      "version": "da059ed56d252bfa",
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters": {
@@ -6922,13 +6927,13 @@
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters.lod1": {
-      "updatedAt": "2026-12-20T21:05:23.700Z",
-      "version": "4edb3be7f29f72d4",
+      "updatedAt": "2026-12-25T02:51:25.960Z",
+      "version": "9dea0479d2e28fe3",
       "dateSource": "asset-update"
     },
     "huis-met-de-kabouters.lod2": {
-      "updatedAt": "2026-12-20T21:05:23.701Z",
-      "version": "e270e0e547f31a83",
+      "updatedAt": "2026-12-25T02:51:25.992Z",
+      "version": "b6547d6a7e6ea225",
       "dateSource": "asset-update"
     },
     "huis-met-de-kolommen": {
@@ -6967,13 +6972,13 @@
       "dateSource": "asset-update"
     },
     "huize-frankendael.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.384Z",
-      "version": "4b056f647583c6c1",
+      "updatedAt": "2026-12-25T02:51:25.992Z",
+      "version": "8c9ec2b29bd48d6d",
       "dateSource": "asset-update"
     },
     "huize-frankendael.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.160Z",
-      "version": "9948015166b6d05f",
+      "updatedAt": "2026-12-25T02:51:25.996Z",
+      "version": "1f51e3ee55114da2",
       "dateSource": "asset-update"
     },
     "huize-lydia": {
@@ -7207,13 +7212,13 @@
       "dateSource": "asset-update"
     },
     "jeruzalemkerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.390Z",
-      "version": "62d2e512dee0c895",
+      "updatedAt": "2026-12-25T02:51:25.996Z",
+      "version": "55296174102774fd",
       "dateSource": "asset-update"
     },
     "jeruzalemkerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "b82a73bfe4658dd6",
+      "updatedAt": "2026-12-25T02:51:25.996Z",
+      "version": "509b91c937cd8bbf",
       "dateSource": "asset-update"
     },
     "jewish-museum": {
@@ -7322,13 +7327,13 @@
       "dateSource": "asset-update"
     },
     "kadijksplein-17-18.lod1": {
-      "updatedAt": "2026-11-21T13:52:36.139Z",
-      "version": "3a62a91f228e35a4",
+      "updatedAt": "2026-12-25T02:51:26.000Z",
+      "version": "4290b4aa8e01fd82",
       "dateSource": "asset-update"
     },
     "kadijksplein-17-18.lod2": {
-      "updatedAt": "2026-11-21T13:52:36.139Z",
-      "version": "bec7d2a36a340c09",
+      "updatedAt": "2026-12-25T02:51:26.000Z",
+      "version": "4fb997ff619813cc",
       "dateSource": "asset-update"
     },
     "kalkmarkt-1-6": {
@@ -7382,13 +7387,13 @@
       "dateSource": "asset-update"
     },
     "kattenkabinet.lod1": {
-      "updatedAt": "2026-12-02T01:04:02.968Z",
-      "version": "6896d54440163c60",
+      "updatedAt": "2026-12-25T02:51:26.000Z",
+      "version": "ad87bdd8cb3c2606",
       "dateSource": "asset-update"
     },
     "kattenkabinet.lod2": {
-      "updatedAt": "2026-12-02T01:04:02.968Z",
-      "version": "8f38b13c4bcc67e8",
+      "updatedAt": "2026-12-25T02:51:26.000Z",
+      "version": "6c0e506302c9a7ca",
       "dateSource": "asset-update"
     },
     "keith-haring-mural": {
@@ -8277,13 +8282,13 @@
       "dateSource": "asset-update"
     },
     "koetshuis-keizersgracht-607.lod1": {
-      "updatedAt": "2026-11-23T00:19:19.617Z",
-      "version": "c285c996d0ee5748",
+      "updatedAt": "2026-12-25T02:51:26.004Z",
+      "version": "2d3d03e4a5091fb5",
       "dateSource": "asset-update"
     },
     "koetshuis-keizersgracht-607.lod2": {
-      "updatedAt": "2026-11-23T00:19:19.617Z",
-      "version": "64923a2577776a10",
+      "updatedAt": "2026-12-25T02:51:26.004Z",
+      "version": "723a73d1c4961624",
       "dateSource": "asset-update"
     },
     "kohnstammhuis": {
@@ -8322,13 +8327,13 @@
       "dateSource": "asset-update"
     },
     "koningskerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.397Z",
-      "version": "95ca6a0d158c91fb",
+      "updatedAt": "2026-12-25T02:51:26.004Z",
+      "version": "604f9bda10c7efc8",
       "dateSource": "asset-update"
     },
     "koningskerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.166Z",
-      "version": "da2c7d42c31e3131",
+      "updatedAt": "2026-12-25T02:51:26.004Z",
+      "version": "84a1929d21452a57",
       "dateSource": "asset-update"
     },
     "koningsplein-1": {
@@ -8382,13 +8387,13 @@
       "dateSource": "asset-update"
     },
     "kraanspoor.lod1": {
-      "updatedAt": "2026-12-13T22:08:47.018Z",
-      "version": "c9f310c09d974d83",
+      "updatedAt": "2026-12-25T02:51:26.008Z",
+      "version": "82861564cb063129",
       "dateSource": "asset-update"
     },
     "kraanspoor.lod2": {
-      "updatedAt": "2026-12-13T22:09:16.103Z",
-      "version": "474a549e4306d4a8",
+      "updatedAt": "2026-12-25T02:51:26.008Z",
+      "version": "077c18b3497a82f6",
       "dateSource": "asset-update"
     },
     "krakeling-passeerdersstraat": {
@@ -8517,13 +8522,13 @@
       "dateSource": "asset-update"
     },
     "krijtberg.lod1": {
-      "updatedAt": "2026-10-16T08:01:42.170Z",
-      "version": "7757a108fd347b29",
+      "updatedAt": "2026-12-25T02:51:26.012Z",
+      "version": "9f49faddd378fa26",
       "dateSource": "asset-update"
     },
     "krijtberg.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.166Z",
-      "version": "4d55f69fe9ba2e68",
+      "updatedAt": "2026-12-25T02:51:26.012Z",
+      "version": "45b70535351b80bb",
       "dateSource": "asset-update"
     },
     "kriterion": {
@@ -8742,13 +8747,13 @@
       "dateSource": "asset-update"
     },
     "leidsestraat-1.lod1": {
-      "updatedAt": "2026-11-27T20:55:01.136Z",
-      "version": "d505583ea5d99b08",
+      "updatedAt": "2026-12-25T02:51:26.012Z",
+      "version": "f030a9bb192ac3c9",
       "dateSource": "asset-update"
     },
     "leidsestraat-1.lod2": {
-      "updatedAt": "2026-11-27T20:55:01.137Z",
-      "version": "e62c84a727654b12",
+      "updatedAt": "2026-12-25T02:51:26.012Z",
+      "version": "6410e4fbdbe31ed4",
       "dateSource": "asset-update"
     },
     "leidsestraat-40": {
@@ -8772,13 +8777,13 @@
       "dateSource": "asset-update"
     },
     "lekstraat-synagoge.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.400Z",
-      "version": "b989c6c493efcf7d",
+      "updatedAt": "2026-12-25T02:51:26.012Z",
+      "version": "553a6fb6f951c1ca",
       "dateSource": "asset-update"
     },
     "lekstraat-synagoge.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.167Z",
-      "version": "17c4bc6252e0e1c5",
+      "updatedAt": "2026-12-25T02:51:26.016Z",
+      "version": "b8f2e4c07cf7da57",
       "dateSource": "asset-update"
     },
     "leliman-koekoeksplein": {
@@ -8862,8 +8867,8 @@
       "dateSource": "asset-update"
     },
     "levend-paardenmuseum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.167Z",
-      "version": "a6f98135d3bd8452",
+      "updatedAt": "2026-12-25T02:51:26.016Z",
+      "version": "daf10c2d9622028f",
       "dateSource": "asset-update"
     },
     "lieverdje": {
@@ -8962,13 +8967,13 @@
       "dateSource": "asset-update"
     },
     "ljg-synagoge.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.401Z",
-      "version": "1ffcb30191dd86c7",
+      "updatedAt": "2026-12-25T02:51:26.016Z",
+      "version": "135734c87b72aa2a",
       "dateSource": "asset-update"
     },
     "ljg-synagoge.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.167Z",
-      "version": "48e3bc985f040a9e",
+      "updatedAt": "2026-12-25T02:51:26.016Z",
+      "version": "783c5179e7747bdd",
       "dateSource": "asset-update"
     },
     "lloyd-hotel": {
@@ -9247,13 +9252,13 @@
       "dateSource": "asset-update"
     },
     "maison-de-vries-leidseplein.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.598Z",
-      "version": "683e36ec1a37c007",
+      "updatedAt": "2026-12-25T02:51:26.036Z",
+      "version": "dba6f23fffb14fa4",
       "dateSource": "asset-update"
     },
     "maison-de-vries-leidseplein.lod2": {
-      "updatedAt": "2026-11-22T12:14:28.017Z",
-      "version": "daa70ed8c59f8927",
+      "updatedAt": "2026-12-25T02:51:26.036Z",
+      "version": "add2e8dd52654dfe",
       "dateSource": "asset-update"
     },
     "mama-baranka": {
@@ -9337,8 +9342,8 @@
       "dateSource": "asset-update"
     },
     "mediamatic.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.607Z",
-      "version": "34725a02457e1126",
+      "updatedAt": "2026-12-25T02:51:26.040Z",
+      "version": "18ef7064f0d6fa5d",
       "dateSource": "asset-update"
     },
     "mediamatic.lod2": {
@@ -9397,13 +9402,13 @@
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren.lod1": {
-      "updatedAt": "2026-11-22T18:36:46.553Z",
-      "version": "0606c4c3066b62f5",
+      "updatedAt": "2026-12-25T02:51:26.040Z",
+      "version": "4fb14af1114f97de",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren.lod2": {
-      "updatedAt": "2026-11-22T18:36:46.553Z",
-      "version": "371516db5692774b",
+      "updatedAt": "2026-12-25T02:51:26.040Z",
+      "version": "bbdcd5ddb5657f26",
       "dateSource": "asset-update"
     },
     "mercatorplein-zuidtoren": {
@@ -9457,13 +9462,13 @@
       "dateSource": "asset-update"
     },
     "metis-montessori-lyceum.lod1": {
-      "updatedAt": "2026-12-13T22:08:50.415Z",
-      "version": "16ee1a1c722dbaf1",
+      "updatedAt": "2026-12-25T02:51:26.044Z",
+      "version": "a4245b255137c966",
       "dateSource": "asset-update"
     },
     "metis-montessori-lyceum.lod2": {
-      "updatedAt": "2026-12-13T22:10:04.816Z",
-      "version": "ce7814fea4b2f102",
+      "updatedAt": "2026-12-25T02:51:26.044Z",
+      "version": "cbf91391b1ddca8a",
       "dateSource": "asset-update"
     },
     "metz-keizersgracht-455": {
@@ -9472,8 +9477,8 @@
       "dateSource": "asset-update"
     },
     "metz-keizersgracht-455.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.615Z",
-      "version": "dc564cdbe0e213dd",
+      "updatedAt": "2026-12-25T02:51:26.044Z",
+      "version": "f36a956abbd1b184",
       "dateSource": "asset-update"
     },
     "metz-keizersgracht-455.lod2": {
@@ -9517,13 +9522,13 @@
       "dateSource": "asset-update"
     },
     "midwest.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.412Z",
-      "version": "db464491a6027d9a",
+      "updatedAt": "2026-12-25T02:51:26.048Z",
+      "version": "b065c4a34d509604",
       "dateSource": "asset-update"
     },
     "midwest.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.170Z",
-      "version": "22729486a4057fe1",
+      "updatedAt": "2026-12-25T02:51:26.048Z",
+      "version": "d7f5e503b0e81e6f",
       "dateSource": "asset-update"
     },
     "moco-museum": {
@@ -9707,13 +9712,13 @@
       "dateSource": "asset-update"
     },
     "moulin-rouge-amsterdam.lod1": {
-      "updatedAt": "2026-11-21T18:44:13.161Z",
-      "version": "b1dfa96ee471a495",
+      "updatedAt": "2026-12-25T02:51:26.048Z",
+      "version": "d83e4e92aaf5c778",
       "dateSource": "asset-update"
     },
     "moulin-rouge-amsterdam.lod2": {
-      "updatedAt": "2026-11-21T18:44:13.162Z",
-      "version": "0e188e689ae734b7",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "35de8bd42d3d7f58",
       "dateSource": "asset-update"
     },
     "mountain-network": {
@@ -9857,8 +9862,8 @@
       "dateSource": "asset-update"
     },
     "museum-amsterdam-noord.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.172Z",
-      "version": "80527fdf7ccc3b56",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "90fabf0d7b82f436",
       "dateSource": "asset-update"
     },
     "museum-geelvinck-hinlopen": {
@@ -9867,13 +9872,13 @@
       "dateSource": "asset-update"
     },
     "museum-geelvinck-hinlopen.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.199Z",
-      "version": "e50a72af347af493",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "97ab2f6cdf7226e2",
       "dateSource": "asset-update"
     },
     "museum-geelvinck-hinlopen.lod2": {
-      "updatedAt": "2026-12-17T15:01:47.663Z",
-      "version": "63c1143d522366e3",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "c0c1bfa08965e600",
       "dateSource": "asset-update"
     },
     "museum-of-bags-and-purses": {
@@ -9897,8 +9902,8 @@
       "dateSource": "asset-update"
     },
     "museum-van-loon.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.172Z",
-      "version": "5784ccc0a8a7e6cd",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "bdfcd88a9408b0a4",
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis": {
@@ -9922,13 +9927,13 @@
       "dateSource": "asset-update"
     },
     "muziekschool-jacob-van-campen.lod1": {
-      "updatedAt": "2026-11-22T12:14:27.135Z",
-      "version": "e2dcb5d8690adedf",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "3a071d40a5083b80",
       "dateSource": "asset-update"
     },
     "muziekschool-jacob-van-campen.lod2": {
-      "updatedAt": "2026-11-22T12:14:27.814Z",
-      "version": "d2b451b6fa1c7445",
+      "updatedAt": "2026-12-25T02:51:26.052Z",
+      "version": "623108da5a8741f3",
       "dateSource": "asset-update"
     },
     "naco-house": {
@@ -10392,8 +10397,8 @@
       "dateSource": "asset-update"
     },
     "niod.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.428Z",
-      "version": "00c367420e36a048",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "7a81af4ccbeaf4bb",
       "dateSource": "asset-update"
     },
     "niod.lod2": {
@@ -10717,8 +10722,8 @@
       "dateSource": "asset-update"
     },
     "occii.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.278Z",
-      "version": "e9b4600eab0c667f",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "b6dcd1a8235fd582",
       "dateSource": "asset-update"
     },
     "odeon-singel": {
@@ -10727,13 +10732,13 @@
       "dateSource": "asset-update"
     },
     "odeon-singel.lod1": {
-      "updatedAt": "2026-11-01T22:22:57.924Z",
-      "version": "466beb103232e5fd",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "653bc778c5821542",
       "dateSource": "asset-update"
     },
     "odeon-singel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.174Z",
-      "version": "eb3b38ae78eec848",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "b559195cc4b201cc",
       "dateSource": "asset-update"
     },
     "odessa": {
@@ -10887,13 +10892,13 @@
       "dateSource": "asset-update"
     },
     "oostenburgergracht-15.lod1": {
-      "updatedAt": "2026-11-21T13:52:36.236Z",
-      "version": "f28551ae840b9f2e",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "8837176706df7cd6",
       "dateSource": "asset-update"
     },
     "oostenburgergracht-15.lod2": {
-      "updatedAt": "2026-11-21T13:52:36.236Z",
-      "version": "1a7616f18f9a464a",
+      "updatedAt": "2026-12-25T02:51:26.056Z",
+      "version": "56ddeda6e7dcd0c4",
       "dateSource": "asset-update"
     },
     "oostenburgermiddenstraat-228": {
@@ -11037,13 +11042,13 @@
       "dateSource": "asset-update"
     },
     "ot301.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.914Z",
-      "version": "3447caac14a92a58",
+      "updatedAt": "2026-12-25T02:51:26.060Z",
+      "version": "1021d8835ce51fa7",
       "dateSource": "asset-update"
     },
     "ot301.lod2": {
-      "updatedAt": "2026-12-13T22:09:00.144Z",
-      "version": "09e1928a05352fc6",
+      "updatedAt": "2026-12-25T02:51:26.060Z",
+      "version": "886eab6a6c2ee0ef",
       "dateSource": "asset-update"
     },
     "oude-doelenstraat-2-20": {
@@ -11307,8 +11312,8 @@
       "dateSource": "asset-update"
     },
     "overtoom-197.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.039Z",
-      "version": "65f207dfff4beda3",
+      "updatedAt": "2026-12-25T02:51:26.096Z",
+      "version": "f4505b1ea471a4dc",
       "dateSource": "asset-update"
     },
     "overtoom-197.lod2": {
@@ -11457,13 +11462,13 @@
       "dateSource": "asset-update"
     },
     "park-centraal-stadhouderskade.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.721Z",
-      "version": "07257dd9b6867c8e",
+      "updatedAt": "2026-12-25T02:51:26.100Z",
+      "version": "2004b3de850eeee9",
       "dateSource": "asset-update"
     },
     "park-centraal-stadhouderskade.lod2": {
-      "updatedAt": "2026-12-13T22:09:30.386Z",
-      "version": "27356f5e36448705",
+      "updatedAt": "2026-12-25T02:51:26.100Z",
+      "version": "96a77647d8df6e96",
       "dateSource": "asset-update"
     },
     "parnassusweg-220": {
@@ -11592,13 +11597,13 @@
       "dateSource": "asset-update"
     },
     "petrus-en-paulus-kerk.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.039Z",
-      "version": "7c76f37af0b29487",
+      "updatedAt": "2026-12-25T02:51:26.132Z",
+      "version": "a54b3f349d51f381",
       "dateSource": "asset-update"
     },
     "petrus-en-paulus-kerk.lod2": {
-      "updatedAt": "2026-12-22T12:57:26.299Z",
-      "version": "dc05cd7de40c11ec",
+      "updatedAt": "2026-12-25T02:51:26.136Z",
+      "version": "f01c38ba1612cb63",
       "dateSource": "asset-update"
     },
     "petruskerk": {
@@ -11607,13 +11612,13 @@
       "dateSource": "asset-update"
     },
     "petruskerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.689Z",
-      "version": "edef947eb4d1d2e2",
+      "updatedAt": "2026-12-25T02:51:26.136Z",
+      "version": "feda753d32f19220",
       "dateSource": "asset-update"
     },
     "petruskerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.178Z",
-      "version": "708a9455e3f824ac",
+      "updatedAt": "2026-12-25T02:51:26.136Z",
+      "version": "c37133433a13a366",
       "dateSource": "asset-update"
     },
     "pianola-museum": {
@@ -11622,13 +11627,13 @@
       "dateSource": "asset-update"
     },
     "pianola-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.612Z",
-      "version": "dfeefc1045152c15",
+      "updatedAt": "2026-12-25T02:51:26.136Z",
+      "version": "01cb48be65d580aa",
       "dateSource": "asset-update"
     },
     "pianola-museum.lod2": {
-      "updatedAt": "2026-12-13T22:09:03.059Z",
-      "version": "7f57bf97af8c5b13",
+      "updatedAt": "2026-12-25T02:51:26.136Z",
+      "version": "0eeba6e1d3a12982",
       "dateSource": "asset-update"
     },
     "pieter-de-hoochstraat-13": {
@@ -12202,13 +12207,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-808.lod1": {
-      "updatedAt": "2026-11-29T03:42:34.703Z",
-      "version": "06c3eac24b27bd0e",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "0f61f37907120070",
       "dateSource": "asset-update"
     },
     "prinsengracht-808.lod2": {
-      "updatedAt": "2026-11-29T03:42:35.289Z",
-      "version": "a806cf2ea2da4781",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "e368b202d8a08950",
       "dateSource": "asset-update"
     },
     "pulitzer-amsterdam": {
@@ -12692,13 +12697,13 @@
       "dateSource": "asset-update"
     },
     "rioolgemaal-zeeburgerdijk.lod1": {
-      "updatedAt": "2026-11-22T13:13:08.848Z",
-      "version": "f3c9bc3dc4647f5a",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "e92b0cb1096f87a3",
       "dateSource": "asset-update"
     },
     "rioolgemaal-zeeburgerdijk.lod2": {
-      "updatedAt": "2026-11-22T13:13:09.566Z",
-      "version": "458135ef56b60766",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "74ed5fa9181db3a8",
       "dateSource": "asset-update"
     },
     "rode-hoed": {
@@ -13007,13 +13012,13 @@
       "dateSource": "asset-update"
     },
     "sarphatistraat-47.lod1": {
-      "updatedAt": "2026-11-23T00:19:19.623Z",
-      "version": "cca029fbf7ec6b2d",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "cf0746bab74ed873",
       "dateSource": "asset-update"
     },
     "sarphatistraat-47.lod2": {
-      "updatedAt": "2026-11-23T00:19:19.624Z",
-      "version": "56e70bab79e73510",
+      "updatedAt": "2026-12-25T02:51:26.140Z",
+      "version": "4dbcf6f8d5faba9b",
       "dateSource": "asset-update"
     },
     "scheepvaarthuis": {
@@ -13037,13 +13042,13 @@
       "dateSource": "asset-update"
     },
     "scheepvaartmuseum.lod1": {
-      "updatedAt": "2026-10-13T14:31:00.127Z",
-      "version": "63d7c823426440f9",
+      "updatedAt": "2026-12-25T02:51:26.144Z",
+      "version": "00f3e2c5e8ce6f2b",
       "dateSource": "asset-update"
     },
     "scheepvaartmuseum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.182Z",
-      "version": "6244e923a7787028",
+      "updatedAt": "2026-12-25T02:51:26.144Z",
+      "version": "a857bfe496902fff",
       "dateSource": "asset-update"
     },
     "scheltema": {
@@ -13082,8 +13087,8 @@
       "dateSource": "asset-update"
     },
     "school-marnixstraat-2.lod1": {
-      "updatedAt": "2026-11-20T09:39:07.809Z",
-      "version": "f3ccca1c49be2831",
+      "updatedAt": "2026-12-25T02:51:26.148Z",
+      "version": "6c003c8c07f43356",
       "dateSource": "asset-update"
     },
     "school-marnixstraat-2.lod2": {
@@ -13142,13 +13147,13 @@
       "dateSource": "asset-update"
     },
     "sea-palace.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.386Z",
-      "version": "97c1a39a6ad2098f",
+      "updatedAt": "2026-12-25T02:51:26.148Z",
+      "version": "a80623e8c0f6cd96",
       "dateSource": "asset-update"
     },
     "sea-palace.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.183Z",
-      "version": "b38a442ef1c1d318",
+      "updatedAt": "2026-12-25T02:51:26.148Z",
+      "version": "ffb908b7212d5ab4",
       "dateSource": "asset-update"
     },
     "sexmuseum-venustempel": {
@@ -13447,8 +13452,8 @@
       "dateSource": "asset-update"
     },
     "sluyswacht.lod2": {
-      "updatedAt": "2026-12-22T20:12:59.193Z",
-      "version": "db36e7a7cee22197",
+      "updatedAt": "2026-12-25T02:51:26.216Z",
+      "version": "55f80750a686de6b",
       "dateSource": "asset-update"
     },
     "snackbar-constantijn": {
@@ -13577,13 +13582,13 @@
       "dateSource": "asset-update"
     },
     "sphinx-hotel.lod1": {
-      "updatedAt": "2026-11-23T04:02:49.806Z",
-      "version": "6521455893a71af8",
+      "updatedAt": "2026-12-25T02:51:26.248Z",
+      "version": "8593c0b6a0407541",
       "dateSource": "asset-update"
     },
     "sphinx-hotel.lod2": {
-      "updatedAt": "2026-11-23T04:02:49.806Z",
-      "version": "1aaeda66de2e8497",
+      "updatedAt": "2026-12-25T02:51:26.248Z",
+      "version": "e69aae4c97a013db",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
@@ -13677,13 +13682,13 @@
       "dateSource": "asset-update"
     },
     "sportcity-haarlemmer-houttuinen.lod1": {
-      "updatedAt": "2026-12-14T18:15:30.952Z",
-      "version": "c3582cfd2de7f201",
+      "updatedAt": "2026-12-25T02:51:26.248Z",
+      "version": "9b98abd78cb704d6",
       "dateSource": "asset-update"
     },
     "sportcity-haarlemmer-houttuinen.lod2": {
-      "updatedAt": "2026-12-22T20:13:03.381Z",
-      "version": "1e4f2d621f9510eb",
+      "updatedAt": "2026-12-25T02:51:26.252Z",
+      "version": "ab392cc34f52ac24",
       "dateSource": "asset-update"
     },
     "sportfondsenbad-oost": {
@@ -13787,8 +13792,8 @@
       "dateSource": "asset-update"
     },
     "squash-city.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.043Z",
-      "version": "48c4c43075ca5681",
+      "updatedAt": "2026-12-25T02:51:26.252Z",
+      "version": "28cb30911484f5e5",
       "dateSource": "asset-update"
     },
     "squash-city.lod2": {
@@ -13997,9 +14002,9 @@
       "dateSource": "asset-update"
     },
     "stationsplein-paviljoens.lod1": {
-      "updatedAt": "2026-10-29T17:18:57+01:00",
-      "version": "c338c4fa54e780db",
-      "dateSource": "git-history"
+      "updatedAt": "2026-12-25T02:51:26.252Z",
+      "version": "d7ffc54a3f9813ac",
+      "dateSource": "asset-update"
     },
     "stationsplein-paviljoens.lod2": {
       "updatedAt": "2026-11-07T14:08:58.189Z",
@@ -14222,13 +14227,13 @@
       "dateSource": "asset-update"
     },
     "telegraaf-gebouw.lod1": {
-      "updatedAt": "2026-11-01T23:53:37.194Z",
-      "version": "9b93b30428ee3534",
+      "updatedAt": "2026-12-25T02:51:26.256Z",
+      "version": "5de2b0531338916b",
       "dateSource": "asset-update"
     },
     "telegraaf-gebouw.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.190Z",
-      "version": "1d8a543abb846f5a",
+      "updatedAt": "2026-12-25T02:51:26.256Z",
+      "version": "7768a9bdf53112c9",
       "dateSource": "asset-update"
     },
     "teun-de-jager": {
@@ -14297,8 +14302,8 @@
       "dateSource": "asset-update"
     },
     "the-other-side.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.085Z",
-      "version": "15d8339925b2105d",
+      "updatedAt": "2026-12-25T02:51:26.256Z",
+      "version": "900962fca2e34119",
       "dateSource": "asset-update"
     },
     "the-other-side.lod2": {
@@ -14467,8 +14472,8 @@
       "dateSource": "asset-update"
     },
     "toekomstmuziek.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.043Z",
-      "version": "b047ce43db15059e",
+      "updatedAt": "2026-12-25T02:51:26.256Z",
+      "version": "4edefb826dd4e5fa",
       "dateSource": "asset-update"
     },
     "toekomstmuziek.lod2": {
@@ -14482,13 +14487,13 @@
       "dateSource": "asset-update"
     },
     "tolhuis-paviljoen.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.043Z",
-      "version": "dd0c807458f38391",
+      "updatedAt": "2026-12-25T02:51:26.260Z",
+      "version": "ff2ba22e72e5a997",
       "dateSource": "asset-update"
     },
     "tolhuis-paviljoen.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.192Z",
-      "version": "bc986eea4bfb47b0",
+      "updatedAt": "2026-12-25T02:51:26.260Z",
+      "version": "dd54d7564be1b84c",
       "dateSource": "asset-update"
     },
     "tolstraat-160-tempel": {
@@ -14552,13 +14557,13 @@
       "dateSource": "asset-update"
     },
     "treehouse-ndsm.lod1": {
-      "updatedAt": "2026-12-13T22:08:46.102Z",
-      "version": "abba642dc3b1409a",
+      "updatedAt": "2026-12-25T02:51:26.260Z",
+      "version": "77d888a7abde7130",
       "dateSource": "asset-update"
     },
     "treehouse-ndsm.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.193Z",
-      "version": "04c38410267b4d01",
+      "updatedAt": "2026-12-25T02:51:26.260Z",
+      "version": "863793d92665b47a",
       "dateSource": "asset-update"
     },
     "trippenhuis": {
@@ -14702,8 +14707,8 @@
       "dateSource": "asset-update"
     },
     "utrechtsestraat-9-17.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.488Z",
-      "version": "db6cb4d33f617dcf",
+      "updatedAt": "2026-12-25T02:51:26.264Z",
+      "version": "c2bf1af221fcf689",
       "dateSource": "asset-update"
     },
     "utrechtsestraat-9-17.lod2": {
@@ -14967,8 +14972,8 @@
       "dateSource": "asset-update"
     },
     "victoriabad.lod2": {
-      "updatedAt": "2026-12-13T22:09:29.766Z",
-      "version": "2e2fdd094a93095c",
+      "updatedAt": "2026-12-25T02:51:26.264Z",
+      "version": "6b180dcd112eebe7",
       "dateSource": "asset-update"
     },
     "vijzelbank": {
@@ -14977,13 +14982,13 @@
       "dateSource": "asset-update"
     },
     "vijzelbank.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.507Z",
-      "version": "d6491dc8fb315cde",
+      "updatedAt": "2026-12-25T02:51:26.268Z",
+      "version": "2120efe7b32edbef",
       "dateSource": "asset-update"
     },
     "vijzelbank.lod2": {
-      "updatedAt": "2026-12-01T12:23:39.560Z",
-      "version": "e196c11cf6ef3299",
+      "updatedAt": "2026-12-25T02:51:26.268Z",
+      "version": "07553826fe24e899",
       "dateSource": "asset-update"
     },
     "villa-heineken": {
@@ -15077,13 +15082,13 @@
       "dateSource": "asset-update"
     },
     "vondelkerk.lod1": {
-      "updatedAt": "2026-12-23T03:22:35.882Z",
-      "version": "936d682ddbf2ae00",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "bbaec9f17001069e",
       "dateSource": "asset-update"
     },
     "vondelkerk.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.382Z",
-      "version": "a4361d5221385485",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "bdcbf749d16d1383",
       "dateSource": "asset-update"
     },
     "vondelmonument": {
@@ -15262,13 +15267,13 @@
       "dateSource": "asset-update"
     },
     "vrijburg.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.746Z",
-      "version": "121d371502ce2320",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "aa671fe7ce73a4de",
       "dateSource": "asset-update"
     },
     "vrijburg.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.197Z",
-      "version": "589bd7b9c1d600ab",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "dcdb710f557a0097",
       "dateSource": "asset-update"
     },
     "vu-hoofdgebouw": {
@@ -15292,13 +15297,13 @@
       "dateSource": "asset-update"
     },
     "w139.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.746Z",
-      "version": "f1f7a812ba0f4fe5",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "4310ae74cc6ae322",
       "dateSource": "asset-update"
     },
     "w139.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.198Z",
-      "version": "eef62a5a509c1416",
+      "updatedAt": "2026-12-25T02:51:26.272Z",
+      "version": "3b5a4c3dfc4c757e",
       "dateSource": "asset-update"
     },
     "waag": {
@@ -15322,13 +15327,13 @@
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht.lod1": {
-      "updatedAt": "2026-12-22T12:42:21.051Z",
-      "version": "6aa259cb2f73aabe",
+      "updatedAt": "2026-12-25T02:51:26.276Z",
+      "version": "7771d7e931c2141a",
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.198Z",
-      "version": "a71c5991d93a582f",
+      "updatedAt": "2026-12-25T02:51:26.276Z",
+      "version": "840b5a61d6f65224",
       "dateSource": "asset-update"
     },
     "walenkamp-bontekoestraat": {
@@ -15547,13 +15552,13 @@
       "dateSource": "asset-update"
     },
     "welgelegen.lod1": {
-      "updatedAt": "2026-11-23T09:07:32.421Z",
-      "version": "7afff05640a6b6b6",
+      "updatedAt": "2026-12-25T02:51:26.276Z",
+      "version": "d1698355922de5fb",
       "dateSource": "asset-update"
     },
     "welgelegen.lod2": {
-      "updatedAt": "2026-11-23T09:07:33.274Z",
-      "version": "bcb9ebd51818b542",
+      "updatedAt": "2026-12-25T02:51:26.276Z",
+      "version": "258955cbce013c08",
       "dateSource": "asset-update"
     },
     "weltevreden": {
@@ -15932,8 +15937,8 @@
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.754Z",
-      "version": "9a4b122b68a1e3a2",
+      "updatedAt": "2026-12-25T02:51:26.312Z",
+      "version": "fa38f93a59ff708f",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350.lod2": {
@@ -16037,13 +16042,13 @@
       "dateSource": "asset-update"
     },
     "wolkenkrabber.lod1": {
-      "updatedAt": "2026-11-01T18:18:03.413Z",
-      "version": "e8e73753798b4543",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "3adbc94f6a99833f",
       "dateSource": "asset-update"
     },
     "wolkenkrabber.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.201Z",
-      "version": "5505000721c1909d",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "9b360088fc9a109e",
       "dateSource": "asset-update"
     },
     "wolvenstraat-32": {
@@ -16137,13 +16142,13 @@
       "dateSource": "asset-update"
     },
     "yab-yum-singel.lod1": {
-      "updatedAt": "2026-12-13T16:13:34.700Z",
-      "version": "819ed771e8b7a537",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "65db8d78a009db45",
       "dateSource": "asset-update"
     },
     "yab-yum-singel.lod2": {
-      "updatedAt": "2026-12-13T16:13:35.290Z",
-      "version": "1ed32f9e58f26b91",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "9d1746dea04e4400",
       "dateSource": "asset-update"
     },
     "zaal-100": {
@@ -16452,13 +16457,13 @@
       "dateSource": "asset-update"
     },
     "zonnehuis.lod1": {
-      "updatedAt": "2026-12-13T22:08:47.072Z",
-      "version": "90be26482ef09f56",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "c285cf31f9297bc8",
       "dateSource": "asset-update"
     },
     "zonnehuis.lod2": {
-      "updatedAt": "2026-12-13T22:09:16.271Z",
-      "version": "a052c2d221135322",
+      "updatedAt": "2026-12-25T02:51:26.316Z",
+      "version": "b0dfcd74bbcafece",
       "dateSource": "asset-update"
     },
     "zuidelijk-ventilatiegebouw-ij-tunnel": {
