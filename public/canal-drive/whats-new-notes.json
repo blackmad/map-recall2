@@ -169,6 +169,23 @@
     },
     {
       "date": "2026-12-25",
+      "title": "The coverage page counts inside the A10 and the whole city",
+      "text": "The page that tracks how much of the city is copied from what stands there now opens with two counts: 14.2 % of the buildings inside the A10 and 15.6 % of the whole city. Houses drawn from their district's measured row look have their own number, 6,315, and are not in that count. The counts are updated with every batch of buildings; the map below them is older and now says from which day.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-coverage-ring-before.jpg",
+          "alt": "The coverage page with one set of figures for inside the ring",
+          "caption": "Coverage page — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-coverage-ring-after.jpg",
+          "alt": "The coverage page with a count inside the A10 beside one for the whole city",
+          "caption": "Coverage page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
       "images": [

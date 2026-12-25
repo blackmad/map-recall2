@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The coverage page opens with today's count, inside the A10 and city-wide (2026-12-25)
+
+- David asked for both. `data/building-count.json` (written by `check:building-coverage -- --update`) now holds `ring` and `templates`; `coverage.html` shows them on top and
+  What's New names the ring's share. Inside: 11,741 of 82,644 (14.2 %); whole city 20,846 of 133,709 (15.6 %). The ring is the page's own (`coverage/ring.ts`, by buurt).
+- Row templates (`row-front.json`: Rivierenbuurt, Apollo/Stadion, Hoofddorpplein, De Baarsjes; 6,315 buildings no evidence covers) are a number of their own: they draw the
+  district's measured look, not that very house, so they are not "covered".
+- The older figures below count register text as a description and date from the last `build:coverage`; they lost the word "Covered" and show their date.
+- Red on main before this: `coverage-page.spec.ts` "or say there is nothing" expects a buurt without content that has some by now.
+
 ## 2026-12-25: The phone test sends its own results
 
 - David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
