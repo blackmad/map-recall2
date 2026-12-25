@@ -59,13 +59,14 @@ import { SHELL_LOOK, shellStreets } from './shellBake.js';
 import type { CellResult, CellTask, GroupPart, GroupTask } from './bakeUnit.js';
 import type { TileResult } from './tileUnit.js';
 import { bundleUnit, jobCount, Pool } from './pool.js';
+import { keepPublishedOrdinals } from './spotOrdinals.js';
 import { digest, keyOf, namedEnv, readUnits, unitFiles, writeUnit, writeUnitsIndex, writeWhole, type Unit } from './units.js';
 import { cellsNear, installWorld, tilesAround } from './spot.js';
 import { FACADE_RECORD_VERSION } from '../../src/canalRecall/look/facadeRecord.js';
 import { FACADE_SHELL_DIR } from '../../src/canalRecall/world/worldCells.js';
 import { CELL_GRID, cellBounds, parseCellKey } from '../../src/canalRecall/world/cellGrid.js';
 import { applyPolicy, emptyPolicyReport, summarisePolicy, policyOptionsOf, policyOptionsFromArgs, POLICY_VERSION, type PolicyOptions } from '../../src/canalRecall/world/cellPolicy.js';
-import { readGlobalStrings } from './cellFiles.js';
+import { readCell, readGlobalStrings } from './cellFiles.js';
 import { shellLayerHash } from '../../src/canalRecall/world/shellLayers.js';
 import { changedCoversTiles, coversHides } from '../../src/canalRecall/world/tileCovers.js';
 
@@ -222,6 +223,11 @@ async function main() {
   // 4. Cells.
   const byCell = new Map<string, Row[]>();
   for (const r of rows) { let l = byCell.get(r.cell); if (!l) byCell.set(r.cell, l = []); l.push(r); }
+  if (spotCells) {
+    const strings = readGlobalStrings(PUBLISHED), rebuilt = [...spotCells].flatMap(key => byCell.get(key) ?? []), tiles = new Set(rebuilt.map(r => r.tile));
+    const published = new Map(Object.keys(base.cells).filter(key => base.cells[key].tiles.some((t: string) => tiles.has(t))).map(key => [key, readCell(PUBLISHED, key, strings).buildings] as const));
+    keepPublishedOrdinals(rebuilt.map(r => ({ id: String(r.styled.properties.id), tile: r.tile, ordinal: r.ordinal })), published, spotCells).forEach((ordinal, i) => { rebuilt[i].ordinal = ordinal; });
+  }
   const localIndex = new Map<Feature, { cell: string; index: number }>();
   for (const [cell, list] of byCell) list.forEach((r, index) => localIndex.set(r.styled, { cell, index }));
   fs.mkdirSync(path.join(OUT, 'cells'), { recursive: true });

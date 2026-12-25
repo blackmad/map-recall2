@@ -13,6 +13,7 @@
 // the number of stages, the silhouette. They are not surveys. The licence is
 // clean, since nothing here is copied from a model or a photograph.
 
+import type { Boarding } from './look/boards.js';
 import { fitRect, roofTriangles, type Rect, type RoofPlan, type RoofTri } from './roofMesh.js';
 import { insetRing, openRing, signedArea } from './roofFootprint.js';
 import { formTriangles, type KitForm } from './landmarkForms.js';
@@ -98,7 +99,7 @@ export type KitWindows = {
    * Sash bars on every punched (not ribbon, not tower) opening (opt in, GitHub #36: the white-framed multi-pane school
    * windows of kit review round 3): a frame round the glass and `cols - 1` mullions and `rows - 1` transoms across it.
    */
-  sash?: { hex: string; cols: number; rows: number };
+  sash?: { hex: string; cols: number; rows: number; /** Width of the frame and bars (default SASH_BAR_M). */ barM?: number };
   /** Facade cladding zones on every wall (opt in, GitHub #49; KitCladding): drawn round the fill rows' bands. */
   cladding?: KitCladding[];
 };
@@ -659,7 +660,8 @@ export function decorateKitRoof<T extends GeoFeature>(feature: T): T {
 type Vec3 = [number, number, number];
 type Vec2 = [number, number];
 export type KitMat = 'plain' | 'flat' | 'slope';
-export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3 };
+/** `boards`: horizontal boarding or another wall drawn by the city shader (look/boards.ts Boarding); `uv` is then metres along the wall and metres down from its top. */
+export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3; boards?: Boarding };
 export type KitPartGeometry = { id: string; tris: KitTri[] };
 export type PartInput = { id: string; ring: Vec2[]; minHeightM: number; heightM: number };
 
@@ -841,7 +843,7 @@ function opening(sink: TriSink, o: Vec2, t: Vec2, n: Vec2, s: number, row: KitWi
 const SASH_BAR_M = 0.08;
 function sashBars(sink: TriSink, o: Vec2, t: Vec2, n: Vec2, s0: number, s1: number, z0: number, z1: number, sash: NonNullable<KitWindows['sash']>) {
   if (z1 - z0 < 0.3 || s1 - s0 < 0.3) return;
-  const b = SASH_BAR_M, bar = (a0: number, a1: number, b0: number, b1: number) => wallPolygon(sink, o, t, n, OFF.tracery, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], sash.hex);
+  const b = sash.barM ?? SASH_BAR_M, bar = (a0: number, a1: number, b0: number, b1: number) => wallPolygon(sink, o, t, n, OFF.tracery, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], sash.hex);
   bar(s0, s1, z0, z0 + b); bar(s0, s1, z1 - b, z1); bar(s0, s0 + b, z0 + b, z1 - b); bar(s1 - b, s1, z0 + b, z1 - b);
   for (let k = 1; k < sash.cols; k++) { const s = s0 + ((s1 - s0) * k) / sash.cols; bar(s - b / 2, s + b / 2, z0 + b, z1 - b); }
   for (let k = 1; k < sash.rows; k++) { const z = z0 + ((z1 - z0) * k) / sash.rows; bar(s0 + b, s1 - b, z - b / 2, z + b / 2); }

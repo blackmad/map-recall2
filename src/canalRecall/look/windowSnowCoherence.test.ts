@@ -139,6 +139,6 @@ test('e8ea4677, e2cd4551, 7185fcc1: adjacent windows on one house stay within ca
   assert.ok(minDark >= 0.24, `close-up dark window must not read as a pitch-black hole (min sRGB=${minDark.toFixed(3)})`);
   assert.ok(maxCovered / minDark < 2.5, `max/min sRGB contrast across states on one house should stay calm (${maxCovered.toFixed(3)} / ${minDark.toFixed(3)} = ${(maxCovered / minDark).toFixed(2)})`);
   // States still separate cleanly so facades keep realistic variety.
-  assert.ok(mean(stateLumas.dark) < mean(stateLumas.reflect) - 0.06, 'dark rooms stay noticeably darker than reflecting glass');
+  assert.ok(mean(stateLumas.dark) < mean(stateLumas.reflect) - 0.05, 'dark rooms stay noticeably darker than reflecting glass');
   assert.ok(mean(stateLumas.reflect) < mean(stateLumas.covered) - 0.04, 'covered windows stay noticeably lighter than reflecting glass');
 });

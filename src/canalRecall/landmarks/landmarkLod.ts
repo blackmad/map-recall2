@@ -153,9 +153,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average
   'kalvertoren': 560, 'arti-et-amicitiae': 230, 'rokin-plaza': 430,
-  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   // Waterlooplein 131 (2026-12-22): 40 KB at the default cap, over the lod2 average budget
   'waterlooplein-131': 700, 'hugo-de-groot-68': 450, 'zeeburgerpad-94': 300, 'spaarndammerdijk-3': 500, 'overtoom-2': 500, 'tweede-nassaustraat-23': 500, 'overtoom-120': 500, 'bilderdijkstraat-37': 600, 'willem-de-zwijgerlaan-17': 500, 'bos-en-lommerplein-1': 500, 'gerrit-van-der-veenstraat-57': 500, 'wolvenstraat-32': 600, 'weteringschans-113': 600, 'haarlemmerdijk-1': 500, 'bilderdijkstraat-91': 500, 'funenpark-427': 350, 'molukkenstraat-190': 400, 'draaierweg-9': 400, 'nobelweg-27': 400, 'soerabajastraat-4': 400, 'van-bleiswijkstraat-10': 500,
+  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'ferdinand-bolstraat-93': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
   'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,

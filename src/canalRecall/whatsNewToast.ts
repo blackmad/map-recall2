@@ -60,7 +60,7 @@ export function parseSeen(raw: string | null): SeenRecord | null {
 const TOAST_CSS = `
 .whats-new-toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50;
   display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 8px 8px 14px;
-  border-radius: 999px; background: #0b3a8c; color: #fff; font: 600 14px/1.3 system-ui, sans-serif; box-shadow: 0 6px 22px rgba(10,20,40,.28); }
+  border-radius: 999px; background: #1d2877; color: #fff; font: 600 14px/1.3 system-ui, sans-serif; box-shadow: 0 6px 22px rgba(10,20,40,.28); }
 .whats-new-toast-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .whats-new-toast-text b { font-weight: 800; letter-spacing: .04em; margin-right: 6px; }
 .whats-new-toast a { flex: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

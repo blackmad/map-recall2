@@ -148,6 +148,8 @@ export function buildWalloonChurch(_w: number, _d: number, b: BuildingTools) {
     cutWall(b, B, [[0, 0], [B.len, 0], [B.len, e1], [t, y], [0, e0]], [w], BRICK);
   }
   longWall(b, skin([11.25 - i, 18.9 - i], [11.25 - i, -15.3 + i], true, true), [3.2, -1, -5.3, -9.5, -13.6], [5.3, 1.1, -3.2, -7.4, -11.6], 9.25);
+  // low annex between the buttresses on the garden side (registered outline 0363100012178656, 2.7 m in the height survey)
+  solid(11.25 - i, 13.85, 0, 2.56, -7.15, 0.55); solid(11.25 - i, 13.95, 2.56, 2.66, -7.25, 0.65, LEAD);
   longWall(b, skin([-12 + i, -7.5], [-12 + i, FRONT - i], false, true), [-0.85, 3.4, 8, 12.5], [-3, 1.25, 5.5], 8.75);
   // many-sided choir with a hipped roof
   const choir: Pt[] = [[4.65, -19.9], [4.65, -21.7], [1.9, -24.05], [-3, -24.05], [-5.75, -21.7], [-5.75, -19.9]];

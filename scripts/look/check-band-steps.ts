@@ -15,7 +15,7 @@ import { ratchet } from '../lib/ratchet.ts';
 import { bandSteps, type BandWall } from './bandSteps.ts';
 
 /** The parts that draw a floor-line band along a whole wall. */
-export const BAND_IDS: ReadonlySet<string> = new Set(['floor-cornices', 'string-courses', 'floor-slab-edges', 'ribbon-bands']);
+export const BAND_IDS: ReadonlySet<string> = new Set(['floor-cornices', 'string-courses', 'floor-slab-edges', 'ribbon-bands', 'postwar-floor-bands']);
 /** IJburg, the Kinkerbuurt, Slotermeer and Buitenveldert: modern, 19th-century and post-war rows. */
 export const GATE_TILES = ['8418/5385', '8413/5384', '8411/5383', '8413/5387'];
 

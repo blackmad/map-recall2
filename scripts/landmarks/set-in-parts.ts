@@ -7,8 +7,8 @@
 import * as T from 'three';
 import {setInWindows, type SetInOptions, type SetInReport} from '../../src/canalRecall/landmarks/windowSetIn';
 
-/** The pass's options, and the bits a model's positions are exported with (the build's meshopt step; 14 unless said). */
-export type SetInPartsOptions = Partial<SetInOptions> & {positionBits?: number};
+/** The options of the pass, and the bits a model's positions are exported with (the build's meshopt step; 14 unless said). */
+export type SetInPartsOptions = Partial<SetInOptions> & {positionBits?: number; /** Leave a wall alone when less than this share of its openings goes in. */ evenShare?: number};
 
 /**
  * Opted-in ids and their per-id options (over SET_IN_DEFAULTS). Batch 1 (2026-12-05, lane window-setin-20261205): central
@@ -34,6 +34,8 @@ export const SET_IN_IDS = new Map<string, SetInPartsOptions>([
   // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
   ['esso-marnixstraat', {}],
   // landmarks from street photos 2026-12-22: Foam's 59 windows, the Carrousel casino's side windows, Sameplace, and 19 of art'otel's 64
+  // two houses of the Haarlemmerdijk 2026-12-23: the windows of the storeys behind the roof terraces and in the wall over the passage
+  ['haarlemmerdijk-145', {}], ['haarlemmerdijk-164-168', {}],
   ['foam', {}], ['carrousel-casino', {}], ['sameplace', {}], ['lloyd-prins-hendrikkade-33', {}],
 ]);
 /**
@@ -68,15 +70,45 @@ export const SET_IN_BITS = new Map<string, number>([
   ['de-bijenkorf', 14], ['oba-staatsliedenbuurt', 14], ['prins-hendrikkade-176', 14], ['sint-nicolaas', 14], ['social-history', 14],
   ['tropenmuseum', 14],
 ]);
-/** What a model of that list needs besides its bits. */
+/**
+ * The second batch (2026-12-23), same meaning; these also use the later parts of the step: the cut wall laid out as one sheet
+ * (`relay`), raised stone at a window (`raised`), and no wall where under two thirds of the windows go in (`evenShare`). The first batch keeps the clipping it was looked at with.
+ */
+const SET_IN_BITS_2 = new Map<string, number>([
+  ['amsterdam-pipe-museum', 16], ['amsterdam-tulip-museum', 16], ['andaz-prinsengracht', 16], ['astoria', 16], ['banks-mansion', 16],
+  ['blok0-ij4you', 16], ['brouwerij-het-ij', 16], ['bungehuis', 16], ['canals-museum', 16], ['cavia', 16], ['centrale-markthal', 16],
+  ['cromhouthuizen', 16], ['dageraad', 16], ['damrak-37', 16], ['de-bloem', 16], ['de-burcht', 16], ['de-ceuvel', 16],
+  ['de-coenen-coenenstraat', 16], ['de-dolphijn', 16], ['de-rede', 16], ['diamant-museum', 16], ['fire-station-weesp', 16],
+  ['haarlemmermeerstation', 16], ['henrick-de-keijser-buurtgebouw', 16], ['herengracht-475', 16], ['het-nieuwe-huis', 16], ['hirschgebouw', 16],
+  ['holland-casino-amsterdam', 16], ['hollandsche-manege', 16], ['hotel-notting-hill', 16], ['hotel-v-frederiksplein', 16], ['houseboat-botel', 16],
+  ['houseboat-gewoonboot', 16], ['houseboat-haddock', 16], ['houseboat-kapitein-anna', 16], ['houseboat-lightship', 16],
+  ['houseboat-prins-van-oranje', 16], ['houseboat-svalbard', 16], ['houseboat-veronica', 16], ['huis-met-de-hoofden', 16],
+  ['huis-met-de-kabouters', 16], ['huize-frankendael', 16], ['jeruzalemkerk', 16], ['kadijksplein-17-18', 16], ['kattenkabinet', 16],
+  ['koetshuis-keizersgracht-607', 16], ['koningskerk', 16], ['kraanspoor', 16], ['krijtberg', 16], ['leidsestraat-1', 16],
+  ['lekstraat-synagoge', 16], ['levend-paardenmuseum', 16], ['ljg-synagoge', 16], ['maison-de-vries-leidseplein', 16],
+  ['mercatorplein-noordtoren', 16], ['metis-montessori-lyceum', 16], ['midwest', 16], ['moulin-rouge-amsterdam', 16], ['museum-amsterdam-noord', 16],
+  ['museum-geelvinck-hinlopen', 16], ['museum-van-loon', 16], ['muziekschool-jacob-van-campen', 16], ['occii', 16], ['odeon-singel', 16],
+  ['oostenburgergracht-15', 16], ['ot301', 16], ['overtoom-197', 16], ['petrus-en-paulus-kerk', 16], ['petruskerk', 16], ['pianola-museum', 16],
+  ['prinsengracht-808', 16], ['rioolgemaal-zeeburgerdijk', 16], ['sarphatistraat-47', 16], ['scheepvaartmuseum', 16], ['sea-palace', 16],
+  ['sluyswacht', 16], ['sphinx-hotel', 16], ['sportcity-haarlemmer-houttuinen', 16], ['telegraaf-gebouw', 16], ['tolhuis-paviljoen', 16],
+  ['treehouse-ndsm', 16], ['victoriabad', 16], ['vijzelbank', 16], ['vondelkerk', 16], ['vrijburg', 16], ['w139', 16],
+  ['waldorf-astoria-herengracht', 16], ['welgelegen', 16], ['willem-de-zwijgerlaan-350', 16], ['wolkenkrabber', 16], ['yab-yum-singel', 16],
+  ['zonnehuis', 16],
+  ['dutch-resistance-museum', 15], ['park-centraal-stadhouderskade', 15],
+  ['aron-schuster-synagoge', 14], ['fire-station-dirk', 14], ['mediamatic', 14], ['metz-keizersgracht-455', 14], ['niod', 14],
+  ['school-marnixstraat-2', 14], ['squash-city', 14], ['stationsplein-paviljoens', 14], ['the-other-side', 14], ['toekomstmuziek', 14],
+  ['utrechtsestraat-9-17', 14],
+]);
+/** What a model of these lists needs besides its bits. */
 const SET_IN_EXTRA: Record<string, Partial<SetInOptions>> = {
   // the doors stand 0.4 m in front of the wall, under shop glass that hangs on it: set in, the glass above loses its wall
   'beest-boulders': {leaveBelow: 4},
   // at its 500 KB and 40,000 triangles: the small lights under the eaves, 22 m up and more, stay on the wall
   'klapmutsenveem-30': {leaveAbove: 21.7, dropHidden: true},
 };
-// Trial runs: SET_IN_TRY=<id,...> opts more ids in as SET_IN_BITS does (SET_IN_TRY_BITS=15 for other bits), without editing the list.
-for (const id of process.env.SET_IN_TRY?.split(',').filter(Boolean) ?? []) if (!SET_IN_IDS.has(id) || SET_IN_BITS.has(id)) SET_IN_BITS.set(id, Number(process.env.SET_IN_TRY_BITS ?? 16));
+// Trial runs: SET_IN_TRY=<id,...> opts more ids in as SET_IN_BITS_2 does (SET_IN_TRY_BITS=15 for other bits), without editing the list.
+for (const id of process.env.SET_IN_TRY?.split(',').filter(Boolean) ?? []) if (!SET_IN_BITS.has(id)) SET_IN_BITS_2.set(id, Number(process.env.SET_IN_TRY_BITS ?? 16));
+for (const [id, positionBits] of SET_IN_BITS_2) { SET_IN_BITS.set(id, positionBits); SET_IN_EXTRA[id] = {relay: true, raised: true, evenShare: 2 / 3, ...SET_IN_EXTRA[id]}; }
 for (const [id, positionBits] of SET_IN_BITS) { SET_IN_IDS.set(id, {positionBits, ...SET_IN_EXTRA[id]}); SET_IN_FLAT_LOD1_IDS.add(id); }
 
 export interface SetInPart<C extends string> {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean}
@@ -164,11 +196,11 @@ type Vec = [number, number, number];
  * counts cannot do without leaving alone, one at a time. Past GATE_READINGS the pass is abandoned and `parts` are left as they were.
  */
 export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], slotOf: (name: C) => string, perId: SetInPartsOptions,
-  gate: (parts: SetInPart<C>[]) => Promise<GateReading>): Promise<Omit<SetInReport, 'openingsAt'> & {gateReadings: number; gateAbandoned?: string}> {
+  gate: (parts: SetInPart<C>[]) => Promise<GateReading>): Promise<Omit<SetInReport, 'openingsAt' | 'fronts'> & {gateReadings: number; gateAbandoned?: string}> {
   const options = {...SET_IN_DEFAULTS, ...perId};
   const original = parts.map(p => ({...p, g: p.g.clone()}));
   const before = await gate(original);
-  const give = (why: string, gateReadings: number) => { const {openingsAt, ...none} = applyOnce([], slotOf, options); void openingsAt; return {...none, gateReadings, gateAbandoned: why}; };
+  const give = (why: string, gateReadings: number) => { const {openingsAt, fronts, ...none} = applyOnce([], slotOf, options); void openingsAt; void fronts; return {...none, gateReadings, gateAbandoned: why}; };
   // at these bits the model fails the openings gate as it is: other bits (SET_IN_BITS) before any window
   if (before.over?.length) return give(`without the pass: ${before.over.join(', ')}`, 1);
   const exclude: Vec[] = [...(options.exclude ?? [])], leave: Vec[] = [...(options.leave ?? [])];
@@ -188,8 +220,8 @@ export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], s
   };
   const done = (r: Awaited<ReturnType<typeof run>>) => {
     parts.splice(0, parts.length, ...r.trial);
-    const {openingsAt, ...report} = r.report;
-    void openingsAt;
+    const {openingsAt, fronts, ...report} = r.report;
+    void openingsAt; void fronts;
     return {...report, gateReadings: readings};
   };
   let last = await run();
@@ -199,6 +231,9 @@ export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], s
     last = await run();
     if (last.report.setIn === was) break;
   }
+  // a wall where only some windows went in looks worse than one left alone (Ketelhuis: one arch of six)
+  const uneven = () => options.evenShare ? last.report.fronts.filter(w => w.set.length && w.set.length < options.evenShare! * w.openings).flatMap(w => w.set) : [];
+  for (let some = uneven(); some.length; some = uneven()) { leave.push(...some); last = await run(); }
   while (last.worse.length && readings < GATE_READINGS) {
     const near = (p: Vec) => Math.min(...last.blame.map(b => Math.hypot(b[0] - p[0], b[1] - p[1], b[2] - p[2])));
     const order = last.report.openingsAt.map(p => ({p, d: last.blame.length ? near(p) : 0})).sort((a, b) => a.d - b.d).map(e => e.p);
@@ -211,6 +246,7 @@ export async function setInPartsGated<C extends string>(parts: SetInPart<C>[], s
     }
     leave.push(order[hi - 1]);
     last = await run();
+    for (let some = uneven(); some.length; some = uneven()) { leave.push(...some); last = await run(); }
   }
   if (!last.worse.length) return done(last);
   parts.splice(0, parts.length, ...original);

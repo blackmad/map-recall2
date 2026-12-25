@@ -97,4 +97,6 @@ test('a hand-made building: one room behind a shop\'s bays however wide the pier
   assert.equal(others.length, 0); assert.equal(one.W, 15); assert.equal(one.bays.length, 4);
   assert.ok(Math.abs(flat.D - one.D - 0.62) < 1e-9, 'the back wall stays where it was');
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.4) })]).length, 2, 'a wall further back is another front');
+  // HEMA, Ferdinand Bolstraat 93: windows either side of its own entrances, which stand 1.5 m back. A room past them would hang in the porch.
+  assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.5) }), at(8, 12)]).length, 3);
 });

@@ -27,6 +27,7 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
   jumbo: {file: 'jumbo-wordmark.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   praxis: {file: 'praxis.png', ink: (r, g) => r > 200 && g > 120}, 'praxis-roof': {file: 'praxis.png', ink: (r, g) => r > 150 && g < 90},
   lidl: {file: 'lidl.png', ink: (r, g, b, x, y) => r < 60 && x > 0.1 && x < 0.9 && y > 0.4 && y < 0.6}, 'lidl-red': {file: 'lidl.png', ink: (r, g) => r > 180 && g < 90},
+  hema: {file: 'hema.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   jysk: {file: 'jysk.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   kruidvat: {file: 'kruidvat.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   ekoplaza: {file: 'ekoplaza.png', ink: (r, g, b) => g < 80 && b > 90}, 'ekoplaza-leaf': {file: 'ekoplaza.png', ink: (r, g) => g > r},
