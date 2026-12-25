@@ -3,6 +3,111 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "The big church of Weesp is a church again",
+      "text": "The Laurenskerk from 1462 has its brick tower with rows of small arches, the slate spire with clocks and an open lantern, tall choir windows and low aisles behind buttresses. It was a plain brick block with long blind windows. Measured from street photos and the national height scan.",
+      "where": [
+        5.0425,
+        52.3073
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-laurenskerk-weesp-before.jpg",
+          "alt": "A brown block with long blind windows behind the market stall",
+          "caption": "Nieuwstraat, Weesp — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.31,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-laurenskerk-weesp-after.jpg",
+          "alt": "A brick church front with a door in a round arch, buttresses with stone blocks and pointed windows",
+          "caption": "Nieuwstraat, Weesp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The church tower of Ransdorp is a tower again",
+      "text": "The stout tower of 1502 to 1542 stands without a spire, as it really does, with stone-edged buttresses, blind arches and its small brick church behind it. The game had a brown block without windows.",
+      "where": [
+        4.9935,
+        52.3929
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-ransdorp-church-before.jpg",
+          "alt": "A tall plain brown block without a window",
+          "caption": "Dorpsweg, Ransdorp — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0,
+              0.31,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-ransdorp-church-after.jpg",
+          "alt": "A square brick tower with stone-edged buttresses, a pointed window and a porch",
+          "caption": "Dorpsweg, Ransdorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Two schools get their own fronts",
+      "text": "The Fons Vitae Lyceum on the Reijnier Vinkeleskade shows its small-paned windows, the brick wing from the 1950s and the glass entrance hall between them. The schools at Varenweg 2 to 6 in Noord have their sand-coloured brick, the round front over the entrance and the painted wall beside it. They were blocks with office windows.",
+      "where": [
+        4.8783,
+        52.3521
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-fons-vitae-before.jpg",
+          "alt": "A brown office front with wide dark windows close to the pavement",
+          "caption": "Side street of the Reijnier Vinkeleskade — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.6,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-fons-vitae-after.jpg",
+          "alt": "A glass entrance hall with white posts between two brick wings",
+          "caption": "Side street of the Reijnier Vinkeleskade — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-varenweg-before.jpg",
+          "alt": "A dark brown block with a blank round wall",
+          "caption": "Klimopweg — Before",
+          "guard": {
+            "target": [
+              0.19,
+              0.18,
+              0.58,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-varenweg-after.jpg",
+          "alt": "A sand-coloured school with a round window front over its entrance and a painted wall",
+          "caption": "Klimopweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Two old school palaces stand as they are",
       "text": "The Montessori Lyceum on the Hobbemakade has its pediment, bay windows, green bell tower and tall arched hall windows. The Metis school at Mauritskade 58, from 1904, has its row of brick gables, arched windows and the porch on the corner that still reads HOOGERE BURGERSCHOOL. Both were plain brick boxes. All street sides are measured from photos.",
       "where": [
