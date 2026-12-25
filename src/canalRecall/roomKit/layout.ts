@@ -9,7 +9,7 @@ import { FILL, filled, restsOf } from './density.js';
 import { dice } from './mesh.js';
 import { PLANS, type Kind, type Look } from './plans.js';
 
-export type RoomShape = { W: number; D: number; H: number; /** Height of the glass's foot over the floor. */ sill: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]>; /** How far in the left and right walls stand at the back (fit.ts); 0 is a square room. */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
+export type RoomShape = { W: number; D: number; H: number; /** Height of the glass's foot over the floor. */ sill: number; /** Window bays along x. */ bays: ReadonlyArray<readonly [number, number]>; /** How far in the left and right walls stand at the back (fit.ts); 0 is a square room. */ tl?: number; tr?: number; /** A hall's doors along x. */ doors?: ReadonlyArray<readonly [number, number]>; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 export type Item = { id: string; x: number; y: number; z: number; yaw: number; sx: number; sy: number; sz: number; /** Floor shadow half sizes, or none. */ shadow?: [number, number] };
 /** Palette columns 0..15 as `#rrggbb`; the floor and wall pattern numbers the shell's shader draws. */
 export type Recipe = { trade: Kind; palette: string[]; floor: Look['floor']; wall: Look['wall'] };
@@ -49,8 +49,11 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     const turn = Math.atan2(t, D), x = s < 0 ? left : right, yaw = s * (Math.PI / 2 - turn);
     // Along a slant the shelves run longer than the room is deep, and their fronts lean toward the glass.
     const y0 = 0.55, y1 = D - 0.35 - 0.4 * t / D, long = (y1 - y0) / Math.cos(turn), k = Math.max(1, Math.round(long / MODULE_W)), ww = (y1 - y0) / k;
+    // The wall beside a hall's door starts a step further in, so that the way in is open.
+    const byDoor = plan.aisles && D > 3.5 && (room.doors ?? []).some(d => (s < 0 ? d[0] + W / 2 : W / 2 - d[1]) < 0.7);
     for (let i = 0; i < k; i++) {
-      put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? 1 : 0)), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
+      if (byDoor && y0 + (i + 0.5) * ww > D - 1.6) continue;
+      put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? (plan.aisles ? plan.sides.length >> 1 : 1) : 0)), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
       const y = y0 + (i + 0.5) * ww; if (benches && y > 1 && y < D - wd - 0.75) put(benches, x(y) - s * 0.5, y, yaw, { shadow: [0.36, 0.5] });
     }
   }
@@ -73,12 +76,19 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     }
   }
   // A supermarket's double shelves, end on to the street: as many as leave a metre to walk between them.
-  if (plan.aisles) {
-    const { run, end, w, endD } = plan.aisles, y0 = 1.25, y1 = D - (win.ids.length ? wd + 0.12 : 0) - 0.75, long = y1 - endD - y0, l = left(y0) + 0.42, inner = right(y0) - 0.42 - l, c = walled && long > 0.7 ? Math.floor((inner - 0.95) / (w + 0.95)) : 0, k = Math.max(1, Math.round(long / MODULE_W));
-    for (let i = 0; i < c; i++) {
-      const x = l + inner * (i + 1) / (c + 1);
-      for (let r = 0; r < k; r++) put(run[(i + r) % run.length], x, y0 + r * long / k, 0, { sy: long / k / MODULE_W, sz, shadow: [w / 2, long / k / 2] });
-      put(end[(i + from) % end.length], x, y1 - endD, 0, { sz, shadow: [w / 2, endD / 2] });
+  if (plan.aisles && walled) {
+    const { run, end, w, endD } = plan.aisles, lane = 0.95, y0 = 1.35, tail = end.length ? endD : 0; let y1 = D - (win.ids.length ? wd + 0.12 : 0) - (D > 7 ? 1.2 : 0.75);
+    const l = left(y0) + 0.42, r = right(y0) - 0.42, at: number[] = [];
+    // The way in stays open: from the doors one looks down a lane to the back wall.
+    const doors = room.doors ?? [], d0 = Math.min(...doors.map(d => d[0])) - 0.1, d1 = Math.max(...doors.map(d => d[1])) + 0.1;
+    if (doors.length) for (const [a, b, s] of [[l, Math.min(d0, r - lane), 1], [Math.max(d1, l + lane), r, -1]] as const) { const c = Math.floor((b - a) / (w + lane)), step = (b - a) / c; for (let i = 0; i < c; i++) at.push(s > 0 ? a + (i + 1) * step - w / 2 : b - (i + 1) * step + w / 2); }
+    // No room beside the lane: the shelves stand further in, past where people come through the door.
+    if (doors.length && !at.length) y1 = Math.min(y1, D - 2.4);
+    if (!at.length) { const c = Math.floor((r - l - lane) / (w + lane)); for (let i = 0; i < c; i++) at.push(l + (r - l) * (i + 1) / (c + 1)); }
+    const long = y1 - tail - y0, k = Math.max(1, Math.round(long / MODULE_W));
+    if (long > 0.7) for (const [i, x] of at.entries()) {
+      for (let j = 0; j < k; j++) put(run[(i + j) % run.length], x, y0 + j * long / k, 0, { sy: long / k / MODULE_W, sz, shadow: [w / 2, long / k / 2] });
+      if (end.length) put(end[(i + from) % end.length], x, y1 - endD, 0, { sz, shadow: [w / 2, endD / 2] });
     }
   }
   // The window: what the shop puts at the glass, bay by bay.

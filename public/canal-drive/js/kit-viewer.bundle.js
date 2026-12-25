@@ -18608,7 +18608,8 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.1, riserHex: "#2b2b2b", panes: 3, transom: false },
       door: { kind: "sliding", side: "start", widthM: 1.8 },
-      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [1], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT", words: true }],
+      // A strip across one pane and a poster (Jumbo, Dirk) hid the shop behind them and looked stuck on (2026-12-25).
+      vinyl: [],
       interior: { light: "bright", goods: "grocery" },
       notes: "Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.",
       source: { panos: ["recording_2025-07-03_03-29-47_02508", "recording_2025-06-16_04-42-37_00912", "recording_2025-07-03_06-23-16_01921"], pands: ["0363100012178236", "0363100012169023", "0363100012173580"] }
@@ -18653,7 +18654,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.12, riserHex: "#2b2d31", panes: 3, transom: false },
       door: { kind: "sliding", side: "centre", widthM: 1.8 },
-      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS", words: true }],
+      vinyl: [],
       interior: { light: "bright", goods: "grocery" },
       notes: 'The red band with white "Dirk van den Broek" flush over the opening, a red-framed glass entrance with sliding doors in the middle, price posters on the glass, a red DIRK flag (Bilderdijkstraat, Kinkerstraat).',
       source: { panos: ["recording_2025-06-18_07-44-47_01675", "recording_2025-07-31_08-46-40_01984"], pands: ["0363100012140258", "0363100012156286"] }
@@ -18736,16 +18737,16 @@ ${HIGHLIGHT_GLSL}`
     "albert-heijn": c("#3aa0e0", "#f07d1a", { kind: "albertHeijn", look: 0 }),
     jumbo: c("#ffcc00", "#2a2a28", { kind: "supermarket", look: 0, wall: "#f7f3e6" }),
     dirk: c("#e30613", "#f4f2ee", { kind: "supermarket", look: 0, wall: "#f6f3f0" }),
-    lidl: c("#0050aa", "#fff000", { kind: "supermarket", look: 0, wall: "#f1f3f6" }),
-    aldi: c("#00005f", "#1d6fb8", { kind: "supermarket", look: 0, wall: "#f1f3f6" }),
+    lidl: c("#0050aa", "#fff000", { kind: "discounter", look: 0, wall: "#f1f3f6" }),
+    aldi: c("#00005f", "#1d6fb8", { kind: "discounter", look: 0, wall: "#f1f3f6" }),
     vomar: c("#d9262e", "#ffffff", { kind: "supermarket", look: 0 }),
     dekamarkt: c("#e01010", "#ffffff", { kind: "supermarket", look: 0 }),
     plus: c("#70b010", "#ffffff", { kind: "supermarket", look: 0 }),
     "spar-city": c("#e00030", "#2f7a44", { kind: "supermarket", look: 0 }),
     spar: c("#e00030", "#2f7a44", { kind: "supermarket", look: 0 }),
-    ekoplaza: c("#702080", "#7fa052", { kind: "supermarket", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
-    "ekoplaza-foodmarqt": c("#702080", "#7fa052", { kind: "supermarket", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
-    odin: c("#3f6f3a", "#d8a03c", { kind: "supermarket", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
+    ekoplaza: c("#702080", "#7fa052", { kind: "organicShop", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
+    "ekoplaza-foodmarqt": c("#702080", "#7fa052", { kind: "organicShop", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
+    odin: c("#3f6f3a", "#d8a03c", { kind: "organicShop", look: 0, wall: "#f4efe2", fixture: "#c49a68" }),
     kruidvat: c("#e3061f", "#ffffff", { look: 1, wall: "#f7f5f3", fixture: "#f1efec" }),
     etos: c("#0b4f9c", "#dfeaf2", { look: 1, wall: "#f5f7f8", fixture: "#eef0f0" }),
     "holland-barrett": c("#005040", "#d9e2c8", { kind: "drugstore", look: 0, wall: "#f3f1e6" }),
@@ -18847,6 +18848,11 @@ ${HIGHLIGHT_GLSL}`
       warung: "aarti2 afhaalcentrum afhaalcentrum-terang-boelan albina amoi aneka-rasa aries-noodles ayo-makan bali-brunch-82 bayu-jordaan blauw blue-pepper bojo bromo-indah cafe-amoi cafe-kadijk chicken chicken-rotisserie-restaurant d-sa desa eethuis-parie exotique fook-long hap-li iboenda india-roti india-roti-room indonesia indonesia-indah indonesisch indonesisch-restaurant-betawi indrapura itu-indonesian-snacks jun kaf-kontrast kafe-kontrast kamasutra kartika koeah lalla-rookh long-pura made-s-warung makachi mama-makan manu-asian mari-rasa my-surinaamse-broodjes new-china-town new-draver old-soul omahe papa-aswa paranam proper proper-indofood puri-mas-indonesisch puspita ram-s-roti ricardo-s ron-gastrobar ron-gastrobar-indonesia roopram-roti roti rotishop-gieta sama-sebo sampurna sarinah-java sarinah-java-kitchen selera-anda senayan seth-takeout shanta-s-roti simran-s simran-s-afhaalhuis smeltkroes-2-0 smeltkroes-20 soenda-kelapa soenes-roti soenes-roti-bar-grill spang-makandra srikandi stick-up surikitchen surinaams surinaams-buffet tashi-deleg tastoeamsterda tastoeamsterdam the-old-soul tjon-express toko-bali toko-bayu toko-bersama toko-jai-mata toko-radja toko-restu toko-sinar-mas toko-sumatra toko-sumatra-deli tujuh-maret wan-pipel waroeng-adji warung-celebes warung-kamal warung-kamal-afhaalcentrum warung-marlon warung-mini warung-mini-van-wou warung-spang warungrahayu wenbo willie-wong yemaya-s-vegan yemaya-s-vegan-corner yogya yu-fung"
     }
   };
+
+  // src/canalRecall/roomKit/slots.ts
+  var KIT_DEPTH_M = 4.5;
+  var HALL_DEPTH_M = 11;
+  var PLOT_DEPTH_M = HALL_DEPTH_M + KIT_DEPTH_M;
 
   // src/canalRecall/roomKit/shopSlot.ts
   var LISTED = new Map(Object.entries(LISTED_ROOMS).flatMap(([t, by]) => Object.entries(by).flatMap(([k, names]) => names.split(" ").map((n) => [`${t}|${n}`, k]))));

@@ -69,7 +69,7 @@ import { spanOnRun } from './shopSpan.js';
 import { clampStretch, fillRunMaxM, maxFrontageM } from './shopExtent.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { HOME_DOOR, doorsInWall, layHomeDoors, placeShopDoor, type HomeBay, type HomeDoorAt } from './homeDoors.js';
-import { retailFrontTris, retailDoor, homeDoorOpenings, wallDoorOpenings, wallDoorTris, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, frontFaceTop, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, archRoomTris, type RetailFrontInput } from './retailFront.js';
+import { retailFrontTris, retailDoor, homeDoorOpenings, wallDoorOpenings, wallDoorTris, houseDoorOpening, retailGlassSpan, retailWindowBays, doorHead, groundFloorFrontTris, frontFaceTop, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, archRoomTris, type RetailFrontInput } from './retailFront.js';
 import { blankChain } from './retailChainFront.js';
 import { cellUnitsOn, unitOfCell } from './cellUnits.js';
 import { specGlassOnEdges, specRoomsOn } from './specRooms.js';
@@ -93,7 +93,7 @@ import { CHAIN_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { ROOM, roomTemplate } from './shopProps/interiors.js';
-import { KIT_DEPTH_M, inBay } from './roomKit/slots.js';
+import { KIT_DEPTH_M, PLOT_DEPTH_M, inBay } from './roomKit/slots.js';
 import { roomKitOn } from './roomKit/roomKitOn.js';
 import { tradeScheme } from './tradeSchemes.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
@@ -1021,7 +1021,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       const pieces = !p && c1 - c0 >= 0.6 && shop3dInteriorsOn() ? roomPieces(fparts, c0, c1) : null;
       if (!p && !pieces) return;
       rooms.push(bay);
-      const z0 = base + RETAIL_FRONT.riserM, z1 = doorHead(base, groundM);
+      const { z0, z1 } = retailGlassSpan(input, base, groundM);
       if (p) roomCuts.push({ e: p.e, cut: { a0: (c0 - p.t0) / p.e.len, a1: (c1 - p.t0) / p.e.len, z0, z1, other: `${b.id}:retail-room${bay}` } });
       else {
         pieces!.forEach(([q, a, z], k) => roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0, z1, other: `${b.id}:retail-room${bay}${k ? `-${k}` : ''}` } }));
@@ -1038,7 +1038,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const end = (bay: number, side: 0 | 1) => { const c = bays[bay][side]; const p = fparts.find(q => q.t0 <= c + 1e-6 && q.t1 >= c - 1e-6); return !!p && frontRoomJoin!(p.e, c - p.t0, side ? 1 : -1, key); };
     return [end(rooms[0], 0), end(rooms[rooms.length - 1], 1)] as [boolean, boolean];
   })() : undefined;
-  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
+  const placed = rooms.length ? { ...placed0, rooms, ...(roomOpen && (roomOpen[0] || roomOpen[1]) ? { roomOpen } : {}), ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, roomKitOn() ? PLOT_DEPTH_M : ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
   const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex, ...(front.minSpanM !== undefined ? { bandInFrame: true as const } : {}) } : placed, e, s0, s1, base, groundM);
   // Lane storefront-20261217 (frontFit.ts clipTrisAlong): nothing of the front past its run's ends, but where a span
@@ -2195,7 +2195,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           if (businessRoomProbe.sink && shell && rooms && ri >= 0 && mode === 'walls') businessRoomProbe.sink(b.id, internalWalls(rooms, ri, shell.sides));
           // A curve's facet glass reaching its quad's end joins the next facet's room: no side wall at the joint.
           if (shell && minM !== undefined) { if (a0 < q.along0 * q.e.len + 0.05) shell.sides[0] = false; if (a1 > q.along1 * q.e.len - 0.05) shell.sides[1] = false; }
-          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, q.e) : undefined;
+          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, roomKitOn() ? PLOT_DEPTH_M : ROOM.depthM, q.e) : undefined;
           // Note f80c544f (cellUnits.ts, `?cellUnits=0`): on a pand of several businesses the cell's room is its unit's.
           const unit = unitsOn ? unitOfCell(fr.x0 + fr.ux * (a0 + a1) / 2, fr.y0 + fr.uy * (a0 + a1) / 2, f.units, toLocal) : null;
           const cellInput = unit && !(unit.template === f.template && (unit.word ?? '') === (f.word ?? '')) ? { template: unit.template as RetailTemplate, seed: b.id, ...(unit.word ? { word: unit.word } : {}), ...(input.roomTier ? { roomTier: input.roomTier } : {}) } : input;
@@ -2221,7 +2221,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (onlyTile !== undefined && tile !== onlyTile) continue;
         const own = panes.filter(o => o.e === g.e).map(o => [o.a0, o.a1] as [number, number]).sort((p, q) => p[0] - q[0]);
         const shell = oneRoomOn() ? roomShell(own, () => true, own.findIndex(o => o[0] === g.a0), roomGlassOn() ? ROOM_JOIN_PIER_M : undefined) : undefined;
-        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, roomKitOn() ? KIT_DEPTH_M : ROOM.depthM, g.e) : undefined;
+        const depth = roomClipOn() ? roomDepthIn(fr, shell?.r0 ?? g.a0, shell?.r1 ?? g.a1, ringAll, roomKitOn() ? PLOT_DEPTH_M : ROOM.depthM, g.e) : undefined;
         const tris = shopCellFillTris(input, fr, g.a0, g.a1, base, z0, z1, 200 + g.k, shell, depth) as SignTri[];
         if (tile !== undefined) for (const t of tris) t.paneTile = tile;
         specTris.push(...tris);

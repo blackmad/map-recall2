@@ -507,10 +507,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
 ## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit: every shop, on by default"
 
-- Seen on the Shopfronts page (2026-12-25): Kruidvat's goods rack can stand in front of its door; the logos of Printerette, D-reizen, Mr Sushi and Doppio Espresso are
-  too small to read; the generic hotel is an empty dark window.
-- Chain records state frame, sign and vinyl (`retailChainFront.ts`), but the game does not use their pane count, door kind, side and width, or cladding yet. Albert Heijn, Kruidvat and Etos first.
-
+- Seen on the Shopfronts page (2026-12-25): the logos of Printerette, D-reizen, Mr Sushi and Doppio Espresso are too small to read; the generic hotel is an empty dark window.
+- Chain records for the chains with most shops that have none: New York Pizza, IJscuypje, Benu, Coffee Company, Lidl, Action, Bruna. Only supermarkets have one room behind windows and
+  doors together; other shops still show a separate aisle through the door.
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
 - A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.

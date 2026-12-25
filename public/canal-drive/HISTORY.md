@@ -3,12 +3,23 @@
 ## 2026-12-25: Supermarkets that look like supermarkets
 
 - **Why:** David of the calmer Albert Heijn: "it's just a grocery store", with some thirty photos of real ones. The room was the corner shop's: pale shelves, low steps of packets at the glass.
-- New pack `trades/super.ts` and kinds `albertHeijn` and `supermarket` (`plans.ts`), 287 shops, 149 of them Albert Heijn: dark shelves with price tickets, a wall of beer, lit cheese and dairy
-  coolers, banks of fruit at the glass, and double shelves that run away from the street (`Plan.aisles`, `layout.ts`) with the week's offer on their street end. Bonus is Albert Heijn's; the others say
-  Actie on a white card in their own colour. Night shops, corner shops and tokos keep the grocer's room.
+- New pack `trades/super.ts` for 287 shops, 149 of them Albert Heijn, in four plans (`plans.ts`): `albertHeijn` (dark shelves, Bonus ends), `supermarket` (Jumbo, Dirk, Vomar, Plus, Spar, Deka:
+  Actie on a white card in their own colour), `discounter` (Lidl, Aldi: cartons on pallets, bread by the door), `organicShop` (Ekoplaza, Odin: wood, crates of greens). Night shops, corner shops and
+  tokos keep the grocer's room.
+- David of the first version: "somewhat better". A supermarket's room is a hall now: up to 11 m deep where the building leaves 4.5 m behind it (`roomDepthOf`), one room behind windows and doors
+  together (`KitRoom.doors`), with a lane kept open from the door to the back wall. A room round a corner makes it stop short. Goods more than 4.5 m behind the glass take the next plainer model.
 - The label sheet is 1024 x 2048 now, 8 x 8 cells: 56 packs and seven signs, which lie on their side (`KitMesh.sign`). More rows change every baked label, so all packs with labels were baked again.
 - The packs' fronts are pictures of invented products made with Antigravity's image model (`pack-art.webp`; prompts in `docs/pack-art-prompts.md`, cut by `scripts/room-kit/pack-art.py`). Until they
   arrive, or without them, the painted labels show.
+
+## 2026-12-25: Real doors and glass on the chains' fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The chain records (`retailChainFront.ts`, 13 chains) said what door and glass a chain has, and the game ignored it.
+- `retailDoor` takes the record's kind, width and side where no photo traced a door: sliding glass leaves on the glass line at Albert Heijn, Jumbo, Etos, Kruidvat, Dirk and others. Panes follow the record's count.
+- The black strip under those windows was the wall: it was cut at the plain front's 0.45 m riser while the chain's glass starts at 0.12 m. `retailGlassSpan` gives both the same lines.
+- Racks, stands and boards on the pavement keep off the door (`standsClearOf`): Kruidvat's stood before its own. This one holds for every shop.
+- Jumbo's "Supermarkt" strip and Dirk's price poster are off the glass: they hid the shop and looked stuck on.
+- Shows in the streets after a world recompile.
 
 ## 2026-12-25: The Shopfronts page draws the game's own fronts
 

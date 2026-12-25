@@ -52,12 +52,12 @@ const GROCERY = {
   packs: ['grocer'], wallH: 2.3, back: ['grocer-fridge', 'grocer-shelves', 'grocer-fridge'], sides: ['grocer-shelves', 'grocer-fruit', 'grocer-shelves-b'],
   floor: [['grocer-gondola', 1.5, 0.75], ['grocer-checkout', 1.7, 0.75]], window: baskets('grocer-window-packs'), lamp: { id: 'any-track', each: 1.9 },
 } satisfies Omit<Plan, 'looks'>;
-/** A supermarket: long double shelves with an offer at the street end of each, beer, cheese and dairy on the walls, fruit at the glass. */
-const superPlan = (offer: string): Omit<Plan, 'looks'> => ({
-  packs: ['super'], wallH: 2.3, back: ['super-cheese', 'super-beer', 'super-dairy'], sides: ['super-beer', 'super-dry', 'super-home'], floor: [],
-  aisles: { run: ['super-run'], end: [`super-end-${offer}`], w: 0.84, endD: 0.42 },
+/** A supermarket: long double shelves with an offer at the street end of each, lit coolers across the back, fruit at the glass. */
+const HALL = {
+  packs: ['super'], wallH: 2.3, back: ['super-dairy', 'super-cheese', 'super-dairy'], floor: [],
   window: { ids: ['super-bananas', 'super-pallet', 'super-apples'], d: 0.8, w: 1.6, each: 1.75, deck: false, fit: [0.8, 1.12] }, lamp: { id: 'super-strip', each: 1.9 },
-});
+} satisfies Partial<Plan>;
+const HALL_GOODS = ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'];
 const TAKE = {
   packs: ['takeaway', 'cafe'], wallH: 2.3, back: ['take-kitchen'], sides: ['take-ledge', 'take-drinks'], bar: 'take-counter',
   floor: [['cafe-table', 1.5, 0.75]], turn: 0.4, window: { ids: ['cafe-window-bar'], d: 0.5, w: 1.6, each: 2, deck: false }, lamp: { id: 'any-pendant', each: 1.4 },
@@ -231,13 +231,20 @@ const PLAN_LIST = {
     { palette: P('#f3eee0', '#c49a68', '#3f8a4a', '#e86a3a', '#d6ccb8', ['#e86a3a', '#3f8a4a', '#f2c840', '#3a78b0', '#f7f1e0', '#b8344a', '#8ab050', '#6a4a8a'], '#f8f3e6'), floor: 'tiles', wall: 'plain' },
     { palette: P('#e8edf2', '#cfd6da', '#d8443a', '#2f6aa8', '#d4d6d4', ['#2f6aa8', '#d8443a', '#f2c23a', '#f5f1e6', '#48a070', '#e88a4a', '#7a5aa0', '#3a3a44'], '#f2f4f5'), floor: 'tiles', wall: 'panels' },
   ] },
-  albertHeijn: { ...superPlan('bonus'), looks: [
-    { palette: P('#6f6256', '#4b4d50', '#0a9bdc', '#f07d1a', '#b9ab98', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#4a4642'), floor: 'tiles', wall: 'plain' },
+  albertHeijn: { ...HALL, sides: ['super-dry', 'super-drinks', 'super-beer', 'super-home', 'super-bread', 'super-veg', 'super-dry', 'super-home'], aisles: { run: ['super-run'], end: ['super-end-bonus'], w: 0.84, endD: 0.42 }, looks: [
+    { palette: P('#6f6256', '#4b4d50', '#0a9bdc', '#f07d1a', '#b9ab98', HALL_GOODS, '#4a4642'), floor: 'tiles', wall: 'plain' },
   ] },
-  supermarket: { ...superPlan('actie'), looks: [
-    { palette: P('#e4e0d8', '#8f9396', '#d8443a', '#d8443a', '#c9c5bc', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#d9d7d2'), floor: 'tiles', wall: 'plain' },
-    { palette: P('#e9ece4', '#55595a', '#3f8a4a', '#f0c93a', '#cfcabd', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#dfe0da'), floor: 'tiles', wall: 'plain' },
-    { palette: P('#dfe5ea', '#8f9396', '#2a6fb4', '#ee8a2a', '#c3c4c2', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#d6dade'), floor: 'tiles', wall: 'plain' },
+  supermarket: { ...HALL, sides: ['super-home', 'super-beer', 'super-drinks', 'super-veg', 'super-dry', 'super-home', 'super-drinks', 'super-bread'], aisles: { run: ['super-run'], end: ['super-end-actie'], w: 0.84, endD: 0.42 }, window: { ...HALL.window, ids: ['super-apples', 'super-pallet'] }, looks: [
+    { palette: P('#e4e0d8', '#8f9396', '#d8443a', '#d8443a', '#c9c5bc', HALL_GOODS, '#d9d7d2'), floor: 'tiles', wall: 'plain' },
+    { palette: P('#e9ece4', '#55595a', '#3f8a4a', '#f0c93a', '#cfcabd', HALL_GOODS, '#dfe0da'), floor: 'tiles', wall: 'plain' },
+  ] },
+  // Lidl and Aldi: goods in their own cartons on pallets down the middle, hardly a sign, bread by the way in.
+  discounter: { ...HALL, sides: ['super-drinks', 'super-dry', 'super-home', 'super-bread', 'super-bread'], aisles: { run: ['super-boxes'], end: [], w: 0.84, endD: 0 }, window: { ...HALL.window, ids: ['super-pallet', 'super-bananas'] }, looks: [
+    { palette: P('#eceef0', '#c3c8cc', '#0050aa', '#fff000', '#d2d3d2', HALL_GOODS, '#e4e6e8'), floor: 'tiles', wall: 'plain' },
+  ] },
+  // Ekoplaza and Odin: wood, crates of greens along the walls, no offers over the shelves.
+  organicShop: { ...HALL, back: ['super-dairy', 'super-cheese'], sides: ['super-dry', 'super-veg', 'super-bread', 'super-dry', 'super-veg'], aisles: { run: ['super-run'], end: ['super-end-plain'], w: 0.84, endD: 0.42 }, window: { ...HALL.window, ids: ['super-apples', 'super-bananas'] }, looks: [
+    { palette: P('#f1eadb', '#b98a58', '#5f8a3a', '#7fa052', '#c0a078', HALL_GOODS, '#efe8da'), floor: 'planks', wall: 'plain' },
   ] },
   toko: { ...GROCERY, sides: ['grocer-shelves-b', 'grocer-shelves', 'grocer-fruit'], looks: [
     { palette: P('#f7e8c8', '#a8683a', '#c8352c', '#2f8a6a', '#c8a882', ['#c8352c', '#f2b830', '#2f8a6a', '#f7ecd2', '#e8743a', '#3f6fa0', '#8a3a5a', '#a8b83a'], '#f8ecd2'), floor: 'tiles', wall: 'plain' },

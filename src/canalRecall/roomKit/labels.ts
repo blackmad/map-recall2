@@ -34,7 +34,7 @@ export const LABEL = {
 /** Lit boards and price signs, twice as wide as high; each lies on its side in one cell, white letters on the board's own paint. */
 export type Sign = { cell: number; word: string; /** Dark letters on a white card, for a board in any chain's colour (Jumbo's is yellow). */ card: boolean };
 const sign = (i: number, word: string, card = false): Sign => ({ cell: LABEL_COLS * LABEL_ROWS - 1 - i, word, card });
-export const SIGN = { bonus: sign(0, 'BONUS'), actie: sign(1, 'ACTIE', true), kaas: sign(2, 'KAAS'), bier: sign(3, 'BIER'), zuivel: sign(4, 'ZUIVEL'), groente: sign(5, 'GROENTE'), ontbijt: sign(6, 'ONTBIJT') } as const;
+export const SIGN = { bonus: sign(0, 'BONUS'), actie: sign(1, 'ACTIE', true), kaas: sign(2, 'KAAS'), bier: sign(3, 'BIER'), zuivel: sign(4, 'ZUIVEL'), groente: sign(5, 'GROENTE'), brood: sign(6, 'BROOD'), fris: sign(7, 'FRIS') } as const;
 export const SIGNS: readonly Sign[] = Object.values(SIGN);
 export const LABELS: readonly Label[] = L;
 

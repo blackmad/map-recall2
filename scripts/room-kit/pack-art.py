@@ -11,12 +11,14 @@ W, H, COLS = 128, 256, 8
 src = Path(sys.argv[1])
 out = Image.new('RGB', (W * COLS, H * 7))
 for row, sheet in enumerate([4, 5, 6, 7, 1, 2, 3]):
+    # Sheet 5 has a strip of another shade along the top of every pack.
+    top = 0.03 if sheet == 5 else 0.008
     im = Image.open(src / f'sheet-{sheet}.png').convert('RGB')
     cw, ch = im.width / 4, im.height / 2
     for i in range(8):
         x, y = (i % 4) * cw, (i // 4) * ch
         # A hair off each edge, where a neighbour can bleed in.
-        cell = im.crop((round(x + cw * 0.012), round(y + ch * 0.008), round(x + cw * 0.988), round(y + ch * 0.992)))
+        cell = im.crop((round(x + cw * 0.012), round(y + ch * top), round(x + cw * 0.988), round(y + ch * 0.992)))
         out.paste(cell.resize((W, H), Image.LANCZOS), (i * W, row * H))
 dest = Path(sys.argv[2] if len(sys.argv) > 2 else 'public/canal-drive/room-kit/pack-art.webp')
 out.save(dest, quality=82, method=6)

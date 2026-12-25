@@ -23,6 +23,8 @@ const REBASE_M = 128;
 /** Rooms change level with this much slack, so a rider on the line does not flicker between two. */
 const SLACK_M = 1.5;
 const PALETTE_ROWS = 1024;
+/** Goods this far behind the glass take the next plainer model (m). */
+const DEEP_M = 4.5;
 /** Meshes made in one frame at most: a street that comes into view with thirty new ones would hold the frame up. */
 const NEW_MESHES = 6;
 
@@ -274,7 +276,8 @@ export class RoomKitLayer {
       const mat = (x: number, y: number, zz: number, yaw: number, sx: number, sy: number, sz: number): number[] => { const c = Math.cos(yaw), s = Math.sin(yaw); return [(ax[0] * c + bx[0] * s) * sx, (ax[1] * c + bx[1] * s) * sx, 0, 0, (-ax[0] * s + bx[0] * c) * sy, (-ax[1] * s + bx[1] * c) * sy, 0, 0, 0, 0, sz, 0, room.at[0] - ox + ax[0] * x + bx[0] * y, room.at[1] - oy + ax[1] * x + bx[1] * y, z + zz, 1]; };
       const box = mat(0, 0, 0, 0, room.W, room.D, room.H); box[3] = (room.tl ?? 0) / room.W; box[7] = (room.tr ?? 0) / room.W; add(this.shell, p.row, box);
       for (const it of p.items) {
-        const b = this.batch(it.id, p.level); if (!b) continue;
+        // Deep in a hall the shelves are as far off as a shop across the street.
+        const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M ? 1 : 0))); if (!b) continue;
         add(b, p.row, mat(it.x, it.y, it.z, it.yaw, it.sx, it.sy, it.sz));
         if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }

@@ -20,7 +20,7 @@ const COLD: Row[] = [[[p('melk', 2), 1]], [[p('melk', 2), 1]], [[p('yoghurt', 0)
 const WINDOW: Row[] = [[[p('koffie', 7), 1], [p('rijst', OWN), 1]], [[p('thee', 3), 1], [p('koekjes', 0), 1]], [[p('muesli', 1), 1], [p('haver', 2), 1]]];
 const GONDOLA: Row[] = [[[p('was', OWN, 1.1), 1], [p('zeep', 2), 1]], [[p('koekjes', 0), 1], [p('thee', 3), 1]], [[p('koekjes', 0), 1], [p('thee', 3), 1]], [[p('chips', 6), 1], [p('chips', 0), 1]]];
 
-function crate(m: KitMesh, x: number, y: number, z: number, w: number, d: number, i: number, roll: () => number): void {
+export function crate(m: KitMesh, x: number, y: number, z: number, w: number, d: number, i: number, roll: () => number): void {
   m.box(x - w / 2, x + w / 2, y + d / 2 - 0.02, y + d / 2, z, z + 0.13, CRATE, { r: 0.004 }); for (const s of [-1, 1]) m.box(x + s * w / 2 - 0.008, x + s * w / 2 + 0.008, y - d / 2, y + d / 2, z, z + 0.13, CRATE); const f = FRUIT[i % 8];
   if (m.lod === 2) { m.box(x - w / 2 + 0.01, x + w / 2 - 0.01, y - d / 2, y + d / 2 - 0.02, z, z + 0.16, f[0], { skip: '-z' }); return; } const big = i % 3 === 0; const r = big ? 0.052 : 0.036, nx = Math.max(2, Math.floor(w / (r * 2.05))), ny = Math.max(2, Math.floor(d / (r * 2.05)));
   if (m.lod === 1) { heap(m, x - w / 2 + 0.01, x + w / 2 - 0.01, y - d / 2, y + d / 2 - 0.02, z + 0.02, z + 0.19, f, roll, r); return; }

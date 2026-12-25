@@ -8,7 +8,7 @@ import { SIGN, type Sign } from '../labels.js';
 import { dice, KitMesh, paint, type Lod, type Paint, type V3 } from '../mesh.js';
 import { block, product as p, stock } from '../stock.js';
 import { DARK } from '../pieces.js';
-import type { Row } from './grocer.js';
+import { crate, type Row } from './grocer.js';
 
 const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `super-${id}`, trade: 'super', w, d, h, at, build });
 const TICKET = paint('#f3f1ea'), COOL = paint('#eef6f8', { glow: true }), FRAME = paint('#26282a'), WOOD = paint('#9c7248'), WOOD_DARK = paint('#7f5a37'), BOARD = paint(COL.dark);
@@ -28,6 +28,9 @@ const HOME: Row[] = [
 ];
 const CHEESE: Row[] = [
   [[p('oud', 7), 1], [p('jong', 6), 1]], [[p('jong', 6), 1], [p('geraspt', 3), 1]], [[p('geraspt', 3), 1], [p('oud', 7), 1]], [[p('jong', 1), 1], [p('jong', 6), 1]], [[p('boter', 6), 1], [p('oud', 7), 1]],
+];
+const DRINKS: Row[] = [
+  [[p('water', 2), 3], [p('cola', 0), 3]], [[p('cola', 0), 3], [p('fris', 3), 3]], [[p('sap', 1), 3], [p('fris', 3), 2]], [[p('sap', 1), 2], [p('siroop', 0), 3]], [[p('siroop', 0), 2], [p('water', 2), 3]], [[p('chips', 0), 3], [p('chips', 6), 2]],
 ];
 const DAIRY: Row[] = [
   [[p('melk', 2), 3], [p('vla', 6), 2]], [[p('melk', 2), 3], [p('sap', 1), 2]], [[p('yoghurt', 0), 2], [p('vla', 6), 2]], [[p('kwark', 0), 2], [p('kwark', 2), 2]], [[p('boter', 6), 2], [p('kwark', 3), 2]],
@@ -69,12 +72,37 @@ const run = (id: string, a: Row[], b: Row[]): Module => mod(id, 'floor', 0.84, 1
   }
   m.box(-0.03, 0.03, 0, 1.2, 1.4, 1.75, FRAME, { skip: '-z' }); return m;
 });
+/** Loaves on slanted wooden shelves, the bakery corner of the shop. */
+const bread = mod('bread', 'wall', 1.2, 0.6, 2.3, lod => {
+  const m = new KitMesh(lod), roll = dice(3), CRUST = ['#b9742f', '#c98a42', '#a35f28', '#d6a35c'].map(c => paint(c)), one = new KitMesh(1);
+  backPanel(m, 1.2, 2.3, WOOD_DARK); m.box(-0.6, 0.6, 0.02, 0.58, 0, 0.5, WOOD, { skip: '-y-z' });
+  for (let r = 0; r < 4; r++) {
+    const z = 0.52 + r * 0.38, d = 0.54 - r * 0.05, big = r % 2 === 0, n = lod === 2 ? 0 : big ? 6 : 9, rows = lod === 0 ? 2 : 1;
+    m.box(-0.6, 0.6, 0.02, d, z - 0.03, z, WOOD, { skip: '-y' }); m.rect([0.6, d + 0.004, z - 0.02], [-1.2, 0, 0], [0, 0, 0.07], FIX, 9);
+    if (!n) m.box(-0.57, 0.57, 0.1, d - 0.02, z, z + 0.14, CRUST[r], { skip: '-y-z' });
+    for (let k = 0; k < rows; k++) for (let i = 0; i < n; i++) one.ball(-0.57 + (i + 0.5) * 1.14 / n, d - 0.13 - k * 0.2, z + 0.075, 0.09, CRUST[Math.floor(roll() * 4)], { sx: (big ? 0.095 : 0.062) / 0.09, sy: big ? 1.35 : 0.8, sz: big ? 0.95 : 0.72 });
+  }
+  m.add(one); board(m, -0.6, 0.6, 0.6, 2.04, 2.3, SIGN.brood, BOARD, 0.56); return m;
+});
+/** Crates of fruit and greens in rising tiers against the wall. */
+const veg = mod('veg', 'wall', 1.2, 0.95, 2.3, lod => {
+  const m = new KitMesh(lod), roll = dice(9); backPanel(m, 1.2, 2.3, FRAME);
+  for (let r = 0; r < 4; r++) { const z = 0.34 + r * 0.27, y1 = 0.93 - r * 0.23; m.box(-0.59, 0.59, y1 - 0.3, y1, r ? z - 0.26 : 0, z, r ? FRAME : WOOD, { skip: '-y-z', step: 9 }); for (let i = 0; i < 3; i++) crate(m, -0.39 + i * 0.39, y1 - 0.155, z, 0.36, 0.28, [2, 6, 0, 4, 2, 3, 6, 1, 7, 2, 5, 0][r * 3 + i], roll); }
+  board(m, -0.6, 0.6, 0.1, 2.04, 2.3, SIGN.groente, BOARD, 0.06); return m;
+});
+/** 1.2 m of goods in their own cartons on pallets, waist high. */
+const boxes = mod('boxes', 'floor', 0.84, 1.2, 1.1, lod => {
+  const m = new KitMesh(lod), CARD = paint('#c49a66'), side: ReadonlyArray<readonly [number, Row]> = [[-Math.PI / 2, [[p('koffie', 7), 1], [p('chips', 0), 1]]], [Math.PI / 2, [[p('water', 2), 1], [p('was', 5), 1]]]];
+  m.box(-0.42, 0.42, 0.02, 1.18, 0, 0.12, WOOD_DARK, { skip: '-z', step: 9 });
+  for (const [yaw, row] of side) { const s = new KitMesh(lod); for (let r = 0; r < 3; r++) { const z = 0.12 + r * 0.3; s.box(-0.58, 0.58, 0.02, 0.41, z, z + 0.09, CARD, { skip: '-z-y', step: 9 }); stock(s, -0.57, 0.57, 0.4, z + 0.03, 0.27, r % 2 ? [row[1], row[0]] : row); if (lod === 0) s.box(-0.005, 0.005, 0.1, 0.412, z, z + 0.2, CARD); } m.add(s, { at: [0, 0.6, 0], yaw }); }
+  return m;
+});
 /** The street end of a double shelf: one product from top to bottom in the offer's colour, and the offer over it. */
-const end = (id: string, s: Sign, goods: Row[], own: Paint): Module => mod(id, 'floor', 0.84, 0.42, 2.12, lod => {
+const end = (id: string, s: Sign | null, goods: Row[], own: Paint): Module => mod(id, 'floor', 0.84, 0.42, 2.12, lod => {
   const m = new KitMesh(lod); for (const x of [-0.41, 0.41]) m.box(x - 0.018, x + 0.018, 0, 0.4, 0, 1.72, own, { skip: '-z-y' });
   m.box(-0.4, 0.4, 0, 0.02, 0, 1.72, own, { skip: '-y-z' }); m.box(-0.4, 0.4, 0.02, 0.4, 0, 0.12, own, { skip: '-y-z' });
   for (let r = 0; r < 4; r++) shelf(m, -0.39, 0.39, 0.02, 0.38, 0.16 + r * 0.38, 0.35, goods[r % goods.length], r);
-  board(m, -0.42, 0.42, 0.42, 1.72, 2.12, s, own); return m;
+  if (s) board(m, -0.42, 0.42, 0.42, 1.72, 2.12, s, own); return m;
 });
 /** Trays of two products piled in steps on a pallet, low enough to look over. */
 const PALLET = mod('pallet', 'window', 1.6, 0.8, 0.82, lod => {
@@ -123,9 +151,9 @@ const bank = (id: string, fields: ReadonlyArray<readonly [Fruit, Paint[], number
 });
 
 export const SUPER: Module[] = [
-  wall('beer', BEER, SIGN.bier), wall('dry', DRY, SIGN.ontbijt), wall('home', HOME), cooler('cheese', CHEESE, SIGN.kaas), cooler('dairy', DAIRY, SIGN.zuivel),
+  wall('beer', BEER, SIGN.bier), wall('dry', DRY), wall('drinks', DRINKS, SIGN.fris), bread, veg, boxes, wall('home', HOME), cooler('cheese', CHEESE, SIGN.kaas), cooler('dairy', DAIRY, SIGN.zuivel),
   run('run', DRY, HOME), PALLET,
-  end('end-bonus', SIGN.bonus, OFFER, ACC2), end('end-actie', SIGN.actie, OFFER, ACC),
+  end('end-bonus', SIGN.bonus, OFFER, ACC2), end('end-actie', SIGN.actie, OFFER, ACC), end('end-plain', null, OFFER, WOOD),
   bank('bananas', [['banana', BANANA, 0, 3], ['ball', LEMON, 0.034, 1.2]], 5), bank('apples', [['ball', APPLE, 0.041, 2], ['ball', GREEN, 0.041, 1.5], ['ball', ORANGE, 0.043, 2], ['ball', TOMATO, 0.034, 1.3]], 11),
   // A line of light on a rail: a supermarket has no spots on its shelves.
   mod('strip', 'hang', 1.4, 0.2, 0.12, lod => { const m = new KitMesh(lod); m.box(-0.7, 0.7, -0.04, 0.04, -0.05, 0, DARK, { skip: '+z', step: 9 }); m.box(-0.68, 0.68, -0.03, 0.03, -0.062, -0.05, GLOW, { skip: '+z', step: 9 }); return m; }),
