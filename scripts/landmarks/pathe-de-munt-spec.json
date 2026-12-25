@@ -28,13 +28,18 @@
   "facingOffsetDegrees": 0,
   "materialOverrides": {
     "brick": "#807a74",
-    "greyBrick": "#7a7570",
+    "greyBrick": "#74675b",
     "stone": "#a9a69f",
     "slate": "#6a6865",
     "white": "#e7e5dd",
     "glass": "#667c86",
     "dark": "#25292c",
-    "gold": "#e0b030"
+    "gold": "#e0b030",
+    "blue": "#54708a",
+    "red": "#a8452f",
+    "ochre": "#c79a3c",
+    "green": "#46594a",
+    "pink": "#b9b2a2"
   },
   "attribution": {
     "title": "Pathé de Munt",
@@ -42,7 +47,7 @@
     "sourceUrl": "https://nl.wikipedia.org/wiki/Path%C3%A9_de_Munt",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free model on the BAG footprint (3DBAG LoD2.2 roof faces): grey-brick multiplex with notched pitched volumes, glazed slits, lower entrance bays and the vertical Pathé sign. Dimensions approximate, measured from 2025 panoramas. No imported mesh or photo textures."
+    "modifications": "Original texture-free model on the BAG footprint (3DBAG LoD2.2 roof faces): the brick street wall that leans back over the entrance, the two brick fins, lit slits, posters and the vertical Pathé sign. Street front measured from municipal panoramas of 2019 and 2022. No imported mesh or photo textures."
   },
   "buildingFootprint": {
     "type": "Polygon",
@@ -158,5 +163,15 @@
         ]
       ]
     ]
-  }
+  },
+  "partyWallBearings": [
+    117,
+    210,
+    26
+  ],
+  "partyWallNote": "26 and 210 stand against neighbouring buildings (BAG outlines touch, checked 2026-12-25). 117 is the back wall of the rear auditoriums over a closed yard about 4 m wide: no street, water or panorama looks at it, the 2025 aerial shows no windows, so it is drawn plain.",
+  "zeroAt": [
+    4.89334,
+    52.36646
+  ]
 }

@@ -15007,8 +15007,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
-      "updatedAt": "2026-12-25T11:31:34.831Z",
-      "version": "3e463ef0d25b9838",
+      "updatedAt": "2026-12-25T17:16:42.344Z",
+      "version": "e7bde303cd31c3cf",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -22829,6 +22829,81 @@
     "spa-460.lod1": {
       "updatedAt": "2026-12-25T18:59:16.510Z",
       "version": "c724e9b999d18324",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-nieuwendam": {
+      "updatedAt": "2026-12-25T17:05:09.908Z",
+      "version": "bdd4454f7efb5cb6",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-nieuwendam.lod1": {
+      "updatedAt": "2026-12-25T17:05:58.516Z",
+      "version": "5de809610e5dcd3d",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-nieuwendam.lod2": {
+      "updatedAt": "2026-12-25T17:06:04.052Z",
+      "version": "4f5190560a86b2ff",
+      "dateSource": "asset-update"
+    },
+    "metis-montessori-mauritskade": {
+      "updatedAt": "2026-12-25T17:48:14.268Z",
+      "version": "8ec53b2c4896389a",
+      "dateSource": "asset-update"
+    },
+    "metis-montessori-mauritskade.lod1": {
+      "updatedAt": "2026-12-25T17:49:07.324Z",
+      "version": "987c2595b9bf467f",
+      "dateSource": "asset-update"
+    },
+    "metis-montessori-mauritskade.lod2": {
+      "updatedAt": "2026-12-25T17:49:12.360Z",
+      "version": "3330817dd1e9f3ed",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade": {
+      "updatedAt": "2026-12-25T17:35:48.628Z",
+      "version": "b0a1b4c805ded5c5",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade.lod1": {
+      "updatedAt": "2026-12-25T17:36:28.568Z",
+      "version": "09fd7a64227cd371",
+      "dateSource": "asset-update"
+    },
+    "montessori-lyceum-hobbemakade.lod2": {
+      "updatedAt": "2026-12-25T17:34:46.628Z",
+      "version": "2080ba2be547eca6",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-437": {
+      "updatedAt": "2026-12-25T17:34:12.092Z",
+      "version": "f1e9793481d1c05e",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-437.lod1": {
+      "updatedAt": "2026-12-25T17:34:40.680Z",
+      "version": "a6c634518498f9b6",
+      "dateSource": "asset-update"
+    },
+    "nieuwendammerdijk-437.lod2": {
+      "updatedAt": "2026-12-25T17:34:44.312Z",
+      "version": "f8f8989ff3b68d72",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod1": {
+      "updatedAt": "2026-12-25T17:34:40.044Z",
+      "version": "17b1f02fb717d929",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-205": {
+      "updatedAt": "2026-12-25T16:38:56.380Z",
+      "version": "1419e3d218e2fed3",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-205.lod2": {
+      "updatedAt": "2026-12-25T16:48:24.528Z",
+      "version": "6c81a3b3763024ca",
       "dateSource": "asset-update"
     }
   }

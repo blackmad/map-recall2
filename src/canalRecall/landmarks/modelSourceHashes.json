@@ -1076,7 +1076,7 @@
     "parnassusweg-220": "62baa013b16bfa004fbde7d1e2901120f0ef20a1a04bc4ae553ef67239eb2090",
     "passage-central": "862dd6565bfc39918484d0a2d9b9b6e8e20d2c83a6436606617598697a14792d",
     "pathe-city": "1642caa7b8338e442d44ea8ed7b6b768520d7c5cead3d6086226e35958b77123",
-    "pathe-de-munt": "86598ba1e03b7a4cfb7b4693889612555030ef792e6ec27405f03a12a14f978b",
+    "pathe-de-munt": "ccd82b3aca22cba976f99e0430d8823f09d566616f4e354ee05ff4d9a06f4446",
     "pentagon": "689ac5d8050122236703b89ebae66c031e6902c64e7dd1ba0bbc8660ad95f776",
     "perdu": "98910980d7d288e61b20aafccb6fccc7df21e54687e34ea8043ebd6cf77b03c3",
     "peters-amstelveenseweg": "47ca16a856d8d3637f632ee3e781fc9eed8658745c0b2ebc91282fcdfb76d198",
@@ -1563,6 +1563,11 @@
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
     "gunters-meuser": "4b78927c4f969be4f9eae9eff66350a0cd248b099f890fd24268fcd473210644",
-    "kloveniersburgwal-105-115": "112d643d0a2eeca99e877932bf25e5659017610199c1c813d3323e77696be157"
+    "kloveniersburgwal-105-115": "112d643d0a2eeca99e877932bf25e5659017610199c1c813d3323e77696be157",
+    "augustinuskerk-nieuwendam": "55a19ed106d4e978c59f9de9d5f39d699271a1f7d6f2aea661f5d03e6250539f",
+    "metis-montessori-mauritskade": "89573560f3644b39ccfc69aabc833e8529ea9fae915be977ad2e82d1c37c18a0",
+    "montessori-lyceum-hobbemakade": "9d8470dd193df82a63771619910a771d8fb6615cc98cbc42fb71283b39e80eb2",
+    "nieuwendammerdijk-437": "bfa9383ff4ae7a15f8eba8f9ea8627bd8f83ba79e6942fae66eee51e5ef25c90",
+    "waterlooplein-205": "91ecd4b0f8d8daa22096b6b031f47db21f722a6059c7bd9aa36d196e763e8198"
   }
 }

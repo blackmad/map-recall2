@@ -20330,5 +20330,69 @@
       "triangles": 600,
       "cap": 600
     }
+  },
+  "pathe-de-munt": {
+    "sourceHash": "e7bde303cd31c3cf",
+    "buildVersion": 2,
+    "bytes": 48852,
+    "triangles": 953
+  },
+  "waterlooplein-205": {
+    "lod2": {
+      "sourceHash": "1419e3d218e2fed3",
+      "buildVersion": 6,
+      "bytes": 16256,
+      "triangles": 701
+    }
+  },
+  "augustinuskerk-nieuwendam": {
+    "sourceHash": "bdd4454f7efb5cb6",
+    "buildVersion": 2,
+    "bytes": 66664,
+    "triangles": 3060,
+    "lod2": {
+      "sourceHash": "bdd4454f7efb5cb6",
+      "buildVersion": 6,
+      "bytes": 51384,
+      "triangles": 2621
+    }
+  },
+  "nieuwendammerdijk-437": {
+    "sourceHash": "f1e9793481d1c05e",
+    "buildVersion": 2,
+    "bytes": 40540,
+    "triangles": 1592,
+    "lod2": {
+      "sourceHash": "f1e9793481d1c05e",
+      "buildVersion": 6,
+      "bytes": 20240,
+      "triangles": 812
+    }
+  },
+  "montessori-lyceum-hobbemakade": {
+    "sourceHash": "b0a1b4c805ded5c5",
+    "buildVersion": 3,
+    "bytes": 175480,
+    "triangles": 11025,
+    "far": true,
+    "lod2": {
+      "sourceHash": "b0a1b4c805ded5c5",
+      "buildVersion": 6,
+      "bytes": 30316,
+      "triangles": 1494
+    }
+  },
+  "metis-montessori-mauritskade": {
+    "sourceHash": "8ec53b2c4896389a",
+    "buildVersion": 3,
+    "bytes": 141240,
+    "triangles": 7778,
+    "far": true,
+    "lod2": {
+      "sourceHash": "8ec53b2c4896389a",
+      "buildVersion": 6,
+      "bytes": 33712,
+      "triangles": 1499
+    }
   }
 }
