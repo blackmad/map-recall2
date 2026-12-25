@@ -71,6 +71,8 @@ export function pickOnTie(a: Tri, b: Tri, materials: ResolverMaterial[], patchAr
   const A = materials[a.m], B = materials[b.m];
   if (!!A.seeThrough !== !!B.seeThrough) return A.seeThrough ? b : a;
   if (!!A.opening !== !!B.opening) return A.opening ? a : b;
+  // The end of a roof slab in the plane of the wall below it: the wall runs on, whatever the size of the two.
+  if (Math.abs(a.n[1]) < 0.3 && Math.abs(ahead) < order.clear / 3) { const p = order.upright(a.m), q = order.upright(b.m); if (p < 0.35 && q > 0.5) return b; if (q < 0.35 && p > 0.5) return a; }
   const x = patchArea[a.patch], y = patchArea[b.patch];
   if (Math.abs(x - y) > 0.02 * Math.max(x, y)) return x < y ? a : b;
   return (A.name !== B.name ? A.name < B.name : a.m !== b.m ? a.m < b.m : a.i < b.i) ? a : b;
@@ -164,14 +166,22 @@ export function roundingStep(positions: ArrayLike<number>): number {
 export class PatchOrder {
   private sums = new Map<string, {area: number; height: number}>();
   readonly clear: number;
+  private stands = new Map<number, {all: number; upright: number}>();
   constructor(tris: Tri[], cells: PlaneCells, positions: ArrayLike<number>, reach: number, cosTol: number, skip: (a: number, b: number) => boolean) {
     this.clear = Math.max(0.0008, roundingStep(positions));
+    for (const t of tris) {
+      const x = this.stands.get(t.m) ?? {all: 0, upright: 0};
+      x.all += t.area; if (Math.abs(t.n[1]) < 0.3) x.upright += t.area;
+      this.stands.set(t.m, x);
+    }
     cells.overlaps(reach, cosTol, skip, (q, r, lo, hi) => {
       const Q = tris[q], R = tris[r], flip = Q.patch > R.patch, key = flip ? `${R.patch}|${Q.patch}` : `${Q.patch}|${R.patch}`, area = Math.min(Q.area, R.area), height = ((lo + hi) / 2) * (flip ? -1 : 1);
       const sum = this.sums.get(key);
       if (sum) { sum.area += area; sum.height += area * height; } else this.sums.set(key, {area, height: area * height});
     });
   }
+  /** The share of a material's surface that stands upright: near 1 for a wall, low for a roof covering. */
+  upright(m: number): number { const x = this.stands.get(m); return x && x.all ? x.upright / x.all : 1; }
   mean(a: Tri, b: Tri): number {
     const sum = this.sums.get(a.patch > b.patch ? `${b.patch}|${a.patch}` : `${a.patch}|${b.patch}`);
     return sum ? (sum.height / sum.area) * (a.patch > b.patch ? -1 : 1) : 0;

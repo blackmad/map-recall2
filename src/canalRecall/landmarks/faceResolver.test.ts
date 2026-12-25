@@ -108,3 +108,12 @@ test('a letter a rounding step in front of its board stays, also where its patch
   near(areas(s, resolveFaces(s))[1], 2, 1e-6);
   assert.ok(areas(flat, resolveFaces(flat))[1] < 1.2, 'on one plane the smaller patch wins');
 });
+
+test('the end of a roof slab in the plane of a wall gives way to the wall, though it is the smaller face', () => {
+  const s = soupOf({mat: 0, at: [0, 0, 10, 8], z: 0}, {mat: 1, at: [0, 5, 10, 8], z: 0}) as ResolverSoup & {positions: number[]; indices: number[]; triMaterial: number[]}, b = s.positions.length / 3;
+  s.positions.push(0, 8, 0, 10, 8, 0, 10, 9, -10, 0, 9, -10); // the roof itself: most of its material lies flat
+  s.indices.push(b, b + 1, b + 2, b, b + 2, b + 3); s.triMaterial.push(1, 1);
+  const r = resolveFaces(s), left = remaining(s, r);
+  assert.ok(covers(left[0], 5, 6.5), 'the wall is whole');
+  assert.ok(!covers(left[1].filter(t => t.every(p => Math.abs(p[2]) < 1e-6)), 5, 6.5), 'no roof slate shows on it');
+});
