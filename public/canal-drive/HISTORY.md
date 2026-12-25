@@ -31,6 +31,8 @@ Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, 
   main the same week (`zeeburgerdijk-zuid-west`/`-oost`, which also hold the schools, `sarphati-dubbelgevel`, `sarphati-grachtenpand`). Beside the
   photo they are as close or closer, so the rows here are gone. On Zeeburgerdijk 27-49 the measured rows are closer (slate roofs, the twin gable, live
   shops): `zeeburgerdijk-1914-west`/`-midden`/`-oost` are held. The four models that stay stood 0.8 to 1.4 m deep in the pavement; they have a lift now.
+- **White plaster is a wall (2026-12-25):** the white bays and set-back stair houses of Beethovenstraat 11-119 were drawn in the paint of the trim, so
+  `check:window-stickers` took the brick behind them for the wall and their windows for stickers. They are `stucco` now.
 - **Two corners left out (2026-12-25):** De Clercqstraat 49-51 and Weteringschans 113 were also built on main as `bilderdijkstraat-37` and
   `weteringschans-113`, with their own shops. The rows now stop beside them.
 

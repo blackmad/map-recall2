@@ -14,7 +14,7 @@ import {all, at, course, loose, piers, storeys, stripes, type Line, type Piece} 
 import {attic, bay, boxDormer, canted, checks, cornerBody, doorArch, ears, french, gutter, hipped, loggias, overhang, panel, pointed, portico, rounds, stairBars, triangles, type Light} from './amsterdam-1930-row';
 
 const STREET = 'Beethovenstraat', FLAT: Front['heads'] = ['flat', 'flat', 'flat', 'flat', 'flat', 'flat', 'flat', 'flat'];
-const BROWN: Look = {...BRICK, arch: 'brick'}, WHITE: Look = {...BRICK, wall: TRIM, arch: TRIM};
+const BROWN: Look = {...BRICK, arch: 'brick'}, WHITE: Look = {...BRICK, wall: 'sandstone', arch: 'sandstone'}; // white plaster: a wall of its own, not the paint of the trim
 const on = (floors: number[], bays: Bay[]): Bay[] => bays.map(c => ({...c, floors}));
 const tiles = (e: number, roof: number, lean: number): Slope => ({eaves: e, roof, lean});
 
@@ -174,7 +174,7 @@ export function buildBeethoven3Row(_w: number, _d: number, b: BuildingTools) {
 /* Nos. 11-13 (1928): black-brown brick, white bays. */
 export function buildBeethoven11(_w: number, _d: number, b: BuildingTools) {
   const S = storeys([6.2, 9.25, 12.35, 15.3], [7.9, 10.95, 14.0, 16.3]), k: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, tri = (t: number): Bay[] => on([0, 1, 2], [-1, 0, 1].map((j): Bay => ({t: t + j * 0.76, w: 0.74})));
-  const lit: Piece[] = [0, 1, 2].flatMap(i => [bay(b, WHITE, canted(6.0, 2.7, 0.55, 0.45), [[S[i].sill, S[i].head]], S[i].sill - 0.2, S[i].head + 0.25, {lid: 0.12})]), side: Piece[] = [0, 1, 2].map(i => bay(b, WHITE, canted(1.75, 2.3, 0.5, 0.4), [[S[i].sill, S[i].head]], S[i].sill - 0.2, S[i].head + 0.25, {lid: 0.12}));
+  const lit: Piece[] = [0, 1, 2].flatMap(i => [bay(b, WHITE, canted(6.0, 2.7, 0.55, 0.45), [[S[i].sill, S[i].head]], S[i].sill - 0.35, S[i].head + 0.38, {lid: 0.14})]), side: Piece[] = [0, 1, 2].map(i => bay(b, WHITE, canted(1.75, 2.3, 0.5, 0.4), [[S[i].sill, S[i].head]], S[i].sill - 0.35, S[i].head + 0.38, {lid: 0.14}));
   loose(b, STREET, [[[-2.37, -9.89], [-6.93, -3.32]], [[-6.93, -3.32], [-8.94, -0.42]]], [
     {k, S, e: 18.0, slope: tiles(18.0, 20.3, 2.2), foot: 4.2, heads: FLAT, deep: 9, bays: [...tri(2.2), ...on([3], [{t: 1.3, w: 0.6}, {t: 3.0, w: 0.6}, {t: 5.2, w: 0.5}, {t: 6.9, w: 0.5}])], more: all(...lit, piers([1.3, 1.75, 2.2, 2.65, 3.1], 4.5, 5.2, 0.18, 0.1, STONE), course([17.8], BAND, 0.2, 0.12)), g: {paint: [[0, 5]], col: STONE, shops: [shop(0.7, 4.2, 'dark', 0.6, 2.9, 0.6)], doors: doors(5.9, 1, 'dark', 1.2)}},
     {k, S, e: 15.6, slope: tiles(15.6, 17.6, 1.8), foot: 4.2, heads: FLAT, deep: 9, bays: [], more: all(...side, boxDormer(15.6, 17.6, 1.8, 2.2, 2.0, 3, 16.0, 17.1)), g: {shops: [shop(0.5, 3.0, 'dark', 0.6, 3.2, 0.4)]}},
@@ -183,7 +183,7 @@ export function buildBeethoven11(_w: number, _d: number, b: BuildingTools) {
 
 /* Nos. 23-27 (1929), a street corner. */
 export function buildBeethoven23(_w: number, _d: number, b: BuildingTools) {
-  const S = storeys([7.0, 10.0, 12.9], [8.4, 11.4, 14.3]), k: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, E = 15.6, slope = tiles(E, 17.8, 2.0), lit = (t: number): Piece => all(...S.map(f => bay(b, WHITE, canted(t, 2.2, 0.45, 0.4), [[f.sill, f.head]], f.sill - 0.2, f.head + 0.25, {lid: 0.12}))), two = (t: number): Bay[] => [{t: t - 0.42, w: 0.8}, {t: t + 0.42, w: 0.8}];
+  const S = storeys([7.0, 10.0, 12.9], [8.4, 11.4, 14.3]), k: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, E = 15.6, slope = tiles(E, 17.8, 2.0), lit = (t: number): Piece => all(...S.map(f => bay(b, WHITE, canted(t, 2.2, 0.45, 0.25), [[f.sill, f.head]], f.sill - 0.35, f.head + 0.38, {lid: 0.14}))), two = (t: number): Bay[] => [{t: t - 0.42, w: 0.8}, {t: t + 0.42, w: 0.8}];
   cornerBody(b, [[-0.80, -8.90], [-4.20, -4.00], [-7.15, 0.85], [-2.62, 4.19]], 5.5, slope, k);
   loose(b, STREET, [[[-0.80, -8.90], [-4.20, -4.00]], [[-4.20, -4.00], [-7.15, 0.85]], [[-7.15, 0.85], [-2.62, 4.19]]], [
     {k, S, e: E, slope, foot: 5.2, heads: FLAT, bare: true, bays: [{t: 5.35, w: 0.8, grid: true}], more: lit(1.55), g: {shops: [shop(0.5, 4.3, 'dark', 1.0, 3.6, 0.8)]}},
