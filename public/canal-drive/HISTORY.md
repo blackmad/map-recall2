@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The man with the violin case (2026-12-25)
+
+- **Why:** David's ride note bcabc93e, "can we model the man met viooolkist here?". The statue on the Tweede Marnixplantsoen had a name in the ride and nothing to see.
+- `scripts/landmarks/man-with-violin-case-builder.ts`: the running man in blue bronze, coat, hat and violin case, 1.42 m tall, from a public domain photo on Commons and six city panoramas (their bearings meet within 7 cm). 1,696 triangles.
+- The surveyed ground is smoothed across the low wall, so the figure sank behind it: `SET` in `scripts/own-ground/stage-model-bases.ts` lifts it 0.73 m, to the lawn's level.
+- The model carries the map's exact name, "Man met vioolkist". With any other words the name shows twice.
+- Two other notes of the same batch needed nothing new. ab794b31 (Rozengracht): Boom Chicago and Rozengracht 133 have their own models. 45d54b67 (Haarlemmer Houttuinen arches): compared with the 2025 street photos again, and the arches, doors and gold figures match since 22 December.
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.
