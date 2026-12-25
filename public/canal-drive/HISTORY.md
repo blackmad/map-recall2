@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Shops hidden by custom models (2026-12-25)
+
+David's notes on Mister B, Soundgarden and the Haarlemmerplein: a model that replaces a generated building takes its shop
+front with it, and the live shop layer draws only where the model has a retail bay. 655 shop pands on record were hidden that
+way (530 in hand-made models, 99 per-house, 26 block faces; the P.C. Hooftstraat baked-room faces are left out on purpose).
+`check:hidden-shops` counts them and may only fall (`src/canalRecall/retailBays/hiddenShops.ts`). David said yes to cutting
+them all (2026-12-25), with a plan first for hand-made landmarks (museum cafés stay behind their own entrance; famous interiors
+get their own room). First step: 39 per-house models that the house-bays lane had converted to retail slots but never
+reinstalled; reinstalled and published. 655 -> 616.
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

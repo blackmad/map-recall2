@@ -2,6 +2,16 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "39 hidden shops open again",
+      "text": "Where a house was modelled by hand, its shop front could vanish behind dark windows, like Six and Sons and Gems by Shy on the Haarlemmerdijk. 39 of these houses now show their shops again, with sign, window and room. The rest follow.",
+      "where": [4.888290, 52.381990],
+      "images": [
+        { "src": "whats-new/2026-12-25-hidden-shops-before.jpg", "alt": "Two Haarlemmerdijk houses with dark, empty ground-floor windows", "caption": "Haarlemmerdijk 31-33 — Before" },
+        { "src": "whats-new/2026-12-25-hidden-shops-after.jpg", "alt": "The same houses with lettered, lit shop fronts", "caption": "Haarlemmerdijk 31-33 — After" }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
