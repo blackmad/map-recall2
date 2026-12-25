@@ -523,8 +523,8 @@ export class GroundSurface {
       const g = ground(profile.x[i], profile.y[i]);
       z[i] = g + w * (GroundSurface.deckZ(profile, ends, s) - g);
     }
-    // A measured piece's held end is on the deck itself, line included (onHeldEnd): no ease at all.
-    for (const i of [0, 1] as const) if (profile.heldEnds?.[i]) ease[i] = 0;
+    // Where two measured pieces meet, the end is on the deck itself, line included (onHeldEnd): no ease at all.
+    for (const i of [0, 1] as const) if (profile.heldEnds?.[i] && profile.joinedEnds?.[i]) ease[i] = 0;
     const deck: DeckSurface = { profile, z, ends, span, ease, ...(this.bisectStations ? { bisect: true as const } : {}) };
     if (profile.ramped) deck.foot = GroundSurface.rampFoot(deck, ground);
     this.decks.push(deck);
@@ -645,9 +645,9 @@ export class GroundSurface {
   }
 
   /**
-   * Is a point whose station is a held end's (DeckProfile.heldEnds) still on the piece? Up to the line across the end, the
-   * line included, and beside the centreline a little past it: two pieces that meet at a bend leave a wedge between their
-   * lines on its outside. Without this a point on the line of a joint lay on neither piece and fell to the ground.
+   * Is a point whose station is a joined end's (DeckProfile.joinedEnds) still on the piece? Up to the line across the end, the
+   * line included, and beside the centreline a little past it: at a bend the two pieces leave a wedge between their lines on
+   * its outside. An end that meets no other piece gives its line to the ground: street polygons have corners on it. Without this a point on the line of a joint lay on neither piece and fell to the ground.
    */
   private static onHeldEnd(p: DeckProfile, end: 0 | 1, x: number, y: number): boolean {
     const n = p.x.length, i = end ? n - 1 : 0, j = end ? n - 2 : 1, dx = p.x[i] - p.x[j], dy = p.y[i] - p.y[j], l = Math.hypot(dx, dy) || 1;
@@ -709,7 +709,7 @@ export class GroundSurface {
       halfWidth = Math.max(halfWidth, lerp(left ? edges.left : edges.right));
     }
     // Only the deck span lifts the surface; the approaches are relief.
-    const off = (s <= deck.span[0] && !(p.heldEnds?.[0] && GroundSurface.onHeldEnd(p, 0, x, y))) || (s >= deck.span[1] && !(p.heldEnds?.[1] && GroundSurface.onHeldEnd(p, 1, x, y)));
+    const off = (s <= deck.span[0] && !(p.heldEnds?.[0] && p.joinedEnds?.[0] && GroundSurface.onHeldEnd(p, 0, x, y))) || (s >= deck.span[1] && !(p.heldEnds?.[1] && p.joinedEnds?.[1] && GroundSurface.onHeldEnd(p, 1, x, y)));
     return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z), halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0 };
   }
 

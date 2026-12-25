@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import type { DeckProfile } from '../../src/canalRecall/elevation/bridgeDeck.ts';
 import { STACK_DECKS, type StackDeckFile } from '../../src/canalRecall/ownGround/stackDecks.ts';
 
 type Vec2 = [number, number];
@@ -29,11 +30,24 @@ const SIDE_M = 15, ACROSS_M = 0.5, NEAR_M = 1.5, STEP_M = 0.1, FAR_M = 3;
 /** The deck stands clear of the ground, and a drop off it, metres. */
 const CLEAR_M = 1.5, DROP_M = 0.5;
 
+/** How far the deck reaches to the left and right of the centreline where two pieces meet: as far as both do. Their measured widths step by
+ *  half a metre along the road, so a line just outside it can lie on the deck 3 m on: that is the deck's edge, not a joint. */
+export function reachAt(j: Joint, decks: readonly { profile: DeckProfile }[]): { left: number; right: number } {
+  const reach = { left: SIDE_M, right: SIDE_M };
+  for (const [id, last] of [[j.a, true], [j.b, false]] as const) {
+    const p = decks.find(d => d.profile.id === `OSM${id}`)?.profile; if (!p) continue;
+    const i = last ? p.x.length - 1 : 0;
+    for (const side of ['left', 'right'] as const) reach[side] = Math.min(reach[side], Math.max(p.halfWidth[i], (p.rideEdges ?? p.edges)?.[side][i] ?? 0));
+  }
+  return reach;
+}
+
 /** How wide, metres across the road, the level drops off the deck at a joint, and how deep. Lines on which the deck does not run on past both sides say nothing. */
-export function dropAt(j: Joint, height: (x: number, y: number) => number, ground: (x: number, y: number) => number): { wide: number; deep: number } {
+export function dropAt(j: Joint, height: (x: number, y: number) => number, ground: (x: number, y: number) => number, reach = { left: SIDE_M, right: SIDE_M }): { wide: number; deep: number } {
   const at = (t: number, o: number): [number, number] => [j.at[0] + j.along[0] * t - j.along[1] * o, j.at[1] + j.along[1] * t + j.along[0] * o];
   let wide = 0, deep = 0;
   for (let o = -SIDE_M; o <= SIDE_M; o += ACROSS_M) {
+    if (-o > reach.right || o > reach.left) continue;
     const deck = Math.min(...[-FAR_M, FAR_M].map(t => height(...at(t, o)))), floor = Math.max(...[-FAR_M, 0, FAR_M].map(t => ground(...at(t, o))));
     if (deck - floor < CLEAR_M) continue;
     const steps = Math.round(NEAR_M / STEP_M); let low = Infinity;
@@ -52,7 +66,7 @@ async function main(): Promise<void> {
   for (const [key, joints] of [...cells].sort(([a], [b]) => (a < b ? -1 : 1))) {
     await store.cellInput(key, 0);
     for (const j of joints) {
-      const { wide, deep } = dropAt(j, store.surface.height, store.surface.relief), [lng, lat] = fromLocal(...j.at); seen++;
+      const { wide, deep } = dropAt(j, store.surface.height, store.surface.relief, reachAt(j, store.surface.decks)), [lng, lat] = fromLocal(...j.at); seen++;
       if (wide > 0) { bad++; console.log(`FAIL ${j.a} / ${j.b} (${key}): the level drops ${deep.toFixed(1)} m over ${wide} m of width at ${lat.toFixed(6)},${lng.toFixed(6)}`); }
     }
     const r = store.cellRect(key); store.forgetCells(new Set(GroundStore.neighbours(key))); store.evictRelief((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 2500);
