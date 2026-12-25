@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The live site's caching rules and /progress are back
+
+- **The fault:** cache lifetimes and page routing stood in `firebase.json`. On 13 December the old Firebase host became a plain redirect and they went with it, while the
+  Cloudflare build still read them from there. Since then the browser asked the host again for every file on every visit, scripts named after their own content included, and
+  rideamsterdam.nl/progress answered 404. Nothing checked what the build writes.
+- They stand in `scripts/hosting/pages-rules.json` now. Scripts and styles named after their content are kept for a year; models, map data and shop goods for ten minutes, so a landing still
+  shows within ten minutes. `build-pages-site.test.ts` (in `test:stamps`) reads the written rules back, and holds them under the 100 the host accepts (it drops the rest silently).
+
 ## 2026-12-25: Shaders prepared ahead are the ones the frame draws with; what a frame costs is checked before a landing
 
 - **The fault:** three.js keys a program by the renderer's tone mapping. The Bright light (22 December) switches its curve on only while the main pass draws, so
