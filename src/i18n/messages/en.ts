@@ -52,8 +52,6 @@ export const en = {
   'setup.freeRideLandmarkQuiz': 'Quiz me on landmarks',
   'setup.freeRideLandmarkQuizHint': 'A modelled building in view, four names, one right',
   'freeRide.badge': 'Free ride',
-  'freeRide.exit': 'Exit',
-  'freeRide.exitLabel': 'Leave free ride and go back to setup',
   'freeRide.wayCyclePath': 'Cycle path',
   'freeRide.wayFootbridge': 'Footbridge',
   'freeRide.wayPath': 'Path',

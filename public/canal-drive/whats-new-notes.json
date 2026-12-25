@@ -3,6 +3,95 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Windows sit in the wall at Momo and 104 more landmarks",
+      "text": "Many landmark windows were stuck on the outside of the wall and looked painted on. At Momo on the Stadhouderskade and 104 other buildings they now stand back in a real opening. Momo's corner was redrawn from street photos too, with its low windows, sloped awnings and small balconies.",
+      "where": [
+        4.88254,
+        52.36155
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-momo-windows-before.jpg",
+          "alt": "Momo's corner with tall flat panes on the brick",
+          "caption": "Momo, Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.57,
+              0,
+              0.16,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-momo-windows-after.jpg",
+          "alt": "The same corner with framed windows set into the brick, black awnings and balconies",
+          "caption": "Momo, Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Every tree at its real size",
+      "text": "More than 220,000 trees now have the height and spread that a laser survey of the city measured for them, so old lanes close overhead and young trees are small. Palms, trained rows and the trees of the allotments have leafy crowns of their own too.",
+      "where": [
+        4.859067,
+        52.355178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-vondelpark-before.jpg",
+          "alt": "A park lane between narrow trees with open sky above",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-vondelpark-after.jpg",
+          "alt": "The same lane under broad crowns that meet overhead",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-weesperplein-before.jpg",
+          "alt": "A row of full-grown trees close together beside a street",
+          "caption": "Weesperplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-tree-sizes-weesperplein-after.jpg",
+          "alt": "The same row as small young trees under the tall elms",
+          "caption": "Weesperplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Flat paving under the Hoogoorddreef",
+      "text": "Beside the red cycle path under the Hoogoorddreef in Zuidoost a bumpy bank of paving stood against the path. The pavement now runs flat to the wall, as in the street. Four other stretches under wide bridges had the same fault and are repaired too.",
+      "where": [
+        4.94833,
+        52.3109
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-before.jpg",
+          "alt": "A bumpy slope of paving stones between the path and the wall",
+          "caption": "Under the Hoogoorddreef — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.4,
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-after.jpg",
+          "alt": "Flat paving from the red cycle path to the wall",
+          "caption": "Under the Hoogoorddreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The older shop interiors are back for now",
       "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
       "where": [
@@ -27,6 +116,491 @@
           "src": "whats-new/2026-12-25-older-interiors-bikes-after.jpg",
           "alt": "A bike shop with a dim, brown interior and a black door",
           "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Windows you can look at",
+      "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
+      "where": [
+        4.862055,
+        52.364029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-clear-windows-before.jpg",
+          "alt": "A street of brick houses with foggy grey windows in thin cream frames",
+          "caption": "An ordinary street in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.4,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-24-clear-windows-after.jpg",
+          "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
+          "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Buildings stand on the street with softer edges",
+      "text": "Walls met the paving in one hard line. There is now a soft shade where they meet, a little light on corners that stick out, and a darker brick foot on 940 buildings without a base of their own. Phones get the foot only.",
+      "where": [
+        4.8925,
+        52.37392
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0,
+              0.6,
+              0.6,
+              0.24
+            ]
+          },
+          "src": "whats-new/2026-12-24-softer-edges-before.jpg",
+          "alt": "The brick annexe of the Nieuwe Kerk on the Eggertstraat ending in a bare line on the paving",
+          "caption": "Eggertstraat, Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-softer-edges-after.jpg",
+          "alt": "The same wall with a darker brick foot and shade in its corners",
+          "caption": "Eggertstraat, After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Street signs like the real ones",
+      "text": "The blue signs with street names now look like the ones on Amsterdam's walls: a plain deep blue plate without a white line, open capitals, the neighbourhood small at the lower right. A long name such as Nieuwe Keizersgracht takes two lines.",
+      "where": [
+        4.90515,
+        52.36455
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-street-signs-before.jpg",
+          "alt": "The sign of the Nieuwe Keizersgracht on a computer and a phone: bright blue, heavy narrow letters, a white line round it",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-street-signs-after.jpg",
+          "alt": "The same sign in deep blue, in open capitals on two lines, with Weesperbuurt small at the lower right",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Windows that belong to their house",
+      "text": "Homes from 1985 to 2004 that were built as one complex now look like one complex: the same brick, the same wide windows, and floors that line up over the passage. Windows cut in half where two houses meet are gone too: 2,878 houses had one, and 86 are left. Schools and cinemas drawn without a photo got white windows with crossbars in place of dark slabs, and shopfronts now run to the corner of their house instead of leaving a slice of window beside them.",
+      "where": [
+        4.88368,
+        52.42267
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-before.jpg",
+          "alt": "A complex drawn as a dozen different red-brick houses with mismatched windows",
+          "caption": "Potvisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-after.jpg",
+          "alt": "The same complex in yellow and dark brown brick with matching wide windows on level floors",
+          "caption": "Potvisstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-before.jpg",
+          "alt": "A school with large bare dark slabs for windows",
+          "caption": "Ruysdaelkade — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.27,
+              0.85
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-after.jpg",
+          "alt": "The same school with narrower white windows with crossbars",
+          "caption": "Ruysdaelkade — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-before.jpg",
+          "alt": "A sliver of a house window beside the front of Brut de Mer",
+          "caption": "Marie Heinekenplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.1,
+              0.25,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-after.jpg",
+          "alt": "The front of Brut de Mer runs to the corner of its house",
+          "caption": "Marie Heinekenplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Garages and storage under post-war flats",
+      "text": "Many flats from the fifties and sixties have no homes on the ground floor. About 5,600 of them now have garage doors, storage doors or small high windows there instead of living-room windows, about as often as in street photos.",
+      "where": [
+        4.957024,
+        52.389646
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-garages-before.jpg",
+          "alt": "Red-brown flats with narrow windows and flower boxes",
+          "caption": "Naardermeerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-garages-after.jpg",
+          "alt": "The same flats with two green garage doors",
+          "caption": "Naardermeerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Post-war flats look like post-war flats",
+      "text": "Flats and houses built between 1945 and 1984 had tall, narrow windows like a canal house. About 68,000 of them now have the wide, low windows you see on the street, divided into a large and a small pane. Many flats also have stacks of balconies, pale floor bands or coloured panels under the windows, about as often as in street photos.",
+      "where": [
+        4.8194,
+        52.3834
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-before.jpg",
+          "alt": "Brown brick flats with tall narrow windows and flower boxes",
+          "caption": "Burgemeester De Vlugtlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-vlugtlaan-after.jpg",
+          "alt": "The same flats with wide divided windows, balconies and small high windows on the ground floor",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-before.jpg",
+          "alt": "Brick flats with narrow upright windows",
+          "caption": "Nieuwersluishof — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-nieuwersluishof-after.jpg",
+          "alt": "The same flats with square windows and a stack of balconies",
+          "caption": "Nieuwersluishof — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Free ride tells you things",
+      "text": "Ride past a church, a museum or another known place in free ride and its card opens by itself, with a fact and a photo. Turn into a street and you read where its name comes from. Nothing is asked. On a phone the card is a small strip; tap it for the whole story. On every ride, a card now makes way for the next one, or closes once you have ridden well away from it.",
+      "where": [
+        4.884,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-before.jpg",
+          "alt": "Free ride on the Prinsengracht by the Westerkerk, without a card, on a computer and a phone",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-after.jpg",
+          "alt": "The same spot with the Westerkerk card open: a photo and three facts on a computer, a two-line strip on a phone",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A clear view in free ride",
+      "text": "The \"Free ride\" badge and the Exit button are gone. To stop, press P and choose Route setup; on a phone, tap the map, then the gear. A street with the same name as its neighbourhood, such as Narva-eiland, is named once on the sign. In a narrow window a long name gets smaller letters, so the sign no longer breaks it in the middle of a word.",
+      "where": [
+        4.8814,
+        52.39315
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-before.jpg",
+          "alt": "The top corners of the screen at Narva-eiland, on a computer and a phone: the sign says the name twice, with a Free ride badge and an Exit button",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-after.jpg",
+          "alt": "The same corners with one name on the sign and no badge or button",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Two shop blocks on the Bos en Lommerweg",
+      "text": "Two long blocks from 1956 on the Bos en Lommerweg now have their real buildings: shops in dark brick, wide strips of windows above them, small balconies and yellow stairs at the back, and an open passage between the shops and the health centre.",
+      "where": [
+        4.84153,
+        52.37795
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-lommerweg-east-before.jpg",
+          "alt": "A plain brown brick block",
+          "caption": "The east end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-east-after.jpg",
+          "alt": "Black balconies over a white street floor with orange strips",
+          "caption": "The east end — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-passage-before.jpg",
+          "alt": "A brown brick wall with house doors",
+          "caption": "By the passage — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.14,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-passage-after.jpg",
+          "alt": "An open passage under glazed floors, a chemist beside it",
+          "caption": "By the passage — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-west-before.jpg",
+          "alt": "Brown brick with a red shopfront",
+          "caption": "The west end — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-west-after.jpg",
+          "alt": "Wide windows over dark brick shops",
+          "caption": "The west end — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-back-before.jpg",
+          "alt": "Shop windows on a brown brick wall",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-lommerweg-back-after.jpg",
+          "alt": "White shop backs with yellow stairs and small balconies",
+          "caption": "The back — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The HEMA on the Ferdinand Bolstraat",
+      "text": "The HEMA on the corner of the Eerste Jan van der Heijdenstraat has its real building from 1938: grey brick, white panels, windows that turn the corner and a white canopy that curves round it, with the red letters above.",
+      "where": [
+        4.89114,
+        52.35369
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-corner-before.jpg",
+          "alt": "A plain brick corner",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-corner-after.jpg",
+          "alt": "Grey brick, a curved white canopy and red HEMA letters",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-street-before.jpg",
+          "alt": "A plain brick front",
+          "caption": "Ferdinand Bolstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-street-after.jpg",
+          "alt": "White panels between bands of grey brick over the shop windows",
+          "caption": "Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-side-before.jpg",
+          "alt": "A plain brick side",
+          "caption": "Eerste Jan van der Heijdenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hema-bolstraat-side-after.jpg",
+          "alt": "The canopy and the shop windows going on into the side street",
+          "caption": "Eerste Jan van der Heijdenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Shops with room to breathe",
+      "text": "Shops are less crowded: dentists are nearly empty, and a jeweller shows one bust instead of a row of them. Guitar shops, piano shops, cannabis coffeeshops and phone companies have interiors of their own. A shop that shares its building with others now stops at its own width, which covers 535 shops. Awnings are slimmer, and Hotel V has a lobby behind its windows.",
+      "where": [
+        4.89800053,
+        52.35913057
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-guitar-before.jpg",
+          "alt": "A guitar shop filled with shelves of small goods",
+          "caption": "Fern's Guitars, Weteringstraat — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.24,
+              0.31,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-guitar-after.jpg",
+          "alt": "The same shop with guitars on the wall and on stands",
+          "caption": "Fern's Guitars, Weteringstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-dentist-before.jpg",
+          "alt": "A dentist with bookcases round the room",
+          "caption": "Dentist, Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.38,
+              0.31,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-dentist-after.jpg",
+          "alt": "The same dentist, white and nearly empty",
+          "caption": "Dentist, Stadhouderskade — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-jeweller-before.jpg",
+          "alt": "A jeweller with a row of busts in the window",
+          "caption": "Zazare — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.15,
+              0.43,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-jeweller-after.jpg",
+          "alt": "The same jeweller with one bust, trays and rings",
+          "caption": "Zazare — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-phones-before.jpg",
+          "alt": "A phone company with walls full of phone cases",
+          "caption": "Odido — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.33,
+              0.6,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-phones-after.jpg",
+          "alt": "The same shop with a few phones on show and a desk",
+          "caption": "Odido — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-coffeeshop-before.jpg",
+          "alt": "A coffeeshop with shelves of groceries",
+          "caption": "Club Media — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.35,
+              0.38,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-coffeeshop-after.jpg",
+          "alt": "The same coffeeshop with a counter, green leaf signs and seats",
+          "caption": "Club Media — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-awning-before.jpg",
+          "alt": "A heavy blank awning hanging low over the window",
+          "caption": "NK Thai Noodles — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0.32,
+              0.36,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-awning-after.jpg",
+          "alt": "A slim grey awning with the name on it",
+          "caption": "NK Thai Noodles — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-width-before.jpg",
+          "alt": "One restaurant front across the whole block",
+          "caption": "Akhi 'n Friends — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.1,
+              0.9,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-width-after.jpg",
+          "alt": "The restaurant at its own width, with house windows beside it",
+          "caption": "Akhi 'n Friends — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-hotel-before.jpg",
+          "alt": "Grey flat windows at the hotel",
+          "caption": "Hotel V, Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.35,
+              1,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-hotel-after.jpg",
+          "alt": "A lobby with books, lamps and a desk behind the hotel windows",
+          "caption": "Hotel V, Weteringschans — After"
         }
       ]
     },

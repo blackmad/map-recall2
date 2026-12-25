@@ -94,10 +94,10 @@ body.pg-body {
 .pg-known-col h3 span { font-variant-numeric: tabular-nums; color: var(--day-accent-ink); }
 .pg-plaques { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .pg-plaque {
-  padding: 6px 11px 5px; border-radius: 4px;
-  font: 700 15px/1.1 var(--pg-display); color: var(--enamel-ink);
-  background: linear-gradient(165deg, var(--enamel-bright) 0%, var(--enamel) 45%, var(--enamel-deep) 100%);
-  box-shadow: inset 0 0 0 2px var(--enamel), inset 0 0 0 3px rgba(255,255,255,.85), 0 1px 2px rgba(31,28,23,.2);
+  padding: 5px 10px 4px; border-radius: 5px;
+  font: 500 condensed 15px/1.1 var(--font-sign); letter-spacing: .04em; text-transform: uppercase; color: var(--enamel-ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 55%), var(--enamel);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1.5px 1px rgba(0,0,0,.3), 0 1px 2px rgba(31,28,23,.3);
 }
 .pg-foot { margin: 22px 0 0; font-size: 15px; color: var(--day-ink-muted); }
 .pg-foot strong { color: var(--day-ink); font-weight: 600; }
