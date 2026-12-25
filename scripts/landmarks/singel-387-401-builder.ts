@@ -5,13 +5,14 @@ import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, stripesBetween, windowKinds} from './canal-monument-row-kit';
 import {crest, leaf, volute} from './canal-gables';
 import {stoop} from './canal-front-kit';
-import {canalRow, photoGrid, puiPosts, type CanalHouse, type RowSource} from './canal-house';
+import {canalRow, lijst, photoGrid, puiPosts, type CanalHouse, type RowSource} from './canal-house';
 import source from './singel-387-401-footprints.json';
 
 /**
  * Singel 387 up to 401, from the Wijde Heisteeg's corner to the Spui, seen from the canal left to right, and 387's side in the alley.
  * Tops read off TMX7316010203-001975_pano_0000_001383 to 001387 (a boat, 22 January 2021, 28 to 36 m off): grid `u`. Doors, cellars and
- * 387 to 391 off the street cars right in front (2019 to 2025): grid `d`. Both set on the 3DBAG roof heights.
+ * 387 to 391 off the street cars right in front (2019 to 2025): grid `d`. Both set on the 3DBAG roof heights. 397's other front, on the Spui,
+ * off b_20250109_1300_Track05_Sphere_00236 (January 2025, 9 m off, leaf-off), laid flat on the BAG wall.
  */
 const C = {
   brown: 'brick', red: 'pink', black: 'bronze', orange: 'red', pale: 'greyBrick', grey: 'green', hard: 'concrete',
@@ -38,7 +39,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
         awning(t, F.f, 1.3, 3.55, 2.2, 0.45, 1.0, C.grey);
         slab(t, F.f, 1.8, 13.9, 1.75, 1.1, 1.2, C.orange, -1.5); faceWindow(t, F, 1.8, 14.0, 0.95, 0.75, -0.3, FD); slab(t, F.f, 1.8, 15.0, 2.05, 0.16, 1.5, C.stone, -1.6);
       }});
-    const wc: Win[] = [...cells([0.89], 1.3, [pair(4.85, 7.5), pair(8.3, 10.75)], SASH(2, 2))];
+    const wc: Win[] = [...cells([0.89], 1.3, [pair(4.85, 7.5), pair(8.3, 10.75)], SASH(2, 2, {depth: 0.14}))];
     houses.push({k: 7, tag: 'w05-228', at: line([-27.46, -27.61], [-28.2, -25.99]), wall: C.orange, pui: [4.55, C.stone], shell: null,
       wins: [...wc, at(0.89, 1.0, [0.12, 3.4], DOOR(2.5))], cornice: {...top, consoles: [0.3, 1.48]},
       extra: (t, F) => { stripesBetween(t, F, LACE, wc, C.stone); for (const y of [7.6, 10.85]) slab(t, F.f, 0.89, y, 1.6, 0.2, 0.14, C.stone, 0); longBand(t, F, 0, F.len, 4.05, 4.3, 0.24, C.stone); longBand(t, F, 0, F.len, 4.3, 4.5, 0.4, C.stone); }});
@@ -103,7 +104,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
     houses.push({k: 2, tag: 'w05-228', at: line([-15.46, -8.24], [-10.8, -2.85]), wall: C.brown, pui: [1.35, C.hard],
       wins: [...cells(cols, 1.5, [u.p(5.95, 8.5), u.p(9.2, 11.2), u.p(11.85, 13.35)], SASH(4, 4, {bar: 0.03})), ...cells(cols.slice(0, 2), 1.5, [[1.7, 5.25]], SASH(4, 6, {bar: 0.03})),
         at(x, 1.05, [1.0, 3.6], DOOR()), at(x, 1.05, [3.75, 5.15], SASH(1, 1)), at(3.62, 1.4, [0.45, 1.05], SHOP(2))],
-      shell: {ridge: 17.2, eaves: 16.75, run: 2.5, rear: 13}, cornice: {y: [15.0, 16.2, 16.75], proj: 0.5},
+      shell: {ridge: 17.2, eaves: 16.75, run: 2.5, rear: 13.75}, cornice: {y: [15.0, 16.2, 16.75], proj: 0.5},
       extra: (t, F) => {
         longBand(t, F, 0, F.len, 15.62, 15.74, 0.14, C.stone);
         // the doorcase: two pilasters, an entablature and a swept pediment with a carved shell
@@ -113,6 +114,19 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
         ringSlab(t, F.f, x, 4.45, 0.27, 0.34, 0.07, C.frame, -0.17);
         for (const s of cols.slice(0, 2)) awning(t, F.f, s, 4.1, 1.65, 1.2, 0.75, C.stone);
         stoop(t, F.f, {t0: 4.6, t1: F.len - 0.03, top: 0.95, depth: 1.15, flights: [{t: 4.6, dir: -1, n: 3}], stone: C.hard, rail: C.iron});
+      }});
+  }
+  { // ---- 397 on the Spui (Cafe Luxembourg): red brick, cross windows between white blocks, a crowstep gable beside a white lijst, the glazed terrace under its awning
+    const left = [1.75, 3.48, 5.15], right = [7.95, 9.92], wide = (s: number) => (s === 5.15 ? 1.15 : s < 7 ? 1.4 : 1.55), rows = [pair(5.35, 7.6), pair(8.75, 10.7)], cross = (s: number) => SASH(s === 5.15 ? 2 : 3, 4, {bar: 0.04});
+    const up: Win[] = [...left, ...right].flatMap(s => cells([s], wide(s), rows, cross(s)));
+    houses.push({k: 2, tag: 'w07-61', at: line([10.368, -15.296], [4.919, -25.3]), wall: C.red, pui: [4.55, C.stone], shell: null,
+      wins: [...up, at(9.0, 1.3, [11.85, 13.55], SASH(3, 4, {bar: 0.04})), ...cells([1.35, 3.55, 7.85, 10.05], 1.9, [[0.45, 3.1]], SHOP(2)), at(5.7, 1.5, [0.12, 3.1], {...DOOR(), cols: 2})],
+      gable: {axis: 9.0, x0: 6.45, x1: 11.37, neckHalf: 0.6, shoulderY: 13.75, footY: 13.7, clawTopY: 16.5, corniceY: 16.5, corniceH: 0.1, corniceHalf: 0.6, apexY: 16.5, crown: 'segment',
+        step: {steps: [[2.36, 13.95], [1.95, 14.6], [1.5, 15.2], [1.05, 15.9], [0.55, 16.5]], coping: 0.1, lights: []}},
+      extra: (t, F) => {
+        lijst(t, F, {y: [11.95, 12.35, 12.65], proj: 0.4, t: [0.04, 6.35]}, C.stone); longBand(t, F, 0, F.len, 4.35, 4.6, 0.3, C.stone);
+        for (const s of [...left, ...right]) for (const [, y1] of rows) for (const e of [-1, 1]) slab(t, F.f, s + e * (wide(s) / 2 + 0.02), y1 + 0.06, 0.2, 0.3, 0.06, C.stone, 0);
+        longBand(t, F, 0.04, 6.4, 12.65, 13.75, 0.05, C.slate); awning(t, F.f, 5.7, 2.75, 11.1, 1.5, 2.4, C.grey);
       }});
   }
   { // ---- 399: grey-brown brick rebuilt in 1988, tall ground windows, a deep lijst with a second one over a dark attic band

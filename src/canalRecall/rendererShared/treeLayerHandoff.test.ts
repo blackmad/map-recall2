@@ -67,6 +67,10 @@ async function crossings(aerialCells: boolean) {
     layer.update();
     assert.equal(layer.aerial(), k % 2 === 0);
     for (let f = 0; f < 40; f++) { counts.push(draw()); await sleep(8); }
+    // A busy machine can need more than those 40 frames for the whole rebuild from the air: ride on until it is in and the
+    // old set is released. The extra frames must draw crowns too, and a rebuild that never comes fails below.
+    const rebuilds = aerialCells ? 0 : (k >> 1) + 1;
+    for (const until = Date.now() + 20_000; (layer.rebuilds.stats.runs < rebuilds || layer.handoff) && Date.now() < until;) { counts.push(draw()); await sleep(8); }
   }
   return { layer, counts };
 }
