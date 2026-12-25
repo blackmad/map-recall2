@@ -19,6 +19,7 @@
 import { ChangeLog } from './changeLog.js';
 import { applyLocalToRdInto, type GroundField, type LocalToRd } from './heightField.js';
 import { fillAt, type Fill } from './streetDips.js';
+import type { WallIndex } from './groundWalls.js';
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import { coveredAt, cutDirAt, cutRelief, insideCut, locateCut, openInCut, type Cut } from './tunnels.js';
 
@@ -246,6 +247,8 @@ export class GroundSurface {
   floorDrop?: (x: number, y: number) => number;
   /** Beside the step where an embankment raised to its bridge ends (embankment.ts embankmentFront). */
   nearFront?: (x: number, y: number) => boolean;
+  /** Retaining walls whoever rides or stands here meets level ground at (groundWalls.ts); set on the page's own store only. */
+  walls?: WallIndex;
 
   /** The measured relief alone (no decks, no tunnel cuts), scene z. */
   relief = (x: number, y: number): number => {
@@ -757,7 +760,7 @@ export class GroundSurface {
   }
 
   private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2, over?: ReadonlySet<DeckSurface>): number {
-    const g = this.ground(x, y);
+    const g = this.walls ? this.walls.ride(x, y, this.ground) : this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
     if (this.cutBuckets.size && !(list && this.deckWeight(x, y) > 0)) { const floor = heading ? this.passageFloor(x, y, heading) : this.cutFloor(x, y); if (floor === floor) return floor; }

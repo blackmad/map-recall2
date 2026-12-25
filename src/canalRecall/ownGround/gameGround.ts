@@ -2027,7 +2027,8 @@ export class OwnGround {
     // On a pier over the water (piers.ts, feedback ee2b30): its deck, not the relief the DTM interpolates over the water.
     const pier = this.store.pierTopAt(x, y);
     if (pier !== undefined) return pier;
-    return Math.max(this.store.surface.ground(x, y), this.store.surface.height(x, y));
+    const { surface } = this.store, ground = surface.walls ? surface.walls.ride(x, y, surface.ground) : surface.ground(x, y);
+    return Math.max(ground, surface.height(x, y));
   }
 
   // CanalElevation-compatible surface for vector-map.js's rider code.

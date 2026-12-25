@@ -68,6 +68,8 @@ export const GROUND_FIXES = [
   'greenStrips',
   /** Weird ground, 2026-12-25: two greens drawn up to 0.8 m apart join up, where a groove ran through the lawn (greenCracks.ts): the Rietzangerweg car park, 52.38717, 4.91706. */
   'greenCracks',
+  /** Weird ground, 2026-12-25: the ground stands level on both sides of a retaining wall, where the height scan ran up it as a slope (groundWalls.ts): Tussen de Bogen, 52.38273, 4.88922. */
+  'groundWalls',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;
