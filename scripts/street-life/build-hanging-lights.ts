@@ -7,10 +7,11 @@
 //
 // Place and wires are the register's. Its heights are classes (6, 8 or 10 m); measured on panoramas a "10 m" lamp hangs at 8.1 to
 // 9.7 m, an "8 m" one at 9.0 and a "6 m" one at 6.6, so HEIGHT_M is a guess to about a metre.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { encodeLights, type Lamp, type Wire } from '../../src/canalRecall/hangingLights/extract.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
+import { writeTiles } from './write-tiles.js';
 
 type P2 = readonly [number, number];
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/hanging-lights-v1';
@@ -53,10 +54,7 @@ for (const l of lamps) {
   for (const w of ways) { if (w.level && (w.to[0] < l.x || (w.to[0] === l.x && w.to[1] < l.y))) continue; wires.push({ x: l.x, y: l.y, z: l.z, to: w.to, level: w.level }); count.wires++; if (w.level) count.level++; }
 }
 count.lamps = lamps.length;
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
-mkdirSync(OUT, { recursive: true });
-const tiles = encodeLights(lamps, wires); let bytes = 0;
-for (const [k, t] of tiles) { const s = JSON.stringify(t); bytes += s.length; writeFileSync(`${OUT}/${k}.json`, s); }
-writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 1, tiles: [...tiles.keys()].sort(), attribution: 'Openbare verlichting: lichtpunten en bovengrondse kabels, Gemeente Amsterdam' })}\n`);
+const tiles = encodeLights(lamps, wires);
+const bytes = writeTiles(OUT, tiles, { attribution: 'Openbare verlichting: lichtpunten en bovengrondse kabels, Gemeente Amsterdam' });
 if (list.length) writeFileSync('artifacts/street-life/lights-list.json', JSON.stringify(list));
 console.log(count, { tiles: tiles.size, KB: Math.round(bytes / 1024) }, wires.reduce((h, w) => { const k = `${Math.floor(Math.hypot(w.to[0] - w.x, w.to[1] - w.y) / 10) * 10} m`; h[k] = (h[k] ?? 0) + 1; return h; }, {} as Record<string, number>));

@@ -44,7 +44,9 @@
       "ignore": [
         "firebase.json",
         "**/.*",
-        "**/node_modules/**"
+        "**/node_modules/**",
+        "data/extracts/amsterdam/bag-facts/**",
+        "data/extracts/amsterdam/open-ground-v1/**"
       ],
       "redirects": [
         {

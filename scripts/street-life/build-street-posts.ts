@@ -8,10 +8,11 @@
 // The game's kerb is some decimetres off the real one, so a post that would stand in the carriageway or on a cycle path
 // steps back over the nearest edge; one further in than STEP_BACK_M (a post that closes a street) is left out: the bike would
 // ride through it.
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { encodePosts } from '../../src/canalRecall/streetPosts/extract.ts';
 import { stepOut } from '../../src/canalRecall/streetPosts/stepOut.ts';
 import { riddenNear, type P2 } from './riddenGround.ts';
+import { writeTiles } from './write-tiles.js';
 
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/street-posts-v1';
 const READ = 'artifacts/street-life/posts';
@@ -30,10 +31,7 @@ for (const f of readdirSync(READ).filter(n => n.endsWith('.sure.json')).sort()) 
     bins.set(`${u},${v}`, [...bins.get(`${u},${v}`) ?? [], to]); kept.push(to); count.kept++;
   }
 }
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
-mkdirSync(OUT, { recursive: true });
-const tiles = encodePosts(kept); let bytes = 0;
-for (const [k, t] of tiles) { const s = JSON.stringify(t); bytes += s.length; writeFileSync(`${OUT}/${k}.json`, s); }
-writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 1, tiles: [...tiles.keys()].sort(), attribution: 'Read from panorama images © Gemeente Amsterdam' })}\n`);
+const tiles = encodePosts(kept);
+const bytes = writeTiles(OUT, tiles, { attribution: 'Read from panorama images © Gemeente Amsterdam' });
 console.log(count, { tiles: tiles.size, KB: Math.round(bytes / 1024) });
 if (process.argv.includes('--cells')) writeFileSync('src/canalRecall/streetPosts/readCells.json', `${JSON.stringify(readdirSync(READ).filter(n => n.endsWith('.sure.json')).map(n => n.replace('.sure.json', '')).sort())}\n`);
