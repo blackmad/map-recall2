@@ -1,11 +1,14 @@
 # Canal Recall — what is built
 
-## Homepage pictures on the city of 25 December (2026-12-25)
+## 2026-12-25: The phone test sends its own results
 
-- Three days after the new homepage its pictures were out of date: the water, trees, shop fronts and the Rijksmuseum had all changed. All six and the
-  two cards for shared links are retaken; the Rijksmuseum from the bridge, because a tree now hides its towers from the old spot.
-- Buttons are set like those of `css/ui.css` (system font, one copper shade). The Free ride text says what it does now: no questions, facts as you pass.
-- `teaser:loops` takes shots of any size; the upright CD-ROM teaser has a narrower window, so the question card is no longer cut off.
+- David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
+  the figures or the crash, the system, the screen size and the site's version. A ride that crashed is sent when the page opens again, one that found no connection too. The page says so before the start;
+  a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
+- The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
+  Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
+- `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
@@ -42,6 +45,13 @@
 - "Baked goods" by Rigsters (CC BY 4.0, on `credits.html`): `scripts/room-kit/scan-bread.ts` puts each loaf's photo on its corners as colour, thins it to three levels and writes `breadScans.json`. The kit keeps its one
   drawing per module without a texture. At 380 triangles a loaf still shows its flour and cuts; at 150, in a bakery's baskets, its crust.
 - The scan has no baguettes and no sliced tin loaves: `bread.ts` models those. The fruit at the supermarket's glass went from five sides to eight.
+
+## Homepage pictures on the city of 25 December (2026-12-25)
+
+- Three days after the new homepage its pictures were out of date: the water, trees, shop fronts and the Rijksmuseum had all changed. All six and the
+  two cards for shared links are retaken; the Rijksmuseum from the bridge, because a tree now hides its towers from the old spot.
+- Buttons are set like those of `css/ui.css` (system font, one copper shade). The Free ride text says what it does now: no questions, facts as you pass.
+- `teaser:loops` takes shots of any size; the upright CD-ROM teaser has a narrower window, so the question card is no longer cut off.
 
 ## 2026-12-25: Supermarkets that look like supermarkets
 
