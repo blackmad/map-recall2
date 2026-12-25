@@ -59,8 +59,11 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 - **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
 ## Ornate gables and small panes (Claude, lane ornate-gables)
 
-- Read the panes of the other houses from before 1860 without a model (canal belt and Jordaan, about 3,000) from street photos, and which of the
-  82 houses with a cornice and register-named carving have a carved attic. Results go in `scripts/look/build-read-fronts.ts` (`w`, `carving`).
+- Count the panes (across, rows) of the other 2,745 houses from before 1860 without a model (photos are fetched, the reading runs in the thread that
+  reads shop signs) and see which of the 82 houses with a cornice and register-named carving have a carved attic. Check a random sample by eye, then
+  add the counts to `scripts/look/pane-counts.json` and run `build-read-fronts.ts --publish`.
+- Per-house models whose windows say `sash-small-panes` still draw 7 to 10 cm bars. Count their panes on the photo, put `panes` on the front and reinstall
+  (41 done). Not reinstalled: Geldersekade 90 (over the triangle budget), Nieuwmarkt 20-22 (a reinstall would open its ground floor as a live shop).
 - 16 stepped fronts are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
 
 ## Canal houses from photos (Claude, lane canal-gables)

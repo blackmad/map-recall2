@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Canal house windows with the right number of panes",
+      "text": "The window panes of about 75 old canal houses were counted on street photos. Houses with four, six or nine panes now show four, six or nine, not twelve, and the heavy white bars between the panes are thin, as they are in the street.",
+      "where": [
+        4.88705,
+        52.37698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-counted-panes-before.jpg",
+          "alt": "A grey canal house with thick white bars and twelve panes in each window",
+          "caption": "Keizersgracht 118 — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.18,
+              0.37,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-after.jpg",
+          "alt": "The same house with thin bars and six panes in each window",
+          "caption": "Keizersgracht 118 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [
