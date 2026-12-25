@@ -880,12 +880,12 @@
   }
  },
  "de-balie": {
-  "sourceHash": "c439a0ef19af383d",
+  "sourceHash": "1b62a3e8b281a378",
   "buildVersion": 2,
-  "bytes": 89316,
-  "triangles": 4350,
+  "bytes": 91328,
+  "triangles": 4398,
   "lod2": {
-   "sourceHash": "c439a0ef19af383d",
+   "sourceHash": "1b62a3e8b281a378",
    "buildVersion": 6,
    "bytes": 16852,
    "triangles": 558,
@@ -1218,14 +1218,14 @@
   }
  },
  "jewish-museum": {
-  "sourceHash": "1f70c38f7530809b",
+  "sourceHash": "6c99689c246fe5e1",
   "buildVersion": 2,
-  "bytes": 95052,
-  "triangles": 4492,
+  "bytes": 98104,
+  "triangles": 4540,
   "lod2": {
-   "sourceHash": "1f70c38f7530809b",
+   "sourceHash": "6c99689c246fe5e1",
    "buildVersion": 6,
-   "bytes": 15020,
+   "bytes": 14980,
    "triangles": 351,
    "cap": 420
   }
@@ -3614,13 +3614,13 @@
   }
  },
  "muiderkerk": {
-  "sourceHash": "8c965bc0fb00cf89",
+  "sourceHash": "cd61276604f77da9",
   "buildVersion": 3,
-  "bytes": 190128,
-  "triangles": 10770,
+  "bytes": 191424,
+  "triangles": 10776,
   "far": true,
   "lod2": {
-   "sourceHash": "8c965bc0fb00cf89",
+   "sourceHash": "cd61276604f77da9",
    "buildVersion": 6,
    "bytes": 28268,
    "triangles": 1194,
@@ -4606,13 +4606,13 @@
   }
  },
  "roeterseiland-rec-a": {
-  "sourceHash": "34319fcc89cd08ba",
+  "sourceHash": "e256d7ec99f2dd73",
   "buildVersion": 3,
-  "bytes": 328476,
-  "triangles": 23763,
+  "bytes": 329968,
+  "triangles": 23785,
   "far": true,
   "lod2": {
-   "sourceHash": "34319fcc89cd08ba",
+   "sourceHash": "e256d7ec99f2dd73",
    "buildVersion": 6,
    "bytes": 19060,
    "triangles": 696,
@@ -5701,12 +5701,12 @@
   }
  },
  "nfta-markenplein": {
-  "sourceHash": "52e812cd81235b41",
+  "sourceHash": "389303a3f0d46ea9",
   "buildVersion": 2,
-  "bytes": 57240,
-  "triangles": 2912,
+  "bytes": 60608,
+  "triangles": 2992,
   "lod2": {
-   "sourceHash": "52e812cd81235b41",
+   "sourceHash": "389303a3f0d46ea9",
    "buildVersion": 6,
    "bytes": 13240,
    "triangles": 550,
@@ -5822,15 +5822,15 @@
   }
  },
  "binnengasthuis-kloveniersburgwal": {
-  "sourceHash": "3b91239bb871b31b",
+  "sourceHash": "4ce74fdf64366786",
   "buildVersion": 2,
-  "bytes": 86668,
-  "triangles": 4537,
+  "bytes": 91492,
+  "triangles": 4648,
   "lod2": {
-   "sourceHash": "3b91239bb871b31b",
+   "sourceHash": "4ce74fdf64366786",
    "buildVersion": 6,
-   "bytes": 19516,
-   "triangles": 746,
+   "bytes": 19048,
+   "triangles": 711,
    "cap": 750
   }
  },
@@ -5974,16 +5974,16 @@
   }
  },
  "oude-turfmarkt-139": {
-  "sourceHash": "df3ec89427bf8143",
+  "sourceHash": "2644573e09ab749b",
   "buildVersion": 3,
-  "bytes": 178192,
-  "triangles": 11199,
+  "bytes": 199500,
+  "triangles": 12480,
   "far": true,
   "lod2": {
-   "sourceHash": "df3ec89427bf8143",
+   "sourceHash": "2644573e09ab749b",
    "buildVersion": 6,
-   "bytes": 24012,
-   "triangles": 815,
+   "bytes": 25124,
+   "triangles": 845,
    "cap": 800
   }
  },
@@ -6128,12 +6128,12 @@
   }
  },
  "sint-nicolaaslyceum": {
-  "sourceHash": "76ba707b482b53d0",
+  "sourceHash": "c0cf1d48e08dbc53",
   "buildVersion": 2,
-  "bytes": 83768,
-  "triangles": 4833,
+  "bytes": 85220,
+  "triangles": 4854,
   "lod2": {
-   "sourceHash": "76ba707b482b53d0",
+   "sourceHash": "c0cf1d48e08dbc53",
    "buildVersion": 6,
    "bytes": 15120,
    "triangles": 591,
@@ -9001,16 +9001,16 @@
   }
  },
  "stuyt-hilligaert-zuid": {
-  "sourceHash": "99730d2f0fc89c08",
+  "sourceHash": "1645bcf54e9e2798",
   "buildVersion": 3,
-  "bytes": 167976,
-  "triangles": 11478,
+  "bytes": 171980,
+  "triangles": 11619,
   "far": true,
   "lod2": {
-   "sourceHash": "99730d2f0fc89c08",
+   "sourceHash": "1645bcf54e9e2798",
    "buildVersion": 6,
-   "bytes": 16496,
-   "triangles": 527,
+   "bytes": 16916,
+   "triangles": 529,
    "cap": 450
   }
  },
@@ -11299,15 +11299,15 @@
   }
  },
  "wittenburgergracht-5-71": {
-  "sourceHash": "48ddd7dec5fd63f9",
+  "sourceHash": "0c1400080f9a1113",
   "buildVersion": 3,
-  "bytes": 120116,
-  "triangles": 7171,
+  "bytes": 123180,
+  "triangles": 7223,
   "far": true,
   "lod2": {
-   "sourceHash": "48ddd7dec5fd63f9",
+   "sourceHash": "0c1400080f9a1113",
    "buildVersion": 6,
-   "bytes": 15072,
+   "bytes": 15448,
    "triangles": 397,
    "cap": 400
   }
