@@ -37,7 +37,7 @@ import { openUnderFootbridges, shoreLevelsFromWater, waterZAt, type OpeningDeck,
 import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
-import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
+import { bridgeRoads, cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
 import { LEVELS_HEIGHTS_PATH, levelsDrawn, outsideLevelsOff, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
@@ -104,7 +104,7 @@ import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyD
 import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, STACK_DECK_REACH_M, placeStackDecks, stackDeckProfile, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, STACK_DECK_REACH_M, placeStackDecks, stackDeckProfile, standingReaches, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
 import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput, bankPasses, narrowOnSurvey } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, endCarry, HOLE_CARRY_CROSS_M, squareEnds, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges, approachSides } from './bridgeGaps.js';
@@ -952,8 +952,9 @@ export class GroundStore {
         // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
         if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return;
         const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
-        const [around, railCells] = await Promise.all([
+        const [around, osms, railCells] = await Promise.all([
           Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
+          Promise.all(GroundStore.neighbours(n).map(k => this.osmCell(k))),
           Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[]))),
           this.ensureRelief(box),
         ]);
@@ -972,7 +973,7 @@ export class GroundStore {
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
           const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
-          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {
@@ -1902,7 +1903,7 @@ export class GroundStore {
     });
     const deckRingsAround: Vec2[][] = [
       // Deterministic: the decks of the 3×3 (a store that prepared the neighbours also holds decks of cells beyond it).
-      ...deckOrder((this.det ? around.flatMap(k => this.decks(k)) : this.surface.decks).filter(d => near(d.profile.bbox))).map(d => GroundSurface.footprint(d, this.options.deckEnds === false ? undefined : deckReach(d, wetAround, this.options.reachDeckWidth !== false).reach)),
+      ...deckOrder((this.det ? around.flatMap(k => this.decks(k)) : this.surface.decks).filter(d => near(d.profile.bbox) && (!this.det || !d.profile.heldEnds || standingReaches(d.profile, this.cellRect(key))))).map(d => GroundSurface.footprint(d, this.options.deckEnds === false ? undefined : deckReach(d, wetAround, this.options.reachDeckWidth !== false).reach)),
       ...around.flatMap(k => { const fl = this.flatDecks(k); return [...fl, ...flatAprons(fl), ...(k === key ? own : approaches(k)).map(a => a.ring)]; }),
       // Ground polygons standing over mapped water at street height (a plein over a canal: the Muntplein over the Singel,
       // wetGround.ts): decks too, so the water mask never cuts them (user 2026-10-30, water through the Muntplein).
