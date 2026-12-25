@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Grand rooms in the grand neighbourhoods",
+      "text": "Behind the windows of Oud-Zuid and the canal ring you now see chandeliers, panelled walls and gilt frames: a salon with a marble fireplace, a grand piano, a dining room set for eight, a library with a ladder. Every room is made up; the public average home value of a neighbourhood decides how many it gets. On computers for now.",
+      "where": [
+        4.886563,
+        52.369535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-grand-rooms-before.jpg",
+          "alt": "Street windows on the Herengracht with white curtains half over plain grey rooms",
+          "caption": "Herengracht — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.15,
+              0.8,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-grand-rooms-after.jpg",
+          "alt": "The same windows with a red dining room, large gilt-framed paintings, glass globe lamps and velvet seats",
+          "caption": "Herengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Paintings on the living-room walls",
       "text": "The rooms behind home windows now have real-looking pictures on the wall: a lighthouse in a storm, a sleeping cat, tulip fields, a dachshund in a jumper. All sixteen were made up for the game with an image generator. On computers for now.",
       "where": [

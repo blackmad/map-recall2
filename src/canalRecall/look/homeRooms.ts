@@ -38,8 +38,8 @@ export const HOME_ROOMS = homeRoomsOn();
  */
 export const HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 } as const;
 
-/** What a grand room (look/homeGrand.ts) adds to the ordinary one, in metres. */
-export const GRAND_ROOM = { riseM: 0.4, deepM: 0.6 } as const;
+/** What a grand room (look/homeGrand.ts) adds to the ordinary one, in metres, and the share of those houses that leave their panes uncovered: the rooms bring curtains of their own on the garden side. */
+export const GRAND_ROOM = { riseM: 0.4, deepM: 0.6, open: 0.75 } as const;
 
 const f = (v: number) => v.toFixed(4);
 
@@ -366,6 +366,7 @@ export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: re
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});
     if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
+    if (homeK > 0.5 && cityGrand > 0.5 && homeHash(house, 41.0) < ${f(GRAND_ROOM.open)}) s = 1.0;
   }`;
 
 /** A blind in front of an open room is rolled up into the top quarter of the pane, clear of the lamps. */

@@ -6800,7 +6800,7 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
   }
   var HOME_ROOMS = homeRoomsOn();
   var HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 };
-  var GRAND_ROOM = { riseM: 0.4, deepM: 0.6 };
+  var GRAND_ROOM = { riseM: 0.4, deepM: 0.6, open: 0.75 };
   var f = (v) => v.toFixed(4);
   var NO_HOME_MARK = [1, 2, 3];
   var GRAND_MARK = [2, 3, 1];
@@ -7095,6 +7095,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
     if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
+    if (homeK > 0.5 && cityGrand > 0.5 && homeHash(house, 41.0) < ${f(GRAND_ROOM.open)}) s = 1.0;
   }`
   );
   var HOME_BLIND_UP = (
