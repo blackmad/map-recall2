@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, door, retailBay, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-49-63-footprints.json';
 
 /**
@@ -87,9 +87,12 @@ const W01_WINS: Win[] = [
   // Ground shopfronts (per pand, kept inside each pand's own wall piece): open retail bays the live shop layer fills (plan
   // 2026-12-17); 51's three openings keep their measured piers (one business, three bays), the pui bands stay as surrounds
   retailBay(4.7, 7.2, [0.1, 3.35]),
-  retailBay(13.8, 3.2, [0.1, 3.2]),
-  retailBay(17.6, 3.2, [0.1, 3.2]),
-  retailBay(20.8, 2.4, [0.1, 3.2]),
+  // bays and the two stair doors read off the 2025 panoramas
+  door(10.3, 0.62, C.dark, 2.55),
+  retailBay(12.28, 3.36, [0.1, 3.2]),
+  retailBay(15.8, 2.12, [0.1, 3.2]),
+  retailBay(19.28, 3.36, [0.1, 3.2]),
+  door(21.3, 0.62, C.dark, 2.55),
   shop(24.5, 3.6, [0.1, 3.35], C.dark), // 53: dwellings only (BAG woonfunctie, no live shop) keeps its glass
   retailBay(28.8, 3.6, [0.1, 3.35]),
   retailBay(33.9, 5.0, [0.1, 3.35]),

@@ -90,8 +90,8 @@ export function buildHaarlemmerstraat3444(_w: number, _d: number, b: BuildingToo
   const H40 = q.house(rings[3], 7.9, 11.96), a40 = 1.96;
   const oval = (rx: number, ry: number): [number, number][] => Array.from({length: 12}, (_, k) => [rx * Math.cos(k * Math.PI / 6), ry * Math.sin(k * Math.PI / 6)]);
   const f40 = front('w204', H40.L, [[5.25, C.cream], [99, C.b40]], [...cells([0.7, 3.24], 0.5, [pair(5.95, 7.95)], SASH(1, 2)), ...cells([a40], 1.02, [pair(5.95, 7.95), pair(8.6, 10.1)], SASH(2, 2)),
-    at(0.52, 0.72, [0.1, 2.6], DOOR(2.1)), at(1.5, 0.74, [0.1, 2.6], DOOR(2.1)), shop(2.18, 3.8, 0.12, 2.95, [2.99, 3.33], 0.15), ...cells([0.55, 1.52], 0.72, [pair(3.5, 4.8)], SASH(1, 1)), at(2.98, 1.6, [3.5, 4.8], SASH(2, 1))], (t, F) => {
-    shopFrame(t, F, [4.88, 5.08, 5.23], [[0.07, 0.12], [1.03, 0.16], [2.02, 0.16], [F.len - 0.09, 0.16]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.2}); longBand(t, F, 0, F.len, 3.15, 3.35, 0.14, C.cream);
+    at(0.52, 0.72, [0.1, 2.6], DOOR(2.1)), shop(1.14, 3.8, 0.12, 2.95, [2.99, 3.33], 0.15), ...cells([0.55, 1.52], 0.72, [pair(3.5, 4.8)], SASH(1, 1)), at(2.98, 1.6, [3.5, 4.8], SASH(2, 1))], (t, F) => {
+    shopFrame(t, F, [4.88, 5.08, 5.23], [[0.07, 0.12], [1.01, 0.16], [F.len - 0.09, 0.16]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.2}); longBand(t, F, 0, F.len, 3.15, 3.35, 0.14, C.cream);
     for (const s of [0.7, 3.24]) { slab(t, F.f, s, 5.85, 0.62, 0.1, 0.11, C.white, 0); poly(t, F.f, s, 9.75, oval(0.3, 0.52), 0.1, C.white, 0); poly(t, F.f, s, 9.75, oval(0.15, 0.3), 0.03, C.dark, 0.11); for (const [dx, dy] of [[-0.22, -0.42], [0.22, -0.42], [-0.22, 0.42], [0.22, 0.42]]) poly(t, F.f, s + dx, 9.75 + dy, oval(0.13, 0.13), 0.09, C.white, 0); }
     heads(t, F, [a40], 1.02, [pair(5.95, 7.95), pair(8.6, 10.1)], C.b40);
     scrollNeckGable(t, F.f, gable(F.len, a40, 1.02, 11.05, 13.5, 13.55, 0.14, 1.2, 14.25), {brick: C.b40, stone: C.white, frame: C.frame, wings: 'garland', wingTop: 0.26, tympanum: C.b40, crownHalf: 0.6});
@@ -110,8 +110,8 @@ export function buildHaarlemmerstraat3444(_w: number, _d: number, b: BuildingToo
 
   // ---- 36: arched shop lights, ivy
   const H36 = q.house(rings[1], 17.09, 22.09), b36 = [1.1, 2.65, 4.12], r36 = [pair(5.05, 6.95), pair(7.85, 9.5)];
-  const f36 = front('w204', H36.L, [[4.9, C.white], [99, C.b36]], [...cells(b36, 0.98, r36, SASH(2, 2)), ...cells([1.1, 4.12], 0.98, [pair(10.5, 11.75)], SASH(2, 2)), shop(0.42, 1.68, 0.12, 2.95, [4.18, 4.57]), at(2.2, 0.76, [0.1, 2.95], DOOR(2.2)), shop(2.72, 4, 0.12, 2.95, [4.18, 4.57]), at(4.5, 0.68, [0.1, 2.95], DOOR(2.35))], (t, F) => {
-    shopFrame(t, F, [4.15, 4.6, 4.88], [[0.18, 0.28], [1.76, 0.12], [2.65, 0.1], [4.08, 0.12], [F.len - 0.09, 0.14]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.25});
+  const f36 = front('w204', H36.L, [[4.9, C.white], [99, C.b36]], [...cells(b36, 0.98, r36, SASH(2, 2)), ...cells([1.1, 4.12], 0.98, [pair(10.5, 11.75)], SASH(2, 2)), shop(0.22, 3.92, 0.12, 2.95, [4.18, 4.57]), at(4.5, 0.68, [0.1, 2.95], DOOR(2.35))], (t, F) => {
+    shopFrame(t, F, [4.15, 4.6, 4.88], [[0.11, 0.18], [4.04, 0.12], [F.len - 0.09, 0.14]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.25});
     for (const [s, w] of [[1.05, 1.2], [2.2, 0.72], [3.36, 1.22], [4.5, 0.64]]) poly(t, F.f, s, 0, [[-w / 2, 3.12], [w / 2, 3.12], [w / 2, 3.75], [w * 0.3, 3.92], [0, 3.98], [-w * 0.3, 3.92], [-w / 2, 3.75]], 0.05, C.dark, 0);
     heads(t, F, b36, 0.98, r36, C.b36); heads(t, F, [1.1, 4.12], 0.98, [pair(10.5, 11.75)], C.b36); slab(t, F.f, 2.65, 10.4, 1.12, 1.45, 0.07, C.white, 0); for (const sg of [-1, 1]) slab(t, F.f, 2.65 + sg * 0.23, 10.52, 0.42, 1.2, 0.05, C.hard, 0.07);
     entablature(t, F, [12.6, 13.4, 14.4], C.white, {proj: 0.55}); ivy(t, F, 0.02, 0.75, 5.0, 10.6, 44, 1); ivy(t, F, 0.02, 0.36, 0.3, 5.0, 24, 1); ivy(t, F, 4.2, F.len - 0.02, 4.95, 12.5, 56, -1);

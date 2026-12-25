@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {flushFaces, opening, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {ARCADE_Y, arcadeMouth, beamBoard, drawArcade} from './arcade-kit';
-import {buildHandBlock, faceRetailBay, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, door, faceRetailBay, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import {CANOPY, drawCanopy, drawUpper, FASCIA_Y, upperWins, type CanopyUpper} from './kinkerstraat-canopy-kit';
 import source from './kinkerstraat-142-178-footprints.json';
@@ -87,7 +87,10 @@ for (const y of [[4.4, 6.2], [7.3, 9.1], [10.2, 12.0]] as [number, number][]) {
 
 // 144-154 (s 51.9..87.5): historic red-brick row
 for (const [s0, s1] of [[51.9, 57.8], [57.8, 63.6], [63.6, 75.5], [75.5, 87.5]] as [number, number][]) {
-  W01_WINS.push(retailBay((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.25]));
+  // 148-154: bays and stair doors read off the 2025 panoramas; the other two keep one centred bay
+  const photo = s0 === 63.6 ? {bays: [[63.75, 68.4], [71.2, 74.4]], doors: [69.04, 70.57]} : s0 === 75.5 ? {bays: [[75.6, 80.35], [83.15, 87.4]], doors: [80.98, 82.51]} : undefined;
+  if (photo) W01_WINS.push(...photo.bays.map(([a, z]) => retailBay((a + z) / 2, z - a, [0.1, 3.25])), ...photo.doors.map(d => door(d, 0.8, C.dark, 2.55)));
+  else W01_WINS.push(retailBay((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.25]));
   const n = Math.max(3, Math.round((s1 - s0) / 2.0)), p = (s1 - s0 - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;

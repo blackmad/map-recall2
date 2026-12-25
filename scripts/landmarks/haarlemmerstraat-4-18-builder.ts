@@ -63,8 +63,8 @@ export function buildHaarlemmerstraat418(_w: number, _d: number, b: BuildingTool
 
   // ---- 14-16: the white bay
   const H14 = q.house(rings[4], 8.28, 16.85), b14 = [1.67, 7.55], r14 = [pair(4.55, 6.5), pair(7.65, 9.55), pair(10.65, 12.6)], m14 = 4.6;
-  const f14 = front('w204', H14.L, [[3.95, C.hard], [99, C.b14]], [...cells(b14, 1.22, r14, SASH(2, 2)), at(0.92, 0.85, [0.1, 2.35], DOOR(2.05)), shop(1.65, 4.5, 0.12, 2.35, [2.66, 3.28]), shop(4.95, 7.2, 0.12, 2.35, [2.66, 3.28]), at(7.9, 0.82, [0.1, 2.35], DOOR(2.05))], (t, F) => {
-    shopFrame(t, F, [2.4, 3.55, 3.9], [[0.24, 0.36], [1.5, 0.16], [4.72, 0.24], [7.34, 0.14], [F.len - 0.12, 0.2]], {pier: C.hard, fascia: C.hard, cornice: C.white}, {proj: 0.3});  leaded(t, F, 7.35, 8.30, 2.62, 3.2, 1, 0.1);
+  const f14 = front('w204', H14.L, [[3.95, C.hard], [99, C.b14]], [...cells(b14, 1.22, r14, SASH(2, 2)), shop(0.45, 4.05, 0.12, 2.35, [2.66, 3.28]), shop(4.47, 7.0, 0.12, 2.35, [2.66, 3.28]), at(7.6, 0.8, [0.1, 2.35], DOOR(2.05))], (t, F) => {
+    shopFrame(t, F, [2.4, 3.55, 3.9], [[0.22, 0.32], [4.27, 0.3], [7.08, 0.1], [F.len - 0.12, 0.2]], {pier: C.hard, fascia: C.hard, cornice: C.white}, {proj: 0.3});  leaded(t, F, 7.35, 8.30, 2.62, 3.2, 1, 0.1);
     heads(t, F, b14, 1.22, r14, C.b14);
     cantedBayOn(t, F.f, {plan: {t: m14, base: 3.8, front: 3.3, out: 0.5}, body: [4.25, 12.75], colours: {wall: C.white, trim: C.white, glass: 'glass', frame: C.frame}, corbel: {y0: 3.98, foot: 0.85, colour: C.hard},
       windows: ([[4.55, 6.45], [7.5, 9.35], [10.5, 12.45]] as const).map(([y0, y1]) => ({y0, y1, cols: 4, rows: 2, rowWeights: [2, 1], sideCols: 1, margin: 0.09, out: 0.02}))});
@@ -101,8 +101,8 @@ export function buildHaarlemmerstraat418(_w: number, _d: number, b: BuildingTool
 
   // ---- 6: the carved segment head
   const H6 = q.house(rings[1], 34.8, 40.5), a6 = 2.86, b6 = [1.25, 4.62], r6 = [pair(5.2, 7.3), pair(8.55, 9.8)];
-  const f6 = front('w204', H6.L, [[4.85, C.cream], [99, C.b6]], [...cells(b6, 1.05, r6, SASH(2, 2)), ...cells([a6 + 0.05], 1.15, [pair(5.2, 7.3), pair(8.1, 9.8)], SASH(2, 2)), at(1.12, 0.92, [0.1, 2.85], DOOR(2.2)), shop(1.8, 3.9, 0.12, 2.85, [4.15, 4.42]), at(4.65, 1.12, [0.1, 2.85], DOOR(2.75))], (t, F) => {
-    shopFrame(t, F, [4.12, 4.45, 4.8], [[0.28, 0.44], [1.7, 0.12], [4.0, 0.14], [F.len - 0.24, 0.4]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.35});
+  const f6 = front('w204', H6.L, [[4.85, C.cream], [99, C.b6]], [...cells(b6, 1.05, r6, SASH(2, 2)), ...cells([a6 + 0.05], 1.15, [pair(5.2, 7.3), pair(8.1, 9.8)], SASH(2, 2)), shop(0.45, 3.9, 0.12, 2.85, [4.15, 4.42]), at(4.65, 1.12, [0.1, 2.85], DOOR(2.75))], (t, F) => {
+    shopFrame(t, F, [4.12, 4.45, 4.8], [[0.22, 0.32], [4.02, 0.14], [F.len - 0.24, 0.4]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.35});
     leaded(t, F, 0.6, 1.6, 3.05, 4.05, 2);  leaded(t, F, 4.1, 5.2, 3.05, 4.05, 2);
     heads(t, F, b6, 1.05, r6, C.b6); heads(t, F, [a6 + 0.05], 1.15, [pair(5.2, 7.3), pair(8.1, 9.8)], C.b6);
     bellGable(t, F.f, gable(F.len, a6, 1.2, 10.7, 13.6, 14.2, 0.42, 1.38, 15.35), {brick: C.b6, stone: C.white, frame: C.frame, feet: {kind: 'scroll', r: 0.28}, band: 0.11, crest: {kind: 'palmette', h: 0.45}});
