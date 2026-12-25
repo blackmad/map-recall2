@@ -86,14 +86,25 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   const N = ids.size, half = new Pairs(N, nT * 3), root = new Int32Array(nT), other = new Int32Array(nT * 3), find = (v: number): number => { while (root[v] !== v) v = root[v] = root[root[v]]; return v; }, after = (e: number) => (e % 3 === 2 ? e - 2 : e + 1);
   for (let t = 0; t < nT; t++) root[t] = t;
   for (let e = 0; e < nT * 3; e++) { const n = half.size, i = half.at(id[T[e]], id[T[after(e)]]); half.value[i] = i === n ? e : -2; }
+  // A road that dives under a deck's top at its end is on its way down: that stretch goes under the top, which else would open there.
+  const DECK = names.indexOf('deckTop'), dives = new Uint8Array(nT);
+  if (DECK >= 0) for (let t = 0; t < nT; t++) {
+    if (rankOf(names[O[t]]) <= rankOf('deckTop')) continue;
+    const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ux = x[b] - x[a], uy = y[b] - y[a], uz = z[b] - z[a], wx = x[c] - x[a], wy = y[c] - y[a], wz = z[c] - z[a], nz = ux * wy - uy * wx;
+    if (Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz) > DIVE_SLOPE * nz) dives[t] = 1;
+  }
+  const owns = (o: number, t: number): boolean => (O[t] === DECK && dives[o] ? false : dives[t] && O[o] === DECK ? true : prio[o] > prio[t]);
   let rimN = 0;
+  /** The line in a road where it starts to dive: an outline to the deck's top alone. */
+  const brink = (e: number): boolean => other[e] >= 0 && !dives[e / 3 | 0] && !!dives[other[e] / 3 | 0];
   for (let e = 0; e < nT * 3; e++) {
     const a = id[T[e]], b = id[T[after(e)]], h = half.find(b, a), o = h < 0 ? -1 : half.value[h]; other[e] = o; if (o < 0) { rimN++; continue; }
     if (half.value[half.find(a, b)] !== e) continue; const p = find(e / 3 | 0), q = find(o / 3 | 0); if (p !== q) root[Math.max(p, q)] = Math.min(p, q);
   }
   for (let t = 0; t < nT; t++) prio[t] = O[t] * 2 ** 26 + find(t);
+  for (let e = 0; e < nT * 3; e++) if (brink(e)) rimN++;
   const rim = new Int32Array(rimN), rimBox = new Float64Array(rimN * 4), rimP = new Int32Array(rimN), rimQ = new Int32Array(rimN); rimN = 0;
-  for (let e = 0; e < nT * 3; e++) if (other[e] < 0) { const p = T[e], q = T[after(e)], i = rimN++; rim[i] = e; rimP[i] = p; rimQ[i] = q; rimBox[i * 4] = Math.min(x[p], x[q]); rimBox[i * 4 + 1] = Math.min(y[p], y[q]); rimBox[i * 4 + 2] = Math.max(x[p], x[q]); rimBox[i * 4 + 3] = Math.max(y[p], y[q]); }
+  for (let e = 0; e < nT * 3; e++) if (other[e] < 0 || brink(e)) { const p = T[e], q = T[after(e)], i = rimN++; rim[i] = e; rimP[i] = p; rimQ[i] = q; rimBox[i * 4] = Math.min(x[p], x[q]); rimBox[i * 4 + 1] = Math.min(y[p], y[q]); rimBox[i * 4 + 2] = Math.max(x[p], x[q]); rimBox[i * 4 + 3] = Math.max(y[p], y[q]); }
   phase('outlines');
 
   const WATER = names.indexOf('water'), levelOf = Float64Array.from(names, n => (n === 'land' ? LAND_UNDER_M : LEVEL_M)), boxes = new Float64Array(nT * 4);
@@ -120,7 +131,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   }
   const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => {
     const k = tris.square(X, Y), P = prio[t], water = O[t] === WATER, level = levelOf[O[t]];
-    for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (prio[o] > P && (!water || O[o] === WATER) && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < level) return true; }
+    for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (owns(o, t) && (!water || O[o] === WATER) && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < level) return true; }
     return false;
   };
   phase('grid');
@@ -139,7 +150,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
     crossing.length = 0;
     for (let r = rims.row(y0), r1 = rims.row(y1), ca = rims.col(x0), cb = rims.col(x1); r <= r1; r++) for (let i = rims.start[r * W + ca], e = rims.start[r * W + cb + 1]; i < e; i++) {
       const m = rims.items[i]; if (stamp[m] === t) continue; stamp[m] = t; const o = rim[m] / 3 | 0;
-      if (prio[o] <= P || water && O[o] !== WATER || rimBox[m * 4 + 2] < x0 || rimBox[m * 4] > x1 || rimBox[m * 4 + 3] < y0 || rimBox[m * 4 + 1] > y1) continue;
+      if (!owns(o, t) || li !== DECK && brink(rim[m]) || water && O[o] !== WATER || rimBox[m * 4 + 2] < x0 || rimBox[m * 4] > x1 || rimBox[m * 4 + 3] < y0 || rimBox[m * 4 + 1] > y1) continue;
       const p = rimP[m], q = rimQ[m], xp = x[p], yp = y[p], dx = x[q] - xp, dy = y[q] - yp; let s = 0, f = 1;
       for (let k = 0; k < 3 && s < f; k++) {
         const d0 = k === 0 ? cross(ax, ay, bx, by, xp, yp) : k === 1 ? cross(bx, by, cx, cy, xp, yp) : cross(cx, cy, ax, ay, xp, yp), d1 = k === 0 ? cross(ax, ay, bx, by, x[q], y[q]) : k === 1 ? cross(bx, by, cx, cy, x[q], y[q]) : cross(cx, cy, ax, ay, x[q], y[q]);
@@ -223,7 +234,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
       for (let q = tris.start[k], e = tris.start[k + 1]; q < e; q++) { const o = tris.items[q]; if (prio[o] > best && holds(o, X, Y)) { const h = zAt(o, X, Y); if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; } } }
       // Or it lies on the outline of one, a rounding outside it.
       for (let q = rims.start[k], e = rims.start[k + 1]; q < e; q++) {
-        const m = rims.items[q], o = rim[m] / 3 | 0; if (prio[o] <= best || X < rimBox[m * 4] - TOL || X > rimBox[m * 4 + 2] + TOL || Y < rimBox[m * 4 + 1] - TOL || Y > rimBox[m * 4 + 3] + TOL) continue;
+        const m = rims.items[q], o = rim[m] / 3 | 0; if (prio[o] <= best || brink(rim[m]) || X < rimBox[m * 4] - TOL || X > rimBox[m * 4 + 2] + TOL || Y < rimBox[m * 4 + 1] - TOL || Y > rimBox[m * 4 + 3] + TOL) continue;
         const a = rimP[m], b = rimQ[m], dx = x[b] - x[a], dy = y[b] - y[a], l2 = dx * dx + dy * dy, f = ((X - x[a]) * dx + (Y - y[a]) * dy) / l2;
         if (f < 0 || f > 1 || Math.abs(dx * (Y - y[a]) - dy * (X - x[a])) > TOL * Math.sqrt(l2)) continue;
         const h = z[a] + (z[b] - z[a]) * f; if (Math.abs(h - z0) <= WELD_M) { best = prio[o]; Z = h; }
@@ -310,6 +321,8 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 
 /** A face hangs this far below what it stands on, metres: relief between two asked places does not open its foot. */
 const FACE_FOOT_M = 0.04;
+/** Steeper than this (one in three) a road over a deck's end is no road but the side of a step. */
+const DIVE_SLOPE = 0.3;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
 const SLIT_M = 0.6;
 /** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */

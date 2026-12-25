@@ -46,3 +46,11 @@ test('a bed laid on a square stays on it; land that comes through a street does 
   const l = resolveGround({ square: pad(0, 0, 20, 20, 0), lawn: pad(5, 5, 15, 15, 0.12) }).layers; assert.ok(Math.abs(area(l.lawn) - 100) < 0.2); assert.ok(Math.abs(area(l.square) - 300) < 0.2);
   const m = resolveGround({ klinker: pad(0, 0, 20, 20, 0), land: pad(5, 5, 15, 15, 0.12) }).layers; assert.ok(area(m.land) < 0.2); assert.equal(area(m.klinker), 400);
 });
+test('a road that dives under the end of a deck does not open the deck\'s top there (Overschiestraat under the A10, 52.34344, 4.84063)', () => {
+  // The road lies on the deck up to x = 10 and falls 70 cm over the next half metre, under a top that runs on to x = 12.
+  const on = pad(-1, -1, 10, 21, 4.03), down = pad(10, -1, 10.5, 21, 4.03, 3.3), n = on.positions.length / 3;
+  const road = { ...on, positions: Float32Array.from([...on.positions, ...down.positions]), normals: Float32Array.from([...on.normals, ...down.normals]), uvs: Float32Array.from([...on.uvs, ...down.uvs]), indices: Uint32Array.from([...on.indices, ...[...down.indices].map(i => i + n)]) } as PackedMesh;
+  const top = resolveGround({ asphalt: road, deckTop: pad(-1, -1, 12, 21, 4) }).layers;
+  assert.ok(Math.abs(area(top.deckTop) - 44) < 0.5, `the top from the brink to its end: ${area(top.deckTop)}`);
+  assert.ok(Math.abs(area(top.asphalt) - 242) < 0.5, `the road as far as it lies on the deck: ${area(top.asphalt)}`);
+});
