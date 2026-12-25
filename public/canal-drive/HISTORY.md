@@ -2,15 +2,25 @@
 
 ## 2026-12-25: Less scratch memory while a phone loads
 
-- David's iPhone closed the page on all four loads of the speed test. In the iPhone simulator the page takes 1.1 GB within 10 s and up to 1.75 GB. That it is
-  too much for the phone is likely, not proven: the simulator has no limit and nothing crashed there.
+- David's iPhone closed the page on all four loads of the speed test. In the iPhone simulator the page takes 1.1 GB within 10 s and up to 1.75 GB,
+  without a limit. The phone's own log then proved the cause: iOS closed the page at its limit of 2 GB.
 - Loading writes about 10 GB of short-lived data in 22 s (phone profile, all threads).
 - The search for the taller neighbour of an annex copied every other house's outline for every house: 0.8 GB in the houses worker, now 0.07 (`annexHostOf`).
 - Tree shapes were collected in plain arrays on the page: 0.6 GB, now about 0.03, and made in half the time (`Numbers` in `treeModels.ts`).
 - Same picture: all 252 tree meshes are equal byte for byte; 2,500 made-up houses get the same neighbour as before.
-- **It does not lower the peak in the iPhone simulator** (three loads each: 1,461-1,488 MB before, 1,386-1,459 after, less than the spread), nor does ready-made ground (1,411-1,526).
+- **It does not lower the peak in the iPhone simulator** (three loads each: 1,461-1,488 MB before, 1,386-1,459 after, less than the spread).
   So this is not the crash fix. What it gives is less work: garbage is not what fills the page at 10 s, and what it holds there is spread over many parts.
 - Fewer hand-made models (33 for 179) or `?atlasWorker=0`, `?earlyLoad=0` do not lower the peak; `?texCompress=0` nearly doubles it.
+
+## 2026-12-25: The phone test sends its own results
+
+- David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
+  the figures or the crash, the system, the screen size and the site's version. A ride that crashed is sent when the page opens again, one that found no connection too. The page says so before the start;
+  a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
+- The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
+  Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
+- `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
