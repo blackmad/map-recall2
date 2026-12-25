@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Balconies you could step out on",
+      "text": "The balconies on post-war flats looked like shelves hung too low: there was no door and the railing was almost invisible. Now each one has a door down to its floor and a proper railing, on about 9,700 buildings. The flats on the Burgemeester De Vlugtlaan lost theirs, because the real ones have none on the street side.",
+      "where": [
+        4.8416,
+        52.38241
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-balcony-doors-before.jpg",
+          "alt": "Brick flats with thin slabs under ordinary windows and hardly any railing",
+          "caption": "Lauernessestraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0,
+              0.95,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-balcony-doors-after.jpg",
+          "alt": "The same flats with green railings and a glass door on every balcony",
+          "caption": "Lauernessestraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
