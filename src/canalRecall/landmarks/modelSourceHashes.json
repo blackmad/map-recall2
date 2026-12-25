@@ -1,5 +1,5 @@
 {
-  "toolchain": "fbb0341595ddbdb42be141471c14af2e6c053e16ae618f485c2df525569b1c76",
+  "toolchain": "7a61c7997d9d4968ca5eb816a2b1d4659737a6e3d2861befc97560de7ac81699",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -227,7 +227,7 @@
     "dunnebier-zwijgerlaan-noord": "894d66ad9354120cc6d036c488110d36bef5e2970508c9690a59fbc6e21fedf5",
     "dunnebier-zwijgerlaan-zuid": "acce967026c7ead7b10877272a4e6cc6aa0b01d8d7fddfb78f41f3663e64a082",
     "dutch-resistance-museum": "b7d07943d477c85583f0bf6df113cf184d722738caf0b0a5a99685e938ceadd7",
-    "eden-hotel": "a3da147fcfac925f11e28b86019d592309361a652058695e7dab9997338e8719",
+    "eden-hotel": "2a3997031922392ccced9712cae5d6a5fbd1e27b5927e41c0d6636fa6bbdd904",
     "eerste-openluchtschool": "01277b55064a5e1bcb03adf85070cc475226f2c8faf92dc3e012a53bb9331501",
     "effectenbeurs": "3c701ea9a3a2e5243f40cb855a072f448878a802d8442762cbbf86bb28947e2c",
     "el-tawheed": "9054c567169cf77d5b541f725fc2c6e9f25666f9c157b8e067765b1864e26e3b",

@@ -8184,16 +8184,16 @@
     }
   },
   "eden-hotel": {
-    "sourceHash": "9d71c63720be2bd7",
+    "sourceHash": "39f906d0f61c917d",
     "buildVersion": 3,
-    "bytes": 209368,
-    "triangles": 11093,
+    "bytes": 228636,
+    "triangles": 12349,
     "far": true,
     "lod2": {
-      "sourceHash": "9d71c63720be2bd7",
+      "sourceHash": "39f906d0f61c917d",
       "buildVersion": 6,
-      "bytes": 19224,
-      "triangles": 540
+      "bytes": 35764,
+      "triangles": 1500
     }
   },
   "herengracht-475": {
@@ -8911,9 +8911,9 @@
     "lod2": {
       "sourceHash": "7b8605618d57056f",
       "buildVersion": 6,
-      "bytes": 18624,
-      "triangles": 661,
-      "cap": 600
+      "bytes": 18988,
+      "triangles": 695,
+      "cap": 700
     }
   },
   "sportstraat-gratama-oost": {

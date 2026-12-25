@@ -7,7 +7,7 @@ import path from 'node:path';
 export function refreshModelDates(out: string) {
   const dest = path.join(out, 'model-dates.json');
   const previous = fs.existsSync(dest) ? JSON.parse(fs.readFileSync(dest, 'utf8')).models : {};
-  const history = execFileSync('git', ['log', '--format=DATE:%cI', '--name-only', '--', `${out}/*.glb`], {encoding: 'utf8'});
+  const history = execFileSync('git', ['log', '--format=DATE:%cI', '--name-only', '--', `${out}/*.glb`], {encoding: 'utf8', maxBuffer: 64 << 20});
   const committed: Record<string, string> = {};
   let date = '';
   for (const line of history.split('\n')) {
