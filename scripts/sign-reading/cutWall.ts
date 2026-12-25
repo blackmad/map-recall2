@@ -1,4 +1,5 @@
 /** One straight picture of a stretch of wall out of a street panorama, with the building's ends in red and a 0-100 ruler (see cut.ts). */
+import fs from 'node:fs';
 import sharp from 'sharp';
 import {cachedBytes, cachedJson, lngLatToRd, panoTracker, purgeFiles, rdToLngLat, type Rd} from '../pand-reference/core.ts';
 import {localFrame} from '../landmarks/frontPhoto.ts';
@@ -15,10 +16,13 @@ const overlay = (w: number, h: number, edges: number[]) => {
 };
 export interface Panorama {width: number; height: number; data: Uint8Array}
 const decoded = new Map<string, Panorama>();
+const STARTED = Date.now();
+/** Of the cached files a run touched, those it fetched itself: the cache is shared, and what lay there before stays. */
+export const ownFiles = (touched: Iterable<string>): string[] => [...touched].filter(f => { const s = fs.statSync(f, {throwIfNoEntry: false}); return !!s && s.mtimeMs >= STARTED; });
 /** A panorama's pixels, the last few kept. `purge` drops the files fetched for the ones before. */
 export async function panorama(rec: any, purge = false): Promise<Panorama> {
   const kept = decoded.get(rec.pano_id); if (kept) return kept;
-  if (purge) { panoTracker.touched ??= new Set(); await purgeFiles(panoTracker.touched); panoTracker.touched.clear(); }
+  if (purge) { panoTracker.touched ??= new Set(); await purgeFiles(ownFiles(panoTracker.touched)); panoTracker.touched.clear(); }
   const {data, info} = await sharp(await cachedBytes(rec._links.equirectangular_full.href, '.jpg'), {limitInputPixels: false}).removeAlpha().raw().toBuffer({resolveWithObject: true});
   const img = {width: info.width, height: info.height, data: new Uint8Array(data.buffer, data.byteOffset, data.length)};
   if (decoded.size > 2) decoded.delete(decoded.keys().next().value!);
