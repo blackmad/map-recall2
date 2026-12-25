@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The ground count sees the neighbour's bridges
+
+- A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
+  read as open ground: 8_-5 had 359 m² of "steep" under the A1 that lies under a deck. The count now builds those neighbours' deck tops too
+  (131 of 291 cells have one), once per process.
+- 8_-5 "steep" falls from 3,487 to 3,114 m², 2_4 from 883 to 744; no counter goes over a ceiling that held before.
+- They count only where they pass 2 m or more over the cell's own ground, and not for the small pieces (a lawn half under a bridge is no shard). No ceiling was raised. **Not counted, and real enough to look at:** at a cell's edge the
+  neighbour's deck can lie level with this cell's street and cross it (a cell sinks its deck tops only under its own streets).
+- The nightly count runs in three shards (`--shard=1/3`): one machine needed 77 of its 90 minutes before this.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, worstSpots } from './groundSurvey';
 import { encodeLine } from './parks';
-import { judgeCounters, type Counters } from '../../../scripts/own-ground/ground-survey';
+import { judgeCounters, shardOf, type Counters } from '../../../scripts/own-ground/ground-survey';
 
 type V = [number, number];
 const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
@@ -113,4 +113,19 @@ test('a bike strip that is plain on the street is right in asphalt, any other cy
   const grey = drawn({ asphalt: quad(all, 0) });
   assert.equal(judge(r, seen('Distelweg'), grey, flat).pairs['cycle>road'], undefined);
   assert.ok(judge(r, seen('Kinkerstraat'), grey, flat).pairs['cycle>road']! > 0);
+});
+
+test('a bridge the neighbour cell draws hides the slope under it; level with the street it changes nothing', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }]), layers = { asphalt: quad(all, 0, 12) };
+  const judged = (decks: object[]) => judge(r, s, drawnRaster({ layers, mask: null } as never, r, decks as never), flat).m2;
+  const open = judged([]), under = judged([quad(box(0, 10, 40, 20), 16)]);
+  assert.ok(open.steep > 1000); assert.ok(under.steep <= open.steep - 300 && under.steep >= open.steep - 500, `${open.steep} -> ${under.steep}`);
+  assert.equal(under.mismatch, 0, 'the street under it is still drawn');
+  assert.deepEqual(judged([quad(box(0, 10, 40, 20), 0, 12)]), open);
+});
+
+test('the shards of a city run hold every cell once', () => {
+  const cells = Array.from({ length: 291 }, (_, i) => i);
+  assert.deepEqual(['1/3', '2/3', '3/3'].flatMap(p => shardOf(cells, p)), cells);
+  assert.throws(() => shardOf(cells, '0/3'));
 });
