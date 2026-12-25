@@ -1603,17 +1603,17 @@
     }
   },
   "scheltema": {
-    "sourceHash": "558fadea1b6458a3",
+    "sourceHash": "ecedb4e2fca80379",
     "buildVersion": 2,
-    "bytes": 104236,
-    "triangles": 5300,
-    "lod1SourceHash": "558fadea1b6458a3",
+    "bytes": 104228,
+    "triangles": 5228,
+    "lod1SourceHash": "ecedb4e2fca80379",
     "lod2": {
-      "sourceHash": "558fadea1b6458a3",
+      "sourceHash": "ecedb4e2fca80379",
       "buildVersion": 6,
-      "bytes": 10516,
-      "triangles": 266,
-      "lod1SourceHash": "558fadea1b6458a3",
+      "bytes": 9884,
+      "triangles": 254,
+      "lod1SourceHash": "ecedb4e2fca80379",
       "cap": 220
     }
   },

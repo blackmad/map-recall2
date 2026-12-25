@@ -11,6 +11,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {Front, outline, rect, round, type Col, type Hole, type P2} from './masonry-front-kit';
+import {declareRetailBay} from './hand-block-kit';
 import {hull, letters, slabWall, solid} from './shell-front-kit';
 
 type P3 = [number, number, number];
@@ -63,6 +64,20 @@ function shopRow(f: Front, bays: readonly Span[], words: readonly (string | null
   });
   return holes;
 }
+/** The wide shop windows on the Rokin, open to the live bookshop behind them: its glass and frames stop under the curved top light the model keeps. */
+function liveRow(f: Front, bays: readonly Span[], words: readonly (string | null)[]): Hole[] {
+  const foot = 0.42, top = 3.6, deep = 3.2;
+  return bays.map(([a, e], i) => {
+    const hole = win(a, e, foot, 3.92, 0.3), ring = rect(a, e, foot, top), word = words[i];
+    f.rim(ring, -deep, -0.02, 'voidLining', true); f.face(ring, [], -deep, 'voidLining'); f.box(a, e, top - 0.05, top + 0.05, -0.3, 0.02, FRAME);
+    f.glaze(win(a, e, top, 3.92, 0.3), {frame: FRAME, depth: 0.22, lights: Math.round((e - a) / 0.85), bar: 0.08});
+    f.box(a - 0.05, e + 0.05, FOOT, foot, 0, 0.08, PLINTH); f.box(a, e, foot - 0.06, foot, 0.08, 0.13, STONE);
+    if (word) [...word].forEach((c, k) => letters(f, c, a + (e - a) * (k + 0.5) / word.length, 2.78, 0.56, 0.4, 0.09, 0.15, INK));
+    const A = f.at(a), B = f.at(e), l = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    declareRetailBay({front: 'Rokin', s: [a, e], a: A, b: B, n: [-(B[1] - A[1]) / l, (B[0] - A[0]) / l], y0: foot, y1: top, depthM: deep, askedDepthM: deep, wallCol: STONE, paint: '#e6e2d6', signs: {}, door: false, glass: {paneM: 2.4, headM: 2.6, riserM: 0.06, frame: '#e6e2d6'}});
+    return hole;
+  });
+}
 /** Ledge between the shop storey and the first floor. */
 const ledge = (f: Front, t0: number, t1: number) => { f.run([[0, 4.12], [0.08, 4.12], [0.12, 4.28], [0.34, 4.4], [0.36, 4.56], [0.12, 4.64], [0.1, 5.12], [0, 5.14]], t0, t1, STONE); };
 const grey = (f: Front, spans: readonly Span[]) => { for (const [a, e] of spans) { f.box(a, e, FOOT, 4.12, 0, 0.12, PLINTH); f.box(a - 0.05, e + 0.05, FOOT, 0.55, 0, 0.18, PLINTH); f.box(a - 0.04, e + 0.04, 3.7, 3.82, 0, 0.17, PLINTH); } };
@@ -74,7 +89,7 @@ function rokin(f: Front) {
   const row = (g: Span[], y0: number, y1: number, rise = 0) => g.map(([a, e]) => win(a, e, y0, y1, rise ? Math.min(rise, (e - a) / 2) : 0));
   const main = [A, B, D].flatMap(g => [row(g, 5.43, 7.82), row(g, 13.1, 15.5, 0.16)]).concat([row(B, 9.28, 11.74), row(D, 9.28, 11.74), row(C3, 13.1, 15.5, 0.16), row(C5, 5.5, 7.85), row(C5, 9.28, 11.75, 0.22)]);
   const a2 = [win(...A[0], 9.28, 11.16), win(...A[1], 9.28, 11.74, 0.12), win(...A[2], 9.28, 11.16)], groups = [...main, a2];
-  const shops = shopRow(f, [[1.45, 6.05], [7.3, 11.35], [18.85, 23.1]], ['BOOKS', 'BOEKEN', null]);
+  const shops = liveRow(f, [[1.45, 6.05], [7.3, 11.35], [18.85, 23.1]], ['BOOKS', 'BOEKEN', null]);
   const door = win(14.3, 15.9, 0.05, 2.35), fan = win(14.35, 15.85, 2.75, 3.75, 0.6), side = [[12.9, 13.6], [16.6, 17.3]].flatMap(([a, e]) => [win(a, e, 1.35, 2.35), win(a, e, 2.85, 3.65)]);
   slabWall(f, rect(T35, L, SHOP, SPLIT), groups.flat(), BRICK, 0.32); slabWall(f, rect(T35, L, FOOT, SHOP), [...shops, door, fan, ...side], STONE, 0.32);
   for (const g of groups) for (const h of g) sash(f, h, h.w > 1.6 ? 3 : 1);

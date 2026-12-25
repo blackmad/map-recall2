@@ -4777,13 +4777,13 @@
       "dateSource": "asset-update"
     },
     "gerrit-van-der-veenstraat-57.lod1": {
-      "updatedAt": "2026-12-25T11:26:30.223Z",
-      "version": "10d1a785ae046913",
+      "updatedAt": "2026-12-25T12:46:54.599Z",
+      "version": "c207c60ff2064e2c",
       "dateSource": "asset-update"
     },
     "gerrit-van-der-veenstraat-57.lod2": {
-      "updatedAt": "2026-12-25T11:26:31.635Z",
-      "version": "0bd91629c0ef1918",
+      "updatedAt": "2026-12-25T12:46:54.603Z",
+      "version": "dd43f42566a8c389",
       "dateSource": "asset-update"
     },
     "graansilo-korthals-altes": {
@@ -15382,8 +15382,8 @@
       "dateSource": "asset-update"
     },
     "scheltema": {
-      "updatedAt": "2026-12-23T07:10:37.970Z",
-      "version": "558fadea1b6458a3",
+      "updatedAt": "2026-12-25T12:50:36.175Z",
+      "version": "ecedb4e2fca80379",
       "dateSource": "asset-update"
     },
     "scheltema.lod1": {
