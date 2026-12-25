@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><!-- Flat paint on the mallard's own unfolded skin: belly left, back right, head and feet in pieces. -->
+<rect width="100" height="100" fill="#dfe0da"/>
+<path d="M4 100V76Q20 54 37 76V100Z" fill="#8a4f36"/>
+<path d="M9 19L20 8L31 19L26 17L20 14L14 17Z" fill="#2c2f36"/>
+<path d="M55 72L53 46L69 28H75L91 46L89 72Z" fill="#b08d68"/>
+<path d="M54 30L69 20L72 27L57 38ZM90 30L75 20L72 27L87 38Z" fill="#2c2f36"/>
+<path d="M49 44H55.500V56H49ZM88.500 44H95V56H88.500Z" fill="#2f74d8" stroke="#fff" stroke-width="1.200"/>
+<path d="M50 72Q72 60 94 72V76H50Z" fill="#8a4f36"/>
+<path d="M10 89H30V100H10Z" fill="#1f9a5c"/><path d="M28.500 91L32.500 80H66V100H28.500Z" fill="#1f9a5c"/><path d="M58 76Q72 72 86 76V96H58Z" fill="#1f9a5c"/>
+<path d="M13 89.500Q20 86 28 89.500M60 75.500Q72 71.500 84 75.500" stroke="#fff" stroke-width="2" fill="none"/>
+<path d="M36.800 72H41.500V84H52V74H56V83L53.500 87V90H40.500V87L38 84ZM89 72H98V100H89ZM41 76H53V86H41Z" fill="#f6c62f"/>
+<circle cx="38" cy="93" r="1.500" fill="#17191d"/><circle cx="56" cy="93" r="1.500" fill="#17191d"/>
+<path d="M30 0H48V16H30ZM39 17H52V37H45L37.500 28L35 26ZM0 30H17V46H0ZM26.500 30.500H42V45.800H26.500ZM50 6H57V18H50ZM75 6H82.500V18H75Z" fill="#f58a35"/>
+</svg>

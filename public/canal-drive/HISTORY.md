@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Birds and deck clutter in the game's own flat look
+
+- David, on the pigeons: "these might be a little too high fidelity?" The borrowed models kept the photograph they came with, so they looked pasted
+  onto a street of flat colours. `scripts/city-life/flat.ts` now runs after `slim.ts`: one plain colour (cat, watering can, planter, picnic
+  table), a drawing on the model's own unfolded skin (pigeon, mallard, flying gull: `scripts/city-life/paint/`), or the picture snapped to a few
+  colours (gull, coot, gnome, chalkboard). The Krop statue was tried in
+  two flat colours and put back: the sculpture lost its shape, and its brick already matches the houses' own.
+- The lifebuoy is our own now (`cityLife/lifebuoy.ts`): the borrowed one had grime and torn tape in its picture.
+- A new borrowed model goes through `flat.ts` too. Pigeon 1,000 to 420 triangles, mallard 1,400 to 640, flying gull 1,200 to 420.
+
+## 2026-12-25: The things on deck follow the new houseboat shapes
+
+- The new shapes (PR 737) and the birds and clutter (PR 767) landed in one group, so the things still stood where the old boats had room: 1,740 of
+  2,928 no longer fitted. All places are read again (16,605 things, 2,528 on boats: lower boats have less wall to hang a lifebuoy on).
+- `check:city-life-places` in the gate fails when more than one in fifty no longer fits, so a later change to the boats cannot leave them behind.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door

@@ -2,6 +2,49 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Simpler birds and pots",
+      "text": "The pigeons looked like photographs standing on a drawn street. They, the ducks, coots and gulls, and the planters, cats, gnomes and lifebuoys by the houseboats now have a few flat colours, like the rest of the city.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-flat-birds-before.jpg",
+          "alt": "Pigeons with photographed brown feathers on a brick square",
+          "caption": "Pigeons — Before",
+          "guard": {
+            "target": [
+              0.346,
+              0.75,
+              0.163,
+              0.205
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-birds-after.jpg",
+          "alt": "The same pigeons in flat grey, with two dark bars and a green neck",
+          "caption": "Pigeons — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-deck-before.jpg",
+          "alt": "A dark weathered planter, a gnome and a mottled cat beside a houseboat",
+          "caption": "Houseboat — Before",
+          "guard": {
+            "target": [
+              0.036,
+              0.281,
+              0.1,
+              0.172
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-flat-deck-after.jpg",
+          "alt": "The same place with a plain wooden planter, a pale cat and a red and white lifebuoy",
+          "caption": "Houseboat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",

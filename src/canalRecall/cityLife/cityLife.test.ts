@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import test from 'node:test';
 import * as THREE from 'three';
-import { BORROWED, LICENCE_URL, STATUES } from './models';
+import { BORROWED, LICENCE_URL, LIFE_KINDS, STATUES } from './models';
 import { CITY_LIFE_DEFAULT, decodeLife, lifeParts, type CityLifeExtract } from './extract';
 import { deckMap, floorUnder, wallSpots } from './deckRoom';
+import { lifebuoy } from './lifebuoy';
 import { SOAR_R, SWIM_R, soar, swim } from './motion';
 import type { KitTri } from '../landmarkKits';
 
@@ -19,6 +20,11 @@ test('every borrowed file is on the list, every one on the list is there, small,
     for (const part of [m.source, m.maker, m.changes, LICENCE_URL[m.licence]]) assert.ok(page.includes(part), `credits.html lacks "${part}" for ${m.id}: npx tsx scripts/city-life/credits.ts`);
   }
 });
+test('the lifebuoy: a closed ring in two colours, its faces outward', () => {
+  const { positions: p, normals: n, colours: c } = lifebuoy(), u = new THREE.Vector3(), v = new THREE.Vector3(), w = new THREE.Vector3();
+  assert.ok(p.length / 9 < 400); assert.equal(new Set(c.map((_, i) => i % 3 ? '' : c.slice(i, i + 3).join()).filter(Boolean)).size, 2);
+  for (let i = 0; i < p.length; i += 9) { u.fromArray(p, i); v.fromArray(p, i + 3).sub(u); w.fromArray(p, i + 6).sub(u); assert.ok(v.cross(w).dot(new THREE.Vector3().fromArray(n, i)) > 0, `triangle ${i / 9} faces inward`); }
+});
 test('statues always, the rest on computers or when the address asks, and by halves', () => {
   assert.deepEqual(CITY_LIFE_DEFAULT, { desk: true, touch: false });
   assert.deepEqual([...lifeParts('', false)], ['statue']); assert.equal(lifeParts('', true).size, 3); assert.equal(lifeParts('?cityLife=0', true).size, 0);
@@ -26,7 +32,7 @@ test('statues always, the rest on computers or when the address asks, and by hal
   assert.deepEqual(STATUES.map(s => s.model).sort(), BORROWED.filter(m => m.kind === 'statue').map(m => m.id).sort());
 });
 test('the places: known models, in the city, nothing on top of anything else', () => {
-  const items = decodeLife(ex), ids = new Set(BORROWED.map(m => m.id));
+  const items = decodeLife(ex), ids = LIFE_KINDS;
   assert.ok(items.length > 3000);
   assert.ok(items.every(i => ids.has(i.model) && i.lng > 4.7 && i.lng < 5.1 && i.lat > 52.25 && i.lat < 52.45));
   // By x, so only neighbours in the list can be close.

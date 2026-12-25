@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><!-- Flat paint on the flying gull's own unfolded skin: from above in the top right, from below in the bottom left. -->
+<rect width="100" height="100" fill="#f4f5f3"/>
+<path d="M36 3L48 14L54 23L63 30L70 32L76 34L76 47L84 61L98 76L88 78L69 63L59 49L51 42L43 31L37 18Z" fill="#98a4b3"/>
+<path d="M33 1H42L48 9L47.500 13L40 13L40.500 21L34 15ZM89 64L100 76V79H88L80 73L88 70Z" fill="#2c2f36"/>
+<path d="M0 50L10 52L9 60L13 70L4 63ZM85 83L99 90L88 98L79 95L86 90Z" fill="#2c2f36"/>
+<path d="M46 58L49 51L54 55ZM39.500 87L45.500 89.500L41 95Z" fill="#f5a623"/>
+<circle cx="51.800" cy="51" r=".8" fill="#17191d"/><circle cx="54.400" cy="54.200" r=".8" fill="#17191d"/>
+</svg>

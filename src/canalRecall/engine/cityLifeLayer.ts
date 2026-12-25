@@ -5,8 +5,9 @@
 // frame costs nothing and nothing asks for repaints.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { tuftModel } from '../frontGreens/tuft';
-import { BORROWED, BORROWED_DIR, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
+import { BORROWED, BORROWED_DIR, LIFE_KINDS, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
 import { CITY_LIFE_DEFAULT, CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
+import { lifebuoy, type LifeMesh } from '../cityLife/lifebuoy';
 import { soar, swim } from '../cityLife/motion';
 
 const W = () => globalThis as any;
@@ -78,9 +79,8 @@ export class CityLifeLayer {
   }
   take(ex: CityLifeExtract, parts = cityLifeParts()): void { this.add(decodeLife(ex), parts); }
   private add(items: readonly LifeItem[], parts: ReadonlySet<LifePart>): void {
-    const kinds = new Map(BORROWED.map(m => [m.id, m.kind]));
     for (const item of items) {
-      const kind = kinds.get(item.model); if (!kind || !parts.has(kind)) continue;
+      const kind = LIFE_KINDS.get(item.model); if (!kind || !parts.has(kind)) continue;
       const [x, y] = this.local(item.lng, item.lat), key = `${Math.floor(x / CELL_M)},${Math.floor(y / CELL_M)}`, cell = this.cells.get(key), t = { item, x, y, kind };
       if (cell) cell.push(t); else this.cells.set(key, [t]);
       this.farthest = Math.max(this.farthest, this.reach[kind]); this.debug.things++;
@@ -135,6 +135,7 @@ export class CityLifeLayer {
     this.debug.rebuilds++; this.debug.lastMs = performance.now() - t0;
   }
   private fetchModel(id: string): void {
+    if (id === 'lifebuoy') { this.models.set(id, [painted(W().CanalRecallThree.THREE, lifebuoy())]); this.waiting = true; return; }
     const { THREE, GLTFLoader, MeshoptDecoder } = W().CanalRecallThree, model = BORROWED.find(m => m.id === id)!;
     this.models.set(id, null);
     this.loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -208,6 +209,10 @@ function planting(THREE: any): Part {
     const t = tuftModel(id);
     for (let i = 0; i < t.positions.length; i += 3) { pos.push(t.positions[i + 1] * k * face, -t.positions[i] * k * face + y, t.positions[i + 2] * k + 0.42); nor.push(t.normals[i + 1] * face, -t.normals[i] * face, t.normals[i + 2]); col.push(t.colours[i], t.colours[i + 1], t.colours[i + 2]); }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3));
-  return { geometry: g, material: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85, metalness: 0, vertexColors: true }), triangles: pos.length / 9 };
+  return painted(THREE, { positions: pos, normals: nor, colours: col });
+}
+/** A mesh that carries its colours in its corners. */
+function painted(THREE: any, m: LifeMesh): Part {
+  const g = new THREE.BufferGeometry(); for (const [name, a] of [['position', m.positions], ['normal', m.normals], ['color', m.colours]] as const) g.setAttribute(name, new THREE.BufferAttribute(new Float32Array(a), 3));
+  return { geometry: g, material: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85, metalness: 0, vertexColors: true }), triangles: m.positions.length / 9 };
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><!-- Flat paint on the pigeon's own unfolded skin: side view above, tail, wing tips and legs below. -->
+<rect width="100" height="100" fill="#73809a"/>
+<path d="M0 0H26V20L10 26V50H0Z" fill="#5b6679"/>
+<path d="M14 26L38 12L56 16Q67 30 63 56H26L8 42Z" fill="#a3aec0"/>
+<path d="M27 18L22 56M39 14L34 56" stroke="#333949" stroke-width="5" fill="none"/>
+<path d="M60 56L62 32L78 18L90 24L82 40L77 57Z" fill="#3a8576"/>
+<path d="M62 57L64 32L69 28L68 57Z" fill="#77638f"/>
+<path d="M77 57L82 40L89 27L100 30V57Z" fill="#59657c"/>
+<path d="M88 30H100V42H88Z" fill="#33363f"/><path d="M88 37H96V41H88Z" fill="#fff"/>
+<circle cx="83" cy="45" r="2" fill="#f08a2c"/><circle cx="83" cy="45" r="1" fill="#1b1c20"/>
+<path d="M0 57.500H76V69.500H54V82H0Z" fill="#454d5e"/>
+<path d="M30 71H40V80H30ZM12 81H32V96H12ZM50 69H60V89H50ZM61 69.500H77V85H61ZM76 57.400L84 57L90 55.200H96V66H76Z" fill="#ec7a63"/>
+</svg>
