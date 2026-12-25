@@ -7,11 +7,12 @@
 //
 // Manholes are the sewer company's, hydrants the large-scale base map's. On panoramas a manhole's cover lies 0.1 to 0.5 m from
 // its recorded place. It is laid square to the nearest edge of the road it is in.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { encodeCovers, type CoverId } from '../../src/canalRecall/roadCovers/extract.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import { surfaceAt, toRoad, type P2 } from './riddenGround.ts';
+import { writeTiles } from './write-tiles.js';
 
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/road-covers-v1';
 const PLANE: Record<string, string> = { carriage: 'road', parking: 'road', cycle: 'path', foot: 'pavement', pedestrian: 'pavement', driveway: 'pavement', square: 'pavement' };
@@ -30,10 +31,7 @@ const rows = (f: string) => { const [head, ...rest] = readFileSync(f, 'utf8').tr
 const at = (g: string) => { const m = g.match(/([\d.]+) ([\d.]+)/); return m ? [+m[1], +m[2]] as const : null; };
 for (const r of rows(process.argv[2])) { if (r('soort') !== 'Rioolput' || !r('status').startsWith('In bedrijf') || BLIND.test(r('typeKnoop'))) continue; const p = at(r('geometrie')); if (p) { count.manholes++; put('manhole', ...p); } }
 for (const r of rows(process.argv[3])) { if (!r('plusType').startsWith('brandkraan') || r('eindRegistratie') || r('objectEindtijd')) continue; const p = at(r('geometriePunt') || r('geometrie')); if (p) { count.hydrants++; put('hydrant', ...p); } }
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
-mkdirSync(OUT, { recursive: true });
-const tiles = encodeCovers(kept); let bytes = 0;
-for (const [k, t] of tiles) { const s = JSON.stringify(t); bytes += s.length; writeFileSync(`${OUT}/${k}.json`, s); }
-writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 1, tiles: [...tiles.keys()].sort(), attribution: 'Rioolputten: Waternet; brandkranen: BGT (CC0)' })}\n`);
+const tiles = encodeCovers(kept);
+const bytes = writeTiles(OUT, tiles, { attribution: 'Rioolputten: Waternet; brandkranen: BGT (CC0)' });
 if (list.length) writeFileSync('artifacts/street-life/covers-list.json', JSON.stringify(list));
 console.log(count, byKind, { tiles: tiles.size, KB: Math.round(bytes / 1024) });
