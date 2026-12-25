@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Three churches and a mosque get their real shape, part two",
+      "text": "The old brick tower of Zunderdorp stands there with its corner stones, clocks and slate spire. The Taqwa mosque is white, with a walled yard and two minarets of cut-out stars. Bunk, the hotel in the church on the Hagedoornplein, and the Christus Koningkerk on the James Wattstraat have their own doors, windows and towers. They were plain brick blocks.",
+      "where": [
+        4.96678,
+        52.40695
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-zunderdorp-church-before.jpg",
+          "alt": "A brown brick block without windows or a tower",
+          "caption": "Church of Zunderdorp — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.04,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-zunderdorp-church-after.jpg",
+          "alt": "A brick tower with an arched door and a white church beside it",
+          "caption": "Church of Zunderdorp — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-taqwa-mosque-before.jpg",
+          "alt": "An orange brick box without windows",
+          "caption": "Taqwa mosque, Generatorstraat — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.22,
+              0.39,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-taqwa-mosque-after.jpg",
+          "alt": "A white mosque with two star-patterned minarets and a green name",
+          "caption": "Taqwa mosque, Generatorstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bunk-stephanuskerk-before.jpg",
+          "alt": "A brown church block with blind windows",
+          "caption": "Bunk, Hagedoornplein — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.02,
+              0.5,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bunk-stephanuskerk-after.jpg",
+          "alt": "A brick church front with an arched green door and a small round stair tower",
+          "caption": "Bunk, Hagedoornplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-christus-koningkerk-before.jpg",
+          "alt": "A brown wall with dark strips for windows",
+          "caption": "Christus Koningkerk, James Wattstraat — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0,
+              0.82,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-christus-koningkerk-after.jpg",
+          "alt": "A brick wall with a concrete porch, a cross and real windows",
+          "caption": "Christus Koningkerk, James Wattstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Three churches and a mosque get their real shape",
       "text": "De Bron on the Middenweg has its three arched doors and square tower, and the white church of Schellingwoude its wooden steeple with clocks. De Verbinding in Slotermeer stands under three round roofs with two big orange birds over the entrance, and the Taibah mosque in Zuidoost has its four minarets and brown domes. They were brick boxes with dark strips for windows.",
       "where": [
