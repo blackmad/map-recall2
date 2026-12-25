@@ -93,6 +93,35 @@ Found at the Osdorp dike (52.37273,4.75901): the houses of Zwanenburg across the
   decals keep the wider ramp, because their stripes were the ones that moved on the Weesperstraat slab.
 - **The balcony door's frame** had two white sides beside the window's own blue or grey frame. They are drawn only where the frame colour is stated.
 - **`thinParts.test.ts`** draws every wall component on a plain wall and fails when one has an upright part that is not whole 20 m away. Three are listed, all 2 cm edges of plates on a wall.
+## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
+
+- **Cause of the crashes on fast rides through the centre** ("V8 javascript OOM", always in a worker): all workers of a page share one heap of about
+  4 GB, and it stood at 3.7 to 4.1 GB. The three ground workers held 2.5 to 2.9 GB of it, nearly all of that while a square is being built: every piece sat
+  in plain number lists until the last step.
+- **Now** a finished piece moves into typed buffers (`drape.ts` `offHeap`), which don't count toward that heap. In Node, cell 0_0: 407 to 262 MB in use at
+  the fullest moment; over five squares in the centre the heap of one worker peaks at 700 MB, was 850. Doubles stay doubles: cells 0_0, -3_-4, 3_-7 and
+  -4_1 are byte-identical. A step that writes to a layer takes it back with `onHeap` first (`greenBeds.ts`); a push on a typed one throws.
+- Between squares a worker keeps only about 150 MB. Next if it is still tight: the edge grids of `seamTears.ts` (60 MB as lists).
+
+## The finished view came later: quays and the first patch of ground (2026-12-25)
+
+- **Measured on a Mac (M4 Pro):** with PR 674 the whole first view was done 1.3 s later on desktop and 5.4 s later on a phone-sized page. Every ground
+  square took 25 to 120 % longer to build, and the patch around the rider (`groundPatch.ts`) held up the whole square behind it.
+- **Quays:** the stone edge asked the relief for every point it looks at. Now the relief is asked last and once per point (`copingBase` `highest`), and a
+  stretch is cut only where its height bends (`water.ts` `bends`), not at every half metre for one bump: quays were 187,000 of the 562,000 triangles
+  of cell 0_0 on a phone, now 147,000. `check:quay-coping` counts the same buried metres.
+- **Patch:** it drew the quays and bridges of the whole square; now only those that reach its box. Cell 0_0 on a phone: 2.6 to 1.5 s, 241,000 to
+  51,000 triangles.
+- **Tram joins:** the passes that look for steps no longer build the meshes each time. **Bridges:** beside or on a deck the weight needs no relief.
+- Build time in Node, far squares 16 to 29 % less, near ones 2 to 14 %. Cells 0_0, -3_-4, 3_-7 and -4_1 are byte-identical but for the quays and a few
+  skirts that hang down to them (`hash-cells.ts --compare`). The rest of the loss is new geometry (16 to 19 % more triangles than before 674).
+## The shared-goods shop interiors are off by default again (2026-12-25)
+
+- **Why:** eight rides through the centre on David's Mac (M4 Pro, group 7's a7d66352aa, 117 and 88 m/s): 3 of 4 with the room kit ended in a crashed page ("Target crashed", the
+  page's own process), 0 of 4 with the triangle rooms of before. Likely, not proven, and the cause is not known: page memory was 6.5 GB before a crash while finished rides peaked at
+  7.0 and 7.3, the graphics process did not climb, the Mac was not swapping. JS heap and `renderer.info` were not sampled. Report: `room-kit/mac-crash-20261224.md` in the project files.
+- `?roomKit=1` (or `all`) turns them on; `roomKitOn()` in `roomKit/slots.ts` is the one default. The compiled cells are the same bytes either way, so no world compile is needed.
+- **Back on when** repeated rides on the Mac finish with `?roomKit=1`.
 
 ## Pavement edges through the road on two decks (2026-12-24)
 
