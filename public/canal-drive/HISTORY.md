@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Less scratch memory while a phone loads
+
+- David's iPhone closed the page on all four loads of the speed test. In the iPhone simulator the page takes 1.1 GB within 10 s and up to 1.75 GB. That it is
+  too much for the phone is likely, not proven: the simulator has no limit and nothing crashed there.
+- Loading writes about 10 GB of short-lived data in 22 s (phone profile, all threads). WebKit keeps freed memory for a while, so garbage counts there.
+- The search for the taller neighbour of an annex copied every other house's outline for every house: 0.8 GB in the houses worker, now 0.07 (`annexHostOf`).
+- Tree shapes were collected in plain arrays on the page: 0.6 GB, now about 0.03, and made in half the time (`Numbers` in `treeModels.ts`).
+- Same picture: all 252 tree meshes are equal byte for byte; 2,500 made-up houses get the same neighbour as before.
+- Fewer hand-made models (33 for 179) or `?atlasWorker=0`, `?earlyLoad=0` do not lower the peak; `?texCompress=0` nearly doubles it. Next in size: the ground worker, which ready-made ground replaces.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
