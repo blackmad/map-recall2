@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## 2026-12-25: No grass under the sand
+
+PR 615 draws narrow strips of bare land between two greens as grass, 6 cm under what covers them. They ran on under
+bare earth and sand too, which the ground counters call a cut: grass belongs over sand, so it counts as buried. Six
+squares went over their `cut` ceilings by 6,500 m² together. Nobody saw it: the sheet lies under the sand.
+
+A part of a strip wholly under bare earth or sand is land again, and a part on their edge is halved down to 15 cm so that
+only the outer sliver stays grass. The sheet keeps its shape and height, so nothing opens. `cut`, before and after:
+8_-2 3,015 to 1,150, 7_-3 2,023 to 824, 7_-6 1,693 to 407, 6_-10 1,035 to 91, -3_1 880 to 362, 4_-5 2,709 to 2,085.
+Five are under their ceilings; 6_-10 is 56 m² over (ceiling 35). Halving once more would halve that and cost 4 % more
+triangles in a meadow square, for something no rider can see.
+
+The rise in `steep` that came with the same pull request (-8_3, 8_-5, 8_2, 10_-5 and others) is no new slope. Sample by
+sample against the road pieces from before the border cuts, 58 to 98 % of the extra area is street that used to be drawn
+as grass, land or a hole. The height map was that steep already. Those pieces need a deck or an agreed level.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

@@ -75,6 +75,9 @@ Rules for every packet:
   Repair: a crossing record that draws Ringweg-Zuid (OSM 1549883472, `bridge=yes`) as a deck, with the street's level under it. Then lower -3_-4 `steep`.
 - **Decks stick out past the asphalt at two bridge ends in 3_-7** (52.313624, 4.957533 and 52.311769, 4.95007; Claude, PR 689): up to 2 m of bare deck top, 5 m of hanging edge. The ceiling went 0 to 5, David approved once, 25 Dec;
   mend how a measured deck's end is drawn, then lower `hanging` in 3_-7 to 0 again, and `cut` and `shard` with it where they fall.
+- **Motorway pieces drawn down a smeared bank** (`steep` in -8_3, 8_-5, 8_2, 10_-5, -3_4, 10_-6): streets that were missing before the border cuts, on relief that
+  falls several metres across the lanes (52.403621, 4.796821: 0.7 to 7.7 m in 15 m). They need a deck or a level of their own (HISTORY "No grass under the sand").
+- **6_-10 `cut` is 56 m² over its ceiling**: slivers of grass under the edge of bare ground, out of sight. The repair pass (one owner per point) takes them.
 - **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
   or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
 
