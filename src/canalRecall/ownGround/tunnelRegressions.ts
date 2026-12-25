@@ -228,6 +228,13 @@ export const TUNNEL_SITES: readonly TunnelSite[] = [
     expect: { kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.898142, 52.379251], [4.899005, 52.380124]] },
   },
   {
+    // Its foot side lies in the same bore, 0.13 m over the cycle path (David 2026-12-22: "broken pavement and a lot of walls").
+    id: 'cuyperspassage-foot',
+    label: 'Cuyperspassage, the raised foot side (way 382853417)',
+    at: [4.89862, 52.37967],
+    expect: { kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.898189, 52.379233], [4.899047, 52.380109]] },
+  },
+  {
     id: 'mauritskade-underpass',
     label: 'Mauritskade underpass (primary, way 26716654)',
     at: [4.90772, 52.35990],

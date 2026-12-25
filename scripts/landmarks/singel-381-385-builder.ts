@@ -10,7 +10,7 @@ import source from './singel-381-385-footprints.json';
 /**
  * Singel 381 to 385, north of the Wijde Heisteeg, seen from the canal left to right, and 385's side in the alley.
  * Read off TMX7316010203-001975_pano_0000_001389 to 001391 (a boat, 22 January 2021, 22 to 25 m off) and the street cars right in front
- * (January 2019, June 2025); the alley side off TMX7316060226-000030_pano_0001_000101 (August 2016) and 003014_pano_0000_000003 (2023).
+ * (January 2019, June 2025); the alley side off TMX7316060226-000030_pano_0001_000101 (August 2016), 003014_pano_0000_000003 and 003013_pano_0015_000002 (2023).
  */
 const C = {
   red: 'pink', black: 'bronze', wood: 'ochre', door: 'red', hard: 'concrete',
@@ -61,7 +61,12 @@ export function buildSingel381385(_w: number, _d: number, b: BuildingTools) {
   houses.push({k: 0, tag: 'w02-278', at: line([-2.67, 1.03], [-1.63, 2.37]), wall: C.red, pui: [4.75, C.stone], shell: null,
     wins: [...cells([0.85], 0.85, rows, SASH(1, 2)), at(0.85, 0.85, [0.12, 3.2], DOOR(2.3))], extra: (t, F) => longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone)});
   houses.push({k: 0, tag: 'w02-278', at: line([-1.53, 2.3], [5.87, 0.54]), wall: C.red, pui: [4.75, C.stone], shell: null,
-    wins: [...cells([2.45], 1.05, [pair(4.95, 7.05), pair(8.1, 10.35), pair(11.3, 13.4)], SASH(1, 2)), ROUND(2.5, 2.2, 0.8, 2.95, SASH(3, 2))],
-    extra: (t, F) => { longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone); teeth(t, F, 0.9, F.len); plinth(t, F, [[0, 1.35], [3.65, F.len]]); }});
+    wins: [...cells([2.45, 5.2, 6.55], 1.05, [pair(4.95, 7.05), pair(8.1, 10.35), pair(11.3, 13.4)], SASH(1, 2)), ROUND(2.5, 2.2, 0.8, 2.95, SASH(3, 2)), ...cells([5.2, 6.55], 0.85, [pair(1.35, 3.7)], SASH(1, 2))],
+    extra: (t, F) => {
+      longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone); teeth(t, F, 0.9, 4.2); plinth(t, F, [[0, 1.35], [3.65, F.len]]);
+      // the alley's own pointed gable over the pair of windows, its attic light between two small ones
+      poly(t, F.f, 5.9, 0, [[-1.68, 14.0], [1.68, 14.0], [0, 16.75]], 1.6, C.red, -1.6); for (const e of [-1, 1]) poly(t, F.f, 5.9, 0, e > 0 ? [[0, 16.75], [0, 17.0], [1.85, 13.95], [1.68, 13.9]] : [[0, 17.0], [0, 16.75], [-1.68, 13.9], [-1.85, 13.95]], 0.25, C.stone, 0);
+      faceWindow(t, F, 5.9, 14.05, 0.8, 1.45, 0, FD); for (const e of [-1, 1]) faceWindow(t, F, 5.9 + e * 0.95, 14.1, 0.36, 0.7, 0, FD);
+    }});
   canalRow(b, source as unknown as RowSource, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.slate});
 }
