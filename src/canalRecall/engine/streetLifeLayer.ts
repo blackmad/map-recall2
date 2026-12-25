@@ -13,6 +13,7 @@ import { ROAD_LIFT, SIDEWALK_TOP } from '../ownGround/roadSurfaces';
 import { toLocal } from '../terraces/extract';
 import { carModel, CAR_SHAPES, type CarMesh, type CarModelId } from '../parkedCars/carModels';
 import { CAR_PAINTS, CAR_TILE_M, PARKED_CARS_DEFAULT, PARKED_CARS_EXTRACT, decodeTile, tileKeyAt, type CarPaint } from '../parkedCars/extract';
+import { TilePackReader } from '../parkedCars/tilePacks';
 import { FRONT_GREENS_DEFAULT, FRONT_GREENS_EXTRACT, decodeGreens } from '../frontGreens/extract';
 import { FRONT_LEAVES_EXTRACT, decodeLeaves } from '../frontGreens/leaves';
 import { tuftModel, type Tuft } from '../frontGreens/tuft';
@@ -113,7 +114,7 @@ export class StreetLifeLayer {
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private readonly range: StreetRange;
   private unregister: (() => void) | null = null;
-  private base = ''; private listed = new Set<string>();
+  private base = ''; private listed = new Set<string>(); private packs: TilePackReader | null = null;
   /** null: asked for, not here yet. */
   private readonly tiles = new Map<string, StreetItem[] | null>();
   private items: { item: StreetItem; x: number; y: number }[] = [];
@@ -144,8 +145,9 @@ export class StreetLifeLayer {
       if (this.set.freePlants && freePlantsOn('fronts')) this.pack ??= await loadPack(extractPath);
       const res = await fetch(new URL(`${this.base}/index.json`, location.href));
       if (!res.ok) return;
-      const index = await res.json() as { version: number; tiles: string[] };
+      const index = await res.json() as { version: number; tiles: string[]; pack?: number };
       if (index.version !== 1 || !Array.isArray(index.tiles)) throw new Error('Invalid extract');
+      if (index.pack) this.packs = new TilePackReader(index.pack, f => this.fetchJson(f));
       this.listed = new Set(index.tiles); this.debug.ready = true;
       this.rebuilds.request(); this.cameraMap.triggerRepaint?.();
     } catch (error) { console.warn(`${this.set.name} unavailable.`, error); }
@@ -159,6 +161,11 @@ export class StreetLifeLayer {
     this.patch?.dispose(); this.material?.dispose(); this.patchMaterial?.dispose(); this.patch = this.material = this.patchMaterial = null;
   }
 
+  private async fetchJson(file: string): Promise<unknown> {
+    const res = await fetch(new URL(`${this.base}/${file}`, location.href));
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  }
   private local(lng: number, lat: number): [number, number] {
     const p = this.mercator.MercatorCoordinate.fromLngLat([lng, lat], 0);
     return [(p.x - this.origin.x) / this.scale, -(p.y - this.origin.y) / this.scale];
@@ -197,7 +204,7 @@ export class StreetLifeLayer {
     for (const k of wanted) {
       if (this.tiles.has(k)) { all &&= this.tiles.get(k) !== null; continue; }
       all = false; this.tiles.set(k, null);
-      void fetch(new URL(`${this.base}/${k}.json`, location.href)).then(res => { if (!res.ok) throw new Error(String(res.status)); return res.json(); })
+      void (this.packs?.tile(k) ?? this.fetchJson(`${k}.json`))
         .then((t: unknown) => { this.tiles.set(k, this.set.decode(k, t)); this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); })
         // Asked again on a later rebuild.
         .catch(() => { this.tiles.delete(k); });

@@ -5,7 +5,7 @@
 //
 // A bin no photo shows is left out: it is gone, moved, or stands where no camera passes. Which way the mouth looks is a guess
 // (towards the nearest road, as on most photos).
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { binOf } from '../../src/canalRecall/streetBins/binModels.ts';
 import { crossSights, type Strip } from '../../src/canalRecall/streetBins/crossSights.ts';
@@ -14,6 +14,7 @@ import { stepOut } from '../../src/canalRecall/streetPosts/stepOut.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import { binRecords } from './binRecords.ts';
 import { riddenNear, toRoad, type P2 } from './riddenGround.ts';
+import { writeTiles } from './write-tiles.js';
 
 const o = process.argv.indexOf('--out'), OUT = o > 0 ? process.argv[o + 1] : 'artifacts/street-life/staging/street-bins-v1';
 const READ = 'artifacts/street-life/bins';
@@ -37,10 +38,7 @@ records.forEach(({ rd, make }, r) => {
   count.kept++; if (hit.photos === 2) count.byTwo++; if (Math.hypot(hit.at[0] - rd[0], hit.at[1] - rd[1]) > 0.5) count.moved++;
   kept.push({ model, x: at[0], y: at[1], faces: toRoad(at, ridden, REACH)?.angle ?? 0 }); list.push([g[0], g[1], `${hit.sure.toFixed(0)}/${hit.photos}`]);
 });
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
-mkdirSync(OUT, { recursive: true });
-const tiles = encodeBins(kept); let bytes = 0;
-for (const [k, t] of tiles) { const s = JSON.stringify(t); bytes += s.length; writeFileSync(`${OUT}/${k}.json`, s); }
-writeFileSync(`${OUT}/index.json`, `${JSON.stringify({ version: 1, tiles: [...tiles.keys()].sort(), attribution: 'Afvalbakken: Gemeente Amsterdam; places read from panorama images © Gemeente Amsterdam' })}\n`);
+const tiles = encodeBins(kept);
+const bytes = writeTiles(OUT, tiles, { attribution: 'Afvalbakken: Gemeente Amsterdam; places read from panorama images © Gemeente Amsterdam' });
 if (process.argv.includes('--list')) writeFileSync('artifacts/street-life/bins-list.json', JSON.stringify(list));
 console.log(count, { tiles: tiles.size, KB: Math.round(bytes / 1024) });
