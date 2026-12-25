@@ -113,6 +113,8 @@ import { chainFrontOnceOn, chainUnitsOn, legacyChainFate, type ChainFate } from 
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
 import { RETAIL_CHAINS } from './retailChains.js';
 import { paintedShopRow, paintedShopsOn } from './paintedShops.js';
+import { specLiveOn } from './storefrontLive.js';
+import { LIVE_FRONTS } from './storefrontLive.generated.js';
 import { specBeside, specFitOn, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
@@ -195,7 +197,9 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane r25-a-fsq-20261129: with `?retailFsq=0` a row only FSQ filled is not there (the pand draws as before FSQ).
   // Lane r25-d: a row only a span or the fill added is not there with `?shopSpan=0` / `?shopFill=0`.
   let row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id];
-  const paint = templates.paint?.[id] ?? templates.prior?.[id];
+  // A front read by hand (storefrontLive.ts): its colours outrank what a script measured there.
+  const look = specLiveOn() ? LIVE_FRONTS[id] : undefined;
+  const paint = look?.paint ?? templates.paint?.[id] ?? templates.prior?.[id];
   let span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
   // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
   const succ = row && templates.stale?.[id] && shopStaleAllows(id, staleSure) ? templates.stale[id] : undefined;
@@ -227,7 +231,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
     if (paintSib) { spanPaint = templates.paint![paintSib]; spanDark = darkReads.has(paintSib); }
   }
   const stamp = spanPaint && /^#[0-9a-f]{6}$/i.test(spanPaint) && feature.properties.puiPaint === undefined;
-  const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
+  const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? look?.awning ?? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
   // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
   // Lane fb-shop-extent-20261213 (notes 7089a49b, 838bed6c): when a span member lacks an explicit `spanBoards` entry,
@@ -242,7 +246,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
     }
   }
   const spanBoard = rawSpanBoard ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(rawSpanBoard) : null;
-  const board = name ? spanBoard?.[1] ?? templates.boards?.[id] : undefined;
+  const board = name ? spanBoard?.[1] ?? look?.board ?? templates.boards?.[id] : undefined;
   const spanDoor = name && span && spanDoorsOn() ? templates.spanDoors?.[id] : undefined, spanGround = name && span && spanEvenOn() ? templates.spanGround?.[id] : undefined;
   const homeDoors = name && !span && homeDoorsOn() ? templates.homeDoors?.[id] : undefined;
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
