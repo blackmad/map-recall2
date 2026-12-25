@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
 import {crest} from './canal-gables';
 import {anchors, canalRow, paneKinds, puiPosts, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -27,9 +27,9 @@ export function buildPrinsengracht194204(_w: number, _d: number, b: BuildingTool
   { // ---- 204: the shop with its white wooden front, three floors of segment-headed windows
     const c = [1.15, 2.76, 4.38], L = 5.41, w = 1.1;
     houses.push({k: 0, tag, at: line([5.35, 1.21], [5.525, -4.2]), wall: C.brown, pui: [4.65, C.stone],
-      wins: [...cells(c, w, rowsY, SASH(2, 2, DF), 0.12), at(0.92, 0.78, [0.15, 2.75], DOOR()), at(0.92, 0.78, [2.9, 4.05], SASH(1, 1)), at(2.85, 2.6, [0.45, 2.85], SHOP(1)), at(2.85, 2.6, [2.95, 4.05], SHOP(1)), at(4.72, 0.85, [0.45, 2.85], SHOP(1)), at(4.72, 0.85, [2.95, 4.05], SHOP(1))],
+      wins: [...cells(c, w, rowsY, SASH(2, 2, DF), 0.12), at(0.92, 0.78, [0.15, 2.75], DOOR()), at(0.92, 0.78, [2.9, 4.05], SASH(1, 1)), retailBay(3.33, 3.62, [0.45, 2.85], {signs: {main: {y0: 4.21, y1: 4.49, outM: 0.11}}}), at(2.79, 2.54, [2.95, 4.05], SHOP(1)), at(4.72, 0.85, [2.95, 4.05], SHOP(1))],
       shell: {ridge: 15.2, eaves: 14.2, run: 1.2, hip: {left: 0.8, right: 0.6}, depth: 9}, cornice: {y: [12.95, 13.85, 14.25], proj: 0.5},
-      extra: (t, f) => { hoist(t, f, 2.76, 14.25, 15.3); sills(t, f, c, w, rowsY.map(r => r[0])); anchors(t, f, pins([0.35, 1.95, 3.57, 5.2]), C.iron); longBand(t, f, 0, L, 4.2, 4.5, 0.1, C.stone); longBand(t, f, 0, L, 4.5, 4.7, 0.36, C.stone); puiPosts(t, f, [[0.3, 0.3], [1.42, 0.16], [4.22, 0.14], [5.26, 0.26]], 0.1, 4.2, C.stone, 0.12); }});
+      extra: (t, f) => { hoist(t, f, 2.76, 14.25, 15.3); sills(t, f, c, w, rowsY.map(r => r[0])); anchors(t, f, pins([0.35, 1.95, 3.57, 5.2]), C.iron); longBand(t, f, 0, L, 4.2, 4.5, 0.1, C.stone); longBand(t, f, 0, L, 4.5, 4.7, 0.36, C.stone); puiPosts(t, f, [[0.3, 0.3], [1.42, 0.16], [5.26, 0.26]], 0.1, 4.2, C.stone, 0.12); }});
   }
   { // ---- 202: its twin, white window frames, a tablet with a figure between the floors
     const c = [1.1, 2.72, 4.34], L = 5.45, w = 1.1;

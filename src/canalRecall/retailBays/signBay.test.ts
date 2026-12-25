@@ -114,3 +114,13 @@ test('a bay\'s own glass: one wide pane, a lower crossbar, and the photo\'s fram
   const hexes = new Set(wide.map(t => (t as unknown as { hex?: string }).hex));
   assert.ok(hexes.has('#e8e6de') && hexes.has('#2c3230'), [...hexes].join(' '));
 });
+
+test('a long name over one old shop window goes on whole, in small print (Prinsengracht 122, 2.5 m)', () => {
+  const main: SignSlot = { y0: 3.36, y1: 3.7, outM: 0.11 };
+  const at = (len: number, word: string) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word, letters: 3, faces: 5, signBay: { main } } as unknown as RetailFrontInput, { ...wall, x1: len, len } as never, 0, len, 0, 3.2)
+    .filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.3));
+  const ts = at(2.49, 'DUIJN HORECAMAKELAARS');
+  assert.equal(ts.length, 20 * 2, 'every letter');
+  assert.ok(ts.every(t => t.p.every(p => p[0] > 0.08 && p[0] < 2.41)), 'inside the shop');
+  assert.equal(at(1.39, 'KAPSALON JEROEN BRUGGEMAN').length, 0, 'under 10 cm caps: no board');
+});

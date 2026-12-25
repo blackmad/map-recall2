@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
 import {anchors, canalRow, paneKinds, photoGrid, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-285-287-footprints.json';
@@ -32,7 +32,7 @@ export function buildPrinsengracht285287(_w: number, _d: number, b: BuildingTool
   { // ---- 287: a black warehouse; the restaurant's small-paned doors under a bowed head, a side door on the left
     const m = 2.5, sides = [0.87, 4.15], L = 4.94, w = 1.48, foot = g.y(13.55), top = g.y(17.0);
     houses.push({k: 0, tag, at: line([-6.35, -2.7], [-6.64, 2.23]), wall: C.black,
-      wins: [...[[4.2, 5.6], [7.2, 8.35], [9.95, 10.9], [12.45, 13.4]].flatMap(([a, z]) => cells(sides, 0.52, [g.p(a, z)], SASH(1, 1, {edge: 0.06})).map(v => ({...v, ...bow(g.y(z))}))), at(m, w, g.p(3.65, 5.6), SASH(1, 2, E)), at(m, w, g.p(6.75, 8.35), SASH(2, 2, DF)), at(m, w, g.p(9.45, 10.9), SASH(1, 1, {edge: 0.12})), at(m, w, g.p(12.5, 13.35), SASH(2, 1, DF)), at(0.85, 0.75, [0.2, 2.7], DOOR(), bow(2.7)), at(3.1, 2.0, [0.2, 2.45], SASH(4, 5, {frame: C.dark, edge: 0.08, bar: 0.04})), at(3.1, 2.0, [2.55, 3.15], SASH(6, 1, DF), bow(3.15))],
+      wins: [...[[4.2, 5.6], [7.2, 8.35], [9.95, 10.9], [12.45, 13.4]].flatMap(([a, z]) => cells(sides, 0.52, [g.p(a, z)], SASH(1, 1, {edge: 0.06})).map(v => ({...v, ...bow(g.y(z))}))), at(m, w, g.p(3.65, 5.6), SASH(1, 2, E)), at(m, w, g.p(6.75, 8.35), SASH(2, 2, DF)), at(m, w, g.p(9.45, 10.9), SASH(1, 1, {edge: 0.12})), at(m, w, g.p(12.5, 13.35), SASH(2, 1, DF)), at(0.85, 0.75, [0.2, 2.7], DOOR(), bow(2.7)), retailBay(3.1, 2.0, [0.2, 2.45], {signs: {main: {y0: 2.6, y1: 2.86, outM: 0.02}}, glass: {paneM: 0.5}}), at(3.1, 2.0, [2.55, 3.15], SASH(6, 1, DF), bow(3.15))],
       shell: {ridge: 17.1, depth: 14.7}, gable: {axis: m, neckHalf: 0.5, shoulderY: foot + 0.1, footY: foot, clawTopY: top - 0.1, corniceY: top - 0.05, corniceH: 0.05, corniceHalf: 0.5, apexY: top, crown: 'segment', step: {swept: true, coping: 0.06, steps: [[2.44, foot + 0.12], [2.36, foot + 0.2], [0.5, top - 0.02], [0.48, top]]}},
       extra: (t, f) => {
         faceWindow(t, f, m, g.y(14.5), 0.86, 1.0, 0, {frame: C.stone, dark: C.glass}); slab(t, f.f, m, top - 0.02, 1.16, 0.17, 0.62, C.stone, -0.42); drawHoistBeam(t, f, m, g.y(16.35), {c: C.stone, hookC: C.dark, reach: 1.1, out: 0.02, hook: {}});

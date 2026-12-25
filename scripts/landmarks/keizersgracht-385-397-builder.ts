@@ -29,7 +29,7 @@ export function buildKeizersgracht385397(_w: number, _d: number, b: BuildingTool
   { // ---- 385: the smallest, two broad windows, three of unequal width over them, a neck gable with a round white head
     const m = 2.05, L = 4.1;
     houses.push({k: 0, tag, at: line(P(0), P(4.1)), wall: C.brown, pui: [g.y(3.75), C.hard],
-      wins: [...cells([1.18, 3.0], 1.55, [g.p(4.1, 6.2)], SASH(3, 2, E)), at(m, 1.35, g.p(7.2, 8.9), SASH(2, 2, E)), ...cells([0.66, 3.46], 0.72, [g.p(7.5, 8.9)], SASH(1, 2, E)), at(1.25, 1.5, [0.7, 3.5], SASH(3, 3, {back: C.frame})), at(3.2, 0.95, [0.15, 2.7], DOOR()), at(3.2, 0.95, [2.8, 3.5], SASH(3, 1), {head: {spring: 3.2, segmental: true}})],
+      wins: [...cells([1.18, 3.0], 1.55, [g.p(4.1, 6.2)], SASH(3, 2, E)), at(m, 1.35, g.p(7.2, 8.9), SASH(2, 2, E)), ...cells([0.66, 3.46], 0.72, [g.p(7.5, 8.9)], SASH(1, 2, E)), at(1.25, 1.5, [0.7, 3.5], SASH(3, 3, E)), at(3.2, 0.95, [0.15, 2.7], DOOR()), at(3.2, 0.95, [2.8, 3.5], SASH(3, 1), {head: {spring: 3.2, segmental: true}})],
       shell: {ridge: 13.0, depth: 12}, gable: neck(m, 1.05, g.y(10.5), g.y(12.5), g.y(13.0), g.y(13.75), {y: g.p(10.0, 11.3), w: 1.4}, g.y(9.85)),
       extra: (t, f) => { longBand(t, f, 0, L, g.y(3.65), g.y(3.8), 0.1, C.hard); slab(t, f.f, 3.2, 0, 1.3, 0.14, 0.4, C.hard, 0); anchors(t, f, [0.3, 1.25, 2.85, 3.85].map((s): [number, number] => [s, g.y(9.3)]), C.iron); }});
   }

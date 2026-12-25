@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {anchors, canalRow, cutOutline, dome, leafDoor, paneKinds, photoGrid, plainFronts, puiPosts, rowParts, stretch, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-247-footprints.json';
@@ -22,7 +22,7 @@ const CROWN: [number, number, number] = [10.45, 11.05, 11.45];
 /** a shop window under a full arch: white case, dark sash, the light above the bar */
 const arched = (t: BuildingTools, f: FR, s: number) => {
   poly(t, f.f, s, 3.55, [...dome(0.92, 0.95), ...dome(0.72, 0.75).reverse()], 0.1, C.stone, 0); poly(t, f.f, s, 3.55, dome(0.72, 0.75), 0.05, C.glass, 0); slab(t, f.f, s, 3.55, 0.05, 0.74, 0.03, C.dark, 0.05); poly(t, f.f, s, 3.55, [...dome(0.72, 0.75), ...dome(0.66, 0.69).reverse()], 0.04, C.dark, 0.05);
-  for (const e of [-1, 1]) slab(t, f.f, s + e * 0.82, 1.3, 0.2, 2.25, 0.1, C.stone, 0); slab(t, f.f, s, 1.14, 2.0, 0.16, 0.18, C.stone, 0); slab(t, f.f, s, 3.42, 1.44, 0.13, 0.08, C.stone, 0); slab(t, f.f, s, 1.4, 1.3, 0.34, 0.03, C.dark, -0.04);
+  for (const e of [-1, 1]) slab(t, f.f, s + e * 0.82, 1.3, 0.2, 2.25, 0.1, C.stone, 0); slab(t, f.f, s, 1.14, 2.0, 0.16, 0.18, C.stone, 0); slab(t, f.f, s, 3.42, 1.44, 0.13, 0.08, C.stone, 0); slab(t, f.f, s, 1.3, 1.44, 0.36, 0.03, C.dark, -0.04);
 };
 /** the shared canopy of the arched windows on its scrolled consoles */
 const canopy = (t: BuildingTools, f: FR, a: number, z: number, consoles: number[]) => {
@@ -36,7 +36,7 @@ export function buildPrinsengracht247(_w: number, _d: number, b: BuildingTools) 
   { // ---- the corner, its long front on the Leliegracht
     const F = NORTH, L = F.L, c = [1.35, 3.5, 5.52, 7.48, 9.85], arch = [3.5, 5.52, 7.48], d = 5.6, A = CROWN[2];
     houses.push({k: 0, tag, at: F, wall: C.brick, pui: [4.75, C.blue],
-      wins: [...arch.map(s => at(s, 1.44, [1.3, 3.42], sash)), at(1.15, 0.95, [1.3, 3.5], DOOR()), at(1.15, 0.95, [3.62, 4.4], SASH(4, 1, {...FINE, frame: C.stone})), at(9.95, 1.15, [0.12, 3.2], DOOR()), at(5.52, 1.6, [0.1, 0.95], SASH(3, 1, DF)), ...cells(c, 1.0, [[5.6, 7.6]], sash), ...cells(c, 1.0, [[8.72, 9.98]], SASH(1, 1, {frame: C.dark, edge: 0.06, bar: 0.05, bars: [0.75]}))],
+      wins: [...arch.map(s => retailBay(s, 1.44, [1.3, 3.42], {signs: {}, door: false})), at(1.15, 0.95, [1.3, 3.5], DOOR()), at(1.15, 0.95, [3.62, 4.4], SASH(4, 1, {...FINE, frame: C.stone})), at(9.95, 1.15, [0.12, 3.2], DOOR()), at(5.52, 1.6, [0.1, 0.95], SASH(3, 1, DF)), ...cells(c, 1.0, [[5.6, 7.6]], sash), ...cells(c, 1.0, [[8.72, 9.98]], SASH(1, 1, {frame: C.dark, edge: 0.06, bar: 0.05, bars: [0.75]}))],
       shell: {ridge: 13.8, eaves: A - 0.05, depth: 5.7, hip: {right: 3.1}}, cornice: {y: CROWN, proj: 0.5, t: [0, L + 0.5]},
       extra: (t, f) => {
         frames(t, f, c); for (const s of arch) arched(t, f, s); canopy(t, f, 2.25, 8.75, [2.45, 4.5, 6.5, 8.55]); longBand(t, f, 2.2, 8.8, 10.5, 11.05, 0.16, C.stone); longBand(t, f, 2.2, 8.8, 11.05, A + 0.04, 0.66, C.stone); letters(t, f.f, 'LOVERS', 7.48, 3.62, 0.09, 0.035, 0.03, C.orange);

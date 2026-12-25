@@ -26,7 +26,7 @@ export function buildHerengracht487491(_w: number, _d: number, b: BuildingTools)
   { // ---- 487: four floors of white-framed windows, the attic a white carved parapet: scrolls, corner vases, a round field under an arch
     const c = [1.35, 3.7, 6.0], m = 3.7, L = 7.36, w = 1.44, y = g.y(18.1);
     houses.push({k: 2, tag, at: line([-23.05, 11.46], [-15.84, 12.94]), wall: C.brown, pui: [g.y(3.7), C.hard],
-      wins: [...cells(c, w, [g.p(4.0, 7.4)], SASH(1, 2, E)), ...cells(c, w, [g.p(8.75, 11.7)], SASH(1, 2, E)), ...cells(c, w, [g.p(12.8, 14.85)], SASH(2, 2, E)), ...cells([c[0], c[2]], w, [g.p(15.85, 17.4)], SASH(2, 1, E)), at(m, w, g.p(15.5, 17.4), SASH(2, 1, E)), at(c[0], 1.0, [0.12, 2.3], DOOR()), ...cells(c.slice(1), 1.5, [[0.12, 2.3]], SASH(1, 1, {back: C.hard}))],
+      wins: [...cells(c, w, [g.p(4.0, 7.4)], SASH(1, 2, E)), ...cells(c, w, [g.p(8.75, 11.7)], SASH(1, 2, E)), ...cells(c, w, [g.p(12.8, 14.85)], SASH(2, 2, E)), ...cells([c[0], c[2]], w, [g.p(15.85, 17.4)], SASH(2, 1, E)), at(m, w, g.p(15.5, 17.4), SASH(2, 1, E)), at(c[0], 1.0, [0.12, 2.3], DOOR()), ...cells(c.slice(1), 1.5, [[0.12, 2.3]], SASH(2, 1, E))],
       shell: {ridge: 19.5, eaves: y + 0.25, run: 3, depth: 23}, cornice: {y: [y - 0.05, y + 0.1, y + 0.32], proj: 0.32},
       extra: (t, f) => {
         longBand(t, f, 0, L, g.y(3.58), g.y(3.76), 0.14, C.hard); sills(t, f, c, w, [8.75, 12.8], C.frame); for (const s of [2.42, 4.98]) { slab(t, f.f, s, y - 0.32, 0.5, 0.36, 0.2, C.stone, 0); lumps(t, f.f, s, y - 0.4, 0.08, [[0, 0, 0.16, 1.3, 1, 0.6]], C.stone); }

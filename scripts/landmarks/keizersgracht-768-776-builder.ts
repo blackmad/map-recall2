@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps} from './canal-front-kit';
 import {anchors, canalRow, dome, leafDoor, paneKinds, photoGrid, rowParts, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -37,7 +37,7 @@ export function buildKeizersgracht768776(_w: number, _d: number, b: BuildingTool
   for (const [i, k, wall, w, door] of [[2, 2, C.red, 1.4, 0], [3, 1, C.brown, 1.28, 1]] as [number, number, Col, number, number][]) {
     const F = AT[i], L = F.L, c = [1.02, L - 1.02], y: [number, number, number] = [g.y(14.15), g.y(14.75), g.y(15.15)], o = i === 2 ? S : DF;
     houses.push({k, tag, at: F, wall, pui: [2.95, C.white],
-      wins: [...cells(c, w, [g.p(6.4, 9.0), g.p(9.55, 11.4)], SASH(i === 2 ? 2 : 1, 1, {...o, bars: [1.2]})), ...cells(c, w, [g.p(12.0, 13.7)], SASH(i === 2 ? 4 : 2, i === 2 ? 3 : 1, {...o, bar: 0.04})), ...cells(c, w, [[3.0, 5.4]], SASH(i === 2 ? 2 : 1, 1, {...DF, bars: [1.55]})), at(c[door], 1.4, [0.15, 2.4], DOOR()), at(c[1 - door], 1.4, [0.75, 2.4], SASH(2, 1, i === 2 ? {...DF, bars: [1.1]} : DF))],
+      wins: [...cells(c, w, [g.p(6.4, 9.0), g.p(9.55, 11.4)], SASH(i === 2 ? 2 : 1, 1, {...o, bars: [1.2]})), ...cells(c, w, [g.p(12.0, 13.7)], SASH(i === 2 ? 4 : 2, i === 2 ? 3 : 1, {...o, bar: 0.04})), ...cells(c, w, [[3.0, 5.4]], SASH(i === 2 ? 2 : 1, 1, {...DF, bars: [1.55]})), at(c[door], 1.4, [0.15, 2.4], DOOR()), i === 3 ? retailBay(c[1 - door], 1.4, [0.55, 2.4], {signs: {}, door: false}) : at(c[1 - door], 1.4, [0.75, 2.4], SASH(2, 1, {...DF, bars: [1.1]}))],
       shell: {ridge: y[2] + 0.35, eaves: y[2] - 0.05, run: 1.2, depth: i === 2 ? 11.2 : 11.5}, cornice: {y, proj: 0.5},
       extra: (t, f) => {
         sill(t, f, c, w, [6.4, 9.55, 12.0]); cap(t, f, 0, L, 2.85); for (const e of [-1, 1]) leafDoor(t, f, c[door] + e * 0.33, 0.66, [0.15, 2.4], C.door, 0.12);

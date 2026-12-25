@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
-import {letters, poly, slab} from './nearbar-kit';
+import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {clipRing, lumps} from './canal-front-kit';
 import {anchors, archMouth, canalRow, lidDormer, paneKinds, photoGrid, sweptEdge, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -57,7 +57,7 @@ export function buildPrinsengracht360372(_w: number, _d: number, b: BuildingTool
     const F = front(1, 0, 1), m = F.L / 2, c = [m - 1.85, m, m + 1.85], w = 1.2, sh = g.y(13.75), top = g.y(16.95), st: [number, number][] = [[3.0, 13.75], [2.62, 14.05], [2.24, 14.4], [1.88, 14.75], [1.5, 15.1]];
     const ys: P2[] = [[4.3, 6.2], [7.35, 9.35], [10.3, 12.2]];
     houses.push({k: 2, tag, at: F, wall: C.black, roof: C.pan, pui: [g.y(3.45), C.stone],
-      wins: [...cells(c, w, ys.map(([a, z]) => g.p(a, z)), SASH(1, 1, S)), at(0.75, 0.95, [0.12, 2.15], DOOR()), at(0.75, 0.95, [2.35, 3.3], SASH(1, 1, S)), at(3.95, 4.2, [0.55, 2.35], SHOP(3, [], C.frame)), at(3.95, 4.2, [2.45, 3.3], SHOP(1, [], C.dark))],
+      wins: [...cells(c, w, ys.map(([a, z]) => g.p(a, z)), SASH(1, 1, S)), at(0.75, 0.95, [0.12, 2.15], DOOR()), at(0.75, 0.95, [2.35, 3.3], SASH(1, 1, S)), retailBay(3.95, 4.2, [0.5, 2.35], {signs: {main: {y0: 2.6, y1: 2.92, outM: 0.04}}}), at(3.95, 4.2, [2.45, 3.3], SHOP(1, [], C.dark))],
       shell: {ridge: top - 0.35, depth: 11.4},
       gable: {axis: m, neckHalf: 0.25, shoulderY: sh, clawTopY: top, corniceY: top, corniceH: 0.1, corniceHalf: 0.3, apexY: top + 0.4, footY: g.y(13.1),
         step: {steps: [[m - 0.03, sh], [0.24, top], [0.24, top + 0.3]], swept: true, lights: []}},
@@ -74,7 +74,7 @@ export function buildPrinsengracht360372(_w: number, _d: number, b: BuildingTool
         for (const y of [5.5, 6.32, 8.5, 9.38, 11.5, 12.32]) for (const [a, z] of ends) longBand(t, f, a, z, g.y(y), g.y(y) + (y % 1 === 0.5 ? 0.12 : 0.2), 0.07, C.stone);
         for (const y of [6.2, 9.35, 12.2]) for (const s of c) { const h = y === 9.35 ? 0.22 : 0.45; poly(t, f.f, s, g.y(y), Array.from({length: 11}, (_, i): P2 => [(w / 2 + 0.1) * Math.cos(Math.PI * i / 10), h * Math.sin(Math.PI * i / 10)]), 0.05, C.iron, 0); if (h > 0.3) slab(t, f.f, s, g.y(y) + h - 0.02, 0.18, 0.22, 0.12, C.stone, 0); }
         sills(t, f, c, w, [4.3, 7.35, 10.3], C.stone); longBand(t, f, 0, F.L, g.y(3.3), g.y(3.48), 0.2, C.stone);
-        poly(t, f.f, 3.95, 0, [[2.25, 3.42], [-2.25, 3.42], [-2.25, 3.3], [2.25, 3.3]], 0.75, C.awning, 0); slab(t, f.f, 3.95, 3.08, 4.5, 0.24, 0.05, C.awning, 0.72); letters(t, f.f, 'PRINSENRIJK', 3.95, 2.72, 0.02, 0.05, 0.02, C.stone);
+        poly(t, f.f, 3.95, 0, [[2.25, 3.42], [-2.25, 3.42], [-2.25, 3.3], [2.25, 3.3]], 0.75, C.awning, 0); slab(t, f.f, 3.95, 3.08, 4.5, 0.24, 0.05, C.awning, 0.72);
         anchors(t, f, [6.75, 9.75, 12.75].flatMap(y => [0.5, (c[0] + c[1]) / 2, (c[1] + c[2]) / 2, F.L - 0.5].map((s): P2 => [s, g.y(y)])), C.iron);
       }});
   }

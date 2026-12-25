@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps, stoop} from './canal-front-kit';
 import {archMouth, canalRow, paneKinds, type CanalHouse, type RowSource} from './canal-house';
@@ -33,7 +33,7 @@ export function buildSingel512514(_w: number, _d: number, b: BuildingTools) {
   { // ---- 514
     const L = 5.49, c = [1.05, 2.8, 4.5], m = c[1], w = 1.3, E = {edge: 0.1}, S = [c[0], c[2]];
     houses.push({k: 0, tag, at: line([6.157, -9.428], [0.772, -10.504]), wall: C.black, pui: [2.95, C.hard],
-      wins: [...cells(c, w, [[7.4, 9.95], [11.05, 13.3]], SASH(2, 2, E)), ...cells(S, w, [[14.2, 15.95], [16.9, 18.25]], SASH(2, 1, E)), at(m, 1.32, [13.95, 15.95], SASH(2, 1, E)), at(m, 1.32, [16.75, 18.3], {...DOOR(), cols: 1, edge: 0.12}), at(1.0, 1.08, [1.3, 3.35], DOOR()), at(1.0, 1.08, [4.0, 5.9], SASH(3, 1, E)), ...cells([c[1], c[2]], 1.22, [[3.2, 5.7]], SASH(2, 2, DF)), at(2.9, 1.2, [0.2, 2.45], SASH(2, 1, DF)), at(4.4, 1.5, [0.2, 2.45], SASH(2, 1, DF))],
+      wins: [...cells(c, w, [[7.4, 9.95], [11.05, 13.3]], SASH(2, 2, E)), ...cells(S, w, [[14.2, 15.95], [16.9, 18.25]], SASH(2, 1, E)), at(m, 1.32, [13.95, 15.95], SASH(2, 1, E)), at(m, 1.32, [16.75, 18.3], {...DOOR(), cols: 1, edge: 0.12}), at(1.0, 1.08, [1.3, 3.35], DOOR()), at(1.0, 1.08, [4.0, 5.9], SASH(3, 1, E)), ...cells([c[1], c[2]], 1.22, [[3.2, 5.7]], SASH(2, 2, DF)), retailBay(3.72, 2.84, [0.2, 2.45], {signs: {main: {y0: 2.64, y1: 2.96, outM: 0.19}}})],
       shell: {ridge: 20.6, eaves: 19.95, run: 3.5, depth: 22}, cornice: {y: [18.7, 19.65, 20.08], proj: 0.5},
       extra: (t, f) => {
         const y = 19.12, r = 0.62; poly(t, f.f, m, y, [[1.05, -0.4], [1.05, 0.55], ...arc(1.05).slice(1, -1).map(([x, v]): P2 => [x, v * 0.95 + 0.55]), [-1.05, 0.55], [-1.05, -0.4]], 0.62, C.stone, 0);

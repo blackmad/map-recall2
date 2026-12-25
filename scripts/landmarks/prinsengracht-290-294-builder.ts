@@ -4,6 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps} from './canal-front-kit';
+import {stripedAwningOn} from './striped-awning-kit';
 import {canalRow, dome, leafDoor, lijst, litBox, paneKinds, photoGrid, plainFronts, puiPosts, rowParts, weldCorners, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-290-294-footprints.json';
 
@@ -67,22 +68,33 @@ export function buildPrinsengracht290294(_w: number, _d: number, b: BuildingTool
     const Q = near(-0.007, 13.356), M = near(6.625, 9.894), y: [number, number, number] = [12.05, 12.85, 13.15], rows: P2[] = [[4.0, 5.8], [6.75, 8.6], [9.55, 11.45]];
     const heads = (t: BuildingTools, f: FR, q: P2[]) => { for (const [s, w] of q) { poly(t, f.f, s, 5.86, [...dome(w / 2 + 0.16, 0.5), ...dome(w / 2, 0.36).reverse()], 0.07, C.brick, 0); slab(t, f.f, s, 6.16, 0.2, 0.32, 0.12, C.stone, 0); for (const v of [8.62, 11.47]) for (const [x, h] of [[0, 0.42], [-w / 2 + 0.05, 0.26], [w / 2 - 0.05, 0.26]] as P2[]) slab(t, f.f, s + x, v, 0.18, h, 0.1, C.stone, 0); } };
     const balcony = (t: BuildingTools, f: FR, s: number, w: number) => { for (const v of [3.98, 6.73, 9.53]) { slab(t, f.f, s, v - 0.14, w + 0.1, 0.14, 0.72, C.stone, 0); for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 - 0.12), v - 0.42, 0.16, 0.28, 0.45, C.stone, 0); windowRail(t, f, s, w, v + 0.06, 0.62, C.iron, {out: 0.66, bars: Math.round(w / 0.14)}); } };
+    /** The relief in a blind panel: a stem between three pairs of spirals that shrink upwards. */
+    const scrolls = (t: BuildingTools, f: FR, s: number, [y0, y1]: P2) => {
+      const h = y1 - y0; slab(t, f.f, s, y0 + 0.14, 0.05, h - 0.28, 0.035, C.stone, -0.1);
+      for (const [q, k] of [[0.24, 0.23], [0.53, 0.2], [0.79, 0.16]] as P2[]) for (const e of [-1, 1]) {
+        const arc = (r: number): P2[] => Array.from({length: 11}, (_, i) => { const g = -1.9 + 4.6 * i / 10, d = r * (1 - 0.35 * i / 10); return [e * (Math.sin(g) * d), Math.cos(g) * d]; });
+        poly(t, f.f, s + e * 0.27, y0 + h * q, [...arc(k), ...arc(k - 0.055).reverse()], 0.035, C.stone, -0.1);
+      }
+    };
     const F = line(Q, M), L = F.L, a = 1.23, z = 3.74, p = 6.3;
     houses.push({k: 2, tag: 'w03-152', at: F, wall: C.tile, layers: [[3.85, C.stone], [13.1, C.brick]], shell: null, cornice: {y, proj: 0.5},
-      wins: [at(a, 1.2, [1.3, 3.15], SASH(1, 1, S)), retailBay(z, 2.1, [1.25, 3.15], {signs: {main: {y0: 3.25, y1: 3.68, outM: 0.1}}}), at(p, 1.1, [0.85, 3.15], SASH(1, 1, S)), ...rows.flatMap(([u, v]): Win[] => [at(a, 1.25, [u, v], SASH(2, 1, {...S, bars: [1.25]})), at(z, 2.1, [u, v], SASH(3, 1, {...S, bars: [1.25]}))])],
+      wins: [retailBay(a, 1.2, [1.3, 3.15], {signs: {}, door: false}), retailBay(z, 2.1, [1.25, 3.15], {signs: {}, door: false}), retailBay(p, 1.1, [0.85, 3.15], {signs: {}, door: false}), ...rows.map(([u, v]) => at(p, 1.25, [u, v], {depth: 0.1, edge: 0, back: C.stone, reveal: C.stone})), ...rows.flatMap(([u, v]): Win[] => [at(a, 1.25, [u, v], SASH(2, 1, {...S, bars: [1.25]})), at(z, 2.1, [u, v], SASH(3, 1, {...S, bars: [1.25]}))])],
       extra: (t, f) => {
-        heads(t, f, [[a, 1.25], [z, 2.1], [p, 1.25]]); for (const [u, v] of rows) slab(t, f.f, p, u, 1.25, v - u, 0.05, C.stone, 0);
+        heads(t, f, [[a, 1.25], [z, 2.1], [p, 1.25]]); for (const [u] of rows) slab(t, f.f, p, u - 0.13, 1.4, 0.12, 0.12, C.stone, 0);
         for (const v of [4.8, 7.35, 10.15]) for (const [q, r] of [[0, a - 0.66], [a + 0.66, z - 1.1], [z + 1.1, p - 0.66], [p + 0.66, L]] as P2[]) longBand(t, f, q, r, v, v + 0.13, 0.04, C.stone);
         balcony(t, f, z, 2.75); for (const [s, w] of [[a, 1.3], [z, 2.2], [p, 1.25]] as P2[]) slab(t, f.f, s, 12.22, w, 0.22, 0.05, C.brick, 0.06);
         puiPosts(t, f, [[0.14, 0.24], [2.3, 0.24], [5.3, 0.24], [L - 0.16, 0.28]], 0, 3.2, C.stone, 0.14); longBand(t, f, 0, L, 3.2, 3.72, 0.1, C.stone); longBand(t, f, 0, L, 3.72, 3.84, 0.3, C.stone);
+        // the shop's striped blinds, and the scrolls pressed into the plaster of the blind bay
+        for (const [s, w] of [[a, 1.6], [z, 2.55], [p, 1.5]] as P2[]) stripedAwningOn(t, f.f, {head: [[s - w / 2, 0.16], [s + w / 2, 0.16]], proj: 0.55, yHead: 3.2, drop: 0.34, stripe: 0.15, valance: 0.18, cheeks: true, colours: [C.dark, C.stone]});
+        for (const [u, v] of rows) scrolls(t, f, p, [u, v]);
         // the hoist dormer over the balconies
         const A = y[2]; litBox(t, f, [z - 0.75, z + 0.75], [A, A + 1.6], 0.16, 1.5, {wall: C.stone, frame: C.stone}, [-1, 1].map(e => ({s: z + e * 0.32, w: 0.46, y: [A + 0.2, A + 1.25] as P2, cols: 1, rows: 1, depth: 0.06}))); poly(t, f.f, z, A + 1.6, [[1.0, 0], [1.0, 0.12], [0.1, 0.62], [-0.1, 0.62], [-1.0, 0.12], [-1.0, 0]], 1.65, C.stone, -1.39); drawHoistBeam(t, f, z, A + 1.85, {c: C.stone, hookC: C.dark, hook: {}});
         longBand(t, f, 0.3, z - 0.9, 14.38, 14.42, 0.03, C.iron); longBand(t, f, z + 0.9, L - 0.3, 14.38, 14.42, 0.03, C.iron);
       }});
     const N = line(M, P[0]), n = N.L, m = n / 2;
     houses.push({k: 2, tag: 'w04-120', at: N, wall: C.tile, layers: [[3.85, C.stone], [13.1, C.brick]], shell: null, cornice: {y, proj: 0.5},
-      wins: [at(m, 0.85, [0.2, 3.05], DOOR()), ...rows.map(([u, v]): Win => at(m, 0.85, [u, v], SASH(1, 1, {...S, bars: [1.25]})))],
-      extra: (t, f) => { heads(t, f, [[m, 0.85]]); balcony(t, f, m, 1.3); longBand(t, f, 0, n, 3.2, 3.72, 0.1, C.stone); longBand(t, f, 0, n, 3.72, 3.84, 0.3, C.stone); }});
+      wins: [at(m, 0.85, [0.2, 3.05], SASH(1, 1, {...S, bars: [2.05]})), ...rows.map(([u, v]): Win => at(m, 0.85, [u, v], SASH(1, 1, {...S, bars: [1.25]})))],
+      extra: (t, f) => { slab(t, f.f, m, 0.25, 0.72, 0.68, 0.05, C.stone, -0.1); slab(t, f.f, m + 0.24, 1.15, 0.035, 0.4, 0.05, C.iron, -0.06); heads(t, f, [[m, 0.85]]); balcony(t, f, m, 1.3); longBand(t, f, 0, n, 3.2, 3.72, 0.1, C.stone); longBand(t, f, 0, n, 3.72, 3.84, 0.3, C.stone); }});
   }
   canalRow(b, raw, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.tile});
 }

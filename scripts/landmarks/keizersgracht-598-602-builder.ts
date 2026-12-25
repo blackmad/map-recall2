@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps, stoop} from './canal-front-kit';
 import {canalRow, lijst, litBox, paneKinds, photoGrid, type CanalHouse, type RowSource} from './canal-house';
@@ -36,7 +36,7 @@ export function buildKeizersgracht598602(_w: number, _d: number, b: BuildingTool
   { // ---- 600: the antique shop's white wooden front, narrow side bays, the hoist window through the lijst, a long tiled slope with a chimney
     const c = [0.9, 2.68, 4.45], m = 2.68, L = 5.19, wd = [0.95, 1.45, 0.95], y: [number, number, number] = [g.y(12.35), g.y(13.0), g.y(13.4)], a = m - 0.95, z = m + 0.95;
     houses.push({k: 0, tag, at: line([5.2, -12.98], [0.17, -14.24]), wall: C.black, pui: [4.5, C.white],
-      wins: [...c.flatMap((s, k) => [at(s, wd[k], g.p(5.45, 7.85), SASH(k === 1 ? 2 : 1, 2, E)), at(s, wd[k], g.p(8.5, 10.05), SASH(k === 1 ? 2 : 1, 2, E))]), ...cells([c[0], c[2]], 0.75, [g.p(11.1, 12.15)], SASH(1, 1, E)), at(2.05, 3.1, [1.85, 4.25], SASH(1, 1, DF)), at(4.33, 0.9, [1.6, 3.55], DOOR()), at(4.33, 0.9, [3.68, 4.25], SASH(1, 1, DF)), ...cells([1.25, 2.55], 1.1, [[0.65, 1.55]], SASH(5, 4, {frame: C.dark, edge: 0.05, bar: 0.02}))],
+      wins: [...c.flatMap((s, k) => [at(s, wd[k], g.p(5.45, 7.85), SASH(k === 1 ? 2 : 1, 2, E)), at(s, wd[k], g.p(8.5, 10.05), SASH(k === 1 ? 2 : 1, 2, E))]), ...cells([c[0], c[2]], 0.75, [g.p(11.1, 12.15)], SASH(1, 1, E)), retailBay(2.05, 3.1, [1.85, 4.25], {signs: {main: {y0: 4.42, y1: 4.76, outM: 0.13}}, door: false}), at(4.33, 0.9, [1.6, 3.55], DOOR()), at(4.33, 0.9, [3.68, 4.25], SASH(1, 1, DF)), ...cells([1.25, 2.55], 1.1, [[0.65, 1.55]], SASH(5, 4, {frame: C.dark, edge: 0.05, bar: 0.02}))],
       shell: {ridge: 17.4, eaves: g.y(13.35), run: 4.2, depth: 21.6}, cornice: {y, proj: 0.4, t: [0, a]},
       extra: (t, f) => {
         lijst(t, f, {y, proj: 0.4, t: [z, L]}, C.stone); const y0 = g.y(10.8);

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {canalRow, cutOutline, leafDoor, lidDormer, paneKinds, rowParts, weldCorners, type CanalHouse, type RowSource} from './canal-house';
 import {cantedBayOn} from './canted-bay-kit';
@@ -74,7 +74,7 @@ export function buildKeizersgracht307313(_w: number, _d: number, b: BuildingTool
   { // ---- Wolvenstraat 33: a neck gable over a shop
     const F = W33, L = F.L, c = [0.95, 2.6, 4.25], w = 1.02;
     houses.push({k: 0, tag: side, at: F, wall: C.old, pui: [3.9, C.stone],
-      wins: [...cells(c, w, [[4.75, 6.95], [8.0, 10.0]], SASH(4, 4, {...S, bar: 0.03})), ...cells(c, w, [[10.95, 12.45]], SASH(4, 3, {...S, bar: 0.03})), at(0.95, 0.9, [0.15, 2.3], DOOR()), at(0.95, 0.9, [2.45, 3.2], SASH(1, 1, S)), at(2.2, 0.85, [0.15, 2.3], DOOR()), at(2.2, 0.85, [2.45, 3.2], SASH(1, 1, S)), at(3.85, 1.95, [0.6, 3.15], SASH(6, 5, {...S, bar: 0.035}))],
+      wins: [...cells(c, w, [[4.75, 6.95], [8.0, 10.0]], SASH(4, 4, {...S, bar: 0.03})), ...cells(c, w, [[10.95, 12.45]], SASH(4, 3, {...S, bar: 0.03})), at(0.95, 0.9, [0.15, 2.3], DOOR()), at(0.95, 0.9, [2.45, 3.2], SASH(1, 1, S)), at(2.2, 0.85, [0.15, 2.3], DOOR()), at(2.2, 0.85, [2.45, 3.2], SASH(1, 1, S)), retailBay(3.85, 1.95, [0.6, 3.15], {signs: {main: {y0: 3.46, y1: 3.8, outM: 0.09}}, door: false})],
       shell: {ridge: 16.4, depth: 11.5}, gable: {axis: L / 2, neckHalf: 1.0, shoulderY: 13.0, footY: 12.95, clawTopY: 15.3, corniceY: 15.7, corniceH: 0.24, corniceHalf: 1.25, apexY: 16.6, crown: 'segment', hoist: 15.35, neck: {scroll: 0.4, wingTop: 0.16, ledge: true, lights: [at(L / 2, 1.0, [13.3, 14.7], SASH(3, 3, {...S, bar: 0.03, depth: 0.06}))]}},
       extra: (t, f) => {
         longBand(t, f, 0, L, 3.4, 3.85, 0.08, C.iron); longBand(t, f, 0, L, 3.85, 4.08, 0.34, C.stone); sill(t, f, c, w, [4.75, 8.0, 10.95]); for (const s of [0.95, 2.2]) leafDoor(t, f, s, 0.88, [0.15, 2.25], C.iron, 0.2); for (const s of [0.28, 1.58, 2.75, L - 0.15]) slab(t, f.f, s, 0, 0.24, 3.4, 0.12, C.stone, 0);

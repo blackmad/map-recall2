@@ -47,6 +47,9 @@ About 300 plain houses are done (HISTORY 2026-12-22 and 12-25). Left of block D:
 the project's `coverage/block-D.json`. Live shop fronts are approved in these rows (David's card, 2026-12-23). The corners with the
 Leidsestraat and Heiligeweg are not built yet.
 Driekoningenstraat 15 and Oude Leliestraat 8 lack their bell.
+- Fifteen older models use 32 colour names their catalogue row does not state (de-bijenkorf, beurs-van-berlage, amstel-127-135 and others), the fault that made
+  Keizersgracht 598-602 yellow-brown. Check each against its photo.
+- Twenty shop names stay off their sign because the window under it is 1 to 2 m wide (HISTORY "338 more canal buildings").
 
 ## Antigravity pickup, night of 2026-12-19 (read this first)
 

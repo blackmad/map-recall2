@@ -1380,6 +1380,10 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: 'oneWordToo' as const }),
     draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), letters ? looseInk(hex, behind) : hex.ink, letters ? behind : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), 'oneWordToo'); },
+    ...(input.letters !== undefined ? { small: {
+      fit: (avail: number, maxH: number) => { const { width } = glyphLayout(text), h = width > 0 ? Math.min(maxH, avail / width) : 0; return h >= SIGN_BAY.smallLetterM ? { widthM: width * h, heightM: h } : null; },
+      draw: (a0: number, a1: number, zMid: number, o: number, maxH: number) => b.smallWord(text, a0, a1, zMid, o, maxH, SIGN_BAY.smallLetterM * 0.99, hex.ink, hex.board, input.letters),
+    } } : {}),
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.

@@ -19,6 +19,8 @@ export const SIGN_BAY = {
   headGapM: 0.02, headM: 0.08,
   /** Board: depth, margin round the lettering, narrowest, room kept to the shop's ends (margin and room when the name fits no other way), legs. */
   depthM: 0.14, padM: 0.28, padZM: 0.09, minWidthM: 1.6, endM: 0.25, tightPadM: 0.1, tightEndM: 0.08, legM: 0.05, legInM: 0.35, legBackM: 0.45,
+  /** The smallest small print on a main board: caps of 10 cm, larger than the plates under a canopy (`under`). */
+  smallLetterM: 0.14,
   /** Narrower than this and the piece takes no board. */
   minSpanM: 1.2,
   under: {maxWidthM: 1.5, padM: 0.1, letterMinM: 0.09, depthM: 0.05},
@@ -39,18 +41,20 @@ export interface SignContent {
   fit(availM: number, maxH: number): {widthM: number; heightM: number} | null;
   /** Draws it over [a0, a1], centred on `zMid`, `o` out from the wall. */
   draw(a0: number, a1: number, zMid: number, o: number, maxH: number): void;
+  /** The whole name in small print, for a sign no wider than one old shop window; null under SIGN_BAY.smallLetterM. */
+  small?: Pick<SignContent, 'fit' | 'draw'>;
   boardHex: string; lit?: boolean;
 }
 export interface SignBoard {a0: number; a1: number; /** margin beside the lettering */ padM: number; /** height left to the lettering */ letterM: number; z0: number; z1: number; o0: number; o1: number; legs: number[]}
 
 /** The main board over the piece [s0, s1], its heights over `base`: no wider than the sign needs, centred on the shop. */
-export function signBoard(slot: SignSlot, s0: number, s1: number, base: number, fit: SignContent['fit']): SignBoard | null {
+export function signBoard(slot: SignSlot, s0: number, s1: number, base: number, fit: SignContent['fit'], tight = false): SignBoard | null {
   const S = SIGN_BAY, span = s1 - s0;
   if (span < S.minSpanM) return null;
   const h = slot.y1 - slot.y0;
   let z0 = slot.y0, z1 = slot.y1, letterM = h - boardPadZ(h) * 2;
   // a long name on a narrow old house (2.5 m of shop) gets the board to the shop's ends before it gets none
-  let maxW = span - S.endM * 2, padM: number = S.padM, size = fit(maxW - padM * 2, letterM);
+  let maxW = span - S.endM * 2, padM: number = S.padM, size = tight ? null : fit(maxW - padM * 2, letterM);
   if (!size) { maxW = span - S.tightEndM * 2; padM = S.tightPadM; size = fit(maxW - padM * 2, letterM); }
   // the narrow fascias of old shop fronts (16 to 31 cm on the Haarlemmerdijk) lost every name: the lettering takes the whole
   // board there, and a board under LOW_BOARD_M grows a few centimetres round its middle
@@ -75,7 +79,9 @@ export function drawMainSign(pen: SignPen, slot: SignSlot, content: SignContent,
     content.draw(s0 + S.endM, s1 - S.endM, base + (slot.y0 + slot.y1) / 2, slot.outM + 0.02, h);
     return [mid - size.widthM / 2, mid + size.widthM / 2];
   }
-  const b = signBoard(slot, s0, s1, base, content.fit);
+  // Prinsengracht 122 (2026-12-25): DUIJN HORECAMAKELAARS over a 2.5 m window fitted at no shop-front letter size, so the
+  // board stayed away altogether, as on 70 of the city's 352 such signs. The whole name then goes on in small print.
+  const full = signBoard(slot, s0, s1, base, content.fit), b = full ?? (content.small ? signBoard(slot, s0, s1, base, content.small.fit, true) : null);
   if (!b) return null;
   pen.box(b.a0, b.a1, b.o0, b.o1, b.z0, b.z1, content.boardHex, content.lit, true);
   const foot = base + (slot.footM ?? slot.y0), w = S.legM / 2;
@@ -84,7 +90,7 @@ export function drawMainSign(pen: SignPen, slot: SignSlot, content: SignContent,
     // The stay behind it on the slab, so the board reads as standing there and not as floating.
     pen.box(x - w, x + w, b.o0 - S.legBackM, b.o0 + 0.02, foot, foot + S.legM, LEG_HEX);
   }
-  content.draw(b.a0 + b.padM, b.a1 - b.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, b.letterM);
+  (full ? content : content.small!).draw(b.a0 + b.padM, b.a1 - b.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, b.letterM);
   return [b.a0, b.a1];
 }
 

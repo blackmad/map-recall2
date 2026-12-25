@@ -92,10 +92,10 @@ export function buildHerengracht551561(_w: number, _d: number, b: BuildingTools)
   { // ---- the side on the Thorbeckeplein: the café's door and window in one white frame, a blind window, the high door up its own steps
     const y = photoGrid(0, 0.9), L = 9.16;
     houses.push({k: 5, tag: side, at: line([4.49, 3.77], [4.08, -5.38]), wall: C.brown, shell: null,
-      wins: [at(0.68, 0.85, [0.12, 2.55], DOOR()), at(0.68, 0.85, [2.65, 3.1], SASH(4, 1)), at(2.05, 1.4, [1.3, 3.95], SASH(4, 4, E)), at(4.55, 0.85, y.p(6.2, 7.75), SASH(2, 3, E)), at(4.5, 0.78, y.p(2.2, 4.1), DOOR()), at(4.5, 0.78, y.p(4.2, 4.95), SASH(1, 1)), at(7.65, 1.15, y.p(6.1, 7.75), SASH(3, 3, E)), at(7.65, 1.15, [1.9, 4.2], SASH(3, 4, E))],
+      wins: [at(0.68, 0.85, [0.12, 2.55], DOOR()), at(0.68, 0.85, [2.65, 3.1], SASH(4, 1)), at(2.05, 1.4, [1.3, 3.95], SASH(4, 4, E)), at(2.6, 0.95, y.p(6.2, 7.75), {depth: 0.12, edge: 0, back: C.brown}), at(4.55, 0.85, y.p(6.2, 7.75), SASH(2, 3, E)), at(4.5, 0.78, y.p(2.2, 4.1), DOOR()), at(4.5, 0.78, y.p(4.2, 4.95), SASH(1, 1)), at(7.65, 1.15, y.p(6.1, 7.75), SASH(3, 3, E)), at(7.65, 1.15, [1.9, 4.2], SASH(3, 4, E))],
       cornice: {y: [g.y(9.15), g.y(9.5), g.y(9.75)], proj: 0.35},
       extra: (t, f) => {
-        slab(t, f.f, 2.6, y.y(6.2), 0.95, 1.6, 0.04, C.red, 0); for (const e of [-1, 1]) slab(t, f.f, 2.6 + e * 0.45, y.y(6.2), 0.06, 1.6, 0.07, C.brown, 0); slab(t, f.f, 1.55, 4.02, 2.7, 0.16, 0.16, C.stone, 0); for (const s of [0.16, 1.22, 2.86]) slab(t, f.f, s, 0.1, 0.14, 3.9, 0.08, C.stone, 0);
+        slab(t, f.f, 1.55, 4.02, 2.7, 0.16, 0.16, C.stone, 0); for (const s of [0.16, 1.22, 2.86]) slab(t, f.f, s, 0.1, 0.14, 3.9, 0.08, C.stone, 0);
         dormer(t, f, 5.0, 1.45, g.y(9.75), g.y(11.4), 1.7); slab(t, f.f, 3.3, 0.1, 0.09, g.y(9.0), 0.1, C.stone, 0); stoop(t, f.f, {t0: 3.95, t1: 5.05, top: y.y(2.15), depth: 1.0, flights: [{t: 5.05, dir: 1, n: 9}], stone: C.hard, rail: C.iron}); windowRail(t, f, 7.65, 1.15, 1.92, 0.8, C.iron, {out: 0.1, bars: 8}); longBand(t, f, 5.3, L, 0, 0.5, 0.08, C.hard);
       }});
   }

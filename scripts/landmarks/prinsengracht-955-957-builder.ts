@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {canalRow, cutOutline, dome, doorSteps, leafDoor, lidDormer, paneKinds, plainFronts, rowParts, weldCorners, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import {mansardRoof} from './pavilion-kit';
@@ -34,7 +34,7 @@ export function buildPrinsengracht955957(_w: number, _d: number, b: BuildingTool
   const houses: CanalHouse[] = [], {sill} = rowParts(y => y, C), rows: P2[] = [[5.2, 7.35], [8.45, 10.65]], crown: [number, number, number] = [11.3, 11.95, 12.35], ground: P2 = [1.25, 4.1];
   const sash = (y: P2) => SASH(2, 1, {...S, bars: [(y[1] - y[0]) * 0.66]});
   /** a shop window: one pane, small upright lights over it */
-  const pane = (s: number, w: number, n: number) => [at(s, w, [1.2, 2.9], SASH(1, 1, S)), at(s, w, [2.98, 3.95], SASH(n, 1, {...S, bar: 0.04}))];
+  const pane = (s: number, w: number, n: number, named = false) => [retailBay(s, w, [1.08, 2.92], {signs: named ? {main: {y0: 4.12, y1: 4.44, outM: 0.11}} : {}, door: false}), at(s, w, [2.98, 3.95], SASH(n, 1, {...S, bar: 0.04}))];
   const key = (t: BuildingTools, f: FR, s: number, y: number, tilt = 0) => poly(t, f.f, s, y + 0.06, [[-0.1, 0], [0.1, 0], [0.13 + tilt, 0.42], [-0.13 + tilt, 0.42]], 0.12, C.stone, 0);
   /** a keystone over every window, white blocks beside its transom, a thin sill */
   const dress = (t: BuildingTools, f: FR, s: number, w: number, y: P2) => { key(t, f, s, y[1]); for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 + 0.1), y[0] + (y[1] - y[0]) * 0.64, 0.16, 0.13, 0.08, C.stone, 0); sill(t, f, [s], w, [y[0]], C.hard); };
@@ -60,7 +60,7 @@ export function buildPrinsengracht955957(_w: number, _d: number, b: BuildingTool
   { // ---- its two bays on the Vijzelstraat
     const F = WEST, L = F.L, c = [1.13, 3.42], w = 1.2;
     houses.push({k: 0, tag: side, at: F, wall: C.black, pui: [4.05, C.stone], shell: null,
-      wins: [...rows.flatMap(r => c.map(s => at(s, w, r, sash(r)))), ...pane(1.13, 1.3, 5), ...pane(3.35, 1.7, 6)],
+      wins: [...rows.flatMap(r => c.map(s => at(s, w, r, sash(r)))), ...pane(1.13, 1.3, 5), ...pane(3.35, 1.7, 6, true)],
       extra: (t, f) => { lid(t, f); for (const r of rows) for (const s of c) dress(t, f, s, w, r); shop(t, f, 0, L, [0.2, 2.13, L - 0.2]); for (const [s, q] of [[1.13, 1.55], [3.35, 1.95]]) slab(t, f.f, s, 0, q, 1.1, 0.08, C.stone, 0); plain(t, f, 1.13, 0.85); temple(t, f, 3.2); }});
   }
   { // ---- the cut-off corner with the shop door

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {urn} from './canal-front-kit';
 import {anchors, canalRow, dome, doorSteps, leafDoor, ovalLight, paneKinds, photoGrid, rowParts, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -45,7 +45,7 @@ export function buildKeizersgracht699705(_w: number, _d: number, b: BuildingTool
   { // ---- 703: small panes over the greengrocer
     const F = AT[2], L = F.L, c = [0.85, 2.32, 3.8], w = 1.06, y: [number, number, number] = [g.y(12.6), g.y(13.75), g.y(14.2)], V = 2.42;
     houses.push({k: 0, tag, at: F, wall: C.brown, pui: [2.95, C.black],
-      wins: [...cells(c, w, [g.p(7.8, 9.5)], SASH(3, 4, S)), ...cells(c, w, [g.p(10.4, 11.9)], SASH(3, 3, S)), ...cells(c, w, [[3.2, 5.2], [5.85, 7.95]], SASH(3, 4, S)), at(0.75, 1.0, [0.55, 2.6], SASH(1, 1, DF)), at(2.0, 1.1, [0.15, 2.6], DOOR()), at(3.45, 0.95, [0.15, 2.6], DOOR())],
+      wins: [...cells(c, w, [g.p(7.8, 9.5)], SASH(3, 4, S)), ...cells(c, w, [g.p(10.4, 11.9)], SASH(3, 3, S)), ...cells(c, w, [[3.2, 5.2], [5.85, 7.95]], SASH(3, 4, S)), retailBay(1.4, 2.4, [0.15, 2.6], {signs: {}}), at(3.45, 0.95, [0.15, 2.6], DOOR())],
       shell: {ridge: 16.4, eaves: y[2] - 0.05, run: 2.6, depth: 11.2}, cornice: {y, proj: 0.6},
       extra: (t, f) => {
         sill(t, f, c, w, [7.8, 10.4]); for (const v of [3.2, 5.85]) for (const s of c) slab(t, f.f, s, v - 0.13, w + 0.14, 0.12, 0.12, C.stone, 0); slab(t, f.f, 2.3, y[2], 0.34, 0.8, 0.5, C.stone, -0.3); anchors(t, f, [[4.6, 5.5], [4.6, 7.9]], C.iron);
