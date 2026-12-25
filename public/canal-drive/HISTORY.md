@@ -7,6 +7,8 @@
   full. A vertex marks it with gloss, glow and label together (`roomKit/shopArt.ts`), so the goods stay one material and one draw a module. The layer fetches it with the first pictured module within 22 m; until then a
   cover has one of the shop's own colours, and beyond 22 m the picture's average colour (`shopArtTones.json`).
 - A picture is the front itself (`KitMesh.art`): the box or frame leaves that face out, so nothing lies behind it to flicker through. A cover takes fewer triangles than the dot and stripes did.
+- **Cost** on David's Mac (M4 Pro), five shop rooms at 1600 x 1000 with every frame drawn to a target of its own: 0.391 ms a frame with the pictures, 0.393 without; at 3200 x 2000 1.37 both ways. A first try that drew each
+  frame over the last gave 0.195 for both, because the card skips what the next frame covers.
 - **Where:** face-out books on shelves, tables and in windows; one or two posters in cafés, brown bars and restaurants; a new pack `posters` for sixteen trades (`POSTERED` in `density.ts`), which takes places that held a plain
   print or bare wall, so no room got fuller. The back and side walls show different ones. The pack every shop loads has none, or the sheet would come down in every street.
 - David once found bookshops "always blue": the covers run through all colours, and bookshop rooms have four colour schemes, not two. The fronts already had seven (`tradeSchemes.ts`).
