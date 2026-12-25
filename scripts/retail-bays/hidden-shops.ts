@@ -1,0 +1,26 @@
+/**
+ * Count shops hidden by custom models (src/canalRecall/retailBays/hiddenShops.ts). The count may only fall.
+ *
+ *   node --import tsx scripts/retail-bays/hidden-shops.ts [--list] [--json=<file>]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
+import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
+
+/** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays. */
+export const HIDDEN_SHOPS_CEILING = 616;
+
+const ROOT = process.cwd();
+const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const shops = read('public/data/extracts/amsterdam/shop-templates.json') as { templates: string[]; buildings: Record<string, unknown[]> };
+const bays = read('public/data/extracts/amsterdam/retail-bays.json') as { bays: Record<string, unknown[]> };
+const { specs } = await gameModels(ROOT, [4.89, 52.37], 1e9);
+const hidden = hiddenShops(shops.buildings, shops.templates, specs as never, new Set(Object.keys(bays.bays)));
+const json = process.argv.find(a => a.startsWith('--json='))?.slice(7);
+if (json) fs.writeFileSync(json, JSON.stringify(hidden, null, 0) + '\n');
+if (process.argv.includes('--list')) for (const h of hidden) console.log(`${h.model}\t${h.pand}\t${h.template}\t${h.word}`);
+const kinds = { chunk: 0, perHouse: 0, handMade: 0 };
+for (const h of hidden) kinds[h.model.startsWith('chunk-') ? 'chunk' : h.model.startsWith('ordinary-') ? 'perHouse' : 'handMade']++;
+console.log(`hidden shops: ${hidden.length} (ceiling ${HIDDEN_SHOPS_CEILING}): ${kinds.handMade} in hand-made models, ${kinds.perHouse} in per-house models, ${kinds.chunk} in block faces`);
+if (hidden.length > HIDDEN_SHOPS_CEILING) { console.error(`FAIL hidden shops rose above ${HIDDEN_SHOPS_CEILING}: a model covers a shop with no retail bay`); process.exit(1); }
