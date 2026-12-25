@@ -3,15 +3,12 @@ name: Frame counts
 # The frame-count gate (perf end-game lane 1, 2026-11-28; docs/handoffs/perf-endgame-plan-20261128.md §3): triangles,
 # draws, GL programs and resident GPU MB at the pinned poses (scripts/perf/framePoses.ts) against the FIXED ceilings in
 # tests/perf/frame-budget.json. Counts do not depend on speed, so the runner's software GL is fine; it is only slow.
-# Nightly and by hand only since 2026-12-22 (David: GitHub is a scheduled look, the checks run on our own machines).
 # A lane that changes what a frame draws can run the spec itself: FRAME_POSES=<pose> npx playwright test
 # tests/e2e/frame-counts.spec.ts --project=desktop --workers=1.
 on:
   workflow_dispatch:
-  # iPhone counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone and the full
-  # matrix, iPhone included, runs nightly and on a manual dispatch (2026-12-17: 26 count jobs per push became 13).
-  schedule:
-    - cron: '17 3 * * *'
+  # By hand only since 2026-12-25: a night took 26 jobs of 5 to 80 minutes, gated nothing, and left 2 to 7 desktop poses
+  # unmeasured. The gate counts four views in 4 minutes instead (npm run perf:quick, tests/perf/quick-counts.json).
 
 permissions:
   contents: read
