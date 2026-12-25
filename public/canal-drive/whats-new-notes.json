@@ -169,6 +169,67 @@
     },
     {
       "date": "2026-12-25",
+      "title": "A bicycle that looks like one from above",
+      "text": "On the map view, and for the first seconds of a ride, your bike is drawn flat. That drawing is new: the same green omafiets you ride, seen from straight above, with wide handlebars, a brown saddle and a lamp in front, lying on the street instead of standing on it. The boat and the ferry now match their models too, and on the metro you no longer see a bicycle.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-from-above-ride-before.jpg",
+          "alt": "A cartoon cyclist, half from the side, with loose black arms",
+          "caption": "While a ride loads, on a phone — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.2,
+              0.28,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-from-above-ride-after.jpg",
+          "alt": "A green bicycle seen from above, pointing up the street",
+          "caption": "While a ride loads, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-from-above-map-before.jpg",
+          "alt": "A cyclist from above who is hard to make out",
+          "caption": "Map view, on a phone — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.3,
+              0.28,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-from-above-map-after.jpg",
+          "alt": "A green bicycle from above with wide handlebars",
+          "caption": "Map view, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-from-above-boat-before.jpg",
+          "alt": "A dark green boat with one cream square",
+          "caption": "The boat on the map view — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.2,
+              0.28,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-from-above-boat-after.jpg",
+          "alt": "A cream sloop with a green inside and wooden benches",
+          "caption": "The boat on the map view — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Bread that looks like bread",
       "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
       "images": [
