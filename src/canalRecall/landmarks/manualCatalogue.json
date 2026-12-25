@@ -449359,7 +449359,9 @@
     "name": "Danzigerkade 19-21, concrete frame with a round hole in the roof",
     "modelUrl": "./models/danzigerkade-19.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012076680"
+      "NL.IMBAG.Pand.0363100012076680",
+      "passage:NL.IMBAG.Pand.0363100012076680:1",
+      "passage:NL.IMBAG.Pand.0363100012076680:0"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -450894,7 +450896,10 @@
   "name": "Rigakade 28-30, builders' merchant hall",
   "modelUrl": "./models/rigakade-28.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012239475"
+   "NL.IMBAG.Pand.0363100012239475",
+   "passage:NL.IMBAG.Pand.0363100012239475:0",
+   "passage:NL.IMBAG.Pand.0363100012239475:1",
+   "passage:NL.IMBAG.Pand.0363100012239475:2"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -451002,7 +451007,10 @@
   "name": "Koivistokade 54, dark brick with fins",
   "modelUrl": "./models/koivistokade-54.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012239974"
+   "NL.IMBAG.Pand.0363100012239974",
+   "passage:NL.IMBAG.Pand.0363100012239974:2",
+   "passage:NL.IMBAG.Pand.0363100012239974:0",
+   "passage:NL.IMBAG.Pand.0363100012239974:1"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -451168,7 +451176,9 @@
   "name": "Koivistokade 56, leaning glass over an open car park",
   "modelUrl": "./models/koivistokade-56.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012241970"
+   "NL.IMBAG.Pand.0363100012241970",
+   "passage:NL.IMBAG.Pand.0363100012241970:1",
+   "passage:NL.IMBAG.Pand.0363100012241970:2"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -451303,7 +451313,10 @@
   "name": "Koivistokade 58, channel glass in a concrete frame",
   "modelUrl": "./models/koivistokade-58.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012247876"
+   "NL.IMBAG.Pand.0363100012247876",
+   "passage:NL.IMBAG.Pand.0363100012247876:1",
+   "passage:NL.IMBAG.Pand.0363100012247876:2",
+   "passage:NL.IMBAG.Pand.0363100012247876:0"
   ],
   "spatialSuppression": false,
   "footprint": {
