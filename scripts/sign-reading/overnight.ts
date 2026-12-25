@@ -5,12 +5,13 @@
  *   nohup node --import tsx scripts/sign-reading/overnight.ts --dir=~/Code/_agy-photo-reading/bulk > /dev/null 2>&1 &
  *     --queue=<jsonl>  data/sign-reading/queue.jsonl.gz: {kind: 'front', cut}, or {kind, key} for a ready photo, in the order to read
  *     --photos=<dir>   the ready photos, <kind>/<key>.jpg (default --dir)     --only=<kind>
- *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> wait while less is free (default 15)
+ *     --week-floor=<n> stop when this much of the week's Gemini limit is left (default 25)     --free-gb=<n> with less free, cut no fronts (default 15)
  *     --five-floor=<n> wait while this much or less of the five-hour limit is left (default 5)     --first=<n> only the first n of the queue
  *     --model=gemini-4-neon-low --per=5 --at-once=2 --max=<pictures>
  *
- * The limits are shared with other work. A file limits.json in --dir, {"week": 39, "five": 65, "per": 10, "free": 15}, overrides
- * the floors and the photos a call while it runs. The briefs are read afresh for every call, so those can be changed too.
+ * The limits are shared with other work, so a file limits.json in --dir goes over the arguments while it runs:
+ * {"week": 39, "five": 65, "per": 10, "free": 15, "quiet": ["2026-12-26T00:50Z", "2026-12-26T01:50Z"]}; in the quiet hour it holds still.
+ * The briefs are read afresh for every call, so those can be changed too.
  *
  * A kind other than front is asked with its own <kind>-brief.md and <kind>-schema.json beside this file (panes: window panes of old houses).
  *
@@ -30,6 +31,8 @@ import {recut, type Cut} from './cutWall.ts';
 type Item = {kind: 'front'; cut: Cut} | {kind: string; key: string};
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3), here = import.meta.dirname, home = (p: string) => p.replace(/^~(?=\/)/, os.homedir());
 const dir = home(arg('dir')!), ready = home(arg('photos') ?? dir), FLOOR = Number(arg('week-floor') ?? 25), FREE = Number(arg('free-gb') ?? 15), PER = Number(arg('per') ?? 5), AT_ONCE = Number(arg('at-once') ?? 2);
+/** Ready photos need no fetch and hardly any room, so they go on below --free-gb, down to this. */
+const READY_FREE = 8;
 const FIVE = Number(arg('five-floor') ?? 5), FIRST = Number(arg('first') ?? Infinity);
 const model = arg('model') ?? 'gemini-4-neon-low', read = (f: string) => fs.readFileSync(path.join(here, f), 'utf8');
 const asked = (kind: string) => { const pre = kind === 'front' ? '' : `${kind}-`; return {model, brief: read(`${pre}brief.md`), schema: path.join(here, `${pre}schema.json`)}; };
@@ -43,23 +46,21 @@ const raw = fs.readFileSync(arg('queue') ?? path.join(here, '../../data/sign-rea
 const queue = (raw[0] === 0x1f ? zlib.gunzipSync(raw) : raw).toString('utf8').trim().split('\n').map(l => JSON.parse(l) as Item);
 const had = new Set((fs.existsSync(at('answers.jsonl')) ? fs.readFileSync(at('answers.jsonl'), 'utf8').split('\n') : []).filter(l => l.endsWith('}')).map(l => { const a = JSON.parse(l); return `${a.kind} ${a.photo}`; }));
 const todo = queue.slice(0, FIRST).filter(i => !had.has(`${i.kind} ${idOf(i)}`) && (!arg('only') || i.kind === arg('only'))).slice(0, Number(arg('max') ?? Infinity));
-let low = false, next = 0, answered = 0, failed = 0, waits = 0, over = '', limits: Awaited<ReturnType<typeof left>> = null, looked = 0, asking: Promise<void> = Promise.resolve();
-const state = (now: string) => fs.writeFileSync(at('state.json'), JSON.stringify({now, pid: process.pid, at: new Date().toISOString(), answered, had: had.size, todo: todo.length, failed, limits}));
+let room = 'all', answered = 0, failed = 0, waits = 0, over = '', limits: Awaited<ReturnType<typeof left>> = null, looked = 0, asking: Promise<void> = Promise.resolve();
+const state = (now: string) => fs.writeFileSync(at('state.json'), JSON.stringify({now, pid: process.pid, at: new Date().toISOString(), answered, had: had.size, todo: todo.length, room, failed, limits}));
 
-/** The floors and the photos a call as they are now: limits.json, when there, goes over the arguments. */
-function floors(): {week: number; five: number; per: number; free: number} {
+/** The floors, the photos a call and the quiet hour as they are now: limits.json, when there, goes over the arguments. */
+function floors(): {week: number; five: number; per: number; free: number; quiet: number[]} {
   const f = fs.existsSync(at('limits.json')) ? JSON.parse(fs.readFileSync(at('limits.json'), 'utf8')) : {};
-  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE), per: Number(f.per ?? PER), free: Number(f.free ?? FREE)};
+  return {week: Number(f.week ?? FLOOR), five: Number(f.five ?? FIVE), per: Number(f.per ?? PER), free: Number(f.free ?? FREE), quiet: (f.quiet ?? [0, 0]).map((t: string) => +new Date(t))};
 }
-/** Holds or ends the run: PAUSE and STOP files, the disk, the limits. False when it is over. */
+/** Holds or ends the run: PAUSE and STOP files, the quiet hour, the limits. False when it is over. */
 async function mayGo(): Promise<boolean> {
   while (!over) {
     if (fs.existsSync(at('STOP'))) { over = 'STOP file'; break; }
     if (fs.existsSync(at('PAUSE'))) { state('paused'); await sleep(20); continue; }
-    const d = fs.statfsSync(dir), free = d.bavail * d.bsize / 1e9;
-    if (free < floors().free) { if (!low) say(`waiting: ${free.toFixed(1)} GB free on the disk`); low = true; state('waiting for disk space'); await sleep(60); continue; }
-    if (low) say(`going on: ${free.toFixed(1)} GB free`);
-    low = false;
+    const [from, to] = floors().quiet;
+    if (Date.now() >= from && Date.now() < to) { state('quiet hour'); await sleep(20); continue; }
     if (Date.now() - looked > 5 * 60_000) {
       looked = Date.now();
       asking = left().catch(() => null).then(l => { limits = l; if (l) say(`left of the week ${l.week} %, of five hours ${l.fiveHours} %`); });
@@ -83,11 +84,24 @@ async function batch(items: Item[]) {
   answered += got.answers.length;
   say(`${kind} ${items.length}: ${got.answers.length} read in ${got.seconds.toFixed(0)} s ${got.tokens}`);
 }
+/** The next photos of one kind. Low on disk, no front is cut (that can fetch a panorama) but ready photos go on, down to READY_FREE. */
+async function take(): Promise<Item[]> {
+  while (todo.length) {
+    const d = fs.statfsSync(dir), free = d.bavail * d.bsize / 1e9, {per, free: floor} = floors(), first = todo.findIndex(i => free >= ('cut' in i ? floor : Math.min(floor, READY_FREE)));
+    const now = first < 0 ? 'none' : free < floor ? 'ready' : 'all';
+    if (now !== room) { room = now; say(`${free.toFixed(1)} GB free: ${{none: 'waiting for room', ready: 'only ready photos', all: 'everything'}[now]}`); }
+    if (first < 0) { state('waiting for disk space'); await sleep(60); if (!await mayGo()) return []; continue; }
+    let n = 1;
+    while (n < per && todo[first + n]?.kind === todo[first].kind) n++;
+    return todo.splice(first, n);
+  }
+  return [];
+}
 async function worker() {
-  while (next < todo.length && await mayGo()) {
-    if (next >= todo.length) return; // the other worker took the last ones meanwhile
-    const kind = todo[next].kind, per = floors().per, items: Item[] = [];
-    while (items.length < per && todo[next]?.kind === kind) items.push(todo[next++]);
+  while (await mayGo()) {
+    const items = await take();
+    if (!items.length) return;
+    const kind = items[0].kind;
     state('reading');
     for (let go = 0; go < 2; go++) try { await batch(items); failed = 0; waits = 0; break; } catch (e) {
       failed++; say(`${kind} ${idOf(items[0])}: failed, ${String(e).slice(0, 300)}`);
@@ -98,5 +112,5 @@ async function worker() {
 }
 say(`start: ${todo.length} to read, ${had.size} read before`);
 await Promise.all(Array.from({length: AT_ONCE}, worker));
-say(`end: ${answered} read${over ? `, stopped by ${over}` : next >= todo.length ? ', nothing left in the queue' : ''}`);
+say(`end: ${answered} read${over ? `, stopped by ${over}` : ', nothing left in the queue'}`);
 state(`ended${over ? `: ${over}` : ''}`);
