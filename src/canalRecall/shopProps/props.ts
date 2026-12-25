@@ -598,6 +598,8 @@ export function cafeBench(woodHex = '#6e4c2e', ironHex = '#222426'): PropTri[] {
   return m.tris;
 }
 
+/** The planter box's two stem browns and the triangles of its crown after them: how freePlants/housePlants.ts finds it. */
+export const PLANTER_BOX_STEM = ['#5a3f28', '#47301d'], PLANTER_BOX_CROWN_TRIS = 18;
 /** Doorway planter box: tapered architectural pot with collar rim, woody stem, and sculpted multi-tone boxwood/olive
  *  topiary crown with secondary side cluster. 6 + 8 + 4 + 15 + 3 = 36 tris. */
 export function planterBox(potHex = '#383432', leafHex = '#3d6636'): PropTri[] {
@@ -608,8 +610,8 @@ export function planterBox(potHex = '#383432', leafHex = '#3d6636'): PropTri[] {
   m.quad([0.115, 0.105, 0], [0.115, -0.105, 0], [0.155, -0.145, 0.33], [0.155, 0.145, 0.33], shade(potHex, 0.84), [1, 0, -0.12]);
   m.box(-0.175, 0.175, -0.165, 0.165, 0.33, 0.39, shade(potHex, 1.14));
   // Crossed woody stem rising from the pot into the crown.
-  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, '#5a3f28', [0, 1, 0]);
-  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, '#47301d', [1, 0, 0]);
+  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, PLANTER_BOX_STEM[0], [0, 1, 0]);
+  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, PLANTER_BOX_STEM[1], [1, 0, 0]);
   // Sculpted 3-tier faceted boxwood/olive crown across a 220° street-facing arc (3 sectors x 5 tris = 15 tris).
   const a0 = -Math.PI / 9, da = (Math.PI + (2 * Math.PI) / 9) / 3;
   const pt = (r: number, z: number, k: number): V3 => {

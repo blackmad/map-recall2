@@ -1,6 +1,6 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { glassCutGlsl } from './signFlush.js';
-import { findBushes, findFlowerBoxes, foldPlants, HousePlants } from './freePlants/housePlants.js';
+import { findBushes, findFlowerBoxes, findPottedTrees, foldPlants, HousePlants } from './freePlants/housePlants.js';
 import { drapeRange, FRONT_MAX_RAISE_M, pieceBase, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
@@ -2647,7 +2647,9 @@ export class ThreeBuildings {
     // three.js uploads a new mesh, then computes its bounding sphere to sort it.
     // With `position` already freed that throws inside MapLibre's frame and the
     // whole map flashes once per new chunk, so measure while the array exists.
-    const plants = !HousePlants.on() ? [] : key.startsWith(EXTRAS_PREFIX) ? findFlowerBoxes(chunk.positions, chunk.tints) : isNearBoatKey(key) ? findBushes(chunk.positions, chunk.tints) : [];
+    const plants = !HousePlants.on() ? [] : isNearBoatKey(key) ? findBushes(chunk.positions, chunk.tints)
+      : isKitKey(key) || chunkMode(key) === 'walls' ? findPottedTrees(chunk.positions, chunk.tints, chunk.indices)
+      : key.startsWith(EXTRAS_PREFIX) ? findFlowerBoxes(chunk.positions, chunk.tints) : [];
     foldPlants(chunk.positions, plants);
     const sphere = boundingSphereOf(chunk.positions);
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(...sphere.center), sphere.radius);

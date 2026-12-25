@@ -1,18 +1,20 @@
 /**
  * The plants that generated houses and houseboats draw themselves: flowers in window boxes (facadeExtraCore.ts `flowers`),
- * pots and roof boxes on boats (houseboatVolumes.ts `bush`). A house's mesh can hold only a few flat triangles for each, so
+ * pots and roof boxes on boats (houseboatVolumes.ts `bush`), potted trees at shop doors (storefrontPlanter.ts, `planterBox`). A house's mesh can hold only a few flat triangles for each, so
  * where such a chunk is installed those triangles are folded away and a real plant (the free models' leaves and flowers in
  * fronts.bin) stands in their place, one draw a kind and chunk. `?freePlants=0`: the triangles as before.
  * The plants follow their house when it is lifted onto its relief or hidden.
  */
 import { BLOSSOMS, FLOWER_LEAVES } from '../facadeExtraCore';
 import { BUSH_LEAF, BUSH_PLAIN } from '../houseboatVolumes';
+import { PLANTER_BOX_CROWN_TRIS, PLANTER_BOX_STEM } from '../shopProps/props';
+import { STOREFRONT_PLANTER_CROWN_TRIS, STOREFRONT_PLANTER_STEM } from '../storefrontPlanter';
 import { HIDDEN } from '../look/highlight';
 import { freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
 
 /** What a chunk draws: a box is eight triangles in a row, a bush eighteen; three corners each. */
 const BOX_CORNERS = 3 * (4 + BLOSSOMS), BUSH_CORNERS = 3 * 18;
-export type PlantModel = 'window-box/near' | 'plant-flower/near' | 'plant-mound/near';
+export type PlantModel = 'window-box/near' | 'plant-flower/near' | 'plant-mound/near' | 'plant-mound/mid';
 export interface HousePlant {
   /** Its shape in the pack. */ model: PlantModel;
   /** Its corners in the chunk, and how far the first stands above `z`. */ at: number; corners: number; low: number;
@@ -49,6 +51,35 @@ export function findBushes(positions: Float32Array, tints: Uint8Array): HousePla
     const top = tint(tints, v + 15), green = top.join() === plain, colour = green ? rgb(BUSH_LEAF) : top, width = Math.max(hi[0] - lo[0], hi[1] - lo[1]);
     out.push({ model: green ? 'plant-mound/near' : 'plant-flower/near', at: v, corners: BUSH_CORNERS, low: positions[3 * v + 2] - lo[2], x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z: lo[2], width, deep: width, high: hi[2] - lo[2], nx: 0, ny: 1, colour });
     v += BUSH_CORNERS - 3;
+  }
+  return out;
+}
+/** The potted trees at shop doors, each told by its stem: two triangles of one brown and two of another, then the crown. */
+const POTTED = [
+  { stem: STOREFRONT_PLANTER_STEM, crown: 3 * STOREFRONT_PLANTER_CROWN_TRIS, below: 0.12, model: 'plant-mound/near' as PlantModel },
+  // A third of a metre wide and up to 2,700 in a z14 tile: 106 triangles each, not 348.
+  { stem: PLANTER_BOX_STEM, crown: 3 * PLANTER_BOX_CROWN_TRIS, below: 0.03, model: 'plant-mound/mid' as PlantModel },
+].map(k => ({ ...k, stem: k.stem.map(rgb) }));
+/**
+ * Those trees' crowns in a chunk of walls or of kits (storefrontPlanter.ts, shopProps/props.ts `planterBox`). Pot and stem stay.
+ * Read triangle by triangle: a wall chunk shares corners inside a quad.
+ */
+export function findPottedTrees(positions: Float32Array, tints: Uint8Array, indices: ArrayLike<number>): HousePlant[] {
+  const out: HousePlant[] = [], n = indices.length;
+  const is = (corner: number, [r, g, b]: [number, number, number]) => { const v = 4 * indices[corner]; return tints[v] === r && tints[v + 1] === g && tints[v + 2] === b; };
+  for (let i = 0; i + 12 <= n; i += 3) {
+    const kind = POTTED.find(k => is(i, k.stem[0]) && is(i + 3, k.stem[0]) && is(i + 6, k.stem[1]) && is(i + 9, k.stem[1])); if (!kind || i + 12 + kind.crown > n) continue;
+    const from = i + 12, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], colour = [0, 0, 0];
+    let at = Infinity, end = -1;
+    for (let k = from; k < from + kind.crown; k++) {
+      const v = indices[k]; at = Math.min(at, v); end = Math.max(end, v);
+      for (let q = 0; q < 3; q++) { const w = positions[3 * v + q]; lo[q] = Math.min(lo[q], w); hi[q] = Math.max(hi[q], w); colour[q] += tints[4 * v + q] / kind.crown; }
+    }
+    const width = Math.max(hi[0] - lo[0], hi[1] - lo[1]), z = lo[2] - kind.below, turn = lo[0] * 7 + lo[1] * 11;
+    // The crown's own corners stand together and are no wider than a small tree's.
+    if (width < 0.2 || width > 1.6 || end - at >= kind.crown) continue;
+    out.push({ model: kind.model, at, corners: end - at + 1, low: positions[3 * at + 2] - z, x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z, width, deep: width, high: hi[2] - z, nx: Math.sin(turn), ny: Math.cos(turn), colour: colour.map(Math.round) as [number, number, number] });
+    i = from + kind.crown - 3;
   }
   return out;
 }

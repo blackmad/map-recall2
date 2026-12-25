@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { ExtraSink } from '../facadeExtraCore.ts';
 import { shrub } from '../houseboatVolumes.ts';
 import { TriSink } from '../houseboatParts.ts';
-import { findBushes, findFlowerBoxes, foldPlants } from './housePlants.ts';
+import { planterBox } from '../shopProps/props.ts';
+import { storefrontPlanter } from '../storefrontPlanter.ts';
+import { findBushes, findFlowerBoxes, findPottedTrees, foldPlants } from './housePlants.ts';
 
 /** As the mesher lays them out: three corners a triangle, one colour each. */
 function chunk(tris: readonly { p: readonly (readonly number[])[]; hex: string }[]) {
@@ -28,4 +30,24 @@ test('a boat\'s bushes are found with their size and colour, its pots stay', () 
   const c = chunk(s.tris), found = findBushes(c.positions, c.tints);
   assert.deepEqual(found.map(p => p.model), ['plant-flower/near', 'plant-mound/near']);
   assert.ok(Math.abs(found[0].x - 3) < 0.01 && Math.abs(found[0].z - 0.83) < 1e-5 && Math.abs(found[0].high - 0.6) < 1e-5 && found[0].width > 0.6);
+});
+test('both potted trees at shop doors are found, and only their crowns are folded, with corners shared or not', () => {
+  const away = (tris: ReturnType<typeof planterBox>, dx: number) => tris.map(t => ({ hex: t.hex, p: t.p.map(q => [q[0] + dx, q[1], q[2]]) }));
+  const tris = [...away(planterBox(), 0), ...away(storefrontPlanter('a'), 3), ...away(planterBox('#9e5436', '#2f562e'), 6)], c = chunk(tris), own = Uint32Array.from({ length: 3 * tris.length }, (_, i) => i);
+  // A wall chunk: equal corners of one colour next to each other drawn once.
+  const at = new Map<string, number>(), shared = { p: [] as number[], t: [] as number[], i: [] as number[] };
+  own.forEach(v => {
+    const p = [...c.positions.slice(3 * v, 3 * v + 3)], t = [...c.tints.slice(4 * v, 4 * v + 4)], key = `${Math.floor(v / 6)}:${p}:${t}`;
+    if (!at.has(key)) { at.set(key, shared.p.length / 3); shared.p.push(...p); shared.t.push(...t); } shared.i.push(at.get(key)!);
+  });
+  for (const [positions, tints, indices] of [[c.positions, c.tints, own], [new Float32Array(shared.p), new Uint8Array(shared.t), shared.i]] as const) {
+    const found = findPottedTrees(positions, tints, indices); assert.deepEqual(found.map(p => Math.abs(Math.round(p.x / 3))), [0, 1, 2]);
+    assert.ok(found[0].width < 0.5 && found[0].z > 0.4 && found[0].z < 0.5 && found[1].width > 0.7 && found[1].z > 0.7, JSON.stringify(found));
+    const before = positions.slice(); foldPlants(positions, found);
+    const moved = new Set<number>(); positions.forEach((w, i) => { if (w !== before[i]) moved.add(Math.floor(i / 3)); });
+    for (const v of moved) assert.ok(found.some(p => v > p.at && v < p.at + p.corners));
+    // Pots and stems stand as they were: 18 of a planter box's 36 triangles, 20 of the larger planter's 92.
+    const flat = (i: number) => [1, 2].every(k => [0, 1, 2].every(q => positions[3 * indices[i + k] + q] === positions[3 * indices[i] + q])); let left = 0; for (let i = 0; i < indices.length; i += 3) if (!flat(i)) left++;
+    assert.equal(left, 18 + 20 + 18);
+  }
 });
