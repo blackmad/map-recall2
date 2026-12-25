@@ -413,11 +413,11 @@ export const TOP_LAYER_SPOTS: readonly { id: string; label: string; at: [number,
   // Lane fb-ground2-20261120: the holes between and inside the plein's wet-ground polygons (wetGroundEdges.ts liftLandInRings).
   // The 5 left are the canal in the concave corner between the terrace and the bridge's parapet (8 cm orthophoto).
   { id: 'BRU0220', label: 'Doelensluis, the notch at the near-left abutment (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetNearDecks', max: 7, pinMin: 35 }, // measured 2026-11-19: 13 / 41; 2026-11-20: 5 / 41
-  { id: 'BRU0220', label: 'Doelensluis, the slivers between wet-ground polygons (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetHoles', max: 7, pinMin: 10 }, // measured 2026-11-20: 5 / 12
+  { id: 'BRU0220', label: 'Doelensluis, the slivers between wet-ground polygons (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetHoles', alsoOff: ['cutUnderBridges', 'bridgeFeet'], max: 7, pinMin: 10 }, // measured 2026-11-20: 5 / 12; 2026-12-25: the bridge look hides part of it, 9 with it on
   // The carriageway polygon crosses the deck's lateral blend; at a 3 m drape edge it lay 12-15 cm under the deck top.
   { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 1 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13; 2026-12-23: 1 left, the finer road triangles (roadSurfaces.ts DRAPE_MISS_M, no switch) hide the rest
   // Skewed asphalt deck polygon: the kit's pale top showed between it and the parapet.
-  { id: 'BRU0223', label: 'Oost-Indische Huisbrug, the pale wedge beside the asphalt (935a6807)', at: [4.897653, 52.369923], half: 5, bad: ['deckTop'], flag: 'coveredTopTone', max: 2, pinMin: 9 }, // measured 2026-11-19: 0 / 12
+  { id: 'BRU0223', label: 'Oost-Indische Huisbrug, the pale wedge beside the asphalt (935a6807)', at: [4.897653, 52.369923], half: 5, bad: ['deckTop'], flag: 'coveredTopTone', alsoOff: ['deckLines'], max: 2, pinMin: 9 }, // measured 2026-11-19: 0 / 12; 2026-12-25: deckLines cures it alone, 15 with both off
 ];
 /**
  * c361c8 ("the house that stands on a bridge"): the Kinkerbrug bridge-keeper's house, BAG pand 0363100012197936 (OSM
@@ -439,13 +439,17 @@ export async function pandHoles(readExtract: Read, ring: readonly [number, numbe
   }
   return n;
 }
+/** The canal bridge look of 2026-12-25: deck edges on the survey's line, quays run on to the bridge, land cut under it. */
+const BRIDGE_LOOK = ['deckLines', 'bridgeFeet', 'cutUnderBridges'] as const;
 export async function topLayerCount(readExtract: Read, opts: Record<string, boolean>, spot: (typeof TOP_LAYER_SPOTS)[number]): Promise<number> {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
   await st.init();
   const [cx, cy] = toLocal(spot.at[0], spot.at[1]), keys = new Set<string>();
   for (const dx of [-spot.half, spot.half]) for (const dy of [-spot.half, spot.half]) keys.add(st.cellAt(cx + dx, cy + dy));
   const cells: { cell: ReturnType<typeof buildCell>; rect: readonly number[] }[] = [];
-  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell(await st.cellInput(k, 0)), rect: st.cellRect(k) });
+  // The bridge look's switches are the cell's own (groundCell.ts CellInput), not the store's.
+  const own = Object.fromEntries(BRIDGE_LOOK.filter(k => opts[k] === false).map(k => [k, false]));
+  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell({ ...await st.cellInput(k, 0), ...own }), rect: st.cellRect(k) });
   let n = 0;
   for (let y = cy - spot.half; y <= cy + spot.half; y += 0.5) for (let x = cx - spot.half; x <= cx + spot.half; x += 0.5) {
     const c = cells.find(c => x >= c.rect[0] && x < c.rect[2] && y >= c.rect[1] && y < c.rect[3]);
