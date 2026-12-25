@@ -325,9 +325,12 @@ export function buildBoomChicago(ring: T.Vector2[], b: BuildingTools) {
     facadeBox(tCx, 0.08, 0.08, 2.48, 0.08, 'frame', -0.18); // center meeting stile
     facadeBox(tCx, 2.48, doorW - 0.04, 0.08, 0.08, 'frame', -0.18); // top transom
     for (const s of [-1, 1]) {
-      // Poster showcase frames inside each door leaf (slate poster board + red Boom header, 0 sticker glass)
-      facadeBox(tCx + s * 0.36, 0.45, 0.52, 1.32, 0.05, 'slate', -0.21);
-      facadeBox(tCx + s * 0.36, 1.80, 0.52, 0.34, 0.05, 'red', -0.21);
+      // Show posters, one per leaf (panorama 2025-07-03: purple and green on the left-hand door, red on the right-hand one),
+      // each with two bright title strips.
+      const poster = isEast ? (s < 0 ? 'pink' : 'green') : 'red', side = isEast ? 'ochre' : 'white';
+      facadeBox(tCx + s * 0.36, 0.45, 0.52, 1.72, 0.05, poster, -0.21);
+      facadeBox(tCx + s * 0.36, 1.62, 0.4, 0.22, 0.05, side, -0.18);
+      facadeBox(tCx + s * 0.36, 1.05, 0.4, 0.12, 0.05, side, -0.18);
     }
     // Stone belt course capping the ground floor
     facadeBox(tCx, 3.84, tW + 0.04, 0.16, 0.24, 'stone', 0.04);

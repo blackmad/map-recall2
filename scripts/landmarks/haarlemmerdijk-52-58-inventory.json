@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-52-58",
+ "pand": "0363100012177590",
+ "brief": "scripts/landmarks/haarlemmerdijk-52-58-brief.md",
+ "signature": [
+  "h58-gable",
+  "h56-gable",
+  "h54-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 5.8,
+   "centre": [
+    4.887921,
+    52.382335
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00641",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h58-gable",
+     "kind": "crest",
+     "where": "58: bell gable with a stone edge and a carved crest",
+     "approxSizeM": [
+      4.6,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00645",
+     "how": "bellGable"
+    },
+    {
+     "id": "h56-gable",
+     "kind": "crest",
+     "where": "56: neck gable with scrolls under a round crown",
+     "approxSizeM": [
+      4.9,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00645",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h54-gable",
+     "kind": "crest",
+     "where": "54: wide neck gable with carved wings and a tall crest",
+     "approxSizeM": [
+      5.5,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00645",
+     "how": "scrollNeckGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 4.1,
+   "centre": [
+    4.888091,
+    52.3824475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

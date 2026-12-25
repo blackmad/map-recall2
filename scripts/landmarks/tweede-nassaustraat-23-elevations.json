@@ -1,0 +1,54 @@
+{
+ "id": "tweede-nassaustraat-23",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panoramas recording_2025-06-18_07-44-47_01668 to 1674 (2025-06-18); not a blind count",
+ "facades": [
+  {
+   "name": "Tweede Nassaustraat, between the stair windows",
+   "bearing": 46,
+   "photo": "recording_2025-06-18_07-44-47_01671 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    4.6,
+    12.5
+   ],
+   "rows": [
+    4,
+    4,
+    4
+   ],
+   "columns": 4,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Four of the straight front's windows a floor. The arched stair windows beside them run through all three floors, so they are not part of this grid.",
+   "alongM": [
+    7,
+    16.1
+   ]
+  },
+  {
+   "name": "Tweede Nassaustraat, between stair window and balconies",
+   "bearing": 46,
+   "photo": "recording_2025-06-18_07-44-47_01671 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    4.6,
+    12.5
+   ],
+   "rows": [
+    4,
+    4,
+    4
+   ],
+   "columns": 4,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Four of the straight front's windows a floor. The arched stair windows beside them run through all three floors, so they are not part of this grid.",
+   "alongM": [
+    18.3,
+    27.5
+   ]
+  }
+ ]
+}

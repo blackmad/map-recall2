@@ -23,6 +23,13 @@ export type SinkContact = { rects: ShadeRect[]; faces: FlatTri[]; base: number; 
 /** Wall frame: origin at the wall's start (ground of this building), x along, y outward. */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number; len: number };
 export type ExtraContext = {
+  /** Where the wall mesh really draws window cells on this wall (metres along `f`, height): [a0, a1, z0, z1]. A window of
+   *  the bay grid whose middle lies outside them is not drawn (the facet stays plain, a neighbour or a shopfront's end cut
+   *  the column, or the grid runs past the wall), so it gets no sill, head, frame or balcony. Absent: not checked. */
+  glassCells?: ReadonlyArray<readonly [number, number, number, number]>;
+  /** The lowest wall drawn on this frame: above `base` where a lower neighbour or wing stands against it. No band hangs
+   *  under it. Absent: not checked. */
+  wallFootZ?: number;
   recipe?: ArchitecturalRecipe;
   runStart?: boolean; runEnd?: boolean;
   /** cornerFit (feedbackLateFlags.ts, default on): which ends of this facet are a street corner (the ring turns onto another

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bridge-ramp-hoofdweg",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "judged again on the published pictures: the road and cycle path run on continuously; the before has a dark beam across road, path and pavement (faults left in the after: torn pavement edge at the water, dark gaps at the kerb by the bollards)",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "c3906fd73520c12dd80f9c16e9d055a8c5269f50",
+   "after": "cc791471c0ab79bf4c468c1cd1995ed91ceb1d0c"
+  }
+ ],
+ "answer": "winner: 1"
+}

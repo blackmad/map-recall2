@@ -7,7 +7,7 @@
       "bearing": 176,
       "photo": "artifacts/landmark-briefs/escape-rembrandtplein/face-plein-1.jpg",
       "rows": [
-        6,
+        4,
         6,
         6
       ],
@@ -22,31 +22,79 @@
         {
           "row": 0,
           "rowSizes": "mixed",
-          "evidence": "b_20241211_0954_Track19_Sphere_00100 and TMX7316010203-002537_pano_0000_000552: the cafe's red awning hangs in front of the three east bays' heads, so they read 2.5 m tall beside the 3.1 m west bays",
+          "evidence": "recording_2025-06-19_03-28-47_01634 (2025): the club's open porch with painted doors takes the west half under a lit screen; the cafe's four timber bays take the east half under the sloping glass canopy",
           "openings": [
             {
-              "kind": "bay",
-              "w": 2.1
+              "kind": "cafe-bay",
+              "w": 1.95
             },
             {
-              "kind": "bay",
-              "w": 2.1
+              "kind": "cafe-bay",
+              "w": 1.95
             },
             {
-              "kind": "bay",
-              "w": 2.1
+              "kind": "cafe-bay",
+              "w": 1.95
             },
             {
-              "kind": "bay-under-awning",
-              "w": 2.1
+              "kind": "cafe-bay",
+              "w": 1.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "back on the Amstel",
+      "bearing": 355,
+      "photo": "recording_2025-06-19_03-28-47_01177 (2025) rectified onto the wall; storey heights from TMX7316010203-000354_pano_0001_001370 (2017) across the river",
+      "rows": [
+        1,
+        3,
+        7,
+        13,
+        13
+      ],
+      "columns": 13,
+      "symmetric": true,
+      "gables": 0,
+      "alongM": [
+        0,
+        16.35
+      ],
+      "mixedRows": [
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-19_03-28-47_01177: the band of glass turns both corners of the low block between the slim windows of the side bays",
+          "openings": [
+            {
+              "kind": "slim bay window",
+              "w": 0.4
             },
             {
-              "kind": "bay-under-awning",
-              "w": 2.1
+              "kind": "slim bay window",
+              "w": 0.4
             },
             {
-              "kind": "bay-under-awning",
-              "w": 2.1
+              "kind": "glazed corner",
+              "w": 0.35
+            },
+            {
+              "kind": "band of glass",
+              "w": 9.0
+            },
+            {
+              "kind": "glazed corner",
+              "w": 0.35
+            },
+            {
+              "kind": "slim bay window",
+              "w": 0.4
+            },
+            {
+              "kind": "slim bay window",
+              "w": 0.4
             }
           ]
         }

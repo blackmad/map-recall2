@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-35-39",
+ "pand": "0363100012167805",
+ "brief": "scripts/landmarks/haarlemmerdijk-35-39-brief.md",
+ "signature": [
+  "h37-front",
+  "h39-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 4.1,
+   "centre": [
+    4.888084,
+    52.3819685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 4.1,
+   "centre": [
+    4.888193,
+    52.3820405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00682",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h37-front",
+     "kind": "other",
+     "where": "37: white front with two balconies and a glazed loft under a deep canopy",
+     "approxSizeM": [
+      4.1,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00639",
+     "how": "ironRail, gableFace"
+    },
+    {
+     "id": "h39-front",
+     "kind": "other",
+     "where": "39: fish and fruit shop of 1896, a stone arch with red woodwork, tile pictures and red bands in cream plaster",
+     "approxSizeM": [
+      4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00639",
+     "how": "archBand, ribbon, letters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

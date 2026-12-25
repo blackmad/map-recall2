@@ -1,0 +1,18 @@
+{
+  "id": "draaierweg-9",
+  "pand": "0363100012124847",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Draaierweg 9; 1 verblijfsobject in the BAG",
+    "bouwjaar": 1986,
+    "architect": "unconfirmed",
+    "tenantsChecked": "23 December 2026: Praxis Amsterdam Noord, Draaierweg 9 (praxis.nl, openingstijden.nl)"
+  },
+  "streetNAP": 0.93,
+  "partyWallBearings": [],
+  "zeroAt": [
+    4.90305,
+    52.40032
+  ],
+  "belowGroundMetres": 0.5
+}

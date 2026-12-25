@@ -151,7 +151,10 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
-  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
+  // The Kalverstraat's three shop blocks with their real shopfronts (2026-12-22): ~4 KB each over the average
+  'kalvertoren': 560, 'arti-et-amicitiae': 230, 'rokin-plaza': 430,
+  // Waterlooplein 131 (2026-12-22): 40 KB at the default cap, over the lod2 average budget
+  'waterlooplein-131': 700, 'hugo-de-groot-68': 450, 'zeeburgerpad-94': 300, 'spaarndammerdijk-3': 500, 'overtoom-2': 500, 'tweede-nassaustraat-23': 500, 'overtoom-120': 500, 'bilderdijkstraat-37': 600, 'willem-de-zwijgerlaan-17': 500, 'bos-en-lommerplein-1': 500, 'gerrit-van-der-veenstraat-57': 500, 'wolvenstraat-32': 600, 'weteringschans-113': 600, 'haarlemmerdijk-1': 500, 'bilderdijkstraat-91': 500, 'funenpark-427': 350, 'molukkenstraat-190': 400, 'draaierweg-9': 400, 'nobelweg-27': 400, 'soerabajastraat-4': 400, 'van-bleiswijkstraat-10': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
   'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
@@ -176,6 +179,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-458-460': 400,
   // Keizersgracht 529, 535 and 537 (2026-12-11): a cornice house and a pair of neck gables
   'keizersgracht-529-537': 400,
+  // Haarlemmerstraat 165 (2026-12-22): fourteen fronts on two streets, 30 KB at the default cap
+  'haarlemmerstraat-165': 450,
   // Prinsengracht 318-332 and Looiersgracht 2-10 (2026-12-11): eight houses on two fronts at the Looiersgracht corner
   'prinsengracht-318-332': 400,
   // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner
@@ -238,6 +243,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211): eleven quay houses on one front. At 400 the 3 m bake stayed
   // under the cap and the guard re-baked at 0.75 m (3,143 triangles, 61 KB); at 300 the bake fills it: 373 triangles, 12.8 KB
   'prins-hendrikkade-142-152': 300,
+  // Hotel Krasnapolsky with its Dam and Warmoesstraat fronts cut in (2026-12-22): 33 KB uncapped put the set's average over 14.1 KB
+  'krasnapolsky': 850,
+  'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650, 'foam': 320,
+  // models that got their lod2 back when sign letters stopped counting as a recipe look (2026-12-22)
+  'da-costakade-146': 450, 'nieuwezijds-voorburgwal-159-177': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
   // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
   'brede-school-kinkerbuurt': 350,
   // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
@@ -275,6 +285,17 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
   'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
   'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  // Haarlemmerdijk 13 to 188 and the last gaps on the five shop streets, 2026-12-23: rows of one to eight houses
+  'haarlemmerdijk-35-39': 420, 'haarlemmerdijk-52-58': 420, 'haarlemmerdijk-40-48': 420, 'haarlemmerdijk-55-61': 420, 'haarlemmerdijk-63-65': 420, 'haarlemmerdijk-64-78': 420,
+  'haarlemmerdijk-13-19': 420, 'haarlemmerdijk-90-102': 420, 'haarlemmerdijk-32-36': 420, 'haarlemmerdijk-80-86': 420, 'haarlemmerdijk-115-121': 420, 'haarlemmerdijk-104-118': 420,
+  'haarlemmerdijk-125-131': 420, 'haarlemmerdijk-124-128': 420, 'haarlemmerdijk-120-122': 420, 'haarlemmerdijk-132-134': 420, 'haarlemmerdijk-135': 420, 'haarlemmerdijk-136-142': 420,
+  'haarlemmerdijk-144-150': 420, 'haarlemmerdijk-152-162': 420, 'haarlemmerdijk-172-180': 420, 'haarlemmerdijk-186-188': 420, 'haarlemmerplein-2': 420, 'haarlemmerdijk-164-168': 420,
+  'haarlemmerdijk-147-155': 420, 'haarlemmerdijk-163-175': 420, 'haarlemmerdijk-139': 420, 'haarlemmerdijk-145': 420, 'nieuwe-hoogstraat-4-8': 420, 'nieuwe-hoogstraat-22-26': 420,
+  'haarlemmerstraat-57-59': 420, 'haarlemmerstraat-69-71': 420, 'haarlemmerstraat-131-139': 420, 'haarlemmerdijk-18': 420, 'haarlemmerdijk-43': 420, 'haarlemmerdijk-49-53': 420,
+  'haarlemmerdijk-93': 420,
+  'the-movies': 420,
+  'dam-15': 420,
+  'oudezijds-voorburgwal-181': 420,
   'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
   'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
   'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
@@ -285,15 +306,18 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 1.0, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 1.0,
+  // Rijksmuseum (rebuilt 2026-12-23 with cut windows): 0.5 m kept 132 KB; the towers and window rows still read at 0.8 m.
+  rijksmuseum: 0.8,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
-  'munttoren-amsterdam': 0.2,
+  'munttoren-amsterdam': 0.25,
+  // The Waag's four corner spires, and the pylon on the Dam, go at the default bound (2026-12-22).
+  waag: 0.7, 'national-monument-on-the-dam': 1,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
   // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
   'felix-meritis': 0.25,
-  // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
-  // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
-  stadhuis: 0.3,
+  // Stopera (rebuilt 2026-12-23 with cut windows): at 0.3 m it kept 9.7k triangles; the marble slabs and window rows still read at 0.75 m.
+  stadhuis: 0.75,
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
@@ -317,11 +341,19 @@ export const LOD2_MIN_ALPHA = 0.5;
  * 54 KB uncapped, a low tiled housing row the guard read as a tower. herengracht-155-165 (2026-12-11): 1,828 triangles,
  * 40 KB uncapped (4.4 % "lost", the bell and neck tops of a canal row), over the fleet's 14 KB average.
  * singel-184-208 (2026-12-12): 1,701 triangles, 38 KB uncapped (6.7 % "lost", the stoop flights and rails of a
- * canal row; capped 16 KB).
+ * canal row; capped 16 KB). prinsengracht-791-807 (8.0 % "lost", its stoop) and driekoningenstraat-1-17 (its bars and
+ * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+  'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // the Heineken brewery (2026-12-22): 40 KB uncapped; what the guard misses are the thin letters and posts, the five roofs stay
+  'heineken-experience-amsterdam',
+  // Huis Marseille (2026-12-22): 19 KB uncapped; what the guard misses are the stoop rails, the banner and the steps of two neck gables
+  'huis-marseille',
+  // the theatre with the Rabozaal's front stage (2026-12-22): broad blocks, 4,836 triangles and 88 KB uncapped, ~20 KB capped
+  'stadsschouwburg',
   // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
   'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
   // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage

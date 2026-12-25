@@ -1,0 +1,42 @@
+{
+ "id": "binnenkant-43-50",
+ "name": "Binnenkant 43-50",
+ "heightMetres": 21.0,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1760,
+ "surveyedSource": "BAG pand 0363100012181921 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012181921 Binnenkant 43; 0363100012181920 Binnenkant 44; 0363100012181923 Binnenkant 45; 0363100012170506 Binnenkant 46; 0363100012170508 Binnenkant 47; 0363100012249136 Binnenkant 48; 0363100012164956 Binnenkant 49; 0363100012164959 Binnenkant 50 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "brick": "#6b5a4c",
+  "red": "#6a4537",
+  "greyBrick": "#2b2a2c",
+  "ochre": "#e6dfcb",
+  "pink": "#573c33",
+  "bronze": "#4a4c54",
+  "blue": "#a3a8b3",
+  "green": "#1d2b26",
+  "gold": "#9a6a3a"
+ },
+ "attribution": {
+  "title": "Binnenkant 43-50",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313
+ ]
+}

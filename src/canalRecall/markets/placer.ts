@@ -9,8 +9,9 @@
  * Every stall's front posts stand FRONT_SETBACK_M behind the kerb, so the roof's overhang (STALL.overhang) still ends
  * ROOF_CLEAR_M short of it: the carriageway, bike lane and aisle stay clear and the rider passes.
  */
-import { GOODS_KINDS, STALL, VAN, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
-import { POFFERTJES_CELL, SIGN_OF_GOODS } from './stallSigns.js';
+import { GOODS_KINDS, STALL, VAN, WAGON, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
+import { LOOKS } from './marketModels.js';
+import { POFFERTJES_CELL, signsFor } from './stallSigns.js';
 
 export type LngLat = [number, number];
 export type Weekday = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su';
@@ -29,7 +30,11 @@ export type MarketSide = {
   runs: [number, number][];
   /** Vans / food trucks at the start of the first run and/or the end of the last. */
   vans?: ('start' | 'end')[];
+  /** Absent: canvas stalls. */
+  fill?: RowFill;
 };
+/** What a row holds besides stalls: sales wagons end to end, or a flea market's bare tables and clothes rails. */
+export type RowFill = 'wagon' | 'flea';
 
 export type MarketLine = {
   id: string;
@@ -42,8 +47,8 @@ export type MarketLine = {
 
 export type MarketLinesFile = { version: 1; generated?: string; sources: string[]; markets: MarketLine[] };
 
-export type MarketInstance = { part: MarketPartId; lng: number; lat: number; yaw: number; colour: string | null; stall: string; sign?: number };
-export type PlacedStall = { id: string; market: string; side: string; s: number; goods: GoodsKind | 'van' | 'poffertjes'; roof: RoofKind | null; colour: string };
+export type MarketInstance = { part: MarketPartId; lng: number; lat: number; yaw: number; colour: string | null; stall: string; sign?: number; look?: number };
+export type PlacedStall = { id: string; market: string; side: string; s: number; goods: GoodsKind | 'van' | 'poffertjes'; roof: RoofKind | null; colour: string; look?: number };
 
 /** Clearance between the roof's front edge and the kerb line (m). */
 export const ROOF_CLEAR_M = 0.3;
@@ -55,33 +60,39 @@ export const MIN_DEPTH_M = FRONT_SETBACK_M + STALL.depth;
 
 /** Canvas roof on a frame (plain or striped), or a parasol over a table stall (Ten Kate). */
 /** `open` / `open-striped` (lane market-stalls-20261120): canvas with open sides and a short valance all round. */
+/** `tent` (lane stall-variety-20261223): a pop-up tent over a table. */
 /** `flat` (lane tenkatemarkt-20261211): a level white canvas with a header board and black tarps (Ten Kate 2025-07-31). */
-export type RoofKind = 'plain' | 'striped' | 'parasol' | 'open' | 'open-striped' | 'flat';
+export type RoofKind = 'plain' | 'striped' | 'parasol' | 'open' | 'open-striped' | 'flat' | 'tent';
 export type RoofSwatch = { hex: string; kind: RoofKind; weight: number };
-const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain', striped: 'roof-striped', parasol: 'roof-parasol', open: 'roof-open', 'open-striped': 'roof-open-striped', flat: 'roof-flat' };
+const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain', striped: 'roof-striped', parasol: 'roof-parasol', open: 'roof-open', 'open-striped': 'roof-open-striped', flat: 'roof-flat', tent: 'roof-tent' };
 /**
  * Per-market extras (lane tenkatemarkt-20261211): the share of stalls with the trader's crates and bin beside the counter,
  * the share with a feather flag at the aisle end, and the flags' tones. Absent: none (every other market unchanged).
  */
 export type MarketExtras = { crates: number; flags: number; flagTones: readonly string[] };
-export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden';
+/** Share of the stalls whose trade can be sold from a sales trailer that are one, and the trailers' paints. */
+export type TrailerMix = { share: number; tones: readonly string[] };
+export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai' | 'amstel' | 'zijl' | 'reiger' | 'osdorp' | 'weesp';
+/** A sales wagon's paint and what it sells. */
+export type WagonLook = { hex: string; goods: GoodsKind };
+/** The wagons on any square whose own were never read off a photo: fish in blue, cheese in yellow, the grill in red. */
+const WAGONS: readonly WagonLook[] = [{ hex: '#e9ebe8', goods: 'fish' }, { hex: '#efc33a', goods: 'cheese' }, { hex: '#c8322b', goods: 'snacks' }, { hex: '#2f5e9e', goods: 'fish' }];
 /**
  * Canvas tones and goods mix per market. Cuyp (2020-01-06, 2021-04-23, 2022-03-21 captures): mostly white and off-white
  * canvas (some 85 % in the 2020 and 2022 rows), the odd red or red-and-white, blue, yellow (the "kleinvakman" stall) or
  * green-striped awning. Ten Kate (2024-12-11, 2025-07-31): mostly lime- and dark-green market parasols over
  * produce tables, some white parasols and white canvas frames, the odd green- or red-striped awning.
  */
-export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Record<GoodsKind, number>>; vans: readonly string[]; extras?: MarketExtras }>> = {
+export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Partial<Record<GoodsKind, number>>>; vans: readonly string[]; extras?: MarketExtras; wagons?: readonly WagonLook[]; trailers?: TrailerMix }>> = {
   cuyp: {
     roofs: [
       // Open-backed since 2026-12-22: the 2020-2022 rows show the shop fronts through the frames, and closed back sheets
       // read as a wall of blank boards from the pavement. A few keep their sheets.
       { hex: '#f4f1e8', kind: 'open', weight: 44 }, { hex: '#e6dfcd', kind: 'open', weight: 14 }, { hex: '#efede6', kind: 'plain', weight: 5 },
       { hex: '#c0392f', kind: 'open-striped', weight: 10 }, { hex: '#b8322a', kind: 'open', weight: 6 }, { hex: '#2f5e9e', kind: 'open-striped', weight: 6 },
-      { hex: '#ecc22e', kind: 'open', weight: 5 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 6 }, { hex: '#3d6b9e', kind: 'open', weight: 4 },
-    ],
-    goods: { produce: 28, fabric: 24, general: 26, fish: 5, cheese: 10, flowers: 7, rack: 0, bolts: 0 },
-    vans: ['#e8e8e4', '#e8e8e4', '#7a5636', '#b8322a'],
+      { hex: '#ecc22e', kind: 'open', weight: 5 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 6 }, { hex: '#3d6b9e', kind: 'open', weight: 4 }, { hex: '#c8322b', kind: 'tent', weight: 4 }, { hex: '#26282c', kind: 'tent', weight: 4 }, { hex: '#e8862e', kind: 'tent', weight: 4 }, { hex: '#e8862e', kind: 'open', weight: 4 }, { hex: '#5d4a86', kind: 'open', weight: 3 }, { hex: '#c8322b', kind: 'plain', weight: 2 } ],
+    goods: { produce: 30, fabric: 12, rack: 11, general: 13, fish: 7, cheese: 6, flowers: 7, bolts: 5, plants: 3, snacks: 4, bread: 4, nuts: 5, olives: 5, waffles: 4, juice: 5, spices: 4, care: 7, socks: 6, phones: 7, sausage: 3, hotfood: 6, wool: 2, bags: 5, jewels: 5, coffee: 1 },
+    trailers: { share: 0.4, tones: ['#a9d8c8', '#c8322b', '#f1ece0', '#26282c', '#e9a53a', '#c22a30'] }, vans: ['#e8e8e4', '#e8e8e4', '#7a5636', '#b8322a'],
     // Navy and red trade flags leaning out over the aisle (2021-04-23).
     extras: { crates: 0.35, flags: 0.04, flagTones: ['#24365c', '#24365c', '#b8322a', '#1f2326'] },
   },
@@ -95,8 +106,8 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
       { hex: '#ebe8df', kind: 'flat', weight: 8 }, { hex: '#f4f1e8', kind: 'open', weight: 14 }, { hex: '#3f8a45', kind: 'open-striped', weight: 10 },
       { hex: '#c0392f', kind: 'open-striped', weight: 5 },
     ],
-    goods: { produce: 45, fish: 10, flowers: 12, fabric: 13, general: 15, cheese: 5, rack: 0, bolts: 0 },
-    vans: ['#e8e8e4', '#e2c22e'],
+    goods: { produce: 30, fish: 9, flowers: 10, fabric: 7, general: 10, cheese: 6, bread: 6, nuts: 5, olives: 5, juice: 4, spices: 3, care: 4, socks: 4, phones: 4, hotfood: 5, waffles: 2, rack: 4, coffee: 2, snacks: 3 },
+    trailers: { share: 0.3, tones: ['#f1ece0', '#2f6b3a', '#e2c22e'] }, vans: ['#e8e8e4', '#e2c22e'],
     extras: { crates: 0.55, flags: 0.12, flagTones: ['#1f2326', '#1f2326', '#2b4f8a', '#b8322a'] },
   },
   // Lane market-stalls-20261120. Dapper (2022-06-13, 2024-09-17, 2025-09-26 captures): white and off-white canvas as on
@@ -106,45 +117,140 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
     roofs: [
       { hex: '#efede6', kind: 'open', weight: 56 }, { hex: '#dcd7c9', kind: 'open', weight: 18 }, { hex: '#c4c7c6', kind: 'open', weight: 12 },
       { hex: '#c0392f', kind: 'open-striped', weight: 5 }, { hex: '#b8322a', kind: 'open', weight: 4 }, { hex: '#3d7a45', kind: 'open-striped', weight: 3 },
-      { hex: '#2f5e9e', kind: 'open', weight: 2 },
-    ],
+      { hex: '#2f5e9e', kind: 'open', weight: 2 }, { hex: '#c8322b', kind: 'tent', weight: 4 }, { hex: '#2f62b0', kind: 'tent', weight: 3 }, { hex: '#efede6', kind: 'tent', weight: 5 } ],
     // Clothes rails lead (2022-06-13 13:32: dresses on rails, a red-skirted table), then produce and household goods.
-    goods: { produce: 24, fabric: 6, general: 20, fish: 3, cheese: 4, flowers: 6, rack: 30, bolts: 7 },
-    vans: ['#e8e8e4', '#e8e8e4', '#d9d9d4'],
+    goods: { produce: 20, fabric: 12, general: 13, fish: 4, cheese: 4, flowers: 5, rack: 26, bolts: 7, socks: 7, care: 7, phones: 6, bags: 6, jewels: 4, spices: 4, olives: 4, nuts: 4, bread: 4, hotfood: 4, snacks: 3, wool: 3, waffles: 1, juice: 2 },
+    trailers: { share: 0.35, tones: ['#c8322b', '#f1ece0', '#f0c22c'] }, vans: ['#e8e8e4', '#e8e8e4', '#d9d9d4'],
   },
   // Westerstraat Monday (2019-05-13): one white canvas tunnel on the median; textiles (the lapjes) and clothes rails.
   jordaan: {
     roofs: [{ hex: '#efede6', kind: 'open', weight: 70 }, { hex: '#e2ded2', kind: 'open', weight: 20 }, { hex: '#c4c7c6', kind: 'open', weight: 10 }],
-    goods: { produce: 3, fabric: 10, general: 15, fish: 0, cheese: 0, flowers: 4, rack: 30, bolts: 38 },
+    goods: { produce: 3, fabric: 14, general: 9, flowers: 4, rack: 26, bolts: 34, wool: 13, socks: 6, bags: 6, jewels: 7, bread: 2, cheese: 2, coffee: 1 },
     vans: ['#e8e8e4'],
   },
   // Noordermarkt Monday (2019-05-13): beige and white canvas, the odd parasol; textiles, brocante and household goods.
   noorder: {
     roofs: [
       { hex: '#dccba6', kind: 'open', weight: 35 }, { hex: '#f4f1e8', kind: 'open', weight: 35 }, { hex: '#c9b38c', kind: 'plain', weight: 12 },
-      { hex: '#e7e2d6', kind: 'parasol', weight: 10 }, { hex: '#d9895c', kind: 'open', weight: 8 },
-    ],
-    goods: { produce: 8, fabric: 46, general: 40, fish: 0, cheese: 3, flowers: 3, rack: 0, bolts: 0 },
+      { hex: '#e7e2d6', kind: 'parasol', weight: 10 }, { hex: '#d9895c', kind: 'open', weight: 8 }, { hex: '#dccba6', kind: 'tent', weight: 6 } ],
+    goods: { produce: 10, fabric: 24, general: 16, cheese: 5, flowers: 4, flea: 20, rack: 12, jewels: 10, books: 7, bread: 7, olives: 4, bolts: 6, coffee: 2, wool: 4 },
     vans: ['#e8e8e4', '#d9d9d4'],
   },
   // Lindengracht Saturday (no market-hours capture; the general-goods Saturday mix of the register): white canvas.
   linden: {
     roofs: [{ hex: '#f4f1e8', kind: 'open', weight: 60 }, { hex: '#e6dfcd', kind: 'open', weight: 18 }, { hex: '#c0392f', kind: 'open-striped', weight: 9 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 7 }, { hex: '#efede6', kind: 'plain', weight: 6 }],
-    goods: { produce: 30, fabric: 22, general: 18, fish: 8, cheese: 12, flowers: 10, rack: 0, bolts: 0 },
+    goods: { produce: 23, fabric: 12, general: 9, fish: 8, cheese: 10, flowers: 9, bread: 7, nuts: 6, olives: 6, sausage: 5, plants: 5, rack: 6, spices: 4, hotfood: 4, waffles: 4, socks: 4, wool: 3, jewels: 3, coffee: 2, snacks: 2 },
+    trailers: { share: 0.35, tones: ['#f1ece0', '#c8322b', '#2f5e9e'] }, vans: ['#e8e8e4'],
+  },
+  // The markets on the squares (lane square-markets-20261222), rows traced on the aerials (tracedRows.ts), looks from the
+  // market-day panoramas named in traced-rows.json. All of them mostly white canvas on standard frames.
+  // Plein '40-'45 (2024-09-20): produce first, then clothes, cloth and household goods.
+  plein: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 62 }, { hex: '#e2ded2', kind: 'open', weight: 20 }, { hex: '#efede6', kind: 'plain', weight: 8 }, { hex: '#c0392f', kind: 'open-striped', weight: 5 }, { hex: '#3d6b9e', kind: 'open', weight: 5 }],
+    goods: { produce: 25, rack: 18, fabric: 13, bolts: 7, general: 13, fish: 4, cheese: 4, flowers: 4, care: 8, socks: 7, phones: 6, bags: 6, spices: 5, olives: 5, nuts: 4, bread: 5, hotfood: 3, snacks: 3, wool: 3, jewels: 3 },
+    trailers: { share: 0.3, tones: ['#f1ece0', '#c8322b'] }, vans: ['#e8e8e4'], wagons: WAGONS, extras: { crates: 0.35, flags: 0, flagTones: [] },
+  },
+  // Anton de Komplein (the 2022 and 2025 flights).
+  komplein: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 66 }, { hex: '#dcd9d0', kind: 'open', weight: 20 }, { hex: '#efede6', kind: 'plain', weight: 8 }, { hex: '#3d6b9e', kind: 'open', weight: 6 }],
+    goods: { produce: 24, rack: 18, fabric: 13, bolts: 8, general: 11, fish: 5, snacks: 4, flowers: 2, hotfood: 8, care: 8, jewels: 6, bags: 5, socks: 5, phones: 6, spices: 5, juice: 4 },
+    trailers: { share: 0.3, tones: ['#f1ece0', '#f0c22c', '#2f8f7a'] }, vans: ['#e8e8e4'], wagons: WAGONS, extras: { crates: 0.3, flags: 0, flagTones: [] },
+  },
+  // Buikslotermeerplein: white canvas over clothes, and a yellow and red wagon with chickens on the spit.
+  buiksloot: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 72 }, { hex: '#dcd9d0', kind: 'open', weight: 20 }, { hex: '#c0392f', kind: 'open-striped', weight: 8 }],
+    goods: { rack: 24, fabric: 14, general: 13, produce: 14, flowers: 8, cheese: 6, fish: 4, bolts: 3, socks: 8, bags: 6, care: 5, nuts: 4, bread: 4, wool: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#f0c22c', goods: 'snacks' }],
+  },
+  // Waterlooplein: second-hand clothes on standing rails, tables of boxes and bric-a-brac, no canvas on most rows.
+  waterloo: {
+    roofs: [{ hex: '#e9e5da', kind: 'open', weight: 60 }, { hex: '#c9c4b6', kind: 'open', weight: 25 }, { hex: '#4d6b5a', kind: 'open', weight: 15 }],
+    goods: { flea: 40, rails: 30, books: 10, general: 9, jewels: 9, bags: 4, rack: 5 },
     vans: ['#e8e8e4'],
+  },
+  // Nieuwmarkt: the long fruit wagon with its red trim, white tents beside it.
+  nieuwmarkt: {
+    roofs: [{ hex: '#f4f1e8', kind: 'open', weight: 80 }, { hex: '#e6dfcd', kind: 'open', weight: 20 }],
+    goods: { produce: 22, cheese: 14, flowers: 12, bread: 14, olives: 10, nuts: 8, fish: 6, general: 5, jewels: 6, plants: 5 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#b8322a', goods: 'produce' }, { hex: '#b8322a', goods: 'produce' }, { hex: '#e9ebe8', goods: 'fish' }],
+  },
+  // Van der Pekstraat (2023 flight): two rows of white canvas on the central strip.
+  pek: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 70 }, { hex: '#e2ded2', kind: 'open', weight: 22 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 8 }],
+    goods: { produce: 24, rack: 15, general: 12, fabric: 12, flowers: 8, cheese: 6, fish: 5, snacks: 3, socks: 6, care: 6, bread: 5, nuts: 4, phones: 4, bags: 4, olives: 4, hotfood: 4, wool: 2 },
+    trailers: { share: 0.35, tones: ['#f1ece0', '#3d8a4a'] }, vans: ['#e8e8e4'], wagons: WAGONS,
+  },
+  // Spui on Friday (2023 flight): four unbroken white rows, books and nothing else.
+  spui: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 85 }, { hex: '#e2ded2', kind: 'open', weight: 15 }], goods: { books: 1 }, vans: ['#e8e8e4'] },
+  // Haarlemmerplein (2024 and 2026 flights): white canvas round the fountain, food wagons, a yellow awning.
+  haarlem: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 85 }, { hex: '#ecc22e', kind: 'open', weight: 15 }],
+    goods: { produce: 26, cheese: 13, flowers: 12, plants: 7, bread: 14, olives: 8, nuts: 6, sausage: 7, general: 3, wool: 4, coffee: 4, spices: 4, fish: 4, juice: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#e3b93c', goods: 'cheese' }, { hex: '#e9ebe8', goods: 'fish' }, { hex: '#d9dcd6', goods: 'snacks' }],
+  },
+  // Van Eesterenlaan: one long white row, a blue fish wagon and purple parasols (market-day panoramas, 2026 flight).
+  eesteren: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 84 }, { hex: '#7a5f9e', kind: 'open', weight: 8 }, { hex: '#e2ded2', kind: 'open', weight: 8 }],
+    goods: { produce: 26, cheese: 12, flowers: 12, general: 8, fabric: 12, rack: 8, fish: 4, bread: 9, nuts: 8, olives: 5, socks: 5, plants: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#2f5e9e', goods: 'fish' }, { hex: '#e9ebe8', goods: 'cheese' }, { hex: '#5d4a7e', goods: 'snacks' }],
+  },
+  // Amstelveld on Monday (2022 flight): the plant market, white canvas with pots set out before it.
+  amstel: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 90 }, { hex: '#efe0a8', kind: 'open', weight: 10 }], goods: { plants: 72, flowers: 28 }, vans: ['#e8e8e4'] },
+  // Lambertus Zijlplein on Monday (2022 flight): two long white rows back to back with the vans between them.
+  zijl: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 88 }, { hex: '#e2ded2', kind: 'open', weight: 12 }],
+    goods: { produce: 24, rack: 18, fabric: 13, bolts: 7, general: 12, fish: 4, cheese: 4, flowers: 4, care: 7, socks: 7, bags: 5, phones: 4, nuts: 4, bread: 4, spices: 3, wool: 2 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#e6d3cf', goods: 'snacks' }],
+  },
+  // Reigersbos on Wednesday (2024 and 2026 flights): white canvas all through the shopping street, a little sand and blue.
+  reiger: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 86 }, { hex: '#e4d9b4', kind: 'open', weight: 9 }, { hex: '#2f62b0', kind: 'open', weight: 5 }],
+    goods: { rack: 20, fabric: 13, bolts: 6, general: 15, produce: 18, fish: 5, cheese: 3, flowers: 4, care: 8, socks: 7, bags: 6, phones: 6, jewels: 5, hotfood: 5, spices: 4, bread: 3, snacks: 2 },
+    trailers: { share: 0.3, tones: ['#f1ece0', '#e9a53a'] }, vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }, { hex: '#efe9dc', goods: 'snacks' }],
+  },
+  // Tussen Meer on Tuesday (2025-09-09 panoramas): one long white row along the arcade, blue and maroon cloths at its back.
+  osdorp: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 94 }, { hex: '#2f62b0', kind: 'open', weight: 6 }],
+    goods: { rack: 20, fabric: 14, bolts: 7, general: 14, produce: 16, cheese: 6, fish: 5, flowers: 5, care: 6, socks: 7, bags: 5, phones: 4, bread: 4, nuts: 4, olives: 4 },
+    vans: ['#e8e8e4'],
+  },
+  // Weesp, Nieuwstad on Tuesday (2018-08-14 panoramas): white clothes stalls, a white fish wagon before the church.
+  weesp: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 100 }], goods: { rack: 40, fabric: 20, general: 15, socks: 15, cheese: 10 }, vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }] },
+  // Kraaiennest beside the metro (2023 flight): white canvas, blue and grey tarps.
+  kraai: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 74 }, { hex: '#2f62b0', kind: 'open', weight: 12 }, { hex: '#c4c7c6', kind: 'open', weight: 14 }],
+    goods: { produce: 24, rack: 17, fabric: 13, general: 11, bolts: 7, fish: 5, snacks: 4, hotfood: 8, care: 7, phones: 5, bags: 5, jewels: 4, juice: 4, spices: 5 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#9aa3a8', goods: 'fish' }, { hex: '#2f5e9e', goods: 'snacks' }],
   },
 };
 
+/** Trades that are also sold from a trailer with an awning (2021-04-23: grill, fish, fries, stroopwafels, nuts, coffee). */
+const TRAILER_TRADES: ReadonlySet<GoodsKind> = new Set(['fish', 'snacks', 'hotfood', 'waffles', 'nuts', 'juice', 'sausage', 'olives']);
+/** A trade is this much less likely with another stall of it within SEEN_TOGETHER_M: across the aisle, one row over. */
+export const SEEN_TOGETHER_M = 13;
+const SAME_IN_VIEW = 0.25;
+/** Trades that set goods on the ground before the counter: no chalk board there. */
+const GROUND_BEFORE: ReadonlySet<GoodsKind> = new Set(['flowers', 'plants', 'bags', 'flea', 'coffee', 'rails']);
+export const CHALK_SHARE = 0.3;
+
 /** Cloths over the counters' fronts. */
 const COUNTER_CLOTHS = ['#3f5a49', '#b33a32', '#2b4f7c', '#e9e2d0', '#2f7a45', '#d9a433', '#4a3f5e'] as const;
+/** The cloths the close-up goods bring themselves, by look, so a counter keeps its colour as the rider nears it. */
+const OWN_CLOTH: Readonly<Partial<Record<GoodsKind, readonly (string | null)[]>>> = {
+  bread: ['#5a4030'], nuts: ['#26242a'], olives: ['#2f4a35'], waffles: ['#c22a30'], phones: ['#d84a86'], sausage: ['#f1ead8'], hotfood: ['#26282c'], wool: ['#efc33a'],
+  produce: [null, '#2f6b3a'], fish: [null, '#1f5a94'], cheese: [null, '#24365c'], general: [null, '#d9a433', '#2f7fd0'], books: [null, '#5a1f28'],
+};
+/** Trades with goods hung along the canvas edge: lamps or bulbs above them, no bunting or lanterns in front. */
+const HANGS: ReadonlySet<GoodsKind> = new Set(['fabric', 'rack', 'bags', 'jewels', 'phones', 'socks', 'sausage', 'general', 'books']);
 /** Share of stalls with a lettered trade board (stallSigns.ts). */
-export const SIGN_SHARE = 0.5;
+export const SIGN_SHARE = 0.62;
 /**
  * Stands with a place of their own. The Cuyp's poffertjes stand: red canopy, brick-pattern sides and a red-white-blue
  * skirt on the north row just east of the Eerste van der Helststraat, in every market-day capture from 2020 to 2022.
  */
 export const LANDMARK_STANDS: readonly { market: string; side: string; at: LngLat }[] = [{ market: 'albert-cuyp', side: 'left', at: [4.89378, 52.355655] }];
 
+const CART_TONES = ['#2f6b3a', '#c22a30', '#25304a', '#e9a53a'] as const;
 const SKIRTS = ['#a8322c', '#23324d', '#2a2a2c', '#8a2f3c', '#3a4f6b'] as const;
 
 export function hash01(s: string): number {
@@ -213,8 +319,36 @@ export function stallSlots(s0: number, s1: number, reserveStart = 0, reserveEnd 
   return out;
 }
 
+/** Wagon centres along a run: as many as fit, WAGON_GAP_M apart, the slack shared at the ends. */
+export const WAGON_GAP_M = 0.5;
+export function wagonSlots(s0: number, s1: number): number[] {
+  const pitch = WAGON.length + WAGON_GAP_M, n = Math.floor((s1 - s0 + WAGON_GAP_M) / pitch), first = s0 + (s1 - s0 - (n * pitch - WAGON_GAP_M)) / 2 + WAGON.length / 2;
+  return Array.from({ length: Math.max(0, n) }, (_, k) => first + k * pitch);
+}
+
 /** Room a van takes at a run end (its length plus a gap to the first stall). */
 export const VAN_SLOT_M = VAN.length + 0.8;
+
+type Choice = { roof: RoofSwatch; goods: GoodsKind; look: number };
+type Seen = { lng: number; lat: number; goods: GoodsKind; look: number; hex: string };
+/**
+ * What the next stall sells and how it looks. Never its neighbour's trade while the market has another, seldom one that
+ * already stands within SEEN_TOGETHER_M; a trade that must repeat takes the look and the canvas used least nearby. A
+ * coloured canvas never hangs beside its own colour; white ones do, as on the streets.
+ */
+function chooseStall(P: (typeof MARKET_PALETTES)[MarketPaletteId], id: string, at: { lng: number; lat: number }, prev: Choice | null, seen: readonly Seen[], canvas: boolean): Choice {
+  const kx = KX(at.lat), near = seen.filter(x => Math.hypot((x.lng - at.lng) * kx, (x.lat - at.lat) * KY) < SEEN_TOGETHER_M);
+  // Under canvas the second-hand clothes hang on the stall's own rails: `rack`, not the free-standing `rails`.
+  const share = (g: GoodsKind): number => !canvas ? P.goods[g] ?? 0 : g === 'rails' ? 0 : (P.goods[g] ?? 0) + (g === 'rack' ? P.goods.rails ?? 0 : 0);
+  const trades = GOODS_KINDS.filter(g => share(g) > 0);
+  const weight = (g: GoodsKind): number => g === prev?.goods && trades.length > 1 ? 0 : share(g) * (near.some(x => x.goods === g) ? SAME_IN_VIEW : 1);
+  const goods = weighted(trades, weight, hash01(`${id}:goods`));
+  const looks = LOOKS[goods], used = Array.from({ length: looks }, (_, k) => near.filter(x => x.goods === goods && x.look === k).length + (prev?.goods === goods && prev.look === k ? 9 : 0)), least = Math.min(...used);
+  const free = used.flatMap((n, k) => n === least ? [k] : []), look = free[Math.floor(hash01(`${id}:look`) * free.length)];
+  const colourful = (r: RoofSwatch): boolean => { const n = parseInt(r.hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255]; return Math.max(...c) - Math.min(...c) > 60 || Math.max(...c) < 100; };
+  const roofs = P.roofs.filter(r => r.kind === 'parasol' || !colourful(r) || r.hex !== prev?.roof.hex);
+  return { goods, look, roof: weighted(roofs, r => r.weight, hash01(id)) };
+}
 
 /**
  * Lay out one market: per side and run, stalls along the kerb, each facing the aisle; vans at the requested run ends.
@@ -223,6 +357,7 @@ export const VAN_SLOT_M = VAN.length + 0.8;
 export function placeMarket(m: MarketLine, state: MarketState = 'open'): { instances: MarketInstance[]; stalls: PlacedStall[] } {
   const P = MARKET_PALETTES[m.palette], instances: MarketInstance[] = [], stalls: PlacedStall[] = [];
   if (state === 'closed') return { instances, stalls };
+  const seen: Seen[] = [];
   for (const side of m.sides) {
     if (side.depthM < MIN_DEPTH_M || side.kerb.length < 2) continue;
     const line = localLine(side.kerb), kx = KX(line.lat0);
@@ -236,8 +371,20 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
     };
     const special = LANDMARK_STANDS.find(x => x.market === m.id && x.side === side.side);
     const specialS = special ? nearestS(line, special.at) : NaN;
-    let prev: { roof: RoofSwatch; goods: GoodsKind } | null = null;
+    let prev: Choice | null = null;
+    const placeWagon = (s: number): void => {
+      const id = `${m.id}/${side.side}/wagon@${s.toFixed(1)}`, look = (P.wagons ?? WAGONS)[Math.floor(hash01(id) * (P.wagons ?? WAGONS).length)], f = frameAt(s, FRONT_SETBACK_M), words = signsFor(look.goods, 0);
+      instances.push({ ...f, part: 'wagon', colour: look.hex, stall: id }, { ...f, part: 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)], stall: id });
+      // The counter is nearly two stalls long.
+      for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON.length / 4, FRONT_SETBACK_M), part: goodsPart(look.goods), colour: null, stall: id });
+      stalls.push({ id, market: m.id, side: side.side, s, goods: look.goods, roof: null, colour: look.hex });
+    };
     side.runs.forEach(([s0, s1], ri) => {
+      if (side.fill === 'wagon') {
+        // Wagons are towed in on the day: nothing of them stands before trading.
+        if (state === 'open') for (const s of wagonSlots(s0, s1)) placeWagon(s);
+        return;
+      }
       const vanStart = ri === 0 && side.vans?.includes('start'), vanEnd = ri === side.runs.length - 1 && side.vans?.includes('end');
       for (const [want, at] of [[vanStart, s0 + VAN.length / 2], [vanEnd, s1 - VAN.length / 2]] as const) {
         if (!want || s1 - s0 < VAN_SLOT_M) continue;
@@ -249,14 +396,13 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
       }
       const slots = stallSlots(s0, s1, vanStart && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0, vanEnd && s1 - s0 >= VAN_SLOT_M ? VAN_SLOT_M : 0);
       for (const s of slots) {
-        const id = `${m.id}/${side.side}/${s.toFixed(1)}`, u = hash01(id);
-        // One trader often runs two frames side by side: a quarter of stalls repeat their neighbour's canvas and goods.
-        const pick = prev && hash01(`${id}:pair`) < 0.25 ? prev : {
-          roof: weighted(P.roofs, r => r.weight, u),
-          goods: weighted(GOODS_KINDS, g => P.goods[g], hash01(`${id}:goods`)),
-        };
-        prev = pick;
+        const id = `${m.id}/${side.side}/${s.toFixed(1)}`;
         const f = frameAt(s, FRONT_SETBACK_M);
+        const pick = chooseStall(P, id, f, prev, seen, side.fill !== 'flea');
+        prev = pick;
+        seen.push({ lng: f.lng, lat: f.lat, goods: pick.goods, look: pick.look, hex: pick.roof.hex });
+        // The flea market has no frames to stand empty: its traders bring their own tables.
+        if (state === 'setup' && side.fill === 'flea') continue;
         if (state === 'setup') {
           // Before trading the frames stand bare (stallKit.ts bareModel); the trader's choices are picked all the same so
           // a stall keeps its id and its later canvas.
@@ -271,22 +417,43 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           prev = null;
           continue;
         }
-        const parasol = pick.roof.kind === 'parasol';
-        instances.push({ ...on, part: parasol ? 'stall-table' : 'stall-frame', colour: COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
-        instances.push({ ...on, part: 'stall-dress', colour: null });
-        const words = SIGN_OF_GOODS[pick.goods];
+        if (side.fill === 'flea') {
+          // Bare tables under the open sky; clothes hang on rails of their own.
+          if (pick.goods !== 'rails') instances.push({ ...on, part: 'stall-table', colour: COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
+          instances.push({ ...on, part: goodsPart(pick.goods), colour: pick.goods === 'general' ? '#8a7a5c' : null, look: pick.look });
+          stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: null, colour: '', look: pick.look });
+          continue;
+        }
+        const { goods, look } = pick, parasol = pick.roof.kind === 'parasol';
+        if (goods === 'coffee') {
+          // A cart under its own parasol, a table beside it.
+          const tone = CART_TONES[Math.floor(hash01(`${id}:cart`) * CART_TONES.length)];
+          instances.push({ ...on, part: 'goods-coffee', colour: tone, look });
+          stalls.push({ id, market: m.id, side: side.side, s, goods, roof: null, colour: tone, look });
+          continue;
+        }
+        const words = signsFor(goods, look), cell = words[Math.floor(hash01(`${id}:words`) * words.length)];
+        if (P.trailers && TRAILER_TRADES.has(goods) && hash01(`${id}:trailer`) < P.trailers.share) {
+          const tone = P.trailers.tones[Math.floor(hash01(`${id}:paint`) * P.trailers.tones.length)];
+          instances.push({ ...on, part: 'trailer', colour: tone }, { ...on, part: 'sign-top', colour: null, sign: cell }, { ...on, part: goodsPart(goods), colour: null, look });
+          stalls.push({ id, market: m.id, side: side.side, s, goods, roof: null, colour: tone, look });
+          continue;
+        }
+        instances.push({ ...on, part: parasol || pick.roof.kind === 'tent' ? 'stall-table' : 'stall-frame', colour: OWN_CLOTH[goods]?.[look] ?? COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
+        instances.push({ ...on, part: 'stall-dress', colour: null, look: (HANGS.has(goods) ? [0, 2] : [0, 0, 1, 2, 3])[Math.floor(hash01(`${id}:dress`) * (HANGS.has(goods) ? 2 : 5))] });
+        if (!GROUND_BEFORE.has(goods) && hash01(`${id}:chalk`) < CHALK_SHARE) instances.push({ ...on, part: 'chalk-board', colour: null, look: Math.floor(hash01(`${id}:chalkLook`) * 3) });
         // Flower stalls keep their front for the buckets: no board on a parasol's counter there.
-        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && pick.goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)] });
+        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: cell });
         instances.push({ part: ROOF_PART[pick.roof.kind], lng: f.lng, lat: f.lat, yaw: f.yaw, colour: pick.roof.hex, stall: id });
-        const goodsTone = pick.goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
+        const goodsTone = goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
           // The table skirt under racks and fabric piles (2022-06-13: red; 2019-05-13: dark blue, black, red).
-          : pick.goods === 'rack' || pick.goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
-        instances.push({ part: goodsPart(pick.goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id });
+          : goods === 'rack' || goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
+        instances.push({ part: goodsPart(goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id, look });
         if (P.extras) {
           if (hash01(`${id}:crates`) < P.extras.crates) instances.push({ part: 'stall-crates', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: null, stall: id });
           if (hash01(`${id}:flag`) < P.extras.flags) instances.push({ part: 'flag-feather', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: P.extras.flagTones[Math.floor(hash01(`${id}:flagTone`) * P.extras.flagTones.length)], stall: id });
         }
-        stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: pick.roof.kind, colour: pick.roof.hex });
+        stalls.push({ id, market: m.id, side: side.side, s, goods, roof: pick.roof.kind, colour: pick.roof.hex, look });
       }
     });
   }

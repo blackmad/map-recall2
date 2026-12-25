@@ -1,0 +1,18 @@
+{
+ "pair": "wn-dyke-road",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the asphalt meets the grass verge directly on both sides as in the photo, while picture 2 has a flat pale-blue strip along the left road edge that looks like a hole in the ground",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "558cc839f89ada9355d74ce513062caafdb2db64",
+   "after": "169bd9686d30792c45d106c4223c6464492a97cc"
+  }
+ ],
+ "answer": "sheet 2: 1 - the asphalt meets the grass verge directly on both sides as in the photo, while picture 2 has a flat pale-blue strip along the left road edge that looks like a hole in the ground"
+}

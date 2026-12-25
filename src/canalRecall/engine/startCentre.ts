@@ -5,6 +5,11 @@
 /** The view's centre when no ride is known: Rembrandtplein. */
 export const DEFAULT_CENTRE: readonly [lng: number, lat: number] = [4.9041, 52.3676];
 
+/** Whether the camera still stands where it was made, no ride known yet. */
+export function isDefaultCentre(lng: number, lat: number): boolean {
+  return Math.abs(lng - DEFAULT_CENTRE[0]) < 1e-9 && Math.abs(lat - DEFAULT_CENTRE[1]) < 1e-9;
+}
+
 /** Amsterdam's extract, generously: a start outside it (another city, a broken link) keeps the default. */
 const inExtract = (lng: number, lat: number) => lng > 4.7 && lng < 5.1 && lat > 52.25 && lat < 52.45;
 

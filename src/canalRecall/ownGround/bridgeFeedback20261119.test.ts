@@ -142,10 +142,47 @@ test('splitShoresAtRings: an OSM shore crossing a wet-ground ring keeps its expo
   const ring: [number, number][] = [[-2, 1.2], [2, 1.2], [2, 6], [-2, 6]];
   const inWet = insideRings([ring]);
   const unsplit = quayWallMesh({ polygons: [], shores: [shore] }, () => 1.0, -1.77, 4, 0, inWet);
-  assert.equal(unsplit.indices.length, 0, 'unsplit: whole 4 m segment dropped because midpoint is inside ring');
+  // Until 2026-12-22 the whole 4 m segment went with its midpoint; the wall now follows the skip's edge to half a metre on its own.
+  for (let i = 0; i < unsplit.positions.length; i += 3) assert.ok(unsplit.positions[i + 1] <= 1.7, `unsplit y=${unsplit.positions[i + 1]}`);
+  assert.ok(unsplit.indices.length > 0);
   const split = splitShoresAtRings([shore], [ring]);
   const walled = quayWallMesh({ polygons: [], shores: split }, () => 1.0, -1.77, 4, 0, inWet);
   assert.ok(walled.indices.length > 0, 'split: exposed y=[1.2, 0] piece is drawn');
   // Every drawn vertex lies at y <= 1.2 + eps (none inside the wet-ground ring).
   for (let i = 0; i < walled.positions.length; i += 3) assert.ok(walled.positions[i + 1] <= 1.21, `y=${walled.positions[i + 1]}`);
+});
+
+test('the quay wall is left out under the drawn deck only, not in the whole width of its corridor (Prins Hendrikkade 52.37805,4.90490)', async () => {
+  const { underDrawnDeck } = await import('./groundCell');
+  const { quayWallMesh } = await import('./water');
+  const corridor = (x: number, y: number) => x > 0 && x < 10 && Math.abs(y) < 5, deck: [number, number][] = [[1, -6], [5, -6], [5, 6], [1, 6]];
+  const skip = underDrawnDeck(corridor, [deck]);
+  assert.ok(skip(3, 0) && skip(5.5, 0) && !skip(8, 0) && !skip(20, 0));
+  // No deck of the survey near: the corridor as it is.
+  assert.ok(underDrawnDeck(corridor, [])(8, 0) && underDrawnDeck(corridor, [[[90, 90], [95, 90], [95, 95]]])(8, 0));
+  // Eight-metre pieces: the wall still starts within a metre and a half of the deck.
+  const wall = quayWallMesh({ polygons: [], shores: [[[-16, 0], [32, 0]]] }, () => 1, -1.77, 8, 0, skip), xs = [...new Set(Array.from({ length: wall.positions.length / 3 }, (_, i) => wall.positions[i * 3]))];
+  const left = Math.max(...xs.filter(x => x < 3)), right = Math.min(...xs.filter(x => x > 3));
+  assert.ok(left > -1.5 && left <= 0.6 && right < 7.5 && right >= 5.5, `wall to ${left} and from ${right}`);
+});
+
+test('a street running over the shore on to its bridge has no quay coping across it (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e)', async () => {
+  const { quayWallMesh } = await import('./water');
+  // The shore runs east; the street crosses it between x = 4 and x = 8.
+  const build = (crossed?: (x: number, y: number, nx: number, ny: number) => boolean) => quayWallMesh({ polygons: [], shores: [[[0, 0], [12, 0]]] }, () => 1, -1.77, 4, 0.35, undefined, crossed);
+  const over = (m: { positions: ArrayLike<number> }) => Array.from({ length: m.positions.length / 3 }, (_, i) => [m.positions[i * 3], m.positions[i * 3 + 2]]).filter(([x, z]) => x > 4.6 && x < 7.4 && z >= 1).length;
+  assert.equal(over(build(x => x > 4 && x < 8)), 0, 'nothing at or over street level across the street');
+  const wall = build(x => x > 4 && x < 8).positions; let beside = 0; for (let i = 0; i < wall.length; i += 3) if ((wall[i] < 3.6 || wall[i] > 8.4) && wall[i + 2] > 1) beside++;
+  assert.ok(beside > 0, 'the coping stays beside it');
+});
+
+test('the bank a beam bridge lands on keeps its wall under the deck; a shore along the bridge, or under an arch, does not (Prins Hendrikkade, BRU0486)', async () => {
+  const { bankUnderDeck, underDeck } = await import('./decks');
+  const n = 41, line = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
+  const deck = (family: string) => [{ profile: { id: 'D', name: 'D', family, x: line(i => i), y: line(() => 0), s: line(i => i), h: line(() => 1), halfWidth: line(() => 5), water: [10, 30], deck: [5, 35], bbox: [0, -5, 40, 5] }, z: line(() => 1) }] as unknown as Parameters<typeof bankUnderDeck>[0];
+  assert.ok(underDeck(deck('concrete-deck'))(15, 2));
+  assert.equal(bankUnderDeck(deck('concrete-deck'))(15, 2, 1, 0), true, 'across the bridge');
+  assert.equal(bankUnderDeck(deck('concrete-deck'))(15, 2, 0, 1), false, 'along the bridge: the water polygon stops at its face');
+  assert.equal(bankUnderDeck(deck('masonry-arch'))(15, 2, 1, 0), false, 'an arch bridge has its own abutments');
+  assert.equal(bankUnderDeck(deck('concrete-deck'))(60, 2, 1, 0), false, 'beside every deck');
 });

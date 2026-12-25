@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bridge-hoogstraat",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the bridge deck is smooth and nearly flat with straight parapets, as in the photo; the other has a lumpy, rippled road, humped parapets and a more broken right edge (still torn there in the chosen one)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "003dc25e2d7641da1886213887341a3c0b9bc5ce",
+   "after": "6b61b12edd14b9e67d79fbb6924606193988e0b7"
+  }
+ ],
+ "answer": "02 2: the bridge deck is smooth and nearly flat with straight parapets, as in the photo; the other has a lumpy, rippled road, humped parapets and a more broken right edge (still torn there in the chosen one)"
+}

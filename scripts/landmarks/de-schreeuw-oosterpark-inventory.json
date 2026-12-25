@@ -12,18 +12,18 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-001675_pano_0000_001498",
    "capturedAt": null,
-   "note": "Profile side: the stacked blades read as the head in profile with the hair streaming back; the 2020 panorama from the north-east sees it from the front-right.",
+   "note": "The path side: the ribs read as one profile; traced on the panorama of May 2019.",
    "items": [
     {
      "id": "ds-blades",
      "kind": "sculpture",
-     "where": "seven stainless blades forming a head in profile: chest bulge, throat notch, up-thrown chin, open mouth, nose, brow, hair ribbons trailing back",
+     "where": "six flat steel ribs side by side in one upright plane, together a head in profile with an open mouth, the hair streaming west and cut off along one line",
      "approxSizeM": [
-      2,
-      3.7
+      2.6,
+      4.4
      ],
      "plan": "modelled",
-     "how": "builder: one extruded profile silhouette, seven copies stepped back and down at the head",
+     "how": "builder: seven lines traced on a panorama and laid on the measured plane, each rib an extruded band between two of them",
      "seenIn": "commons:2020_De_Schreeuw_(08).jpg"
     },
     {
@@ -40,8 +40,8 @@
     }
    ],
    "centre": [
-    4.9222558,
-    52.3595317
+    4.922262,
+    52.3595227
    ],
    "checked": true
   },
@@ -55,8 +55,8 @@
    "note": "Rear: inferred from the front and side photos; simplified.",
    "items": [],
    "centre": [
-    4.9222558,
-    52.3595317
+    4.922262,
+    52.3595227
    ]
   }
  ],

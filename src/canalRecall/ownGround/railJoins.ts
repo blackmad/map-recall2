@@ -19,6 +19,7 @@
 // The script builds the production cells and samples them; this module holds the geometry and the verdicts.
 
 import { RAIL_GRADE, SNAP_M } from './railProfile.js';
+import { PAVED_RAIL, RAIL_SECTION } from './railTracks.js';
 import type { RailKind, RailWay } from './railTracks.js';
 import type { Vec2 } from './surface.js';
 
@@ -226,6 +227,56 @@ export function measureJoin(path: readonly Vec2[], join: number, bed: BedSampler
     if (i >= w && Number.isFinite(zs[i - w])) { const run = len(path[i], path[i - w]) || SAMPLE_M * w; maxSlope = Math.max(maxSlope, Math.abs(zs[i] - zs[i - w]) / run); }
   }
   return { zs, missing, maxStep: +maxStep.toFixed(3), maxSlope: +maxSlope.toFixed(3), stepAt };
+}
+
+/** A set-in rail head over its street, as the level the top of a gravel bed under the same rail would have. */
+export const SET_IN_TOP_LIFT_M = PAVED_RAIL.head - RAIL_SECTION.railHeight;
+
+/**
+ * The bed under a tram's track, or, where it has none because its rails are set into a paved street (railTracks.ts
+ * PAVED_RAIL, 2026-12-22), the level its rails imply: both rails must be drawn, one gauge apart across the path, and
+ * their heads count as the bed top RAIL_SECTION.railHeight lower. So a track that stops, steps or tilts still fails,
+ * with a bed or without one. Inside a split of the map's own line (`gap`) no rail can be drawn: there the nearest drawn
+ * rail's level counts, so a step across the split still fails. `rails` samples the drawn rails (layer `track`). Trains keep their bed.
+ */
+export function bedOrSetInRails(site: Pick<JoinSite, 'kind' | 'at' | 'path'> & { gap?: number }, bed: BedSampler, rails: BedSampler): BedSampler {
+  if (site.kind !== 'tram') return bed;
+  const index = new Map(site.path.map((p, i) => [`${p[0]},${p[1]}`, i] as const));
+  const level = (x: number, y: number): number[] => {
+    const own = bed(x, y);
+    if (own.length) return own;
+    const i = index.get(`${x},${y}`) ?? index.get(`${site.at[0]},${site.at[1]}`);
+    if (i === undefined || site.path.length < 2) return own;
+    const a = site.path[Math.max(0, i - 1)], b = site.path[Math.min(site.path.length - 1, i + 1)], d = len(a, b) || 1;
+    const nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+    const head = (side: 1 | -1) => {
+      let top = -Infinity;
+      // The head is a ridge RAIL_SECTION.railWidth wide: feel across it.
+      for (let o = -0.08; o <= 0.081; o += 0.02) for (const z of rails(x + nx * (side * RAIL_SECTION.gauge / 2 + o), y + ny * (side * RAIL_SECTION.gauge / 2 + o))) top = Math.max(top, z);
+      return top;
+    };
+    const l = head(1), r = head(-1);
+    return Number.isFinite(l) && Number.isFinite(r) ? [(l + r) / 2 - RAIL_SECTION.railHeight] : own;
+  };
+  return (x, y) => {
+    const here = level(x, y), i = index.get(`${x},${y}`);
+    if (here.length || !site.gap || i === undefined || Math.hypot(x - site.at[0], y - site.at[1]) > site.gap + SAMPLE_M) return here;
+    for (let k = 1; k * SAMPLE_M <= site.gap; k++) for (const q of [site.path[i - k], site.path[i + k]]) { const near = q ? level(q[0], q[1]) : []; if (near.length) return near; }
+    return here;
+  };
+}
+
+/** The track's own direction at a point on it, as a path of three points for bedOrSetInRails. */
+export function trackAt(way: RailWay, at: Vec2): Pick<JoinSite, 'kind' | 'at' | 'path'> {
+  let best = Infinity, dir: Vec2 = [1, 0];
+  for (let i = 0; i + 1 < way.points.length; i++) {
+    const a = way.points[i], b = way.points[i + 1], d = len(a, b);
+    if (!d) continue;
+    const t = Math.max(0, Math.min(1, ((at[0] - a[0]) * (b[0] - a[0]) + (at[1] - a[1]) * (b[1] - a[1])) / (d * d)));
+    const off = Math.hypot(a[0] + t * (b[0] - a[0]) - at[0], a[1] + t * (b[1] - a[1]) - at[1]);
+    if (off < best) { best = off; dir = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; }
+  }
+  return { kind: way.kind, at, path: [[at[0] - dir[0], at[1] - dir[1]], at, [at[0] + dir[0], at[1] + dir[1]]] };
 }
 
 export interface JoinFailure { id: string; cls: JoinClass; kind: RailKind | string; at: Vec2; reasons: string[]; /** Ranking: the worst excess. */ score: number; detail?: Record<string, number | string> }

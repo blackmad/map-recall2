@@ -895,6 +895,831 @@
       "measured": "b2d211e",
       "why": "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,33,32); the centre box without its dark pixels (62 % of it) reads rgb(86,87,81), calibrated through the 15 nearest population samples.",
       "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-18_14-49-27_00052/?width=320&aspect=1&fov=54&heading=44&pitch=21 (captured 2025-09-18, CC BY 4.0)"
+    },
+    "0363100012075163": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2002 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_08-23-36_00011/?width=480&fov=75&heading=89&aspect=1.5 (captured 2025-07-16, CC BY 4.0)"
+    },
+    "0363100012238416": {
+      "wall": "b945543",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_08-43-49_00140/?width=480&fov=75&heading=274&aspect=1.5 (captured 2025-09-15, CC BY 4.0)"
+    },
+    "0363100012079569": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1974 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-17_06-37-08_00686/?width=480&fov=75&heading=358&aspect=1.5 (captured 2025-06-17, CC BY 4.0)"
+    },
+    "0363100012131985": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2003 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_22_09_01_27_00425/?width=480&fov=75&heading=211&aspect=1.5 (captured 2025-09-22, CC BY 4.0)"
+    },
+    "0363100012254604": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2025 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_06-27-54_03036/?width=480&fov=75&heading=32&aspect=1.5 (captured 2025-06-30, CC BY 4.0)"
+    },
+    "0363100012091417": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 2004 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-10_09-56-19_02043/?width=480&fov=75&heading=339&aspect=1.5 (captured 2025-09-10, CC BY 4.0)"
+    },
+    "0363100012247683": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_08-42-20_03469/?width=480&fov=75&heading=70&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012127611": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1970 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-08_11-02-50_00591/?width=480&fov=75&heading=240&aspect=1.5 (captured 2025-09-08, CC BY 4.0)"
+    },
+    "0363100012111775": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-26_09-25-50_02437/?width=480&fov=75&heading=3&aspect=1.5 (captured 2025-06-26, CC BY 4.0)"
+    },
+    "0363100012095260": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-19_11-04-07_04891/?width=480&fov=75&heading=42&aspect=1.5 (captured 2024-09-19, CC BY 4.0)"
+    },
+    "0363100012075926": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_22_09_01_27_00101/?width=480&fov=75&heading=334&aspect=1.5 (captured 2025-09-22, CC BY 4.0)"
+    },
+    "0363100012242083": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_11-47-20_01632/?width=480&fov=75&heading=87&aspect=1.5 (captured 2025-07-17, CC BY 4.0)"
+    },
+    "0363100012129958": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1970 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_05576/?width=480&fov=75&heading=117&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012243788": {
+      "wall": "b945543",
+      "why": "A road runs through this 2016 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-16_07-53-44_00084/?width=480&fov=75&heading=247&aspect=1.5 (captured 2025-09-16, CC BY 4.0)"
+    },
+    "0363100012084583": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1976 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_11-37-05_00677/?width=480&fov=75&heading=187&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012112668": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1971 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-08_11-02-50_00297/?width=480&fov=75&heading=237&aspect=1.5 (captured 2025-09-08, CC BY 4.0)"
+    },
+    "0363100012098678": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1967 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_13-40-42_00807/?width=480&fov=75&heading=359&aspect=1.5 (captured 2025-07-28, CC BY 4.0)"
+    },
+    "0363100012242092": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002110_pano_0000_005786/?width=480&fov=75&heading=150&aspect=1.5 (captured 2021-04-21, CC BY 4.0)"
+    },
+    "0363100012242874": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 2013 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-29_07-52-07_00452/?width=480&fov=75&heading=302&aspect=1.5 (captured 2025-07-29, CC BY 4.0)"
+    },
+    "0363100012110795": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1992 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_03177/?width=480&fov=75&heading=129&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012073878": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1970 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_05356/?width=480&fov=75&heading=104&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012185595": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1965 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_03-28-47_03320/?width=480&fov=75&heading=32&aspect=1.5 (captured 2025-06-19, CC BY 4.0)"
+    },
+    "0363100012244540": {
+      "wall": "b945543",
+      "why": "A road runs through this 2016 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_23_06_03_44_00515/?width=480&fov=75&heading=92&aspect=1.5 (captured 2025-09-23, CC BY 4.0)"
+    },
+    "0363100012169284": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1993 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_07-14-50_00562/?width=480&fov=75&heading=120&aspect=1.5 (captured 2025-06-19, CC BY 4.0)"
+    },
+    "0363100012147400": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1969 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-03_11-38-47_01808/?width=480&fov=75&heading=351&aspect=1.5 (captured 2025-09-03, CC BY 4.0)"
+    },
+    "0363100012252231": {
+      "wall": "b945543",
+      "why": "A road runs through this 2020 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_07-34-08_01671/?width=480&fov=75&heading=337&aspect=1.5 (captured 2025-06-30, CC BY 4.0)"
+    },
+    "0363100012125427": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1961 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20240918_0854_Track06_Sphere_00199/?width=480&fov=75&heading=2&aspect=1.5 (captured 2024-09-18, CC BY 4.0)"
+    },
+    "0363100012160246": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-16_11-00-38_00795/?width=480&fov=75&heading=105&aspect=1.5 (captured 2024-10-16, CC BY 4.0)"
+    },
+    "0363100012150792": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2002 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001908_pano_0000_002037/?width=480&fov=75&heading=96&aspect=1.5 (captured 2020-09-07, CC BY 4.0)"
+    },
+    "0363100012238181": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-000031_pano_0000_000123/?width=480&fov=75&heading=148&aspect=1.5 (captured 2016-07-28, CC BY 4.0)"
+    },
+    "0363100012071927": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 1990 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-08-01_11-00-50_01143/?width=480&fov=75&heading=181&aspect=1.5 (captured 2025-08-01, CC BY 4.0)"
+    },
+    "0363100012139736": {
+      "wall": "b945543",
+      "why": "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_14-30-30_00142/?width=480&fov=75&heading=79&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012145331": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-31-04_00562/?width=480&fov=75&heading=258&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012171177": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1989 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_03-46-32_00430/?width=480&fov=75&heading=206&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012118310": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 2009 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-31-04_00089/?width=480&fov=75&heading=136&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012147091": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1959 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_13-18-33_00320/?width=480&fov=75&heading=231&aspect=1.5 (captured 2025-07-16, CC BY 4.0)"
+    },
+    "0363100012071792": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_10-58-58_00673/?width=480&fov=75&heading=198&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012148683": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-46-33_01724/?width=480&fov=75&heading=86&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012150639": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_08-09-45_00199/?width=480&fov=75&heading=188&aspect=1.5 (captured 2025-06-20, CC BY 4.0)"
+    },
+    "0363100012238419": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_09-06-46_00013/?width=480&fov=75&heading=331&aspect=1.5 (captured 2025-09-15, CC BY 4.0)"
+    },
+    "0363100012062862": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2002 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001908_pano_0000_002018/?width=480&fov=75&heading=95&aspect=1.5 (captured 2020-09-07, CC BY 4.0)"
+    },
+    "0363100012106287": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2009 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_11-53-27_00124/?width=480&fov=75&heading=330&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012135452": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1969 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_05795/?width=480&fov=75&heading=206&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012089340": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2001 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-35-11_00148/?width=480&fov=75&heading=177&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012238920": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_04601/?width=480&fov=75&heading=289&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012061309": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_14-30-30_00148/?width=480&fov=75&heading=170&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012149469": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_25_07_10_15_00407/?width=480&fov=75&heading=299&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012123967": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1992 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_10-53-53_00606/?width=480&fov=75&heading=106&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012064909": {
+      "wall": "b574b46",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_02946/?width=480&fov=75&heading=13&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012101623": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1984 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_06-44-53_01053/?width=480&fov=75&heading=92&aspect=1.5 (captured 2025-09-04, CC BY 4.0)"
+    },
+    "0363100012076680": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_10_23_36_00834/?width=480&fov=75&heading=252&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012232848": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2004 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-13_10-26-45_00492/?width=480&fov=75&heading=152&aspect=1.5 (captured 2024-09-13, CC BY 4.0)"
+    },
+    "0363100012137406": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1988 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-18_07-44-47_02791/?width=480&fov=75&heading=80&aspect=1.5 (captured 2025-06-18, CC BY 4.0)"
+    },
+    "0363100012063461": {
+      "wall": "b945543",
+      "why": "A road runs through this 2003 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002585_pano_0002_000868/?width=480&fov=75&heading=285&aspect=1.5 (captured 2022-05-18, CC BY 4.0)"
+    },
+    "0363100012080133": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_12-35-58_00199/?width=480&fov=75&heading=106&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012150001": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 1955 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-29_10-56-07_00783/?width=480&fov=75&heading=132&aspect=1.5 (captured 2025-07-29, CC BY 4.0)"
+    },
+    "0363100012139650": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1995 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002635_pano_0003_000020/?width=480&fov=75&heading=34&aspect=1.5 (captured 2022-06-27, CC BY 4.0)"
+    },
+    "0363100012254396": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2022 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_07-52-16_00095/?width=480&fov=75&heading=222&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012141040": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1967 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-02_12-45-32_02378/?width=480&fov=75&heading=34&aspect=1.5 (captured 2024-09-02, CC BY 4.0)"
+    },
+    "0363100012078584": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1963 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-03_08-34-42_02975/?width=480&fov=75&heading=91&aspect=1.5 (captured 2024-09-03, CC BY 4.0)"
+    },
+    "0363100012164372": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002585_pano_0002_000813/?width=480&fov=75&heading=336&aspect=1.5 (captured 2022-05-18, CC BY 4.0)"
+    },
+    "0363100012099648": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1963 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_11-59-30_03026/?width=480&fov=75&heading=138&aspect=1.5 (captured 2025-07-28, CC BY 4.0)"
+    },
+    "0363100012097418": {
+      "wall": "b945543",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_11-53-27_01031/?width=480&fov=75&heading=61&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012106701": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2005 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_15-31-46_00175/?width=480&fov=75&heading=82&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012092538": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_11-53-27_00597/?width=480&fov=75&heading=99&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012108073": {
+      "wall": "b945543",
+      "why": "A road runs through this 1981 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_05206/?width=480&fov=75&heading=56&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012161227": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_12-28-12_00028/?width=480&fov=75&heading=84&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012247876": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2017 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_10_23_36_00571/?width=480&fov=75&heading=140&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012253894": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2022 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_07-52-16_00772/?width=480&fov=75&heading=83&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012202807": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1989 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_12-22-09_00547/?width=480&fov=75&heading=33&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012085114": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_07-44-05_01632/?width=480&fov=75&heading=314&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012149056": {
+      "wall": "b945543",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_06-33-45_01063/?width=480&fov=75&heading=44&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012136538": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1956 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-15_09-44-59_02519/?width=480&fov=75&heading=358&aspect=1.5 (captured 2025-07-15, CC BY 4.0)"
+    },
+    "0363100012083415": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1968 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_11-59-30_01877/?width=480&fov=75&heading=77&aspect=1.5 (captured 2025-07-28, CC BY 4.0)"
+    },
+    "0363100012218844": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1998 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-08-01_09-00-55_00904/?width=480&fov=75&heading=224&aspect=1.5 (captured 2025-08-01, CC BY 4.0)"
+    },
+    "0363100012249550": {
+      "wall": "b945543",
+      "why": "A road runs through this 2019 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_06-04-09_01535/?width=480&fov=75&heading=276&aspect=1.5 (captured 2025-07-17, CC BY 4.0)"
+    },
+    "0363100012237501": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-19_08-41-37_02500/?width=480&fov=75&heading=175&aspect=1.5 (captured 2024-09-19, CC BY 4.0)"
+    },
+    "0363100012076367": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1990 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-03_11-38-47_02173/?width=480&fov=75&heading=194&aspect=1.5 (captured 2025-09-03, CC BY 4.0)"
+    },
+    "0363100012106486": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 1958 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_07-01-07_02428/?width=480&fov=75&heading=281&aspect=1.5 (captured 2025-06-20, CC BY 4.0)"
+    },
+    "0363100012098626": {
+      "wall": "b4b4a4b",
+      "why": "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: charcoal brick, greyer than the shared near-black brick, which drew brown here.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-000879_pano_0000_001603/?width=900&fov=90&heading=67&aspect=1.2&pitch=12 (captured 2018-07-29, CC BY 4.0)"
+    },
+    "0363100012249549": {
+      "wall": "b945543",
+      "why": "A road runs through this 2019 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_06-04-09_01635/?width=480&fov=75&heading=87&aspect=1.5 (captured 2025-07-17, CC BY 4.0)"
+    },
+    "0363100012141050": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-12_13-25-57_00534/?width=480&fov=75&heading=156&aspect=1.5 (captured 2025-09-12, CC BY 4.0)"
+    },
+    "0363100012072839": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1981 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_12-35-58_00289/?width=480&fov=75&heading=23&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012138667": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2004 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_12-28-12_00606/?width=480&fov=75&heading=195&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012110701": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1963 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-22_11-25-06_00815/?width=480&fov=75&heading=51&aspect=1.5 (captured 2025-09-22, CC BY 4.0)"
+    },
+    "0363100012254202": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2022 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_07-52-16_00728/?width=480&fov=75&heading=296&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012123222": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-18_11-52-27_02373/?width=480&fov=75&heading=26&aspect=1.5 (captured 2024-10-18, CC BY 4.0)"
+    },
+    "0363100012069173": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1988 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_12-22-09_01138/?width=480&fov=75&heading=275&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012136390": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1984 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-31_06-59-14_01410/?width=480&fov=75&heading=138&aspect=1.5 (captured 2025-07-31, CC BY 4.0)"
+    },
+    "0363100012155102": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-46-33_01116/?width=480&fov=75&heading=265&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012098364": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1994 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_11-54-38_01317/?width=480&fov=75&heading=349&aspect=1.5 (captured 2025-07-16, CC BY 4.0)"
+    },
+    "0363100012128641": {
+      "wall": "b945543",
+      "why": "A road runs through this 1998 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_25_09_30_15_00320/?width=480&fov=75&heading=253&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012113916": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1986 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_06-44-53_00942/?width=480&fov=75&heading=332&aspect=1.5 (captured 2025-09-04, CC BY 4.0)"
+    },
+    "0363100012114400": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-18_11-52-27_02356/?width=480&fov=75&heading=149&aspect=1.5 (captured 2024-10-18, CC BY 4.0)"
+    },
+    "0363100012076844": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000606/?width=480&fov=75&heading=220&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012066046": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1994 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_06-04-09_03039/?width=480&fov=75&heading=118&aspect=1.5 (captured 2025-07-17, CC BY 4.0)"
+    },
+    "0363100012062802": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1960 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-09_06-44-43_03193/?width=480&fov=75&heading=113&aspect=1.5 (captured 2025-09-09, CC BY 4.0)"
+    },
+    "0363100012099492": {
+      "wall": "b574b46",
+      "why": "A road runs through this 1999 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_08-03-09_00738/?width=480&fov=75&heading=66&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012131132": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1981 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_08-24-31_05154/?width=480&fov=75&heading=210&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012120462": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1958 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_07-01-07_02441/?width=480&fov=75&heading=263&aspect=1.5 (captured 2025-06-20, CC BY 4.0)"
+    },
+    "0363100012111069": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1985 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_07-44-05_00902/?width=480&fov=75&heading=284&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012104202": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_13-11-35_00067/?width=480&fov=75&heading=308&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012073071": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-18_11-52-27_02377/?width=480&fov=75&heading=169&aspect=1.5 (captured 2024-10-18, CC BY 4.0)"
+    },
+    "0363100012139694": {
+      "wall": "b945543",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_08-33-49_02688/?width=480&fov=75&heading=80&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012071029": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1976 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_07-44-05_01269/?width=480&fov=75&heading=233&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012111846": {
+      "wall": "b945543",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20240924_1221_Track02_Sphere_00321/?width=480&fov=75&heading=279&aspect=1.5 (captured 2024-09-24, CC BY 4.0)"
+    },
+    "0363100012136735": {
+      "wall": "b945543",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_08-33-49_02669/?width=480&fov=75&heading=63&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012139923": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_13-11-35_00044/?width=480&fov=75&heading=23&aspect=1.5 (captured 2025-09-11, CC BY 4.0)"
+    },
+    "0363100012078153": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1993 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_03219/?width=480&fov=75&heading=218&aspect=1.5 (captured 2025-06-16, CC BY 4.0)"
+    },
+    "0363100012123513": {
+      "wall": "b945543",
+      "why": "A road runs through this 2007 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_06-33-45_00913/?width=480&fov=75&heading=153&aspect=1.5 (captured 2025-09-01, CC BY 4.0)"
+    },
+    "0363100012075475": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_08-33-49_02400/?width=480&fov=75&heading=321&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012241927": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_12-28-12_02745/?width=480&fov=75&heading=266&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012129291": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_08-33-49_02345/?width=480&fov=75&heading=284&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012148991": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_08-33-49_02483/?width=480&fov=75&heading=308&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012241885": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_12-28-12_02640/?width=480&fov=75&heading=353&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012145937": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1987 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-22_12-38-03_00335/?width=480&fov=75&heading=306&aspect=1.5 (captured 2025-09-22, CC BY 4.0)"
+    },
+    "0363100012137593": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1982 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-31_06-59-14_01635/?width=480&fov=75&heading=115&aspect=1.5 (captured 2025-07-31, CC BY 4.0)"
+    },
+    "0363100012100762": {
+      "wall": "b945543",
+      "why": "A road runs through this 1984 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-30_13-20-52_00423/?width=480&fov=75&heading=282&aspect=1.5 (captured 2025-07-30, CC BY 4.0)"
+    },
+    "0363100012155004": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2006 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_11-53-27_01262/?width=480&fov=75&heading=349&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012068006": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1954 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-17_08-04-10_01284/?width=480&fov=75&heading=214&aspect=1.5 (captured 2025-06-17, CC BY 4.0)"
+    },
+    "0363100012253416": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2022 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_08-09-45_02733/?width=480&fov=75&heading=188&aspect=1.5 (captured 2025-06-20, CC BY 4.0)"
+    },
+    "0363100012154393": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_14-30-30_00368/?width=480&fov=75&heading=246&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012087291": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1983 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_06-44-53_00608/?width=480&fov=75&heading=138&aspect=1.5 (captured 2025-09-04, CC BY 4.0)"
+    },
+    "0363100012120948": {
+      "wall": "b574b46",
+      "why": "A road runs through this 1999 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_23_08_02_29_00763/?width=480&fov=75&heading=206&aspect=1.5 (captured 2025-09-23, CC BY 4.0)"
+    },
+    "0363100012142437": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1983 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_12-59-22_00483/?width=480&fov=75&heading=160&aspect=1.5 (captured 2025-09-15, CC BY 4.0)"
+    },
+    "0363100012088775": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1995 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_08-45-16_00117/?width=480&fov=75&heading=167&aspect=1.5 (captured 2025-06-30, CC BY 4.0)"
+    },
+    "0363100012112869": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1951 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_04-38-42_00719/?width=480&fov=75&heading=178&aspect=1.5 (captured 2025-06-19, CC BY 4.0)"
+    },
+    "0363100012090885": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1995 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-23_09-43-14_01488/?width=480&fov=75&heading=67&aspect=1.5 (captured 2024-10-23, CC BY 4.0)"
+    },
+    "0363100012123705": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 2001 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-000289_pano_0000_006123/?width=480&fov=75&heading=255&aspect=1.5 (captured 2017-05-09, CC BY 4.0)"
+    },
+    "0363100012077195": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1996 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_06_52_49_00741/?width=480&fov=75&heading=158&aspect=1.5 (captured 2025-10-02, CC BY 4.0)"
+    },
+    "0363100012227645": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1970 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002850_pano_0003_000001/?width=480&fov=75&heading=163&aspect=1.5 (captured 2022-12-12, CC BY 4.0)"
+    },
+    "0363100012172991": {
+      "wall": "pe4e2dc",
+      "why": "A road runs through this 1972 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: white or cream plaster, panels or gallery fronts.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_07-31-54_00663/?width=480&fov=75&heading=64&aspect=1.5 (captured 2025-07-03, CC BY 4.0)"
+    },
+    "0363100012082205": {
+      "wall": "bb39d7a",
+      "why": "A road runs through this 1998 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: yellow or buff brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_05-53-20_00435/?width=480&fov=75&heading=245&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012237444": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-10-16_11-00-38_00745/?width=480&fov=75&heading=65&aspect=1.5 (captured 2024-10-16, CC BY 4.0)"
+    },
+    "0363100012066595": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_04-34-16_04343/?width=480&fov=75&heading=146&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012107065": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000608/?width=480&fov=75&heading=215&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012065730": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000609/?width=480&fov=75&heading=228&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012123624": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000613/?width=480&fov=75&heading=225&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012224528": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000610/?width=480&fov=75&heading=227&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012109534": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000608/?width=480&fov=75&heading=228&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012077777": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000612/?width=480&fov=75&heading=213&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012117493": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000607/?width=480&fov=75&heading=218&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012068721": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-46-33_01120/?width=480&fov=75&heading=312&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012064437": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000613/?width=480&fov=75&heading=214&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012089426": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000607/?width=480&fov=75&heading=228&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012101436": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000614/?width=480&fov=75&heading=223&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012142359": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_13-46-33_01118/?width=480&fov=75&heading=290&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012209996": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000610/?width=480&fov=75&heading=214&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012083544": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000612/?width=480&fov=75&heading=225&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012097626": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000609/?width=480&fov=75&heading=216&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012142219": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000611/?width=480&fov=75&heading=227&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012142389": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2008 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001992_pano_0001_000611/?width=480&fov=75&heading=215&aspect=1.5 (captured 2021-02-04, CC BY 4.0)"
+    },
+    "0363100012061883": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1953 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-26_09-25-50_01871/?width=480&fov=75&heading=357&aspect=1.5 (captured 2025-06-26, CC BY 4.0)"
+    },
+    "0363100012240970": {
+      "wall": "b574b46",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: near-black brick or cladding.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_10-58-58_02144/?width=480&fov=75&heading=162&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012240984": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2010 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_10-58-58_02245/?width=480&fov=75&heading=40&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012126683": {
+      "wall": "b945543",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_04-34-16_04577/?width=480&fov=75&heading=187&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012130385": {
+      "wall": "b945543",
+      "why": "A road runs through this 1998 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_09_22_09_22_07_00635/?width=480&fov=75&heading=58&aspect=1.5 (captured 2025-09-22, CC BY 4.0)"
+    },
+    "0363100012091259": {
+      "wall": "b945543",
+      "why": "A road runs through this 1997 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_04-34-16_04394/?width=480&fov=75&heading=84&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012113771": {
+      "wall": "b945543",
+      "why": "A road runs through this 1994 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_04-34-16_04104/?width=480&fov=75&heading=193&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012110711": {
+      "wall": "b945543",
+      "why": "A road runs through this 1994 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: red brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_04-34-16_04122/?width=480&fov=75&heading=251&aspect=1.5 (captured 2025-07-02, CC BY 4.0)"
+    },
+    "0363100012173567": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1973 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_07-31-54_00661/?width=480&fov=75&heading=4&aspect=1.5 (captured 2025-07-03, CC BY 4.0)"
+    },
+    "0363100012253919": {
+      "wall": "pcfc6b2",
+      "why": "A road runs through this 1985 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey concrete or panels.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-12_10-13-12_00612/?width=480&fov=75&heading=356&aspect=1.5 (captured 2025-09-12, CC BY 4.0)"
+    },
+    "0363100012242081": {
+      "wall": "b857a6c",
+      "why": "A road runs through this 2012 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: grey brick or stone.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-09_06-44-43_00736/?width=480&fov=75&heading=72&aspect=1.5 (captured 2025-09-09, CC BY 4.0)"
+    },
+    "0363100012159742": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 2011 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_10-58-58_02098/?width=480&fov=75&heading=15&aspect=1.5 (captured 2025-09-25, CC BY 4.0)"
+    },
+    "0363100012169269": {
+      "wall": "b7b6050",
+      "why": "A road runs through this 1972 building, so the tiles hold it in pieces and no panorama sample ever reached it (splitPands.ts, 2026-12-22). Read by eye off the street photo: brown brick.",
+      "source": "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_07-31-54_00928/?width=480&fov=75&heading=177&aspect=1.5 (captured 2025-07-03, CC BY 4.0)"
     }
   }
 }
