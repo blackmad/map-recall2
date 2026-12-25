@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Post-war balconies with a door and a railing you can see (2026-12-25)
+
+David, on the What's New picture of the Burgemeester De Vlugtlaan: "balconies look too low".
+
+- **Measured first** (straightened fronts, `scripts/postwar-fronts/rectified.ts`): a slab's top is 0.52-0.80 m under the sills beside it, 0.70 on the
+  loggias, where nothing leans forward. Ours was 0.74, so the slab was not the fault; it is 0.70 now. The rail is 1.0-1.07 m high in the photos.
+- **What was wrong:** no door, only a dark panel under an ordinary window, and a rail of 6 cm with 3.6 cm bars, thinner than a pixel from across the
+  street. What was left to see was a shelf under a window. `STACK_DOOR`: one door leaf from the slab to the window's head, in the place of the
+  casement where the window has one. Bars are 5 cm every 21 cm, with side rails (`EXTRA_BUDGET.balconyStacks` pays for them).
+- **That block has no balconies on the street.** The draw puts them on 56 % of such flats, and it overruled our own reading of this front. Fronts
+  read as bare (64 pands) now go into `read-fronts.json` through `build-read-fronts.ts`, which the generator already obeys.
+- **City:** 9,744 generated flats draw these stacks (6,245 of 1945-84, 3,499 of 1985-2004; `census.ts`). The 281 long slabs with a full-length
+  balustrade are unchanged.
 ## Stalls on the city's own numbered pitches, and skirts closed to the ground (2026-12-25)
 
 David: "is there a register of the actual stalls or are ours kind of random?", "Real pitches yes", "gaps in the skirt look bad".

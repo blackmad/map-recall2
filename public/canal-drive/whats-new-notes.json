@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Balconies you could step out on",
+      "text": "The balconies on post-war flats looked like shelves hung too low: there was no door and the railing was almost invisible. Now each one has a door down to its floor and a proper railing, on about 9,700 buildings. The flats on the Burgemeester De Vlugtlaan lost theirs, because the real ones have none on the street side.",
+      "where": [
+        4.8416,
+        52.38241
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-balcony-doors-before.jpg",
+          "alt": "Brick flats with thin slabs under ordinary windows and hardly any railing",
+          "caption": "Lauernessestraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0,
+              0.95,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-balcony-doors-after.jpg",
+          "alt": "The same flats with green railings and a glass door on every balcony",
+          "caption": "Lauernessestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Market stalls on their real pitches",
       "text": "On the Albert Cuyp and the Ten Kate market, stalls now stand on the city's own numbered pitches. Fish, cheese, bread, stroopwafels, poffertjes, souvenirs and other trades are where the city keeps a pitch for them; the stalls between are still our own mix. The Ten Kate market now runs on past the Bellamystraat and across the Kinkerstraat. In every market the cloth under the counters reaches the street and closes round the corners.",
       "where": [
