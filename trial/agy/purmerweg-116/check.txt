@@ -1,0 +1,34 @@
+BUILD FAILED
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of purmerweg-116 would be refused:
+FAIL inventory purmerweg-116: required (first exported never), no inventory
+   FAIL : no scripts/landmarks/purmerweg-116-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=purmerweg-116 and fill it before geometry
+prune: Removed types... Accessor (27)
+prune: Removed types... Accessor (18)
+purmerweg-116 10645 150516 {
+  min: [ -6.368394374847412, -1, -0.18497097492218018 ],
+  max: [ 33.61277770996094, 15.34000015258789, 29.24226188659668 ]
+}
+OPENINGS GATE FAIL purmerweg-116: outside 1 > allowed 0  [scripts/landmarks/purmerweg-116-builder.ts]
+     outside dark at (32.78, 1.94, 16.36): 0.006 m2 past the wall silhouette, pierces a roof
+build-manual-landmarks: built 1, skipped 0, external 0, 11.5 s
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of purmerweg-116 would be refused:
+purmerweg-116 10645 150516 {
+FAIL purmerweg-116 (10621 tris, score 6.9, slots 100.0%, 3107 ms)
+   warn degenerate: 24 degenerate triangles
+   warn holes: 61 small open boundary loops (largest 22.46 m)
+   warn detached-minor: 1 small/near detached part(s), worst 2.2 m2 gap 0.18 m
+   FAIL opening-outside: 1 of 175 opening parts reach past their wall's silhouette or through a roof plane (0.006 m2 in all; worst 0.006 m2 dark at (32.8, 1.9, 16.4), 0.006 m2 of it through a roof, pierces a roof)
+   FAIL zfight: 18.7 m2 coplanar overlap in 8 patches (199 triangle pairs); worst 4.6 m2 roof brick/slate at (24.6, 11.0, 20.1)
+   warn zfight-near: 44.7 m2 of same-facing faces 2-8 cm apart (148 patches, 1144 triangle pairs; may z-fight at long range); worst 7.5 m2 roof brick/copper 8 cm apart at (5.9, 10.8, 17.1)
+   warn window-rhythm: wall facing 206: 23 openings in 3 rows; 1 off-size/off-level (4%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 26: 30 openings in 4 rows; 6 off-size/off-level (20%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 116: 6 openings in 3 rows; 0 off-size/off-level (0%), 1 predicted missing, 0 off-axis (inferred facade)
+   FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: coplanar overlap 18.7 m2 (under 2 cm 18.7 + 2-3 cm 0) > 0.5 m2 allowed for a new export; opening-outside-parts 1 > baseline 0
+   FAIL signature-inventory: no scripts/landmarks/purmerweg-116-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=purmerweg-116 and fill it before geometry
+   FAIL inventory purmerweg-116: required (first exported never), no inventory
+      FAIL : no scripts/landmarks/purmerweg-116-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=purmerweg-116 and fill it before geometry
+purmerweg-116: float 0 poke 0 outside 1 (worst float gap 0.00 m, 93 assemblies)
+   outside dark at (32.78, 1.94, 16.36): 0.006 m2 past the wall silhouette, pierces a roof
+FAIL purmerweg-116: outside 1 > allowed 0  [scripts/landmarks/purmerweg-116-builder.ts]
+     outside dark at (32.78, 1.94, 16.36): 0.006 m2 past the wall silhouette, pierces a roof
+1 models: 0 ok, 1 over the allow-list, 0 stale entries

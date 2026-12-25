@@ -1,0 +1,10 @@
+# Notes from the reviewer on the first draft. It is a good likeness: keep the massing and roofs, fix these.
+
+1. photos/door-2025.jpg is the newest close-up (2025) and wins over the 2018 pictures. The long PurmerCollege banner above the door is GONE: remove it. There is now a small white panel (about 0.9 wide, 0.95 high) on the brick of the gable, left of the rainwater pipe, at the height of the door's top half. Model it as a plain white panel with a green and a blue mark, no letters.
+2. Window strip under the flat cornice: in the photo the windows are WIDE (about 0.85 of glass and thin bars, two panes across and three up) and the white posts between them narrow (about 0.2). The model has narrow windows and wide posts, and small dark slots above each window that the photo does not have. Measure again on rect/front-left-2025.jpg and rect/front-right-2025.jpg.
+3. Ground-floor windows of the long wing: three separate casements side by side, each with its own thick white frame, two panes across and four up, with thin bars. The model draws one even grid. The same for the large gable windows: thick white posts between the three lights, thick rails between the three rows, about 0.12 wide.
+4. The strip's west end (photos/west-end.jpg) has a window in its side, too: one light in the short white side wall. It is missing.
+5. West gable (photos/west-end.jpg): two white-painted doors at the ground, about 1.0 and 1.2 wide and 2.2 high. Missing.
+6. The roof edges on the gables (white rakes) end in a small level return at the foot (photos/corner-east-sun.jpg). A brown-black gutter line and a pale board run under the east eave.
+7. The check fails on 18.7 square metres of coplanar faces, worst between the long wing's roof and the brick around (24.6, 11.0, 20.1), where the wing's roof runs into the cross wing: no wall or roof sheet may lie in the same plane as another. And one dark opening at (32.8, 1.9, 16.4) on the east wall reaches through the bay. Also "holes": roofs and wall slabs whose edges are open.
+8. The frame and cornice whites must be `white` and `pink`, never `copper`.
