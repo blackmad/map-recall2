@@ -1,0 +1,1550 @@
+[
+{
+"cell": "8_-2",
+"count": "cut",
+"measured": 3015,
+"limit": 1351
+},
+{
+"cell": "8_-5",
+"count": "steep",
+"measured": 3487,
+"limit": 2128
+},
+{
+"cell": "7_-6",
+"count": "cut",
+"measured": 1693,
+"limit": 456
+},
+{
+"cell": "-5_3",
+"count": "mismatch",
+"measured": 1859,
+"limit": 852
+},
+{
+"cell": "6_-10",
+"count": "cut",
+"measured": 1035,
+"limit": 35
+},
+{
+"cell": "-5_3",
+"count": "cut",
+"measured": 2675,
+"limit": 1744
+},
+{
+"cell": "-8_3",
+"count": "steep",
+"measured": 8478,
+"limit": 7677
+},
+{
+"cell": "7_-3",
+"count": "cut",
+"measured": 2023,
+"limit": 1251
+},
+{
+"cell": "8_2",
+"count": "steep",
+"measured": 2412,
+"limit": 1729
+},
+{
+"cell": "4_-5",
+"count": "cut",
+"measured": 2709,
+"limit": 2154
+},
+{
+"cell": "10_-5",
+"count": "steep",
+"measured": 3720,
+"limit": 3179
+},
+{
+"cell": "6_-5",
+"count": "mismatch",
+"measured": 1525,
+"limit": 986
+},
+{
+"cell": "-3_4",
+"count": "steep",
+"measured": 1175,
+"limit": 694
+},
+{
+"cell": "-4_-2",
+"count": "mismatch",
+"measured": 2166,
+"limit": 1733
+},
+{
+"cell": "-3_1",
+"count": "cut",
+"measured": 880,
+"limit": 457
+},
+{
+"cell": "10_-6",
+"count": "steep",
+"measured": 750,
+"limit": 338
+},
+{
+"cell": "10_4",
+"count": "steep",
+"measured": 1125,
+"limit": 755
+},
+{
+"cell": "-11_1",
+"count": "steep",
+"measured": 1466,
+"limit": 1136
+},
+{
+"cell": "-1_3",
+"count": "steep",
+"measured": 1688,
+"limit": 1361
+},
+{
+"cell": "8_3",
+"count": "steep",
+"measured": 620,
+"limit": 297
+},
+{
+"cell": "5_-7",
+"count": "steep",
+"measured": 5686,
+"limit": 5382
+},
+{
+"cell": "-4_-2",
+"count": "cut",
+"measured": 2114,
+"limit": 1812
+},
+{
+"cell": "3_-2",
+"count": "cut",
+"measured": 3696,
+"limit": 3398
+},
+{
+"cell": "8_-2",
+"count": "steep",
+"measured": 3220,
+"limit": 2925
+},
+{
+"cell": "-4_-6",
+"count": "cut",
+"measured": 504,
+"limit": 210
+},
+{
+"cell": "3_-9",
+"count": "steep",
+"measured": 1518,
+"limit": 1225
+},
+{
+"cell": "-2_2",
+"count": "cut",
+"measured": 1447,
+"limit": 1168
+},
+{
+"cell": "2_-7",
+"count": "steep",
+"measured": 4023,
+"limit": 3766
+},
+{
+"cell": "2_1",
+"count": "cut",
+"measured": 415,
+"limit": 167
+},
+{
+"cell": "4_4",
+"count": "cut",
+"measured": 331,
+"limit": 101
+},
+{
+"cell": "1_-1",
+"count": "steep",
+"measured": 1733,
+"limit": 1504
+},
+{
+"cell": "1_-4",
+"count": "cut",
+"measured": 1892,
+"limit": 1667
+},
+{
+"cell": "2_0",
+"count": "steep",
+"measured": 3281,
+"limit": 3057
+},
+{
+"cell": "7_-2",
+"count": "steep",
+"measured": 2097,
+"limit": 1889
+},
+{
+"cell": "-6_1",
+"count": "cut",
+"measured": 785,
+"limit": 584
+},
+{
+"cell": "-9_5",
+"count": "steep",
+"measured": 263,
+"limit": 70
+},
+{
+"cell": "7_1",
+"count": "steep",
+"measured": 908,
+"limit": 716
+},
+{
+"cell": "11_-6",
+"count": "steep",
+"measured": 367,
+"limit": 192
+},
+{
+"cell": "6_-2",
+"count": "steep",
+"measured": 2036,
+"limit": 1863
+},
+{
+"cell": "2_0",
+"count": "cut",
+"measured": 3644,
+"limit": 3476
+},
+{
+"cell": "6_-5",
+"count": "steep",
+"measured": 824,
+"limit": 660
+},
+{
+"cell": "4_-9",
+"count": "steep",
+"measured": 3011,
+"limit": 2850
+},
+{
+"cell": "4_2",
+"count": "cut",
+"measured": 1035,
+"limit": 878
+},
+{
+"cell": "8_-10",
+"count": "steep",
+"measured": 260,
+"limit": 107
+},
+{
+"cell": "-4_4",
+"count": "steep",
+"measured": 744,
+"limit": 592
+},
+{
+"cell": "5_-1",
+"count": "steep",
+"measured": 3469,
+"limit": 3317
+},
+{
+"cell": "5_-11",
+"count": "steep",
+"measured": 2306,
+"limit": 2160
+},
+{
+"cell": "-11_5",
+"count": "cut",
+"measured": 441,
+"limit": 297
+},
+{
+"cell": "9_4",
+"count": "cut",
+"measured": 262,
+"limit": 121
+},
+{
+"cell": "11_-8",
+"count": "steep",
+"measured": 1440,
+"limit": 1304
+},
+{
+"cell": "6_-8",
+"count": "cut",
+"measured": 326,
+"limit": 192
+},
+{
+"cell": "2_0",
+"count": "mismatch",
+"measured": 1335,
+"limit": 1202
+},
+{
+"cell": "-2_2",
+"count": "mismatch",
+"measured": 1574,
+"limit": 1443
+},
+{
+"cell": "-3_5",
+"count": "steep",
+"measured": 3911,
+"limit": 3784
+},
+{
+"cell": "-2_-5",
+"count": "cut",
+"measured": 211,
+"limit": 90
+},
+{
+"cell": "10_4",
+"count": "cut",
+"measured": 415,
+"limit": 296
+},
+{
+"cell": "2_-2",
+"count": "mismatch",
+"measured": 2690,
+"limit": 2573
+},
+{
+"cell": "0_3",
+"count": "cut",
+"measured": 678,
+"limit": 564
+},
+{
+"cell": "-5_1",
+"count": "steep",
+"measured": 2558,
+"limit": 2445
+},
+{
+"cell": "9_-7",
+"count": "steep",
+"measured": 985,
+"limit": 881
+},
+{
+"cell": "8_2",
+"count": "mismatch",
+"measured": 597,
+"limit": 500
+},
+{
+"cell": "10_5",
+"count": "steep",
+"measured": 102,
+"limit": 6
+},
+{
+"cell": "6_-9",
+"count": "cut",
+"measured": 412,
+"limit": 316
+},
+{
+"cell": "9_-6",
+"count": "steep",
+"measured": 871,
+"limit": 776
+},
+{
+"cell": "2_-2",
+"count": "cut",
+"measured": 2229,
+"limit": 2135
+},
+{
+"cell": "3_5",
+"count": "cut",
+"measured": 276,
+"limit": 185
+},
+{
+"cell": "11_4",
+"count": "cut",
+"measured": 192,
+"limit": 102
+},
+{
+"cell": "-7_-2",
+"count": "cut",
+"measured": 647,
+"limit": 559
+},
+{
+"cell": "2_-5",
+"count": "steep",
+"measured": 935,
+"limit": 848
+},
+{
+"cell": "-4_3",
+"count": "hanging",
+"measured": 132,
+"limit": 47
+},
+{
+"cell": "-7_1",
+"count": "steep",
+"measured": 870,
+"limit": 785
+},
+{
+"cell": "6_2",
+"count": "cut",
+"measured": 203,
+"limit": 118
+},
+{
+"cell": "2_-6",
+"count": "steep",
+"measured": 3128,
+"limit": 3044
+},
+{
+"cell": "-7_3",
+"count": "steep",
+"measured": 8542,
+"limit": 8461
+},
+{
+"cell": "-10_5",
+"count": "cut",
+"measured": 2328,
+"limit": 2253
+},
+{
+"cell": "5_0",
+"count": "steep",
+"measured": 3770,
+"limit": 3695
+},
+{
+"cell": "3_3",
+"count": "steep",
+"measured": 1075,
+"limit": 1006
+},
+{
+"cell": "11_5",
+"count": "cut",
+"measured": 415,
+"limit": 348
+},
+{
+"cell": "-1_-6",
+"count": "mismatch",
+"measured": 905,
+"limit": 840
+},
+{
+"cell": "-13_6",
+"count": "cut",
+"measured": 603,
+"limit": 540
+},
+{
+"cell": "-3_-6",
+"count": "steep",
+"measured": 1113,
+"limit": 1050
+},
+{
+"cell": "-8_5",
+"count": "steep",
+"measured": 720,
+"limit": 657
+},
+{
+"cell": "-3_-2",
+"count": "mismatch",
+"measured": 1725,
+"limit": 1665
+},
+{
+"cell": "1_5",
+"count": "steep",
+"measured": 282,
+"limit": 223
+},
+{
+"cell": "5_0",
+"count": "mismatch",
+"measured": 351,
+"limit": 292
+},
+{
+"cell": "-2_3",
+"count": "mismatch",
+"measured": 286,
+"limit": 229
+},
+{
+"cell": "-9_-3",
+"count": "steep",
+"measured": 383,
+"limit": 326
+},
+{
+"cell": "5_-2",
+"count": "steep",
+"measured": 591,
+"limit": 535
+},
+{
+"cell": "-3_-5",
+"count": "steep",
+"measured": 1650,
+"limit": 1596
+},
+{
+"cell": "-5_5",
+"count": "steep",
+"measured": 1525,
+"limit": 1471
+},
+{
+"cell": "8_-6",
+"count": "steep",
+"measured": 1059,
+"limit": 1005
+},
+{
+"cell": "-6_2",
+"count": "steep",
+"measured": 853,
+"limit": 801
+},
+{
+"cell": "-7_-1",
+"count": "steep",
+"measured": 510,
+"limit": 459
+},
+{
+"cell": "11_5",
+"count": "steep",
+"measured": 405,
+"limit": 356
+},
+{
+"cell": "4_3",
+"count": "steep",
+"measured": 233,
+"limit": 185
+},
+{
+"cell": "6_3",
+"count": "cut",
+"measured": 49,
+"limit": 1
+},
+{
+"cell": "9_3",
+"count": "steep",
+"measured": 1024,
+"limit": 979
+},
+{
+"cell": "-9_4",
+"count": "steep",
+"measured": 723,
+"limit": 679
+},
+{
+"cell": "3_-4",
+"count": "steep",
+"measured": 835,
+"limit": 791
+},
+{
+"cell": "2_-1",
+"count": "mismatch",
+"measured": 901,
+"limit": 858
+},
+{
+"cell": "2_-1",
+"count": "cut",
+"measured": 505,
+"limit": 462
+},
+{
+"cell": "-2_-5",
+"count": "mismatch",
+"measured": 957,
+"limit": 915
+},
+{
+"cell": "10_-8",
+"count": "steep",
+"measured": 317,
+"limit": 275
+},
+{
+"cell": "1_-3",
+"count": "shard",
+"measured": 77,
+"limit": 35
+},
+{
+"cell": "3_0",
+"count": "mismatch",
+"measured": 389,
+"limit": 348
+},
+{
+"cell": "-8_3",
+"count": "cut",
+"measured": 648,
+"limit": 608
+},
+{
+"cell": "8_-9",
+"count": "steep",
+"measured": 177,
+"limit": 138
+},
+{
+"cell": "7_-8",
+"count": "steep",
+"measured": 156,
+"limit": 118
+},
+{
+"cell": "-7_-4",
+"count": "steep",
+"measured": 188,
+"limit": 151
+},
+{
+"cell": "-9_5",
+"count": "mismatch",
+"measured": 33,
+"limit": 0
+},
+{
+"cell": "-1_-5",
+"count": "steep",
+"measured": 1252,
+"limit": 1220
+},
+{
+"cell": "6_2",
+"count": "shard",
+"measured": 171,
+"limit": 139
+},
+{
+"cell": "-6_-6",
+"count": "steep",
+"measured": 350,
+"limit": 319
+},
+{
+"cell": "4_-6",
+"count": "cut",
+"measured": 408,
+"limit": 377
+},
+{
+"cell": "8_5",
+"count": "cut",
+"measured": 85,
+"limit": 54
+},
+{
+"cell": "-8_-2",
+"count": "mismatch",
+"measured": 621,
+"limit": 591
+},
+{
+"cell": "-5_-2",
+"count": "steep",
+"measured": 2027,
+"limit": 1998
+},
+{
+"cell": "3_-3",
+"count": "steep",
+"measured": 246,
+"limit": 217
+},
+{
+"cell": "-3_6",
+"count": "steep",
+"measured": 567,
+"limit": 539
+},
+{
+"cell": "-9_3",
+"count": "steep",
+"measured": 265,
+"limit": 237
+},
+{
+"cell": "1_-7",
+"count": "steep",
+"measured": 847,
+"limit": 819
+},
+{
+"cell": "-2_-4",
+"count": "cut",
+"measured": 851,
+"limit": 824
+},
+{
+"cell": "1_-4",
+"count": "steep",
+"measured": 1402,
+"limit": 1376
+},
+{
+"cell": "-7_0",
+"count": "cut",
+"measured": 922,
+"limit": 898
+},
+{
+"cell": "7_2",
+"count": "shard",
+"measured": 92,
+"limit": 68
+},
+{
+"cell": "-1_2",
+"count": "cut",
+"measured": 263,
+"limit": 240
+},
+{
+"cell": "-3_-7",
+"count": "steep",
+"measured": 190,
+"limit": 167
+},
+{
+"cell": "1_1",
+"count": "steep",
+"measured": 131,
+"limit": 108
+},
+{
+"cell": "3_5",
+"count": "steep",
+"measured": 538,
+"limit": 515
+},
+{
+"cell": "12_-9",
+"count": "steep",
+"measured": 141,
+"limit": 119
+},
+{
+"cell": "-1_-5",
+"count": "shard",
+"measured": 272,
+"limit": 251
+},
+{
+"cell": "11_4",
+"count": "steep",
+"measured": 102,
+"limit": 81
+},
+{
+"cell": "5_-5",
+"count": "cut",
+"measured": 917,
+"limit": 896
+},
+{
+"cell": "-2_1",
+"count": "mismatch",
+"measured": 803,
+"limit": 783
+},
+{
+"cell": "6_-1",
+"count": "steep",
+"measured": 1633,
+"limit": 1613
+},
+{
+"cell": "-8_4",
+"count": "steep",
+"measured": 53,
+"limit": 34
+},
+{
+"cell": "3_0",
+"count": "cut",
+"measured": 995,
+"limit": 976
+},
+{
+"cell": "9_4",
+"count": "steep",
+"measured": 206,
+"limit": 187
+},
+{
+"cell": "9_4",
+"count": "shard",
+"measured": 133,
+"limit": 114
+},
+{
+"cell": "-1_-4",
+"count": "shard",
+"measured": 128,
+"limit": 110
+},
+{
+"cell": "-10_6",
+"count": "mismatch",
+"measured": 419,
+"limit": 402
+},
+{
+"cell": "-5_4",
+"count": "mismatch",
+"measured": 1017,
+"limit": 1000
+},
+{
+"cell": "-9_6",
+"count": "steep",
+"measured": 193,
+"limit": 176
+},
+{
+"cell": "10_-7",
+"count": "steep",
+"measured": 153,
+"limit": 136
+},
+{
+"cell": "11_5",
+"count": "mismatch",
+"measured": 480,
+"limit": 463
+},
+{
+"cell": "3_-2",
+"count": "shard",
+"measured": 172,
+"limit": 155
+},
+{
+"cell": "-2_-6",
+"count": "cut",
+"measured": 445,
+"limit": 429
+},
+{
+"cell": "8_-11",
+"count": "steep",
+"measured": 134,
+"limit": 118
+},
+{
+"cell": "-5_-1",
+"count": "shard",
+"measured": 140,
+"limit": 125
+},
+{
+"cell": "-8_-3",
+"count": "mismatch",
+"measured": 669,
+"limit": 654
+},
+{
+"cell": "-8_-4",
+"count": "steep",
+"measured": 129,
+"limit": 114
+},
+{
+"cell": "1_0",
+"count": "mismatch",
+"measured": 2998,
+"limit": 2983
+},
+{
+"cell": "-2_-6",
+"count": "steep",
+"measured": 115,
+"limit": 101
+},
+{
+"cell": "-5_1",
+"count": "deckless",
+"measured": 2384,
+"limit": 2370
+},
+{
+"cell": "-4_-2",
+"count": "steep",
+"measured": 2730,
+"limit": 2717
+},
+{
+"cell": "8_4",
+"count": "shard",
+"measured": 110,
+"limit": 97
+},
+{
+"cell": "-1_-1",
+"count": "shard",
+"measured": 29,
+"limit": 17
+},
+{
+"cell": "-2_3",
+"count": "steep",
+"measured": 76,
+"limit": 64
+},
+{
+"cell": "-5_-5",
+"count": "shard",
+"measured": 296,
+"limit": 284
+},
+{
+"cell": "3_0",
+"count": "steep",
+"measured": 894,
+"limit": 882
+},
+{
+"cell": "5_-6",
+"count": "cut",
+"measured": 402,
+"limit": 390
+},
+{
+"cell": "7_5",
+"count": "mismatch",
+"measured": 65,
+"limit": 53
+},
+{
+"cell": "8_5",
+"count": "shard",
+"measured": 26,
+"limit": 14
+},
+{
+"cell": "-1_2",
+"count": "steep",
+"measured": 254,
+"limit": 243
+},
+{
+"cell": "-3_-5",
+"count": "mismatch",
+"measured": 1526,
+"limit": 1515
+},
+{
+"cell": "-3_1",
+"count": "verge",
+"measured": 1850,
+"limit": 1839
+},
+{
+"cell": "-8_2",
+"count": "shard",
+"measured": 48,
+"limit": 37
+},
+{
+"cell": "0_-6",
+"count": "steep",
+"measured": 332,
+"limit": 321
+},
+{
+"cell": "-11_1",
+"count": "cut",
+"measured": 315,
+"limit": 305
+},
+{
+"cell": "-3_3",
+"count": "steep",
+"measured": 305,
+"limit": 295
+},
+{
+"cell": "-4_-5",
+"count": "mismatch",
+"measured": 3973,
+"limit": 3963
+},
+{
+"cell": "12_-7",
+"count": "shard",
+"measured": 62,
+"limit": 52
+},
+{
+"cell": "8_5",
+"count": "mismatch",
+"measured": 20,
+"limit": 10
+},
+{
+"cell": "-10_-1",
+"count": "cut",
+"measured": 411,
+"limit": 402
+},
+{
+"cell": "-5_-5",
+"count": "mismatch",
+"measured": 6308,
+"limit": 6299
+},
+{
+"cell": "0_-3",
+"count": "steep",
+"measured": 717,
+"limit": 708
+},
+{
+"cell": "0_2",
+"count": "shard",
+"measured": 10,
+"limit": 1
+},
+{
+"cell": "12_-7",
+"count": "mismatch",
+"measured": 144,
+"limit": 135
+},
+{
+"cell": "13_-7",
+"count": "steep",
+"measured": 144,
+"limit": 135
+},
+{
+"cell": "2_-6",
+"count": "deckless",
+"measured": 1308,
+"limit": 1299
+},
+{
+"cell": "8_1",
+"count": "steep",
+"measured": 1100,
+"limit": 1091
+},
+{
+"cell": "8_4",
+"count": "mismatch",
+"measured": 86,
+"limit": 77
+},
+{
+"cell": "-9_4",
+"count": "hanging",
+"measured": 8,
+"limit": 0
+},
+{
+"cell": "2_1",
+"count": "steep",
+"measured": 431,
+"limit": 423
+},
+{
+"cell": "4_6",
+"count": "steep",
+"measured": 45,
+"limit": 37
+},
+{
+"cell": "7_2",
+"count": "cut",
+"measured": 1508,
+"limit": 1500
+},
+{
+"cell": "-11_3",
+"count": "mismatch",
+"measured": 1027,
+"limit": 1020
+},
+{
+"cell": "-1_-1",
+"count": "mismatch",
+"measured": 534,
+"limit": 527
+},
+{
+"cell": "-2_-4",
+"count": "mismatch",
+"measured": 1952,
+"limit": 1945
+},
+{
+"cell": "-4_-7",
+"count": "steep",
+"measured": 59,
+"limit": 52
+},
+{
+"cell": "-6_2",
+"count": "hanging",
+"measured": 8,
+"limit": 1
+},
+{
+"cell": "-8_2",
+"count": "cut",
+"measured": 370,
+"limit": 363
+},
+{
+"cell": "3_6",
+"count": "steep",
+"measured": 20,
+"limit": 13
+},
+{
+"cell": "5_-3",
+"count": "mismatch",
+"measured": 856,
+"limit": 849
+},
+{
+"cell": "6_-10",
+"count": "shard",
+"measured": 17,
+"limit": 10
+},
+{
+"cell": "6_-9",
+"count": "mismatch",
+"measured": 101,
+"limit": 94
+},
+{
+"cell": "6_-9",
+"count": "shard",
+"measured": 77,
+"limit": 70
+},
+{
+"cell": "8_-7",
+"count": "steep",
+"measured": 43,
+"limit": 36
+},
+{
+"cell": "-12_5",
+"count": "steep",
+"measured": 350,
+"limit": 344
+},
+{
+"cell": "-6_-1",
+"count": "mismatch",
+"measured": 469,
+"limit": 463
+},
+{
+"cell": "-6_4",
+"count": "steep",
+"measured": 1718,
+"limit": 1712
+},
+{
+"cell": "-8_0",
+"count": "mismatch",
+"measured": 194,
+"limit": 188
+},
+{
+"cell": "0_3",
+"count": "shard",
+"measured": 159,
+"limit": 153
+},
+{
+"cell": "11_-7",
+"count": "steep",
+"measured": 47,
+"limit": 41
+},
+{
+"cell": "1_-2",
+"count": "steep",
+"measured": 513,
+"limit": 507
+},
+{
+"cell": "2_-7",
+"count": "deckless",
+"measured": 7159,
+"limit": 7153
+},
+{
+"cell": "2_2",
+"count": "shard",
+"measured": 165,
+"limit": 159
+},
+{
+"cell": "3_6",
+"count": "mismatch",
+"measured": 119,
+"limit": 113
+},
+{
+"cell": "5_-10",
+"count": "mismatch",
+"measured": 14,
+"limit": 8
+},
+{
+"cell": "6_-10",
+"count": "mismatch",
+"measured": 21,
+"limit": 15
+},
+{
+"cell": "9_-9",
+"count": "mismatch",
+"measured": 162,
+"limit": 156
+},
+{
+"cell": "-10_-2",
+"count": "cut",
+"measured": 371,
+"limit": 366
+},
+{
+"cell": "-10_-3",
+"count": "steep",
+"measured": 3038,
+"limit": 3033
+},
+{
+"cell": "-1_-2",
+"count": "shard",
+"measured": 72,
+"limit": 67
+},
+{
+"cell": "-4_-4",
+"count": "mismatch",
+"measured": 1734,
+"limit": 1729
+},
+{
+"cell": "-4_-6",
+"count": "steep",
+"measured": 22,
+"limit": 17
+},
+{
+"cell": "-5_4",
+"count": "cut",
+"measured": 2319,
+"limit": 2314
+},
+{
+"cell": "-6_-1",
+"count": "shard",
+"measured": 46,
+"limit": 41
+},
+{
+"cell": "-6_-2",
+"count": "steep",
+"measured": 650,
+"limit": 645
+},
+{
+"cell": "-6_3",
+"count": "steep",
+"measured": 62,
+"limit": 57
+},
+{
+"cell": "4_-11",
+"count": "steep",
+"measured": 7,
+"limit": 2
+},
+{
+"cell": "9_-9",
+"count": "shard",
+"measured": 70,
+"limit": 65
+},
+{
+"cell": "-11_2",
+"count": "steep",
+"measured": 74,
+"limit": 70
+},
+{
+"cell": "-1_-1",
+"count": "cut",
+"measured": 243,
+"limit": 239
+},
+{
+"cell": "-2_2",
+"count": "steep",
+"measured": 997,
+"limit": 993
+},
+{
+"cell": "-3_1",
+"count": "mismatch",
+"measured": 986,
+"limit": 982
+},
+{
+"cell": "-3_3",
+"count": "mismatch",
+"measured": 1738,
+"limit": 1734
+},
+{
+"cell": "-3_6",
+"count": "deckless",
+"measured": 36,
+"limit": 32
+},
+{
+"cell": "-7_4",
+"count": "steep",
+"measured": 170,
+"limit": 166
+},
+{
+"cell": "0_-2",
+"count": "cut",
+"measured": 1483,
+"limit": 1479
+},
+{
+"cell": "11_-10",
+"count": "steep",
+"measured": 5,
+"limit": 1
+},
+{
+"cell": "12_-10",
+"count": "mismatch",
+"measured": 15,
+"limit": 11
+},
+{
+"cell": "3_-2",
+"count": "steep",
+"measured": 750,
+"limit": 746
+},
+{
+"cell": "4_-7",
+"count": "red",
+"measured": 4,
+"limit": 0
+},
+{
+"cell": "5_-11",
+"count": "deckless",
+"measured": 89,
+"limit": 85
+},
+{
+"cell": "5_3",
+"count": "cut",
+"measured": 37,
+"limit": 33
+},
+{
+"cell": "6_6",
+"count": "steep",
+"measured": 10,
+"limit": 6
+},
+{
+"cell": "-1_5",
+"count": "hanging",
+"measured": 7,
+"limit": 4
+},
+{
+"cell": "-2_-2",
+"count": "verge",
+"measured": 1724,
+"limit": 1721
+},
+{
+"cell": "-2_1",
+"count": "cut",
+"measured": 537,
+"limit": 534
+},
+{
+"cell": "-2_4",
+"count": "steep",
+"measured": 44,
+"limit": 41
+},
+{
+"cell": "-3_-1",
+"count": "cut",
+"measured": 101,
+"limit": 98
+},
+{
+"cell": "-7_3",
+"count": "hanging",
+"measured": 15,
+"limit": 12
+},
+{
+"cell": "-8_3",
+"count": "hanging",
+"measured": 11,
+"limit": 8
+},
+{
+"cell": "0_-7",
+"count": "steep",
+"measured": 35,
+"limit": 32
+},
+{
+"cell": "11_-7",
+"count": "mismatch",
+"measured": 118,
+"limit": 115
+},
+{
+"cell": "2_-2",
+"count": "deckless",
+"measured": 254,
+"limit": 251
+},
+{
+"cell": "5_-10",
+"count": "shard",
+"measured": 11,
+"limit": 8
+},
+{
+"cell": "5_0",
+"count": "cut",
+"measured": 287,
+"limit": 284
+},
+{
+"cell": "5_2",
+"count": "shard",
+"measured": 83,
+"limit": 80
+},
+{
+"cell": "6_0",
+"count": "cut",
+"measured": 32,
+"limit": 29
+},
+{
+"cell": "6_2",
+"count": "mismatch",
+"measured": 115,
+"limit": 112
+},
+{
+"cell": "7_-9",
+"count": "steep",
+"measured": 33,
+"limit": 30
+},
+{
+"cell": "7_2",
+"count": "mismatch",
+"measured": 109,
+"limit": 106
+},
+{
+"cell": "8_-6",
+"count": "deckless",
+"measured": 157,
+"limit": 154
+},
+{
+"cell": "1_2",
+"count": "blocked",
+"measured": 2,
+"limit": 0
+},
+{
+"cell": "2_-7",
+"count": "blocked",
+"measured": 2,
+"limit": 0
+},
+{
+"cell": "4_1",
+"count": "blocked",
+"measured": 4,
+"limit": 3
+}
+]
