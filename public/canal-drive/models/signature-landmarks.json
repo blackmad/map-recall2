@@ -1092,6 +1092,15 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free shared-palette reconstruction from exact current mapped parent/forty parts and official restored-exterior photographs. Brick facades, stone-framed paired windows, entrance arches, low inner roofs and 40 m clock tower with original blue/red/gold dial interpretation. Window/ornament details approximate. No imported mesh or photo pixels; adjacent streets and buildings retained."
       },
+      "materialOverrides": {
+        "brick": "#734a3e",
+        "stone": "#b9ad93",
+        "greyBrick": "#67402f",
+        "pink": "#b8492f",
+        "green": "#262b2d",
+        "bronze": "#7a3c26",
+        "ochre": "#a8743f"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -1121,31 +1130,22 @@
         "depthMetres": 129.47063446044922,
         "depthCoverage": 0.955041203550668
       },
-      "triangles": 37690,
-      "bytes": 498516,
+      "triangles": 38414,
+      "bytes": 430136,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7c0c159881a05902",
+        "sourceHash": "f94379203da53414",
         "buildVersion": 3,
-        "bytes": 290196,
-        "triangles": 17318,
+        "bytes": 295660,
+        "triangles": 17450,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7c0c159881a05902",
+        "sourceHash": "f94379203da53414",
         "buildVersion": 6,
-        "bytes": 21480,
+        "bytes": 21852,
         "triangles": 856,
         "cap": 900
-      },
-      "materialOverrides": {
-        "brick": "#734a3e",
-        "stone": "#b9ad93",
-        "greyBrick": "#67402f",
-        "pink": "#b8492f",
-        "green": "#262b2d",
-        "bronze": "#7a3c26",
-        "ochre": "#a8743f"
       }
     },
     "national-monument-on-the-dam": {
@@ -5330,7 +5330,7 @@
       "bounds": {
         "min": [
           -19.148000717163086,
-          -2.3841858265427618e-8,
+          -2.3841858265427618e-08,
           -50.22700119018555
         ],
         "max": [
@@ -5344,7 +5344,7 @@
           4.89010999,
           52.37356564
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -5355,21 +5355,21 @@
         "depthMetres": 56.32029914855957,
         "depthCoverage": 1.0093243575010675
       },
-      "triangles": 39651,
-      "bytes": 493928,
+      "triangles": 39941,
+      "bytes": 426504,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9195606b8d88c0d4",
+        "sourceHash": "e77c66a20a2eddfa",
         "buildVersion": 3,
-        "bytes": 259900,
-        "triangles": 16117,
+        "bytes": 263008,
+        "triangles": 16160,
         "far": true
       },
       "lod2": {
-        "sourceHash": "9195606b8d88c0d4",
+        "sourceHash": "e77c66a20a2eddfa",
         "buildVersion": 6,
-        "bytes": 46040,
-        "triangles": 2358
+        "bytes": 46004,
+        "triangles": 2356
       }
     },
     "felix-meritis": {
@@ -99138,7 +99138,7 @@
           -43.869998931884766
         ],
         "max": [
-          43.30638885498047,
+          43.33196258544922,
           28.700000762939453,
           24.08669090270996
         ]
@@ -99154,26 +99154,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 102.1450080871582,
+        "widthMetres": 102.17058181762695,
         "heightMetres": 29.200000941753387,
         "depthMetres": 67.95668983459473,
         "depthCoverage": 1.0157950647921483
       },
-      "triangles": 33795,
-      "bytes": 499992,
+      "triangles": 34065,
+      "bytes": 428824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "cda89872c794d591",
+        "sourceHash": "8679eeb8240f31c3",
         "buildVersion": 3,
-        "bytes": 243084,
+        "bytes": 246508,
         "triangles": 14583,
         "far": true
       },
       "lod2": {
-        "sourceHash": "cda89872c794d591",
+        "sourceHash": "8679eeb8240f31c3",
         "buildVersion": 6,
-        "bytes": 15824,
-        "triangles": 600,
+        "bytes": 15328,
+        "triangles": 596,
         "cap": 600
       }
     },
@@ -346404,20 +346404,20 @@
         "depthMetres": 32.25063705444336,
         "depthCoverage": 1.396131474218327
       },
-      "triangles": 36647,
-      "bytes": 499256,
+      "triangles": 37047,
+      "bytes": 419772,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9d27fe6d6d1ef28d",
+        "sourceHash": "2454bcc339797348",
         "buildVersion": 3,
-        "bytes": 125980,
-        "triangles": 6814,
+        "bytes": 129248,
+        "triangles": 6874,
         "far": true
       },
       "lod2": {
-        "sourceHash": "9d27fe6d6d1ef28d",
+        "sourceHash": "2454bcc339797348",
         "buildVersion": 6,
-        "bytes": 16772,
+        "bytes": 16808,
         "triangles": 795
       }
     },

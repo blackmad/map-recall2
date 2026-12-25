@@ -470,15 +470,15 @@
   }
  },
  "de-beurs-van-berlage": {
-  "sourceHash": "7c0c159881a05902",
+  "sourceHash": "f94379203da53414",
   "buildVersion": 3,
-  "bytes": 290196,
-  "triangles": 17318,
+  "bytes": 295660,
+  "triangles": 17450,
   "far": true,
   "lod2": {
-   "sourceHash": "7c0c159881a05902",
+   "sourceHash": "f94379203da53414",
    "buildVersion": 6,
-   "bytes": 21480,
+   "bytes": 21852,
    "triangles": 856,
    "cap": 900
   }
@@ -840,16 +840,16 @@
   }
  },
  "magna-plaza": {
-  "sourceHash": "9195606b8d88c0d4",
+  "sourceHash": "e77c66a20a2eddfa",
   "buildVersion": 3,
-  "bytes": 259900,
-  "triangles": 16117,
+  "bytes": 263008,
+  "triangles": 16160,
   "far": true,
   "lod2": {
-   "sourceHash": "9195606b8d88c0d4",
+   "sourceHash": "e77c66a20a2eddfa",
    "buildVersion": 6,
-   "bytes": 46040,
-   "triangles": 2358
+   "bytes": 46004,
+   "triangles": 2356
   }
  },
  "felix-meritis": {
@@ -6145,16 +6145,16 @@
   }
  },
  "raadhuisstraat-galerij": {
-  "sourceHash": "cda89872c794d591",
+  "sourceHash": "8679eeb8240f31c3",
   "buildVersion": 3,
-  "bytes": 243084,
+  "bytes": 246508,
   "triangles": 14583,
   "far": true,
   "lod2": {
-   "sourceHash": "cda89872c794d591",
+   "sourceHash": "8679eeb8240f31c3",
    "buildVersion": 6,
-   "bytes": 15824,
-   "triangles": 600,
+   "bytes": 15328,
+   "triangles": 596,
    "cap": 600
   }
  },
@@ -12810,15 +12810,15 @@
   }
  },
  "hugo-de-vries-laboratorium": {
-  "sourceHash": "9d27fe6d6d1ef28d",
+  "sourceHash": "2454bcc339797348",
   "buildVersion": 3,
-  "bytes": 125980,
-  "triangles": 6814,
+  "bytes": 129248,
+  "triangles": 6874,
   "far": true,
   "lod2": {
-   "sourceHash": "9d27fe6d6d1ef28d",
+   "sourceHash": "2454bcc339797348",
    "buildVersion": 6,
-   "bytes": 16772,
+   "bytes": 16808,
    "triangles": 795
   }
  },

@@ -96,6 +96,11 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'broekmans-koningsplein': {doors: 'leave', basements: 'leave'},
   // ends of the step
   'felix-meritis': {doors: 'leave', basements: 'leave'},
+  // models at the size limit: their face directions are stored in 8 bits (NORMAL8_IDS), which makes room
+  'magna-plaza': {framed: true, slim: true, doors: 'grille', basements: 'grille', as: [{at: [28.92, -10.68], look: 'glass'}, {at: [25.03, 1.97], look: 'open'}]}, // barred cellar windows
+  'raadhuisstraat-galerij': {doors: 'panels', basements: 'leave', as: [{at: [-54.45, -42.65], look: 'glass'}, {at: [-57.42, -30.06], look: 'glass'}, {at: [43.26, 17.74], look: 'glass'}]},
+  'hugo-de-vries-laboratorium': {framed: true, doors: 'glass', basements: 'window'},
+  'de-beurs-van-berlage': {framed: true, slim: true, doors: 'panels', basements: 'bars', as: [{at: [28.79, -55.31], look: 'leave'}]}, // barred cellar lights; the big arch is an open porch
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
@@ -157,8 +162,8 @@ export function dressPatch(p: FlatDark, look: Look, count?: number, framed = fal
   }
   if (look === 'bars' || look === 'grille') {
     if (look === 'bars') pane(0, p.y + 0.05, p.w - 0.1, p.h - 0.1);
-    const n = Math.max(3, Math.round(p.w / 0.13));
-    for (let k = 1; k < n; k++) out.push({g: plate(p, -p.w / 2 + p.w * k / n, p.y + (framed ? 0.12 : 0.03), framed ? 0.045 : 0.028, p.h - (framed ? 0.24 : 0.06), 0.03, look === 'bars' ? 0.05 : 0.02), kind: look === 'grille' ? 'metal' : framed ? 'rail' : 'bar'});
+    const wide = slim && look === 'grille', n = Math.max(3, Math.round(p.w / (wide ? 0.22 : 0.13)));
+    for (let k = 1; k < n; k++) out.push({g: plate(p, -p.w / 2 + p.w * k / n, p.y + (framed ? 0.12 : 0.03), wide ? 0.06 : framed ? 0.045 : 0.028, p.h - (framed ? 0.24 : 0.06), 0.03, look === 'bars' ? 0.05 : 0.02), kind: look === 'grille' ? 'metal' : framed ? 'rail' : 'bar'});
     return out;
   }
   const leaves = count ?? (p.w <= 1.45 ? 1 : p.w <= 2.6 ? 2 : Math.round(p.w / 1.05)), foot = p.y + 0.02;
