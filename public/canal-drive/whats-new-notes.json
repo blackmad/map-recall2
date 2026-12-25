@@ -2,6 +2,89 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Shop names you can read",
+      "text": "Coolblue and Cane & Grain on the Bilderdijkstraat, Carl Denig on the Weteringschans and the Albert Heijn corner of the Beethovenstraat have their real signs, copied from the street photos. On 18 other buildings, names no longer sit behind a canopy, a beam or a window bar.",
+      "where": [
+        4.870941,
+        52.369376
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-signs-coolblue-before.jpg",
+          "alt": "Shop fronts with plain, badly placed names",
+          "caption": "Coolblue and Cane & Grain — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.35,
+              0.9,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-coolblue-after.jpg",
+          "alt": "Coolblue in blue and orange, Cane & Grain in gold letters on dark glass",
+          "caption": "Coolblue and Cane & Grain — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-denig-before.jpg",
+          "alt": "Dark brick shop with a badly placed name",
+          "caption": "Carl Denig — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.4,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-denig-after.jpg",
+          "alt": "Carl Denig in light neon letters behind dark glass",
+          "caption": "Carl Denig — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-ah-before.jpg",
+          "alt": "The name of the supermarket cut by its canopy",
+          "caption": "Albert Heijn on the Beethovenstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.38,
+              0.35,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-ah-after.jpg",
+          "alt": "The Albert Heijn logo and name on a board under the canopy",
+          "caption": "Albert Heijn on the Beethovenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-vis-before.jpg",
+          "alt": "Shop names half behind the canopy",
+          "caption": "The shops round the corner — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.48,
+              0.75,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-signs-vis-after.jpg",
+          "alt": "Four shops, each with its name on its own board",
+          "caption": "The shops round the corner — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",

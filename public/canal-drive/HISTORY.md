@@ -3,8 +3,8 @@
 ## Shop names on hand-made buildings can be read again (2026-12-25)
 
 David, on the What's New pictures: "cool blue looks bad, cane and grain sign looks bad", "bad sign" (Carl Denig), "signs look a little off" (the Albert
-Heijn corner on the Beethovenstraat). Four buildings redrawn from the 2025 street photos, and the causes looked for in all 382 models that carry a
-name: about 27 had one that was hidden, cut, too small or drawn twice. 19 more were corrected.
+Heijn corner on the Beethovenstraat). The three buildings redrawn from the 2025 street photos, and the causes looked for in all 382 models that carry a
+name: about 27 had one that was hidden, cut, too small or drawn twice. 18 more were corrected.
 
 - **`storeSign`'s y is the foot of the letters**, and builders used it as the middle: names rose over their board and under the canopy. `boardSign`
   (`store-sign-kit.ts`) centres a name on its board and stops the build when it does not fit.
