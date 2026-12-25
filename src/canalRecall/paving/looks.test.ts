@@ -121,3 +121,12 @@ test('the Funenpark\'s five-sided tiles have a layer of their own, one pattern o
   assert.ok(paths.length >= 30, `${paths.length} paths: run scripts/street-life/lay-pentagons.ts after a build of paving-v1`);
   assert.equal(new Set(paths.map(l => l.slice(1).join())).size, 1);
 });
+test('a bridge keeps its own surface over a street with a look, and the street its look under the bridge (Haarlemmer Houttuinen, 52.3825, 4.8892)', () => {
+  const at = (z: number, m = strip()): PackedMesh => { for (let i = 2; i < m.positions.length; i += 3) m.positions[i] = z; return m; };
+  const bay = lookOf('concrete', 'bay'), layers = { land: at(-0.05), klinker: at(0), asphalt: at(3.7), deckTop: at(3.5) };
+  const out = applyLooks(layers, [square(0)], new Map([[0, bay]]));
+  assert.equal(out.asphalt!.indices.length, layers.asphalt.indices.length); assert.equal(out.klinker!.indices.length, layers.klinker.indices.length); assert.ok(out.klinker!.look);
+  // The other way round: the look is the bridge's.
+  const deck = applyLooks({ ...layers, klinker: undefined, asphalt: at(0), brick: at(3.7) }, [{ ...square(0), h: 1 }], new Map([[0, lookOf('baked', 'road')]]));
+  assert.equal(deck.asphalt!.indices.length, layers.asphalt.indices.length); assert.ok(deck.brick!.look); assert.equal(deck.klinker, undefined);
+});

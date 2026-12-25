@@ -87,14 +87,14 @@ function join(a: PackedMesh | undefined, b: PackedMesh): PackedMesh {
 /** The tones the shadow at a kerb's foot runs out into, per layer, over the kerb's own (roadSurfaces.ts kerbShadowEnds), and that kerb tone (0..255). */
 export interface KerbEnds { ends: Partial<Record<string, readonly number[]>>; kerb: readonly number[] }
 /** The kerb shadows end in the look of the surface they lie on, not in the plain tone of the layer it was built in. */
-function kerbLooks(m: PackedMesh, k: KerbEnds, find: (layer: string, x: number, y: number, hint: number) => number, looks: ReadonlyMap<number, SurfaceLook>, clsOf: (surface: number) => string | null): PackedMesh {
+function kerbLooks(m: PackedMesh, k: KerbEnds, find: (layer: string, x: number, y: number, z: number, hint: number) => number, looks: ReadonlyMap<number, SurfaceLook>, clsOf: (surface: number) => string | null): PackedMesh {
   const C = m.colors, P = m.positions, ends = Object.entries(k.ends).filter(([l]) => l !== 'paving').map(([l, t]) => [l, Float32Array.from(t!)] as const), hints = new Map<string, number>();
   if (!C) return m;
   let out: Float32Array | null = null;
   for (let i = 0; i < C.length; i += 3) {
     const layer = ends.find(([, t]) => t[0] === C[i] && t[1] === C[i + 1] && t[2] === C[i + 2])?.[0];
     if (!layer) continue;
-    const s = find(layer, P[i], P[i + 1], hints.get(layer) ?? -1), look = s < 0 ? undefined : looks.get(s), to = look && lookLayer(layer, look, clsOf(s));
+    const s = find(layer, P[i], P[i + 1], P[i + 2], hints.get(layer) ?? -1), look = s < 0 ? undefined : looks.get(s), to = look && lookLayer(layer, look, clsOf(s));
     hints.set(layer, s);
     if (!look || !to) continue;
     const tone = look.bond === 'asphalt' || look.bond === 'gravel' ? k.ends[look.bond] : look.rgb.map((v, c) => Math.min(1, v / Math.max(1, k.kerb[c])));
@@ -103,25 +103,98 @@ function kerbLooks(m: PackedMesh, k: KerbEnds, find: (layer: string, x: number, 
   return out ? { ...m, colors: out } : m;
 }
 
+/** The layers whose triangles are streets, paths or the land under them. */
+const GROUNDED = ['land', 'asphalt', 'klinker', 'brick', 'cycle', 'paving'], DECKS = ['deckTop', 'deckBody'];
+/** Two streets at one spot are this far apart in height when one crosses over the other. */
+const STOREY_M = 1.5;
+/** The squares streets are looked up by, metres. */
+const CROSS_M = 2;
+/**
+ * Whether a point of a street lies over another one (1), under one (-1), or alone there (0). Read off the triangles, and
+ * only near a deck's: the survey's outlines know who crosses whom, not which of the two a triangle belongs to. Without it the
+ * Haarlemmer Houttuinen's bridge took the pale bricks of the parking bays below it (52.3825, 4.8892). `at`: only there it matters. Null: no deck here.
+ */
+export function crossingLevel(layers: Layers, at: (x: number, y: number) => boolean = () => true): ((x: number, y: number, z: number) => -1 | 0 | 1) | null {
+  // A grid over the decks alone: 0 no deck, 1 a deck, 2 a deck where no look lies.
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const decks = DECKS.flatMap(d => layers[d] ?? []);
+  for (const { positions: P } of decks) for (let i = 0; i < P.length; i += 3) { if (P[i] < x0) x0 = P[i]; if (P[i] > x1) x1 = P[i]; if (P[i + 1] < y0) y0 = P[i + 1]; if (P[i + 1] > y1) y1 = P[i + 1]; }
+  if (!(x0 <= x1)) return null;
+  const nx = Math.floor((x1 - x0) / CROSS_M) + 1, ny = Math.floor((y1 - y0) / CROSS_M) + 1, grid = new Uint8Array(nx * ny), lists: (number[] | undefined)[] = [], meshes = GROUNDED.flatMap(l => layers[l] ?? []);
+  const lay = (m: PackedMesh, n: number) => {
+    const P = m.positions, I = m.indices;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      const i0 = Math.max(0, Math.floor((Math.min(P[a], P[b], P[c]) - x0) / CROSS_M)), i1 = Math.min(nx - 1, Math.floor((Math.max(P[a], P[b], P[c]) - x0) / CROSS_M));
+      if (i0 > i1) continue;
+      const j0 = Math.max(0, Math.floor((Math.min(P[a + 1], P[b + 1], P[c + 1]) - y0) / CROSS_M)), j1 = Math.min(ny - 1, Math.floor((Math.max(P[a + 1], P[b + 1], P[c + 1]) - y0) / CROSS_M));
+      for (let j = j0; j <= j1; j++) for (let k = j * nx + i0; k <= j * nx + i1; k++) {
+        if (n < 0) { if (!grid[k]) grid[k] = at(x0 + (k % nx) * CROSS_M, y0 + j * CROSS_M) ? 1 : 2; } else if (grid[k] === 1) (lists[k] ??= []).push(n, t);
+      }
+    }
+  };
+  for (const d of decks) lay(d, -1);
+  meshes.forEach(lay);
+  return (x, y, z) => {
+    const i = Math.floor((x - x0) / CROSS_M), j = Math.floor((y - y0) / CROSS_M), list = i < 0 || j < 0 || i >= nx || j >= ny ? undefined : lists[j * nx + i];
+    if (!list) return 0;
+    let under = false;
+    for (let q = 0; q < list.length; q += 2) {
+      const { positions: P, indices: I } = meshes[list[q]], t = list[q + 1], a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      // Most lie at its own height: no need to know whether it is in them.
+      if (Math.min(P[a + 2], P[b + 2], P[c + 2]) >= z - STOREY_M && Math.max(P[a + 2], P[b + 2], P[c + 2]) <= z + STOREY_M) continue;
+      const det = (P[b + 1] - P[c + 1]) * (P[a] - P[c]) + (P[c] - P[b]) * (P[a + 1] - P[c + 1]);
+      if (Math.abs(det) < 1e-9) continue;
+      const u = ((P[b + 1] - P[c + 1]) * (x - P[c]) + (P[c] - P[b]) * (y - P[c + 1])) / det, v = ((P[c + 1] - P[a + 1]) * (x - P[c]) + (P[a] - P[c]) * (y - P[c + 1])) / det;
+      if (u < 0 || v < 0 || u + v > 1) continue;
+      const h = u * P[a + 2] + v * P[b + 2] + (1 - u - v) * P[c + 2];
+      if (h < z - STOREY_M) return 1;
+      if (h > z + STOREY_M) under = true;
+    }
+    return under ? -1 : 0;
+  };
+}
+
 /** The layers with the looks written; the same object when there is nothing to write. */
 export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookSurface[], looks: ReadonlyMap<number, SurfaceLook>, kerbs: KerbEnds | null = null): L {
   if (!looks.size) return layers;
-  const find = surfaceFinder(surfaces, looks), bytes = new Map([...looks].map(([i, l]) => { const [r, g, b, a] = lookBytes(l); return [i, r * 0x1000000 + (g << 16) + (b << 8) + a]; }));
+  const bytes = new Map([...looks].map(([i, l]) => { const [r, g, b, a] = lookBytes(l); return [i, r * 0x1000000 + (g << 16) + (b << 8) + a]; }));
   const out: Layers = { ...layers }, from = ['asphalt', 'klinker', 'brick', 'cycle', 'paving'];
   // Built up again from nothing: asphalt gives to the clinker layer before the clinker's own triangles come.
   for (const layer of from) delete out[layer];
   // The red also crosses other surfaces (a lane on the road, the band over a junction): only a cycle path's own surface
   // changes it. Its edges are drawn up to a kerb's width outside the survey's line.
-  const paths = surfaceFinder(surfaces, new Map([...looks].filter(([i]) => surfaces[i]?.c === 'cycle')));
-  const findPath = (x: number, y: number, hint: number) => { for (const [u, v] of BESIDE) { const i = paths(x + u, y + v, hint); if (i >= 0) return i; } return -1; };
+  // A street on a bridge has the look of a bridge or none, the one below it that of the ground (crossingLevel).
+  const boxes = new Set<number>();
+  for (const i of looks.keys()) {
+    const ring = surfaces[i]?.rings[0]; if (!ring?.length) continue;
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const [x, y] of ring) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
+    for (let u = Math.floor((a - CROSS_M) / BIN_M); u <= Math.floor(c / BIN_M); u++) for (let v = Math.floor((b - CROSS_M) / BIN_M); v <= Math.floor(d / BIN_M); v++) boxes.add((u + 32768) * 65536 + v + 32768);
+  }
+  const level = crossingLevel(layers, (x, y) => boxes.has((Math.floor(x / BIN_M) + 32768) * 65536 + Math.floor(y / BIN_M) + 32768)), byLevel = new Map<string, ReturnType<typeof surfaceFinder>>();
+  const finder = (layer: string, at: -1 | 0 | 1) => {
+    const cycle = layer === 'cycle', key = `${cycle} ${at}`;
+    let f = byLevel.get(key);
+    if (!f) {
+      const own = surfaceFinder(surfaces, new Map([...looks].filter(([i]) => (!cycle || surfaces[i]?.c === 'cycle') && (!at || (at > 0) === surfaces[i]?.h > 0))));
+      byLevel.set(key, f = cycle ? (x, y, hint) => { for (const [u, v] of BESIDE) { const i = own(x + u, y + v, hint); if (i >= 0) return i; } return -1; } : own);
+    }
+    return f;
+  };
+  const find = (layer: string, x: number, y: number, z: number, hint: number): number => {
+    const i = finder(layer, 0)(x, y, hint), up = surfaces[i]?.h > 0, at = i < 0 || !level ? 0 : level(x, y, z);
+    // What it found is of its own level, or there is only one.
+    return !at || (at > 0) === up ? i : finder(layer, at)(x, y, -1);
+  };
   for (const layer of from) {
     let hint = -1;
-    const m = layers[layer], at = layer === 'cycle' ? findPath : find;
+    const m = layers[layer];
     if (!m) continue;
     const to = new Map<string, { take: number[]; look: number[] }>(), P = m.positions, I = m.indices;
     for (let t = 0; t < I.length / 3; t++) {
       const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
-      hint = at((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, hint);
+      hint = find(layer, (P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3, hint);
       const look = hint < 0 ? undefined : looks.get(hint), target = (look && lookLayer(layer, look, surfaces[hint].c)) || '';
       let d = to.get(target); if (!d) to.set(target, d = { take: [], look: [] });
       d.take.push(t); d.look.push(target ? bytes.get(hint)! : 0);
@@ -133,6 +206,6 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
       if (!looked) delete out[own]!.look;
     }
   }
-  if (kerbs && layers.kerb) out.kerb = kerbLooks(layers.kerb, kerbs, (l, x, y, h) => (l === 'cycle' ? findPath : find)(x, y, h), looks, i => surfaces[i]?.c ?? null);
+  if (kerbs && layers.kerb) out.kerb = kerbLooks(layers.kerb, kerbs, find, looks, i => surfaces[i]?.c ?? null);
   return out as L;
 }
