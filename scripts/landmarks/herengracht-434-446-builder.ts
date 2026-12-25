@@ -60,7 +60,7 @@ export function buildHerengracht434446(_w: number, _d: number, b: BuildingTools)
     const F = front(1), L = F.L, c = [2.25, 5.45, 8.65], w = 1.32, y: [number, number, number] = [14.62, 15.2, 15.68], rows: P2[] = [[4.05, 7.65], [8.95, 11.5], [12.9, 14.25]];
     houses.push({k: 1, tag, at: F, wall: C.stone, layers: [[3.7, C.hard], [15.4, C.red]],
       wins: [...cells(c, w, [rows[0]], SASH(1, 1, {...DF, bars: [2.35]})), ...cells(c, w, [rows[1]], SASH(1, 1, {...DF, bars: [1.55]})), ...cells(c, w, [rows[2]], SASH(2, 1, DF)), ...cells(c, 1.36, [[15.92, 16.72]], SASH(2, 1, DF)), ...cells([c[0], c[2]], 1.2, [[1.05, 3.1]], SASH(3, 2, DF), 0.1), at(c[1], 1.24, [0.15, 3.1], DOOR(), {head: {spring: 2.55, segmental: true}})],
-      shell: {ridge: 19.6, eaves: 17.0, run: 2.6, depth: 12.3}, cornice: {y, proj: 0.55},
+      shell: {ridge: 19.6, eaves: 17.1, run: 2.6, depth: 12.3}, cornice: {y, proj: 0.55},
       extra: (t, f) => {
         foot(t, f, 3.75); for (const [a, z] of rows) for (const s of c) { for (const e of [-1, 1]) { slab(t, f.f, s + e * (w / 2 + 0.13), a - 0.05, 0.26, z - a + 0.1, 0.1, C.stone, 0); slab(t, f.f, s + e * (w / 2 + 0.2), a - 0.22, 0.24, 0.3, 0.15, C.stone, 0); slab(t, f.f, s + e * (w / 2 + 0.2), z - 0.02, 0.26, 0.34, 0.15, C.stone, 0); } slab(t, f.f, s, z, w + 0.4, 0.27, 0.11, C.stone, 0); slab(t, f.f, s, a - 0.17, w + 0.2, 0.16, 0.12, C.stone, 0); }
         longBand(t, f, 0, L, 12.12, 12.32, 0.12, C.stone); longBand(t, f, 0, L, 16.92, 17.08, 0.16, C.stone); slab(t, f.f, 6.9, 2.9, 0.62, 0.8, 0.06, C.stone, 0); leafDoor(t, f, c[1], 1.24, [0.15, 2.5], C.door, 0.2);

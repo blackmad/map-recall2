@@ -87,7 +87,7 @@ export function buildHerengracht441453(_w: number, _d: number, b: BuildingTools)
   { // ---- 449: brown brick, a white attic of small-paned lights on brackets; limestone ground storey of about 1910 with six little windows and a canopied door
     const c = [0.9, 2.5, 4.12];
     houses.push({k: 2, tag, at: line([-15.32, -0.94], [-11.7, 2.48]), wall: C.brown, pui: [6.1, C.lime],
-      wins: [...cells(c, 1.15, [pair(6.75, 9.2), pair(10.1, 11.8), pair(12.6, 14.4)], SASH(2, 3)), ...cells([0.5, 1.25, 2.0, 2.75, 3.5, 4.25], 0.48, [pair(4.7, 5.55)], SASH(1, 1, RF)), at(1.95, 2.85, [2.75, 4.05], SHOP(2, RF)), at(4.2, 1.0, [2.0, 3.95], {...DOOR(), back: C.wood} as Win['o']), at(1.2, 1.5, [0.4, 1.75], SHOP(2, RF))],
+      wins: [...cells(c, 1.15, [pair(6.75, 9.2), pair(10.1, 11.8), pair(12.6, 14.4)], SASH(2, 3)), ...cells([0.5, 1.25, 2.0, 2.75, 3.5, 4.25], 0.48, [pair(4.7, 5.55)], SASH(1, 1, {...RF, depth: 0.13})), at(1.95, 2.85, [2.75, 4.05], SHOP(2, RF)), at(4.2, 1.0, [2.0, 3.95], {...DOOR(), back: C.wood} as Win['o']), at(1.2, 1.5, [0.4, 1.75], SHOP(2, RF))],
       shell: {ridge: 18.0, eaves: 16.9, rear: 13}, cornice: {y: [14.75, 16.45, 16.95], proj: 0.5, consoles: [0.15, 1.7, 3.3, 4.83]},
       extra: (t, f) => { for (const s of c) { faceWindow(t, f, s, 15.4, 1.1, 0.65, 0.07, FD); for (const e of [-0.26, 0, 0.26]) slab(t, f.f, s + e, 15.42, 0.035, 0.6, 0.02, C.stone, 0.1); slab(t, f.f, s, 15.7, 1.05, 0.035, 0.02, C.stone, 0.1); }
         longBand(t, f, 0, f.len, 6.1, 6.45, 0.22, C.lime); longBand(t, f, 0, f.len, 5.85, 6.1, 0.1, C.lime); for (const s of [0.12, 0.88, 1.62, 2.38, 3.12, 3.88, 4.62]) slab(t, f.f, s, 4.6, 0.2, 1.05, 0.14, C.lime, 0); longBand(t, f, 0, f.len, 4.35, 4.55, 0.1, C.lime);

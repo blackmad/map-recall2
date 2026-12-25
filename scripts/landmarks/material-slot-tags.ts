@@ -4478,7 +4478,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: "window glass"},
     brick: {slot: 'brick', measured: '#6e5a51', why: "brown brick"},
     pink: {slot: 'paint', measured: '#e4e0d5', why: "white wooden shop front and plinths"},
-    bronze: {slot: 'paint', measured: '#444347', why: "black-painted brick"},
+    ochre: {slot: 'brick', measured: '#444347', why: "black-painted brick"},
   },
   'keizersgracht-521-527': {
     concrete: {slot: 'stone', measured: '#8e8b85', why: "hardstone plinths, stoops and sills"},

@@ -31,7 +31,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
     const w387: Win[] = [...cells([1.05, 2.45], 1.05, [pair(4.85, 7.5)], SASH(1, 2), 0.14), ...cells([1.05, 2.45], 1.05, [pair(8.3, 10.65)], SASH(1, 2), 0.42)];
     const top = {y: [11.95, 13.25, 13.9] as [number, number, number], proj: 0.55};
     houses.push({k: 7, tag: 'w05-228', at: line([-28.2, -25.99], [-26.12, -23.06]), wall: C.orange, pui: [4.55, C.stone],
-      wins: [...w387, retailBay(1.25, 1.75, [0.75, 2.95], {signs: {main: {y0: 4.08, y1: 4.28, outM: 0.26}}}), at(1.25, 1.75, [3.05, 3.4], SASH(4, 1)), at(2.95, 0.72, [0.12, 2.6], DOOR()), at(2.95, 0.72, [2.75, 3.4], SASH(2, 1))],
+      wins: [...w387, retailBay(1.25, 1.75, [0.75, 2.95], {signs: {main: {y0: 4.08, y1: 4.28, outM: 0.26}}}), at(1.25, 1.75, [3.05, 3.4], SASH(4, 1, {depth: 0.13})), at(2.95, 0.72, [0.12, 2.6], DOOR()), at(2.95, 0.72, [2.75, 3.4], SASH(2, 1))],
       shell: {ridge: 14.3, eaves: 13.9, run: 1.2, rear: 13.5}, cornice: {...top, consoles: [0.25, 1.05, 1.75, 2.45, 3.3]},
       extra: (t, F) => {
         stripesBetween(t, F, LACE, w387, C.stone); for (const s of [1.05, 2.45]) for (const y of [7.6, 10.75]) keystone(t, F, s, y);
@@ -143,7 +143,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
   { // ---- 401: low brown house, arched sashes over a white pui with its own cornice, the plain white lijst
     const u = photoGrid(-0.4, 0.65), cols = [1.15, 2.78, 4.4];
     houses.push({k: 0, tag: 'w05-228', at: line([-7.0, 1.54], [-3.54, 5.55]), wall: C.brown, pui: [4.85, C.stone],
-      wins: [...cells(cols, 1.1, [u.p(4.95, 7.15), u.p(7.8, 9.6), u.p(10.45, 11.85)], SASH(2, 2), 0.13), ...cells(cols.slice(0, 2), 1.15, [[2.05, 4.6]], SASH(1, 2), 0.12), at(4.45, 1.05, [1.2, 4.6], DOOR(2.5), {head: {spring: 4.48, segmental: true}}),
+      wins: [...cells(cols, 1.1, [u.p(4.95, 7.15), u.p(7.8, 9.6), u.p(10.45, 11.85)], SASH(2, 2), 0.13), ...cells(cols.slice(0, 2), 1.15, [[2.05, 4.6]], SASH(1, 2, {depth: 0.13}), 0.12), at(4.45, 1.05, [1.2, 4.6], DOOR(2.5), {head: {spring: 4.48, segmental: true}}),
         at(1.05, 1.0, [0.1, 1.4], DOOR()), at(2.78, 1.1, [0.35, 1.4], SHOP(3))],
       shell: {ridge: 14.6, eaves: 14.1, run: 2, rear: 11}, cornice: {y: [13.05, 13.65, 14.1], proj: 0.45},
       extra: (t, F) => {

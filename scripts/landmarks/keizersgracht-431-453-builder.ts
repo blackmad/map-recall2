@@ -33,7 +33,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 431: black brick with white woodwork: a heavy band over the high ground floor, white archivolts, a stepped and swept gable of the 1880s
     const c = [1.5, 3.75, 6.0], m = 3.75;
     houses.push({k: 11, tag, at: line([-60.62, -40.61], [-55.22, -35.52]), wall: C.black, pui: [3.0, C.hard],
-      wins: [...cells(c, 1.45, [pair(8.0, 10.3), pair(11.05, 13.1)], SASH(2, 2)), ...c.map(s => at(s, 1.45, [13.8, 16.0], SASH(2, 2), {head: {spring: 15.3, segmental: true}})), ...cells(c.slice(1), 1.5, [pair(3.1, 6.6)], SASH(1, 2)),
+      wins: [...cells(c, 1.45, [pair(8.0, 10.3), pair(11.05, 13.1)], SASH(2, 2, {depth: 0.13})), ...c.map(s => at(s, 1.45, [13.8, 16.0], SASH(2, 2), {head: {spring: 15.3, segmental: true}})), ...cells(c.slice(1), 1.5, [pair(3.1, 6.6)], SASH(1, 2)),
         at(1.5, 1.2, [2.3, 4.9], DOOR()), at(1.5, 1.3, [5.05, 6.6], SASH(1, 2)), at(3.75, 1.3, [0.5, 1.85], SHOP(2, DF)), at(6.0, 1.3, [0.12, 2.1], DOOR())],
       shell: {ridge: 21.2, rear: 15},
       gable: {axis: m, neckHalf: 1, shoulderY: 17.1, footY: 16.9, clawTopY: 20, corniceY: 20, corniceH: 0.1, corniceHalf: 1, apexY: 21.9, crown: 'triangle', hoist: 18.9,

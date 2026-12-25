@@ -3,7 +3,10 @@
  "id": "herengracht-581-585",
  "pand": "0363100012178941",
  "brief": "scripts/landmarks/herengracht-581-585-brief.md",
- "signature": [],
+ "signature": [
+  "garlands-581",
+  "attic-583"
+ ],
  "walls": [
   {
    "tag": "w01-163",
@@ -16,8 +19,33 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-19_03-28-47_02176",
    "capturedAt": "2025-06-19",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "garlands-581",
+     "kind": "relief",
+     "where": "581: two carved garlands the height of the front, a curved dormer",
+     "approxSizeM": [
+      5,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000619",
+     "how": "lumps, lidDormer"
+    },
+    {
+     "id": "attic-583",
+     "kind": "crest",
+     "where": "583: a white attic with an arched light in two rings; 585 a pedimented dormer in a slate mansard",
+     "approxSizeM": [
+      11.5,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000028",
+     "how": "poly, dome, mansardRoof"
+    }
+   ]
   },
   {
    "tag": "w02-343",
@@ -30,8 +58,9 @@
    "evidence": "inferred",
    "panoId": null,
    "capturedAt": null,
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
   },
   {
    "tag": "w03-74",
@@ -41,11 +70,12 @@
     4.8974765,
     52.3653305
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-19_03-28-47_02358",
-   "capturedAt": "2025-06-19",
-   "checked": false,
-   "items": []
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
   },
   {
    "tag": "w04-73",
@@ -55,11 +85,12 @@
     4.8974205,
     52.3653875
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-19_03-28-47_02360",
-   "capturedAt": "2025-06-19",
-   "checked": false,
-   "items": []
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
   }
  ],
  "sources": [

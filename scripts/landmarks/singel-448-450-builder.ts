@@ -49,7 +49,7 @@ export function buildSingel448450(_w: number, _d: number, b: BuildingTools) {
   { // ---- 448
     const L = 12.5, c = [1.95, 6.27, 10.6], M = c[1], y: [number, number, number] = [13.5, 14.95, 15.6];
     houses.push({k: 0, tag, at: line([9.645, -1.57], [1.584, -11.171]), wall: C.brick, pui: [4.8, C.hard],
-      wins: [...cells([c[0], c[2]], 2.05, [[1.1, 4.1]], SASH(4, 5, {edge: 0.13, bar: 0.05})), at(M, 2.05, [0.35, 3.4], {...DOOR(), cols: 2, back: C.wood}), at(M, 2.05, [3.52, 4.12], SASH(1, 1, {edge: 0.08})), ...c.map(s => at(s, 2.05, [5.4, 8.9], SASH(4, 5, {edge: 0.14, bar: 0.055}), {head: {spring: 7.88, segmental: true}})), ...cells(c, 2.05, [[10.0, 12.65]], SASH(4, 4, {edge: 0.14, bar: 0.055}))],
+      wins: [...cells([c[0], c[2]], 2.05, [[1.1, 4.1]], SASH(4, 5, {edge: 0.13, bar: 0.05, depth: 0.13})), at(M, 2.05, [0.35, 3.4], {...DOOR(), cols: 2, back: C.wood}), at(M, 2.05, [3.52, 4.12], SASH(1, 1, {edge: 0.08, depth: 0.13})), ...c.map(s => at(s, 2.05, [5.4, 8.9], SASH(4, 5, {edge: 0.14, bar: 0.055}), {head: {spring: 7.88, segmental: true}})), ...cells(c, 2.05, [[10.0, 12.65]], SASH(4, 4, {edge: 0.14, bar: 0.055}))],
       shell: {ridge: 19.6, eaves: 15.55, run: 6, depth: 13.6}, cornice: {y, proj: 0.6},
       extra: (t, f) => {
         const cuts: P2[] = [[0.02, c[0] - 1.1], [c[0] + 1.1, M - 1.15], [M + 1.15, c[2] - 1.1], [c[2] + 1.1, L - 0.02]]; for (let k = 0; k < 9; k++) for (const [a, z] of cuts) longBand(t, f, a, z, 0.85 + k * 0.385, 0.85 + k * 0.385 + 0.34, 0.05, C.hard);

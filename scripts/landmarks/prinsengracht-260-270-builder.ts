@@ -4,7 +4,7 @@ import type {Col} from './modern-front-kit';
 import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {cantedBayOn} from './canted-bay-kit';
-import {anchors, canalRow, dome, leafDoor, paneKinds, photoGrid, puiPosts, rowParts, windowRail, type CanalHouse, type RowSource} from './canal-house';
+import {anchors, canalRow, dome, leafDoor, litBox, paneKinds, photoGrid, puiPosts, rowParts, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-260-270-footprints.json';
 
 /**
@@ -31,11 +31,11 @@ export function buildPrinsengracht260270(_w: number, _d: number, b: BuildingTool
     houses.push({k: K[0], tag, at: F, wall: C.brown, pui: [3.3, C.stone],
       wins: [retailBay(2.5, 3.5, [0.9, 3.0], {signs: {main: {y0: 3.05, y1: 3.28, outM: 0.05}}}), at(5.0, 0.95, [0.15, 2.95], DOOR()), ...cells([a], 0.95, [g.p(4.15, 5.85), g.p(7.15, 8.95), g.p(10.2, 12.05)], SASH(1, 1, {...S, bars: [1.0]}))],
       shell: {ridge: g.y(17.2), depth: 11.6},
-      gable: {axis: m, neckHalf: 0.14, shoulderY: g.y(12.95), footY: g.y(12.7), clawTopY: g.y(17.9), corniceY: g.y(17.98), corniceH: 0.08, corniceHalf: 0.2, apexY: g.y(18.15), crown: 'segment', step: {swept: true, coping: 0.06, steps: side, lights: [{s: m + 0.15, w: 1.4, y: g.p(13.7, 14.75)}]}},
+      gable: {axis: m, neckHalf: 0.14, shoulderY: g.y(12.95), footY: g.y(12.7), clawTopY: g.y(17.9), corniceY: g.y(17.98), corniceH: 0.08, corniceHalf: 0.2, apexY: g.y(18.15), crown: 'segment', step: {swept: true, coping: 0.06, steps: side, cut: [{s: m + 0.15, w: 1.4, y: g.p(13.7, 14.75), cols: 2}]}},
       extra: (t, f) => {
         for (const e of [-1, 1]) { const p: P2[] = [[e * (m - 0.12), g.y(13.1)], [e * (m + 0.02), g.y(13.14)], [e * 0.34, g.y(17.82)], [e * 0.2, g.y(17.75)]]; poly(t, f.f, m, 0, e > 0 ? p : p.reverse(), 0.55, C.stone, -0.46); }
         cantedBayOn(t, f.f, {plan: {t: q, base: 3.7, front: 2.75, out: 0.62}, body: [g.y(3.45), g.y(13.4)], colours: {wall: C.brown, trim: C.stone, glass: C.glass, frame: C.stone}, windows: ([[4.1, 5.85], [7.25, 9.05], [10.45, 12.2]] as P2[]).map(([u, v]) => ({y0: g.y(u), y1: g.y(v), cols: 3, rows: 2, sideCols: 1, margin: 0.04, out: 0.02, rowWeights: [2, 1]})), bands: [{y: g.y(13.4), h: 0.14, d: 0.06, colour: C.brown}, ...[3.95, 7.1, 10.3].map(v => ({y: g.y(v), h: 0.13, d: 0.09}))]});
-        sill(t, f, [a], 0.95, [4.15, 7.15, 10.2]); slab(t, f.f, q - 0.5, 3.3, 4.2, 0.18, 0.95, C.stone, 0); slab(t, f.f, m + 0.15, g.y(13.79), 1.22, 0.88, 0.04, C.glass, 0.11); slab(t, f.f, m + 0.15, g.y(13.79), 0.08, 0.88, 0.04, C.stone, 0.15); drawHoistBeam(t, f, m, g.y(15.35), {c: C.dark, hookC: C.dark, hook: {}}); for (const s of [0.18, L - 0.18]) for (const v of [5.6, 8.7, 11.8]) slab(t, f.f, s, g.y(v), 0.3, 0.24, 0.05, C.stone, 0);
+        sill(t, f, [a], 0.95, [4.15, 7.15, 10.2]); slab(t, f.f, q - 0.5, 3.3, 4.2, 0.18, 0.95, C.stone, 0); drawHoistBeam(t, f, m, g.y(15.35), {c: C.dark, hookC: C.dark, hook: {}}); for (const s of [0.18, L - 0.18]) for (const v of [5.6, 8.7, 11.8]) slab(t, f.f, s, g.y(v), 0.3, 0.24, 0.05, C.stone, 0);
         for (const s of [0.3, L - 0.2]) for (const v of [0.55, 1.35, 2.15]) slab(t, f.f, s, v, 0.4, T, 0.05, C.brown, 0); leafDoor(t, f, 5.0, 0.95, [0.15, 2.95], C.door, 0.22);
       }});
   }
@@ -47,7 +47,7 @@ export function buildPrinsengracht260270(_w: number, _d: number, b: BuildingTool
       extra: (t, f) => {
         for (const s of [0.55, L - 0.55]) for (let k = 0; k < 21; k++) slab(t, f.f, s, 2.1 + k * 0.5, 0.95, 0.07, 0.07, C.brick, 0); sill(t, f, c, w, [6.9, 9.95]);
         longBand(t, f, m - 0.1 - W / 2 - 0.12, m - 0.1 + W / 2 + 0.12, 5.52, 5.72, 0.32, C.stone); longBand(t, f, m - 0.1 - W / 2, m - 0.1 + W / 2, 3.64, 4.12, 0.1, C.stone); for (const e of [-1, 1]) slab(t, f.f, m - 0.1 + e * (W / 2 + 0.06), 1.0, 0.14, 4.52, 0.12, C.stone, 0);
-        for (const e of [-1.85, 1.85]) { const s = m + e; slab(t, f.f, s, A, 1.55, 1.15, 1.9, C.stone, -1.93); slab(t, f.f, s, A + 0.12, 1.15, 0.95, 0.05, C.glass, -0.03); slab(t, f.f, s, A + 0.12, 0.08, 0.95, 0.04, C.stone, 0.02); poly(t, f.f, s, A + 1.15, [[0.95, 0], [0.95, 0.1], [0.45, 0.25], [0.2, 0.55], [-0.2, 0.55], [-0.45, 0.25], [-0.95, 0.1], [-0.95, 0]], 0.5, C.stone, -0.6); }
+        for (const e of [-1.85, 1.85]) { const s = m + e; litBox(t, f, [s - 0.775, s + 0.775], [A, A + 1.15], -0.03, 1.9, {wall: C.stone, frame: C.stone}, [{s, w: 1.2, y: [A + 0.1, A + 1.08], cols: 2, depth: 0.07}]); poly(t, f.f, s, A + 1.15, [[0.95, 0], [0.95, 0.1], [0.45, 0.25], [0.2, 0.55], [-0.2, 0.55], [-0.45, 0.25], [-0.95, 0.1], [-0.95, 0]], 0.5, C.stone, -0.6); }
         for (const s of [m - 3.6, m + 3.6]) { slab(t, f.f, s - 0.4, 2.55, 0.05, 0.05, 0.55, C.iron, 0); slab(t, f.f, s - 0.4, 2.6, 0.26, 0.45, 0.26, C.iron, 0.42); } leafDoor(t, f, 2.35, 1.0, [0.12, 2.15], C.door, 0.22); leafDoor(t, f, m + 4.4, 1.0, [0.12, 2.35], C.door, 0.22);
       }});
   }
@@ -72,11 +72,10 @@ export function buildPrinsengracht260270(_w: number, _d: number, b: BuildingTool
     houses.push({k: K[4], tag, at: F, wall: C.cream,
       wins: [at(3.6, 1.7, [0.75, 2.05], SASH(1, 1, S)), at(c[0] + 0.15, 1.1, [1.95, 4.0], DOOR()), at(c[0] + 0.15, 1.1, [4.1, 4.75], SASH(1, 1, S)), ...cells([m + 0.2, c[2] + 0.15], 1.22, [g.p(2.3, 4.4)], SASH(1, 1, {...S, bars: [1.55]})), ...[[5.35, 7.35], [8.4, 10.4]].flatMap(([u, v]): Win[] => [at(c[0], w, g.p(u, v), SASH(1, 1, {...S, bars: [1.35]})), at(m, 1.25, g.p(u - 0.3, v), SASH(2, 1, {...S, bars: [1.7]})), at(c[2], w, g.p(u, v), SASH(1, 1, {...S, bars: [1.35]}))])],
       shell: {ridge: g.y(13.9), depth: 12.9},
-      gable: {axis: m, neckHalf: m - 1.05, shoulderY: g.y(12.05), footY: g.y(11.0), clawTopY: g.y(14.1), corniceY: g.y(14.15), corniceH: 0.1, corniceHalf: m - 0.95, apexY: g.y(14.3), crown: 'segment', step: {swept: true, coping: 0.08, steps: side, lights: [{s: m, w: 1.45, y: g.p(11.5, 12.85)}]}},
+      gable: {axis: m, neckHalf: m - 1.05, shoulderY: g.y(12.05), footY: g.y(11.0), clawTopY: g.y(14.1), corniceY: g.y(14.15), corniceH: 0.1, corniceHalf: m - 0.95, apexY: g.y(14.3), crown: 'segment', step: {swept: true, coping: 0.08, steps: side, cut: [{s: m, w: 1.45, y: g.p(11.5, 13.17), cols: 3, head: 'segment'}]}},
       extra: (t, f) => {
-        poly(t, f.f, m, g.y(12.87), [...dome(0.8, 0.42), ...dome(0.66, 0.3).reverse()], 0.09, C.stone, 0.03); poly(t, f.f, m, g.y(12.87), dome(0.66, 0.3), 0.05, C.glass, 0.03);
+        poly(t, f.f, m, g.y(12.87), [...dome(0.8, 0.42), ...dome(0.66, 0.3).reverse()], 0.09, C.stone, 0.03);
         for (const e of [-1, 1]) { const q = (r: number): P2[] => [[0, 0], ...[0, 1, 2, 3, 4].map((k): P2 => [e * r * Math.cos(k * Math.PI / 8) * 0.45, r * Math.sin(k * Math.PI / 8) * 1.25])], o = (l: P2[]) => e > 0 ? l : [...l].reverse(); poly(t, f.f, m + e * 0.98, g.y(11.5), o(q(1.1)), 0.05, C.stone, 0.03); poly(t, f.f, m + e * 1.02, g.y(11.57), o(q(0.9)), 0.05, C.glass, 0.09); }
-        slab(t, f.f, m, g.y(11.6), 1.26, 1.2, 0.04, C.glass, 0.11); for (const e of [-0.2, 0.2]) slab(t, f.f, m + e, g.y(11.6), 0.04, 1.2, 0.04, C.stone, 0.15);
         for (const v of [5.0, 8.05]) { slab(t, f.f, m + 0.05, g.y(v) - 0.14, 2.1, 0.14, 0.85, C.hard, 0); for (const e of [-1, 1]) slab(t, f.f, m + 0.05 + e * 0.85, g.y(v) - 0.5, 0.16, 0.36, 0.55, C.cream, 0); windowRail(t, f, m + 0.05, 2.0, g.y(v) + 0.06, 0.9, C.iron, {out: 0.8, bars: 12}); for (const e of [-1, 1]) for (const d of [0.25, 0.5]) slab(t, f.f, m + 0.05 + e * 0.98, g.y(v), 0.025, 0.95, 0.025, C.iron, d); }
         sill(t, f, [c[0], c[2]], w, [5.35, 8.4]); sill(t, f, [m + 0.2, c[2] + 0.15], 1.22, [2.3]); cased(t, f, [c[0] + 0.15], 1.1, [[1.95, 4.75]]); leafDoor(t, f, c[0] + 0.15, 1.1, [1.95, 4.0], C.door, 0.22); STEPS(t, f, c[0] + 0.15, 1.35, 1.9); drawHoistBeam(t, f, m, g.y(13.5), {c: C.dark, hookC: C.dark, hook: {}});
       }});

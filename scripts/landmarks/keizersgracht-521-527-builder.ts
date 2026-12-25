@@ -5,7 +5,7 @@ import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
 import {garland, volute} from './canal-gables';
 import {festoon, lumps, urn} from './canal-front-kit';
-import {anchors, canalRow, cantedBalcony, paneKinds, photoGrid, type CanalHouse, type RowSource} from './canal-house';
+import {anchors, canalRow, cantedBalcony, litBox, paneKinds, photoGrid, type CanalHouse, type RowSource} from './canal-house';
 import source from './keizersgracht-521-527-footprints.json';
 
 /**
@@ -15,14 +15,14 @@ import source from './keizersgracht-521-527-footprints.json';
  * 0.3 m to the pavement; detail off the boat of 22 January 2021 (001975_pano_0000) and the street cars of 20 February and 27 March 2023.
  */
 const C = {brown: 'brick', red: 'ochre', black: 'bronze', cream: 'pink', green: 'green', hard: 'concrete', stone: 'stone', frame: 'frame', dark: 'dark', tile: 'slate', iron: 'gold', glass: 'glass'} as const satisfies Record<string, Col>;
-const {SASH, DOOR} = paneKinds(C.frame, C.dark), DF = {frame: C.dark, edge: 0.07}, E = {edge: 0.12}, FG = {frame: C.stone, dark: C.glass};
+const {SASH, DOOR} = paneKinds(C.frame, C.dark), DF = {frame: C.dark, edge: 0.07}, E = {edge: 0.12};
 const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
 const tag = 'w02-223', g = photoGrid(0, -0.3);
 const sills = (t: BuildingTools, f: FR, c: number[], w: number, ys: number[], col: Col) => { for (const y of ys) for (const s of c) slab(t, f.f, s, g.y(y) - 0.13, w + 0.16, 0.12, 0.12, col, 0); };
 /** a blind pulled half out: a sloping striped cloth and its valance */
 const awning = (t: BuildingTools, f: FR, s: number, w: number, y: number) => { const n = 9, p = w / n; for (let k = 0; k < n; k++) { const x = s - w / 2 + p * (k + 0.5), col = k % 2 ? C.stone : C.green; for (const [dy, h, d, o] of [[0, 0.1, 0.14, 0], [-0.1, 0.12, 0.16, 0.08], [-0.22, 0.12, 0.16, 0.18], [-0.44, 0.24, 0.1, 0.3]]) slab(t, f.f, x, y + dy, p, h, d, col, o); } };
 /** a white wooden dormer standing on the lijst: its window, posts and a small pediment */
-const dormer = (t: BuildingTools, f: FR, s: number, w: number, y: number, h: number, deep: number, peak: number) => { slab(t, f.f, s, y, w, h, deep, C.stone, -deep); faceWindow(t, f, s, y + 0.1, w - 0.42, h - 0.42, 0, FG); slab(t, f.f, s, y + 0.2, 0.06, h - 0.46, 0.04, C.stone, 0.1); slab(t, f.f, s, y + h, w + 0.24, 0.12, deep + 0.3, C.stone, -deep); if (peak) poly(t, f.f, s, y + h + 0.12, [[w / 2 + 0.12, 0], [0, peak], [-w / 2 - 0.12, 0]], deep + 0.2, C.stone, -deep); };
+const dormer = (t: BuildingTools, f: FR, s: number, w: number, y: number, h: number, deep: number, peak: number) => { if (w < 1.2) { slab(t, f.f, s, y, w, h, deep, C.stone, -deep); faceWindow(t, f, s, y + 0.1, w - 0.42, h - 0.42, 0, {frame: C.stone, dark: C.glass}); } else litBox(t, f, [s - w / 2, s + w / 2], [y, y + h], 0.1, deep + 0.1, {wall: C.stone, frame: C.stone}, [{s, w: w - 0.2, y: [y + 0.06, y + h - 0.06], ...(w > 1.6 ? {cols: 2} : {}), depth: 0.07}]); slab(t, f.f, s, y + h, w + 0.24, 0.12, deep + 0.3, C.stone, -deep); if (peak) poly(t, f.f, s, y + h + 0.12, [[w / 2 + 0.12, 0], [0, peak], [-w / 2 - 0.12, 0]], deep + 0.2, C.stone, -deep); };
 const lintel = (t: BuildingTools, f: FR, s: number, w: number, y: number) => { poly(t, f.f, s, y, [[w / 2, 0], [w / 2 + 0.16, 0.32], [0.16, 0.42], [-0.16, 0.42], [-w / 2 - 0.16, 0.32], [-w / 2, 0]], 0.08, C.stone, 0); slab(t, f.f, s, y + 0.02, 0.24, 0.48, 0.14, C.stone, 0); };
 
 export function buildKeizersgracht521527(_w: number, _d: number, b: BuildingTools) {
@@ -31,7 +31,7 @@ export function buildKeizersgracht521527(_w: number, _d: number, b: BuildingTool
     const c = [1.52, 4.4], c3 = [1.1, 3.0, 4.88], m = 2.98, L = 6.02, w = 1.55, W = SASH(2, 2, E);
     houses.push({k: 3, tag, at: line([-20.4, -8.79], [-16.04, -4.64]), wall: C.black, pui: [4.3, C.cream],
       wins: [...cells(c, w, [g.p(4.95, 7.2), g.p(7.9, 9.75)], W), ...cells([c3[0], c3[2]], 0.82, [g.p(10.7, 12.25)], SASH(1, 1, E)), at(c3[1], 1.4, g.p(10.35, 12.3), W), ...cells([0.72, 5.32], 0.85, [[0.2, 2.65]], DOOR()), ...cells([0.72, 5.32], 0.85, [[2.78, 3.75]], SASH(1, 1, DF)).map(v => ({...v, head: {spring: 3.5, segmental: true}})), ...cells([2.2, 3.85], 1.4, [[1.05, 3.85]], SASH(1, 1, DF)).map(v => ({...v, head: {spring: 3.6, segmental: true}}))],
-      shell: {ridge: 16.6, depth: 28}, gable: {axis: m, neckHalf: 1.3, shoulderY: g.y(13.7), footY: g.y(12.85), clawTopY: g.y(16.6), corniceY: g.y(17.3), corniceH: 0.2, corniceHalf: 1.42, apexY: g.y(17.55), crown: 'segment', neck: {scroll: 0.3, wingTop: 0.24, lights: [{s: m, w: 1.2, y: g.p(13.1, 14.7), cols: 2, rows: 2, depth: 0.06, sill: C.stone}, {s: m, w: 0.74, y: g.p(15.4, 16.5), cols: 1, rows: 1, depth: 0.06, sill: C.stone}]}},
+      shell: {ridge: 16.6, depth: 28}, gable: {axis: m, neckHalf: 1.3, shoulderY: g.y(13.7), footY: g.y(12.85), clawTopY: g.y(16.6), corniceY: g.y(17.3), corniceH: 0.2, corniceHalf: 1.42, apexY: g.y(17.55), crown: 'segment', neck: {scroll: 0.3, wingTop: 0.24, lights: [{s: m, w: 1.2, y: g.p(13.1, 14.7), cols: 2, rows: 2, depth: 0.2, sill: C.stone}, {s: m, w: 0.74, y: g.p(15.4, 16.5), cols: 1, rows: 1, depth: 0.2, sill: C.stone}]}},
       extra: (t, f) => {
         for (const e of [-1, 1] as const) { for (const [x, y, r] of [[1.45, 16.3, 0.13], [1.5, 15.75, 0.15], [1.58, 15.2, 0.16], [1.72, 14.7, 0.17], [2.05, 14.3, 0.16]]) { volute(t, f.f, m + e * x, g.y(y), r, e, C.stone, {out: 0.03, d: 0.08, back: 0.12}); lumps(t, f.f, m + e * (x + 0.08), g.y(y) - 0.18, 0, [[0, 0, r * 0.8, 1, 1.1, 0.9]], C.stone); } garland(t, f.f, m + e * 0.62, g.y(16.75), 1.35, 0.18, C.stone, 0.03); festoon(t, f.f, m + e * 0.6, m + e * 0.1, g.y(16.85), 0.1, C.stone, 0.04); }
         lumps(t, f.f, m, g.y(16.95), 0.04, [[0, 0, 0.17, 1, 1.1, 0.7]], C.stone); drawHoistBeam(t, f, m, g.y(17.1), {c: C.stone, hookC: C.dark, reach: 1.0, out: 0.05, hook: {}});

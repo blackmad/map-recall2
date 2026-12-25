@@ -87,7 +87,7 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
   // ---- Rozengracht 1: the narrow white house, its red-boarded point, red doors behind little balconies, the red coffee-shop front
   const R1 = [pair(4.2, 5.85), pair(7.1, 8.55)];
   houses.push({k: 1, tag: 'w01-93', at: line([-1.2, -8.91], [-4.68, -7.52]), wall: C.cream, pui: [3.5, C.paint],
-    wins: [...cells([1.05], 0.5, R1, SASH(1, 2)), ...cells([2.95], 0.5, R1, SASH(1, 2)), at(2.0, 1.1, [3.85, 5.85], SASH(2, 2, {frame: C.paint})), at(2.0, 1.1, [6.75, 8.55], SASH(2, 2, {frame: C.paint})), at(0.85, 0.75, [0.1, 2.3], DOOR()), at(2.35, 1.9, [0.95, 2.35], SHOP(2, {frame: C.paint}))],
+    wins: [...cells([1.05], 0.5, R1, SASH(1, 2)), ...cells([2.95], 0.5, R1, SASH(1, 2)), at(2.0, 1.1, [3.85, 5.85], SASH(2, 2, {frame: C.paint, depth: 0.13})), at(2.0, 1.1, [6.75, 8.55], SASH(2, 2, {frame: C.paint})), at(0.85, 0.75, [0.1, 2.3], DOOR()), at(2.35, 1.9, [0.95, 2.35], SHOP(2, {frame: C.paint}))],
     shell: {ridge: 12.1, eaves: 11.9, run: 3, rear: 11.7},
     extra: (t, F) => {
       const s = F.len / 2; poly(t, F.f, s, 10.05, [[-1.72, 0], [1.72, 0], [1.72, 0.25], [0.05, 2.4], [-0.05, 2.4], [-1.72, 0.25]], 0.24, C.paint, 0); slab(t, F.f, s, 12.4, 0.08, 1.0, 0.08, C.paint, 0.08);

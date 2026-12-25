@@ -65,8 +65,8 @@ export function buildSingel381385(_w: number, _d: number, b: BuildingTools) {
     extra: (t, F) => {
       longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone); teeth(t, F, 0.9, 4.2); plinth(t, F, [[0, 1.35], [3.65, F.len]]);
       // the alley's own pointed gable over the pair of windows, its attic light between two small ones
-      poly(t, F.f, 5.9, 0, [[-1.68, 14.0], [1.68, 14.0], [0, 16.75]], 1.6, C.red, -1.6); for (const e of [-1, 1]) poly(t, F.f, 5.9, 0, e > 0 ? [[0, 16.75], [0, 17.0], [1.85, 13.95], [1.68, 13.9]] : [[0, 17.0], [0, 16.75], [-1.68, 13.9], [-1.85, 13.95]], 0.25, C.stone, 0);
-      faceWindow(t, F, 5.9, 14.05, 0.8, 1.45, 0, FD); for (const e of [-1, 1]) faceWindow(t, F, 5.9 + e * 0.95, 14.1, 0.36, 0.7, 0, FD);
+      poly(t, F.f, 5.9, 0, [[-1.68, 14.0], [1.68, 14.0], [0, 16.75]], 1.64, C.red, -1.6); for (const e of [-1, 1]) poly(t, F.f, 5.9, 0, e > 0 ? [[0, 16.75], [0, 17.0], [1.85, 13.95], [1.68, 13.9]] : [[0, 17.0], [0, 16.75], [-1.68, 13.9], [-1.85, 13.95]], 0.25, C.stone, 0);
+      faceWindow(t, F, 5.9, 14.05, 0.8, 1.45, 0.04, FD); for (const e of [-1, 1]) faceWindow(t, F, 5.9 + e * 0.95, 14.1, 0.36, 0.7, 0.04, FD);
     }});
   canalRow(b, source as unknown as RowSource, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.slate});
 }

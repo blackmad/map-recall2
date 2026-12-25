@@ -189,10 +189,10 @@ export function gableFace(b: BuildingTools, f: Frame, outline: V2[], thick: numb
     poly(b, f, 0, 0, lightOutline(vis, 0.015), 0.05, l.glass ?? 'glass', z - 0.05);
     if (l.ring) poly(b, f, 0, 0, lightOutline(vis, l.ring.w), 0.09, l.ring.c, out - 0.05, [lightOutline(vis)]);
     if (l.shared) continue;
-    const e = 0.075, inner = lightOutline(vis, -e);
+    const e = 0.075, inner = lightOutline(vis, -e), bar = (l.cols ?? 1) * (l.rows ?? 1) >= 6 ? 0.03 : 0.045; // six small panes or more have thin bars
     poly(b, f, 0, 0, lightOutline(vis, 0.01), 0.1, fc, z - 0.01, [inner]);
-    for (let k = 1; k < (l.cols ?? 1); k++) { const t = l.s - l.w / 2 + l.w * k / l.cols!, r = spanAt(inner, 0, t); if (r) slab(b, f, t, r[0] - 0.01, 0.045, r[1] - r[0] + 0.02, 0.08, fc, z - 0.005); }
-    for (let k = 1; k < (l.rows ?? 1); k++) { const y = y0 + (l.y[1] - y0) * k / l.rows!, r = spanAt(inner, 1, y); if (r) slab(b, f, (r[0] + r[1]) / 2, y - 0.022, r[1] - r[0] + 0.02, 0.045, 0.074, fc, z - 0.005); }
+    for (let k = 1; k < (l.cols ?? 1); k++) { const t = l.s - l.w / 2 + l.w * k / l.cols!, r = spanAt(inner, 0, t); if (r) slab(b, f, t, r[0] - 0.01, bar, r[1] - r[0] + 0.02, 0.08, fc, z - 0.005); }
+    for (let k = 1; k < (l.rows ?? 1); k++) { const y = y0 + (l.y[1] - y0) * k / l.rows!, r = spanAt(inner, 1, y); if (r) slab(b, f, (r[0] + r[1]) / 2, y - (bar === 0.03 ? 0.015 : 0.022), r[1] - r[0] + 0.02, bar, 0.074, fc, z - 0.005); }
     if (l.sill) slab(b, f, l.s, l.y[0] - 0.07, l.w + 0.24, 0.105, 0.2, l.sill, out - 0.08);
   }
 }

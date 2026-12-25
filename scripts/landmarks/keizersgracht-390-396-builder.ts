@@ -3,7 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
-import {anchors, canalRow, lijst, paneKinds, windowRail, type CanalHouse, type RowSource} from './canal-house';
+import {anchors, canalRow, lijst, litBox, paneKinds, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import {stoop} from './canal-front-kit';
 import source from './keizersgracht-390-396-footprints.json';
 
@@ -44,7 +44,7 @@ export function buildKeizersgracht390396(_w: number, _d: number, b: BuildingTool
         longBand(t, f, 0, L, 5.72, 5.86, 0.2, C.stone); longBand(t, f, 0, L, 5.3, 5.38, 0.1, C.stone); for (let k = 0; k < 15; k++) poly(t, f.f, 0.2 + k * 0.33, 5.55, [[0.1, 0], [0, 0.11], [-0.1, 0], [0, -0.11]], 0.06, C.stone, 0); for (const s of [0.3, 1.35, 1.95, 3.25, 4.55]) poly(t, f.f, s, 4.95, [[0.08, 0], [0.12, 0.32], [-0.12, 0.32], [-0.08, 0]], 0.08, C.stone, 0); slab(t, f.f, 0.82, 1.4, 0.66, 2.4, 0.05, C.wood, -0.14);
         longBand(t, f, 0, L, 1.9, 2.06, 0.12, C.white); longBand(t, f, 2.0, 4.5, 1.3, 1.75, 0.05, C.frame);
         // the attic: a white board wall, three windows, its own lid; the middle runs up into a small pediment
-        slab(t, f.f, L / 2, a0 - 0.02, L, top - a0, 0.08, C.stone, 0); for (const [s, wd] of [[0.82, 1.0], [2.5, 0.95], [4.2, 1.0]]) faceWindow(t, f, s, a0 + 0.15, wd, 1.1, 0.08, {frame: C.white, dark: C.glass}); longBand(t, f, 0, L, top - 0.05, top + 0.18, 0.42, C.stone);
+        litBox(t, f, [0, L], [a0 - 0.02, top - 0.02], 0.12, 0.14, {wall: C.stone, frame: C.white}, [0.82, 2.5, 4.2].map(s => ({s, w: 1.08, y: [a0 + 0.15, a0 + 1.33], depth: 0.06}))); longBand(t, f, 0, L, top - 0.05, top + 0.18, 0.42, C.stone);
         slab(t, f.f, 2.6, top + 0.1, 1.7, 0.75, 1.0, C.stone, -0.85); slab(t, f.f, 2.6, top + 0.2, 0.7, 0.5, 0.05, C.dark, 0.15); poly(t, f.f, 2.6, top + 0.85, [[1.08, 0], [1.08, 0.1], [0, 0.55], [-1.08, 0.1], [-1.08, 0]], 1.35, C.stone, -0.9); drawHoistBeam(t, f, 2.6, top + 0.62, {c: C.stone, hookC: C.dark, reach: 1.1, out: 0.2, hook: {}});
         anchors(t, f, [0.3, 2.5, 4.72].flatMap(s => [7.1, 10.35].map((y): [number, number] => [s, Y(y)])), C.iron); stoop(t, f.f, {t0: 0.1, t1: 1.5, top: 1.25, depth: 1.2, flights: [{t: 1.5, dir: 1, n: 6}], stone: C.hard, rail: C.iron});
       }});

@@ -3,8 +3,8 @@ import type {Col, FR, OpenOpts} from './modern-front-kit';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Front, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
-import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, windowKinds, type Line} from './canal-monument-row-kit';
-import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
+import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, proud, windowKinds, type Line} from './canal-monument-row-kit';
+import {bellGable, gableFace, gableSeat, scrollNeckGable, type GableLight} from './canal-gables';
 import {clipRing, lumps, stoop} from './canal-front-kit';
 import type {NeckGableSpec} from './neck-gable';
 
@@ -19,7 +19,7 @@ export type HouseGable = GableOutline & {
   /** the brick of the wall below ends here, under the sill of the lowest light (default 5 cm under the shoulder) */ footY?: number;
   /** a hoist beam at this height */ hoist?: number;
 } & ({bell: Omit<Parameters<typeof bellGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>} | {neck: Omit<Parameters<typeof scrollNeckGable>[4], 'brick' | 'stone' | 'flush' | 'footY'>}
-  | {/** a crowstep gable: each step's half width and top, from the widest up; `coping` the height of its cap stones */ step: {steps: [number, number][]; /** the steps are points of one swept outline instead: the plain bell of a small house */ swept?: boolean; coping?: number; lights?: {s: number; w: number; y: [number, number]}[]}});
+  | {/** a crowstep gable: each step's half width and top, from the widest up; `coping` the height of its cap stones */ step: {steps: [number, number][]; /** the steps are points of one swept outline instead: the plain bell of a small house */ swept?: boolean; coping?: number; lights?: {s: number; w: number; y: [number, number]}[]; /** lights cut through the gable, their glass set back */ cut?: GableLight[]}});
 export type CanalHouse = {
   /** index of the house's outline in the footprints file; a second front of one outline names it again, with `shell: null` */ k: number;
   tag: string; at: Line; wall: Col;
@@ -109,10 +109,16 @@ export function framedDoor(t: BuildingTools, f: FR, s: number, w: number, foot: 
 
 type Surface = {type: string; rings: number[][][]};
 export type RowSource = {surfaces: Surface[]; nativeRings: number[][][]; surfacePand: number[]};
+/** A solid box standing on the front's line, front face `out` m out and `depth` deep, with its lights cut in and the glass set back: a dormer, a loft window, an attic. */
+export function litBox(b: BuildingTools, F: FR, [s0, s1]: [number, number], [y0, y1]: [number, number], out: number, depth: number, c: {wall: Col; frame: Col}, lights: GableLight[]) {
+  gableFace(b, proud(F.f, out), [[s0, y0], [s1, y0], [s1, y1], [s0, y1]], depth, c.wall, 0, lights, c.frame);
+}
+
 /** A crowstep gable in one outline, cap stones on its steps, its lights on the face. */
 function stepGable(b: BuildingTools, F: FR, brick: Col, axis: number, foot: number, g: Extract<HouseGable, {step: unknown}>['step'], c: {stone: Col; dark: Col; frame?: Col}) {
   const right = g.swept ? [[g.steps[0][0], foot], ...g.steps] as [number, number][] : g.steps.flatMap(([w, y], i): [number, number][] => [[w, i ? g.steps[i - 1][1] : foot], [w, y]]), cap = g.coping ?? 0.12;
-  poly(b, F.f, axis, 0, [...right, ...[...right].reverse().map(([x, y]): [number, number] => [-x, y])], 0.45, brick, -0.45);
+  const outline = [...right, ...[...right].reverse().map(([x, y]): [number, number] => [-x, y])];
+  if (g.cut) gableFace(b, F.f, outline.map(([x, y]): [number, number] => [x + axis, y]), 0.45, brick, 0, g.cut, c.frame ?? c.stone); else poly(b, F.f, axis, 0, outline, 0.45, brick, -0.45);
   g.steps.forEach(([w, y], i) => {
     const next = g.steps[i + 1]?.[0];
     if (next === undefined) slab(b, F.f, axis, y, 2 * w + 0.12, cap, 0.57, c.stone, -0.51);
@@ -142,8 +148,34 @@ function standGable(b: BuildingTools, F: FR, h: CanalHouse, g: HouseGable, c: {s
   if ('bell' in g) bellGable(b, F.f, spec, {...dress, ...g.bell}); else if ('step' in g) stepGable(b, F, h.wall, g.axis, dress.footY, g.step, c); else scrollNeckGable(b, F.f, spec, {...dress, ...g.neck});
   if (g.hoist !== undefined) drawHoistBeam(b, F, g.axis, g.hoist, {c: c.stone, hookC: c.dark, hood: {}, hook: {}});
 }
+/**
+ * The tools with the backs of applied parts left off: a triangle that faces into the wall, on or behind the front's plane (to 35 cm) and no higher than
+ * `top`, is never seen; `but`: colours left whole (the audits read a window's own parts). A slab is a whole box, so a front of pilasters and bands carried a second brick wall, back to front, behind its own.
+ */
+export function withoutBacks(b: BuildingTools, F: FR, top: number, but: Col[] = []): BuildingTools {
+  const {origin: O, tangent: U, n: N} = F.f;
+  return {...b, add: (g, ...rest) => {
+    if (rest.length > 1 || but.includes(rest[0] as Col)) return b.add(g, ...rest);
+    const p = g.getAttribute('position'), idx = g.getIndex(), n = idx ? idx.count : p.count, keep: number[] = [];
+    const local = (i: number) => { const x = p.getX(i) - O[0], z = p.getZ(i) - O[1]; return [x * U[0] + z * U[1], p.getY(i), x * N[0] + z * N[1]]; };
+    for (let k = 0; k < n; k += 3) {
+      const t = [k, k + 1, k + 2].map(q => (idx ? idx.getX(q) : q)), v = t.map(local);
+      const flat = Math.max(...v.map(q => q[2])) - Math.min(...v.map(q => q[2])) < 1e-3;
+      const buried = flat && v.every(q => q[2] < 0.015 && q[2] > -0.35 && q[1] < top && q[0] > -0.01 && q[0] < F.len + 0.01);
+      const w = t.map(i => [p.getX(i), p.getY(i), p.getZ(i)]);
+      const a = w[1].map((q, i) => q - w[0][i]), c = w[2].map((q, i) => q - w[0][i]), nx = a[1] * c[2] - a[2] * c[1], nz = a[0] * c[1] - a[1] * c[0];
+      if (buried && nx * N[0] + nz * N[1] < 0) continue;
+      keep.push(...t);
+    }
+    if (!keep.length) return;
+    if (keep.length < n) g.setIndex(keep);
+    b.add(g, ...rest);
+  }};
+}
+
 /** Builds the row. `street`: the line most fronts share. */
-export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse[], c: {stone: Col; frame: Col; dark: Col; roof: Col}) {
+export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse[],
+  c: {stone: Col; frame: Col; dark: Col; roof: Col}) {
   const rings = source.nativeRings;
   const feet = source.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const shell: Record<number, HouseShell> = {};
@@ -155,7 +187,8 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
       ...(g ? {across: true, acrossOnFront: true, steps: [gableSeat(along(h.at, -0.3), along(h.at, h.at.L + 0.3), foot)]} : {}), ...h.shell};
   });
   const shells = houseShells(feet, source.surfacePand, rings, {a: houses[0].at.A, n: houses[0].at.N}, shell), partyWall = isParty(shells.party);
-  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, [...(h.layers ?? (h.pui ? [h.pui] : [])), [99, h.wall]], h.wins.map(w => ({...w, across: true})), (t, F) => {
+  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, [...(h.layers ?? (h.pui ? [h.pui] : [])), [99, h.wall]], h.wins.map(w => ({...w, across: true})), (tools, F) => {
+    const t = withoutBacks(tools, F, Math.max(0, h.cornice?.y[0] ?? 0, h.gable ? h.gable.footY ?? 0 : h.shell?.eaves ?? 0, ...h.wins.map(w => w.y[1])), [c.dark, c.frame, 'glass']);
     if (h.cornice) lijst(t, F, h.cornice, c.stone);
     if (h.gable) standGable(t, F, h, h.gable, c);
     h.extra?.(t, F);
@@ -200,9 +233,9 @@ export function lidDormer(b: BuildingTools, F: FR, s: number, y: number, w: numb
   slab(b, F.f, s, y, w, h, back, c.stone, out - back);
   poly(b, F.f, s, y + h, [[r, 0], [r, 0.12], ...Array.from({length: 9}, (_, i): [number, number] => [r * Math.cos(Math.PI * (i + 0.5) / 9), 0.12 + rise * Math.sin(Math.PI * (i + 0.5) / 9)]), [-r, 0.12], [-r, 0]], back + 0.14, c.stone, out - back - 0.02);
   slab(b, F.f, s, y + 0.14, iw, ih, 0.04, c.fill, out);
-  const [nx, ny] = o.bars ?? [2, 1];
-  for (let k = 1; k < nx; k++) slab(b, F.f, s - iw / 2 + iw * k / nx, y + 0.14, 0.045, ih, 0.035, c.stone, out + 0.04);
-  for (let k = 1; k < ny; k++) slab(b, F.f, s, y + 0.14 + ih * k / ny, iw, 0.045, 0.045, c.stone, out + 0.04);
+  const [nx, ny] = o.bars ?? [2, 1], bar = nx * ny >= 6 ? 0.03 : 0.045;
+  for (let k = 1; k < nx; k++) slab(b, F.f, s - iw / 2 + iw * k / nx, y + 0.14, bar, ih, 0.035, c.stone, out + 0.04);
+  for (let k = 1; k < ny; k++) slab(b, F.f, s, y + 0.14 + ih * k / ny, iw, bar, 0.045, c.stone, out + 0.04);
   for (const e of [-1, 1]) poly(b, F.f, s + e * (w / 2 - 0.01), y, ([[0, 0], [foot, 0], [foot * 0.95, 0.2], [foot * 0.45, h * 0.35], [foot * 0.25, h * 0.7], [0, h * 0.85]] as [number, number][]).map(([x, v]): [number, number] => [e * x, v]), 0.14, c.stone, out - 0.16);
   if (o.beam) drawHoistBeam(b, F, s, y + h + rise * 0.55, {c: c.stone, hookC: c.dark, reach: o.beam, out: out + 0.1, hook: {}});
 }

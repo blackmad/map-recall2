@@ -66,7 +66,7 @@ export function buildPrinsengracht375411(_w: number, _d: number, b: BuildingTool
   { // ---- 381: black walls round a white wooden front of about 1900: a canted bay over two storeys, a balcony on it, a broad white point on top
     const m = 2.79, side = [1.22, 4.36];
     houses.push({k: 8, tag, at: line([-12.62, -52.88], [-12.96, -47.23]), wall: C.black,
-      wins: [at(m, 4.1, [0.15, 5.05], SASH(3, 2, {...DF, depth: 0.35})), ...cells(side, 1.15, [pair(6.2, 7.95), pair(9.35, 11.1), pair(12.4, 14.0)], SASH(2, 2, DF)), at(m, 1.5, [12.2, 14.0], SASH(2, 2, DF)),
+      wins: [at(m, 4.1, [0.15, 5.05], SASH(3, 2, {...DF, depth: 0.35})), ...cells(side, 1.15, [pair(6.2, 7.95), pair(9.35, 11.1), pair(12.4, 14.0)], SASH(2, 2, {...DF, depth: 0.13})), at(m, 1.5, [12.2, 14.0], SASH(2, 2, DF)),
         ...cells([1.35, 4.23], 1.05, [pair(15.15, 16.1)], SASH(2, 1, DF)), ...cells([2.36, 3.22], 0.75, [pair(15.0, 16.75)], SASH(1, 2, DF))].filter(w => w.y[1] < 15),
       shell: {ridge: 17.8, across: true, acrossOnFront: true, rear: 14},
       gable: {axis: m, neckHalf: 1, shoulderY: 14.45, footY: 14.4, clawTopY: 17.8, corniceY: 17.8, corniceH: 0.1, corniceHalf: 1, apexY: 18, crown: 'triangle', hoist: 17.0, step: {swept: true, coping: 0.06, steps: [[2.77, 14.5], [2.77, 16.05], [0.06, 17.85]]}},

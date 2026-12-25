@@ -54,7 +54,7 @@ export function buildHerengracht539541(_w: number, _d: number, b: BuildingTools)
       extra: (t, f) => {
         for (const v of [2.75, 7.15, 10.8]) sills(t, f, v === 2.75 ? o : c, w, [v], C.stone); for (const [a, z] of [[5.7, 0], [9.5, 1], [12.85, 1]]) for (const s of z ? c : o) slab(t, f.f, s, g.y(a), w + 0.1, 0.1, 0.09, C.stone, 0);
         for (const [a, z] of [[0, 3.35], [4.95, 10.85], [12.45, L]]) { longBand(t, f, a, z, y[2], T - 0.14, 0.1, C.stone); longBand(t, f, a, z, T - 0.14, T, 0.26, C.stone); } for (const [s0, s1] of [[0.95, 2.35], [6.2, 9.7], [13.1, 14.6]]) for (let s = s0; s <= s1; s += 0.24) slab(t, f.f, s, y[2] + 0.14, 0.12, T - y[2] - 0.36, 0.06, C.stone, 0.1);
-        for (const s of [4.15, 11.65]) lidDormer(t, f, s, y[2] + 0.12, 1.5, 2.35, {stone: C.stone, fill: C.glass, dark: C.dark}, {back: 2.4, rise: 0.5, foot: 0.55, bars: [4, 5], beam: 0.8}); for (const s of [2.75, 5.55, 10.25, 13.05]) urn(t, f.f, s, T, 0.42, C.stone, 0);
+        for (const s of [4.15, 11.65]) lidDormer(t, f, s, y[2] + 0.12, 1.5, 2.35, {stone: C.stone, fill: C.glass, dark: C.dark}, {out: -0.1, back: 2.4, rise: 0.5, foot: 0.55, bars: [4, 5], beam: 0.8}); for (const s of [2.75, 5.55, 10.25, 13.05]) urn(t, f.f, s, T, 0.42, C.stone, 0);
         slab(t, f.f, c[D], 5.05, 1.6, 0.3, 0.12, C.stone, 0); slab(t, f.f, c[D] + 1.35, 5.2, 0.3, 0.65, 0.3, C.iron, 0.2); longBand(t, f, 0, 7.9, P, P + 0.1, 0.1, C.trim); longBand(t, f, 9.95, L, P, P + 0.1, 0.1, C.trim);
         stoop(t, f.f, {t0: 7.95, t1: 9.9, top: 2.4, depth: 1.2, flights: [{t: 9.9, dir: 1, n: 8}], stone: C.trim, rail: C.iron});
       }});
