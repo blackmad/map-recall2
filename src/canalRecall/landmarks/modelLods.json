@@ -20346,5 +20346,44 @@
    "bytes": 29484,
    "triangles": 1456
   }
+ },
+ "hogeweg-61": {
+  "sourceHash": "5d6503b126c6a049",
+  "buildVersion": 3,
+  "bytes": 96580,
+  "triangles": 5172,
+  "far": true,
+  "lod2": {
+   "sourceHash": "5d6503b126c6a049",
+   "buildVersion": 6,
+   "bytes": 30712,
+   "triangles": 1493
+  }
+ },
+ "lastageweg-50": {
+  "sourceHash": "da033f376d9347de",
+  "buildVersion": 3,
+  "bytes": 117800,
+  "triangles": 6961,
+  "far": true,
+  "lod2": {
+   "sourceHash": "da033f376d9347de",
+   "buildVersion": 6,
+   "bytes": 25068,
+   "triangles": 1167
+  }
+ },
+ "cornelis-krusemanstraat-10": {
+  "sourceHash": "8b93d9ea95b8c10f",
+  "buildVersion": 3,
+  "bytes": 80692,
+  "triangles": 4105,
+  "far": true,
+  "lod2": {
+   "sourceHash": "8b93d9ea95b8c10f",
+   "buildVersion": 6,
+   "bytes": 15832,
+   "triangles": 561
+  }
  }
 }

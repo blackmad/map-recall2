@@ -9,10 +9,10 @@
  },
  "surveyedSource": "BAG pand 0363100012102419 (CC0, built 1922) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022, 2023 and 2024 (CC BY 4.0)",
  "materialOverrides": {
-  "brick": "#83725a",
+  "brick": "#7f725f",
   "greyBrick": "#55504a",
   "white": "#ebe8de",
-  "stone": "#c9c0ab",
+  "stone": "#d6d0c2",
   "bronze": "#6b3f25",
   "red": "#cf6a3c",
   "copper": "#7f8482",

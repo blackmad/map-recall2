@@ -1,5 +1,5 @@
 {
-  "toolchain": "27589367826314a268f294e8c09d9ede17ea7d5602ef6ccf81790756e4f69bec",
+  "toolchain": "65dc17df5a41dec4004777a41ae2bdddc51604bd7f13e9e85dea6740a7ba4618",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -249,6 +249,7 @@
     "cooperatiehof-noord": "b0066160021206f4922839ce02662af37acfd61ebd8f02f63aa5363870ddd6ed",
     "cooperatiehof-oost": "5b1d61732d41d3d8a5263e6ce8e173057bdbea527bac9267acef357860037e79",
     "cooperatiehof-west": "709711817677dc5061823929322ae931119e4aee1d79773a16cd39528735f044",
+    "cornelis-krusemanstraat-10": "bba0108459b46269f987a62c32e95129cf1fbbb34367b0fdb6c6c08c66f5cdca",
     "coymanshuis": "70414cc8e2a3a24927aec75f6fe913127cf57950bf612e1c9d5be8e41d4a63ec",
     "crea": "64d3251f737fd5439c792ae9bf636f0521d23fe12248b60b718a639e919cb764",
     "cristofori": "224c6085bd7d2d49fcd67cdd2816867eb8df2d5372b54461b6a730b7b80c8a41",
@@ -542,6 +543,7 @@
     "hirschgebouw": "cd11060b805b71149e2db84d03e41b45cd337f7a062820dd8dd51f73a5c799ef",
     "hnk-sloterdijk": "0453a27219b164fb93a79d720381699d6ccdce0ee021bf12b30bbc2b8d70e19c",
     "hofkerk": "bac8f6ca8283bec38843506cac148e36e11ae58c6d1865e7eb3a2969dc7e9156",
+    "hogeweg-61": "b0e3b2984d68b2150bdc93c5656eebf284266a05144490b61cd140359aef4d48",
     "holland-casino-amsterdam": "c5058885cf93792750e0eea49aa20daad5d3b31272e7a6265c03900c25c31ae0",
     "hollandsche-manege": "7d76bfe14937af8c4d68ab6b871b17eaf0544569dd2168039fed66b15d7d41ed",
     "hollandsche-schouwburg": "64941fb2126bf4d086c0bfdd3ec4c17ae9bc9f620a1e9ab6989d124fc200da4e",
@@ -732,6 +734,7 @@
     "lab111": "320f1c7bba0464c78d2f5cada4596ae838e8bbd34eaa995f276d84fa0b684824",
     "lammers-amsteldijk-noord": "ce5675f3a805a1bd18debbf8dbfd853e844925aac3f310579d529fe0a2fbda9b",
     "lammers-amsteldijk-zuid": "12e32dc155543b6148d7a89634afd4b665406e2bd7ce6621ddfa6ea3015e2583",
+    "lastageweg-50": "5bb091fc3673bb62d9d7ce3a59d211895ff55c751e05401dc5ece48e811a9696",
     "leidsestraat-1": "8f061ec2129101867f99f0d6e9e94d741c904f3943f6444adc4eb9034d400e8b",
     "leidsestraat-40": "4697e25a35295e9c7154eff2a8368c4c18019ad6ea0b137c5c500105bcbaa2d2",
     "lekstraat-synagoge": "afefe925616d11c9f4a8b01789a8da5de851a2367aab3970363654f89a0aa0a0",

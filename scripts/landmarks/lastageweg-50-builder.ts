@@ -73,8 +73,9 @@
  *      3-storey wing (`v = 9.09, y = 8.92..12.08`): plain brown-grey `brick` above the lower roofs, read from
  *      `rect/canal-right-near.jpg`, `photos/canal-3.jpg`, `photos/corner.jpg` and `photos/square-1.jpg`.
  *
- * 5. North-east end wall (`v = 29.46, u = 22.09..29.32`, height `y = 12.08`): no photo — modelled as a plain brown-grey `brick`
- *    end wall with `copper` coping, mirroring the west end wall (`aerial-north-up.jpg`).
+ * 5. North-east end wall (`v = 29.46, u = 22.09..29.32`, height `y = 12.08`), read from panorama
+ *    TMX7316010203-002863_pano_0001_000006 (2022): plain brown-grey `brick` in two fields around a `concrete` middle post, with a
+ *    picture in orange and dark brick (a city gate over a walking pig) low in the northern field.
  *
  * 6. Inner garden (north) walls (`(22.09, 29.46)` around Garden Tower 2, the `y = 11.52` central inner angle and Garden Tower 1
  *    to `(0.05, 7.35)`): no photo — kept simple in the building's `concrete` post-and-band frame, `brick` foot, `white` window
@@ -101,6 +102,7 @@ const CONCRETE: Col = 'concrete';
 const BRICK: Col = 'brick';
 const WHITE: Col = 'white';
 const RED: Col = 'red';
+const OCHRE: Col = 'ochre';
 const METAL: Col = 'copper';
 const ROOF: Col = 'slate';
 const DARK: Col = 'dark';
@@ -1148,9 +1150,12 @@ function buildEndAndGardenWalls(b: BuildingTools) {
   const westEnd = new Front(b, P(0.05, 7.35), P(0.06, 0.09));
   cutSlabWall(westEnd, rect(0.20, westEnd.len - 0.20, FOOT_WALL, Y3_WALL), [], BRICK, 0.12);
 
-  // North-East End Wall (`v = 29.46, u = 29.32 -> 22.09`; no photo — plain brown-grey brick twin of west end wall)
+  // North-East End Wall (`v = 29.46, u = 29.32 -> 22.09`, panorama TMX7316010203-002863_pano_0001_000006): two plain brick fields
+  // around a middle concrete post, the northern one with a picture in coloured brick: the old city gate and Saint Anthony's pig.
   const neEnd = new Front(b, P(29.32, 29.46), P(22.09, 29.46));
   cutSlabWall(neEnd, rect(0.20, neEnd.len - 0.20, FOOT_WALL, Y3_WALL), [], BRICK, 0.12);
+  buildFrontPost(neEnd, neEnd.len / 2, 0.24, Y3_WALL, false);
+  buildBrickPicture(neEnd, 5.36);
 
   // Inner Garden Walls (PERIM_VERTICES indices 4 -> 21; no photo — simple concrete frame, brick foot & white windows)
   for (let i = 4; i < 21; i++) {
@@ -1161,6 +1166,17 @@ function buildEndAndGardenWalls(b: BuildingTools) {
     const yTopWin = isCentralLow ? 11.10 : Y_SF_HEAD;
     buildSimpleGardenSegment(b, a, e, yWall, yTopWin);
   }
+}
+
+/** The gate with its dark spires and the walking pig, in brick 5.5 cm proud of the end wall. */
+function buildBrickPicture(f: Front, tc: number) {
+  const put = (c: Col, ...pts: P2[]) => f.prism(pts.map(([t, y]) => [tc + t, y] as P2), -0.01, 0.055, c);
+  put(OCHRE, [-1.05, 3.75], [-0.28, 3.75], [-0.28, 4.45], [0, 4.72], [0, 5.0], [-1.05, 5.0]);
+  put(OCHRE, [0.28, 3.75], [1.05, 3.75], [1.05, 5.0], [0, 5.0], [0, 4.72], [0.28, 4.45]);
+  put(DARK, [-0.6, 5.0], [0.6, 5.0], [0.18, 6.05], [0, 6.75], [-0.18, 6.05]);
+  for (const t of [-0.92, 0.92]) put(DARK, [t - 0.13, 5.0], [t + 0.13, 5.0], [t + 0.1, 5.5], [t, 6.1], [t - 0.1, 5.5]);
+  put(OCHRE, [-1.0, 2.35], [-0.72, 2.2], [0.72, 2.2], [0.86, 2.62], [0.6, 2.8], [-0.55, 2.8], [-0.78, 2.68]);
+  for (const t of [-0.62, -0.38, 0.42, 0.62]) put(OCHRE, [t - 0.07, 1.86], [t + 0.07, 1.86], [t + 0.09, 2.2], [t - 0.09, 2.2]);
 }
 
 function buildSimpleGardenSegment(
