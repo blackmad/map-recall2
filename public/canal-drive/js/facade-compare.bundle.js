@@ -1298,7 +1298,7 @@
     const Rl = RIBBON_LOOK, wh = ERKER_LOOK.white, z0 = -kit.storeyM, za = z0 + Rl.footM, zb = za + Rl.heightM;
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const hint = [e, 0, 0];
-    const endOf = (side) => kit.sides?.[side] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side] ? 0 : Rl.endM;
+    const endOf = (side2) => kit.sides?.[side2] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side2] ? 0 : Rl.endM;
     const cL = -W3 / 2 + endOf("left"), cR = W3 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
     const q2 = (c0, c1, z0q, z1q, o, part, hex) => s2.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s2.wallUv(c0, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z1q) : [0, 0], part === "plate" ? s2.wallUv(c0, z1q) : [0, 0], part, hint, hex);
     q2(-W3 / 2, W3 / 2, z0 + 0.05, -0.02, 0.09, "plate");
@@ -1420,10 +1420,10 @@
     if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s2, prof, f7, e, shape === "clock" ? 0.22 : 0.16, trimHex);
     if (shape === "neck") speklagen(s2, prof, f7, e, top, trimHex, [0.45]);
     if (shape === "raisedNeck") {
-      for (const side of [-1, 1]) {
-        const arc = g3.claws?.[side < 0 ? 0 : 1];
+      for (const side2 of [-1, 1]) {
+        const arc = g3.claws?.[side2 < 0 ? 0 : 1];
         if (!arc || arc.length < 2) continue;
-        const cx2 = side * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
+        const cx2 = side2 * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
         fanDecal(s2, f7, e, [cx2, cy], arc, trimHex);
       }
       crown(s2, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
@@ -1463,10 +1463,141 @@
     const u0 = Math.min(f7, f7 + e * depth), u1 = Math.max(f7, f7 + e * depth);
     s2.box(u0, u1, -W3 / 2 - over, W3 / 2 + over, top - h, top + 0.05, "trim", trimHex);
     rectDecal(s2, f7, e, -W3 / 2, W3 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side of [-1, 1]) rectDecal(s2, f7, e, side < 0 ? -W3 / 2 : W3 / 2 - 0.3, side < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
+    for (const side2 of [-1, 1]) rectDecal(s2, f7, e, side2 < 0 ? -W3 / 2 : W3 / 2 - 0.3, side2 < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
   }
   function vergeBoards(s2, f7, e, edges, hex, bw = 0.22) {
     for (const [a, b] of edges) outlineBand(s2, [a, b], f7, e, bw, hex);
+  }
+
+  // src/canalRecall/gableCarving.ts
+  function relief(s2, f7, e, rim, d, hex, from = 0, star = false) {
+    const u0 = f7 + e * from, u1 = f7 + e * (from + d), n = rim.length;
+    const mx = rim.reduce((t, p) => t + p[0], 0) / n, my = rim.reduce((t, p) => t + p[1], 0) / n;
+    const face = (a, b, c2) => s2.tri([u1, ...a], [u1, ...b], [u1, ...c2], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
+    for (let i = 0; i < n; i++) {
+      const p = rim[i], q2 = rim[(i + 1) % n];
+      if (star) face([mx, my], p, q2);
+      else if (i && i + 1 < n) face(rim[0], p, q2);
+      side(s2, u0, u1, p, q2, [(p[0] + q2[0]) / 2 - mx, (p[1] + q2[1]) / 2 - my], hex);
+    }
+  }
+  function side(s2, u0, u1, a, b, out, hex) {
+    const P2 = (u, p) => [u, p[0], p[1]];
+    s2.quad(P2(u0, a), P2(u1, a), P2(u1, b), P2(u0, b), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, out[0], out[1]], hex);
+  }
+  function boss(s2, f7, e, cx2, cy, r, hex) {
+    const rim = ngon(cx2, cy, r, 6, 0.1);
+    for (let i = 0; i < 6; i++) {
+      const [a, b] = [rim[i], rim[(i + 1) % 6]];
+      s2.tri([f7 + e * 0.08, cx2, cy], [f7, ...a], [f7, ...b], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
+    }
+  }
+  function band(s2, f7, e, upper, lower, d, hex, topped = false) {
+    const u1 = f7 + e * d;
+    for (let i = 0; i + 1 < upper.length; i++) {
+      const [a, b, c2, g3] = [upper[i], upper[i + 1], lower[i + 1], lower[i]];
+      s2.quad([u1, ...a], [u1, ...b], [u1, ...c2], [u1, ...g3], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
+      if (topped) side(s2, f7, u1, a, b, [a[0] - g3[0], a[1] - g3[1] + 1e-3], hex);
+      else side(s2, f7, u1, g3, c2, [g3[0] - a[0], g3[1] - a[1] - 1e-3], hex);
+    }
+  }
+  var ngon = (cx2, cy, r, n, turn = 0) => Array.from({ length: n }, (_, i) => {
+    const a = turn + 2 * Math.PI * i / n;
+    return [cx2 + r * Math.cos(a), cy + r * Math.sin(a)];
+  });
+  function scroll(s2, f7, e, cx2, cy, r, hex) {
+    relief(s2, f7, e, ngon(cx2, cy, r, 8, 0.3), 0.12, hex);
+    boss(s2, f7 + e * 0.12, e, cx2, cy, r * 0.5, hex);
+  }
+  function vase(s2, f7, e, cx2, y, h, hex) {
+    const w = h * 0.3;
+    relief(s2, f7, e, [[cx2 - w * 0.55, y], [cx2 + w * 0.55, y], [cx2 + w, y + h * 0.42], [cx2 + w * 0.5, y + h * 0.68], [cx2, y + h], [cx2 - w * 0.5, y + h * 0.68], [cx2 - w, y + h * 0.42]], 0.22, hex, -0.14, true);
+  }
+  function shell(s2, f7, e, cx2, y, r, hex) {
+    const rim = [[cx2 - r * 0.5, y], [cx2 + r * 0.5, y]];
+    for (let k = 0; k <= 6; k++) {
+      const a = 0.12 + (Math.PI - 0.24) * k / 6, q2 = r * (k % 2 ? 0.86 : 1);
+      rim.push([cx2 + q2 * Math.cos(a) * 0.85, y + 0.1 * r + q2 * Math.sin(a) * 1.1]);
+    }
+    relief(s2, f7, e, rim, 0.2, hex, -0.08, true);
+  }
+  function cap(s2, f7, e, half, y, hex) {
+    const u0 = f7 - e * 0.3, u1 = f7 + e * 0.2, w = half + 0.13, rise = Math.min(0.6, half * 0.5);
+    s2.box(Math.min(u0, u1), Math.max(u0, u1), -w, w, y - 0.09, y + 0.09, "trim", hex, ["top"]);
+    const arch3 = Array.from({ length: 6 }, (_, i) => {
+      const a = Math.PI - Math.PI * i / 5;
+      return [w * 0.94 * Math.cos(a), y + 0.09 + rise * Math.sin(a)];
+    });
+    relief(s2, f7, e, arch3, 0.24, hex, -0.16);
+    return y + 0.09 + rise;
+  }
+  function halfAt(prof, y) {
+    let w = 0;
+    for (let i = 0; i + 1 < prof.length; i++) {
+      const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
+      if (Math.min(y0, y1) > y || Math.max(y0, y1) < y || Math.abs(y1 - y0) < 1e-9) continue;
+      w = Math.max(w, Math.abs(x0 + (y - y0) / (y1 - y0) * (x1 - x0)));
+    }
+    return w;
+  }
+  function atticLight(s2, f7, e, prof, top, hex, dark) {
+    const w = 0.42, h = Math.min(1.25, top * 0.36), y0 = Math.max(0.35, top * 0.2);
+    if (h < 0.8 || halfAt(prof, y0 + h + 0.15) < w + 0.3) return;
+    const flat = (v0, v1, z0, z1, colour, off) => {
+      const u = f7 + e * off;
+      s2.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], colour);
+    };
+    flat(-w - 0.09, w + 0.09, y0 - 0.09, y0 + h + 0.09, hex, 0.03);
+    flat(-w, w, y0, y0 + h, dark, 0.045);
+    flat(-0.02, 0.02, y0, y0 + h, hex, 0.06);
+    flat(-w, w, y0 + h * 0.58, y0 + h * 0.58 + 0.04, hex, 0.062);
+  }
+  function crestFront(s2, g3, half, y) {
+    const { f: f7, e, hex } = g3, w = half * 0.8, h = Math.min(2.4, half * 0.78), u = 0.16;
+    const line = [[1, 0.1], [0.92, 0.3], [0.74, 0.34], [0.6, 0.48], [0.5, 0.7], [0.36, 0.76], [0.22, 0.93], [0, 1]].map(([x, t]) => [-x * w, y + t * h]);
+    const upper = [...line, ...line.slice(0, -1).reverse().map(([x, t]) => [-x, t])];
+    band(s2, f7, e, upper, upper.map(([x]) => [x, y]), u, hex, true);
+    for (let i = 0; i + 1 < upper.length; i++) s2.quad([f7, ...upper[i]], [f7, ...upper[i + 1]], [f7, upper[i + 1][0], y], [f7, upper[i][0], y], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
+    for (const k of [-1, 1]) {
+      scroll(s2, f7 + e * u, e, k * w * 0.8, y + h * 0.2, Math.min(0.36, w * 0.13), hex);
+      scroll(s2, f7 + e * u, e, k * w * 0.46, y + h * 0.56, Math.min(0.26, w * 0.1), hex);
+      vase(s2, f7, e, k * (half - 0.32), y, Math.min(1, h * 0.45), hex);
+    }
+    relief(s2, f7 + e * u, e, ngon(0, y + h * 0.36, h * 0.24, 10), 0.07, hex);
+    const oval3 = f7 + e * (u + 0.085), rim = ngon(0, y + h * 0.36, h * 0.17, 10);
+    for (let i = 1; i < 9; i++) s2.tri([oval3, ...rim[0]], [oval3, ...rim[i]], [oval3, ...rim[i + 1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], g3.dark ?? "#2c3338");
+    shell(s2, f7 + e * 0.08, e, 0, y + h * 0.96, Math.min(0.5, w * 0.18), hex);
+  }
+  function carveGable(s2, g3) {
+    const { shape, prof, f: f7, e, hex, kind } = g3;
+    const top = Math.max(...prof.map((p) => p[1])), half = Math.max(...prof.map((p) => Math.abs(p[0])));
+    if (half < 1.6 || top < 1.2) return;
+    if (shape === "cornice") {
+      if (kind === "crest") crestFront(s2, g3, half, top + 0.05);
+      return;
+    }
+    if (shape !== "neck" && shape !== "bell" && shape !== "raisedNeck") return;
+    const rich = kind === "rich", dark = g3.dark ?? "#2c3338";
+    if (shape !== "raisedNeck") {
+      const left = prof.filter((p) => p[0] < 0), neck = shape === "neck" ? left.length - 1 : left.findIndex((p) => p[1] > top * 0.72);
+      const upper = left.slice(1, neck < 2 ? 3 : neck), n = upper.length;
+      if (n >= 2) for (const k of [-1, 1]) {
+        const up = upper.map(([x, y]) => [k * -x, y]);
+        band(s2, f7, e, up, up.map(([x, y], i) => {
+          const t = i / (n - 1), d = 0.5 - 0.28 * t;
+          return [x - k * 0.12 * t, Math.max(0.02, y - d)];
+        }), 0.08, hex);
+      }
+      const r = Math.min(0.42, half * 0.15);
+      for (const k of [-1, 1]) {
+        scroll(s2, f7, e, k * (half - r - 0.05), r + 0.03, r, hex);
+        if (rich) vase(s2, f7, e, k * (half - r - 0.02), 2 * r - 0.02, Math.min(0.8, r * 2), hex);
+      }
+      const w = shape === "neck" ? half * 0.42 : Math.max(0.5, halfAt(prof, top - 0.35));
+      const capTop = cap(s2, f7, e, w, top - (shape === "neck" ? 0 : 0.35), hex);
+      if (rich) shell(s2, f7, e, 0, capTop - 0.05, Math.min(0.55, w * 0.55), hex);
+    } else if (rich) shell(s2, f7, e, 0, top - 0.12, Math.min(0.5, half * 0.2), hex);
+    atticLight(s2, f7, e, prof, top, hex, dark);
   }
 
   // src/canalRecall/terraceRows.ts
@@ -1502,9 +1633,9 @@
     positive(widthM, eavesM);
     finite(topM, neckWidthM, shoulderM, steps);
     if (topM < eavesM || neckWidthM < 0 || neckWidthM > widthM || shoulderM < eavesM || shoulderM > topM) throw new Error("Invalid crown profile dimensions");
-    const crest = options.crestWidthM ?? neckWidthM, cap = options.cap ?? "flat", rise = options.capRiseM ?? 0;
+    const crest = options.crestWidthM ?? neckWidthM, cap2 = options.cap ?? "flat", rise = options.capRiseM ?? 0;
     finite(crest, rise, options.shoulderCurve ?? 1);
-    if (crest < 0 || crest > neckWidthM || rise < 0 || rise > topM - shoulderM + EPS || !["flat", "rounded", "pediment", "segmental"].includes(cap) || cap === "flat" && rise !== 0 || cap !== "flat" && (crest === 0 || rise === 0) || options.shoulderCurve !== void 0 && (options.shoulderCurve < 0.25 || options.shoulderCurve > 8) || options.shoulder !== void 0 && !["concave", "ogee", "straight", "convex"].includes(options.shoulder)) throw new Error("Invalid crown cap or shoulder dimensions");
+    if (crest < 0 || crest > neckWidthM || rise < 0 || rise > topM - shoulderM + EPS || !["flat", "rounded", "pediment", "segmental"].includes(cap2) || cap2 === "flat" && rise !== 0 || cap2 !== "flat" && (crest === 0 || rise === 0) || options.shoulderCurve !== void 0 && (options.shoulderCurve < 0.25 || options.shoulderCurve > 8) || options.shoulder !== void 0 && !["concave", "ogee", "straight", "convex"].includes(options.shoulder)) throw new Error("Invalid crown cap or shoulder dimensions");
     if (Object.keys(options).length && !["klok", "hals", "lijst"].includes(type)) throw new Error("Cap controls require a clock, neck or list crown");
     const mid = widthM / 2, left = (widthM - neckWidthM) / 2, right = widthM - left;
     if (type === "lijst" && !Object.keys(options).length) return [[0, eavesM], [widthM, eavesM]];
@@ -1527,12 +1658,12 @@
     }
     const capBase = topM - rise, capLeft = mid - crest / 2, capRight = mid + crest / 2;
     const capPoints = [[left, capBase], [capLeft, capBase]];
-    if (cap === "rounded") for (let i = 1; i <= 12; i++) {
+    if (cap2 === "rounded") for (let i = 1; i <= 12; i++) {
       const angle = Math.PI * (1 - i / 12);
       capPoints.push([mid + crest / 2 * Math.cos(angle), capBase + rise * Math.sin(angle)]);
     }
-    else if (cap === "pediment") capPoints.push([mid, topM], [capRight, capBase]);
-    else if (cap === "segmental") {
+    else if (cap2 === "pediment") capPoints.push([mid, topM], [capRight, capBase]);
+    else if (cap2 === "segmental") {
       const half = crest / 2, radius = (half * half + rise * rise) / (2 * rise), centreY = topM - radius, sweep = Math.asin(Math.min(1, half / radius));
       for (let i = 1; i < 12; i++) {
         const a = -sweep + 2 * sweep * i / 12;
@@ -1678,8 +1809,8 @@
   var ROW_GABLE_SHAPES = [...ROW_CROWN_SHAPES, "spout"];
   var CHIMNEY_HEX = "#6a4034";
   var CHIMNEY_CAP_HEX = "#d9d3c7";
-  function chimneyStack(s2, ch, f7, e, T, cap) {
-    const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
+  function chimneyStack(s2, ch, f7, e, T, cap2) {
+    const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap2 - 0.4), z1 = ch.topM;
     const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
       s2.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
@@ -1719,9 +1850,9 @@
     const neck = clamp3((c2.neckW ?? (belt ? 2 * foot * (c2.shape === "bell" ? 0.46 : 0.5) : defaultNeck)) / 2, 0.45, foot * 0.8);
     const kitCap = c2.shape === "neck" || c2.shape === "bell" ? capRiseOf({ gable: c2.shape, ...c2.cap ? { crownCap: c2.cap } : {} }, T, 2 * foot) : 0;
     const B2 = BELT_GABLE;
-    const cap = belt ? c2.shape === "bell" ? clamp3(T * B2.bellCap[0], 0.3, B2.bellCap[1]) : clamp3(T * B2.neckCap[0], 0.3, B2.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
+    const cap2 = belt ? c2.shape === "bell" ? clamp3(T * B2.bellCap[0], 0.3, B2.bellCap[1]) : clamp3(T * B2.neckCap[0], 0.3, B2.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
     const steps = c2.shape === "step" ? c2.steps && c2.steps >= 1 ? clamp3(Math.round(c2.steps), 1, 8) : c2.dress === "belt" ? clamp3(Math.round(T / B2.tread), B2.steps[0], B2.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
-    return { half, T, foot, neck, cap, steps };
+    return { half, T, foot, neck, cap: cap2, steps };
   }
   var KIT_Z = 10;
   function rowCrownProfile(c2, W3, R) {
@@ -1843,9 +1974,9 @@
         if (Math.abs(outer[0] - x) < 1e-6 && outer[1] < y - 0.05) at.push([x < 0 ? x + F.w / 2 : x - F.w / 2, y]);
       }
     } else for (const sg of [-1, 1]) {
-      const side = prof.filter(([x]) => sg * x >= neck + F.capW && sg * x <= foot + 1e-6);
-      if (!side.length) continue;
-      const top = side.reduce((a, b) => b[1] > a[1] ? b : a);
+      const side2 = prof.filter(([x]) => sg * x >= neck + F.capW && sg * x <= foot + 1e-6);
+      if (!side2.length) continue;
+      const top = side2.reduce((a, b) => b[1] > a[1] ? b : a);
       at.push([top[0] + sg * F.w / 2, top[1]]);
     }
     for (const [x, y] of at) {
@@ -2170,10 +2301,10 @@
     else edgeBand(s2, prof, f7, e, c2.shape === "point" ? 0.2 : 0.15, foot, trimHex);
     if (c2.shape === "neck" && !stone) {
       const tN = T - d.cap;
-      for (const side of [-1, 1]) {
-        const claw = prof.filter(([x, y]) => side * x >= neck - 1e-6 && side * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
+      for (const side2 of [-1, 1]) {
+        const claw = prof.filter(([x, y]) => side2 * x >= neck - 1e-6 && side2 * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
         if (claw.length >= 2) edgeBand(s2, claw, f7, e, 0.3, foot, trimHex);
-        const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx2 = side * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
+        const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx2 = side2 * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
         for (let i = 0; i <= 10; i++) {
           const a = i / 10 * Math.PI * 2;
           rim.push([cx2 + r * Math.cos(a), cy + r * Math.sin(a)]);
@@ -2191,7 +2322,7 @@
       if (capRim.length >= 3) fan(s2, f7, e, [0, tN], capRim, trimHex);
       else rect(s2, f7, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
     }
-    if (c2.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s2, f7, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
+    if (c2.shape === "bell" && !stone) for (const side2 of [-1, 1]) rect(s2, f7, e, side2 < 0 ? -foot : foot - 0.4, side2 < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
     if (c2.finials) finials(s2, c2, prof, f7, e, foot, neck, trimHex);
     if (c2.chimney && c2.chimney.topM > T + 0.2) chimneyStack(s2, c2.chimney, f7, e, T, d.cap);
     if (c2.lights?.length) {
@@ -2589,7 +2720,7 @@
   }
   function chimney(s2, plan, L, W3, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
-    const side = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W3 * 0.25;
+    const side2 = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side2 * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W3 * 0.25;
     const cw = 0.42, top = R + 1.15 + hash01(`${plan.seed}:chimh`) * 0.5;
     const c2 = [[cu - cw, cv - cw], [cu + cw, cv - cw], [cu + cw, cv + cw], [cu - cw, cv + cw]];
     const base = Math.max(-0.3, Math.min(...c2.map(([u, v]) => surf(u, v))) - 0.4), st = s2.dims.storeyM;
@@ -2821,6 +2952,7 @@
       }
       const prof = gableProfile(plan.gable, W3, R);
       gableSlab(s2, prof, e, L, accents && plan.gable !== "plain" ? "trim" : "plate", trim);
+      if (accents && plan.carving) carveGable(s2, { shape: plan.gable, prof, f: f7, e, hex: trim, kind: plan.carving });
       if (accents) gableAccents(s2, { shape: plan.gable, prof, f: f7, e, W: W3, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W3, R) : void 0, crownBase: crownBaseOf(plan.gable, W3, R) });
     }
     if (plan.dormers) {
@@ -2874,10 +3006,10 @@
     return signedArea2(pts) < 0 ? pts.reverse() : pts;
   }
   function clipHalf(pts, p, dir) {
-    const side = (q2) => (q2[0] - p[0]) * dir[0] + (q2[1] - p[1]) * dir[1];
+    const side2 = (q2) => (q2[0] - p[0]) * dir[0] + (q2[1] - p[1]) * dir[1];
     const out = [];
     for (let i = 0; i < pts.length; i++) {
-      const a = pts[i], b = pts[(i + 1) % pts.length], sa = side(a), sb = side(b);
+      const a = pts[i], b = pts[(i + 1) % pts.length], sa = side2(a), sb = side2(b);
       if (sa >= 0) out.push(a);
       if (sa >= 0 !== sb >= 0) {
         const t = sa / (sa - sb);
@@ -2965,9 +3097,9 @@
     const zLow = (p) => form.tiltBottom ? form.z0 + zAt(p) - form.z1 : form.z0;
     let run = 0;
     for (let i = 0; i < pts.length; i++) {
-      const a = pts[i], b = pts[(i + 1) % pts.length], side = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const u0 = run / 5, u1 = (run + side) / 5;
-      run += side;
+      const a = pts[i], b = pts[(i + 1) % pts.length], side2 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const u0 = run / 5, u1 = (run + side2) / 5;
+      run += side2;
       const za = zAt(a), zb = zAt(b);
       const hint = [b[1] - a[1], -(b[0] - a[0]), 0];
       if (!(hint[0] || hint[1])) continue;
@@ -5957,9 +6089,9 @@
     let run = 0;
     for (let k = 0; k < n; k++) {
       const b0 = bottom[k], b1 = bottom[(k + 1) % n];
-      const side = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]);
-      const u0 = run / 5, u1 = (run + side) / 5;
-      run += side;
+      const side2 = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]);
+      const u0 = run / 5, u1 = (run + side2) / 5;
+      run += side2;
       const midA = ang + off + (k + 0.5) * 2 * Math.PI / n, hint = [Math.cos(midA), Math.sin(midA), 0.2];
       if (top) {
         const t0 = top[k], t1 = top[(k + 1) % n];
@@ -5998,9 +6130,9 @@
     const tops = pts.map((p) => [p[0], p[1], zAt(p)]), feet = pts.map((p) => [p[0], p[1], z0]);
     let run = 0;
     for (let k = 0; k < 4; k++) {
-      const k1 = (k + 1) % 4, side = Math.hypot(pts[k1][0] - pts[k][0], pts[k1][1] - pts[k][1]);
-      const u0 = run / 5, u1 = (run + side) / 5;
-      run += side;
+      const k1 = (k + 1) % 4, side2 = Math.hypot(pts[k1][0] - pts[k][0], pts[k1][1] - pts[k][1]);
+      const u0 = run / 5, u1 = (run + side2) / 5;
+      run += side2;
       const mx = (pts[k][0] + pts[k1][0]) / 2 - cx2, my = (pts[k][1] + pts[k1][1]) / 2 - cy, hint = [mx, my, 0];
       sink.tri(feet[k], feet[k1], tops[k1], [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, tops[k1][2] / 3.1], layer, hex, hint);
       sink.tri(feet[k], tops[k1], tops[k], [u0, z0 / 3.1], [u1, tops[k1][2] / 3.1], [u0, tops[k][2] / 3.1], layer, hex, hint);
@@ -6044,10 +6176,10 @@
       for (let k = 0; k < 4; k++) {
         const k1 = (k + 1) % 4, mx = (lower[k][0] + lower[k1][0]) / 2 - cx2, my = (lower[k][1] + lower[k1][1]) / 2 - cy;
         const hint = [mx, my, Math.hypot(mx, my) * 0.3];
-        const side = Math.hypot(lower[k1][0] - lower[k][0], lower[k1][1] - lower[k][1]);
+        const side2 = Math.hypot(lower[k1][0] - lower[k][0], lower[k1][1] - lower[k][1]);
         const v0 = (s2 - 1) * 1.6, v1 = s2 * 1.6;
-        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side / 5, v0], [side / 5, v1], "slope", hex, hint);
-        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side / 5, v1], [0, v1], "slope", hex, hint);
+        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side2 / 5, v0], [side2 / 5, v1], "slope", hex, hint);
+        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side2 / 5, v1], [0, v1], "slope", hex, hint);
       }
       lower = upper;
     }
@@ -6166,8 +6298,8 @@
         horizontal(c2.rowM ?? CLADDING_ROW_M.panels, line, w);
         break;
       case "curtain": {
-        const row = c2.rowM ?? CLADDING_ROW_M.curtain, band = Math.max(w, c2.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
-        for (let z = z0 + row; z < z1 - band / 2 - w; z += row) bands.push([z - band / 2, z + band / 2, c2.spandrelHex ?? line]);
+        const row = c2.rowM ?? CLADDING_ROW_M.curtain, band2 = Math.max(w, c2.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
+        for (let z = z0 + row; z < z1 - band2 / 2 - w; z += row) bands.push([z - band2 / 2, z + band2 / 2, c2.spandrelHex ?? line]);
         bands.sort((a, b) => a[0] - b[0]);
         for (const [a, b, hex] of bands) rect4(0, e.len, a, b, OFF.frame, hex);
         const n = Math.max(1, Math.round((s1 - s0) / pitch));
@@ -6685,28 +6817,28 @@ if (vGrid > 1.5) {
   };
   var r3 = (v) => Math.round(v * 1e3) / 1e3;
   function planStoop(s2, ctx) {
-    const problems = [], sill = ctx.sillM, flight = s2.flight ?? "front", side = flight !== "front";
+    const problems = [], sill = ctx.sillM, flight = s2.flight ?? "front", side2 = flight !== "front";
     if (!(sill > 0)) return { plan: null, problems: ["stoop: the door is not raised (no basement under it)"] };
     const steps = s2.steps ?? Math.max(2, Math.round(sill / (s2.riseM ?? STOOP.riseM)));
     const rise = sill / steps;
     if (s2.riseM !== void 0 && Math.abs(steps * s2.riseM - sill) > STOOP.sillTolM) problems.push(`stoop: ${steps} x ${s2.riseM} m = ${r3(steps * s2.riseM)} m misses the door sill at ${r3(sill)} m (the landing must meet the sill)`);
     if (rise < 0.12 - 1e-9 || rise > 0.25 + 1e-9) problems.push(`stoop: ${steps} risers to a ${r3(sill)} m sill rise ${r3(rise)} m each (0.12..0.25)`);
     const tread = s2.treadM ?? STOOP.treadM;
-    const L = side ? STOOP.sideLanding : STOOP.frontLanding;
+    const L = side2 ? STOOP.sideLanding : STOOP.frontLanding;
     const depth = s2.landing?.depth ?? L.depth, lw = s2.landing?.width ?? ctx.doorWidthM + L.extra;
-    const width = s2.widthM ?? (side ? Math.min(STOOP.sideWidthM, depth) : Math.min(lw, ctx.doorWidthM + STOOP.frontExtraM));
+    const width = s2.widthM ?? (side2 ? Math.min(STOOP.sideWidthM, depth) : Math.min(lw, ctx.doorWidthM + STOOP.frontExtraM));
     const dc = ctx.doorLeftM + ctx.doorWidthM / 2, lx0 = dc - lw / 2, lx1 = dc + lw / 2;
     if (lw < ctx.doorWidthM + 0.1 - 1e-9) problems.push(`stoop.landing.width: ${r3(lw)} m is narrower than the door (${r3(ctx.doorWidthM)} m) + 0.1`);
     if (lx0 < -1e-6 || lx1 > ctx.frontWidthM + 1e-6) problems.push(`stoop.landing: ${r3(lx0)}..${r3(lx1)} m runs past the front (0..${r3(ctx.frontWidthM)} m)`);
-    if (side && width > depth + 1e-6) problems.push(`stoop.widthM: a side flight (${r3(width)} m) is wider than its landing is deep (${r3(depth)} m)`);
-    if (!side && width > lw + 1e-6) problems.push(`stoop.widthM: the front flight (${r3(width)} m) is wider than its landing (${r3(lw)} m)`);
+    if (side2 && width > depth + 1e-6) problems.push(`stoop.widthM: a side flight (${r3(width)} m) is wider than its landing is deep (${r3(depth)} m)`);
+    if (!side2 && width > lw + 1e-6) problems.push(`stoop.widthM: the front flight (${r3(width)} m) is wider than its landing (${r3(lw)} m)`);
     const run = (steps - 1) * tread;
     const left = flight === "side-left" || flight === "double", right = flight === "side-right" || flight === "double";
     if (left && lx0 - run < -1e-6) problems.push(`stoop: the left flight (${steps - 1} treads, ${r3(run)} m) runs past the front's left end`);
     if (right && lx1 + run > ctx.frontWidthM + 1e-6) problems.push(`stoop: the right flight (${steps - 1} treads, ${r3(run)} m) runs past the front's right end`);
-    const projection = side ? Math.max(depth, width) : depth + run;
+    const projection = side2 ? Math.max(depth, width) : depth + run;
     const zone = s2.zone ?? ctx.zoneM;
-    if (zone !== void 0 && projection > zone + 0.01) problems.push(`stoop: projects ${r3(projection)} m, past the ${r3(zone)} m stoep zone${side ? "" : " (a side flight projects only its landing)"}`);
+    if (zone !== void 0 && projection > zone + 0.01) problems.push(`stoop: projects ${r3(projection)} m, past the ${r3(zone)} m stoep zone${side2 ? "" : " (a side flight projects only its landing)"}`);
     const under = s2.under ?? "closed";
     if (under === "door" && sill < STOOP.underDoor.minSillM) problems.push(`stoop.under: a door under a ${r3(sill)} m landing (needs ${STOOP.underDoor.minSillM} m)`);
     if (under === "window" && sill < STOOP.underWindow.minSillM) problems.push(`stoop.under: a window under a ${r3(sill)} m landing (needs ${STOOP.underWindow.minSillM} m)`);
@@ -6724,7 +6856,7 @@ if (vGrid > 1.5) {
     const fx0 = dc - width / 2, fx1 = dc + width / 2;
     for (let k = 1; k < steps; k++) {
       const y1 = k * rise, far = steps - k, near = steps - 1 - k;
-      if (!side) boxes.push({ x0: fx0, x1: fx1, y0: 0, y1, z0: depth + near * tread, z1: depth + far * tread, part: "body" });
+      if (!side2) boxes.push({ x0: fx0, x1: fx1, y0: 0, y1, z0: depth + near * tread, z1: depth + far * tread, part: "body" });
       if (left) boxes.push({ x0: lx0 - far * tread, x1: lx0 - near * tread, y0: 0, y1, z0: 0, z1: width, part: "body" });
       if (right) boxes.push({ x0: lx1 + near * tread, x1: lx1 + far * tread, y0: 0, y1, z0: 0, z1: width, part: "body" });
     }
@@ -6733,7 +6865,7 @@ if (vGrid > 1.5) {
       const level = (along2, a, c2, at) => {
         if (c2 - a > 0.15) rails.push({ kind: "level", run: { along: along2, a, c: c2, at }, y: sill });
       };
-      if (!side) {
+      if (!side2) {
         for (const x of [fx0 + i, fx1 - i]) rails.push({ kind: "flight", foot0: [x, rise, depth + run - 0.05], foot1: [x, sill, depth], newel: true });
         level("z", 0.02, depth, lx0 + i);
         level("z", 0.02, depth, lx1 - i);
@@ -6749,7 +6881,7 @@ if (vGrid > 1.5) {
         if (!right) level("z", 0.02, depth, lx1 - i);
       }
     }
-    const x0 = Math.min(lx0, left ? lx0 - run : lx0, side ? lx0 : fx0), x1 = Math.max(lx1, right ? lx1 + run : lx1, side ? lx1 : fx1);
+    const x0 = Math.min(lx0, left ? lx0 - run : lx0, side2 ? lx0 : fx0), x1 = Math.max(lx1, right ? lx1 + run : lx1, side2 ? lx1 : fx1);
     return { plan: {
       flight,
       steps,
@@ -7476,8 +7608,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     }
     /** A flat strip of width `w` from `a` to `b` lying in the plane whose normal is `n` (a tube seen from its side). */
     strip(a, b, w, hex, n) {
-      const side = unit(cross4(n, sub5(b, a))), h = w / 2;
-      const off = (p, s2) => [p[0] + side[0] * h * s2, p[1] + side[1] * h * s2, p[2] + side[2] * h * s2];
+      const side2 = unit(cross4(n, sub5(b, a))), h = w / 2;
+      const off = (p, s2) => [p[0] + side2[0] * h * s2, p[1] + side2[1] * h * s2, p[2] + side2[2] * h * s2];
       this.quad(off(a, -1), off(b, -1), off(b, 1), off(a, 1), hex, n);
     }
     /** A ring (tyre) of `sides` strips round (cx, cz) in the x-z plane at y, facing +y: 2 x sides tris. */
@@ -13716,10 +13848,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   });
   function bayVariantOpenings(v, look = "photo") {
     if (v.family === "ribbon" || v.family === "curtain") {
-      const curtain = v.family === "curtain", band = RIBBON_GROUND[curtain ? "curtain" : "ribbon"], d = RIBBON_GROUND.door;
+      const curtain = v.family === "curtain", band2 = RIBBON_GROUND[curtain ? "curtain" : "ribbon"], d = RIBBON_GROUND.door;
       return {
         upper: { axes: [0.5], width: 0.9, sill: curtain ? 16 / STOREY_H : 100 / STOREY_H, head: curtain ? 302 / STOREY_H : 240 / STOREY_H },
-        ground: { axes: [0.5], width: 0.9, sill: (GROUND_H - band.y - band.height) / GROUND_H, head: (GROUND_H - band.y) / GROUND_H },
+        ground: { axes: [0.5], width: 0.9, sill: (GROUND_H - band2.y - band2.height) / GROUND_H, head: (GROUND_H - band2.y) / GROUND_H },
         doorWindow: null,
         door: { axis: (d.x + d.width / 2) / BAY_W, width: d.width / BAY_W, bottom: d.bottom / GROUND_H, top: (d.bottom + d.height) / GROUND_H, fanlight: d.fanlight },
         ribbon: true
@@ -14387,14 +14519,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (!d || c2.shopfront || !c2.recipe || c2.recipe.family !== "masonry" || c2.recipe.windowHead === "segmental") return;
     const pale = c2.recipe.frameHex ?? WHITE;
     const l = d.x - d.hw, right = d.x + d.hw, top = d.z1 + 0.025;
-    const cap = Math.min(c2.base + c2.layout.groundM - 0.04, top + 0.1);
-    if (l < 0.12 || right > c2.f.len - 0.12 || cap <= top) return;
-    s2.strip(c2.f, l - 0.11, l - 5e-3, 0.04, d.z0, cap, pale);
-    s2.strip(c2.f, right + 5e-3, right + 0.11, 0.04, d.z0, cap, pale);
-    s2.strip(c2.f, l - 0.11, right + 0.11, 0.04, top, cap, pale);
+    const cap2 = Math.min(c2.base + c2.layout.groundM - 0.04, top + 0.1);
+    if (l < 0.12 || right > c2.f.len - 0.12 || cap2 <= top) return;
+    s2.strip(c2.f, l - 0.11, l - 5e-3, 0.04, d.z0, cap2, pale);
+    s2.strip(c2.f, right + 5e-3, right + 0.11, 0.04, d.z0, cap2, pale);
+    s2.strip(c2.f, l - 0.11, right + 0.11, 0.04, top, cap2, pale);
     s2.strip(c2.f, l - 0.12, right + 0.12, 0.06, d.z0 - 0.035, d.z0 + 0.015, pale);
-    if (c2.recipe.period === "c19" && r < (c2.recipe.trim?.arches ?? 0) * 0.7 && cap + 0.06 < c2.base + c2.layout.groundM) {
-      s2.strip(c2.f, d.x - 0.045, d.x + 0.045, 0.065, top - 0.025, cap + 0.06, pale);
+    if (c2.recipe.period === "c19" && r < (c2.recipe.trim?.arches ?? 0) * 0.7 && cap2 + 0.06 < c2.base + c2.layout.groundM) {
+      s2.strip(c2.f, d.x - 0.045, d.x + 0.045, 0.065, top - 0.025, cap2 + 0.06, pale);
     }
   }
   var ROW_DRESS = {
@@ -15643,9 +15775,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       for (const x of xs.slice(0, 6)) {
         const fit = pilasterFit(c2, x);
         if (!fit) continue;
-        const { a0, a1, cap } = fit;
+        const { a0, a1, cap: cap2 } = fit;
         s2.box(c2.f, a0, a1, 0, 0.1, z0, z1, hex, true);
-        s2.box(c2.f, a0 - cap, a1 + cap, 0, 0.16, z1, z1 + 0.18, hex, true);
+        s2.box(c2.f, a0 - cap2, a1 + cap2, 0, 0.16, z1, z1 + 0.18, hex, true);
       }
     } },
     { id: "brick-fins", styles: ["school"], p: 0.35, wide: true, street: true, build: (c2, s2) => {
@@ -15869,10 +16001,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           }
         }
       };
-      const shutterLeaf = (side, sa, sb, z0, zArch, z1, hex) => {
-        const dir = side === "L" ? -1 : 1, hinge = side === "L" ? sb : sa;
+      const shutterLeaf = (side2, sa, sb, z0, zArch, z1, hex) => {
+        const dir = side2 === "L" ? -1 : 1, hinge = side2 === "L" ? sb : sa;
         if (hinge < 0.05 || hinge > c2.f.len - 0.05) return;
-        const wLeaf = Math.min(sb - sa, (side === "L" ? hinge : c2.f.len - hinge) - 0.01);
+        const wLeaf = Math.min(sb - sa, (side2 === "L" ? hinge : c2.f.len - hinge) - 0.01);
         if (wLeaf < 0.22) return;
         const cos = Math.cos(SHUTTER_AJAR), sin = Math.sin(SHUTTER_AJAR), thick = 0.05, oHinge = 0.02;
         const at = (u, z, d) => pt2(hinge + dir * (u * wLeaf * cos - d * sin), oHinge + u * wLeaf * sin + d * cos, z);
@@ -15889,7 +16021,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         s2.quad(at(1, z0, 0), at(1, z0, thick), at(1, z1, thick), at(1, z1, 0), free, side3);
         s2.quad(at(0, z0, 0), at(1, z0, 0), at(1, z0, thick), at(0, z0, thick), [0, 0, -1], joint);
         const n = Math.max(3, Math.round((z1 - z0) / 0.2)), cuts = [...Array.from({ length: n + 1 }, (_, i) => z0 + (z1 - z0) * i / n)];
-        for (let i = 0; i < n; i++) sheet(cuts[i] + (i ? 0.011 : 0), cuts[i + 1] - (i < n - 1 ? 0.011 : 0), thick + 0.012, front2, shadeHex2(hex, [1, 0.93, 1.05][(i * 2 + (side === "L" ? 1 : 0)) % 3]));
+        for (let i = 0; i < n; i++) sheet(cuts[i] + (i ? 0.011 : 0), cuts[i + 1] - (i < n - 1 ? 0.011 : 0), thick + 0.012, front2, shadeHex2(hex, [1, 0.93, 1.05][(i * 2 + (side2 === "L" ? 1 : 0)) % 3]));
         const head = rise < 0.03 ? [[0, z1], [1, z1]] : [[0, zArch], [0.2, zm], [0.64, z1], [1, z1]];
         for (let i = 0; i + 1 < head.length; i++) {
           const [u0, a0] = head[i], [u1, a1] = head[i + 1], run = (u1 - u0) * wLeaf, up = a1 - a0;
@@ -16209,21 +16341,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var STOOP_RAIL_MIN_M = 0.15;
   function postedRails(plan, jambL, jambR) {
     if (plan.rail === "none") return plan;
-    const side = plan.flight === "side-left" || plan.flight === "side-right", L = plan.landing, i = STOOP.railInsetM;
+    const side2 = plan.flight === "side-left" || plan.flight === "side-right", L = plan.landing, i = STOOP.railInsetM;
     const rails = [];
     for (const r of plan.rails) {
       if (r.kind === "flight") {
         rails.push(r);
         continue;
       }
-      if (r.kind !== "level" || side) continue;
+      if (r.kind !== "level" || side2) continue;
       if (r.run.along === "z") {
         rails.push(r);
         continue;
       }
       for (const [a, c2] of [[r.run.a, Math.min(r.run.c, jambL)], [Math.max(r.run.a, jambR), r.run.c]]) if (c2 - a > STOOP_RAIL_MIN_M) rails.push({ ...r, run: { ...r.run, a, c: c2 } });
     }
-    if (side) for (const r of plan.rails) {
+    if (side2) for (const r of plan.rails) {
       if (r.kind !== "flight") continue;
       const [x, , z] = r.foot1, out = L.depth - i;
       if (out - z > STOOP_RAIL_MIN_M) rails.push({ kind: "level", run: { along: "z", a: z, c: out, at: x }, y: L.top });
@@ -19703,7 +19835,7 @@ ${HIGHLIGHT_GLSL}`
     const bearing = (Math.atan2(c2.f.nx, c2.f.ny) * 180 / Math.PI + 360) % 360, d = Math.abs(((bearing - want) % 360 + 540) % 360 - 180);
     return d <= FACE_TOL_DEG;
   }
-  var upperStoreys = (c2, cap) => Math.max(0, Math.min(cap, c2.layout.storeys));
+  var upperStoreys = (c2, cap2) => Math.max(0, Math.min(cap2, c2.layout.storeys));
   var axes = (c2) => windowSpans(c2, 0).map((w) => w.x).sort((a, b) => Math.abs(a - c2.f.len / 2) - Math.abs(b - c2.f.len / 2) || a - b);
   function balconyBand(c2, s2) {
     if (!onReadFace(c2)) return;
@@ -19980,7 +20112,7 @@ ${HIGHLIGHT_GLSL}`
         s2.strip(c2.f, d0, d1, o, deck, w.z1, FRAME_HEX, o);
         s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, deck + STACK_DOOR.foot, light2 - 0.03, GLASS_HEX2, 4e-3);
         s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, light2 + 0.03, w.z1 - fr, GLASS_HEX2, 4e-3);
-        const side = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
+        const side2 = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
         const hex = front2.frontHex, posts = (f7, from, to, out) => {
           s2.strip(f7, from, to, out, rail3 - STACK.topRail, rail3, hex, 0.05);
           const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
@@ -19995,17 +20127,17 @@ ${HIGHLIGHT_GLSL}`
           s2.strip(c2.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02);
         }
         if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
-          if (front2.front === "panel") s2.strip(side(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail3, hex, 0.01);
-          else posts(side(at, sign), 0.02, depth - 0.02, 0.01);
+          if (front2.front === "panel") s2.strip(side2(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail3, hex, 0.01);
+          else posts(side2(at, sign), 0.02, depth - 0.02, 0.01);
         }
         if (!s2.commit()) break;
         topZ = ceiling;
       }
       if (framed && topZ > 0) {
-        const z0 = storeyZ(c2, 0) + STACK.rise - STACK.slab, cap = topZ + STACK.slab;
+        const z0 = storeyZ(c2, 0) + STACK.rise - STACK.slab, cap2 = topZ + STACK.slab;
         s2.begin();
-        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap, SLAB_HEX, true, true);
-        s2.box(c2.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
+        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap2, SLAB_HEX, true, true);
+        s2.box(c2.f, a0, a1, 0, depth, topZ, cap2, SLAB_HEX, true);
         s2.commit();
       }
     }
@@ -20135,9 +20267,9 @@ ${HIGHLIGHT_GLSL}`
         s2.slope(c2.f, x - BAR / 2, x + BAR / 2, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
-        const side = { x0: c2.f.x0 + c2.f.ux * x, y0: c2.f.y0 + c2.f.uy * x, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth };
-        s2.strip(side, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
-        for (const t of [1 / 3, 2 / 3]) s2.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
+        const side2 = { x0: c2.f.x0 + c2.f.ux * x, y0: c2.f.y0 + c2.f.uy * x, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth };
+        s2.strip(side2, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
+        for (const t of [1 / 3, 2 / 3]) s2.slope(side2, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
       }
       s2.commit();
     }
@@ -20299,7 +20431,7 @@ ${HIGHLIGHT_GLSL}`
       }
       if (c2.noStoop) return;
       s2.box(c2.f, x - 0.7, x + 0.7, 0, 1, c2.base, c2.base + 0.75, STONE2);
-      for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s2.box(c2.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c2.base, c2.base + 0.75 - k * 0.25, STONE2);
+      for (const side2 of [-1, 1]) for (let k = 0; k < 3; k++) s2.box(c2.f, x + side2 * (0.7 + k * 0.3) - (side2 > 0 ? 0 : 0.3), x + side2 * (0.7 + k * 0.3) + (side2 > 0 ? 0.3 : 0), 0.1, 0.95, c2.base, c2.base + 0.75 - k * 0.25, STONE2);
     } },
     // extrasGrid: never dice (cause 8 of the 12-11 triage: nothing read says a house has a light well; an unstated railing
     // read as a gate, note 2d036e59); a register can still state it.
@@ -20352,7 +20484,7 @@ ${HIGHLIGHT_GLSL}`
         return;
       }
       const z0 = c2.base + 0.9, z1 = z0 + 1.5;
-      for (const x of windowXs(c2).slice(0, 3)) for (const side of [-1, 1]) s2.box(c2.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex);
+      for (const x of windowXs(c2).slice(0, 3)) for (const side2 of [-1, 1]) s2.box(c2.f, x + side2 * 0.62 - 0.22, x + side2 * 0.62 + 0.22, 0, 0.06, z0, z1, hex);
     } },
     // --- Flowers and green --------------------------------------------------------
     { id: "flower-boxes", styles: ALL, p: 0.25, build: (c2, s2, r) => {
@@ -20981,11 +21113,11 @@ ${HIGHLIGHT_GLSL}`
     m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
     m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
     const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
-    const side = hash013(`${key}:side`) < 0.5 ? 1 : -1;
+    const side2 = hash013(`${key}:side`) < 0.5 ? 1 : -1;
     const clumps = [
       [lean * 1.4, zc + 0.3 * tall, 0.42, 0.56 * tall],
-      [lean + side * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
-      [lean - side * 0.2, zc + 0.62 * tall, 0.26, 0.36 * tall]
+      [lean + side2 * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
+      [lean - side2 * 0.2, zc + 0.62 * tall, 0.26, 0.36 * tall]
     ];
     const N2 = 6;
     clumps.forEach(([cx2, cz, r, h], c2) => {
@@ -21263,12 +21395,12 @@ ${HIGHLIGHT_GLSL}`
       const so = OUT + 0.1;
       if (sg.board) boxes.push({ x0: a, x1: b, z0, z1, out0: WALL, out1: so, hex: sg.board });
       if (sg.tiles) {
-        const chars = [...sg.text], step = (b - a) / chars.length, side = Math.min(step * 0.9, z1 - z0);
+        const chars = [...sg.text], step = (b - a) / chars.length, side2 = Math.min(step * 0.9, z1 - z0);
         chars.forEach((c2, i) => {
           if (c2 === " ") return;
           const cx2 = a + step * (i + 0.5), cz = (z0 + z1) / 2;
-          boxes.push({ x0: cx2 - side / 2, x1: cx2 + side / 2, z0: cz - side / 2, z1: cz + side / 2, out0: WALL, out1: so, hex: sg.tiles });
-          text(c2, cx2 - side * 0.38, cx2 + side * 0.38, cz - side * 0.38, cz + side * 0.38, so, sg.letters);
+          boxes.push({ x0: cx2 - side2 / 2, x1: cx2 + side2 / 2, z0: cz - side2 / 2, z1: cz + side2 / 2, out0: WALL, out1: so, hex: sg.tiles });
+          text(c2, cx2 - side2 * 0.38, cx2 + side2 * 0.38, cz - side2 * 0.38, cz + side2 * 0.38, so, sg.letters);
         });
       } else text(sg.text, a + 0.05, b - 0.05, z0 + 0.04, z1 - 0.04, so, sg.letters);
     }
@@ -22112,7 +22244,7 @@ ${HIGHLIGHT_GLSL}`
   function fitSpec(spec, fit) {
     if (spec.facade) return spec;
     const sh = spec.shift ?? 0, h = spec.heightM ?? 3.6;
-    const cap = fit.groundM !== void 0 && h - fit.groundM < SPEC_TALL_OVER_M ? Math.max(SPEC_GROUND_MIN_M, fit.groundM) : Infinity, k = cap < h ? cap / h : 1;
+    const cap2 = fit.groundM !== void 0 && h - fit.groundM < SPEC_TALL_OVER_M ? Math.max(SPEC_GROUND_MIN_M, fit.groundM) : Infinity, k = cap2 < h ? cap2 / h : 1;
     const [x0, x1] = fit.span ?? [-Infinity, Infinity];
     const inside = (xa, xb) => (xa + xb) / 2 + sh >= x0 && (xa + xb) / 2 + sh <= x1;
     const out = { ...spec };
