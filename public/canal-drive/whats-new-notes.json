@@ -97,8 +97,8 @@
     },
     {
       "date": "2026-12-25",
-      "title": "Fuller trees, hedges and bushes",
-      "text": "Trees, clipped hedges, bushes and climbers have new shapes across the whole city: branches you can see between the leaves, hedges that are leafy all round, and rounder bushes.",
+      "title": "Fuller hedges and bushes",
+      "text": "Clipped hedges, bushes and climbers have new shapes across the whole city: hedges that are leafy all round, and rounder bushes.",
       "where": [
         4.9617227,
         52.3844274
@@ -121,24 +121,6 @@
           "src": "whats-new/2026-12-25-hedges-after.jpg",
           "alt": "A hedge covered in small leaves, with leafy bushes opposite",
           "caption": "Schellingwouderdijk — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-trees-before.jpg",
-          "alt": "Trees with crowns of large flat clumps",
-          "caption": "Vondelpark — Before",
-          "guard": {
-            "target": [
-              0,
-              0,
-              1,
-              0.35
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-trees-after.jpg",
-          "alt": "Trees with visible branches and separate leaves",
-          "caption": "Vondelpark — After"
         }
       ]
     },

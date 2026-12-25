@@ -1,11 +1,11 @@
 {
   "rider: pops": 0,
-  "rider: 10,000 triangles a frame": 36,
-  "rider: 10,000 triangles at most": 49,
+  "rider: 10,000 triangles a frame": 29,
+  "rider: 10,000 triangles at most": 41,
   "behind: pops": 0,
-  "behind: 10,000 triangles a frame": 24,
-  "behind: 10,000 triangles at most": 33,
+  "behind: 10,000 triangles a frame": 17,
+  "behind: 10,000 triangles at most": 22,
   "phone: pops": 0,
-  "phone: 10,000 triangles a frame": 12,
-  "phone: 10,000 triangles at most": 21
+  "phone: 10,000 triangles a frame": 10,
+  "phone: 10,000 triangles at most": 17
 }

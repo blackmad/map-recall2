@@ -20913,6 +20913,7 @@ ${HIGHLIGHT_GLSL}`
   }
   var POTS = ["#6e6d69", "#3c3d3f", "#8a8b87"];
   var LEAVES = ["#5f7349", "#6d8150", "#4e6a3c"];
+  var STOREFRONT_PLANTER_STEM = ["#5b5245", "#4a4238"];
   function storefrontPlanter(key) {
     const m = new Mesh();
     const pot = POTS[Math.floor(hash013(`${key}:pot`) * POTS.length)];
@@ -20925,8 +20926,8 @@ ${HIGHLIGHT_GLSL}`
     m.box(-t - 0.015, t + 0.015, -t - 0.015, t + 0.015, H2, H2 + 0.035, shade2(pot, 1.12));
     m.quad([-t + 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, t - 0.03, H2 + 0.03], [-t + 0.03, t - 0.03, H2 + 0.03], "#3a2f25", [0, 0, 1]);
     const z0 = H2 + 0.03, zc = z0 + 0.6 * tall, top = [lean, 0.02, zc];
-    m.strip([0, 0, z0], top, 0.06, "#5b5245", [0, 1, 0]);
-    m.strip([0, 0, z0], top, 0.06, "#4a4238", [1, 0, 0]);
+    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
+    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
     const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
     const side = hash013(`${key}:side`) < 0.5 ? 1 : -1;
     const clumps = [
