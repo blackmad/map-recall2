@@ -81,7 +81,7 @@ import { roadsFirstFlag, standInAsks, standInFate, sinkBoxes, standInWorker, STA
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
-import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, sharedNeighbours } from './groundWorkers.js';
+import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, repeatedLoad, sharedNeighbours } from './groundWorkers.js';
 import { cutClone, fadeClone, groundProgram, type GroundMarking, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones } from '../overviewTiles/layerColours.js';
@@ -102,7 +102,7 @@ export interface GroundHost {
 
 export interface OwnGroundOptions {
   workerUrl: string;
-  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 2 on desktop, 1 on touch; 0 = that default). */
+  /** Ground workers building cells side by side (groundWorkers.ts; `?groundWorkers=` else 3 on desktop (2 for a repeated load), 1 on touch; 0 = that default). */
   workers?: number;
   /** Resident radius from the rider to a cell's nearest edge, metres. */
   radiusM?: number;
@@ -684,7 +684,7 @@ export class OwnGround {
     // The workers start with the ground (groundEarlyWorkersFlag, lane LS): their own init runs alongside the page's
     // store init and waits for the rail manifest the page hands them below. `?groundEarlyWorkers=0`: after it.
     const early = groundEarlyWorkersFlag();
-    const count = groundWorkersFlag(this.opts.workers || defaultGroundWorkers(this.opts.detail));
+    const count = groundWorkersFlag(this.opts.workers || defaultGroundWorkers(this.opts.detail, repeatedLoad()));
     this.store = new GroundStore(httpFetchBytes(root), storeOptions);
     const gen = this.gen;
     if (early) this.startWorkers(root, true, count);

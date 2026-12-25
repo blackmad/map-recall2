@@ -1,12 +1,12 @@
 # Canal Recall — what is built
 
-## Two ground workers instead of three (2026-12-25)
+## Two ground workers for a second load in the same tab (2026-12-25)
 
-- The page's shared heap (about 4 GB) peaked at 3.5 to 4.1 GB on 88 m/s rides through the centre (David's Mac). Typed buffers (entry below) brought that
-  to 3.1-3.3; two workers bring it to 2.6-2.9. `?groundWorkers=3` is the old count.
-- A second load in the same tab starts with less room: the old page's workers are gone before the new ones start (threads followed by id), but about
-  300 MB of the old page's own objects wait for Chrome's next full collection (14 s in one run, over 38 s in another). Stopping the workers on `pagehide`
-  changes nothing.
+- A second load starts with less room in the page's shared heap (about 4 GB): the old page's workers are gone before the new ones start (threads followed
+  by id), but its own objects, 600 to 770 MB on David's Mac, wait for Chrome's next full collection. Stopping the workers on `pagehide` changes nothing.
+- Second loads there peaked at 4.1 GB with three workers, one of 13 crashed; at 3.8 with two, none of 10. A first load peaks at 2.9, a ride at 3.3.
+- Two everywhere is no option: the finished first view comes 4.1 s later (23.3 against 19.2 s). So two only when the game was left in this tab less than a
+  minute ago (`groundWorkers.ts` `repeatedLoad`). `?groundWorkers=N` still wins.
 
 ## Ground workers keep their triangles outside the JavaScript heap (2026-12-25)
 
