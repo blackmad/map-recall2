@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Closed walls under the bridges, straight railings on top",
+      "text": "Under many canal bridges a piece of the bank wall was missing, so you looked past it into the sky or under the street. The land now has a wall wherever it meets the water: all 949 bridges were checked, and 350 such places became 38. Railings run straight past the piers instead of stepping round each one, and roads with two decks side by side, like the Daalwijkdreef, no longer have a railing in the middle.",
+      "where": [
+        4.893515,
+        52.367102
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-muntsluis-see-through-before.jpg",
+          "alt": "Under a bridge, the wall on the right stops and pale sky shows below street level",
+          "caption": "Under the Muntsluis — Before",
+          "guard": {
+            "target": [
+              0.82,
+              0.36,
+              0.18,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-muntsluis-see-through-after.jpg",
+          "alt": "The brick wall runs on without a break under the bridge",
+          "caption": "Under the Muntsluis — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-daalwijkdreef-railing-before.jpg",
+          "alt": "A dark railing in the middle of the road, beside the grass strip",
+          "caption": "Daalwijkdreef — Before",
+          "guard": {
+            "target": [
+              0,
+              0.44,
+              0.44,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-daalwijkdreef-railing-after.jpg",
+          "alt": "Only grass between the two roads, with railings on the outer edges",
+          "caption": "Daalwijkdreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [

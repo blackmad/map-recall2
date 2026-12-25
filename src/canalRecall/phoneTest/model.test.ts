@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, settleUnfinished, verdict, withOutcome } from './model.ts';
+import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, settleUnfinished, variantOf, verdict, withOutcome } from './model.ts';
+import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
 
@@ -10,6 +11,16 @@ test('a comparison rides what this site has, and the plain ride again at the end
   assert.deepEqual(planRides('compare', 'roomKit homeRooms city-life-v1'), ['now', 'shops', 'homes', 'birds', 'now']);
   assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops&roomKit=1/);
   assert.doesNotMatch(rideQuery('now'), /roomKit/);
+});
+
+test('looking for a crash: the barest ride first, the ordinary one last, each id short enough to send', () => {
+  const plan = planRides('search', '');
+  assert.equal(plan[0], 'bare');
+  assert.equal(plan.at(-1), 'short');
+  for (const id of plan) { assert.ok(id.length <= 20); assert.equal(variantOf(id)?.rideS, 15); }
+  for (const id of plan) assert.doesNotMatch(rideQuery(id), /texCompress/);
+  assert.match(rideQuery('bare'), /phoneTest=bare.*tier=low/);
+  assert.doesNotMatch(rideQuery('short'), /tier/);
 });
 
 test('a page that died without a goodbye is a crash, with where it was', () => {
@@ -56,4 +67,46 @@ test('the rail is followed by distance and ends at its end', () => {
   assert.deepEqual(railAt(r, 5), { x: 5, y: 0, angle: 0, done: false });
   assert.deepEqual(railAt(r, 20), { x: 10, y: 10, angle: Math.PI / 2, done: false });
   assert.deepEqual(railAt(r, 99), { x: 10, y: 20, angle: Math.PI / 2, done: true });
+});
+
+// ---- sending the results (send.ts)
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1';
+const crashed = { variant: 'now', kind: 'crashed' as const, phase: 'riding' as const, s: 31 };
+const two = () => withOutcome(withOutcome(newTest('compare', ['now', 'shops'], 1_766_690_000_000), crashed), { variant: 'shops', kind: 'interrupted' });
+
+test('only the live site sends', () => {
+  for (const h of ['rideamsterdam.nl', 'www.rideamsterdam.nl', 'rideamsterdam.pages.dev']) assert.ok(sends(h));
+  for (const h of ['localhost', 'rideamsterdam.nl.example.com', 'canalrecall-blackmad.web.app']) assert.ok(!sends(h));
+});
+
+test('the device: system, version and screen, nothing else of the browser', () => {
+  assert.equal(deviceLabel({ userAgent: IPHONE, width: 402, height: 874, ratio: 3 }), 'iOS 26.1 · 402 × 874 points, 3×');
+  assert.equal(deviceLabel({ userAgent: 'Mozilla/5.0 (Linux; Android 16; K) Chrome/143', width: 412, height: 915, ratio: 2.625 }), 'Android 16 · 412 × 915 points, 2.63×');
+});
+
+test('each ride is sent once; a taken number is drawn again', async () => {
+  const s = two(), urls: string[] = [], numbers = [0.1, 0.1, 0.2];
+  const sent = await sendResults(s, 'iOS', 'abc', async url => { urls.push(url); const taken = urls.length === 2; return { ok: !taken, status: taken ? 409 : 200 }; }, () => numbers.shift()!);
+  assert.equal(sent, 2);
+  assert.deepEqual(urls.map(u => u.split('-').at(-1)), ['100', '100', '200']);
+  assert.equal(await sendResults({ ...s, sent }, '', '', () => assert.fail('sent twice')), 2);
+});
+
+test('without a connection or with an error the ride waits for the next opening', async () => {
+  assert.equal(await sendResults(two(), '', '', async () => { throw new TypeError('offline'); }), 0);
+  assert.equal(await sendResults(two(), '', '', async () => ({ ok: false, status: 503 })), 0);
+});
+
+test('a test made when the page said that nothing is sent stays on the phone', async () => {
+  const { tells: _, ...old } = two();
+  assert.equal(await sendResults(parseState(JSON.stringify(old))!, '', '', () => assert.fail('sent')), 0);
+});
+
+test('what is sent, and the id: the day and a number under 1,000', () => {
+  assert.deepEqual(rideFields(two(), 0, 'iOS', 'abc'), {
+    v: { integerValue: '1' }, test: { integerValue: '1766690000000' }, ride: { integerValue: '0' }, of: { integerValue: '2' }, variant: { stringValue: 'now' },
+    result: { stringValue: '{"kind":"crashed","phase":"riding","s":31}' }, device: { stringValue: 'iOS' }, version: { stringValue: 'abc' },
+  });
+  assert.equal(documentId(86_400_000 * 20000 + 5, 0.9999), '20000-999');
 });
