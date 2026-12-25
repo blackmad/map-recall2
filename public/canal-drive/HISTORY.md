@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## A tram bridge that misses its street at one end keeps its road (2026-12-25)
+
+- Since "Trams set into the street meet their bridges" (group 7) a tram bridge got its gravel bed back over its whole length when one end did not meet the
+  rails in the street. On the Cornelis Lelylaan (52.35782, 4.84250) that laid gravel over the road on two bridges of 50 m, and along 12-20 m of street.
+- **Now** (`railTracks.ts` `TramBed`) the street's side alone keeps a bed, only as far as the last rail the bridge can't be reached from, rising from the
+  bridge's own rails. The bridge gets its bed back only if the two still don't meet, or if it is under 10 m long.
+- Ground counters, before and after: -4_-2 mismatch 2,166 to 1,775 and cut 2,114 to 1,679; -2_-4 1,952 to 1,893 and 851 to 822; -8_-3 669 to 627 and 630
+  to 576; 0_0 4,875 to 4,837 and 4,584 to 4,545. 0_0 reads 8 m² more steep (5,775, limit 5,778) and one more
+  metre of hanging edge (8, limit 7 and the check's 2 of slack). The other 15 cells with a tram bridge measure the same.
+- **Left:** -4_-2 stays 42 m² over its mismatch limit (1,733). Behind each end of those bridges the paved street drops 0.4 to 0.8 m within 5 m and comes back
+  up by 9 m; the bed fills that dip. It goes when the street itself runs on to its bridge (bridge ends, step 7 of the gaps plan).
+
 ## 2026-12-25: No grass under the sand
 
 PR 615 draws narrow strips of bare land between two greens as grass, 6 cm under what covers them. They ran on under
