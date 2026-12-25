@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Two ground workers for a second load in the same tab (2026-12-25)
+
+- A second load starts with less room in the page's shared heap (about 4 GB): the old page's workers are gone before the new ones start (threads followed
+  by id), but its own objects, 600 to 770 MB on David's Mac, wait for Chrome's next full collection. Stopping the workers on `pagehide` changes nothing.
+- Second loads there peaked at 4.1 GB with three workers, one of 13 crashed; at 3.8 with two, none of 10. A first load peaks at 2.9, a ride at 3.3.
+- Two everywhere is no option: the finished first view comes 4.1 s later (23.3 against 19.2 s). So two only when the game was left in this tab less than a
+  minute ago (`groundWorkers.ts` `repeatedLoad`). `?groundWorkers=N` still wins.
 ## Shops with room to breathe, guitars, and a hotel lobby (2026-12-23)
 
 - **Why:** David: "store interiors look really good, but in general are a bit too crowded", d5772669 (dentist crowded), fa27c71f ("toooo many busts"), 9d50c356 (low, heavy,
