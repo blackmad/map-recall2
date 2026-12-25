@@ -76,7 +76,12 @@ const setup = () => {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'seed', 'scale']) U[u] = gl.getUniformLocation(prog, u);
+  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'seed', 'scale', 'homeArtReady']) U[u] = gl.getUniformLocation(prog, u);
+  const im = new Image(); im.src = R.art;
+  im.decode().then(() => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform1f(U.homeArtReady, 1); draw();
+  }).catch(() => { /* the drawn shapes stay */ });
 };
 const PANES = [[0.62, 1.1, 2, 0.34], [1.35, 0.95, 1, 0], [1.1, 0.8, 1, 0], [0.55, 0.85, 1, 0]];
 const size = () => { const b = $('view').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); return [Math.max(2, Math.round(b.width * d)), Math.max(2, Math.round(b.height * d))]; };

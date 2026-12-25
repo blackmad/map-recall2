@@ -1,7 +1,9 @@
 // node --import tsx --test src/canalRecall/look/homeRooms.test.ts
 import { test } from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
+import { HOME_ART, homeArtOn, homeArtUniforms } from './homeArt.ts';
 import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, marksNoHome, markNoHome } from './homeRooms.ts';
 import { canvasWindows } from './windowTable.ts';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.ts';
@@ -24,8 +26,9 @@ test('off, the glass has no trace of the rooms; on, only lines are added', () =>
   assert.equal(glassViewGlsl(false, true), glassViewGlsl(false, false));
 });
 
-test('the rooms fetch no texture and take no screen derivative inside the glass branch', () => {
-  assert.doesNotMatch(HOME_ROOM_GLSL, /texture|dFd[xy]|fwidth/);
+test('the rooms take no screen derivative inside the glass branch: the pictures are sampled with their own gradients', () => {
+  assert.doesNotMatch(HOME_ROOM_GLSL, /texture\(|dFd[xy]|fwidth/);
+  assert.equal(HOME_ROOM_GLSL.match(/textureGrad\(/g)?.length, 1);
 });
 
 test('the window beside a front door is drawn as a window only with the rooms on, and stays on its cell', () => {
@@ -51,4 +54,12 @@ test('an office wall carries the mark, within 3 / 255 of its colour; the common 
 test('every kind of room has a share, and the shares are the whole city', () => {
   assert.equal(HOME_KIND_SHARE.length, HOME_TASTE.kind.length);
   assert.equal(HOME_KIND_SHARE.reduce((a, b) => a + b, 0), 100);
+});
+
+test('the sheet of pictures holds what the shader picks from, is on disk, and stays off with ?homeArt=0', () => {
+  assert.equal(HOME_ART.landscapes + HOME_ART.portraits, HOME_ART.cols * HOME_ART.rows);
+  assert.ok(fs.statSync(new URL(`../../../public/canal-drive/${HOME_ART.file}`, import.meta.url)).size < 250_000);
+  assert.equal(homeArtOn(''), true); assert.equal(homeArtOn('?homeArt=0'), false);
+  // No page, no fetch: the rooms draw their own shapes until the sheet is there.
+  assert.equal(homeArtUniforms({}, true).homeArtReady.value, 0);
 });

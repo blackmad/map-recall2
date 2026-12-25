@@ -2492,6 +2492,35 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Paintings on the living-room walls",
+      "text": "The rooms behind home windows now have real-looking pictures on the wall: a lighthouse in a storm, a sleeping cat, tulip fields, a dachshund in a jumper. All sixteen were made up for the game with an image generator. On computers for now.",
+      "where": [
+        4.900983,
+        52.361825
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-room-pictures-before.jpg",
+          "alt": "A green room behind a street window with a plain orange and blue shape in a frame",
+          "caption": "Utrechtsedwarsstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.5,
+              0.36,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-room-pictures-after.jpg",
+          "alt": "The same room with a painting of a lighthouse in a storm, and one of sailing boats",
+          "caption": "Utrechtsedwarsstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Look into the living rooms",
       "text": "Big street-level windows of homes now show a room instead of dark glass: a couch and a television, a long dining table under hanging lamps, a kitchen, a study full of books. Every room is made up, and some people keep their blinds shut. On computers for now.",
       "where": [

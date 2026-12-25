@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Pictures on the living-room walls (2026-12-25)
+
+- **David**, on invented pictures from the image model in his Antigravity plan: "seem worth driving". The rooms behind home windows had two-colour shapes for paintings; they now hang from a sheet of
+  sixteen made-up paintings and prints (`look/homeArt.ts`, `materials/home-art/pictures.webp`). `?homeArt=0` is the wall of before.
+- **Rules:** every picture is invented. No text (half the rooms are mirrored, so letters would read backwards), no real artwork or artist's hand, no people or brands. Real buildings, shop fronts and logos stay on photos.
+- **How:** one 1024 px sheet for the city, 4 x 4 cells, loaded at low priority on computers only (phones draw no rooms). The glass samples it on a picture's own pixels with its own gradients, because a branch has no
+  screen derivatives. No triangles, draw calls or worker jobs. On David's Mac (M4 Pro) a full 1600 x 1000 screen of rooms, drawn blended: 0.220 ms with the pictures, 0.218 without. Every room but a kitchen also got a picture on the bare stretch past its garden window, so one is in view from more angles.
+- **Making more:** `agy` on David's Mac draws a grid of pictures parted by white gaps; `scripts/home-rooms/pack-art.py` finds the gaps, cuts and packs the sheet.
+
 ## Living rooms behind home windows (2026-12-25)
 
 - **David:** "have you thought about domestic interiors, especially for big first floor windows?"; then yes to every street-level home window, with "hanging light fixtures inside",
