@@ -2,15 +2,17 @@
 
 ## The free trees and bushes, made cheaper (2026-12-25)
 
-- **Why:** beside the Sarphatipark on David's Mac the free bushes cost 0.9 ms a frame and the free trees 2.4 ms. The trees are still off (`?freePlants=all`) until a new timing.
+- **Why:** beside the Sarphatipark on David's Mac the free bushes cost 0.9 ms a frame and the free trees 2.4 ms. Timed again: trees 0.1 ms and small plants 0.7 ms, so the trees are on, except on a touch device
+  (no phone has been timed).
 - **What it was:** not triangles but pixels. A leaf card is paid for whole, its empty part too, and EZ-Tree's pictures fill 16 % (ash) and 26 % (oak) of their card; an oak-leaved
   tree filled 1.6 times the pixels of our own model near and 1.9 times far off. The bushes filled 2 to 3 times those of our own.
 - **Trees:** the picture is now a sprig that fills half its card (`scripts/free-plants/build-leaves.ts`), and `DETAIL.cards` in `grownTrees.ts` holds a crown to so many layers of cards:
-  17 to 53 % of our own model's pixels near, 26 to 80 % far. Triangles on the three fixed rides: 262,000, 167,000 and 85,000 a frame (our own 288,000, 164,000, 95,000). A crown is lit
+  17 to 53 % of our own model's pixels near, 26 to 80 % far. Triangles on the three fixed rides: 261,000, 163,000 and 84,000 a frame (our own 288,000, 164,000, 95,000). A crown is lit
   as one round shape, with each card a little lighter or darker than the next.
 - **Bushes, hedges, climbers, window boxes:** the leaf cards lost their empty margin (`trimmed` in `build-fronts.ts`), and bushes have a quarter fewer cards near. A bush fills
-  what our own did; it filled more than twice that.
-- To try a change: `area` in `freePlants/pack.test.ts` holds the trees to this; judge the look at 52.35437,4.8990 heading 270 with `--query 'freePlants=all'`.
+  what our own did; it filled more than twice that. Then the same again: only the front of each leaf is drawn (`put` turns it to its light normal), which halves the pixels once more;
+  the leaves on the far side of a bush were paid for and hardly seen. Grass blades keep both sides.
+- To try a change: `area` in `freePlants/pack.test.ts` holds the trees to this; judge the look at 52.35437,4.8990 heading 270, against `--query 'freePlants=0'`.
 
 ## Real plants on hand-made models (2026-12-25)
 

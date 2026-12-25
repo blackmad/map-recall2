@@ -1,7 +1,6 @@
 /**
  * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes and boats' pots)
- * everywhere, `beds` (bushes, hedges, climbers, flower beds) not on a touch device, where nobody has timed them on a real phone.
- * The grown trees are off: beside the Sarphatipark all of them together cost David's Mac 3.2 ms a frame (HISTORY).
+ * everywhere, `beds` (bushes, hedges, climbers, flower beds) and the grown `trees` not on a touch device, where nobody has timed them on a real phone.
  * `?freePlants=all` draws everything, `=trees`, `=boxes` or `=beds` one part, `=fronts` boxes and beds, `=0` none.
  * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
  * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
@@ -14,7 +13,7 @@ export function freePlantsOn(part: PlantPart, search?: string, g: any = globalTh
   if (v === 'all' || v === part) return true;
   if (v === 'fronts') return part !== 'trees';
   if (v === '0' || v === 'trees' || v === 'boxes' || v === 'beds') return false;
-  return part === 'boxes' || part === 'beds' && !g.matchMedia?.('(pointer: coarse)')?.matches;
+  return part === 'boxes' || !g.matchMedia?.('(pointer: coarse)')?.matches;
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */

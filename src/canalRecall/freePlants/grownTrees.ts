@@ -34,7 +34,7 @@ const DETAIL = {
   far: { sectionStride: 12, segmentFactor: 0.25, leafScale: 2.3, cards: 3, billboard: 'single' },
 } as const;
 /** The thickest branches that are drawn: the leaves hide the rest. */
-const BRANCHES = { near: 110, far: 30 } as const;
+const BRANCHES = { near: 110, far: 27 } as const;
 type Lod = keyof typeof DETAIL;
 
 /** Every shape that is grown: `elm-0`, `elm-1`, ... */

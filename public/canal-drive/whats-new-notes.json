@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Trees with real branches and leaves",
+      "text": "Most trees in the city have grown branches and small leaves instead of big folded green shapes. On a phone the old trees stay for now.",
+      "where": [
+        4.859067,
+        52.355178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-park-trees-before.jpg",
+          "alt": "Park avenue with trees of large folded green shapes",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-park-trees-after.jpg",
+          "alt": "The same avenue with branching trees in small leaves",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Leafy trees in pots at shop doors",
       "text": "The little trees in pots beside shop and restaurant doors, some twelve thousand of them across the city, have crowns of real leaves instead of a few flat green faces.",
       "where": [

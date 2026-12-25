@@ -9,9 +9,9 @@ import { PLANT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
 import { grow, GROWN, grownTree, KINDS } from './grownTrees.ts';
 
-test('small plants are on and trees off unless the address says otherwise; a touch device keeps its old bushes and hedges', () => {
+test('everything is on unless the address says otherwise; a touch device keeps its old trees, bushes and hedges', () => {
   const parts = ['trees', 'boxes', 'beds'] as const, on = (search: string, touch = false) => parts.filter(p => freePlantsOn(p, search, { matchMedia: () => ({ matches: touch }) })).join();
-  assert.equal(on(''), 'boxes,beds'); assert.equal(on('', true), 'boxes'); assert.equal(on('?x=1&y=2', true), 'boxes');
+  assert.equal(on(''), 'trees,boxes,beds'); assert.equal(on('', true), 'boxes'); assert.equal(on('?x=1&y=2', true), 'boxes');
   assert.equal(on('?freePlants=all', true), 'trees,boxes,beds'); assert.equal(on('?freePlants=fronts', true), 'boxes,beds'); assert.equal(on('?freePlants=0'), '');
   for (const p of parts) assert.equal(on(`?freePlants=${p}`), p);
 });
