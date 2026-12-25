@@ -1,5 +1,5 @@
 {
-  "toolchain": "ea4872e82bb2021bf074bdb98ae8e6be2a49ee723afba8f0eeca3988a5f9bbc0",
+  "toolchain": "afbd9ecbcbbeba5beeb3b8bb4bf6992c353f0dda8c03b96d8aa7ddf5c3008fce",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1135,6 +1135,7 @@
     "prinsengracht-791-807": "7a013d34c9fcf486194bfa8222c6e0c54f095ff53633b26168b3badcae6dc476",
     "prinsengracht-808": "49d97d755b5be48970805cbbfc14b146ae3f4f6b00b66b9062aa00d05f7f5a71",
     "pulitzer-amsterdam": "e5c7e3f79379aea3acc92f0b5a30ba6ea8f07fcf8cfd2265089bf4d915555faf",
+    "purmerweg-116": "02de6029c20329cc21baab17d78b76f6f430c7157313109147fe70abdff2192d",
     "q-factory": "697dc46ebdeb2e9c9bd4051e43e761f838d1842d355a0034dbba106226a29eb3",
     "raadhuis-nieuwer-amstel": "2f913b7affce1f4318040ad4fb1804fb9a434cce2298ef449abb00f9bb3a0895",
     "raadhuisstraat-38-50": "c54ad0f16a9d6e86cb36859322e8fca2b0809db84759cc9e5eedfdbb4b847f98",

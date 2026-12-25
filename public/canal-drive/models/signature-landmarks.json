@@ -518671,6 +518671,104 @@
         "bytes": 11028,
         "triangles": 405
       }
+    },
+    "purmerweg-116": {
+      "id": "purmerweg-116",
+      "name": "Purmerweg 116, former school",
+      "modelUrl": "./models/purmerweg-116.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012086684",
+        "tower:0363100012086684"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.94777257,
+          52.38966424
+        ],
+        "headingDegrees": 116,
+        "lengthMetres": 38.3,
+        "widthMetres": 13.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.947574,
+          52.389795
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012086684 (CC0, built 1931) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2018, 2020 and 2025 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Purmerweg 116, the former school on the Purmerplein, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001025_pano_0000_000015/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012086684 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1931,
+      "heightMetres": 15,
+      "galleryView": {
+        "yawDeg": 25,
+        "pitchDeg": 14
+      },
+      "materialOverrides": {
+        "brick": "#4d443c",
+        "slate": "#6a4034",
+        "white": "#eeeae0",
+        "dark": "#24272a",
+        "glass": "#4a5a66",
+        "green": "#6b3520",
+        "stone": "#8d8579",
+        "copper": "#9aa0a3",
+        "pink": "#f1efe9"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.377166271209717,
+          -1,
+          -0.18497097492218018
+        ],
+        "max": [
+          33.61277770996094,
+          15.199999809265137,
+          29.251033782958984
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.947574,
+          52.389795
+        ],
+        "altitudeMetres": -1,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 116,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 39.989943981170654,
+        "heightMetres": 16.199999809265137,
+        "depthMetres": 29.436004757881165,
+        "depthCoverage": 2.164412114550086
+      },
+      "triangles": 14878,
+      "bytes": 209316,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0e1334a8538437f8",
+        "buildVersion": 2,
+        "bytes": 53540,
+        "triangles": 2220
+      },
+      "lod2": {
+        "sourceHash": "0e1334a8538437f8",
+        "buildVersion": 6,
+        "bytes": 16580,
+        "triangles": 675
+      }
     }
   }
 }

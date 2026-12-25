@@ -7264,6 +7264,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'brakke-grond': {
     brick: {slot: 'brick', measured: '#796962', why: 'the dark brown-grey brick of the Brakke Grond, Nes 45 (fronts/bg-298, BAG 0363100012168529 facing 298°, the square front). White: the window frames, 95th percentile. 2022-04-25 TMX…002542_pano_0003_000026 piers 853,410-880,510 / 948,410-978,510 / 1035,410-1065,510 and spandrel 800,540-1060,560: #746965 / #736963 / #746a68 / #6d625f (0.43-0.47 of 885,405-945,520); 2025-01-14 b_20250114_1026_Track16_Sphere_00023/00024 piers 363,450-392,540 / 453,450-484,540 / 548,450-577,540: #7a6960 / #7f6c62 / #806f67 and #7b635a / #796460 / #786660 (0.45-0.49 of 395,445-450,550). The 2022-12-15 frame is in low sun and the 2025-06-30 frames are behind leaves with the white clipped. Drawn #b5614d (orange) before.'},
   },
+  'purmerweg-116': {
+    brick: {slot: 'brick', measured: '#4d443c', why: 'the dark brown brick of Purmerweg 116, set by eye in the game beside recording_2025-09-24_14-02-41_00147 (the sunlit 2020 reading #75614f drew too pale)'},
+    slate: {slot: 'roofTile', measured: '#6a4034', why: 'the weathered dark red pantiles, set by eye in the game beside the 2018 and 2025 photos'},
+    green: {slot: 'paint', measured: '#6b3520', why: 'palette name only: the varnished wooden doors'},
+    pink: {slot: 'paint', measured: '#f1efe9', why: 'palette name only: white rakes and cornices that run over the roof edge'},
+    copper: {slot: 'paint', measured: '#9aa0a3', why: 'palette name only: zinc rainwater pipes'},
+    stone: {slot: 'stone', measured: '#8d8579', why: 'the concrete sills and step'},
+  },
   'huis-marseille': {
     brick: {slot: 'brick', measured: '#73594e', why: 'the brown brick of Keizersgracht 399 (2020 and 2022 crops from across the canal, against the white window frames)'},
     greyBrick: {slot: 'brick', measured: '#80604f', why: 'the brick party walls and backs'},

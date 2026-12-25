@@ -20298,5 +20298,17 @@
    "bytes": 11028,
    "triangles": 405
   }
+ },
+ "purmerweg-116": {
+  "sourceHash": "0e1334a8538437f8",
+  "buildVersion": 2,
+  "bytes": 53540,
+  "triangles": 2220,
+  "lod2": {
+   "sourceHash": "0e1334a8538437f8",
+   "buildVersion": 6,
+   "bytes": 16580,
+   "triangles": 675
+  }
  }
 }
