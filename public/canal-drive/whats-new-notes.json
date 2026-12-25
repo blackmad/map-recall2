@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Carved gables and small panes on old canal houses",
+      "text": "Old neck and bell gables now have their carved scrolls, caps and attic windows, with crests and vases where the monuments register names them. Windows show the small or large panes that street photos show. Some houses, like this one on the Prinsengracht, were blank brick upstairs and have their windows back.",
+      "where": [
+        4.88343,
+        52.37632
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-carved-gables-before.jpg",
+          "alt": "Three canal houses, the left one blank brick above its shop, all with plain tops",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.286,
+              0.067,
+              0.432,
+              0.567
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-carved-gables-after.jpg",
+          "alt": "The same houses: small-paned windows, a white carved top with an oval window, and a gable with scrolls and a cap",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "The Spui gets its missing front",
       "text": "The house behind the terrace of Cafe Luxembourg was a bare brick wall on the Spui side. It has its real front now, from street photos: tall windows with small panes, the crowstep gable and the awning over the terrace. Two corner houses, on the Singel at the Wijde Heisteeg and on the Spiegelgracht, got the windows in their side walls.",
       "where": [
