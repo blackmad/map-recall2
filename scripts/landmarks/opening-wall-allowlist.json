@@ -28,9 +28,6 @@
   "amsterdam-dungeon": {
    "outside": 1
   },
-  "amsterdam-in-motion": {
-   "poke": 2
-  },
   "amsterdam-museum": {
    "float": 6,
    "poke": 1,
@@ -172,7 +169,7 @@
    "outside": 3
   },
   "fire-station-hendrik": {
-   "outside": 35
+   "outside": 22
   },
   "fire-station-ijsbrand": {
    "float": 3,
@@ -201,9 +198,6 @@
   "fire-station-weesp": {
    "poke": 2,
    "outside": 1
-  },
-  "fire-station-willem": {
-   "outside": 11
   },
   "fire-station-zebra": {
    "float": 1,
@@ -305,8 +299,7 @@
    "outside": 3
   },
   "jewish-museum": {
-   "poke": 7,
-   "outside": 10
+   "outside": 4
   },
   "kattenkabinet": {
    "outside": 14
@@ -317,9 +310,6 @@
   },
   "kesbeke-shop": {
    "poke": 4
-  },
-  "ketelhuis": {
-   "float": 4
   },
   "kinderkookkafe": {
    "float": 2
@@ -346,9 +336,6 @@
    "poke": 6,
    "outside": 2
   },
-  "madame-tussauds": {
-   "outside": 3
-  },
   "max-euwe-centrum": {
    "outside": 20
   },
@@ -369,18 +356,12 @@
   "midwest": {
    "poke": 2
   },
-  "monk-amsterdam": {
-   "float": 13
-  },
   "montelbaanstoren-amsterdam": {
    "poke": 3,
    "outside": 3
   },
   "mountain-network": {
    "outside": 31
-  },
-  "muiderkerk": {
-   "poke": 4
   },
   "muiderpoort": {
    "poke": 7
@@ -461,9 +442,6 @@
   "overtoom-197": {
    "poke": 45,
    "outside": 6
-  },
-  "pathe-city": {
-   "float": 3
   },
   "pathe-de-munt": {
    "poke": 5
@@ -631,9 +609,6 @@
   "zevenlandenhuizen": {
    "poke": 10,
    "outside": 21
-  },
-  "zuiveringshal-west": {
-   "poke": 2
   }
  }
 }

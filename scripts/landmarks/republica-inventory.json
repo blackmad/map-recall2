@@ -37,7 +37,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "shell walls of the cafe volume in the measured brick tint"
+     "how": "block walls in two brick tints: red with bands of paler mixed courses, a sunk panel in the end walls"
     },
     {
      "id": "rp-cafe-bays",
@@ -49,7 +49,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "one framed opening per bay cut into the brick with reveals, a dark transom panel set in front of the glass"
+     "how": "ten flat-headed openings 2.6 m wide, 4.03 m apart, cut 0.42 m deep; shop glass, dark transom panel, upper light; garage bay with folding doors at the west end"
     },
     {
      "id": "rp-cafe-glass-storey",
@@ -61,7 +61,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "glass per bay cut in, dark overlay on the piers and the fascia"
+     "how": "timber posts and cornice, three lights to a bay, flush over the brick"
     },
     {
      "id": "rp-cafe-top",
@@ -71,9 +71,9 @@
       30,
       3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "dark shell walls with glass per bay; the roof-edge railing left out"
+     "how": "eight timber-framed bays set back behind the terrace railing"
     },
     {
      "id": "rp-plaza-steps",
@@ -83,12 +83,9 @@
       40,
       2
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "skip": {
-      "reason": "not-visible",
-      "note": "ground works outside the BAG outline; the city ground draws the plaza"
-     }
+     "how": "six wide steps in front of the raised plaza, two flights at the back street"
     },
     {
      "id": "rp-awnings",
@@ -98,12 +95,9 @@
       2.5,
       0.6
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "skip": {
-      "reason": "too-small",
-      "note": "2.5 m awnings at riding distance"
-     }
+     "how": "two red awnings over the cafe doors"
     },
     {
      "id": "rp-hotel-timber",
@@ -115,7 +109,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "shell walls of the hotel volume in the measured timber tint, staggered framed windows, light grey storey bands, glazed ground floor"
+     "how": "boards behind a raised timber grid, five window types stepping one bay per storey, set-back glass ground floor under a chamfered soffit, tapered columns, brown timber stair and top storey"
     },
     {
      "id": "rp-hotel-lettering",
@@ -125,12 +119,9 @@
       10,
       0.6
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "skip": {
-      "reason": "temporary",
-      "note": "operator name; only partly legible in the panoramas"
-     }
+     "how": "BOB W on the roof edge over the plaza end"
     },
     {
      "id": "rp-tower",
@@ -142,7 +133,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-34-18_00048",
-     "how": "shell of the tower volume in the measured tint, 1.0 m deep loggias with glass rail panels per storey, glass ribbon round the 27-34 m pavilion"
+     "how": "concrete frame, 2.4 m deep loggias of one and two storeys, hung glass box, round top balcony, sage panels with tall windows on the sides"
     }
    ]
   },
@@ -169,7 +160,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-53-44_00097",
-     "how": "shell walls of the hall in the measured corten tint, a light concrete plinth band"
+     "how": "corten sheets with raised seams on a concrete plinth"
     },
     {
      "id": "rp-corten-gables",
@@ -181,7 +172,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-53-44_00097",
-     "how": "three corten gable plates on the front over the flat 3DBAG roof"
+     "how": "six saw teeth on the roof, front and back"
     },
     {
      "id": "rp-corten-windows",
@@ -193,7 +184,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-53-44_00097",
-     "how": "framed openings cut in with reveals, mullions every 1.5 m"
+     "how": "black glazing grid of four by four panes, three windows to the street and six to the plaza"
     },
     {
      "id": "rp-north-strip",
@@ -203,9 +194,9 @@
       30,
       18
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-53-44_00097",
-     "how": "dark grey shell with framed windows over a light grey panelled ground storey; the slab-and-screen balconies and the outside stair left out (the balconies read as overhangs to the openings gate on this set-back shell)"
+     "how": "light panels between concrete posts, dark galleries with open railings, every other balcony standing out; the outside stair to its street side left out"
     },
     {
      "id": "rp-white-block",
@@ -217,7 +208,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-16_07-53-44_00097",
-     "how": "shell in the measured white tint, 2.7 m grid of tall framed windows with a few dark loggias"
+     "how": "four two-storey tiers stepping in 0.5 m, narrow windows and corner loggias on the photographed positions"
     }
    ]
   },

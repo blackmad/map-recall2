@@ -1598,9 +1598,35 @@
       "sourceUrl": "https://debalie.nl/geschiedenis/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Original texture-free low-poly reconstruction on the BAG outline and 3DBAG heights; fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1936
+    "bagYear": 1936,
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.882893,
+        52.363041
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012168684 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +1.02 m NAP, eaves 13.2 m, roof plateau 17.9 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2022-12-14, 2023-02-27 and 2024-12-11, rectified onto the BAG walls."
+    },
+    "heightMetres": 20.4,
+    "materialOverrides": {
+      "brick": "#946e5a",
+      "red": "#8f604e",
+      "stone": "#a8967c",
+      "concrete": "#9b958a",
+      "white": "#dfe1dc",
+      "frame": "#d9cfba",
+      "slate": "#858b92",
+      "copper": "#8b8d8c",
+      "dark": "#33383a",
+      "bronze": "#4a4138",
+      "greyBrick": "#363b3d",
+      "glass": "#6f8c98",
+      "ochre": "#e0993f",
+      "blue": "#5b8794"
+    }
   },
   {
     "id": "homo-sapiens-colonnade",
@@ -2716,25 +2742,54 @@
     ],
     "footprint": {
       "centre": [
-        4.88399306215679,
-        52.36346037602056
+        4.88398308,
+        52.36336988
       ],
-      "headingDegrees": 139.45829105802886,
-      "lengthMetres": 37.33397539170063,
-      "widthMetres": 36.529338631103656
+      "headingDegrees": 0,
+      "lengthMetres": 51.2,
+      "widthMetres": 47.9
+    },
+    "surveyed": {
+      "anchor": [
+        4.88398308,
+        52.36336988
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of the BAG 0363100012174390 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/pathe-city-footprints.json, written by bag-shell-prepare.ts). Roof heights from 3DBAG LoD2.2 (CC BY 4.0); the fronts from Gemeente Amsterdam panoramas (CC BY 4.0: recording_2025-07-14_06-43-08_00192, recording_2025-07-14_05-25-22_02010, _02046, _02060, _01570, _01574, _01575, _01577, TMX7316010203-001681_pano_0000_006734, _006736, _006738)."
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Pathé City",
       "author": "Map Recall",
       "sourceUrl": "https://www.pathe.nl/en/cinemas/pathe-city",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with roof heights from 3DBAG (CC BY 4.0), fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "spatialSuppression": false,
-    "bagYear": 1935
+    "bagYear": 1935,
+    "heightMetres": 31.5,
+    "materialOverrides": {
+      "brick": "#d3c199",
+      "greyBrick": "#a99e88",
+      "stone": "#3d4249",
+      "bronze": "#6c615b",
+      "concrete": "#aeb4b6",
+      "pink": "#dbe5e8",
+      "slate": "#7f8386",
+      "green": "#434e60",
+      "blue": "#8fb1bb",
+      "copper": "#39444f",
+      "glass": "#526b78",
+      "frame": "#b7c0c4",
+      "dark": "#2c3034",
+      "gold": "#f2ac1e"
+    },
+    "galleryView": {
+      "theta": -0.75,
+      "phi": 1.25
+    }
   },
   {
     "id": "oude-kerk",
@@ -3351,9 +3406,27 @@
       "sourceUrl": "https://jck.nl/en/location/jewish-museum",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of the surveyed historic synagogue complex from actual OpenStreetMap polygons and official Jewish Cultural Quarter exterior photographs. Separate historic roof volumes, arched windows, classical stone cornices and entrance details; Esnoga courtyard kept open. Heights and ornament approximate."
+      "modifications": "Original texture-free reconstruction from the BAG outline, 3DBAG heights and Gemeente Amsterdam panoramas (CC BY 4.0): Nieuwe, Grote, Obbene and Dritt Sjoel, the glass connector and the 1987 wing."
     },
-    "bagYear": 1671
+    "bagYear": 1671,
+    "materialOverrides": {
+      "brick": "#957f70",
+      "ochre": "#948474",
+      "red": "#957a6b",
+      "greyBrick": "#8a827b",
+      "stone": "#e0d8c3",
+      "white": "#f2eee3",
+      "concrete": "#aaa69d",
+      "slate": "#5f655e",
+      "copper": "#949ba0",
+      "gold": "#8a8a86",
+      "pink": "#b9b2a7",
+      "bronze": "#2f3a38",
+      "dark": "#33393b",
+      "paintBlack": "#2e3437",
+      "glass": "#67808c",
+      "blue": "#34489a"
+    }
   },
   {
     "id": "portuguese-synagogue",
@@ -4255,6 +4328,25 @@
       ],
       "northOffsetDegrees": -1.597648531080722,
       "source": "Individual current PDOK BAG building polygon and OSM/2025 3DBAG height, native frontage faces named entrance street. No replacement of adjacent complex buildings."
+    },
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#c09c72",
+      "red": "#7d4a3c",
+      "stone": "#9a9488",
+      "concrete": "#8b9490",
+      "greyBrick": "#ece9e0",
+      "white": "#ece9e0",
+      "dark": "#363e43",
+      "bronze": "#56616a",
+      "glass": "#4a5a62",
+      "slate": "#5a5854",
+      "gold": "#8a6f5c",
+      "copper": "#4d5a54",
+      "blue": "#34508a",
+      "sandstone": "#e6e2d6",
+      "pink": "#b04a48",
+      "green": "#5d8a55"
     },
     "attribution": {
       "title": "Het Ketelhuis",
@@ -5854,6 +5946,23 @@
         52.372525122237114
       ],
       "northOffsetDegrees": 184.5
+    },
+    "materialOverrides": {
+      "stone": "#d1cdbf",
+      "concrete": "#aba28d",
+      "greyBrick": "#b9b09b",
+      "ochre": "#a99f88",
+      "bronze": "#66777d",
+      "dark": "#4a4943",
+      "green": "#33373a",
+      "glass": "#5b7482",
+      "slate": "#74786a",
+      "copper": "#6fae97",
+      "gold": "#e2b54a",
+      "red": "#cc3b33",
+      "pink": "#8e2f3c",
+      "blue": "#4a6078",
+      "white": "#efebe0"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 180.396240533217,
@@ -7473,6 +7582,22 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90.00277400738435,
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#b89268",
+      "red": "#7d4a3c",
+      "stone": "#8d867b",
+      "concrete": "#a3a8a4",
+      "greyBrick": "#e9e6dc",
+      "white": "#e9e6dc",
+      "dark": "#363e43",
+      "copper": "#30383c",
+      "bronze": "#4b565d",
+      "glass": "#4a5a62",
+      "slate": "#5f6365",
+      "gold": "#b07256",
+      "blue": "#3f7f8e"
+    },
     "attribution": {
       "title": "Zuiveringshal West · Fabrique des Lumières",
       "author": "Map Recall",
@@ -7525,6 +7650,19 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -180.00518176963328,
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#b89268",
+      "red": "#7d4a3c",
+      "stone": "#8d867b",
+      "concrete": "#a3a8a4",
+      "greyBrick": "#e9e6dc",
+      "dark": "#363e43",
+      "bronze": "#454e54",
+      "glass": "#4a5a62",
+      "slate": "#5f6365",
+      "gold": "#b07256"
+    },
     "attribution": {
       "title": "Amsterdam in Motion · Zuiveringshal Oost",
       "author": "Map Recall",
@@ -9900,6 +10038,25 @@
       "northOffsetDegrees": 0,
       "source": "Full shared BAG host 0363100012136881; all native LoD2.2 roof patches and walls, registered to current BAG boundary."
     },
+    "materialOverrides": {
+      "greyBrick": "#57544f",
+      "copper": "#4a525c",
+      "brick": "#a0654b",
+      "red": "#8a4b49",
+      "concrete": "#7d8081",
+      "bronze": "#6a5c54",
+      "glass": "#5b7687",
+      "canopyGlass": "#dfe4dc",
+      "frame": "#d9dad5",
+      "white": "#f1f0ea",
+      "dark": "#26282b",
+      "blue": "#5c9ac0",
+      "ochre": "#e0b848",
+      "pink": "#c4453c",
+      "green": "#4e8a5c",
+      "gold": "#efeadb",
+      "stone": "#b6babb"
+    },
     "attribution": {
       "title": "Monk Amsterdam shared industrial host",
       "author": "Map Recall",
@@ -11989,11 +12146,16 @@
     },
     "materialOverrides": {
       "red": "#cb1724",
-      "brick": "#985849",
+      "brick": "#8a6a5c",
       "white": "#eee8d6",
-      "slate": "#4b5053",
-      "glass": "#415763",
-      "blue": "#263e53"
+      "slate": "#565c60",
+      "glass": "#4f6975",
+      "blue": "#263e53",
+      "pink": "#a5202a",
+      "copper": "#8f979a",
+      "bronze": "#7d4a3e",
+      "ochre": "#a9a499",
+      "gold": "#eee8d6"
     },
     "bagYear": 1900
   },
@@ -12486,16 +12648,21 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
     "materialOverrides": {
-      "brick": "#cacbc3",
+      "brick": "#d7d3ca",
       "dark": "#292c2d",
-      "frame": "#373d40",
-      "glass": "#536c78",
-      "slate": "#686b6a",
-      "stone": "#9ea39e",
-      "white": "#e0e0d0",
+      "frame": "#40474b",
+      "glass": "#5f8096",
+      "slate": "#8b8c89",
+      "stone": "#a9aeab",
+      "white": "#e6e5dd",
       "red": "#b83832",
-      "greyBrick": "#393c3e",
-      "blue": "#354957"
+      "greyBrick": "#35373a",
+      "blue": "#354957",
+      "concrete": "#ebe7dd",
+      "bronze": "#a9b7be",
+      "copper": "#a63430",
+      "pink": "#dcdbd5",
+      "canopyGlass": "#a5bcc2"
     },
     "attribution": {
       "title": "Kazerne Willem",
@@ -19825,20 +19992,23 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#6e4636",
-      "ochre": "#cdb98a",
-      "pink": "#b98e80",
-      "concrete": "#8d8a84",
-      "green": "#2f6068",
-      "red": "#b36b5a",
-      "slate": "#4a4a4e",
-      "stone": "#d6cdb5",
-      "glass": "#7d9aa0",
-      "white": "#e6e0d0",
-      "dark": "#35261c",
-      "frame": "#d8d3c4",
-      "copper": "#6aa38c",
-      "gold": "#d9b44a"
+      "brick": "#8b776b",
+      "ochre": "#cdb494",
+      "gold": "#ad8272",
+      "greyBrick": "#92776b",
+      "pink": "#b39a8e",
+      "red": "#a85f55",
+      "concrete": "#a5a29b",
+      "stone": "#b8aa8c",
+      "green": "#33616a",
+      "copper": "#5f9488",
+      "blue": "#808a8f",
+      "bronze": "#33383b",
+      "slate": "#77766f",
+      "white": "#e9e6dc",
+      "dark": "#3a3f42",
+      "glass": "#6d8a96",
+      "sandstone": "#e9e6dc"
     },
     "attribution": {
       "title": "Muiderkerk",
@@ -42159,14 +42329,14 @@
     "facingOffsetDegrees": 0,
     "materialOverrides": {
       "slate": "#3a4350",
-      "greyBrick": "#403d3b",
-      "bronze": "#7b6a4c",
+      "greyBrick": "#57504b",
+      "bronze": "#66594f",
       "brick": "#6a3b34",
       "ochre": "#c9ab7c",
       "concrete": "#b8bdbd",
       "copper": "#2f8f8c",
       "dark": "#252a30",
-      "glass": "#4b6372",
+      "glass": "#7290a2",
       "frame": "#aab6b3",
       "stone": "#cfc7b5",
       "sandstone": "#5e5f5f",
@@ -66997,12 +67167,12 @@
     "bagYear": 1999,
     "materialOverrides": {
       "concrete": "#c8cbc5",
-      "green": "#6f9f96",
-      "glass": "#33505a",
+      "green": "#7cbcae",
+      "glass": "#3c5f6d",
       "frame": "#3e4648",
       "white": "#dcdfdb",
       "greyBrick": "#7d8f8b",
-      "copper": "#4a6d65",
+      "copper": "#4c7f70",
       "dark": "#2e3434",
       "bronze": "#9d968a",
       "stone": "#c2baad",
@@ -69517,20 +69687,19 @@
     "heightMetres": 27.1,
     "bagYear": 1757,
     "materialOverrides": {
-      "brick": "#6c594c",
-      "greyBrick": "#635550",
-      "red": "#5f4a3f",
-      "ochre": "#82705e",
-      "concrete": "#9c9078",
-      "stone": "#8f897f",
-      "white": "#dcd8c6",
-      "gold": "#e0dccd",
-      "pink": "#c9cfd0",
+      "brick": "#80695a",
+      "greyBrick": "#6f625d",
+      "red": "#77594c",
+      "ochre": "#8d7864",
+      "concrete": "#b7a88b",
+      "stone": "#a19b90",
+      "white": "#e6e2d2",
+      "gold": "#e8e4d6",
       "slate": "#575d5f",
       "copper": "#9fb3ad",
-      "frame": "#e2ded0",
-      "bronze": "#3a2f2a",
-      "glass": "#56707e",
+      "frame": "#ece8db",
+      "bronze": "#4a332b",
+      "glass": "#4c5f6a",
       "dark": "#2c2e31"
     },
     "attribution": {
@@ -74254,15 +74423,15 @@
     "materialOverrides": {
       "bronze": "#9a9189",
       "glass": "#5c6f84",
-      "blue": "#6684a2",
+      "blue": "#33383e",
       "white": "#b8bfbf",
-      "canopyGlass": "#6f8396",
-      "frame": "#c4cbd0",
+      "canopyGlass": "#7f9db8",
+      "frame": "#e9eef0",
       "stone": "#9c8d80",
       "dark": "#3a4048",
       "concrete": "#a7a6a1",
       "slate": "#7b7e80",
-      "greyBrick": "#5f7182"
+      "greyBrick": "#87929b"
     },
     "attribution": {
       "title": "Atrium, Strawinskylaan (former NMB hoofdkantoor 1974, Zuidtoren 2018 and the 2018-2019 towers)",
@@ -76711,12 +76880,15 @@
     "bagYear": 2013,
     "category": "landmark",
     "materialOverrides": {
-      "concrete": "#858a84",
-      "glass": "#4f5c63",
-      "sandstone": "#c9cbbd",
-      "stone": "#343a3e",
-      "red": "#a0473b",
-      "canopyGlass": "#6f8796"
+      "concrete": "#9a9f95",
+      "glass": "#56738a",
+      "ochre": "#dedccd",
+      "stone": "#454b50",
+      "red": "#b8323a",
+      "canopyGlass": "#d2e8e4",
+      "bronze": "#8d7350",
+      "white": "#eceade",
+      "dark": "#23282b"
     },
     "attribution": {
       "title": "Sint-Nicolaaslyceum (DP6 architectenbureau, 2012)",
@@ -87845,7 +88017,7 @@
         52.36265158
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012173447 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/holland-casino-amsterdam-footprints.json, written by bag-shell-prepare.ts). The casino stands on part of the pand (pandPart). The massing is the 3DBAG LoD2.2 shell (CC BY 4.0) clipped to that part. The canal front and the drum are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0: TMX7316010203-001967_pano_0000_000698, TMX7316010203-001968_pano_0000_000135, TMX7316010203-001968_pano_0000_000136, TMX7316010203-001967_pano_0000_000694, recording_2025-07-14_05-25-22_02175). Per wall in scripts/landmarks/holland-casino-amsterdam-inventory.json."
+      "source": "Vertex average of the BAG 0363100012173447 ring (RD, PDOK BAG WFS, CC0) in native east/south metres. The three curved walls are circles fitted to the BAG outline, the 3DBAG LoD2.2 walls (CC BY 4.0) and the free wall ends, cut from bearings in two Gemeente Amsterdam panoramas (CC BY 4.0: recording_2025-07-14_05-25-22_02181 and _02184); heights from 3DBAG and the same panoramas; windows from bearings in TMX7316010203-001968_pano_0000_000132, 135, 136, 138 and recording_2025-07-14_06-43-08_00485."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -87856,23 +88028,24 @@
     },
     "bagYear": 1991,
     "materialOverrides": {
-      "concrete": "#e3e1da",
-      "stone": "#5b5d60",
-      "red": "#a8322c",
-      "ochre": "#9a6a3c",
-      "gold": "#d6a227",
-      "glass": "#2f3438",
-      "frame": "#3a3c3e",
-      "dark": "#2a2b2d",
-      "white": "#e8e6df",
-      "blue": "#203a6e",
-      "slate": "#6b6e72",
-      "bronze": "#2c2e2e",
-      "brick": "#8a4c3c",
-      "sandstone": "#e3dcc4",
-      "greyBrick": "#6f7378",
-      "pink": "#b7ad9a",
-      "green": "#2e2a26"
+      "concrete": "#eff2f1",
+      "stone": "#565c63",
+      "red": "#b8242a",
+      "ochre": "#b87a4a",
+      "gold": "#e2a820",
+      "glass": "#3d4c57",
+      "frame": "#8b969b",
+      "dark": "#2b2f33",
+      "white": "#f0eee6",
+      "blue": "#23466f",
+      "slate": "#8a9195",
+      "bronze": "#4a4144",
+      "brick": "#74504a",
+      "sandstone": "#efece0",
+      "greyBrick": "#55595f",
+      "pink": "#e6e2d6",
+      "green": "#3d4348",
+      "copper": "#5a6068"
     },
     "attribution": {
       "title": "Holland Casino Amsterdam, Max Euweplein 62 (1991)",
@@ -87880,7 +88053,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Holland_Casino_Amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0), the casino's part of the pand only, with the 3DBAG LoD2.2 shell (CC BY 4.0): the white-tiled drum storey with its sign and flags, the red-steel pergola with its timber lattice over the glazed canal floors, and the deck. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with heights from 3DBAG (CC BY 4.0): three curved white stone walls with granite surrounds, the canal pavilion with its timber canopy, the round hall, the concave glazed-brick street wall and the 1890s villa. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -90495,21 +90668,25 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 6,
+    "heightMetres": 4.5,
     "galleryView": {
       "theta": 0.6,
       "phi": 0.75
     },
     "bagYear": 1967,
     "materialOverrides": {
-      "brick": "#7a5a48",
-      "slate": "#4a4d50",
+      "brick": "#c0ab84",
+      "slate": "#6e6a64",
       "blue": "#3cb4e0",
       "white": "#f1f1ec",
       "concrete": "#d2cdc2",
       "dark": "#3a3d40",
-      "copper": "#7cc3e6",
-      "frame": "#e8e8e4"
+      "copper": "#72ccd2",
+      "frame": "#f0f0ec",
+      "stone": "#edece4",
+      "bronze": "#2f5c98",
+      "red": "#d9474c",
+      "glass": "#4f6d7a"
     },
     "measuredOverrides": true,
     "attribution": {
@@ -109018,17 +109195,20 @@
     },
     "bagYear": 1887,
     "materialOverrides": {
-      "brick": "#9a6656",
-      "slate": "#55524f",
-      "frame": "#ebe9e2",
-      "glass": "#3f474b",
-      "stone": "#c4beb0",
+      "brick": "#a56c56",
+      "pink": "#8c5140",
+      "slate": "#5a5c5e",
+      "frame": "#eceae2",
+      "glass": "#4a555b",
+      "stone": "#aaa595",
       "sandstone": "#b8a684",
-      "red": "#b3262b",
+      "red": "#b5242c",
       "dark": "#2e2c2b",
-      "bronze": "#2e2c2b",
-      "concrete": "#e8e6de",
-      "greyBrick": "#6e4a40"
+      "bronze": "#3a3d3e",
+      "concrete": "#e6e4da",
+      "greyBrick": "#6d767c",
+      "ochre": "#7a4a35",
+      "blue": "#2f5597"
     },
     "attribution": {
       "title": "Former Turnzaal, Nieuwe Passeerdersstraat 1, Amsterdam (J. Ingenohl and K. Muller, 1886-87; De Krakeling theatre 1978-2020)",
@@ -111343,21 +111523,27 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 39,
+    "heightMetres": 38.2,
     "galleryView": {
       "theta": 4.6,
       "phi": 1
     },
     "bagYear": 2007,
     "materialOverrides": {
-      "greyBrick": "#3f4248",
-      "stone": "#dcdad4",
-      "dark": "#26282b",
-      "ochre": "#9a6c44",
-      "slate": "#34363a",
-      "concrete": "#b8bab6",
-      "frame": "#4a4640",
-      "glass": "#47525a"
+      "greyBrick": "#585a5f",
+      "stone": "#e2e0d9",
+      "frame": "#33373b",
+      "glass": "#86a0ad",
+      "copper": "#b3c8cd",
+      "green": "#8cbdb1",
+      "ochre": "#c0ad7e",
+      "gold": "#9c6e47",
+      "slate": "#36393d",
+      "bronze": "#5d6063",
+      "concrete": "#c3c4bf",
+      "sandstone": "#c4d0d7",
+      "blue": "#7d8c96",
+      "pink": "#7f8f66"
     },
     "attribution": {
       "title": "Westerdok 4-318, Amsterdam (housing, 2007)",
@@ -124996,31 +125182,35 @@
         52.39689543
       ],
       "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012253630 (3DBAG CC BY 4.0, BAG CC0: Papaverweg 40, one pand for the six volumes on the shared car park) in native east/south metres (scripts/landmarks/republica-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-09-16_07-34-18_00048 (plaza front) and recording_2025-09-16_07-53-44_00097 (street front, corten hall), with aimed thumbnails from recording_2025-09-16_07-34-18_00037/_00041/_00045, recording_2024-10-21_10-00-27_01417/_01421/_01425, recording_2024-10-22_13-14-32_01656 and recording_2025-09-16_07-53-44_00086/_00100; the volume programme (brick cafe, green concrete Superlofts tower, white concrete block, timber hotel, corten workshop, rooftop sauna) from Marc Koehler Architects' project text (e-architect.com). Window systems in scripts/landmarks/republica-builder.ts; per wall in scripts/landmarks/republica-inventory.json."
+      "source": "Plan and heights from 3DBAG LoD2.2 of BAG pand 0363100012253630, drawn 1.4 m lower because its ground lies that far under the street; tower outline, hotel end (3.3 m over the outline) and all fronts from elevations rectified from the panoramas named in the builder (3DBAG CC BY 4.0, BAG CC0: Papaverweg 40, one pand for the six volumes on the shared car park) in native east/south metres (scripts/landmarks/republica-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-09-16_07-34-18_00048 (plaza front) and recording_2025-09-16_07-53-44_00097 (street front, corten hall), with aimed thumbnails from recording_2025-09-16_07-34-18_00037/_00041/_00045, recording_2024-10-21_10-00-27_01417/_01421/_01425, recording_2024-10-22_13-14-32_01656 and recording_2025-09-16_07-53-44_00086/_00100; the volume programme (brick cafe, green concrete Superlofts tower, white concrete block, timber hotel, corten workshop, rooftop sauna) from Marc Koehler Architects' project text (e-architect.com). Window systems in scripts/landmarks/republica-builder.ts; per wall in scripts/landmarks/republica-inventory.json."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 34,
+    "heightMetres": 33,
     "galleryView": {
       "theta": 0.7,
       "phi": 1.05
     },
     "bagYear": 2023,
     "materialOverrides": {
-      "brick": "#866e66",
-      "green": "#a3aa9f",
-      "ochre": "#858582",
-      "slate": "#4a4f53",
-      "copper": "#7a5038",
+      "brick": "#98675a",
+      "green": "#98a19f",
+      "ochre": "#95948f",
+      "slate": "#45494c",
+      "copper": "#875639",
       "greyBrick": "#b9b6ae",
-      "dark": "#2f2d2b",
       "canopyGlass": "#9fb2b8",
       "concrete": "#8e908c",
-      "glass": "#3d5463",
+      "glass": "#4d6675",
       "frame": "#2e3133",
-      "stone": "#a9adae",
-      "pink": "#e2e0d9",
-      "bronze": "#2f2d2b"
+      "stone": "#aaaba7",
+      "pink": "#dcdad2",
+      "bronze": "#4d443f",
+      "sandstone": "#ab8e80",
+      "blue": "#8d9687",
+      "gold": "#79594a",
+      "red": "#7b2b36",
+      "white": "#d9dbd8"
     },
     "attribution": {
       "title": "Republica, Papaverweg 40, Buiksloterham (Marc Koehler Architects, 2023): six volumes on a shared plaza",
@@ -125028,7 +125218,7 @@
       "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the recycled-brick cafe block with its dark glass storeys, the green-grey Superlofts tower with loggias and the rooftop sauna, the white concrete block, the grey timber hotel, the dark north strip over its light panelled ground storey and the corten hall with its gabled front; windows set into the walls with reveals. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with 3DBAG heights (CC BY 4.0): the recycled-brick cafe block with its timber-framed glass storeys, the concrete Superlofts tower with its loggias, the white concrete block, the grey timber hotel, the dark north strip over its light panelled ground storey and the corten hall with its gabled front; windows set into the walls with reveals. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -151931,16 +152121,18 @@
     },
     "bagYear": 1923,
     "materialOverrides": {
-      "brick": "#957a70",
-      "greyBrick": "#6e4c40",
-      "blue": "#4a4544",
-      "concrete": "#a7a59d",
-      "frame": "#ebe9e2",
-      "dark": "#2a3538",
-      "stone": "#e4e2da",
-      "ochre": "#a48c68",
-      "red": "#8e4a3a",
-      "pink": "#e6e4dd",
+      "brick": "#a07c6c",
+      "greyBrick": "#835e50",
+      "blue": "#504b4e",
+      "concrete": "#aca391",
+      "frame": "#f7f5ee",
+      "bronze": "#24403a",
+      "stone": "#d9d6cb",
+      "gold": "#f2ebd4",
+      "ochre": "#d9ad58",
+      "red": "#b5603f",
+      "slate": "#6d6a67",
+      "pink": "#dedcd4",
       "glass": "#3e474c"
     },
     "attribution": {
@@ -151949,7 +152141,7 @@
       "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of red-brown brick with dark courses, portieken with paired dark doors in a grey concrete surround with two low gables and columns of oval stair lights under rowlock arches, three-light white windows, canted bays over three storeys with balconies on top, the middle house's balcony stack over a round-arched gate, an ochre header band under a deep white eaves box, red tiled roof with white dormers. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0), the front roof slopes laid by hand on the same heights: three-storey houses of red-brown brick with stair risalits (green doors under concrete slabs, paired narrow lights under striped half-round panels, own hipped roofs), white three-light windows, gabled white dormers with hoist beams, balconies on the party lines, a four-storey middle house and two taller corner buildings, dark brick courses, a yellow zigzag frieze under white eaves and orange-red pantiles. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
@@ -153914,19 +154106,21 @@
     },
     "bagYear": 1925,
     "materialOverrides": {
-      "brick": "#776a64",
-      "greyBrick": "#2e2a29",
-      "pink": "#5a4f55",
-      "ochre": "#b39a62",
-      "stone": "#e9e6dc",
-      "frame": "#ecebe4",
-      "bronze": "#6a2b23",
-      "gold": "#8c3a2c",
-      "red": "#9c4e3a",
-      "slate": "#5f6062",
-      "concrete": "#8b8780",
-      "dark": "#1f2324",
-      "glass": "#3e474c"
+      "brick": "#88756a",
+      "greyBrick": "#3b3b41",
+      "pink": "#5f535a",
+      "ochre": "#c0a36c",
+      "stone": "#f1eee4",
+      "frame": "#f4f2ea",
+      "bronze": "#9a2325",
+      "gold": "#a03c30",
+      "red": "#b4664c",
+      "slate": "#6b6c6e",
+      "concrete": "#96938c",
+      "dark": "#2b2f31",
+      "glass": "#7f95a3",
+      "green": "#2c5c55",
+      "blue": "#b06a4c"
     },
     "attribution": {
       "title": "H.A.G.A. complex, Marathonweg and Simsonstraat north (J. Gratama), Amsterdam (1925)",
@@ -195756,15 +195950,16 @@
     },
     "bagYear": 1915,
     "materialOverrides": {
-      "brick": "#584b46",
-      "greyBrick": "#3f3532",
+      "brick": "#72665e",
+      "greyBrick": "#564c47",
       "stone": "#ece9df",
       "frame": "#ebe6d6",
       "green": "#33463f",
-      "red": "#9c6a50",
+      "red": "#8a6252",
       "slate": "#4f4d4b",
-      "glass": "#3b4448",
-      "blue": "#6f9aa0"
+      "glass": "#46535a",
+      "blue": "#7fa79f",
+      "pink": "#8d979b"
     },
     "attribution": {
       "title": "Kinkerbuurt housing (W. Noorlander, 1915): the Bellamystraat row, the Tweede Kostverlorenkade leg and the Van Effenstraat corner",
@@ -265743,27 +265938,27 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 25,
+    "heightMetres": 29.9,
     "galleryView": {
       "yawDeg": 247,
       "pitchDeg": 12
     },
     "bagYear": 2011,
     "materialOverrides": {
-      "brick": "#8f776c",
-      "greyBrick": "#6e6462",
-      "ochre": "#8b7d80",
-      "stone": "#d2d0cb",
-      "concrete": "#a9b0b2",
-      "canopyGlass": "#9fb7bb",
+      "brick": "#977669",
+      "greyBrick": "#887c75",
+      "ochre": "#8f7c80",
+      "stone": "#dcdad3",
+      "concrete": "#aeb4b3",
+      "canopyGlass": "#a8c8d4",
       "frame": "#eeeeea",
-      "dark": "#4e5354",
-      "bronze": "#9a5f2e",
+      "dark": "#5d6468",
+      "bronze": "#a87345",
       "red": "#3a302a",
-      "green": "#c4df62",
+      "green": "#c9e06a",
       "blue": "#6f93d2",
       "pink": "#9a86c8",
-      "gold": "#e39350",
+      "gold": "#e5963f",
       "copper": "#b9e3a0",
       "slate": "#55585a"
     },
@@ -270069,15 +270264,16 @@
       "pink": "#866e66",
       "ochre": "#977c68",
       "red": "#7d2a24",
-      "frame": "#ece3c4",
-      "white": "#e6dcbc",
-      "stone": "#d8cfb5",
+      "frame": "#ecdfb2",
+      "white": "#e8d9a6",
+      "stone": "#e2d2a0",
       "slate": "#a5533a",
       "dark": "#2c2a28",
       "concrete": "#4a4140",
       "green": "#8b3d30",
-      "gold": "#e6dcbc",
-      "glass": "#4e5f68"
+      "gold": "#e8d9a6",
+      "glass": "#4e5f68",
+      "blue": "#2f3f55"
     },
     "attribution": {
       "title": "Zeeburgerdijk 59-109",
@@ -271057,11 +271253,11 @@
     },
     "bagYear": 1883,
     "materialOverrides": {
-      "brick": "#6c4f42",
-      "bronze": "#64493d",
-      "greyBrick": "#85776a",
-      "copper": "#8a7366",
-      "pink": "#9a5a44",
+      "brick": "#75675b",
+      "bronze": "#6f5b4e",
+      "greyBrick": "#8a7b6e",
+      "copper": "#857567",
+      "pink": "#8f6250",
       "stone": "#e6e0cf",
       "gold": "#e5e0d1",
       "concrete": "#5d6266",
@@ -271070,9 +271266,9 @@
       "dark": "#2a2b29",
       "blue": "#2e3a33",
       "red": "#7a2a2a",
-      "slate": "#8a4a36",
+      "slate": "#6b463c",
       "ochre": "#b0623f",
-      "glass": "#4e5f68"
+      "glass": "#46565f"
     },
     "attribution": {
       "title": "Brouwerij De Parel and the Kattenburgergracht Hulpwacht",
@@ -271300,23 +271496,23 @@
     },
     "bagYear": 1770,
     "materialOverrides": {
-      "copper": "#6b4f43",
-      "greyBrick": "#6e5348",
-      "bronze": "#76614f",
-      "brick": "#7d5f52",
-      "pink": "#7a5345",
-      "ochre": "#5e463d",
-      "sandstone": "#4a3d38",
-      "gold": "#6a4a3e",
-      "blue": "#3f4244",
-      "green": "#5f4237",
+      "copper": "#7a6456",
+      "greyBrick": "#735e53",
+      "bronze": "#7f6e5e",
+      "brick": "#8a6a5a",
+      "pink": "#835649",
+      "ochre": "#7f6b5f",
+      "sandstone": "#5d4c45",
+      "gold": "#7c5648",
+      "blue": "#45474a",
+      "green": "#7e6a5d",
       "stone": "#e8e5db",
       "frame": "#ece9e0",
       "dark": "#2a2b29",
       "slate": "#575d5d",
       "red": "#b0664a",
       "concrete": "#3c3a37",
-      "glass": "#4e5f68"
+      "glass": "#46565f"
     },
     "attribution": {
       "title": "Prins Hendrikkade 96-107",

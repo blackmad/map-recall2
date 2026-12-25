@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import data from './landmarks/zuiveringshallen-footprints.json';
 import specs from './landmarks/zuiveringshallen-specs.json';
-import { buildZuiveringshallen } from './landmarks/zuiveringshallen-builders.ts';
+import { buildZuiveringshalWest } from './landmarks/zuiveringshal-west-builder.ts';
 import { buildDeKrakeling } from './landmarks/de-krakeling-builder.ts';
+import { buildAmsterdamInMotion } from './landmarks/amsterdam-in-motion-builder.ts';
 const everyId = new Set<string>();
 for (const spec of specs) {
   for (const id of spec.suppressOsmIds) { assert.ok(!everyId.has(id), `${id} belongs to exactly one ensemble`); everyId.add(id); }
@@ -17,8 +18,9 @@ for (const spec of specs) {
   };
   const box = (x: number, y: number, z: number, w: number, h: number, d: number, c: string, a = 0) => add(new T.BoxGeometry(w, h, d), c, x, y + h / 2, z, a);
   const krakeling = spec.id === 'de-krakeling';
-  if (krakeling) buildDeKrakeling({ add, box } as any); else buildZuiveringshallen(spec.id, 1, 1, { add, box } as any);
-  assert.ok(triangles.length < 38000);
+  if (krakeling) buildDeKrakeling({ add, box } as any); else if (spec.id === 'amsterdam-in-motion') buildAmsterdamInMotion({ add, box } as any); else buildZuiveringshalWest({ add, box } as any);
+  // The landmark budget. West carries the most: fifteen parents with modelled stepped gables and striped brick on every front (39,867).
+  assert.ok(triangles.length < 40000);
   const roofs = triangles.filter(t => t.c === 'slate');
   for (const t of roofs) {
     const normal = t.p[1].clone().sub(t.p[0]).cross(t.p[2].clone().sub(t.p[0]));
@@ -37,10 +39,14 @@ for (const spec of specs) {
     const p = e.parents.find(p => p.bagId.endsWith(spec.id === 'zuiveringshal-west' ? '6658' : '6952'))!;
     assert.ok(e.parents.every(p => p.bagId.startsWith('NL.IMBAG.Pand.036310001223')), 'canonical surveyed BAG identities, never last-four-digit matching');
     const ps = p.geometry.coordinates[0].map(project), x = (Math.min(...ps.map(p => p[0])) + Math.max(...ps.map(p => p[0]))) / 2, z = (Math.min(...ps.map(p => p[1])) + Math.max(...ps.map(p => p[1]))) / 2;
-    assert.ok(heightAt(x, z) > 10.3 && heightAt(x, z) < 10.8, 'actual street wing is lower than main hall');
+    // The ridge runs along the wing at 15.05 m from the hall's axis, about 0.4 m outside the middle of the parent's bounding box, because the
+    // gable's piers and steps count in the outline. The surveyed ridge is 10.55 m (roofSurvey high 10.55-10.58), so look for the ridge itself.
+    const ridge = Math.max(...Array.from({ length: 31 }, (_, i) => heightAt(x, z + (i - 15) * .1)));
+    assert.ok(ridge > 10.4 && ridge < 10.7, `street wing keeps its surveyed 10.55 m ridge, lower than the main hall (${ridge.toFixed(2)})`);
   }
-  // De Krakeling's chimney stacks end near 19 m and their finials at 20.3 m, above the 17.8 m ridge (recording_2025-06-18_07-44-47_03332-_03338).
-  assert.ok(Math.max(...triangles.flatMap(t => t.p.map(p => p.y))) < (krakeling ? 20.4 : 18.5), 'small rooflights do not inflate the entire building');
+  // The three halls share one end gable: its finials reach 20.28 m above the 17.8 m ridge, and De Krakeling's chimney stacks end near 19 m
+  // (recording_2025-06-18_07-44-47_03332-_03338; square fronts 2025_09_29_05_45_16_00254-_00276).
+  assert.ok(Math.max(...triangles.flatMap(t => t.p.map(p => p.y))) < 20.4, 'nothing rises above the gable finials');
   console.log(`${spec.id}: ${e.parents.length} disjoint parents; ${triangles.length} triangles; high hall / low wings verified.`);
 }
 assert.equal(everyId.size, 58);

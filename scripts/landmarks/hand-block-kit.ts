@@ -461,7 +461,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
 function surveyLog(F: Face, t: number, win: Win, o: OpenOpts) {
   const a = at(F, t - win.w / 2, 0, 0), c = at(F, t + win.w / 2, 0, 0);
   console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: BAY_FRONT, s: +win.s.toFixed(3), w: +win.w.toFixed(3), y: win.y, a: [a[0], a[2]], b: [c[0], c[2]],
-    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: o.glass ?? null, cols: o.cols ?? null}));
+    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: null, cols: o.cols ?? null}));
 }
 /** Clamps an open retail bay's depth inside the shell (`o.depth` is set to the clamped depth) and records the cut. */
 function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {

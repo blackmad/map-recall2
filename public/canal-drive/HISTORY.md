@@ -1,5 +1,43 @@
 # Canal Recall — what is built
 
+## Nine more weak landmarks rebuilt, round 10 (2026-12-23)
+
+- `flevoparkbad`, `krakeling-passeerdersstraat`, `atrium-zuidas`, `noorlander-bellamystraat`, `jan-swammerdam-complex`, `oude-turfmarkt-139`,
+  `prins-hendrikkade-96-107`, `wittenburgergracht-5-71` and `binnengasthuis-kloveniersburgwal`, from municipal panoramas.
+- **Kloveniersburgwal:** the loose white slab was the front of pand 0363100012171168, a house of its own that the game already draws. It is gone from the model.
+- **Old gymnasium:** the De Krakeling letters are gone since the theatre left; the row widths in its elevations file come from the panorama of 2024-12-16.
+- **Bellamystraat** has its own builder now; `noorlander-hasebroek-builder.ts` only draws the Hasebroekstraat.
+- **Hotel Mosaic:** the roof ladder makes the model 29.9 m high. The silhouette guard would keep 7,900 far triangles for it, so it is skipped.
+- **Blank walls:** seven patches are confirmed, each with the panorama that shows it.
+- **Prins Hendrikkade:** two adjoining shop bays of number 97 are one bay now: world cells and `retail-bays.json` need their rebuild.
+- **On main of 25 December:** the westernmost diamond windows of the Roeterseiland's round corner moved 0.5 m inward, because their glass ran past the end of the wall.
+  `neckGable` can cut attic lights through its neck (`lights`); two houses on the Oude Turfmarkt use it. Holland Casino left the set-in list: its windows are cut by its builder.
+
+## Twelve more weak landmarks rebuilt, round 9 (2026-12-23)
+
+- `madame-tussauds`, `nfta-markenplein`, `roeterseiland-rec-a`, `fire-station-willem`, `zeeburgerdijk-59-109`, `republica`, `ketelhuis`, `muiderkerk`,
+  `westerdok-4`, `de-balie`, `sint-nicolaaslyceum` and `monk-amsterdam`, from municipal panoramas.
+- **Roeterseiland:** the round canal corner is grey metal with diamond windows (photo of 2021-03-18), not a blank dark wall. The towers' short sides have
+  one bar per light, to stay under 500 KB.
+- **Monk:** `check-monk-amsterdam-geometry.ts` asserted the old black box. It now asserts the photographed fronts.
+- **Westerdok:** the three raised boxes are `standoffDecks`. The court side of the east box partly follows the 3D BAG edge, no photo shows it. Shopfronts moved:
+  world cells and `retail-bays.json` need their rebuild.
+- **Zeeburgerdijk:** the brick colours are medians from the photos. A flat review sheet shows the shaded north front much darker than the game does.
+- **Blank walls:** twelve patches at Monk, Republica and the lyceum are confirmed, each with the panorama that shows it.
+- **Far forms:** caps for ten of the twelve; the silhouette guard is skipped for the Muiderkerk.
+
+## Eight more weak landmarks rebuilt, round 8 (2026-12-23)
+
+- `jewish-museum`, `fire-station-hendrik`, `sportstraat-gratama-noord`, `stuyt-hilligaert-zuid`, `amsterdam-in-motion`, `zuiveringshal-west`,
+  `holland-casino-amsterdam` and `pathe-city`, from 2018-2025 panoramas.
+- **Gasworks halls** share `scripts/landmarks/gasworks-kit.ts` with De Krakeling, whose model did not change. The old Zuiveringshallen builder is gone.
+  `check-zuiveringshallen-geometry.ts` asserted the old shape: it now finds the wing's surveyed 10.55 m ridge itself, allows the shared end gable's
+  finials (20.28 m) and the landmark budget of 40,000 triangles.
+- **Pathé City** stands on its surveyed BAG footprint now, a few metres from where the old model stood; `cinema-palace-builders.ts` had no users left and is gone.
+- **Holland Casino:** the old model gave it houses and a glass front that belong to its neighbours. The Lido canopy is open underneath (`standoffDecks`).
+- **Sportstraat north:** ten live shopfronts moved to the photographed piers; world cells and `retail-bays.json` need their rebuild.
+- **Far forms:** caps for all eight; `pulitzer-amsterdam`, `valkenburgerstraat-69`, `roodenburgh-surinamestraat` and `nieuwe-achtergracht-129` got lower ones
+  to keep the set average under 14.1 KB.
 ## 25 December 2026: the Houthavens' west side
 
 Six blocks by the Danzigerbocht and the Rigakade replaced: Salt (Danzigerbocht 39), Danzigerbocht 41 and 45, Rigakade 20, Koivistokade 60-82 and the
