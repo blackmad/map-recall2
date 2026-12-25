@@ -73,6 +73,12 @@ export class IconSoup {
     for (let i = 0; i < q.length; i += 3) { const e = x + q[i] * c - q[i + 1] * s; this.p.push(e, y + q[i] * s + q[i + 1] * c, z + q[i + 2] + e * rise); }
     for (const v of part.c) this.c.push(v);
   }
+  /** A finished model set down the same way. */
+  arrays(part: IconArrays, x: number, y: number, z = 0, yaw = 0): void {
+    const c = Math.cos(yaw), s = Math.sin(yaw), q = part.positions;
+    for (let i = 0; i < q.length; i += 3) this.p.push(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
+    for (const v of part.colours) this.c.push(v);
+  }
   done(): IconArrays { return { positions: Float32Array.from(this.p), colours: Float32Array.from(this.c), triangles: this.p.length / 9 }; }
 }
 
