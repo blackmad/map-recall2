@@ -1,6 +1,6 @@
 """Join the pictured pack fronts into the sheet the game loads: python3 -I scripts/room-kit/pack-art.py <dir with sheet-1..10.jpg or .png>.
 
-Each sheet is 4 x 2 fronts of invented products (Antigravity's image model, 2026-12-25; sheets and prompts in blackmad/map-recall2-screenshots, sources/pack-art).
+Each sheet is 4 x 2 invented fronts, 8 to 10 with a Dutch brand's name in plain letters and no logo (Antigravity's image model, 2026-12-25; sheets and prompts in blackmad/map-recall2-screenshots, sources/pack-art).
 Order here is the order of LABEL in src/canalRecall/roomKit/labels.ts.
 """
 import sys
