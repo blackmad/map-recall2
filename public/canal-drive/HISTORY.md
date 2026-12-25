@@ -10,6 +10,7 @@
   heights kept its stools and walls inside the model that replaced it (seen at Hobbemakade 122; about 67 replaced buildings), and never took its building's lift (266 shops).
   `roomOwnerId` in `roomKit/slots.ts` names the pand; `layer.test.ts` holds it.
 - **Left out:** the car hall at Johan van Hasseltweg 51 builds, but eight of its walls are plain without a photo that proves it. It waits on branch `claude/coverage-batch-5`.
+
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.
