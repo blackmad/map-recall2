@@ -28,14 +28,14 @@
      ]
     },
     {
-     "label": "Eerste Openluchtschool voor het Gezonde Kind",
-     "lat": 52.34795184,
-     "lng": 4.87442135,
+     "label": "Beethovenstraat 105-119",
+     "lat": 52.34539714,
+     "lng": 4.876994,
      "view": "chase",
      "at": [
-      4.873707,
-      52.34738,
-      37
+      4.876589,
+      52.344737,
+      21
      ]
     },
     {
@@ -223,36 +223,36 @@
    "name": "Chassébuurt",
    "shots": [
     {
-     "label": "Chassékerk",
-     "lat": 52.36991537440989,
-     "lng": 4.861807535807428,
+     "label": "Admiraal de Ruijterweg 111-125",
+     "lat": 52.37258844,
+     "lng": 4.85891356,
      "view": "chase",
      "at": [
-      4.862409,
-      52.369247,
-      331
+      4.860095,
+      52.372241,
+      296
      ]
     },
     {
-     "label": "Geuzenhof, Geuzenkade 54-81",
-     "lat": 52.37361993,
-     "lng": 4.86401371,
+     "label": "Admiraal de Ruijterweg 134-146",
+     "lat": 52.37356622,
+     "lng": 4.85917805,
      "view": "chase",
      "at": [
-      4.864412,
-      52.374577,
-      194
+      4.859279,
+      52.372831,
+      355
      ]
     },
     {
-     "label": "Het Sieraad (Postjesweg 1)",
-     "lat": 52.36435128,
-     "lng": 4.85879033,
+     "label": "Admiraal de Ruijterweg 29-43",
+     "lat": 52.37075214,
+     "lng": 4.86296537,
      "view": "chase",
      "at": [
-      4.860126,
-      52.364575,
-      255
+      4.863378,
+      52.37017,
+      337
      ]
     },
     {
@@ -345,14 +345,14 @@
      ]
     },
     {
-     "label": "De Liefde (Da Costakade 49-85)",
-     "lat": 52.37180352,
-     "lng": 4.87161318,
+     "label": "Da Costakade 53-65",
+     "lat": 52.37117112,
+     "lng": 4.87259162,
      "view": "chase",
      "at": [
-      4.873192,
-      52.371576,
-      283
+      4.871776,
+      52.371245,
+      98
      ]
     },
     {
@@ -384,25 +384,25 @@
      ]
     },
     {
-     "label": "Chassékerk",
-     "lat": 52.36991537440989,
-     "lng": 4.861807535807428,
+     "label": "Admiraal de Ruijterweg 111-125",
+     "lat": 52.37258844,
+     "lng": 4.85891356,
      "view": "chase",
      "at": [
-      4.862409,
-      52.369247,
-      331
+      4.860095,
+      52.372241,
+      296
      ]
     },
     {
-     "label": "Geuzenhof, Geuzenkade 54-81",
-     "lat": 52.37361993,
-     "lng": 4.86401371,
+     "label": "Admiraal de Ruijterweg 134-146",
+     "lat": 52.37356622,
+     "lng": 4.85917805,
      "view": "chase",
      "at": [
-      4.864412,
-      52.374577,
-      194
+      4.859279,
+      52.372831,
+      355
      ]
     },
     {
@@ -1363,14 +1363,14 @@
      ]
     },
     {
-     "label": "Beest Boulders Amsterdam",
-     "lat": 52.382092992601216,
-     "lng": 4.8590257886306105,
+     "label": "Admiraal de Ruijterweg 167-177",
+     "lat": 52.37490818,
+     "lng": 4.85820006,
      "view": "chase",
      "at": [
-      4.857396,
-      52.382265,
-      100
+      4.858774,
+      52.374439,
+      323
      ]
     },
     {
@@ -2136,14 +2136,14 @@
      ]
     },
     {
-     "label": "Wonderkamer, former Cornelisschool (Kanaalstraat 149)",
-     "lat": 52.36121017,
-     "lng": 4.86000512,
+     "label": "Overtoom 390-398",
+     "lat": 52.3604257,
+     "lng": 4.86525694,
      "view": "chase",
      "at": [
-      4.860572,
-      52.361466,
-      234
+      4.865097,
+      52.360875,
+      168
      ]
     },
     {

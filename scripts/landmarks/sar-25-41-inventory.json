@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-25-41",
+ "pand": "0363100012181989",
+ "brief": "scripts/landmarks/sarphatistraat-builder.ts",
+ "signature": [
+  "white-cornices",
+  "curled-gable",
+  "white-bays",
+  "long-balcony",
+  "white-surrounds",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 63.3,
+   "centre": [
+    4.9055,
+    52.3607916
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02826",
+   "capturedAt": "2025-06-19T05:40:23Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "curled-gable",
+     "kind": "other",
+     "where": "curled brick gable with a round-headed window",
+     "approxSizeM": [
+      4,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white wooden bays on the first floor",
+     "approxSizeM": [
+      3.2,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "long-balcony",
+     "kind": "other",
+     "where": "one long balcony across the whole front of no. 33",
+     "approxSizeM": [
+      13.8,
+      1.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-surrounds",
+     "kind": "other",
+     "where": "white window surrounds with lids",
+     "approxSizeM": [
+      1.6,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "barred basement windows in a stone base",
+     "approxSizeM": [
+      1.1,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02826",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

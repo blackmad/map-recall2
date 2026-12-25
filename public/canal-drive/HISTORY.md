@@ -1,5 +1,43 @@
 # Canal Recall — what is built
 
+## Ten streets of repeated houses, front by front (2026-12-23)
+
+136 models, about 610 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
+Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 4, Da Costakade 4.
+
+- **Method:** the De Clercqstraat one. A row is measured on its rectified panorama and written one line per house. `amsterdam-1910-row.ts` holds the
+  words for 1890-1915, `amsterdam-1930-row.ts` adds the Amsterdam School's (bays, loggias, corner bodies, awnings). No generated description.
+- **Live shops:** approved by David on 2026-12-23 for these ten streets only. The business of all 243 shop buildings was compared with its newest
+  street photo; 52 notes in `shopNoteFixes.ts` correct it. A newer listing beats an older photo. Mar 218-222 and 236-242 have no live shops: those
+  openings are stable and garage doors.
+- **Shop height:** a live shop draws its sill (0.5 m), glass and name board (0.9 m with the gaps) inside the bay it is given. The rows gave it the
+  glass alone, 2.2 m, so the window shrank to about 1 m under a second board, on all 617 bays of De Clercqstraat and these streets. `liveBay()` in
+  `amsterdam-1900/pieces.ts` now opens the bay from under the sill to the top of the painted board (3.2 m, as other hand-made fronts do).
+- **Side and rear walls:** `check:blank-walls` found 82 plain ones. 37 models have openings read from the street photo (`<id>-wall-windows.json`);
+  the rest is confirmed plain, or hidden behind the house next door, with the panorama it was seen on. Yard sides that no photo shows take the storeys
+  of the sides that are seen, and their file says so.
+- **Corner houses:** a row's last house got a side wall square to its front. No. 81 Da Costakade really turns 24 degrees more: give a corner its own
+  fronts and one `cornerBody`.
+
+- **Two corners left out (2026-12-25):** De Clercqstraat 49-51 and Weteringschans 113 were also built on main as `bilderdijkstraat-37` and
+  `weteringschans-113`, with their own shops. The rows now stop beside them.
+
+## De Clercqstraat 1-136, the rest of the street (2026-12-22)
+
+Fifteen more rows, about 90 houses, from the pieces of nos. 24-40. After the first ten houses (an hour) these took about 80 minutes to model and
+three hours in all with pictures and corrections. Each stretch had one look at its rectified panorama. No descriptions, no matching.
+
+- **Builders:** `clercq-95`, `-79`, `-111`, `-even` (52-82), `-84` (84-108), `-110` (110-136, Amsterdam School of 1931), `-42` (42-50) and `-odd`
+  (1-77), all in `scripts/landmarks/`. `house()` in `clercq-odd-builder.ts` is the one to reuse: columns, heads, gable outline, shop, doors.
+- **Rows on the RD grid stood 0.41 degrees off true north.** Two long rows that share a wall then part at the far end: nos. 41 and 43 showed a
+  0.3 m gap. `surveyed.northOffsetDegrees: -0.41` on all sixteen De Clercqstraat models closes it. The city count is in TODO.
+- **Shop signs on sloping rows:** a live front took the ground at the row's anchor, not at its own door. Now it takes the model's sloped base at the
+  shop, for every sloping row.
+- **Shops:** a live bay per shop, approved by David on 2026-12-22 (nos. 79-129, then the whole street) from the in-game pictures.
+- **Not done:** nos. 2-22 keep `chunk-face-clercq-236681` (a trial of 2-6 drew through it); no. 55 is a building of 1993.
+- **Check before modelling:** a pand can already belong to a block-face chunk, which the catalogue's `suppressOsmIds` does not show. Look in
+  `scripts/block-face/faces/*/install.json`.
+
 ## Famous buildings, second batch: towers, metro entrances, Tropenmuseum, library (2026-12-23)
 
 Four metro entrances (Waterlooplein, Mauritskade, Wibautstraat east and west), Pakhuis Wilhelmina with Mezrab, the Rembrandt, Mondriaan and Breitner

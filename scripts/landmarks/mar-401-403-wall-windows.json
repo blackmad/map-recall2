@@ -1,0 +1,3 @@
+{"walls": [
+  {"at": [4.880805, 52.364907], "bearing": 59.4, "width": 10.5, "photo": "b_20241211_0954_Track09_Sphere_00130", "date": "2024-12-11", "note": "Read from a photo taken 60 m off, over the canal works.", "rows": [{"sill": 1.5, "h": 1.7, "w": 1.2, "n": 3, "from": 0.0143, "to": 0.9857, "storeys": 5, "storey": 3.1}]}
+]}

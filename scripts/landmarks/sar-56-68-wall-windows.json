@@ -1,0 +1,4 @@
+{"walls": [
+  {"at": [4.909073, 52.361141], "bearing": 161.2, "width": 56.5, "photo": "recording_2025-06-19_04-38-42_03495", "date": "2025-06-19", "note": "The yard side: trees, walls or houses hide it on every street photo, so it gets the storeys of the sides that are seen.", "rows": [{"sill": 2.3, "h": 2, "w": 1.3, "n": 16, "storeys": 3, "storey": 3.6}]},
+  {"at": [4.908922, 52.361109], "bearing": 161.2, "width": 7.8, "photo": "recording_2025-06-19_04-38-42_03495", "date": "2025-06-19", "note": "The piece beside it that steps back: same storeys.", "rows": [{"sill": 12.6, "h": 1.9, "w": 1.3, "n": 3}]}
+]}

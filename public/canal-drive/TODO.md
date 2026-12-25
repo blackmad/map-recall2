@@ -263,6 +263,20 @@ Free for Antigravity:
     kit fix, "still unlike the photo" list).
 
 
+## Hand-built models: true north and leftover outlines (P2, 2026-12-22) — HISTORY "De Clercqstraat 1-136"
+
+- **True north:** 597 of the 1,000 models have a native frame on the RD grid, and all but the De Clercqstraat rows are placed with
+  `northOffsetDegrees: 0`, 0.41 degrees off. 381 reach further than 28 m from their anchor (0.2 m off at the end), 305 further than 42 m (0.3 m).
+  Set -0.41 on those, rebuild their retail-bay sidecars, and check the ones that were lined up by hand against a neighbour.
+- **Leftover outlines:** 25 OSM building outlines still lie inside 11 models without being suppressed (booking-hq 11, room-mate-aitana 5, and one or
+  two each in noorderkerk, volkshotel, nieuw-engeland, conservatorium, mauritskade-61, pentagon, jan-swammerdam-complex, villa-heineken). Counted from
+  the outlines only; look at each in the game first.
+- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses"):** Overtoom 10-198 and the odd side; then Javastraat, Eerste Constantijn
+  Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg. Each new street needs David's yes for live shops. Left out so far: Weteringschans 24,
+  140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
+  52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.
+- **De Clercqstraat 2-22:** rebuild with `clercq-odd-builder.ts` `house()` and retire `chunk-face-clercq-236681`.
+
 ## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)
 
 - Fixed in #523 (Wave 7): Geert Geertsenbrug's deck sag reduced `0.90 → 0.26 m` (`fitLightDeck` / `toBankTops` + low-bank polder piers), the quay-coping corner gap is sealed via back-skirt, and ways `975251428` / `975251430` in cell `-4_0` are cleared.

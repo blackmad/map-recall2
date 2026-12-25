@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-334-344",
+ "pand": "0363100012153732",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "hoist-dormers",
+  "brick-arch-gutters",
+  "iron-balconies",
+  "stair-slats",
+  "tile-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 161,
+   "lengthM": 32.6,
+   "centre": [
+    4.8663758,
+    52.3606258
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000325",
+   "capturedAt": "2023-01-10T09:47:25.346850Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-arch-gutters",
+     "kind": "other",
+     "where": "white gutter on a row of small brick arches",
+     "approxSizeM": [
+      5.7,
+      0.5
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "stair-slats",
+     "kind": "other",
+     "where": "brick slats before the open stairs",
+     "approxSizeM": [
+      1.4,
+      2.5
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "tile-bands",
+     "kind": "other",
+     "where": "bands of yellow brick between the windows",
+     "approxSizeM": [
+      5.4,
+      0.2
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000325",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

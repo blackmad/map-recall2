@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "mar-150",
+ "pand": "0363100012169794",
+ "brief": "scripts/landmarks/marnixstraat-2-builder.ts",
+ "signature": [
+  "round-windows",
+  "white-front",
+  "street-gables",
+  "white-cornices",
+  "white-hoist-dormers",
+  "front-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 101,
+   "lengthM": 21.4,
+   "centre": [
+    4.875976,
+    52.373378
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00980",
+   "capturedAt": "2025-07-03T09:26:46Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-windows",
+     "kind": "other",
+     "where": "tall round-headed windows with stone rings",
+     "approxSizeM": [
+      1.6,
+      2.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-front",
+     "kind": "other",
+     "where": "white painted brick front with flat posts",
+     "approxSizeM": [
+      21.4,
+      9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small white gable with a round-headed window",
+     "approxSizeM": [
+      3.1,
+      2.4
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "front-door",
+     "kind": "other",
+     "where": "dark door in the middle of the front",
+     "approxSizeM": [
+      1.3,
+      2.7
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00980",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}
