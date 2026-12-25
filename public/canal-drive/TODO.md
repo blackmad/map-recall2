@@ -63,6 +63,14 @@ Rules for every packet:
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
 
+### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
+
+- **Asphalt up the A10's bank at the Eduard van Beinumstraat** (52.33933, 4.87002; about 1,100 m² of `steep` in -3_-4). The survey has a street at ground
+  level there (building site of the Zuidasdok) and the panorama of 2022 shows the motorway on pillars behind it, but the AHN scan is older and still has the bank.
+  Repair: a crossing record that draws Ringweg-Zuid (OSM 1549883472, `bridge=yes`) as a deck, with the street's level under it. Then lower -3_-4 `steep`.
+- **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
+  or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.

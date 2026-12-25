@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Flat paving under the Hoogoorddreef",
+      "text": "Beside the red cycle path under the Hoogoorddreef in Zuidoost a bumpy bank of paving stood against the path. The pavement now runs flat to the wall, as in the street. Four other stretches under wide bridges had the same fault and are repaired too.",
+      "where": [
+        4.94833,
+        52.3109
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-before.jpg",
+          "alt": "A bumpy slope of paving stones between the path and the wall",
+          "caption": "Under the Hoogoorddreef — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.4,
+              1,
+              0.95
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hoogoorddreef-pavement-after.jpg",
+          "alt": "Flat paving from the red cycle path to the wall",
+          "caption": "Under the Hoogoorddreef — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "The RAI's white halls",
       "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
