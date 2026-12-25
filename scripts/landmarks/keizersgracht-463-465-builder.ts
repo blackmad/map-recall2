@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab, type Frame} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {along, cells, line} from './canal-monument-row-kit';
 import {festoon, lumps, stoop} from './canal-front-kit';
 import {canalRow, paneKinds, photoGrid, puiPosts, type CanalHouse, type RowSource} from './canal-house';
@@ -40,7 +40,7 @@ export function buildKeizersgracht463465(_w: number, _d: number, b: BuildingTool
   { // ---- 465
     const L = A465.L, m = 2.45, S = [0.83, 4.12], foot = g.y(12.98), T = g.y(6.0);
     houses.push({k: 1, tag, at: A465, wall: C.brown, pui: [T, C.stone],
-      wins: [...cells(S, 0.76, [g.p(7.2, 9.25), g.p(10.15, 12.1)], SASH(1, 2, E)), ...cells([m], 1.42, [g.p(7.2, 9.25), g.p(10.05, 12.1)], SASH(2, 2, E)), at(0.7, 0.72, g.p(4.35, 5.85), SASH(2, 2, DF)), at(2.35, 1.42, g.p(4.35, 5.85), SASH(4, 2, DF)), at(3.97, 1.35, g.p(4.35, 5.85), SASH(4, 2, DF)), at(0.7, 0.95, [1.35, 4.1], DOOR()), at(2.35, 1.42, [2.0, 3.95], SASH(4, 3, DF)), at(3.97, 1.35, [2.0, 3.95], SASH(4, 3, DF)), at(2.35, 1.42, [0.3, 1.7], SASH(2, 1, DF)), at(3.97, 1.2, [0.12, 1.7], SASH(2, 1, DF))],
+      wins: [...cells(S, 0.76, [g.p(7.2, 9.25), g.p(10.15, 12.1)], SASH(1, 2, E)), ...cells([m], 1.42, [g.p(7.2, 9.25), g.p(10.05, 12.1)], SASH(2, 2, E)), at(0.7, 0.72, g.p(4.35, 5.85), SASH(2, 2, DF)), at(2.35, 1.42, g.p(4.35, 5.85), SASH(4, 2, DF)), at(3.97, 1.35, g.p(4.35, 5.85), SASH(4, 2, DF)), at(0.7, 0.95, [1.35, 4.1], DOOR()), retailBay(3.12, 2.96, [2.0, 3.95], {signs: {main: {y0: T + 0.01, y1: T + 0.21, outM: 0.17}}, door: false}), at(2.35, 1.42, [0.3, 1.7], SASH(2, 1, DF)), at(3.97, 1.2, [0.12, 1.7], SASH(2, 1, DF))],
       shell: {ridge: 17.2, depth: 12.0}, gable: {axis: m, neckHalf: 1.3, shoulderY: g.y(13.2), footY: foot, clawTopY: g.y(15.2), corniceY: g.y(17.4), corniceH: 0.22, corniceHalf: 1.5, apexY: g.y(18.5), crown: 'segment', hoist: g.y(16.45), neck: {scroll: 0.3, wingTop: 0.16, ledge: true, lights: [{s: m, w: 1.32, y: g.p(13.1, 14.35), cols: 2, rows: 1, depth: 0.06, sill: C.stone}, {s: m, w: 0.72, y: g.p(15.1, 15.95), depth: 0.06}]}},
       extra: (t, f) => {
         const drop = (s: number, y0: number, n: number) => lumps(t, f.f, s, y0, 0.06, Array.from({length: n}, (_, i): [number, number, number, number, number, number] => [i % 2 ? 0.03 : -0.03, -i * 0.17, 0.085, 1, 1.2, 0.7]), C.stone); for (const e of [-1, 1]) { drop(m + e * 0.78, g.y(17.0), 9); lumps(t, f.f, m, g.y(17.05), 0.06, [[e * 0.6, 0, 0.09, 1.3, 1, 0.7], [e * 0.42, 0.06, 0.09, 1.3, 1, 0.7]], C.stone); }

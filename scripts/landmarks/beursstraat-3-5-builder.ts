@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {clipRing, lumps} from './canal-front-kit';
 import {anchors, canalRow, onOnePlane, paneKinds, puiPosts, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -76,7 +76,7 @@ export function buildBeursstraat35(_w: number, _d: number, b: BuildingTools) {
   { // ---- Warmoesstraat 68: grey stone with rusticated corners
     const L = warm68.L, c = [1.36, 3.42, 5.46], w = 1.34, m = c[1];
     houses.push({k: 2, tag, at: warm68, wall: C.ashlar,
-      wins: [...cells(c, w, [[5.0, 7.0], [7.95, 9.75], [10.7, 12.35]], SASH(2, 2, E)), ...cells([c[0], c[2]], 1.5, [[0.75, 2.75]], SHOP(1)), ...cells([c[0], c[2]], 1.5, [[2.88, 4.05]], SASH(4, 2, E)), at(m, 1.5, [0.12, 2.75], DOOR()), at(m, 1.5, [2.88, 4.05], SASH(2, 1, E))],
+      wins: [...cells(c, w, [[5.0, 7.0], [7.95, 9.75], [10.7, 12.35]], SASH(2, 2, E)), retailBay(c[0], 1.5, [0.75, 2.75], {signs: {}, door: false}), retailBay(c[2], 1.5, [0.75, 2.75], {signs: {main: {y0: 2.76, y1: 2.9, outM: 0.02}}, door: false}), ...cells([c[0], c[2]], 1.5, [[2.88, 4.05]], SASH(4, 2, E)), at(m, 1.5, [0.12, 2.75], DOOR()), at(m, 1.5, [2.88, 4.05], SASH(2, 1, E))],
       shell: {ridge: 15.6, eaves: 13.25, run: 3, depth: 11}, cornice: {y: [12.6, 12.95, 13.3], proj: 0.45},
       extra: (t, f) => {
         for (const s of [0.27, L - 0.27]) for (let k = 0; k < 27; k++) slab(t, f.f, s, 0.08 + k * 0.46, k % 2 ? 0.44 : 0.52, 0.41, 0.07, C.ashlar, 0);
@@ -89,7 +89,7 @@ export function buildBeursstraat35(_w: number, _d: number, b: BuildingTools) {
   { // ---- Warmoesstraat 70: dark brick
     const L = warm70.L, c = [0.95, 2.48, 4.0], w = 1.06;
     houses.push({k: 3, tag, at: warm70, wall: C.black, pui: [4.55, C.stone],
-      wins: [...cells(c, w, [[5.0, 7.2], [8.1, 10.15], [11.1, 12.3]], SASH(2, 2, E)), at(0.95, 0.95, [0.12, 2.6], DOOR()), at(2.55, 1.5, [0.12, 2.6], SHOP(2, [], C.dark)), at(4.12, 0.95, [0.12, 2.6], DOOR()), at(0.95, 0.95, [2.75, 3.85], SASH(1, 1, DF)), at(2.55, 1.5, [2.75, 3.85], SASH(1, 1, DF)), at(4.12, 0.95, [2.75, 3.85], SASH(1, 1, DF))],
+      wins: [...cells(c, w, [[5.0, 7.2], [8.1, 10.15], [11.1, 12.3]], SASH(2, 2, E)), at(0.95, 0.95, [0.12, 2.6], DOOR()), retailBay(2.55, 1.5, [0.12, 2.6], {signs: {main: {y0: 3.95, y1: 4.35, outM: 0.1}}}), at(4.12, 0.95, [0.12, 2.6], DOOR()), at(0.95, 0.95, [2.75, 3.85], SASH(1, 1, DF)), at(2.55, 1.5, [2.75, 3.85], SASH(1, 1, DF)), at(4.12, 0.95, [2.75, 3.85], SASH(1, 1, DF))],
       shell: {ridge: 15.6, eaves: 13.35, run: 2.6, depth: 11.2}, cornice: {y: [12.65, 13.0, 13.4], proj: 0.45},
       extra: (t, f) => { sills(t, f, c, w, [5.0, 8.1, 11.1], C.hard); longBand(t, f, 0, L, 4.4, 4.58, 0.2, C.stone); anchors(t, f, [0.2, 1.72, 3.24, 4.8].flatMap(s => [[s, 7.7], [s, 10.65]] as P2[]), C.iron); }});
   }

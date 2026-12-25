@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
 import {volute} from './canal-gables';
 import {lumps} from './canal-front-kit';
@@ -50,7 +50,7 @@ export function buildSingel420424(_w: number, _d: number, b: BuildingTools) {
   { // ---- 422: cream brick, its gable swept up to a little pointed head, block feet, a loft window between two slits
     const c = [0.95, 2.6, 4.25], m = 2.6, L = 5.32, w = 1.12, half: [number, number][] = [[2.62, 12.2], [2.1, 12.18], [2.05, 11.85], [1.75, 11.9], [1.45, 12.1], [1.2, 12.45], [1.08, 12.9], [1.18, 12.95], [1.18, 13.08], [0.98, 13.12], [0.98, 13.6]];
     houses.push({k: 1, tag, at: line([5.08, -6.06], [1.97, -10.37]), wall: C.cream,
-      wins: [...cells(c, w, [boat.p(4.45, 6.5), boat.p(7.4, 9.4)], SASH(1, 2, E), 0.16), ...cells(c.slice(0, 2), 1.18, [[0.8, 2.9]], SHOP(1), 0.14), at(c[2], 0.85, [0.12, 2.25], DOOR()), at(c[2], 0.85, [2.38, 2.9], SASH(1, 1), {head: {spring: 2.78, segmental: true}})],
+      wins: [...cells(c, w, [boat.p(4.45, 6.5), boat.p(7.4, 9.4)], SASH(1, 2, E), 0.16), ...c.slice(0, 2).map((s, i) => retailBay(s, 1.18, [0.8, 2.9], i ? {signs: {}, door: false} : {signs: {main: {y0: 3.06, y1: 3.36, outM: 0.05}}, door: false})), at(c[2], 0.85, [0.12, 2.25], DOOR()), at(c[2], 0.85, [2.38, 2.9], SASH(1, 1), {head: {spring: 2.78, segmental: true}})],
       shell: {ridge: 13.0, depth: 14}, gable: {axis: m, neckHalf: 0.98, shoulderY: 11.8, footY: 9.7, clawTopY: 13.0, corniceY: 13.5, corniceH: 0.1, corniceHalf: 1.0, apexY: 14.1, crown: 'segment', hoist: 13.0, step: {swept: true, coping: 0.05, steps: half}},
       extra: (t, f) => {
         faceWindow(t, f, m, 9.85, 1.12, 1.75, 0, FD); slab(t, f.f, m, 9.95, 0.05, 1.55, 0.04, C.frame, 0.12); slab(t, f.f, m, 11.05, 0.95, 0.06, 0.04, C.frame, 0.12); for (const s of [0.85, 4.35]) faceWindow(t, f, s, 9.95, 0.42, 0.75, 0, FD); sweptEdge(t, f, m, half, C.cream); longBand(t, f, 0, L, 9.63, 9.8, 0.12, C.stone);

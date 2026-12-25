@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps, stoop} from './canal-front-kit';
 import {volute} from './canal-gables';
@@ -39,7 +39,7 @@ export function buildPrinsengracht809813(_w: number, _d: number, b: BuildingTool
   { // ---- 811: the shop between two doors in one stone front; brick strips; a round dormer in a hipped roof
     const c = [1.08, 2.72, 4.36], L = 5.35, w = 1.06, y: [number, number, number] = [g.y(7.8), g.y(8.3), g.y(8.75)], m = 2.65, Y = y[2] + 0.75, r = 0.5;
     houses.push({k: 1, tag, at: line([1.332, 2.734], [6.543, 3.941]), wall: C.red, pui: [3.75, C.sand],
-      wins: [...cells(c, w, [g.p(3.1, 5.0)], SASH(2, 3, SF)), ...cells(c, w, [g.p(6.1, 7.55)], SASH(2, 2, SF)), at(m, 2.3, [0.2, 3.0], SASH(2, 1, DF)), ...cells([0.74, 4.58], 0.84, [[0.2, 2.5]], {...DOOR(), back: C.sand}), ...cells([0.74, 4.58], 0.84, [[2.62, 3.05]], SASH(1, 1, SF))],
+      wins: [...cells(c, w, [g.p(3.1, 5.0)], SASH(2, 3, SF)), ...cells(c, w, [g.p(6.1, 7.55)], SASH(2, 2, SF)), retailBay(m, 2.3, [0.2, 3.0], {signs: {main: {y0: 3.08, y1: 3.38, outM: 0.1}}}), ...cells([0.74, 4.58], 0.84, [[0.2, 2.5]], {...DOOR(), back: C.sand}), ...cells([0.74, 4.58], 0.84, [[2.62, 3.05]], SASH(1, 1, SF))],
       shell: {ridge: 12.4, eaves: y[2] - 0.05, run: 3.2, depth: 12.6}, cornice: {y, proj: 0.5, colour: C.sand},
       extra: (t, f) => {
         for (const s of [0.24, 1.9, 3.54, L - 0.24]) { slab(t, f.f, s, 3.8, 0.42, y[0] - 3.9, 0.06, C.red, 0); slab(t, f.f, s, y[0] - 0.22, 0.52, 0.26, 0.14, C.sand, 0); } sills(t, f, c, w, [3.1, 6.1], C.sand); longBand(t, f, 0, L, 3.18, 3.4, 0.08, C.sand); longBand(t, f, 0, L, 3.4, 3.54, 0.2, C.sand); longBand(t, f, 0, L, 3.54, 3.7, 0.32, C.sand); for (const s of [0.13, 1.36, 3.95, L - 0.13]) slab(t, f.f, s, 0.05, 0.2, 3.13, 0.09, C.sand, 0);

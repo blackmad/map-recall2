@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {anchors, canalRow, oriel, paneKinds, photoGrid, puiPosts, windowRail, type CanalHouse, type RowSource} from './canal-house';
@@ -67,11 +67,11 @@ export function buildPrinsengracht289293(_w: number, _d: number, b: BuildingTool
   }
   { // ---- Westermarkt 21: a small black neck gable with scrolled wings over a shop
     const c = [1.1, 2.76, 4.42], m = 2.76;
-    houses.push({k: 3, tag: N, at: line([21.03, -18.94], [15.51, -19.34]), wall: C.black, pui: [4.3, C.hard],
-      wins: [...cells(c, 1.22, [[5.15, 7.3], [7.9, 9.5]], SASH(1, 2, {edge: 0.12})), at(1.75, 2.6, [0.3, 3.0], SHOP(2, DF)), at(1.75, 2.6, [3.1, 4.05], SHOP(3, DF)), at(4.35, 1.5, [0.12, 3.0], DOOR(undefined)), at(4.35, 1.5, [3.1, 4.05], SHOP(2, DF))],
+    houses.push({k: 3, tag: N, at: line([21.03, -18.94], [15.51, -19.34]), wall: C.black, pui: [4.3, C.maroon],
+      wins: [...cells(c, 1.22, [[5.15, 7.3], [7.9, 9.5]], SASH(1, 2, {edge: 0.12})), at(0.98, 0.9, [0.12, 2.45], {...DOOR(), back: C.maroon}), at(0.98, 0.9, [2.6, 4.0], SASH(1, 1, DF)), retailBay(3.52, 3.0, [0.12, 2.75], {signs: {main: {y0: 2.98, y1: 3.4, outM: 0.12}}}), at(3.52, 3.0, [2.9, 4.0], SHOP(7, DF))],
       shell: {ridge: 12.9, eaves: 8.75, across: true, acrossOnFront: true, depth: 14},
       gable: {axis: m, neckHalf: 1.22, shoulderY: 9.95, footY: 9.7, clawTopY: 12.3, corniceY: 12.6, corniceH: 0.18, corniceHalf: 1.45, apexY: 13.55, crown: 'segment', hoist: 12.2, neck: {scroll: 0.34, wingTop: 0.2, ledge: true, lights: [{s: m, w: 1.05, y: [10.05, 11.35], cols: 1}]}},
-      extra: (t, f) => { longBand(t, f, 0, f.len, 4.28, 4.55, 0.12, C.stone); longBand(t, f, 0, f.len, 4.55, 4.75, 0.34, C.stone); puiPosts(t, f, [[0.2, 0.3], [3.32, 0.3], [5.33, 0.3]], 0.06, 4.28, C.maroon, 0.12); for (const s of c) for (const y of [5.15, 7.9]) slab(t, f.f, s, y - 0.12, 1.36, 0.12, 0.09, C.stone, 0); anchors(t, f, [1.93, 3.59].map(s => [s, 7.6] as [number, number]), C.iron); }});
+      extra: (t, f) => { longBand(t, f, 0, f.len, 4.28, 4.55, 0.12, C.stone); longBand(t, f, 0, f.len, 4.55, 4.75, 0.34, C.stone); puiPosts(t, f, [[0.2, 0.3], [1.74, 0.4], [5.33, 0.3]], 0.06, 4.28, C.maroon, 0.12); for (const s of c) for (const y of [5.15, 7.9]) slab(t, f.f, s, y - 0.12, 1.36, 0.12, 0.09, C.stone, 0); anchors(t, f, [1.93, 3.59].map(s => [s, 7.6] as [number, number]), C.iron); }});
   }
   // the shop floor behind, lower and flat, and the tall back house in the court: no public photo shows their walls
   const flat = (k: number, tag: string, a: [number, number], z: [number, number], h: number, depth: number) => houses.push({k, tag, at: line(a, z), wall: C.hard, wins: [], shell: {ridge: h + 0.05, eaves: h, run: 0.5, depth}});
