@@ -56,7 +56,7 @@ export function streetDoor(K: FrontKit, b: BuildingTools, S: Sec, s: number, y: 
   if (!o.light) return;
   const {h: lh, pattern = 'plain', rise} = o.light, ly = y + h + 0.08, lr = lh - (rise ?? 0);
   K.opening(S, s, ly, w, lh, {frame: look.frame, back: glass, depth, edge: 0.07, ...(rise ? {rise} : {})});
-  slab(b, f, s, y + h - 0.02, w, 0.12, depth - 0.04, look.frame);                                                  // the transom between door and light
+  slab(b, f, s, y + h - 0.02, w, 0.17, depth - 0.04, look.frame);                                                  // the transom between door and light
   if (pattern === 'cross') for (const sd of [-1, 1]) {
     const a = Math.atan2(lh - 0.14, w - 0.14), L = Math.hypot(lh - 0.14, w - 0.14) / 2 - 0.03, u = Math.cos(a) * sd, v = Math.sin(a), k = 0.025;
     poly(b, f, s, ly + lh / 2, [[-u * L + v * k, -v * L - u * k], [u * L + v * k, v * L - u * k], [u * L - v * k, v * L + u * k], [-u * L - v * k, -v * L + u * k]].map(p => p as [number, number]), 0.06, look.frame);

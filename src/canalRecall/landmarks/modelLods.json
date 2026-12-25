@@ -5974,16 +5974,16 @@
   }
  },
  "oude-turfmarkt-139": {
-  "sourceHash": "342b4e4034ccb7db",
+  "sourceHash": "0aa29f976380f52b",
   "buildVersion": 3,
-  "bytes": 198752,
+  "bytes": 198724,
   "triangles": 12429,
   "far": true,
   "lod2": {
-   "sourceHash": "342b4e4034ccb7db",
+   "sourceHash": "0aa29f976380f52b",
    "buildVersion": 6,
-   "bytes": 25268,
-   "triangles": 856,
+   "bytes": 25396,
+   "triangles": 860,
    "cap": 800
   }
  },

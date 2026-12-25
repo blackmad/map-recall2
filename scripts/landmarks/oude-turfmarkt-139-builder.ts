@@ -161,8 +161,8 @@ function pavilion(K: FrontKit, b: BuildingTools, c: Chord, green: boolean) {
     const f0 = K.faceFrame(low, -DEEP), y0 = 0.35, half = y0 + 2.3, top = y0 + 4.5, lw = (DW - 0.16) / 2;
     K.opening(low, mid, y0, DW, 4.5, {back: 'glass', frame: 'concrete', edge: 0, depth: DEEP});
     slab(b, f0, mid, half, DW, top - half, 0.1, 'iron');
-    letters(b, c, 0.105 - DEEP, 'ALLARD', mid, half + 1.35, 0.42, 'concrete', 2.2, 0.1);
-    letters(b, c, 0.105 - DEEP, 'PIERSON', mid, half + 0.7, 0.42, 'concrete', 2.2, 0.1);
+    letters(b, c, 0.13 - DEEP, 'ALLARD', mid, half + 1.35, 0.42, 'concrete', 2.2, 0.1);
+    letters(b, c, 0.13 - DEEP, 'PIERSON', mid, half + 0.7, 0.42, 'concrete', 2.2, 0.1);
     for (const sd of [-1, 1]) {
       ledgeStrip(b, f0, mid + sd * (DW - 0.08) / 2, y0, 0.08, half - y0, 0.12, 'concrete');
       ledgeStrip(b, f0, mid + sd * 0.05, y0, 0.08, half - y0, 0.1, 'concrete');
@@ -252,7 +252,7 @@ function centre(K: FrontKit, b: BuildingTools) {
 function dnb(K: FrontKit, b: BuildingTools) {
   pavilion(K, b, PAV_N, true);
   wing(K, b, WING_N);
-  letters(b, WING_N, 0.1, 'ALLARD PIERSON MUSEUM', chordLength(WING_N) * 0.47, 2.86, 0.34, 'gold', 6.6, 0.1);
+  letters(b, WING_N, 0.12, 'ALLARD PIERSON MUSEUM', chordLength(WING_N) * 0.47, 2.86, 0.34, 'gold', 6.6, 0.1);
   centre(K, b);
   wing(K, b, WING_S);
   pavilion(K, b, PAV_S, false);
@@ -321,7 +321,7 @@ function bernardus(K: FrontKit, b: BuildingTools) {
     slab(b, f, (s0 + s1) / 2, 0.9, s1 - s0, 0.45, 0.14, 'stone');
     slab(b, f, (s0 + s1) / 2, 1.35, s1 - s0, 0.2, 0.28, 'stone');
   }
-  letters(b, BERN, 0.15, 'BIJZONDERE COLLECTIES', 9.6, 1.13, 0.3, 'iron', 5.6, 0.09);
+  letters(b, BERN, 0.17, 'BIJZONDERE COLLECTIES', 9.6, 1.13, 0.3, 'iron', 5.6, 0.09);
   for (const s of AX) {
     if (s === DOOR) {
       streetDoor(K, b, bay, s, 0.05, 1.76, 3.15, BLACK, {leaves: 2, panels: [0.28, 0.36, 0.36], depth: 0.34, light: {h: 0.95, rise: 0.88, pattern: 'fan'}});
@@ -369,10 +369,10 @@ function houses(K: FrontKit, b: BuildingTools) {
   {
     const h: House = {s0: 0, s1: 5.45, wall: 'ochre'}, m = 2.78;
     const low = K.sec(HOUSES, h.s0, h.s1, 0, 4.8, 'gold');
-    streetDoor(K, b, low, 2.25, 0.05, 3.3, 3.2, BLACK, {leaves: 4, panels: [0.36, 0.36, 0.28], glazed: true, depth: 0.26});
+    streetDoor(K, b, low, 2.25, 0.05, 3.3, 3.2, BLACK, {leaves: 4, panels: [0.36, 0.36, 0.28], glazed: true, depth: 0.16});
     streetDoor(K, b, low, 4.8, 0.05, 0.75, 2.55, BLACK, {panels: [0.45, 0.55], depth: 0.15, light: {h: 1.3}});
     slab(b, fH, 2.25, 3.38, 3.5, 0.75, 0.08, 'gold');
-    letters(b, HOUSES, 0.09, 'ALLARDPIERSON', 2.25, 3.75, 0.34, 'slate', 3.2, 0.1);
+    letters(b, HOUSES, 0.11, 'ALLARDPIERSON', 2.25, 3.75, 0.34, 'slate', 3.2, 0.1);
     for (const s of [0.3, 4.2, 5.33]) slab(b, fH, s, 0, 0.22, 4.4, 0.1, 'gold');      // pilasters of the white shop front
     for (const s of [0.45, 4.1]) slab(b, fH, s, 0, 0.3, 0.3, 0.45, 'stone');          // guard stones at the gate
     slab(b, fH, 2.72, 4.45, 5.4, 0.16, 0.22, 'gold');

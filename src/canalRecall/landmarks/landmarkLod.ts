@@ -423,6 +423,8 @@ export const LOD2_MIN_ALPHA = 0.5;
  * singel-184-208 (2026-12-12): 1,701 triangles, 38 KB uncapped (6.7 % "lost", the stoop flights and rails of a
  * canal row; capped 16 KB). prinsengracht-791-807 (8.0 % "lost", its stoop) and driekoningenstraat-1-17 (its bars and
  * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
+ * binnengasthuis-kloveniersburgwal (2026-12-25): 2,923 triangles, 55 KB uncapped (8.5-10 % "lost", its door leaves and
+ * rails); capped 19 KB.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'binnengasthuis-kloveniersburgwal', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   'prinsengracht-791-807', 'driekoningenstraat-1-17',
