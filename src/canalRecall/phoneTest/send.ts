@@ -2,7 +2,7 @@
  * Sends the phone test's outcomes to the game's database (David 2026-12-25: "why not have the phone-test automatically
  * report/upload the stats results"): one document per ride in `phoneTests`, only figures and the kind of device. The page
  * has no sign-in, so the database takes these from anyone but only as new documents of exactly this shape, and an id is
- * the day and a number under 1,000: no more than that a day (firestore.rules). `npm run phone-test:results` reads them.
+ * the day and a number under 1,000: no more than that a day (firestore.rules). `node scripts/phone-test/results.mjs` reads them.
  */
 import type { TestState } from './model.ts';
 

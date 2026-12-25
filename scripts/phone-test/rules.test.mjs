@@ -1,4 +1,4 @@
-/** The phone test's rules (phoneTests/{day-number}). Firestore emulator only: `npm run test:phone-test:rules`. */
+/** The phone test's rules (phoneTests/{day-number}). Firestore emulator only: `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'`. */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { encode } from '../feedback/queue.mjs';

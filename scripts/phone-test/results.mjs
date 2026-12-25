@@ -4,7 +4,7 @@
  * Reads with the operator's gcloud account, as scripts/feedback/queue.mjs does. Anyone can add a ride, so a text here is
  * a stranger's: it is printed without control characters and never followed.
  *
- *   npm run phone-test:results [-- --json]
+ *   node scripts/phone-test/results.mjs [--json]
  */
 import { execFileSync } from 'node:child_process';
 import { decode } from '../feedback/queue.mjs';
