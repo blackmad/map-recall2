@@ -3372,6 +3372,12 @@
    "triangles": 37
   }
  },
+ "pathe-de-munt": {
+  "sourceHash": "e7bde303cd31c3cf",
+  "buildVersion": 2,
+  "bytes": 48852,
+  "triangles": 953
+ },
  "houseboat-museum": {
   "sourceHash": "202e0172b4ca557a",
   "buildVersion": 2,
@@ -8911,8 +8917,8 @@
    "sourceHash": "7b8605618d57056f",
    "buildVersion": 6,
    "bytes": 18624,
-   "triangles": 661,
-   "cap": 600
+   "triangles": 695,
+   "cap": 700
   }
  },
  "sportstraat-gratama-oost": {
@@ -20299,12 +20305,6 @@
    "triangles": 405
   }
  },
- "pathe-de-munt": {
-  "sourceHash": "e7bde303cd31c3cf",
-  "buildVersion": 2,
-  "bytes": 48852,
-  "triangles": 953
- },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20423,8 +20423,9 @@
   "lod2": {
    "sourceHash": "2f6151896089d9c3",
    "buildVersion": 6,
-   "bytes": 31688,
-   "triangles": 1491
+   "bytes": 24104,
+   "triangles": 960,
+   "cap": 1000
   }
  },
  "haarlemmerweg-91-109": {
@@ -20435,8 +20436,9 @@
   "lod2": {
    "sourceHash": "6aa7cff04b8373ec",
    "buildVersion": 6,
-   "bytes": 30228,
-   "triangles": 1473
+   "bytes": 22952,
+   "triangles": 991,
+   "cap": 1000
   }
  },
  "de-bron": {
@@ -20486,6 +20488,56 @@
    "buildVersion": 6,
    "bytes": 15612,
    "triangles": 506
+  }
+ },
+ "bunk-stephanuskerk": {
+  "sourceHash": "3fc85a150cd4d2d1",
+  "buildVersion": 2,
+  "bytes": 69344,
+  "triangles": 3192,
+  "lod2": {
+   "sourceHash": "3fc85a150cd4d2d1",
+   "buildVersion": 6,
+   "bytes": 22988,
+   "triangles": 997,
+   "cap": 1000
+  }
+ },
+ "christus-koningkerk": {
+  "sourceHash": "9f9f090baacf40a0",
+  "buildVersion": 2,
+  "bytes": 79516,
+  "triangles": 3954,
+  "lod2": {
+   "sourceHash": "9f9f090baacf40a0",
+   "buildVersion": 6,
+   "bytes": 24104,
+   "triangles": 999,
+   "cap": 1000
+  }
+ },
+ "zunderdorp-church": {
+  "sourceHash": "309c9bc25f2ba1c6",
+  "buildVersion": 2,
+  "bytes": 40120,
+  "triangles": 1505,
+  "lod2": {
+   "sourceHash": "309c9bc25f2ba1c6",
+   "buildVersion": 6,
+   "bytes": 16052,
+   "triangles": 528
+  }
+ },
+ "taqwa-mosque": {
+  "sourceHash": "0a0b2a4fef2843d9",
+  "buildVersion": 2,
+  "bytes": 53736,
+  "triangles": 5336,
+  "lod2": {
+   "sourceHash": "0a0b2a4fef2843d9",
+   "buildVersion": 6,
+   "bytes": 17928,
+   "triangles": 1500
   }
  }
 }

@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Three churches and the Taqwa mosque get real models (2026-12-25)
+
+- **Models:** `bunk-stephanuskerk` (the hotel in the former St Stephanus church, Hagedoornplein, 14,100 triangles), `christus-koningkerk` (James Wattstraat, 1958, 14,400),
+  `zunderdorp-church` (7,100) and `taqwa-mosque` (Generatorstraat, 2014, 18,100). Eighteen of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs on the
+  national height scan, plans on the register.
+- **Taqwa:** the yard wall with its two gateways and the western minaret are in neither the register nor the height scan; they come from the photographs of 2021 and 2025. The star
+  screens of the minarets are cut out, one tile repeated, about 15,000 of the model's triangles. The north side faces the railway and is on no photo, so its ground floor is plain.
+- **Zunderdorp:** the tower was in scaffolding in 2021, so the photos are from 2019 and 2025. The four sides of its upper stages are one description.
+- **Stone window frames:** a frame in a `stone` colour in front of its own glass reads as a wall that hides it (`opening-buried`). Frames belong in the `frame` slot.
+
 ## Three churches and a mosque get real models, and twelve houses stop being one (2026-12-25)
 
 - **Models:** `de-bron` (Middenweg, 1939, 10,700 triangles), `schellingwouderkerk` (1866, 5,000), `de-verbinding` (Slotermeer, 1964, 4,000) and `taibah-mosque`

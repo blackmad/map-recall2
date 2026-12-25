@@ -348,6 +348,8 @@ import {buildTaibahMosque} from './taibah-mosque-builder';
 import {buildDeVerbinding} from './de-verbinding-builder';
 import {buildBunkStephanuskerk} from './bunk-stephanuskerk-builder';
 import {buildChristusKoningkerk} from './christus-koningkerk-builder';
+import {buildZunderdorpChurch} from './zunderdorp-church-builder';
+import {buildTaqwaMosque} from './taqwa-mosque-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2744,6 +2746,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='de-verbinding')buildDeVerbinding(w,d,helpers);
     else if(id==='bunk-stephanuskerk')buildBunkStephanuskerk(w,d,helpers);
     else if(id==='christus-koningkerk')buildChristusKoningkerk(w,d,helpers);
+    else if(id==='zunderdorp-church')buildZunderdorpChurch(w,d,helpers);
+    else if(id==='taqwa-mosque')buildTaqwaMosque(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);
