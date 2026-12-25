@@ -1,0 +1,39 @@
+{
+ "id": "sar-167-181",
+ "name": "Sarphatistraat 167-181",
+ "heightMetres": 17.9,
+ "bagYear": 1909,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7b6a5d",
+  "greyBrick": "#695d57",
+  "sandstone": "#726052",
+  "red": "#8a5b48",
+  "slate": "#66625d",
+  "ochre": "#e2dfd4",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7c4a30",
+  "copper": "#55565a",
+  "stone": "#aaa79d",
+  "concrete": "#6d7478",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#c4a463",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Sarphatistraat 167-181 (1909)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

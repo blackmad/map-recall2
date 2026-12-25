@@ -1,0 +1,35 @@
+{
+ "id": "nieuwendammerdijk-houtrij",
+ "name": "Nieuwendammerdijk: timber gables and a pair of 1936",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1927,
+ "surveyedSource": "BAG pand 0363100012087457 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012087457, 0363100012114278, 0363100012162494, 0363100012153027, 0363100012152687, 0363100012188430, 0363100012161604 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6a5549",
+  "stone": "#e9e5da",
+  "sandstone": "#b9b3a5",
+  "bronze": "#33343a",
+  "frame": "#efece3",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "ochre": "#bd7b3c",
+  "green": "#3c4a43",
+  "greyBrick": "#8a9091",
+  "blue": "#a9bcc4"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: timber gables and a pair of 1936",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Seven BAG panden in separate volumes: gaps of 0.5 to 9 m between the detached dyke houses (footprints file; panoramas of 2025-09-24)."
+}

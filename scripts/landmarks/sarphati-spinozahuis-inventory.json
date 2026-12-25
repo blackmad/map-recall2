@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-spinozahuis",
+ "pand": "0363100012180669",
+ "brief": "scripts/landmarks/sarphati-spinozahuis-brief.md",
+ "signature": [
+  "pilasters",
+  "balconies",
+  "arched-porch",
+  "dormer",
+  "lintel-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-326",
+   "bearing": 326,
+   "lengthM": 7.5,
+   "centre": [
+    4.9205125,
+    52.364262
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_09-55-15_00500",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "pilasters",
+     "kind": "other",
+     "where": "four white pilasters over three floors",
+     "approxSizeM": [
+      0.36,
+      10.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00500",
+     "how": "slabs"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "two balconies in the middle bay",
+     "approxSizeM": [
+      2.7,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00500",
+     "how": "balcony()"
+    },
+    {
+     "id": "arched-porch",
+     "kind": "other",
+     "where": "arched porch with steps",
+     "approxSizeM": [
+      1.14,
+      4.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00500",
+     "how": "opening, archHead() and slabs"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "white dormer with a pediment and hoisting beam",
+     "approxSizeM": [
+      1.7,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00500",
+     "how": "lidDormer() and extrude()"
+    },
+    {
+     "id": "lintel-blocks",
+     "kind": "other",
+     "where": "white blocks over the windows",
+     "approxSizeM": [
+      0.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_09-55-15_00500",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-147",
+   "bearing": 147,
+   "lengthM": 7.5,
+   "centre": [
+    4.9206,
+    52.3641815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

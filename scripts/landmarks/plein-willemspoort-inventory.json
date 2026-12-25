@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-willemspoort",
+ "pand": "0363100012237434",
+ "brief": "scripts/landmarks/plein-willemspoort-brief.md",
+ "signature": [
+  "white-frames",
+  "bent-corner",
+  "shop-floor",
+  "copper-pipes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 60.7,
+   "centre": [
+    4.884146,
+    52.3848055
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000225_pano_0008_000130",
+   "capturedAt": "2017-03-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-frames",
+     "kind": "other",
+     "where": "white window frames scattered over the front",
+     "approxSizeM": [
+      2.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "slabs round openings"
+    },
+    {
+     "id": "bent-corner",
+     "kind": "other",
+     "where": "front that bends round the corner",
+     "approxSizeM": [
+      12,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "facets of a tier()"
+    },
+    {
+     "id": "shop-floor",
+     "kind": "other",
+     "where": "tall shop floor in dark frames",
+     "approxSizeM": [
+      5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "openings"
+    },
+    {
+     "id": "copper-pipes",
+     "kind": "other",
+     "where": "copper pipes on the long front",
+     "approxSizeM": [
+      0.14,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 52.9,
+   "centre": [
+    4.8845055,
+    52.3849935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_01873",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-43",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      52.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-133",
+   "bearing": 133,
+   "lengthM": 31.8,
+   "centre": [
+    4.884634,
+    52.3847275
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_01989",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-133",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      31.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-293",
+   "bearing": 293,
+   "lengthM": 15.3,
+   "centre": [
+    4.8838585,
+    52.3850525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_01172",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-293",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 6.2,
+   "centre": [
+    4.8840215,
+    52.3851755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_01885",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-343",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000225_pano_0008_000130",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

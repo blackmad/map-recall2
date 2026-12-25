@@ -57,6 +57,7 @@ import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
+import { houseboatFormsOn, houseboatLookOn } from './houseboatLook.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
@@ -103,7 +104,8 @@ import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
 import { RoomKitLayer } from './roomKit/layer.js';
-import { roomKitOn, roomKitAll } from './roomKit/slots.js';
+import { roomKitAll } from './roomKit/slots.js';
+import { roomKitOn } from './roomKit/roomKitOn.js';
 import { isTouchPointer } from './engine/startSettle.js';
 import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
@@ -1405,7 +1407,9 @@ export class ThreeBuildings {
     const previousContext=this.contextGroups.get(key);
     this.contextGroups.set(key,context);
     const flying = this.inflight.get(key);
-    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) return;
+    // Built and waiting its turn to install (`staged`) counts as built: without it every regroup in that wait built the
+    // same chunk again, and the copy took the waiting one's place at the back of the queue.
+    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
     this.pending.push(key, () => this.rebuild(key, list));
   }
   /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
@@ -2180,7 +2184,7 @@ export class ThreeBuildings {
   private boatsOf(key: string): Houseboat[] {
     return isNearBoatKey(key) ? this.boatNearTiles.get(key.slice(BOAT_NEAR_PREFIX.length)) ?? [] : this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [];
   }
-  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn() }; }
+  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn(), look: houseboatLookOn(), forms: houseboatFormsOn() }; }
   /** Far boat chunks hide the boats a settled near-tier chunk draws (as coarse shells hide a detail tile's buildings). */
   private refreshNearBoatOwnership(): void {
     const next = new Set<string>();

@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "id": "ferdinand-bolstraat-93",
+ "pand": "0363100012233666",
+ "brief": "scripts/landmarks/ferdinand-bolstraat-93-brief.md",
+ "signature": [
+  "bands",
+  "letters-n",
+  "letters-s",
+  "canopy",
+  "corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-258",
+   "bearing": 258,
+   "lengthM": 26.85,
+   "centre": [
+    4.89096,
+    52.35366
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_00456",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "bands",
+     "kind": "window-shape",
+     "where": "three floors of eight steel windows between white panels and grey brick bands, a hand before the wall",
+     "approxSizeM": [
+      21,
+      11.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00456",
+     "how": "west()"
+    },
+    {
+     "id": "shelf",
+     "kind": "other",
+     "where": "strip of low windows under a concrete shelf, hoisting beams over it",
+     "approxSizeM": [
+      21.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00456",
+     "how": "west()"
+    },
+    {
+     "id": "letters-n",
+     "kind": "lettering",
+     "where": "big red HEMA letters on an iron frame on the canopy",
+     "approxSizeM": [
+      3.6,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00455",
+     "how": "bigSign()"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "white canopy 1.5 m deep that turns the corner in a curve",
+     "approxSizeM": [
+      26.8,
+      0.22
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00463",
+     "how": "canopy()"
+    },
+    {
+     "id": "entrances",
+     "kind": "other",
+     "where": "two entrances 1.5 m back between dark stone piers, HEMA on a white board over each",
+     "approxSizeM": [
+      9.7,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00457",
+     "how": "shops(), live bays"
+    },
+    {
+     "id": "home-door",
+     "kind": "other",
+     "where": "brown double door of the homes in a recess",
+     "approxSizeM": [
+      2.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00456",
+     "how": "shops()"
+    },
+    {
+     "id": "windows-shop",
+     "kind": "other",
+     "where": "clear shop windows, the long one as far as the corner",
+     "approxSizeM": [
+      9.4,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00495",
+     "how": "live bays"
+    },
+    {
+     "id": "balconies-n",
+     "kind": "balcony-ironwork",
+     "where": "a door and an iron balcony on four floors beside the neighbour",
+     "approxSizeM": [
+      1.5,
+      0.93
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00455",
+     "how": "west()"
+    },
+    {
+     "id": "portrait",
+     "kind": "relief",
+     "where": "framed portrait of Jan van der Heijden on the yellow brick",
+     "approxSizeM": [
+      0.64,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00460",
+     "how": "a dark panel in a frame, no face"
+    },
+    {
+     "id": "flags",
+     "kind": "lettering",
+     "where": "small white HEMA boxes under the canopy",
+     "approxSizeM": [
+      0.9,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00495",
+     "how": "flag()"
+    },
+    {
+     "id": "graffiti",
+     "kind": "other",
+     "where": "a white loop sprayed on the brick, paper posters in the windows",
+     "approxSizeM": [
+      0.7,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-29_09-14-27_00460",
+     "skip": {
+      "reason": "temporary",
+      "note": "not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-168",
+   "bearing": 168,
+   "lengthM": 39.33,
+   "centre": [
+    4.89128,
+    52.35358
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_13-20-52_00766",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "window-shape",
+     "where": "cut-off corner whose windows turn into both streets",
+     "approxSizeM": [
+      1.5,
+      13.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00463",
+     "how": "corner()"
+    },
+    {
+     "id": "letters-s",
+     "kind": "lettering",
+     "where": "the same red letters across the corner",
+     "approxSizeM": [
+      3.6,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00491",
+     "how": "bigSign()"
+    },
+    {
+     "id": "stairs",
+     "kind": "other",
+     "where": "open stairs behind an iron gate, a round window over them",
+     "approxSizeM": [
+      1.25,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_13-20-52_00766",
+     "how": "corner()"
+    },
+    {
+     "id": "homes",
+     "kind": "balcony-ironwork",
+     "where": "five stacks of three small balconies between white framed windows",
+     "approxSizeM": [
+      4.8,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_13-20-52_00764",
+     "how": "south()"
+    },
+    {
+     "id": "top-floor",
+     "kind": "other",
+     "where": "set-back top floor with small windows over a dark edge",
+     "approxSizeM": [
+      29.7,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_00464",
+     "how": "south()"
+    },
+    {
+     "id": "street-floor",
+     "kind": "other",
+     "where": "dark tiled street floor with green doors, high windows, grilles and garage doors",
+     "approxSizeM": [
+      20,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_13-20-52_00762",
+     "how": "south()"
+    },
+    {
+     "id": "ivy",
+     "kind": "other",
+     "where": "ivy and a climbing rose on the street floor",
+     "approxSizeM": [
+      6.3,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_13-20-52_00766",
+     "how": "two flat green shapes"
+    },
+    {
+     "id": "garden",
+     "kind": "other",
+     "where": "shrubs, bicycles and street trees",
+     "approxSizeM": [
+      10,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_13-20-52_00766",
+     "skip": {
+      "reason": "temporary",
+      "note": "the game plants its own trees"
+     }
+    }
+   ]
+  }
+ ]
+}

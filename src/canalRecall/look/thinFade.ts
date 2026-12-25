@@ -43,6 +43,14 @@ export const THIN_OWNER_CLASSES = [
 /** Below this many framebuffer pixels across a thin element is gone; above THIN_FADE_TO_PX it is solid. */
 export const THIN_FADE_FROM_PX = 1;
 export const THIN_FADE_TO_PX = 2;
+/**
+ * The same two limits for the facade extras (balcony railings, window bars, hoists; classes 6 to 9). A bar one to two
+ * pixels wide is what MSAA draws well, and there the screen door turned it into a dotted line: on 51,600 buildings with a
+ * balcony the railing was dots from 14 m on (random ride 8, 2026-12-22). They now stay whole down to one pixel. Cornices,
+ * trim and decals, the parts whose stripes moved on the Weesperstraat slab, keep the wider ramp.
+ */
+export const THIN_FADE_EXTRAS_FROM_PX = 0.5;
+export const THIN_FADE_EXTRAS_TO_PX = 1;
 /** The same two for `?thinFade=smooth`: from one pixel up, multisampling draws an element well enough by itself. */
 export const THIN_SMOOTH_FROM_PX = 0.375;
 export const THIN_SMOOTH_TO_PX = 1;
@@ -63,8 +71,10 @@ export function thinCm(a: readonly number[], b: readonly number[], c: readonly n
 }
 
 /** The fade's coverage at `px` framebuffer pixels across (the shader's ramp, for tests and reports). */
-export function thinFadeCoverage(px: number): number {
-  return Math.max(0, Math.min(1, (px - THIN_FADE_FROM_PX) / (THIN_FADE_TO_PX - THIN_FADE_FROM_PX)));
+export function thinFadeCoverage(px: number, thinClass: ThinClass = THIN_CLASS.trim): number {
+  const extra = thinClass >= THIN_CLASS.frontage && thinClass <= THIN_CLASS.extrasOther;
+  const from = extra ? THIN_FADE_EXTRAS_FROM_PX : THIN_FADE_FROM_PX, to = extra ? THIN_FADE_EXTRAS_TO_PX : THIN_FADE_TO_PX;
+  return Math.max(0, Math.min(1, (px - from) / (to - from)));
 }
 
 /** `thinFocalPx`: framebuffer pixels per metre at 1 m from the eye (projectionMatrix[1][1] · height / 2). */
@@ -218,7 +228,10 @@ float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f(THIN_FADE_EXTRAS_FROM_PX)}) / ${f(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
 #if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
   thinCover = clamp((thinPx - ${f(THIN_SMOOTH_FROM_PX)}) / ${f(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
 #endif

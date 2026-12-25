@@ -772,7 +772,7 @@ export class GroundSurface {
       if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) continue;
       const at = GroundSurface.locate(deck, x, y);
       if (at.d === Infinity) continue;
-      if (over?.has(deck)) continue;
+      if (over?.has(deck) || at.d - at.halfWidth >= BANK_SIDE_MAX_M) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       if (!skipUnder && !over && heading && GroundSurface.inUnderStreets(deck, at.s, x, y)) {
         const n = p.s.length;
@@ -854,8 +854,12 @@ export class GroundSurface {
       if (at.s < deck.span[0] - 1 || at.s > deck.span[1] + 1) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
+      // On the deck's own width it is whole and past the widest side nothing, whatever the slope: the relief is dear to ask.
+      const beside = at.lateral - at.halfWidth, whole = eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1;
+      if (beside >= BANK_SIDE_MAX_M || whole <= best) continue;
+      if (beside <= 0) { best = whole; continue; }
       const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
-      best = Math.max(best, (1 - smoothstep((at.lateral - at.halfWidth) / blend)) * (eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1));
+      best = Math.max(best, (1 - smoothstep(beside / blend)) * whole);
     }
     return best;
   }

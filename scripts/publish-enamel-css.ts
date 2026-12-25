@@ -35,7 +35,17 @@ ${lines.join('\n')}
 writeFileSync(tokensPath, tokensCss);
 mkdirSync(canalCssDir, { recursive: true });
 const chrome = readFileSync(chromePath, 'utf8');
-writeFileSync(canalBundlePath, `${tokensCss}\n${chrome}`);
+// Self-hosted for Canal, next to its css; Map Quest takes the same face from its Google Fonts link (index.html).
+const signFont = (file: string, range: string) => `@font-face {
+  font-family: Cabin; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
+  src: url('../fonts/${file}') format('woff2');
+  unicode-range: ${range};
+}
+`;
+const signFonts = `/* The street signs' letters (public/canal-drive/fonts/README.md). */\n`
+  + signFont('Cabin-wdth-wght-latin.woff2', 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC')
+  + signFont('Cabin-wdth-wght-latin-ext.woff2', 'U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F');
+writeFileSync(canalBundlePath, `${tokensCss}\n${signFonts}\n${chrome}`);
 
 process.stdout.write(
   `Published enamel CSS\n`

@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 1,
+ "id": "antonies-roze",
+ "pand": "0363100012183059",
+ "brief": "scripts/landmarks/antonies-roze-brief.md",
+ "signature": [
+  "arcade",
+  "loggias",
+  "folding-roofs",
+  "glass-top-floor",
+  "single-windows",
+  "white-stair-front",
+  "ribbon-window"
+ ],
+ "walls": [
+  {
+   "tag": "w01-264",
+   "bearing": 264,
+   "lengthM": 38.4,
+   "centre": [
+    4.900665,
+    52.3708825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03609",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "arcade",
+     "kind": "other",
+     "where": "arcade of round arches with shop glass behind",
+     "approxSizeM": [
+      3.9,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "openings and archHead()"
+    },
+    {
+     "id": "loggias",
+     "kind": "other",
+     "where": "loggias with grey rails over all floors",
+     "approxSizeM": [
+      2.4,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "deep openings and balcony()"
+    },
+    {
+     "id": "folding-roofs",
+     "kind": "other",
+     "where": "wide metal roofs that fold outwards",
+     "approxSizeM": [
+      9.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "extrude()"
+    },
+    {
+     "id": "glass-top-floor",
+     "kind": "other",
+     "where": "white glass top floor",
+     "approxSizeM": [
+      9.6,
+      1.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "tier() with openings"
+    },
+    {
+     "id": "single-windows",
+     "kind": "other",
+     "where": "pairs of single windows",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "openings"
+    },
+    {
+     "id": "white-stair-front",
+     "kind": "other",
+     "where": "white glass front with small balconies on the square",
+     "approxSizeM": [
+      7,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "tier() and balcony()"
+    },
+    {
+     "id": "ribbon-window",
+     "kind": "other",
+     "where": "ribbon of glass under the highest roof",
+     "approxSizeM": [
+      38,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-84",
+   "bearing": 84,
+   "lengthM": 31,
+   "centre": [
+    4.9008865,
+    52.3709975
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000224_pano_0000_000533",
+   "capturedAt": "2017-03-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-84",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      31,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-174",
+   "bearing": 174,
+   "lengthM": 25.7,
+   "centre": [
+    4.900911,
+    52.370549
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03596",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-174",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      25.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-83",
+   "bearing": 83,
+   "lengthM": 18.5,
+   "centre": [
+    4.9010585,
+    52.3707605
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track08_Sphere_00041",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-83",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-265",
+   "bearing": 265,
+   "lengthM": 13.6,
+   "centre": [
+    4.900713,
+    52.370598
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03140",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-265",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-77",
+   "bearing": 77,
+   "lengthM": 11.8,
+   "centre": [
+    4.901096,
+    52.3706265
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track08_Sphere_00044",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-77",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-355",
+   "bearing": 355,
+   "lengthM": 9,
+   "centre": [
+    4.9009525,
+    52.37085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-265",
+   "bearing": 265,
+   "lengthM": 7.6,
+   "centre": [
+    4.900659,
+    52.37109
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03612",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-265",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-264",
+   "bearing": 264,
+   "lengthM": 5.8,
+   "centre": [
+    4.9007965,
+    52.370691
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03604",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-264",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03609",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

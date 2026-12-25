@@ -1,0 +1,31 @@
+{
+ "id": "plein-weesper",
+ "name": "Weesperstraat: office of 1991 on heavy piers over the pavement",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012170850 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170850 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#9b8f82",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4a4744",
+  "blue": "#5d6b74"
+ },
+ "attribution": {
+  "title": "Weesperstraat: office of 1991 on heavy piers over the pavement",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

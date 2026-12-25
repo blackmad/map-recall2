@@ -12,6 +12,11 @@
  *   node --import tsx scripts/measure-guessed-heights.ts --publish  # also set the heights in building-tiles and bag-tiles
  *   node --import tsx scripts/measure-guessed-heights.ts --check    # exit 1 if a published guess is off its measured height
  *
+ *   node --import tsx scripts/measure-guessed-heights.ts --register # the 9 m outlines of the register list (below), added to the store
+ *
+ * An outline drawn as a part of a complex (tier 2 or 3, the RAI's 3.8 m deck, 2026-12-22) stood at the same 9 m. Those that
+ * stand on a building of the register (scripts/data/osm-shape-register.json) built before the flight are measured too.
+ *
  * Measured heights are kept in scripts/data/osm-guessed-heights.json with their
  * source (null = no flight has samples: the guess stays), so --publish and
  * --check run without the caches. Roof outlines keep their canopy rule
@@ -25,6 +30,7 @@ import { AHN4_FLIGHT_YEAR, builtYear, chooseGuessedHeight, type GuessedHeight } 
 import type { Ring } from '../src/canalRecall/landmarks/osmUnderModels';
 import { multiPolygonAreaM2 } from '../src/canalRecall/buildingPassages';
 import type { MultiPolygon } from 'polygon-clipping';
+import { osmShapeId } from '../src/canalRecall/industrial/osmShapeRegister';
 import { AHN5_FLIGHT_YEAR, ahnForRings, bagPandUnder } from './lib/ahnFootprint';
 
 const publish = process.argv.includes('--publish'), check = process.argv.includes('--check');
@@ -41,8 +47,27 @@ const tiles = (dir: string) => {
 const readTile = (file: string): { features: Feature[] } => JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString());
 const ringsOf = (g: Feature['geometry']): Ring[] => g.type === 'Polygon' ? [(g.coordinates as Ring[])[0]] : g.type === 'MultiPolygon' ? (g.coordinates as Ring[][]).map(p => p[0]) : [];
 
+/** Outlines the register dates, whatever their tier. */
+const dated = (JSON.parse(fs.readFileSync(path.join('scripts', 'data', 'osm-shape-register.json'), 'utf8')) as { shapes: Record<string, { year: number }> }).shapes;
+const GUESS_M = 9;
 const store: Record<string, Measured> = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : {};
-if (!check && !publish) {
+if (process.argv.includes('--register')) {
+  const found = new Map<string, MultiPolygon>();
+  for (const file of tiles('bag-tiles')) for (const { properties: p, geometry: g } of readTile(file).features) {
+    const id = osmShapeId(p.id);
+    if (!id || !dated[id] || dated[id].year >= AHN4_FLIGHT_YEAR || p.tier === 4 || p.height !== GUESS_M || p.heightSource || Number(p.minHeight ?? 0) > 0) continue;
+    found.set(id, [...(found.get(id) ?? []), ...(g.type === 'Polygon' ? [g.coordinates] : g.coordinates) as MultiPolygon]);
+  }
+  const todo = [...found], lanes = 10;
+  await Promise.all(Array.from({ length: lanes }, async () => {
+    for (let x = todo.pop(); x; x = todo.pop()) {
+      const [id, shape] = x, ahn4 = await ahnForRings(shape.map(p => p[0]) as Ring[]).catch(() => null);
+      store[id] = chooseGuessedHeight({ tags: {}, built: dated[id].year, areaM2: multiPolygonAreaM2(shape), ahn4, ahn5: null, ahn5Year: AHN5_FLIGHT_YEAR });
+    }
+  }));
+  fs.writeFileSync(STORE, `${JSON.stringify(Object.fromEntries(Object.entries(store).sort()))}\n`);
+  console.log(`${found.size} dated outlines at the 9 m guess; measured ${[...found.keys()].filter(id => store[id]).length}`);
+} else if (!check && !publish) {
   // Which tier-4 outlines are guesses: their OSM tags, from the cache.
   const tier4 = new Map<string, Ring[]>(), areas = new Map<string, MultiPolygon>();
   for (const file of tiles('bag-tiles')) for (const f of readTile(file).features)
@@ -59,7 +84,7 @@ if (!check && !publish) {
     const tags = (JSON.parse(raw.replace(/^\u001e/, '')) as { properties: Record<string, unknown> }).properties;
     if (osmHeightGuessed(tags) && tags.building !== 'roof' && tags['building:part'] !== 'roof') guessed.set(id, tags);
   }
-  for (const id of Object.keys(store)) if (!guessed.has(id)) delete store[id];
+  for (const id of Object.keys(store)) if (!guessed.has(id) && !dated[id]) delete store[id];
   // Re-decide everything the rule may change; heights from either flight come from the caches.
   const todo = [...guessed.keys()];
   console.log(`tier-4 outlines ${tier4.size}; guessed ${guessed.size}`);
@@ -101,10 +126,12 @@ for (const dir of ['bag-tiles', 'building-tiles']) for (const file of tiles(dir)
   const tile = readTile(file);
   let dirty = false;
   for (const f of tile.features) {
-    const id = String(f.properties.id), m = store[id];
+    const id = osmShapeId(f.properties.id) ?? String(f.properties.id), m = store[id];
+    // Another tier's outline is measured only where it still is, or was, the bare guess.
+    const ours = f.properties.tier === 4 || (!!dated[id] && !(Number(f.properties.minHeight ?? 0) > 0) && (f.properties.height === GUESS_M || MEASURED_SOURCES.has(String(f.properties.heightSource))));
     // A guess the rule no longer measures must not keep a measured source (restore it from the tiles before the measure).
     if (m === null && f.properties.tier === 4 && MEASURED_SOURCES.has(String(f.properties.heightSource))) { off++; stale.push(id); continue; }
-    if (!m || f.properties.tier !== 4 || (f.properties.height === m.height && f.properties.heightSource === HEIGHT_SOURCE[m.source])) continue;
+    if (!m || !ours || (f.properties.height === m.height && f.properties.heightSource === HEIGHT_SOURCE[m.source])) continue;
     off++;
     if (!publish) continue;
     // A guess lifted by min_level keeps its storey start under the measured top.

@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-ndsm-smederij",
+ "pand": "0363100012093139",
+ "brief": "scripts/landmarks/modern-ndsm-smederij-brief.md",
+ "signature": [
+  "steel-frame",
+  "steel-windows",
+  "roof-lights",
+  "landing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-128",
+   "bearing": 128,
+   "lengthM": 45,
+   "centre": [
+    4.89423,
+    52.4007605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_07-34-23_00066",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "steel-frame",
+     "kind": "other",
+     "where": "white steel frame over the brick",
+     "approxSizeM": [
+      45,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "slabs"
+    },
+    {
+     "id": "steel-windows",
+     "kind": "other",
+     "where": "tall steel windows on two floors",
+     "approxSizeM": [
+      2,
+      3.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "openings"
+    },
+    {
+     "id": "roof-lights",
+     "kind": "other",
+     "where": "rows of low glass ridges on the roof",
+     "approxSizeM": [
+      20,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "solid()"
+    },
+    {
+     "id": "landing",
+     "kind": "other",
+     "where": "white landing on slanting posts along the front",
+     "approxSizeM": [
+      18.4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "closed bodies and extrude()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-308",
+   "bearing": 308,
+   "lengthM": 44.9,
+   "centre": [
+    4.8938035,
+    52.4009605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-55-04_00165",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-308",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      44.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-38",
+   "bearing": 38,
+   "lengthM": 36.4,
+   "centre": [
+    4.8942185,
+    52.4010205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-55-04_00156",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-38",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      36.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_07-34-23_00066",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

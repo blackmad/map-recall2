@@ -325,7 +325,7 @@ const onRound = (x: number, z: number) => ROUND.some(([a, c], i) => { const e = 
  * away and square on): local x of the middles per row, from the picture's edges of the wall. They stand on the wall, in a closed metal rim.
  */
 function roundWall(b: BuildingTools) {
-  const rows: [number, number[]][] = [[8.5, [-30.6, -27.3, -23.6, -21.1]], [5.85, [-29.2, -25.4, -22.3]], [3.05, [-30.6, -27.5, -23.5, -21.1]], [0.05, [-29.2, -25.5, -22.3]]];
+  const rows: [number, number[]][] = [[8.5, [-30.1, -27.3, -23.6, -21.1]], [5.85, [-29.2, -25.4, -22.3]], [3.05, [-30.1, -27.5, -23.5, -21.1]], [0.05, [-29.2, -25.5, -22.3]]];
   for (const [y, xs] of rows) for (const x of xs) {
     const i = Math.max(0, ROUND.findIndex((p, k) => k > 0 && p[0] >= x) - 1), [a, c] = [ROUND[i], ROUND[i + 1]], z = a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0]);
     const u = ROUND[Math.max(0, i - 1)], v = ROUND[Math.min(ROUND.length - 1, i + 2)], l = Math.hypot(v[0] - u[0], v[1] - u[1]), t = [(v[0] - u[0]) / l, (v[1] - u[1]) / l], half = y < 1;

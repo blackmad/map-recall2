@@ -94,6 +94,7 @@ import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
 import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
+import { withLooks } from '../houseboatLook';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -946,8 +947,8 @@ export class OwnWorldView implements WorldViewOracles {
         for (const list of Object.values<string[]>(data.buildings || {})) for (const id of list) this.decoration.landmarks.add(String(id));
         this.decorateCity();
       }),
-      json('houseboats.json').then(data => {
-        if (data?.boats && this._threeBuildings?.setHouseboats) this._threeBuildings.setHouseboats(data.boats);
+      Promise.all([json('houseboats.json'), json('houseboat-looks.json')]).then(([data, looks]) => {
+        if (data?.boats && this._threeBuildings?.setHouseboats) this._threeBuildings.setHouseboats(withLooks(data.boats, looks));
       }),
     ]);
   }
@@ -1137,7 +1138,7 @@ export class OwnWorldView implements WorldViewOracles {
         const anchor = feature?.properties?.retailBayAnchor;
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
-        if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
+        if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, feature.properties.retailBayAt ?? (ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined));
         // A building stands on the pavement at its own front (ownGround/shopBase.ts).
         return ring && ring.length >= 3 ? ground.footprintBase(ring, frontPointsOf(feature?.properties)) : null;
       });

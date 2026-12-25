@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-hotel",
+ "pand": "0363100012089098",
+ "brief": "scripts/landmarks/beethovenstraat-hotel-brief.md",
+ "signature": [
+  "white-boxes",
+  "dark-foot",
+  "plates"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 59.9,
+   "centre": [
+    4.8759675,
+    52.342008
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 34.2,
+   "centre": [
+    4.8757925,
+    52.3418705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00514",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-boxes",
+     "kind": "other",
+     "where": "grid of white boxes with glass at different depths",
+     "approxSizeM": [
+      3,
+      3.04
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00514",
+     "how": "openings of four depths"
+    },
+    {
+     "id": "dark-foot",
+     "kind": "other",
+     "where": "dark glass ground floor",
+     "approxSizeM": [
+      60,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00514",
+     "how": "tier()"
+    },
+    {
+     "id": "plates",
+     "kind": "other",
+     "where": "pale plates with dark joints on the ends",
+     "approxSizeM": [
+      14.3,
+      15.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00514",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 25.7,
+   "centre": [
+    4.8762305,
+    52.3418895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00508",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      25.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00514",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 14.3,
+   "centre": [
+    4.8755355,
+    52.341927
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 14.3,
+   "centre": [
+    4.8764125,
+    52.341961
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00863",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00514",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

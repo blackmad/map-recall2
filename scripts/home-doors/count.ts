@@ -1,5 +1,5 @@
 /** Counts for check.ts: the homes' street doors the data asks for against the ones the mesher drew (frontProbe `home`). */
-export interface ProbedFront { id: string; tile: string; L: number; s0: number; s1: number; line: { x0: number; y0: number; ux: number; uy: number }; home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]> } }
+export interface ProbedFront { id: string; tile: string; L: number; s0: number; s1: number; line: { x0: number; y0: number; ux: number; uy: number }; home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]>; /** Drawn in a wall without a front. */ alone?: number } }
 export interface DoorCount { wanted: number; drawn: number; missing: string[]; covered: string[]; narrow: string[]; unseen: string[] }
 
 /** Metres. A drawn door narrower than this is a sliver. */
@@ -24,7 +24,7 @@ export function countDoors(fronts: readonly ProbedFront[], doors: Readonly<Recor
     let drawn = 0, covered = false, narrow = false;
     for (const f of walls.values()) {
       const all = [...f.home?.bays ?? [], ...f.home?.wall ?? []].sort((p, q) => p[0] - q[0]);
-      drawn += all.length;
+      drawn += all.length + (f.home?.alone ?? 0);
       if (all.some(([a, b]) => b - a < NARROW_M)) narrow = true;
       if (all.some(([a], i) => i > 0 && a < all[i - 1][1] - 1e-6) || (f.home?.wall ?? []).some(([a, b]) => b > f.s0 + 1e-6 && a < f.s1 - 1e-6)) covered = true;
     }

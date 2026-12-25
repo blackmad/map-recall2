@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "wet-91-99",
+ "pand": "0363100012171970",
+ "brief": "scripts/landmarks/weteringschans-2-builder.ts",
+ "signature": [
+  "round-bay",
+  "square-tower",
+  "street-gables",
+  "white-bays",
+  "stepped-gable",
+  "white-courses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 218,
+   "lengthM": 33.7,
+   "centre": [
+    4.8873999,
+    52.3609672
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002857_pano_0005_000002",
+   "capturedAt": "2022-12-14T12:30:56.485070Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-bay",
+     "kind": "other",
+     "where": "white bay beside striped white and red brick",
+     "approxSizeM": [
+      2.1,
+      4
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "square-tower",
+     "kind": "other",
+     "where": "square brick tower with a row of small openings",
+     "approxSizeM": [
+      2.8,
+      4
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "white timber gables over nos. 95 and 97",
+     "approxSizeM": [
+      5.2,
+      5
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white wooden bays",
+     "approxSizeM": [
+      2.3,
+      3.4
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stepped-gable",
+     "kind": "other",
+     "where": "stepped brick gable with a round-headed window",
+     "approxSizeM": [
+      6.4,
+      4.5
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "TMX7316010203-002857_pano_0005_000002",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

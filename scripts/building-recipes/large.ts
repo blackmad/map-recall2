@@ -9,12 +9,13 @@
  * group (`sources` in wall-group order, else the first source), the recipe front-on and 3/4; plus two aerial views.
  * Never installs into the game catalogues.
  */
+import {largeRetailHooks} from './large-retail-shops.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
 import {canalhouseGroupToGlb} from '../canalhouse-recipes/export-glb.ts';
-import {compileBuilding} from '../../src/canalRecall/buildingRecipe/compile.ts';
+import {compileLargeBuilding} from '../../src/canalRecall/buildingRecipe/largeCompile.ts';
 import {validateLargeIntent} from '../../src/canalRecall/buildingRecipe/largeIntent.ts';
 import {evaluateLargeGates} from '../../src/canalRecall/buildingRecipe/largeGates.ts';
 import {openingsWithinWallsGate} from '../../src/canalRecall/buildingRecipe/roofChecks.ts';
@@ -36,7 +37,7 @@ export async function compileLargeHouse(id: string, override?: unknown) {
   const intent = validateLargeIntent(override !== undefined ? structuredClone(override) : await readJson(path.join(HOUSES, id, 'intent.json')));
   // On the trusted ground (bag3dCityJson.ts `pandGroundNap`): a facts.json built before the terrain rule is re-measured here.
   const facts: BuildingFacts = trustFactsGround(await readJson(path.join(HOUSES, id, 'facts.json')), sharedTerrain());
-  const built = compileBuilding(intent, facts);
+  const built = compileLargeBuilding(intent, facts, largeRetailHooks(intent));
   const t1 = performance.now();
   const glb = await canalhouseGroupToGlb(intent.id, built.group, {metreUvs: true, slotFor: m => m.userData.materialSlot as string, maxBytes: 2_000_000});
   const tris = await decodeTriangles(glb.bytes);

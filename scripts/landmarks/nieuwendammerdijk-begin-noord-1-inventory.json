@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-begin-noord-1",
+ "pand": "0363100012161444",
+ "brief": "scripts/landmarks/nieuwendammerdijk-begin-noord-1-brief.md",
+ "signature": [
+  "square-tops",
+  "clock-gable",
+  "deep-boards",
+  "red-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-188",
+   "bearing": 188,
+   "lengthM": 4.5,
+   "centre": [
+    4.9356205,
+    52.3914115
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000354_pano_0006_000344",
+   "capturedAt": "2017-07-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "square-tops",
+     "kind": "other",
+     "where": "three white lapped gables with a square top piece",
+     "approxSizeM": [
+      5.1,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0006_000344",
+     "how": "squareTop()"
+    },
+    {
+     "id": "clock-gable",
+     "kind": "other",
+     "where": "white clock gable with a round top",
+     "approxSizeM": [
+      5.1,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0006_000344",
+     "how": "zaan()"
+    },
+    {
+     "id": "deep-boards",
+     "kind": "other",
+     "where": "brick gable under deep white boards with a finial",
+     "approxSizeM": [
+      4.8,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0006_000344",
+     "how": "steep() and deep()"
+    },
+    {
+     "id": "red-gable",
+     "kind": "other",
+     "where": "red brick gable of 1966 with a wide window",
+     "approxSizeM": [
+      6.6,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0006_000344",
+     "how": "steep()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-280",
+   "bearing": 280,
+   "lengthM": 4.1,
+   "centre": [
+    4.935589,
+    52.39152
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00741",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-280",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0006_000344",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

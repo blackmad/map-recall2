@@ -545,7 +545,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
         group.addLayer(L.marker(anchor, {
           icon: L.divIcon({
             className: 'custom-map-icon qf-relation-label',
-            html: `<div class="inline-flex px-3 py-1.5 rounded-lg bg-[#0b3a8c] text-white font-bold text-xs shadow-lg border border-white/35 items-center gap-1.5 whitespace-nowrap" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase"><span class="w-2 h-2 rounded-full bg-[#c4a35a]"></span><span>${escapeHtml(other.name)}</span></div>`,
+            html: `<div class="inline-flex px-3 py-1.5 rounded-md bg-[var(--enamel)] text-white font-medium text-sm shadow-lg items-center gap-1.5 whitespace-nowrap" style="font-family:var(--font-sign);font-stretch:condensed;letter-spacing:.04em;text-transform:uppercase"><span class="w-2 h-2 rounded-full bg-[#c4a35a]"></span><span>${escapeHtml(other.name)}</span></div>`,
             iconSize: [180, 32],
             iconAnchor: [90, below ? -10 : 42],
           }),
@@ -818,7 +818,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
         const revealIcon = areaGeometry ? areaPlaqueIcon(currentFeature.name) : L.divIcon({
           className: 'custom-map-icon',
           html: `
-            <div class="inline-flex px-3 py-1.5 rounded-lg bg-[#0b3a8c] text-white font-bold text-xs shadow-lg border border-white/35 items-center gap-1.5 whitespace-nowrap" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase">
+            <div class="inline-flex px-3 py-1.5 rounded-md bg-[var(--enamel)] text-white font-medium text-sm shadow-lg items-center gap-1.5 whitespace-nowrap" style="font-family:var(--font-sign);font-stretch:condensed;letter-spacing:.04em;text-transform:uppercase">
               <span class="w-2 h-2 rounded-full bg-[#c4a35a]"></span>
               <span>${escapeHtml(currentFeature.name)}</span>
             </div>
@@ -875,8 +875,8 @@ export const MapComponent: React.FC<MapComponentProps> = ({
               className: 'custom-true-target-icon',
               html: `
             <div style="display:flex;align-items:center;gap:7px;transform:translate(8px,-46px);white-space:nowrap;filter:drop-shadow(0 4px 8px rgb(0 0 0 / .65));">
-              ${polylinesToRender ? '' : '<span style="display:block;width:18px;height:18px;flex:none;border-radius:999px;background:#0b3a8c;border:4px solid #c4a35a;box-shadow:0 1px 4px rgb(0 0 0 / .35);"></span>'}
-              <span style="display:block;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:#0b3a8c;padding:6px 10px;color:#fff;font:800 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 12px rgb(0 0 0 / .35);">${escapeHtml(currentFeature.name)}</span>
+              ${polylinesToRender ? '' : '<span style="display:block;width:18px;height:18px;flex:none;border-radius:999px;background:var(--enamel);border:4px solid #c4a35a;box-shadow:0 1px 4px rgb(0 0 0 / .35);"></span>'}
+              <span style="display:block;border-radius:6px;background:var(--enamel);padding:6px 10px;color:#fff;font:500 15px/1.1 var(--font-sign);font-stretch:condensed;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 12px rgb(0 0 0 / .35);">${escapeHtml(currentFeature.name)}</span>
             </div>
           `,
               iconSize: [240, 40],

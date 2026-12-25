@@ -345,8 +345,7 @@ function houses(K: FrontKit, b: BuildingTools) {
     }
     slab(b, fH, 8.75, 0, 3.6, 1.6, 1.2, 'stone');                                   // stoep with the stair
     neckGable(b, fH, {x0: h.s0 + 0.05, x1: h.s1 - 0.05, axis: 8.75, neckHalf: 1.3, shoulderY: 14.4, clawTopY: 15.5, corniceY: 16.9, corniceH: 0.28,
-      corniceHalf: 1.55, apexY: 17.7, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall});
-    slab(b, fH, 8.75, 14.7, 1.15, 1.1, 0.06, 'glass');
+      corniceHalf: 1.55, apexY: 17.7, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall, lights: {at: [8.75], y: 14.7, w: 1.15, h: 1.1}});
     slab(b, fH, (h.s0 + h.s1) / 2, 14.15, h.s1 - h.s0 - 0.1, 0.25, 0.14, 'gold');
   }
   // 3. Vingboons' pilaster neck gable (5785): white cornices on every storey, the ornate white top
@@ -363,8 +362,7 @@ function houses(K: FrontKit, b: BuildingTools) {
     for (const s of [h.s0 + 0.3, 14.05, 16.15, h.s1 - 0.3]) slab(b, fH, s, 5.55, 0.35, 6.1, 0.12, 'gold');   // pilasters
     slab(b, fH, 15.1, 0, 4.5, 1.4, 1.3, 'stone');
     neckGable(b, fH, {x0: h.s0 + 0.05, x1: h.s1 - 0.05, axis: 15.1, neckHalf: 1.7, shoulderY: 13.6, clawTopY: 14.9, corniceY: 16.9, corniceH: 0.35,
-      corniceHalf: 2.0, apexY: 17.9, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall});
-    for (const s of [14.4, 15.8]) slab(b, fH, s, 14.1, 0.8, 1.3, 0.06, 'glass');
+      corniceHalf: 2.0, apexY: 17.9, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall, lights: {at: [14.4, 15.8], y: 14.1, w: 0.8, h: 1.3}});
     slab(b, fH, 15.1, 12.2, 4.8, 1.3, 0.1, 'gold');                                // carved frieze under the neck
   }
   // 4. the 1884 neo-renaissance front (5786): red brick with white bands, sunburst fans, stepped gable

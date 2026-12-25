@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "bee-128-112",
+ "pand": "0363100012069644",
+ "brief": "scripts/landmarks/beethovenstraat-builder.ts",
+ "signature": [
+  "hipped-roofs",
+  "stair-porticos",
+  "white-bays",
+  "pale-attic-band",
+  "arched-doors",
+  "sill-stones"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 96,
+   "lengthM": 55.1,
+   "centre": [
+    4.8765359,
+    52.3461983
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02456",
+   "capturedAt": "2025-07-15T10:50:31Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "hipped-roofs",
+     "kind": "other",
+     "where": "tall hipped tile roofs over every pair of houses",
+     "approxSizeM": [
+      15.4,
+      2.3
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-porticos",
+     "kind": "other",
+     "where": "stone portico with stairs from both sides, shared by two houses",
+     "approxSizeM": [
+      6,
+      6.4
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "brick bays with white windows on every side",
+     "approxSizeM": [
+      2.9,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "pale-attic-band",
+     "kind": "other",
+     "where": "pale stone band under the gutter with dark openings",
+     "approxSizeM": [
+      15.4,
+      1.1
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "arched-doors",
+     "kind": "other",
+     "where": "narrow round-headed doors",
+     "approxSizeM": [
+      1.0,
+      2.9
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "sill-stones",
+     "kind": "other",
+     "where": "stone ends to the window sills",
+     "approxSizeM": [
+      1.9,
+      0.14
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_02456",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}
