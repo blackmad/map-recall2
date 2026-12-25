@@ -64,6 +64,11 @@ export function inBay<T>(scope: BayScope, run: () => T): T { const before = bay;
 export const bayScope = (): BayScope | null => bay;
 
 /** One room of a shop: the bays of one front that share a wall line, floor and depth. */
+/**
+ * The building a room's id stands for. A building of two heights is drawn as pieces (`<pand>:part1`, roofPartsMesh.ts), and a shop in the second
+ * piece is named after it, but hiding and lifting go by the pand: Van Aemstel's stools stood through the model of Hobbemakade 122 (2026-12-25).
+ */
+export const roomOwnerId = (id: string): string => id.replace(/:part\d+$/, '');
 export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;

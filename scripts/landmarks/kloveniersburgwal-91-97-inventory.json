@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-91-97",
+ "pand": "0363100012171188",
+ "brief": "scripts/landmarks/kloveniersburgwal-91-97-brief.md",
+ "signature": [
+  "h95",
+  "h97",
+  "h91"
+ ],
+ "walls": [
+  {
+   "tag": "w01-29",
+   "bearing": 29,
+   "lengthM": 4,
+   "centre": [
+    4.8977245,
+    52.3691995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-301",
+   "bearing": 301,
+   "lengthM": 3.9,
+   "centre": [
+    4.8975015,
+    52.369268
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03519",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h95",
+     "kind": "other",
+     "where": "95: stone front with six Corinthian pilasters, garlands and a pediment, two tall chimneys",
+     "approxSizeM": [
+      14.7,
+      19.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "poly, lump"
+    },
+    {
+     "id": "h97",
+     "kind": "other",
+     "where": "97: stone portal with columns, white attic on brackets",
+     "approxSizeM": [
+      8.4,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "stoop, lump"
+    },
+    {
+     "id": "h91",
+     "kind": "other",
+     "where": "91: white key stones, high stoop, dormer with scrolls",
+     "approxSizeM": [
+      5.8,
+      16.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track19",
+     "how": "dormer"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

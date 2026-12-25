@@ -11,6 +11,7 @@ import {
   boltsLinen, booksFlat, chalkBoard, cheeseWall, dressLook, fabricDenim, fabricShirts, fishBoxes, fleaChina, flowersCrates, generalHousehold, generalToys,
   plantsHerbs, produceBowls, produceFarm, rackCoats, rackDresses, railsSurplus, snacksFries, tentModel, trailerModel,
 } from './stallLooks.js';
+import { churrosStand, friedFish, souvenirs } from './officialLooks.js';
 import * as trade from './tradeGoods.js';
 import { shedBooksModel, shedClothesModel, shedModel } from './waterlooSheds.js';
 
@@ -31,14 +32,16 @@ export const MARKET_MODELS: Readonly<Record<MarketPartId, () => MarketMesh>> = {
  */
 export const NEAR_LOOKS: Readonly<Partial<Record<MarketPartId, readonly (() => MarketMesh)[]>>> = {
   'goods-produce': [produceNear, produceBowls, produceFarm], 'goods-cheese': [cheeseNear, cheeseWall], 'goods-flowers': [flowersNear, flowersCrates],
-  'goods-fish': [fishNear, fishBoxes], 'goods-fabric': [fabricNear, fabricDenim, fabricShirts], 'goods-rack': [rackNear, rackDresses, rackCoats],
-  'goods-bolts': [boltsNear, boltsLinen], 'goods-general': [generalNear, generalHousehold, generalToys],
+  'goods-fish': [fishNear, fishBoxes, friedFish], 'goods-fabric': [fabricNear, fabricDenim, fabricShirts], 'goods-rack': [rackNear, rackDresses, rackCoats],
+  'goods-bolts': [boltsNear, boltsLinen], 'goods-general': [generalNear, generalHousehold, generalToys, souvenirs],
   'goods-flea': [fleaNear, fleaChina], 'goods-rails': [railsNear, railsSurplus], 'goods-books': [booksNear, booksFlat], 'goods-plants': [plantsNear, plantsHerbs], 'goods-snacks': [snacksNear, snacksFries],
-  'goods-bread': [trade.breadNear], 'goods-nuts': [trade.nutsNear], 'goods-olives': [trade.olivesNear], 'goods-waffles': [trade.wafflesNear], 'goods-juice': [trade.juiceNear], 'goods-spices': [trade.spicesNear], 'goods-care': [trade.careNear], 'goods-socks': [trade.socksNear], 'goods-phones': [trade.phonesNear], 'goods-sausage': [trade.sausageNear], 'goods-hotfood': [trade.hotfoodNear], 'goods-wool': [trade.woolNear], 'goods-bags': [trade.bagsNear], 'goods-jewels': [trade.jewelsNear], 'goods-coffee': [trade.coffeeNear],
+  'goods-bread': [trade.breadNear], 'goods-nuts': [trade.nutsNear], 'goods-olives': [trade.olivesNear], 'goods-waffles': [trade.wafflesNear, churrosStand], 'goods-juice': [trade.juiceNear], 'goods-spices': [trade.spicesNear], 'goods-care': [trade.careNear], 'goods-socks': [trade.socksNear], 'goods-phones': [trade.phonesNear], 'goods-sausage': [trade.sausageNear], 'goods-hotfood': [trade.hotfoodNear], 'goods-wool': [trade.woolNear], 'goods-bags': [trade.bagsNear], 'goods-jewels': [trade.jewelsNear], 'goods-coffee': [trade.coffeeNear],
   'stall-dress': [0, 1, 2, 3].map(k => () => dressLook(k)),
   'chalk-board': [() => chalkBoard(1, 0), () => chalkBoard(-1, 1), () => chalkBoard(1, 2)],
 };
 /** How many looks each trade has. */
 export const LOOKS = Object.fromEntries(GOODS_KINDS.map(k => [k, NEAR_LOOKS[goodsPart(k)]!.length])) as Readonly<Record<GoodsKind, number>>;
+/** The looks a market picks from by chance; the rest only stand where the city's decision names them (pitchPlan.ts). */
+export const CHANCE_LOOKS: Readonly<Record<GoodsKind, number>> = { ...LOOKS, fish: 2, general: 3, waffles: 1 };
 /** Triangle cap of one close-up part; a few dozen stalls draw them at once (marketLayer.ts NEAR_M). */
 export const NEAR_TRI_CAP = 5000;

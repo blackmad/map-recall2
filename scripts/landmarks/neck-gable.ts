@@ -143,17 +143,30 @@ export function gableSilhouette(g: NeckGableSpec): V2[] {
 
 type Col = Parameters<BuildingTools['add']>[1];
 
+/** The neck shaft laid round a row of lights: a course below them, one above, a pier either side of each. */
+function neckWithLights(b: BuildingTools, f: Frame, g: NeckGableSpec, l: {at: number[]; y: number; w: number; h: number}, colour: Col, th: number) {
+  const from = g.axis - g.neckHalf, to = g.axis + g.neckHalf, top = l.y + l.h;
+  if (l.y > g.shoulderY) slab(b, f, g.axis, g.shoulderY, to - from, l.y - g.shoulderY, th, colour, -th);
+  slab(b, f, g.axis, top, to - from, g.corniceY - top, th, colour, -th);
+  const jambs = [from, ...[...l.at].sort((p, q) => p - q).flatMap(s => [s - l.w / 2, s + l.w / 2]), to];
+  for (let i = 0; i < jambs.length; i += 2) slab(b, f, (jambs[i] + jambs[i + 1]) / 2, l.y, jambs[i + 1] - jambs[i], l.h, th, colour, -th);
+  for (const s of l.at) slab(b, f, s, l.y, l.w, l.h, 0.05, 'glass', -0.25);
+}
+
 /**
  * Builds the gable solids: claws, neck shaft, crowning cornice and pediment, the scroll at each claw foot and a
  * moulded rim along each claw curve. Openings and carving are the caller's (they differ per house).
  */
 export function neckGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: {wall?: Col; trim?: Col; neck?: Col;
   /** A pierced flower on each claw (clawFlowerCentre, flowerPetals): petals in `trim`, the heart a `hole` disc. Absent: none. */
-  flower?: {r: number; petals?: number; hole: Col}} = {}) {
+  flower?: {r: number; petals?: number; hole: Col};
+  /** Attic lights cut through the neck: one row, `at` their middles (t), from `y` up, glass 0.2 m behind the face. Absent: a solid neck. */
+  lights?: {at: number[]; y: number; w: number; h: number}} = {}) {
   const wall = o.wall ?? 'stone', trim = o.trim ?? wall, th = g.thick ?? 0.5;
   for (const side of [-1, 1] as const) poly(b, f, 0, 0, clawOutline(g, side), th, wall, -th);
   // neck shaft from the shoulder line to the cornice (its own colour when the neck is brick between stone claws)
-  slab(b, f, g.axis, g.shoulderY, g.neckHalf * 2, g.corniceY - g.shoulderY, th, o.neck ?? wall, -th);
+  if (o.lights) neckWithLights(b, f, g, o.lights, o.neck ?? wall, th);
+  else slab(b, f, g.axis, g.shoulderY, g.neckHalf * 2, g.corniceY - g.shoulderY, th, o.neck ?? wall, -th);
   // crowning cornice (proud of the neck on all sides) and the pediment with a raking moulding
   slab(b, f, g.axis, g.corniceY, g.corniceHalf * 2, g.corniceH, th + 0.3, trim, -th);
   poly(b, f, g.axis, g.corniceY + g.corniceH, pedimentOutline(g), th + 0.15, wall, -th);
