@@ -137,7 +137,7 @@ export interface DeckProfile {
   voidJoinZ?: number;
   /** The deck stays at its level at its first / last station: the next piece of the structure carries on there (stackDecks.ts). */
   heldEnds?: readonly [boolean, boolean];
-  /** Which of the held ends meet another measured piece: only there is the wedge of a bend between the two filled. */
+  /** Which of the held ends meet another measured piece: only there is the line of the end itself on the deck. */
   joinedEnds?: readonly [boolean, boolean];
 }
 

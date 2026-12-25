@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import type { DeckProfile } from '../../src/canalRecall/ownGround/surface.ts';
+import type { DeckProfile } from '../../src/canalRecall/elevation/bridgeDeck.ts';
 import { STACK_DECKS, type StackDeckFile } from '../../src/canalRecall/ownGround/stackDecks.ts';
 
 type Vec2 = [number, number];

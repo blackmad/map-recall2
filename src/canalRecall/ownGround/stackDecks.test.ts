@@ -92,11 +92,14 @@ test('two pieces of a deck that meet hold the level on the line between them, an
   }
 });
 
-test('a held end does not reach out past its line', () => {
-  const s = plain(0); s.addDeck(stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!, () => 0);
-  assert.equal(s.height(60, 0), 6); assert.equal(s.height(60.1, 0), 0); assert.equal(s.height(-0.1, 1), 0);
-  assert.equal(s.gridWeight(60.5, 0), 0);
-  // Nor beside its centreline, where nothing meets it: a bridge that ends there got a point 30 cm longer (Johan van Hasseltweg).
-  const wide = stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!, t = plain(0); wide.halfWidth.fill(8); wide.bbox = [-8, -8, 68, 8]; t.addDeck(wide, () => 0);
-  assert.equal(t.height(60, 6), 6); assert.equal(t.height(60.2, 6), 0);
+test('an end that meets no other piece gives its line to the ground', () => {
+  const s = plain(0), p = stackDeckProfile(place([[0, 0, 6], [60, 0, 6]]), () => 0)!; p.halfWidth.fill(8); p.bbox = [-8, -8, 68, 8]; s.addDeck(p, () => 0);
+  assert.deepEqual(p.joinedEnds, [false, false]);
+  // Street polygons have corners on that line: on the deck they lost their triangles beside it (IJdoornlaan 52.4002,4.93808).
+  for (const y of [0, 6]) { assert.equal(s.height(59.9, y), 6); assert.equal(s.height(60, y), 0); assert.equal(s.height(60.1, y), 0); assert.equal(s.gridWeight(60, y), 0); }
+});
+
+test('two ways that part at one point are no joint', () => {
+  const [a, b, c] = placeStackDecks({ decks: [{ id: '1-0', p: [[0, 0, 6], [60, 0, 6]] }, { id: '2-0', p: [[60, 0, 6], [120, 2, 6]] }, { id: '3-0', p: [[0, 0, 6], [60, 5, 6]] }] }, q => q as unknown as Vec2, 0);
+  assert.deepEqual([a.joined, b.joined, c.joined], [[false, true], [true, false], [false, false]]);
 });
