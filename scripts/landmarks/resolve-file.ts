@@ -24,8 +24,8 @@ import {findHoles, type Holes} from './resolve-proof';
 
 export interface FileReport extends ResolveReport {bytesBefore: number; bytesAfter: number; before: number; after: number; holes: Holes; /** Opening counts of check-glb-openings.ts that rose, such as `outside 0 -> 3`: the windows no longer read as standing on their wall. */ openingsWorse: string[]; /** Limits of other checks the result would break: size budget, sticker windows. */ overLimit: string[]}
 
-/** Tried in turn until one passes: fronts of small parts moved out first (fewest triangles), cuts alone, and both again with every slot closed and a thinner lip. */
-const ATTEMPTS = [{sheets: true}, {sheets: false}, {sheets: true, seal: true, lip: 0.002}, {sheets: false, seal: true, lip: 0.002}];
+/** Tried in turn until one passes: fronts of small parts moved out first (fewest triangles), the same with a cut behind those that stand only just clear, cuts alone, and the last two again with every slot closed and a thinner lip. */
+const ATTEMPTS = [{sheets: true}, {sheets: true, recut: true}, {sheets: false}, {sheets: true, recut: true, seal: true, lip: 0.002}, {sheets: false, seal: true, lip: 0.002}];
 
 /** Resolves one GLB, writes the best attempt to `dest` and returns its proof. */
 export async function resolveFile(id: string, file: string, dest: string): Promise<FileReport> {

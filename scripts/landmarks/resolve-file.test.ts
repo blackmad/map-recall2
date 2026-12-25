@@ -111,3 +111,16 @@ test('a letter painted 5 mm in front of its board and lost in it fails the proof
     assert.ok(!proven({after: 0, holes: bad, openingsWorse: [], overLimit: []}));
   } finally { for (const f of [from, lost, clear]) fs.rmSync(f, {force: true}); }
 });
+
+test('panes moved clear of a wall are not cut out of it as well', async () => {
+  // Forty panes flush with the wall. Moved out they need no new triangles; cut out of the wall they would need some 240.
+  const panes: Box[] = Array.from({length: 40}, (_, i): Box => ['glass', [0.3 + (i % 10) * 0.97, 0.5 + Math.floor(i / 10) * 1.9, 5.9], [0.9 + (i % 10) * 0.97, 1.7 + Math.floor(i / 10) * 1.9, 6]]);
+  const from = temp('panes'), to = temp('panes-out');
+  try {
+    fs.writeFileSync(from, await glbOf(HOUSE, ['stone', [4, -0.5, 6.2], [6, 0, 7]], ...panes));
+    const r = await resolveFile('panes', from, to);
+    assert.ok(r.before > 20 && r.after === 0, `${r.before} -> ${r.after} m2`);
+    assert.equal(r.moved, 40);
+    assert.equal(r.trianglesAfter, r.trianglesBefore);
+  } finally { fs.rmSync(from, {force: true}); fs.rmSync(to, {force: true}); }
+});

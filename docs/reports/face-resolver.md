@@ -51,6 +51,9 @@ Which of two faces on one plane stays is decided over the whole surface, not tri
 board, and rounding tilts and shifts their small triangles by as much; the sign of the Kesbeke shop lost parts of its letters that way, in a result
 without flicker or holes. The check on painted-over surfaces was added because of it, and also caught the Tobacco Theater.
 
+A front that was moved out is not cut as well. A stored file rounds it back by a millimetre or two, and the first version then cut the wall behind it
+too: Symphony gained 10,700 triangles for 232 m2 of flicker, now 100. Moving costs nothing; only what cannot move is cut.
+
 ## Where it runs
 
 - `build-manual-landmarks.ts`, and the installers of the large and the recipe houses, on every model they write.
