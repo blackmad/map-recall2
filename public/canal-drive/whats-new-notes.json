@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "39 hidden shops open again",
+      "text": "Where a house was modelled by hand, its shop front could vanish behind dark windows, like Six and Sons and Gems by Shy on the Haarlemmerdijk. 39 of these houses now show their shops again, with sign, window and room. The rest follow.",
+      "where": [
+        4.88829,
+        52.38199
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hidden-shops-before.jpg",
+          "alt": "Two Haarlemmerdijk houses with dark, empty ground-floor windows",
+          "caption": "Haarlemmerdijk 31-33 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-hidden-shops-after.jpg",
+          "alt": "The same houses with lettered, lit shop fronts",
+          "caption": "Haarlemmerdijk 31-33 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Ten more modern buildings as they really look",
       "text": "Ten newer buildings that rides pass often are drawn from their photos: a school with its name in loose letters across the wall, the garages on the Veemarkt, the boat club on the Hobbemakade, flats with round balconies on the Marcantilaan and offices and shops from Buitenveldert to Noord.",
       "where": [
