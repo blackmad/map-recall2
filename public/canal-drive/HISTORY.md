@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Gunung Batu, the Herdenkingskerk, De Bron in Geuzenveld and Kraaiennest 120 get real models (2026-12-26)
+
+- **Models:** `kerk-jacques-perkstraat` (Gunung Batu, Geuzenveld, 1972, 2,000 triangles), `herdenkingskerk` (Postjesweg, 1964, 4,400), `de-bron-geuzenveld` (Willem Kloosstraat, 1967, 2,000) and
+  `kraaiennest-120` (church rooms and nursery under the metro, 2001, 9,700). Thirty-eight of the 392 are done. Sides measured on panoramas of 2020 to 2025 laid flat, roofs on the national height scan.
+- **Shared helper:** `plain-hall-kit.ts` holds what the four have in common: walls named by two points on the plan, thick roof sheets, tent roofs closed below, flat roofs with a boarded edge.
+- **Herdenkingskerk:** the south wall is ninety small windows in white concrete. The roof dips to the north and rises again; the scan shows it, no street photo does. The wall between west wing and yard is on no photo.
+- **De Bron:** the hall has seven sides, two of them bent by only 17 degrees, so the tall ribbed windows look as if they stood on a corner. The cloth banner on the south wall and the graffiti are left out.
+- **Kraaiennest 120:** 400 ribs of brick at 0.21 m, and a roof that climbs from the metro side to the street and levels out round the north end (`top()` in the builder). The walls round the yard show only in part through the bars.
+- **Audit lesson:** a rounded wall of facets under about 1.2 m made the audit measure a pane against its neighbour's wall; facets of about 2 m pass and differ 4 cm from the plan.
+
 ## Majellakerk, two Kingdom Halls and Islamic Centre Quba get real models (2026-12-26)
 
 - **Models:** `majellakerk` (Obiplein, 1926, 22,700 triangles), `koninkrijkszaal-simon-stevinstraat` (Oost, 1899, 6,800), `islamitisch-centrum-quba` (Schaafstraat, Noord, 1990, 4,600) and

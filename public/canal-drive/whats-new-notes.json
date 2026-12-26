@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Three churches and the curved building by Kraaiennest metro look like themselves",
+      "text": "The Gunung Batu church on the Jacques Perkstraat has its tent roof and corner windows. The Herdenkingskerk on the Postjesweg has its long brick hall and white-framed glass, where a small office block stood. De Bron in Geuzenveld has its leaning roof, the tall window at the corner and the steel posts. Kraaiennest 120, with church rooms and a nursery, has its bent fronts and bands of windows.",
+      "where": [
+        4.8365,
+        52.3643
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-gunung-batu-before.jpg",
+          "alt": "A plain brick block with rows of identical dark windows",
+          "caption": "Gunung Batu church, Jacques Perkstraat — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.18,
+              0.38,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-gunung-batu-after.jpg",
+          "alt": "A low brick hall with a dark tent-shaped roof and glass at its corners",
+          "caption": "Gunung Batu church, Jacques Perkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herdenkingskerk-before.jpg",
+          "alt": "A three-storey office block with white window frames",
+          "caption": "Herdenkingskerk, Postjesweg — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.02,
+              0.54,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herdenkingskerk-after.jpg",
+          "alt": "A brick church hall with tall white-framed glass and a low wing",
+          "caption": "Herdenkingskerk, Postjesweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-bron-geuzenveld-before.jpg",
+          "alt": "A three-storey brick office with long rows of dark windows",
+          "caption": "De Bron, Willem Kloosstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.02,
+              0.28,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-bron-geuzenveld-after.jpg",
+          "alt": "A tall brick church with a sloping roof, one high window with concrete bars and white doors",
+          "caption": "De Bron, Willem Kloosstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kraaiennest-120-before.jpg",
+          "alt": "A plain light brown wall without a single window",
+          "caption": "Kraaiennest 120 — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.25,
+              0.76,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kraaiennest-120-after.jpg",
+          "alt": "A dark ribbed brick wall with a strip of windows under a pale curved roof edge",
+          "caption": "Kraaiennest 120 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Majellakerk gets its dome, and three prayer halls their own fronts",
       "text": "The Majellakerk on the Obiplein has its twelve-sided drum with the steep slate roof, white stepped gables and the deep arch over blue doors. The Kingdom Hall on the Simon Stevinstraat, a chapel of 1899, has its tall arched windows and stepped stone arches. Islamic Centre Quba in Noord has its long name board over the shop windows, and the Kingdom Hall on the Voorburgstraat its strip of windows under the roof. They were blocks with made-up windows, or none.",
       "where": [
