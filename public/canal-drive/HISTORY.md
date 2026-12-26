@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The quick frame check waits until the count holds still
+
+- In a gate it once measured 3,592,810 triangles at the Westerkerk (+6.9 %), and 3,365,412 on the same tree right after. A busy machine alone does not do that: two runs side by side with two
+  more busy cores both gave 3,365,300. The cause was not caught.
+- `perf:quick` now measures only when the same steady frame comes back two seconds later, says so in its log when the count was still changing, and fails as "not measured" after 15 tries.
+- When a view is too heavy it always saves what it drew, so the next odd one can be compared instead of repeated.
 ## 2026-12-25: Less scratch memory while a phone loads
 
 - David's iPhone closed the page on all four loads of the speed test. In the iPhone simulator the page takes 1.1 GB within 10 s and up to 1.75 GB,
