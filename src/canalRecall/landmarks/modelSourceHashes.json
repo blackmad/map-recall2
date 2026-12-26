@@ -1,5 +1,5 @@
 {
-  "toolchain": "557e0d85f577e2a538865ca61ec9d6c33082f068b9fb353a720c6d9d4d722a83",
+  "toolchain": "c9ff1ad692d5c93160f7101a0eadb443f5c07803dabbc44efdde4a10b2f9ad82",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -190,6 +190,9 @@
     "boom-chicago": "db788bc18b5660ebd14778201d07a60e84a7f1a5c327f2403feffe5a40ec6dc2",
     "boomkerk": "6768ebcadabb46fed536d87006e2d5c15efb298471c7f1168c8b2b8a79b00651",
     "bos-en-lommerplein-1": "8d0756f30f2ba960d8a9fd84db0baf22e16c010e7abf6e20fee5f0021765f89e",
+    "bos-en-lommerplein-146": "559da40ed7cf56d3fcf3d26a9204d084d0972885f014cf6799c1fe97955e87f0",
+    "bos-en-lommerplein-2": "bc289dd3f5e24f2b1450dc5ba4e2bc6bc0379edd2ad1b70a894aa8717b12affd",
+    "bos-en-lommerplein-250": "f6256c1478ae6ec82da150b5d0305d1e7dadf4d0aeb5af896d3b222b4232b960",
     "bos-en-lommerplein-kantoor": "a75f15b2bb6c20d4de16ac4f0d11a2e5aad3cb00eee63f3db629b8aaaa50cbfe",
     "bos-en-lommerweg-357": "f41ac764f023181953a9f64599d32a408c0c4c4a9ad778d10daf2dc13af34981",
     "bos-en-lommerweg-369": "ebfb4ceeb4268f16bd761a833f01d5885a8d4a2beb74ed56beb217c5e0c786df",
@@ -357,6 +360,7 @@
     "doelen-hotel": "db17d7d6eef8e360b7543d0f6e6cc5a6343e54bfd3294f2a97f61d19a69dfc6f",
     "dominicus-savius-school": "261cfb5fce2a8c0c9d8ab719249012747c1f12c266b84086083ed2d2983da006",
     "dominicuskerk": "9b92d19ae714162af8f5764c2412e1be8560675a8223593147b3167067c26ae4",
+    "dongestraat-8-dintelstraat-7": "2da22abf0b64641e58b6131ae0cd95d6762fb1e87e51f1ae938223302dba974b",
     "dorus-theus-brug": "4133706019ac425e4da9d3a02844b2468f837cf391a4f78b1353feb95dcc392b",
     "doubletree-centraal": "c93a7b35f8380770287d41cb643d1a992cf2078274d1c2a1532c10206835951f",
     "draaierweg-9": "6d49da5971304000c129d23cc3f5bfd9efda0ce0fb182bd3036217d7a163e144",
@@ -421,6 +425,7 @@
     "flesseman": "9b058320e7695c52631ad6075166ee565e5ab60cfda7a98b1a162eed978e66e6",
     "flevoparkbad": "07e92ee8fe901dc1797438a8b29f6a08e507591b40eb6ea397480fedb09d197e",
     "flevoparkweg-hout": "706cfb187a893750e69ef225d47aecbdff2270075be4aae53a84888754f2f1f6",
+    "floraweg-170": "364cf77da9d4a355c66772554341eadcd6026b6ed6abf9b5e4e8adbdc64334d2",
     "foam": "3859754c9987206f80b9593c301cc338a8435c8b0824a7114bd78dfebb7f9d5f",
     "fons-vitae-lyceum": "fa722853ad0562038171262100e9aea4e8d2976072d512dbb9ed53678df95c75",
     "food-center-gate": "73034e755a6b55d6bd039a7193e0107e7694cae55ba7389c06243ab9b97b6a09",
@@ -859,6 +864,7 @@
     "mediamatic": "cef4ce7b158ea49af5ccb25576ccb5f3915adc9be670257368e287e3763e07b0",
     "meerpadkerk": "dd473d8699d96bf09ab0f7a78140f1b74071aa76071dbe3af4585570bbfea479",
     "meervaart": "8f34c14da28f1a630eba7bc7e13e3637cd01e3298d9aa225f401cdccbaba4a66",
+    "meeuwenlaan-128": "a8655c906f3277042a7efb281592a878fcbb9f34f51b8c2511516269e51e5b31",
     "melkweg": "0c4277eb9df31d73e7bdd54a0c5717f29aec371addb156b8f723eb526879e7bb",
     "memel-153": "a75f6cf39d5aa4bf37a50ed1bb6f4fb7e9fb2f974acf71dcc79d1551e7bbc3ab",
     "memel-west": "c036b9efba2dd03aa752798a0158e7674dd8f53b63f3ef829bc440dd84daa3b4",
@@ -1011,6 +1017,7 @@
     "nieuwe-spiegelstraat-54-58": "25ca80fad715eebe622cbd0335161fc3acf30d408a6eb7c78f92779a553df223",
     "nieuwe-spiegelstraat-57-67": "0bdfbc23fbb7fdf74d11fdb4bc775f71ee7b91d52317cbebbec7261915162282",
     "nieuwe-spiegelstraat-70-74": "75d45e1998bee8ae44da1d71477fd10d2ab960e18fd4938d690f140fc21f352e",
+    "nieuwe-uilenburgerstraat-96": "b790f390f5bc80825004492da757939357d293a518423769b1c94f7d1103cb3a",
     "nieuwe-waalse-kerk": "563ffc8356e1a50df5bafbe2e55da4194df09fde18a26160835760f3c9c05264",
     "nieuwen-amstel-churchill-oost": "3b93abc1ad05ab21326ee3f8cbf57e1d2cc6283b0dd2d46937b679db3642e299",
     "nieuwen-amstel-churchill-west": "327011ec1461272ed7fe5aa2d31dc4da1165e20e3f77e2054d3fbd6121174a76",
@@ -1678,10 +1685,6 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
-    "bos-en-lommerplein-146": "559da40ed7cf56d3fcf3d26a9204d084d0972885f014cf6799c1fe97955e87f0",
-    "bos-en-lommerplein-2": "bc289dd3f5e24f2b1450dc5ba4e2bc6bc0379edd2ad1b70a894aa8717b12affd",
-    "bos-en-lommerplein-250": "f6256c1478ae6ec82da150b5d0305d1e7dadf4d0aeb5af896d3b222b4232b960",
-    "meeuwenlaan-128": "a8655c906f3277042a7efb281592a878fcbb9f34f51b8c2511516269e51e5b31"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
   }
 }

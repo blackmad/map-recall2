@@ -1,0 +1,36 @@
+{
+ "id": "floraweg-170",
+ "name": "Floraweg 170, secondary school",
+ "heightMetres": 10.5,
+ "bagYear": 1980,
+ "galleryView": {
+  "yawDeg": 20,
+  "pitchDeg": 18
+ },
+ "surveyedSource": "BAG pand 0363100012117753 (CC0, built 1980) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2022 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#65564c",
+  "white": "#e9e8e2",
+  "blue": "#7fb2d6",
+  "green": "#9dbd55",
+  "red": "#263257",
+  "stone": "#8d8a83",
+  "copper": "#b4bfbb",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#4a5a66",
+  "concrete": "#dfe3dc",
+  "pink": "#b3d0de",
+  "ochre": "#c3d592",
+  "gold": "#5f79a3",
+  "bronze": "#6d8638"
+ },
+ "attribution": {
+  "title": "Floraweg 170, secondary school, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002335_pano_0002_000143/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012117753 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}
