@@ -39,7 +39,7 @@
    "kind": "template",
    "name": "Hairdresser",
    "template": "hairdresser",
-   "pands": 448,
+   "pands": 451,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179959",
     "lng": 4.895117,
@@ -71,7 +71,7 @@
    "kind": "template",
    "name": "Boutique",
    "template": "boutique",
-   "pands": 401,
+   "pands": 402,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171240",
     "lng": 4.896089,
@@ -87,7 +87,7 @@
    "kind": "template",
    "name": "Coffee bar",
    "template": "coffeeBar",
-   "pands": 336,
+   "pands": 337,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012180220",
     "lng": 4.894724,
@@ -103,7 +103,7 @@
    "kind": "template",
    "name": "Hotel",
    "template": "hotel",
-   "pands": 275,
+   "pands": 276,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012169338",
     "lng": 4.897318,
@@ -119,7 +119,7 @@
    "kind": "template",
    "name": "Beauty salon",
    "template": "beautySalon",
-   "pands": 274,
+   "pands": 275,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179854",
     "lng": 4.895288,
@@ -135,7 +135,7 @@
    "kind": "template",
    "name": "Bike",
    "template": "bike",
-   "pands": 263,
+   "pands": 265,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168375",
     "lng": 4.892804,
@@ -183,7 +183,7 @@
    "kind": "template",
    "name": "Minimarket",
    "template": "minimarket",
-   "pands": 192,
+   "pands": 195,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177869",
     "lng": 4.896226,
@@ -215,7 +215,7 @@
    "kind": "template",
    "name": "Dental clinic",
    "template": "dentalClinic",
-   "pands": 156,
+   "pands": 158,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012571528",
     "lng": 4.894359,
@@ -231,7 +231,7 @@
    "kind": "template",
    "name": "Gallery",
    "template": "gallery",
-   "pands": 155,
+   "pands": 156,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177859",
     "lng": 4.896518,
@@ -291,6 +291,22 @@
    "drawn": true
   },
   {
+   "id": "eatery-pizzeria",
+   "kind": "template",
+   "name": "Eatery: Italian and pizza",
+   "template": "eatery",
+   "pands": 143,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012165011",
+    "lng": 4.898088,
+    "lat": 52.371214
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-eatery-pizzeria.webp",
+   "word": "DESTRA DEL PONTE",
+   "drawn": true
+  },
+  {
    "id": "asian",
    "kind": "template",
    "name": "Asian",
@@ -304,22 +320,6 @@
    "word": "NAM KEE",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-asian.webp",
-   "drawn": true
-  },
-  {
-   "id": "eatery-pizzeria",
-   "kind": "template",
-   "name": "Eatery: Italian and pizza",
-   "template": "eatery",
-   "pands": 142,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012165011",
-    "lng": 4.898088,
-    "lat": 52.371214
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-eatery-pizzeria.webp",
-   "word": "DESTRA DEL PONTE",
    "drawn": true
   },
   {
@@ -343,7 +343,7 @@
    "kind": "template",
    "name": "Souvenir",
    "template": "souvenir",
-   "pands": 139,
+   "pands": 140,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177871",
     "lng": 4.896526,
@@ -352,6 +352,22 @@
    "word": "HOLLAND HOUSE",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-souvenir.webp",
+   "drawn": true
+  },
+  {
+   "id": "ah",
+   "kind": "chain",
+   "name": "Albert Heijn",
+   "template": "ah",
+   "pands": 134,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012182858",
+    "lng": 4.89973,
+    "lat": 52.372688
+   },
+   "brandAccepted": false,
+   "logoSource": "https://commons.wikimedia.org/wiki/File:Albert_Heijn_Logo.svg",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-ah.webp",
    "drawn": true
   },
   {
@@ -368,22 +384,6 @@
    "word": "KEBAB HOUSE",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-doner.webp",
-   "drawn": true
-  },
-  {
-   "id": "ah",
-   "kind": "chain",
-   "name": "Albert Heijn",
-   "template": "ah",
-   "pands": 132,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012182858",
-    "lng": 4.89973,
-    "lat": 52.372688
-   },
-   "brandAccepted": false,
-   "logoSource": "https://commons.wikimedia.org/wiki/File:Albert_Heijn_Logo.svg",
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-ah.webp",
    "drawn": true
   },
   {
@@ -407,7 +407,7 @@
    "kind": "template",
    "name": "Home shop",
    "template": "homeShop",
-   "pands": 118,
+   "pands": 119,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012178305",
     "lng": 4.898445,
@@ -467,6 +467,22 @@
    "drawn": true
   },
   {
+   "id": "florist",
+   "kind": "template",
+   "name": "Florist",
+   "template": "florist",
+   "pands": 109,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178836",
+    "lng": 4.896926,
+    "lat": 52.37154
+   },
+   "word": "FLEURMONDE",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-florist.webp",
+   "drawn": true
+  },
+  {
    "id": "famHoreca",
    "kind": "template",
    "name": "Fam horeca",
@@ -483,27 +499,11 @@
    "drawn": true
   },
   {
-   "id": "florist",
-   "kind": "template",
-   "name": "Florist",
-   "template": "florist",
-   "pands": 107,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178836",
-    "lng": 4.896926,
-    "lat": 52.37154
-   },
-   "word": "FLEURMONDE",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-florist.webp",
-   "drawn": true
-  },
-  {
    "id": "eatery-cafe",
    "kind": "template",
    "name": "Eatery: lunch and sandwiches",
    "template": "eatery",
-   "pands": 105,
+   "pands": 106,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168530",
     "lng": 4.893118,
@@ -598,7 +598,7 @@
    "kind": "template",
    "name": "Tailor",
    "template": "tailor",
-   "pands": 88,
+   "pands": 89,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179024",
     "lng": 4.896846,
@@ -674,11 +674,27 @@
    "drawn": true
   },
   {
+   "id": "apotheek",
+   "kind": "template",
+   "name": "Apotheek",
+   "template": "apotheek",
+   "pands": 80,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012179176",
+    "lng": 4.894084,
+    "lat": 52.372371
+   },
+   "word": "DE RUYTER",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-apotheek.webp",
+   "drawn": true
+  },
+  {
    "id": "takeaway",
    "kind": "template",
    "name": "Takeaway",
    "template": "takeaway",
-   "pands": 79,
+   "pands": 80,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175270",
     "lng": 4.892717,
@@ -703,22 +719,6 @@
    "word": "KOOKBOEKHANDEL",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-books.webp",
-   "drawn": true
-  },
-  {
-   "id": "apotheek",
-   "kind": "template",
-   "name": "Apotheek",
-   "template": "apotheek",
-   "pands": 77,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012179176",
-    "lng": 4.894084,
-    "lat": 52.372371
-   },
-   "word": "DE RUYTER",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-apotheek.webp",
    "drawn": true
   },
   {
@@ -786,27 +786,11 @@
    "drawn": true
   },
   {
-   "id": "sportsShop",
-   "kind": "template",
-   "name": "Sports shop",
-   "template": "sportsShop",
-   "pands": 71,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012167911",
-    "lng": 4.894493,
-    "lat": 52.372226
-   },
-   "word": "SMIT CRUYFF",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-sportsShop.webp",
-   "drawn": true
-  },
-  {
    "id": "wineShop",
    "kind": "template",
    "name": "Wine shop",
    "template": "wineShop",
-   "pands": 71,
+   "pands": 73,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175305",
     "lng": 4.892395,
@@ -815,6 +799,22 @@
    "word": "CHABROL",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-wineShop.webp",
+   "drawn": true
+  },
+  {
+   "id": "sportsShop",
+   "kind": "template",
+   "name": "Sports shop",
+   "template": "sportsShop",
+   "pands": 72,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012167911",
+    "lng": 4.894493,
+    "lat": 52.372226
+   },
+   "word": "SMIT CRUYFF",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-sportsShop.webp",
    "drawn": true
   },
   {
@@ -866,6 +866,22 @@
    "drawn": true
   },
   {
+   "id": "tattoo",
+   "kind": "template",
+   "name": "Tattoo",
+   "template": "tattoo",
+   "pands": 63,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012177774",
+    "lng": 4.896693,
+    "lat": 52.368243
+   },
+   "word": "SALON SERPENT",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tattoo.webp",
+   "drawn": true
+  },
+  {
    "id": "vacant",
    "kind": "template",
    "name": "Vacant",
@@ -878,22 +894,6 @@
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-vacant.webp",
-   "drawn": true
-  },
-  {
-   "id": "tattoo",
-   "kind": "template",
-   "name": "Tattoo",
-   "template": "tattoo",
-   "pands": 61,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012177774",
-    "lng": 4.896693,
-    "lat": 52.368243
-   },
-   "word": "SALON SERPENT",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tattoo.webp",
    "drawn": true
   },
   {
@@ -1013,7 +1013,7 @@
    "kind": "template",
    "name": "Takeaway: lunch and sandwiches",
    "template": "takeaway",
-   "pands": 49,
+   "pands": 50,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171851",
     "lng": 4.899959,
@@ -1077,7 +1077,7 @@
    "kind": "template",
    "name": "Daycare",
    "template": "daycare",
-   "pands": 45,
+   "pands": 46,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171329",
     "lng": 4.898416,
@@ -1201,6 +1201,22 @@
    "drawn": true
   },
   {
+   "id": "etos",
+   "kind": "chain",
+   "name": "Etos",
+   "template": "etos",
+   "pands": 37,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012185594",
+    "lng": 4.896794,
+    "lat": 52.377198
+   },
+   "brandAccepted": false,
+   "logoSource": "https://commons.wikimedia.org/wiki/File:Etos_logo.svg",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-etos.webp",
+   "drawn": true
+  },
+  {
    "id": "gelato",
    "kind": "template",
    "name": "Gelato",
@@ -1233,19 +1249,19 @@
    "drawn": true
   },
   {
-   "id": "etos",
-   "kind": "chain",
-   "name": "Etos",
-   "template": "etos",
+   "id": "boutique-menswear",
+   "kind": "template",
+   "name": "Boutique: men's clothes",
+   "template": "boutique",
    "pands": 36,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012185594",
-    "lng": 4.896794,
-    "lat": 52.377198
+    "pand": "NL.IMBAG.Pand.0363100012182332",
+    "lng": 4.899719,
+    "lat": 52.370803
    },
    "brandAccepted": false,
-   "logoSource": "https://commons.wikimedia.org/wiki/File:Etos_logo.svg",
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-etos.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-boutique-menswear.webp",
+   "word": "THE ENGLISH HATTER",
    "drawn": true
   },
   {
@@ -1262,22 +1278,6 @@
    "word": "MOLENAAR",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-fishmonger.webp",
-   "drawn": true
-  },
-  {
-   "id": "boutique-menswear",
-   "kind": "template",
-   "name": "Boutique: men's clothes",
-   "template": "boutique",
-   "pands": 35,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012182332",
-    "lng": 4.899719,
-    "lat": 52.370803
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-boutique-menswear.webp",
-   "word": "THE ENGLISH HATTER",
    "drawn": true
   },
   {
@@ -1377,6 +1377,22 @@
    "drawn": true
   },
   {
+   "id": "petShop",
+   "kind": "template",
+   "name": "Pet shop",
+   "template": "petShop",
+   "pands": 30,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012171990",
+    "lng": 4.902563,
+    "lat": 52.3684
+   },
+   "word": "DIERENVRIEND",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-petShop.webp",
+   "drawn": true
+  },
+  {
    "id": "recordShop",
    "kind": "template",
    "name": "Record shop",
@@ -1406,22 +1422,6 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-eatery-brownBar.webp",
    "word": "EETCAFÉ 'T GASTHUYS",
-   "drawn": true
-  },
-  {
-   "id": "petShop",
-   "kind": "template",
-   "name": "Pet shop",
-   "template": "petShop",
-   "pands": 29,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012171990",
-    "lng": 4.902563,
-    "lat": 52.3684
-   },
-   "word": "DIERENVRIEND",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-petShop.webp",
    "drawn": true
   },
   {
@@ -1552,6 +1552,22 @@
    "drawn": true
   },
   {
+   "id": "veterinary",
+   "kind": "template",
+   "name": "Veterinary",
+   "template": "veterinary",
+   "pands": 21,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175062",
+    "lng": 4.889392,
+    "lat": 52.360018
+   },
+   "word": "DIERENKLINIEK",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-veterinary.webp",
+   "drawn": true
+  },
+  {
    "id": "pancake",
    "kind": "template",
    "name": "Pancake",
@@ -1568,19 +1584,19 @@
    "drawn": true
   },
   {
-   "id": "veterinary",
-   "kind": "template",
-   "name": "Veterinary",
-   "template": "veterinary",
-   "pands": 20,
+   "id": "hema",
+   "kind": "chain",
+   "name": "HEMA",
+   "template": "hema",
+   "pands": 19,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175062",
-    "lng": 4.889392,
-    "lat": 52.360018
+    "pand": "NL.IMBAG.Pand.0363100012165086",
+    "lng": 4.891896,
+    "lat": 52.367767
    },
-   "word": "DIERENKLINIEK",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-veterinary.webp",
+   "brandAccepted": true,
+   "logoSource": "https://commons.wikimedia.org/wiki/File:HEMA_Logo.svg",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-hema.webp",
    "drawn": true
   },
   {
@@ -1648,22 +1664,6 @@
    "drawn": true
   },
   {
-   "id": "hema",
-   "kind": "chain",
-   "name": "HEMA",
-   "template": "hema",
-   "pands": 18,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012165086",
-    "lng": 4.891896,
-    "lat": 52.367767
-   },
-   "brandAccepted": true,
-   "logoSource": "https://commons.wikimedia.org/wiki/File:HEMA_Logo.svg",
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-hema.webp",
-   "drawn": true
-  },
-  {
    "id": "eatery-burgerBar",
    "kind": "template",
    "name": "Eatery: burgers and chicken",
@@ -1724,6 +1724,22 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-takeaway-pizzeria.webp",
    "word": "PIZZERIA CALATA",
+   "drawn": true
+  },
+  {
+   "id": "chocolatier",
+   "kind": "template",
+   "name": "Chocolatier",
+   "template": "chocolatier",
+   "pands": 16,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178191",
+    "lng": 4.898395,
+    "lat": 52.36823
+   },
+   "word": "PUCCINI BOMBONI",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-chocolatier.webp",
    "drawn": true
   },
   {
@@ -1788,22 +1804,6 @@
    "brandAccepted": false,
    "logoSource": "https://www.bagelsbeans.nl/",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-bagels-and-beans.webp",
-   "drawn": true
-  },
-  {
-   "id": "chocolatier",
-   "kind": "template",
-   "name": "Chocolatier",
-   "template": "chocolatier",
-   "pands": 15,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178191",
-    "lng": 4.898395,
-    "lat": 52.36823
-   },
-   "word": "PUCCINI BOMBONI",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-chocolatier.webp",
    "drawn": true
   },
   {
@@ -2826,6 +2826,22 @@
    "drawn": true
   },
   {
+   "id": "kfc",
+   "kind": "chain",
+   "name": "KFC",
+   "template": "fastFood",
+   "pands": 5,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012142699",
+    "lng": 4.927642,
+    "lat": 52.362837
+   },
+   "brandAccepted": false,
+   "logoSource": "https://commons.wikimedia.org/wiki/File:Kfc_textlogo.svg",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-kfc.webp",
+   "drawn": true
+  },
+  {
    "id": "kpn",
    "kind": "chain",
    "name": "KPN",
@@ -2881,8 +2897,8 @@
    "pands": 5,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012143235",
-    "lng": 4.870184,
-    "lat": 52.370726
+    "lng": 4.870166,
+    "lat": 52.3704
    },
    "brandAccepted": false,
    "logoSource": "https://www.odin.nl/",
@@ -3235,22 +3251,6 @@
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-henri-willig.webp",
-   "drawn": true
-  },
-  {
-   "id": "kfc",
-   "kind": "chain",
-   "name": "KFC",
-   "template": "fastFood",
-   "pands": 4,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012142699",
-    "lng": 4.927642,
-    "lat": 52.362837
-   },
-   "brandAccepted": false,
-   "logoSource": "https://commons.wikimedia.org/wiki/File:Kfc_textlogo.svg",
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-kfc.webp",
    "drawn": true
   },
   {

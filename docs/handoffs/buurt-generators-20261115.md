@@ -962,3 +962,51 @@ where the photo is warm. The hue guard keeps reads out of pink-mauve but cannot 
     match would need the mesh frame's orientation.
 - **Known gap, Kuinderstraat:** the five-storey family's ribbon and piers poke over the white lid. The photo also has
   separate top windows. Both are lane R's kit.
+
+## Round 10 (2026-12-26): Bos en Lommer, De Baarsjes measured, the attic rule
+
+Two districts of 1915-1942 perimeter blocks: Bos en Lommer with Landlust (buurten EE01, 02, 04, 05, 06, EF01, 02;
+1,415 houses in 200 rows, new) and De Baarsjes (2,370 houses in 316 rows, live since round 9's follow-up with a borrowed brick
+colour, now measured). Both are staged in `data/buurt-generators/<district>/row-front.json`. Neither is published:
+David sees a new district's look first.
+
+### What a district needs, in order
+
+1. A library, `src/canalRecall/buurtGenerator/districts/<d>.json`, copied from the nearest district.
+2. `measure-walls.ts` for the brick per row (254 of 316 rows in De Baarsjes, 175 of 200 in Bos en Lommer).
+3. One street photo per row, read for: top (attic, tiles, eaves, parapet), full storeys, attic lights. They go in the library as
+   `rowNotes` (223 and 139 rows). A row without a readable photo follows the district's rules.
+4. `generate.ts --stage-data`, then the blind test: real game views at the photo's own spot, before and after in random order.
+
+### New in the generator (all inert when a library does not state them)
+
+- **Attic storey** (`atticBand`, row note `top: "attic"`): these blocks end in a low storey with small square lights and a flat
+  roof, where 3DBAG says "slanted" and the old rule drew gables. It is drawn as wall in the row's brick up to the lid.
+- **`flatEaves.fromYear`**: broad eaves without tiles on the later rows. **`wallRange`**: a lightness limit for brick
+  read in shade; plaster (over 0.8) stands.
+- **Tile height**: `pitched.capRiseM` is 3.4 m here, and a row note may give `riseM`. At the first cap of 2.0 m the tiles all but
+  vanished behind the cornice from the street.
+
+- **Windows**: a casement front at the cells' own width (0.71) no longer gets `row-glazing`'s flat panes over it. This reaches every district. A library
+  with another `windowShare` still gets the flat panes: keep 0.71 unless the photo clearly says otherwise.
+
+### Blind test
+
+A judge who had not seen the work (Opus) compared 16 random streets. The new version was closer to the photo in 13, the old
+one in 1 (pand 0363100012127877), 1 was a tie and 1 photo was hidden by trees. Of the 13, 1 was "good", the rest "fair". The
+tile height was raised **after** this test, because of it; the six affected views were compared by eye, not judged again. The windows were
+changed after it too: flat views hide that fault, a rider's-eye frame (`npm run frame`) shows it at once.
+
+- `node-frame.ts` draws the **installed world cells**, not `row-front.json`: compile the spots first
+  (`world:compile -- --shell --at=… --install`), or before and after come out the same.
+- An earlier test on flat drawings (15 of 16) was too kind: its "before" had gables that the game does not draw.
+
+### What the template cannot say yet
+
+Bay windows, balconies, stair strips and chimney piers; a wide and narrow window rhythm; paired doors under a canopy; continuous
+window bands (0363100012099020). These are the judge's remaining faults.
+
+### Publish (integrator, after David's yes)
+
+`node --import tsx scripts/buurt-generators/publish.ts --districts=de-baarsjes,bos-en-lommer --approved='<his words>' --write`,
+then recompile the world and run `npm run check:building-coverage -- --update`.
