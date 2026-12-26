@@ -1,5 +1,5 @@
 {
-  "toolchain": "a13d236493da9e59ad99eb2d171709249772725e8fe8f9cd7f23319b88018a06",
+  "toolchain": "f400000dc7bdbce350e0e0654c8da1e678f5c43f73977fd9e05649a3ea785f34",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1190,7 +1190,7 @@
     "petrus-en-paulus-kerk": "cfb362934dfdfb94e70f87681723f5d1366f99d615858ab0bf01e833073ec449",
     "petruskerk": "7af4bcac804ec9a588af8835506cfbe54b1ad1f757a75b94c41a1f0eec49672e",
     "pianola-museum": "0a476a82073ff035d1b9ac4722c966ce6e5f90dc13728c93e359fedae8a81ca0",
-    "pierre-lallementstraat-622": "0beb14109e33aa1521a9c5e8ce8c4c2d0f8d9469a155b9eee50b02ef6d299db8",
+    "pierre-lallementstraat-622": "ecc458dc9bd4d09b5d837bb1050b7f94d826c85d63dada9076919ebe7e8dc893",
     "pieter-de-hoochstraat-13": "8a0a6473f923a475d3777a6afc5cc45c024a14bbe5dd1397f48c6ee169bbab6f",
     "plein-euro": "2515ee8f797525a0e650e355530e5d5abda80dd03e33fec703c0dece07ab19f2",
     "plein-hendrikkade": "1088cf2892258957d1906d73e612566d704b704c6a6d089b461e17e0a8265b5a",
@@ -1604,7 +1604,7 @@
     "weteringschans-113": "59451dcfe684eaf2ea7d6494213231139ea33f86ad6f98b51fdca799cacccc4f",
     "weteringschans-165": "8077bedbaa007e604f52e67edb36bf9c72529582b2f5a71412a083110bb86096",
     "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c",
-    "weteringschans-79": "8595541e70a6cd0759d5b3defdd5d6307cc40124db55135c93fc9039a61a2a8a",
+    "weteringschans-79": "a2e410dbebdcc1e17bedd92e615d4b15ded9b908e6add9c5609b378c681ae0df",
     "weteringschans-boogbalkons-noord": "e23d6aed9f323e287aef5e6f20914ab91268a1a81731539ae39e8ec127aed87b",
     "weteringschans-boogbalkons-zuid": "fedcad83c4b63c726155de380120486f682c81933575e743e4060d3962174cbb",
     "weteringschans-corner-office": "4965c977fa8959b6cbff84017b654a69c35f632f9d3c29cfb999e2d67d4e0026",

@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Eight more buildings on busy routes look like themselves",
+      "text": "Eight more buildings that riders pass often are now modelled from street photos: the block at Muntplein 2-4 with its glass front, the two dark canal palaces at Herengracht 498-500, the glass-skinned hotel on the Leidseplein, the Philips wing of the Rijksmuseum, Weteringschans 79 with its round corner, the flats on the Joh. M. Coenenstraat, the office at Honthorststraat 19 and the three-sided tower on the Pierre Lallementstraat.",
+      "where": [
+        4.893076,
+        52.367553
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-before.jpg",
+          "alt": "A wide brown brick block with rows of equal windows",
+          "caption": "Muntplein 2-4 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-after.jpg",
+          "alt": "A brick palace beside a tall glass store front with a grey foot",
+          "caption": "Muntplein 2-4 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-before.jpg",
+          "alt": "A red brick block with a shop floor on the canal",
+          "caption": "Herengracht 498-500 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.55,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-after.jpg",
+          "alt": "Two dark canal palaces with cream stone centres and cornices",
+          "caption": "Herengracht 498-500 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-before.jpg",
+          "alt": "A low cream building with a brown block behind it",
+          "caption": "Leidseplein 19-21 — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0,
+              0.58,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-after.jpg",
+          "alt": "A hotel with a patterned glass skin over a row of white columns",
+          "caption": "Leidseplein 19-21 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-before.jpg",
+          "alt": "A red block of offices with shop windows",
+          "caption": "Rijksmuseum, Philips wing — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.08,
+              0.94,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-after.jpg",
+          "alt": "Low brown brick pavilions with stone corners and green roof lights",
+          "caption": "Rijksmuseum, Philips wing — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [
