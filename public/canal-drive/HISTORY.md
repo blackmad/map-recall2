@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## The W139 sign (2026-12-26)
+
+- **Note 886ea946, "sign needs help":** the red letters were loose bars turned about their own middles, so the W, 1, 3 and 9 ran into each other. They are drawn as four shapes now, red faces on white sides, as wide as
+  the door frame, from the January 2025 street photo.
+
 ## Fewer names of little-known places over the street (2026-12-26)
 
 - **David (note d9aac962):** "why am I still seeing a floating text label (just text, no border) for a very low reputation business (apotheek?)". The pharmacies went earlier; the same case was left in other

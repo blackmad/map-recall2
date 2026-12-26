@@ -3,6 +3,79 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "No more gaps between houses",
+      "text": "On the Kinkerstraat you could look straight through a crack between two houses. The short side wall was missing where one front steps back. All 1,620 hand-made models were checked for this, and 45 cracks on 25 of them are closed. The rest follow once other work on those buildings is done.",
+      "where": [
+        4.866309,
+        52.365773
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-before.jpg",
+          "alt": "A brick block with an open crack from top to bottom",
+          "caption": "Vlietstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-after.jpg",
+          "alt": "The same block with the crack closed",
+          "caption": "Vlietstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-before.jpg",
+          "alt": "Light between a grey and a brown house",
+          "caption": "Kinkerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-after.jpg",
+          "alt": "The grey house closed against the brown one",
+          "caption": "Kinkerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The W139 sign can be read",
+      "text": "The red letters above the door of the art space on the Warmoesstraat ran into each other. They are now four clear box letters, drawn from the street photo.",
+      "where": [
+        4.89591,
+        52.37367
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-w139-sign-before.jpg",
+          "alt": "Red shapes above a door that run into each other",
+          "caption": "W139, Warmoesstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-w139-sign-after.jpg",
+          "alt": "W139 in clear red letters with white sides",
+          "caption": "W139, Warmoesstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Fewer names floating over the street",
+      "text": "About 820 names of little-known places no longer float over the street: daycares, playgrounds, gyms, community centres and small studios. You can still find places with the search, and shops keep the signs on their fronts.",
+      "where": [
+        4.887622,
+        52.383602
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-quiet-street-before.jpg",
+          "alt": "The name of a sculpture school floating over the street",
+          "caption": "Haarlemmer Houttuinen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-quiet-street-after.jpg",
+          "alt": "The same street without the name",
+          "caption": "Haarlemmer Houttuinen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shop names in front of the window bars",
       "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window is also as tall as in real life, and the garage doors beside it are navy, as they really are.",
       "where": [
