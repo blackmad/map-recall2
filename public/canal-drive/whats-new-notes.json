@@ -2,6 +2,77 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The Bos en Lommerplein shopping centre",
+      "text": "The shopping centre next to the Stadsloket West is there: dark brick homes with balconies over a glass floor of shops, the Blue Tower on the square, the red steel offices of the Stadsloket, and the two buildings that bridge the streets. The shops are the ones on the city's street photos.",
+      "where": [
+        4.84655,
+        52.37825
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-before.jpg",
+          "alt": "Plain brick blocks round the square",
+          "caption": "The square — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-after.jpg",
+          "alt": "Red brick and glass over the shops on the square",
+          "caption": "The square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-after.jpg",
+          "alt": "Dark brick homes with balconies and a corner tower",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "Stadsloket West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-after.jpg",
+          "alt": "Red steel offices on a black tiled foot",
+          "caption": "Stadsloket West — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-before.jpg",
+          "alt": "A plain brick tower",
+          "caption": "The Blue Tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-after.jpg",
+          "alt": "A tower of blue glass panels",
+          "caption": "The Blue Tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-before.jpg",
+          "alt": "A plain block across the street",
+          "caption": "The west side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-after.jpg",
+          "alt": "A building that bridges the street",
+          "caption": "The west side — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-before.jpg",
+          "alt": "Plain brick walls",
+          "caption": "The Albert Heijn side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-after.jpg",
+          "alt": "Shop windows under homes with balconies",
+          "caption": "The Albert Heijn side — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",

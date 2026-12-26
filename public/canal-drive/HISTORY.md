@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Bos en Lommerplein shopping centre (2026-12-25)
+
+- **Three models, six panden, one kit** (`bos-en-lommerplein-kit.ts`): number 2 (0363100012097332), 146 with the Blue Tower and both bridge buildings
+  (0363100012150733, 0363100012201129, 0363100012227645, 0363100012201127) and 250 with the Stadsloket West (0363100012118358). Outlines from the BAG, heights from 3DBAG,
+  walls and shops read from the city's street panoramas.
+- **The square stands a storey over the streets.** Each model's zero is the pavement of the Leeuwendalersweg (`zeroAt`) and the square is a floor at 4.05 m, so one
+  model has shops at two heights.
+- **A pand cut by a passage has tile pieces of its own**, `passage:<pand>:0..2`. Suppressing the pand alone left a plain block standing inside the west bridge; the pieces
+  go in `suppressOsmIds` too.
+- **A chain without a sign word drew its neighbour's shop.** Albert Heijn's bays showed the room of the KFC next door: `bayFronts` took every unit without a word for the
+  pand's own shop. Another chain is now a neighbour when the row names a unit of its own. Five panden in the city had one, two of them here.
+- **The blank wall check found real gaps.** Its photos beside the model showed a glass hall and glass strips on the ring road side, black tiles with louvres in the passage, and
+  shops beside the stairs and under the west bridge, all missing at first. The 17 walls that stay plain are in `blank-walls-confirmed.json`, each with its panorama.
+- Inferred, no photo: the walls round the yards, the tower's and the homes' side to the square at number 2, one pair of windows beside the stairs. Pand 0363100012201127 is
+  hidden and not modelled: it has no surveyed height. The stairs under the east bridge are missing: the game's ground is a slope there.
+
 ## 2026-12-25: The phone test sends its own results
 
 - David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):

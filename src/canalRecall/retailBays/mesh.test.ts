@@ -67,6 +67,18 @@ test('Ceintuurbaan 95-99 pattern: three units on one pand split across its bays;
   } finally { delete g.__canalRecallRetailBays; }
 });
 
+test('Bos en Lommerplein 2: Albert Heijn beside the KFC that is the pand\'s row keeps its own front, though it has no word', () => {
+  g.__canalRecallRetailBays = true;
+  try {
+    const u = (x0: number, x1: number, template: string, word?: string) => ({ template, s: [...ll(x0, -0.1), ...ll(x1, -0.1)] as [number, number, number, number], ...(word ? { word } : {}) });
+    const pieces = bayFronts([bay], { template: 'fastFood', at: ll(2, -0.2), word: 'KFC', units: [u(1, 5, 'fastFood', 'KFC'), u(5, 11, 'ah')] }, origin);
+    assert.deepEqual(pieces.map(p => p.front.template), ['fastFood', 'ah']);
+    // A successor's row names none of the old units: the wordless one is still the pand's own shop.
+    const after = bayFronts([bay], { template: 'cafe', at: ll(2, -0.2), word: 'NEW', units: [u(1, 5, 'ah'), u(5, 11, 'bike', 'GIANT')] }, origin);
+    assert.deepEqual(after.map(p => p.front.template), ['cafe', 'bike']);
+  } finally { delete g.__canalRecallRetailBays; }
+});
+
 test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a bay front fills its bay end to end', () => {
   const narrow: RetailBay = { ...bay, a: ll(1, 0), b: ll(4.4, 0), y0: 0, y1: 3.32 };
   const tailor = { ...pand(false), retailBays: [narrow], retailFront: { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR', letters: 200 } } as unknown as Parameters<typeof buildChunk>[0][number];

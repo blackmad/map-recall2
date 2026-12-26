@@ -180,6 +180,9 @@
   "boom-chicago": "93b7c34ccd8260d2",
   "boomkerk": "cbc066efa0fc689d",
   "bos-en-lommerplein-1": "80f9a50d1ad7d6ab",
+  "bos-en-lommerplein-146": "6f43af6e64bd816a",
+  "bos-en-lommerplein-2": "0105422e0ba5ad28",
+  "bos-en-lommerplein-250": "27d27846b50b02be",
   "bos-en-lommerplein-kantoor": "c088464ab003c4a4",
   "bos-en-lommerweg-357": "4518d133d8c7e827",
   "bos-en-lommerweg-369": "8571d70dc2458bc1",
@@ -422,6 +425,7 @@
   "gulden-nigelle-aurikel": "496f2da3eb48a943",
   "gulden-nigelle-fresia": "d0431d13302889ef",
   "gulden-nigellestraat": "58b4a0b884865c01",
+  "gunters-meuser": "64c14ed5f78f7ffc",
   "haarlemmerdijk-1": "88152ab39b947668",
   "haarlemmerdijk-104-118": "734fe59fe487ca62",
   "haarlemmerdijk-115-121": "3925c5f0ee834b44",
@@ -690,6 +694,7 @@
   "kleine-trippenhuis": "cb3422c3de09e47c",
   "klimhal": "e2e7b43046c54633",
   "klimmuur-centraal": "d8a425109051a29f",
+  "kloveniersburgwal-105-115": "dafe1b68cbc6b5fe",
   "kloveniersburgwal-117-143": "1dfd717b99fe0211",
   "kloveniersburgwal-29-39": "f09abcb23032694b",
   "kloveniersburgwal-39-45": "0b77e534ff1b424c",
@@ -1559,7 +1564,5 @@
   "zuiderbad": "a7c82c954243af02",
   "zuiderkerk": "5b5ce246b856805e",
   "zuiveringshal-west": "55c7e7c50ff6c745",
-  "zwembad-bijlmer": "b45f6c4f9b3a263f",
-  "gunters-meuser": "64c14ed5f78f7ffc",
-  "kloveniersburgwal-105-115": "dafe1b68cbc6b5fe"
+  "zwembad-bijlmer": "b45f6c4f9b3a263f"
 }
