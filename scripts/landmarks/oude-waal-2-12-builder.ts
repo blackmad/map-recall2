@@ -116,5 +116,5 @@ export function buildOudeWaal212(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 12, eaves: 14.4, ridge: 17.4, rear: 13}, 1: {depth: 12, eaves: 10.0, ridge: 14.0, rear: 9.5, ...seat(1, 9.94)}, 2: {depth: 10, eaves: 13.7, ridge: 15.5, run: 2.8, rear: 11}, 3: {depth: 10, eaves: 13.7, ridge: 15.5, run: 2.8, rear: 11},
     4: {depth: 10, eaves: 12.15, ridge: 13.7, rear: 10, ...seat(4, 12.1)}, 5: {depth: 10, eaves: 16.2, ridge: 16.5, run: 3, rear: 15}, 6: {depth: 10, eaves: 13.3, ridge: 15.3, run: 3, rear: 10}, 7: {depth: 10, eaves: 13.3, ridge: 15.4, run: 3, rear: 10}, 8: {depth: 12, eaves: 15.24, ridge: 15.3, run: 3, rear: 13.4},
-  }, {walls: [C.b12, C.b10, C.b8, C.b8, C.b7, C.b10, C.b12, C.b7, C.flats], roof: C.slate, ledge: C.hard, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, null]}, [f12, f10, f8a, f8b, f7, f6, f5, f4, f2, fS], [L0, S]);
+  }, {walls: [C.b12, C.b10, C.b8, C.b8, C.b7, C.b10, C.b12, C.b7, C.flats], roof: C.slate, ledge: C.hard, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, null], plainLeaves: true}, [f12, f10, f8a, f8b, f7, f6, f5, f4, f2, fS], [L0, S]);
 }

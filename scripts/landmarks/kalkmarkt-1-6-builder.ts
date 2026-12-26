@@ -98,5 +98,5 @@ export function buildKalkmarkt16(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 12, eaves: 12.5, ridge: 14.8, rear: 9, ...seat(0, 12.4)}, 1: {depth: 10, eaves: 15.5, ridge: 16.2, run: 2.6, rear: 11}, 2: {depth: 10, eaves: 15.2, ridge: 15.9, run: 2.6, rear: 11}, 3: {depth: 11.6, eaves: 11.6, ridge: 14.9, rear: 9, ...seat(3, 11.5)},
     4: {depth: 9, eaves: 13.95, ridge: 17.6, run: 3.6, rear: 12}, 5: {depth: 3.3, eaves: 13.95, ridge: 17.2, run: 1.6, rear: 13.9},
-  }, {walls: [C.h6, C.h5, C.h4, C.h3, C.h1, C.h1], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, C.leaf, null]}, [f6, f5, f4, f3, f2, f1, fK, fS], [L0, K, S]);
+  }, {walls: [C.h6, C.h5, C.h4, C.h3, C.h1, C.h1], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, C.leaf, null], plainLeaves: true}, [f6, f5, f4, f3, f2, f1, fK, fS], [L0, K, S]);
 }

@@ -229,7 +229,8 @@ the 2025 street photo, two of them citywide.
   shop names. SIMYO (KPN Teleport) and BIOSCOOP (De Roode Bioscoop) moved a few centimetres clear of a window bar and the console.
 - After the merge with group 15: eleven models that reached main in the meantime start in `flat-doors.known.json` with the patches they came with (63 on ten new
   models, one more on driekoningenstraat-1-17). They are first in line for the next batch.
-- Group 16 lands 35 more new models beside the check, and thinner bars on five old ones uncover patches; they start in the list too (147 patches) and are next in line.
+- Group 16 lands 35 more new models beside the check; they start in the list too and are next in line.
+- Thinner bars uncovered black doors on five old models. Kalkmarkt 1-6, Oude Waal 2-12, Keizersgracht 574-590 and Vijzelgracht 37-49 got panelled leaves. Haarlemmerstraat 58-82 had green leaves all along and the check missed them: it measured from the first face of a row, so in a long row whose fronts turn half a degree a leaf 20 m on lay "behind" its own door. Such a leaf now counts when it is not black itself. That takes 49 patches in 25 models off the count without a change to those models; a black leaf on a black door stays in it.
 - `check:model-flicker` named seven of the dressed models. Six are under its limit now and voc-kade-600 is lower than before; the roof edge of beest-boulders and voc-kade-600 stood level with the roof and ends
   6 cm above it. `resolve-file.ts` kept a result that only lowered the flicker without counting its openings: it counts them now.
 
@@ -389,6 +390,8 @@ the 2025 street photo, two of them citywide.
 - **It was drawn twice.** The compiled row `evertsen-91-135` already held the pand, so the new model stood in an orange copy of itself. The row now leaves it
   out: `continuity.ownModels` names the pand, its model and the two houses that may stand apart there; every other pair must still meet within 5 cm.
 - **Tenants:** Dirk is lettered and listed at Mercatorplein 6-13; noi and Primera only on the panoramas of 2025-09-26. One front is empty.
+- **Canopy and signs lined up (26 Dec):** they hung 26 to 44 cm too low beside `evertsen-91-135`; the panoramas show one straight canopy over both joins.
+  `check:row-steps` compared the top of a row's canopy with the underside of a hand-built one; it now compares undersides (`canopy soffit`).
 - Inferred: the walls round the yards, the homes behind the balconies over the canopy, the inside of the gate.
 ## 2026-12-26: Every tool page on What's New, in one look
 

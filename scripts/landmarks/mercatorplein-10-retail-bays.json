@@ -172,14 +172,14 @@
     52.37015692
    ],
    "y0": 0.1,
-   "y1": 2.5,
+   "y1": 2.75,
    "depthM": 4,
    "paint": "#4c2a27",
-   "canopySoffitM": 2.62,
+   "canopySoffitM": 2.87,
    "signs": {
     "main": {
-     "y0": 2.95,
-     "y1": 3.6,
+     "y0": 3.235,
+     "y1": 3.885,
      "outM": 1.35,
      "mount": "board"
     }
@@ -196,14 +196,14 @@
     52.37017969
    ],
    "y0": 0.1,
-   "y1": 2.5,
+   "y1": 2.75,
    "depthM": 4,
    "paint": "#4c2a27",
-   "canopySoffitM": 2.62,
+   "canopySoffitM": 2.87,
    "signs": {
     "main": {
-     "y0": 2.95,
-     "y1": 3.6,
+     "y0": 3.235,
+     "y1": 3.885,
      "outM": 1.35,
      "mount": "board"
     }
@@ -220,14 +220,14 @@
     52.37021985
    ],
    "y0": 0.1,
-   "y1": 2.5,
+   "y1": 2.75,
    "depthM": 4,
    "paint": "#4c2a27",
-   "canopySoffitM": 2.62,
+   "canopySoffitM": 2.87,
    "signs": {
     "main": {
-     "y0": 2.95,
-     "y1": 3.6,
+     "y0": 3.235,
+     "y1": 3.885,
      "outM": 1.35,
      "mount": "board"
     }

@@ -94,7 +94,7 @@ export function mergePasses(newer: string, older: string): string {
  *
  * A file holds the last passes of one command, from any machine, so a newer file is merged into the one here and never
  * replaces it: a machine that had not seen a pass used to wipe it, and an hour of ground checks ran again on code that
- * had not changed (26 Dec 2026). A merge that says more than its source gets today's date, so that it travels back.
+ * had not changed (26 Dec 2026). A merge that says more than its source is dated later than it, so that it travels back.
  */
 export async function syncResults(from: string, to: string, atOnce = 24): Promise<number> {
   const names = await readdir(from).catch(() => [] as string[]);
@@ -111,7 +111,9 @@ export async function syncResults(from: string, to: string, atOnce = 24): Promis
         const text = present === undefined ? incoming : mergePasses(incoming, present);
         const part = `${target}.${process.pid}`;
         await writeFile(part, text);
-        if (text === incoming) await utimes(part, theirs.atimeMs / 1000, theirs.mtimeMs / 1000);
+        // Clearly later than its source, or it never travels back: both may be written in one millisecond, or by a clock that is behind.
+        const date = text === incoming ? theirs.mtimeMs : Math.max(Date.now(), theirs.mtimeMs + 2000);
+        await utimes(part, date / 1000, date / 1000);
         await rename(part, target);
         count += 1;
       } catch { /* gone or being written: the next sync has it */ }
