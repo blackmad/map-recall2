@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rowSashPieces } from '../facadeOrnaments.js';
-import { clearWindowsOn, frameColour, frameWidth, rowClearGlass } from './clearWindows.js';
+import { clearWindowsOn, frameColour, frameWidth, rowClearGlass, softGlassOn } from './clearWindows.js';
 import { lookAtlasStamp } from './lookAtlas.js';
 
 test('the switch: the address wins, and a stated frame is never changed', () => {
@@ -37,4 +37,10 @@ test('the glass of a row window fills the opening once: no gap, no overlap, what
 test('stated joinery keeps its frame and bars; only the glass behind changes', () => {
   const g = { kind: 'sash', frameM: 0.09, barM: 0.04 }, bars = (ps: ReturnType<typeof rowSashPieces>) => ps.filter(p => p.out > 0.02);
   assert.deepEqual(bars(rowSashPieces(g, 0, 1.2, 0, 2, [0.1, 0.5])), bars(rowSashPieces(g, 0, 1.2, 0, 2)));
+});
+
+test('the lighter glass is on by default, off by its own flag and with the clear windows', () => {
+  assert.equal(softGlassOn('?x=1'), true);
+  assert.equal(softGlassOn('?softGlass=0'), false);
+  assert.equal(softGlassOn('?clearWindows=0'), false);
 });

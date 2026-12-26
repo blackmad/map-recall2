@@ -138,22 +138,12 @@
   noscript{display:block;padding:20px 0}
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<link href="css/tool-page.css" rel="stylesheet">
 </head>
 <body>
+<script src="js/tool-page.bundle.js" data-bar></script>
 <div class="wrap">
-  <nav class="top" aria-label="Galleries">
-    <a href="manual-landmarks.html">Landmark models</a>
-    <a href="manual-ordinary-buildings.html">Ordinary buildings</a>
-    <a href="street-surveys.html">House rows</a>
-    <a href="street-furniture.html">Street furniture</a>
-    <a href="shopfronts.html">Shopfronts</a>
-    <a href="coverage.html">Buurt coverage</a>
-    <a href="landmark-queue.html">Building queue</a>
-    <a href="park-landscape.html">Park views</a>
-    <a href="designs.html">Building designs</a>
-    <a href="devlog.html">Dev log</a>
-    <a href="index.html">Play the game</a>
-  </nav>
+  <nav class="top" id="tool-links" aria-label="Tools"></nav>
   <header class="hero">
     <p class="eyebrow">Ride Amsterdam &middot; the modelled city</p>
     <h1>What's new in Amsterdam</h1>
@@ -200,6 +190,11 @@
     <p class="sec-note">Fixes and improvements to the ride itself, not single models: roads, roofs, the ferry, how the city is drawn. In the order they reached the game, newest first.</p>
     <div id="changes"></div>
     <button type="button" class="more changes-more" id="changes-more" hidden>Show older changes</button>
+  </section>
+  <section id="tools" aria-labelledby="tools-title">
+    <h2 class="sec" id="tools-title">Tools</h2>
+    <p class="sec-note">Pages to make, turn and compare the things the ride is built from. They all draw with the code of the ride itself.</p>
+    <div id="tool-groups"></div>
   </section>
   <div id="feed"></div>
   <button type="button" class="more" id="more" hidden>Show older</button>
@@ -636,9 +631,9 @@ function showMoreChanges() {
   more.hidden = left <= 0;
   more.textContent = `Show older changes (${fmt(left)} more)`;
 }
-function renderCounts({ city, covered, kinds }) {
+function renderCounts({ city, covered, kinds, ring }) {
   const set = (k, n, note) => { $(`[data-k="${k}"]`).textContent = fmt(n); if (note) $(`[data-note="${k}"]`).textContent += note; };
-  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city`);
+  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city${ring ? ` and ${(100 * ring.covered / ring.city).toFixed(1)} % inside the A10` : ''}`);
   for (const k of ['landmarks', 'ordinary', 'rows']) set(k, kinds[k].buildings, `, in ${fmt(kinds[k].models)} models`);
   set('designs', kinds.designs.buildings); set('fronts', kinds.fronts.buildings);
 }

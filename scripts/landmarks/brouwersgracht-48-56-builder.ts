@@ -5,6 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, roofSlope, type Front, type P2,
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import source from './brouwersgracht-48-56-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Brouwersgracht 46-56 canal row (six canal houses, Rijksmonumenten 759-763 and Brouwersgracht 46; anchored at RM 759,
@@ -56,7 +57,7 @@ type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][]
 /** the pands behind the row (Binnen Wieringerstraat 25, Binnen Vissersstraat 26): no panorama reads them, the tiles draw them */
 export const BROUWERSGRACHT_TILE_PANDS = [4, 2];
 
-const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (transom = 2.3, back: Col = C.dark): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [transom], back});
 const PUI = (cols = 2, transom = 2.3): OpenOpts => ({depth: 0.22, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows: 2, bars: [transom]});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

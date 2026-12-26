@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "heilige-familiekerk",
+ "pand": "0363100012137751",
+ "brief": "scripts/landmarks/heilige-familiekerk-brief.md",
+ "signature": [
+  "hf-tower",
+  "hf-porch",
+  "hf-relief"
+ ],
+ "walls": [
+  {
+   "tag": "w01-136",
+   "bearing": 136,
+   "lengthM": 21.5,
+   "centre": [
+    4.9393585,
+    52.339955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-316",
+   "bearing": 316,
+   "lengthM": 20.5,
+   "centre": [
+    4.939134,
+    52.3399825
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-316",
+   "bearing": 316,
+   "lengthM": 13.1,
+   "centre": [
+    4.9392135,
+    52.3402195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 12.9,
+   "centre": [
+    4.9390935,
+    52.3398765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-226",
+   "bearing": 226,
+   "lengthM": 10,
+   "centre": [
+    4.939196,
+    52.340146
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-136",
+   "bearing": 136,
+   "lengthM": 9.7,
+   "centre": [
+    4.939372,
+    52.3401855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-46",
+   "bearing": 46,
+   "lengthM": 8.5,
+   "centre": [
+    4.9393795,
+    52.3402435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-46",
+   "bearing": 46,
+   "lengthM": 7.2,
+   "centre": [
+    4.939358,
+    52.340132
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-316",
+   "bearing": 316,
+   "lengthM": 5.5,
+   "centre": [
+    4.939218,
+    52.3400965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-225",
+   "bearing": 225,
+   "lengthM": 5,
+   "centre": [
+    4.939215,
+    52.340063
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-135",
+   "bearing": 135,
+   "lengthM": 4.7,
+   "centre": [
+    4.9392675,
+    52.339844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_06-03-21_02772",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "hf-tower",
+     "kind": "tower",
+     "where": "slim brick bell tower with one arched opening under a flat cap",
+     "approxSizeM": [
+      1.35,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002583_pano_0002_000816",
+     "how": "Path side, before the choir"
+    },
+    {
+     "id": "hf-porch",
+     "kind": "other",
+     "where": "deep arched brick porch with a stepped top and two stone scrolls",
+     "approxSizeM": [
+      4.7,
+      7.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002583_pano_0002_000816",
+     "how": "Path side"
+    },
+    {
+     "id": "hf-relief",
+     "kind": "other",
+     "where": "stone relief of the Holy Family",
+     "approxSizeM": [
+      1.65,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002583_pano_0002_000816",
+     "how": "Above the porch"
+    }
+   ]
+  },
+  {
+   "tag": "w12-226",
+   "bearing": 226,
+   "lengthM": 4.5,
+   "centre": [
+    4.93922,
+    52.3398435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-45",
+   "bearing": 45,
+   "lengthM": 4.4,
+   "centre": [
+    4.939269,
+    52.339873
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
