@@ -1,0 +1,123 @@
+{
+ "id": "zandkasteel-west",
+ "name": "Het Zandkasteel (west)",
+ "groundAltitudeMetres": -4.35,
+ "heightMetres": 42,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1987,
+ "surveyedSource": "BAG pand 0363100012076532 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012076532 Het Zandkasteel (west) (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "greyBrick": "#6e655c",
+  "brick": "#898174",
+  "blue": "#35608c",
+  "white": "#38658f",
+  "glass": "#48545c",
+  "bronze": "#6b3a2c",
+  "pink": "#6f7d55",
+  "sandstone": "#9c8f80",
+  "slate": "#7d6f5e",
+  "copper": "#7fa08c"
+ },
+ "attribution": {
+  "title": "Het Zandkasteel (west)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.950084,
+  52.3132
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 354,
+   "corridor": [
+    [
+     70.44,
+     -14.47
+    ],
+    [
+     102.94,
+     -16.47
+    ],
+    [
+     100.44,
+     -28.97
+    ],
+    [
+     70.44,
+     -26.47
+    ]
+   ],
+   "evidence": "The office bridge between two towers spans the street (Foppingadreef side to Bijlmerplein); open below, panorama recording_2025-09-01_06-33-45_01290."
+  },
+  {
+   "axisBearing": 70,
+   "corridor": [
+    [
+     70.44,
+     -14.47
+    ],
+    [
+     102.94,
+     -16.47
+    ],
+    [
+     100.44,
+     -28.97
+    ],
+    [
+     70.44,
+     -26.47
+    ]
+   ],
+   "evidence": "The same open street under the bridge, seen across the register boundary that runs halfway under it; panorama recording_2025-09-01_06-33-45_01290."
+  }
+ ],
+ "partyWallBearings": [
+  296
+ ],
+ "partyWallEvidence": "The long north-west edge of the garden deck adjoins the court of the flats next door (pand 0363100012077725); no street passes it.",
+ "extraSuppressOsmIds": [
+  "w1488019246",
+  "w1488019278",
+  "w1488019279",
+  "w1488019280",
+  "w1488019281",
+  "w1488019282",
+  "w1488019283",
+  "w1488019284",
+  "w1488019285",
+  "w1488019286",
+  "w1488019287",
+  "w1488019288",
+  "w1488019289",
+  "w1488019290",
+  "w1488019291",
+  "w1488019292",
+  "w1488019293",
+  "w1488019294",
+  "w1488019295",
+  "w1488019296",
+  "w1488019297",
+  "w1488019298",
+  "w1488019300",
+  "w1488019301",
+  "w1488019302",
+  "w1488019303",
+  "w1488019304",
+  "w1488019305",
+  "w1488019306",
+  "w1488019307",
+  "w1488019308",
+  "w1488019309",
+  "w1488019310",
+  "w1488019311"
+ ]
+}

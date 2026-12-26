@@ -3,6 +3,219 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Two mosques and a Kingdom Hall in Noord",
+      "text": "Three low buildings in Noord were bare boxes. The Al Houda mosque now has its brown brick, blue edge and corner windows, the Emir Sultan mosque its red posts and rows of small windows, and the Kingdom Hall on the Breedveld its strip of glass over the hall. Measured from street photos and the height scan.",
+      "where": [
+        4.9441,
+        52.4015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-before.jpg",
+          "alt": "A dark brown block without a window or a door",
+          "caption": "The Al Houda mosque from the J. Drijverweg — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.27,
+              0.52,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-after.jpg",
+          "alt": "The brick building with its blue corner window, blue door and the low wing with a blue edge",
+          "caption": "The Al Houda mosque from the J. Drijverweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-before.jpg",
+          "alt": "A plain orange wall",
+          "caption": "The Emir Sultan mosque from the Spelderholt — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.7,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-after.jpg",
+          "alt": "The low white building with red posts under a wide roof, rows of small windows and the entrance boards",
+          "caption": "The Emir Sultan mosque from the Spelderholt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-before.jpg",
+          "alt": "A plain orange box",
+          "caption": "The Kingdom Hall from the path beside it — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.26,
+              0.5,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-after.jpg",
+          "alt": "Dark brick with light lines and the strip of glass over the hall",
+          "caption": "The Kingdom Hall from the path beside it — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Het Zandkasteel stands in the Bijlmer",
+      "text": "The former bank office of 1987 beside Bijlmerplein was drawn as seventy loose parts, as if it were a cinema. Now its ten leaning brick towers stand there, with copper roofs, blue windows, the roof garden, the tall chimney and the bridge over the street. The white flats over the shops and the Frame Building next to it are new too. Measured from the height scan and street photos.",
+      "where": [
+        4.95193,
+        52.31393
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-before.jpg",
+          "alt": "A yellow block of loose parts with ordinary office windows",
+          "caption": "Het Zandkasteel from Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.0,
+              0.45,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-after.jpg",
+          "alt": "The brick tower with its leaning piers, arched blue entrance and copper roofs, the Frame Building behind it",
+          "caption": "Het Zandkasteel from Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-before.jpg",
+          "alt": "A brown wall beside a red box and a glass front",
+          "caption": "The school on the square — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-after.jpg",
+          "alt": "The brick tower with small blue windows, a large window over an arched entrance and arched doors along the side",
+          "caption": "The school on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-before.jpg",
+          "alt": "A yellow brick wall with house windows and a bridge",
+          "caption": "The street under the bridge — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-after.jpg",
+          "alt": "The low brick wall with red doors and slatted windows, and the office bridge over the street",
+          "caption": "The street under the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two theatres, a church and a community hall look like themselves",
+      "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
+      "where": [
+        4.96015,
+        52.31456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-before.jpg",
+          "alt": "A blind cream oval without a single window",
+          "caption": "Bijlmerparktheater — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.04,
+              0.4,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-after.jpg",
+          "alt": "The oval theatre in grey steel with wooden fins, bands of windows and its name along the roof edge",
+          "caption": "Bijlmerparktheater — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-before.jpg",
+          "alt": "A cream office block with small windows",
+          "caption": "Pathé Noord, Buikslotermeerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.0,
+              0.65,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-after.jpg",
+          "alt": "The dark brick corner and the glass bays of the cinema",
+          "caption": "Pathé Noord, Buikslotermeerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-before.jpg",
+          "alt": "A red brick box with slate boards for windows",
+          "caption": "Sacramentskerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.04,
+              0.92,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-after.jpg",
+          "alt": "A low brown church with a gabled porch, wooden doors and round-headed windows",
+          "caption": "Sacramentskerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-before.jpg",
+          "alt": "A red two-storey block",
+          "caption": "De Rietwijker, Noord — Before",
+          "guard": {
+            "target": [
+              0.59,
+              0.24,
+              0.41,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-after.jpg",
+          "alt": "The low white hall with its dark red roof edge and the name RIETWIJKER in thin lines",
+          "caption": "De Rietwijker, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Ceintuurbaan, house by house",
       "text": "198 houses on the Ceintuurbaan now have their own fronts, read from street photos: brick houses with white corner blocks and iron balconies, wooden gables, white bays, narrow houses with deep porches, and hoisting dormers along the roofs. Before, long stretches wore one made-up front. The shops are open, as before.",
       "where": [
