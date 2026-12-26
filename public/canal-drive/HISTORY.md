@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## The ground stays under a bridge, and railway paths off the water (2026-12-26)
+
+- **Why:** two of David's older notes still showed. Jan van Galenstraat (beb400ef, 52.37247,4.84170): a jagged kerb straight across the road where it runs on to the bridge over the A10.
+  Tussen de Bogen (96773f34, 52.38500,4.88549): strips of paving lying in the water.
+- **Cause, the kerb:** the paved slope under the bridge climbs to the deck, and drawn 12 cm over the land it came up through the road. **The strips:** the survey files the service
+  paths up on a railway bridge as paving of level 1. No road deck is there, but there is water, and paving over water was drawn at street level.
+- **Fix** (`underStanding.ts`): a ground polygon that rises through a standing deck is cut 30 cm under it (`cutAbove`); a street rises over its last 2 m to the deck it runs on to when
+  the two end at most 45 cm apart (`meetDecks`); a level 1 polygon with 60 % of its area along bridge tracks and no deck is not drawn (`onRailway`). A gap piece at a deck's end is
+  dropped only where the deck stands a metre or more over it: a bit of the cycle path went missing there.
+- **Citywide:** 628 pieces of paving in 119 of 272 squares with bridges came up through a deck (3,147 m2); 65 railway paths in 16 squares.
+- **Speed:** asking every point of every polygon for the deck above made a square four to six times as slow. The standing decks are put on a 0.5 m grid once: as fast as before.
+- **A kerb can hide a pit.** At 52.31157,4.950703 the same kerb covered a hole where the road falls off the end of a skew deck, so it stays there (`fallsAway`, TODO). The survey map
+  no longer asks for the railway paths. No counter is over its ceiling in the 7 gate cells; 3_-7 lost its blocked street.
+
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
