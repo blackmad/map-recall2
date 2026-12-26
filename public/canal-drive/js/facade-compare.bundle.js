@@ -639,7 +639,16 @@
   };
   var LOGGIA_LOOK = { parapetM: 1, headM: 0.25, sideM: 0.35, minM: 1.5, dark: "#2f2b29", backInsetM: 0.3 };
   var friezeOf = (kit) => kit.eaves && kit.chequer ? kit.chequer.heightM : kit.eaves && kit.eaves.frieze !== false ? EAVES_LOOK.friezeM : 0;
-  var CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 5e-3, clearM: 0.08 };
+  var CHEQUER_LOOK = {
+    frameM: 0.06,
+    sillM: 0.08,
+    sillOutM: 0.05,
+    capM: 0.12,
+    cellO: 5e-3,
+    clearM: 0.08,
+    /** The painted cornice band under the line (genericFacades FACADE_CORNICE_M) and its edge. */
+    bandM: 0.47
+  };
   var ATTIC_LOOK = { heightM: 1.3, sillM: 0.12, lightW: 0.32, lightH: 0.6, mullionM: 0.1, pitchM: 1.6, frameM: 0.05, endM: 0.4, glass: "#3e4a52" };
   function eavesSlabOf(kit) {
     const fz = friezeOf(kit), fa = kit.eaves?.fasciaM ?? EAVES_LOOK.thickM;
@@ -1234,7 +1243,14 @@
   }
   function drawChequer(s2, kit, L, W3, e) {
     const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), h = C.heightM;
-    q2(-W3 / 2, W3 / 2, 0, h, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, C.flush ? -K2.bandM : 0, h, PLATE_O, "plate");
+    if (C.flush) {
+      const u0 = -L / 2, u1 = L / 2 + 1e-3, v = W3 / 2, uv = (x, z) => s2.wallUv(x, z);
+      const wall = (a, b, w, n) => s2.quad(a, b, [b[0], b[1], h], [a[0], a[1], h], uv(0, 0), uv(w, 0), uv(w, h), uv(0, h), "plate", n);
+      wall([-e * L / 2, -v, 0], [-e * L / 2, v, 0], W3, [-e, 0, 0]);
+      for (const sv of [-1, 1]) wall([u0, sv * v, 0], [u1, sv * v, 0], L, [0, sv, 0]);
+      s2.slopePoly([[u0, -v, h], [u1, -v, h], [u1, v, h], [u0, v, h]], [0, 0, 1]);
+    }
     const spans = [];
     const lt = C.lights;
     if (lt) {
@@ -2775,6 +2791,7 @@
     const ex = [[-L / 2 - ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, W3 / 2 + ovv(1)], [-L / 2 - ov, W3 / 2 + ovv(1)]];
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
+      if (plan.buurtKit?.chequer?.flush) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
       const part = plan.accents ? "trim" : "slope", hex = plan.accents ? trim : void 0;
       s2.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);
@@ -14303,7 +14320,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/bayLook.ts
   var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
   var BALCONY_BAND = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.74, openingHeight: 0.78, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "balcony-band" };
-  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "transom", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
+  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "t-window", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
   var PLAN_ZUID_PAIRED = { ...PLAN_ZUID_CASEMENT, sash: "paired-transom", mullionShare: KIT_MULLION_SHARE };
   var BAY_KINDS = ["upper", "ground", "groundDoor", ...SHOP_KINDS, "plain"];
   var isShopKind = (kind) => SHOP_KINDS.includes(kind);

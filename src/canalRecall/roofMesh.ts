@@ -795,6 +795,7 @@ function buildMansardHip(s: RoofSink, plan: RoofPlan, L: number, W: number, R: n
   const ex: Vec2[] = [[-L / 2 - ov, -W / 2 - ovv(-1)], [L / 2 + ov, -W / 2 - ovv(-1)], [L / 2 + ov, W / 2 + ovv(1)], [-L / 2 - ov, W / 2 + ovv(1)]];
   for (let i = 0; i < 4; i++) {
     if (sideOf(i) && open(sideOf(i))) continue;
+    if (plan.buurtKit?.chequer?.flush) continue; // the attic storey's walls run on up from this line: no ledge at its foot
     const j = (i + 1) % 4, out: V3 = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
     const part = plan.accents ? 'trim' : 'slope', hex = plan.accents ? trim : undefined;
     s.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);

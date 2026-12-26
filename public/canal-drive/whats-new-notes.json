@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Bos en Lommer and De Baarsjes look like their own streets",
+      "text": "The brick blocks of the 1920s and 1930s in Bos en Lommer and Landlust (1,415 houses) are drawn as whole rows now: one roof edge, one brick and one kind of window per row, with the number of storeys and the low attic floor read from street photos. De Baarsjes (2,370 houses) got its own measured brick and roofs. The upper windows of all rows drawn this way, in the Rivierenbuurt and the Apollobuurt too, have real glass set into the wall.",
+      "where": [
+        4.852501,
+        52.384518
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Kijkduinstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Kijkduinstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Solebaystraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Solebaystraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "A clearer riding screen on phones",
       "text": "The turn buttons are now two round ones in the lower corners, with a small one to turn round, instead of three grey blocks over the road. The sign for where you ride to is smaller, questions have more room, and settings and help open beside the minimap. A ride that starts by itself no longer shows the settings first.",
       "images": [

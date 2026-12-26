@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## 2026-12-26: Row templates for Bos en Lommer, and De Baarsjes measured
+
+- David: "what ever happened with per-buurt templates to get things mostly right?". Bos en Lommer with Landlust (1,415 houses, 200 rows) is the
+  next district; De Baarsjes (2,370 houses) had gone live with a borrowed brick colour and guessed roofs, and is now measured.
+- Brick comes from street photos for 429 of 516 rows; roof edge, storeys and attic lights for 362 rows, each read from a photo of that row.
+- **Cause of the false gables:** the roof register calls these blocks "slanted", but they end in a low attic storey with small square lights under a flat roof.
+  The generator can now say that (`atticBand`), and the row's cornice lies on top of it.
+- Blind test on 16 random streets in the real game: closer to the photo in 13, worse in 1, one tie, one photo hidden. The judge's most common fault, tiles
+  hidden behind the cornice, was fixed afterwards (cap 2.0 to 3.4 m). Bay windows, balconies and paired doors are still missing.
+- **Flat windows on every template house (about 8,000, of which 6,589 were live):** the upper windows were flat panes with two cream strips, while ordinary houses have set-in glass with curtains
+  and reflections. `row-glazing`, made for the wider windows of Kinkerstraat, laid its panes over the casement cells, which paint the same window at the same width. A front whose cells already do that keeps
+  them (`cellGlazed`, rowFront.ts), and the cells now have the post under the toplight. The other row templates (Rivierenbuurt, Apollobuurt) get it too, at the next world recompile.
+- Templates are counted apart from covered buildings. Details: `docs/handoffs/buurt-generators-20261115.md`, round 10.
 ## A clearer riding screen on a phone (2026-12-26)
 
 - David, playing on an iPhone 16 Pro in Safari: "god that UI looks awful". On that screen (402 x 681 points) three grey see-through slabs stood in the middle of the lower half, over the road and close to
