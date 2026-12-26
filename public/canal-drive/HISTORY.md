@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Majellakerk, two Kingdom Halls and Islamic Centre Quba get real models (2026-12-26)
+
+- **Models:** `majellakerk` (Obiplein, 1926, 22,700 triangles), `koninkrijkszaal-simon-stevinstraat` (Oost, 1899, 6,800), `islamitisch-centrum-quba` (Schaafstraat, Noord, 1990, 4,600) and
+  `koninkrijkszaal-voorburgstraat` (Slotervaart, 1985, 1,600). Thirty-four of the 392 are done. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Majellakerk:** a twelve-sided drum on a plan that mirrors both ways. West front, north portal and drum are on photos; the apse, the stair turret and the vestry windows show in part between
+  the trees of Halmaheirastraat (2020 to 2025); the south side repeats the north. Its old cone was a tile feature of its own (`tower:NL.IMBAG.Pand...`), so the spec suppresses that id too.
+- **Simon Stevinstraat 1:** the rule-made list called it a chapel without a name. The pointed roof planes are 6 cm thick (`sheet`), which keeps the free eaves from counting as one long hole.
+- **Quba:** the Arabic name on the board is left out, because the letter font of the models has no Arabic. The west side stands against the lower hall next door.
+- **Voorburgstraat 246:** the garden side is on no photo; its narrow windows repeat the street side. The lines on the black name sign are strokes, too small to be letters.
+
 ## Three buildings by the Dam get their live shops (2026-12-26)
 
 - Radisson Blu (0363100012171180), The Sting's (0363100012165128) and Hotel de l'Europe (0363100012168170) had been held back from the live shop fronts, because `check:bare-fronts` then counts

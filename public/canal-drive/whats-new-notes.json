@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Majellakerk gets its dome, and three prayer halls their own fronts",
+      "text": "The Majellakerk on the Obiplein has its twelve-sided drum with the steep slate roof, white stepped gables and the deep arch over blue doors. The Kingdom Hall on the Simon Stevinstraat, a chapel of 1899, has its tall arched windows and stepped stone arches. Islamic Centre Quba in Noord has its long name board over the shop windows, and the Kingdom Hall on the Voorburgstraat its strip of windows under the roof. They were blocks with made-up windows, or none.",
+      "where": [
+        4.9385,
+        52.3598
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-majellakerk-before.jpg",
+          "alt": "A plain red brick block with blind pointed windows",
+          "caption": "Majellakerk, Obiplein — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.02,
+              0.3,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-majellakerk-after.jpg",
+          "alt": "A dark brick church with white stepped gables, an arched porch and a round drum behind",
+          "caption": "Majellakerk, Obiplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-simon-stevinstraat-before.jpg",
+          "alt": "A brown brick wall with three blind windows and a gap under the gable",
+          "caption": "Kingdom Hall, Simon Stevinstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.02,
+              0.46,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-simon-stevinstraat-after.jpg",
+          "alt": "A brick gable with five tall arched windows and a wooden door in a stepped stone arch",
+          "caption": "Kingdom Hall, Simon Stevinstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-quba-before.jpg",
+          "alt": "A bright blue shed over a row of identical dark windows",
+          "caption": "Islamic Centre Quba, Schaafstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.03,
+              0.72,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-quba-after.jpg",
+          "alt": "A grey hall with a white name board, shop windows and a red mosque sign",
+          "caption": "Islamic Centre Quba, Schaafstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-voorburgstraat-before.jpg",
+          "alt": "A brown brick box without windows",
+          "caption": "Kingdom Hall, Voorburgstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.22,
+              0.52,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-voorburgstraat-after.jpg",
+          "alt": "A low hall of pale brick with a strip of windows under a dark roof edge",
+          "caption": "Kingdom Hall, Voorburgstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The sheds round the Minervahaven get their own walls",
       "text": "The older halls of the Danzigerbocht, Rigakade and Archangelkade were plain boxes with the same windows. Each is now built from street photos: painted gables, ribbed sheet, orange and yellow gates, dark window boxes. With the offices of this morning, every building round the Minervahaven has its own model.",
       "where": [
