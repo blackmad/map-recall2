@@ -23,6 +23,9 @@ test('render-governor pixel-ratio steps never put an empty (white) canvas on scr
   // The own engine starts at its quality tier's pixel-ratio cap (renderGovernor.ts TIER_SETTINGS; headless desktop
   // probes as mid, 1.5); `?tier=high` pins the uncapped tier so the governor's own 2 -> 1.5 -> 1.13 steps are what
   // this spec exercises, as under MapLibre (#129 hand-back 18).
+  // A small window: what is on screen at a step does not depend on its size, and a machine that draws in software makes
+  // one frame a second or fewer at 2880 x 1800, which the governor reads as pauses and never judges.
+  await page.setViewportSize({ width: 640, height: 400 });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, enterRacing: false, playerTimeoutMs: 180_000, query: '?tier=high' });
   await page.waitForFunction(() => (window as any).canalRecallGame.state === 4, null, { timeout: 180_000 });
   expect(await page.evaluate(() => ((window as any).canalRecallGame.vectorMap.map ?? (window as any).canalRecallGame.vectorMap.cameraMap).getPixelRatio())).toBe(2);
@@ -58,7 +61,8 @@ test('render-governor pixel-ratio steps never put an empty (white) canvas on scr
   await page.keyboard.up('ArrowUp');
   await cdp.send('Page.stopScreencast');
   const steps: Array<{ t: number; r: number }> = await page.evaluate(() => (window as any).__steps);
-  expect(steps.map(s => s.r)).toEqual([1.5, 1.13]);
+  // The ladder from 2: a machine slower still may take a third step before the cast stops, and that one is judged too.
+  expect(steps.slice(0, 2).map(s => s.r)).toEqual([1.5, 1.13]);
   const sorted = frames.map(f => f.luma).sort((a, b) => a - b);
   const median = sorted[Math.floor(sorted.length / 2)];
   for (const step of steps) {

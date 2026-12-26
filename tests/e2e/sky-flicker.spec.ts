@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createRequire } from 'node:module';
-import { openRoute } from './helpers';
+import { openRoute, waitForCity } from './helpers';
 import { budget } from './helpers/budget';
 
 // The sky must not flicker (#216, lane E3). Under ?engine=own the frame host clears the canvas with three's
@@ -12,7 +12,7 @@ import { budget } from './helpers/budget';
 // old behaviour for A/B.
 //
 // Named pose: chase camera at its lowest (chasePitch=75, the most sky the chase shows), riding from the default
-// route's start for 20 s, desktop. MapLibre is the reference.
+// route's start for 20 s, desktop.
 //
 //   PW_PORT=4622 npx playwright test sky-flicker --project=desktop          (add --headed to see the compositor)
 
@@ -70,35 +70,32 @@ async function hideHud(page: Page): Promise<void> {
   await page.addStyleTag({ content: 'body * { visibility: hidden !important; } canvas.engine-canvas, .maplibregl-canvas-container, .maplibregl-canvas-container * { visibility: visible !important; }' });
 }
 
-for (const engine of ['own', 'maplibre'] as const) {
-  test(`sky: no flicker riding 20 s at the lowest chase pitch (${engine})`, async ({ page }) => {
-    test.setTimeout(300_000);
-    await openRoute(page, { query: `?engine=${engine}&chasePitch=75`, viewMode: 'chase' });
-    await page.evaluate(() => { const p = (window as any).canalRecallGame.player; Object.assign(p, { speed: 0, vx: 0, vy: 0 }); });
-    await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork?.().length ?? 0), { timeout: 120_000, intervals: [500] }).toBe(0);
-    await hideHud(page);
-    if (engine === 'own') await watchClears(page);
+test('sky: no flicker riding 20 s at the lowest chase pitch', async ({ page }) => {
+  test.setTimeout(300_000);
+  // highlight=c: no light beam over the destination, which rightly stands in the sky band.
+  await openRoute(page, { query: '?engine=own&chasePitch=75&highlight=c', viewMode: 'chase' });
+  await page.evaluate(() => { const p = (window as any).canalRecallGame.player; Object.assign(p, { speed: 0, vx: 0, vy: 0 }); });
+  await waitForCity(page);
+  await hideHud(page);
+  await watchClears(page);
 
-    // Standing still: the sky band is pixel-identical frame to frame.
-    const stillFrames = await screencast(page, 3000);
-    const still = await nonSkyBandPixels(stillFrames);
-    if (Math.max(0, ...still) > 0) await test.info().attach('worst still frame', { body: stillFrames[still.indexOf(Math.max(...still))], contentType: 'image/png' });
-    expect(Math.max(...still), 'standing still: the sky band is all sky').toBe(0);
+  // Standing still: the sky band is pixel-identical frame to frame.
+  const stillFrames = await screencast(page, 3000);
+  const still = await nonSkyBandPixels(stillFrames);
+  if (Math.max(0, ...still) > 0) await test.info().attach('worst still frame', { body: stillFrames[still.indexOf(Math.max(...still))], contentType: 'image/png' });
+  expect(Math.max(...still), 'standing still: the sky band is all sky').toBe(0);
 
-    await page.keyboard.down('ArrowUp');
-    const frames = await screencast(page, RIDE_MS);
-    await page.keyboard.up('ArrowUp');
-    const bad = await nonSkyBandPixels(frames);
-    const badFrames = bad.filter(n => n > 0).length;
-    if (badFrames) await test.info().attach('worst ride frame', { body: frames[bad.indexOf(Math.max(...bad))], contentType: 'image/png' });
-    const clears = engine === 'own' ? await page.evaluate(() => (window as any).__skyClears) : null;
-    console.log(`[sky-flicker] ${engine}: ${frames.length} frames, ${badFrames} with a non-sky band (max ${Math.max(0, ...bad)} px)`, clears ? JSON.stringify(clears) : '');
-    expect(frames.length, 'the screencast saw the ride').toBeGreaterThan(60);
-    if (clears) {
-      expect(clears.clears, 'the host cleared the canvas').toBeGreaterThan(60);
-      expect(clears.transparent, 'canvas clears with alpha < 1 (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
-      expect(clears.masked, 'canvas clears with a masked colour channel (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
-    }
-    expect(badFrames, 'riding: the sky band is sky in every composited frame').toBe(0);
-  });
-}
+  await page.keyboard.down('ArrowUp');
+  const frames = await screencast(page, RIDE_MS);
+  await page.keyboard.up('ArrowUp');
+  const bad = await nonSkyBandPixels(frames);
+  const badFrames = bad.filter(n => n > 0).length;
+  if (badFrames) await test.info().attach('worst ride frame', { body: frames[bad.indexOf(Math.max(...bad))], contentType: 'image/png' });
+  const clears = await page.evaluate(() => (window as any).__skyClears);
+  console.log(`[sky-flicker] ${frames.length} frames, ${badFrames} with a non-sky band (max ${Math.max(0, ...bad)} px)`, JSON.stringify(clears));
+  expect(frames.length, 'the screencast saw the ride').toBeGreaterThan(60);
+  expect(clears.clears, 'the host cleared the canvas').toBeGreaterThan(60);
+  expect(clears.transparent, 'canvas clears with alpha < 1 (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
+  expect(clears.masked, 'canvas clears with a masked colour channel (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
+  expect(badFrames, 'riding: the sky band is sky in every composited frame').toBe(0);
+});

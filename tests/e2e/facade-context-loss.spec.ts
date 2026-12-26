@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { openRoute } from './helpers';
+import { openRoute, waitForCity } from './helpers';
 
 // A WebGL context loss after a ride under ?engine=own (#129, facades package): every CPU copy a layer frees after
 // upload must be rebuilt (or kept) for the new context. A geometry still in the scene after the restore whose attribute
@@ -12,7 +12,7 @@ import { openRoute } from './helpers';
 const RIDE_S = Number(process.env.RIDE_S ?? 60);
 const QUERY = '?engine=own&world=v1&roads=bin';
 
-const settled = (page: Page) => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().length), { timeout: 120_000, intervals: [500] }).toBe(0);
+const settled = waitForCity;
 
 /** The driving harness's lookahead steer along the planned route (scripts/motion-stutter.mjs). */
 const autopilot = (page: Page) => page.evaluate(() => {

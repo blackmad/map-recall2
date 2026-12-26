@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { useEngine } from './helpers';
+import { useEngine, withoutPainting } from './helpers';
 import { SWAP_SPOTS } from '../../scripts/world/abSpots';
 import { CELL_DEBUG_CLASSES, CELL_DEBUG_FACADE_CLASSES, cellDebugClass } from '../../src/canalRecall/look/windowSdf';
 import { debugLevelOf, layerDigitOf } from '../../src/canalRecall/look/cellMips';
@@ -29,6 +29,8 @@ const UNIFORM_VARIANTS = (process.env.ZFIGHT_VARIANTS ?? '').split(';').filter(B
   for (const e of v.slice(v.indexOf('=') + 1).split('|').filter(Boolean)) { const [k, list] = e.split(':'); const n = list.split(',').map(Number); set[k] = n.length === 1 ? n[0] : n; }
   return { name, set };
 });
+/** How long a chunk dissolves in: CHUNK_FADE_MS in threeBuildingsBrowser.ts (700 when this test was written). */
+const FADE_MS = 360;
 const STEPS = Number(process.env.ZFIGHT_STEPS ?? 24);
 const PAN_PX = Number(process.env.ZFIGHT_PAN_PX ?? 0.35);
 const OUT = 'artifacts/swap-zfight';
@@ -46,7 +48,8 @@ if (Number(process.env.ZFIGHT_DPR) > 0) test.use({ deviceScaleFactor: Number(pro
 if (SPOT.viewport && !process.env.ZFIGHT_NO_VIEWPORT) test.use({ viewport: { width: SPOT.viewport[0], height: SPOT.viewport[1] } });
 const FRAME_MASK = !SPOT.pand || process.env.ZFIGHT_MASK === 'frame';
 
-async function settle(page: Page) {
+const settle = (page: Page) => withoutPainting(page, () => landed(page));
+async function landed(page: Page) {
   let last = '';
   await expect.poll(async () => {
     const now = await page.evaluate(() => {
@@ -85,7 +88,7 @@ function deltaArea(a: Buffer, b: Buffer, mask: Uint8Array): number {
 }
 
 test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail dissolves in over the shell', async ({ page }, info) => {
-  test.setTimeout(900_000);
+  test.setTimeout(1_200_000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(String(e.stack || e.message).split('\n').slice(0, 6).join(' | ')));
   await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
@@ -265,19 +268,19 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     }
     const frames: { data: Buffer }[] = [], areas: number[] = [], under: number[] = [];
     for (let step = 0; step <= STEPS; step++) {
-      await page.evaluate(([pose, step, panPx, steps, swap]) => {
+      await page.evaluate(([pose, step, panPx, steps, swap, fadeMs]) => {
         const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround;
-        // Hold every fading chunk at t = step / STEPS of its dissolve (CHUNK_FADE_MS 700), whatever the wall clock. A
+        // Hold every fading chunk at t = step / STEPS of its dissolve (FADE_MS), whatever the wall clock. A
         // getter, not a value (lane cell-hidden-skip 2026-11-27): a value set here aged with every frame drawn before the
         // capture and the `fading` read after it (100-200 ms on a loaded machine), so the late steps' fades ended early
         // ("the swap was dissolving through the steps": 18-21 of 25 on cdeead2e12, in both cellSkip arms).
-        if (swap) for (const f of tb.fading.values()) { const x = Math.min(0.999, step / steps); Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => performance.now() - 700 * x, set: () => {} }); }
+        if (swap) for (const f of tb.fading.values()) { const x = Math.min(0.999, step / steps); Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => performance.now() - fadeMs * x, set: () => {} }); }
         const mPerPx = 156543.03 * Math.cos(pose.center[1] * Math.PI / 180) / 2 ** pose.zoom;
         const along = step * panPx * mPerPx, b = pose.bearing * Math.PI / 180;
         const dLng = along * Math.cos(b) / (111320 * Math.cos(pose.center[1] * Math.PI / 180)), dLat = -along * Math.sin(b) / 110540;
         const center = [pose.center[0] + dLng, pose.center[1] + dLat];
         vm.jumpToLngLat({ ...pose, center, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
-      }, [pose, step, PAN_PX, STEPS, swap] as const);
+      }, [pose, step, PAN_PX, STEPS, swap, FADE_MS] as const);
       const shot = await rgba(await capture());
       under.push(await page.evaluate(() => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; return tb.fading.size; }));
       if (frames.length) areas.push(deltaArea(frames[frames.length - 1].data, shot.data, inner));

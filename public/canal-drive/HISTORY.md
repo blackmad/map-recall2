@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The night's browser tests, second round (2026-12-26)
+
+- **Why:** about 20 tests of the night of 26 December were left after the first round (below). Nearly all of them wait for the city to stand still, on machines that draw in software.
+- **The Landmarks and buildings galleries loaded every model at once.** 1,496 landmarks: the page passed 4 GB before it had half of them, enough to end the tab on a phone, and the test waited over two minutes. A card's model is now loaded
+  when it comes within a screen of the view, and the farthest of more than 48 are let go (`toolPages/nearView.ts`). First six models after 2.6 s; the phone test 6 s instead of 72. A page opened with `?only=` loads all it names, as before.
+- **The city arrives a piece or two per frame**, and a frame takes seconds without a graphics card: over 200 s of waiting. `withoutPainting` (`tests/e2e/helpers.ts`) leaves out only the draws to the screen while a test waits, then draws the
+  whole picture once more: 26 s. With a graphics card it does nothing. `waitForCity`, `settleWorld` and `settleForShot` use it.
+- **Tests that asked for something that is no longer so:** buildings ready-made in the compiled world's cells (`plot-true`, `poi-thin-label-building`, `street-art-landmark-cards`, `nemo-lines`, `stoop-owner`); shop names now on the shop front
+  (`label-occlusion`, `?shopLabels=1`); the detail dissolving in 360 ms, not 700 (`swap-zfight`); houses built since in front of the Brakke Grond (`landmark-question-reveal`); a light beam over the destination, standing in the sky
+  (`sky-flicker`); the deleted map engine's variants (`sky-flicker`, `thin-focal`).
+- **`plot-true` measures the house, not its awnings.** Its first line failed on a house that is part of a hand-made block now, and hid that 2,321 houses had something more than 35 cm outside their plot: awnings, hanging signs, steps, bays.
+  It now asks where the plot's corners are from the nearest wall, in the city's own flat frame, and fails when they are over 20 cm bare with their walls gone one way. It also moves every house by the old fault's 1.58 m, to see that it would
+  notice (over 99 % at every spot). A bulge in the middle of a wall is no longer its business.
+- **Four of the sixteen night jobs never finished:** `demo-shots` (141 pictures, checks nothing) and `rail-beds` (100 real loads) each sat in one job. `demo-shots`, `street-depth` and `stoop-owner` make a few pictures in the plain run and all of
+  them with `DEMO_SPOTS=all`, `DEPTH_POSES=all`, `OWNER_POSES=all`; the 100 loads are spread over the jobs.
+
 ## The night's browser tests, first round (2026-12-26)
 
 - **Why:** the first nightly run that finished (26 December) had 88 failing browser tests. Most asked for screens that had changed since; eight were right, and the game was wrong.

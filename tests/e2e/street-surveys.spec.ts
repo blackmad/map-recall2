@@ -69,15 +69,23 @@ test('street surveys: long names and missing images degrade without horizontal s
 });
 
 test('landmark gallery lists landmarks only; ordinary gallery lists no street-survey houses', async ({ page }) => {
-  await page.goto('/canal-drive/manual-landmarks.html');
-  const names = await page.locator('main article h2').allTextContents();
-  expect(names.length).toBeGreaterThan(100);
-  expect(names.filter(n => /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
+  // The survey houses by name, as the catalogue marks them. Not "anything on the Bilderdijkstraat": hand-made models of
+  // that street (37, 87-97) are ordinary buildings and belong in the ordinary gallery.
+  const catalogue = await (await page.request.get('/canal-drive/ordinary-buildings-data/catalogue.json')).json();
+  const surveyed = new Set<string>(catalogue.models.filter((m: any) => m.category === 'street-survey').map((m: any) => m.name));
+  expect(surveyed.size).toBeGreaterThan(10);
+  // The lists stand as soon as the page's script has run; the load event waits for hundreds of models.
+  const listed = async (url: string) => {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => { const r = (window as any).review; return r?.total > 0 && document.querySelectorAll('main article h2').length >= r.total; });
+    return page.locator('main article h2').allTextContents();
+  };
+  const landmarks = await listed('/canal-drive/manual-landmarks.html');
+  expect(landmarks.length).toBeGreaterThan(100);
+  expect(landmarks.filter(n => surveyed.has(n) || /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
   await expect(page.locator('.tool-bar a[href="whats-new.html#tools"]')).toBeVisible();
 
-  await page.goto('/canal-drive/manual-ordinary-buildings.html?sort=name');
-  await page.waitForFunction(() => (window as any).review?.total >= 0);
-  const ordinary = await page.locator('main article h2').allTextContents();
-  expect(ordinary.some(n => /Bilderdijkstraat/.test(n))).toBe(false);
+  const ordinary = await listed('/canal-drive/manual-ordinary-buildings.html?sort=name');
+  expect(ordinary.filter(n => surveyed.has(n))).toEqual([]);
   expect(ordinary.some(n => /Keizersgracht 569/.test(n))).toBe(true);
 });
