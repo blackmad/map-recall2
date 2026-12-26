@@ -68,6 +68,8 @@ export type RoofPlan = {
   /** The ridge direction 3DBAG measured (degrees counter-clockwise from east, 0-180, `roofs/ridgeAxis.ts`), when the pand's
    *  roof is a clean saddle. The piece is drawn along it and the street guess (`streetRidge`) never turns it away. */
   ridgeDeg?: number;
+  /** The gable is described (the register, a photo), not drawn by lot: it must stand on the street front (onStreetFront). */
+  named?: boolean;
   /** Roof rise above the eaves, metres (for a gable plate, the roof's own rise; the plate stands higher). */
   riseM: number;
   /** Source-admitted crown geometry must fit the native total-height envelope. */
@@ -271,6 +273,7 @@ export function planRoof(id: string, style: string, heightM: number, minHeightM:
     tone: hash01(`${id}:tone2`),
     seed: own,
   };
+  if (measured) plan.named = true;
   if (kind === 'sawtooth') plan.chimney = false;
   if (accents) { plan.accents = true; plan.trimHex = hash01(`${id}:trim`) < 0.8 ? TRIM_WHITE : TRIM_CREAM; }
   if (kind === 'gable' && gable === 'spout') { plan.shutters = true; plan.shutterHex = pick(hash01(`${own}:shut`), [['#2f4a3a', 0.5], ['#6e2620', 0.3], ['#253129', 0.2]]); }
@@ -1333,7 +1336,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   // The admitted exact frontage owns its street crown. Inscribed roof ends
   // behind it are plain closures, never a second shaped crown in the sky.
   const ends: { rect: Rect; plan: RoofPlan }[] = [];
-  for (const piece of meshPieces(plan, plan.pieces, mapRect, facing)) {
+  for (const piece of meshPieces(plan, plan.pieces, mapRect, facing, mesh)) {
     const rect=piece.rect;
     // House rows: the row roof's box is drawn inside the walls (a box skewed to a front stood past it and the cut closed it
     // in wall colour, a brick wedge over the cornice); the lid at the eaves closes the strip between box and walls.
@@ -1393,7 +1396,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   // A buurt kit's erkers stand in front of the wall by design: they are kept out of the hang test and the cut.
   const erkers = plan.buurtKit ? out.filter(t => t.kit) : [];
   if (erkers.length) { const roof = out.filter(t => !t.kit); out.length = 0; out.push(...roof); }
-  const cut = plan.clipToOutline || (measuredCut && !plan.sourceCrownFront && trianglesHangM(out, openRing(mesh)) > ROOF_OUTLINE_HANG_M);
+  const cut = plan.clipToOutline || (measuredCut && ends.some(e => e.plan.clipToOutline)) || (measuredCut && !plan.sourceCrownFront && trianglesHangM(out, openRing(mesh)) > ROOF_OUTLINE_HANG_M);
   if (cut && !plan.sourceCrownFront) {
     // Cut the fitted box at the walls, so every eave stands on a wall top and the cut faces are closed. Fascia boards and
     // end plates that stood on the old box edge outside the walls are dropped; those on the walls stay (0.05 m of slack).
@@ -1448,7 +1451,7 @@ export function gablePiecesForOutline(outer: readonly number[][], origin: { lng:
   const mesh = outer.map(([lng, lat]): Vec2 => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT]);
   if (!plan.pieces) { const rect = fitRect(mesh); return rect && plan.kind === 'gable' ? [{ rect, plan: withStreetEnds(plan, rect, facing) }] : []; }
   const { mapRect } = footprintToMesh(outer, mesh, kx);
-  return meshPieces(plan, plan.pieces, mapRect, facing).filter(piece => piece.plan.kind === 'gable').map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
+  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).filter(piece => piece.plan.kind === 'gable').map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
 }
 
 /** Every roof piece of a plan in the mesh frame, as `roofTrianglesForOutline` builds them (audits read ridge directions). */
@@ -1457,12 +1460,33 @@ export function roofPiecesForOutline(outer: readonly number[][], origin: { lng: 
   const mesh = outer.map(([lng, lat]): Vec2 => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT]);
   if (!plan.pieces) { const rect = fitRect(mesh); return rect ? [{ rect, plan: withStreetEnds(plan, rect, facing) }] : []; }
   const { mapRect } = footprintToMesh(outer, mesh, kx);
-  return meshPieces(plan, plan.pieces, mapRect, facing).map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
+  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
 }
 
 /** A plan's pieces, each in the mesh frame, with a `streetRidge` saddle turned across its street front (streetRidge.ts).
  *  Only a single-piece roof turns (an inscribed wing's ends are interior walls); no `facing`, nothing turns. */
-function meshPieces(plan: RoofPlan, pieces: NonNullable<RoofPlan['pieces']>, mapRect: (r: Rect) => Rect, facing: StreetFacing | undefined): Array<{ rect: Rect; plan: RoofPlan }> {
+function meshPieces(plan: RoofPlan, pieces: NonNullable<RoofPlan['pieces']>, mapRect: (r: Rect) => Rect, facing: StreetFacing | undefined, mesh: readonly Vec2[]): Array<{ rect: Rect; plan: RoofPlan }> {
+  const own = ownPieces(plan, pieces, mapRect, facing);
+  return onStreetFront(plan, own, mesh, facing) ?? own;
+}
+/** The end of a piece where its crown stands: on an outside wall and on the street. */
+const showsCrown = ({ rect, plan }: { rect: Rect; plan: RoofPlan }, facing: StreetFacing): boolean => {
+  const { gableEnds, streetEnds } = withStreetEnds(plan, rect, facing);
+  return plan.kind === 'gable' && [0, 1].some(i => gableEnds?.[i] !== false && streetEnds?.[i] !== false);
+};
+/**
+ * A described gable on a house that is no neat rectangle: the pieces inscribed in its plan can have their only outside end
+ * at the back, and the street front was left without its gable (515 houses of the centre, 2026-12-26). The box round the
+ * whole house carries it instead, cut at the walls. Null: the pieces show it, or no end of that box sees a street either.
+ */
+function onStreetFront(plan: RoofPlan, own: ReadonlyArray<{ rect: Rect; plan: RoofPlan }>, mesh: readonly Vec2[], facing: StreetFacing | undefined): Array<{ rect: Rect; plan: RoofPlan }> | null {
+  if (!plan.named || !facing || plan.kind !== 'gable' || plan.sourceCrownFront || plan.rowCrown || plan.rowDormers || own.some(p => showsCrown(p, facing))) return null;
+  const box = fitRect(openRing(mesh), 40);
+  if (!box || box.coverage < 0.5 || !gableEndWalls(box).some(w => facing(w) < Infinity)) return null;
+  const { pieces: _pieces, gableEnds: _ends, ridgeDeg: _ridge, ...whole } = plan;
+  return [{ rect: { ...box, coverage: 1, maxDev: 0 }, plan: { ...whole, clipToOutline: true } }];
+}
+function ownPieces(plan: RoofPlan, pieces: NonNullable<RoofPlan['pieces']>, mapRect: (r: Rect) => Rect, facing: StreetFacing | undefined): Array<{ rect: Rect; plan: RoofPlan }> {
   return pieces.flatMap(piece => {
     const rect = mapRect(piece.rect);
     // A measured ridge is never street-turned. Where its ends meet no street but a long side does, the ridge runs along
