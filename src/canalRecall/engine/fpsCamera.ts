@@ -182,16 +182,16 @@ export const CLOSE_CHASE_ZOOM_EXTRA = 1.6;
  * person"). The two map-style chase views measure their distance in screen widths: on a 390 px screen they stand about
  * four times as far off as on a desktop, over the roofs, and their 37 deg lens is 18 deg wide on an upright phone. So a
  * phone's close view is placed in metres, with the first-person pose moved back and up behind the rider. Upright, the
- * bike stands at 58-75 % of the height, above the touch buttons.
+ * bike stands at 66-77 % of the height, above the touch buttons; 5.5 m up is under most street trees (9 m is in them).
  */
 export interface FollowLens { eyeHeightM: number; backM: number; fovDeg: number; lookDownDeg: number }
 /** What is ridden: a real-size bike, the 9 m canal boat, or the 33 m IJ ferry. */
 export type FollowVehicle = 'bike' | 'boat' | 'ferry';
 const FOLLOW_STAND: Record<FollowVehicle, { eyeHeightM: number; backM: number }> = {
-  bike: { eyeHeightM: 3.4, backM: 7 }, boat: { eyeHeightM: 5.2, backM: 13 }, ferry: { eyeHeightM: 13, backM: 34 },
+  bike: { eyeHeightM: 5.5, backM: 10 }, boat: { eyeHeightM: 5.2, backM: 13 }, ferry: { eyeHeightM: 13, backM: 34 },
 };
 export function followLens(aspect: number, vehicle: FollowVehicle = 'bike'): FollowLens {
-  return { ...FOLLOW_STAND[vehicle], ...(aspect < 1 ? { fovDeg: 65, lookDownDeg: 8 } : { fovDeg: 45, lookDownDeg: 12 }) };
+  return { ...FOLLOW_STAND[vehicle], ...(aspect < 1 ? (vehicle === 'bike' ? { fovDeg: 80, lookDownDeg: 5 } : { fovDeg: 65, lookDownDeg: 8 }) : { fovDeg: 45, lookDownDeg: 12 }) };
 }
 /**
  * Another stand to try on a phone: `?follow=<height>,<back>,<lens>,<look down>[,<turn>]`, metres and degrees; `turn` looks
@@ -202,7 +202,7 @@ export function followFromQuery(search: string): (FollowLens & { turnDeg: number
   if (!q) return null;
   const [eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg = 0] = q.split(',').map(Number);
   const within = (v: number, lo: number, hi: number) => Number.isFinite(v) && v >= lo && v <= hi;
-  return within(eyeHeightM, 1, 60) && within(backM, 1, 80) && within(fovDeg, 30, 100) && within(lookDownDeg, 5, 60) && within(turnDeg, -60, 60)
+  return within(eyeHeightM, 1, 60) && within(backM, 1, 80) && within(fovDeg, 30, 100) && within(lookDownDeg, -20, 60) && within(turnDeg, -60, 60)
     ? { eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg } : null;
 }
 
