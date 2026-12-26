@@ -1,0 +1,34 @@
+9eee6b7a9 fails 28 (799: 30 on 80 cells; 9389fdcc7: 29 on 82)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -4_1 blocked: 1, ceiling 0
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_3 shard: 50, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 3_3 shard: 48, ceiling 45
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 9_-7 blocked: 3, ceiling 0
+
+799 fails now passing:
+-10_-3 cut:
+-1_-4 shard:
+-1_5 hanging:
+-4_0 gap:
+-5_2 gap:
+-6_2 gap:
+0_3 shard:
+2_-8 steep:
+2_2 shard:
+3_-1 cut:
+4_-6 cut:
+
+Changed vs 9389fdcc7:
+4d3
+< FAIL -1_-4 deckless: 687, ceiling 683
+6a6
+> FAIL -4_1 blocked: 1, ceiling 0
+19d18
+< FAIL 3_3 blocked: 1, ceiling 0
+spot totals vs 9389fdcc7 (82 cells): {'blocked': -0.5, 'steep': -42, 'mismatch': -610, 'hanging': -1.1, 'gap': -1.1, 'deckless': -2, 'shard': 1.5}
+mismatch by cell: [(-517, '0_2'), (-93, '1_2'), (0, '2_-4'), (0, '9_-5'), (0, '3_-1'), (0, '2_-8')]
