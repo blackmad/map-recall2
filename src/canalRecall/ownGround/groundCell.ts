@@ -1293,7 +1293,7 @@ export function buildCell(input: CellInput): BuiltCell {
           if (open.length) add('quay', quayWallMesh({ polygons: [], shores: open, shoreLevels: open.map(l => levelAt(l[0][0], l[0][1])) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => (underDecks?.(x, y) ? 'under' : false), underStreet, undefined, coping(open), underTop, wing), 'quay');
           bridges.landEdges = open.length;
         }
-        const rails = wingRails(wingEnds, copingLaid, inCell);
+        const rails = wingRails(wingEnds, copingLaid, inCell, ways.filter(w => !w.tags.tunnel || w.tags.tunnel === 'no').map(w => ({ points: w.points, half: w.section.halfWidth })));
         if (rails.posts) { add('deckBody', rails.mesh, 'deck'); bridges.wingRailM = rails.metres; }
       }
     };

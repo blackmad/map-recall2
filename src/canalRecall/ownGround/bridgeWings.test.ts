@@ -6,7 +6,7 @@ import { buildKit, type KitRow } from './bridgeKit';
 import { easeJumps, JUMP_M } from './deckLine';
 import { quayWallMesh, waterBesideZ, type WaterGeometry } from './water';
 import { wetGroundRings } from './wetGround';
-import { WING_LIFT_M, WING_SLOPE, wingLength, wingLift, wingLine, wingRails, type CopingPiece, type WingEnd } from './bridgeWings';
+import { WING_LIFT_M, WING_SLOPE, wingLength, wingLift, wingFree, wingLine, wingRails, type CopingPiece, type WingEnd } from './bridgeWings';
 
 /** A bridge's corner at the origin, its stone at 1 m; the quay runs on along +x, water on its left (+y), its coping at 0.6 m. */
 const end: WingEnd = { at: [0, 0], z: 1, away: [1, 0], rail: { p: [0, -0.15, 1], inset: 0.15, post: 0.04, half: 0.02, levels: [0.9, 0.5], colour: [0, 0, 0] } };
@@ -31,6 +31,13 @@ test('the railing goes on from the bridge to past where the stone is down', () =
   const { mesh, posts, metres } = wingRails([end], quay, () => true), x = mesh.positions.filter((_, i) => i % 3 === 0);
   assert.ok(posts >= 2 && Math.abs(metres - long) < 0.3, `${posts} posts, ${metres} m`);
   assert.ok(Math.min(...x) < 0.05 && Math.max(...x) > long - 0.1, 'from the bridge to the end, with no gap');
+});
+
+test('it stops where a path crosses it, and runs on beside one that goes along', () => {
+  const line = wingLine(end, quay)!, over = [{ points: [[3, -5], [3, 5]] as [number, number][], half: 1.5 }], along = [{ points: [[-5, -1], [20, -1]] as [number, number][], half: 1.5 }];
+  assert.ok(Math.abs(wingFree(line, over) - 1.5) < 1e-6, String(wingFree(line, over)));
+  assert.equal(wingFree(line, along), Infinity);
+  assert.ok(wingRails([end], quay, () => true, over).metres <= 1.51);
 });
 
 test('it stops at the next bridge, and starts nowhere without a coping', () => {

@@ -13,7 +13,7 @@ export const WING_SLOPE = 0.1;
 /** The stone lies at most this far over the pavement beside it, m; where it would have to stand twice as high the bridge stands on a wall of its own (a viaduct) and the quay keeps its line. */
 export const WING_LIFT_M = 0.5;
 /** The railing goes on for this far at least and at most, m; and this far past where the stone is down. */
-const RAIL_MIN_M = 3, RAIL_MAX_M = 12, RAIL_PAST_M = 1.5;
+const RAIL_MIN_M = 3, RAIL_MAX_M = 12, RAIL_PAST_M = 1.5, RAIL_LEAST_M = 0.6;
 /** Two pieces of coping are one line when their ends lie this near, m; a bridge's corner is on it from this near. */
 const SAME_M = 0.08, CORNER_M = 1.1;
 const POST_STEP_M = 1.9;
@@ -79,8 +79,27 @@ export function wingLength(line: readonly { p: V3 }[], self: WingEnd, ends: read
   return Math.min(total, RAIL_MAX_M, Math.max(RAIL_MIN_M, down + RAIL_PAST_M));
 }
 
+/** A street or path by its middle line and half its width, m. */
+export interface WingWay { points: readonly Vec2[]; half: number }
+
+/** How far along the line the railing may go before a street or path whose middle passes through it, m. One that only runs beside the quay, however near, doesn't count. */
+export function wingFree(line: readonly { p: V3 }[], ways: readonly WingWay[]): number {
+  let at = 0, free = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1].p, b = line[i].p, l = flat(a, b), ux = (b[0] - a[0]) / (l || 1), uy = (b[1] - a[1]) / (l || 1);
+    for (const { points, half } of ways) for (let k = 1; k < points.length; k++) {
+      const p = points[k - 1], q = points[k], side = (w: Vec2) => ux * (w[1] - a[1]) - uy * (w[0] - a[0]), sp = side(p), sq = side(q);
+      if (sp > 0 === sq > 0) continue;
+      const t = sp / (sp - sq), s = (p[0] + (q[0] - p[0]) * t - a[0]) * ux + (p[1] + (q[1] - p[1]) * t - a[1]) * uy;
+      if (s >= 0 && s <= l) free = Math.min(free, at + s - half * Math.hypot(q[0] - p[0], q[1] - p[1]) / Math.abs(sp - sq));
+    }
+    at += l;
+  }
+  return Math.max(0, free);
+}
+
 /** The railings along the quays, from the bridges' own last posts on; `mine`: only for corners in this cell. */
-export function wingRails(ends: readonly WingEnd[], pieces: readonly CopingPiece[], mine: (x: number, y: number) => boolean): { mesh: MeshArrays; posts: number; metres: number } {
+export function wingRails(ends: readonly WingEnd[], pieces: readonly CopingPiece[], mine: (x: number, y: number) => boolean, ways: readonly WingWay[] = []): { mesh: MeshArrays; posts: number; metres: number } {
   const mesh: MeshArrays = { positions: [], uvs: [], indices: [], colors: [] }, done = new Set<string>();
   let posts = 0, metres = 0;
   for (const e of ends) {
@@ -88,7 +107,8 @@ export function wingRails(ends: readonly WingEnd[], pieces: readonly CopingPiece
     if (!rail || !mine(e.at[0], e.at[1])) continue;
     const near = pieces.filter(c => flat(c.a, e.at) < RAIL_MAX_M + 6 || flat(c.b, e.at) < RAIL_MAX_M + 6), line = wingLine(e, near);
     if (!line) continue;
-    const long = wingLength(line, e, ends);
+    const long = Math.min(wingLength(line, e, ends), wingFree(line, ways));
+    if (long < RAIL_LEAST_M) continue;
     // In from the stone's outer edge as on the bridge, mitred at the corners.
     const pts: V3[] = line.map((q, i) => {
       const n = line[Math.min(i + 1, line.length - 1)].in, x = q.in[0] + n[0], y = q.in[1] + n[1], l2 = x * x + y * y, k = l2 > 1 ? 2 / l2 : 1 / Math.sqrt(l2 || 1);
