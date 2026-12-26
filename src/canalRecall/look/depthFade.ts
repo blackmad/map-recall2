@@ -27,6 +27,7 @@
 
 import { DEPTH_FADE_LIMIT_ONLY, DRAW_LIMIT_GENTLE_FAR_GLSL, drawLimitFlag, drawLimitFogFragment, landmarkHazeFlag } from '../engine/drawLimit';
 import { hazeV2Flag } from './sunny';
+import { urlParams } from '../urlParams';
 
 export const DEPTH_FADE_DEFAULT = true;
 /** The fade starts at this multiple of the eye-to-centre distance... */
@@ -53,7 +54,7 @@ export const DEPTH_FADE_DETAIL_SPAN = 0.4;
 
 export function depthFadeFlag(): boolean {
   const g = globalThis as { __canalRecallDepthFade?: boolean | string; location?: { search?: string } };
-  const asked = g.__canalRecallDepthFade ?? new URLSearchParams(g.location?.search ?? '').get('depthFade');
+  const asked = g.__canalRecallDepthFade ?? urlParams(g.location?.search ?? '').get('depthFade');
   if (asked === true || asked === '1' || asked === 'true' || asked === 'on') return true;
   if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
   return DEPTH_FADE_DEFAULT;
@@ -66,7 +67,7 @@ export function depthFadeFlag(): boolean {
 export function depthFadeStrength(): number {
   const g = globalThis as { __canalRecallFadeStrength?: number | string; location?: { search?: string } };
   // Guarded: the bundle is also evaluated where URLSearchParams is absent (check-game-decomposition, CI 2026-11-05).
-  const fromUrl = typeof URLSearchParams === 'function' ? new URLSearchParams(g.location?.search ?? '').get('fadeStrength') : null;
+  const fromUrl = typeof URLSearchParams === 'function' ? urlParams(g.location?.search ?? '').get('fadeStrength') : null;
   const raw = g.__canalRecallFadeStrength ?? fromUrl;
   const n = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
   // Up to 2 so look review can also try stronger than the default; the player-facing range is 0..1.
@@ -89,7 +90,7 @@ export const DEPTH_FADE_OFF_RANGE = { near: 1e7, far: 2e7 } as const;
 /** The near/far multiples; `?depthFadeRange=1.2,6` (or `__canalRecallDepthFadeRange`) tunes them for look review. */
 export function depthFadeMultiples(): [number, number] {
   const gl = globalThis as { __canalRecallDepthFadeRange?: string; location?: { search?: string } };
-  const asked = (gl.__canalRecallDepthFadeRange ?? new URLSearchParams(gl.location?.search ?? '').get('depthFadeRange') ?? '').split(',').map(Number);
+  const asked = (gl.__canalRecallDepthFadeRange ?? urlParams(gl.location?.search ?? '').get('depthFadeRange') ?? '').split(',').map(Number);
   if (asked.length === 2 && asked.every(x => Number.isFinite(x) && x > 0) && asked[0] < asked[1]) return [asked[0], asked[1]];
   return hazeV2Flag() ? [DEPTH_FADE_NEAR, DEPTH_FADE_FAR] : [LEGACY_NEAR, LEGACY_FAR];
 }
@@ -97,7 +98,7 @@ export function depthFadeMultiples(): [number, number] {
 /** The closest start, metres; `?depthFadeMinNear=120` (or `__canalRecallDepthFadeMinNear`) tunes it for look review. */
 export function depthFadeMinNear(): number {
   const gl = globalThis as { __canalRecallDepthFadeMinNear?: number | string; location?: { search?: string } };
-  const n = Number(gl.__canalRecallDepthFadeMinNear ?? new URLSearchParams(gl.location?.search ?? '').get('depthFadeMinNear') ?? NaN);
+  const n = Number(gl.__canalRecallDepthFadeMinNear ?? urlParams(gl.location?.search ?? '').get('depthFadeMinNear') ?? NaN);
   return Number.isFinite(n) && n > 0 ? n : (hazeV2Flag() ? DEPTH_FADE_MIN_NEAR_M : LEGACY_MIN_NEAR_M);
 }
 

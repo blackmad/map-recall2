@@ -875,11 +875,13 @@ export class GroundStore {
     return h === h;
   }
 
-  /** Drop relief tiles whose centre is farther than `keepM` from a game-frame point. */
-  evictRelief(x: number, y: number, keepM: number): number {
+  /** Drop relief tiles whose centre is farther than `keepM` from a game-frame point, but none under `cells` (their relief pad included). */
+  evictRelief(x: number, y: number, keepM: number, cells: Iterable<string> = []): number {
+    const held = new Set([...cells].flatMap(key => { const [x0, y0, x1, y1] = this.cellRect(key), pad = CELL_RELIEF_PAD_M; return this.rdTilesFor([x0 - pad, y0 - pad, x1 + pad, y1 + pad]); }));
     const T = this.relief.tileSizeM, [rx, ry] = (() => { const p = lngLatToRd(fromLocal(x, y)); return [p.x, p.y]; })();
     let n = 0;
     for (const k of [...this.reliefTiles]) {
+      if (held.has(k)) continue;
       const [tx, ty] = k.split('_').map(Number);
       if (Math.hypot((tx + 0.5) * T - rx, (ty + 0.5) * T - ry) <= keepM) continue;
       this.field.removeTile(tx, ty);

@@ -85,6 +85,9 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
     stamp(`${what} TIMEOUT ${last.slice(0, 400)}`); return false;
   };
   await hold(); await settle('first');
+  // House cells just outside the view's own set stay when they are there already, so two runs that streamed in another order
+  // drew another set (3.62 and 3.81 M triangles at belt-36s, 26 Dec). Counted is the set this view asks for.
+  await page.evaluate(() => { const b = (window as any).canalRecallGame.vectorMap._bakedCoarse; if (b) { b.keepM = -Infinity; if (b.replan()) b.host.coverageChanged(); } });
   await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.ready) { g.residencyAt = null; g.updateResidency(); } });
   await hold(); const settled = await settle('second');
   // Settled says that nothing is on its way that the game counts. A gate once measured 7 % more triangles than the same tree gave right after,
@@ -109,10 +112,10 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
     const frames: number[][] = []; for (let k = 0; k < 5; k++) frames.push(await frame());
     frames.sort((a, b) => a[0] - b[0]); // the lowest is the steady frame: another one may redraw the shadow map as well
     const rep = gl.report(), progs = (vm.host.renderer.info.programs ?? []).map((p: any) => ({ name: p.name, used: p.usedTimes, key: p.cacheKey, late: (window as any).__links.late.get(p.program) ?? 0 }));
-    return { frames, rep, progs, heapMB: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), long: (window as any).__long, links: { ahead: (window as any).__links.ahead, inFrame: (window as any).__links.inFrame }, probe: probe ? (0, eval)(probe) : undefined };
+    return { frames, rep, progs, cells: [...(vm._bakedCoarse?.residents?.keys() ?? [])].sort().join(' '), heapMB: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), long: (window as any).__long, links: { ahead: (window as any).__links.ahead, inFrame: (window as any).__links.inFrame }, probe: probe ? (0, eval)(probe) : undefined };
   }, probe);
   await ctx.close();
-  return { pose: pose.name, device, settled: settled && steady, triangles: m.frames[0][0], draws: m.frames[0][1], frames: m.frames, programs: m.progs.length, linksInFrame: m.links.inFrame, linksAhead: m.links.ahead, gpuMB: m.rep.resident.totalDecodedMB, gateMB: m.rep.resident.totalMB, loadMB: Math.round(Object.values(bytes).reduce((a, b) => a + b, 0) / 1e5) / 10, bytes, heapMB: m.heapMB, longMs: m.long.reduce((s: number, e: number[]) => s + e[1], 0), owners: m.rep.byOwner, resident: m.rep.resident.byOwner, progs: m.progs, probe: m.probe, errors, log, secs: Math.round((Date.now() - t0) / 1000) };
+  return { pose: pose.name, device, settled: settled && steady, triangles: m.frames[0][0], draws: m.frames[0][1], frames: m.frames, programs: m.progs.length, linksInFrame: m.links.inFrame, linksAhead: m.links.ahead, gpuMB: m.rep.resident.totalDecodedMB, gateMB: m.rep.resident.totalMB, loadMB: Math.round(Object.values(bytes).reduce((a, b) => a + b, 0) / 1e5) / 10, bytes, heapMB: m.heapMB, longMs: m.long.reduce((s: number, e: number[]) => s + e[1], 0), owners: m.rep.byOwner, resident: m.rep.resident.byOwner, progs: m.progs, probe: m.probe, cells: m.cells, errors, log, secs: Math.round((Date.now() - t0) / 1000) };
 }
 
 await new Promise<void>(r => server.listen(0, '127.0.0.1', r));

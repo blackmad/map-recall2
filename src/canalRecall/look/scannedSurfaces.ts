@@ -47,10 +47,10 @@ export function unpackScan(rgba: ArrayLike<number>, px: number): Uint8Array {
 }
 
 const loaded = new Map<ScannedSurfaceId, Promise<{ data: Uint8Array; px: number }>>();
-/** The unpacked pixels of a surface, fetched and decoded once per page. */
+/** The unpacked pixels of a surface. Asked for again after it has loaded, it comes from the browser's cache: nothing here keeps the pixels (4 MB a scan). */
 export function loadScan(id: ScannedSurfaceId): Promise<{ data: Uint8Array; px: number }> {
   let p = loaded.get(id);
-  if (!p) loaded.set(id, p = (async () => {
+  if (!p) { loaded.set(id, p = (async () => {
     const s = SCANNED_SURFACES[id], image = new Image();
     image.src = new URL(s.file, document.baseURI).href;
     await image.decode();
@@ -58,17 +58,22 @@ export function loadScan(id: ScannedSurfaceId): Promise<{ data: Uint8Array; px: 
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     ctx.drawImage(image, 0, 0);
     return { data: unpackScan(ctx.getImageData(0, 0, s.px, s.px * 4).data, s.px), px: s.px };
-  })());
+  })()); const done = () => { loaded.delete(id); }; p.then(done, done); }
   return p;
 }
 
 /** A texture that is neutral (tone 1, flat, no warmth) until `id` has loaded, then the scan; `onLoad` asks for a frame. */
 export function scanTexture(THREE: any, id: ScannedSurfaceId, anisotropy: number, onLoad: () => void): any {
-  const t = new THREE.DataTexture(new Uint8Array([SCAN_TONE_ONE, 128, 128, 128]), 1, 1, THREE.RGBAFormat);
+  const t = new THREE.DataTexture(null, 1, 1, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.generateMipmaps = true; t.anisotropy = anisotropy; t.needsUpdate = true;
-  loadScan(id).then(({ data, px }) => { t.dispose(); t.image = { data, width: px, height: px }; t.needsUpdate = true; onLoad(); }).catch(() => { /* stays neutral: the drawn surface */ });
+  t.generateMipmaps = true; t.anisotropy = anisotropy;
+  fillScan(t, id, onLoad);
   return t;
+}
+/** Neutral now, the scan once it has loaded: at the start, and after a lost context where the pixels were let go (pixelRelease.ts). */
+export function fillScan(t: any, id: ScannedSurfaceId, onLoad: () => void): void {
+  t.image = { data: new Uint8Array([SCAN_TONE_ONE, 128, 128, 128]), width: 1, height: 1 }; t.needsUpdate = true;
+  loadScan(id).then(({ data, px }) => { t.dispose(); t.image = { data, width: px, height: px }; t.needsUpdate = true; onLoad(); }).catch(() => { /* stays neutral: the drawn surface */ });
 }
 
 /** How far a scan's normals tilt the lit surface: more than the scan's own, because the sun is the only strong light. */

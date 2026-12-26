@@ -4,6 +4,7 @@
 // facade chunks. THREE is injected; nothing is copied but the index.
 
 import { splitIntoTiles, type CellTile } from '../ownGround/cellTiles.js';
+import { urlParams } from '../urlParams.ts';
 
 /**
  * The tiles of `base` (an indexed BufferGeometry whose position is a plain or interleaved float attribute at offset 0),
@@ -50,7 +51,7 @@ export function tileGeometry(THREE: any, base: any, n: number, minTriangles: num
 export type TileDraw = 'spans' | 'tiles';
 export function tileDrawFlag(): TileDraw {
   const g = globalThis as { __canalRecallTileDraw?: string; matchMedia?: (query: string) => { matches: boolean }; location?: { search?: string } };
-  const asked = g.__canalRecallTileDraw ?? (g.location?.search ? new URLSearchParams(g.location.search).get('tileDraw') : null);
+  const asked = g.__canalRecallTileDraw ?? (g.location?.search ? urlParams(g.location.search).get('tileDraw') : null);
   if (asked === 'spans' || asked === 'tiles') return asked;
   return g.matchMedia?.('(pointer: coarse)')?.matches ? 'tiles' : 'spans';
 }

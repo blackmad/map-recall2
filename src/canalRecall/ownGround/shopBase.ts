@@ -8,6 +8,7 @@
 import { FRONT_OUT_M } from './placement.js';
 import type { HeightFn, Vec2 } from './surface.js';
 import { hypot2 } from '../hypot2.js';
+import { urlParams } from '../urlParams.js';
 
 /** A pavement less than this below the base is left alone, metres (a kerb, a step at the door). */
 export const SHOP_DROP_MIN_M = 0.12;
@@ -33,7 +34,7 @@ const BURY_SHARE = 0.1;
 export function shopBaseOn(): boolean {
   const flag = (globalThis as any).__shopBase;
   if (flag !== undefined) return flag !== false;
-  return typeof location === 'undefined' || new URLSearchParams(location.search).get('shopBase') !== '0';
+  return typeof location === 'undefined' || urlParams(location.search).get('shopBase') !== '0';
 }
 
 /**

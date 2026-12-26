@@ -9,7 +9,6 @@ import {
   ASK_BUDGETS,
   CAMERA_TILT_MAX,
   CAMERA_TILT_MIN,
-  isPitchedView,
   playableCities,
   type CanalPreferences,
   type ZoomClamp,
@@ -29,7 +28,7 @@ import {
   TRAVEL_ICONS,
   VIEW_ICONS,
 } from './enamelIcons.tsx';
-import { camViewRequested } from '../engine/fpsCamera.ts';
+import { chooseRideView, rideViewNow, viewTilts, type RideView } from './rideViews.ts';
 import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
@@ -295,19 +294,34 @@ const travelChoices = (t: Translate): Choice<CanalPreferences['travelMode']>[] =
   { value: 'transit', title: t('setup.travel.transit') },
 ];
 
-/** Chase opens in the camera last used (the V key), so the choice says which one that is. */
-function chaseChoice(t: Translate): { title: string; hint: string } {
-  let view = 'chase';
-  try { view = camViewRequested(window.location.search, window.localStorage.getItem('canalRecallCam')); } catch { /* storage may be blocked */ }
-  if (view === 'fps') return { title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') };
-  return { title: t('setup.view.chase'), hint: t(view === 'close' ? 'setup.view.closeHint' : 'setup.view.chaseHint') };
-}
-
-const viewChoices = (t: Translate): Choice<CanalPreferences['viewMode']>[] => [
+const viewChoices = (t: Translate): Choice<RideView>[] => [
   { value: 'north', title: t('setup.view.north'), hint: t('setup.view.northHint') },
   { value: 'heading', title: t('setup.view.heading'), hint: t('setup.view.headingHint') },
-  { value: 'chase', ...chaseChoice(t) },
+  { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
+  { value: 'close', title: t('setup.view.close'), hint: t('setup.view.closeHint') },
+  { value: 'fps', title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') },
 ];
+
+/** The view, in route setup and in the ride's settings: the flat maps and every rider camera (rideViews.ts). */
+function ViewRow({ name, prefs, onChange }: { name: string; prefs: CanalPreferences; onChange: (viewMode: CanalPreferences['viewMode']) => void }) {
+  const t = useT();
+  const options = viewChoices(t);
+  const value = rideViewNow(prefs.viewMode);
+  return (
+    <ChoiceRow
+      label={t('setup.view')}
+      name={name}
+      value={value}
+      onChange={view => onChange(chooseRideView(view))}
+      options={options}
+      icons={VIEW_ICONS}
+      layout="icons"
+      showCurrent
+      gloss={options.find(option => option.value === value)?.hint}
+      keepGloss
+    />
+  );
+}
 
 const routeChoices = (t: Translate): Choice<CanalPreferences['routePattern']>[] => [
   { value: 'surprise', title: t('setup.route.surprise'), hint: t('setup.route.surpriseHint') },
@@ -372,26 +386,12 @@ function RideOptions({
   const set = (next: Partial<CanalPreferences>) => patch(next, live);
   const id = (setupId: string, liveId: string) => (live ? liveId : setupId);
   const name = (base: string) => (live ? `live-${base}` : base);
-  const threeD = isPitchedView(prefs.viewMode);
+  const tilts = viewTilts(rideViewNow(prefs.viewMode));
   const t = useT();
-  const views = viewChoices(t);
   return (
     <>
-      {live ? (
-        <ChoiceRow
-          label={t('setup.view')}
-          name={name('view')}
-          value={prefs.viewMode}
-          onChange={value => set({ viewMode: value })}
-          options={views}
-          icons={VIEW_ICONS}
-          layout="icons"
-          showCurrent
-          gloss={views.find(option => option.value === prefs.viewMode)?.hint}
-          keepGloss
-        />
-      ) : null}
-      {live && threeD ? (
+      {live ? <ViewRow name={name('view')} prefs={prefs} onChange={viewMode => set({ viewMode })} /> : null}
+      {live && tilts ? (
         <>
           <RangeRow label={t('options.tilt')} keys="[ ]" id="live-tilt" min={CAMERA_TILT_MIN} max={CAMERA_TILT_MAX} step="1"
             value={prefs.cameraTilt} onChange={cameraTilt => set({ cameraTilt })} />
@@ -773,6 +773,23 @@ function revealOpenedSection(section: HTMLElement): void {
   requestAnimationFrame(() => section.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }));
 }
 
+/** The cards over the ride. On their own, so that a metre ridden redraws the goal card and not the hidden setup screen. */
+function RidingScreen({ store, callbacks }: { store: OverlayStore; callbacks: OverlayCallbacks }) {
+  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  if (state.arrival || state.setupOpen || state.knowledgeOpen || state.settingsOpen) return null;
+  return (
+    <>
+      {state.ride ? <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} /> : null}
+      {state.notice ? (
+        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
+          onAction={() => callbacks.onNotice?.('action')} />
+      ) : null}
+      {state.pause ? <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} /> : null}
+      {state.shop ? <ShopCard model={state.shop.model} box={state.shop.box} onClose={() => callbacks.onShopClose?.()} /> : null}
+    </>
+  );
+}
+
 export function OverlayApp({
   store,
   callbacks,
@@ -780,7 +797,7 @@ export function OverlayApp({
   store: OverlayStore;
   callbacks: OverlayCallbacks;
 }) {
-  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  const state = useSyncExternalStore(store.subscribe, store.getPage, store.getPage);
   const t = useT();
   const accountSignedIn = state.account.signedIn === true;
   // Account labels that arrive as `#key` are catalog messages (they outlive a
@@ -934,18 +951,7 @@ export function OverlayApp({
               icons={TRAVEL_ICONS}
               layout="strip"
             />
-            <ChoiceRow
-              label={t('setup.view')}
-              name="view"
-              value={prefs.viewMode}
-              onChange={value => patch({ viewMode: value })}
-              options={viewChoices(t)}
-              icons={VIEW_ICONS}
-              layout="icons"
-              showCurrent
-              gloss={viewChoices(t).find(option => option.value === prefs.viewMode)?.hint}
-              keepGloss
-            />
+            <ViewRow name="view" prefs={prefs} onChange={viewMode => patch({ viewMode })} />
             <ChoiceRow
               label={t('setup.route')}
               name="route"
@@ -1105,19 +1111,7 @@ export function OverlayApp({
         </div>
         <div className="enamel-setup-vista" aria-hidden="true" />
       </div>
-      {state.ride && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} />
-      ) : null}
-      {state.notice && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
-          onAction={() => callbacks.onNotice?.('action')} />
-      ) : null}
-      {state.pause && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} />
-      ) : null}
-      {state.shop && !state.setupOpen && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
-        <ShopCard model={state.shop.model} box={state.shop.box} onClose={() => callbacks.onShopClose?.()} />
-      ) : null}
+      <RidingScreen store={store} callbacks={callbacks} />
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />
       ) : null}
