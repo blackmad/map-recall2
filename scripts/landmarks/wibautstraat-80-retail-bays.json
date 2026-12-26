@@ -19,8 +19,9 @@
    "signs": {},
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 3.08,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    },
    "door": false
   },
@@ -41,8 +42,9 @@
    "signs": {},
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 3.08,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    },
    "door": false
   },
@@ -63,8 +65,9 @@
    "signs": {},
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 3.08,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    },
    "door": false
   },
@@ -85,8 +88,9 @@
    "signs": {},
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 2.4,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    }
   },
   {
@@ -108,8 +112,9 @@
    "pavementM": 0.45,
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 2.63,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    }
   },
   {
@@ -131,8 +136,9 @@
    "pavementM": 0.1,
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 2.83,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    },
    "door": false
   },
@@ -155,8 +161,9 @@
    "pavementM": 0.1,
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 2.83,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    },
    "door": false
   },
@@ -177,8 +184,9 @@
    "signs": {},
    "glass": {
     "paneM": 2.15,
-    "headM": 0.06,
-    "riserM": 0.08
+    "headM": 3.08,
+    "riserM": 0.08,
+    "lights": "#343a3e"
    }
   }
  ]

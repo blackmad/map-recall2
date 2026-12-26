@@ -1670,6 +1670,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **oosterdokseiland-wonen:** no glass balustrades; curved corner facets have no windows; the loggia pattern is approximate.
 - **republica:** the north-strip balconies fail the overhang gate; the outside stair and roof railings are missing.
 - **Bos en Lommerplein shopping centre:** still missing are the stairs under the east bridge (the ground is a slope there) and the lift and small pavilion on the square; the walls round the yards are inferred.
+- **Wibautstraat 80:** the unit lettered "rapidd studioo" (Eerste Oosterparkstraat 50, 152 m²) is fixed glass until someone finds out what it is; the walls behind the crown's frame on the yard side are inferred.
 - **bos-en-lommerplein-kantoor:** the tower's metal-panel face is drawn as brick, and the low east part is not separated from the tower.
 - **zaandammerplein-blok-a:**
   - The gablets over the chamfered gateway corners are missing.

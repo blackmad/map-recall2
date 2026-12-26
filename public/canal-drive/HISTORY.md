@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Wibautstraat 80 (2026-12-26)
+
+- **Wibautstraat 62-84** (0363100012129127), a 1966 office block turned into homes over Albert Heijn, Gall & Gall and Etos, replaces a generated large recipe
+  (`ordinary-0363100012129127`, now in `SHADOWED_BY_LANDMARK`). Its walls were beige with every window the same; the real one has white brick bands, a dark open floor
+  and a two-storey crown of staggered posts that stands half a metre out.
+- **The crown is typed in as two strings per front** (W, N, D for a pair, a single pane, a dark panel), read off photos of 2018 and 2023, when the trees were bare.
+- **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
+- `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
+- `solid-word-kit.ts` sets any word in solid letters on a wall.
+
 ## Bos en Lommerplein shopping centre (2026-12-25)
 
 - **Three models, six panden, one kit** (`bos-en-lommerplein-kit.ts`): number 2 (0363100012097332), 146 with the Blue Tower and both bridge buildings

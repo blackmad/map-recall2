@@ -157,18 +157,18 @@ function floorName(b: BuildingTools, F: FR, t0: number, y: number) {
   bar(t0 + 3.6, 0, 0.08, 1); bar(t0 + 3.86, 0.92, 0.44, 0.08); bar(t0 + 3.86, 0.46, 0.44, 0.08); bar(t0 + 4.12, 0, 0.08, 1);
 }
 function shops(b: BuildingTools, decal: Decal) {
-  const BACK = -0.5, glass = {paneM: 2.15, headM: 0.06, riserM: 0.08}, ah = {front: 'ah', paint: '#33373b', signs: {}, glass}, G = face(sub(E, 0, 55.8, BACK), LOW, FOOT, DARK);
+  const BACK = -0.5, panes = (headM: number) => ({paneM: 2.15, headM, riserM: 0.08, lights: '#343a3e'}), ah = {front: 'ah', paint: '#33373b', signs: {}, glass: panes(3.08)}, G = face(sub(E, 0, 55.8, BACK), LOW, FOOT, DARK);
   capDown(b, [inL(0, EL), inL(0, 0), inL(NL, 0), inL(NL, 1.5), inL(5, 1.5), inL(5, 21), inL(-BACK, 21.1), inL(-BACK, EL)], FOOT, HALL);
   // Gall & Gall and Albert Heijn in two dark boxes that stand out of the front
   for (const [p, q] of [[4.55, 22], [38.2, 55.8]]) {
     const X = face(sub(E, p, q - p, 0.7), LOW, 3.92, DARK); capUp(b, [inL(-0.7, EL - p), inL(-0.7, EL - q), inL(-BACK, EL - q), inL(-BACK, EL - p)], 3.92, DARK);
     for (const [t, side] of [[p, 1], [q, 0]]) { const a = inL(side ? -BACK : -0.7, EL - t), c = inL(side ? -0.7 : -BACK, EL - t); wall(b, fr(a, c), LOW, 3.92, DARK); }
-    if (p < 10) { faceRetailBay(b, X, 0.3, 7.9, [0.12, 3.2], {front: 'gallgall', paint: '#26282b', signs: {}, glass, depth: 2.6}); faceRetailBay(b, X, 8.3, 17.2, [0.52, 3.2], {...ah, door: false, depth: 2.6}); solidWord(decal, X.f, 'Gall & Gall', 3.3, 3.42, 0.3, 1.75, 0.03, 0.035, '#e9e7e1'); }
+    if (p < 10) { faceRetailBay(b, X, 0.3, 7.9, [0.12, 3.2], {front: 'gallgall', paint: '#26282b', signs: {}, glass: panes(3.08), depth: 2.6}); faceRetailBay(b, X, 8.3, 17.2, [0.52, 3.2], {...ah, door: false, depth: 2.6}); solidWord(decal, X.f, 'Gall & Gall', 3.3, 3.42, 0.3, 1.75, 0.03, 0.035, '#e9e7e1'); }
     else { faceRetailBay(b, X, 0.3, 8.6, [0.52, 3.2], {...ah, door: false, depth: 2.6}); faceRetailBay(b, X, 9, 17.3, [0.52, 3.2], {...ah, door: false, depth: 2.6}); }
     for (const t of [0.09, q - p - 0.09, ...(p < 10 ? [8.1] : [8.8])]) slab(b, X.f, t, 3.26, 0.1, 0.62, 0.12, 'red');
   }
   // the entrance between the forked columns, under a grey canopy
-  faceRetailBay(b, G, 27.4, 34, [0.06, 2.95], {...ah, depth: 3.4}); box(b, E, 27.1, 34.3, BACK, 0.75, 3.02, 3.42, CONC); for (const t of [25.45, 35.85]) fork(b, E, t);
+  faceRetailBay(b, G, 27.4, 34, [0.06, 2.95], {...ah, glass: panes(2.4), depth: 3.4}); box(b, E, 27.1, 34.3, BACK, 0.75, 3.02, 3.42, CONC); for (const t of [25.45, 35.85]) fork(b, E, t);
   for (const [p, q] of [[22.15, 24.2], [36.9, 38.1]]) opening(b, G, (p + q) / 2, 0.5, q - p, 2.7, {...glassy, cols: 2, bars: [2.1]});
   boardSign(decal, 'albert-heijn', '#2f9ad6', E.f, 30.7, [3.46, 4.06], 3.3, 0.55, 0.05); for (const t of [29.4, 32]) slab(b, E.f, t, 3.42, 0.05, 0.2, 0.05, DARK, 0.5);
   // the south corner: a window over steps
@@ -177,10 +177,10 @@ function shops(b: BuildingTools, decal: Decal) {
   const HOME = fr(inL(2.5, EL - 55.8), inL(2.5, EL - 65.1)), h = face(HOME, 0.45, FOOT, DARK); wall(b, fr(inL(-BACK, EL - 55.8), inL(2.5, EL - 55.8)), 0.45, FOOT, DARK); wall(b, fr(inL(2.5, EL - 65.1), inL(5, EL - 65.1)), 0.45, FOOT, DARK);
   opening(b, h, 2.1, 0.55, 3.4, 3.4, {...glassy, cols: 3, bars: [2.3]}); for (let i = 0; i < 6; i++) for (const y of [0.75, 1.3, 1.85, 2.4]) slab(b, HOME.f, 4.75 + i * 0.75, y, 0.68, 0.48, 0.05, HALL); floorName(b, HOME, 4.5, 3.06);
   // Etos behind the open corner
-  const EO = fr(inL(5, EL - 65.1), inL(5, 1.5)), X = face(EO, 0.45, FOOT, DARK), etos = {front: 'etos', paint: '#2c2e30', signs: {}, glass, pavementM: 0.45};
+  const EO = fr(inL(5, EL - 65.1), inL(5, 1.5)), X = face(EO, 0.45, FOOT, DARK), etos = {front: 'etos', paint: '#2c2e30', signs: {}, glass: panes(2.63), pavementM: 0.45};
   faceRetailBay(b, X, 0.3, 5.5, [0.52, 3.2], {...etos, setbackM: 5}); opening(b, X, 7.9, 0.62, 4.2, 2.58, {...glassy, cols: 3}); boardSign(decal, 'etos', '#e6e4de', EO.f, 7.9, [3.24, 4.14], 1.05, 0.04, 0.04);
   const NO = fr(inL(5, 1.5), inL(NL - 0.4, 1.5)), Y = face(NO, 0.1, FOOT, DARK);
-  for (const [p, q] of [[1.7, 8.9], [9.2, 16.8]]) faceRetailBay(b, Y, p, q, [0.52, 3.05], {...etos, pavementM: 0.1, setbackM: 1.5, door: false, depth: 2.8}); boardSign(decal, 'etos', '#c9cdcb', NO.f, 13.9, [1.9, 3], 1.3, 0.02, 0.03);
+  for (const [p, q] of [[1.7, 8.9], [9.2, 16.8]]) faceRetailBay(b, Y, p, q, [0.52, 3.05], {...etos, glass: panes(2.83), pavementM: 0.1, setbackM: 1.5, door: false, depth: 2.8}); boardSign(decal, 'etos', '#c9cdcb', NO.f, 13.9, [1.9, 3], 1.3, 0.02, 0.03);
   opening(b, Y, 0.85, 0.52, 1.3, 2.53, glassy); opening(b, Y, 18.2, 0.15, 2.1, 2.9, {...glassy, frame: WHITE, cols: 2}); for (const [x, y] of [['rapidd', 2.32], ['studioo', 1.96]] as [string, number][]) solidWord(decal, NO.f, x, 30.25, y, 0.32, 1.1, -0.07, 0.03, '#d9d8d2');
   for (const [p, q] of [[19.6, 24.1], [24.4, 27.6], [28.9, 31.6], [31.9, 35.4]]) opening(b, Y, (p + q) / 2, 0.55, q - p, 2.5, {...glassy, cols: Math.round((q - p) / 1.5)}); opening(b, Y, 28.25, 0.15, 0.95, 2.9, {...glassy, back: 'bronze'});
   box(b, NO, 0, NO.len, 0, 0.16, 3.12, 3.22, DARK);
