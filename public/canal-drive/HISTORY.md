@@ -10,7 +10,7 @@
   the bar and 1.6 pixels wide. three's own version starts the cut at the bar: it thins the leaves and helped by a tenth to a third. On every leaf in the city: trees, hedges,
   beds, climbers, pots and window boxes. Small phones draw without extra samples and keep the hard cut. Shadows keep their own material.
 - **No blending.** The samples leave the leaf's share in the canvas's alpha, where the page would show through; `solidCanvas` clears that one channel after the world is drawn.
-- Timing on a real graphics card: `scripts/perf/leaf-edges-ab.mjs`, hard and soft by turns in one page.
+- **Cost:** nothing measurable on an M4 Pro at 2880x1800, two runs at three places: -0.3 to +0.1 ms on whole frames of 10 to 18 ms (`scripts/perf/leaf-edges-ab.mjs`, hard and soft by turns in one page). No phone measured.
 
 ## Floor bands beside described houses (2026-12-26)
 
