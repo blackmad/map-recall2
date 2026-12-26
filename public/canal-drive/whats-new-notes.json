@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-26-roof-items-brouwersgracht-before.jpg",
           "alt": "Canal houses with a white slab and two small boxes floating in the sky above them",
-          "caption": "Brouwersgracht — Before"
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0,
+              0.22,
+              0.24
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-roof-items-brouwersgracht-after.jpg",
