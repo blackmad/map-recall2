@@ -31,8 +31,9 @@
 - Two decks that share a side line each carry the street 30 cm past it. They stopped just short of it, and the ground below came through: a slot
   some 20 cm wide along the viaduct, up to 3.5 m deep (Gooiseweg, 52.318672, 4.961664; 7_-5, 52.332372, 5.014776). It was there before the side
   lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Not counted yet.
-- Beside a declared end the relief takes over from the land grid only where it lies over 10 cm higher: less is the height data's own
-  unevenness (-4_-1, 52.365752, 4.842088). Measured over all 501 ends: steps of 10 to 50 cm 56,421 to 55,615, the repair the same. Not counted yet.
+- Beside a declared end where the height data steps by itself (`uneven` in deckEnds.json, measured by stage-deck-ends.ts; 141 of 501 ends), relief less
+  than 10 cm over the land grid does not count (-4_-1, 52.365752, 4.842088). At every end the rule made as many steps as it took out (count: -4_-1
+  repaired, new gaps in -1_6 and -13_6). Small steps round all ends: 3,220 without the rule, 3,476 with it everywhere, 2,334 with it at the uneven ones.
 - At a slanted end the bridge's own pavement keeps the deck's level: a footway that runs up to the line and is under 2 m clear is no path
   below (1_3, 52.405857, 4.922182, bare ground in a corner). It moves lanes at 10 of 307 bridges. Not counted yet.
 - Tried and taken back: evening out small steps in the height data (13 to 28 cm) beside a declared end over 1.5 m. A probe at three spots

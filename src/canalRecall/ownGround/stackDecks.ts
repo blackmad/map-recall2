@@ -33,7 +33,7 @@ export const STACK_DECKS = DATA as StackDeckFile;
  * end along the road to the line, with the deck's level at each point; the last one is the `pin` both sides take, over the whole `line`.
  * Data alone, by place, so a resolver can take the same lines over.
  */
-export interface DeckEnd { id: string; end: 0 | 1; p: [number, number, number][]; line: [LngLat, LngLat]; /** m NAP */ pin: number; basis: 'measured' | 'derived' | 'guessed'; joins: string; /** The share of the ground round the line where the height data lies in stripes (stage-deck-ends.ts stripedShare). */ striped?: number }
+export interface DeckEnd { id: string; end: 0 | 1; p: [number, number, number][]; line: [LngLat, LngLat]; /** m NAP */ pin: number; basis: 'measured' | 'derived' | 'guessed'; joins: string; /** The share of the ground round the line where the height data lies in stripes (stage-deck-ends.ts stripedShare). */ striped?: number; /** The share of it where the height data steps by 8 to 35 cm of its own (unevenShare). */ uneven?: number }
 export const DECK_ENDS = ENDS.ends as unknown as readonly DeckEnd[];
 /** Two decks side by side whose surveyed paving touches (the road and the cycle path of the Zuiderzeeweg): the line where they meet, with the height both take there, m NAP. */
 export interface DeckSide { decks: [string, string]; line: [number, number, number][] }
@@ -77,9 +77,16 @@ export const END_NEAR_FADE_M = 3;
  * 4.890802) two levels some 65 cm apart come in turn, 1 to 3 m wide, and the street followed them.
  */
 export const STRIPED_SHARE = 0.25;
+/** Beside an end with more of the ground round it uneven than this, relief a little over the land grid does not count (groundCell.ts overGridBy). Elsewhere that made steps, it took none out. */
+export const UNEVEN_SHARE = 0.01;
+/** `uneven`: how near the lines of the uneven ends alone. */
+export type EndsNear = ((x: number, y: number) => number) & { uneven?: (x: number, y: number) => number };
 /** How near a declared end's line a point is: 0 from END_NEAR_M on, 1 from END_NEAR_FADE_M nearer. */
-export function deckEndsNear(all: readonly (Pick<DeckEnd, 'line'> & Pick<DeckEnd, 'striped'>)[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
-  const ends = all.filter(e => !((e.striped ?? 0) > STRIPED_SHARE));
+export function deckEndsNear(all: readonly (Pick<DeckEnd, 'line'> & Pick<DeckEnd, 'striped' | 'uneven'>)[], project: (p: LngLat) => Vec2): EndsNear | undefined {
+  const ends = all.filter(e => !((e.striped ?? 0) > STRIPED_SHARE)), rough = ends.filter(e => (e.uneven ?? 0) > UNEVEN_SHARE), near = nearLines(ends, project), uneven = nearLines(rough, project);
+  return near && Object.assign(near, uneven ? { uneven } : {});
+}
+function nearLines(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
   if (!ends.length) return undefined;
   const reach = END_NEAR_M, B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
   for (const { line } of ends) {

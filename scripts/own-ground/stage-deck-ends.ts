@@ -107,6 +107,19 @@ export function stripedShare(relief: (x: number, y: number) => number, a: Vec2, 
   return all ? 2 * Math.min(high, low) / all : 0;
 }
 
+/** The height data's own steps: this much, metres, between points UNEVEN_M apart, with level ground on both sides of it. */
+export const UNEVEN_MIN_M = 0.08, UNEVEN_MAX_M = 0.35, UNEVEN_LEVEL_M = 0.04, UNEVEN_M = 0.75;
+/** The share of the ground round a line (STRIPE_ALONG_M before and past it) that has such a step, each half metre. A slope and the side of a hole are none. */
+export function unevenShare(relief: (x: number, y: number) => number, a: Vec2, b: Vec2): number {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, r = UNEVEN_M; let all = 0, steps = 0;
+  const step = (x: number, y: number, dx: number, dy: number) => { const z = relief(x, y), d = Math.abs(relief(x + dx, y + dy) - z); return d > UNEVEN_MIN_M && d < UNEVEN_MAX_M && Math.abs(relief(x - dx, y - dy) - z) < UNEVEN_LEVEL_M && Math.abs(relief(x + 2 * dx, y + 2 * dy) - relief(x + dx, y + dy)) < UNEVEN_LEVEL_M; };
+  for (let t = 0; t <= l; t += 0.5) for (let o = -STRIPE_ALONG_M; o <= STRIPE_ALONG_M; o += 0.5) {
+    const x = a[0] + ux * t - uy * o, y = a[1] + uy * t + ux * o;
+    all++; if (step(x, y, r, 0) || step(x, y, 0, r)) steps++;
+  }
+  return all ? steps / all : 0;
+}
+
 async function main(): Promise<void> {
   const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3), ROOT = 'public/data/extracts/amsterdam';
   const store = new GroundStore(async p => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { roads: true, deckEndLines: false });
@@ -147,7 +160,8 @@ async function main(): Promise<void> {
     if (wide === null && z - Math.min(...ground.slice(0, Math.round(line / STEP_M) + 1)) < HOLE_M && lanes.filter(c => Math.abs(c[after] - ground[after]) > TILT_M).length >= TILT_LANES) { leave('no hole there, and the street lies on a slope across the line'); continue; }
     const pin = store.surface.relief(lx, ly), ll = (x: number, y: number): [number, number] => { const p = fromLocal(x, y); return [+p[0].toFixed(7), +p[1].toFixed(7)]; };
     const striped = +stripedShare(store.surface.relief, [lx - uy * wl, ly + ux * wl], [lx + uy * wr, ly - ux * wr]).toFixed(2);
-    ends.push({ id: d.id, end, p: levelsTo(z, pin, line).map(s => { const [x, y] = past(s.d); return [...ll(x, y), +(s.z + datum).toFixed(3)] as [number, number, number]; }), line: [ll(lx - uy * wl, ly + ux * wl), ll(lx + uy * wr, ly - ux * wr)], pin: +(pin + datum).toFixed(3), basis: line <= 5 && wide !== null ? 'measured' : 'derived', joins: 'ground', ...(striped ? { striped } : {}) });
+    const uneven = +unevenShare(store.surface.relief, [lx - uy * wl, ly + ux * wl], [lx + uy * wr, ly - ux * wr]).toFixed(3);
+    ends.push({ id: d.id, end, p: levelsTo(z, pin, line).map(s => { const [x, y] = past(s.d); return [...ll(x, y), +(s.z + datum).toFixed(3)] as [number, number, number]; }), line: [ll(lx - uy * wl, ly + ux * wl), ll(lx + uy * wr, ly - ux * wr)], pin: +(pin + datum).toFixed(3), basis: line <= 5 && wide !== null ? 'measured' : 'derived', joins: 'ground', ...(striped ? { striped } : {}), ...(uneven ? { uneven } : {}) });
   }
   ends.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.end - b.end));
   const sides: DeckSide[] = [], R = 60;

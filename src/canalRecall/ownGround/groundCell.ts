@@ -95,7 +95,7 @@ import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
-import { landedStretches, raisedPast, standingReaches } from './stackDecks.js';
+import { landedStretches, raisedPast, standingReaches, type EndsNear } from './stackDecks.js';
 import { deckPad, type DeckSurface, GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { surveyedUnder } from './surveyedUnder.js';
 import { edgeSquares } from './edgeSquares.js';
@@ -454,13 +454,15 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
 }
 
 /**
- * The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). Under NOISE_M higher it
- * is the height data's own unevenness, steps of 13 to 28 cm at some ends (52.365752, 4.842088), and the grid stays; from GRID_SMEARED_M it is the hole.
+ * The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). `uneven`: the weight of the
+ * ends whose height data has steps of its own, 13 to 28 cm (52.365752, 4.842088; stackDecks.ts UNEVEN_SHARE). There relief less than NOISE_M over
+ * the grid does not count, and from GRID_SMEARED_M it is the hole.
  */
 export const NOISE_M = 0.1, GRID_SMEARED_M = 0.3;
-export const overGridBy = (relief: number, grid: number, w: number): number => {
-  const e = relief - grid, up = e <= NOISE_M ? 0 : e >= GRID_SMEARED_M ? e : GRID_SMEARED_M * (e - NOISE_M) / (GRID_SMEARED_M - NOISE_M);
-  return grid + up * Math.min(1, w);
+export const overGridBy = (relief: number, grid: number, w: number, uneven = 0): number => {
+  const e = Math.max(0, relief - grid); if (e <= 0 || w <= 0) return grid;
+  const shy = e <= NOISE_M ? 0 : e >= GRID_SMEARED_M ? e : GRID_SMEARED_M * (e - NOISE_M) / (GRID_SMEARED_M - NOISE_M), u = Math.min(1, uneven / w);
+  return grid + (e + (shy - e) * u) * Math.min(1, w);
 };
 
 /** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
@@ -594,7 +596,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
   // drawn on it shows through the road in slivers. It runs out with the reach of the end: cut off there, the street stepped 30 cm (52.339031, 4.890802).
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w) : g; } : gridZ;
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w, (nearEnd as EndsNear).uneven?.(x, y)) : g; } : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */

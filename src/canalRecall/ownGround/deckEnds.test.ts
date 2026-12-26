@@ -8,7 +8,7 @@ import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
 import { landedRings, liftToGrid, overGridBy } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
-import { landingAt, levelsTo, sideLines, soundAcross, stripedShare } from '../../../scripts/own-ground/stage-deck-ends.js';
+import { landingAt, levelsTo, sideLines, soundAcross, stripedShare, unevenShare } from '../../../scripts/own-ground/stage-deck-ends.js';
 
 const flat = (q: readonly number[]) => [q[0], q[1]] as Vec2;
 /** Ground that a scene x alone decides. */
@@ -144,8 +144,8 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
 
 test('the ground beside a declared end runs from the relief to the land grid without a step', () => {
   assert.ok(Math.abs(overGridBy(2.66, 2.35, 1) - 2.66) < 1e-9); assert.equal(overGridBy(2.66, 2.35, 0), 2.35); assert.equal(overGridBy(2, 2.35, 1), 2.35, 'never under the grid');
-  assert.equal(overGridBy(2.44, 2.35, 1), 2.35, 'a little higher is noise');
-  for (let e = 0; e < 1; e += 0.01) assert.ok(Math.abs(overGridBy(e + 0.01, 0, 1) - overGridBy(e, 0, 1)) < 0.016, 'no step on the way');
+  assert.equal(overGridBy(2.44, 2.35, 1, 1), 2.35, 'a little higher is noise at an uneven end'); assert.ok(Math.abs(overGridBy(2.44, 2.35, 1) - 2.44) < 1e-9, 'and counts elsewhere');
+  for (let e = 0; e < 1; e += 0.01) assert.ok(Math.abs(overGridBy(e + 0.01, 0, 1, 1) - overGridBy(e, 0, 1, 1)) < 0.016, 'no step on the way');
   for (let w = 0; w < 1; w += 0.01) assert.ok(Math.abs(overGridBy(2.66, 2.35, w + 0.01) - overGridBy(2.66, 2.35, w)) < 0.004);
 });
 
@@ -170,4 +170,11 @@ test('two decks that share a side line both reach a little past it, on that side
   assert.ok(Math.abs(e.left[10] - (4 + SEAM_M)) < 1e-9); assert.equal(e.left[0], 3.9); assert.equal(e.left[20], 3.9); assert.equal(e.right[10], 3.9);
   assert.equal(seamEdges({ halfWidth }), null);
   assert.equal(seamEdges({ halfWidth: new Float64Array(21).fill(6), leans }), null, 'never narrower');
+});
+
+test('an end is uneven where the height data steps with level ground on both sides', () => {
+  const share = (f: (x: number, y: number) => number) => unevenShare(f, [0, 0], [12, 0]);
+  assert.ok(share((_, y) => (y > 1 ? 2.2 : 2)) > 0.01); assert.equal(share((_, y) => (y > 1 ? 2 : -2)), 0, 'the side of a hole'); assert.equal(share(x => 0.1 * x), 0, 'a slope');
+  const line: [[number, number], [number, number]] = [[0, 0], [10, 0]], near = deckEndsNear([{ line, uneven: 0.02 }, { line: [[0, 40], [10, 40]], uneven: 0.004 }], p => [p[0], p[1]])!;
+  assert.equal(near(5, 1), 1); assert.equal(near.uneven!(5, 1), 1); assert.equal(near(5, 41), 1); assert.equal(near.uneven!(5, 41), 0);
 });
