@@ -117,6 +117,17 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Photographed leaves** (26 December): David said the ground cover still looked flat, and later that the drawn hedge leaves were bad. The sprays, grass tufts and flower spikes of `bed-leaves.ts` are now laid together
   from photographed leaves (`bed-leaves.py`, CC0 models of Poly Haven), nearly grey, so each species keeps its own colour. The same pictures dress the plants on walls and in pots. No more triangles or pictures than before.
 
+## Real plants in pots and planters, on phones too (2026-12-26)
+
+- **Why:** David, an hour after the photographed hedges went live: "Plants in planters look very weird. Hedges look weird". Three causes. **Phones** had none of it: `freePlantsOn('beds')` was off on touch devices, so
+  café planters were bare green blocks and hedges, bushes and wall plants were cut paper. **Pots at shop doors** (about 12,200) held a few large leaf cards on a stick. **Café tables** (5,971) had a green cone in a pot.
+- **Phones:** `beds` is on for every device; only the grown trees stay off. The pack was loaded for the window boxes already. `perf:quick`: phone triangles +0.4 to +1.1 %, graphics memory +6 to +7 MB of 230, no more draws.
+- **Pots:** `Bed.ball()` in `build-fronts.ts`, a clipped ball of the hedge's leaves on the pot's rim, as the pair at Haarlemmerdijk 17 (street photo 2025). The same ball makes the olive on a stem and the cone (`pot-tree`, `pot-conifer`).
+- **Café troughs** (448): `Bed.trough()`. A terrace has one of three: the clipped hedge, feather grass over olive sprigs, or a loose row of olives and bays, in anthracite, rusted steel or zinc. Photos of 16 terraces
+  showed one clipped hedge in a black box nowhere. Every second trough is turned and heights differ, or a row repeats.
+- **Tables:** a small geranium where the cone was. Two permits over the same café drew 137 tables inside another one, and 13 parasols and 22 screens: `oneAPlace` keeps the first.
+- The foot of a hedge was so dark that it read as a black strip; its leaves go down to the ground now.
+
 ## Hedges and geraniums with photographed leaves (2026-12-26)
 
 - **Why:** David on the first new hedges and window boxes (PR 897, never landed): "hedges bad, new flowers bad". Beside street photos the drawn small leaves read as even noise on a razor-sharp block, and the

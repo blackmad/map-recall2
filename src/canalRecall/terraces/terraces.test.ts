@@ -82,7 +82,8 @@ test('kit: every model under its triangle cap, low twins lighter', () => {
   for (const id of TERRACE_MODEL_IDS) {
     const hi = terraceModel(id), lo = terraceModel(id, 'far');
     assert.ok(hi.triangles <= TERRACE_TRI_CAP, `${id} ${hi.triangles}`);
-    assert.ok(lo.triangles <= TERRACE_LO_TRI_CAP && lo.triangles < hi.triangles, `${id}-lo ${lo.triangles}`);
+    assert.ok(lo.triangles <= TERRACE_LO_TRI_CAP && (id === 'planter' || lo.triangles < hi.triangles), // a near planter's plants are drawn over it
+      `${id}-lo ${lo.triangles}`);
     assert.equal(hi.positions.length, hi.triangles * 9);
     assert.equal(hi.colours.length, hi.positions.length);
     assert.ok(hi.positions.every(Number.isFinite));
@@ -224,4 +225,8 @@ test('units stand on what is drawn under them: paving, the carriageway plane or 
   assert.equal(beurs.units.filter((u: number[]) => u[5] === 2).length, 0, 'no sets before the Beurs entrance');
   assert.equal(beurs.units.length, 24, 'the other sets of the terrace stay');
   assert.ok(extract.terraces.some((t: { units: number[][] }) => t.units.some(u => u[5] === 2)), 'sets on bare ground elsewhere keep their level');
+});
+test('two permits over one café draw each table once; a parasol stands over its table', async () => {
+  const { oneAPlace } = await import('../engine/terraceLayer.ts'), at = (m: number, east: number) => ({ m, lng: 4.9 + east / 68_000, lat: 52.37, yaw: 0, c: -1, level: 0, seed: 1 }), set = (m: number) => m < 6;
+  assert.deepEqual(oneAPlace([at(0, 0), at(6, 0), at(1, 0.2), at(6, 0.1), at(0, 1.2)], set).map(u => u.m), [0, 6, 0]);
 });

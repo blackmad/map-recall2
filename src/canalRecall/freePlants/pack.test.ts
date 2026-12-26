@@ -9,9 +9,9 @@ import { PLANT_MODELS, POT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
 import { grow, GROWN, grownTree, KINDS, LEAF_CELL, LEAF_SHEET, leafOf, withLeaf } from './grownTrees.ts';
 
-test('everything is on unless the address says otherwise; a touch device keeps its old trees, bushes and hedges', () => {
+test('everything is on unless the address says otherwise; a touch device keeps its old trees', () => {
   const parts = ['trees', 'boxes', 'beds'] as const, on = (search: string, touch = false) => parts.filter(p => freePlantsOn(p, search, { matchMedia: () => ({ matches: touch }) })).join();
-  assert.equal(on(''), 'trees,boxes,beds'); assert.equal(on('', true), 'boxes'); assert.equal(on('?x=1&y=2', true), 'boxes');
+  assert.equal(on(''), 'trees,boxes,beds'); assert.equal(on('', true), 'boxes,beds'); assert.equal(on('?x=1&y=2', true), 'boxes,beds');
   assert.equal(on('?freePlants=all', true), 'trees,boxes,beds'); assert.equal(on('?freePlants=fronts', true), 'boxes,beds'); assert.equal(on('?freePlants=0'), '');
   for (const p of parts) assert.equal(on(`?freePlants=${p}`), p);
 });
@@ -23,11 +23,11 @@ test('a pack comes back as it went in', () => {
 });
 test('the extract: every shape is known, stands on the ground and stays inside its budget', () => {
   const pack = decodePack(new Uint8Array(fs.readFileSync(new URL(`../../../public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}/fronts.bin`, import.meta.url))));
-  const known = (n: string) => n === 'window-box' || n === 'cafe-hedge' || [...PLANT_MODELS, ...POT_MODELS].some(m => n === `plant-${m}`) || (GREEN_MODEL_IDS as readonly string[]).includes(n) || (TUFTS as readonly string[]).includes(n);
+  const known = (n: string) => n === 'window-box' || n.startsWith('cafe-') || n === 'table-flower' || [...PLANT_MODELS, ...POT_MODELS].some(m => n === `plant-${m}`) || (GREEN_MODEL_IDS as readonly string[]).includes(n) || (TUFTS as readonly string[]).includes(n);
  for (const [name, m] of pack) {
     const id = name.split('/')[0]; assert.ok(known(id), name);
     assert.ok(m.triangles <= 2450, `${name} ${m.triangles}`); assert.ok(m.positions.every(Number.isFinite), name);
-    if (id !== 'window-box' && id !== 'cafe-hedge' && !(TUFTS as readonly string[]).includes(id)) for (let i = 2; i < m.positions.length; i += 3) assert.ok(m.positions[i] > -0.05, name);
+    if (id !== 'window-box' && !id.startsWith('cafe-') && !(TUFTS as readonly string[]).includes(id)) for (let i = 2; i < m.positions.length; i += 3) assert.ok(m.positions[i] > -0.05, name);
   }
 });
 test('the extract: every leaf faces the side its light comes from, as only fronts are drawn; grass blades have both', () => {
@@ -38,7 +38,7 @@ test('the extract: every leaf faces the side its light comes from, as only front
       const p = (k: number, q: number) => m.positions[9 * t + 3 * k + q], n = [0, 1, 2].map(q => m.normals[9 * t + q] + m.normals[9 * t + 3 + q] + m.normals[9 * t + 6 + q]), e = [0, 1, 2].map(q => p(1, q) - p(0, q)), f = [0, 1, 2].map(q => p(2, q) - p(0, q));
       if ((e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2] < -1e-5) away++;
     }
-    const blades = /^(grass-plume|pot-bamboo|plant-spike|plant-tussock)/.test(name); assert.ok(blades ? away <= m.triangles / 2 : away <= m.triangles * 0.02, `${name}: ${away} of ${m.triangles} face away`);
+    const blades = /^(grass-plume|pot-bamboo|plant-spike|plant-tussock|cafe-grass)/.test(name); assert.ok(blades ? away <= m.triangles / 2 : away <= m.triangles * 0.02, `${name}: ${away} of ${m.triangles} face away`);
   }
 });
 test('the grown trees: 1 high, as wide as our own model, with its bark, and the same tree every time', () => {

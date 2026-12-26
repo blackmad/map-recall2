@@ -1,6 +1,8 @@
 /**
- * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes and boats' pots)
- * everywhere, `beds` (bushes, hedges, climbers, flower beds) and the grown `trees` not on a touch device, where nobody has timed them on a real phone.
+ * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes, pots) and
+ * `beds` (bushes, hedges, café planters, climbers, flower beds) everywhere, the grown `trees` not on a touch device. Until 2026-12-26 a phone had no
+ * `beds` either: bare green blocks in the café planters and hedges of cut paper (David: "Plants in planters look very weird. Hedges look weird").
+ * It has the pack for its window boxes anyway, so they cost it little memory; it draws them close by only (each layer's touch ranges).
  * `?freePlants=all` draws everything, `=trees`, `=boxes` or `=beds` one part, `=fronts` boxes and beds, `=0` none.
  * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
  * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
@@ -13,7 +15,7 @@ export function freePlantsOn(part: PlantPart, search?: string, g: any = globalTh
   if (v === 'all' || v === part) return true;
   if (v === 'fronts') return part !== 'trees';
   if (v === '0' || v === 'trees' || v === 'boxes' || v === 'beds') return false;
-  return part === 'boxes' || !g.matchMedia?.('(pointer: coarse)')?.matches;
+  return part !== 'trees' || !g.matchMedia?.('(pointer: coarse)')?.matches;
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */
