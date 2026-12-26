@@ -39,16 +39,16 @@ export function buildHaarlemmerdijk4953(_w: number, _d: number, b: BuildingTools
   const [M51, MS, M53] = [0, 1, 2].map(k => line(on(X[k]), on(X[k + 1]))), y51 = [pair(5.1, 6.72), pair(8.0, 9.56)], y53 = [pair(5.14, 6.72), pair(8.1, 9.66), pair(11.14, 12.7), pair(14.24, 15.86)];
   const blue = (t: BuildingTools, F: FR, s: number, w: number, y: [number, number]) => { surround(t, F, s, w, y, C.white); slab(t, F.f, s, y[0] + 0.24, w, 0.03, 0.05, C.iron, 0.02); };
   // the red house: a gate, two dressed windows, white panels, a ribbed canopy over the attic windows
-  const f51 = front('n42', M51, [[3.86, C.white], [99, C.b51]], [...y51.map(y => at(2.42, 1.6, y, BLUE(2, 1))), at(0.68, 1.04, [0.06, 3.6], DOORD(2.2)), at(2.46, 1.56, [0.62, 3.6], SASHD(1, 1)), at(4.12, 0.94, [0.62, 3.6], SASHD(1, 1))], (t, F) => {
+  const f51 = front('n42', M51, [[3.86, C.white], [99, C.b51]], [...y51.map(y => at(2.42, 1.6, y, BLUE(2, 1))), at(0.68, 1.04, [0.06, 3.6], DOORD(2.2)), shopBay(1.56, 4.6, [0.62, 3.6])], (t, F) => {
     for (const [s, w] of [[0.7, 0.58], [4.2, 0.44]]) for (const [y0, y1] of [[4.7, 7.0], [7.98, 9.44]]) slab(t, F.f, s, y0, w, y1 - y0, 0.05, C.cream, 0); for (const y of y51) blue(t, F, 2.42, 1.6, y);
-    longBand(t, F, 0, F.len, 3.9, 4.22, 0.12, C.white); for (const s of [1.44, 3.44]) slab(t, F.f, s, 0.03, 0.22, 3.8, 0.1, C.white, 0); for (const [s, w] of [[2.46, 1.7], [4.12, 1.0]]) slab(t, F.f, s, 0.03, w, 0.5, 0.06, C.grey, 0); for (let k = 0; k < 8; k++) slab(t, F.f, 2.46, 1.0 + k * 0.24, k % 3 ? 0.8 : 1.0, 0.06, 0.03, C.cream, 0.02);
+    longBand(t, F, 0, F.len, 3.9, 4.22, 0.12, C.white); for (const s of [1.42]) slab(t, F.f, s, 0.03, 0.22, 3.8, 0.1, C.white, 0); slab(t, F.f, 3.08, 0.03, 3.04, 0.5, 0.06, C.grey, 0);
     slab(t, F.f, F.len / 2, 9.94, F.len, 0.46, 0.34, C.white, 0); slab(t, F.f, F.len / 2, 10.42, F.len - 0.1, 1.1, 0.04, C.slate, 0); for (let k = 0; k < 7; k++) slab(t, F.f, 0.1 + k * (F.len - 0.2) / 6, 10.4, 0.1, 1.16, 0.12, C.white, 0);
     for (let k = 0; k < 8; k++) slab(t, F.f, F.len / 2, 11.54 + k * 0.1, F.len, 0.13, 0.17, C.white, k * 0.15);
   });
   // the glass stair between the two
-  const fs = front('n42', MS, [[99, C.slate]], [at(MS.L / 2, 0.84, [0.1, 2.6], DOORD(2.2))], (t, F) => { for (let k = 0; k <= 10; k++) slab(t, F.f, F.len / 2, 3.78 + k * 0.95, F.len, 0.1, 0.09, C.grey, 0); for (const s of [0.05, F.len - 0.05]) slab(t, F.f, s, 3.78, 0.06, 9.6, 0.11, C.grey, 0); });
+  const fs = front('n42', MS, [[99, C.slate]], [shopBay(0.1, 0.9, [0.1, 2.6])], (t, F) => { for (let k = 0; k <= 10; k++) slab(t, F.f, F.len / 2, 3.78 + k * 0.95, F.len, 0.1, 0.09, C.grey, 0); for (const s of [0.05, F.len - 0.05]) slab(t, F.f, s, 3.78, 0.06, 9.6, 0.11, C.grey, 0); });
   // the tall dark house over its shop
-  const f53 = front('n42', M53, [[3.86, C.white], [99, C.b53]], [...y53.map(y => at(1.92, 1.46, y, BLUE(2, 1))), shopBay(0.36, 3.2, [0.66, 2.92], [3.02, 3.68], 0.08)], (t, F) => {
+  const f53 = front('n42', M53, [[3.86, C.white], [99, C.b53]], [...y53.map(y => at(1.92, 1.46, y, BLUE(2, 1))), shopBay(0.1, 3.2, [0.66, 2.92], [3.02, 3.68], 0.08)], (t, F) => {
     for (const y of y53) blue(t, F, 1.92, 1.46, y); longBand(t, F, 0, F.len, 3.86, 4.2, 0.08, C.white); for (const s of [0.16, F.len - 0.14]) slab(t, F.f, s, 0.03, 0.24, 3.8, 0.09, C.white, 0); longBand(t, F, 0.3, F.len - 0.28, 0.03, 0.58, 0.06, C.grey); longBand(t, F, 0.3, F.len - 0.28, 2.98, 3.74, 0.05, C.iron); longBand(t, F, 0, F.len, 16.56, 16.66, 0.08, C.hard);
   });
   const house = (k: number, back: number) => [on(X[k]), on(X[k + 1]), on(X[k + 1], back), on(X[k], back)], rings = [own, house(0, 9.2), house(1, 9.2), house(2, 9.2)];

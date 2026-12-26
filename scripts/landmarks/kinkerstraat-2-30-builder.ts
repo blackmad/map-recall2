@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, door, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-2-30-footprints.json';
 
@@ -33,10 +33,17 @@ const W01_WINS: Win[] = [];
 const SPEK_AXES: number[] = [];
 /** Pand 3 (158140, Kinkerstraat 26) is a dwelling (woonfunctie, no shop): its ground storey keeps the glazed pane. */
 const RESIDENTIAL_GROUND = new Set([2]);
+/** Fronts whose 2025 photo shows other glass and a stair door: bay [from, to] and home-door centres, metres along the front. */
+const PHOTO_GROUND: Record<number, {bays: [number, number][]; doors?: number[]}> = {
+  1: {bays: [[8.45, 11.0]]}, 7: {bays: [[40.3, 42.45]], doors: [39.46]}, 12: {bays: [[60.0, 62.18]], doors: [58.95]},
+  13: {bays: [[62.96, 66.0], [66.92, 69.95]], doors: [66.46]},
+};
 PANDS.forEach(([s0, s1], i) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
   // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
-  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
+  const photo = PHOTO_GROUND[i];
+  if (photo) W01_WINS.push(...photo.bays.map(([a, z]) => retailBay((a + z) / 2, z - a, [0.1, 3.35])), ...(photo.doors ?? []).map(d => door(d, i === 13 ? 0.66 : 0.78, C.dark, 3.15)));
+  else W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
   const n = w > 6.5 ? 4 : w > 4.5 ? 3 : 2;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {

@@ -1665,6 +1665,18 @@
     },
     {
       "date": "2026-12-25",
+      "title": "Shop windows as wide as the photos show",
+      "text": "We read the shop windows and doors off the 2025 street photos and widened 96 shop fronts whose glass was drawn narrower than the real one, on the Haarlemmerdijk, Overtoom, Ferdinand Bolstraat, Kinkerstraat and Haarlemmerstraat. On the Kinkerstraat, Paindemie and its neighbour had their windows where the stair doors are; they now sit where the photo has them.",
+      "where": [4.87003, 52.36672],
+      "images": [
+        { "src": "whats-new/2026-12-25-photo-glass-kinker120-before.jpg", "guard": { "target": [0.33, 0.35, 0.3, 0.25] }, "alt": "Kinkerstraat 120-124 with two small shop windows at the stair doors", "caption": "Kinkerstraat 120-124 — Before" },
+        { "src": "whats-new/2026-12-25-photo-glass-kinker120-after.jpg", "alt": "Paindemie and Fairfax with wide windows and the stair doors beside them", "caption": "Kinkerstraat 120-124 — After" },
+        { "src": "whats-new/2026-12-25-photo-glass-hdijk52-before.jpg", "guard": { "target": [0.22, 0.5, 0.56, 0.28] }, "alt": "Haarlemmerdijk 52-58 cream shop front with narrow windows", "caption": "Haarlemmerdijk 52-58 — Before" },
+        { "src": "whats-new/2026-12-25-photo-glass-hdijk52-after.jpg", "alt": "The same front with its glass across the bays", "caption": "Haarlemmerdijk 52-58 — After" }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Shop fronts run the width of their house",
       "text": "Shop windows sat in a hole the size of one house window, with plain brick on both sides. On 89 houses with their own model they now run from party wall to party wall, as the street photos show, like Gems by Shy on the Haarlemmerdijk. On the Kinkerstraat, the Salumeria Italiana's window now fills its house, with the stair door to the homes beside it. More streets follow.",
       "where": [

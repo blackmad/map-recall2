@@ -31,8 +31,8 @@ export function buildHaarlemmerdijk2129(_w: number, _d: number, b: BuildingTools
 
   // ---- 21
   const H21 = q.house(rings[0], X[0], X[1]), b21 = [1.1, 2.68, 4.58], y21 = [pair(3.85, 5.6), pair(6.4, 8.02), pair(8.8, 9.95)];
-  const f21 = front('n43', H21.L, [[3.62, C.oak], [99, C.b21]], [...cells(b21, 1.04, y21, SASH(2, 2), 0.12), shopBay(0.35, 2.62, [0.62, 2.72], [2.96, 3.36]), at(3.22, 0.62, [0.12, 2.72], SASHO(1, 2)), at(4.0, 0.62, [0.12, 2.72], SASHO(1, 2)), at(4.86, 0.68, [0.1, 2.72], DOORO(2.2))], (t, F) => {
-    shopFrame(t, F, [2.8, 3.42, 3.62], [[2.76, 0.12], [3.61, 0.1], [4.42, 0.12]], {pier: C.oak, fascia: C.oak, cornice: C.oak}, {proj: 0.4}); for (const s of [0.13, F.len - 0.24]) slab(t, F.f, s, 0.02, s < 1 ? 0.24 : 0.44, 2.75, 0.13, C.hard, 0); slab(t, F.f, 1.5, 0.04, 2.35, 0.5, 0.18, C.hard, 0);
+  const f21 = front('n43', H21.L, [[3.62, C.oak], [99, C.b21]], [...cells(b21, 1.04, y21, SASH(2, 2), 0.12), shopBay(0.35, 4.14, [0.62, 2.72], [2.96, 3.36]), at(4.86, 0.68, [0.1, 2.72], DOORO(2.2))], (t, F) => {
+    shopFrame(t, F, [2.8, 3.42, 3.62], [[4.42, 0.12]], {pier: C.oak, fascia: C.oak, cornice: C.oak}, {proj: 0.4}); for (const s of [0.13, F.len - 0.24]) slab(t, F.f, s, 0.02, s < 1 ? 0.24 : 0.44, 2.75, 0.13, C.hard, 0); slab(t, F.f, 2.24, 0.04, 3.83, 0.5, 0.18, C.hard, 0);
     for (const s of b21) for (const [y0, y1] of y21) { fan(t, F, s, y1 + 0.05, 1.04, C.b25, 0.3); slab(t, F.f, s, y0 - 0.1, 1.2, 0.1, 0.12, C.white, 0); } pins(t, F, [0.2, 1.9, 3.6, 5.6], [5.95, 8.2]);
     entablature(t, F, [10.45, 11.0, 11.5], C.white, {proj: 0.55, dentils: 0.15}); dormer(t, F, 2.75, 11.5, 1.1, 0.72, TRIM, {round: true, out: -0.06}); drawHoistBeam(t, F, 2.75, 12.3, {c: C.white, reach: 1.3, out: 0.08});
   });
@@ -69,8 +69,8 @@ export function buildHaarlemmerdijk2129(_w: number, _d: number, b: BuildingTools
 
   // ---- 29: the balustrade
   const H29 = q.house(rings[4], X[4], X[5]), b29 = [0.98, 2.58], a29 = 1.75;
-  const f29 = front('n43', H29.L, [[3.4, C.white], [99, C.b25]], [...cells(b29, 0.94, [pair(3.72, 5.45)], SASHD(1, 2)), shopBay(0.2, 2.24, [0.55, 2.46], [2.54, 2.86]), at(2.78, 0.76, [0.1, 2.4], DOORD(2.2))], (t, F) => {
-    slab(t, F.f, 1.22, 2.5, 2.1, 0.4, 0.09, C.plinth, 0); longBand(t, F, 0, F.len, 3.0, 3.24, 0.08, C.white); longBand(t, F, 0, F.len, 3.24, 3.38, 0.24, C.white); for (const s of [0.09, 2.32, 3.4]) slab(t, F.f, s, 0.02, 0.14, 2.95, 0.09, C.white, 0); slab(t, F.f, 1.22, 0.04, 2.05, 0.62, 0.1, C.plinth, 0); slab(t, F.f, F.len - 0.2, 0.02, 0.38, 1.05, 0.12, C.plinth, 0);
+  const f29 = front('n43', H29.L, [[3.4, C.white], [99, C.b25]], [...cells(b29, 0.94, [pair(3.72, 5.45)], SASHD(1, 2)), shopBay(0.15, 3.25, [0.55, 2.46], [2.54, 2.86])], (t, F) => {
+    slab(t, F.f, 1.7, 2.5, 3.1, 0.4, 0.09, C.plinth, 0); longBand(t, F, 0, F.len, 3.0, 3.24, 0.08, C.white); longBand(t, F, 0, F.len, 3.24, 3.38, 0.24, C.white); for (const s of [0.07, 3.4]) slab(t, F.f, s, 0.02, 0.14, 2.95, 0.09, C.white, 0); slab(t, F.f, 1.7, 0.04, 3.05, 0.62, 0.1, C.plinth, 0); slab(t, F.f, F.len - 0.2, 0.02, 0.38, 1.05, 0.12, C.plinth, 0);
     for (const s of b29) { for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.53, 3.7, 0.11, 1.8, 0.05, C.white, 0); slab(t, F.f, s, 5.48, 1.17, 0.12, 0.06, C.white, 0); slab(t, F.f, s, 3.56, 1.2, 0.13, 0.12, C.white, 0); }
     entablature(t, F, [5.85, 6.22, 6.62], C.white, {proj: 0.52}); for (const s of [0.2, a29, F.len - 0.2]) { slab(t, F.f, s, 5.75, 0.16, 0.58, 0.28, C.white, 0); leaf(t, F.f, s, 6.2, s === a29 ? 1.15 : 0.5, 0.18, -Math.PI / 2, 0.09, C.white, s === a29 ? 0.06 : 0.28, 0.1); }
     for (const [x0, x1] of [[0.08, 1.02], [2.48, F.len - 0.08]]) { const m = (x0 + x1) / 2, w = x1 - x0; slab(t, F.f, m, 6.62, w, 0.09, 0.16, C.white, 0.05); slab(t, F.f, m, 7.12, w, 0.1, 0.18, C.white, 0.04); for (let k = 0; k <= 7; k++) slab(t, F.f, x0 + 0.06 + k * (w - 0.12) / 7, 6.71, k % 7 ? 0.06 : 0.13, 0.41, k % 7 ? 0.07 : 0.16, C.white, k % 7 ? 0.09 : 0.05); }

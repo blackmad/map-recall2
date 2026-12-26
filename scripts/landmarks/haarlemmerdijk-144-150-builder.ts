@@ -18,7 +18,7 @@ import source from './haarlemmerdijk-144-150-footprints.json';
  * The climbing plants are left out. Rear walls are inferred.
  */
 const C = {b150: 'red', b148: 'greyBrick', b146: 'bronze', b144: 'pink', stone: 'sandstone', pui: 'blue', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH, DOOR} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark), TRIM = {trim: C.white, frame: C.frame, dark: C.dark};
+const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark), TRIM = {trim: C.white, frame: C.frame, dark: C.dark};
 
 export function buildHaarlemmerdijk144150(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow(raw, [-10.4, 7.203], [1.47, 18.193]), {L0, P, rings, settle} = q, B0 = [-0.0, 7.61, 11.83, 16.18], X = [0, 4.74, B0[1], B0[2], B0[3]];
@@ -29,15 +29,15 @@ export function buildHaarlemmerdijk144150(_w: number, _d: number, b: BuildingToo
 
   // ---- 150
   const H150 = q.house(rings[0], X[0], X[1]), b150 = [1.32, 3.4], y150 = [pair(4.36, 5.8), pair(6.96, 8.34), pair(9.66, 10.96)];
-  const f150 = front('n223', H150.L, [[3.2, C.white], [99, C.b150]], [...cells(b150, 1.42, y150, SASH(2, 1)), at(1.1, 0.96, [0.1, 2.94], DOOR(2.1)), shopBay(2.06, 4.1, [0.52, 2.86], [2.92, 3.14])], (t, F) => {
-    longBand(t, F, 0, F.len, 3.16, 3.3, 0.2, C.white); slab(t, F.f, 3.08, 0.44, 2.16, 0.08, 0.14, C.white, 0); for (const s of [0.2, 1.84, F.len - 0.22]) slab(t, F.f, s, 0.03, 0.26, 3.1, 0.07, C.white, 0);
+  const f150 = front('n223', H150.L, [[3.2, C.white], [99, C.b150]], [...cells(b150, 1.42, y150, SASH(2, 1)), shopBay(0.64, 4.1, [0.52, 2.86], [2.92, 3.14])], (t, F) => {
+    longBand(t, F, 0, F.len, 3.16, 3.3, 0.2, C.white); slab(t, F.f, 2.37, 0.44, 3.56, 0.08, 0.14, C.white, 0); for (const s of [0.2, F.len - 0.22]) slab(t, F.f, s, 0.03, 0.26, 3.1, 0.07, C.white, 0);
     for (const s of b150) for (const [y0, y1] of y150) { slab(t, F.f, s, y1, 1.5, 0.12, 0.08, C.hard, 0); slab(t, F.f, s, y0 - 0.12, 1.5, 0.1, 0.12, C.hard, 0); slab(t, F.f, s, y0 + 0.2, 1.42, 0.04, 0.05, C.iron, 0.02); }
     longBand(t, F, 0, F.len, 12.02, 13.06, 0.07, C.white); for (const s of [0.24, F.len - 0.24]) slab(t, F.f, s, 12.1, 0.4, 0.86, 0.12, C.hard, 0); for (let k = 0; k < 4; k++) slab(t, F.f, 0.92 + k * 0.97, 13.06, 0.78, 0.28, 0.08, C.dark, 0); for (let k = 0; k < 4; k++) longBand(t, F, 0, F.len, 13.36 + k * 0.15, 13.46 + k * 0.15, 0.16, C.hard);
   });
 
   // ---- 148
   const H148 = q.house(rings[3], X[1], X[2]), a148 = 1.42;
-  const f148 = front('n223', H148.L, [[5.7, C.white], [99, C.b148]], [at(a148, 1.24, [6.42, 8.4], SASH(2, 1)), at(a148, 1.24, [9.02, 11.0], SASH(2, 1)), at(0.72, 1.0, [2.36, 5.5], SASHD(1, 2)), at(1.94, 1.0, [2.36, 5.5], SASHD(1, 2)), at(0.72, 1.0, [0.1, 2.24], DOORD(2.05)), at(1.94, 1.0, [0.62, 2.24], SASHD(1, 1))], (t, F) => {
+  const f148 = front('n223', H148.L, [[5.7, C.white], [99, C.b148]], [at(a148, 1.24, [6.42, 8.4], SASH(2, 1)), at(a148, 1.24, [9.02, 11.0], SASH(2, 1)), at(0.72, 1.0, [2.36, 5.5], SASHD(1, 2)), at(1.94, 1.0, [2.36, 5.5], SASHD(1, 2)), at(0.72, 1.0, [0.62, 2.24], SASHD(1, 1)), at(1.9, 1.0, [0.1, 2.24], DOORD(2.05))], (t, F) => {
     longBand(t, F, 0, F.len, 5.68, 5.8, 0.16, C.white); for (const y of [6.42, 9.02]) { slab(t, F.f, a148, y - 0.1, 1.44, 0.1, 0.16, C.hard, 0); slab(t, F.f, a148, y + 1.98, 1.36, 0.12, 0.08, C.hard, 0); slab(t, F.f, a148, y + 0.9, 1.34, 0.05, 0.1, C.white, 0.02); slab(t, F.f, a148, y + 0.02, 1.3, 0.86, 0.03, 'glass', 0.06); }
     entablature(t, F, [11.36, 12.1, 12.86], C.white, {proj: 0.6}); slab(t, F.f, F.len - 0.12, 5.9, 0.1, 5.4, 0.12, C.white, 0);
   });
