@@ -40,6 +40,15 @@
 - "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
 - `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
+## 2026-12-26: A calmer homepage for a returning rider
+
+- David, on the live page as a returning rider: "this looks chaotic, pushing banner before fold bad". Two cards stood above the first picture and pushed its
+  title half a screen down, the What's New pill lay over the text and the question card, and three starts competed.
+- Now the returning rider gets their own words over the same picture (`landing/landingView.ts`, put in `.hero-words`): "Welcome back", what the next ride
+  does, one copper button. Free ride and the stamps are links. "222 names due · 30 min" is gone: it read like homework. No question card for them.
+- News is a line of the page under the picture (`#whats-new-slot`), so it can cover nothing. Still once per note.
+- The Today's ride card, off since 2026-11-09, had no place left and is deleted with its flag; `?ride=daily` still starts that ride.
+
 ## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
 
 - **Why:** David on Thaise Afhaal Dong Son: "can we get rid of these flat blurry ones entirely?". With the shared-goods rooms on, 617 shop windows in 508 buildings still fell back to the flat picture; 73 do now. Counted by meshing

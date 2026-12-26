@@ -2,6 +2,23 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "A calmer homepage when you come back",
+      "text": "The big picture is at the top again, with one button to continue riding. Free ride and your stamps are links below it, and news is one line under the picture.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-before.jpg",
+          "alt": "The homepage for a returning rider: two cards push the picture and its title down, and a blue pill lies over the text",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-after.jpg",
+          "alt": "The homepage for a returning rider: Welcome back over the picture of the canal, with one button and two quiet links",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "The homepage shows today's city",
       "text": "All pictures on the homepage are new: water with reflections, trees with real branches, and the Rijksmuseum with every window. Links you share show them too.",
