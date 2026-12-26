@@ -251,8 +251,8 @@ export type ResumeVerdict = 'kept' | 'user-picked' | 'not-a-pool-place' | 'left-
  * deal. A run leg is resumed on every reload until the rider arrives, so one
  * dealt before the fame tiers (2026-11-13) kept sending the rider to
  * Meerpadkerk, a small Noord church, for a day of rides (2026-11-14 report).
- * A destination the rider chose stands; review stops, home and other points
- * that are not pool places stand; a pool place below the tier from the leg's
+ * A destination the rider chose stands; home and other named points that are
+ * not pool places stand, one without a name (the old hidden review stop) does not; a pool place below the tier from the leg's
  * start, or one gone from the pool, does not.
  */
 export function judgeResumedLeg(
@@ -262,7 +262,7 @@ export function judgeResumedLeg(
 ): ResumeVerdict {
   if (leg.userPicked) return 'user-picked';
   const poi = pois.find(candidate => candidate.id === leg.to.id);
-  if (!poi) return leg.to.id.startsWith('lm-') ? 'left-the-pool' : 'not-a-pool-place';
+  if (!poi) return leg.to.id.startsWith('lm-') || !leg.to.name ? 'left-the-pool' : 'not-a-pool-place';
   const inRange = pois.filter(candidate => candidate.id !== leg.from.id && kmBetween(candidate, leg.from) <= ROUTE_POI_MAX_PAIR_KM);
   const factor = fameTierFactor(poi, tailOpenness(leg.from, samples), tailFloorFor(inRange));
   return factor >= RESUME_MIN_TIER_FACTOR ? 'kept' : 'below-the-tier';

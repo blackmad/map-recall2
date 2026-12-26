@@ -577,12 +577,15 @@ export const kitTrace: { fn: ((id: string, level: number, parts: Record<string, 
  */
 export const parapetTrace: { fn: ((id: string, side: 1 | -1, line: { s: number; p: Vec2; out: Vec2 }[], at: { level: number; piece: number }) => void) | null } = { fn: null };
 
+/** How thick a deck's slab is, metres, where nothing measured it. */
+export const slabThickness = (kind: KitInput['kind'], material: KitInput['material']): number => (kind === 'footbridge' ? 0.3 : material === 'steel' ? 0.5 : 0.55);
+
 function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number, number], [number, number]]): { mesh: MeshArrays; info: KitInfo } {
   const m = emptyMesh(true), { rows, kind, waterZ } = input;
   const info: KitInfo = { kind, triangles: 0, level, railingPosts: 0, piers: 0, arches: 0, abutments: 0, lamps: 0 };
   if (rows.length < 2) return { mesh: m, info };
   const C = KIT_COLOURS;
-  const thickness = input.thickness ?? (kind === 'footbridge' ? 0.3 : input.material === 'steel' ? 0.5 : 0.55);
+  const thickness = input.thickness ?? slabThickness(kind, input.material);
   const fascia: RGB = input.material === 'steel' ? C.steel : input.material === 'wood' ? C.wood : input.material === 'masonry' ? C.brick : C.concrete;
   const facts = input.facts ?? null, pal = paletteOf(facts);
 

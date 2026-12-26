@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Junction calls (src/canalRecall/game/junctionCall.ts), behind `?teach=1&calls=1`: before a turn onto a street
+// Junction calls (src/canalRecall/game/junctionCall.ts), on for everyone at Medium: before a turn onto a street
 // the rider has met, the route line stops at the corner and signs stand on the arms; steering is the answer.
 // The rider is moved along the planned route, since a cloud browser is too slow to ride it.
 const SHOTS = process.env.TEACH_SHOTS || '';
@@ -8,10 +8,10 @@ const shot = async (page: Page, name: string) => {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${name}.png` });
 };
 
-/** The Rijksmuseum to the Herengracht on the bike, with every street on the way already met. */
-async function ride(page: Page) {
+/** The Rijksmuseum to the Herengracht on the bike (or by water nearby), with every street on the way already met. */
+async function ride(page: Page, travel: 'car' | 'boat' = 'car') {
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto(`/canal-drive/?teach=1&calls=1&travel=car${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}#race=52.3655,4.8880,52.3614,4.8884,52.3683,4.8856`);
+  await page.goto(`/canal-drive/?travel=${travel}${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}#race=52.3655,4.8880,52.3614,4.8884,52.3683,4.8856`);
   await page.waitForFunction(() => {
     const g = (window as any).canalRecallGame;
     return g?.state === 4 && !g._intro;
@@ -129,9 +129,9 @@ test('a wrong turn costs nothing: the right sign lights and the route bends back
 // Every call must be answerable by simply riding the planned route: a rider who does that is never told they are wrong.
 /** `CALL_RIDES=60` for a wider sweep. */
 const RIDES = Number(process.env.CALL_RIDES || 10);
-test('ten rides that follow the route exactly get calls and never a wrong turn', async ({ page }) => {
+for (const travel of ['car', 'boat'] as const) test(`ten rides by ${travel} that follow the route exactly get calls and never a wrong turn`, async ({ page }) => {
   test.setTimeout(400_000);
-  await ride(page);
+  await ride(page, travel);
   const out = await page.evaluate(RIDES => {
     const g = (window as any).canalRecallGame;
     g._updateRacing = () => {}; // only this loop moves the rider

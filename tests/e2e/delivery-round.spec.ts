@@ -45,9 +45,11 @@ test('a delivery shift: into the street, directions, help in steps, four doors a
     await page.waitForFunction(() => (window as any).canalRecallGame._delivery.phase === 'door', null, { timeout: 60_000 });
     expect(await game('[g.state, g._delivery.results.length]'), 'the ride goes on at the door').toEqual([4, door]);
     await expect(line).toContainText('“');
-    await expect(help).toHaveCount(0);
-    // The customer's five seconds are ride time, which a software-drawn page passes slowly.
-    await page.evaluate(() => { (window as any).canalRecallGame._delivery.doorUntil = 0; });
+    expect(await game('g.vectorMap.extras.delivery.debug.stage'), 'someone takes the bag').toBe('took');
+    if (door === 1) expect((await line.textContent())!.length, 'a line about the street, not only a thank-you').toBeGreaterThan(40);
+    // The rider moves on when they have read it; the last bag ends the shift.
+    await expect(help).toHaveText(door === 4 ? /Finish the shift/ : /Next bag/);
+    await help.click();
     if (door === 4) break;
     await page.waitForFunction(id => { const d = (window as any).canalRecallGame._delivery; return d.phase === 'riding' && d.current.id !== id; }, before, { timeout: 60_000 });
     expect(await page.evaluate(first => first === (window as any).canalRecallGame.track, track), 'nothing reloads between doors').toBe(true);

@@ -78,3 +78,17 @@ test('a species has its own leaf, or the nearest; it travels with the instance c
   assert.equal(withLeaf(0.3, ''), 0.3);
   for (const species of ['fraxinus excelsior', 'tilia cordata']) { const r = Math.fround(withLeaf(0.3, species)); assert.equal(Math.floor(r / 2) - 1, LEAF_CELL[leafOf(species)!]); assert.ok(Math.abs(r % 2 - 0.3) < 1e-5); }
 });
+test('the pieces of a plant on a wall lie along it and close into one mass', () => {
+  const pack = decodePack(new Uint8Array(fs.readFileSync(new URL(`../../../public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}/fronts.bin`, import.meta.url))));
+  for (const id of TUFTS) for (const lod of ['near', 'far']) {
+    const m = pack.get(`${id}/${lod}`)!, tris: number[][] = []; let along = 0, all = 0;
+    for (let i = 0; i < m.positions.length; i += 9) {
+      const p = Array.from(m.positions.slice(i, i + 9)), e = [0, 1, 2].map(k => p[3 + k] - p[k]), f = [0, 1, 2].map(k => p[6 + k] - p[k]);
+      const n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n); tris.push(p); all += l; along += Math.abs(n[1]);
+    }
+    assert.ok(along / all > 0.6, `${id}/${lod}: ${along / all} of the leaves face the street; level branches read as little trees on shelves`);
+    // Half a metre apart, as front-leaves-v1 places them: every spot of the wall between four pieces is covered.
+    const over = (x: number, z: number) => tris.some(([ax, , az, bx, , bz, cx, , cz]) => { const s = (px: number, pz: number, qx: number, qz: number) => (qx - px) * (z - pz) - (qz - pz) * (x - px), a = s(ax, az, bx, bz), b = s(bx, bz, cx, cz), c = s(cx, cz, ax, az); return (a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0); });
+    for (let x = 0; x <= 0.5; x += 0.05) for (let z = 0; z <= 0.5; z += 0.05) assert.ok([0, 0.5].some(u => [0, 0.5].some(v => over(x - u, z - v))), `${id}/${lod}: bare wall at ${x}, ${z}`);
+  }
+});
