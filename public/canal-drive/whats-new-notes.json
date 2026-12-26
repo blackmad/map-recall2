@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Hedges and geraniums that look planted",
+      "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-before.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.63,
+              0.88,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-after.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, now with photographed leaves",
+          "caption": "Bulldog, Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-before.jpg",
+          "alt": "A window box with orange geraniums on a brick house, before",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.38,
+              0.42,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-after.jpg",
+          "alt": "A window box with orange geraniums on a brick house, now with photographed leaves",
+          "caption": "Nieuwe Ridderstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-before.jpg",
+          "alt": "A long hedge along the pavement in front of houses, before",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.2,
+              0.72,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-after.jpg",
+          "alt": "A long hedge along the pavement in front of houses, now with photographed leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Beds hold the plants Amsterdam really uses",
+      "text": "The city's 33,886 planting beds are filled from Amsterdam's own plant lists: cranesbill, lady's mantle, lavender, catmint, grasses and daylilies in patches, with snowberry, cotoneaster and laurel among the shrubs. Flowers are fewer and softer in colour. The city's register names the kind of bed but not the plants, so which one stands where is our pick, in the proportions that 177 beds show on street photos. The leaves come from photographs. The soil of every bed is one dark surface, hedges lean with their slope, and lawns show blades of grass up close.",
+      "where": [
+        4.971449,
+        52.298007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planted-beds-before.jpg",
+          "alt": "Flat green leaves lying on the lawn beside a path",
+          "caption": "Holendrecht — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.12,
+              1.0,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planted-beds-after.jpg",
+          "alt": "Beds of closed knee-high shrubs with small leaves on both sides of a path",
+          "caption": "Holendrecht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Straight roofs and whole fronts on the canals",
       "text": "Roofs on crooked plots now stand on the middle of their front instead of sloping from one side to the other. 270 old canal houses lost a blank strip of brick that squeezed their windows. And 3,400 houses that wore a stepped or bell gable by chance have a straight cornice, as most of them do in the street.",
       "where": [

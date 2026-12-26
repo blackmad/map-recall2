@@ -115,6 +115,62 @@
 - **The blank-wall check pays again:** it asked for a photo of the theatre's water side, first drawn as closed steel. Pictures of 2020 between the trees show a strip of glass over the water all along it.
 - **Not on any photo:** the top storey of the theatre's water side and the wall behind the choir of the Sacramentskerk are behind trees and gardens; both are drawn by assumption, said so in the builders.
 - **Window frames need a frame name:** a frame in the palette colour `stone` or `blue` counts as wall and buries its own glass in the audit; `white` with a grey hex does not.
+## Planting beds, up close (2026-12-25)
+
+David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four causes, each mended for the whole city:
+
+- **Flat flowers**: `flowers()` drew each as one five-cornered plate, and the free models copied them. Our own shape, which phones draw, has petals now.
+- **The wrong plants** (David: "those plants don't really look like the kinds of stuff we plant here"): beds were anonymous mounds with bright mixed flowers. `planting/species.ts` holds about 60
+  plants from the city's own purchase list, tree-pit guide and a neighbourhood's planting plan (links in the file). The register gives a bed's kind, never its species, so which plant
+  stands where is a rule: one kind in a block for shrubs, a handful in patches for perennials. 1,631 beds became ornamental grass, prairie planting or ground-covering perennials, which the
+  register does tell apart (`build-planting.ts --kinds`). Shapes: small-leaved and broad-leaved shrub, leafy mat, mat with a few flowers, flower spikes, tussock; their leaves are drawn in
+  `scripts/free-plants/bed-leaves.ts`. 85 street photos were the yardstick: closed green mats, few and muted flowers. How often each occurs follows
+  photos of 420 random beds read by Antigravity (45 of 53 known ones right; 177 name a plant with enough certainty; the rest mostly show no bed, as panoramas can be 3 m out): mostly small-leaved
+  shrubs of about 0.7 m, little laurel, lavender in 1 perennial bed in 20. Photos and answers: `/mnt/project-files/plant-beds`.
+- **Bushes on a point**: the leaf cards of the bed models began a third of the way up and the dark body under them tapered, so tall shrubs (Sarphatipark, 52.35437,4.8990 heading 270)
+  showed a smooth dark belly. Both reach the ground now, with as many triangles as before.
+- **Ground cover like rugs** (David: "these flat plants still look bad?"): the low plants were a dome 1 high pressed to a third, so every leaf lay flat, and a plant within a metre of the rider was
+  pressed to a seventh again. `cover()` in `build-fronts.ts` lays the leaves out in the plant's real proportions, leaning every way, with tufts seen from the side standing out of an uneven top; plants
+  are 1.4 times as wide, so they grow into each other; and none bends below 0.24 m. Tests hold both: more than half of the leaves steeper than 35 degrees, at most 6 % bare earth. Phones keep the old shape.
+- **Closer to the photos** (David on that version: "Keep trying"): laid beside close-ups of seven real beds, our leaves were 3 to 5 times too big, all one green, the grass blades too wide. A sprig is
+  now a closed picture of about 400 leaves of 2 to 5 cm, light on top and dark below, some yellowed (`bed-leaves.ts` `FOLIAGE`); grasses are sheaves of 95 thin blades; greens are lighter and greyer
+  (`SUNLIT` in `build-fronts.ts`); and a last pass plants one more wherever earth would still show.
+- **Speed**, David's Mac, 26 Dec, 9e3a1c71e against 8ea2e33fb: +0.44 ms a frame in a flower bed at the Archimedesplantsoen, -0.15 ms at the Sarphatipark. Phones not measured.
+- **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
+  a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.
+- **Hedges in steps** (13,801 hedges, 633,000 pieces): each piece stood flat on the ground under its middle. It leans between the ground at its two ends now.
+  A rider in a bed also pressed every plant round them to 14 % of its height, piece by piece. Now nothing near them stands over 0.5 m, so flowers keep their shape and a hedge its line.
+- **Blocky grass**: lawn, park, garden and wood floors were random squares of 4 to 7 cm. `ownGround/grassTexture.ts` paints one picture of blades for all four, each in its own tone;
+  its average is the tone, so the ground from afar is what it was.
+- **Photographed leaves** (26 December): David said the ground cover still looked flat, and later that the drawn hedge leaves were bad. The sprays, grass tufts and flower spikes of `bed-leaves.ts` are now laid together
+  from photographed leaves (`bed-leaves.py`, CC0 models of Poly Haven), nearly grey, so each species keeps its own colour. The same pictures dress the plants on walls and in pots. No more triangles or pictures than before.
+
+## Hedges and geraniums with photographed leaves (2026-12-26)
+
+- **Why:** David on the first new hedges and window boxes (PR 897, never landed): "hedges bad, new flowers bad". Beside street photos the drawn small leaves read as even noise on a razor-sharp block, and the
+  flowers as ragged blotches on a mossy lump. A real hedge has leaves you can tell apart, dark gaps, loose shoots and a light top; real geraniums are many small round heads on stems above their leaves.
+- **How:** David picked hedge A and flowers A out of three versions of each, photographed in the game beside a street photo. The leaves are cut from the pictures of two CC0 models of Poly Haven and laid together
+  as clumps (`scripts/free-plants/photo-leaves.py` writes `photo-leaves.png`, which takes the place of the kit's flowers in `fronts.webp`). `Bed.hedge()` in `build-fronts.ts` is a closed bevelled wall of leaves with
+  loose clumps over it, in metres, so leaves are as big on a planter as on a long hedge. `Bed.geraniums()` and `windowBox()` make the flowers.
+- **Where:** café planters (own shape `cafe-hedge/near`), the city's 13,801 hedges (half of their bed's green comes through), front garden hedges and beds, flower pots, every window box.
+- The leaves on a planter take the furniture's `polygonOffset`; without it the green block under them drew an olive edge through the leaves.
+
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
