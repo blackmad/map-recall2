@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="../css/enamel.css" rel="stylesheet">
+<link href="../css/tool-page.css" rel="stylesheet">
 <style>
 :root{--page:var(--day-paper);--raised:var(--day-paper-raised);--sunk:var(--day-paper-sunk);--ink:var(--day-ink);--muted:var(--day-ink-muted);--line:var(--day-line);--line-strong:var(--day-line-strong);--copper:var(--day-accent);--copper-ink:var(--day-accent-ink);--gutter:clamp(16px,4.5vw,56px);--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--display:var(--font-plaque);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -29,14 +30,15 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--gutter)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:8px}
-.wordmark{display:inline-flex;align-items:center;padding:10px 16px 11px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:clamp(10px,2.4vw,24px)}
 .top nav a{font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 2px}
 .top nav a:hover{color:var(--copper-ink)}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
-h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
-h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
+/* The bar's sheet (tool-page.css, linked above this block) restyles headings and fields under html.tool;
+   these pages keep their own look, so the clashing selectors are repeated with html.tool and win by order. */
+h1,html.tool h1,h2,html.tool h2,h3,html.tool h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,html.tool h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2,html.tool h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
+h3,html.tool h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
 .kicker{font:700 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 12px}
 .kicker a{color:inherit}
 .lede{margin:18px 0 0;max-width:36rem;color:var(--muted);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
@@ -95,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 footer p{margin:0;max-width:46rem}
 footer p a{color:var(--muted)}
 .filter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 0}
-.filter input{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
+.filter input,html.tool .filter input[type=search]{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
 .filter span{color:var(--muted);font-size:15px}
 .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .hoods a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -120,8 +122,8 @@ footer p a{color:var(--muted)}
 </style>
 </head>
 <body>
+<script src="../js/tool-page.bundle.js" data-bar></script>
 <header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="../landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
   <nav aria-label="Site">
     <a href="index.html">Neighbourhoods</a>
     <a class="hide-sm" href="../explore.html">Buildings</a>
@@ -177,7 +179,7 @@ footer p a{color:var(--muted)}
 <li data-name="museumkwartier oud-zuid"><a href="museumkwartier.html"><div class="thumb"><div class="blank" aria-hidden="true">Museumkwartier</div><img style="position:relative" src="shots/museumkwartier-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Museumkwartier</h2><p>Quarter in Oud-Zuid · 71 models · 64 facts</p></div></a></li>
 <li data-name="narva-eiland houthaven"><a href="narva-eiland.html"><div class="thumb"><div class="blank" aria-hidden="true">Narva-eiland</div><img style="position:relative" src="shots/narva-eiland-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Narva-eiland</h2><p>Neighbourhood in Houthaven · 9 models · 1 fact</p></div></a></li>
 <li data-name="nieuwe pijp "><a href="nieuwe-pijp.html"><div class="thumb"><div class="blank" aria-hidden="true">Nieuwe Pijp</div><img style="position:relative" src="shots/nieuwe-pijp-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Nieuwe Pijp</h2><p>Neighbourhood · 30 models · 18 facts</p></div></a></li>
-<li data-name="nieuwmarkt/lastage "><a href="nieuwmarkt-lastage.html"><div class="thumb"><div class="blank" aria-hidden="true">Nieuwmarkt/Lastage</div><img style="position:relative" src="shots/nieuwmarkt-lastage-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Nieuwmarkt/Lastage</h2><p>Quarter · 144 models · 172 facts</p></div></a></li>
+<li data-name="nieuwmarkt/lastage "><a href="nieuwmarkt-lastage.html"><div class="thumb"><div class="blank" aria-hidden="true">Nieuwmarkt/Lastage</div><img style="position:relative" src="shots/nieuwmarkt-lastage-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Nieuwmarkt/Lastage</h2><p>Quarter · 145 models · 172 facts</p></div></a></li>
 <li data-name="nieuwmarktbuurt nieuwmarkt/lastage"><a href="nieuwmarktbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Nieuwmarktbuurt</div><img style="position:relative" src="shots/nieuwmarktbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Nieuwmarktbuurt</h2><p>Neighbourhood in Nieuwmarkt/Lastage · 12 models · 36 facts</p></div></a></li>
 <li data-name="oostelijk havengebied "><a href="oostelijk-havengebied.html"><div class="thumb"><div class="blank" aria-hidden="true">Oostelijk Havengebied</div><img style="position:relative" src="shots/oostelijk-havengebied-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Oostelijk Havengebied</h2><p>Quarter · 38 models · 29 kit buildings · 62 facts</p></div></a></li>
 <li data-name="oostelijke eilanden "><a href="oostelijke-eilanden.html"><div class="thumb"><div class="blank" aria-hidden="true">Oostelijke Eilanden</div><img style="position:relative" src="shots/oostelijke-eilanden-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Oostelijke Eilanden</h2><p>Quarter · 39 models · 64 facts</p></div></a></li>
@@ -192,8 +194,8 @@ footer p a{color:var(--muted)}
 <li data-name="rapenburg nieuwmarkt/lastage"><a href="rapenburg.html"><div class="thumb"><div class="blank" aria-hidden="true">Rapenburg</div><img style="position:relative" src="shots/rapenburg-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Rapenburg</h2><p>Neighbourhood in Nieuwmarkt/Lastage · 16 models · 30 facts</p></div></a></li>
 <li data-name="revaleiland houthaven"><a href="revaleiland.html"><div class="thumb"><div class="blank" aria-hidden="true">Revaleiland</div><img style="position:relative" src="shots/revaleiland-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Revaleiland</h2><p>Neighbourhood in Houthaven · 8 models · 5 facts</p></div></a></li>
 <li data-name="rijnbuurt rivierenbuurt"><a href="rijnbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Rijnbuurt</div><img style="position:relative" src="shots/rijnbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Rijnbuurt</h2><p>Quarter in Rivierenbuurt · 9 models · 9 facts</p></div></a></li>
-<li data-name="rivierenbuurt "><a href="rivierenbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Rivierenbuurt</div><img style="position:relative" src="shots/rivierenbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Rivierenbuurt</h2><p>Quarter · 31 models · 22 facts</p></div></a></li>
-<li data-name="scheldebuurt "><a href="scheldebuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Scheldebuurt</div><img style="position:relative" src="shots/scheldebuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Scheldebuurt</h2><p>Quarter · 16 models · 15 facts</p></div></a></li>
+<li data-name="rivierenbuurt "><a href="rivierenbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Rivierenbuurt</div><img style="position:relative" src="shots/rivierenbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Rivierenbuurt</h2><p>Quarter · 32 models · 22 facts</p></div></a></li>
+<li data-name="scheldebuurt "><a href="scheldebuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Scheldebuurt</div><img style="position:relative" src="shots/scheldebuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Scheldebuurt</h2><p>Quarter · 17 models · 15 facts</p></div></a></li>
 <li data-name="schinkelbuurt oud-zuid"><a href="schinkelbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Schinkelbuurt</div><img style="position:relative" src="shots/schinkelbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Schinkelbuurt</h2><p>Quarter in Oud-Zuid · 4 models · 31 facts</p></div></a></li>
 <li data-name="slotervaart "><a href="slotervaart.html"><div class="thumb"><div class="blank" aria-hidden="true">Slotervaart</div><img style="position:relative" src="shots/slotervaart-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Slotervaart</h2><p>Quarter · 752 kit buildings · 16 facts</p></div></a></li>
 <li data-name="sluisbuurt "><a href="sluisbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Sluisbuurt</div><img style="position:relative" src="shots/sluisbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Sluisbuurt</h2><p>Neighbourhood · 4 facts</p></div></a></li>
@@ -204,7 +206,7 @@ footer p a{color:var(--muted)}
 <li data-name="stadionbuurt oud-zuid"><a href="stadionbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Stadionbuurt</div><img style="position:relative" src="shots/stadionbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Stadionbuurt</h2><p>Quarter in Oud-Zuid · 25 models · 41 facts</p></div></a></li>
 <li data-name="stettineiland houthaven"><a href="stettineiland.html"><div class="thumb"><div class="blank" aria-hidden="true">Stettineiland</div><img style="position:relative" src="shots/stettineiland-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Stettineiland</h2><p>Neighbourhood in Houthaven · 4 models · 1 fact</p></div></a></li>
 <li data-name="tuindorp nieuwendam "><a href="tuindorp-nieuwendam.html"><div class="thumb"><div class="blank" aria-hidden="true">Tuindorp Nieuwendam</div><img style="position:relative" src="shots/tuindorp-nieuwendam-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Tuindorp Nieuwendam</h2><p>Neighbourhood · 22 models · 660 kit buildings · 3 facts</p></div></a></li>
-<li data-name="uilenburg nieuwmarkt/lastage"><a href="uilenburg.html"><div class="thumb"><div class="blank" aria-hidden="true">Uilenburg</div><img style="position:relative" src="shots/uilenburg-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Uilenburg</h2><p>Neighbourhood in Nieuwmarkt/Lastage · 5 models · 25 facts</p></div></a></li>
+<li data-name="uilenburg nieuwmarkt/lastage"><a href="uilenburg.html"><div class="thumb"><div class="blank" aria-hidden="true">Uilenburg</div><img style="position:relative" src="shots/uilenburg-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Uilenburg</h2><p>Neighbourhood in Nieuwmarkt/Lastage · 6 models · 25 facts</p></div></a></li>
 <li data-name="valkenburg nieuwmarkt/lastage"><a href="valkenburg.html"><div class="thumb"><div class="blank" aria-hidden="true">Valkenburg</div><img style="position:relative" src="shots/valkenburg-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Valkenburg</h2><p>Neighbourhood in Nieuwmarkt/Lastage · 11 models · 8 facts</p></div></a></li>
 <li data-name="van galenbuurt de baarsjes"><a href="van-galenbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Van Galenbuurt</div><img style="position:relative" src="shots/van-galenbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Van Galenbuurt</h2><p>Neighbourhood in De Baarsjes · 14 models · 315 kit buildings · 6 facts</p></div></a></li>
 <li data-name="van lennepbuurt "><a href="van-lennepbuurt.html"><div class="thumb"><div class="blank" aria-hidden="true">Van Lennepbuurt</div><img style="position:relative" src="shots/van-lennepbuurt-cover.jpg" alt="" loading="lazy" decoding="async"></div><div class="body"><h2>Van Lennepbuurt</h2><p>Quarter · 23 models · 19 facts</p></div></a></li>

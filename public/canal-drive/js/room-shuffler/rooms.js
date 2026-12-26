@@ -132,6 +132,21 @@ window.ROOMS = {
    "pizzeria"
   ],
   [
+   "bistro",
+   "Bistro",
+   "bistro"
+  ],
+  [
+   "mezze",
+   "Mezze",
+   "mezze"
+  ],
+  [
+   "wineBar",
+   "Wine bar",
+   "wineBar"
+  ],
+  [
    "japanese",
    "Japanese",
    "japanese"
@@ -190,6 +205,16 @@ window.ROOMS = {
    "boutique",
    "Boutique",
    "boutique"
+  ],
+  [
+   "menswear",
+   "Menswear",
+   "menswear"
+  ],
+  [
+   "womenswear",
+   "Womenswear",
+   "womenswear"
   ],
   [
    "hairdresser",
@@ -332,6 +357,41 @@ window.ROOMS = {
    "greengrocer"
   ],
   [
+   "appliances",
+   "Appliances",
+   "appliances"
+  ],
+  [
+   "carpets",
+   "Carpets",
+   "carpets"
+  ],
+  [
+   "yoga",
+   "Yoga",
+   "yoga"
+  ],
+  [
+   "ducks",
+   "Ducks",
+   "ducks"
+  ],
+  [
+   "burgerBar",
+   "Burger bar",
+   "burgerBar"
+  ],
+  [
+   "turkishBakery",
+   "Turkish bakery",
+   "turkishBakery"
+  ],
+  [
+   "diy",
+   "Diy",
+   "diy"
+  ],
+  [
    "takeaway",
    "Takeaway",
    "takeaway"
@@ -385,6 +445,26 @@ window.ROOMS = {
    "guitars",
    "Guitars",
    "guitars"
+  ],
+  [
+   "synths",
+   "Synths",
+   "synths"
+  ],
+  [
+   "drums",
+   "Drums",
+   "drums"
+  ],
+  [
+   "violins",
+   "Violins",
+   "violins"
+  ],
+  [
+   "brass",
+   "Brass",
+   "brass"
   ],
   [
    "instruments",
