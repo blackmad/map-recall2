@@ -55,7 +55,7 @@ test('a returning rider gets one leading button over the same picture, from loca
   expect(m.scroll).toBeLessThanOrEqual(m.vw);
   await page.waitForLoadState('networkidle');
   // The What's New line reads the notes and the deployment stamp on every load; the rider's words come from localStorage alone.
-  const newsReads = /\/(whats-new-notes|deployment)\.json(\?|$)/;
+  const newsReads = /\/(whats-new-notes|whats-new-landed|deployment)\.json(\?|$)/;
   expect(reads.filter(r => !newsReads.test(r.url())).map(r => `${r.resourceType()} ${r.url()}`)).toEqual([]);
   await page.screenshot({ path: `${shots}/landing-returning-${info.project.name}.png` });
 });
