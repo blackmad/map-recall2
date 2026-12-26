@@ -24,6 +24,7 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 - Hotels drawn as a restaurant (Bastion Noord, Park Plaza Victoria, Amadi Panorama, Jaz, Andaz) wait for the paused hotel lobbies.
 - MIDI Amsterdam's real sign has two lines, a sound wave and a plug; the kit letters one line.
 - Shops on neither list keep the trade their name suggests; street photos would settle them.
+- 550 named eateries keep the shared dining room: 261 have no category anywhere, the rest only say "Restaurant". Menus or signs on street photos would settle them.
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 

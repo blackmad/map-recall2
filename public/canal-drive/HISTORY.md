@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## David's 26 notes on the shop page: rooms by trade, names on hotels, generics sorted (2026-12-26)
+
+- **Why:** David went through `/shopfronts` card by card. Most notes had one of four causes, so each was fixed for every trade: a trade borrowed another trade's room, shelves were too full, printed letters were
+  blurry, or a card held shops of many kinds.
+- **Rooms:** new trades `white`, `lamps`, `rugs`, `pets`, `diy`, `yoga`, `duck`, `burger`, `turkish`, `club` (`roomKit/trades/`), plus men's and women's clothes; chain rooms take the chain's own fascia colour.
+- **Letters:** sans signs come from a second, sharper page of the letter atlas (`SANS_PAGE` in `retailLogos.ts`, `add-sans-letters.ts`), so a sans letter's layer is the word's layer plus `SANS_PAGE`.
+- **Sorting:** `listedRooms.ts` reads the Foursquare category, the OSM tags and the name. Of 1,940 named eateries 1,390 get a kind; of the other 550, 261 have no category anywhere and the rest only say "Restaurant".
+  251 of 326 takeaways and 163 of 624 boutiques are sorted; the other boutiques are mixed clothing. The page has a card for each kind with five shops or more (`ROOM_CARD_MIN`).
+- **Hotels:** 24 random street photos of the 263: nearly all keep house windows and doors and only carry a name. So no shopfront was made up; a `NAME_PLATE` hangs under the string course (`hotelName`, `namePlate()`).
+- **Judged:** a reviewer without context named 15 of 16 shops. `perf:quick` is within limits; one run in two of `desktop belt-36s` caught an extra far block loading (+5.8 % triangles), the repeat gave +0.4 %.
+
 ## Shops sell what they sell: synths, daycares, 49 wrong trades (2026-12-26)
 
 - **Why:** David on Overtoom 431 ("it's not a guitar shop it's a synth store") and 215 ("I think it might be a daycarE?"). Every instrument shop took the guitar room unless its name said otherwise; the
