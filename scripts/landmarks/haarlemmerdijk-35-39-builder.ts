@@ -28,7 +28,7 @@ export function buildHaarlemmerdijk3539(_w: number, _d: number, b: BuildingTools
 
   // ---- 35
   const H35 = q.house(rings[0], X[0], X[1]), b35 = [0.88, 2.74], y35 = [pair(4.42, 6.25), pair(6.98, 8.68)];
-  const f35 = front('n43', H35.L, [[3.98, C.white], [99, C.b35]], [...cells(b35, 1.1, y35, SASHD(1, 2)), at(0.52, 0.86, [0.1, 2.72], DOORD(2.2)), shopBay(1.6, 3.42, [0.62, 2.8], [2.98, 3.5])], (t, F) => {
+  const f35 = front('n43', H35.L, [[3.98, C.white], [99, C.b35]], [...cells(b35, 1.1, y35, SASHD(1, 2)), shopBay(0.15, 1.06, [0.3, 2.8]), shopBay(1.6, 3.48, [0.62, 2.8], [2.98, 3.5])], (t, F) => {
     shopFrame(t, F, [2.88, 3.68, 3.96], [[1.28, 0.5], [F.len - 0.16, 0.3]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.24}); slab(t, F.f, 2.5, 0.05, 1.8, 0.5, 0.12, C.white, 0);
     for (const s of b35) for (const [y0, y1] of y35) { for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.6, y0 - 0.02, 0.1, y1 - y0 + 0.04, 0.05, C.white, 0); slab(t, F.f, s, y1 + 0.02, 1.3, 0.1, 0.05, C.white, 0); slab(t, F.f, s, y0 - 0.13, 1.34, 0.11, 0.12, C.white, 0); }
     entablature(t, F, [9.28, 9.72, 10.35], C.white, {proj: 0.58}); slab(t, F.f, 1.95, 10.36, 0.8, 0.55, 0.9, C.dark, -0.95); slab(t, F.f, 1.95, 10.91, 1.05, 0.12, 1.15, C.white, -1.05); drawHoistBeam(t, F, 1.95, 11.05, {c: C.hard, reach: 1.4, out: 0.1});
