@@ -24,6 +24,16 @@ Three notes of David on pictures in What's New.
 - **Now:** `Bed.wall()` in `build-fronts.ts`: a leafy body and sprigs of the beds' small leaves that lie along the wall and reach past the rim, in fewer triangles near by than our own pieces (68 against 104). The pieces
   also stand up to 9 cm off the photo's half-metre grid. A test holds it: the leaves face the street and no wall shows between four pieces. Phones keep the older pieces.
 
+## 2026-12-26: What's New in the order things went live
+
+- **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a
+  day's worth of them: 25 of the 26 that landed at 04:55 stood under 25 December, between notes that had been live since noon.
+- **The time is worked out, not written:** `scripts/whats-new/landed.ts` reads main's own landings (first parents) and notes for each note the first
+  landing that had it. The deploys run it on the commit they publish and fetch the history they need, so no pull request touches
+  `whats-new-landed.json`. The committed file only saves the walk from the first note. A note that got a new title keeps its time (its first picture).
+- **The page** starts with "Newest update", its time, its count and all its titles, then a part for each day. The toast on the homepage names a note from the newest landing.
+- When the history cannot be read, new notes get the published commit's time and the deploy goes on.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
@@ -665,7 +675,6 @@ paving left of the handlebar, and a thin crack crossed the edge.
 - **Cost:** no triangles, texture, download or worker job. On an M4 Pro 0.5-0.6 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, blended so nothing is skipped); a street view
   gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
   (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
-
 
 ## 2026-12-26: Every tool page on What's New, in one look
 
@@ -1549,7 +1558,6 @@ Verdicts with photo dates: /mnt/project-files/retail-bays/tenants-20261225/verdi
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
   software. It now has the same patience as the wait for the rider after it (60 to 90 s). What the drives must achieve is unchanged.
 - The nightly job's log now names the failed test and line. Before, only the bare error reached it and the rest sat in the artifact.
-
 
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
@@ -10381,8 +10389,6 @@ Feedback 09e7bce0 / 6070a7e5: the blue glazed top storey on generic flat roofs w
 
 Feedback a4013653/10ada6d9 read the Pontsteiger as generic windows drawn over the model. Nothing underlays it (generic layer, baked HIDE and covers all suppress its five OSM outlines). Cause: `cityLook.ts` box-UV path tiled the glass pane cell every metre on GLBs without UVs (409 of 766 drawn GLBs), so each window drew 2–3 stacked panes. Box-path pane layers now take one flat mid-pane sample (`BOX_PANE_UV`). Pinned in `cityLook.test.ts`; `modelOverlap.test.ts` (`coverCollisions`) pins model-on-model pairs and now runs in check:canal:rest via test:building-taxonomy. The Pontsteiger GLB itself still lays two window grids on coplanar faces (TODO).
 
-
-
 **White corner bars: rolled pilasters take the wall tone (2026-11-14, lane white-bars, 8775981fe; David's Haarlemmerdijk shot)**
 - **Cause.** `facadeOrnaments.ts` `corner-pilasters` is a random wall extra (30 % of c19, 22 % of canal-house fronts), always WHITE/STONE, 0.42 m wide, first floor to cornice. 1,515 drawn in the centre box, none from register or spec; 1,496 on walls darker than L 0.6, where they read as white bars. The bars in David's frame were on Haarlemmerdijk 29 (167795, generic), not 31 (167794, its own model).
 - **Fix.** `look/pilasterTone.ts`: an unevidenced pilaster is the wall × 0.9 (the stepped parapet's rule); pale only when the register (`registerForce`), a HouseSpec (`statedFirst`) or a street recipe (`paleAccents`) states it. Same geometry and triangles. `?pilasterTone=0` / `PILASTER_TONE=0`; worker flag. `check:pilaster-tone` in check:canal:rest pins 167795, 157005, 165159 and 167794-is-a-model (2 tiles: 9,358 without pilasters byte-identical, 631 recoloured).
@@ -10391,7 +10397,6 @@ Feedback a4013653/10ada6d9 read the Pontsteiger as generic windows drawn over th
 ## Stale destinations after reload (2026-11-14)
 
 User notes on 2cd2fb7 still headed for Meerpadkerk after the fame-tier fix. Cause: the open run's saved leg (`canalRecall.openRun.v1`.nextLeg), dealt before the fix, was relaunched on every reload with `explicitDestination` and never vetted; `loadRun` also credited a whole closed-tab pause, so the run never expired. `chainedRun.ts` `judgeResumedLeg`/`resumeLeg` now keep a saved leg only if the pool would still deal it (tier factor ≥ 0.5), the rider picked it (`RunLeg.userPicked`), or it is a review/home stop; pause credit is capped at 3 h. Home rides keep `TAIL_FLOOR` for places under score 4 even when the famous tier is scarce (El Tawheed was 3.3 % from Kinkerbuurt), and stand-in swaps count sub-famous places as twice as far. Pinned in `destinationPool.test.ts` (Wiborgeiland and Kinkerbuurt starts, resumed legs).
-
 
 **Bridge follow-ups: median-aware deck edges, smoothed survey caps, streets under way-deck holes (2026-11-14, lane F1b, cherry-picked from lane/f1b-bridges-20261114).**
 - **Why.** Follow-ups to F1: the motorway parapets it pushed inside the lanes, the railing steps where survey caps narrow a deck, and Lelylaan 07ec0473 (torn cycle path under the deck).
@@ -10432,7 +10437,6 @@ User notes on 2cd2fb7 still headed for Meerpadkerk after the fame-tier fix. Caus
   - 66 traced fronts, HS74A split.
   - Kit/ordinary parity score (`kit-parity.ts`; mean P 0.26–0.36 per face).
   - The wall rule `look/wallRule.ts` behind `?wallRule=1` / `WALL_RULE=1`. Measured walls skip the `cityWallTint` lift (palette.ts:593, L → 0.12 + 0.9·L, which made kit walls flat taupe). Census: 1,842 wall materials in 885 installed GLBs would draw a median 0.076 L darker. That is the "model path lightens dark walls" complaint, measured.
-
 
 **Rails meet their decks; city-wide check:rail-joins (2026-11-13, lane R2-A, cherry-picked from lane/r2-rail-joins-20261113).**
 - **Why.** Feedback bc28e25e (Lelylaan tram decks stepping down) and 3997ffb6 (Zaanstraat viaduct broken into stepped decks).
