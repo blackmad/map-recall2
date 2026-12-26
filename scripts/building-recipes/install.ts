@@ -13,6 +13,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {NodeIO} from '@gltf-transform/core';
+import {resolveInstall} from '../landmarks/resolve-file.ts';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
 import {compileHouse, shareMeshes, ARTIFACTS} from './compile.ts';
 import {rdToLngLat} from '../../src/canalRecall/facade/rdNew.ts';
@@ -66,8 +67,10 @@ const meshInfo = new Map<string, {url: string; hash: string; bytes: number; tria
 if (!process.argv.includes('--dry')) await fs.mkdir(MODELS, {recursive: true});
 for (const m of summary.meshes) {
   const name = `recipe-${m.id}.glb`, src = path.join(ARTIFACTS, 'shared', m.file);
-  if (!process.argv.includes('--dry')) await fs.copyFile(src, path.join(MODELS, name));
-  meshInfo.set(m.file, {url: `./models/ordinary-buildings/${name}`, hash: m.sha256, bytes: m.bytes, triangles: m.triangles, bounds: await bounds(src)});
+  // No two faces on one plane (resolve-file.ts): the entry describes the resolved file.
+  const {bytes, entry} = await resolveInstall(m.id, await fs.readFile(src), m.triangles);
+  if (!process.argv.includes('--dry')) await fs.writeFile(path.join(MODELS, name), bytes);
+  meshInfo.set(m.file, {url: `./models/ordinary-buildings/${name}`, hash: entry.hash, bytes: entry.bytes, triangles: entry.triangles, bounds: await bounds(src)});
 }
 const byId = new Map(results.map(r => [r.report.id, r]));
 const entries = summary.instances.map(inst => {

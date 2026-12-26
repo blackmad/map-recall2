@@ -1,0 +1,41 @@
+{
+ "id": "nieuwe-spiegelstraat-46-52",
+ "name": "Nieuwe Spiegelstraat 46-52",
+ "heightMetres": 14.8,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012177098 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012177098 Nieuwe Spiegelstraat 52; 0363100012177099 Nieuwe Spiegelstraat 50; 0363100012177100 Nieuwe Spiegelstraat 48; 0363100012177097 Nieuwe Spiegelstraat 46 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#3b3a3d",
+  "bronze": "#79604f",
+  "red": "#a4553e",
+  "ochre": "#d8bd86",
+  "blue": "#33456e",
+  "green": "#24302d",
+  "copper": "#8c4f3d",
+  "gold": "#b9974f",
+  "pink": "#2e3134"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 46-52",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  29
+ ]
+}

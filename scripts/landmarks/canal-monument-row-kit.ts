@@ -26,10 +26,12 @@ export const proud = (f: Frame, d = 0.05): Frame => ({...f, origin: [f.origin[0]
 
 /** Sash bars as the flat photos show them: 3 cm bars, one thicker meeting rail, a slim edge (Kalkmarkt 1, Brouwersgracht 86). */
 export const SLIM = {edge: 0.055, bar: 0.03, mid: 0.07} as const;
+/** The openings of a row. A shop window is glass (its dark back read as a black hole; David, 2026-12-25), a door stays dark: draw its
+ *  leaf with `doorLeaf` (quay-row-kit). */
 export const windowKinds = (frame: Col, dark: Col, sash: Partial<OpenOpts> = {}) => ({
   SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...sash, ...more}),
   DOOR: (transom?: number): OpenOpts => ({depth: 0.22, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: dark}),
-  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars, back: dark}),
+  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars}),
 });
 /** a grid of openings: every column `cols` at every row `ys`; `head` a segmental head that rises `head` m */
 export const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, head?: number): Win[] =>
