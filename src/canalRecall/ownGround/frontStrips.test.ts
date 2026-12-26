@@ -35,10 +35,24 @@ test('a driveway keeps its edge, and a verge flush with the road gets nothing', 
   assert.equal(frontStrips([cell(surface('foot', box(0, 0, 200, 20), { f: 1 }))], [[box(0, 40, 200, 140)]], []).length, 0);
 });
 
+test('nothing over water or under a bridge behind the pavement, also past an alley', () => {
+  const houses = [[box(0, 40, 90, 140)], [box(110, 40, 200, 140)]], paved = (other: P[][][], ...more: RoadSurface[]) => area(frontStrips([street, cell(...more)], houses, other)), all = paved([]);
+  assert.ok(paved([[box(92, 25, 108, 39)]]) < all - 2, 'a pond in the alley');
+  assert.ok(paved([], surface('carriage', box(92, 25, 108, 39), { h: 1 })) < all - 2, 'a deck over the alley');
+  assert.equal(paved([], surface('carriage', box(50, 41, 70, 200), { h: 1 })), 0, 'a deck that starts just behind the front');
+});
+
 test('a second run adds nothing', () => {
   const houses = [[box(0, 40, 200, 140)]], { cells, made } = paveFronts([street], frontStrips([street], houses, []));
   assert.equal(made.length, 1);
   assert.equal(cells[0].surfaces.length, 3);
   assert.equal(cells[0].surfaces[2].c, 'foot');
   assert.equal(area(frontStrips(cells, houses, [])), 0);
+});
+
+test('a bank between the pavement and the front stays a bank', () => {
+  const house = [[box(-5, 40, 205, 140)]], bank = (x: number, y: number) => (x < 100 ? 0 : (y - 20) / 10 * 0.3);
+  const s = frontStrips([street], house, [], bank);
+  assert.equal(s.length, 1);
+  assert.ok(Math.max(...s[0].ring.map(p => p[0])) <= 105);
 });

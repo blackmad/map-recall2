@@ -23,6 +23,8 @@ const ALLEY_M = 3, SHORT_M = 1;
 const STEP_M = 0.75, SIMPLIFY_DM = 1;
 /** A corner sharper than this (radians). */
 const SHARP = 0.5;
+/** Where the ground rises or falls more than this between pavement and front (rise over run), the yard is a bank and keeps its own surface. */
+const SLOPE_MAX = 0.12;
 const HIGH: ReadonlySet<RoadClass> = new Set<RoadClass>(['foot', 'pedestrian', 'square']);
 
 /** A paved strip: its ring in decimetres, counter-clockwise, and the pavement it carries on. */
@@ -95,15 +97,16 @@ const crossesItself = (r: readonly P[]): boolean => {
 
 /**
  * The strips of the first of `cells`; the others are what lies round it. `buildings`: footprints that stand on the ground, `other`: everything else that is
- * drawn there (greens, courtyards, water). Rings in decimetres, outer first.
+ * drawn there (greens, courtyards, water), `ground`: the height of
+ * the land in metres. Rings and points in decimetres, outer rings first.
  */
-export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][][], other: readonly P[][][]): FrontStrip[] {
+export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][][], other: readonly P[][][], ground: (x: number, y: number) => number = () => 0): FrontStrip[] {
   interface Edge { a: P; b: P; cell: number; i: number }
-  const once = new Map<string, Edge | null>(), edges = new Edges(), built = new Inside(), taken = new Inside();
+  const once = new Map<string, Edge | null>(), edges = new Edges(), built = new Inside(), taken = new Inside(), raised = new Inside();
   const ring = (r: readonly P[], wall: boolean) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) edges.add(r[j], r[i], wall); };
   cells.forEach((cell, c) => cell.surfaces.forEach((s, i) => {
     const rings = s.r.map(decode);
-    if (s.h !== 0) { for (const r of rings) ring(r, false); taken.add(rings); return; }
+    if (s.h !== 0) { for (const r of rings) ring(r, false); taken.add(rings); raised.add(rings); return; }
     rings.forEach((r0, k) => {
       const r = r0.filter((p, j, all) => key(p) !== key(all[(j + all.length - 1) % all.length]));
       if ((signed(r) > 0) !== (k === 0)) r.reverse();
@@ -125,6 +128,17 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
     const line: P[] = [first.a];
     for (let e: Edge | undefined = first; e && !used.has(e); e = next.get(`${e.cell}/${e.i}/${key(e.b)}`)) { used.add(e); line.push(e.b); }
     if (line.length > 1) along(line, first);
+  };
+  /** Does any of it lie under a road or path of a higher level? Its far side and its corners reach where no ray looked. */
+  const underDeck = (r: P[]) => {
+    const own = new Inside(), xs = r.map(p => p[0]), ys = r.map(p => p[1]); own.add([r]);
+    for (let x = Math.min(...xs) + 1; x < Math.max(...xs); x += 4) for (let y = Math.min(...ys) + 1; y < Math.max(...ys); y += 4) if (raised.has(x, y) && own.has(x, y)) return true;
+    return false;
+  };
+  const steep = (q: { x: number; y: number; u: number; v: number }, d: number) => {
+    const n = Math.max(1, Math.ceil(d / 10)), at = (k: number) => ground(q.x + q.u * d * k / n, q.y + q.v * d * k / n);
+    for (let k = 0; k < n; k++) if (Math.abs(at(k + 1) - at(k)) > SLOPE_MAX * Math.max(1, d / 10 / n)) return true;
+    return false;
   };
   const along = (line: P[], first: Edge) => {
     // Points along the edge: its own corners, and others in between that only the far side uses.
@@ -148,6 +162,7 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
       if (built.has(q.x + q.u, q.y + q.v) || taken.has(q.x + q.u, q.y + q.v)) { q.d = -1; continue; }
       const hit = edges.first(q.x, q.y, q.u, q.v, 0.5, STRIP_MAX_M * 10);
       q.d = hit ? (hit.wall ? (hit.d >= STRIP_MIN_M * 10 ? hit.d : -1) : -1) : 0;
+      if (q.d > 0 && steep(q, q.d)) q.d = -1;
     }
     // An alley between two fronts: the strip runs past it.
     for (let i = 1; i < pts.length; i++) if (pts[i].d === 0 && pts[i - 1].d > 0 && !pts[i].cut) {
@@ -155,6 +170,8 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
       if (j < pts.length && pts[j].d > 0 && pts[j].m - pts[i - 1].m <= ALLEY_M) for (let k = i; k < j; k++) pts[k].d = Math.max(pts[i - 1].d, pts[j].d);
       i = j;
     }
+    // Round a corner and past an alley the strip covers ground that no ray looked at: nothing else may lie there.
+    for (const q of pts) if (q.d > 0 && [0.25, 0.5, 0.75].some(f => taken.has(q.x + q.u * q.d * f, q.y + q.v * q.d * f))) q.d = -1;
     for (let i = 0; i < pts.length; i++) {
       if (pts[i].d <= 0) continue;
       let j = i; while (j + 1 < pts.length && pts[j + 1].d > 0 && !pts[j + 1].cut) j++;
@@ -166,7 +183,7 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
       if (r.length < 3) continue;
       if (signed(r) < 0) r.reverse();
       const m2 = signed(r) / 100;
-      if (m2 < 0.25 || crossesItself(r)) continue;
+      if (m2 < 0.25 || crossesItself(r) || underDeck(r)) continue;
       out.push({ ring: r, m2, cell: first.cell, like: first.i, metres: run[run.length - 1].m - run[0].m });
     }
   };
