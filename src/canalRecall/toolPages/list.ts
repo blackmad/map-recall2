@@ -62,7 +62,7 @@ export const LEFT_OUT: Record<string, string> = {
   'whats-new': 'the page that lists the tools', credits: 'text', privacy: 'text',
   // Needs a file that only stands on the computer that made it, so it is empty on the site.
   'facade-photo-lab': 'needs local files', 'facade-recipe-lab': 'needs local files', 'roofline-review': 'needs local files',
-  'material-report': 'its pictures are not on the site', 'material-demo': 'its photos are not on the site', 'district-materials': 'its report is not on the site',
+  'material-report': 'its pictures are not on the site', 'district-materials': 'its report is not on the site',
   'thousand-building-review': 'its pictures are not on the site', 'street-generator-demos': 'its pictures are not on the site',
   // Labelling and measuring work: something to do, not something to look at.
   'trivia-review': 'review work', 'router-review': 'review work', 'signage-review': 'review work', 'wall-colour-review': 'review work',
