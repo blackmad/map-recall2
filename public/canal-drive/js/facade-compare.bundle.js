@@ -9165,6 +9165,17 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var CLEAR_WINDOWS = clearWindowsOn();
   var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
   var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+  function softGlassOn(search) {
+    try {
+      const q2 = search ?? globalThis.location?.search;
+      return clearWindowsOn(search) && (q2 ? new URLSearchParams(q2).get("softGlass") : null) !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var SOFT_GLASS = softGlassOn();
+  var PANE_MAX_M = 6;
+  var SOFT_VIEW = { interior: "#2a3037", rowTone: "#767d85", reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 };
   var CLEAR_GLASS = {
     interior: "#1d2126",
     rowTone: "#5a5e63",
@@ -9184,9 +9195,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     parted: 1,
     kindsPlain: [0.5, 0.62],
     kindsMuntin: [0.35, 0.5],
-    foldDepth: [0.12, 0.26]
+    foldDepth: [0.12, 0.26],
+    ...SOFT_GLASS ? SOFT_VIEW : {}
   };
-  var ROW_CLEAR = { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"], cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
+  var ROW_PANES = SOFT_GLASS ? { pane: ["#465059", "#4e5964", "#58646f"], light: ["#66737f", "#73818e", "#82919f"] } : { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"] };
+  var ROW_CLEAR = { ...ROW_PANES, cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
   function rowClearGlass(x0, x1, z0, split, z1, t, t2) {
     const w = x1 - x0, h = z1 - z0, tone2 = Math.min(2, Math.floor(t2 * 3)), pane = ROW_CLEAR.pane[tone2], light2 = ROW_CLEAR.light[tone2];
     if (t < ROW_CLEAR.curtained) {
@@ -18243,7 +18256,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
   var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
   var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
-  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
+  var GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
   var GLASS_ROW_GLSL = (
     /* glsl */
     `
@@ -18612,6 +18625,18 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     `
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ""}0.0;`
   );
+  var PANES_FRAGMENT = SOFT_GLASS ? (
+    /* glsl */
+    `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif`
+  ) : "";
   var glassViewEmissive = (coherent) => (
     /* glsl */
     `
@@ -18620,9 +18645,12 @@ vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ""}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? " float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;" : ""}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ""}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -18672,6 +18700,8 @@ float cityGrain(vec3 cell) {
 }`
   );
   var SWAP_SLOTS = 32;
+  var PANES_VERTEX_DECLS = SOFT_GLASS ? "\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif" : "";
+  var PANES_VERTEX = SOFT_GLASS ? "\n#ifdef CITY_PANES\n  vPane = pane;\n#endif" : "";
   var SWAP_VERTEX_DECLS = (
     /* glsl */
     `
@@ -18717,7 +18747,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -18787,7 +18817,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
   var LINING_PUSH_M = 14;
@@ -18899,6 +18929,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? "#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif" : ""}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`
   );

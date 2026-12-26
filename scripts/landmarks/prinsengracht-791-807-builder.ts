@@ -7,6 +7,7 @@ import {stoop} from './canal-front-kit';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import {bellCrestOutline, gableWall, type GableOpening} from './shell-gable-fit';
 import source from './prinsengracht-791-807-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (monument ensembles, lane mon-prinsengracht-791-807-20261211): the
@@ -62,7 +63,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...more});
+const SASH = (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows), ...more});
 const DOOR = (transom?: number): OpenOpts =>
   ({depth: 0.22, edge: 0.08, bar: 0.06, frame: C.frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});
 const SHOP = (cols = 2, bars: number[] = []): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: C.frame, cols, rows: 1, bars, back: C.dark});

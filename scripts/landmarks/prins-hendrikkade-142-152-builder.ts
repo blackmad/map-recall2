@@ -7,6 +7,7 @@ import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {frontFlightSteps, stoop, stoopFront} from './canal-front-kit';
 import type {Frame} from './nearbar-kit';
 import source from './prins-hendrikkade-142-152-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Prins Hendrikkade 142-152, the quay front between the Schippersstraat and the Kalkmarkt facing the Oosterdok (eleven
@@ -66,7 +67,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 /** A door; `transom` is the transom bar's height above the door's foot. */
 const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back});

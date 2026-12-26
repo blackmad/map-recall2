@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Thinner sash bars on 130 more hand-made blocks (2026-12-25)
+
+- **Count:** of 595 older hand-made models, 137 have small-paned sashes, and 131 of those drew them mostly at 4 cm or more (5,172 windows; the 2,337
+  two-by-two ones stay as they were). With the canal rows that reached main the same day, 130 models and 2,998 windows are thinned.
+- **Rule**, read off flat street photos of 287 houses: a sash with six panes or more gets 3 cm bars and a 7 cm meeting rail (`slimSash` in `canal-monument-row-kit.ts`, now the
+  `windowKinds` default). A sash two panes wide gets thin level bars but keeps a 4.5 cm middle upright, because about half the real ones are 8 to 12 cm (`stile` in `modern-front-kit.ts`).
+- **Left thick, as in their photos:** Wittenburgergracht 5-71 and Prins Hendrikkade 153-156 (`STOUT`). Nieuwe Herengracht 18 has thin bars round an 11 cm middle upright.
+- **Correction:** the change before this one also thinned the uprights of Kalkmarkt 3 and 4. The real ones are about 6 and 11 cm, so they are thick again.
+- With three rows of panes the thick rail stands above the lower two, as the upper sash is the smaller one.
+- `onRail` starts a window's uprights on the bottom rail. They used to run 3 cm down behind it, and at Oude Waal 41 the openings check read that as a sunk bar.
+- `audit:glb` has two new false readings from thinner bars; the walls are the same faces as before. binnen-bantammerstraat-3-27: 2.1 m² of overlap on a party wall inside the row, where a sample ray
+  gets out past a bar. damstraat-1-7: its windowless side wall falls just under the share of openings that counts as a wall with windows.
+
+## Lighter window glass, a window at a time on models too (2026-12-25)
+
+- **Why:** David on four fronts (Brouwersgracht 86, Kalkmarkt 1-6, a street in West, Oude Waal 17-21): "looks a bit heavy", "something busy". Beside flat street photos
+  the cream frame widths are right. Two things were wrong: the clear windows of 23 December went nearly black, and on hand-made models all glass was one flat sheet, because a
+  model has no window table. 2,067 of 2,224 custom models have window glass.
+- **Glass** (`look/clearWindows.ts`, on by default, `?softGlass=0` draws the darker one): paler room behind the pane, more sky and more blinds or curtains (43 % of panes, was 36 %).
+  David picked this level from pictures of all four places; a lighter one turned foggy on ordinary streets.
+- **Models** (`landmarks/modelPanes.ts`): each connected piece of flat upright glass is a pane, with its place, width and hash in a 4-byte `pane` attribute set at load, so it gets
+  its own sky, blind or curtain. A pane over 6 m wide and the lod2 models keep the plain view.
+- **Bars:** the 4.5 cm sash bar was only the kit's default. The photos look like about 3 cm with one thicker rail in the middle (`SLIM` in `canal-monument-row-kit.ts`, `mid` in
+  `modern-front-kit.ts`). Only the three rows David named are rebuilt with it, and Oude Waal's yellow is lemon now.
+- The flat glass of described rows is baked into the world cells, so it changes with the next world compile, and `?softGlass=0` does not reach it.
 ## Majellakerk, two Kingdom Halls and Islamic Centre Quba get real models (2026-12-26)
 
 - **Models:** `majellakerk` (Obiplein, 1926, 22,700 triangles), `koninkrijkszaal-simon-stevinstraat` (Oost, 1899, 6,800), `islamitisch-centrum-quba` (Schaafstraat, Noord, 1990, 4,600) and
