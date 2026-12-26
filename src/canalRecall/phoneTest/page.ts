@@ -1,5 +1,5 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, variantOf, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -8,6 +8,8 @@ const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s
 const nameOf = (id: string) => variantOf(id)?.name ?? id;
 /** Between two rides, so the last page's memory is really gone. */
 const BREAK_S = 5;
+/** After a crash: Safari gives up on a tab that dies twice in a short time. */
+const BREAK_AFTER_CRASH_S = 30;
 
 const rideUrl = (id: string) => `${location.pathname.includes('/canal-drive/') ? './' : '/ride'}?${rideQuery(id)}`;
 
@@ -63,20 +65,21 @@ async function show(s: TestState): Promise<void> {
   $('intro').hidden = true;
   $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
   if (next) {
-    let left = BREAK_S;
+    let left = s.results.at(-1)?.kind === 'crashed' ? BREAK_AFTER_CRASH_S : BREAK_S;
     const tick = () => { $('status').textContent = `Next: ${nameOf(next).toLowerCase()} (ride ${s.results.length + 1} of ${s.plan.length}), in ${left} s`; if (left-- <= 0) location.href = rideUrl(next); else setTimeout(tick, 1000); };
     tick();
     return;
   }
-  $('status').textContent = 'Done.';
+  const done = s.kind === 'search' ? searchVerdict(s) : 'Done.';
+  $('status').textContent = done;
   $('again').hidden = false;
   const about = [device()], v = await version();
   if (v) about.push(`version ${v}`);
   about.push(new Date(s.startedAt).toLocaleString());
   $('about').textContent = about.join(' · ');
   if (!s.tells || !sends(location.hostname)) return;
-  $('status').textContent = 'Done. Sending the result…';
-  $('status').textContent = await sending ? 'Done, and the result is sent.' : 'Done, but the result could not be sent. It tries again when you open this page. A screenshot works too.';
+  $('status').textContent = `${done} Sending the result…`;
+  $('status').textContent = `${done} ${await sending ? 'The result is sent.' : 'The result could not be sent. It tries again when you open this page. A screenshot works too.'}`;
 }
 
 $('quick').addEventListener('click', () => void start('quick'));

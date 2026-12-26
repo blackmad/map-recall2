@@ -5,6 +5,7 @@ import { bayEdge, bayLengthM, clipUnitToBay, M_PER_DEG_LAT, mPerDegLng, pointOnB
 import { mapSignSlots, type RetailBay, type LngLat } from './types.js';
 import type { SignBayIn } from './signBay.js';
 import { blankChain } from '../retailChainFront.js';
+import { CHAIN_TEMPLATES } from '../retailTemplates.js';
 
 /** The bay range's suffix in a walls chunk: drawn only while the covering model hides the pand. */
 export const RETAIL_BAY_SUFFIX = ':bay';
@@ -80,7 +81,12 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // template-units.ts writes only for the own row; its sign word may have come since from the extract's `names`
   // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
   // An empty shop has no word either, but it is never the row's business (Bos en Lommerweg 357: a second bakery).
-  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word && u.template !== 'vacant'));
+  // Nor is another chain: a chain's fixed front (Albert Heijn, HEMA) carries no word either, so beside a row that names
+  // its own unit it is a neighbour (Bos en Lommerplein 2: Albert Heijn's bays drew the KFC next door's room).
+  const isRow = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word));
+  const rowNamed = !!front?.units?.some(isRow);
+  const otherChain = (u: Unit) => rowNamed && u.template !== front!.template && (CHAIN_TEMPLATES as readonly string[]).includes(u.template);
+  const isOwn = (u: Unit) => isRow(u) || (!!front && bayTenantsOn() && !u.word && u.template !== 'vacant' && !otherChain(u));
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
   const tenants = bayTenantsOn() && !!front?.units?.length;
   const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];

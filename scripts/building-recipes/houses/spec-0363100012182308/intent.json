@@ -30,7 +30,11 @@
    "retailSlot": {
     "paint": "#2b2b2b",
     "evidence": "dark pui, 2021-01-25"
-   }
+   },
+   "panes": [
+    2,
+    2
+   ]
   }
  ],
  "roof": {
