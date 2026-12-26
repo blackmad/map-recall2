@@ -60,7 +60,6 @@ async function drawnText(page: Page): Promise<string[]> {
 async function arrive(page: Page) {
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x;

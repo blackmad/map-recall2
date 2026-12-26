@@ -467,8 +467,6 @@
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
     "hud.rideTo": "Ride to",
-    "hud.rideToDue": "Ride to a street you have met",
-    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "Lap {current} / {total}",
     "hud.complete": "{percent}% complete",
@@ -1362,8 +1360,6 @@
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
     "hud.rideTo": "Rijd naar",
-    "hud.rideToDue": "Rijd naar een straat die je al kent",
-    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "Ronde {current} / {total}",
     "hud.complete": "{percent}% voltooid",
@@ -8342,10 +8338,6 @@
     if (near.length === 0) return 0;
     return near.reduce((sum, sample) => sum + sample.mastery, 0) / near.length;
   }
-  var REVIEW_STOP_LABEL = "the mystery street";
-  function isReviewStop(poi) {
-    return !!poi && typeof poi.reviewStop === "string";
-  }
   var START_HEADING_SNAP_RAD = Math.PI / 6;
 
   // src/canalRecall/game/placeNames.ts
@@ -8562,7 +8554,7 @@
   function judgeResumedLeg(leg, pois, samples = []) {
     if (leg.userPicked) return "user-picked";
     const poi = pois.find((candidate) => candidate.id === leg.to.id);
-    if (!poi) return leg.to.id.startsWith("lm-") ? "left-the-pool" : "not-a-pool-place";
+    if (!poi) return leg.to.id.startsWith("lm-") || !leg.to.name ? "left-the-pool" : "not-a-pool-place";
     const inRange = pois.filter((candidate) => candidate.id !== leg.from.id && kmBetween(candidate, leg.from) <= ROUTE_POI_MAX_PAIR_KM);
     const factor = fameTierFactor(poi, tailOpenness(leg.from, samples), tailFloorFor(inRange));
     return factor >= RESUME_MIN_TIER_FACTOR ? "kept" : "below-the-tier";
@@ -13639,7 +13631,6 @@
       return distance;
     }
     _destinationLabel() {
-      if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
       const name = placeName(this.routeTo?.name || "");
       const asking = this.quizPromptName || this._junctionAsked();
       const key = `${name}|${asking}`;
@@ -14177,14 +14168,12 @@
       if (!store?.setRide) return;
       const compact = this.viewport.mode === "compact";
       const free = !!this.freeRide;
-      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
       const goal = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
         kind: "ride",
-        label: stop ? t("hud.rideToDue") : t("hud.rideTo"),
-        sign: stop ? { name: "", hidden: true } : { name: view.destinationLabel },
+        label: t("hud.rideTo"),
+        sign: { name: view.destinationLabel },
         distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? "",
-        needleDeg: needleDegrees(view.finishAngle),
-        line: stop ? t("hud.rideToDueLine") : void 0
+        needleDeg: needleDegrees(view.finishAngle)
       };
       const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  \xB7  ${t("hud.streakCompact", { streak: this.quizStreak })}` : "";
       const model = rideHudModel({
@@ -14452,12 +14441,11 @@
       const copied = this._copiedTimer > 0;
       if (this._shareUrl) actions.push({ id: "copy", key: "C", caption: copied ? t("ride.linkCopied") : t("ride.shareRoute") });
       const free = !!this.freeRide;
-      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
-      const name = free || stop ? "" : this._destinationLabel();
+      const name = free ? "" : this._destinationLabel();
       const model = {
         title: t("ride.paused"),
         destination: name ? { label: t("hud.rideTo"), name } : null,
-        subtitle: free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : stop ? t("hud.rideToDue") : "",
+        subtitle: free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : "",
         stats: pauseStatsText((key2, vars) => t(key2, vars), {
           timeS: this._rideSeconds(),
           km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
@@ -15105,7 +15093,7 @@
     /** The landmark that stands for the destination: the one that shares its
      *  name, or failing that the nearest one to the finish point. */
     _finishLandmark() {
-      if (!this.routeTo || this.routeTo.id === "home" || isReviewStop(this.routeTo) || !this.landmarks) return null;
+      if (!this.routeTo || this.routeTo.id === "home" || !this.landmarks) return null;
       const exactId = this.routeTo.landmarkId || (this.routeTo.id.startsWith("lm-") ? this.routeTo.id.slice(3) : "");
       if (exactId) return this.landmarks.find((landmark) => landmark.id === exactId) ?? null;
       if (this.routeTo.tourStop) return null;

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Teach first and start at once (src/canalRecall/game/teachFirst.ts): `?teach=1&ride=go` rides without route
+// Teach first and start at once (src/canalRecall/game/teachFirst.ts): on for everyone; `?ride=go` rides without route
 // setup to a named place, shows the sign of every street never met, asks nothing on the first ride, and arrives
 // on a card with the streets met and no grade. The rider is moved along the planned route: a cloud browser
 // is too slow to ride it.
@@ -39,7 +39,7 @@ const walk = (page: Page) => page.evaluate(() => {
 test('the first ride starts at once, shows every sign and asks nothing', async ({ page }) => {
   test.setTimeout(600_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto(`/canal-drive/?teach=1&ride=go${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}`);
+  await page.goto(`/canal-drive/?ride=go${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}`);
   await racing(page);
   await expect(page.locator('#route-setup')).toBeHidden();
   const start = await page.evaluate(() => {
@@ -114,7 +114,7 @@ test('the first ride starts at once, shows every sign and asks nothing', async (
 test('settings are one key away once riding', async ({ page }) => {
   test.setTimeout(400_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto('/canal-drive/?teach=1&ride=go');
+  await page.goto('/canal-drive/?ride=go');
   await racing(page);
   await page.keyboard.press('g');
   await expect(page.locator('#settings-panel')).toBeVisible();

@@ -23,7 +23,6 @@ async function arrive(page: Page) {
   await page.evaluate(() => { (window as any).canalRecallGame.maxAsksPerMinute = 0; });
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     // A ride's own score, so the run's points and chain bonus have something to carry.
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];

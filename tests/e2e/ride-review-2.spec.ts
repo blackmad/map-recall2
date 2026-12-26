@@ -101,7 +101,6 @@ async function arrive(page: Page, points: number) {
   await answer(page, false);
   await page.evaluate((pts) => {
     const g = (window as any).canalRecallGame; g.maxAsksPerMinute = 0;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: pts, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
   }, points);

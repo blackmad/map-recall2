@@ -98,7 +98,6 @@ test('arrival keycaps are drawn ≥ 44 CSS px on the phone', async ({ page }, te
   await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;

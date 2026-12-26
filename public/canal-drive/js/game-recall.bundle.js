@@ -251,8 +251,6 @@
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
     "hud.rideTo": "Ride to",
-    "hud.rideToDue": "Ride to a street you have met",
-    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "Lap {current} / {total}",
     "hud.complete": "{percent}% complete",
@@ -1146,8 +1144,6 @@
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
     "hud.rideTo": "Rijd naar",
-    "hud.rideToDue": "Rijd naar een straat die je al kent",
-    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "Ronde {current} / {total}",
     "hud.complete": "{percent}% voltooid",
@@ -6422,7 +6418,7 @@
   }
 
   // src/canalRecall/game/teachFirst.ts
-  var TEACH_FIRST_DEFAULT = false;
+  var TEACH_FIRST_DEFAULT = true;
   var TEACH_FIRST_SESSION_KEY = "canalRecall.teachFirst";
   function teachFirstEnabled(search, tab = null) {
     let kept = null;
@@ -6710,7 +6706,7 @@
   }
 
   // src/canalRecall/game/junctionCall.ts
-  var JUNCTION_CALLS_DEFAULT = false;
+  var JUNCTION_CALLS_DEFAULT = true;
   function junctionCallsEnabled(search) {
     return queryFlag(search, "calls", JUNCTION_CALLS_DEFAULT);
   }
@@ -7311,7 +7307,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * A street the rider has never met anywhere in the city (no shown, passed,
      * asked or answered record) is taught, not asked: its sign shows on the plaque
      * and it is filed as exposure. It is asked from the second meeting on, once
-     * the exposure's first interval has passed. Behind `?teach=1` (teachFirst.ts).
+     * the exposure's first interval has passed. `?teach=0` turns it off (teachFirst.ts).
      * Not in a delivery round, which asks nothing, nor without a review store.
      */
     _teachesFirstMeeting(name) {
@@ -7330,10 +7326,6 @@ Learned names, exploration collection, personal bests, route settings and the ho
       let met = memo.get(name);
       if (met === void 0) memo.set(name, met = !!this.recall?.hasMet?.(name, this.cityId || "amsterdam"));
       return met;
-    }
-    /** Whether the teach-first rules are on for this page (game-route.js reads it when it picks a ride). */
-    _teachFirstOn() {
-      return teachOn();
     }
     /**
      * Set up teach first for the ride about to start; the last question state `_setupRace` touches. Decides
@@ -7425,10 +7417,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       this._secondChance = { name, afterIndex: at[hit], path };
       return true;
     }
-    /** The destination as the comeback line names it; a held-back review stop is "the end of the ride". */
+    /** The destination as the comeback line names it, or "the end of the ride" when it has no name. */
     _secondChancePlace() {
-      const to = this.routeTo;
-      return to?.name && !to.reviewStop ? to.name : t("ride.secondChance.end");
+      return this.routeTo?.name || t("ride.secondChance.end");
     }
     /** On the planned route past the second meeting's start, on the missed street: ask it again. */
     _armSecondChance(name) {

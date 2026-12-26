@@ -716,9 +716,7 @@ class GameRouteRuntime {
         && (from === this.homeBase || Route.kmBetween(poi, from) >= Route.HOME_NEXT_MIN_KM));
       recentIds = this._recentHomeDestinationIds();
     }
-    // Teach first: every ride ends at a named place, never on the hidden street under review.
-    const allowStop = !(this._teachFirstOn && this._teachFirstOn());
-    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples(), allowStop });
+    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples() });
   }
 
   /** Stretches of a review via's street for the planner to ride along,
@@ -743,51 +741,6 @@ class GameRouteRuntime {
     }
     stretches.sort((p, q) => q.length - p.length);
     return stretches.slice(0, REVIEW_VIA_STRETCHES).map(entry => entry.stretch);
-  }
-
-  /** Where a review stop's ride ends: the dead end of its street near the
-   *  due place, so the whole cul-de-sac is ridden and its question opens
-   *  before arrival. Failing a dead end, the nearest point of the street.
-   *  Null when no way of that name is near (the same name elsewhere is
-   *  another street). */
-  _reviewStopPoint(poi, lat, lng, segments) {
-    const centre = this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, lat, lng, segments, REVIEW_VIA_RADIUS);
-    if (!centre || !this.track) return null;
-    const ends = [];
-    let nearest = null, nearestGap = Infinity;
-    for (const segment of this.track.segments) {
-      if (segment.name !== poi.reviewStop || !segment.points || segment.points.length < 2) continue;
-      for (const point of segment.points) {
-        const gap = Math.hypot(point.x - centre.x, point.y - centre.y);
-        if (gap < nearestGap) { nearestGap = gap; nearest = point; }
-      }
-      ends.push({ end: segment.points[0], segment }, { end: segment.points[segment.points.length - 1], segment });
-    }
-    if (!nearest || nearestGap > REVIEW_VIA_RADIUS) return null;
-    // A dead end: an end no other way's point touches.
-    const touches = ({ end, segment }) => this.track.segments.some(other => other !== segment && other.points
-      && other.points.some(point => Math.hypot(point.x - end.x, point.y - end.y) <= JUNCTION_STITCH_RADIUS));
-    const deadEnds = ends
-      .filter(entry => Math.hypot(entry.end.x - centre.x, entry.end.y - centre.y) <= REVIEW_VIA_RADIUS && !touches(entry))
-      .map(entry => entry.end);
-    deadEnds.sort((a, b) => Math.hypot(a.x - centre.x, a.y - centre.y) - Math.hypot(b.x - centre.x, b.y - centre.y));
-    const end = deadEnds[0] || nearest;
-    return { x: end.x, y: end.y };
-  }
-
-  /** Arrival at a review stop waits for its question; see
-   *  routeSelection.reviewStopHoldsArrival. */
-  _reviewStopHoldsArrival(dt) {
-    const stop = this.routeTo && this.routeTo.reviewStop;
-    const Route = window.CanalRecallRoute;
-    if (!stop || !Route || !Route.reviewStopHoldsArrival) return false;
-    this._reviewStopWait = (this._reviewStopWait || 0) + dt;
-    return Route.reviewStopHoldsArrival({
-      stop,
-      promptOpen: !!this.quizPromptName,
-      revealed: !!(this.revealedNames && this.revealedNames.has(stop)),
-      waitedSeconds: this._reviewStopWait,
-    });
   }
 
   /** Practised places in this city: the fame tier opens the tail where the rider knows the streets. */
@@ -1322,7 +1275,7 @@ class GameRouteRuntime {
    */
   _startNextHomeLeg() {
     if (!this.homeBase) return;
-    const from = this.routeTo && this.routeTo.id !== 'home' && !this.routeTo.reviewStop ? this.routeTo : this.homeBase;
+    const from = this.routeTo && this.routeTo.id !== 'home' ? this.routeTo : this.homeBase;
     this.homeLeg = 'outbound';
     this._reviewRoute = this._pickReviewRide(this.routePois, from);
     const dest = this._reviewRoute ? this._reviewRoute.to
@@ -2108,11 +2061,10 @@ class GameRouteRuntime {
       // runners-up and ride the one whose path passes the most due names.
       // A via (a due street off every line) is planned here too.
       this._reviewVia = null;
-      if (this._reviewRoute && ((this._reviewRoute.alternatives && this._reviewRoute.alternatives.length) || this._reviewRoute.via || this._reviewRoute.stop)
+      if (this._reviewRoute && ((this._reviewRoute.alternatives && this._reviewRoute.alternatives.length) || this._reviewRoute.via)
         && window.CanalRecallRoute && window.CanalRecallRoute.choosePlannedReview) {
         this.track._reviewDueNames = this._dueReviewNames();
-        const snap = (poi) => (poi.reviewStop ? this._reviewStopPoint(poi, lat, lng, segments)
-          : poi.id === this.routeFrom?.id && poi.lat === startLL?.lat ? start
+        const snap = (poi) => (poi.id === this.routeFrom?.id && poi.lat === startLL?.lat ? start
           : poi.id === this.routeTo?.id && poi.lat === finishLL?.lat ? finish
           : this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, lat, lng, segments,
             this._isGenerousSnapOrigin(poi) ? HOME_MAX_SNAP_DIST : MAX_SNAP_DIST));
@@ -2131,20 +2083,6 @@ class GameRouteRuntime {
           });
         // Replan the stretch that was ridden, not the whole list.
         this._reviewVia = chosen && chosen.via ? ridden.get(chosen.start) || null : null;
-        // A stop nothing reaches: end at the landmark nearest it instead.
-        if (!chosen && this.routeTo && this.routeTo.reviewStop) {
-          const near = this._nearestSnappableDestination(finishLL, segments, lat, lng, MAX_SNAP_DIST, this.routeFrom?.id);
-          if (near) {
-            console.info(`Review stop ${this.routeTo.reviewStop} is unreachable; ending at ${near.poi.name}`);
-            finish = near.point;
-            this.routeTo = near.poi;
-            this._rememberHomeDestination(near.poi);
-            finishLL = { lat: near.poi.lat, lng: near.poi.lng };
-            this._reviewRoute = { ...this._reviewRoute, to: near.poi, stop: undefined, alternatives: [] };
-            this.track.setEndpoints(start, finish);
-          }
-        }
-        // A stop's finish is its street's end, not the generic snap of its centre.
         if (chosen && (chosen.pick.from.id !== this.routeFrom?.id || chosen.pick.to.id !== this.routeTo?.id || chosen.finish !== finish
         // The same pair offered again with a grazed name as its via.
         || (chosen.pick.via?.name ?? null) !== (this._reviewRoute.via?.name ?? null))) {

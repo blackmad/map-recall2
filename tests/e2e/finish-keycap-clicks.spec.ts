@@ -15,7 +15,6 @@ const shot = (name: string) => `artifacts/keycaps/${name}.png`;
 async function arrive(page: Page) {
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     // Every dealt route has its share link from the moment it is dealt (#282), so Share is drawn
     // without seeding; arrival asserts it below.
     g.player.x = g.track.finishPoint.x;
