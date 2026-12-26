@@ -161,7 +161,7 @@ async function installOne(cellSkip: boolean) {
   const added: Mesh[] = [], scene = { add(x: Mesh) { added.push(x); }, remove() {} };
   const host: BakedCoarseHost = {
     THREE, scene: () => scene, material: () => ({ uniforms: { cityFade: { value: 1 } } }), fadeMaterial: () => null,
-    attach: () => {}, detach: () => {}, swapSlots: () => true,
+    attach: () => {}, detach: () => {},
     fetchShell: async key => ({ key, ...bakedCellArrays(m, ['a', 'b', 'c']), gzBytes: 10 }) as BakedCellData,
     available: () => new Map([['0_0', 100]]), coverageChanged: () => {}, groundBase: () => 0, repaint: () => {},
   };
