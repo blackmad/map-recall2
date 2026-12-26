@@ -9,7 +9,6 @@ import {
   ASK_BUDGETS,
   CAMERA_TILT_MAX,
   CAMERA_TILT_MIN,
-  isPitchedView,
   playableCities,
   type CanalPreferences,
   type ZoomClamp,
@@ -29,7 +28,7 @@ import {
   TRAVEL_ICONS,
   VIEW_ICONS,
 } from './enamelIcons.tsx';
-import { camViewRequested } from '../engine/fpsCamera.ts';
+import { chooseRideView, rideViewNow, viewTilts, type RideView } from './rideViews.ts';
 import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
@@ -295,19 +294,34 @@ const travelChoices = (t: Translate): Choice<CanalPreferences['travelMode']>[] =
   { value: 'transit', title: t('setup.travel.transit') },
 ];
 
-/** Chase opens in the camera last used (the V key), so the choice says which one that is. */
-function chaseChoice(t: Translate): { title: string; hint: string } {
-  let view = 'chase';
-  try { view = camViewRequested(window.location.search, window.localStorage.getItem('canalRecallCam')); } catch { /* storage may be blocked */ }
-  if (view === 'fps') return { title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') };
-  return { title: t('setup.view.chase'), hint: t(view === 'close' ? 'setup.view.closeHint' : 'setup.view.chaseHint') };
-}
-
-const viewChoices = (t: Translate): Choice<CanalPreferences['viewMode']>[] => [
+const viewChoices = (t: Translate): Choice<RideView>[] => [
   { value: 'north', title: t('setup.view.north'), hint: t('setup.view.northHint') },
   { value: 'heading', title: t('setup.view.heading'), hint: t('setup.view.headingHint') },
-  { value: 'chase', ...chaseChoice(t) },
+  { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
+  { value: 'close', title: t('setup.view.close'), hint: t('setup.view.closeHint') },
+  { value: 'fps', title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') },
 ];
+
+/** The view, in route setup and in the ride's settings: the flat maps and every rider camera (rideViews.ts). */
+function ViewRow({ name, prefs, onChange }: { name: string; prefs: CanalPreferences; onChange: (viewMode: CanalPreferences['viewMode']) => void }) {
+  const t = useT();
+  const options = viewChoices(t);
+  const value = rideViewNow(prefs.viewMode);
+  return (
+    <ChoiceRow
+      label={t('setup.view')}
+      name={name}
+      value={value}
+      onChange={view => onChange(chooseRideView(view))}
+      options={options}
+      icons={VIEW_ICONS}
+      layout="icons"
+      showCurrent
+      gloss={options.find(option => option.value === value)?.hint}
+      keepGloss
+    />
+  );
+}
 
 const routeChoices = (t: Translate): Choice<CanalPreferences['routePattern']>[] => [
   { value: 'surprise', title: t('setup.route.surprise'), hint: t('setup.route.surpriseHint') },
@@ -364,26 +378,12 @@ function RideOptions({
   const set = (next: Partial<CanalPreferences>) => patch(next, live);
   const id = (setupId: string, liveId: string) => (live ? liveId : setupId);
   const name = (base: string) => (live ? `live-${base}` : base);
-  const threeD = isPitchedView(prefs.viewMode);
+  const tilts = viewTilts(rideViewNow(prefs.viewMode));
   const t = useT();
-  const views = viewChoices(t);
   return (
     <>
-      {live ? (
-        <ChoiceRow
-          label={t('setup.view')}
-          name={name('view')}
-          value={prefs.viewMode}
-          onChange={value => set({ viewMode: value })}
-          options={views}
-          icons={VIEW_ICONS}
-          layout="icons"
-          showCurrent
-          gloss={views.find(option => option.value === prefs.viewMode)?.hint}
-          keepGloss
-        />
-      ) : null}
-      {live && threeD ? (
+      {live ? <ViewRow name={name('view')} prefs={prefs} onChange={viewMode => set({ viewMode })} /> : null}
+      {live && tilts ? (
         <>
           <RangeRow label={t('options.tilt')} keys="[ ]" id="live-tilt" min={CAMERA_TILT_MIN} max={CAMERA_TILT_MAX} step="1"
             value={prefs.cameraTilt} onChange={cameraTilt => set({ cameraTilt })} />
@@ -915,18 +915,7 @@ export function OverlayApp({
               icons={TRAVEL_ICONS}
               layout="strip"
             />
-            <ChoiceRow
-              label={t('setup.view')}
-              name="view"
-              value={prefs.viewMode}
-              onChange={value => patch({ viewMode: value })}
-              options={viewChoices(t)}
-              icons={VIEW_ICONS}
-              layout="icons"
-              showCurrent
-              gloss={viewChoices(t).find(option => option.value === prefs.viewMode)?.hint}
-              keepGloss
-            />
+            <ViewRow name="view" prefs={prefs} onChange={viewMode => patch({ viewMode })} />
             <ChoiceRow
               label={t('setup.route')}
               name="route"

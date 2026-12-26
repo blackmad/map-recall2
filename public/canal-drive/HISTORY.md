@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## A low view behind the bike on phones (2026-12-26)
+
+- **Why:** David rode on an iPhone and found the overhead view a poor way to show the game ("either FPS or 3rd person"). A phone opened in the same `chase` view as a computer, but that view measures its
+  distance in screen widths: on a 390 px screen it hangs about four times as high. `close` was the same, still over the roofs. And the only switch was the V key.
+- **The view:** on a phone `close` is placed in metres (`followLens`, engine/fpsCamera.ts): 3.4 m up and 7 m behind a real-size bike, 5.2 and 13 m for the boat, 13 and 34 m for the IJ ferry, with a 65 degree lens
+  upright. It reuses the first-person solve, its label limits and its speed cap. Tram and metro keep the high view, since they go underground. Computers and tablets keep their own `close`.
+- **Walls:** the eye never passes one. It steps up to 1 m aside towards the road (`followSide`), then moves in and down onto the rider. On 110 spots along the streets west of the Westerkerk the bike stayed in view at 109, at full distance at 93.
+- **Switch:** the View row (route setup and ride settings) lists all five views (`overlay/rideViews.ts`); tilt and spin show only where they do something.
+- **Not the default yet** (`PHONE_CAM_DEFAULT`): the game still runs out of memory on that iPhone, so the view is measured there first. `?phoneCam=close` opens in it.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

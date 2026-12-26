@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cameraFrame, metresPerPixel } from '../ownMap/mapCamera';
-import { easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
+import { camViewAtStart, followBackM, followEyeHeightM, followSide, stepToward, followLens, PHONE_CAM_DEFAULT, easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
 
 const LAT = 52.3702;
 const kx = 111_320 * Math.cos(LAT * Math.PI / 180);
@@ -202,4 +202,45 @@ test('the near plane is close only with a wall at arm\'s length', () => {
   assert.equal(at(5, false), FPS_NEAR_DIVISOR);
   // Nothing the open near plane cuts off is beyond the reach asked for.
   assert.ok(reach(20.65 / FPS_NEAR_DIVISOR_OPEN) > 20.65 / FPS_NEAR_DIVISOR_OPEN);
+});
+
+const phone = (search = '', stored: string | null = null, short = 390) => ({
+  screen: { width: short, height: 844 }, matchMedia: () => ({ matches: true }), location: { search }, localStorage: { getItem: () => stored },
+});
+
+test('the start view: address, then the rider\'s choice, then the screen\'s default', () => {
+  assert.equal(camViewAtStart(phone('?phoneCam=close')), 'close');
+  assert.equal(camViewAtStart(phone('?phoneCam=close', 'chase')), 'chase', 'a rider who chose the high view keeps it');
+  assert.equal(camViewAtStart(phone('?phoneCam=close&cam=fps', 'chase')), 'fps');
+  assert.equal(camViewAtStart(phone()), PHONE_CAM_DEFAULT);
+  assert.equal(camViewAtStart(phone('?phoneCam=close', null, 820)), 'chase', 'a tablet is not a phone');
+  assert.equal(camViewAtStart({ ...phone('?phoneCam=close'), matchMedia: () => ({ matches: false }) }), 'chase', 'nor is a small window with a mouse');
+});
+
+test('a phone\'s close view keeps the whole bike on an upright screen, above the touch buttons', () => {
+  const lens = followLens(390 / 844), focal = 422 / Math.tan(lens.fovDeg * Math.PI / 360);
+  const yAt = (heightM: number, backM: number) => 422 + focal * Math.tan(Math.atan2(lens.eyeHeightM - heightM, backM) - lens.lookDownDeg * Math.PI / 180);
+  const wheel = yAt(0, lens.backM - 0.9) / 844, bars = yAt(1.1, lens.backM + 0.5) / 844;
+  assert.ok(wheel < 0.81, `the back wheel at ${wheel.toFixed(2)} of the height is over the help line (0.81)`);
+  assert.ok(bars > 0.5, `the bars at ${bars.toFixed(2)} leave the street ahead free`);
+});
+
+test('a wall behind the rider stops the eye in front of it, and lowers it to the rider\'s height', () => {
+  const lens = followLens(0.46);
+  assert.equal(followBackM(() => false, lens.backM), lens.backM);
+  assert.equal(followBackM(back => back > 3.2, lens.backM), 3);
+  assert.equal(followBackM(back => back > 2 && back < 4, lens.backM), 2, 'never through a wall to the far side');
+  assert.equal(followBackM(() => true, lens.backM), 0);
+  assert.equal(followEyeHeightM(lens, lens.backM), lens.eyeHeightM);
+  assert.equal(followEyeHeightM(lens, 0), FPS_EYE_HEIGHT_M);
+});
+
+test('along a house front the eye steps aside just far enough, and comes back when there is room', () => {
+  assert.deepEqual(followSide(() => 7, 7), { shiftM: 0, roomM: 7 });
+  assert.deepEqual(followSide(shift => (shift >= 0.5 ? 7 : 1), 7), { shiftM: 0.5, roomM: 7 });
+  assert.deepEqual(followSide(() => 3, 7), { shiftM: 0, roomM: 3 }, 'no step that gains nothing');
+  assert.equal(followSide(() => 7, 7, 0.4).shiftM, 0.4, 'a held step eases back at the caller\'s pace');
+  const [lng, lat] = stepToward([4.88, 52.37], [4.88, 52.38], 10);
+  assert.ok(Math.abs((lat - 52.37) * 111_320 - 10) < 0.01 && lng === 4.88);
+  assert.deepEqual(stepToward([4.88, 52.37], [4.88, 52.37], 1), [4.88, 52.37]);
 });

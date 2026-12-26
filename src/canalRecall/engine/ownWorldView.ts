@@ -38,7 +38,7 @@ import { cellBounds, cellKeyOf, cellOf, parseCellKey } from '../world/cellGrid';
 import { isTouchPointer, START_SETTLE_GROUND_RADIUS_M, START_SETTLE_LEGACY_CAP_MS, StartSettleHold, startSettleCoveredFrameMs, startSettleGates, startSettleCapMs, startSettleEnabled, type StartSettleStep } from './startSettle';
 import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY, lngOfMercatorX, latOfMercatorY } from './cameraMap';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
-import { bikeViewDistanceScale } from '../game/vehicleZoomScale';
+import { BIKE_REAL_SCALE, bikeViewDistanceScale } from '../game/vehicleZoomScale';
 import { clearCamera, clearanceResidents, residentIndex } from './cameraClearance';
 import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
 import { RiderCoverTracker } from './riderCover';
@@ -90,7 +90,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1711,7 +1711,7 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const elevation = surface ? (view.detached || view.introFlat > 0 ? 0 : this.riderSurfaceM) : 0;
     // First-person view (`?cam=fps`, V): the eye on the rider at 1.6 m (engine/fpsCamera.ts). It replaces the chase solve.
-    const fps = this.fps && !view.detached && view.introFlat === 0 && this.riderAngle != null && (camera.viewMode === 'chase' || camera.viewMode === 'cockpit') ? this.solveFps(view, elevation) : null;
+    const fps = (this.fps || this.follow) && !view.detached && view.introFlat === 0 && this.riderAngle != null && (camera.viewMode === 'chase' || camera.viewMode === 'cockpit') ? this.solveFps(view, elevation) : null;
     if (!fps && this.fpsDrawn) { this.leaveFps(); W().__canalRecallFpsHidePin = false; }
     this.fpsDrawn = !!fps;
     // The legacy canvas draws the DESTINATION pin and pill over the map; at eye level it reads as an address sign on a
@@ -1854,8 +1854,17 @@ export class OwnWorldView implements WorldViewOracles {
   }
   // ---- first-person camera (engine/fpsCamera.ts, issue #171) ----
   /** The rider camera V cycles (fpsCamera.ts CamView): chase, close chase, first person. */
-  private camView: CamView = (() => { try { return camViewRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return 'chase' as CamView; } })();
+  private camView: CamView = camViewAtStart();
   private get fps(): boolean { return this.camView === 'fps'; }
+  /** On a phone the close chase stands behind the rider in metres (fpsCamera.ts followLens), solved like first person. */
+  private readonly phoneScreen = isPhoneScreen();
+  private get follow(): boolean { return this.phoneScreen && this.camView === 'close' && !this.transitShow; }
+  /** Riding tram or metro: it runs under the ground too, so it keeps the high chase. */
+  private transitShow = false;
+  /** Metres the eye stands behind the rider this frame; null while the follow view is not drawn. */
+  private followBack: number | null = null;
+  /** Metres the eye has stepped aside towards the road (fpsCamera.ts followSide). */
+  private followShift = 0;
   private fpsBob = (() => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('bob') === '1'; } catch { return false; } })();
   private fpsYaw: number | null = null;
   private fpsAt = 0;
@@ -1874,7 +1883,7 @@ export class OwnWorldView implements WorldViewOracles {
   _fpsStuckInfo: unknown = null;
   _lastFps: { pose: FpsPose; backM: number; stuckId: string | null; elevation: number } | null = null;
   fpsCameraOn(): boolean { return this.fps; }
-  /** The first-person view is drawn this frame (on, riding, not panned off or in a start flight). */
+  /** A street-level view, first person or a phone's close chase, is drawn this frame (riding, not panned off or in a start flight). */
   fpsActive(): boolean { return this.fpsDrawn; }
   /**
    * A player zoom inside the first-person view (presentationRuntime.ts hands over the game zoom's new/old factor and
@@ -1882,7 +1891,7 @@ export class OwnWorldView implements WorldViewOracles {
    * Returns the fov now in force.
    */
   fpsZoomBy(zoomRatio: number): number {
-    this.fpsFov = fpsZoomFov(this.fpsFov ?? this.fpsLens.fovDeg, zoomRatio);
+    this.fpsFov = fpsZoomFov(this.fpsFov ?? this._lastFps?.pose.fovDeg ?? this.fpsLens.fovDeg, zoomRatio);
     this.host.triggerRepaint();
     return this.fpsFov;
   }
@@ -1967,7 +1976,7 @@ export class OwnWorldView implements WorldViewOracles {
   }
   private leaveFps(): void {
     this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST;
-    this.fpsYaw = null; this.fpsBack = null;
+    this.fpsYaw = null; this.fpsBack = null; this.followBack = null; this.followShift = 0;
     if (this.fpsStuckId) { this.fpsStuckId = null; this._threeBuildings?.setGhosted?.('eye', []); }
   }
   /** This frame's near plane (fpsCamera.ts fpsNearDivisor); `?fpsNear=1` keeps the close one. */
@@ -1977,7 +1986,7 @@ export class OwnWorldView implements WorldViewOracles {
     const now = performance.now(), dt = this.fpsAt ? (now - this.fpsAt) / 1000 : 0;
     this.fpsAt = now;
     const gliding = W().canalRecallGame?.player?.ferryHandover ? Number(W().canalRecallGame?.camera?.targetAngle) : NaN;
-    this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt);
+    this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt, this.follow ? FOLLOW_YAW_TAU_S : undefined);
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
     const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;
@@ -1986,7 +1995,9 @@ export class OwnWorldView implements WorldViewOracles {
       if (this.fpsLook.yawDeg || this.fpsLook.downDeg) this.host.triggerRepaint();
     }
     const base = { rider: view.subject, bearingDeg: this.fpsYaw + this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg, viewportHeightPx: vp.height, bobM, maxPitchDeg, eyeHeightM: this.fpsLens.eyeHeightM, fovDeg: this.fpsFov ?? this.fpsLens.fovDeg };
-    let backM = 0, stuckId: string | null = null;
+    const follow = this.follow ? followLens(vp.width / Math.max(1, vp.height), this.bikeHudShow ? 'bike' : this.boatHudShow ? 'boat' : 'ferry') : null;
+    if (follow) Object.assign(base, { eyeHeightM: follow.eyeHeightM, fovDeg: this.fpsFov ?? follow.fovDeg, lookDownDeg: follow.lookDownDeg + this.fpsLook.downDeg });
+    let backM = follow?.backM ?? 0, stuckId: string | null = null;
     this.fpsNearDivisor = FPS_NEAR_DIVISOR;
     const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
     if (city?.sampleFeatures) {
@@ -2012,6 +2023,25 @@ export class OwnWorldView implements WorldViewOracles {
       // In at once, out eased and held where the eased eye would be in a wall.
       if (wanted != null && this.fpsBack != null && wanted < this.fpsBack) { next = Math.max(wanted, this.fpsBack - 0.04); if (blockerAt(next)) next = this.fpsBack; }
       backM = next; this.fpsBack = backM > 0 ? backM : null;
+      // Behind the rider: as far back as no wall allows, in at once and eased back out. A rider under a building keeps
+      // the first-person rule above (the eye backs out of the passage).
+      const stuckAtRider = !!follow && !!blockerAt(0);
+      if (follow && !stuckAtRider) {
+        // Along a house front the eye steps aside towards the road rather than onto the rider.
+        const from = base.rider, road = this.riderRoadCentre();
+        const side = followSide(shift => {
+          base.rider = road ? stepToward(from, road, shift) : from;
+          return shift > 0 && blockerAt(0) ? 0 : followBackM(back => !!blockerAt(back), follow.backM);
+        }, follow.backM, road ? this.followShift - Math.min(dt, 0.25) * FOLLOW_SIDE_M_S : 0);
+        base.rider = road ? stepToward(from, road, side.shiftM) : from;
+        this.followShift = side.shiftM;
+        const room = side.roomM;
+        backM = this.followBack == null ? room : Math.min(room, this.followBack + Math.min(dt, 0.25) * FOLLOW_OUT_M_S);
+        this.fpsBack = null;
+        if (backM < room) this.host.triggerRepaint();
+      }
+      // Pushed onto the rider by a wall, the eye comes down to the rider's own height on the way.
+      if (follow && !stuckAtRider) base.eyeHeightM = followEyeHeightM(follow, backM);
       const at = fpsPose({ ...base, backM });
       this.fpsNearDivisor = fpsNearDivisor(at.distanceM, near => nearPlaneReachM(near, at.fovDeg, aspect), r => !!eyeInsideBuilding({ lngLat: at.eye.lngLat, altitude: elevation + at.eye.heightM }, resident, r), this.fpsNearOpen);
       if (wanted == null) {
@@ -2024,7 +2054,8 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const pose = fpsPose({ ...base, backM });
     this._lastFps = { pose, backM, stuckId, elevation };
-    this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
+    this.followBack = follow ? backM : null;
+    if (follow) this.bikeHudFrame = null; else this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
     return pose;
   }
   /** The closest point of the road the rider rides (lng/lat), from the game's track; null without one. */
@@ -2210,31 +2241,34 @@ export class OwnWorldView implements WorldViewOracles {
       bikePos[1] - frame.eye[1],
       bikePos[2] - frame.eye[2],
     );
-    bike.zoomScale = bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
-    bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
+    bike.zoomScale = this.followBack != null ? BIKE_REAL_SCALE : bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
+    bike.update(lngLat, player.angle, visible && !this.riderHidden, player.steerInput || 0, player.distancePx || 0);
   }
+  /** The rider's own vehicle is not drawn: the eye is on it (first person, or a wall has pushed the follow view that close). */
+  private get riderHidden(): boolean { return this.fpsDrawn && (this.followBack ?? 0) < FOLLOW_HIDE_RIDER_M; }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     this.boatHudShow = visible;
     const boat = this._playerBoat;
     if (!boat || !player || !loader) return;
-    boat.zoomScale = zoomScale;
+    boat.zoomScale = this.followBack != null ? 1 : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     if (surface && visible && boat.setAltitude) boat.setAltitude(this.easeRiderSurface(surface.waterLevelAt ? surface.waterLevelAt(lngLat) : surface.waterLevelM()) + 0.22);
     // First person (feedback 16a38443): the eye sits inside the hull, whose walls filled the view; drawn only from outside.
-    boat.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0);
+    boat.update(lngLat, player.angle, visible && !this.riderHidden, player.steerInput || 0);
   }
   setPlayerFerry(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     const ferry = this._playerFerry;
     if (!ferry || !player || !loader) return;
-    ferry.zoomScale = zoomScale;
+    ferry.zoomScale = this.followBack != null ? 1 : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     // Only while drawn: the water test ran every frame of every ride for a hidden ferry (#129); `update` below shows it.
     if (visible) ferry.setAltitude?.(surface ? surface.waterLevelAt(lngLat) + 0.22 : 0.22);
-    ferry.update(lngLat, player.angle, visible && !this.fpsDrawn);
+    ferry.update(lngLat, player.angle, visible && !this.riderHidden);
   }
   setPlayerTransit(player: any, loader: LoaderFrame, visible: boolean, underground = false, zoomScale = 1): void {
+    this.transitShow = visible;
     const tram = this._playerTransit;
     if (!tram || !player || !loader) return;
     tram.zoomScale = zoomScale;

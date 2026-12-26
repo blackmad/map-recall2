@@ -15,6 +15,11 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
+
+Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once a real iPhone has ridden `?cam=chase`, `close` and `fps` and the low view takes no more memory and holds its frame rate. Riders who chose a view keep it. Also
+left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
+
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
 On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
