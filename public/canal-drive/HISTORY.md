@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The flat bike, boat, ferry and metro
+
+- David: "that top-down bicycle sprite is not great". There were two: a cyclist on the map view, and a cruder one, half side view, on a ride until
+  the 3D bike had loaded, which a phone shows longest. The metro had none and showed the bike.
+- `game/vehicleGlyph.ts` draws all four as plans of their 3D models (no rider: the model has none), so nothing changes shape or colour when the model
+  takes over. `glyphTransform` lays them on the ground through the camera's own projection, so a tilted view foreshortens them.
+- The Start tag keeps clear of the drawing's real length. The old drawings in `renderer.js` are gone. The minimap arrow stays: it reads well.
+
 ## The coverage page opens with today's count, inside the A10 and city-wide (2026-12-25)
 
 - David asked for both. `data/building-count.json` (written by `check:building-coverage -- --update`) now holds `ring` and `templates`; `coverage.html` shows them on top and
