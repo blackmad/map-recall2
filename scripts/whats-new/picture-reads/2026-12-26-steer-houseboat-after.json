@@ -1,0 +1,32 @@
+{
+ "pic": "2026-12-26-steer-houseboat-after",
+ "sha": "87e40306170b2836",
+ "at": "52.36165,4.88804,13",
+ "photo": "2025, 7 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "left-house-2 (33-40 % from the left)",
+   "what": "3 % of the front is wall left of the windows, 17 % right",
+   "answer": "not a fault: the windows are seen at a sharp slant"
+  },
+  {
+   "kind": "strip",
+   "where": "piano-shop-house (67-100 % from the left)",
+   "what": "narrow pale panel at the left end of the shop front, left of the door (photo does not show it)",
+   "answer": "known: same shop front as in the picture this one replaces; not fixed here, for the shop front lane"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "piano-shop-house (67-100 % from the left)",
+   "what": "pale wall panel with picture and its own sill sits out of line in the middle of the shop glazing, looks like a blank slab (photo does not show it)",
+   "answer": "known: the shop's side wall stands out of line behind the glass; same as in the picture this one replaces, not fixed here"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "bollard standing in the middle of the blue route, its lower part see-through so it looks to hang in the air",
+   "answer": "known: the route line is painted over the foot of the bollard; the post itself is whole"
+  }
+ ]
+}

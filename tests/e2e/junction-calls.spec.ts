@@ -8,10 +8,10 @@ const shot = async (page: Page, name: string) => {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${name}.png` });
 };
 
-/** The Rijksmuseum to the Herengracht on the bike (or by water nearby), with every street on the way already met. */
+/** The Rijksmuseum to the Houseboat Museum on the bike (or by water nearby), with every street on the way already met. */
 async function ride(page: Page, travel: 'car' | 'boat' = 'car') {
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto(`/canal-drive/?travel=${travel}${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}#race=52.3655,4.8880,52.3614,4.8884,52.3683,4.8856`);
+  await page.goto(`/canal-drive/?travel=${travel}${SHOTS ? '&tier=high&governor=0&detailNotch=0' : ''}#race=52.3655,4.8880,52.3614,4.8884,52.3702,4.8826`);
   await page.waitForFunction(() => {
     const g = (window as any).canalRecallGame;
     return g?.state === 4 && !g._intro;
