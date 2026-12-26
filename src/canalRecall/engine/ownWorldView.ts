@@ -1168,14 +1168,13 @@ export class OwnWorldView implements WorldViewOracles {
 
   /**
    * Buildings installed before their relief was here (ThreeBuildings.expectGround) are lifted as its tiles arrive, in
-   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late. The
-   * hand-built models that came before their relief are stood with them.
+   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late.
    */
   private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
     const tiles = ground.reliefTiles, now = performance.now();
     const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
-    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; this.extras.standWaitingModels(); }
     if (!tb || !(restart || this.reliefSlicing)) return;
+    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
     const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
     hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
     this.reliefSlicing = budget.done === false;

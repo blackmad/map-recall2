@@ -322,8 +322,6 @@ export class CityExtras {
     this.landmarkRebaseDue = true;
     this.tick(now);
   }
-  /** Relief tiles arrived without a new ground revision: only the models that came before their relief are stood. */
-  standWaitingModels(): void { this.signature?.standWaitingModels?.(); }
   /** Per frame: runs a due landmark re-base once the throttle allows. */
   tick(now = performance.now()): void {
     this.markets?.update();

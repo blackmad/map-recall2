@@ -85,35 +85,6 @@
       ]
     },
     {
-      "date": "2026-12-26",
-      "title": "Buildings no longer hang in the air while you ride up",
-      "text": "A hand-made building that loaded before the ground under it could hang above the street for a while, most of all in the low parts of town. It now drops onto its ground as soon as that ground is there. 240 buildings stand low enough to have hung more than a metre up.",
-      "where": [
-        4.9394,
-        52.3399
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-26-models-stand-before.jpg",
-          "alt": "A brick church hanging in the air, with daylight and a house under it",
-          "caption": "Zaaiersweg, Betondorp — Before",
-          "guard": {
-            "target": [
-              0.15,
-              0.0,
-              0.85,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-26-models-stand-after.jpg",
-          "alt": "The same church standing on the ground beside the path",
-          "caption": "Zaaiersweg, Betondorp — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-25",
       "title": "Three churches and a mosque get their real shape, part two",
       "text": "The old brick tower of Zunderdorp stands there with its corner stones, clocks and slate spire. The Taqwa mosque is white, with a walled yard and two minarets of cut-out stars. Bunk, the hotel in the church on the Hagedoornplein, and the Christus Koningkerk on the James Wattstraat have their own doors, windows and towers. They were plain brick blocks.",
