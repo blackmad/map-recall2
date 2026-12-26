@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "jav-93",
+ "pand": "0363100012083653",
+ "brief": "scripts/landmarks/java-2-builder.ts",
+ "signature": [
+  "red-balconies",
+  "white-corner-bay",
+  "high-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 258,
+   "lengthM": 21.0,
+   "centre": [
+    4.9356011,
+    52.3639613
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_01759",
+   "capturedAt": "2025-09-26T08:17:09Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-balconies",
+     "kind": "other",
+     "where": "deep balconies with red railings",
+     "approxSizeM": [
+      4.6,
+      2.2
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01759",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-corner-bay",
+     "kind": "other",
+     "where": "white bay on the cut-off corner",
+     "approxSizeM": [
+      1.9,
+      5
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01759",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "high-corner",
+     "kind": "other",
+     "where": "corner one floor higher than the wings",
+     "approxSizeM": [
+      6.5,
+      1.8
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01759",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01759",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

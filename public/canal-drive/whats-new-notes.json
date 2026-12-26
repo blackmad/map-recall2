@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Javastraat, house by house",
+      "text": "140 houses on the Javastraat now have their own fronts, read from street photos: brown and pale brick, balconies, striped brick, gables with hoisting beams, the yellow Eltheto house and the two schools. Before, the whole street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.93345,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-before.jpg",
+          "alt": "A long row of near-identical dark brick fronts",
+          "caption": "Javastraat, odd side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-after.jpg",
+          "alt": "Brown and pale brick fronts with their own gables, balconies and stripes",
+          "caption": "Javastraat, odd side — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-before.jpg",
+          "alt": "A row of brick fronts with flat roofs",
+          "caption": "Javastraat, even side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-after.jpg",
+          "alt": "Brick fronts with gables, dormers and iron balconies",
+          "caption": "Javastraat, even side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shop names in front of the window bars",
       "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window also reaches down to the pavement, and the garage doors beside it are navy, as they are in real life.",
       "where": [
