@@ -33,6 +33,13 @@ test('scripts and styles named after their content are kept for a year, plain na
   assert.equal([...headers.keys()].some(k => k === '/js/engine.bundle.js' || k === '/js/*'), false);
 });
 
+test('the phone test asks for a browser process of its own, so each of its rides starts with an empty one', () => {
+  // A ride has no such header: going from one to the other changes the process. In one process WebKit starts the next ride with the last one's memory.
+  const { headers } = build();
+  assert.match(String(headers.get('/phone-test')), /Cross-Origin-Opener-Policy: same-origin/);
+  assert.equal([...headers].some(([k, v]) => k.startsWith('/ride') && /Opener-Policy/.test(String(v))), false);
+});
+
 test('models and map data are kept for minutes, and models go out compressed', () => {
   const { headers } = build();
   for (const p of ['/models/*', '/data/*', '/room-kit/*']) assert.match(String(headers.get(p)), /max-age=600/, p);
