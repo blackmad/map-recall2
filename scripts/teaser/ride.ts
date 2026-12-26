@@ -78,7 +78,7 @@ const tall = Math.round(H * 0.88 / 2) * 2, wide = Math.round(tall * 390 / 844 / 
 
 function words(s: Scene): string {
   const u = Math.min(H / 100, W / 150);
-  const card = s.caption ? `<p class="card" style="${s.shot === 'phone' ? `left:${W * 0.3}px;top:50%;transform:translate(-50%,-50%)` : `left:50%;${H > W ? 'top:12%' : 'bottom:9%'};transform:translateX(-50%)`}">${esc(s.caption)}</p>` : '';
+  const card = s.caption ? `<p class="card" style="${s.shot === 'phone' ? `left:${W * 0.3}px;top:50%;transform:translate(-50%,-50%)` : `left:50%;bottom:9%;transform:translateX(-50%)`}">${esc(s.caption)}</p>` : '';
   const title = s.title ? `<div class="mid" style="top:38%"><b class="enamel-plaque enamel-framed" style="font-size:${12 * u}px">${esc(s.title)}</b></div>` : '';
   const sign = s.sign ? `<div class="mid" style="bottom:9%"><b class="enamel-plaque enamel-framed" style="font-size:${7 * u}px">${esc(s.sign)}</b></div>` : '';
   const end = s.end ? `<div class="mid" style="top:30%"><b class="enamel-plaque enamel-framed" style="font-size:${13 * u}px">Ride Amsterdam</b><p class="card" style="position:static;margin-top:${4 * u}px">${whatsNew ? 'Everything new: rideamsterdam.nl/whats-new' : 'Learn the city by name, free at rideamsterdam.nl'}</p></div>` : '';
