@@ -277,7 +277,7 @@ export interface RecallHost extends GameCoreHost {
   _factRotation: RotationState;
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routeOptions: { answerMode: AnswerMode };
   routeDifficulty: RouteDifficulty;
   gameyFeatures: boolean;
@@ -489,7 +489,7 @@ export interface PresentationHost extends GameCoreHost {
   routeOptions: { answerMode: AnswerMode; line: boolean; arrow: boolean; minimap: boolean };
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routePath: WorldPoint[] | null;
   _liveRoutePath: WorldPoint[] | null;
   /** routeRemaining.ts suffix sums for the destination readout, per routePath. */

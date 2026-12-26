@@ -102,6 +102,7 @@ import { edgeSquares } from './edgeSquares.js';
 import { splitGreenStrips } from './greenStrips.js';
 import { darkLanes } from './darkLanes.js';
 import { COPING_ON, COPING_UNDER, copingBase } from './quayCap.js';
+import { trueToShores } from './shoreMask.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { trianglesNear } from './meshBins.js';
@@ -200,6 +201,8 @@ export interface CellInput {
   wetFaces?: boolean;
   /** The coping of a quay lies on the pavement and the land as drawn (quayCap.ts); false: at the relief's height, for the count. */
   copingOnPaving?: boolean;
+  /** The land's cut follows the quay walls round their corners (shoreMask.ts); false: the raster as it comes, for the count. */
+  shoreCut?: boolean;
   /** Tram rails centred in their carriageway within RAIL_CENTRE_TOL_M (railCentre.ts, lane fb-bridges-20261119, Vijzelstraat 62d5a35f); default on, off: `?railCentre=0`. */
   railCentre?: boolean;
   /** A covered deck's top drawn in the survey's material at its edges (groundCell coveredTopLayer, lane fb-bridges-20261119, the Oost-Indische Huisbrug 935a6807); default on, off: `?coveredTopTone=0`. */
@@ -1209,11 +1212,11 @@ export function buildCell(input: CellInput): BuiltCell {
   let deckOver: ((x: number, y: number) => boolean) | undefined;
   // wetHoles (wetGroundEdges.ts, lane fb-ground2-20261120): the land is not cut inside a wet-ground ring (a hole in a plein
   // over the water, the slivers between its polygons), only the water test (overWater) keeps the mapped water.
-  const cutLand = () => {
-    const wetLand = mask && input.wetHoles !== false && input.wetGround?.length ? { ...mask, sdf: liftLandInRings(mask, input.wetGround, roadIndex ? { covered: (x, y) => roadIndex.findAll(x, y).length > 0, clear: (x, y) => !(input.closeLandEdge !== false && deckOver?.(x, y)) && surface.ground(x, y) - waterZAt(input.waterAround, x, y, CANAL_WATER_Z) >= WET_CLEAR_M } : undefined) } : mask;
+  const cutLand = (toWalls = input.shoreCut !== false) => {
+    const atShore = mask && fine && toWalls ? { ...mask, sdf: trueToShores(mask, geoAround.shores, [x0 - 2, y0 - 2, x1 + 2, y1 + 2]) } : mask;
+    const wetLand = atShore && input.wetHoles !== false && input.wetGround?.length ? { ...atShore, sdf: liftLandInRings(atShore, input.wetGround, roadIndex ? { covered: (x, y) => roadIndex.findAll(x, y).length > 0, clear: (x, y) => !(input.closeLandEdge !== false && deckOver?.(x, y)) && surface.ground(x, y) - waterZAt(input.waterAround, x, y, CANAL_WATER_Z) >= WET_CLEAR_M } : undefined) } : atShore;
     return wetLand && carried && input.cutUnderBridges !== false ? { ...wetLand, sdf: cutLandUnderBridges(wetLand, carried.rings, cutBanks ?? carried.shores) } : wetLand;
   };
-  let landCut: ReturnType<typeof cutLand> | undefined;
   const feetAround: DeckBuildInfo[] = [];
   if (input.water) {
     add('water', waterSurfaceMesh(input.water, CANAL_WATER_Z), 'water');
@@ -1283,8 +1286,9 @@ export function buildCell(input: CellInput): BuiltCell {
         // And wherever the land's edge still has no wall, whatever the reason (landEdge.ts).
         if (feet.length && input.closeLandEdge !== false) {
           const near = besideFaces(feet.flatMap(f => [[f.face[0][0], f.face[0][1]], [f.face[1][0], f.face[1][1]], [f.face[0][0], f.face[1][0]], [f.face[0][1], f.face[1][1]]] as [Vec2, Vec2][]), LAND_EDGE_M);
-          landCut = cutLand();
-          const seen = (x: number, y: number) => near(x, y) || !!underDecks?.(x, y), edges = landCut ? landEdge(landCut, seen) : [];
+          // On the raster's own edge: a wall that follows the corrected one doubles the quay's own beside a bridge.
+          const rawCut = cutLand(false);
+          const seen = (x: number, y: number) => near(x, y) || !!underDecks?.(x, y), edges = rawCut ? landEdge(rawCut, seen) : [];
           const drawn = (['quay', 'deckBody'] as const).flatMap(l => (parts[l] ?? []).flatMap(m => wallsAt(m, (x, y) => waterZAt(input.waterAround, x, y, CANAL_WATER_Z) + LOOK_IN_M, seen)));
           const open = openEdges(edges, drawn).filter(l => { const m = l[l.length >> 1]; return inCell(m[0], m[1]) && !onPlatform(m[0], m[1]); });
           if (open.length) add('quay', quayWallMesh({ polygons: [], shores: open, shoreLevels: open.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => (underDecks?.(x, y) ? 'under' : false), underStreet, undefined, coping(open), underTop), 'quay');
@@ -1589,7 +1593,7 @@ export function buildCell(input: CellInput): BuiltCell {
     triangles += byLayer[layer];
     bytes += packedBytes(p);
   }
-  const wetLand = landCut ?? cutLand();
+  const wetLand = cutLand();
   const landMask = cutMask ? { ...cutMask, sdf: wetLand ? cutMask.sdf.map((d, k) => Math.min(d, wetLand.sdf[k])) : cutMask.sdf, sdfStreets: mask ? mask.sdfStreets : new Float32Array(cutMask.sdf.length).fill(MASK_RANGE_M) } : wetLand;
   const maskOut: GroundMask | null = landMask ? { x0: landMask.x0, y0: landMask.y0, res: landMask.res, width: landMask.width, height: landMask.height, texels: maskTexels(landMask) } : null;
   if (maskOut) bytes += maskOut.texels.byteLength;

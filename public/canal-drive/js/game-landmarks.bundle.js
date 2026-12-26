@@ -380,6 +380,12 @@
     "options.controls.steerHint": "Left and right turn the vehicle",
     "options.controls.point": "Point",
     "options.controls.pointHint": "Push the way you want to go",
+    "options.light": "Light",
+    "options.light.day": "Bright",
+    "options.light.golden": "Golden hour",
+    "options.light.night": "Night",
+    "options.lightGloss": "Golden hour has a low sun and warm rooms; at night the street lamps are lit",
+    "options.lightGlossLive": "Another light starts with your next ride",
     "options.answers": "Answers",
     "options.answers.choose": "Choose",
     "options.answers.chooseHint": "Pick from a few names",
@@ -506,8 +512,6 @@
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
     "hud.rideTo": "Ride to",
-    "hud.rideToDue": "Ride to a street you have met",
-    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "Lap {current} / {total}",
     "hud.complete": "{percent}% complete",
@@ -608,7 +612,7 @@
     "help.settings": "Settings",
     "help.sound": "Sound",
     "help.multipleChoice": "Multiple-choice answer",
-    "help.noIdeaTellMe": "No idea \u2014 tell me",
+    "help.noIdeaTellMe": "No idea, tell me",
     "help.wikipediaLandmark": "Wikipedia for the on-screen landmark",
     "help.fullArticle": "Full landmark article",
     "help.minimap": "Minimap",
@@ -644,7 +648,7 @@
     "prompt.waterway": "Waterway",
     "prompt.turn": "You made a turn",
     "prompt.submit": "Submit answer",
-    "prompt.noIdea": "No idea \u2014 tell me",
+    "prompt.noIdea": "No idea, tell me",
     "prompt.ridingOn": "Riding on",
     "utility.settings": "Settings",
     "utility.help": "How to play",
@@ -718,7 +722,7 @@
     "quiz.highlighted": "Highlighted on the map",
     "quiz.which": "Which {kind} is this?",
     "quiz.inContext": "In {context}",
-    "quiz.noIdeaReveal": "No idea \u2014 reveal the answer",
+    "quiz.noIdeaReveal": "No idea, reveal the answer",
     "quiz.skipped": "Skipped",
     "quiz.correct": "Correct",
     "quiz.notQuite": "Not quite",
@@ -1058,6 +1062,10 @@
     "ride.recenter": "Re-center",
     "ride.you": "You",
     "ride.tapToStart": "Tap to start riding",
+    "ride.hintSetOff": "Tap an arrow to set off",
+    "ride.hintTurns": "The arrows choose your next turn",
+    "ride.hintPoint": "Hold here and point where you want to go",
+    "ride.hintStick": "Hold here to ride, slide to steer",
     "ride.keyToStart": "Press any key to start",
     "ride.startTag": "Start",
     "ride.resume": "Resume",
@@ -1154,6 +1162,12 @@
     "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.nextBag": "Next bag",
+    "delivery.lastBag": "Finish the shift",
+    "delivery.hello.1": "Thank you!",
+    "delivery.hello.2": "Lovely, they smell good!",
+    "delivery.hello.3": "There they are!",
+    "delivery.hello.4": "Just in time!",
     "delivery.door.sign": "On your sign wall",
     "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
@@ -1275,6 +1289,12 @@
     "options.controls.steerHint": "Links en rechts draaien het voertuig",
     "options.controls.point": "Richten",
     "options.controls.pointHint": "Duw naar waar je heen wilt",
+    "options.light": "Licht",
+    "options.light.day": "Helder",
+    "options.light.golden": "Gouden uur",
+    "options.light.night": "Nacht",
+    "options.lightGloss": "Gouden uur heeft een lage zon en warme kamers; \u2019s nachts branden de lantaarns",
+    "options.lightGlossLive": "Ander licht begint bij je volgende rit",
     "options.answers": "Antwoorden",
     "options.answers.choose": "Kiezen",
     "options.answers.chooseHint": "Kies uit een paar namen",
@@ -1401,8 +1421,6 @@
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
     "hud.rideTo": "Rijd naar",
-    "hud.rideToDue": "Rijd naar een straat die je al kent",
-    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "Ronde {current} / {total}",
     "hud.complete": "{percent}% voltooid",
@@ -1503,7 +1521,7 @@
     "help.settings": "Instellingen",
     "help.sound": "Geluid",
     "help.multipleChoice": "Meerkeuzeantwoord",
-    "help.noIdeaTellMe": "Geen idee \u2014 vertel me",
+    "help.noIdeaTellMe": "Geen idee, vertel me",
     "help.wikipediaLandmark": "Wikipedia voor het landmark op het scherm",
     "help.fullArticle": "Volledig artikel over het landmark",
     "help.minimap": "Minikaart",
@@ -1539,7 +1557,7 @@
     "prompt.waterway": "Waterweg",
     "prompt.turn": "Je sloeg af",
     "prompt.submit": "Antwoord insturen",
-    "prompt.noIdea": "Geen idee \u2014 vertel het me",
+    "prompt.noIdea": "Geen idee, vertel het me",
     "prompt.ridingOn": "Je rijdt verder",
     "utility.settings": "Instellingen",
     "utility.help": "Hoe speel je",
@@ -1550,7 +1568,7 @@
     "help.rideTouch": "Houd de ring onderaan het scherm vast en schuif. Zijwaarts stuurt, omhoog gaat sneller, terug remt. In kompasmodus wijs je waar je heen wilt.",
     "help.ridePointer": "Pijltjestoetsen of WASD sturen. In kompasmodus wijzen ze de richting aan: \u2192 rijdt oostwaarts op een noord-boven-kaart.",
     "help.nameTitle": "Benoem het",
-    "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
+    "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee, hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
     "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
@@ -1613,7 +1631,7 @@
     "quiz.highlighted": "Licht op de kaart op",
     "quiz.which": "Welke {kind} is dit?",
     "quiz.inContext": "In {context}",
-    "quiz.noIdeaReveal": "Geen idee \u2014 toon het antwoord",
+    "quiz.noIdeaReveal": "Geen idee, toon het antwoord",
     "quiz.skipped": "Overgeslagen",
     "quiz.correct": "Goed",
     "quiz.notQuite": "Bijna",
@@ -1953,6 +1971,10 @@
     "ride.recenter": "Centreer",
     "ride.you": "Jij",
     "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.hintSetOff": "Tik op een pijl om te vertrekken",
+    "ride.hintTurns": "Kies je volgende afslag met de pijlen",
+    "ride.hintPoint": "Houd hier vast en wijs waar je heen wilt",
+    "ride.hintStick": "Houd vast om te rijden, schuif om te sturen",
     "ride.keyToStart": "Druk op een toets om te beginnen",
     "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
@@ -2047,6 +2069,12 @@
     "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.nextBag": "Volgende zak",
+    "delivery.lastBag": "Klaar voor vandaag",
+    "delivery.hello.1": "Dank je wel!",
+    "delivery.hello.2": "Heerlijk, wat ruiken ze goed!",
+    "delivery.hello.3": "Daar zijn ze!",
+    "delivery.hello.4": "Precies op tijd!",
     "delivery.door.sign": "Aan je bordenmuur",
     "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
@@ -3147,6 +3175,7 @@ Map source: ${osmUrl(places[i][0])}`);
   function emptyRotationState() {
     return { history: {}, shown: 0, recentKinds: [] };
   }
+  var interestOf = (fact) => fact.interest ?? 2;
   var RECENT_KIND_MEMORY = 3;
   function factKey(featureId, fact) {
     const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -3183,7 +3212,7 @@ Map source: ${osmUrl(places[i][0])}`);
     });
     scored.sort((a, b) => (
       // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
     ));
     const best = scored[0];
     return { fact: best.fact, key: best.key, repeat: best.seen };
@@ -3197,7 +3226,7 @@ Map source: ${osmUrl(places[i][0])}`);
     };
   }
   function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
   }
   function pruneHistory(state, maxEntries = 4e3) {
     const entries = Object.entries(state.history);
@@ -3257,11 +3286,14 @@ Map source: ${osmUrl(places[i][0])}`);
     const index = /* @__PURE__ */ new Map();
     for (const feature of file?.features || []) {
       if (feature?.id && feature.facts?.length) {
-        index.set(feature.id, {
+        const entry = {
           facts: feature.facts,
-          opening: feature.opening?.trim() || void 0,
+          // '' stays '': the editor's "no framing line", not a missing one.
+          opening: feature.opening?.trim(),
           openingNl: feature.openingNl?.trim() || void 0
-        });
+        };
+        index.set(feature.id, entry);
+        for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
       }
     }
     return index;
@@ -3367,7 +3399,7 @@ Map source: ${osmUrl(places[i][0])}`);
     const factBody = dutchFact ? choice.fact.textNl : choice.fact.text;
     const composed = composeFactWithOpening(
       factBody,
-      dutchFact ? entry.openingNl : entry.opening || fallbackOpening
+      dutchFact ? entry.openingNl : entry.opening ?? fallbackOpening
     );
     const others = expandedFacts(entry.facts, choice.fact.text);
     const all = composed.opening ? [composed.opening, factBody, ...others.map((fact) => factText(fact))] : [factBody, ...others.map((fact) => factText(fact))];
@@ -3584,6 +3616,47 @@ ${register}` : article.e,
       extractLang: article.l ?? "en",
       ...article.q ? { wikidata: article.q } : {}
     };
+  }
+
+  // src/canalRecall/facts/articleFacts.ts
+  function articleKey(url) {
+    const match = /^https?:\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)/.exec(url ?? "");
+    if (!match) return "";
+    let title = match[2];
+    try {
+      title = decodeURIComponent(title);
+    } catch {
+    }
+    return `${match[1]}:${title.replace(/_/g, " ").trim()}`;
+  }
+  var articleIndexes = /* @__PURE__ */ new WeakMap();
+  function factIdForArticle(index, url) {
+    const wanted = articleKey(url);
+    if (!wanted) return "";
+    let byArticle = articleIndexes.get(index);
+    if (!byArticle) {
+      byArticle = /* @__PURE__ */ new Map();
+      for (const [id, entry] of index) for (const fact of entry.facts) {
+        const key = articleKey(fact.sourceUrl);
+        if (key && !byArticle.has(key)) byArticle.set(key, id);
+      }
+      articleIndexes.set(index, byArticle);
+    }
+    return byArticle.get(wanted) ?? "";
+  }
+  function withArticleFacts(card, facts) {
+    const lede = card.detail ?? "";
+    const rest = lede && card.longDetail?.startsWith(lede) ? card.longDetail.slice(lede.length).trim() : "";
+    const factTexts = card.factTexts?.length ? [...facts.factTexts, ...card.factTexts.filter((text) => text !== lede)] : [...facts.factTexts, ...rest ? [rest] : []];
+    return { ...card, ...facts, longDetail: [facts.longDetail, rest].filter(Boolean).join("\n\n"), factTexts };
+  }
+  var SAME_STORY = 0.6;
+  function withOwnDescription(facts, description) {
+    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY));
+    if (!adds || !description) return facts;
+    return { ...facts, longDetail: `${facts.longDetail}
+
+${description}`, factTexts: [...facts.factTexts, description] };
   }
 
   // src/canalRecall/streetArt.ts
@@ -5516,8 +5589,9 @@ ${register}` : detail,
      */
     _withRotatedFact(notice, streetEntry) {
       if (!this._facts || !this._facts.size) return notice;
+      const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
       const chosen = factCardText(
-        notice.id,
+        articleFacts || notice.id,
         this._facts,
         this._factRotation,
         notice.detail || notice.longDetail
@@ -5525,6 +5599,10 @@ ${register}` : detail,
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
       this._commitFact(chosen.choice);
+      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
+      if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
+        return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
+      }
       const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
       return { ...notice, ...text };
     }
@@ -5651,11 +5729,12 @@ ${register}` : detail,
       inFlight.add(plainId);
       void store.ensureAt(building.lngLat[0], building.lngLat[1]).then(() => {
         if (!stillOpen() || !store.lookup(factsIdOf(building)) && !store.article(building.id)) return;
-        const card = this._cardForClickedBuilding(building);
+        const plain2 = this._cardForClickedBuilding(building);
         const open = this._landmarkNotice;
-        if (!card || !open || !cardIds.has(open.id)) return;
-        const { name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata };
+        if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
+        const card = this._facts ? this._withRotatedFact(plain2) : plain2;
+        const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
         this._ensureLandmarkImage(this._landmarkNotice);
       }).finally(() => inFlight.delete(plainId));
     }
@@ -5867,6 +5946,10 @@ ${register}` : detail,
     }
     // ---- Per-frame ----
     _updateLandmarks(dt) {
+      if (this._delivery?.phase === "door") {
+        if (this._landmarkNotice) this._clearLandmarkNotice();
+        return;
+      }
       if (this._buildingFacts && this.player && this._toLatLon) {
         const at = this._toLatLon(this.player.x, this.player.y);
         if (at) {

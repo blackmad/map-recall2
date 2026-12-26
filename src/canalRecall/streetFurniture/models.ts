@@ -363,6 +363,13 @@ export function lanternModel(): FurnitureMesh {
   return b.done('lamp-lantern');
 }
 
+/** Where a lamp model's light sits: up from the ground and out along its arm (+y), metres; null for anything else. */
+export function lampHead(model: string, scale = 1): { up: number; out: number } | null {
+  const L = DIMENSIONS.lantern, P = DIMENSIONS.pole;
+  if (model === 'lamp-lantern') return { up: (L.lanternBottom + L.lanternH / 2) * scale, out: 0 };
+  return model === 'lamp-pole' ? { up: (P.height - 0.8 - P.bowlH) * scale, out: P.reach * scale } : null;
+}
+
 /** Light-grey pole with a hooked arm and a hanging bowl (scaled per instance by `lampHeight`). */
 export function poleModel(): FurnitureMesh {
   const D = DIMENSIONS.pole, b = new Builder(), H = D.height;
