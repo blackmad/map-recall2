@@ -1259,6 +1259,18 @@ export class SignatureLandmarks {
     return this._continueGroundBases(this._groundPass);
   }
 
+  /**
+   * Stand the models that came before their relief did: called as relief tiles arrive, because the full pass above only
+   * runs when a whole cell of ground is prepared, and until then they stood at street level zero (3.7 m up in Betondorp).
+   */
+  standWaitingModels() {
+    const waiting = (this._entries || []).filter(entry => entry.groundWaiting);
+    if (!waiting.length) return 0;
+    if (this._groundPass) { this._groundPass.list.push(...waiting); return 0; }
+    this._groundPass = { list: waiting, i: 0 };
+    return this._continueGroundBases(this._groundPass);
+  }
+
   _continueGroundBases(pass) {
     if (this._groundPass !== pass || this._removed) return 0;
     const end = performance.now() + GROUND_BASE_SLICE_MS;
@@ -1300,6 +1312,7 @@ export class SignatureLandmarks {
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) return this._applyChunkPandBases(entry);
     const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3, entry.spec.id) : 0;
+    entry.groundWaiting = base === undefined;
     if (base === undefined || base === entry.groundBase) return false;
     entry.groundBase = base;
     const slope = this._groundBase && this._groundSlope ? this._groundSlope(entry.spec.id) : null;
@@ -1323,6 +1336,7 @@ export class SignatureLandmarks {
    * until the relief under every pand is resident.
    */
   _applyChunkPandBases(entry) {
+    entry.groundWaiting = true;
     const api = window.CanalRecallOwnGround;
     // A chunk drawn at its lod2 (lane R4-C #245) is not split: it measures its pands (from the full level once that has
     // been separated, else from its own geometry, read only) and the holder takes the lowest pand base, one matrix.
@@ -1374,6 +1388,7 @@ export class SignatureLandmarks {
       if (z === undefined) return false;
       if (z !== null && z > low) bases.set(pand, z);
     }
+    entry.groundWaiting = false;
     let changed = false;
     const key = [...bases].map(([k, z]) => `${k}:${z.toFixed(3)}`).join(',');
     if (key !== state.bases) {

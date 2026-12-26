@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Hand-made models no longer hang in the air while their ground loads (2026-12-26)
+
+- **What was wrong:** a hand-made model that loaded before the relief under it stood at zero and was put on the ground only when a whole new cell of ground was prepared. In the low polders
+  it hung in the air until then: the Heilige Familiekerk in Betondorp 3.7 m up in one game picture out of three (52.339838, 4.939404). The ordinary houses already followed each relief tile
+  (`liftArrivedRelief`); the models did not.
+- **How many:** 240 of the 1,577 models stand more than a metre below zero and 63 more than two, and could hang; 31 stand more than a metre above it and could sink.
+- **Fix:** a model without ground is marked `groundWaiting`, and `standWaitingModels` stands only those as relief tiles arrive, at most every 0.4 s. Models that stand are not measured again.
+  Test: `src/canalRecall/landmarks/modelsWaitForGround.test.ts`.
+
 ## Three more churches and the El Hijra mosque get real models (2026-12-25)
 
 - **Models:** `nieuwe-augustinus` (Noord, 1934, church and presbytery, 6,100 triangles), `el-hijra-mosque` (the former church De Olijftak, 1956, 6,200), `mor-sharbil-church`
