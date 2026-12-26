@@ -282,21 +282,41 @@ export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number
 
 /** Two decks whose edges lie this near each other, m, and no further apart in height than this, are one roadway. */
 const BESIDE_M = 0.6, BESIDE_DZ_M = 0.4;
+/** A shorter break in what runs beside, or a shorter piece of it, is the measuring and not the road, metres. */
+const BESIDE_RUN_M = 5;
 /**
  * Whether another deck goes on beside this one at a point of its edge: no railing stands between the two. Each carriageway
  * of a viaduct is a deck of its own, and each drew its inner railing: two together down the middle (Daalwijkdreef 52.3256, 4.9623).
+ * Asked just outside the edge: the next piece of the same road touches the edge too, at its end, and the railing goes on there (Basisweg 52.3918, 4.8184).
  */
 export function besideDecks(deck: DeckSurface, others: readonly DeckSurface[]): (x: number, y: number) => boolean {
   const own = deck.profile, [x0, y0, x1, y1] = own.bbox;
   const near = others.filter(o => { const b = o.profile.bbox; return o.profile.id !== own.id && b[0] <= x1 + BESIDE_M && b[2] >= x0 - BESIDE_M && b[1] <= y1 + BESIDE_M && b[3] >= y0 - BESIDE_M; });
   if (!near.length) return () => false;
   const at = (p: DeckSurface['profile'], x: number, y: number) => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return k; };
-  return (x, y) => near.some(o => {
+  const beside = (x: number, y: number, z: number) => near.some(o => {
     const p = o.profile, i = at(p, x, y), [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
     if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1]) return false;
     const off = ((x - p.x[i]) * -dy + (y - p.y[i]) * dx) / l, along = Math.abs((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, [left, right] = sideWidths(p, i);
-    return along < 1 && (off > 0 ? off < left + BESIDE_M : -off < right + BESIDE_M) && Math.abs(o.z[i] - deck.z[at(own, x, y)]) < BESIDE_DZ_M;
+    return along < 1 && (off > 0 ? off < left : -off < right) && Math.abs(o.z[i] - z) < BESIDE_DZ_M;
   });
+  // Per side, station by station: two decks whose gap wavers round BESIDE_M would leave bits of railing between them, or holes in one.
+  const n = own.x.length, sides = [1, -1].map(side => {
+    const hit = Array.from({ length: n }, (_, k) => {
+      const [ax, ay] = axisAt(own, k), l = Math.hypot(ax, ay) || 1, w = (sideWidths(own, k)[side > 0 ? 0 : 1] + BESIDE_M) * side;
+      return beside(own.x[k] - ay / l * w, own.y[k] + ax / l * w, deck.z[k]);
+    });
+    for (const now of [false, true]) for (let i = 0; i < n;) {
+      let j = i; while (j < n && hit[j] === hit[i]) j++;
+      if (hit[i] === now && i > 0 && j < n && own.s[j] - own.s[i] < BESIDE_RUN_M) hit.fill(!now, i, j);
+      i = j;
+    }
+    return hit;
+  });
+  return (x, y) => {
+    const k = at(own, x, y), [ax, ay] = axisAt(own, k);
+    return sides[(x - own.x[k]) * -ay + (y - own.y[k]) * ax >= 0 ? 0 : 1][k];
+  };
 }
 
 /**

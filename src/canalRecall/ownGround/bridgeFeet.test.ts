@@ -115,4 +115,7 @@ test('of two decks side by side neither has a railing between them', () => {
   assert.ok(beside(10, 4) && !beside(10, -4));
   // Another one passing higher up, and one further off, leave it.
   assert.ok(!besideDecks(deck('a', 0), [deck('b', 8.3, 3), deck('c', 10)])(10, 4));
+  // The next piece of the same road goes on from its end, not beside it: the railing runs on over the joint.
+  const next = deck('next', 0); (next.profile as { x: Float64Array }).x = Float64Array.from(s, v => v + 20); (next.profile as { bbox: number[] }).bbox = [20, -4, 40, 4];
+  for (const x of [18, 19.5, 20]) assert.ok(!besideDecks(deck('a', 0), [next])(x, 4) && !besideDecks(deck('a', 0), [next])(x, -4));
 });
