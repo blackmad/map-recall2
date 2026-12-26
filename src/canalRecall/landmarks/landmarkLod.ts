@@ -153,7 +153,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.
   'bunk-stephanuskerk': 1000, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 1000, 'haarlemmerweg-91-109': 1000,
-  'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
+  'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420

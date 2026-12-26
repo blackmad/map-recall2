@@ -456936,5 +456936,348 @@
     ]
    ]
   }
+ },
+ {
+  "id": "augustinuskerk-amstelveenseweg",
+  "name": "Augustinuskerk",
+  "modelUrl": "./models/augustinuskerk-amstelveenseweg.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012103534"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85851048,
+    52.32225728
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46.4,
+   "widthMetres": 48.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.85851048,
+    52.32225728
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012103534 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 43.3,
+  "galleryView": {
+   "yawDeg": 0,
+   "pitchDeg": 10
+  },
+  "bagYear": 1935,
+  "materialOverrides": {
+   "brick": "#62473a",
+   "concrete": "#a8a393",
+   "white": "#bdb9aa",
+   "glass": "#3d464e",
+   "slate": "#3b3f45",
+   "red": "#7d3d44",
+   "pink": "#5b5c5d",
+   "bronze": "#5a3220",
+   "ochre": "#4b423d",
+   "gold": "#c9a24a",
+   "dark": "#2a2a2b"
+  },
+  "attribution": {
+   "title": "Augustinuskerk",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8587576,
+      52.3224264
+     ],
+     [
+      4.858739,
+      52.3224261
+     ],
+     [
+      4.8586968,
+      52.3224252
+     ],
+     [
+      4.8586799,
+      52.3224249
+     ],
+     [
+      4.858679,
+      52.3224438
+     ],
+     [
+      4.8586358,
+      52.3224431
+     ],
+     [
+      4.8586362,
+      52.3224353
+     ],
+     [
+      4.8581693,
+      52.3224272
+     ],
+     [
+      4.8581701,
+      52.3224087
+     ],
+     [
+      4.8581204,
+      52.3224078
+     ],
+     [
+      4.8581221,
+      52.3223714
+     ],
+     [
+      4.8581226,
+      52.3223606
+     ],
+     [
+      4.8581262,
+      52.3222824
+     ],
+     [
+      4.8581284,
+      52.322235
+     ],
+     [
+      4.8581781,
+      52.3222358
+     ],
+     [
+      4.8581794,
+      52.3222081
+     ],
+     [
+      4.8581875,
+      52.3222082
+     ],
+     [
+      4.8582418,
+      52.3222093
+     ],
+     [
+      4.8582498,
+      52.3222094
+     ],
+     [
+      4.8586022,
+      52.322216
+     ],
+     [
+      4.8586042,
+      52.3221724
+     ],
+     [
+      4.8586114,
+      52.3221725
+     ],
+     [
+      4.8586151,
+      52.3220904
+     ],
+     [
+      4.8585653,
+      52.3220895
+     ],
+     [
+      4.8585667,
+      52.3220601
+     ],
+     [
+      4.8585842,
+      52.3220604
+     ],
+     [
+      4.8585858,
+      52.3220267
+     ],
+     [
+      4.8586926,
+      52.3220286
+     ],
+     [
+      4.8587345,
+      52.3220294
+     ],
+     [
+      4.8588409,
+      52.3220312
+     ],
+     [
+      4.858838,
+      52.3220939
+     ],
+     [
+      4.8587984,
+      52.3220932
+     ],
+     [
+      4.858785,
+      52.3223758
+     ],
+     [
+      4.8587651,
+      52.3223755
+     ],
+     [
+      4.8587627,
+      52.3224265
+     ],
+     [
+      4.8587576,
+      52.3224264
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "weteringkerk",
+  "name": "Weteringkerk",
+  "modelUrl": "./models/weteringkerk.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012098124"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89690053,
+    52.33919037
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26.5,
+   "widthMetres": 25.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.89690053,
+    52.33919037
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012098124 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 11.7,
+  "galleryView": {
+   "yawDeg": 0,
+   "pitchDeg": 10
+  },
+  "bagYear": 1969,
+  "materialOverrides": {
+   "brick": "#4d423d",
+   "concrete": "#8a8479",
+   "dark": "#23282a",
+   "glass": "#46525a",
+   "green": "#8d968f",
+   "white": "#a9aaa2",
+   "pink": "#55575a",
+   "ochre": "#74777a",
+   "copper": "#a4562a",
+   "bronze": "#4a453c"
+  },
+  "attribution": {
+   "title": "Weteringkerk",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8970852,
+      52.3392735
+     ],
+     [
+      4.8970383,
+      52.3392758
+     ],
+     [
+      4.8970415,
+      52.3393048
+     ],
+     [
+      4.8968908,
+      52.3393117
+     ],
+     [
+      4.8968864,
+      52.3392828
+     ],
+     [
+      4.8968378,
+      52.339285
+     ],
+     [
+      4.8968149,
+      52.339286
+     ],
+     [
+      4.8967443,
+      52.3392892
+     ],
+     [
+      4.8967331,
+      52.3391968
+     ],
+     [
+      4.8967225,
+      52.3391093
+     ],
+     [
+      4.8967185,
+      52.33908
+     ],
+     [
+      4.8967662,
+      52.3390781
+     ],
+     [
+      4.8968222,
+      52.3390753
+     ],
+     [
+      4.89687,
+      52.3390731
+     ],
+     [
+      4.8968735,
+      52.3391022
+     ],
+     [
+      4.8969197,
+      52.3391001
+     ],
+     [
+      4.8970158,
+      52.3390958
+     ],
+     [
+      4.8970266,
+      52.3391832
+     ],
+     [
+      4.8970745,
+      52.3391813
+     ],
+     [
+      4.8970748,
+      52.3391813
+     ],
+     [
+      4.8970852,
+      52.3392735
+     ]
+    ]
+   ]
+  }
  }
 ]

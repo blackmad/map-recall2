@@ -313,6 +313,7 @@
 "wet-71-77":{"lift":0.84,"gx":-0.0004,"gy":0.0003},
 "wet-84-102":{"lift":0.12,"gx":0.001,"gy":-0.0001},
 "wet-91-99":{"lift":0.45,"gx":0.0002,"gy":-0.0002},
+"weteringkerk":{"lift":0.06,"gx":0,"gy":0},
 "weteringschans-113":{"lift":1.12,"gx":0,"gy":0},
 "weteringschans-villa":{"lift":0.53,"gx":0,"gy":0},
 "wilhelmina-ruiterstandbeeld":{"lift":0.44,"gx":0,"gy":0},

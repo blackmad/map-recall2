@@ -1,5 +1,5 @@
 {
-  "toolchain": "7075eff1a3cd848f8eb677add3424e337484ff4edb04271973f9b3a6bb030dc8",
+  "toolchain": "3161d24ab48f10e993ce24b380bbbfa9f0e9397ede1e49f5653881a6a93a03ff",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -82,6 +82,7 @@
     "athenaeum": "91b423527d099386d84fb9e94a188163324d2d2ecc34d9d37ead82c03aae6786",
     "atlanta-stadhouderskade": "983849facca3ac4b49e8106c8452bdc05b7883042fb0157127933857c0a97c9b",
     "atrium-zuidas": "908735c15238567ad46f1bd36faaa6bbdb0135f7de9c2d6164e7bf7f5385ab08",
+    "augustinuskerk-amstelveenseweg": "11b723fe1d1887ed0bca3334f18215333c338f2525ba0272a9d3ee4f367a587e",
     "augustinuskerk-nieuwendam": "55a19ed106d4e978c59f9de9d5f39d699271a1f7d6f2aea661f5d03e6250539f",
     "aurora-overtoom": "762c78b7246e7719e1bac682dc4ff719a71842e9a8b8ee685bdc13ca3528150f",
     "auschwitz-monument": "5ee267d992db939383a2c856a75eaa3d486457c16229439e4e7b315df12b0e44",
@@ -1503,6 +1504,7 @@
     "wet-71-77": "db317312f3b2e00b5bdc43dcd70752b9eb2b7e4c28add3a75101b57f87d541e5",
     "wet-84-102": "1369dfdabbddd5919aebc182de063a73e65c57a2397b2fff097ba07ef414122e",
     "wet-91-99": "d40bcc71a44c7ad6976e8422b58f1f33d24a18aaf07beb15d92adfd57e05ca94",
+    "weteringkerk": "750a58d0489b48c0be6781f96ec4179e788e73639f2ad3bb57ce7cf046f7a4bd",
     "weteringschans-113": "59451dcfe684eaf2ea7d6494213231139ea33f86ad6f98b51fdca799cacccc4f",
     "weteringschans-165": "8077bedbaa007e604f52e67edb36bf9c72529582b2f5a71412a083110bb86096",
     "weteringschans-boogbalkons-noord": "e23d6aed9f323e287aef5e6f20914ab91268a1a81731539ae39e8ec127aed87b",
