@@ -650,6 +650,9 @@ function buildSouthBlock(b: BuildingTools) {
   glazeGridWindow(midS, leftGroundSmall, 1, 1, {depth: 0.16, sill: true});
   glazeGridWindow(midS, rightGroundSmall, 1, 1, {depth: 0.16, sill: true});
   midS.box(1.15, 1.45, 1.32, 1.72, 0, 0.055, DARK);
+  // It is a letterbox: a grey metal front with a dark rim and slot (street photo of 8 March 2021)
+  solid(midS, 1.185, 1.415, 1.355, 1.55, 0.055, 0.098, COPPER);
+  solid(midS, 1.185, 1.415, 1.60, 1.685, 0.055, 0.098, COPPER);
 
   // Deep recessed entrance porch (`o = -0.92..0`) with dark blue double doors & glazed sidelights
   buildSouthRecessedEntrance(midS, 2.82, 5.21);
