@@ -59,7 +59,7 @@ import type { RowCrown } from './houseLine/crownProfile.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 import { streetCrown, type StreetCrownFront, type StreetCrownTri } from './streetCrown.js';
 import { CELL_VARIANTS, CELL_LAYER_COUNT, STYLE_DIMS, cellLayer } from './facadeCells.js';
-import { edgeGroundPieces, edgeLayout, layoutRun, type LayoutScale, type RunLayout } from './facadeLayout.js';
+import { edgeGroundPieces, edgeLayout, HOME_MAX_M2, layoutRun, type LayoutScale, type RunLayout } from './facadeLayout.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetDistance } from './streetFronts.js';
 import type { StreetFacing } from './streetGableEnds.js';
 import { FACADE_CORNICE_M, type FacadeStyle } from './genericFacades.js';
@@ -310,6 +310,8 @@ export type MeshBuilding = {
   /** The pand this piece is cut from (roofPartsMesh.ts): its dice roll on that id, so every piece is dressed as the one
    *  building. Not `seed`, which names a series shared with other houses and switches the terrace's bands off. */
   partOf?: string;
+  /** The whole pand's plan (m2) on a piece of it, so that every piece is laid out as that one building. */
+  planM2?: number;
   /** The industrial kit (industrial/industrialKit.ts): bare cladding walls at its own cell width, plus its bands, doors and tank parts. */
   industrial?: IndustrialMeshSpec;
 };
@@ -1687,6 +1689,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const rowStoopRun = b.rowDress?.stoop ? runList.filter(r => r.some(({ e }) => doorAllowed.has(e))).sort((p, q) => runLen(q) - runLen(p))[0] : undefined;
     // An office, school or hall has one main entrance (officeEntrance.ts), not a door per street run.
     const entranceOnly = !!b.notHome && !b.recipe && !b.specRecipe && !b.shopfront && !b.retailFront && !b.oneDoor && b.minHeightM < 0.5 && officeEntranceOn();
+    // facadeLayout.ts TWO_FLOORS_M: a house, by its plan; a hall of 6 m stays one floor.
+    const home = b.style === 'modern' && (b.planM2 ?? Math.abs(edges.reduce((sum, e) => sum + e.x0 * e.y1 - e.x1 * e.y0, 0)) / 2) <= HOME_MAX_M2;
     const mainRun = entranceOnly ? runList[entranceRun(runList.map(run => {
       const street = run.filter(({ e }) => doorAllowed.has(e));
       return { lenM: runLen(run), streetM: Math.min(...street.map(({ e }) => wallStreetM(e))), street: street.length > 0 };
@@ -1775,7 +1779,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       // Design units: the segment's bay grid laid out once from its left end; this street run (when it is the member's
       // slice, within DESIGN_SLICE_TOL) draws the bays between the grid lines nearest its ends, so columns run on across
       // the party walls. A stated or recipe bay count wins.
-      const runScale = b.designSlice && !b.designBays && streetRun && !b.recipe && !specBays?.bays ? designRunScale(b.designSlice, run.reduce((sum, r) => sum + r.e.len, 0), STYLE_DIMS[b.style].bay, runScale0) : runScale0;
+      const runScaleOwn = b.designSlice && !b.designBays && streetRun && !b.recipe && !specBays?.bays ? designRunScale(b.designSlice, run.reduce((sum, r) => sum + r.e.len, 0), STYLE_DIMS[b.style].bay, runScale0) : runScale0;
+      const runScale = home ? { ...runScaleOwn, home: true as const } : runScaleOwn;
       const cellU = units ? AXIS_UNIT_U : 1;
       const [r, g, bl] = b === fallbackBuilding ? wallRGB : parseHex(b.wallHex);
       const accent = b === fallbackBuilding ? wallAccent : parseHex(b.accentHex ?? '#ffffff');

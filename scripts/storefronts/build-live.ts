@@ -9,6 +9,10 @@ import { cannotSay, liveLook, sameBusiness, type LiveLook } from '../../src/cana
 
 interface Extract { templates: string[]; buildings: Record<string, [number, number, number, string?, number?]>; names?: Record<string, string>; stale?: Record<string, [string, number, number, string?, number?]>; units?: Record<string, [number, number, number, number, number, string?][]> }
 
+/** Held back until David says yes: live, these buildings are drawn at their real heights and `check:bare-fronts` counts five narrow walls more on
+ *  8414/5384 (58 to 63). Looked at on 2026-12-25 and none is a new fault (HISTORY.md, "Coffeeshop Rusland"). */
+const HELD: ReadonlySet<string> = new Set(['de-palmboom-71180', 'la-piazza-65128', 'flore-68170']);
+
 export function liveFronts(): { live: Record<string, LiveLook>; kept: { slug: string; why: string }[] } {
   const t = JSON.parse(readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8')) as Extract;
   const live: Record<string, LiveLook> = {}, kept: { slug: string; why: string }[] = [];
@@ -16,6 +20,7 @@ export function liveFronts(): { live: Record<string, LiveLook>; kept: { slug: st
     const wall = STOREFRONT_WALLS[slug];
     if (!spec || !wall) continue;
     const id = wall.pand, row = t.buildings[id], says = cannotSay(spec);
+    if (HELD.has(slug)) { kept.push({ slug, why: 'held back for the bare-fronts ceiling' }); continue; }
     if (says) { kept.push({ slug, why: says }); continue; }
     if (!row) { kept.push({ slug, why: 'no live shop on the pand' }); continue; }
     const next = t.stale?.[id]?.[3];

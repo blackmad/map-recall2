@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { edgeWall, emptyMesh, ribbon, type MeshArrays } from './drape';
+import { finerPoints } from './roadSurfaces';
 import { kerbContact } from './kerbContact';
 import type { Vec2 } from './surface';
 
@@ -30,4 +31,10 @@ test('a dark strip hangs over the street, lies on it or is hidden by it', () => 
   assert.ok(scene(0, -0.06, 0.066).shadeFloatM > 19);
   assert.ok(scene(0, -0.06, 0.034).shadeOnM > 19);
   assert.ok(scene(0, -0.06, 0.02).shadeHiddenM > 19);
+});
+
+test('the finer line keeps the points between the ones a run is read along, also where a loop comes back to its start', () => {
+  const fine: Vec2[] = [[0, 0], [3, 0.1], [6, 0], [6, 5], [3, 5.1], [0, 5], [0, 0]], coarse: Vec2[] = [[0, 0], [6, 0], [6, 5], [0, 5], [0, 0]];
+  assert.deepEqual(finerPoints(fine, coarse), [[[0, 0], [6, 0], [[3, 0.1]]], [[6, 5], [0, 5], [[3, 5.1]]]]);
+  assert.deepEqual(finerPoints(coarse, coarse), []);
 });

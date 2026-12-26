@@ -512,6 +512,15 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  // Coffeeshop Rusland: listed at no. 16, but its map point fell on the hotel over the road, which drew it over the garage door.
+  { note: 'rusland-20261225', place: 'Rusland 17-21 (Radisson Blu, De Palmboom)', pand: P('012171180'), why: 'BAG has nos. 7, 17 and 21 in this pand and no. 16 in 012177863; the street photo of 2025 shows the hotel\'s garage where RUSLAND was lettered',
+    layout: [
+      { template: 'eatery', word: 'DE PALMBOOM', s: [4.89681, 52.370091, 4.896892, 52.370075] },
+      { template: 'hotel', word: 'RADISSON BLU HOTEL', s: [4.896578, 52.370134, 4.896648, 52.370121] },
+      { template: 'minimarket', word: 'MINIMARKET', s: [4.89666, 52.370134, 4.896734, 52.37012] },
+    ] },
+  { note: 'rusland-20261225', place: 'Rusland 16 (Coffeeshop Rusland)', pand: P('012177863'), why: 'its own address; the front was lettered with a company name (HIT B V)',
+    row: { template: 'coffeeshop', word: 'RUSLAND' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];
