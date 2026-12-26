@@ -68,8 +68,8 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
       fs.writeFileSync(tmp, bytes);
       const soup = await loadMaterialSoup(tmp);
       fs.rmSync(tmp);
-      after = flicker(soup); holes = findHoles(whole, soup);
-      if (after <= FLICKER_LEFT_M2 && holds(holes)) {
+      after = flicker(soup);
+      if (after <= FLICKER_LEFT_M2) {
         const now = readWindows(id, soup);
         if (GATED.some(k => now.counts[k]) || now.stickers.length) reading ??= readWindows(id, whole);
         openingsWorse = GATED.filter(k => now.counts[k] > (reading?.counts[k] ?? 0)).map(k => `${k} ${reading?.counts[k] ?? 0} -> ${now.counts[k]}`);
@@ -77,9 +77,13 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
         if (attempt.sheets && round < HOLD_ROUNDS && (openingsWorse.length || overLimit.some(l => l.startsWith('sticker')))) {
           // A place that still reads wrongly holds what is around it as well.
           const wrong = newPlaces(reading, now), old = hold.filter(h => !wrong.some(q => near(h.at, q, 0.2)));
-          if (wrong.length) queue.unshift({attempt: next.attempt, hold: [...old, ...wrong.map(at => ({at, reach: Math.max(0.4, 3 * Math.max(0, ...hold.filter(h => near(h.at, at, 0.2)).map(h => h.reach)))}))], round: round + 1});
+          if (wrong.length) {
+            queue.unshift({attempt: next.attempt, hold: [...old, ...wrong.map(at => ({at, reach: Math.max(0.4, 3 * Math.max(0, ...hold.filter(h => near(h.at, at, 0.2)).map(h => h.reach)))}))], round: round + 1});
+            continue; // the hole test is by far the slowest step (Valley: 3 minutes) and this result cannot be used
+          }
         }
       }
+      holes = findHoles(whole, soup);
     }
     const result = {report: {...report, before, after, holes, openingsWorse, overLimit, bytesBefore, bytesAfter: bytes.length}, bytes};
     if (!best || score(result.report) < score(best.report)) best = result;

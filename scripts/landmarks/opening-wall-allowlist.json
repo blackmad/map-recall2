@@ -7,7 +7,7 @@
   },
   "afrikahuis": {
    "poke": 17,
-   "outside": 12
+   "outside": 11
   },
   "agnietenkapel": {
    "poke": 1,
@@ -105,7 +105,7 @@
   },
   "collectie-six": {
    "poke": 9,
-   "outside": 8
+   "outside": 7
   },
   "compagnietheater": {
    "outside": 1
@@ -235,8 +235,8 @@
    "outside": 3
   },
   "haparandaweg-2-4": {
-   "poke": 14,
-   "outside": 16
+   "poke": 4,
+   "outside": 15
   },
   "haparandaweg-57": {
    "poke": 1
@@ -556,7 +556,7 @@
    "outside": 9
   },
   "vinoly": {
-   "outside": 38
+   "outside": 32
   },
   "voc-kade-600": {
    "poke": 21
