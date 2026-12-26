@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of

@@ -441,6 +441,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // `?runDesign=houses`: only the storey and ground scale (the run's times the house's own factor); nothing else changes.
   const runHouse = runHouseSeedOf(p);
   if (runHouse) building.runHouse = runHouse;
+  if (runHouse && p.wallRunStated === true) building.runStated = true;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;

@@ -10,9 +10,9 @@
    "lostRoofs": 0
   },
   "8413/5384": {
-   "emptyColumns": 19,
+   "emptyColumns": 18,
    "stepWalls": 9,
-   "bareRoofs": 9,
+   "bareRoofs": 1,
    "steppedFronts": 5,
    "pushedFronts": 5,
    "lostRoofs": 0
