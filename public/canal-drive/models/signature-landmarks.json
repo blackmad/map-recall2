@@ -153103,20 +153103,20 @@
         "depthMetres": 71.67158317565918,
         "depthCoverage": 1.000999765023173
       },
-      "triangles": 11760,
-      "bytes": 157064,
+      "triangles": 10816,
+      "bytes": 146532,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f3ecd34d6a326cbe",
+        "sourceHash": "9c054223177badec",
         "buildVersion": 2,
-        "bytes": 74808,
-        "triangles": 5213
+        "bytes": 69392,
+        "triangles": 4749
       },
       "lod2": {
-        "sourceHash": "f3ecd34d6a326cbe",
+        "sourceHash": "9c054223177badec",
         "buildVersion": 6,
-        "bytes": 21396,
-        "triangles": 1500
+        "bytes": 20912,
+        "triangles": 1391
       }
     },
     "strawinskylaan-10": {
@@ -379834,20 +379834,20 @@
         "depthMetres": 16.15581178665161,
         "depthCoverage": 0.8458540202435398
       },
-      "triangles": 3392,
-      "bytes": 68032,
+      "triangles": 3178,
+      "bytes": 65404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4d8d428d02400e99",
+        "sourceHash": "04f1c9d3fe1d9ebd",
         "buildVersion": 2,
-        "bytes": 36956,
-        "triangles": 1025
+        "bytes": 35768,
+        "triangles": 937
       },
       "lod2": {
-        "sourceHash": "4d8d428d02400e99",
+        "sourceHash": "04f1c9d3fe1d9ebd",
         "buildVersion": 6,
-        "bytes": 13728,
-        "triangles": 344,
+        "bytes": 12744,
+        "triangles": 281,
         "cap": 420
       }
     },

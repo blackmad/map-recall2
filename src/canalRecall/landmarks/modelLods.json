@@ -8440,15 +8440,15 @@
   }
  },
  "parnassusweg-220": {
-  "sourceHash": "f3ecd34d6a326cbe",
+  "sourceHash": "9c054223177badec",
   "buildVersion": 2,
-  "bytes": 74808,
-  "triangles": 5213,
+  "bytes": 69392,
+  "triangles": 4749,
   "lod2": {
-   "sourceHash": "f3ecd34d6a326cbe",
+   "sourceHash": "9c054223177badec",
    "buildVersion": 6,
-   "bytes": 21396,
-   "triangles": 1500
+   "bytes": 20912,
+   "triangles": 1391
   }
  },
  "strawinskylaan-10": {
@@ -14211,15 +14211,15 @@
   }
  },
  "haarlemmerdijk-49-53": {
-  "sourceHash": "4d8d428d02400e99",
+  "sourceHash": "04f1c9d3fe1d9ebd",
   "buildVersion": 2,
-  "bytes": 36956,
-  "triangles": 1025,
+  "bytes": 35768,
+  "triangles": 937,
   "lod2": {
-   "sourceHash": "4d8d428d02400e99",
+   "sourceHash": "04f1c9d3fe1d9ebd",
    "buildVersion": 6,
-   "bytes": 13728,
-   "triangles": 344,
+   "bytes": 12744,
+   "triangles": 281,
    "cap": 420
   }
  },

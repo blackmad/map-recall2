@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "No more made-up white blocks beside windows",
+      "text": "About 4,900 older houses had a ladder of small white blocks up both sides of every window. The game had guessed them; street photos of a sample of those houses show no such blocks. They are gone across the city, and the plain stone above and below the windows stays.",
+      "where": [
+        4.88805,
+        52.37721
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-window-blocks-before.jpg",
+          "alt": "A brick house with small white blocks up both sides of each window",
+          "caption": "Keizersgracht near the Herenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-window-blocks-after.jpg",
+          "alt": "The same house with plain brick beside the windows",
+          "caption": "Keizersgracht near the Herenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A glass stairwell on the Haarlemmerdijk",
+      "text": "The narrow strip between two houses at Haarlemmerdijk 51-53 is a stairwell of glass. It was drawn as a dark wall with a grid on it and now has its panes. The stair strips of the old court building at Parnassusweg 220 had the same fault and are glass too.",
+      "where": [
+        4.88787,
+        52.38222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-glass-stair-before.jpg",
+          "alt": "A dark strip with a grey grid between a red and a black house",
+          "caption": "Haarlemmerdijk 51-53 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-glass-stair-after.jpg",
+          "alt": "The same strip with a glass pane on every floor",
+          "caption": "Haarlemmerdijk 51-53 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more gaps between houses",
       "text": "On the Kinkerstraat you could look straight through a crack between two houses. The short side wall was missing where one front steps back. All 1,632 hand-made models were checked for this, and 46 cracks on 26 of them are closed. The rest follow once other work on those buildings is done.",
       "where": [

@@ -8,6 +8,8 @@ import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
 import { PANE_MAX_M, SOFT_GLASS } from '../look/clearWindows.js';
 
 const MIN_M = 0.15;
+/** Glass taller than a storey is a stairwell or a hall: nobody hangs a curtain there, so it is plain glass (ride note 9faef792). */
+export const PANE_MAX_HEIGHT_M = 4.5;
 
 /** `pane` values (x, y in -1..1 across and up the pane, width / PANE_MAX_M, hash), signed bytes; zero width where there is no pane. */
 export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>): Int8Array {
@@ -44,7 +46,7 @@ export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>
   }
   for (const q of panes.values()) {
     const w = q.s1 - q.s0, h = q.y1 - q.y0;
-    if (w < MIN_M || h < MIN_M || w > PANE_MAX_M) continue;
+    if (w < MIN_M || h < MIN_M || w > PANE_MAX_M || h > PANE_MAX_HEIGHT_M) continue;
     const seed = Math.sin((q.s0 + q.s1) * 6.353 + (q.y0 + q.y1) * 39.117 + q.n[0] * 17.1) * 43758.5453, hash = seed - Math.floor(seed);
     for (const i of q.v) {
       const s = position[i * 3] * q.n[1] - position[i * 3 + 2] * q.n[0];

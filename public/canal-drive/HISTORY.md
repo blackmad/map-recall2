@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## No guessed white blocks beside windows (2026-12-26)
+
+- **David (note 9007ec63):** "The white brick detail on the sides of those windows still looks off to me", Keizersgracht near the Herenstraat. The bay presets with `paleAccents` painted alternating pale blocks up
+  both jambs of every window. A house got such a preset from a chance draw on its buurt's white-trim share, or from a stated lintel; no reading ever says blocks.
+- **Measured:** 4,941 of the 350,796 buildings in the tiles (4,281 generic, 428 with a spec, 232 kit). Of 21 picked at random, none shows the pattern on the 2024-2025 panoramas (a few of those photos show mainly the
+  ground floor), nor do Keizersgracht 97-103.
+- **Now:** the paint is gone from `bayTextures.ts`; lintel, sill and frame stay. Blocks that a photo shows are geometry, stated per front (`buildingRecipe/jambBlocks.ts`).
+
+## Glass stairwells drawn as dark walls (2026-12-26)
+
+- **David (note 9faef792):** "Is that column of squares right? What is it?" It is the glass stair between Haarlemmerdijk 51 and 53, drawn as a dark wall under a grid of bars. It is one tall sheet of glass behind the bars now, and glass taller than a storey (4.5 m) no longer gets curtains on any model (`modelPanes.ts`).
+- **Elsewhere:** every inventory item that names stair, shaft or lift glass was listed, and the 13 models whose description did not clearly say glass were drawn. Parnassusweg 220 had the same fault (0.8 m strips at the
+  back of its slots) and is fixed. A stairwell that no inventory names would be missed.
+
 ## The W139 sign (2026-12-26)
 
 - **Note 886ea946, "sign needs help":** the red letters were loose bars turned about their own middles, so the W, 1, 3 and 9 ran into each other. They are drawn as four shapes now, red faces on white sides, as wide as
