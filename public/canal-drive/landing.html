@@ -43,7 +43,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="css/enamel.css" rel="stylesheet">
-<link href="css/landing-cards.css?v=20261109-g2" rel="stylesheet">
 <link rel="preload" as="image" href="assets/landing/hero-desktop.webp" type="image/webp" media="(min-width: 760px)">
 <link rel="preload" as="image" href="assets/landing/hero-phone.webp" type="image/webp" media="(max-width: 759px)">
 <style>
@@ -104,6 +103,15 @@ h1 { margin: 0; max-width: 9ch; font: 800 clamp(3.2rem, 8vw, 6.4rem)/0.88 var(--
 .lede { margin: 20px 0 0; max-width: 30rem; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; text-wrap: pretty; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .fine { margin: 14px 0 0; font-size: 15px; }
+/* A returning rider: the same picture, their own words, and one button that leads. */
+.landing-returning .ask { display: none; }
+.landing-returning .hero { grid-template-columns: 1fr; }
+.landing-returning h1 { max-width: none; }
+.landing-returning .hero { min-height: min(72vh, 720px); }
+.landing-returning .ctas { align-items: center; gap: 6px 20px; }
+.landing-returning .fine { margin-top: 6px; }
+.hero-link { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.6); text-underline-offset: .25em; }
+.hero-link:hover { text-decoration-color: #fff; }
 
 /* The question card, as the ride asks it. */
 .ask { padding: 20px 20px 18px; border-radius: 10px; background: var(--raised); color: var(--ink); box-shadow: 0 18px 44px rgba(12,24,48,.36); }
@@ -213,6 +221,8 @@ video.loop.on { opacity: 1; }
   .hero { grid-template-columns: 1fr; align-items: start; align-content: space-between; min-height: 0; padding-top: 24px; padding-bottom: 20px; }
   .hero-view::after { background: linear-gradient(180deg, rgba(8,46,112,.8) 0%, rgba(8,46,112,.6) 38%, rgba(8,46,112,0) 60%); }
   .hero .ask { margin-top: 24vh; }
+  .landing-returning .hero-link { flex: 0 1 auto; }
+  .landing-returning .hero-view::after { background: linear-gradient(180deg, rgba(8,46,112,.8) 0%, rgba(8,46,112,.66) 62%, rgba(8,46,112,0) 88%); }
   .city { grid-template-columns: 1fr; }
   .ctas > * { flex: 1 1 100%; }
   .way .row > * { flex: 1 1 auto; }
@@ -238,13 +248,12 @@ video.loop.on { opacity: 1; }
 </header>
 
 <main>
-  <!-- A returning player's cards (G2): filled from localStorage by js/landing.bundle.js; ?landing=0 keeps it empty. -->
-  <div class="wrap" id="landing-returning-slot" hidden></div>
   <div class="wrap hero">
     <picture class="hero-view" data-loop="hero">
       <source media="(max-width: 759px)" srcset="assets/landing/hero-phone.webp" type="image/webp">
       <img src="assets/landing/hero-desktop.webp" width="1440" height="900" alt="The view over the handlebars of a bike on a bridge: a narrow canal between trees and old brick houses, with more bridges in the distance" fetchpriority="high">
     </picture>
+    <!-- A returning rider gets their own words here, from localStorage (js/landing.bundle.js); ?landing=0 keeps these. -->
     <div class="hero-words">
       <h1>Learn Amsterdam by&nbsp;name</h1>
       <p class="lede">Get on a bike or a boat and ride through the whole city in 3D. Turn into a street and the game asks which one it is. A few rides later, you know.</p>
@@ -267,6 +276,9 @@ video.loop.on { opacity: 1; }
       </div>
     </div>
   </div>
+
+  <!-- One line for a returning rider when there is news (js/whats-new-toast.bundle.js). -->
+  <div id="whats-new-slot"></div>
 
   <section class="stats" aria-label="What is in the game">
     <div class="wrap">
@@ -406,7 +418,7 @@ video.loop.on { opacity: 1; }
   </div>
 </footer>
 
-<script src="js/landing.bundle.js?v=20261109-g2"></script>
+<script src="js/landing.bundle.js?v=20261226"></script>
 <script>
 (function () {
   // Dev server and legacy builds: this page is canal-drive/landing.html, the

@@ -421,6 +421,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).

@@ -375,7 +375,7 @@
    "kind": "chain",
    "name": "Albert Heijn",
    "template": "ah",
-   "pands": 132,
+   "pands": 131,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012182858",
     "lng": 4.89973,
@@ -2826,6 +2826,22 @@
    "drawn": true
   },
   {
+   "id": "kfc",
+   "kind": "chain",
+   "name": "KFC",
+   "template": "fastFood",
+   "pands": 5,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012142699",
+    "lng": 4.927642,
+    "lat": 52.362837
+   },
+   "brandAccepted": false,
+   "logoSource": "https://commons.wikimedia.org/wiki/File:Kfc_textlogo.svg",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-kfc.webp",
+   "drawn": true
+  },
+  {
    "id": "kpn",
    "kind": "chain",
    "name": "KPN",
@@ -3235,22 +3251,6 @@
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-henri-willig.webp",
-   "drawn": true
-  },
-  {
-   "id": "kfc",
-   "kind": "chain",
-   "name": "KFC",
-   "template": "fastFood",
-   "pands": 4,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012142699",
-    "lng": 4.927642,
-    "lat": 52.362837
-   },
-   "brandAccepted": false,
-   "logoSource": "https://commons.wikimedia.org/wiki/File:Kfc_textlogo.svg",
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-kfc.webp",
    "drawn": true
   },
   {

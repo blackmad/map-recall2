@@ -1418,7 +1418,12 @@ class GameRouteRuntime {
     this._skipNextIntro = true;
     this._overlay.store.patchPrefs({ cityId: 'amsterdam', ...Route.quickStartPatch(saved) }, this._overlayZoom());
     this._applyPrefsToRuntime(this._prefs());
-    // The loading screen at once: route setup never shows on the way in.
+    await this._startPastSetup();
+  }
+
+  /** A ride a link starts by itself shows the loading screen at once: the settings sheet used to stand there for
+   *  seconds, as if it wanted an answer. It opens only if no ride can be made. */
+  async _startPastSetup() {
     this._overlay.store.setSetupOpen(false);
     this.state = GameState.LOADING;
     const load = this._loadToken;
@@ -1441,7 +1446,7 @@ class GameRouteRuntime {
       const travel = { bike: 'car', car: 'car', boat: 'boat', transit: 'transit' }[new URLSearchParams(window.location.search).get('travel')];
       this._overlay.store.patchPrefs({ cityId: 'amsterdam', routePattern: 'free', ...(travel ? { travelMode: travel } : {}) }, this._overlayZoom());
       if (travel) this._applyPrefsToRuntime(this._prefs());
-      this._startConfiguredRoute();
+      this._startPastSetup();
       return;
     }
     // The landing page's cards for a returning player (G2, src/canalRecall/landing/): `?ride=daily` rides
@@ -1482,7 +1487,7 @@ class GameRouteRuntime {
       const pair = landingRide === 'daily' && Route && Route.dailyRidePair
         ? Route.dailyRidePair(Route.dailyRideDateKey(), this._curatedRoutePois()) : null;
       if (pair) this._launchPoiRoute(pair.from, pair.to, { explicitDestination: true });
-      else this._startConfiguredRoute();
+      else this._startPastSetup();
       return;
     }
     if (new URLSearchParams(window.location.search).get('ferry') === 'F3') {
@@ -1915,8 +1920,15 @@ class GameRouteRuntime {
           segments = prepared.segments;
           const { projection, ...loaded } = prepared.loaded;
           Object.assign(this.osmLoader, loaded, projection);
-          if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? prepared.ways : []);
-          if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? prepared.ways : []);
+          // The raw streets (27 MB on a phone) are done with once the map has them: this function waits for the whole
+          // start hold, and would keep them through the heaviest part of the load. A ride that joins again after a
+          // failed start finds the map already told.
+          if (prepared.ways) {
+            if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? prepared.ways : []);
+            if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? prepared.ways : []);
+            prepared.ways = null;
+            if (this._cityWorldPrep && this._cityWorldPrep.key === prepared.key) this._cityWorldPrep.fetched = null;
+          }
           this.loadingProgress = 0.16;
           await this._loadLandmarks(lat, lng, segments);
           if (stale()) return;
@@ -1924,7 +1936,7 @@ class GameRouteRuntime {
           this.loadingProgress = 0.24;
         } else {
         prepared = null;
-        const ways = await this.osmLoader.fetchRoads(lat, lng, OSM_FETCH_RADIUS, this.travelMode, this.cityId);
+        let ways = await this.osmLoader.fetchRoads(lat, lng, OSM_FETCH_RADIUS, this.travelMode, this.cityId);
         if (stale()) return;
         if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? ways : []);
         if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? ways : []);
@@ -1939,6 +1951,7 @@ class GameRouteRuntime {
         this.loadingMessage = routeText('ride.load.buildingNetwork', { noun: routeNoun(profile, false) });
         this.loadingProgress = 0.16;
         segments = await this.osmLoader.buildRoadSegmentsAsync(ways, lat, lng, stale);
+        ways = null;
         if (stale()) return;
         if (this.travelMode === 'car' && this.osmLoader.ferryNetwork) {
           const loader = this.osmLoader;

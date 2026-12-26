@@ -50,7 +50,11 @@
    "windows": "sash",
    "retailSlot": {
     "paint": "#d9cfb4"
-   }
+   },
+   "panes": [
+    2,
+    2
+   ]
   }
  ],
  "roof": {
