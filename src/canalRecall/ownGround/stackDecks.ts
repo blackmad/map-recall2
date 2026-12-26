@@ -60,8 +60,14 @@ export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLi
 export const END_NEAR_M = 7.5;
 /** The last metres of that, over which the street's lift onto the grid (groundCell.ts liftToGrid) runs out. */
 export const END_NEAR_FADE_M = 3;
+/**
+ * Declared ends (deck id, end) where the height data lies in stripes: two levels some 65 cm apart in turn, 1 to 3 m wide. The street
+ * there keeps the land grid, which evens them out. Of 501 ends only this one, by the Europaboulevard (52.339031, 4.890802), is striped so.
+ */
+const STRIPED_ENDS: ReadonlySet<string> = new Set(['175657342-0/0']);
 /** How near a declared end's line a point is: 0 from END_NEAR_M on, 1 from END_NEAR_FADE_M nearer. */
-export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
+export function deckEndsNear(all: readonly (Pick<DeckEnd, 'line'> & Partial<Pick<DeckEnd, 'id' | 'end'>>)[], project: (p: LngLat) => Vec2): ((x: number, y: number) => number) | undefined {
+  const ends = all.filter(e => !STRIPED_ENDS.has(`${e.id}/${e.end}`));
   if (!ends.length) return undefined;
   const reach = END_NEAR_M, B = 64, key = (i: number, j: number) => i * 65536 + j, buckets = new Map<number, [Vec2, Vec2][]>();
   for (const { line } of ends) {

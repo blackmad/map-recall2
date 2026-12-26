@@ -453,11 +453,11 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
   return { ...deck, profile: { ...deck.profile, deck: core }, span: [Math.max(deck.span[0], core[0]), Math.min(deck.span[1], core[1])] };
 }
 
-/**
- * How far a street this much under the land grid is lifted, metres: onto it up to 15 cm, from there less and less, and from 30 cm not at all.
- * Lifted by 15 cm still at 30, a bumpy street by the Europaboulevard got steps where the grid leaves it (52.339031, 4.890802).
- */
-export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, Math.max(0, 0.3 - under)));
+/** The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). */
+export const overGridBy = (relief: number, grid: number, w: number): number => (relief > grid ? grid + (relief - grid) * Math.min(1, w) : grid);
+
+/** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
+export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, 0.15) * Math.max(0, Math.min(1, (0.6 - under) / 0.3)));
 
 /** The footprints of the decks standing over streets (stackDecks.ts), as far as they stand off the ground: at a landing the street is the ground's. */
 const FOOT_CLEAR_M = 0.75;
@@ -582,8 +582,8 @@ export function buildCell(input: CellInput): BuiltCell {
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
-  // drawn on it shows through the road in slivers.
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); return nearEnd && nearEnd(x, y) > 0 ? Math.max(landGround(x, y), g) : g; } : gridZ;
+  // drawn on it shows through the road in slivers. It runs out with the reach of the end: cut off there, the street stepped 30 cm (52.339031, 4.890802).
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w) : g; } : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */

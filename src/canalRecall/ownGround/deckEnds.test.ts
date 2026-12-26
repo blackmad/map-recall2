@@ -6,7 +6,7 @@ import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
-import { landedRings, liftToGrid } from './groundCell.js';
+import { landedRings, liftToGrid, overGridBy } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
 
@@ -105,7 +105,7 @@ test('at a landed end the pavement of the street below is cut from under the bri
 });
 
 test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {
-  assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.15), 0.15); assert.equal(liftToGrid(0.3), 0); assert.equal(liftToGrid(3), 0);
+  assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.6), 0); assert.equal(liftToGrid(3), 0);
   for (let d = 0; d < 1; d += 0.01) assert.ok(Math.abs(liftToGrid(d + 0.01) - liftToGrid(d)) < 0.011, 'no step');
 });
 
@@ -129,4 +129,14 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
   const carried = landedRings({ ground: () => 0, streetHeight: (x: number) => (x < 40 ? 0 : height(x)), height }, d);
   assert.equal(Math.min(...carried.roads.flat().map(q => q[0])), 40, 'and as far as the paving is carried up to the deck');
   assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
+});
+
+test('the ground beside a declared end runs from the relief to the land grid without a step', () => {
+  assert.equal(overGridBy(2.66, 2.35, 1), 2.66); assert.equal(overGridBy(2.66, 2.35, 0), 2.35); assert.equal(overGridBy(2, 2.35, 1), 2.35, 'never under the grid');
+  for (let w = 0; w < 1; w += 0.01) assert.ok(Math.abs(overGridBy(2.66, 2.35, w + 0.01) - overGridBy(2.66, 2.35, w)) < 0.004);
+});
+
+test('an end on striped height data keeps the land grid', () => {
+  const line: [[number, number], [number, number]] = [[0, 0], [10, 0]], at = (id: string, end: 0 | 1) => deckEndsNear([{ id, end, line }], p => [p[0], p[1]]);
+  assert.equal(at('175657342-0', 0), undefined); assert.equal(at('175657342-0', 1)?.(5, 1), 1); assert.equal(at('1-0', 0)?.(5, 1), 1);
 });
