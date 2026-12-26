@@ -256,8 +256,6 @@ export const nl: Record<MessageKey, string> = {
   'hud.streak': '{streak} op rij · {mult}×',
   'hud.streakCompact': '{streak}×op rij',
   'hud.rideTo': 'Rijd naar',
-  'hud.rideToDue': 'Rijd naar een straat die je al kent',
-  'hud.rideToDueLine': 'Je krijgt de naam als vraag zodra je er bent.',
   'hud.toDestination': 'naar {name}',
   'hud.lap': 'Ronde {current} / {total}',
   'hud.complete': '{percent}% voltooid',

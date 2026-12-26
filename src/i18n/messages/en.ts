@@ -254,8 +254,6 @@ export const en = {
   'hud.streak': '{streak} streak · {mult}×',
   'hud.streakCompact': '{streak}×streak',
   'hud.rideTo': 'Ride to',
-  'hud.rideToDue': 'Ride to a street you have met',
-  'hud.rideToDueLine': 'You will be asked its name when you get there.',
   'hud.toDestination': 'to {name}',
   'hud.lap': 'Lap {current} / {total}',
   'hud.complete': '{percent}% complete',
