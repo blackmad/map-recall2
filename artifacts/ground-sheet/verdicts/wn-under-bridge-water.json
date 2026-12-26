@@ -1,0 +1,17 @@
+{
+ "pair": "wn-under-bridge-water",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "B has one continuous water surface to the quay wall; in A strips of grey paving lie flat in the water with ragged edges.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "72924b29f43fdc06b53e843831c82a8622ffc380",
+   "after": "8ca7304ab1c3427ce64dd4a65de681f2bf54a4ce"
+  }
+ ],
+ "answer": "pair 2: B, clearly. B has one continuous water surface to the quay wall; in A strips of grey paving lie flat in the water with ragged edges."
+}

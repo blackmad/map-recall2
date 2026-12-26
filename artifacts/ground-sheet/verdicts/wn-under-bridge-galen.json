@@ -1,0 +1,17 @@
+{
+ "pair": "wn-under-bridge-galen",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "In A the asphalt runs unbroken on to the bridge; in B a raised kerb crosses the whole carriageway and widens into a jagged pale slab.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "05cd2c5980ca3272c7fd1d3a2a23e27975ea5aa7",
+   "after": "3b3cd6706a35cea93411ce3385ba599034a5e1ef"
+  }
+ ],
+ "answer": "pair 1: A, clearly. In A the asphalt runs unbroken on to the bridge; in B a raised kerb crosses the whole carriageway and widens into a jagged pale slab."
+}

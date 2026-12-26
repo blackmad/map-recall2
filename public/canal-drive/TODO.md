@@ -522,7 +522,11 @@ Free for Antigravity:
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Tussen de Bogen (4.8889,52.3829): a blue strip in a sunken channel, not looked into. The road and the arches' end: HISTORY 2026-12-20.
+- Tussen de Bogen (4.8889,52.3829): a blue strip in a sunken channel, not looked into. The road and the arches' end: HISTORY 2026-12-20. The paving
+  strips in the water by the railway bridge (52.38500,4.88549) are gone: HISTORY 2026-12-26.
+- **Pits where a skew bridge deck stops short of its road (52.31157,4.950703, both carriageways):** the road polygon on the deck runs on past the deck's
+  own end and falls up to 1.5 m into the ground there. Raising the edge from the deck's level further in (tried 2026-12-26) moved the pits and did not close
+  them: the deck profile itself has to reach the polygon's end. Until then `fallsAway` (underStanding.ts) leaves the paving that hides them. When the deck is right, drop it.
 - Railings that still close in at an end (`npm run check:rail-folds`, 203 bridges): most of those looked at are decks that narrow over
   the water, where the railing follows the drawn edge. Largest: BRU5034 (5.04203,52.30637, 1.5 m), BRU1936 (4.83482,52.38494), BRU0274
   (4.91442,52.37109), BRU0307 (4.84649,52.34235). The deck's own outline would have to run straight there.
@@ -904,7 +908,7 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
 - **OSM tags to take in (David 2026-12-17, ranked by faults near the centre):**
   - AHN ramp relief for untagged slip roads and ramps (no bridge/layer/embankment tags in OSM), first case A10 West /
-    Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d): only the street is a viaduct there; the A10 is at
+    Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d; the kerb across the road there is gone, HISTORY 2026-12-26): only the street is a viaduct there; the A10 is at
     grade under it and the ramps rise to the deck ends.
   - Steps with `layer` (409 ways, 106 within 3 km of the Dam) as deck-end height anchors in the bulk records.
   - `layer=` on non-bridge, non-tunnel ways (1,221, 194 within 3 km) as a source-agreement cross-check in the bulk

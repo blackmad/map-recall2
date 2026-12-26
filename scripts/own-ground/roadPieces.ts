@@ -30,10 +30,14 @@ export function writeRoadPieces(o: { dir: string; paving: string; files: readonl
   });
   const paving = new Map<number, PavingCell | null>(), written = new Set<number>();
   const pavingOf = (i: number) => { if (!paving.has(i)) { const f = `${o.paving}/${o.files[i]}`; paving.set(i, existsSync(f) ? readGz<PavingCell>(f) : null); } return paving.get(i)!; };
+  // The looks of a cell by their key, the first where two share one.
+  const byKey = new Map<number, Map<number, number[]>>();
+  const looksOf = (i: number) => { let l = byKey.get(i); if (!l) { l = new Map(); for (const q of pavingOf(i)?.looks ?? []) if (!l.has(q[0])) l.set(q[0], q); byKey.set(i, l); } return l; };
   for (const m of o.made) {
-    const look = pavingOf(m.likeCell)?.looks.find(l => l[0] === keyOf(m.like)), to = pavingOf(m.cell), key = keyOf(m.ring);
-    if (!look || !to || to.looks.some(l => l[0] === key)) continue;
-    to.looks.push([key, ...look.slice(1)] as (typeof to.looks)[number]);
+    const look = looksOf(m.likeCell).get(keyOf(m.like)), to = pavingOf(m.cell), key = keyOf(m.ring);
+    if (!look || !to || looksOf(m.cell).has(key)) continue;
+    const as = [key, ...look.slice(1)];
+    to.looks.push(as); looksOf(m.cell).set(key, as);
     looks++; written.add(m.cell);
   }
   if (!o.check) for (const i of written) writeGz(`${o.paving}/${o.files[i]}`, pavingOf(i));

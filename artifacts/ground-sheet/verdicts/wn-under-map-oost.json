@@ -1,0 +1,17 @@
+{
+ "pair": "wn-under-map-oost",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The herringbone brick runs unbroken from the bike to the wall, while B has about five jagged dark asphalt-like patches and a few pale paving shards cutting through it.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "4a7751a8ed1c36e5ed38ead6cc167e3d9d962a7c",
+   "after": "ce3f80b18b970a69fae6d9a8985cbd3ea452332f"
+  }
+ ],
+ "answer": "pair 1: A, clearly. The herringbone brick runs unbroken from the bike to the wall, while B has about five jagged dark asphalt-like patches and a few pale paving shards cutting through it."
+}
