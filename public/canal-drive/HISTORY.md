@@ -37,6 +37,9 @@
   (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
   143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). On the mouth's own line as well, for the triangles are cut there afterwards
   (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
+- A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed
+  bare land. Ten polygons, 1,758 m2 (52.390617, 4.915599; 52.388717, 4.836988). Another 63,000 m2 with a way that is no bridge lies over level ground, much of it truly
+  raised (the squares round the stadium, 52.317186, 4.957141), and stays undrawn. Not counted yet.
 - A ramp up a bank is no tunnel ramp (`onBank`): a car-park ramp had an 11 m wide floor hanging up to 4 m over the slope beside it (52.390585, 4.91563). The only
   one of 181. Asked after neighbouring trenches are merged; before that 15 more looked the same. Not counted yet.
 - The cut of a square carried up on to a bridge (next entry) holds under its cycle path and pavement too (`CARRIED_ON`): a metre of the square lay across
