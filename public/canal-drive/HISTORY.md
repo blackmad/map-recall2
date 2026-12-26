@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-26: A ride started from the home page gets an empty browser process
+
+- In WebKit a second ride in one tab began with the first one's memory (2.7 to 3.0 GB at its peak, where iOS closes a page at 2). A page with another opener policy is opened in a new process, so
+  `/phone-test` got one (PR 808). The home page now has `same-origin-allow-popups`: ride, home, ride again starts empty. Going from one ride to the next without the home page in between does not.
+- It does not explain the crash of a first ride. Not measured on a real phone.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
