@@ -15,7 +15,7 @@ export const WING_LIFT_M = 0.5;
 /** The railing goes on for this far at least and at most, m; and this far past where the stone is down. */
 const RAIL_MIN_M = 3, RAIL_MAX_M = 12, RAIL_PAST_M = 1.5;
 /** Two pieces of coping are one line when their ends lie this near, m; a bridge's corner is on it from this near. */
-const SAME_M = 0.08, CORNER_M = 0.6;
+const SAME_M = 0.08, CORNER_M = 1.1;
 const POST_STEP_M = 1.9;
 
 type V3 = [number, number, number];
@@ -72,7 +72,8 @@ export function wingLength(line: readonly { p: V3 }[], self: WingEnd, ends: read
   const foot = line[line.length - 1].p[2], total = line.reduce((s, q, i) => s + (i ? flat(q.p, line[i - 1].p) : 0), 0);
   for (let i = 1; i < line.length; i++) {
     at += flat(line[i].p, line[i - 1].p);
-    if (at > 0.5 && ends.some(e => e !== self && flat(e.at, line[i].p) < CORNER_M)) return at;
+    // At the point nearest to its corner.
+    if (at > 0.5 && ends.some(e => e !== self && flat(e.at, line[i].p) < CORNER_M && !(i + 1 < line.length && flat(e.at, line[i + 1].p) < flat(e.at, line[i].p)))) return at;
     if (line[i].p[2] > foot + 0.12) down = at;
   }
   return Math.min(total, RAIL_MAX_M, Math.max(RAIL_MIN_M, down + RAIL_PAST_M));

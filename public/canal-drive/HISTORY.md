@@ -11,11 +11,12 @@ Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and 
 - **What stood in the passage:** a guessed pier for every 12 m of water where the survey has no pillar (221 beam bridges of 1,723; boat photos show none at 11 of 13 up to 35 m, and
   real ones at all five looked at over 35 m, so `CLEAR_SPAN_M` 35), an end wall across a canal that goes on behind it (`onLand`), and land lifted under a surveyed bridge polygon.
   The Muntsluis's passage is 6.5 m wide; the register says 5.5.
-- **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m, as on the photos from the water.
+- **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m (its corner may lie 1.1 m off the coping), as on the photos from the water.
 - **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
 - **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
   and the land's edge was checked only 10 m from a bridge's faces, now 16.
-- COUNTS_HERE
+- **Counted on 949 bridges:** stepped railings 56 to 10, places to see in behind a wall 38 to 22 (from 29 bridges to 18; from up to 7 m2 to slits under 1 m2, one bridge aside), railing
+  24.7 to 25.2 km on the bridges themselves. `bridge-join-faults.ts` cuts walls at 0.6 m over the bridge's own water.
 
 ## Floor bands beside described houses (2026-12-26)
 
