@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "cei-416-430",
+ "pand": "0363100012156306",
+ "brief": "scripts/landmarks/ceintuur-even-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-balconies",
+  "white-stripes",
+  "brick-top-floor",
+  "iron-balconies",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 333,
+   "lengthM": 43.3,
+   "centre": [
+    4.902267,
+    52.3549888
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_00326",
+   "capturedAt": "2025-07-14T08:37:33Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "brick peaks and a broad barn gable with white boards",
+     "approxSizeM": [
+      4.8,
+      3.4
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies on every floor",
+     "approxSizeM": [
+      1.8,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-top-floor",
+     "kind": "other",
+     "where": "house with a fourth floor in brick",
+     "approxSizeM": [
+      5.6,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-14_08-27-06_00326",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

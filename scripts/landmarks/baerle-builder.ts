@@ -9,31 +9,31 @@ import {BRICK, doors, GREY, PAINT, TRIM, win, WOOD, type Bay} from './amsterdam-
 import {all, basement, cornice, juliet, quoins, whiteBalcony, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, checks, cornerBody, doorArch, overhang, panel} from './amsterdam-1930-row';
 import {crow, lid, none, point, steps, type House, type Roof} from './java-builder';
-import {B, b3, BARE, BLACK, blind, block, type Build, F, fl, flat, founded, type O, only, R, rows, S, same, sh, tall, tiled, top, white} from './amsterdam-1890-row';
+import {B, b3, BARE, BLACK, blind, block, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, type Seg, sh, tall, tiled, top, white} from './amsterdam-1890-row';
 
 const run = rows('Van Baerlestraat');
 /** The point `d` metres along the line from `a` to `z`. */
-const along = (a: P2, z: P2, d: number): P2 => { const l = Math.hypot(z[0] - a[0], z[1] - a[1]); return [a[0] + (z[0] - a[0]) * d / l, a[1] + (z[1] - a[1]) * d / l]; };
+export const along = (a: P2, z: P2, d: number): P2 => { const l = Math.hypot(z[0] - a[0], z[1] - a[1]); return [a[0] + (z[0] - a[0]) * d / l, a[1] + (z[1] - a[1]) * d / l]; };
 const FLAT = same('flat'), LINTEL = same('lintel'), GREYED: Look = {...BRICK, wall: 'concrete', arch: 'concrete'};
 /** Tall French windows in deep white frames, each with a railing. */
-const frames = (ts: number[], list: Line['S'], w = 1.55): Piece => all(p => { for (const t of ts) for (const f of list) p.slab(rect(t - w / 2, t + w / 2, f.sill - 0.15, f.head + 0.2), 0, 0.14, TRIM, [rect(t - w / 2 + 0.2, t + w / 2 - 0.2, f.sill, f.head)]); }, ...list.map(f => juliet(ts, f.sill, w - 0.35)));
+export const frames = (ts: number[], list: Line['S'], w = 1.55): Piece => all(p => { for (const t of ts) for (const f of list) p.slab(rect(t - w / 2, t + w / 2, f.sill - 0.15, f.head + 0.2), 0, 0.14, TRIM, [rect(t - w / 2 + 0.2, t + w / 2 - 0.2, f.sill, f.head)]); }, ...list.map(f => juliet(ts, f.sill, w - 0.35)));
 /** Brick parapets that run round a corner on white slabs, from one place along the wall to another. */
-const decks = (t0: number, t1: number, ys: number[], out = 0.75, h = 1.2): Piece => p => { for (const y of ys) { p.box(t0, t1, y, y + h, 0, out, 'brick'); p.box(t0, t1, y - 0.22, y, 0, out + 0.08, TRIM); p.box(t0, t1, y + h, y + h + 0.06, 0, out + 0.03, 'stone'); } };
+export const decks = (t0: number, t1: number, ys: number[], out = 0.75, h = 1.2): Piece => p => { for (const y of ys) { p.box(t0, t1, y, y + h, 0, out, 'brick'); p.box(t0, t1, y - 0.22, y, 0, out + 0.08, TRIM); p.box(t0, t1, y + h, y + h + 0.06, 0, out + 0.03, 'stone'); } };
 /** A row of lights over the shop front: floor 0 of the wall, in the colour of the shop, with the floors above it one up. */
-const lit = (W: number, ts: number[], w: number, y: [number, number], c: Col, up: number, bays: Bay[], n: number): {bays: Bay[]; more: Piece} => ({
+export const lit = (W: number, ts: number[], w: number, y: [number, number], c: Col, up: number, bays: Bay[], n: number): {bays: Bay[]; more: Piece} => ({
   bays: [...ts.map((t): Bay => ({t, w, floors: [0]})), ...bays.map((v): Bay => ({...v, floors: (v.floors ?? Array.from({length: n}, (_, i) => i)).map(f => f + 1), ...(v.door === undefined ? {} : {door: v.door + 1})}))],
   more: panel(0.05, W - 0.05, FOOT - 0.4, up, c, ts.map((t): [number, number] => [t, w + 0.02]), [y[0] - 0.01, y[1] + 0.01], 0.07),
 });
 const FOOT = 3.65;
 /** A back wall that shows from a side street, a hand's breadth out of the body behind it: rows of windows, with white balconies where the photos have them. */
-const rear = (l: P2, q: P2, S: Line['S'], e: number, ts: number[], balconies: number[] = [], k: Look = B, low = ts): [Seg, House] => {
+export const rear = (l: P2, q: P2, S: Line['S'], e: number, ts: number[], balconies: number[] = [], k: Look = B, low = ts): [Seg, House] => {
   const w = Math.hypot(q[0] - l[0], q[1] - l[1]), out = (v: P2): P2 => [v[0] - (q[1] - l[1]) / w * 0.3, v[1] + (q[0] - l[0]) / w * 0.3], open = S.map((_, i) => i);
   return [[out(l), out(q)], W => F(S, e, ts.map((t): Bay => balconies.includes(t) ? {t, w: 1.2, floors: []} : {t, w: 1.15, floors: open}).filter(v => v.floors!.length).concat(balconies.map((t): Bay => ({t, w: 1.9, floors: open}))), {windows: low.map(t => win(t, 1.1, 1.0, 2.9))}, {
     ...BARE, k, heads: FLAT, gutter: 'coping', slope: flat(e), foot: Math.min(4, S[0].sill - 0.3),
     more: all(p => { for (const t of [0, W - 0.12]) p.box(t, t + 0.12, 0, e, -0.32, -0.005, k.wall); }, ...S.map((f): Piece => p => { for (const t of balconies) whiteBalcony(t, 3.0, f.sill - 0.12)(p, W); }))})];
 };
 /** The white canopy over the shops of the 1923 blocks. */
-const canopy = (y = 3.98): Piece => (p, W) => p.box(0, W, y, y + 0.18, 0, 0.55, TRIM);
+export const canopy = (y = 3.98): Piece => (p, W) => p.box(0, W, y, y + 0.18, 0, 0.55, TRIM);
 
 /* ---- the even side, from the Vondelpark ---- */
 const S2 = fl([[4.25, 6.3], [7.05, 9.1], [9.85, 11.9], [12.6, 14.6]], 0.02), D2 = {t: 0, w: 1.15};
@@ -50,10 +50,10 @@ const baerle2: Build = (_w, _d, b) => {
     [[[28.71, 28.14], [25.62, 21.36]], () => F(fl([[5.0, 7.5], [8.7, 10.9]]), 12.9, b3([1.5, 3.7, 6.0], 1.2, 9), {paint: [[0.05, 7.4]], col: 'stone', shops: [S(0.9, 4.5, 'stone')], doors: doors(5.3, 1, 'dark', 1.0)}, {k: R, heads: same('white'), gutter: 'coping', more: all(cornice(12.9, 0.9), whiteBalcony(3.7, 2.4, 4.5)), r: [[tall(2.6), 3.7]]})],
     rear([-2.4, -6.9], [0.4, -0.7], S2, 15.9, [1.7, 5.0], [1.7], BLACK),
   ]));;
-  cornerBody(b, [m, c, z], 7, flat(15.9), BLACK);
+  cornerBody(b, [m, c, z], 7, flat(15.9), BLACK); footing(b, [m, c, z], 7);
 };
 /** Windows that were bricked up: a shallow field with a sill. */
-const panelBlind = (ts: number[], list: Line['S']): Piece => p => { for (const t of ts) for (const f of list) { p.box(t - 0.65, t + 0.65, f.head, f.head + 0.18, 0, 0.05, 'stone'); p.box(t - 0.65, t + 0.65, f.sill - 0.12, f.sill, 0, 0.08, 'stone'); } };
+export const panelBlind = (ts: number[], list: Line['S']): Piece => p => { for (const t of ts) for (const f of list) { p.box(t - 0.65, t + 0.65, f.head, f.head + 0.18, 0, 0.05, 'stone'); p.box(t - 0.65, t + 0.65, f.sill - 0.12, f.sill, 0, 0.08, 'stone'); } };
 const S20 = fl([[4.4, 6.8], [8.0, 10.5], [11.7, 13.9]]);
 const baerle20: Build = (_w, _d, b) => {
   const a: P2 = [8.8, 5.3], c: P2 = [1.05, -14.42], d: P2 = [-0.15, -14.93], e: P2 = [-5.92, -12.41], z: P2 = [-12.33, -9.6], o: O = {...BARE, k: GREYED, gutter: 'coping', more: cornice(15.8, 1.1), foot: 4.0};
@@ -63,7 +63,7 @@ const baerle20: Build = (_w, _d, b) => {
     [[d, e], F(S20, 15.8, [...b3([1.1, 5.1], 1.25, 9), {t: 3.1, w: 1.25, floors: [0, 2]}, {t: 3.1, w: 1.25, door: 1, wide: 2.4, floors: [1]}], {paint: [[0.05, 6.2]], col: GREY, shops: [S(1.2, 3.4, GREY)], doors: [...doors(0.2, 1, 'dark', 0.85), ...doors(4.2, 1, 'dark', 1.0)]}, o)],
     [[e, z], F(S20, 15.8, [...b3([1.5, 5.6], 1.25, 9), {t: 3.5, w: 1.25, floors: [0, 2]}, {t: 3.5, w: 1.25, door: 1, wide: 2.4, floors: [1]}], {paint: [[0.05, 6.9]], col: GREY, shops: [S(3.3, 6.5, GREY)], doors: doors(1.0, 1, 'dark', 1.2)}, {...o, bare: false, r: [[tall(1.6), 3.5]]})],
   ]));;
-  cornerBody(b, [a, c, d, e], 7, tiled(15.8, 1.4), GREYED);
+  cornerBody(b, [a, c, d, e], 7, tiled(15.8, 1.4), GREYED); footing(b, [a, c, d, e], 7);
 };
 const S52 = fl([[5.8, 7.8], [8.9, 10.7], [11.9, 13.6]]);
 const baerle52: Build = (_w, _d, b) => {
@@ -81,7 +81,7 @@ const baerle90: Build = (_w, _d, b) => run(b, [[[[9.89, -1.78], [7.99, -6.16]], 
 
 /* 1894: red brick over a high glass storey, with shouldered gables. */
 const S102 = fl([[3.95, 5.0], [6.8, 8.9], [10.1, 12.0]]), HEADS: Line['heads'] = ['flat', 'white', 'white'];
-const shoulder = (up = 4.6): Roof => top([[2.75, 0.25], [2.6, 1.25], [2.0, 1.55], [0.75, up - 0.9], [0.7, up], [0.05, up]], [0.35, 2.3], {w: 1.15, hoist: true});
+export const shoulder = (up = 4.6): Roof => top([[2.75, 0.25], [2.6, 1.25], [2.0, 1.55], [0.75, up - 0.9], [0.7, up], [0.05, up]], [0.35, 2.3], {w: 1.15, hoist: true});
 const glassy = (W: number, c: Col = 'dark', ds: number[] = []): Line['g'] => ({paint: [[0.05, W - 0.05]], col: c, shops: [S(0.4, W - (ds.length ? 1.5 : 0.4), c, 3.0)], doors: ds.flatMap(t => doors(t, 1, 'dark', 0.95))});
 const baerle102: Build = (_w, _d, b) => {
   const x: P2 = [11.62, 3.57], y: P2 = [9.14, -1.93], w: P2 = [7.11, -6.93], c: P2 = [4.75, -12.54], z: P2 = [-13.9, -4.6], m = along(c, z, 17), o: O = {k: R, heads: HEADS, band: true, foot: FOOT};
@@ -115,7 +115,7 @@ const baerle112: Build = (_w, _d, b) => {
 /* 1901: brown brick with bands of yellow, wooden gables and iron balconies. */
 const S120 = fl([[5.2, 7.5], [8.5, 10.7], [11.8, 14.0]]), S124 = fl([[5.3, 7.9], [9.0, 11.3], [12.3, 14.7]]), S130 = fl([[6.2, 8.4], [9.5, 11.5], [12.8, 14.8]]);
 /** A wooden gable on brackets under a steep roof with white edges. */
-const timbered = (up = 3.7, h = 1.9, edge: Col = 'dark'): Roof => (m, e) => ({top: {m, half: [[h, e + 0.3], [0.05, e + up]], w: 1.1, y: [e + 0.2, e + 1.7], barge: true, hoist: false, coping: edge}});
+export const timbered = (up = 3.7, h = 1.9, edge: Col = 'dark'): Roof => (m, e) => ({top: {m, half: [[h, e + 0.3], [0.05, e + up]], w: 1.1, y: [e + 0.2, e + 1.7], barge: true, hoist: false, coping: edge}});
 const raised = (W: number, side: 'L' | 'R', leaf: Col = 'dark', n = 1): Line['g'] => ({doors: doors(side === 'L' ? 0.45 : W - 0.45 - n * 0.95, n, leaf, 0.87), windows: (n > 1 ? [W - 1.5, W - 3.2] : [W - 1.3, W - 3.4]).map(t => win(side === 'L' ? t : W - t, 1.15, 1.6, 4.1))}); 
 const baerle120: Build = (_w, _d, b) => {
   const c: P2 = [6.58, -5.47], z = along(c, [-12.1, 1.7], 14.8), a: P2 = [4.7, 48.5], k: P2 = [25.95, 40.84], j: P2 = [23.9, 35.42], S134 = fl([[6.0, 8.4], [9.8, 12.0]]);

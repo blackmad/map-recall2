@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The Ceintuurbaan, house by house (2026-12-26)
+
+- **What:** 198 houses that still wore generated fronts are 35 hand-made rows (`ceintuur-even-builder.ts`, `ceintuur-odd-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day.
+- **Shared pieces:** `ceintuur-kit.ts` writes a house in one line: `H(floors, eaves, ground storey, own things)`, and `row` cuts a straight building line into house widths.
+- **Left alone:** nos. 278 and 338 already have models. Still generated: 93-101, 111-139, 81-83, 89, 161, 199, 251-255, the second house of 191, 448-480 (one large block of 2000), and no. 282, the old cinema with
+  Coffee & Coconuts, which needs a model of its own.
+- **Not a shop:** no. 243 is a yoga school and is in `notShops.ts` now.
+- **Brick:** the first colours came out orange beside the photo. A model's colour is kept in the catalogue entry as well as in its spec, so a new spec colour alone changes nothing.
+- **Red slabs behind corner houses:** the foundation under a front without a body of its own ran 11.5 m back. It is shallow now, and `footing` puts one under the corner body (also mended two Van Baerlestraat corners).
+
 ## The Van Baerlestraat, house by house (2026-12-26)
 
 - **What:** 82 houses that still wore generated fronts are twenty hand-made rows (`baerle-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved live shop

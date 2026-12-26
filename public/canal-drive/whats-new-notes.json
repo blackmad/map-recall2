@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Ceintuurbaan, house by house",
+      "text": "198 houses on the Ceintuurbaan now have their own fronts, read from street photos: brick houses with white corner blocks and iron balconies, wooden gables, white bays, narrow houses with deep porches, and hoisting dormers along the roofs. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88943,
+        52.35254
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-before.jpg",
+          "alt": "A flat brown brick block with rows of equal windows above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-after.jpg",
+          "alt": "A white wooden bay, brick gables with yellow arches and hoisting beams, and iron balconies above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-before.jpg",
+          "alt": "Long plain brick rows with the same window repeated",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-after.jpg",
+          "alt": "Brick houses with white corner blocks, bays and balconies, each over its own shop front",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Van Baerlestraat, house by house",
       "text": "82 houses on the Van Baerlestraat now have their own fronts, read from street photos: plastered shop houses by the Vondelpark, stepped and shouldered gables, wooden gables with hoisting beams, and the brick corners with rounded balconies at the Roelof Hartplein. Before, long stretches wore one made-up front. The shops are open, as before.",
       "where": [

@@ -2,13 +2,14 @@
  * Whole fronts of about 1870 to 1910 in a line of text each: storeys, windows, ground storey and gable, over the row kits of
  * amsterdam-1870-row.ts, amsterdam-1910-row.ts and java-builder.ts. Used by the Eerste Constantijn Huygensstraat and the Van Baerlestraat.
  */
+import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
 import {rect, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {BRICK, doors, PAINT, shop, TRIM, win, type Bay, type Head, type Oriel, type Top} from './amsterdam-1910-row';
 import {all, basement, cornice, loose, stripes, whiteBalcony, type Line, type Piece} from './amsterdam-1870-row';
 import {hoist, roundHoist} from './overtoom-200-builder';
-import {box, shopfront, type House, type Roof, type Side} from './java-builder';
+import {shopfront, type House, type Roof, type Side} from './java-builder';
 
 export const B: Look = {...BRICK, arch: 'brick'}, R: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, BLACK: Look = {...BRICK, wall: 'blue', arch: 'blue'}, CREAM: Look = {...BRICK, wall: 'sandstone', arch: 'sandstone'}, WB: Look = {...B, wall: 'white'}, WR: Look = {...R, wall: 'white'}, REDS: Look = {...B, frame: 'red', sash: 'red'};
 export type Floors = Line['S'];
@@ -60,6 +61,14 @@ export const blind = (ts: number[], S: Floors, w = 1.0): Piece => p => { for (co
 export const stones = (l: [number, number, number, number][]): Piece => p => { for (const [t, y, w, h] of l) p.box(t - w / 2, t + w / 2, y, y + h, 0, 0.1, TRIM); };
 /** Foundations under houses whose yards lie lower than the street, so no daylight shows under their backs. */
 export const founded = (list: [Seg, Line | House][]): [Seg, Line | House][] => list.map(([q, l]) => [q, (W: number): Line => {
-  const v = typeof l === 'function' ? l(W) : l, base: Piece = p => p.box(0, W, -1.2, 0.01, -(v.deep ?? 11.5) - 0.02, 0, 'brick');
+  const v = typeof l === 'function' ? l(W) : l, base: Piece = p => p.box(0, W, -1.2, v.bare ? -0.04 : 0.01, -(v.deep ?? (v.bare ? 0.35 : 11.5)) - 0.02, v.bare ? 0.1 : 0, 'brick');
   return {...v, more: v.more ? all(v.more, base) : base};
 }]);
+/** The same foundation under a `cornerBody` with this chain and depth: a strip of wall that runs on under the street. */
+export const footing = (b: BuildingTools, chain: P2[], deep: number) => {
+  const n = chain.length, dir = (p: P2, q: P2): P2 => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }, back = (p: P2, u: P2): P2 => [p[0] + u[1] * deep, p[1] - u[0] * deep];
+  const u = dir(chain[0], chain[1]), v = dir(chain[n - 2], chain[n - 1]), first = back(chain[0], u), last = back(chain[n - 1], v), s = ((last[0] - first[0]) * v[1] - (last[1] - first[1]) * v[0]) / (u[0] * v[1] - u[1] * v[0]);
+  const l: P2[] = [chain[n - 1], last, [first[0] + u[0] * s, first[1] + u[1] * s], first, chain[0]], y0 = -1.2, y1 = 0.01;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(l.slice(1).flatMap((r, i) => { const q = l[i]; return [q[0], y0, q[1], r[0], y0, r[1], r[0], y1, r[1], q[0], y0, q[1], r[0], y1, r[1], q[0], y1, q[1]]; }), 3)); g.computeVertexNormals(); b.add(g, 'brick');
+  const floor = new T.ShapeGeometry(new T.Shape([...chain, ...l.slice(1, 4)].map(q => new T.Vector2(q[0], -q[1])))).rotateX(-Math.PI / 2).translate(0, y0, 0).toNonIndexed(); floor.deleteAttribute('uv'); b.add(floor, 'brick');
+};
