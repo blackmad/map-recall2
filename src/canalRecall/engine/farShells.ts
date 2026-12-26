@@ -189,7 +189,7 @@ export class FarShells {
     if (!scene || !material || !data.indices.length) { this.knownTriangles.set(data.key, 0); return; }
     const [ox, oy] = this.host.origin(data.key), n = data.layers.length;
     const g = new THREE.BufferGeometry();
-    // On 4-byte steps, or Safari keeps a padded copy beside them (rendererShared/alignedAttribute.ts).
+    // `?alignVertices=1`: on 4-byte steps (rendererShared/alignedAttribute.ts).
     g.setAttribute('position', alignedAttribute(THREE, data.positions, 3));
     g.setAttribute('layer', alignedAttribute(THREE, data.layers, 1));
     g.setAttribute('tint', new THREE.BufferAttribute(data.tints, 4, true));
