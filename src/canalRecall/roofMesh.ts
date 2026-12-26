@@ -942,11 +942,11 @@ const trimAreaM2 = (tris: readonly RoofTri[]) => tris.reduce((sum, t) => sum + (
 /**
  * Puts back what the cut at the walls took off (roofs/cutEdges.ts): a street gable whose crown was cut is built again on the
  * wall it stands on, and every other bare roof edge gets the thin board an uncut roof has. A roof that kept its trim is
- * returned as it was.
+ * returned as it was. `front`: what a buurt kit draws before the wall, outside the cut; a wall under its broad eaves needs no board.
  */
-function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], pieces: readonly { rect: Rect; plan: RoofPlan }[], h0: number, dims: RoofDims): RoofTri[] {
+function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], pieces: readonly { rect: Rect; plan: RoofPlan }[], h0: number, dims: RoofDims, front: readonly RoofTri[] = []): RoofTri[] {
   const trimmed = pieces.find(p => p.plan.accents);
-  if (!trimmed || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
+  if (!trimmed || trimmed.plan.buurtKit?.chequer?.flush || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
   let out = [...cut]; const crowned: FrontChord[] = [];
   for (const { rect, plan } of pieces) {
     if (plan.kind !== 'gable' || !plan.accents || plan.rowCrown || plan.gable === 'plain') continue;
@@ -965,10 +965,10 @@ function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], p
       crowned.push(c);
     }
   }
-  const hex = trimmed.plan.trimHex ?? TRIM_WHITE, has = out.filter(t => t.part === 'trim' || t.part === 'decal');
+  const hex = trimmed.plan.trimHex ?? TRIM_WHITE, has = out.filter(t => t.part === 'trim' || t.part === 'decal'), eaves = front.filter(t => t.part === 'trim' && triAreaM2(t.p) > 0.05 && t.p.every(p => p[2] > h0 - 0.4));
   for (const g of wallTopSegments(ring, cut.filter(t => t.part === 'slope').map(t => t.p), h0)) {
     const len = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), edge: FrontChord = { a: [g.a[0], g.a[1]], b: [g.b[0], g.b[1]], n: g.n, len };
-    if (len < 0.3 || crowned.some(c => onChord([g.a, g.b], c, 0.3, 0.3)) || has.some(t => triAreaM2(t.p) > 0.05 && onChord(t.p, edge, 0.35, 0.35, 0.5))) continue;
+    if (len < 0.3 || crowned.some(c => onChord([g.a, g.b], c, 0.3, 0.3)) || has.some(t => triAreaM2(t.p) > 0.05 && onChord(t.p, edge, 0.35, 0.35, 0.5)) || eaves.some(t => onChord(t.p, edge, 1.2, 1.2, 0.8))) continue;
     const [nx, ny] = g.n, off = (p: V3, z: number): V3 => [p[0] + nx * CUT_BOARD_PROUD_M, p[1] + ny * CUT_BOARD_PROUD_M, p[2] + z], n: V3 = [nx, ny, 0], zero: V2 = [0, 0];
     const a = off(g.a, 0.02), b = off(g.b, 0.02), c = off(g.b, -CUT_BOARD_M), d = off(g.a, -CUT_BOARD_M), ia: V3 = [g.a[0], g.a[1], g.a[2] + 0.02], ib: V3 = [g.b[0], g.b[1], g.b[2] + 0.02];
     // A closed box: from the street below, along the wall or over the slope behind it, an open board shows its hollow inside.
@@ -1335,14 +1335,15 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     if (piece.plan.rowDormers) {
       const box = rowRoofBox(mesh, facing, piece.plan.rowFrontM, !!piece.plan.buurtKit), inside = box ? rowBoxDepth(box, mesh) : boxInside(piece.rect, mesh);
       const turned = rowBoxOnFront(mesh, box ?? inside, piece.plan.rowFrontN, !!box);
-      if (turned) { out.push(...roofTriangles(turned, { ...piece.plan, streetEnds: [false, true] }, h0, dims)); continue; }
+      if (turned) { const tp = { ...piece.plan, streetEnds: [false, true] as [boolean, boolean] }; ends.push({ rect: turned, plan: tp }); out.push(...roofTriangles(turned, tp, h0, dims)); continue; }
       const rp = withStreetEnds(piece.plan, inside, facing);
       let tris = roofTriangles(inside, rp, h0, dims);
       // A stated dormer standing outside the walls (a front stepped back behind a part that stands forward, Herengracht 51:
       // the box's end is the forward part's) would be cut away at the walls: it stands back by its overhang instead.
       const keep = insetRing(openRing(mesh), -0.05) ?? openRing(mesh), hang = Math.max(0, ...tris.filter(t => ROW_DORMER_TRIS.has(t)).map(t => pointsHangM(t.p, keep)));
       if (hang > ROOF_PART_HANG_M) { tris = roofTriangles(inside, { ...rp, rowDormerBackM: +(hang + 0.2).toFixed(2) }, h0, dims); for (const t of tris) if (ROW_DORMER_TRIS.has(t)) ROW_DORMER_BACK.add(t); }
-      out.push(...tris); continue;
+      // A row roof cut at its walls loses its ledge like any other: without its box here it got no board back.
+      ends.push({ rect: inside, plan: rp }); out.push(...tris); continue;
     }
     // Round 18 (lane R): a gabled kit record's crown faces its kit's street front: a box fitted across it is rebuilt on
     // the front normal (rowBoxOnFront), its +u end the street.
@@ -1393,7 +1394,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     // end plates that stood on the old box edge outside the walls are dropped; those on the walls stay (0.05 m of slack).
     const wallRing = openRing(mesh), keepRing = insetRing(wallRing, -0.05) ?? wallRing;
     const clipped = sourceRoofWithinOutline(out, wallRing, h0, dims, keepRing);
-    const finished = cutTrimOn() && ends.length ? trimCutRoof(out, clipped, wallRing, ends, h0, dims) : clipped;
+    const finished = cutTrimOn() && ends.length ? trimCutRoof(out, clipped, wallRing, ends, h0, dims, erkers) : clipped;
     roofCutProbe.sink?.(plan, out, finished);
     out.length = 0; out.push(...finished);
   }
