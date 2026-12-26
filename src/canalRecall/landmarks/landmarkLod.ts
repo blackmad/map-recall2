@@ -710,12 +710,23 @@ export function farLod1Error(primitiveExtentM: number, errorM = FAR_LOD1_MAX_ERR
 }
 
 /**
- * The default far switch for a model whose lod1 record is `record`: FAR_LOD_DEFAULT_M for a far-form lod1, else null.
+ * On a touch device, the eye distance beyond which a model whose facade is one large image (an ordinary install's lod1
+ * record has `texelsPerMetre`) comes with that image at half size. Every triangle stays, and at 300 m a phone's pixel
+ * already covers a texel of the half-size image or more. Seven such offices 400-750 m off held about 100 MB
+ * (2026-12-26; the iPhone closes the page at 2 GB). Other models keep their level: their lod1 loses windows this near.
+ */
+export const FAR_IMAGE_TOUCH_M = 300;
+
+/**
+ * The default far switch for a model whose lod1 record is `record`: FAR_LOD_DEFAULT_M for a far-form lod1,
+ * FAR_IMAGE_TOUCH_M for a large facade image on a touch device, else null.
  * `?landmarkFarLod=0` turns it off; `?landmarkFarLod=<m>` replaces it (landmarkFarLodM, every model); `?landmarkFarFormM=<m>`
  * moves it for the far-form models only.
  */
-export function farLodDefaultM(record: LandmarkLodRecord | undefined, search: string): number | null {
-  if (!record?.far || /[?&]landmarkFarLod=/.test(search)) return null;
+export function farLodDefaultM(record: LandmarkLodRecord | undefined, search: string, coarsePointer = false): number | null {
+  if (/[?&]landmarkFarLod=/.test(search)) return null;
+  if (coarsePointer && record?.texelsPerMetre) return FAR_IMAGE_TOUCH_M;
+  if (!record?.far) return null;
   // `?landmarkFarFormM=<m>` sweeps the distance (floor 50; 0 is off).
   const m = /[?&]landmarkFarFormM=(\d+)/.exec(search);
   if (m) return Number(m[1]) > 0 ? Math.max(50, Number(m[1])) : null;

@@ -31,7 +31,7 @@ import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
 import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlotInference.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, keepReachM, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
 import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
@@ -1745,12 +1745,13 @@ export class SignatureLandmarks {
 
   /**
    * The far switch for one model: the URL's or the budget notch's (every model with a lod1), else the default for a
-   * far-form lod1 (landmarkLod.ts farLodDefaultM: heavy models, windows and gables kept), else null.
+   * far-form lod1 (landmarkLod.ts farLodDefaultM: heavy models, windows and gables kept) and, on a touch device, for
+   * a large facade image, else null.
    */
   _farLodFor(spec) {
     const m = this._farLodM();
     if (m != null || !this.sharedFrame) return m;
-    return farLodDefaultM(lodApi().MODEL_LODS?.[spec.id], window.location?.search ?? '');
+    return farLodDefaultM(lodApi().MODEL_LODS?.[spec.id], window.location?.search ?? '', this._coarsePointer ??= !!window.matchMedia?.('(pointer: coarse)')?.matches);
   }
 
   /**
@@ -2083,6 +2084,7 @@ export class SignatureLandmarks {
     if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);
     this._attachShadowStandIn(entry);
+    if (!dissolving) this._giveBackSpare(entry, outgoing);
     this.map.triggerRepaint();
   }
 
@@ -2141,8 +2143,19 @@ export class SignatureLandmarks {
     this._levelFades.start(entry, incoming, outgoing, () => {
       entry.group.remove(outgoing);
       if (this._entries?.includes(entry)) { this._syncBatch(entry); this.map.triggerRepaint(); }
+      this._giveBackSpare(entry, outgoing);
     });
     return true;
+  }
+
+  /**
+   * On a touch device the level a model just left is freed instead of kept for the way back: seven office-size
+   * buildings 400 to 750 m off held 90 MB of full-size facade images nobody could see (2026-12-26, landmarkResidency.ts
+   * keepSpareLevels). Coming near again loads the file from the browser's cache. Shared-mesh clones own nothing to free.
+   */
+  _giveBackSpare(entry, outgoing) {
+    if (this._keepSpares ??= keepSpareLevels(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches)) return;
+    if (entry.spare === outgoing && entry.imported !== outgoing && !entry.spec.sharedModel) this._disposeSpare(entry);
   }
 
   /**
