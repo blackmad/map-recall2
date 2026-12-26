@@ -7,7 +7,7 @@ David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, 
   pavement climbs and the land does not, and the strip became a hole up to half a metre deep.
 - **Fix:** `cornerPaving.ts` lays the strip within 14 m of every bridge corner in the surface it lies against, from the stone edge to the pavement as drawn. Not where the survey has grass. Reaching the canal's
   water further past the bridge's face was tried first and changed nothing: the wall follows the map's shore.
-- **Counted:** more than 2,000 bridge corners (2,125 in 134 of the 156 bridge cells). The land beside ordinary quays is left as it is.
+- **Counted:** more than 2,000 bridge corners (2,125 counted in 124 of the 158 bridge cells, the rest not counted). The land beside ordinary quays is left as it is.
 - **Found on the way:** a surveyed pillar (viaduct-pillars-v1) stood in viaduct concrete before the arches of BRU0038; an arch bridge draws its own piers and gets none of those.
 
 ## Bridges rest on their own quays (2026-12-26)
