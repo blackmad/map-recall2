@@ -1,3 +1,5 @@
+import { HOME_PIECES } from './homeFurniture.ts';
+
 /**
  * The pictures on the walls of the living rooms (look/homeRooms.ts). David 2026-12-25, on made-up pictures from the image
  * model in his Antigravity plan: "seem worth driving". Every picture is invented: nobody's home, no real artwork, no text.
@@ -13,13 +15,13 @@ export function homeArtOn(search?: string): boolean {
   try { return new URLSearchParams(search ?? (globalThis as { location?: { search?: string } }).location?.search ?? '').get('homeArt') !== '0'; } catch { return true; }
 }
 
-/** The page's sheet and whether it has arrived: one object, so every material that shares it follows. */
-export type HomeArtUniforms = { homeArt: { value: any }; homeArtReady: { value: number } };
+/** The page's sheet, whether it has arrived and the rooms' furniture: one object, so every material that shares it follows. */
+export type HomeArtUniforms = { homeArt: { value: any }; homeArtReady: { value: number }; homePieces: { value: Float32Array } };
 let shared: HomeArtUniforms | undefined;
 export function homeArtUniforms(THREE: any, wanted: boolean): HomeArtUniforms {
-  if (!wanted || !homeArtOn() || typeof Image === 'undefined' || typeof document === 'undefined') return { homeArt: { value: null }, homeArtReady: { value: 0 } };
+  if (!wanted || !homeArtOn() || typeof Image === 'undefined' || typeof document === 'undefined') return { homeArt: { value: null }, homeArtReady: { value: 0 }, homePieces: { value: HOME_PIECES } };
   if (shared) return shared;
-  const u: HomeArtUniforms = shared = { homeArt: { value: null }, homeArtReady: { value: 0 } };
+  const u: HomeArtUniforms = shared = { homeArt: { value: null }, homeArtReady: { value: 0 }, homePieces: { value: HOME_PIECES } };
   const image = new Image();
   // Behind everything the first view needs.
   (image as { fetchPriority?: string }).fetchPriority = 'low';

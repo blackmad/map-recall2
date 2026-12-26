@@ -3,6 +3,32 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "More rooms to peek into, and a cat on the window sill",
+      "text": "Eight new kinds of room stand behind the street windows. Ordinary homes can have a playroom with a tent, a painter's room, a room full of plants or a bike workshop. Grand homes can have a winter garden with a fountain, a billiard room, a sculpture gallery or a bar. Look for the small things too: a dog in its basket, an aquarium, a wood stove, a guitar, and now and then a cat, tulips or a row of little canal houses on the sill. On computers for now.",
+      "where": [
+        4.886563,
+        52.369535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-more-rooms-before.jpg",
+          "alt": "Tall windows on the Herengracht with a dining room, a red couch and an armchair behind them",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-after.jpg",
+          "alt": "The same windows, two of them now showing a winter garden with palms and a small fountain",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-eight.jpg",
+          "alt": "Eight made-up rooms: a playroom, a painter's room, a plant room, a bike workshop, a winter garden, a billiard room, a sculpture gallery and a bar",
+          "caption": "The eight new kinds of room"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [

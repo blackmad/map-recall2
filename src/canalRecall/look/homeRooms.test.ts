@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
 import { HOME_ART, homeArtOn, homeArtUniforms } from './homeArt.ts';
-import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, markGrand, marksGrand, marksNoHome, markNoHome } from './homeRooms.ts';
+import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_SILL, HOME_TASTE, homeRoomsOn, markGrand, marksGrand, marksNoHome, markNoHome } from './homeRooms.ts';
 import { GRAND_TASTE } from './homeGrand.ts';
+import { GRAND_FURNITURE, HOME_FURNITURE, HOME_PIECES, PIECES } from './homeFurniture.ts';
 import { grandAreaAt, isGrandHome } from './grandHomes.ts';
 import { canvasWindows } from './windowTable.ts';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.ts';
@@ -84,4 +85,30 @@ test('grand homes stand in the costly neighbourhoods only, and not every home th
   assert.ok(Math.abs(share(4.8745, 52.3535) - 0.9) < 0.03);
   const herengracht = grandAreaAt(4.8885, 52.3664); assert.ok(herengracht && herengracht.share > 0.4 && herengracht.share < 0.95, JSON.stringify(herengracht?.name));
   assert.equal(share(4.8050, 52.3790), 0, 'Geuzenveld'); assert.equal(share(4.9800, 52.3160), 0, 'Zuidoost');
+});
+
+test('every named corner thing and sill thing has its own branch in the shader', () => {
+  const body = (name: string) => { const at = HOME_ROOM_GLSL.indexOf(`${name}(`), end = HOME_ROOM_GLSL.indexOf('\n}', at); return HOME_ROOM_GLSL.slice(at, end); };
+  const steps = (text: string) => new Set([...text.matchAll(/what < (\d)\.5/g)].map(m => m[1])).size;
+  // "Nothing" is < 0.5, and the last thing is what is left over.
+  assert.equal(steps(body('void homeLeft')), HOME_TASTE.left.length - 1);
+  assert.equal(steps(body('void homeRight')), HOME_TASTE.right.length - 1);
+  // Plants are drawn by homeSill itself.
+  assert.equal(steps(body('vec3 homeSillThing')), HOME_SILL.length - 2);
+  assert.equal(HOME_TASTE.kind.length, 10);
+});
+
+test('what a room only has once is written out once in the shader, or it takes twice as long to prepare', () => {
+  const calls = (name: string) => HOME_ROOM_GLSL.split(`${name}(`).length - 2;
+  for (const name of ['homePicture', 'homeEdge', 'homeSofa', 'homeChair', 'homeBouquet', 'homeFauteuil', 'homeLamp', 'homeLeft', 'homeRight', 'homeChandelier', 'homeFurnish']) assert.equal(calls(name), 1, name);
+});
+
+test('the furniture list has a room for every kind, its pieces stand inside the room, and it fits the uniforms of a desktop', () => {
+  assert.equal(HOME_FURNITURE.length, HOME_TASTE.kind.length); assert.equal(GRAND_FURNITURE.length, GRAND_TASTE.kind.length);
+  for (const [x, y, z, sort, , , , colour] of [...HOME_FURNITURE, ...GRAND_FURNITURE].flat()) {
+    assert.ok(x > -0.8 && x < 5.6 && y <= 2.6 && Math.abs(z) > 0 && Math.abs(z) < 4, `${x} ${y} ${z}`);
+    assert.ok(sort >= 0 && sort < PIECES.length); assert.ok(colour > 0 && colour % 4 > 0 && colour % 4 < 2, `colour ${colour}`);
+  }
+  assert.ok(HOME_PIECES.length / 4 <= 400 && HOME_PIECES.every(Number.isFinite));
+  assert.ok(HOME_ROOM_GLSL.includes(`uniform vec4 homePieces[${HOME_PIECES.length / 4}]`));
 });
