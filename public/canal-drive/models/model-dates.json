@@ -1006,6 +1006,21 @@
       "version": "ad63406102708d9b",
       "dateSource": "asset-update"
     },
+    "archangelkade-23-31": {
+      "updatedAt": "2026-12-26T00:51:18.027Z",
+      "version": "b6ab13d7878d6cfb",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-43-49": {
+      "updatedAt": "2026-12-26T00:51:20.287Z",
+      "version": "4c48464d9355cd16",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-9-21": {
+      "updatedAt": "2026-12-26T00:49:28.611Z",
+      "version": "770f07fab012f2db",
+      "dateSource": "asset-update"
+    },
     "archipel-makassarplein": {
       "updatedAt": "2026-11-22T15:03:17.942Z",
       "version": "4bcf4339bdae9033",
@@ -3946,6 +3961,21 @@
       "version": "d85abbcbc4bb8989",
       "dateSource": "asset-update"
     },
+    "danzigerbocht-15-17": {
+      "updatedAt": "2026-12-26T00:51:21.107Z",
+      "version": "f08c4b806a7b7bbe",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-21-27": {
+      "updatedAt": "2026-12-26T00:51:20.155Z",
+      "version": "9a9ec9fd3fc81598",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-35": {
+      "updatedAt": "2026-12-26T00:46:50.027Z",
+      "version": "3670768f9efbe740",
+      "dateSource": "asset-update"
+    },
     "danzigerbocht-39": {
       "updatedAt": "2026-12-25T11:55:20.266Z",
       "version": "9c39043f9bd89f6b",
@@ -3989,6 +4019,16 @@
     "danzigerbocht-45.lod2": {
       "updatedAt": "2026-12-25T11:55:32.494Z",
       "version": "f482db5996025671",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-53-59": {
+      "updatedAt": "2026-12-26T00:51:19.899Z",
+      "version": "b942b9f78ff6f8a3",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-1": {
+      "updatedAt": "2026-12-26T00:50:27.399Z",
+      "version": "e142a2501451786b",
       "dateSource": "asset-update"
     },
     "danzigerkade-11": {
@@ -4126,6 +4166,11 @@
       "version": "785ad5414fcfeed3",
       "dateSource": "asset-update"
     },
+    "danzigerkade-25": {
+      "updatedAt": "2026-12-26T00:46:48.431Z",
+      "version": "32081d8050a24906",
+      "dateSource": "asset-update"
+    },
     "danzigerkade-3": {
       "updatedAt": "2026-12-26T00:30:55.903Z",
       "version": "abbafcf81283c3a6",
@@ -4159,6 +4204,11 @@
     "danzigerkade-79.lod2": {
       "updatedAt": "2026-12-13T22:10:06.628Z",
       "version": "663194f2272589fc",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-8": {
+      "updatedAt": "2026-12-26T00:46:48.791Z",
+      "version": "960e48a0ddd7d709",
       "dateSource": "asset-update"
     },
     "danzigerkade-9": {
@@ -12196,6 +12246,11 @@
       "version": "d7f5e503b0e81e6f",
       "dateSource": "asset-update"
     },
+    "minervahavenweg-17-19": {
+      "updatedAt": "2026-12-26T00:46:49.579Z",
+      "version": "e577570b3a3877e4",
+      "dateSource": "asset-update"
+    },
     "moco-museum": {
       "updatedAt": "2026-12-22T20:09:52.516Z",
       "version": "35d55550419445dd",
@@ -17291,6 +17346,11 @@
       "version": "c940b1fc10d70a7b",
       "dateSource": "asset-update"
     },
+    "rigakade-12": {
+      "updatedAt": "2026-12-26T00:48:55.623Z",
+      "version": "8259102cbfd2ff2a",
+      "dateSource": "asset-update"
+    },
     "rigakade-20": {
       "updatedAt": "2026-12-25T11:55:20.518Z",
       "version": "2878146014bff302",
@@ -17314,6 +17374,16 @@
     "rigakade-28.lod2": {
       "updatedAt": "2026-12-25T23:49:57.339Z",
       "version": "42361aae5588d48c",
+      "dateSource": "asset-update"
+    },
+    "rigakade-29-37": {
+      "updatedAt": "2026-12-26T00:48:55.199Z",
+      "version": "b4beddfff8b89712",
+      "dateSource": "asset-update"
+    },
+    "rigakade-39-41": {
+      "updatedAt": "2026-12-26T00:47:59.879Z",
+      "version": "0223cb7ba0348e12",
       "dateSource": "asset-update"
     },
     "rijksakademie": {

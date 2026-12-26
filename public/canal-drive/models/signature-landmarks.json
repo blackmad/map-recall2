@@ -523724,6 +523724,1729 @@
       "triangles": 3140,
       "bytes": 44764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerkade-1": {
+      "id": "danzigerkade-1",
+      "category": "ordinary",
+      "name": "Danzigerkade 1, beige hall with dark posts",
+      "modelUrl": "./models/danzigerkade-1.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012140253"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87828621,
+          52.39597932
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.5,
+        "widthMetres": 37.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87828621,
+          52.39597932
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012140253 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00082 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 7,
+      "galleryView": {
+        "yawDeg": 60,
+        "pitchDeg": 14
+      },
+      "bagYear": 1981,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#373a39",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "ochre": "#a59b86",
+        "stone": "#b8b09e",
+        "green": "#4c6a62",
+        "brick": "#5c4c44",
+        "blue": "#3f587c"
+      },
+      "attribution": {
+        "title": "Danzigerkade 1, beige hall with dark posts",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00082/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8785236,
+              52.3960306
+            ],
+            [
+              4.8784349,
+              52.3962173
+            ],
+            [
+              4.8780671,
+              52.3961522
+            ],
+            [
+              4.8780397,
+              52.3961473
+            ],
+            [
+              4.8780895,
+              52.3960423
+            ],
+            [
+              4.878106,
+              52.3960074
+            ],
+            [
+              4.8781414,
+              52.3959329
+            ],
+            [
+              4.8781525,
+              52.3959094
+            ],
+            [
+              4.8781962,
+              52.3958173
+            ],
+            [
+              4.8781967,
+              52.3958161
+            ],
+            [
+              4.8785901,
+              52.395886
+            ],
+            [
+              4.8785908,
+              52.3958861
+            ],
+            [
+              4.8785921,
+              52.3958863
+            ],
+            [
+              4.8785236,
+              52.3960306
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -16.9434757232666,
+          0,
+          -26.53415298461914
+        ],
+        "max": [
+          20.886980056762695,
+          6.949999809265137,
+          18.214603424072266
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87828621,
+          52.39597932
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 44.748756408691406,
+        "heightMetres": 6.949999809265137,
+        "depthMetres": 37.8304557800293,
+        "depthCoverage": 1.011509512835008
+      },
+      "triangles": 2187,
+      "bytes": 41076,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerbocht-35": {
+      "id": "danzigerbocht-35",
+      "category": "ordinary",
+      "name": "Danzigerbocht 35, grey hall with blue gates",
+      "modelUrl": "./models/danzigerbocht-35.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012077261"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87528932,
+          52.39732665
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 51.1,
+        "widthMetres": 67.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87528932,
+          52.39732665
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012077261 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-28-34_00440 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 7.9,
+      "galleryView": {
+        "yawDeg": 150,
+        "pitchDeg": 14
+      },
+      "bagYear": 1992,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#8b8e90",
+        "concrete": "#9da0a0",
+        "stone": "#c3c5c4",
+        "blue": "#3d5575"
+      },
+      "attribution": {
+        "title": "Danzigerbocht 35, grey hall with blue gates",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-28-34_00440/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8749349,
+              52.3970955
+            ],
+            [
+              4.8757886,
+              52.3972422
+            ],
+            [
+              4.8756437,
+              52.3975578
+            ],
+            [
+              4.87479,
+              52.3974111
+            ],
+            [
+              4.8749349,
+              52.3970955
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -34.07288360595703,
+          0,
+          -25.71697425842285
+        ],
+        "max": [
+          33.828758239746094,
+          7.900000095367432,
+          25.766828536987305
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87528932,
+          52.39732665
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 67.90164184570312,
+        "heightMetres": 7.900000095367432,
+        "depthMetres": 51.483802795410156,
+        "depthCoverage": 0.7593481238261085
+      },
+      "triangles": 868,
+      "bytes": 21728,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerbocht-21-27": {
+      "id": "danzigerbocht-21-27",
+      "category": "ordinary",
+      "name": "Danzigerbocht 21, 23 and 27, three workshops",
+      "modelUrl": "./models/danzigerbocht-21-27.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012093255",
+        "NL.IMBAG.Pand.0363100012117369",
+        "NL.IMBAG.Pand.0363100012187100"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87681244,
+          52.39630553
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 105.8,
+        "widthMetres": 92
+      },
+      "surveyed": {
+        "anchor": [
+          4.87681244,
+          52.39630553
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012093255 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00050 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 8,
+      "galleryView": {
+        "yawDeg": 10,
+        "pitchDeg": 14
+      },
+      "bagYear": 1992,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#4f565b",
+        "stone": "#c2c1bb",
+        "concrete": "#a5a49e",
+        "brick": "#6b5a50",
+        "ochre": "#9b8266",
+        "red": "#99393a",
+        "blue": "#4c7396",
+        "green": "#67795f"
+      },
+      "attribution": {
+        "title": "Danzigerbocht 21, 23 and 27, three workshops",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00050/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.876669,
+                52.3965472
+              ],
+              [
+                4.8764994,
+                52.3961983
+              ],
+              [
+                4.8765215,
+                52.3961943
+              ],
+              [
+                4.8767108,
+                52.3961599
+              ],
+              [
+                4.8767851,
+                52.3963133
+              ],
+              [
+                4.8768557,
+                52.3963004
+              ],
+              [
+                4.8768594,
+                52.3963082
+              ],
+              [
+                4.8768874,
+                52.3963031
+              ],
+              [
+                4.8768837,
+                52.3962953
+              ],
+              [
+                4.8768896,
+                52.3962943
+              ],
+              [
+                4.8768934,
+                52.396302
+              ],
+              [
+                4.876936,
+                52.3962942
+              ],
+              [
+                4.8769322,
+                52.3962865
+              ],
+              [
+                4.8769411,
+                52.3962849
+              ],
+              [
+                4.8769222,
+                52.396501
+              ],
+              [
+                4.876669,
+                52.3965472
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8766291,
+                52.3965557
+              ],
+              [
+                4.8766311,
+                52.3965596
+              ],
+              [
+                4.8765719,
+                52.3966841
+              ],
+              [
+                4.8763086,
+                52.3966375
+              ],
+              [
+                4.8763083,
+                52.396637
+              ],
+              [
+                4.8762368,
+                52.396492
+              ],
+              [
+                4.8760533,
+                52.3965259
+              ],
+              [
+                4.8760515,
+                52.3965222
+              ],
+              [
+                4.8759953,
+                52.3965326
+              ],
+              [
+                4.875885,
+                52.3964729
+              ],
+              [
+                4.8759339,
+                52.3964392
+              ],
+              [
+                4.8760046,
+                52.3964262
+              ],
+              [
+                4.8760029,
+                52.3964226
+              ],
+              [
+                4.8761717,
+                52.3963917
+              ],
+              [
+                4.8761862,
+                52.3963893
+              ],
+              [
+                4.8761412,
+                52.396298
+              ],
+              [
+                4.8764384,
+                52.3962435
+              ],
+              [
+                4.8764511,
+                52.3962411
+              ],
+              [
+                4.8764722,
+                52.3962372
+              ],
+              [
+                4.8766291,
+                52.3965557
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8760499,
+                52.3971082
+              ],
+              [
+                4.8755804,
+                52.3970264
+              ],
+              [
+                4.8758795,
+                52.3967377
+              ],
+              [
+                4.8759029,
+                52.396714
+              ],
+              [
+                4.8758814,
+                52.396706
+              ],
+              [
+                4.8759235,
+                52.3966633
+              ],
+              [
+                4.8759481,
+                52.3966384
+              ],
+              [
+                4.8760071,
+                52.3966533
+              ],
+              [
+                4.8762422,
+                52.396693
+              ],
+              [
+                4.8760499,
+                52.3971082
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -83.78179168701172,
+          0,
+          -89.4488296508789
+        ],
+        "max": [
+          8.765708923339844,
+          7.949999809265137,
+          16.266868591308594
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87681244,
+          52.39630553
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 105.7156982421875,
+        "heightMetres": 7.949999809265137,
+        "depthMetres": 92.54750061035156,
+        "depthCoverage": 1.0059510935907778
+      },
+      "triangles": 3232,
+      "bytes": 56816,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "archangelkade-9-21": {
+      "id": "archangelkade-9-21",
+      "category": "ordinary",
+      "name": "Archangelkade 9 to 21, warehouse row, south end",
+      "modelUrl": "./models/archangelkade-9-21.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012068941",
+        "NL.IMBAG.Pand.0363100012140981"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87053885,
+          52.39724332
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 113.6,
+        "widthMetres": 78.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87053885,
+          52.39724332
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012068941 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_00480 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9.5,
+      "galleryView": {
+        "yawDeg": 50,
+        "pitchDeg": 14
+      },
+      "bagYear": 1976,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#4d5256",
+        "concrete": "#a7a59e",
+        "stone": "#bcbbb4",
+        "brick": "#4b4341",
+        "blue": "#474f86"
+      },
+      "attribution": {
+        "title": "Archangelkade 9 to 21, warehouse row, south end",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_00480/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8704409,
+                52.3970591
+              ],
+              [
+                4.8704295,
+                52.3970537
+              ],
+              [
+                4.8704744,
+                52.3970185
+              ],
+              [
+                4.8706545,
+                52.3968757
+              ],
+              [
+                4.8712385,
+                52.3971526
+              ],
+              [
+                4.8712318,
+                52.397158
+              ],
+              [
+                4.8710155,
+                52.3973288
+              ],
+              [
+                4.871109,
+                52.3973731
+              ],
+              [
+                4.8711316,
+                52.3973839
+              ],
+              [
+                4.8710781,
+                52.3974261
+              ],
+              [
+                4.8708619,
+                52.397597
+              ],
+              [
+                4.8708594,
+                52.397599
+              ],
+              [
+                4.8703932,
+                52.3973768
+              ],
+              [
+                4.8703793,
+                52.3973878
+              ],
+              [
+                4.8703323,
+                52.3973653
+              ],
+              [
+                4.8703343,
+                52.3973637
+              ],
+              [
+                4.8703356,
+                52.3973643
+              ],
+              [
+                4.8703468,
+                52.3973555
+              ],
+              [
+                4.8703179,
+                52.3973417
+              ],
+              [
+                4.8703086,
+                52.3973489
+              ],
+              [
+                4.8703093,
+                52.3973492
+              ],
+              [
+                4.8703073,
+                52.3973508
+              ],
+              [
+                4.8703035,
+                52.397349
+              ],
+              [
+                4.8703146,
+                52.3973403
+              ],
+              [
+                4.8702875,
+                52.3973272
+              ],
+              [
+                4.8702761,
+                52.3973218
+              ],
+              [
+                4.8703212,
+                52.3972867
+              ],
+              [
+                4.8703457,
+                52.3972678
+              ],
+              [
+                4.8705327,
+                52.3971196
+              ],
+              [
+                4.8704857,
+                52.3970971
+              ],
+              [
+                4.8704877,
+                52.3970956
+              ],
+              [
+                4.870489,
+                52.3970962
+              ],
+              [
+                4.8705002,
+                52.3970874
+              ],
+              [
+                4.8704713,
+                52.3970736
+              ],
+              [
+                4.870462,
+                52.3970808
+              ],
+              [
+                4.8704627,
+                52.3970811
+              ],
+              [
+                4.8704607,
+                52.3970827
+              ],
+              [
+                4.8704569,
+                52.3970808
+              ],
+              [
+                4.870468,
+                52.3970721
+              ],
+              [
+                4.8704409,
+                52.3970591
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8713856,
+                52.39689
+              ],
+              [
+                4.8711692,
+                52.3970606
+              ],
+              [
+                4.8712626,
+                52.3971049
+              ],
+              [
+                4.8712853,
+                52.3971157
+              ],
+              [
+                4.8712385,
+                52.3971526
+              ],
+              [
+                4.8706545,
+                52.3968757
+              ],
+              [
+                4.8708559,
+                52.3967159
+              ],
+              [
+                4.8709699,
+                52.3966262
+              ],
+              [
+                4.8709711,
+                52.3966268
+              ],
+              [
+                4.8709935,
+                52.3966092
+              ],
+              [
+                4.8710043,
+                52.3966144
+              ],
+              [
+                4.8710491,
+                52.3965791
+              ],
+              [
+                4.8710766,
+                52.3965919
+              ],
+              [
+                4.87109,
+                52.3965813
+              ],
+              [
+                4.8711244,
+                52.3965979
+              ],
+              [
+                4.8711114,
+                52.3966083
+              ],
+              [
+                4.8713457,
+                52.396718
+              ],
+              [
+                4.8713907,
+                52.3967394
+              ],
+              [
+                4.8713231,
+                52.3967927
+              ],
+              [
+                4.8714165,
+                52.396837
+              ],
+              [
+                4.8714391,
+                52.3968477
+              ],
+              [
+                4.8713856,
+                52.39689
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -18.052099227905273,
+          0,
+          -39.62961959838867
+        ],
+        "max": [
+          61.21772003173828,
+          9.510000228881836,
+          73.9826889038086
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87053885,
+          52.39724332
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 113.61230850219727,
+        "heightMetres": 9.510000228881836,
+        "depthMetres": 79.26981925964355,
+        "depthCoverage": 1.0059621733457305
+      },
+      "triangles": 5673,
+      "bytes": 87964,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "rigakade-12": {
+      "id": "rigakade-12",
+      "category": "ordinary",
+      "name": "Rigakade 12-16, five-sided hall",
+      "modelUrl": "./models/rigakade-12.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012080324"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87432607,
+          52.39556965
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 35.7,
+        "widthMetres": 28.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87432607,
+          52.39556965
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012080324 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00219 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 7.5,
+      "galleryView": {
+        "yawDeg": 40,
+        "pitchDeg": 14
+      },
+      "bagYear": 1991,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "blue": "#77848c",
+        "concrete": "#8f979a",
+        "brick": "#5f4f47",
+        "stone": "#c3c4c0"
+      },
+      "attribution": {
+        "title": "Rigakade 12-16, five-sided hall",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00219/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8740805,
+              52.3955478
+            ],
+            [
+              4.8743265,
+              52.3953813
+            ],
+            [
+              4.8743833,
+              52.3954128
+            ],
+            [
+              4.8743861,
+              52.3954143
+            ],
+            [
+              4.8745056,
+              52.3955613
+            ],
+            [
+              4.8745034,
+              52.3955628
+            ],
+            [
+              4.8743261,
+              52.3956829
+            ],
+            [
+              4.8742982,
+              52.3957019
+            ],
+            [
+              4.8742483,
+              52.3956743
+            ],
+            [
+              4.8742529,
+              52.3956712
+            ],
+            [
+              4.8742761,
+              52.3956554
+            ],
+            [
+              4.8740805,
+              52.3955478
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -16.774221420288086,
+          0,
+          -14.8298921585083
+        ],
+        "max": [
+          12.257885932922363,
+          7.550000190734863,
+          20.982290267944336
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87432607,
+          52.39556965
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 35.81218242645264,
+        "heightMetres": 7.550000190734863,
+        "depthMetres": 29.03210735321045,
+        "depthCoverage": 1.0045711886924031
+      },
+      "triangles": 2183,
+      "bytes": 40028,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "archangelkade-23-31": {
+      "id": "archangelkade-23-31",
+      "category": "ordinary",
+      "name": "Archangelkade 23 to 31, warehouse row",
+      "modelUrl": "./models/archangelkade-23-31.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012112391",
+        "NL.IMBAG.Pand.0363100012102122",
+        "NL.IMBAG.Pand.0363100012077383",
+        "NL.IMBAG.Pand.0363100012094094",
+        "NL.IMBAG.Pand.0363100012116434"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86990144,
+          52.3986573
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 174.1,
+        "widthMetres": 99.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.86990144,
+          52.3986573
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012112391 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_00500 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9.5,
+      "galleryView": {
+        "yawDeg": 140,
+        "pitchDeg": 14
+      },
+      "bagYear": 1975,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#4b4c4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#4d5256",
+        "concrete": "#a7a59e",
+        "stone": "#bcbbb4",
+        "brick": "#4b4341",
+        "blue": "#47698a"
+      },
+      "attribution": {
+        "title": "Archangelkade 23 to 31, warehouse row",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_00500/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8703397,
+                52.398714
+              ],
+              [
+                4.8703632,
+                52.3987251
+              ],
+              [
+                4.87009,
+                52.3989407
+              ],
+              [
+                4.8695037,
+                52.3986632
+              ],
+              [
+                4.8695065,
+                52.3986609
+              ],
+              [
+                4.8695072,
+                52.3986614
+              ],
+              [
+                4.8695714,
+                52.3986114
+              ],
+              [
+                4.8697646,
+                52.3984609
+              ],
+              [
+                4.8697781,
+                52.3984503
+              ],
+              [
+                4.8702442,
+                52.3986724
+              ],
+              [
+                4.8702472,
+                52.39867
+              ],
+              [
+                4.8703397,
+                52.398714
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8704945,
+                52.398446
+              ],
+              [
+                4.8705171,
+                52.3984567
+              ],
+              [
+                4.8704636,
+                52.398499
+              ],
+              [
+                4.8702472,
+                52.39867
+              ],
+              [
+                4.8702442,
+                52.3986724
+              ],
+              [
+                4.8697781,
+                52.3984503
+              ],
+              [
+                4.8697646,
+                52.3984609
+              ],
+              [
+                4.8696872,
+                52.3984237
+              ],
+              [
+                4.8696487,
+                52.3984053
+              ],
+              [
+                4.8696617,
+                52.3983949
+              ],
+              [
+                4.8697322,
+                52.3983393
+              ],
+              [
+                4.869918,
+                52.3981926
+              ],
+              [
+                4.8699315,
+                52.398182
+              ],
+              [
+                4.8703978,
+                52.3984042
+              ],
+              [
+                4.870401,
+                52.3984017
+              ],
+              [
+                4.8704945,
+                52.398446
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8706477,
+                52.3981777
+              ],
+              [
+                4.8706704,
+                52.3981885
+              ],
+              [
+                4.8706169,
+                52.3982308
+              ],
+              [
+                4.870401,
+                52.3984017
+              ],
+              [
+                4.8703978,
+                52.3984042
+              ],
+              [
+                4.8699315,
+                52.398182
+              ],
+              [
+                4.869918,
+                52.3981926
+              ],
+              [
+                4.8698399,
+                52.3981557
+              ],
+              [
+                4.8698002,
+                52.398137
+              ],
+              [
+                4.8698864,
+                52.398071
+              ],
+              [
+                4.8700718,
+                52.3979245
+              ],
+              [
+                4.8700855,
+                52.3979137
+              ],
+              [
+                4.8705513,
+                52.3981357
+              ],
+              [
+                4.8705543,
+                52.3981334
+              ],
+              [
+                4.8706477,
+                52.3981777
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8699799,
+                52.3978638
+              ],
+              [
+                4.8699684,
+                52.3978582
+              ],
+              [
+                4.8700135,
+                52.3978232
+              ],
+              [
+                4.8700394,
+                52.3978035
+              ],
+              [
+                4.8702256,
+                52.3976561
+              ],
+              [
+                4.8702395,
+                52.3976452
+              ],
+              [
+                4.8707052,
+                52.3978672
+              ],
+              [
+                4.8707078,
+                52.3978651
+              ],
+              [
+                4.8708013,
+                52.3979095
+              ],
+              [
+                4.8708239,
+                52.3979202
+              ],
+              [
+                4.8707704,
+                52.3979625
+              ],
+              [
+                4.8705543,
+                52.3981334
+              ],
+              [
+                4.8705513,
+                52.3981357
+              ],
+              [
+                4.8700855,
+                52.3979137
+              ],
+              [
+                4.8700718,
+                52.3979245
+              ],
+              [
+                4.8700248,
+                52.397902
+              ],
+              [
+                4.8700268,
+                52.3979004
+              ],
+              [
+                4.8700281,
+                52.397901
+              ],
+              [
+                4.8700393,
+                52.3978922
+              ],
+              [
+                4.8700104,
+                52.3978784
+              ],
+              [
+                4.8700011,
+                52.3978856
+              ],
+              [
+                4.8700018,
+                52.397886
+              ],
+              [
+                4.8699998,
+                52.3978875
+              ],
+              [
+                4.869996,
+                52.3978857
+              ],
+              [
+                4.8700072,
+                52.397877
+              ],
+              [
+                4.8699799,
+                52.3978638
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8701338,
+                52.3975956
+              ],
+              [
+                4.8701226,
+                52.3975902
+              ],
+              [
+                4.8701678,
+                52.397555
+              ],
+              [
+                4.8701921,
+                52.397536
+              ],
+              [
+                4.8703793,
+                52.3973878
+              ],
+              [
+                4.8703932,
+                52.3973768
+              ],
+              [
+                4.8708594,
+                52.397599
+              ],
+              [
+                4.8708619,
+                52.397597
+              ],
+              [
+                4.8709554,
+                52.3976414
+              ],
+              [
+                4.870978,
+                52.3976521
+              ],
+              [
+                4.8709244,
+                52.3976944
+              ],
+              [
+                4.8707078,
+                52.3978651
+              ],
+              [
+                4.8707052,
+                52.3978672
+              ],
+              [
+                4.8702395,
+                52.3976452
+              ],
+              [
+                4.8702256,
+                52.3976561
+              ],
+              [
+                4.8701786,
+                52.3976336
+              ],
+              [
+                4.8701806,
+                52.3976321
+              ],
+              [
+                4.8701819,
+                52.3976327
+              ],
+              [
+                4.8701931,
+                52.3976239
+              ],
+              [
+                4.8701642,
+                52.39761
+              ],
+              [
+                4.870155,
+                52.3976173
+              ],
+              [
+                4.8701556,
+                52.3976176
+              ],
+              [
+                4.8701536,
+                52.3976192
+              ],
+              [
+                4.8701498,
+                52.3976173
+              ],
+              [
+                4.870161,
+                52.3976086
+              ],
+              [
+                4.8701338,
+                52.3975956
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -27.103490829467773,
+          0,
+          -31.638565063476562
+        ],
+        "max": [
+          73.117431640625,
+          9.5600004196167,
+          142.4736785888672
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86990144,
+          52.3986573
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 174.11224365234375,
+        "heightMetres": 9.5600004196167,
+        "depthMetres": 100.22092247009277,
+        "depthCoverage": 1.0072454519607315
+      },
+      "triangles": 6849,
+      "bytes": 99820,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerbocht-15-17": {
+      "id": "danzigerbocht-15-17",
+      "category": "ordinary",
+      "name": "Danzigerbocht 15 and 17, gabled halls",
+      "modelUrl": "./models/danzigerbocht-15-17.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012116573",
+        "NL.IMBAG.Pand.0363100012143489"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87752073,
+          52.3963344
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 49,
+        "widthMetres": 54.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87752073,
+          52.3963344
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012116573 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00067 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9.7,
+      "galleryView": {
+        "yawDeg": 350,
+        "pitchDeg": 14
+      },
+      "bagYear": 1992,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#566b76",
+        "dark": "#35383b",
+        "slate": "#55595c",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#494c4d",
+        "concrete": "#b1aca0",
+        "stone": "#c4c0b5",
+        "gold": "#b3953f"
+      },
+      "attribution": {
+        "title": "Danzigerbocht 15 and 17, gabled halls",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00067/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8776961,
+                52.3964471
+              ],
+              [
+                4.877689,
+                52.3964873
+              ],
+              [
+                4.8776843,
+                52.3965141
+              ],
+              [
+                4.8772585,
+                52.396486
+              ],
+              [
+                4.8772511,
+                52.3965009
+              ],
+              [
+                4.8772158,
+                52.3965144
+              ],
+              [
+                4.8772255,
+                52.396459
+              ],
+              [
+                4.8772642,
+                52.3964615
+              ],
+              [
+                4.8773282,
+                52.3960969
+              ],
+              [
+                4.8775402,
+                52.3961108
+              ],
+              [
+                4.8777021,
+                52.3961215
+              ],
+              [
+                4.877753,
+                52.3961248
+              ],
+              [
+                4.8777529,
+                52.3961255
+              ],
+              [
+                4.8777528,
+                52.3961261
+              ],
+              [
+                4.8776974,
+                52.3964402
+              ],
+              [
+                4.8776961,
+                52.3964471
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8769469,
+                52.3962308
+              ],
+              [
+                4.8769747,
+                52.3960727
+              ],
+              [
+                4.8770367,
+                52.3960768
+              ],
+              [
+                4.8772717,
+                52.3960924
+              ],
+              [
+                4.8772439,
+                52.3962502
+              ],
+              [
+                4.8769469,
+                52.3962308
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -39.046112060546875,
+          0,
+          -20.008922576904297
+        ],
+        "max": [
+          15.783227920532227,
+          9.600000381469727,
+          29.16164779663086
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87752073,
+          52.3963344
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 54.8293399810791,
+        "heightMetres": 9.600000381469727,
+        "depthMetres": 49.170570373535156,
+        "depthCoverage": 0.8972731819988168
+      },
+      "triangles": 2456,
+      "bytes": 43452,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

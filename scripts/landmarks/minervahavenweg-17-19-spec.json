@@ -1,0 +1,40 @@
+{
+ "id": "minervahavenweg-17-19",
+ "name": "Minervahavenweg 17 and 19, blue-grey and yellow sheds",
+ "heightMetres": 6.8,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012109655 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-28-34_00830 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012109655 workshop; 0363100012085106 workshop (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#566b76",
+  "dark": "#35383b",
+  "slate": "#4b4c4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "greyBrick": "#50565c",
+  "concrete": "#a3a29c",
+  "stone": "#bdbdb7",
+  "blue": "#78868f",
+  "gold": "#a88a36",
+  "ochre": "#94782f",
+  "red": "#8a3434"
+ },
+ "attribution": {
+  "title": "Minervahavenweg 17 and 19, blue-grey and yellow sheds",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-28-34_00830/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  164
+ ]
+}
