@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Shop doors that hung over the pavement (2026-12-26)
+
+- **Fault** (ride note 08727ce5, "Is there something weird about the door? Is it floating?"): the floor of a shop's room stands up to 0.16 m over the pavement behind the window's riser and runs on through the
+  porch to the wall. The doorstep and the door's foot stood at 0.02 m, so that floor showed as a loose strip before the foot of the door, with a dark gap under it. Every shop with a room, a recessed door and a riser of
+  more than about 0.1 m had it.
+- **Fix:** one height for both, `kitStep` (roomKit/shopSlot.ts). The doorstep, the door leaf and the aisle seen through the door stand on it, and the step's face goes down to the pavement. Automatic doors get a step too
+  where the floor is raised.
+
 ## No guessed white blocks beside windows (2026-12-26)
 
 - **David (note 9007ec63):** "The white brick detail on the sides of those windows still looks off to me", Keizersgracht near the Herenstraat. The bay presets with `paleAccents` painted alternating pale blocks up

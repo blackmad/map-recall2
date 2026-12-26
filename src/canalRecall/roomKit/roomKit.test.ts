@@ -8,7 +8,7 @@ import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
 import { BAY_MERGE_GAP_M, HALL_DEPTH_M, KIT_DEPTH_M, collectSlots, recordSlot, roomDepthOf, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
-import { shopCellFillTris } from '../retailFront.js';
+import { retailFrontTris, shopCellFillTris } from '../retailFront.js';
 
 const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
 const slot = (o: Partial<RoomSlot> = {}): RoomSlot => ({ id: 'a', key: 'x', trade: 'shoes', seed: 'a', e: { x0: 10, y0: 5, ux: 1, uy: 0, nx: 0, ny: -1 }, c0: 0, c1: 2, r0: 0, r1: 2, z0: 0, z1: 2.6, depth: 4, sill: 0.4, ...o });
@@ -127,4 +127,22 @@ test('a supermarket is one deep hall with its way in open (David 2026-12-25)', (
   // Windows round the corner: the hall stops before the room behind them.
   const side = ah({ e: { x0: 10, y0: 9, ux: 0, uy: 1, nx: -1, ny: 0 }, c0: 0, c1: 3, r0: 0, r1: 3, depth: KIT_DEPTH_M }), [hall] = roomsOfSlots([door, glass, side]);
   assert.ok(hall.D >= KIT_DEPTH_M && hall.D <= 4.5, String(hall.D));
+});
+
+test('a shop door stands on a doorstep as high as the floor of the room behind it (ride note 08727ce5)', () => {
+  const g = globalThis as { __canalRecallRoomKit?: boolean; __canalRecallShop3dInteriors?: boolean }, e = slot().e;
+  const draw = (rooms?: number[]) => collectSlots(() => retailFrontTris({ template: 'shoes', seed: 'p', word: 'SHOES', ...(rooms ? { rooms } : {}), roomTier: 'walls', roomDepthM: () => 4.5, door: { a0: 2.4, a1: 3.4, depthM: 0.5 } } as never, e, 0.3, 6.3, 0, 3.6));
+  try {
+    g.__canalRecallRoomKit = true; g.__canalRecallShop3dInteriors = true;
+    const { value: tris, slots } = draw([0, 1]);
+    const windows = slots.filter(s => !s.door), doors = slots.filter(s => s.door);
+    assert.ok(windows.length > 0, 'the windows have rooms'); assert.equal(doors.length, 1);
+    const floor = Math.max(...windows.map(s => s.z0));
+    assert.ok(floor > 0.1, `the room stands a hand over the pavement (${floor})`);
+    // Nothing of the floor shows before the leaf's foot: the step's top covers it, by no more than a threshold.
+    assert.ok(doors[0].z0 >= floor && doors[0].z0 <= floor + 0.03, `step ${doors[0].z0}, floor ${floor}`);
+    // ...and the step's face goes down to the pavement across the doorway.
+    const face = tris.filter(t => t.hex === '#77736b').flatMap(t => t.p.map(q => q[2]));
+    assert.ok(face.length > 0); assert.equal(Math.min(...face), 0); assert.ok(Math.abs(Math.max(...face) - doors[0].z0) < 1e-6);
+  } finally { delete g.__canalRecallRoomKit; delete g.__canalRecallShop3dInteriors; }
 });

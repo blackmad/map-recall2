@@ -43,7 +43,7 @@ import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn, type ChainFro
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 import { glassNameFor } from './glassName.js';
-import { kitDoor, kitFront, kitSlot } from './roomKit/shopSlot.js';
+import { kitDoor, kitFront, kitSlot, kitStep } from './roomKit/shopSlot.js';
 import type { BayGlass } from './retailBays/types.js';
 import { drawMainSign, SIGN_BAY, underSign, type SignBayIn, type SignContent } from './retailBays/signBay.js';
 
@@ -1643,6 +1643,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
+  // The foot of the glass, on the riser.
+  const zr = input.glass?.riserM !== undefined ? floor + input.glass.riserM : input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const door = retailDoor(input, s0, s1), sliding = !!door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding' && door.a1 - door.a0 >= (input.door ? SLIDING_MIN_M : 0);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
@@ -1652,21 +1654,23 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const r0 = d0 + 0.012, r1 = d1 - 0.012; // clear of the walls of the room that runs on behind the porch
     b.face([b.P(r0, -d, base), b.P(r0, 0, base), b.P(r0, 0, head), b.P(r0, -d, head)], b.N(1, 0, 0), rev, false, 0.58);
     b.face([b.P(r1, -d, base), b.P(r1, 0, base), b.P(r1, 0, head), b.P(r1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
+    // The room's floor runs out through the porch to the wall, a hand over the pavement (kitStep). The doorstep stands as high
+    // and covers it; at the pavement's height that floor hung before the leaf's foot, over a gap (ride note 08727ce5).
+    const step = base + 0.02 + (kitFront(input) && input.rooms?.length && shop3dInteriorsOn() ? kitStep(floor, zr) : 0);
+    const open = kitDoor(input, b.e, d0, d1, step, head, d);
     // The porch's sides as the lit room beside it sees them.
-    const open = kitDoor(input, b.e, d0, d1, base + 0.02, head, d);
     if (open && d > 0.2) for (const [a, n] of [[d0, -1], [d1, 1]] as const) b.face([b.P(a, -d, base), b.P(a, -0.02, base), b.P(a, -0.02, head), b.P(a, -d, head)], b.N(n, 0, 0), rev, false, 0.8);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
-    if (!sliding) b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
+    if (!sliding || step > base + 0.03) b.face([b.P(d0, -d, step), b.P(d1, -d, step), b.P(d1, 0, step), b.P(d0, 0, step)], [0, 0, 1], '#4a4540', false, 0.72);
     // The step's own face: its foot goes down to the pavement with the walls' (drapeRange), so no door hangs over a gap
     // where the shop's floor is higher than the street (Amsterdam Today, Damrak 88: 0.5 m).
-    b.panel(d0, d1, 0, base, base + 0.02, '#77736b');
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, open, kitFront(input) ? DAY_GLASS : undefined, sliding);
+    b.panel(d0, d1, 0, base, step, '#77736b');
+    doorUnit(b, d0, d1, -d, step, head, frame, open, kitFront(input) ? DAY_GLASS : undefined, sliding);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
   }
   // The glass either side of the door: riser, sill, glass to the transom bar, mullions, the transom lights above.
-  const zr = input.glass?.riserM !== undefined ? floor + input.glass.riserM : input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
   // With the kit's lit rooms under them the transom lights are day glass: the street's pale sky in them, not a dark shop.
   const lightHex = input.glass?.lights ?? (kitFront(input) ? DAY_GLASS : glassTone('#424a50', 0.65));
