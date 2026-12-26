@@ -11222,13 +11222,13 @@
       "dateSource": "asset-update"
     },
     "kuipers-zaanhof-zaanstraat-noord.lod1": {
-      "updatedAt": "2026-12-26T12:24:27.372Z",
-      "version": "291f700d62a7818c",
+      "updatedAt": "2026-12-26T12:33:23.351Z",
+      "version": "71de2d3cc114f9ea",
       "dateSource": "asset-update"
     },
     "kuipers-zaanhof-zaanstraat-noord.lod2": {
-      "updatedAt": "2026-12-26T12:24:41.609Z",
-      "version": "da60f0972af1c20a",
+      "updatedAt": "2026-12-26T12:33:23.917Z",
+      "version": "665fbf7900c8b222",
       "dateSource": "asset-update"
     },
     "kuipers-zaanhof-zaanstraat-zuid": {
@@ -22502,18 +22502,18 @@
       "dateSource": "asset-update"
     },
     "w139": {
-      "updatedAt": "2026-12-23T07:10:01.776Z",
-      "version": "6a7d22cdd36e852c",
+      "updatedAt": "2026-12-26T15:12:51.480Z",
+      "version": "24276f3945bab78e",
       "dateSource": "asset-update"
     },
     "w139.lod1": {
-      "updatedAt": "2026-12-25T02:51:26.272Z",
-      "version": "4310ae74cc6ae322",
+      "updatedAt": "2026-12-26T15:11:16.929Z",
+      "version": "9aca4bd446599526",
       "dateSource": "asset-update"
     },
     "w139.lod2": {
-      "updatedAt": "2026-12-25T02:51:26.272Z",
-      "version": "3b5a4c3dfc4c757e",
+      "updatedAt": "2026-12-26T15:11:17.381Z",
+      "version": "31770d179509b730",
       "dateSource": "asset-update"
     },
     "waag": {

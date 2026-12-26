@@ -17612,22 +17612,22 @@
         "depthMetres": 47.26914596557617,
         "depthCoverage": 0.7367754210517106
       },
-      "triangles": 5532,
-      "bytes": 81240,
+      "triangles": 5774,
+      "bytes": 84444,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "6a7d22cdd36e852c",
+        "sourceHash": "24276f3945bab78e",
         "buildVersion": 2,
-        "bytes": 33552,
-        "triangles": 1200,
-        "lod1SourceHash": "201ee36917b1b8dd"
+        "bytes": 35536,
+        "triangles": 1231,
+        "lod1SourceHash": "66f6c6afdffae471"
       },
       "lod2": {
-        "sourceHash": "6a7d22cdd36e852c",
+        "sourceHash": "24276f3945bab78e",
         "buildVersion": 6,
-        "bytes": 9892,
-        "triangles": 324,
-        "lod1SourceHash": "201ee36917b1b8dd"
+        "bytes": 10528,
+        "triangles": 340,
+        "lod1SourceHash": "66f6c6afdffae471"
       }
     },
     "conservatorium": {

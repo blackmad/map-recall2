@@ -2393,17 +2393,17 @@
   }
  },
  "w139": {
-  "sourceHash": "6a7d22cdd36e852c",
+  "sourceHash": "24276f3945bab78e",
   "buildVersion": 2,
-  "bytes": 33552,
-  "triangles": 1200,
-  "lod1SourceHash": "201ee36917b1b8dd",
+  "bytes": 35536,
+  "triangles": 1231,
+  "lod1SourceHash": "66f6c6afdffae471",
   "lod2": {
-   "sourceHash": "6a7d22cdd36e852c",
+   "sourceHash": "24276f3945bab78e",
    "buildVersion": 6,
-   "bytes": 9892,
-   "triangles": 324,
-   "lod1SourceHash": "201ee36917b1b8dd"
+   "bytes": 10528,
+   "triangles": 340,
+   "lod1SourceHash": "66f6c6afdffae471"
   }
  },
  "conservatorium": {
