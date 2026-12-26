@@ -6,6 +6,9 @@
   https://opengameart.org/content/stylized-nature-megakit
 - `fronts.webp`, the leaves of hedges and geraniums and the flower heads: cut from the pictures of two models of Poly Haven, CC0 1.0,
   https://polyhaven.com/a/periwinkle_plant and https://polyhaven.com/a/potted_plant_01 (`scripts/free-plants/photo-leaves.py`)
+- `fronts.webp`, the leaves, grass and flower spikes of beds, pots and plants on walls: cut from the pictures of five models of Poly Haven, CC0 1.0,
+  https://polyhaven.com/a/shrub_01, https://polyhaven.com/a/shrub_03, https://polyhaven.com/a/shrub_04, https://polyhaven.com/a/grass_medium_02 and
+  https://polyhaven.com/a/periwinkle_plant (`scripts/free-plants/bed-leaves.py`)
 
 EZ-Tree's licence:
 

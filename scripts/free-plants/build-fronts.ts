@@ -279,7 +279,7 @@ class Bed {
 /** Leaves in the sun as on the street photos: lighter and greyer than a plant's own green alone comes out under the game's light. */
 const SUNLIT: V3 = [1.36, 1.3, 1.65];
 /** The same for ground cover, seen from above in full light: greyer still, as measured on photos of seven beds. */
-const COVER: V3 = [1.72, 1.6, 1.8];
+const COVER: V3 = [2.35, 2.15, 2.45];
 /** Climbers and shrubs against a wall: deep, middle, light. */
 const WALL_GREENS = ['#5f8745', '#71964c', '#86a355'] as const;
 /** `k`: how many cards go: all near, few and large far off. */
@@ -355,7 +355,7 @@ for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
     // How high the plant is for its width: species.ts and PLANT_SPEC have leaves at a third, flowers and shrubs at about half.
     const flat = id === 'leafy' ? 0.33 : id === 'bloom' || id === 'spike' ? 0.45 : 0.6;
     b.core([0, 0, 0.3 * top], [0.4, 0.4, 0.4 * top], id === 'spike' ? '#8ea67c' : '#86a95a', 0.6, sides, kinds[0]);
-    if (big) b.cover(kinds, far ? 22 : 92, far ? 0.18 : 0.1, flat, far ? 7 : 26, 0, id === 'bush1' ? (COVER.map(v => v * 0.72) as V3) : COVER);
+    if (big) b.cover(kinds, far ? 22 : 92, far ? 0.18 : 0.1, flat, far ? 7 : 26, 0, id === 'bush1' ? (COVER.map(v => v * 0.8) as V3) : COVER);
     else b.cover(kinds, far ? 14 : 40, far ? 0.2 : 0.135, flat * top, far ? 7 : 20, flowers ? 1 : 0, flowers ? leaf : COVER, top);
     if (id === 'spike') b.spikes(far ? 16 : 46, far ? 0.036 : 0.02);
     if (id === 'bloom') b.heads(far ? 9 : 22, far ? 0.06 : 0.042, top);

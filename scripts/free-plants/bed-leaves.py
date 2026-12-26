@@ -6,7 +6,7 @@ says where each lies, build-fronts.ts reads it).
 
 Needs numpy, scipy and Pillow. The folder holds the 1k pictures of CC0 models of Poly Haven, listed by
 https://api.polyhaven.com/files/<model> and each saved as <model>__<picture>.img: Diffuse and Alpha of shrub_01, shrub_03,
-shrub_04, searsia_lucida and grass_medium_02, and Diffuse and opacity of periwinkle_plant. Single leaves, blades and flowers
+shrub_04 and grass_medium_02, and Diffuse and opacity of periwinkle_plant. Single leaves, blades and flowers
 are cut out and laid together again as shoots and tufts. They are made nearly grey, so a plant's own colour tints them.
 """
 import argparse, math, os, random
@@ -59,7 +59,7 @@ def put(c, i, x, y, size, turn, narrow=1.0, foot=False):
     if j.width and j.height and left < c.width and top < c.height: c.alpha_composite(j, (left, top))
 
 
-s1, s3, s4, se, gr, pw = sheet_of('shrub_01'), sheet_of('shrub_03'), sheet_of('shrub_04'), sheet_of('searsia_lucida'), sheet_of('grass_medium_02'), sheet_of('periwinkle_plant', 'opacity')
+s1, s3, s4, gr, pw = sheet_of('shrub_01'), sheet_of('shrub_03'), sheet_of('shrub_04'), sheet_of('grass_medium_02'), sheet_of('periwinkle_plant', 'opacity')
 FINE = [pale(cut(s4, b, t), 150, 0.35, 1.15) for b, t in (((108, 250, 146, 368), 0), ((236, 150, 282, 235), 0), ((232, 268, 262, 352), 0), ((52, 36, 92, 130), -20), ((212, 26, 246, 126), 5), ((150, 276, 194, 372), 5))]
 WIDE = [pale(cut(pw, b, t), 150, 0.3, 0.85) for b, t in (((140, 315, 262, 392), 59), ((252, 312, 354, 392), 56), ((82, 40, 150, 78), 80), ((226, 262, 292, 308), 80))]
 TOOTH = [pale(cut(s1, b, t), 150, 0.3, 1.2) for b, t in (((82, 160, 190, 312), 0), ((282, 152, 372, 290), -10), ((176, 4, 276, 146), 0))] + [pale(cut(s3, b, t), 150, 0.3, 1.2) for b, t in (((12, 122, 126, 248), 0), ((184, 150, 238, 232), 0), ((126, 46, 206, 142), 0))]
