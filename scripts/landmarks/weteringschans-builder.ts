@@ -57,7 +57,7 @@ export function buildWeteringschans131Row(_w: number, _d: number, b: BuildingToo
     {S: S3([4.2, 8.1, 11.5], [6.5, 10.35, 13.05]), e: 15.7, heads: ['arch', 'flat', 'flat'], bays: [1.3, 3.25, 5.2].map(t => ({t, w: 1.12})), lucarnes: [{t: 3.35, w: 1.35}], pipe: 6.5, more: all(cornice(15.7, 1.95, 0.5), moulds([1.3, 3.25, 5.2], 1.12, 6.5), whiteBalcony(3.25, 1.75, 7.9), p => { for (const t of [1.3, 3.25, 5.2]) p.box(t - 0.68, t + 0.68, 3.35, 4.15, 0, 0.25, TRIM); }), foot: 3.3, g: {shops: [shop(2.8, 5.85, WOOD, 0.4, 2.7, 0.1)], doors: doors(0.65, 1, WOOD, 1.1)}},
     {k: BLACK, S: S3([4.2, 7.2, 11.15], [6.4, 9.95, 12.55]), e: 13.5, slope: tiles(13.5), foot: 3.9, heads: SHORT, bays: small(1.65, 4.05), lucarnes: [{t: 2.85, w: 1.35}], more: all(cornice(13.5, 0.4, 0), course([10.75], TRIM, 0.24, 0.14), moulds([1.65, 4.05], 1.2, 9.95), whiteBalcony(2.85, 4.6, 7.15), course([3.9], STONE)), g: {piers: true, shops: [shop(0.75, 3.2, PAINT, 0.9, 2.8, 0.05)], doors: doors(3.6, 1, PAINT, 1.05)}},
     {...triplet(2.15, 4.4), g: {paint: [[0, 6.1]], col: 'dark', shops: [shop(0.6, 5.6, 'dark', 0.6, 2.7, 0.5)]}},
-    {...triplet(1.95, 4.2), pipe: 5.95, g: {shops: [shop(0.35, 2.85, 'dark', 0.8, 2.75, 0.3)], doors: doors(3.55, 2, WOOD, 0.95)}},
+    {...triplet(1.95, 4.2), pipe: 5.95, g: {shops: [shop(0.27, 2.35, 'dark', 0.8, 2.75, 0.3), shop(3.15, 4.25, 'dark', 0.8, 2.75, 0.3)], doors: doors(4.35, 1, WOOD, 1.05)}},
     {...triplet(2.45, 4.7), g: {shops: [shop(1.05, 6.0, WOOD, 0.6, 2.7, 0.5)]}},
   ]);
 }

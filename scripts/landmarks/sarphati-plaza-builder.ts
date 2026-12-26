@@ -203,12 +203,10 @@ function wing(b: BuildingTools) {
   win(b, front, tE(-11.2), 12.9, 0.92, 1.7, 1, 1);
   // three shop fronts under a dark fascia band (America Today in the middle), brick piers between
   for (const [a0, a1] of [[0.68, 6.37], [-6.47, -0.51], [-11.6, -7.66]]) {
-    // America Today's front (the middle one): an open retail bay in its frame (live retail, 2D sweep 2026-12-18)
-    if (a0 === -6.47) {
-      const t0 = Math.min(tE(a0), tE(a1)), t1 = Math.max(tE(a0), tE(a1));
-      faceRetailBay(b, front as never, t0, t1, [0.3, 3.8]);
-      border(b, front.f, (t0 + t1) / 2, 0.3, t1 - t0, 3.5, 0.06, 0.1, 'dark');
-    } else win(b, front, tE((a0 + a1) / 2), 0.3, a1 - a0, 3.5, Math.round((a1 - a0) / 1.4), 1, 'dark');
+    // each front an open retail bay in its frame (live retail, 2D sweep 2026-12-18; all three glazed shop fronts in the 2025 photo)
+    const t0 = Math.min(tE(a0), tE(a1)), t1 = Math.max(tE(a0), tE(a1));
+    faceRetailBay(b, front as never, t0, t1, [0.3, 3.8]);
+    border(b, front.f, (t0 + t1) / 2, 0.3, t1 - t0, 3.5, 0.06, 0.1, 'dark');
     ledgeStrip(b, front.f, tE((a0 + a1) / 2), 3.9, a1 - a0 + 0.3, 0.5, 0.16, 'dark');
   }
   // west part (w01-342 right, five storeys): door and glazed ground floor, short pairs, tall pairs on storeys 2-3, cornice, top pairs

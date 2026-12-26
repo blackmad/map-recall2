@@ -65,11 +65,12 @@ function stadhouderskade(): Front {
   // the glazed link
   wins.push({s: 30.35, w: 1.7, y: [0.1, 7.2], o: {depth: 0.6, frame: FASCIA, edge: 0.06, bars: [3.7]}});
   // the shop base under the narrow fronts
-  for (const [s0, s1, door] of [[32.0, 36.1, true], [36.4, 38.4, true], [38.8, 42.6, false], [43.5, 47.4, false], [47.9, 49.8, true], [62.6, 65.6, true], [66.1, 77.3, false]] as Array<[number, number, boolean]>) {
+  for (const [s0, s1, door] of [[32.0, 36.1, true], [36.4, 38.4, true], [47.9, 49.8, true], [62.6, 65.6, true], [66.1, 77.3, false]] as Array<[number, number, boolean]>) {
     if (s1 - s0 > 6) for (let k = 0; k < 2; k++) { const a = s0 + (s1 - s0) * k / 2 + 0.1, b = s0 + (s1 - s0) * (k + 1) / 2 - 0.1; wins.push({s: (a + b) / 2, w: b - a, y: [0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: 2}}); }
     else wins.push({s: (s0 + s1) / 2, w: s1 - s0, y: [door ? 0.1 : 0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: door ? 2 : 2, back: door ? 'dark' : 'glass'}});
   }
   // the Albert Heijn: shop glass either side of the deep entrance passage, open retail bays (live retail, 2D sweep 2026-12-18)
+  for (const [s0, s1] of [[38.8, 42.6], [43.3, 47.5]]) wins.push(retailBay((s0 + s1) / 2, s1 - s0, [0.15, SHOP_TOP - 0.1]));
   wins.push(retailBay(52.1, 3.9, [0.15, SHOP_TOP - 0.1]));
   wins.push({s: 56.8, w: 4.6, y: [0.1, SHOP_TOP - 0.1], o: {depth: 4.0, frame: FASCIA, edge: 0.08, back: 'dark'}});
   wins.push(retailBay(60.7, 2.6, [0.15, SHOP_TOP - 0.1]));

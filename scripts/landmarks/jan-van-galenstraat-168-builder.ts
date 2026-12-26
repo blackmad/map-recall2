@@ -162,7 +162,7 @@ function corner(b: BuildingTools) {
     for (let k = 0; k <= cols; k++) ledgeStrip(b, F.f, w0 + 0.04 + (w1 - w0 - 0.08) * k / cols, 0.55, 0.08, 1.85, 0.08, C.frame, 0.0);
   };
   pui(P, 2.2, P.len + 0.1, 2.62, P.len - 0.5, 1, false);
-  pui(Q, 0, 3.55, 0.5, 3.2, 2, true);
+  pui(Q, 0, 3.75, 0.5, 3.7, 2, true);
   const board = (F: FR, t0: number, t1: number) => {
     band(b, F, t0 + 0.05, t1 - 0.05, 3.17, 3.81, 0.18, C.dark);
     for (const y of [3.11, 3.81]) ledgeStrip(b, F.f, (t0 + t1) / 2, y, t1 - t0, 0.06, 0.25, C.lead);

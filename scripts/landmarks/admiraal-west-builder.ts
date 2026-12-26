@@ -50,7 +50,7 @@ export function buildAdmiraal154Row(_w: number, _d: number, b: BuildingTools) {
 
 export function buildAdmiraal221Row(_w: number, _d: number, b: BuildingTools) {
   const S = at([3.6, 5.75, 3.12], [6.8, 8.9, 6.3], [9.95, 12.1, 9.55]), R: Slope = {eaves: 13.4, roof: 14.45, lean: 0.9}, F = {k: PALE, band: STONE, bandYs: [4.95, 8.25, 11.45], gutter: 'blocks', foot: 3.1} as const, c: P2 = [4.89, 3.66], side: P2 = [-3.25, 5.14], G: [number, number] = [0.65, 2.55];
-  front(b, side, c, {...F, S, slope: R, bare: true, bays: [{t: 2.0}], chimneys: [[5.65, 16.6]], pipe: 0.7, ends: [0, R.lean], g: {street: 'De Rijpstraat', piers: true, shops: [shop(4.4, 7.0, GREY, 0.45, 2.45, 0.2)], windows: [win(2.0, 1.15, ...G)]}});
+  front(b, side, c, {...F, S, slope: R, bare: true, bays: [{t: 2.0}], chimneys: [[5.65, 16.6]], pipe: 0.7, ends: [0, R.lean], g: {street: 'De Rijpstraat', piers: true, shops: [shop(1.55, 2.82, GREY, 0.45, 2.45, 0.2), shop(4.45, 7.25, GREY, 0.45, 2.45, 0.2)]}});
   front(b, c, [3.21, -5.17], {...F, S, slope: R, bare: true, bays: [{t: 3.4, w: 2.6, door: 0}, {t: 7.15}], tops: [{m: 3.25, half: [[2.2, 13.6], [0.4, 15.9], [0.32, 16.35]], w: 1.15, n: 2, y: [13.25, 14.65]}], ends: [R.lean, 0], g: {paint: [[0.3, 5.1]], shops: [shop(2.35, 4.75, GREY, 0.55, 2.45, 0.2)], doors: [...doors(0.8, 1, WOOD, 1.0), ...doors(6.2, 2, WOOD, 0.95)]}});
   blockBody(b, [side, c, [3.21, -5.17], [-4.85, -3.64]], [0, 1], R, 'brick', 'copper');
   row(b, [[3.21, -5.17], [1.53, -14.0], [-0.14, -22.83], [-1.82, -31.66]], S, R, [
@@ -94,7 +94,7 @@ export function buildAdmiraal275Row(_w: number, _d: number, b: BuildingTools) {
   const S = at([4.15, 6.45, 3.65], [7.55, 9.85, 7.2], [11.0, 12.3, 10.7]), R: Slope = {eaves: 12.75, roof: 13.4, lean: 1.0}, F = {k: DARK, band: 'gold', gutter: 'blocks', foot: 3.6, S, slope: R} as const, y: [number, number] = [11.0, 13.2], G: [number, number] = [0.7, 3.0];
   const c: P2[] = [[-8.26, 7.24], [5.44, 0.02], [6.06, -0.3], [6.4, -1.33], [6.03, -1.93], [3.34, -6.35]], tower = {...F, bare: true, slope: {eaves: 13.6, roof: 13.7, lean: 0.1}, foot: 3.6, band: null, gutter: 'coping'} as const;
   front(b, c[0], c[1], {...F, bare: true, bays: [...[0.95, 2.85, 5.5, 13.2].flatMap(t => [{t, floors: UP}, {t, w: 0.95, floors: [2]}]), {t: 8.25, door: 0, floors: UP}, {t: 10.1, door: 0, floors: UP}], tops: [block(9.15, 2.2, 14.45, y, [[9.15, 1.95]], {n: 2, hoist: true})], pipe: 3.9, ends: [0, 0],
-    g: {street: 'Reinaert de Vosstraat', piers: true, shops: [shop(12.3, 14.4, GREY, 0.7, 2.8, 0.2)], windows: [win(3.0, 1.15, ...G), win(5.5, 1.15, ...G), win(8.25, 1.15, ...G), win(10.1, 1.15, ...G)], doors: doors(0.1, 2, 'red', 0.8)}});
+    g: {street: 'Reinaert de Vosstraat', piers: true, shops: [shop(12.15, 14.95, GREY, 0.7, 2.8, 0.2)], windows: [win(3.0, 1.15, ...G), win(5.5, 1.15, ...G), win(8.25, 1.15, ...G), win(10.1, 1.15, ...G)], doors: doors(0.1, 2, 'red', 0.8)}});
   front(b, c[1], c[2], {...tower, bays: [{t: 0.35, w: 0.38, floors: UP}], g: {}});
   front(b, c[2], c[3], {...tower, S: at([4.15, 6.45, 3.65], [7.55, 9.85, 7.2], [11.0, 13.1, 10.6]), bays: [{t: 0.54, w: 0.7}], tops: [{m: 0.54, half: [[0.53, 14.0], [0.05, 14.5]], n: 0, y: [13.7, 13.8], hoist: false}], g: {doors: doors(0.12, 1, 'dark', 0.85)}});
   front(b, c[3], c[4], {...tower, bays: [{t: 0.35, w: 0.38, floors: UP}], g: {}});
@@ -131,7 +131,7 @@ export function buildAdmiraal385Row(_w: number, _d: number, b: BuildingTools) {
   ]);
   const Q = {...F, S, slope: R, band: TRIM, bare: true} as const;
   front(b, c[0], c[1], {...Q, bays: [{t: 1.25}, {t: 3.3, w: 0.7}, {t: 4.8, w: 1.05, door: 0, wide: 1.6}, {t: 6.3, w: 0.7}], lucarnes: [{t: 4.75}], dormers: [1.0], pipe: 2.35, ends: [0, R.lean], g: {shops: [shop(3.5, 6.1, PAINT, 0.55, 2.4, 0.4)], doors: doors(0.15, 1, 'red', 0.9)}});
-  front(b, c[1], c[2], {...Q, bays: [{t: 5.45, w: 0.7}, {t: 6.55, w: 0.7}], lucarnes: [{t: 3.9}], chimneys: [[2.15, 16.3]], pipe: 4.85, ends: [R.lean, 0], g: {street: 'Wiltzanghlaan', shops: [shop(2.0, 4.6, PAINT, 0.55, 2.4, 0.4)], windows: [win(5.45, 0.8, ...G), win(6.55, 0.8, ...G)], doors: doors(0.5, 1, 'dark', 0.95)}});
+  front(b, c[1], c[2], {...Q, bays: [{t: 5.45, w: 0.7}, {t: 6.55, w: 0.7}], lucarnes: [{t: 3.9}], chimneys: [[2.15, 16.3]], pipe: 4.85, ends: [R.lean, 0], g: {street: 'Wiltzanghlaan', shops: [shop(1.65, 4.1, PAINT, 0.55, 2.4, 0.4), shop(5.3, 7.22, PAINT, 0.55, 2.4, 0.4)], doors: doors(0.5, 1, 'dark', 0.95)}});
   blockBody(b, [...c, [-9.1, -8.51]], [0, 1], R, 'brick', 'copper');
 }
 

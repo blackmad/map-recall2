@@ -127,7 +127,7 @@ const middle: Piece = all(piers([0.35, 3.3, 5.8, 8.85], 4.4, 12.2, 0.5, 0.14, TR
 export function buildWeteringschans163Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-1.62, 2.27], [7.55, 3.18]], [[58.96, 8.71], [64.69, 9.30]], [[64.69, 9.30], [74.44, 10.42]]], [
     {k: {...BROWN, frame: BAND, sash: BAND}, deep: 6.4, S: storeys([4.5, 8.1], [6.9, 10.5]), e: 13.0, slope: roof(13.0, 1.0, 1.5), foot: 4.3, bays: at([1.55, 4.55, 7.6], 1.2), lucarnes: [{t: 4.55, w: 1.6, flat: true, h: 1.8}], more: middle, g: {shops: [shop(0.4, 3.0, TERRA, 0.6, 2.8, 1.2), shop(3.3, 5.8, TERRA, 0.5, 2.8, 1.2), shop(6.1, 8.75, TERRA, 0.6, 2.8, 1.2)]}},
-    {k: {...WHITE, roof: 'slate'}, S: storeys([4.95, 8.5], [6.9, 10.2]), e: 11.4, slope: roof(11.4, 2.0, 0.4), foot: 4.3, heads: FLAT, bays: [{t: 3.4, w: 2.1}], more: all(cornice(11.4, 0.4, 0), glassAttic(3.4, 2.4, 3, 11.55, 13.3)), g: {shops: [shop(2.0, 5.1, TERRA, 0.6, 3.1, 0.7)], paint: [[0, 5.7]], col: PAINT}},
+    {k: {...WHITE, roof: 'slate'}, S: storeys([4.95, 8.5], [6.9, 10.2]), e: 11.4, slope: roof(11.4, 2.0, 0.4), foot: 4.3, heads: FLAT, bays: [{t: 3.4, w: 2.1}], more: all(cornice(11.4, 0.4, 0), glassAttic(3.4, 2.4, 3, 11.55, 13.3)), g: {shops: [shop(0.15, 1.35, TERRA, 0.6, 3.1, 0.7), shop(2.03, 5.3, TERRA, 0.6, 3.1, 0.7)], paint: [[0, 5.7]], col: PAINT}},
     {k: WHITE, S: storeys([4.95], [6.85]), e: 8.7, slope: roof(8.7, 2.6, 1.8), foot: 4.4, heads: FLAT, bays: at([1.45, 3.2, 5.0, 6.85, 8.65], 0.95), more: all(cornice(8.7, 0.3, 0), glassAttic(5.0, 5.6, 6, 8.85, 10.6)), g: {shops: [shop(2.1, 9.2, 'dark', 0.5, 3.3, 0.6)], paint: [[0, 9.75]], col: PAINT, doors: doors(0.6, 1, WOOD, 0.8)}},
   ]);
 }

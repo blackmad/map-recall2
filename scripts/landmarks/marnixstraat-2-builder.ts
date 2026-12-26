@@ -124,8 +124,8 @@ export function buildMarnixstraat372Row(_w: number, _d: number, b: BuildingTools
   const hotel = (up: number, ground: Line['g']): Line => ({k: MAROON, S: storeys([4.7 + up, 7.75 + up, 10.75 + up], [6.75 + up, 9.9 + up, 13.0 + up]), e: 14.5, slope: roof(14.5, 1.2), foot: 4.3, heads: BLOCKS, bays: [{t: H[0], w: 1.05}, {t: H[1], w: 1.05, door: 0, floors: [0, 1]}, {t: H[1], w: 1.05, floors: [2]}, {t: H[2], w: 1.05}], lucarnes: [{t: H[1], w: 1.45}], more: all(cornice(14.5, 0.4, 1.2), course([3.75], TERRA, 0.2, 0.1)), g: ground});
   loose(b, STREET, [[[9.97, 0.03], [7.95, -6.95]], [[3.77, -25.59], [2.52, -31.87]], [[2.52, -31.87], [1.24, -38.18]]], [
     {k: WHITE, S: storeys([3.4, 6.0, 8.7, 11.4], [4.95, 7.7, 10.3, 13.0]), e: 13.6, slope: roof(13.6, 2.6, 2.2), foot: 3.3, bays: [{t: 1.0, w: 0.8}, {t: 3.3, w: 1.5}, {t: 5.6, w: 0.8}], tops: [{m: 3.6, half: [], line: [[0, 18.0], [1.1, 18.75], [1.9, 18.6], [2.3, 17.7], [4.9, 17.7], [5.3, 18.6], [6.1, 18.75], [7.2, 18.0]], w: 1.5, n: 2, at: 3.3, y: [14.1, 15.7], coping: TRIM, hoist: false}],
-      more: all(course([13.7], TRIM, 0.24, 0.12, [0.1, 2.2]), course([13.7], TRIM, 0.24, 0.12, [4.6, 7.1])), g: {piers: true, shops: [shop(0.7, 4.2, 'dark', 0.3, 2.3, 0)]}},
-    hotel(0, {windows: [win(3.3, 1.35, 0.95, 3.4), win(5.2, 1.35, 0.95, 3.4)], doors: doors(0.6, 1, 'dark', 1.0)}), hotel(-0.15, {windows: [win(1.4, 1.35, 0.95, 3.4), win(3.3, 1.35, 0.95, 3.4)], shops: [shop(4.4, 6.2, TERRA, 0.3, 2.7, 0.6)]}),
+      more: all(course([13.7], TRIM, 0.24, 0.12, [0.1, 2.2]), course([13.7], TRIM, 0.24, 0.12, [4.6, 7.1])), g: {piers: true, shops: [shop(0.75, 4.62, 'dark', 0.3, 2.3, 0), shop(5.72, 6.68, 'dark', 0.3, 2.3, 0)]}},
+    hotel(0, {shops: [shop(2.35, 5.65, TERRA, 0.95, 3.4, 0.2)], doors: doors(0.6, 1, 'dark', 1.0)}), hotel(-0.15, {shops: [shop(0.4, 1.77, TERRA, 0.95, 3.4, 0.2), shop(2.34, 3.7, TERRA, 0.95, 3.4, 0.2), shop(4.13, 6.2, TERRA, 0.3, 2.7, 0.6)]}),
   ]);
 }
 const SIX = [1.35, 3.2, 5.05], EIGHT = [1.2, 2.9, 5.3, 7.05];
