@@ -190,6 +190,12 @@ import {buildModernHobbemakade122} from './zaandijkstraat-hobbemakade-builder';
 import {buildModernMarcantilaan57} from './zaandijkstraat-hobbemakade-builder';
 import {buildModernVeemarkt44} from './zaandijkstraat-hobbemakade-builder';
 import {buildModernPapaverweg36} from './papaverweg-36-builder';
+import {buildRaamgracht46} from './raamgracht-4-6-builder';
+import {buildWeteringschans24} from './weteringschans-24-builder';
+import {buildSarphatistraat370} from './sarphatistraat-370-builder';
+import {buildSarphatistraat410} from './sarphatistraat-410-builder';
+import {buildStadhouderskade7} from './stadhouderskade-7-builder';
+import {buildKattenburgKubus} from './kattenburgerstraat-kubus-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -658,6 +664,9 @@ import {buildPurmerweg116} from './purmerweg-116-builder';
 import {buildCornelisKrusemanstraat10} from './cornelis-krusemanstraat-10-builder';
 import {buildLastageweg50} from './lastageweg-50-builder';
 import {buildHogeweg61} from './hogeweg-61-builder';
+import {buildNieuweUilenburgerstraat96} from './nieuwe-uilenburgerstraat-96-builder';
+import {buildFloraweg170} from './floraweg-170-builder';
+import {buildDongestraat8Dintelstraat7} from './dongestraat-8-dintelstraat-7-builder';
 import {buildWillemWitsenstraat14} from './willem-witsenstraat-14-builder';
 import {buildRodeKruisstraat8} from './rode-kruisstraat-8-builder';
 import {buildWognumerplantsoen2} from './wognumerplantsoen-2-builder';
@@ -1307,7 +1316,13 @@ import {buildSoerabajastraat4} from './soerabajastraat-4-builder';
 import {buildNobelweg27} from './nobelweg-27-builder';
 import {buildBosEnLommerweg357} from './bos-en-lommerweg-357-builder';
 import {buildBosEnLommerweg369} from './bos-en-lommerweg-369-builder';
+import {buildMeeuwenlaan128} from './meeuwenlaan-128-builder';
+import {buildBosEnLommerplein2} from './bos-en-lommerplein-2-builder';
+import {buildBosEnLommerplein146} from './bos-en-lommerplein-146-builder';
+import {buildBosEnLommerplein250} from './bos-en-lommerplein-250-builder';
+import {buildWibautstraat80} from './wibautstraat-80-builder';
 import {buildMercatorplein10} from './mercatorplein-10-builder';
+import {buildElandsgracht13} from './elandsgracht-13-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
 import {buildGuntersMeuser} from './gunters-meuser-builder';
 import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
@@ -1759,6 +1774,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='cornelis-krusemanstraat-10')buildCornelisKrusemanstraat10(helpers);
     else if(id==='lastageweg-50')buildLastageweg50(helpers);
     else if(id==='hogeweg-61')buildHogeweg61(helpers);
+    else if(id==='nieuwe-uilenburgerstraat-96')buildNieuweUilenburgerstraat96(helpers);
+    else if(id==='floraweg-170')buildFloraweg170(helpers);
+    else if(id==='dongestraat-8-dintelstraat-7')buildDongestraat8Dintelstraat7(helpers);
     else if(id==='willem-witsenstraat-14')buildWillemWitsenstraat14(helpers);
     else if(id==='rode-kruisstraat-8')buildRodeKruisstraat8(helpers);
     else if(id==='wognumerplantsoen-2')buildWognumerplantsoen2(helpers);
@@ -2684,6 +2702,12 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='modern-marcantilaan-57')buildModernMarcantilaan57(helpers);
     else if(id==='modern-veemarkt-44')buildModernVeemarkt44(helpers);
     else if(id==='modern-papaverweg-36')buildModernPapaverweg36(helpers);
+    else if(id==='raamgracht-4-6')buildRaamgracht46(helpers);
+    else if(id==='weteringschans-24')buildWeteringschans24(helpers);
+    else if(id==='sarphatistraat-370')buildSarphatistraat370(helpers);
+    else if(id==='sarphatistraat-410')buildSarphatistraat410(helpers);
+    else if(id==='stadhouderskade-7')buildStadhouderskade7(helpers);
+    else if(id==='kattenburgerstraat-kubus')buildKattenburgKubus(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);
@@ -3027,7 +3051,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nobelweg-27')buildNobelweg27(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='bos-en-lommerweg-357')buildBosEnLommerweg357(helpers);
     else if(id==='bos-en-lommerweg-369')buildBosEnLommerweg369(helpers);
+    else if(id==='meeuwenlaan-128')buildMeeuwenlaan128(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bos-en-lommerplein-2')buildBosEnLommerplein2(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='bos-en-lommerplein-146')buildBosEnLommerplein146(helpers);
+    else if(id==='bos-en-lommerplein-250')buildBosEnLommerplein250(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='wibautstraat-80')buildWibautstraat80(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='mercatorplein-10')buildMercatorplein10(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='elandsgracht-13')buildElandsgracht13(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='gunters-meuser')buildGuntersMeuser(helpers);
     else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
@@ -3061,6 +3091,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // A builder with a plain version of itself for the far models.
   if(id==='laurenskerk-weesp'){parts=[];buildLaurenskerkWeesp(0,0,helpers,true);await save(id,lod1SourcePath(id),true,false,false);}
+  if(id==='dongestraat-8-dintelstraat-7'){parts=[];buildDongestraat8Dintelstraat7(helpers,true);await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.

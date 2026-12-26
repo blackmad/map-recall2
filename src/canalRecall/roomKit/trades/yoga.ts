@@ -1,0 +1,31 @@
+/** A yoga room (David 2026-12-25: "yoga doesn't generally have so many weights"): mats on a bare floor, props in a cubby, paper lanterns, a plant. */
+import { ACC, ACC2, FIX, g, GLOW, SOFT, type Module } from '../common.js';
+import { dice, KitMesh, paint, type Paint } from '../mesh.js';
+import { plant, WHITE } from '../pieces.js';
+import { disc } from './play.js';
+
+const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `yoga-${id}`, trade: 'yoga', w, d, h, at, build });
+const CORK = paint('#c08f5c'), LINEN = paint('#e9dfca'), CLAY = paint('#c9805c'), WOOD = paint(2, { gloss: true });
+const wall = (m: KitMesh): void => { m.rect([0.6, 0.012, 0], [-1.2, 0, 0], [0, 0, 2.3], SOFT, 0.3); };
+/** A rolled mat lying nose to the street, or standing. */
+function rolled(m: KitMesh, x: number, y0: number, y1: number, z: number, c: Paint, r = 0.055): void { m.tube([[x, y0, z], [x, y1, z]], r, c, { seg: [12, 7, 5][m.lod], caps: true }); if (m.lod < 2) for (const [i, q] of [0.7, 0.58, 0.32].entries()) m.tube([[x, y1 - 0.002, z], [x, y1 + 0.002 + i * 0.001, z]], r * q, i % 2 ? c : LINEN, { seg: [12, 7, 5][m.lod], caps: true }); }
+function block(m: KitMesh, x: number, y: number, z: number, c: Paint, yaw = 0): void { m.add(new KitMesh(m.lod).box(-0.115, 0.115, -0.075, 0.075, 0, 0.09, c, { r: m.lod ? 0 : 0.012 }), { at: [x, y, z], yaw }); }
+function cushion(m: KitMesh, x: number, y: number, z: number, c: Paint, r = 0.2): void { m.lathe(x, y, [[r * 0.8, z], [r, z + 0.04], [r, z + 0.1], [r * 0.8, z + 0.14], [0.02, z + 0.145]], c, { seg: [16, 9, 6][m.lod] }); }
+const mat = (props: 'block' | 'bolster' | 'bare') => (lod: 0 | 1 | 2): KitMesh => {
+  const m = new KitMesh(lod), c = props === 'block' ? ACC : props === 'bolster' ? ACC2 : g(2); m.box(-0.31, 0.31, 0.02, 1.8, 0, 0.012, c, { r: lod ? 0 : 0.005, skip: '-z', step: 0.4 }); if (lod < 2) for (const y of [0.07, 1.75]) m.rect([-0.29, y - 0.004, 0.0125], [0.58, 0, 0], [0, 0.008, 0], LINEN, 9);
+  if (props === 'block') { block(m, 0.17, 0.2, 0.012, CORK, 0.2); block(m, -0.17, 0.2, 0.012, CORK, -0.15); }
+  if (props === 'bolster') { m.tube([[-0.28, 0.45, 0.11], [0.28, 0.45, 0.11]], [0.095, 0.095], g(4), { flat: 0.8, caps: true, seg: [12, 7, 5][lod] }); m.box(-0.19, 0.19, 0.1, 0.32, 0.012, 0.075, LINEN, { r: lod ? 0 : 0.02 }); }
+  return m;
+};
+export const YOGA: Module[] = [
+  // Mats rolled in cubbies, blocks and blankets, a painted sun behind.
+  mod('wall-props', 'wall', 1.2, 0.42, 2.3, lod => { const m = new KitMesh(lod); wall(m); disc(m, 0.05, 0.016, 1.62, 0.36, ACC2); m.box(-0.58, 0.58, 0.012, 0.4, 0.94, 0.97, FIX, { r: 0.006 }); m.box(-0.58, 0.58, 0.012, 0.4, 0.02, 0.05, FIX); m.box(-0.58, 0.58, 0.012, 0.4, 0.48, 0.505, FIX); for (const x of [-0.565, -0.19, 0.19, 0.565]) m.box(x - 0.014, x + 0.014, 0.012, 0.4, 0, 0.94, FIX, { skip: '-z' }); m.rect([0.56, 0.02, 0.05], [-1.12, 0, 0], [0, 0, 0.89], LINEN, 9);
+    for (const [cx, z, c] of [[-0.377, 0.505, 0], [0.377, 0.05, 3]] as const) for (let r = 0; r < 3; r++) for (let i = 0; i < 3 - (r % 2); i++) rolled(m, cx - 0.115 + i * 0.115 + (r % 2) * 0.057, 0.06, 0.385, z + 0.062 + r * 0.102, g(c + (i + r) % 3)); for (let r = 0; r < 4; r++) block(m, 0 + (r % 2 ? 0.01 : -0.01), 0.24, 0.505 + r * 0.093, r % 2 ? CORK : ACC); for (let r = 0; r < 5; r++) m.box(-0.15, 0.15, 0.08, 0.38, 0.05 + r * 0.075, 0.12 + r * 0.075, [LINEN, g(1), LINEN, g(4), LINEN][r], { r: lod ? 0 : 0.02 }); for (let r = 0; r < 2; r++) { m.tube([[-0.377, 0.06, 0.16 + r * 0.19], [-0.377, 0.39, 0.16 + r * 0.19]], 0.095, r ? g(5) : g(4), { flat: 0.95, caps: true, seg: [12, 7, 5][lod] }); m.tube([[0.377, 0.06, 0.61 + r * 0.19], [0.377, 0.39, 0.61 + r * 0.19]], 0.095, r ? g(2) : g(1), { flat: 0.95, caps: true, seg: [12, 7, 5][lod] }); }
+    m.lathe(-0.4, 0.2, [[0.05, 0.97], [0.09, 1.03], [0.1, 1.07], [0.092, 1.07], [0.03, 1.0]], paint('#c79a4a', { gloss: true })); m.add(plant(lod, 0.42, CLAY, dice(4)), { at: [0.4, 0.2, 0.97] }); return m; }),
+  mod('wall-arch', 'wall', 1.2, 0.4, 2.3, lod => { const m = new KitMesh(lod); wall(m); m.box(-0.42, 0.42, 0.012, 0.016, 0, 1.45, ACC2, { skip: '-y-z' }); disc(m, 0, 0.0105, 1.45, 0.42, ACC2); m.add(plant(lod, 1.15, CLAY, dice(9)), { at: [0.1, 0.3, 0] }); cushion(m, -0.38, 0.26, 0, g(1), 0.18); cushion(m, -0.37, 0.27, 0.14, g(3), 0.175); return m; }),
+  mod('wall-mirror', 'wall', 1.2, 0.2, 2.3, lod => { const m = new KitMesh(lod); wall(m); m.box(-0.6, 0.6, 0.012, 0.025, 0.12, 2.12, FIX, { skip: '-y' }); m.rect([0.59, 0.027, 0.15], [-1.18, 0, 0], [0, 0, 1.94], paint('#cfdad8', { gloss: true }), 0.5); m.tube([[-0.6, 0.15, 0.95], [0.6, 0.15, 0.95]], 0.022, WOOD, { seg: [8, 5, 4][lod] }); if (lod < 2) for (const x of [-0.4, 0.4]) m.tube([[x, 0.02, 0.93], [x, 0.15, 0.94]], 0.01, WHITE, { seg: 4 }); return m; }),
+  mod('mat', 'floor', 0.7, 1.85, 0.15, mat('block')), mod('mat-rest', 'floor', 0.7, 1.85, 0.25, mat('bolster')), mod('mat-bare', 'floor', 0.7, 1.85, 0.05, mat('bare')),
+  // On the sill: a basket of rolled mats on end, two round cushions, a candle in clay.
+  mod('window', 'window', 1.6, 0.5, 0.9, lod => { const m = new KitMesh(lod); m.lathe(-0.5, 0.25, [[0.17, 0], [0.21, 0.14], [0.2, 0.3], [0.19, 0.3], [0.17, 0.1]], paint('#c69a62'), { seg: [16, 9, 6][lod] }); for (let i = 0; i < 5; i++) { const a = i * 1.26; m.tube([[-0.5 + Math.cos(a) * 0.09, 0.25 + Math.sin(a) * 0.09, 0.06], [-0.5 + Math.cos(a) * 0.12, 0.25 + Math.sin(a) * 0.12, 0.62 + (i % 3) * 0.04]], 0.052, g(i), { seg: [11, 6, 5][lod], caps: true }); } cushion(m, 0.08, 0.26, 0, g(1), 0.23); cushion(m, 0.09, 0.25, 0.14, g(3), 0.215); m.lathe(0.42, 0.3, [[0.06, 0], [0.075, 0.09], [0.066, 0.09], [0.06, 0.03]], CLAY); m.ball(0.42, 0.3, 0.085, 0.02, GLOW, { sz: 1.6 }); m.add(plant(lod, 0.75, WHITE, dice(6)), { at: [0.64, 0.22, 0] }); return m; }),
+  mod('lantern', 'hang', 0.6, 0.6, 0.8, lod => { const m = new KitMesh(lod), z = -0.5, r = 0.25, n = [12, 6, 4][lod]; m.tube([[0, 0, 0], [0, 0, z + r]], 0.005, WOOD, { seg: 3 }); m.lathe(0, 0, Array.from({ length: n + 1 }, (_, i) => { const a = (i / n - 0.5) * Math.PI * 0.94; return [Math.cos(a) * r * (i % 2 ? 1 : 0.985), z + Math.sin(a) * r * 0.86] as const; }), i => paint(i % 2 ? '#fdf2da' : '#f6e6c6', { glow: true }), { seg: [18, 10, 6][lod] }); return m; }),
+];

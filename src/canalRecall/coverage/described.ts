@@ -27,7 +27,7 @@ export interface ViewLike {
   src?: Record<string, string>;
 }
 
-export const DESCRIBED_LABEL: Record<DescribedField, string> = { storeys: 'storeys', bays: 'bays', crown: 'crown', colour: 'wall colour', ground: 'ground storey' };
+export const DESCRIBED_LABEL: Record<DescribedField, string> = { storeys: 'storeys', bays: 'bays', crown: 'gable or cornice', colour: 'wall colour', ground: 'ground storey' };
 
 /** The drawable fields a view states. Empty = nothing the generic route draws. */
 export function describedFields(v: ViewLike | null | undefined): DescribedField[] {
@@ -107,7 +107,7 @@ export function describedBin(share: number): number {
   for (let i = 1; i < DESCRIBED_BINS.length; i++) if (share >= DESCRIBED_BINS[i]) b = i + 1;
   return Math.min(b, 6);
 }
-export const DESCRIBED_LEGEND = ['not described', '< 2%', '2–5%', '5–15%', '15–30%', '30–60%', '≥ 60%'];
+export const DESCRIBED_LEGEND = ['no recorded details', '< 2%', '2–5%', '5–15%', '15–30%', '30–60%', '≥ 60%'];
 
 /** Share the page shows for a buurt: live, plus the staged preview when asked for. */
 export const describedShown = (d: BuurtDescribed | undefined, includeStaged: boolean): number =>

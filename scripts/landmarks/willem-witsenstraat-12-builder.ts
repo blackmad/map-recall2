@@ -894,11 +894,11 @@ function buildWestCentralStairAndEntrance(b: BuildingTools) {
     frameW: 0,
     colWeights: [1],
     rowWeights: [0.35, 0.90, 0.80],
-    solidCells: [{col: 0, row: 0, colName: DARK}],
+    solidCells: [{col: 0, row: 0, colName: WHITE}],
   });
-  // Right glazed door leaf with dark kickplate and steel pull handle
+  // Right glazed door leaf with white foot panel and steel pull handle
   closedFrameRect(hall, 4.29, 5.13, 0.07, 2.12, 0.052, -ed, -ed + 0.038, WHITE);
-  solid(hall, 4.342, 5.078, 0.07, 0.36, -ed, -ed + 0.034, DARK);
+  solid(hall, 4.342, 5.078, 0.07, 0.36, -ed, -ed + 0.034, WHITE);
   hall.patch(4.340, 5.080, 0.358, 2.070, -ed, GLASS);
   closedCylinder(hall, 4.40, -ed + 0.055, 0.92, 1.22, 0.014, STEEL, 8);
   // Top glazed fanlights
@@ -1190,8 +1190,9 @@ function buildSouthFront(b: BuildingTools) {
   solid(porchBack, 2.185, 2.255, 0.072, 2.268, -pd, -pd + 0.048, WHITE);
   for (const [da, de] of [[1.392, 2.185], [2.255, 3.048]] as const) {
     closedFrameRect(porchBack, da, de, 0.072, 2.268, 0.048, -pd, -pd + 0.036, WHITE);
-    solid(porchBack, da + 0.048, de - 0.048, 0.072, 1.38, -pd, -pd + 0.032, DARK);
-    porchBack.patch(da + 0.046, de - 0.046, 1.378, 2.222, -pd, GLASS);
+    // Glass above and below a white rail; the foot of the doors is behind the hedge on every photo
+    solid(porchBack, da + 0.048, de - 0.048, 0.98, 1.08, -pd, -pd + 0.032, WHITE);
+    porchBack.patch(da + 0.046, de - 0.046, 0.118, 2.222, -pd, GLASS);
   }
   glazeHole(porchBack, sPorchWin, {depth: pd, frameW: 0.056, frameD: 0.040, colWeights: [1], rowWeights: [1]});
 
@@ -1413,8 +1414,8 @@ function buildEastSide(b: BuildingTools) {
     colWeights: [1, 1],
     rowWeights: [0.35, 1.55, 0.55],
     solidCells: [
-      {col: 0, row: 0, colName: DARK},
-      {col: 1, row: 0, colName: DARK},
+      {col: 0, row: 0, colName: WHITE},
+      {col: 1, row: 0, colName: WHITE},
     ],
   });
 

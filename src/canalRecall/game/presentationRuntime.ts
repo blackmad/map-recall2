@@ -76,7 +76,6 @@ import type { Landmark } from './worldTypes';
 import { canShowMiniMap, canShowPoiLabels, type TeachingGateInput } from './teachingSurface';
 import { bicycleRestrictionNotice } from '../routing/bikeAccess';
 import { mapLabelSpoils, maskSpoiledName } from '../orientationPois';
-import { isReviewStop, REVIEW_STOP_LABEL } from './routeSelection';
 import { bearingAfterTwist, startTwist, twistStep, wheelTwistDegrees, WHEEL_PINCH_GRACE_MS } from './trackpadTwist';
 import { easeSightline, landmarkSightline, relativeTo, NO_SIGHTLINE, type SightlineView } from './landmarkSightline';
 import { nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarRadiusForSpeed, RadarMap } from './radar';
@@ -704,8 +703,6 @@ export class GamePresentationRuntime {
   }
 
   _destinationLabel(): string {
-    // A review stop's name is the answer; it shows only on arrival.
-    if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
     const name = placeName(this.routeTo?.name || '');
     // Mask only the answer of the question open right now. Masking every
     // street in the ride cut most destinations to "…kerk" for the whole ride
@@ -953,6 +950,12 @@ export class GamePresentationRuntime {
       utility.style.display = visibility === 'none' ? 'none' : '';
       const riding = visibility === 'tuckable';
       const now = performance.now();
+      // On an upright phone the lower corners belong to the thumbs, so on a ride the cluster opens under the top cards,
+      // opposite the minimap, or under the compass where that is drawn there.
+      const beside = riding && this.state === GameState.RACING && this.viewport.mode === 'compact' && this.viewport.orientation === 'portrait'
+        ? this._hudRects().compass : null;
+      if (beside) utility.style.setProperty('--ride-top', `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`);
+      utility.classList.toggle('beside-map', !!beside);
       // A ride's first seconds count as a reveal, so they fade out 3 s in;
       // not over the overview flight, which they used to sit on.
       // Entering the flight also drops a reveal left over from the setup
@@ -1309,7 +1312,7 @@ export class GamePresentationRuntime {
     }
 
     // The radar carries its own N. The rose is for the rides without it.
-    if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+    if (this._compassDrawn()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) this._renderFreeRideMarkers();
@@ -1339,7 +1342,7 @@ export class GamePresentationRuntime {
       } else {
         this.hud.drawStick(ctx, this.input.stickView);
       }
-      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode);
+      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode, !!this.player?.streetFollowView?.parked);
     }
     if (this.state === GameState.PAUSED) this._renderPaused();
     if (this.state === GameState.FINISHED) this._renderFinish();
@@ -1358,14 +1361,12 @@ export class GamePresentationRuntime {
     if (!store?.setRide) return;
     const compact = this.viewport.mode === 'compact';
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
     const goal: RideHudGoal | null = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
       kind: 'ride',
-      label: stop ? tr('hud.rideToDue') : tr('hud.rideTo'),
-      sign: stop ? { name: '', hidden: true } : { name: view.destinationLabel },
+      label: tr('hud.rideTo'),
+      sign: { name: view.destinationLabel },
       distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? '',
       needleDeg: needleDegrees(view.finishAngle),
-      line: stop ? tr('hud.rideToDueLine') : undefined,
     };
     const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
     const model = rideHudModel({
@@ -1536,6 +1537,11 @@ export class GamePresentationRuntime {
 
   // ---- Minimap ----
 
+  /** The minimap shows north too, so the compass is only there without it. */
+  _compassDrawn(): boolean {
+    return !rideHudOn() || !this.showMiniMap || !this._radarAvailable();
+  }
+
   /** The radar needs the own-map extract, which exists for Amsterdam only;
    *  the M key's whole-city sheet is the other choice. */
   _radarAvailable(): boolean {
@@ -1663,12 +1669,11 @@ export class GamePresentationRuntime {
     const copied = this._copiedTimer > 0;
     if (this._shareUrl) actions.push({ id: 'copy', key: 'C', caption: copied ? tr('ride.linkCopied') : tr('ride.shareRoute') });
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
-    const name = free || stop ? '' : this._destinationLabel();
+    const name = free ? '' : this._destinationLabel();
     const model: PauseCardModel = {
       title: tr('ride.paused'),
       destination: name ? { label: tr('hud.rideTo'), name } : null,
-      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : stop ? tr('hud.rideToDue') : '',
+      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : '',
       stats: pauseStatsText((key, vars) => tr(key, vars), {
         timeS: this._rideSeconds(),
         km: this._playerDistancePx() / PIXELS_PER_METER / 1000,
@@ -2392,8 +2397,7 @@ export class GamePresentationRuntime {
   /** The landmark that stands for the destination: the one that shares its
    *  name, or failing that the nearest one to the finish point. */
   _finishLandmark(): Landmark | null {
-    // A review stop is a street; a nearby landmark would claim its arrival.
-    if (!this.routeTo || this.routeTo.id === 'home' || isReviewStop(this.routeTo) || !this.landmarks) return null;
+    if (!this.routeTo || this.routeTo.id === 'home' || !this.landmarks) return null;
     const exactId = this.routeTo.landmarkId || (this.routeTo.id.startsWith('lm-') ? this.routeTo.id.slice(3) : '');
     if (exactId) return this.landmarks.find(landmark => landmark.id === exactId) ?? null;
     // A tour stop without a landmark has its own card (the stop's "why");

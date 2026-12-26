@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="../css/enamel.css" rel="stylesheet">
+<link href="../css/tool-page.css" rel="stylesheet">
 <style>
 :root{--page:var(--day-paper);--raised:var(--day-paper-raised);--sunk:var(--day-paper-sunk);--ink:var(--day-ink);--muted:var(--day-ink-muted);--line:var(--day-line);--line-strong:var(--day-line-strong);--copper:var(--day-accent);--copper-ink:var(--day-accent-ink);--gutter:clamp(16px,4.5vw,56px);--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--display:var(--font-plaque);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -31,14 +32,15 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--gutter)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:8px}
-.wordmark{display:inline-flex;align-items:center;padding:10px 16px 11px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:clamp(10px,2.4vw,24px)}
 .top nav a{font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 2px}
 .top nav a:hover{color:var(--copper-ink)}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
-h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
-h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
+/* The bar's sheet (tool-page.css, linked above this block) restyles headings and fields under html.tool;
+   these pages keep their own look, so the clashing selectors are repeated with html.tool and win by order. */
+h1,html.tool h1,h2,html.tool h2,h3,html.tool h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,html.tool h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2,html.tool h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
+h3,html.tool h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
 .kicker{font:700 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 12px}
 .kicker a{color:inherit}
 .lede{margin:18px 0 0;max-width:36rem;color:var(--muted);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
@@ -97,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 footer p{margin:0;max-width:46rem}
 footer p a{color:var(--muted)}
 .filter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 0}
-.filter input{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
+.filter input,html.tool .filter input[type=search]{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
 .filter span{color:var(--muted);font-size:15px}
 .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .hoods a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -122,8 +124,8 @@ footer p a{color:var(--muted)}
 </style>
 </head>
 <body>
+<script src="../js/tool-page.bundle.js" data-bar></script>
 <header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="../landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
   <nav aria-label="Site">
     <a href="index.html">Neighbourhoods</a>
     <a class="hide-sm" href="../explore.html">Buildings</a>
@@ -157,7 +159,7 @@ footer p a{color:var(--muted)}
 </div></section>
 <section aria-labelledby="names-title"><div class="wrap">
   <div class="sec-head"><h2 id="names-title">Names on the map</h2><p>Where the canal, bridge and street names come from.</p></div>
-  <h3 style="margin:30px 0 14px">Streets</h3><ul class="names"><li><b>Antillenstraat</b>Group of islands in the Caribbean Sea, in particular the six islands that together form the Netherlands Antilles.</li><li><b>Arubastraat</b>Part of the Netherlands Antilles until 1 January 1986. Since then an autonomous country within the Kingdom of the Netherlands (status aparte, &#39;separate status&#39;).</li><li><b>Baarsjesweg</b>The former inn &#39;De Drie Baarsjes&#39; (The Three Little Perches), which at the time stood on the Kostverlorenvaart.</li><li><b>Bonaireplein</b>An island belonging to the Netherlands Antilles.</li><li><b>Bonairestraat</b>An island belonging to the Netherlands Antilles.</li><li><b>Corantijnstraat</b>A river in Suriname, on the border with Guyana.</li><li><b>Crynssenstraat</b>Abraham Crijnssen, Zeeland admiral. He conquered Suriname in 1667 and fought in the Battle of the Downs and against the Algerians. He died in 1669.</li><li><b>Curaçaostraat</b>An island belonging to the Netherlands Antilles.</li><li><b>Hoofdweg</b>The former municipality of Sloten gave the name for its function: a wide central main road (hoofdweg). After the annexation of 1921 the road was extended north to the Bos en Lommerplein.</li><li><b>Marowijnestraat</b>A river in Suriname, on the border with French Guiana.</li><li><b>Nepveustraat</b>Jan Nepveu (1719-1779), governor of Suriname.</li><li><b>Nickeriestraat</b>A river in Suriname.</li></ul><details><summary>7 more streets with a story</summary><ul class="names"><li><b>Paramariboplein</b>The capital of Suriname.</li><li><b>Paramaribostraat</b>The capital of Suriname.</li><li><b>Postjeskade</b>After the former Postjeswetering. A postje is a small freshwater fish.</li><li><b>Stuyvesantstraat</b>Peter Stuyvesant (1611/12-1672), colonial administrator and governor of Curaçao, the last director of the colony of New Netherland, which had to be ceded to the English at the Peace of Breda (1667). He promoted trade with America and the West Indies.</li><li><b>Surinameplein</b>Named after Suriname.</li><li><b>Van Rensselaerstraat</b>Kiliaen van Rensselaer (c. 1586-1643), jeweller and member of the Amsterdam chamber of the West India Company, who founded the colony of Rensselaerswijck near New Amsterdam (New York).</li><li><b>Van Walbeeckstraat</b>Johannes van Walbeeck (1601-1649), sea captain of the West India Company, who led the expedition that conquered Curaçao (1634).</li></ul></details>
+  <h3 style="margin:30px 0 14px">Streets</h3><ul class="names"><li><b>Antillenstraat</b>Group of islands in the Caribbean Sea, in particular the six islands that together form the Netherlands Antilles.</li><li><b>Arubastraat</b>Part of the Netherlands Antilles until 1 January 1986. Since then an autonomous country within the Kingdom of the Netherlands (status aparte, &#39;separate status&#39;).</li><li><b>Baarsjesweg</b>The former inn &#39;De Drie Baarsjes&#39; (The Three Little Perches), which at the time stood on the Kostverlorenvaart.</li><li><b>Bonaireplein</b>Bonaire is an island in the Netherlands Antilles.</li><li><b>Bonairestraat</b>Bonaire is an island in the Netherlands Antilles.</li><li><b>Corantijnstraat</b>A river in Suriname, on the border with Guyana.</li><li><b>Crynssenstraat</b>Abraham Crijnssen, Zeeland admiral. He conquered Suriname in 1667 and fought in the Battle of the Downs and against the Algerians. He died in 1669.</li><li><b>Curaçaostraat</b>Curaçao is an island in the Netherlands Antilles.</li><li><b>Hoofdweg</b>The former municipality of Sloten gave the name for its function: a wide central main road (hoofdweg). After the annexation of 1921 the road was extended north to the Bos en Lommerplein.</li><li><b>Marowijnestraat</b>A river in Suriname, on the border with French Guiana.</li><li><b>Nepveustraat</b>Jan Nepveu (1719-1779), governor of Suriname.</li><li><b>Nickeriestraat</b>A river in Suriname.</li></ul><details><summary>7 more streets with a story</summary><ul class="names"><li><b>Paramariboplein</b>Paramaribo is the capital of Suriname.</li><li><b>Paramaribostraat</b>The street is named after Paramaribo, Suriname&#39;s capital.</li><li><b>Postjeskade</b>The old Postje waterway ran here, named for a small freshwater fish.</li><li><b>Stuyvesantstraat</b>Peter Stuyvesant (1611/12-1672), colonial administrator and governor of Curaçao, the last director of the colony of New Netherland, which had to be ceded to the English at the Peace of Breda (1667). He promoted trade with America and the West Indies.</li><li><b>Surinameplein</b>The square is named after Suriname.</li><li><b>Van Rensselaerstraat</b>Kiliaen van Rensselaer (c. 1586-1643), jeweller and member of the Amsterdam chamber of the West India Company, who founded the colony of Rensselaerswijck near New Amsterdam (New York).</li><li><b>Van Walbeeckstraat</b>Johannes van Walbeeck (1601-1649), sea captain of the West India Company, who led the expedition that conquered Curaçao (1634).</li></ul></details>
 </div></section>
 <section aria-labelledby="around-title"><div class="wrap">
   <div class="sec-head"><h2 id="around-title">Around Westindische Buurt</h2></div>

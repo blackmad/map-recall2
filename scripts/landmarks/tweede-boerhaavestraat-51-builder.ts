@@ -415,8 +415,8 @@ function buildWestEntranceAndCanopy(f: Front, doorHole: Hole) {
   const inL = t0 + bar;
   const inR = t1 - bar;
   const leafSpan = opening(inL, inR, doorHole.y0 + bar, 2.50);
-  const leftLight = opening(inL + 0.13, doorHole.t - 0.13, 0.56, 2.34);
-  const rightLight = opening(doorHole.t + 0.13, inR - 0.13, 0.56, 2.34);
+  const leftLight = opening(inL + 0.13, doorHole.t - 0.13, 0.30, 2.34);
+  const rightLight = opening(doorHole.t + 0.13, inR - 0.13, 0.30, 2.34);
   f.face(outline(leafSpan), [outline(leftLight), outline(rightLight)], -depth + 0.02, DOOR_GREEN);
   for (const l of [leftLight, rightLight]) {
     f.face(outline(l), [], -depth, GLASS);
@@ -424,7 +424,9 @@ function buildWestEntranceAndCanopy(f: Front, doorHole: Hole) {
       solid(f, l.t - l.w / 2, l.t + l.w / 2, y - 0.016, y + 0.016, -depth, -depth + 0.030, DARK);
     }
   }
-  solid(f, inL, inR, doorHole.y0 + bar, 0.48, -depth, -depth + 0.055, DARK);
+  // Glass runs down to a low kickplate, with one broad rail at the height of the handle (photos of 2022)
+  solid(f, inL, inR, doorHole.y0 + bar, 0.24, -depth, -depth + 0.055, DARK);
+  solid(f, inL, inR, 0.92, 1.04, -depth, -depth + 0.055, DARK);
   solid(f, doorHole.t - 0.025, doorHole.t + 0.025, doorHole.y0 + bar, 2.50, -depth, -depth + 0.055, DARK);
   for (const s of [-1, 1]) f.column(doorHole.t + s * 0.09, -depth + 0.055, 1.02, 1.32, 0.016, METAL, 6);
 
@@ -499,14 +501,16 @@ function buildEastEntranceAndCanopy(b: BuildingTools, f: Front, doorHole: Hole, 
   const inL = t0 + bar;
   const inR = t1 - bar;
   const leafSpan = opening(inL, inR, doorHole.y0 + bar, 2.42);
-  const leftLight = opening(inL + 0.10, tc - 0.10, 0.56, 2.26);
-  const rightLight = opening(tc + 0.10, inR - 0.10, 0.56, 2.26);
+  const leftLight = opening(inL + 0.10, tc - 0.10, 0.30, 2.26);
+  const rightLight = opening(tc + 0.10, inR - 0.10, 0.30, 2.26);
   f.face(outline(leafSpan), [outline(leftLight), outline(rightLight)], -depth + 0.02, DOOR_GREEN);
   for (const l of [leftLight, rightLight]) {
     f.face(outline(l), [], -depth, GLASS);
     solid(f, l.t - l.w / 2, l.t + l.w / 2, 1.40, 1.432, -depth, -depth + 0.030, DARK);
   }
-  solid(f, inL, inR, doorHole.y0 + bar, 0.48, -depth, -depth + 0.055, DARK);
+  // Glass runs down to a low kickplate, with one broad rail at the height of the handle (photos of 2022)
+  solid(f, inL, inR, doorHole.y0 + bar, 0.24, -depth, -depth + 0.055, DARK);
+  solid(f, inL, inR, 0.92, 1.04, -depth, -depth + 0.055, DARK);
   solid(f, tc - 0.022, tc + 0.022, doorHole.y0 + bar, 2.42, -depth, -depth + 0.055, DARK);
   for (const s of [-1, 1]) f.column(tc + s * 0.08, -depth + 0.055, 1.00, 1.28, 0.015, METAL, 6);
 

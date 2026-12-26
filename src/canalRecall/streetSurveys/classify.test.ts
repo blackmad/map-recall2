@@ -43,9 +43,9 @@ test('regression: Bilderdijkstraat 128 (1903 orange brick, pand 156287) is drawn
   for (const id of ['bilder-153622', 'bilder-153782', 'bilder-154127']) assert.equal(street.recipeHouses.find((r: any) => r.id === id).status, 'standalone', id);
 });
 
-test('retired street surveys: every survey representation now draws as the generic city mesh', () => {
-  assert.deepEqual(inGameNow('generic'), {label: 'Generic city mesh', kind: 'live generic', retired: false});
-  assert.deepEqual(inGameNow('face'), {label: 'Generic city mesh (block face retired)', kind: 'live generic retired', retired: true});
+test('retired street surveys: every survey representation now draws as the plain city shape', () => {
+  assert.deepEqual(inGameNow('generic'), {label: 'Plain city shape', kind: 'live generic', retired: false});
+  assert.deepEqual(inGameNow('face'), {label: 'Plain city shape (row of houses retired)', kind: 'live generic retired', retired: true});
   assert.equal(inGameNow('standalone').retired, true);
-  assert.equal(inGameNow('chunk').label, 'Generic city mesh (recipe chunk retired)');
+  assert.equal(inGameNow('chunk').label, 'Plain city shape (house-group model retired)');
 });

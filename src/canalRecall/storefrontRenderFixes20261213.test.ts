@@ -1,3 +1,4 @@
+import { SANS_PAGE } from './retailLogos.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -62,7 +63,7 @@ test('unlit fascia logo quads match look.lit=false and blade sideGlyph follows w
   // sideGlyph on a blade sign follows wordColours(ink, board) under signFlush (default on).
   const b = new Builder(WALL);
   b.sideGlyph('A', 0.2, 1, 0.42, 2.8, 0.42, 50, '#d0101b', '#ebe6dc', false);
-  const bladeGlyphTris = b.out.filter(t => t.layer === 50);
+  const bladeGlyphTris = b.out.filter(t => t.layer === 50 + SANS_PAGE);
   assert.ok(bladeGlyphTris.length >= 2, 'emits blade glyph quad');
   const wc = wordColours('#d0101b', '#ebe6dc', true);
   assert.equal(bladeGlyphTris[0].hex, wc.hex, 'blade glyph tint matches signFlush board channel');
