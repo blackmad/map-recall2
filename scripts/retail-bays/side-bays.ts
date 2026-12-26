@@ -17,7 +17,7 @@ import { gameModels, modelFile } from '../../src/canalRecall/nodeFrame/models.ts
 import { MODEL_M_PER_DEG } from '../../src/canalRecall/retailBays/frame.ts';
 import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { nativeToEastNorth, type SurveyedSpec } from '../landmarks/retail-bay-sidecar.ts';
-import { joinSides, wallOutM, type SideBay } from '../../src/canalRecall/retailBays/sideBays.ts';
+import { joinSides, wallLine, type SideBay } from '../../src/canalRecall/retailBays/sideBays.ts';
 
 import type { RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
 
@@ -58,7 +58,7 @@ for (const b of bays) {
   const at = Array.from({ length: g.positions.length / 3 }, (_, i) => { const [x, y] = nativeToEastNorth(spec, [g.positions[i * 3], g.positions[i * 3 + 2]]); return [(x - ax) * ux + (y - ay) * uy, (x - ax) * b.n[0] + (y - ay) * b.n[1], g.positions[i * 3 + 1]]; });
   const tris: number[][][] = [];
   for (let t = 0; t < g.triMaterial.length; t++) { const q = [0, 1, 2].map(k => at[g.indices[t * 3 + k]]); if (Math.max(...q.map(v => v[1])) > -0.6 && Math.min(...q.map(v => v[1])) < 0.6 && Math.max(...q.map(v => v[0])) > 0 && Math.min(...q.map(v => v[0])) < len && Math.min(...q.map(v => v[2])) < 3) tris.push(q); }
-  const reads: number[] = [];
+  const reads: Array<[number, number]> = [];
   for (let i = 0; i < 24; i++) for (const h of [0.35, 0.8, 1.3, 1.8, 2.3]) {
     const s = (i + 0.5) / 24 * len; let best = -Infinity;
     for (const [p, q, r] of tris) {
@@ -66,10 +66,10 @@ for (const b of bays) {
       const u = ((s - p[0]) * (r[2] - p[2]) - (r[0] - p[0]) * (h - p[2])) / det, v = ((q[0] - p[0]) * (h - p[2]) - (s - p[0]) * (q[2] - p[2])) / det;
       if (u >= 0 && v >= 0 && u + v <= 1) { const o = p[1] + u * (q[1] - p[1]) + v * (r[1] - p[1]); if (o <= 0.6) best = Math.max(best, o); }
     }
-    if (best > -0.6) reads.push(best);
+    if (best > -0.6) reads.push([s / len, best]);
   }
-  b.wallM = wallOutM(reads);
-  if (Math.abs(b.wallM) > 0.03 || reads.length < 60) console.log(`${b.pandId} ${spec.id}: wall ${b.wallM} m out of the line, ${reads.length} of 120 points`);
+  b.wallM = wallLine(reads);
+  if (Array.isArray(b.wallM) || Math.abs(b.wallM) > 0.03 || reads.length < 60) console.log(`${b.pandId} ${spec.id}: wall ${[b.wallM].flat().join(' to ')} m out of the line, ${reads.length} of 120 points`);
 }
 bays.sort((a, b) => a.pandId.localeCompare(b.pandId) || a.bearingDeg - b.bearingDeg);
 fs.writeFileSync(OUT, `[\n${bays.map(b => ` ${JSON.stringify(b)}`).join(',\n')}\n]\n`);

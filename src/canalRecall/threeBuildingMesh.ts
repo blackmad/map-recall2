@@ -2497,7 +2497,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const dx = e.x0 - fr.x0, dy = e.y0 - fr.y0, at = dx * fr.ux + dy * fr.uy, back = Math.max(0, dx * fr.nx + dy * fr.ny);
           return { a0: at + BAY_ROOM_CLEAR_M, a1: at + e.len - BAY_ROOM_CLEAR_M, depthM: Math.min(voidM - back, roomDepthIn(fr, r0, r1, behind, KIT_DEPTH_M)) };
         } },
-          () => retailFrontOn({ ...bf.front, ...(bf.front.sillM === undefined ? { bayHead: true } : {}), ...(bf.groundM > FRONT_MAX_M ? { tall: true } : {}) } as NonNullable<MeshBuilding['retailFront']>, b, [e], [e], b.minHeightM + bf.y0, bf.groundM, origin, undefined, undefined, false));
+          () => retailFrontOn({ ...bf.front, ...(bf.front.sillM === undefined && !own.side ? { bayHead: true } : {}), ...(bf.groundM > FRONT_MAX_M ? { tall: true } : {}) } as NonNullable<MeshBuilding['retailFront']>, b, [e], [e], b.minHeightM + bf.y0, bf.groundM, origin, undefined, undefined, false));
         for (const t of drawn.tris) sign.push({ ...t, tag: 'bay' });
       }
     }

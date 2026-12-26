@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bayFronts } from './mesh.ts';
 import { M_PER_DEG_LAT, bayLengthM, mPerDegLng } from './frame.ts';
-import { SIDE_BAY_OUT_M, joinSides, sideBayOf, wallOutM } from './sideBays.ts';
+import { SIDE_BAY_OUT_M, joinSides, sideBayOf, wallOutM, wallLine } from './sideBays.ts';
 import type { RetailBay } from './types.ts';
 
 const origin = { lng: 4.8643, lat: 52.3625 }, kx = mPerDegLng(origin.lat);
@@ -38,4 +38,11 @@ test('a wall that stands out of the register\'s line carries its shop front with
   assert.equal(wallOutM([2, 2, 2, 2, 2, 2]), 0);
   const far = sideBayOf({ pandId: 'p', a: ll(12, 0), b: ll(12, 8), n: [1, 0], bearingDeg: 90, wallM: 0.37 }, front(1, 11), kx, M_PER_DEG_LAT);
   assert.ok(Math.abs((far.a[0] - origin.lng) * kx - 12.37 - SIDE_BAY_OUT_M) < 0.01);
+});
+
+test('a wall askew of the line is met at both ends, a straight one with one number', () => {
+  const reads = (at: (s: number) => number) => Array.from({ length: 48 }, (_, i): [number, number] => [(i + 0.5) / 48, at((i + 0.5) / 48)]);
+  assert.equal(wallLine(reads(() => 0.1)), 0.1);
+  const [a, b] = wallLine(reads(s => 0.3 - 0.2 * s)) as [number, number];
+  assert.ok(Math.abs(a - 0.3) < 0.01 && Math.abs(b - 0.1) < 0.01);
 });

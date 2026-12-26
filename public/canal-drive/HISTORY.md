@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Shops turn their corner, openings follow the glass, fewer nameless fronts (2026-12-26)
+
+- **Why:** older ride notes of David's (a shop that stops at its corner, Haarlemmerplein, Odin, Xenos) and faults read off our own What's New pictures. Each was looked for citywide.
+- **Corners:** a row model draws one wall for a side street, so a corner shop ended at the corner. `scripts/retail-bays/side-bays.ts` measures the side wall on each model and `side-bays.json` holds 55 side bays of
+  51 shops, each with shop glass on a photo (`side-face-reads.json`; 14 sides have none and stay closed). A side bay belongs to the shop at the corner; from 4 m on it carries the name too (`retailBays/sideBays.ts`). 24 of the 55 walls run askew of the register's line, so a wall is
+  measured at both ends (`wallLine`): the first try let half a window sink into the brick.
+- **Slipped openings:** openings read off a model once went stale when the model was rebuilt. Two models were off (Brasserie George, A Fushion); `check:shop-openings` now measures all 83.
+- **Nameless fronts:** 144 shop fronts in hand-made blocks had no shop in the extract. 42 got one from street photos and listings (`shopNoteFixesNoRow.ts`); `check:nameless-bays` holds the other 102, may only fall.
+- **Blank boards:** a name too long for its board was not drawn at all (about 59 of 338 plain-lettered boards). It now loses its last words (`shorterNames` in `retailFront.ts`).
+- **Haarlemmerplein:** Albert Heijn and HEMA had been laid out along the Haarlemmerdijk side only. Units now stand where the photos have them. Bilderdijkstraat 1993 block (Xenos) opens.
+- **Supermarket room:** the flat room (hand-made models, phones) had ten bright blocks a shelf. It now has packs in rows, mostly pale, and a cooled case (`aisles` in `look/shopRoomAtlas.ts`).
+- **To publish:** `scripts/retail-bays/build.ts --publish`, then recompile the world.
+
 ## David's 26 notes on the shop page: rooms by trade, names on hotels, generics sorted (2026-12-26)
 
 - **Why:** David went through `/shopfronts` card by card. Most notes had one of four causes, so each was fixed for every trade: a trade borrowed another trade's room, shelves were too full, printed letters were

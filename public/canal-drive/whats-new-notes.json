@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Corner shops turn the corner",
+      "text": "In many rows a corner shop stopped at its corner and showed the side street a plain wall. 51 of them now have their windows and their name on both streets, read from street photos.",
+      "where": [
+        4.87198,
+        52.36744
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-corner-xenos-before.jpg",
+          "alt": "A plain brick wall with small windows on the Bilderdijkstraat",
+          "caption": "Xenos, Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.26,
+              0.93,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-corner-xenos-after.jpg",
+          "alt": "The same wall with the long windows of Xenos and its name",
+          "caption": "Xenos, Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shops stand where their windows are",
+      "text": "Some shop rooms had slipped away from the windows of their building, and some shops had no windows at all. Brasserie George and A Fushion are back in place, Albert Heijn and HEMA look out over the Haarlemmerplein, and 42 nameless shops got their name. Supermarket shelves seen through the glass are calmer too.",
+      "where": [
+        4.88406,
+        52.38464
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-openings-brasserie-george-before.jpg",
+          "alt": "Two tall strips of a room standing off their windows",
+          "caption": "Brasserie George — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              0.98,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-brasserie-george-after.jpg",
+          "alt": "The room behind each window of the brasserie",
+          "caption": "Brasserie George — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-a-fushion-before.jpg",
+          "alt": "Rooms wider than their windows, over the doors and wall",
+          "caption": "A Fushion — Before",
+          "guard": {
+            "target": [
+              0.04,
+              0.18,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-a-fushion-after.jpg",
+          "alt": "Each room inside its own window",
+          "caption": "A Fushion — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-square-haarlemmerplein-before.jpg",
+          "alt": "Blue, empty windows along the square",
+          "caption": "Haarlemmerplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              0.92,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-square-haarlemmerplein-after.jpg",
+          "alt": "Lit supermarket and HEMA rooms along the square",
+          "caption": "Haarlemmerplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shops that sell what is on their sign",
       "text": "Many shops borrowed another shop's room: a lamp shop full of sofas, a washing machine shop full of phones, a yoga studio with dumbbells. Lamps, white goods, carpets, pets, tools, yoga, burgers, rubber ducks and Turkish bakeries now have rooms of their own, and Starbucks, McDonald's, Praxis, HEMA and Odido are nearer to the real ones. Printed shop names are sharper everywhere.",
       "images": [
