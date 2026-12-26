@@ -419,6 +419,24 @@
       ],
       "images": [
         {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-before.jpg",
+          "alt": "A long brown block with two rows of office windows",
+          "caption": "Het Zandkasteel, its main entrance — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-after.jpg",
+          "alt": "A folded copper roof on brick piers over glass doors, with the brick towers behind",
+          "caption": "Het Zandkasteel, its main entrance — After"
+        },
+        {
           "src": "whats-new/2026-12-26-zandkasteel-square-before.jpg",
           "alt": "A yellow block of loose parts with ordinary office windows",
           "caption": "Het Zandkasteel from Bijlmerplein — Before",
