@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { whyText } from './why.ts';
-import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -147,4 +147,12 @@ test('the stutter test rides from above three ways and once from the saddle, and
   assert.match(why, /^own 21\/21 \| arrival 900 \| /);
   const figuresNow = { ...figures(), loadS: 100.5, rodeS: 25.1, fps: 59.9, medianMs: 16.7, p95Ms: 133.3, pauses: 100, longestMs: 12345, dprStart: 1.5, dprEnd: 1.25, tier: 'high', why };
   assert.ok(JSON.stringify({ kind: 'done', figures: figuresNow }).length <= 600);
+});
+
+test('the view test rides three views at a rider\'s speed and ends with the first again', () => {
+  assert.deepEqual(planRides('views', ''), ['view-high', 'view-low', 'view-eyes', 'view-high']);
+  const cams = planRides('views', '').map(id => new URLSearchParams(rideQuery(id)).get('cam'));
+  assert.deepEqual(cams, ['chase', 'close', 'fps', 'chase']);
+  assert.match(rideQuery('view-eyes'), /fpsFov=82/);
+  assert.deepEqual(['view-low', 'above', 'now'].map(atRiderSpeed), [true, true, false]);
 });

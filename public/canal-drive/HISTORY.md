@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## The phone test compares the views (2026-12-26)
+
+- **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
+- **What:** "Compare the views" in `phone-test`: high, low, through the rider's eyes, high again, 25 s each at a rider's speed (`VIEWS` in `phoneTest/model.ts`). The second high ride shows how much a warm phone slows down. Compare `dprEnd` too: a picture made coarser to keep pace is a loss.
+
 ## Ramps, tunnels and deck edges come planned with the ready-made ground (2026-12-26)
 
 - **Why:** planning a cell's ramps and tunnels, and reading the edges of its bridge decks from the road survey, were the longest jobs of a ride on the page (0.6-1.0 s and 0.5 s of 25 s at phone size), although they come out the same every time.

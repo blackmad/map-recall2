@@ -6,7 +6,7 @@
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
 import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
 import { whyStalled } from './why.ts';
-import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, STUTTER, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -95,8 +95,7 @@ function run(state: TestState, variant: string): void {
     for (let i = 0; i + 1 < ends.length; i++) { const leg = g.track.findRoute(ends[i], ends[i + 1]); path.push(...(leg.length > 1 ? leg : [ends[i], ends[i + 1]])); }
     const line = path.map(degrees);
     let built = '', r = rail(path);
-    // Finding the stutter: at the speed a rider has. The other rides keep the top speed, to compare with earlier results.
-    const v = (p.maxSpeed || 260) * (STUTTER.some(x => x.id === variant) ? STREET_CRUISE_FRACTION : 1);
+    const v = (p.maxSpeed || 260) * (atRiderSpeed(variant) ? STREET_CRUISE_FRACTION : 1);
     let along = 0, last = 0;
     g._quizFreezesRide = () => false;
     p.handleInput = () => {};

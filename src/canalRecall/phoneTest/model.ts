@@ -53,13 +53,26 @@ export const STUTTER: readonly Variant[] = [
   { id: 'above-coarse', name: 'From above, coarse picture', flags: { view: 'north', dpr: '1' }, rideS: ABOVE_S },
   { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
 ];
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search' | 'stutter';
+/**
+ * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows): the view of
+ * today, the low one behind the bike, through the rider's eyes, and today's again, because a warm phone slows down. The
+ * low one may become the standard only when its slow frames and longest stall are no worse than today's.
+ */
+export const VIEWS: readonly Variant[] = [
+  { id: 'view-high', name: 'High behind the bike, as phones start now', flags: { cam: 'chase' }, rideS: ABOVE_S },
+  { id: 'view-low', name: 'Low behind the bike', flags: { cam: 'close' }, rideS: ABOVE_S },
+  { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
+];
+/** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views';
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'search') return SEARCH.map(v => v.id);
   if (kind === 'stutter') return STUTTER.map(v => v.id);
+  if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
