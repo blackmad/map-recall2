@@ -8105,6 +8105,7 @@
   }
 
   // src/canalRecall/facts/factRotation.ts
+  var interestOf = (fact) => fact.interest ?? 2;
   var RECENT_KIND_MEMORY = 3;
   function factKey(featureId, fact) {
     const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -8141,7 +8142,7 @@
     });
     scored.sort((a, b) => (
       // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
     ));
     const best = scored[0];
     return { fact: best.fact, key: best.key, repeat: best.seen };
@@ -8155,7 +8156,7 @@
     };
   }
   function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
   }
   function pruneHistory(state, maxEntries = 4e3) {
     const entries = Object.entries(state.history);
@@ -8298,7 +8299,7 @@
     const factBody = dutchFact ? choice.fact.textNl : choice.fact.text;
     const composed = composeFactWithOpening(
       factBody,
-      dutchFact ? entry.openingNl : entry.opening || fallbackOpening
+      dutchFact ? entry.openingNl : entry.opening ?? fallbackOpening
     );
     const others = expandedFacts(entry.facts, choice.fact.text);
     const all = composed.opening ? [composed.opening, factBody, ...others.map((fact) => factText(fact))] : [factBody, ...others.map((fact) => factText(fact))];

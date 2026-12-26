@@ -177,6 +177,7 @@ export const CORE_CHECKS = [
   'test:recall-forget',
   'test:canal-clear-all',
   'test:facts',
+  'test:facts-edit',
   'test:map-recall-facts',
   'check:extract-english',
   'check:encyclopedia-disambiguation',

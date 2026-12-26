@@ -3,6 +3,93 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "881 buildings tell their own stories",
+      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
+      "where": [
+        4.88387,
+        52.36222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-stories-before.jpg",
+          "alt": "The card of Paradiso says it is a music venue in a former church",
+          "caption": "Paradiso — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.4,
+              0.9,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-building-stories-after.jpg",
+          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
+          "caption": "Paradiso — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "1,381 new stories along the streets",
+      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
+      "where": [
+        4.88726,
+        52.377344
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-new-stories-before.jpg",
+          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
+          "caption": "De Rode Hoed — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.45,
+              0.82,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-new-stories-after.jpg",
+          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
+          "caption": "De Rode Hoed — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better stories, and the best one first",
+      "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
+      "where": [
+        4.893206,
+        52.367029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-better-stories-before.jpg",
+          "alt": "The card of the Mint Tower tells about scale models in Madurodam and Mini-Europe",
+          "caption": "The Mint Tower's card — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.74,
+              0.47,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-better-stories-after.jpg",
+          "alt": "The card tells how coins were struck in the guard house in 1672",
+          "caption": "The Mint Tower's card — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Learn a street first, then steer into it",
       "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
       "where": [

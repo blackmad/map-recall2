@@ -550,6 +550,13 @@ Free for Antigravity:
 - Refresh `data/shops/listings.json.gz` (`shops:listings`) with the monthly `retail:refresh`: hours and websites age.
 - Building stories on the card are English in the Dutch game (`buildingFacts.ts` has no Dutch).
 
+## Trivia facts (P2, 2026-12-26; HISTORY "Every trivia fact read against its source")
+
+- The building story on a shop's card (`_shopBuildingStory`) still shows the article's first lines, not the building's facts.
+- Other sources than Wikipedia for the places it does not cover (Commons, the monuments register, the city's own street histories); licence first.
+- In the Dutch game a street's or canal's new fact is the first sentence of its Dutch quote, which can miss the point when the quote is longer. A written Dutch sentence per fact (`textNlWriter`) would fix it.
+- Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
+
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were

@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## 881 buildings with an article tell facts from it (2026-12-26)
+
+- 1,831 buildings carry one of 1,224 encyclopedia articles, but their card showed the article's first lines. Now 1,407 facts, each with a written English and a Dutch sentence, made as in the entry below: exact quote,
+  a script for quotes and years, a second reader for all of them (109 English and 124 Dutch sentences put right, 40 facts dropped). 178 articles had nothing worth telling.
+- **Finding them:** a tapped building is known by its register number and one article can cover several buildings, so the facts are found by the article they were read from (`articleFacts.ts`). De Bazel shares those of the
+  city archive that way. A hand-made building has our own description and names no article: 45 are joined by register number in the data (`alsoFor`); the description follows the facts unless they told all of it.
+- **Wrong articles:** 37 articles stood on 146 buildings they do not describe (one person's on 84 houses, a ferry, football clubs, demolished buildings). `drop:wrong-building-articles` takes them off, the builder skips them, and
+  `test:building-facts` fails when one comes back.
+- `building-article-card.spec.ts` had stopped working: it looks for the live building tiles while the game loads the ready-made ones, and a landmark question hid the card. It rides `?world=live` without questions now.
+- `facts.json` grew from 665 to about 1,000 kB compressed; it loads after the start.
+
+## 1,381 new trivia facts for 779 streets, canals and places (2026-12-26)
+
+- David, same day: keep building the trivia knowledge base from the web. 962 places had an encyclopedia article but no fact; the article's first lines were the card. Most are streets.
+- **How:** the whole current article was read (not only its introduction), and up to four facts were picked with the exact sentences they rest on. A script threw out every quote that is not in the article word
+  for word and every year that is not in the quote. A second reader compared all of them with the quote: 74 put right, 33 dropped, 5 graded lower. I read 45 of those left alone: none said something else than its source.
+- **The source itself can be wrong.** The article on the Max Euweplein says Latin has no verb "urinare"; it has, and it means to dive. So "first", "largest" and "has no" claims got a second look: 14 of 3,346 facts put right, softened or
+  dropped (the Boas works was the largest in Europe, not the world). A corrected fact names its second source (`correctedByUrl`) and has its own Dutch sentence, because the quote would repeat the mistake.
+- About 180 places got nothing, on purpose: an architect's name, a tram line or a renovation is no story.
+- **Where:** `scripts/data/added-facts-amsterdam.json`, with the article version read; `facts:edit` puts them in. A test checks that every street or canal with a fact is one whose card asks for it.
+- Six more names lost a neighbour's article (Brug 361 and 388, HvA, Ringweg-West, Binnen Dommersstraat, the BPC monument). Postjesweg: the register calls a "postje" a fish and the encyclopedia a small bridge, so its line now claims neither.
+- `facts.json` grew from 386 to 668 kB compressed; it loads after the start.
+
+## Every trivia fact read against its source, and the best one told first (2026-12-26)
+
+- David: keep building the trivia, "and also refining the facts in it, how we summarize and pick".
+- **All 2,351 Amsterdam facts were read beside their source quotes.** 296, one in eight, said something the source did not: "2 hoog" (second floor) had become a two-metre window, the
+  Kostverlorenvaart a "Lost Fleet", clockworks hourglasses. 382 facts went, nearly all others were rewritten; 1,969 are left at 904 places. A second model read the rewrites and flagged 11, 9 of them rightly.
+- **Picking:** each fact has a grade (`interest` 1 to 3) and the best unseen one comes first; before, the kind of fact decided. The map quiz tells a plain record only where there is nothing better.
+- **What a place is:** the card's first line was the encyclopedia's first sentence, often with pronunciation signs or cut off with "…". It is now one short line, or none where the name says it all.
+- **Wrong place:** 17 names carried the article of a namesake (the Grote Haven told of Valletta's harbour); removed from streets, water and street knowledge.
+- **Street names:** 5,427 names have one sentence in English and Dutch saying why. 655 of them had another street's English: translations were cached by the Dutch text, so the Egelantiersgracht was named after the barberry.
+- The verdicts are data (`scripts/data/fact-edits-amsterdam.json`, `street-name-lines-amsterdam.json`), applied by `facts:edit` and `add:street-name-lines`; `test:facts-edit` is in the gate. See `FACT_PIPELINE.md`.
 ## Teach first is the normal ride (2026-12-26)
 
 - **Why:** David, 2026-12-26, on turning on the rides that teach first: "sure try it". Built 2026-12-22 behind switches (entries below); this flips them.

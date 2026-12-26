@@ -60,6 +60,7 @@ import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
 import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
 import { articleCard, type BuildingArticle } from '../buildingArticles';
+import { factIdForArticle, withArticleFacts, withOwnDescription } from '../facts/articleFacts';
 import { StreetArtIndex, streetArtCard, streetArtKindPhrase, type StreetArtFile } from '../streetArt';
 import { manualPoiBuildingIds, mergeManualPoiFeatures } from './manualPoiCatalog';
 import { withDisplayNames } from './placeNames';
@@ -204,8 +205,11 @@ export class GameLandmarkRuntime {
     if (!this._facts || !this._facts.size) return notice;
     // Prefer the catalog opening; fall back to the encyclopedia lede already
     // on this notice before rotation overwrites `detail`.
+    // A clicked building is known by its register number; its facts, by the article they were read from.
+    const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith('clicked-')
+      ? factIdForArticle(this._facts, notice.wikipediaUrl) : '';
     const chosen = factCardText(
-      notice.id,
+      articleFacts || notice.id,
       this._facts,
       this._factRotation,
       notice.detail || notice.longDetail,
@@ -214,6 +218,11 @@ export class GameLandmarkRuntime {
     // The Dutch game keeps a Dutch lede over a fact with no Dutch text (#307).
     if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
     this._commitFact(chosen.choice);
+    if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : 'en' };
+    // The description is English, so the Dutch game shows the facts alone.
+    if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
+      return { ...notice, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
+    }
     // A street/bridge card keeps its name origin first and its register line.
     const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
     return { ...notice, ...text };
@@ -383,12 +392,14 @@ export class GameLandmarkRuntime {
     inFlight.add(plainId);
     void store.ensureAt(building.lngLat[0], building.lngLat[1]).then(() => {
       if (!stillOpen() || (!store.lookup(factsIdOf(building)) && !store.article(building.id))) return;
-      const card = this._cardForClickedBuilding(building);
+      const plain = this._cardForClickedBuilding(building);
       const open = this._landmarkNotice;
-      if (!card || !open || !cardIds.has(open.id)) return;
+      // A card that already tells a fact keeps it: rebuilding would swap it for the next one.
+      if (!plain || !open || !cardIds.has(open.id) || open.factKind) return;
+      const card = this._facts ? this._withRotatedFact(plain) : plain;
       // The article's name, lede, link and photo land with the tile too.
-      const { name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata };
+      const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
       this._ensureLandmarkImage(this._landmarkNotice);
     }).finally(() => inFlight.delete(plainId));
   }
