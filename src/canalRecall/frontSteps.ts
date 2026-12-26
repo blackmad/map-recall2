@@ -15,6 +15,8 @@ export const STEPS_MAX_WIDE_M = 2.8;
 export const FRONT_MIN_M = 2.4;
 /** A joint that turns less than this does not end a wall. */
 const JOINT_DEG = 12;
+/** Corners closer than this are one. */
+const SAME_CORNER_M = 0.08;
 const DEG = 180 / Math.PI;
 
 /**
@@ -73,7 +75,9 @@ export function cutFrontSteps(ring: readonly P[], onStreet: (a: P, b: P) => bool
   if (ring.length < 7) return ring;
   let area = 0;
   for (let i = 1; i < ring.length; i++) area += ring[i - 1][0] * ring[i][1] - ring[i][0] * ring[i - 1][1];
+  // A corner filed twice a few centimetres apart is one corner: its twin would stay behind as a spike where the steps were.
   let pts: P[] = ring.slice(0, -1), changed = false;
+  pts = pts.filter((p, i) => dist(pts[(i + pts.length - 1) % pts.length], p) > SAME_CORNER_M);
   if (area < 0) pts.reverse();
   for (let i = 0; i < 4; i++) { const next = withoutOne(pts, onStreet); if (!next) break; pts = next; changed = true; }
   if (!changed) return ring;

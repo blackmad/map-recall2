@@ -19,6 +19,11 @@ test('steps at the end of a front go, wherever the ring starts and whichever way
   }
 });
 
+test('a corner filed twice leaves no spike (pand 0363100012175317)', () => {
+  const twice: P[] = atEnd.flatMap(([x, y], i) => i === 0 || i === atEnd.length - 1 ? [[x, y] as P] : [[x, y] as P, [x + 0.03, y + 0.02] as P]);
+  assert.equal(cutFrontSteps(twice, down).length, 5);
+});
+
 test('steps in the middle go and the joint of the two walls stays', () => {
   const out = cutFrontSteps(middle, down);
   assert.ok(out.every(p => p[1] >= -1e-9) && out.some(p => p[0] === 4 && p[1] === 0.1));

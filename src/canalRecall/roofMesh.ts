@@ -1472,8 +1472,10 @@ const asCornice = (plan: RoofPlan): RoofPlan => ({ ...plan, kind: 'gable', gable
 function seatOnFront(piece: RoofPiece, mesh: readonly Vec2[], facing: StreetFacing): RoofPiece {
   const { rect, plan } = piece, bare = !!plan.undescribed && (plan.kind === 'pitched' || plan.kind === 'mansard');
   if ((plan.kind !== 'gable' && !bare) || plan.rowCrown || plan.rowDormers || plan.buurtKit) return piece;
-  // A house between two streets: the front its box misses, when nothing says which front the gable belongs to.
-  const { ahead: walls, besideM } = streetWalls(mesh, rect, facing), ahead = (bare || plan.undescribed) && walls.find(w => !seatedOn(rect, w) && walls.some(o => o.end !== w.end)) || walls[0];
+  // A house between two streets: the front its box misses, when nothing says which front the gable belongs to. A pointed gable
+  // shows at both ends, and stands square on the narrower front.
+  const { ahead: walls, besideM } = streetWalls(mesh, rect, facing), pointed = !bare && plan.gable === 'plain', missed = (bare || plan.undescribed || pointed ? walls : []).filter(w => !seatedOn(rect, w) && walls.some(o => o.end !== w.end));
+  const ahead = missed[pointed ? missed.length - 1 : 0] ?? walls[0];
   if (!ahead || (bare && (ahead.len > TURN_MAX_FRONT_M || (besideM > ahead.len && (rect.wid > 8.5 || rect.len < 1.25 * rect.wid))))) return piece;
   if (!seatedOn(rect, ahead)) {
     const on = saddleOnWall(mesh, ahead);

@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Straight roofs and whole fronts on the canals",
+      "text": "Roofs on crooked plots now stand on the middle of their front instead of sloping from one side to the other. 270 old canal houses lost a blank strip of brick that squeezed their windows. And 3,400 houses that wore a stepped or bell gable by chance have a straight cornice, as most of them do in the street.",
+      "where": [
+        4.88554,
+        52.37747
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-before.jpg",
+          "alt": "A house whose roof slopes from its left side to its right",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.53,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-after.jpg",
+          "alt": "The same house with a pointed gable in the middle",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-before.jpg",
+          "alt": "Houses with blank brick strips beside squeezed windows",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.12,
+              0.52,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-after.jpg",
+          "alt": "The same houses with windows over the whole front",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Old houses wear their real gables",
       "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
       "where": [
