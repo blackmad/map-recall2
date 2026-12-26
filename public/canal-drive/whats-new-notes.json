@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "No more roof boxes in the sky",
+      "text": "Beside 101 houses, air conditioners, skylights and solar panels hung in the air, up to 48 metres from their own roof. They stand on the right roof again, or are gone where a house has been redrawn since the aerial photo was read.",
+      "where": [
+        4.885578,
+        52.377891
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-before.jpg",
+          "alt": "Canal houses with a white slab and two small boxes floating in the sky above them",
+          "caption": "Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-after.jpg",
+          "alt": "The same canal houses under an empty sky",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Leaves no longer sparkle as you ride",
       "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
       "where": [
