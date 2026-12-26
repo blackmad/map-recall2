@@ -395,7 +395,7 @@ Free for Antigravity:
   Lijnbaansgracht; Weteringschans 91-181). The 29 most seen on other buildings are read too: squares, gardens,
   underground garages and canopies. Vriesseveem 9 lacks its glass bridge and gate on the Piet Heinkade.
 - **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses", "The Javastraat"):** Eerste Constantijn
-  Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg, in this order. David said yes to all of them, live shops included (2026-12-26). Any other street needs its own yes. Left out so far: Weteringschans 24,
+  Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg, in this order. Asked which, David wrote "All of them?" (2026-12-26); live shops on them wait for a plain yes. Left out so far: Weteringschans 24,
   140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
   52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.
 - **De Clercqstraat 2-22:** rebuild with `clercq-odd-builder.ts` `house()` and retire `chunk-face-clercq-236681`.
