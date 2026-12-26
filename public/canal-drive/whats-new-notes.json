@@ -12,12 +12,20 @@
       "images": [
         {
           "src": "whats-new/2026-12-26-names-from-above-before.jpg",
-          "alt": "The Zuidas from above; Mahlerlaan is written on the roof of a tower and George Gershwinlaan across another building",
-          "caption": "Mahlerlaan on a tower's roof (top right) — Before"
+          "alt": "A corner of the Zuidas from above; Mahlerlaan is written on the roof of a tower and George Gershwinlaan across another building",
+          "caption": "Mahlerlaan on a tower's roof, George Gershwinlaan across a building — Before",
+          "guard": {
+            "target": [
+              0.88,
+              0.4,
+              0.08,
+              0.25
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-names-from-above-after.jpg",
-          "alt": "The same view; the names on the roofs are gone and Gustav Mahlerplein stands on the open street",
+          "alt": "The same view; the names on the roofs are gone",
           "caption": "Names only where the street is in sight — After"
         }
       ]
