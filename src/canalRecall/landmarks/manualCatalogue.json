@@ -479515,5 +479515,199 @@
         ]
       ]
     }
+  },
+  {
+    "id": "wibautstraat-80",
+    "name": "Wibautstraat 62-84",
+    "category": "ordinary",
+    "modelUrl": "./models/wibautstraat-80.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012129127"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91067986,
+        52.35561705
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 64.7,
+      "widthMetres": 88.6
+    },
+    "surveyed": {
+      "anchor": [
+        4.91067986,
+        52.35561705
+      ],
+      "northOffsetDegrees": -0.377,
+      "source": "Vertex average of the BAG 0363100012129127 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.75 m NAP (scripts/landmarks/wibautstraat-80-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/wibautstraat-80-inventory.json. North offset -0.38: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 32.2,
+    "bagYear": 1966,
+    "materialOverrides": {
+      "brick": "#bcc0c3",
+      "stone": "#a9aaa6",
+      "white": "#d9dbd8",
+      "slate": "#3b3f43",
+      "blue": "#565c61",
+      "sandstone": "#77756f",
+      "ochre": "#94928d",
+      "concrete": "#868b8b",
+      "greyBrick": "#6d7374",
+      "copper": "#77766f",
+      "bronze": "#24282a",
+      "red": "#3f8fc4",
+      "frame": "#3b3f43",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Wibautstraat 62-84 (1966)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012129127",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): two wings of white brick bands and dark ribbon windows, a crown of two floors in a grid of taupe posts over an open floor, shops behind forked columns and an open corner, and a low hall in the yard; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.91100183,
+            52.35543554
+          ],
+          [
+            4.9110031,
+            52.3554334
+          ],
+          [
+            4.91101679,
+            52.35543649
+          ],
+          [
+            4.91099359,
+            52.3554749
+          ],
+          [
+            4.91100339,
+            52.3554771
+          ],
+          [
+            4.91100443,
+            52.35547733
+          ],
+          [
+            4.91096415,
+            52.35554461
+          ],
+          [
+            4.91094753,
+            52.35557238
+          ],
+          [
+            4.91093788,
+            52.35557022
+          ],
+          [
+            4.91079295,
+            52.3558122
+          ],
+          [
+            4.91080407,
+            52.35581479
+          ],
+          [
+            4.91074502,
+            52.35590991
+          ],
+          [
+            4.91074026,
+            52.35590872
+          ],
+          [
+            4.91073543,
+            52.35590763
+          ],
+          [
+            4.91062901,
+            52.35608594
+          ],
+          [
+            4.91006139,
+            52.35595698
+          ],
+          [
+            4.91008239,
+            52.35592237
+          ],
+          [
+            4.91008499,
+            52.35592297
+          ],
+          [
+            4.91008522,
+            52.35592262
+          ],
+          [
+            4.9100888,
+            52.35591672
+          ],
+          [
+            4.91014874,
+            52.35581843
+          ],
+          [
+            4.9101464,
+            52.35581789
+          ],
+          [
+            4.9104638,
+            52.35528874
+          ],
+          [
+            4.9104663,
+            52.35528932
+          ],
+          [
+            4.91068709,
+            52.35533927
+          ],
+          [
+            4.91070505,
+            52.35534334
+          ],
+          [
+            4.91076951,
+            52.35535792
+          ],
+          [
+            4.9107808,
+            52.35533999
+          ],
+          [
+            4.91098242,
+            52.35538562
+          ],
+          [
+            4.91096443,
+            52.35541515
+          ],
+          [
+            4.9109606,
+            52.35542145
+          ],
+          [
+            4.91095803,
+            52.35542567
+          ],
+          [
+            4.91100183,
+            52.35543554
+          ]
+        ]
+      ]
+    }
   }
 ]

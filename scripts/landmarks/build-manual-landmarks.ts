@@ -1308,6 +1308,7 @@ import {buildMeeuwenlaan128} from './meeuwenlaan-128-builder';
 import {buildBosEnLommerplein2} from './bos-en-lommerplein-2-builder';
 import {buildBosEnLommerplein146} from './bos-en-lommerplein-146-builder';
 import {buildBosEnLommerplein250} from './bos-en-lommerplein-250-builder';
+import {buildWibautstraat80} from './wibautstraat-80-builder';
 import {buildMercatorplein10} from './mercatorplein-10-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
 import {buildGuntersMeuser} from './gunters-meuser-builder';
@@ -3029,6 +3030,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='bos-en-lommerplein-2')buildBosEnLommerplein2(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='bos-en-lommerplein-146')buildBosEnLommerplein146(helpers);
     else if(id==='bos-en-lommerplein-250')buildBosEnLommerplein250(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='wibautstraat-80')buildWibautstraat80(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='mercatorplein-10')buildMercatorplein10(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='gunters-meuser')buildGuntersMeuser(helpers);

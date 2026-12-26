@@ -3,6 +3,65 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Albert Heijn on the Wibautstraat",
+      "text": "The big block on the corner of the Wibautstraat and the Eerste Oosterparkstraat looks like itself: white brick bands, a crown of posts on the roof, balconies at the back, and Albert Heijn between its forked columns, with Gall & Gall and Etos beside it.",
+      "where": [
+        4.9112,
+        52.3557
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-before.jpg",
+          "alt": "A beige block with even windows",
+          "caption": "Across the Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.56,
+              0,
+              0.14,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-after.jpg",
+          "alt": "White brick bands, dark windows and a crown of posts on top",
+          "caption": "Across the Wibautstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-before.jpg",
+          "alt": "A row of beige shopfronts",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-after.jpg",
+          "alt": "A shop entrance between two forked concrete columns",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-before.jpg",
+          "alt": "Beige walls",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-after.jpg",
+          "alt": "Balconies over a grey hall",
+          "caption": "The back — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-before.jpg",
+          "alt": "A beige block",
+          "caption": "From the south — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-after.jpg",
+          "alt": "White brick with a dark shop floor",
+          "caption": "From the south — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Ride at golden hour or at night",
       "text": "There is a new choice called Light under More options. At golden hour the sun is low and warm, and people are home. At night the street lamps are lit where they really stand, shops and living rooms glow, and the water catches the light. Bright daylight stays the standard. For now only on computers.",
       "where": [
