@@ -9,6 +9,7 @@ import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 // EZ-Tree's crowns, grown here (`?freePlants=0` or a touch device: our own models).
 import {freePlantsOn,loadPicture,KEEP_NORMAL} from '../../../src/canalRecall/freePlants/pack.ts';
+import {crownFoot,LIFT_DECL,LIFT_GLSL,LEAF_AT_GLSL,LEAF_NEAR_DECL,LEAF_NEAR} from '../../../src/canalRecall/trees/crownClearance.ts';
 import {GROWN,grow,grownTree,withLeaf,LEAF_GLSL} from '../../../src/canalRecall/freePlants/grownTrees.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
@@ -86,9 +87,9 @@ function freshGreen(c) {
   const o=c.getHSL({},THREE.SRGBColorSpace);
   return o.h>.15&&o.h<.5&&o.l<.42?c.setHSL(o.h,o.s,o.l+(.42-o.l)*.6,THREE.SRGBColorSpace):c;
 }
-// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
-function barkColours(material,bothSides=false) {
-  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>',`#include <color_vertex>${LEAF_GLSL(bothSides)}\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);`);};
+// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only. `foot`: trees/crownClearance.ts.
+function barkColours(material,bothSides=false,foot=0) {
+  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.uniforms.crownFoot={value:foot};shader.fragmentShader=LEAF_NEAR_DECL+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>${LEAF_NEAR}`);shader.vertexShader='attribute float bark;\n'+LIFT_DECL+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>${LIFT_GLSL}`).replace('#include <project_vertex>',`#include <project_vertex>${LEAF_AT_GLSL}`).replace('#include <color_vertex>',`#include <color_vertex>${LEAF_GLSL(bothSides)}\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);`);};
   material.customProgramCacheKey=()=>bothSides?'canal-tree-bark-both':'canal-tree-bark';
 }
 
@@ -184,7 +185,7 @@ export class InventoryTrees {
     this.clear();this.flushFades();this.map.off('moveend',this.move);
     for(const geometry of this.geometries.values())geometry.dispose();
     for(const material of this.materials.values())material.dispose();
-    this.geometries.clear();this.materials.clear();this.leafMap?.dispose();this.leafMap=null;this.grownMap?.dispose();this.grownMap=null;
+    this.geometries.clear();this.materials.clear();this.crownFeet?.clear();this.leafMap?.dispose();this.leafMap=null;this.grownMap?.dispose();this.grownMap=null;
   }
   async load(root) {
     const generation=++this.generation;
@@ -724,13 +725,15 @@ export class InventoryTrees {
       this.geometries.set(id,g);}
     return g;
   }
+  // All of a tree's models rise alike, by where the leaves of the nearest one begin.
+  crownFootOf(key) {return (this.crownFeet??=new Map()).get(key)??(()=>{const g=this.modelGeometry(key,'near'),f=crownFoot(key.split('-')[1],{positions:g.getAttribute('position').array,bark:g.getAttribute('bark').array});this.crownFeet.set(key,f);return f;})();}
   groupDrawing(key,lod='far') {
     if(/^tree-/.test(key)){
       // One material a model: each knows between which distances it is drawn.
-      const grown=this.grownMesh(key,lod),leaves=this.style==='lush'&&lod!=='shadow',name=`${grown?'grown':'tree'}-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
+      const grown=this.grownMesh(key,lod),leaves=this.style==='lush'&&lod!=='shadow',foot=this.crownFootOf(key),name=`${grown?'grown':'tree'}-${lod}-${foot}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
       if(!this.materials.has(name)){
         const mat=grown?this.grownMaterial(lod):new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
-        barkColours(mat,!!grown);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
+        barkColours(mat,!!grown,foot);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
         this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);
       }
       return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};

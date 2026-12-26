@@ -1,5 +1,150 @@
 # Canal Recall — what is built
 
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
+
+## Van Vloten, Meeuwenlaan 128 (2026-12-26)
+
+- One pand (0363100012095789, 1952), three parts that share nothing: a glass showroom bent round the corner, a tiled box, and a hall of concrete frames with metal cladding. The generic
+  drawing gave all of it office windows, because the register only says "shop, 1,998 m2". Walls laid flat from the city's street panoramas, roofs from 3DBAG.
+- **The windows of the showroom are single tall panes**, so the live bays state their own glass (`glass: {paneM, headM, riserM}`): without it a front draws a high foot and a row of small lights on top.
+- **Look for a wall from further away before calling it unseen.** The back of the hall was first drawn plain as "no photo". It is visible over the petrol station from 40 m: two fields of brown brick
+  between white columns. The Volvo signs of 2022 are gone on the photos of 2025, so they are not drawn.
+- Inferred: that back wall below 5.6 m, the height of the lean-to behind it, the foot of the wall against the neighbours.
+
+## Bos en Lommerplein shopping centre (2026-12-25)
+
+- **Three models, six panden, one kit** (`bos-en-lommerplein-kit.ts`): number 2 (0363100012097332), 146 with the Blue Tower and both bridge buildings
+  (0363100012150733, 0363100012201129, 0363100012227645, 0363100012201127) and 250 with the Stadsloket West (0363100012118358). Outlines from the BAG, heights from 3DBAG,
+  walls and shops read from the city's street panoramas.
+- **The square stands a storey over the streets.** Each model's zero is the pavement of the Leeuwendalersweg (`zeroAt`) and the square is a floor at 4.05 m, so one
+  model has shops at two heights.
+- **A pand cut by a passage has tile pieces of its own**, `passage:<pand>:0..2`. Suppressing the pand alone left a plain block standing inside the west bridge; the pieces
+  go in `suppressOsmIds` too.
+- **A chain without a sign word drew its neighbour's shop.** Albert Heijn's bays showed the room of the KFC next door: `bayFronts` took every unit without a word for the
+  pand's own shop. Another chain is now a neighbour when the row names a unit of its own. Five panden in the city had one, two of them here.
+- **The blank wall check found real gaps.** Its photos beside the model showed a glass hall and glass strips on the ring road side, black tiles with louvres in the passage, and
+  shops beside the stairs and under the west bridge, all missing at first. The 17 walls that stay plain are in `blank-walls-confirmed.json`, each with its panorama.
+- Inferred, no photo: the walls round the yards, the tower's and the homes' side to the square at number 2, one pair of windows beside the stairs. Pand 0363100012201127 is
+  hidden and not modelled: it has no surveyed height. The stairs under the east bridge are missing: the game's ground is a slope there.
+
+## Old house fronts stand in the middle again (2026-12-26)
+
+- **Why:** David, 2026-12-26, with a picture of Prinsengracht 122 and 120: "why slightly offcenter?" Both are straight and evenly spread in the street.
+- **Cause:** the building register files one step of a few to 45 cm in such a front. The step ends the wall run, so the windows and the gable stood in the
+  middle of the wide piece and the narrow piece stayed bare. Four storeys high, that reads as a front pushed to one side.
+- **Fix:** `isSteppedHouseFront` (joggedFronts.ts): a front of 3 to 9 m between two real corners, with a step of at most 45 cm and a piece under 2 m, is drawn
+  as one straight wall. 1,529 houses in the city, 997 of them on the street without a model of their own; 667 of those stood 15 cm or more off the middle.
+- **Only houses built before 1915.** Street photos of 106 such fronts: on every older one that shows clearly the windows spread evenly over the whole width (the
+  step is often a door recess at street level). From the 1920s on the narrow piece is often a stair, a porch or a bay, and the windows really stand to one side.
+- **Not** where the front steps on past the piece (a wider front would be cut in two), and not where a neighbour stands against the step.
+- `check:bare-fronts` counts such fronts (`pushedFronts`). The stair doors of the homes above shops moved along with their walls (`home-doors.ts --only`, 55 houses);
+  three café sets moved off a door, and `street-life/leaves-off-doors.ts` took the leaves off 166 doors.
+- `home-doors.ts` lost homes in crowded squares: a cut-off page of the address service now holds 990 to 999 addresses, not 1,000, and was taken for whole.
+  Anything over 700 is split. Delete `.cache/retail-ground/home-doors` from before this date.
+
+## 2026-12-26: Window panes counted, not guessed from a word
+
+- "Small panes" drew twelve panes. On 147 photos of houses whose reading we had, 28 of the 71 "small" houses have only four or six panes, and five
+  "large" ones have nine. Now the count itself is the reading: `scripts/look/pane-counts.json` (across, rows), packed into `read-fronts.json` `panes`.
+- The other 2,745 houses from before 1860 without a model were read in bulk (Gemini low on David's plan); 60 looked at by eye, every drawn grid in the sample was
+  really a grid. 2,516 houses now carry a count: 522 plain, 1,003 of four panes, 334 of six, 239 of nine, 418 of twelve and more (drawn as twelve).
+  Not drawn: 281 hidden, 67 doubtful, and 24 with two lights and no cross bar.
+- Fewer panes higher up (`readPanesHigh`, 378 houses): the upper wall is cut in two at that storey, two triangles a wall piece (`splitHigh`). Only
+  where the photo note names a floor and a smaller count; notes about side, middle or gable windows are left alone.
+- Generated houses: `look/smallPanes.ts` picks one of five windows, among them new ones of six and nine panes. The window atlas is full, so
+  they took the slots of two door pictures that were pixel for pixel the same as two others; the layer count stays 191.
+- Per-house models (41 reinstalled): `panes` on a front draws the counted bars at 3 cm (`buildingRecipe/paneBars.ts`), where `sash-small-panes` drew bars
+  of 7 to 10 cm. +1.1 % triangles over the 41.
+- A house that takes the six- or nine-pane window also takes that window's plain brick heads, so diced pale corner blocks go.
+
+## Large tables are data, not program code (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. A memory snapshot of the iPhone simulator, 1.5 s into a ride, showed 94 of 276 MB as compiled functions. The landmark catalogue (4.7 MB), the ordinary buildings (1.6 MB), the crossings and the wall colours were imported as `.json`, which esbuild writes out as object literals: Safari compiles them, runs them once and keeps the result.
+- **Now** `scripts/lib/json-as-data.mjs` writes `JSON.parse('…')` for every table over 2,000 characters, in every ride bundle that has one (`scripts/esbuild-data.mjs`, `build-3d-bundles.mjs`, `esbuild-ride-bundle.mjs`).
+- **Measured** in Safari's engine on Linux, one bundle on an empty page, above that page: `signature-placement` 270 MB at its peak and 74 after, now 90 and 48; `three-buildings` 210 and 73, now 125 and 56. A whole ride, four pairs: about 100 MB lower 11 s in (1,845 to 1,741 on average); at 34 s no difference three pairs could show.
+- **Not done:** `own-ground-worker` (0.9 MB of tables). The ready-made ground is keyed on that bundle, so changing it rebuilds the whole city.
+
+## 2026-12-26: Row templates for Bos en Lommer, and De Baarsjes measured
+
+- David: "what ever happened with per-buurt templates to get things mostly right?". Bos en Lommer with Landlust (1,415 houses, 200 rows) is the
+  next district; De Baarsjes (2,370 houses) had gone live with a borrowed brick colour and guessed roofs, and is now measured.
+- Brick comes from street photos for 429 of 516 rows; roof edge, storeys and attic lights for 362 rows, each read from a photo of that row.
+- **Cause of the false gables:** the roof register calls these blocks "slanted", but they end in a low attic storey with small square lights under a flat roof.
+  The generator can now say that (`atticBand`), and the row's cornice lies on top of it.
+- Blind test on 16 random streets in the real game: closer to the photo in 13, worse in 1, one tie, one photo hidden. The judge's most common fault, tiles
+  hidden behind the cornice, was fixed afterwards (cap 2.0 to 3.4 m). Bay windows, balconies and paired doors are still missing.
+- **Flat windows on every template house (about 8,000, of which 6,589 were live):** the upper windows were flat panes with two cream strips, while ordinary houses have set-in glass with curtains
+  and reflections. `row-glazing`, made for the wider windows of Kinkerstraat, laid its panes over the casement cells, which paint the same window at the same width. A front whose cells already do that keeps
+  them (`cellGlazed`, rowFront.ts), and the cells now have the post under the toplight. The other row templates (Rivierenbuurt, Apollobuurt) get it too, at the next world recompile.
+- Templates are counted apart from covered buildings. Details: `docs/handoffs/buurt-generators-20261115.md`, round 10.
+## A clearer riding screen on a phone (2026-12-26)
+
+- David, playing on an iPhone 16 Pro in Safari: "god that UI looks awful". On that screen (402 x 681 points) three grey see-through slabs stood in the middle of the lower half, over the road and close to
+  the bike, under a hint line full of symbols.
+- **Turn buttons** (`touchControls.ts`, `turnButtonLayout`): round, 76 px, one in each lower corner; turning round is a 52 px button between them. The map between them can be tapped and dragged. They start
+  at 86 % of the height, where the slabs started at 73 %. On its side the phone has cards along the right, so all three sit at the left hand. The stick of the other control modes is as it was; which of the
+  two is laid out travels on the viewport (`streetPad`), because the cards are placed round it.
+- **Settings, help and Report a problem** shared the right corner; upright they now open under the top cards, opposite the minimap.
+- The sign for where you ride to is small on a phone (the large one is the street you are on), and the distance keeps its line. The question card on a short phone drops its chip for room round the question.
+- A ride that a link starts by itself (`?ride=free`, `review`, `daily` without a pair) goes to the loading screen at once; the settings sheet stood there for seconds first. The loading title is in sentence case.
+- The speed test page has the game's own colours and buttons.
+## Café chairs and tables with legs (2026-12-26)
+
+- **Why:** David sent a picture of the terrace of Golden Thali: black slabs and white boxes. Every terrace chair was a seat on two side plates, and a restaurant table a solid white box.
+- **How many:** every table set in the city, 12,349 at 2,262 terraces (4,044 restaurant tables with four chairs, 2,872 lunchroom, 2,770 café, 1,302 brown café, 1,252 benches against
+  the wall, 109 bar tables). Places, sizes and the terraces file are unchanged; parasols, planters and wind screens too.
+- **Now** (`terraces/tableSets.ts`): bentwood, woven, slatted and pressed-metal chairs, high stools and slatted benches in flat colours, tables you can see under, a cloth with hanging corners,
+  a flower or a candle on the table. A terrace keeps one kind and one colour, chosen from its permit id: no register says which chairs stand where, so that part is made up.
+  No near-black: its shape is lost in the ride's light. Drawn by ourselves rather than borrowed, so the three levels of detail share one outline and one draw.
+- **No heavier:** the 8 sets nearest the rider (within 30 m) are drawn in full, 170 to 480 triangles; the rest to 36 m in thin flat parts, and beyond that in a few faces (the blocks ran to 60 m).
+  Standing at each terrace in turn, the furniture within 150 m is 3,386 triangles on average (blocks: 3,428) and 15,207 at the busiest (22,268). Still one draw. `tableSets.test.ts` holds it.
+## The page holds a quarter less of its own data (2026-12-26)
+
+- **Why:** David's iPhone closes the game at 2 GB. Recorded over the cable, the page process passes 1.3 GB in 2.5 s and the game's own page, without its workers, holds about 950 MB.
+- **What was kept for nothing** (what the page's memory snapshot of a phone-sized Chromium named, 11 s into a free ride at the Westerkerk; 404 MB before, 311 after):
+  the city overview (water, land use, street names, 65 MB to 16) held every point as its own small array and a label with its points for each of the 50,000 named street pieces. It is now a few flat number arrays
+  (`overviewFormat.ts` `LineStore`), a pool worker makes them, so the page never parses the 6 MB file, and a label is made when a view first meets it (`labelLayer.ts` `overviewEntry`);
+  the raw street list (27 MB) stayed alive through the whole start hold because `_loadOSMAndStart` kept it in a local (`game-route.js`);
+  the overview's index tiles (10 MB) stayed with the draw callbacks (`tiledGeometry.ts` `drawAsSpans`).
+- **Nothing on screen changes:** every coordinate reads back to the last digit and water answers the same at 40,000 points (`overviewPacked.test.ts`); at 72 views over six zooms the same labels win in the same places.
+- **For the next one:** a callback or an unfinished `async` function keeps every local it can see. Look for `parameters_and_registers` and `context` in the snapshot's owners. The phone itself is not measured yet.
+## What's New pictures are read against the street photo first (2026-12-26)
+
+- **Why:** on 26 December David pointed at six published What's New pictures (a bare wall, off-centre windows, a daycare drawn as a toy shop). The faults could be seen before publishing.
+- **What:** `npm run picture:read` puts the picture, three enlarged parts and the street photo together; a fresh Sonnet fills in a form per house front; `whatsNewFrontForms.ts` turns the forms into
+  named faults. Each gets an answer in `scripts/whats-new/picture-reads/`. `check:whats-new-images` reminds of pictures from 27 December on that were not read. It never fails on them.
+- **Measured** on published pictures. Asked for "any faults", Sonnet found 1 of David's 5 clear ones in 44 pictures and Haiku none. With forms and enlarged parts it found 4 of 5 in 16 pictures. It named 48 things
+  there, and 35 were right when looked at (the form was shaped on some of the same pictures; the readers were new). Two of its rules were tightened after that count.
+- **Not covered:** the guitars at MIDI Amsterdam (a synthesizer shop) were missed in the last run; the photo may be a year or more old, so a new shop can look wrong. An AI verdict on the whole
+  picture was tried on 22 December and dropped.
+## Tree crowns begin above the rider's head (2026-12-26)
+
+David's picture before Golden Thali on the Olympiaplein (52.346743, 4.865772): leaves as wide as a shop. The grown trees (`freePlants/grownTrees.ts`) are drawn 1 high and scaled, and
+nothing tied their lowest leaves to the crown base that street photos gave (`treeShapeMeasured.ts`, 3.3 m on a small tree to 5.5 m from 12 m up). A leaf card is a sprig of up to 1.4 m, so near the eye it is huge.
+
+- **Count**: 71,915 of 294,909 grown trees had their crown below 2 m. Every 3 m along the middle of every street (192,522 points), leaves were at a rider's eyes on 775 points, 124 streets; now 6.
+- **Mended** in `trees/crownClearance.ts`: the vertex shader raises a crown that begins too low to the measured height and shortens it above; our own models on phones too. Weeping, trained, conifer and
+  palm trees keep their shape. Leaves within 1.2 to 2.4 m of the eye thin out, for bridges and slopes. Shadows still come from the unraised model.
+## 2026-12-26: A ride started from the home page gets an empty browser process
+
+- In WebKit a second ride in one tab began with the first one's memory (2.7 to 3.0 GB at its peak, where iOS closes a page at 2). A page with another opener policy is opened in a new process, so
+  `/phone-test` got one (PR 808). The home page now has `same-origin-allow-popups`: ride, home, ride again starts empty. Going from one ride to the next without the home page in between does not.
+- It does not explain the crash of a first ride. Not measured on a real phone.
+## 2026-12-26: The search for a crash on phones stops at the first crash
+
+- The speed test now rides through the rider's eyes (David: "either FPS or 3rd person, not overhead"), without the steering buttons, which did nothing there, and with a smaller banner at the bottom. So its frame
+  figures don't compare with those of 25 and 26 Dec, ridden from behind and above. The search for a crash keeps the old view, the one it crashed in.
+- **Why:** on David's iPhone the ordinary ride still crashed (14 s, loading) and the barest one finished (loaded in 8.5 s, 13 frames a second), so the cause is one of the parts between them. The next
+  ride crashed too, and Safari then gave up on the tab ("A problem repeatedly occurred"): the other three rides never ran and that crash was never sent.
+- **Now** each ride puts one group of parts back (wall pictures; plants, stalls, bikes and terraces; early loading; normal quality) and the test ends at the first crash, so one test makes one crash at
+  most. While it runs, a ride goes by the test page's address: Safari opens a page that died again by itself, and that is now the light test page, not the game a second time. The page names the part that came back last. If Safari shows its error all the same, opening the page again shows and sends the result, as before.
+- A crash is sent with its last seconds: where the ground came from (`on` = ready-made), the last six load steps with their time, and for twelve seconds how many blocks of houses, shapes and pictures
+  the page held. It fits in the 600 characters that the database takes, so no rule changes.
 ## 2026-12-26: What's New in the order things went live
 
 - **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a
@@ -468,6 +613,15 @@ Found while tracing why a ride with 338 new canal houses (PR 776) was rougher th
   ride began with the last one's memory: in WebKit on Linux 2.7-3.0 GB within 10 s, against 2.1-2.4 at the highest with the header. A first ride is as heavy as before.
 - "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
 - `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
+
+## 2026-12-26: A calmer homepage for a returning rider
+
+- David, on the live page as a returning rider: "this looks chaotic, pushing banner before fold bad". Two cards stood above the first picture and pushed its
+  title half a screen down, the What's New pill lay over the text and the question card, and three starts competed.
+- Now the returning rider gets their own words over the same picture (`landing/landingView.ts`, put in `.hero-words`): "Welcome back", what the next ride
+  does, one copper button. Free ride and the stamps are links. "222 names due · 30 min" is gone: it read like homework. No question card for them.
+- News is a line of the page under the picture (`#whats-new-slot`), so it can cover nothing. Still once per note.
+- The Today's ride card, off since 2026-11-09, had no place left and is deleted with its flag; `?ride=daily` still starts that ride.
 
 ## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
 

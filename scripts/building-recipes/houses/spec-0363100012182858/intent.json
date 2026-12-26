@@ -33,7 +33,11 @@
    "retailSlot": {
     "paint": "#e6e2d8",
     "evidence": "white supermarket front with the sign in teal, door at the right, 2025-01-08"
-   }
+   },
+   "panes": [
+    2,
+    3
+   ]
   }
  ],
  "roof": {
