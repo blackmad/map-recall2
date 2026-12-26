@@ -38,13 +38,17 @@ test('fine ribs on a wall draw no dark patches, and the foot of the wall keeps i
   const bundle = await build({ stdin: { contents: PAGE, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'iife' });
   await page.goto('about:blank');
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
+  let darkest = 1;
   for (const dpr of [1, 2]) for (const [metres, turn] of [[25, 0], [35, 25], [45, 40]]) {
     const got = await page.evaluate(([d, m, t]) => ({ ...(window as any).shade(d, m, t, true), before: (window as any).shade(d, m, t, false).wall }), [dpr, metres, turn]);
     const at = `${dpr}x at ${metres} m, turned ${turn}: ${JSON.stringify(got)}`;
     console.log(at);
     expect.soft(got.drawn, at).toBe(true);
     expect.soft(got.wall, at).toBeGreaterThan(0.97);
-    expect.soft(got.before, `the rings without the fix, ${at}`).toBeLessThan(0.96);
+    // How dark the rings get differs by graphics chip (0.982 at 45 m on an M-series Mac), so each view must show some and one must show them plainly.
+    expect.soft(got.before, `the rings without the fix, ${at}`).toBeLessThan(0.99);
+    darkest = Math.min(darkest, got.before);
     expect.soft(got.corner, at).toBeLessThan(0.97);
   }
+  expect(darkest, 'the rings without the fix, at their plainest').toBeLessThan(0.96);
 });
