@@ -147,6 +147,7 @@ nothing tied their lowest leaves to the crown base that street photos gave (`tre
   `whats-new-landed.json`. The committed file only saves the walk from the first note. A note that got a new title keeps its time (its first picture).
 - **The page** starts with "Newest update", its time, its count and all its titles, then a part for each day. The toast on the homepage names a note from the newest landing.
 - When the history cannot be read, new notes get the published commit's time and the deploy goes on.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
