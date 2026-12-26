@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Sloterkerk, Sint-Josephkerk, Andrieskerk and Bethelkerk get real models (2026-12-26)
+
+- **Models:** `sloterkerk` (Sloten, 1861, 7,500 triangles), `sint-josephkerk` (Erik de Roodestraat, 1952, 8,900), `andrieskerk` (Buitenveldert, 1971, 3,500) and `bethelkerk`
+  (Orionplantsoen, 1958, 5,400). Twenty-six of the 392 are done. Sides measured on panoramas of 2017 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Sint-Josephkerk:** the canopy before the porch is open on all sides, so its spec declares it in `standoffDecks`, with the photo; without that the see-through check reads it as a missing wall.
+- **Bethelkerk:** the steel bell frame and the broad steps to the upper doors are in neither the register nor the walls' photos; frame height (18.5 m) is from the photo of the south-east end and
+  agrees with the highest scan points. The lower half of the last glass bay is behind the frame, its doors are inferred.
+- **Roof edges:** a boxed eave laid over an open roof leaves a hole loop as long as the front (`holes`). End roof, fascia, soffit and wall on shared corner points instead.
+- **Far models:** a cap under about 800 triangles can make a church's stand-in larger, because the silhouette guard bakes it again at 0.75 m (Bunk went from 23 to 43 KB at 760).
+
 ## Three more churches and the El Hijra mosque get real models (2026-12-26)
 
 - **Models:** `nieuwe-augustinus` (Noord, 1934, church and presbytery, 6,100 triangles), `el-hijra-mosque` (the former church De Olijftak, 1956, 6,200), `mor-sharbil-church`

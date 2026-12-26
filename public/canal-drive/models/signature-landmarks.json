@@ -527305,14 +527305,14 @@
       },
       "bagYear": 1953,
       "materialOverrides": {
-        "concrete": "#7f7466",
-        "stone": "#746a5d",
-        "sandstone": "#8f8673",
+        "concrete": "#76726b",
+        "stone": "#6b6760",
+        "sandstone": "#86827a",
         "greyBrick": "#5f5b51",
         "brick": "#6f604b",
         "pink": "#6b6964",
         "bronze": "#6e2622",
-        "frame": "#857b6d",
+        "frame": "#7b776f",
         "white": "#c9cbc6",
         "glass": "#5a6875",
         "ochre": "#83868a"
@@ -527610,18 +527610,18 @@
         "depthCoverage": 0.667590847904818
       },
       "triangles": 8870,
-      "bytes": 118864,
+      "bytes": 118860,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "87de6a6ef5a5bc82",
+        "sourceHash": "88c590d926565f35",
         "buildVersion": 2,
         "bytes": 56016,
         "triangles": 2553
       },
       "lod2": {
-        "sourceHash": "87de6a6ef5a5bc82",
+        "sourceHash": "88c590d926565f35",
         "buildVersion": 6,
-        "bytes": 19140,
+        "bytes": 19136,
         "triangles": 798,
         "cap": 800
       }
@@ -527955,7 +527955,7 @@
         "glass": "#4e5c69",
         "blue": "#2d4d72",
         "slate": "#66788a",
-        "red": "#4f2d27",
+        "red": "#33231f",
         "pink": "#6b6964",
         "ochre": "#4a5360",
         "gold": "#77704a",
@@ -528398,13 +528398,13 @@
       "bytes": 89296,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d074e18e81650369",
+        "sourceHash": "232e3b4f35e7de95",
         "buildVersion": 2,
         "bytes": 35884,
         "triangles": 1092
       },
       "lod2": {
-        "sourceHash": "d074e18e81650369",
+        "sourceHash": "232e3b4f35e7de95",
         "buildVersion": 6,
         "bytes": 13496,
         "triangles": 403
