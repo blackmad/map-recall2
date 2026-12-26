@@ -1,0 +1,48 @@
+== 2527e2c11 -5_-4 52.337373,4.840616
+-5_-4 52.337373,4.840616 | as it is
+  0,0        asphalt@4.88  deckTop@4.77  deckBody@4.55  paving@3.41  land@3.32
+  2,0        land@4.12
+  -2,0       asphalt@4.87  deckTop@4.72  deckBody@4.54  paving@3.37  land@3.09
+  0,2        asphalt@4.88  deckTop@4.71  deckBody@4.55  paving@3.40  land@3.25
+  0,-2       asphalt@4.74  land@3.97
+== 2527e2c11 -1_-4 52.337822,4.892032
+-1_-4 52.337822,4.892032 | as it is
+  0,0        asphalt@1.95  deckTop@1.80  deckBody@1.62  land@-0.93
+  2,0        asphalt@1.95  deckTop@1.80  deckBody@1.62  land@-0.92
+  -2,0       asphalt@1.95  deckTop@1.80  deckTop@1.80  deckBody@1.62  deckBody@1.57  land@-0.94
+  0,2        asphalt@1.83  land@1.79
+  0,-2       asphalt@1.95  deckTop@1.80  deckBody@1.62  paving@-1.55  land@-1.69
+== 2527e2c11 -10_-3 52.35062,4.766748
+-10_-3 52.35062,4.766748 | as it is
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  paving@1.42  land@0.72
+  2,0        asphalt@2.50  paving@1.44  land@0.72
+  -2,0       asphalt@2.48  deckBody@2.15  deckTop@1.82  paving@1.40  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.42  land@1.80
+== f4c394f7a -5_-4 52.337373,4.840616
+-5_-4 52.337373,4.840616 | as it is
+  0,0        asphalt@4.87  deckTop@4.73  deckBody@4.55  land@3.33
+  2,0        deckBody@4.53  land@4.12
+  -2,0       asphalt@4.87  deckTop@4.72  deckBody@4.54  paving@3.37  land@3.09
+  0,2        asphalt@4.88  deckTop@4.73  deckBody@4.55  land@3.25
+  0,-2       asphalt@4.87  deckTop@4.77  deckBody@4.55  land@3.97
+== f4c394f7a -1_-4 52.337822,4.892032
+-1_-4 52.337822,4.892032 | as it is
+  0,0        asphalt@1.95  deckTop@1.80  deckBody@1.62  land@-0.93
+  2,0        asphalt@1.95  deckTop@1.80  deckBody@1.62  land@-0.92
+  -2,0       asphalt@1.95  deckTop@1.80  deckTop@1.80  deckBody@1.62  deckBody@1.57  land@-0.94
+  0,2        asphalt@1.94  deckTop@1.79  land@1.79  deckBody@1.61
+  0,-2       asphalt@1.95  deckTop@1.80  deckBody@1.62  paving@-1.55  land@-1.69
+== f4c394f7a -10_-3 52.35062,4.766748
+-10_-3 52.35062,4.766748 | as it is
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
+-10_-3 52.35062,4.766748 | as it is
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
