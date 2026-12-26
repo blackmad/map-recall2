@@ -62,7 +62,15 @@
         {
           "src": "whats-new/2026-12-26-corantijnstraat-school-before.jpg",
           "alt": "A dark brown box with small square windows behind a hedge",
-          "caption": "Before"
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.0,
+              0.3,
+              0.46
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-corantijnstraat-school-after.jpg",
