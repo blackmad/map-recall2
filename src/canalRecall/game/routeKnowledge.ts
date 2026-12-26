@@ -28,6 +28,9 @@ export interface StreetNameOrigin {
   en: string;
   /** The register's own Dutch sentence, printed when the interface is Dutch. */
   nl?: string;
+  /** One sentence of at most 90 characters for under the street sign; without it `en` is shortened (streetStory.ts). */
+  line?: string;
+  lineNl?: string;
 }
 
 /** Join answer names to exact extract identities without merging street/water homonyms. */
@@ -71,10 +74,14 @@ export function buildRouteKnowledgeIndex(
     const type: RouteKnowledgeType = origin.kind;
     const key = `${type}:${normalise(origin.name)}`;
     const existing = index.get(key);
-    const dutch = origin.nl ? { nameOriginNl: origin.nl } : {};
+    const more = {
+      ...(origin.nl ? { nameOriginNl: origin.nl } : {}),
+      ...(origin.line ? { nameLine: origin.line } : {}),
+      ...(origin.lineNl ? { nameLineNl: origin.lineNl } : {}),
+    };
     index.set(key, existing
-      ? { ...existing, nameOrigin: origin.en, ...dutch }
-      : { name: origin.name, type, nameOrigin: origin.en, ...dutch });
+      ? { ...existing, nameOrigin: origin.en, ...more }
+      : { name: origin.name, type, nameOrigin: origin.en, ...more });
   }
   // The register describes 235 of 300 named bridges against 203 with an
   // origin, so a bridge card can stand on it alone.
@@ -210,4 +217,19 @@ export function shouldOfferStreetKnowledge(input: StreetKnowledgeOfferInput): bo
   if (input.quizOpen) return false;
   if (input.landmarkCardOpen && !input.replaceOpenCard) return false;
   return true;
+}
+
+/**
+ * What is known of a name besides why it is called that, or undefined. The quay often has only its name's origin while
+ * the canal beside it has the article (Prinsengracht).
+ */
+export function beyondOrigin(
+  index: RouteKnowledgeIndex,
+  name: string,
+  type: RouteKnowledgeType,
+  normalise: (name: string) => string,
+): StreetKnowledgeEntry | undefined {
+  const types: RouteKnowledgeType[] = type === 'bridge' ? ['bridge'] : type === 'street' ? ['street', 'water'] : ['water', 'street'];
+  const entry = types.map(kind => index.get(`${kind}:${normalise(name)}`)).find(known => known?.wikipediaExtract || known?.structureFact);
+  return entry && { ...entry, nameOrigin: undefined, nameOriginNl: undefined };
 }

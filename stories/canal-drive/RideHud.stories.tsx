@@ -41,6 +41,13 @@ export const DeliveryWithNeedle: Story = { args: { goal: { ...order, line: 'Foll
 export const DeliveryAtTheDoor: Story = { args: { goal: atDoor } };
 export const PhoneDeliveryAtTheDoor: Story = { args: { compact: true, stacked: true, goal: atDoor }, parameters: phone };
 export const FreeRide: Story = { args: { goal: null } };
+const story = { id: 'story' as const, text: 'The cloth frames (lakenramen), on which dyed cloth was hung to dry, had to stand outside the city.' };
+/** Why the street is called that, in the moments after turning into it. */
+export const StreetStory: Story = { args: { here: { name: 'Raamgracht', sub: 'Nieuwmarkt/Lastage' }, notes: [story] } };
+export const PhoneStreetStoryLongName: Story = {
+  args: { compact: true, stacked: true, here: { name: 'Eerste Weteringdwarsstraat', sub: 'De Weteringschans' }, notes: [story, { id: 'rule', text: 'No cycling here: walk the bike' }] },
+  parameters: phone,
+};
 /** A narrow window that is not a phone: the sign has under 200 px beside the card. */
 export const NarrowLongName: Story = {
   args: { here: { name: 'Utrechtsestraat', sub: 'De Weteringschans' } }, parameters: { viewport: { options: { narrow: { name: 'Narrow', styles: { width: '540px', height: '700px' } } } } }, globals: { viewport: { value: 'narrow' } },

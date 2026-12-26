@@ -193,6 +193,9 @@ export interface LandmarkHost extends GameCoreHost {
   _freeRideCollectionOn?(): boolean;
   /** Opens the origin of the street name on the sign (freeRideTrivia.ts). */
   _freeRideStreetOrigin?(): void;
+  /** The line under the street sign this frame, or '' (streetStory.ts). */
+  _streetStoryLine?: string;
+  _streetStoryCue?: import('./streetStory').StreetStoryCue;
   /** Consumes a pending passport-stamp postcard for this neighbourhood. */
   _freeRideTakeStampPostcard?(hood: string): boolean;
   /** Whether this neighbourhood's stamped postcard waits: it shows on a phone too (#286). */
@@ -394,7 +397,7 @@ export interface RecallHost extends GameCoreHost {
   /** Owned by other subsystems. */
   _savePreferences(): void;
   _setRouteError(message: string): void;
-  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean): void;
+  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean, originTold?: boolean): void;
   _clearLandmarkNotice(): void;
   _neighborhoodNotice: { name: string; kind?: string; imageArea?: string; stamped?: boolean } | null;
   _neighborhoodNoticeTimer: number;

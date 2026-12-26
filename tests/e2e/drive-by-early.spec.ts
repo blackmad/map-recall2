@@ -15,6 +15,12 @@ test('a drive-by card opens seconds before the landmark, even over a street card
     const others = game.landmarks.filter((l: any) => l !== landmark);
     for (const l of others) game._seenLandmarks.add(l.id);
     game._seenLandmarks.delete(landmark.id);
+    // The path ahead alone, as in transit and while the city loads; what is in view: free-ride.spec.ts, landmarkSight.test.ts.
+    game._tryLandmarkQuestion = () => false; // the Concertgebouw has a model, and may be asked about instead
+    game._landmarkInView = () => undefined;
+    game._sightAt = -1;
+    game._lastDriveByAt = null; // the ride itself may just have opened one
+    landmark.footprint = undefined; // by its street point, as a place without an outline
     const route = game.routePath;
     game.routePath = null;
     game.quizFeedback = null;

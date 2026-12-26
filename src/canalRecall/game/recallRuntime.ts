@@ -34,6 +34,7 @@ import {
   type WorldOrigin,
 } from './recallRules';
 import type { PendingCrossing, RecallFeature, RecallHost } from './host';
+import { rideHudOn } from './rideHud';
 import { isBoat, isCar, isTransit, type QuizPromptKind, type QuizSubject } from './modes';
 import { travelProfile } from './travelProfile';
 import type { Bridge, BridgeCrossing, WorldPoint } from './worldTypes';
@@ -1660,7 +1661,7 @@ export class GameRecallRuntime {
       this.quizFeedback = '';
       if (typeof this._reclaimKeyboardFocus === 'function') this._reclaimKeyboardFocus();
       else this.canvas.focus();
-      if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true);
+      if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true, rideHudOn());
       else if (learnedBridge) this._showStreetKnowledge(learnedBridge, 'bridge', true);
       else if (learnedWater) this._showStreetKnowledge(learnedWater, 'water', true);
     }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);
