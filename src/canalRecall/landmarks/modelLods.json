@@ -2486,16 +2486,17 @@
   }
  },
  "valley": {
-  "sourceHash": "436af7a0b71c09b3",
-  "buildVersion": 3,
-  "bytes": 273508,
-  "triangles": 23587,
-  "far": true,
+  "sourceHash": "fb3d04dbcb0ec297",
+  "buildVersion": 2,
+  "bytes": 181932,
+  "triangles": 11896,
+  "lod1SourceHash": "b0f559cd07e33783",
   "lod2": {
-   "sourceHash": "436af7a0b71c09b3",
+   "sourceHash": "fb3d04dbcb0ec297",
    "buildVersion": 6,
-   "bytes": 87712,
-   "triangles": 4929
+   "bytes": 29372,
+   "triangles": 1467,
+   "lod1SourceHash": "b0f559cd07e33783"
   }
  },
  "ndsm-warehouse-complex": {
@@ -20597,14 +20598,14 @@
   "buildVersion": 3,
   "bytes": 148660,
   "triangles": 8423,
+  "far": true,
   "lod2": {
    "sourceHash": "a8c2ff9c10ee0fe7",
    "buildVersion": 6,
    "bytes": 14644,
    "triangles": 383,
    "cap": 320
-  },
-  "far": true
+  }
  },
  "ove-182-198": {
   "sourceHash": "9cf1a6fb6a3f254e",
@@ -20761,6 +20762,7 @@
   "buildVersion": 2,
   "bytes": 99520,
   "triangles": 4911,
+  "lod1SourceHash": "49e938b3518a75fd",
   "lod2": {
    "sourceHash": "b99ff98a1c3d54ed",
    "buildVersion": 6,
@@ -20768,8 +20770,7 @@
    "triangles": 357,
    "cap": 320,
    "lod1SourceHash": "49e938b3518a75fd"
-  },
-  "lod1SourceHash": "49e938b3518a75fd"
+  }
  },
  "ove-367-387": {
   "sourceHash": "a6f6b4075c2bdebc",
