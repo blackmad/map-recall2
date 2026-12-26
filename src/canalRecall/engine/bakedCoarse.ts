@@ -299,6 +299,8 @@ export class BakedCoarse {
   private at: [number, number] | null = null;
   private planAt: [number, number] | null = null;
   private wanted = new Set<string>();
+  /** How far past the wanted radius a resident stays. scripts/perf/quick-counts.ts sets -Infinity: what stays depends on what happened to load on the way, and a count must not. */
+  keepM = BAKED_KEEP_M;
   /** The cells the plan covers (want ∪ keep), minus failures: buildings there are not built as runtime coarse. */
   private covered = new Set<string>();
   private queue: string[] = [];
@@ -413,7 +415,7 @@ export class BakedCoarse {
     const anchor = this.at ?? this.centreOf(cells);
     if (!anchor) return cell => this.covers(cell);
     const available = this.host.available();
-    const { keep } = planBakedCells(anchor[0], anchor[1], cells, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * TRIS_PER_GZ_BYTE, [...this.residents.keys(), ...this.released]);
+    const { keep } = planBakedCells(anchor[0], anchor[1], cells, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * TRIS_PER_GZ_BYTE, [...this.residents.keys(), ...this.released], this.keepM);
     return cell => keep.has(cell) && !this.failed.has(cell);
   }
 
@@ -466,7 +468,7 @@ export class BakedCoarse {
     if (!anchor) return false;
     this.planAt = this.at ? [this.at[0], this.at[1]] : null;
     const available = this.host.available();
-    const { want, keep } = planBakedCells(anchor[0], anchor[1], this.wanted, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * TRIS_PER_GZ_BYTE, [...this.residents.keys(), ...this.released]);
+    const { want, keep } = planBakedCells(anchor[0], anchor[1], this.wanted, available, this.budget, key => this.knownTriangles.get(key) ?? (available.get(key) ?? 0) * TRIS_PER_GZ_BYTE, [...this.residents.keys(), ...this.released], this.keepM);
     for (const key of [...this.residents.keys()]) if (!keep.has(key)) this.drop(key);
     for (const [key, c] of [...this.inflight]) if (!keep.has(key)) { c.abort(); this.inflight.delete(key); }
     const covered = new Set([...keep].filter(k => !this.failed.has(k)));
