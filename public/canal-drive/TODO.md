@@ -294,7 +294,8 @@ Free for Antigravity:
 11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses" and "Shop glass as wide as
     the photo's"): 733 pands at first count, but on the first 213 photo readings only about 3 in 10 have more glass in the
     photo than the model; the rest really are that narrow. Per-house slots, Haarlemmerdijk, Overtoom, Ferdinand Bolstraat,
-    Kinkerstraat and Haarlemmerstraat done (photo glass covered 64 % -> 77 %). Left: 22 block-face fronts (kit-retail:
+    Kinkerstraat and Haarlemmerstraat done, then about 120 more hand-made fronts on 2026-12-26 (637 readings: 75 % of the
+    photo glass covered, 117 fronts under 75 %). Left: 22 block-face fronts (kit-retail:
     Ceintuurbaan 105-153, Utrechtsestraat 48-76, Damrak 21-27), Kinkerstraat 1-29 / 173 faces with no bay, Kinkerstraat 32,
     and the other 520 readings as the sign-reading thread delivers them
     (/mnt/project-files/sign-reading/answers/narrow-fronts.json; compare with

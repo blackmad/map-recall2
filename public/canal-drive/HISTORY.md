@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## More shop glass as wide as the photo's (2026-12-26)
+
+With 637 fronts read, a second pass widened about 120 fronts in hand-made models (De Clercqstraat rows, Vijzelgracht,
+Sportstraat, the old centre, the canal ring, west and south). Measured against the published bays
+(`photo-vs-bays.py` now reads public retail-bays.json, so block faces count): photo glass covered 75 %, fronts under 75 %
+117 of 631, 42 of them block faces where the kit put the shop and the stair door on the wrong sides. Not done: shops with
+no retail bay on that front (Bos en Lommerweg 357, Kinkerstraat 1-29 / 31-49 / 173, Panamalaan 10, Stadhouderskade
+105-114 and others), generated or office glazing (Gratama blocks, Nobelweg 27), Overtoom 250-262 and Bee 105-119 stop
+where the openings gate allows. Nieuwe Amstel Churchill-west: one upper window moved 0.2 m so a fresh build passes the
+openings gate, not from a photo. Gotcha: a picture of a widened bay needs the spot world compile to have installed
+(`git status` shows world-v1 changed); without it the new void shows bare brick behind no glass.
+
 ## Shop glass as wide as the photo's (2026-12-25)
 
 The sign-reading thread read the shop glass, shop doors and stair doors of the narrow fronts off the 2025 panoramas, in

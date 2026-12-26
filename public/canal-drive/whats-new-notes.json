@@ -1664,6 +1664,18 @@
       ]
     },
     {
+      "date": "2026-12-26",
+      "title": "More shop windows as wide as the photos show",
+      "text": "About 120 more shop fronts now have their glass as wide as the 2025 street photos show: on the De Clercqstraat, Vijzelgracht, Sportstraat, in the old centre and along the canals. On the De Clercqstraat, Waxination, Personality and Fabus fill their houses beside the stair doors.",
+      "where": [4.86674, 52.37019],
+      "images": [
+        { "src": "whats-new/2026-12-26-photo-glass-clercq-before.jpg", "guard": { "target": [0.15, 0.35, 0.8, 0.25] }, "alt": "De Clercqstraat 101-109 with narrow shop windows between cream walls", "caption": "De Clercqstraat 101-109 — Before" },
+        { "src": "whats-new/2026-12-26-photo-glass-clercq-after.jpg", "alt": "Waxination, Personality and Fabus with windows as wide as their houses", "caption": "De Clercqstraat 101-109 — After" },
+        { "src": "whats-new/2026-12-26-photo-glass-vijzel-before.jpg", "guard": { "target": [0.42, 0.4, 0.45, 0.22] }, "alt": "Vijzelgracht 41-45 with two doors and a small window", "caption": "Vijzelgracht 41-45 — Before" },
+        { "src": "whats-new/2026-12-26-photo-glass-vijzel-after.jpg", "alt": "The Badjassenwinkel and Deninie windows as wide as on the photo", "caption": "Vijzelgracht 41-45 — After" }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Shop windows as wide as the photos show",
       "text": "We read the shop windows and doors off the 2025 street photos and widened 96 shop fronts whose glass was drawn narrower than the real one, on the Haarlemmerdijk, Overtoom, Ferdinand Bolstraat, Kinkerstraat and Haarlemmerstraat. On the Kinkerstraat, Paindemie and its neighbour had their windows where the stair doors are; they now sit where the photo has them.",
