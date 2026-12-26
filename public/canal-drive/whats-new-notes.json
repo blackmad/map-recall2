@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shop doors stand on their step",
+      "text": "The door of many shops hung a little above the street, with a strip of the shop's floor showing in front of it. The door now stands on a doorstep as high as the floor inside, and the step reaches down to the street.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-before.jpg",
+          "alt": "A yoga studio's door with a loose strip of wooden floor before its foot and a dark gap under it",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.7,
+              0.3,
+              0.17
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-after.jpg",
+          "alt": "The same door on a closed doorstep",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more made-up white blocks beside windows",
       "text": "About 4,900 older houses had a ladder of small white blocks up both sides of every window. The game had guessed them; street photos of a sample of those houses show no such blocks. They are gone across the city, and the plain stone above and below the windows stays.",
       "where": [
