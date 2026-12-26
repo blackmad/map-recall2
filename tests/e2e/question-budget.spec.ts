@@ -163,7 +163,8 @@ async function ride(page: Page, budget: number): Promise<Ride> {
 test('route questions are rationed to the budget and each one holds the bike (Anne Frank House to the Rijksmuseum)', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'pure simulation; one project is enough');
   test.setTimeout(300_000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  // With teach first off (`?teach=0`): its rides ask at most one street a minute and show the sign of any other.
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, query: '?teach=0' });
 
   const everything = await ride(page, Infinity);
   console.log(`ask-everything: ${everything.prompts.length} prompts in ${everything.seconds.toFixed(1)} s, `
@@ -173,7 +174,7 @@ test('route questions are rationed to the budget and each one holds the bike (An
   // A fresh profile for the second ride: the first one's answers must not
   // make this one's streets "known".
   await page.evaluate(() => localStorage.clear());
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, query: '?teach=0' });
   const budgeted = await ride(page, MAX_ASKS_PER_MINUTE);
   const rate = budgeted.prompts.length / (budgeted.seconds / 60);
   console.log(`budgeted: ${budgeted.prompts.length} prompts in ${budgeted.seconds.toFixed(1)} s = ${rate.toFixed(1)}/min, `

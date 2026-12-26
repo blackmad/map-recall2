@@ -24,26 +24,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012169215"
-   ],
-   "osmId": "w266639547",
-   "osmName": null,
-   "wikidata": "Q855003",
-   "how": "point",
-   "sitelinks": 39,
-   "name": "Defence Line of Amsterdam",
-   "title": "Stelling van Amsterdam",
-   "url": "https://en.wikipedia.org/wiki/Stelling_van_Amsterdam",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Fort_bij_Spijkerboor_%2819067314614%29.jpg/960px-Fort_bij_Spijkerboor_%2819067314614%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.892961724074074,
-   "lat": 52.3744115888889,
-   "extract": "The Stelling van Amsterdam (pronounced [ˈstɛlɪŋ vɑn ˌɑmstərˈdɑm]; \"Defence Line of Amsterdam\") is a 135-kilometre (84 mi) fortification line around Amsterdam, which would function as a national redoubt. It comprises 45 forts, as well as dams, dikes, locks, pumping stations, batteries and casemates.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "The Stelling van Amsterdam (pronounced [ˈstɛlɪŋ vɑn ˌɑmstərˈdɑm]; \"Defence Line of Amsterdam\") is a 135-kilometre (84 mi) fortification line around Amsterdam, which would function as a national redoubt. It comprises 45 forts, as well as dams, dikes, locks, pumping stations, batteries and casemates. The forts are 10–15 kilometres (6.2–9.3 mi) from the centre and lowlands, which can easily be inundated in time of war. The inundation was designed to give a depth of about 30 centimetres (12 in), too little for boats to cross. Any buildings within 1 kilometre (0.62 mi) of the line had to be made of wood so that they could be burnt and the obstruction removed. The Stelling van Amsterdam was constructed between 1880 and 1920. The Stelling was mobilised and partially inundated during the First World War, but the Netherlands remained neutral and was not invaded. In 1922, the Stelling became part of the Fortress Holland. The north side of the Stelling was inundated when Germany invaded in 1940 at the start of the Second World War, but the Netherlands capitulated before the Germans reached the Stelling. It is part of the UNESCO World Heritage Site Dutch Water Defence Lines."
-  },
-  {
-   "pands": [
     "r898908"
    ],
    "osmId": "r898908",
@@ -142,26 +122,6 @@
    "extractLang": "en",
    "extractSource": "wikipedia-en",
    "sourceText": "Amsterdam Sloterdijk is a major railway junction to the west of Amsterdam Centraal station. It is at a rail-rail crossing, with an additional chord (Hemboog). It is on the railway line from Amsterdam Centraal to Haarlem and the last station before the junction where the line Amsterdam Centraal-Zaandam diverges from it and on the crossing west branch of the Amsterdam–Schiphol railway line between Schiphol and Amsterdam Centraal. The Hemboog chord connects the crossing lines, providing a direct connection between Schiphol and Zaandam. There are platforms at both crossing lines and at the Hemboog; for the latter there is a separate entrance on another side of the station square. NS Amsterdam Sloterdijk station has an OV-Fiets point where you can rent a bicycle. Two lines of the Amsterdam Metro stop at Sloterdijk: 50 and 51. The metro platform is located above ground and accessible through the station's mail hall. The station also serves as an international bus terminal. Multiple lines of the international bus operator Flixbus stop at the lower ground level at the back of the Amsterdam Sloterdijk station building."
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012064380"
-   ],
-   "osmId": "w276209521",
-   "osmName": "FC Blauw-Wit Amsterdam",
-   "wikidata": "Q629344",
-   "how": "osm-tag",
-   "sitelinks": 17,
-   "name": "Blauw-Wit Amsterdam",
-   "title": "Blauw-Wit Amsterdam",
-   "url": "https://en.wikipedia.org/wiki/Blauw-Wit_Amsterdam",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/FC_Blauw-Wit_Amsterdam.svg/960px-FC_Blauw-Wit_Amsterdam.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.808574966666666,
-   "lat": 52.33844911666666,
-   "extract": "FC Blauw-Wit Amsterdam (English: Blue-White) was a Dutch football club from Amsterdam. The name referred to the colours of their uniform, blue and white.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "FC Blauw-Wit Amsterdam (English: Blue-White) was a Dutch football club from Amsterdam. The name referred to the colours of their uniform, blue and white."
   },
   {
    "pands": [
@@ -1110,128 +1070,6 @@
   },
   {
    "pands": [
-    "w1486076092",
-    "w1486076093",
-    "w1486076095",
-    "w1486076096",
-    "w1486076097",
-    "w1486076098",
-    "w1486076099",
-    "w1486076100",
-    "w1486076101",
-    "w1486076102",
-    "w1486076103",
-    "w1486076104",
-    "w1486076105",
-    "w1486076106",
-    "w1486076107",
-    "w1486076108",
-    "w1512730512",
-    "w1512730513",
-    "w1512730514",
-    "w1512730515",
-    "w1512730516",
-    "w1512730517"
-   ],
-   "osmId": "w761319371",
-   "osmName": "DoubleTree by Hilton Amsterdam Centraal Station",
-   "wikidata": "Q4540372",
-   "how": "point",
-   "sitelinks": 4,
-   "name": "&samhoud places",
-   "title": "&moshik",
-   "url": "https://en.wikipedia.org/wiki/%26moshik",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Entrance_to_%26samhoud_places%2C_Amsterdam.jpg/960px-Entrance_to_%26samhoud_places%2C_Amsterdam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.905077073584907,
-   "lat": 52.3766723518868,
-   "extract": "&moshik, formerly &samhoud places, was a fine-dining restaurant in Amsterdam, Netherlands. The restaurant was awarded two Michelin stars for 2013. However it owed this rating to the past performance of its head chef as the restaurant was opened too briefly for a thorough review.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "&moshik, formerly &samhoud places, was a fine-dining restaurant in Amsterdam, Netherlands. The restaurant was awarded two Michelin stars for 2013. However it owed this rating to the past performance of its head chef as the restaurant was opened too briefly for a thorough review. In November 2013, the restaurant was again awarded two stars, this time under their own power. It closed down in May 2020 when the COVID-19 pandemic crisis forced it into bankruptcy. The head chef of &moshik was Moshik Roth, one of the leading molecular chefs in the Netherlands. The restaurant was the successor of 't Brouwerskolkje in Overveen. &moshik was a cooperation between Israeli chef Moshik Roth and entrepreneur Salem Samhoud. They created an up scale restaurant on the so-called \"Oosterdokseiland\". In the new building, the restaurant comprised a lounge and restaurant over two floors. Mid January 2018 the restaurant changed name to &moshik to avoid confusion with other companies in the \"&samhoud group\"."
-  },
-  {
-   "pands": [
-    "w1487606274",
-    "w1487606275",
-    "w1487606282",
-    "w1487606284",
-    "w1487606285",
-    "w1513211820",
-    "w1513211821",
-    "w1513211822",
-    "w1513211823",
-    "w1513211824",
-    "w240467636",
-    "w1487606286",
-    "w1487606287",
-    "w1487606288",
-    "w1487606289",
-    "w1487606290",
-    "w1487606291",
-    "w1487606292",
-    "w1487606294",
-    "w1487606300",
-    "w1487606301",
-    "w1487606305",
-    "w1487606306",
-    "w1487606276",
-    "w1487606277",
-    "w1487606279",
-    "w1487606280",
-    "w1487606281",
-    "w1487606283",
-    "w1487606293",
-    "w1487606295",
-    "w1487606296",
-    "w1487606297",
-    "w1487606298",
-    "w1487606309",
-    "w1512655090",
-    "w1513211797",
-    "w1513211798",
-    "w1513211799",
-    "w1513211800",
-    "w1513211810",
-    "w1513211811",
-    "w1513211812",
-    "w1513211813",
-    "w1513211814",
-    "w1513211815",
-    "w1513211816",
-    "w1513211817",
-    "w1513211818",
-    "w1513211819",
-    "w1487606302",
-    "w1487606303",
-    "w1487606304",
-    "w1487606307",
-    "w1487606308",
-    "w1487606312",
-    "w1487606313",
-    "w1487606314",
-    "w1487606315",
-    "w1487606310",
-    "w1487606311",
-    "w1487606316"
-   ],
-   "osmId": "w761323417",
-   "osmName": "Parking Centrum Oosterdok",
-   "wikidata": "Q4540372",
-   "how": "point",
-   "sitelinks": 4,
-   "name": "&samhoud places",
-   "title": "&moshik",
-   "url": "https://en.wikipedia.org/wiki/%26moshik",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Entrance_to_%26samhoud_places%2C_Amsterdam.jpg/960px-Entrance_to_%26samhoud_places%2C_Amsterdam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.90890780720721,
-   "lat": 52.37586657027029,
-   "extract": "&moshik, formerly &samhoud places, was a fine-dining restaurant in Amsterdam, Netherlands. The restaurant was awarded two Michelin stars for 2013. However it owed this rating to the past performance of its head chef as the restaurant was opened too briefly for a thorough review.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "&moshik, formerly &samhoud places, was a fine-dining restaurant in Amsterdam, Netherlands. The restaurant was awarded two Michelin stars for 2013. However it owed this rating to the past performance of its head chef as the restaurant was opened too briefly for a thorough review. In November 2013, the restaurant was again awarded two stars, this time under their own power. It closed down in May 2020 when the COVID-19 pandemic crisis forced it into bankruptcy. The head chef of &moshik was Moshik Roth, one of the leading molecular chefs in the Netherlands. The restaurant was the successor of 't Brouwerskolkje in Overveen. &moshik was a cooperation between Israeli chef Moshik Roth and entrepreneur Salem Samhoud. They created an up scale restaurant on the so-called \"Oosterdokseiland\". In the new building, the restaurant comprised a lounge and restaurant over two floors. Mid January 2018 the restaurant changed name to &moshik to avoid confusion with other companies in the \"&samhoud group\"."
-  },
-  {
-   "pands": [
     "w593068473",
     "w593068474",
     "w750257534",
@@ -1801,26 +1639,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012103159"
-   ],
-   "osmId": "w280614984",
-   "osmName": null,
-   "wikidata": "Q15884099",
-   "how": "point",
-   "sitelinks": 4,
-   "name": "Atatürk residential area",
-   "title": "Woonoord Atatürk",
-   "url": "https://en.wikipedia.org/wiki/Woonoord_Atat%C3%BCrk",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Woonoord_Atat%C3%BCrk%2C_1965.jpg/960px-Woonoord_Atat%C3%BCrk%2C_1965.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.896614637037036,
-   "lat": 52.40368231481481,
-   "extract": "Woonoord Atatürk (Turkish: Atatürk Yurdu, lit. 'Atatürk Residential Area') was a living space for Turkish guest workers in Amsterdam-Noord named after Mustafa Kemal Atatürk. It was opened in 1965 and initially housed construction workers who were brought in to cope with the growth of the Dutch economy.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "Woonoord Atatürk (Turkish: Atatürk Yurdu, lit. 'Atatürk Residential Area') was a living space for Turkish guest workers in Amsterdam-Noord named after Mustafa Kemal Atatürk. It was opened in 1965 and initially housed construction workers who were brought in to cope with the growth of the Dutch economy. During its initial years, the complex was not completely full due to the construction sector not growing as expected. In 1967, a new wave of workers arrived from Turkey for the Nederlandsche Dok en Scheepsbouw Maatschappij, which were also moved to Atatürk. Workers in Atatürk were expected to return to Turkey and were not integrated into Dutch society. In 1972, tension broke out between residents and complex staff after a Turkish chef was dismissed for causing a kitchen fire. Since the remaining chefs only cooked Dutch food, the residents boycotted the hot meals from the cafeteria. The boycott ended a few weeks later after a new Turkish chef was hired. During the final years of the complex, workers started to bring their families to the Netherlands and left Atatürk for a permanent residence elsewhere. The complex was closed in 1978 due to cost issues and the buildings were demolished..."
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012171294"
    ],
    "osmId": "w266697345",
@@ -2000,26 +1818,6 @@
    "extractLang": "en",
    "extractSource": "wikipedia-en",
    "sourceText": "The Bethaniënklooster is a former 15th-century monastery in the Wallen area of Amsterdam. It is one of the few remains of the once-expansive area of monasteries that dominated the oudezijde (\"old side\") of town in the Middle Ages. The monastery was devoted to Mary of Bethany (Mary Magdalene) and, at its largest extent, encompassed the entire area between Bloedstraat and Oude Hoogstraat streets to the north and south and Oudezijds Achterburgwal and Kloveniersburgwal canals to the west and east. The only surviving remains of the monastery are the northern wing in Barndesteeg alley and some wall fragments in Gedempte Huidenvetterssloot alley. The building in the Barndesteeg is now in use as a concert hall. Some 120 concerts are held there yearly, attracting 5,000 to 10,000 visitors. In addition to concerts, lectures, weddings and other gatherings are also held there. The building has two storeys which have been largely joined into a single hall. It also has a vaulted crypt which still largely dates to around 1450, when the monastery was founded. The attic is now used as student accommodation. The building has held rijksmonument status since 1970. The street names Bethaniënstraat, Bethaniëndwarsstraat..."
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012165097"
-   ],
-   "osmId": "w266620933",
-   "osmName": null,
-   "wikidata": "Q678583",
-   "how": "point",
-   "sitelinks": 3,
-   "name": "Binger Filmlab",
-   "title": "Binger Filmlab",
-   "url": "https://en.wikipedia.org/wiki/Binger_Filmlab",
-   "imageUrl": null,
-   "lng": 4.895217434615384,
-   "lat": 52.37754118846153,
-   "extract": "Binger Filmlab, formerly the Maurits Binger Film Institute, is an Amsterdam-based international feature-film and documentary development centre where screenwriters, directors, producers and script editors from around the world can be coached and supported by mentors and advisors.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "Binger Filmlab, formerly the Maurits Binger Film Institute, is an Amsterdam-based international feature-film and documentary development centre where screenwriters, directors, producers and script editors from around the world can be coached and supported by mentors and advisors. Binger opened its doors in 1996 as a post-academic training facility for film professionals. Its venue is situated at Arie Biemondstraat 111 in Amsterdam. Presently all activities are on hold."
   },
   {
    "pands": [
@@ -2268,26 +2066,6 @@
   },
   {
    "pands": [
-    "w23148057"
-   ],
-   "osmId": "w23148057",
-   "osmName": "voormalige Fietsflat",
-   "wikidata": "Q2092934",
-   "how": "point",
-   "sitelinks": 3,
-   "name": "Fietsflat",
-   "title": "Fietsflat",
-   "url": "https://en.wikipedia.org/wiki/Fietsflat",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/ArianitAmsterdam10.jpg/960px-ArianitAmsterdam10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.896977725,
-   "lat": 52.37925235,
-   "extract": "The Fietsflat was a 3-storey free-to-use public bicycle parking facility in Amsterdam. It was located on Stationseiland next to Amsterdam Central Station and could accommodate 2500 bicycles. The name is derived from fiets (bicycle) and flat, an English loanword used in Dutch to denote multi-level apartment complexes.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "The Fietsflat was a 3-storey free-to-use public bicycle parking facility in Amsterdam. It was located on Stationseiland next to Amsterdam Central Station and could accommodate 2500 bicycles. The name is derived from fiets (bicycle) and flat, an English loanword used in Dutch to denote multi-level apartment complexes. It closed in January 2023, alongside the opening of the nearby underwater Stationsplein bicycle parking facility, which has a capacity of 7,000 bicycles. An attempt to sell the Fietsflat to Schiphol Airport failed, as moving it there proved to be too complex and expensive. In April 2025, the municipality decided to demolish the parking facility. The demolition began on 24 November 2025 and was due to be completed in February 2026."
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012169646"
    ],
    "osmId": "w267566099",
@@ -2478,26 +2256,6 @@
    "extractLang": "en",
    "extractSource": "wikipedia-en",
    "sourceText": "The Makelaers Comptoir or (in modern Dutch spelling) Makelaarskantoor, the \"brokers' office\", is a 17th-century guildhall in Amsterdam, at the corner of Nieuwezijds Voorburgwal and the alley Nieuwe Nieuwstraat. It is one of the few remaining guildhalls in Amsterdam. The building has held rijksmonument status since 1970. It is not open to the public, but is rented out occasionally for small events such as meetings, lunches and dinners. In 2009 the building was opened to the public during Open Monumentdag."
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012185418"
-   ],
-   "osmId": "w268782360",
-   "osmName": null,
-   "wikidata": "Q2685235",
-   "how": "point",
-   "sitelinks": 3,
-   "name": "Maupoleum",
-   "title": "Maupoleum",
-   "url": "https://en.wikipedia.org/wiki/Maupoleum",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Maupoleum.jpg/960px-Maupoleum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.903792983333333,
-   "lat": 52.36893322777776,
-   "extract": "The Maupoleum (1971–1994) was a building on Amsterdam's Jodenbreestraat. Built in 1971, it acquired a reputation for being unattractive before being demolished in 1994.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "The Maupoleum (1971–1994) was a building on Amsterdam's Jodenbreestraat. Built in 1971, it acquired a reputation for being unattractive before being demolished in 1994."
   },
   {
    "pands": [
@@ -4485,28 +4243,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012233702"
-   ],
-   "osmId": "w276402618",
-   "osmName": "Poortgebouw",
-   "wikidata": "Q2266894",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Buitengasthuis",
-   "title": "Buitengasthuis (Amsterdam)",
-   "url": "https://nl.wikipedia.org/wiki/Buitengasthuis_(Amsterdam)",
-   "imageUrl": null,
-   "lng": 4.8707541999999995,
-   "lat": 52.36275462580645,
-   "extract": "The Buitengasthuis was a gasthuis (an early type of hospital) near the Overtoomse Vaart in Amsterdam, close to the later Wilhelmina Gasthuis. The gasthuis played an important role in the development of nursing in the Netherlands.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Buitengasthuis was een gasthuis (een vroeg soort ziekenhuis) nabij de Overtoomse Vaart in Amsterdam, in de buurt van het latere Wilhelmina Gasthuis. Het gasthuis speelde een belangrijke rol in de ontwikkeling van de verpleging in Nederland.",
-   "original": "Het Buitengasthuis was een gasthuis (een vroeg soort ziekenhuis) nabij de Overtoomse Vaart in Amsterdam, in de buurt van het latere Wilhelmina Gasthuis. Het gasthuis speelde een belangrijke rol in de ontwikkeling van de verpleging in Nederland.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012170603"
    ],
    "osmId": "w252753160",
@@ -5240,26 +4976,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0415100000003543"
-   ],
-   "osmId": "w283566863",
-   "osmName": null,
-   "wikidata": "Q18708262",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "De Deyselhof",
-   "title": "De Deyselhof",
-   "url": "https://en.wikipedia.org/wiki/De_Deyselhof",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Deyselhof.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.911996830000001,
-   "lat": 52.42666673,
-   "extract": "De Deyselhof is a defunct restaurant in Landsmeer, Netherlands. It was a fine dining restaurant that was awarded one Michelin star in both 1974 and 1975. The restaurant burned down in the night of 2 and 3 August 1976 and was never rebuilt. Owner of the restaurant was John de Boer, who was also the head chef in the restaurant's first three years of operation.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "De Deyselhof is a defunct restaurant in Landsmeer, Netherlands. It was a fine dining restaurant that was awarded one Michelin star in both 1974 and 1975. The restaurant burned down in the night of 2 and 3 August 1976 and was never rebuilt. Owner of the restaurant was John de Boer, who was also the head chef in the restaurant's first three years of operation. He later appointed another head chef, who earned the Michelin star. De Deyselhof was a member of the Alliance Gastronomique Néerlandaise at least from 1971 to 1975. On the former location of the restaurant is now the estate Deijsselhof."
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012179749"
    ],
    "osmId": "w266620847",
@@ -5581,28 +5297,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012165920"
-   ],
-   "osmId": "w276419740",
-   "osmName": null,
-   "wikidata": "Q1859752",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "De Sollenburg",
-   "title": "De Sollenburg",
-   "url": "https://nl.wikipedia.org/wiki/De_Sollenburg",
-   "imageUrl": null,
-   "lng": 4.873248422222222,
-   "lat": 52.36140957777778,
-   "extract": "De Sollenburg was the name of a gunpowder mill in Amsterdam. It was driven by a horse mill (rosmolen).",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Sollenburg was de naam van een kruitmolen in Amsterdam. De aandrijving werd verzorgd door een rosmolen.",
-   "original": "De Sollenburg was de naam van een kruitmolen in Amsterdam. De aandrijving werd verzorgd door een rosmolen.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "w518503540"
    ],
    "osmId": "w518503540",
@@ -5647,28 +5341,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012143576"
-   ],
-   "osmId": "w275074207",
-   "osmName": null,
-   "wikidata": "Q18920147",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "De Uitweg",
-   "title": "De Uitweg",
-   "url": "https://nl.wikipedia.org/wiki/De_Uitweg",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Uitweg_Amsterdam_Osdorp.jpg/960px-Uitweg_Amsterdam_Osdorp.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.792071643750001,
-   "lat": 52.3563136375,
-   "extract": "De Uitweg was a Dutch Reformed church on the Tussen Meer, on the corner of the Baden Powellweg in Amsterdam-Osdorp. It was named after the Uitweg that led here onto the Osdorperweg before Osdorp was built. Around 1960 the building of Tuinstad Osdorp created a need for a church of its own.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Uitweg was een Nederlands Hervormde kerk aan de straat Tussen Meer op de hoek met de Baden Powellweg in Amsterdam-Osdorp. De kerk is vernoemd naar de Uitweg die tot de bouw van Osdorp hier op de Osdorperweg uitkwam. Door de bouw van de Tuinstad Osdorp omstreeks 1960 kwam de behoefte aan een eigen kerk. In eerste instantie werd gekerkt in een noodgebouw aan de Osdorper Ban met de dominee van de naburige Sloterkerk als voorganger. De eerste kerkdienst in het eigen gebouw was op 2 oktober 1964. Van 16 tot en met 25 oktober 1971 stond een blauwe trammotorwagen (de 873) op het trottoir voor de kerk geparkeerd. Dit naar aanleiding van de de verlegging van tramlijn 1 naar Osdorp en de tentoonstelling die hierover in de kerk werd gehouden. Naast een kerkzaal bestond de Uitweg uit enkele bijzalen, een typerende grote centrale hal, een pastorie en een kosterswoning. In een van de zalen was onder meer dansschool De Wit gevestigd. Vanaf 9 oktober 1973 werd de gemeente weer samengevoegd met de Sloterkerkgemeente als één gemeente met twee kerken en twee kerkenraden. Vanaf de 1983 is er een Samen op Weg-proces gestart dat in 1989 uitmondde in een samengaan met de gereformeerde kerk De Opgang die…",
-   "original": "De Uitweg was een Nederlands Hervormde kerk aan de straat Tussen Meer op de hoek met de Baden Powellweg in Amsterdam-Osdorp. De kerk is vernoemd naar de Uitweg die tot de bouw van Osdorp hier op de Osdorperweg uitkwam. Door de bouw van de Tuinstad Osdorp omstreeks 1960 kwam de behoefte aan een eigen kerk.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0424100000004487"
    ],
    "osmId": "w279135504",
@@ -5687,28 +5359,6 @@
    "extractSource": "translated",
    "sourceText": "De Vechthoeve, plaatselijk ook wel bekend als het Pippi Langkoushuis, is een voormalige woonboerderij in Muiden, Noord-Holland, gelegen aan de Vecht. Het gebouw is in 2013 verplaatst en in 2026 in gebruik als kinderopvang. Het gebouw is een zogeheten Kringenwet-gebouw, wat betekent dat het, in de middelste kring van de Vesting Muiden, snel te verwijderen moest zijn om een vrij schootsveld te krijgen. Daarom is het van hout, zodat het gebouw in brand te steken was. Daarnaast lag het gebouw binnen 2 waterlinies.",
    "original": "De Vechthoeve, plaatselijk ook wel bekend als het Pippi Langkoushuis, is een voormalige woonboerderij in Muiden, Noord-Holland, gelegen aan de Vecht. Het gebouw is in 2013 verplaatst en in 2026 in gebruik als kinderopvang.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012236882"
-   ],
-   "osmId": "w274024282",
-   "osmName": null,
-   "wikidata": "Q16070424",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "De Vervanger",
-   "title": "De Vervanger",
-   "url": "https://nl.wikipedia.org/wiki/De_Vervanger",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/DeVervanger.jpg/960px-DeVervanger.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.885334925,
-   "lat": 52.388720375,
-   "extract": "De Vervanger (also known as 'Verrevanger') was a windmill built in 1688 that stood on the bastion De Bocht in Amsterdam.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De De Vervanger (Ook wel 'Verrevanger') was een in 1688 gebouwde windmolen die op het bolwerk De Bocht in Amsterdam stond.",
-   "original": "De De Vervanger (Ook wel 'Verrevanger') was een in 1688 gebouwde windmolen die op het bolwerk De Bocht in Amsterdam stond.",
    "originalLang": "nl"
   },
   {
@@ -6626,28 +6276,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012241972"
-   ],
-   "osmId": "w901398954",
-   "osmName": null,
-   "wikidata": "Q30050967",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Eilandskerk",
-   "title": "Eilandskerk",
-   "url": "https://nl.wikipedia.org/wiki/Eilandskerk",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Stadsarchief_Amsterdam%2C_Afb_012000003657.jpg/960px-Stadsarchief_Amsterdam%2C_Afb_012000003657.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.888341283333333,
-   "lat": 52.38392211666667,
-   "extract": "The Eilandskerk was a Dutch Reformed church building in Amsterdam, located on the Bickerseiland.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Eilandskerk was een Nederlands Hervormd kerkgebouw in Amsterdam, gelegen op het Bickerseiland.",
-   "original": "De Eilandskerk was een Nederlands Hervormd kerkgebouw in Amsterdam, gelegen op het Bickerseiland.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "w1238599984"
    ],
    "osmId": "w1238599984",
@@ -6886,36 +6514,6 @@
    "extractSource": "translated",
    "sourceText": "Het Fons Vitae Lyceum is een school voor voortgezet onderwijs in Amsterdam.",
    "original": "Het Fons Vitae Lyceum is een school voor voortgezet onderwijs in Amsterdam.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "w1487909291",
-    "w1487909296",
-    "w1487909299",
-    "w1487909293",
-    "w1487909294",
-    "w1487909295",
-    "w1487909297",
-    "w1487909292",
-    "w1487909298"
-   ],
-   "osmId": "r3747669",
-   "osmName": "ING Acanthus",
-   "wikidata": "Q18201962",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Fort Bijlmer",
-   "title": "Fort Bijlmer",
-   "url": "https://nl.wikipedia.org/wiki/Fort_Bijlmer",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Fort_Laander-_en_West_Bijlmerpolder.jpg/960px-Fort_Laander-_en_West_Bijlmerpolder.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.946449992307692,
-   "lat": 52.314396246153834,
-   "extract": "Fort Bijlmer (also Fort Duivendrecht, officially Fort in den Laander- en Westbijlmerpolder) was built in 1868 as a military fortification to protect the capital Amsterdam. It formed part of the Ouderkerk military sector of the so-called Posten van Krayenhoff, a precursor of the later Stelling van Amsterdam.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Fort Bijlmer (ook Fort Duivendrecht, officieel Fort in den Laander- en Westbijlmerpolder) werd in 1868 gebouwd als een militaire fortificatie ter beveiliging van de hoofdstad Amsterdam. Het was onderdeel van de militaire sector Ouderkerk van de zogenaamde Posten van Krayenhoff die een voorloper was van de latere Stelling van Amsterdam.",
-   "original": "Fort Bijlmer (ook Fort Duivendrecht, officieel Fort in den Laander- en Westbijlmerpolder) werd in 1868 gebouwd als een militaire fortificatie ter beveiliging van de hoofdstad Amsterdam. Het was onderdeel van de militaire sector Ouderkerk van de zogenaamde Posten van Krayenhoff die een voorloper was van de latere Stelling van Amsterdam.",
    "originalLang": "nl"
   },
   {
@@ -8554,28 +8152,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012177688"
-   ],
-   "osmId": "w267116788",
-   "osmName": null,
-   "wikidata": "Q1627396",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Hoogduitse Schouwburg Amsterdam",
-   "title": "Hoogduitse Schouwburg",
-   "url": "https://nl.wikipedia.org/wiki/Hoogduitse_Schouwburg",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hoogduitse_Schouwburg.tif/lossy-page1-330px-Hoogduitse_Schouwburg.tif.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.8987320500000004,
-   "lat": 52.366284750000005,
-   "extract": "The Hoogduitse Schouwburg, also known as the Deutsches Theater, was a theatre building in Amsterdam. Performances in this theatre, one of the first in the city, acted as a catalyst for Dutch theatre life. The Hoogduitse Schouwburg was built on the Amstelstraat, number 21, for the Hoogduitsche Tooneelsociëteit.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Hoogduitse Schouwburg, ook wel Deutsches Theater genoemd, was een theatergebouw in Amsterdam. De voorstellingen in dit theater, een van de eerste van de stad, fungeerden als een katalysator van het Nederlandse theaterleven. De Hoogduitse Schouwburg werd gebouwd aan de Amstelstraat nr. 21 voor de Hoogduitsche Tooneelsociëteit. Het theater opende in januari 1791. De eerste voorstelling was van August von Kotzebue's Das Kind der Liebe. Jacob Hartog Dessauer, oprichter van het toneelgezelschap Hochdeutschen Jüdischen Gesellschaft, kreeg in 1795 toestemming om tweewekelijks met zijn toneelgroep in de schouwburg op te treden. Het gezelschap bleef optreden in de schouwburg tot 1807, toen de groep het land introk. Behalve toneelstukken werden in het theater ook muzikale werken (Singspiele) ten gehore gebracht. Een bekende zangeres die aan die uitvoeringen deelnam was Aloysia Lange-Weber, de schoonzuster (en eerste geliefde) van Mozart. Zij trad in 1798 toe tot het gezelschap. Als Madame Louise Lange zong zij er regelmatig, met een onderbreking, tot 1802, en later incidenteel als gast. De Hoogduitse Schouwburg was een van de eerste buitenlandse theaters geweest waar Mozart's opera's Die Entführung…",
-   "original": "De Hoogduitse Schouwburg, ook wel Deutsches Theater genoemd, was een theatergebouw in Amsterdam. De voorstellingen in dit theater, een van de eerste van de stad, fungeerden als een katalysator van het Nederlandse theaterleven. De Hoogduitse Schouwburg werd gebouwd aan de Amstelstraat nr. 21 voor de Hoogduitsche Tooneelsociëteit.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012250188"
    ],
    "osmId": "w680945864",
@@ -8964,28 +8540,6 @@
    "extractSource": "translated",
    "sourceText": "Jan Maijenstraat 11-17 is een complex aan de Jan Maijenstraat in Amsterdam-West.",
    "original": "Jan Maijenstraat 11-17 is een complex aan de Jan Maijenstraat in Amsterdam-West.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "r2075291"
-   ],
-   "osmId": "r2075291",
-   "osmName": null,
-   "wikidata": "Q30084619",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Jan Swammerdam Instituut",
-   "title": "Jan Swammerdam Instituut",
-   "url": "https://nl.wikipedia.org/wiki/Jan_Swammerdam_Instituut",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Jan_Swammerdam_Instituut%2C_Eerste_Constantijn_Huygensstraat.jpg/960px-Jan_Swammerdam_Instituut%2C_Eerste_Constantijn_Huygensstraat.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.87318642,
-   "lat": 52.36504599999999,
-   "extract": "The Jan Swammerdam Instituut (JSI), named after Jan Swammerdam, was originally a medical laboratory located in Amsterdam Oud-West.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Jan Swammerdam Instituut (JSI), vernoemd naar Jan Swammerdam, was van oorsprong een medisch laboratorium gelegen in Amsterdam Oud-West.",
-   "original": "Het Jan Swammerdam Instituut (JSI), vernoemd naar Jan Swammerdam, was van oorsprong een medisch laboratorium gelegen in Amsterdam Oud-West.",
    "originalLang": "nl"
   },
   {
@@ -9646,50 +9200,6 @@
    "extractSource": "translated",
    "sourceText": "Kouwenoord is een woontoren en voormalige honingraatflat en de Kouwenoordweg een straat in Amsterdam-Zuidoost. De honingraatflat kreeg haar naam op 25 juni 1969 en werd vernoemd naar diverse boerderijen in Nederland, onder meer in Kesteren. In het Rotterdamse stadsdeel IJsselmonde bestaat in de wijk Reyeroord ook een straat met de naam Kouwenoord.",
    "original": "Kouwenoord is een woontoren en voormalige honingraatflat en de Kouwenoordweg een straat in Amsterdam-Zuidoost. De honingraatflat kreeg haar naam op 25 juni 1969 en werd vernoemd naar diverse boerderijen in Nederland, onder meer in Kesteren. In het Rotterdamse stadsdeel IJsselmonde bestaat in de wijk Reyeroord ook een straat met de naam Kouwenoord.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "w1346918857"
-   ],
-   "osmId": "w1346918857",
-   "osmName": "Paper Dome",
-   "wikidata": "Q43896163",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Kraaiennest",
-   "title": "Kraaiennest (winkelcentrum)",
-   "url": "https://nl.wikipedia.org/wiki/Kraaiennest_(winkelcentrum)",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/070802Kraaiennest1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.980646901851855,
-   "lat": 52.31722477962963,
-   "extract": "Kraaiennest was a shopping centre in the south-eastern part of the Bijlmermeer in Amsterdam-Zuidoost. It lay below the Karspeldreef, east of the Kraaiennest metro station, and beneath the car park of Kleiburg.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Kraaiennest was een winkelcentrum in het zuidoostelijke gedeelte van de Bijlmermeer in Amsterdam-Zuidoost. Het was gelegen onder de Karspeldreef ten oosten van het metrostation Kraaiennest en gesitueerd onder de parkeergarage van Kleiburg. Het winkelcentrum en metrostation werden bij een raadsbesluit van 15 april 1972 vernoemd naar een huis en fort in Breukelen-Sint Pieters en naar een boerderij in Harmelen.",
-   "original": "Kraaiennest was een winkelcentrum in het zuidoostelijke gedeelte van de Bijlmermeer in Amsterdam-Zuidoost. Het was gelegen onder de Karspeldreef ten oosten van het metrostation Kraaiennest en gesitueerd onder de parkeergarage van Kleiburg.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "w1486149635"
-   ],
-   "osmId": "w1486149635",
-   "osmName": null,
-   "wikidata": "Q43896163",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Kraaiennest",
-   "title": "Kraaiennest (winkelcentrum)",
-   "url": "https://nl.wikipedia.org/wiki/Kraaiennest_(winkelcentrum)",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/070802Kraaiennest1.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.980651164705882,
-   "lat": 52.317218682352944,
-   "extract": "Kraaiennest was a shopping centre in the south-eastern part of the Bijlmermeer in Amsterdam-Zuidoost. It lay below the Karspeldreef, east of the Kraaiennest metro station, and beneath the car park of Kleiburg.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Kraaiennest was een winkelcentrum in het zuidoostelijke gedeelte van de Bijlmermeer in Amsterdam-Zuidoost. Het was gelegen onder de Karspeldreef ten oosten van het metrostation Kraaiennest en gesitueerd onder de parkeergarage van Kleiburg. Het winkelcentrum en metrostation werden bij een raadsbesluit van 15 april 1972 vernoemd naar een huis en fort in Breukelen-Sint Pieters en naar een boerderij in Harmelen.",
-   "original": "Kraaiennest was een winkelcentrum in het zuidoostelijke gedeelte van de Bijlmermeer in Amsterdam-Zuidoost. Het was gelegen onder de Karspeldreef ten oosten van het metrostation Kraaiennest en gesitueerd onder de parkeergarage van Kleiburg.",
    "originalLang": "nl"
   },
   {
@@ -12303,26 +11813,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012169946"
-   ],
-   "osmId": "w266660462",
-   "osmName": null,
-   "wikidata": "Q6810488",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Mejiro Gym",
-   "title": "Mejiro Gym",
-   "url": "https://en.wikipedia.org/wiki/Mejiro_Gym",
-   "imageUrl": null,
-   "lng": 4.880479128571428,
-   "lat": 52.371617771428575,
-   "extract": "Mejiro Gym is a kickboxing gym headquartered in Amsterdam, the Netherlands.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "Mejiro Gym is a kickboxing gym headquartered in Amsterdam, the Netherlands."
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0362100001072130"
    ],
    "osmId": "w273528365",
@@ -12405,28 +11895,6 @@
    "extractSource": "translated",
    "sourceText": "Molukkenstraat 200, Amsterdam is een monumentaal gebouw aan de Molukkenstraat, Amsterdam-Oost. Het gebouw wijkt architectonisch sterk af van de overige bebouwing aan de straat. De Molukkenstraat is vanaf het begin 20e eeuw volgebouwd met woonhuizen met aan de oostzijde winkels en aan de westzijde hier en daar een winkeleenheid. In de jaren tachtig vond er een uitgebreide sanering plaats, maar woonhuizen en winkels bleven. Echter aan het eind van de straat tussen de Hartmanbrug en Molukkenspoorbrug staat een eenzaam van oorsprong industrieel complex ten behoeve van Utermöhlen & Co uit 1955. Utermöhlen wilde uitbreiden aan de Weesperzijde, maar vond daar onvoldoende ruimte en een verbouwing van het gebouw kostte meer dan nieuwbouw. De firma regelde een grondruil met gemeente Amsterdam. In die nieuwe omgeving waren voorts verwarmings- en elektrische installatie eenvoudiger te plaatsen. Aan de Molukkenstraat kon in een open vlakte gebouwd worden aan een gebouwencomplex waarbij het grondoppervlak met factor drie toenam, met nog voldoende ruimte om uit te breiden. In 1957 was het gehele complex in gebruik. De plek waarvoor gekozen werd is eigenaardig want het gebouw ligt verdiept in een…",
    "original": "Molukkenstraat 200, Amsterdam is een monumentaal gebouw aan de Molukkenstraat, Amsterdam-Oost. Het gebouw wijkt architectonisch sterk af van de overige bebouwing aan de straat. De Molukkenstraat is vanaf het begin 20e eeuw volgebouwd met woonhuizen met aan de oostzijde winkels en aan de westzijde hier en daar een winkeleenheid.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012243261"
-   ],
-   "osmId": "w901632107",
-   "osmName": null,
-   "wikidata": "Q93137985",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Museum Het Broekerhuis",
-   "title": "Museum Het Broekerhuis",
-   "url": "https://nl.wikipedia.org/wiki/Museum_Het_Broekerhuis",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Oene_Romkes_de_Jongh_-_Het_Broekerhuis_-_SA_34731_-_Amsterdam_Museum.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.854838635294118,
-   "lat": 52.3548833117647,
-   "extract": "Museum Het Broekerhuis was a museum from 1882 to 1887 at Amstelveenseweg 122 in Amsterdam, showing the contents of the Broekerhuis in Broek in Waterland, collected by Aaltje Fregeres (1810-1900).",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Museum Het Broekerhuis was van 1882 tot 1887 een museum aan de Amstelveenseweg 122 in Amsterdam dat de inventaris van het Broekerhuis in Broek in Waterland toonde, verzameld door Aaltje Fregeres (1810-1900). haar verzameling trok veel toeristen maar vanwege haar leeftijd verkocht ze in 1880 haar collectie aan de N.V. Tentoonstellingmaatschappij het Broekerhuis, een initiatief van Karel Hermanus Schadd en Artis-directeur Gerardus Frederik Westerman. Door architect Isaac Gosschalk lieten ze een museumgebouw in historiserende stijl neerzetten dat in juni 1881 gereedkwam. Erbij werd een tuin met een doolhof aangelegd door Leonard Springer naar model van het Hampton Court in Londen. Het museum bevond zich aan het eind van het in 1877 uitgebreide Vondelpark en een net aangelegde tramlijn. De collectie bestond onder andere uit de inventaris van een ouderwets Broeker huishouden. Getoond werd een kraamkamer, pronkkamer, voorvertrek en keuken. Rondleiders in 17e-eeuwse klederdracht leidden de bezoekers rond. In 1883 kocht Hekking het schilderij De Amsterdamse stedemaagd ontvangt de hulde der volkeren van Oost en West van Gerard de Lairesse ter aanvulling van de collectie. Door afgenomen belangstelling…",
-   "original": "Museum Het Broekerhuis was van 1882 tot 1887 een museum aan de Amstelveenseweg 122 in Amsterdam dat de inventaris van het Broekerhuis in Broek in Waterland toonde, verzameld door Aaltje Fregeres (1810-1900).",
    "originalLang": "nl"
   },
   {
@@ -13652,28 +13120,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012090765"
-   ],
-   "osmId": "w276329015",
-   "osmName": null,
-   "wikidata": "Q21707576",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Stadhouderskade 19-20, Amsterdam",
-   "title": "Persilhuis",
-   "url": "https://nl.wikipedia.org/wiki/Persilhuis",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Koepelkerk_-_Amsterdam_-_20369721_-_RCE.jpg/960px-Koepelkerk_-_Amsterdam_-_20369721_-_RCE.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.879773585714287,
-   "lat": 52.36257505535716,
-   "extract": "The Persilhuis, Persilschool or Persilgebouw was a building that stood at Stadhouderskade 19–20 in Amsterdam-West. Its basis dates from 1884, when a block of shops and dwellings rose here next to the Koepelkerk. A shop floor, three residential floors and an attic were built.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Persilhuis, Persilschool of Persilgebouw was een pand dat stond aan de Stadhouderskade 19-20 in Amsterdam-West. De basis van het gebouw kwam tot stand in 1884, toen hier een blok winkel/woningen vlak naast de Koepelkerk verrees. Er werden een winkelverdieping, drie woonlagen en een zolder gebouwd. In 1911 werd het complex grondig verbouwd onder leiding van architect Alphonsus Maria Leonardus Aloysius Jacot (Hirschgebouw). De gehele voorgevel werd vernieuwd en er kwam ook een extra verdieping op. Duwaer & Naessens, een handelaar in phonola's en piano's, nam toen zijn intrek in het gebouw en liet een concertzaal voor 200 personen inrichten (Salle Duwaer & Naessens). Zij waren degenen die in 1916 glas-in-loodramen lieten plaatsen in de figuren van muziekinstrumenten naar een ontwerp van Guillaume la Croix. In mei 1937 nam de Nederlandse Persil Maatschappij N.V. haar intrek in Stadhouderskade 19-20. Zij kwam vanaf het Kleine-Gartmanplantsoen (ongeveer waar het City staat). Samen met Chemphar, eveneens eigendom van E. Ostermann (& Co Handelmaatschappij) zouden zij het pand tot aan de sloop in gebruik houden. Persil is (in 2025 nog steeds) een merknaam, toen van Henkel KGaA, dat het…",
-   "original": "Het Persilhuis, Persilschool of Persilgebouw was een pand dat stond aan de Stadhouderskade 19-20 in Amsterdam-West. De basis van het gebouw kwam tot stand in 1884, toen hier een blok winkel/woningen vlak naast de Koepelkerk verrees. Er werden een winkelverdieping, drie woonlagen en een zolder gebouwd.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012145815"
    ],
    "osmId": "w277113648",
@@ -14003,44 +13449,6 @@
    "extractSource": "translated",
    "sourceText": "Het Portrettenhuisje is een artistiek kunstwerk in Amsterdam-Zuidoost.",
    "original": "Het Portrettenhuisje is een artistiek kunstwerk in Amsterdam-Zuidoost.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "w1487642112",
-    "w1487642114",
-    "w1487642115",
-    "w1487642116",
-    "w1487642117",
-    "w1487642118",
-    "w1487642119",
-    "w1487642120",
-    "w1487642121",
-    "w1487642122",
-    "w1487642123",
-    "w1487642113",
-    "w1512655085",
-    "w1512655086",
-    "w1512655087",
-    "w1512655088",
-    "w1512655089"
-   ],
-   "osmId": "r20675721",
-   "osmName": "Kantoor Booking.com",
-   "wikidata": "Q5225775",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Post CS-gebouw",
-   "title": "Post CS-gebouw",
-   "url": "https://nl.wikipedia.org/wiki/Post_CS-gebouw",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/StedelijkmuseumCS.jpg/960px-StedelijkmuseumCS.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.909623376470588,
-   "lat": 52.37584711176469,
-   "extract": "The Post CS-gebouw, also known as the Stationspostgebouw, was a building in Amsterdam on the Oosterdokseiland near Centraal Station. It was a surviving part of a demolished complex of buildings that housed a postal sorting centre. The building was about 50 metres high.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Post CS-gebouw, ook wel het Stationspostgebouw genoemd, was een gebouw in Amsterdam op het Oosterdokseiland nabij het Centraal Station. Het was een overgebleven deel van een gesloopt complex van gebouwen waarin een postsorteercentrum was ondergebracht. Het gebouw was ongeveer 50 meter hoog.",
-   "original": "Het Post CS-gebouw, ook wel het Stationspostgebouw genoemd, was een gebouw in Amsterdam op het Oosterdokseiland nabij het Centraal Station. Het was een overgebleven deel van een gesloopt complex van gebouwen waarin een postsorteercentrum was ondergebracht. Het gebouw was ongeveer 50 meter hoog.",
    "originalLang": "nl"
   },
   {
@@ -16884,28 +16292,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012165431"
-   ],
-   "osmId": "w268452996",
-   "osmName": null,
-   "wikidata": "Q21513769",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Sarphatistraat 5",
-   "title": "Sarphatistraat 5",
-   "url": "https://nl.wikipedia.org/wiki/Sarphatistraat_5",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Voorgevel_-_Amsterdam_-_20020789_-_RCE.jpg/960px-Voorgevel_-_Amsterdam_-_20020789_-_RCE.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.901630106086958,
-   "lat": 52.36020929652176,
-   "extract": "The building at Sarphatistraat 5 consisted of a mansion on the Sarphatistraat in Amsterdam-Centrum. It was designed by Eduard Cuypers, nephew of Pierre Cuypers of the Rijksmuseum. Eduard Cuypers had a building erected in the neo-Venetian Renaissance style. It had both balconies and loggias (internal balconies).",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het gebouw Sarphatistraat 5 bestond uit een herenhuis aan Sarphatistraat te Amsterdam-Centrum. Het gebouw is ontworpen door Eduard Cuypers, de neef van Pierre Cuypers van het Rijksmuseum. Eduard Cuypers liet een gebouw neerzetten in de bouwstijl van de neo-Venetiaanse renaissance. Het gebouw had zowel balkons als loggias (intern balkon). Het was zowel binnen als buiten rijk geornamenteerd. Het werd gebouwd voor mevrouw Abigaël Teixeira de Mattos-Mendes (1840-1905), weduwe van bankier Isaac Eduard Teixeira de Mattos. Het gebouw overleefde de jaren zeventig van de 20e eeuw niet. Het werd samen met Sarphatistraat 1 en 3 gesloopt in 1972 om plaats te maken voor een gebouw van de WestlandUtrecht Hypotheekbank, dat in 2015 dienstdoet als bezoekersruimte van De Nederlandsche Bank. Het gebouw Sarphatistraat 7 in dezelfde bouwstijl mocht in 1972 blijven staan en werd rijksmonument.",
-   "original": "Het gebouw Sarphatistraat 5 bestond uit een herenhuis aan Sarphatistraat te Amsterdam-Centrum. Het gebouw is ontworpen door Eduard Cuypers, de neef van Pierre Cuypers van het Rijksmuseum. Eduard Cuypers liet een gebouw neerzetten in de bouwstijl van de neo-Venetiaanse renaissance. Het gebouw had zowel balkons als loggias (intern balkon).",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012170288"
    ],
    "osmId": "w268998963",
@@ -17239,28 +16625,6 @@
    "extractSource": "translated",
    "sourceText": "Het Sint Elisabeth Gesticht is de naam van een rijksmonument aan de Mauritskade 25-27 en 's-Gravesandestraat 1-37 in Amsterdam-Oost. Het pand werd in juli 1886 door bouwmeester Adrianus Bleijs ontworpen. De opzet was om in het Sint Elisabeth Gesticht invalide en ongeneeslijk zieke oud-wezen van het Rooms Catholijk Maagdenhuis en andere ongeneeslijk zieke vrouwen op te nemen. Het was een verpleeghuis. In 1876 werd het besluit genomen voor het oprichten van een nieuw tehuis voor hen. Op 22 september 1889 werd het gesticht officieel geopend. Regenten van het R.C. Maagdenhuis beheerden en bestuurden de stichting. De Zusters van Liefde uit Tilburg, die ook in het Maagdenhuis werkten, namen de zorg op zich. In 1898 werd het Sint Elisabeth Gesticht een afzonderlijke stichting met eigen kapitaal, zelfstandig beheer en een eigen doelstelling.",
    "original": "Het Sint Elisabeth Gesticht is de naam van een rijksmonument aan de Mauritskade 25-27 en 's-Gravesandestraat 1-37 in Amsterdam-Oost. Het pand werd in juli 1886 door bouwmeester Adrianus Bleijs ontworpen.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012175256"
-   ],
-   "osmId": "w266907993",
-   "osmName": null,
-   "wikidata": "Q1853900",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Sint Jorisgasthuis",
-   "title": "Sint Jorishof (Amsterdam)",
-   "url": "https://nl.wikipedia.org/wiki/Sint_Jorishof_(Amsterdam)",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Jacobus_Verheyden%2C_Afb_010097002860.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.89219966,
-   "lat": 52.36777956000001,
-   "extract": "The Sint Jorishof (originally the Sint Jorisgasthuis) was Amsterdam's first leper hospital. Lepers were housed in this medieval building. The hof lay on the Kalverstraat, on the corner with the Heiligeweg, between the Olieslagerssteeg and the then Sint Jorissteeg. Originally this location lay just outside the city.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Sint Jorishof (oorspronkelijk Sint Jorisgasthuis) was het eerste leprozenhuis van Amsterdam. In dit middeleeuws gebouw werden lepralijders gehuisvest. Het hof lag aan de Kalverstraat, op de hoek met de Heiligeweg, tussen de Olieslagerssteeg en de toenmalige Sint Jorissteeg. Oorspronkelijk was deze locatie net buiten de stad.",
-   "original": "Het Sint Jorishof (oorspronkelijk Sint Jorisgasthuis) was het eerste leprozenhuis van Amsterdam. In dit middeleeuws gebouw werden lepralijders gehuisvest. Het hof lag aan de Kalverstraat, op de hoek met de Heiligeweg, tussen de Olieslagerssteeg en de toenmalige Sint Jorissteeg. Oorspronkelijk was deze locatie net buiten de stad.",
    "originalLang": "nl"
   },
   {
@@ -19043,28 +18407,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012171370"
-   ],
-   "osmId": "w267116940",
-   "osmName": null,
-   "wikidata": "Q18612738",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Variété Flora",
-   "title": "Variété Flora",
-   "url": "https://nl.wikipedia.org/wiki/Vari%C3%A9t%C3%A9_Flora",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Franz_Anton_N%C3%B6ggerath_Sr._%281859-1908%29_-_Dutch_film_pioneer.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.89917655,
-   "lat": 52.366023775,
-   "extract": "Variété Flora was an Amsterdam theatre founded in 1892 by the German entrepreneur and film pioneer Anton Nöggerath (1859–1908). It was located at Amstelstraat 26 and later 20–22–24–26–28 in Amsterdam, and ultimately had more than 1000 seats.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Variété Flora was een Amsterdams theater dat in 1892 werd opgericht door de Duitse ondernemer en filmpionier Anton Nöggerath (1859-1908). Het was gelegen aan de Amstelstraat 26 en later 20-22-24-26-28 in Amsterdam en telde ten slotte meer dan 1000 zitplaatsen. Later werd Nöggerath als directeur opgevolgd door zijn zoon Franz Anton Nöggerath jr. Het drukbezochte theater werd in de volksmond Flora genoemd en vertoonde, behalve circusacts, ook de eerste Nederlandse films. Op het dak van het theater liet Nöggerath een filmstudio bouwen die hij voor zijn productiemaatschappij Filmfabriek F.A. Nöggerath gebruikte. In het theater werden ook jarenlang met veel succes revues met Louis en Heintje Davids opgevoerd. Op 12 februari 1929 werd het theater voor de tweede keer in de as gelegd - eerder was dat al op 29 augustus 1902 gebeurd, met heropening in 1903 - wat de doodsteek betekende voor het bedrijf. In 1952 verrees een bioscooptheater op de plek van het voormalige theater. Na 1980 fungeerde het gebouw als discotheek. In 1989 nam Manfred Langer het roer over en vestigde er zijn roemruchte iT. In 2005 werd het gebouw gesloopt.",
-   "original": "Variété Flora was een Amsterdams theater dat in 1892 werd opgericht door de Duitse ondernemer en filmpionier Anton Nöggerath (1859-1908). Het was gelegen aan de Amstelstraat 26 en later 20-22-24-26-28 in Amsterdam en telde ten slotte meer dan 1000 zitplaatsen.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012126098"
    ],
    "osmId": "w57857255",
@@ -19460,28 +18802,6 @@
    "extractSource": "translated",
    "sourceText": "Vredenburgh is een rijksmonument in Amsterdam, gelegen aan de Vredenburgersteeg, op de noordelijke punt van het Oudezijds Eiland in het centrum van Amsterdam, waarvan de oudste delen uit de 15e eeuw dateren.",
    "original": "Vredenburgh is een rijksmonument in Amsterdam, gelegen aan de Vredenburgersteeg, op de noordelijke punt van het Oudezijds Eiland in het centrum van Amsterdam, waarvan de oudste delen uit de 15e eeuw dateren.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012092587"
-   ],
-   "osmId": "w277281023",
-   "osmName": null,
-   "wikidata": "Q111219616",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Waalkerk",
-   "title": "Waalkerk",
-   "url": "https://nl.wikipedia.org/wiki/Waalkerk",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Jacobus_van_Eck%2C_Afb_A01634000901.jpg/960px-Jacobus_van_Eck%2C_Afb_A01634000901.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.900491326923078,
-   "lat": 52.347649153846156,
-   "extract": "The Waalkerk was a Reformed church building with 1400 seats on Waalstraat in Amsterdam-Zuid. It was built in 1936 in the Rivierenbuurt, which had only just been completed. The church was demolished in 1989 and replaced by an apartment complex.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Waalkerk was een gereformeerd kerkgebouw met veertienhonderd zitplaatsen aan de Waalstraat in Amsterdam-Zuid. Het werd in 1936 gebouwd in de Rivierenbuurt, die toen net voltooid was. De kerk is in 1989 gesloopt en vervangen door een appartementencomplex.",
-   "original": "De Waalkerk was een gereformeerd kerkgebouw met veertienhonderd zitplaatsen aan de Waalstraat in Amsterdam-Zuid. Het werd in 1936 gebouwd in de Rivierenbuurt, die toen net voltooid was. De kerk is in 1989 gesloopt en vervangen door een appartementencomplex.",
    "originalLang": "nl"
   },
   {
@@ -20434,28 +19754,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012070186"
-   ],
-   "osmId": "w277266023",
-   "osmName": null,
-   "wikidata": "Q50138627",
-   "how": "point",
-   "sitelinks": 2,
-   "name": "Wielingen",
-   "title": "Wielingen (kraakpand)",
-   "url": "https://nl.wikipedia.org/wiki/Wielingen_(kraakpand)",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/OVERZICHT_GEVELS_VOLKERAKSTRAAT_-_Amsterdam_-_20266728_-_RCE.jpg/960px-OVERZICHT_GEVELS_VOLKERAKSTRAAT_-_Amsterdam_-_20266728_-_RCE.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.8881839750000005,
-   "lat": 52.344755325,
-   "extract": "The Wielingen was the name of a squatted building in Amsterdam-Zuid. The name was taken from the Wielingenstraat on which the building stood, which is named after the Wielingen, a main channel in the Westerschelde.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Wielingen was de naam van een kraakpand in Amsterdam-Zuid. De naam was ontleend aan de Wielingenstraat waaraan het gebouw lag en die vernoemd is naar de Wielingen, een hoofdgeul in de Westerschelde.",
-   "original": "De Wielingen was de naam van een kraakpand in Amsterdam-Zuid. De naam was ontleend aan de Wielingenstraat waaraan het gebouw lag en die vernoemd is naar de Wielingen, een hoofdgeul in de Westerschelde.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012156629"
    ],
    "osmId": "w278208404",
@@ -21080,26 +20378,6 @@
   },
   {
    "pands": [
-    "w57861970"
-   ],
-   "osmId": "w57861970",
-   "osmName": "Amsterdam Crusaders",
-   "wikidata": null,
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Amsterdam Crusaders",
-   "title": "Amsterdam Crusaders",
-   "url": "https://en.wikipedia.org/wiki/Amsterdam_Crusaders",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Amsterdam_Crusaders_logo.svg/960px-Amsterdam_Crusaders_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.802422480000001,
-   "lat": 52.336088790000005,
-   "extract": "The Amsterdam Crusaders is an American football club from Amsterdam, Netherlands founded in 1984. Together with the Rotterdam Trojans and Alphen Eagles, the Amsterdam Crusaders is the oldest surviving Dutch American Football club.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "The Amsterdam Crusaders is an American football club from Amsterdam, Netherlands founded in 1984. Together with the Rotterdam Trojans and Alphen Eagles, the Amsterdam Crusaders is the oldest surviving Dutch American Football club."
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0393100000003963"
    ],
    "osmId": "w725091517",
@@ -21591,28 +20869,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012103655"
-   ],
-   "osmId": "w274389282",
-   "osmName": null,
-   "wikidata": "Q2294790",
-   "how": "point",
-   "sitelinks": 1,
-   "name": "Concordia Inter Nos",
-   "title": "Concordia Inter Nos",
-   "url": "https://nl.wikipedia.org/wiki/Concordia_Inter_Nos",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Osdorperweg_846-840.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "lng": 4.77117532051282,
-   "lat": 52.37475108461539,
-   "extract": "Concordia Inter Nos was a housing association founded at the start of the 20th century in the former municipality of Sloten to build affordable and sound workers' housing in Osdorp for peat workers and farm labourers. The housing stock was transferred to the municipality of Amsterdam in 1958, after which the association was dissolved.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Concordia Inter Nos was een woningbouwvereniging die aan het begin van de 20e eeuw werd opgericht in de voormalige gemeente Sloten om in Osdorp betaalbare en degelijke arbeiderswoningen te bouwen voor veenarbeiders en landarbeiders. Het woningbezit werd in 1958 overgedragen aan de gemeente Amsterdam, waarna de vereniging werd geliquideerd.",
-   "original": "Concordia Inter Nos was een woningbouwvereniging die aan het begin van de 20e eeuw werd opgericht in de voormalige gemeente Sloten om in Osdorp betaalbare en degelijke arbeiderswoningen te bouwen voor veenarbeiders en landarbeiders. Het woningbezit werd in 1958 overgedragen aan de gemeente Amsterdam, waarna de vereniging werd geliquideerd.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012168290"
    ],
    "osmId": "w266555644",
@@ -21787,28 +21043,6 @@
   },
   {
    "pands": [
-    "r19816370"
-   ],
-   "osmId": "r19816370",
-   "osmName": "Data Center Westpoort",
-   "wikidata": "Q139760640",
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Data center Westpoort",
-   "title": "Datacenter Westpoort",
-   "url": "https://nl.wikipedia.org/wiki/Datacenter_Westpoort",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/SilverFalcon_Datacenter.jpg/960px-SilverFalcon_Datacenter.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.834235175,
-   "lat": 52.394748424999996,
-   "extract": "Datacenter Westpoort is a planned large data centre (hyperscale) being built on the Plimsollweg in Amsterdam, near Sloterdijk station in the Western Harbour area. The only party so far set to use the data centre is Microsoft.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het Datacenter Westpoort is een toekomstig groot datacenter (hyperscale) dat gebouwd wordt aan de Plimsollweg in Amsterdam, nabij station Sloterdijk in het Westelijk Havengebied. De enige partij die vooralsnog gebruik gaat maken van het datacenter is Microsoft.",
-   "original": "Het Datacenter Westpoort is een toekomstig groot datacenter (hyperscale) dat gebouwd wordt aan de Plimsollweg in Amsterdam, nabij station Sloterdijk in het Westelijk Havengebied. De enige partij die vooralsnog gebruik gaat maken van het datacenter is Microsoft.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012240915"
    ],
    "osmId": "w96706553",
@@ -21848,28 +21082,6 @@
    "extractLang": "en",
    "extractSource": "wikipedia-en",
    "sourceText": "De Held Jozua (English: The Hero Joshua) is a paltrok mill in Zaandam, Netherlands which has been restored to working order. As all Dutch paltrok mills it is a wind-powered sawmill. The mill is listed as a Rijksmonument, number 40094."
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012116066"
-   ],
-   "osmId": "w277951882",
-   "osmName": null,
-   "wikidata": "Q2950516",
-   "how": "point",
-   "sitelinks": 1,
-   "name": "De Hoop",
-   "title": "De Hoop (Rietlanden)",
-   "url": "https://nl.wikipedia.org/wiki/De_Hoop_(Rietlanden)",
-   "imageUrl": null,
-   "lng": 4.941880566666666,
-   "lat": 52.367876499999994,
-   "extract": "De Hoop was the name of one of three timber-sawing windmills in Amsterdam that stood on the Zaagmolensloot. This ditch was a dead-end side arm of the Nieuwe Vaart, the water north of the Zeeburgerdijk, in the Rietlanden. De Hoop was built in 1660 by Vechter and Cornelisz Jansz.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Hoop was de naam van een van de drie houtzaagmolens in Amsterdam die aan de Zaagmolensloot stonden. Deze sloot was een doodlopende zijarm van de Nieuwe Vaart, het water benoorden de Zeeburgerdijk, in de Rietlanden. De Hoop werd in 1660 door Vechter en Cornelisz Jansz gebouwd. De eerste molen met die naam brandde in 1812 af, maar werd twaalf jaar later herbouwd. Het was een molen van het type bovenkruier, een molen die gebouwd is om zwaar werk te verrichten, dus om ook het zwaarste hout te kunnen verwerken. De situering van de molens was voor die tijd zeer gunstig. Relatief hoog gelegen vingen ze voldoende wind. Op hun plek tussen het IJ en Amsterdam waren er goede mogelijkheden voor het vervoer van het hout. Het hout kon aangevoerd worden naar de zaagmolensloot, die tevens dienstdeed als balkhaven. De molens lagen ook gunstig, omdat aan de oostkant van de stad ook het meeste hout nodig was: daar lagen de oude werven van de VOC, het gehele gebied van Kattenburg, Wittenburg en Oostenburg (Oostelijke Eilanden) was ingericht om aan de enorme vraag naar schepen en scheepsmaterialen te kunnen voldoen. Met het uitbreidingsplan van 1877 kwam er een einde aan de molen. Het terrein werd door…",
-   "original": "De Hoop was de naam van een van de drie houtzaagmolens in Amsterdam die aan de Zaagmolensloot stonden. Deze sloot was een doodlopende zijarm van de Nieuwe Vaart, het water benoorden de Zeeburgerdijk, in de Rietlanden. De Hoop werd in 1660 door Vechter en Cornelisz Jansz gebouwd.",
-   "originalLang": "nl"
   },
   {
    "pands": [
@@ -23137,28 +22349,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012077528"
-   ],
-   "osmId": "w276262882",
-   "osmName": null,
-   "wikidata": "Q1925436",
-   "how": "point",
-   "sitelinks": 1,
-   "name": "Israël Queridoschool",
-   "title": "Israël Queridoschool",
-   "url": "https://nl.wikipedia.org/wiki/Isra%C3%ABl_Queridoschool",
-   "imageUrl": null,
-   "lng": 4.85851395,
-   "lat": 52.37935305833333,
-   "extract": "The Israël Queridoschool is a former school building in the West borough of Amsterdam. In 2021 the building was demolished to make way for new construction.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Israël Queridoschool is een voormalig schoolgebouw in het stadsdeel West in Amsterdam. In 2021 werd het gebouw gesloopt om plaats te maken voor nieuwbouw.",
-   "original": "De Israël Queridoschool is een voormalig schoolgebouw in het stadsdeel West in Amsterdam. In 2021 werd het gebouw gesloopt om plaats te maken voor nieuwbouw.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0363100012180753"
    ],
    "osmId": "w57861332",
@@ -23552,26 +22742,6 @@
    "sourceText": "Leidseplein 28/Leidsekade 97 te Amsterdam is een complex gebouwen in Amsterdam-Centrum. Het is vanaf de oplevering in gebruik bij het American Hotel.",
    "original": "Leidseplein 28/Leidsekade 97 te Amsterdam is een complex gebouwen in Amsterdam-Centrum. Het is vanaf de oplevering in gebruik bij het American Hotel.",
    "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012204072"
-   ],
-   "osmId": "w282340205",
-   "osmName": null,
-   "wikidata": "Q2578819",
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Liander",
-   "title": "Liander",
-   "url": "https://en.wikipedia.org/wiki/Liander",
-   "imageUrl": null,
-   "lng": 4.9574862,
-   "lat": 52.299419925,
-   "extract": "Liander is a Dutch utility company which operates in the distribution of electricity and natural gas in part of the Netherlands. Liander NV is the largest utility company in the Netherlands, managing the energy network in the provinces of Gelderland and North Holland entirely, and in large parts of Flevoland, Friesland and South Holland.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "Liander is a Dutch utility company which operates in the distribution of electricity and natural gas in part of the Netherlands. Liander NV is the largest utility company in the Netherlands, managing the energy network in the provinces of Gelderland and North Holland entirely, and in large parts of Flevoland, Friesland and South Holland. Liander NV was formerly known as Continuon, and is now a division of the umbrella-company Alliander. Alliander includes also Liandon (formerly Nuon Tecno), focused on building and maintenance of large energy infrastructures, and Lyandin (formerly Dynamicom) that operates in lighting of public spaces. Liander was split from the Nuon group in July 2008 and since 12 November 2008 it has operated under the new name Liander. Nuon continues to operate as a production and supply company, under the name Nuon Energy."
   },
   {
    "pands": [
@@ -24017,26 +23187,6 @@
    "sourceText": "Mos is een restaurant in Amsterdam van chef-kok Egon van Hoof en gastheer Henry Pattiwael van Westerloo. De eetgelegenheid heeft sinds 2017 een Michelinster.",
    "original": "Mos is een restaurant in Amsterdam van chef-kok Egon van Hoof en gastheer Henry Pattiwael van Westerloo. De eetgelegenheid heeft sinds 2017 een Michelinster.",
    "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "w1182866484"
-   ],
-   "osmId": "w1182866484",
-   "osmName": "MS Galaxy",
-   "wikidata": "Q1249631",
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "MS Galaxy",
-   "title": "MS Galaxy",
-   "url": "https://en.wikipedia.org/wiki/MS_Galaxy",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Galaxen_%28cropped%29.jpg/960px-Galaxen_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.86276208125,
-   "lat": 52.41046373749999,
-   "extract": "MS Galaxy 1 is a cruise ferry built in 2006 by Aker Finnyards, Rauma, Finland and was at the time the largest ship delivered to ferry operator Tallink. Between 2006 and 2008 she held the distinction of being the largest ship ever to be registered in Estonia; a title later held by her replacement the sister ship MS Baltic Princess.",
-   "extractLang": "en",
-   "extractSource": "wikipedia-en",
-   "sourceText": "MS Galaxy 1 is a cruise ferry built in 2006 by Aker Finnyards, Rauma, Finland and was at the time the largest ship delivered to ferry operator Tallink. Between 2006 and 2008 she held the distinction of being the largest ship ever to be registered in Estonia; a title later held by her replacement the sister ship MS Baltic Princess. Between July 2008 and September 2022, Galaxy sailed on the Stockholm–Åland–Turku route under Tallink's Silja Line brand. After ending this service, the Galaxy is scheduled to be used as refugee housing in the Netherlands for at least seven months."
   },
   {
    "pands": [
@@ -24879,28 +24029,6 @@
   },
   {
    "pands": [
-    "w158534999"
-   ],
-   "osmId": "w158534999",
-   "osmName": "ROCvA",
-   "wikidata": "Q2803785",
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "ROCvA",
-   "title": "ROC van Amsterdam",
-   "url": "https://nl.wikipedia.org/wiki/ROC_van_Amsterdam",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/MBO_College_Airport_-_ROC_van_Amsterdam%2C_hoofddorp_pic7.jpg/960px-MBO_College_Airport_-_ROC_van_Amsterdam%2C_hoofddorp_pic7.jpg?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.949930192857143,
-   "lat": 52.316442689285715,
-   "extract": "The ROC van Amsterdam (ROCvA), full name Regionaal Opleidingencentrum van Amsterdam, is a regional training centre for mbo, vmbo and adult education in Amsterdam and surrounding areas. The ROCvA offers education at nine mbo colleges in Amsterdam, Amstelveen, Hilversum and Hoofddorp. It offers more than 300 mbo courses.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Het ROC van Amsterdam (ROCvA), voluit het Regionaal Opleidingencentrum van Amsterdam, is een regionaal opleidingencentrum voor mbo, vmbo en volwassenenonderwijs in Amsterdam en omstreken. Het ROCvA biedt onderwijs op negen mbo-colleges in Amsterdam, Amstelveen, Hilversum en Hoofddorp. Het biedt ruim 300 mbo-opleidingen aan. Sinds 2021 maakt het ROCvA onderdeel uit van de stichting ROC van Amsterdam - Flevoland, waaronder ook het ROC van Flevoland valt. ROC TOP is sinds 2024 onderdeel van het ROCvA. Met circa 33.000 mbo leerlingen in 2025/2026 is het in deze regio de instelling met de meeste leerlingen. Door scholenfusies is er in de regio Amsterdam vrijwel geen concurrentie voor deze instelling meer.",
-   "original": "Het ROC van Amsterdam (ROCvA), voluit het Regionaal Opleidingencentrum van Amsterdam, is een regionaal opleidingencentrum voor mbo, vmbo en volwassenenonderwijs in Amsterdam en omstreken. Het ROCvA biedt onderwijs op negen mbo-colleges in Amsterdam, Amstelveen, Hilversum en Hoofddorp. Het biedt ruim 300 mbo-opleidingen aan.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "w271575968"
    ],
    "osmId": "w271575968",
@@ -25511,50 +24639,6 @@
    "extractSource": "translated",
    "sourceText": "Het Schipholgebouw, afgekort SHG, (ook wel genoemd Schiphol Hoofdgebouw) is een kantoorgebouw op Schiphol-Centrum dat vooral is gebouwd voor de kantoren van de luchthaven-exploitant Schiphol Group (oftewel de NV Luchthaven Schiphol). Het gebouw ligt bij de afrit Schiphol van de Rijksweg A4 (Amsterdam-Den Haag). Het complex is vooral gebouwd in de periode 1994 - 1997, naar ontwerp van architect Wim Quist. De buitenvorm is grillig, de ruimtes binnen zijn open, transparant opgezet. Het eerste deel kon in gebruik worden genomen in 1995. Er werken nu ongeveer duizend mensen. In 1997 is op de voornamelijk uit aluminium platen bestaande zijmuur aan de kant van de snelweg het werk Fibonaccireeks aangebracht van de Italiaanse kunstenaar Mario Merz. Deze licht-installatie met neon is zeer groot: het beslaat de diagonaal van een vierkant van 17,5 x 17,5 meter. Het gebouw lag dicht bij het Aviodome, waarin van 1971 tot 2003 een luchtvaartmuseum was gevestigd. Na de verhuizing van het museum naar Lelystad is deze geodetische koepel in 2004 afgebroken. Op die plek is nu een parkeerterrein (P22) voor onder meer het Schipholgebouw.",
    "original": "Het Schipholgebouw, afgekort SHG, (ook wel genoemd Schiphol Hoofdgebouw) is een kantoorgebouw op Schiphol-Centrum dat vooral is gebouwd voor de kantoren van de luchthaven-exploitant Schiphol Group (oftewel de NV Luchthaven Schiphol). Het gebouw ligt bij de afrit Schiphol van de Rijksweg A4 (Amsterdam-Den Haag).",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012226192"
-   ],
-   "osmId": "w57857353",
-   "osmName": "Schuivenhuisje",
-   "wikidata": null,
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Schuivenhuisje",
-   "title": "Sifon van het Merwedekanaal",
-   "url": "https://nl.wikipedia.org/wiki/Sifon_van_het_Merwedekanaal",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Merwedekanaal_Noordersluis.JPG/960px-Merwedekanaal_Noordersluis.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.95620206,
-   "lat": 52.36745188,
-   "extract": "The Merwedekanaal siphon is an underlevel, or water transport tunnel, which runs under the Amsterdam-Rijnkanaal (ARK) and connects two branches of the Merwedekanaal on the southern edge of the city of Utrecht. The current siphon has existed since 1973 and replaced an older, steel crossing.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De sifon van het Merwedekanaal is een onderleider oftewel watertransporttunnel die aan de zuidkant van de stad Utrecht twee takken van het Merwedekanaal verbindt onder het Amsterdam-Rijnkanaal (ARK) door. De huidige sifon bestaat sinds 1973 en is in de plaats gekomen voor een oudere, stalen doorgang. Deze moest vervangen worden omdat het Amsterdam-Rijnkanaal verbreed werd. De watertransporttunnel verbindt als een grondduiker nabij het Huis de Geer in Nieuwegein de beide zijden van het Merwedekanaal, dat door het ARK in tweeën gesneden wordt. Aan de noordkant van het Amsterdam-Rijnkanaal, in Amsterdam, loopt overigens ook een onderleider onder het Amsterdam-Rijnkanaal: de Syphonsluis bij het Gemaal Zeeburg. Ook aan de zuidzijde van het kanaal bij Tiel bevindt zich een sifon waar het riviertje de Linge door geleid wordt.",
-   "original": "De sifon van het Merwedekanaal is een onderleider oftewel watertransporttunnel die aan de zuidkant van de stad Utrecht twee takken van het Merwedekanaal verbindt onder het Amsterdam-Rijnkanaal (ARK) door. De huidige sifon bestaat sinds 1973 en is in de plaats gekomen voor een oudere, stalen doorgang.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0363100012226193"
-   ],
-   "osmId": "w57863672",
-   "osmName": "Schuivenhuisje",
-   "wikidata": null,
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Schuivenhuisje",
-   "title": "Sifon van het Merwedekanaal",
-   "url": "https://nl.wikipedia.org/wiki/Sifon_van_het_Merwedekanaal",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Merwedekanaal_Noordersluis.JPG/960px-Merwedekanaal_Noordersluis.JPG?utm_source=nl.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "lng": 4.957623,
-   "lat": 52.36757555,
-   "extract": "The Merwedekanaal siphon is an underlevel, or water transport tunnel, which runs under the Amsterdam-Rijnkanaal (ARK) and connects two branches of the Merwedekanaal on the southern edge of the city of Utrecht. The current siphon has existed since 1973 and replaced an older, steel crossing.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De sifon van het Merwedekanaal is een onderleider oftewel watertransporttunnel die aan de zuidkant van de stad Utrecht twee takken van het Merwedekanaal verbindt onder het Amsterdam-Rijnkanaal (ARK) door. De huidige sifon bestaat sinds 1973 en is in de plaats gekomen voor een oudere, stalen doorgang. Deze moest vervangen worden omdat het Amsterdam-Rijnkanaal verbreed werd. De watertransporttunnel verbindt als een grondduiker nabij het Huis de Geer in Nieuwegein de beide zijden van het Merwedekanaal, dat door het ARK in tweeën gesneden wordt. Aan de noordkant van het Amsterdam-Rijnkanaal, in Amsterdam, loopt overigens ook een onderleider onder het Amsterdam-Rijnkanaal: de Syphonsluis bij het Gemaal Zeeburg. Ook aan de zuidzijde van het kanaal bij Tiel bevindt zich een sifon waar het riviertje de Linge door geleid wordt.",
-   "original": "De sifon van het Merwedekanaal is een onderleider oftewel watertransporttunnel die aan de zuidkant van de stad Utrecht twee takken van het Merwedekanaal verbindt onder het Amsterdam-Rijnkanaal (ARK) door. De huidige sifon bestaat sinds 1973 en is in de plaats gekomen voor een oudere, stalen doorgang.",
    "originalLang": "nl"
   },
   {
@@ -26725,28 +25809,6 @@
   },
   {
    "pands": [
-    "NL.IMBAG.Pand.0363100012233526"
-   ],
-   "osmId": "w277216295",
-   "osmName": null,
-   "wikidata": "Q2665373",
-   "how": "point",
-   "sitelinks": 1,
-   "name": "Station Amsterdam Museumplein",
-   "title": "Station Amsterdam Museumplein",
-   "url": "https://nl.wikipedia.org/wiki/Station_Amsterdam_Museumplein",
-   "imageUrl": null,
-   "lng": 4.888597216666667,
-   "lat": 52.35771069166666,
-   "extract": "Station Amsterdam Museumplein was a planned railway station, intended as the Amsterdam (provisional) terminus of the Schiphol line.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "Station Amsterdam Museumplein was een gepland spoorwegstation, bedoeld als het Amsterdamse (voorlopige) eindpunt van de Schiphollijn.",
-   "original": "Station Amsterdam Museumplein was een gepland spoorwegstation, bedoeld als het Amsterdamse (voorlopige) eindpunt van de Schiphollijn.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
     "NL.IMBAG.Pand.0394100000256615"
    ],
    "osmId": "w268029716",
@@ -27362,28 +26424,6 @@
    "extractSource": "translated",
    "sourceText": "Vanderveen was een restaurant in Amsterdam, dat opende in november 2018. Bij de uitreiking van de Michelinsterren voor 2023, ontving het een ster.",
    "original": "Vanderveen was een restaurant in Amsterdam, dat opende in november 2018. Bij de uitreiking van de Michelinsterren voor 2023, ontving het een ster.",
-   "originalLang": "nl"
-  },
-  {
-   "pands": [
-    "NL.IMBAG.Pand.0394100000206995"
-   ],
-   "osmId": "w269214961",
-   "osmName": "Vereniging voor Nederlandse Verkeersvliegers",
-   "wikidata": null,
-   "how": "osm-tag",
-   "sitelinks": 1,
-   "name": "Vereniging voor Nederlandse Verkeersvliegers",
-   "title": "Vereniging Nederlandse Verkeersvliegers",
-   "url": "https://nl.wikipedia.org/wiki/Vereniging_Nederlandse_Verkeersvliegers",
-   "imageUrl": null,
-   "lng": 4.792138176923077,
-   "lat": 52.3319580076923,
-   "extract": "The Vereniging Nederlandse Verkeersvliegers, or VNV, is the trade union and professional association for Dutch pilots who are or were active in civil aviation. It currently represents the pilots of KLM, Transavia, Martinair, TUI fly, easyJet and CHC HN. Its membership rate is high.",
-   "extractLang": "en",
-   "extractSource": "translated",
-   "sourceText": "De Vereniging Nederlandse Verkeersvliegers of VNV is de vakbond en beroepsvereniging voor Nederlandse piloten die actief zijn of waren in de burgerluchtvaart. Ze vertegenwoordigt momenteel de piloten van KLM, Transavia, Martinair, TUI fly, easyJet en CHC HN. De organisatiegraad is hoog. Bijna alle piloten in de commerciële burgerluchtvaart in Nederland zijn lid van de VNV. Inclusief gepensioneerde piloten heeft de vereniging bijna 6000 leden. De vereniging heeft vier doelstellingen geformuleerd waarin haar werkzaamheden samengevat worden. Bevorderen van de veiligheid in de burgerluchtvaart Verhogen van de professionaliteit van verkeersvliegers Collectieve belangenbehartiging (via cao-afspraken) Individuele belangenbehartiging leden De vakbond zet zich in voor een veilige luchtvaart en goede arbeidsomstandigheden van de verkeersvliegers en sluit met veel luchtvaartmaatschappijen zoals KLM, Transavia, Tui Fly, easyJet, CHC-helikopters en Martinair collectieve arbeidsovereenkomsten (cao's) af. Door de sleutelfunctie van de verkeersvliegers hebben de vliegersvakbonden een machtspositie. Naast de arbeidsvoorwaarden zorgt de VNV ook voor beroepsinhoudelijke zaken. Een van de belangrijkste…",
-   "original": "De Vereniging Nederlandse Verkeersvliegers of VNV is de vakbond en beroepsvereniging voor Nederlandse piloten die actief zijn of waren in de burgerluchtvaart. Ze vertegenwoordigt momenteel de piloten van KLM, Transavia, Martinair, TUI fly, easyJet en CHC HN. De organisatiegraad is hoog.",
    "originalLang": "nl"
   },
   {

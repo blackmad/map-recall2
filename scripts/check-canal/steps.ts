@@ -177,6 +177,7 @@ export const CORE_CHECKS = [
   'test:recall-forget',
   'test:canal-clear-all',
   'test:facts',
+  'test:facts-edit',
   'test:map-recall-facts',
   'check:extract-english',
   'check:encyclopedia-disambiguation',
@@ -225,6 +226,8 @@ export const REST_CHECKS = [
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
   'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
   'check:terrace-doors',
+  // The level stays on a long deck where two of its pieces meet (2026-12-25: a wall at each of 172 joints). About a minute.
+  'check:deck-joints',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */

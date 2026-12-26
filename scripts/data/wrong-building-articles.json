@@ -1,0 +1,190 @@
+{
+ "note": "Encyclopedia articles that named a building they are not about: something long gone, or an organisation. build:building-articles skips them; drop:wrong-building-articles takes them out of the published tiles.",
+ "articles": [
+  {
+   "url": "https://en.wikipedia.org/wiki/%26moshik",
+   "title": "&moshik",
+   "reason": "a restaurant that closed; it named 84 buildings"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Amsterdam_Crusaders",
+   "title": "Amsterdam Crusaders",
+   "reason": "a sports club"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Binger_Filmlab",
+   "title": "Binger Filmlab",
+   "reason": "a film institute that stopped"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Blauw-Wit_Amsterdam",
+   "title": "Blauw-Wit Amsterdam",
+   "reason": "a football club"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Buitengasthuis_(Amsterdam)",
+   "title": "Buitengasthuis (Amsterdam)",
+   "reason": "a hospital long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Concordia_Inter_Nos",
+   "title": "Concordia Inter Nos",
+   "reason": "a housing association"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Datacenter_Westpoort",
+   "title": "Datacenter Westpoort",
+   "reason": "not built"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/De_Deyselhof",
+   "title": "De Deyselhof",
+   "reason": "a restaurant that burned down"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/De_Hoop_(Rietlanden)",
+   "title": "De Hoop (Rietlanden)",
+   "reason": "a sawmill long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/De_Sollenburg",
+   "title": "De Sollenburg",
+   "reason": "a powder mill long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/De_Uitweg",
+   "title": "De Uitweg",
+   "reason": "demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/De_Vervanger",
+   "title": "De Vervanger",
+   "reason": "a windmill long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Eilandskerk",
+   "title": "Eilandskerk",
+   "reason": "demolished"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fietsflat",
+   "title": "Fietsflat",
+   "reason": "the bicycle park was taken down"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Fort_Bijlmer",
+   "title": "Fort Bijlmer",
+   "reason": "the fort was demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Hoogduitse_Schouwburg",
+   "title": "Hoogduitse Schouwburg",
+   "reason": "a theatre long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Isra%C3%ABl_Queridoschool",
+   "title": "Israël Queridoschool",
+   "reason": "demolished in 2021"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Jan_Swammerdam_Instituut",
+   "title": "Jan Swammerdam Instituut",
+   "reason": "the laboratory was demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Kraaiennest_(winkelcentrum)",
+   "title": "Kraaiennest (winkelcentrum)",
+   "reason": "the shopping centre was demolished"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Liander",
+   "title": "Liander",
+   "reason": "a utility company"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/MS_Galaxy",
+   "title": "MS Galaxy",
+   "reason": "a ferry"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Maupoleum",
+   "title": "Maupoleum",
+   "reason": "demolished in 1994"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mejiro_Gym",
+   "title": "Mejiro Gym",
+   "reason": "a kickboxing school"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Museum_Het_Broekerhuis",
+   "title": "Museum Het Broekerhuis",
+   "reason": "a museum of the 1880s"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Persilhuis",
+   "title": "Persilhuis",
+   "reason": "demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Post_CS-gebouw",
+   "title": "Post CS-gebouw",
+   "reason": "demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/ROC_van_Amsterdam",
+   "title": "ROC van Amsterdam",
+   "reason": "a school organisation with many buildings"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Sarphatistraat_5",
+   "title": "Sarphatistraat 5",
+   "reason": "demolished"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Sifon_van_het_Merwedekanaal",
+   "title": "Sifon van het Merwedekanaal",
+   "reason": "a water tunnel in Utrecht"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Sint_Jorishof_(Amsterdam)",
+   "title": "Sint Jorishof (Amsterdam)",
+   "reason": "a medieval leper house"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Station_Amsterdam_Museumplein",
+   "title": "Station Amsterdam Museumplein",
+   "reason": "a station that was never built"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Stelling_van_Amsterdam",
+   "title": "Stelling van Amsterdam",
+   "reason": "the whole defence line, not one building"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Vari%C3%A9t%C3%A9_Flora",
+   "title": "Variété Flora",
+   "reason": "a theatre long gone"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Vereniging_Nederlandse_Verkeersvliegers",
+   "title": "Vereniging Nederlandse Verkeersvliegers",
+   "reason": "a trade union"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Waalkerk",
+   "title": "Waalkerk",
+   "reason": "demolished in 1989"
+  },
+  {
+   "url": "https://nl.wikipedia.org/wiki/Wielingen_(kraakpand)",
+   "title": "Wielingen (kraakpand)",
+   "reason": "the squat was demolished"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Woonoord_Atat%C3%BCrk",
+   "title": "Woonoord Atatürk",
+   "reason": "housing for guest workers, gone"
+  }
+ ]
+}

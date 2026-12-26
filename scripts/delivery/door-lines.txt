@@ -1,0 +1,404 @@
+# What the customer at the door says about their street, one line per street (several streets may share one: A; B | line).
+# Every fact here is in the register's own explanation of that name (public/data/extracts/amsterdam/street-name-origins.json).
+# scripts/delivery/build-door-lines.ts checks the names and writes the extract. A street without a line gets a plain thank-you.
+Amstel; Amstelstraat; Amstelveld | Named after the river, the same one the whole city got its name from.
+Prinsengracht | The princes are the Princes of Orange. And this is the plainest of the three big canals, if you look at the houses.
+Prinsenstraat | The princes in the name are the Princes of Orange.
+Lijnbaansgracht | Ropemakers worked here. Their ropewalks ran right along the inside of the city rampart.
+Keizersgracht; Nieuwe Keizersgracht | The emperor is Maximilian. In 1489 he let Amsterdam wear the imperial crown on its coat of arms.
+Herengracht; Nieuwe Herengracht; Herenstraat | The “heren” were the lords who ran the city. In those days it wasn't governed, it was ruled.
+Grimburgwal | The Grim was the water at the southern edge of town, around 1342. It means a muddy ditch!
+Stadhouderskade | It's for the stadtholders, though Amsterdam was never very fond of them.
+Vijzelstraat | Probably after two neighbours from around 1600, Cornelis and Jan Vijselaar.
+Nassaukade | That's Nassau as in Orange-Nassau. Before 1879 this was just the Buitensingel.
+Tweede Nassaustraat | That's Nassau as in Orange-Nassau, the royal house.
+Utrechtsestraat | Named after Utrecht. The Utrecht gate stood at the end, until 1860.
+Utrechtsedwarsstraat | We're the side street of the Utrechtsestraat. That one ran to the Utrecht gate, until 1860.
+Singel | This used to be the edge of the city, with the walls just inside it. And we say “het Singel”.
+Ferdinand Bolstraat | Ferdinand Bol painted portraits. He learned it from Rembrandt.
+Raadhuisstraat | The “raadhuis” was the city hall on the Dam. It's the Royal Palace now.
+Paleisstraat | It runs to the palace. Before 1875 part of it was called Stilsteeg, and nobody knows why.
+Reguliersgracht; Reguliersdwarsstraat | There was a Reguliers monastery just outside the old gate, until 1532.
+Eerste Egelantiersdwarsstraat; Tweede Egelantiersdwarsstraat; Derde Egelantiersdwarsstraat; Nieuwe Egelantiersstraat | We're named after a shrub, like half of the Jordaan.
+Weesperstraat | This was the road to Weesp. The houses were pulled down in the fifties, that's why it's so wide.
+Nieuwe Spiegelstraat; Spiegelgracht; Oude Spiegelstraat | The Spiegels were a rich family. They made their money in soap!
+Kerkstraat; Nieuwe Kerkstraat | It was meant to link four churches. They only ever built two of them.
+Wolvenstraat | Wolves, yes. They traded in hides around here.
+Berenstraat | It's really about bears. The tanners nearby dealt in bearskins.
+Hartenstraat | “Hart” is an old word for deer. It's about the hide trade, not about love.
+Reestraat | A “ree” is a roe deer. This whole neighbourhood traded in hides.
+Hazenstraat | It's the hare, for its skin. The tanners were just around the corner.
+Huidenstraat | “Huiden” are hides. The whole trade was packed in around here.
+Elandsgracht | Elk hides, that's what the tanners worked here. Deer and bear too.
+Konijnenstraat | It's the rabbit. They traded in the skins here.
+Runstraat | “Run” is ground oak bark. The tanners needed it to make leather.
+Looiersgracht; Nieuwe Looiersstraat; Tweede Looiersdwarsstraat; Eerste Looiersdwarsstraat; Oude Looiersstraat | “Looiers” are tanners. They started out here when this was still outside the city.
+Passeerdersstraat; Passeerdersgracht; Nieuwe Passeerdersstraat | They made fine Spanish leather here, after it was banned from the old centre in 1631.
+Van Woustraat | Geert van Wou made church bells. Famous ones, five hundred years ago.
+Leidsegracht; Lange Leidsedwarsstraat; Leidsekruisstraat; Leidseplein; Korte Leidsedwarsstraat; Leidsestraat | Named after Leiden. The Leiden gate stood at the end of the Leidsestraat.
+Nieuwe Doelenstraat; Oude Doelenstraat | The “doelen” were shooting ranges. The civic guard practised around here.
+Kloveniersburgwal | The “kloveniers” were civic guards. They're named after the guns they carried.
+Jonas Daniël Meijerplein | He helped write the constitution of 1813. The square lies between the synagogues.
+Hobbemastraat; Hobbemakade | Hobbema painted landscapes. Ruisdael was his teacher.
+Ruysdaelkade; Ruysdaelstraat | The Ruysdaels were a whole family of painters. Jacob is the famous one.
+Rosmarijnsteeg | Rosemary, probably from a gable stone on one of the corner houses.
+Rusland | It has nothing to do with Russia! It was a man's garden, Willem Ruussche's, and the name wore down.
+Wijdesteeg | It just means the wide alley. It was called that in 1564 already.
+Eerste Constantijn Huygensstraat; Tweede Constantijn Huygensstraat | Huygens was a poet, and secretary to the stadtholders on the side.
+Muntplein | They minted coins in the building next to the tower for a while. Before 1877 this was Sheep Square.
+Koningsstraat | They laid this street out more than four hundred years ago, on the old Lastage.
+Frederiksplein | Prince Frederik helped get the Paleis voor Volksvlijt built here. It burned down in 1929.
+Leliegracht; Nieuwe Leliestraat; Eerste Leliedwarsstraat; Tweede Leliedwarsstraat; Derde Leliedwarsstraat | It all goes back to one house on the Singel, called “In the white lily”.
+Roetersstraat | Hendrik Roeters owned the land here. The canal was filled in in 1873.
+Raamplein; Raamstraat | The “ramen” were frames for drying cloth. They stood right here.
+Sint Pieterspoortsteeg | The gate is all that's left of St Peter's hospital. It was here in the fourteenth century.
+Albert Cuypstraat | Cuyp painted landscapes. Under the market there was once a ditch, with sawmills along it.
+Zieseniskade | Johanna Ziesenis was one of the greatest actresses in the country, two hundred years ago.
+Spinhuissteeg | The Spinhuis, the spinning house, was where they locked women up. From 1596.
+Eerste Weteringdwarsstraat; Tweede Weteringdwarsstraat; Derde Weteringdwarsstraat; Weteringlaan; Weteringstraat; Tweede Weteringplantsoen; Eerste Weteringplantsoen | The Wetering was a stream that ran into the city, all the way to the Spui.
+Weteringschans | The “schans” was the rampart, just inside the city wall. They took it down in the nineteenth century.
+Blauwbrug | An older bridge here was painted blue, the blue of Nassau. This one was inspired by a bridge over the Seine.
+Eerste Goudsbloemdwarsstraat; Tweede Goudsbloemdwarsstraat; Goudsbloemstraat | A “goudsbloem” is a marigold.
+Hemonylaan; Hemonystraat | The Hemony brothers made the bells in the Westerkerk. And in the Munttoren, and the Oude Kerk.
+Snoekjesgracht | A man called Jan Snoeck lived here. He had a pike on the front of his house, because that's what “snoek” means.
+Eerste Jacob van Campenstraat; Tweede Jacob van Campenstraat | Van Campen designed the palace on the Dam. They didn't let him finish it.
+Eerste Jan Steenstraat; Tweede Jan Steenstraat | Jan Steen painted messy households. We still say it: a Jan Steen household. Don't look inside!
+Ceintuurbaan | It means the belt road. It was meant to go around the whole city.
+Pieter Cornelisz. Hooftstraat | Hooft was a poet. His friends all came to visit him at the castle in Muiden.
+Da Costakade; Da Costastraat | Da Costa was an Amsterdam lawyer who became a poet.
+Rozengracht | It's named after the rose. It was a real canal until 1895.
+Rozenstraat; Eerste Rozendwarsstraat; Tweede Rozendwarsstraat | We're the rose. The whole Jordaan is full of flowers, in the names at least.
+De Clercqstraat | Willem de Clercq was a man of letters and ran a trading company. The road covers an old ditch.
+Sint Antoniesluis; Sint Antoniesbreestraat | It goes back to St Anthony's, a house for lepers outside the city.
+Eerste Boomdwarsstraat; Tweede Boomdwarsstraat; Boomstraat | “Boom” is just a tree. Around here everything is called after plants.
+Sint Jansstraat | Probably after a little statue of St John on one of the corner houses.
+Oude Waal | This was an inlet where the big ships spent the winter. Then it silted up.
+Waalseilandbrug | A “waal” was a pool behind a row of piles. Ships lay there in winter.
+Gerard Douplein; Gerard Doustraat | Gerard Dou learned to paint from Rembrandt.
+Prinsenhofssteeg | The Prinsenhof was a convent, then a guest house for royals. Later it was the city hall, until 1988.
+Frans Halsstraat | Frans Hals painted portraits, and whole companies of the civic guard.
+Hekelveld | “Hekelen” is combing flax. They probably did it here, for the ropemakers next door.
+Koestraat | There was a cowshed here. It belonged to the nuns of the Bethany convent.
+Bethaniënstraat | The Bethany convent stood here until 1589. The street runs along its old south wall.
+Buiten Brouwersstraat; Binnen Brouwersstraat | “Brouwers” are brewers. There were a lot of breweries around here, four hundred years ago.
+Foeliestraat | “Foelie” is mace. The East India Company kept its spices here.
+Peperstraat | The pepper yard was here, with the East India Company's warehouses.
+Quellijnstraat | Artus Quellijn carved the sculptures on the palace, on the Dam.
+Zandstraat; Zanddwarsstraat | This was a marsh. They raised it with sand in 1593.
+Haarlemmerdijk; Haarlemmerstraat | It's the dike to Haarlem. This all lay outside the city once.
+Haarlemmerweg | It does what it says: it's the main road to Haarlem.
+Haarlemmer Houttuinen | These were timber yards, along the back of the Haarlemmerdijk.
+Recht Boomssloot | It's not about a tree. Boom was a shipbuilder, and he had this canal dug for his yard.
+Krom Boomssloot | “Krom” is crooked. It's the side canal of the straight one, the Recht Boomssloot.
+Daniël Stalpertstraat | Stalpaert was the city architect. He finished the city hall on the Dam.
+Bakkersstraat | They baked ship's biscuits here, for the East India Company. That was around 1600.
+Eerste Sweelinckstraat; Tweede Sweelinckstraat | Sweelinck played the organ in the Oude Kerk. He was famous for it.
+Molenpad | This was a path outside the city, to a windmill.
+Bergstraat | There was a house with Mount Sinai on its gable stone. Whether that's why, nobody knows.
+Paardenstraat | “Paarden” are horses. The coachmen and stable keepers lived here.
+Wagenstraat | The wagons from outside the city had their stand close by, at the old gate.
+Bloemgracht; Bloemstraat; Eerste Bloemdwarsstraat; Tweede Bloemdwarsstraat | There was a bastion called “the Flower” at the end of the canal, with a windmill on top.
+Achtergracht; Nieuwe Achtergracht | “Achter” means behind. It was dug behind the four big canals, around 1660.
+Palmdwarsstraat; Palmgracht; Palmstraat | It's the palm tree. In Amsterdam, imagine!
+Kromme Palmstraat | It's the palm tree. In Amsterdam, imagine! And “krom” is crooked.
+Rembrandtplein | This was the butter market. They moved Rembrandt to the middle in 1875, and then it got his name.
+Rokin | The houses had to move back to make room for the quay. That's probably in the name.
+Akoleienstraat | An “akolei” is a columbine. It's a flower.
+Karthuizersstraat; Karthuizersdwarsstraat | A Carthusian monastery stood here until 1578. The playground is on its old graveyard.
+Marnixkade; Marnixstraat | Marnix was a friend of William of Orange. He may have written our national anthem.
+Bosboom Toussaintstraat | She wrote novels. She was still alive when they named the street, and that almost never happens.
+Westeinde | It's simply west of the old Utrecht gate.
+Anne Frankstraat | Anne Frank was in hiding on the Prinsengracht, at number 263. This street carries her name.
+Damstraat | It runs to the Dam. The old alley here was called after the meat hall on the corner.
+Groenburgwal | “Groen” is green. They dyed cloth here, and green was what they were known for.
+Verversstraat | “Ververs” are dyers. After 1593 this was the only part of town where they could work.
+Eerste Jan van der Heijdenstraat; Tweede Jan van der Heijdenstraat | Jan van der Heijden was a painter. And he invented the fire hose!
+Barndesteeg | “Barnen” is an old word for burning. The alley probably burned down once.
+Lindengracht; Lindenstraat; Eerste Lindendwarsstraat; Tweede Lindendwarsstraat | It's the linden tree.
+Prins Hendrikkade | Prince Hendrik loved ships and trade. His bust is across from the Scheepvaarthuis.
+Paulus Potterstraat | Paulus Potter painted landscapes and animals. He never got to thirty.
+Gietersstraat | They cast bells and cannons here, for the city. That was until 1821.
+Tuinstraat; Nieuwe Tuinstraat | “Tuin” is a garden, but here it was a yard. The city's carpenters worked at the end.
+Warmoesstraat | “Warmoes” is an old word for vegetables. There was probably a market.
+Houtkopersburgwal; Houtkopersdwarsstraat | “Houtkopers” are timber merchants. Their yards were all along the water.
+Westermarkt | They called it the Keizersmarkt first. Then the Westerkerk was built, and everybody said Westermarkt.
+Bilderdijkstraat; Bilderdijkkade; Bilderdijkpark | Bilderdijk was a poet who quarrelled with his whole age.
+Muiderstraat | It goes toward Muiden. Most of the north side was pulled down in the Hunger Winter.
+Plantage Muidergracht | This one is named after Muiden, the town.
+Honthorststraat | Honthorst painted night scenes. And portraits, at the stadtholder's court.
+Govert Flinckstraat | Govert Flinck was another one of Rembrandt's pupils.
+Lepelkruisstraat | “Lepel” is a spoon. Probably from a gable stone, but nobody is sure.
+Huidekoperstraat | He was mayor in the 1840s, and he wanted better houses for the poor.
+Zaagmolenstraat | There were sawmills here, lots of them, until the end of the nineteenth century.
+Saenredamstraat | Saenredam painted church interiors. And the old city hall, before it was gone.
+Jacob van Lennepkade; Jacob van Lennepstraat | Van Lennep wrote historical novels.
+Zeedijk | It really was the sea dike. It's still a flood defence today, a reserve one.
+Onbekendegracht | It means the unknown canal! In 1948 someone here asked the mayor for a different name.
+Van Oldenbarneveldtplein; Van Oldenbarneveldtstraat | He helped start the East India Company. He ended on the scaffold.
+Monnikenstraat | There was a monastery here, the Grey Friars. It was gone by 1578.
+Bloedstraat | “Blood Street”! The friars had their operating room here, or a torture chamber, depending on who you ask.
+Binnen Bantammerstraat; Buiten Bantammerstraat | Bantam is in the East Indies. The first ships from there were unloaded close by, in 1597.
+Binnen Wieringerstraat | Albert van Wieringen owned a house here, around 1610.
+Binnen Oranjestraat; Buiten Oranjestraat | Maybe after a house called “the Prince of Orange”. Nobody knows for sure.
+Sarphatipark; Sarphatistraat; Sarphatikade | Doctor Sarphati. He did a great deal for this city.
+Willemsstraat | Named after King William the First. Before 1857 it was a canal, the Goudsbloemgracht.
+Westerstraat | It was a canal until 1861. Why it's called Westerstraat, nobody can find out.
+Amaliastraat | Amalia van Solms, the wife of Frederik Hendrik.
+Frederik Hendrikstraat; Frederik Hendrikplantsoen | They called him the tamer of cities, because he took so many of them.
+Cornelis Anthoniszstraat | He drew maps of Amsterdam. The first big one was in 1536.
+Uilenburgersteeg; Nieuwe Uilenburgerstraat | Uilenburg was an island. It was marsh before that.
+Rapenburgerstraat | Rapenburg was an island once. Where the name comes from, nobody knows.
+Plantage Middenlaan; Plantage Doklaan; Plantage Kerklaan; Plantage Lepellaan | This was laid out in 1682 for pleasure: gardens, summer houses and a few inns.
+Plantage Parklaan | There was a park here, and a concert hall with a winter garden.
+Kinkerstraat | Kinker was a poet and a philosopher. And a lawyer.
+Tesselschadestraat | Her father lost his ships off Texel, just before she was born. So he called her Tessel-schade: Texel damage.
+Roemer Visscherstraat | Roemer Visscher had all the poets round at his house: Vondel, Hooft, Bredero.
+Boerhaaveplein; Eerste Boerhaavestraat; Tweede Boerhaavestraat | Boerhaave was a professor of medicine. He was known all over the world.
+Vossiusstraat | Vossius was a professor, and his real name was Voss.
+Eerste Helmersstraat; Tweede Helmersstraat; Derde Helmersstraat | Helmers was a broker who wrote poetry.
+Tweede Van der Helststraat; Eerste Van der Helststraat; Van der Helstplein | Van der Helst painted the civic guard, whole companies of them.
+Korsjespoortsteeg | A timber merchant called Corsgen had an orchard here, outside the city.
+Hortusplantsoen | The Hortus is right across, the botanical garden.
+Henrick de Keijserplein; Henrick de Keijserstraat | He built the Westerkerk, the Zuiderkerk and the Noorderkerk.
+IJ-tunnel | It opened on 30 October 1968.
+Vinkenstraat | There was an old inn here, the Rietvink.
+'s-Gravesandestraat; Korte 's-Gravesandestraat; 's-Gravesandeplein | He was a professor of astronomy, and the first Dutch follower of Newton.
+Eerste Laurierdwarsstraat; Tweede Laurierdwarsstraat; Lauriergracht; Laurierstraat | It's the laurel tree, from the south.
+Groenmarktkade | They sold vegetables here, a whole market, until 1934.
+Pieter de Hoochstraat | Pieter de Hooch painted people's homes, from the inside.
+'s-Gravelandse Veer | The barge to 's-Graveland left from here. The rich families had their country houses there.
+Koggestraat | A “kogge” is an old kind of ship. There was water here, before they filled it in.
+Nes | A “nes” is a low bit of land by the water. So this was all wet once.
+Sint Luciënsteeg | The convent of St Lucy was here. Later it became the city orphanage.
+Nicolaas Berchemstraat | Berchem painted landscapes, mostly.
+Roomolenstraat | Maybe there was a red windmill here, outside the wall. Or it was just a gable stone.
+Driehoekstraat | It means triangle street. Look at the map and you'll see why.
+Ruyschstraat | Ruysch was a famous anatomist, a professor in Amsterdam.
+Jacob Catskade | Everybody called him Father Cats. His poems told you how to behave.
+Johannes Vermeerstraat; Johannes Vermeerplein | That's Vermeer, the painter.
+Tilanusstraat | Professor Tilanus was a surgeon. He saw early on that ordinary people should learn first aid.
+Korte De Wittenstraat; De Wittenkade; De Wittenstraat | The De Witt brothers. A mob murdered them both, over a lie.
+Jan Luijkenstraat | He drew people at work, every trade there was, together with his son.
+Nicolaas Witsenstraat; Nicolaas Witsenkade | Witsen was mayor many times. He advised the Tsar, and he wrote the book on building ships.
+Nieuwezijds Voorburgwal | It was a canal until 1884. “Nieuwezijds” is the new side of the city, but it's not very new.
+Oudezijds Achterburgwal; Oudezijds Voorburgwal | “Oudezijds” is the old side of the city. It's the oldest there is.
+Blauwburgwal | Probably after a blue bridge that was here.
+Tweede Anjeliersdwarsstraat; Eerste Anjeliersdwarsstraat; Anjeliersstraat | An “anjelier” is a carnation.
+Nieuwmarkt | This was a canal until 1614, and they simply vaulted it over.
+Rhijnspoorplein | The Rhine Railway had its station here, in 1843.
+Van Rappardstraat | He was minister of finance for a while, in 1847.
+Damrak | A “rak” is a straight stretch of water. This was the last one before the Dam.
+Droogbak | It's something about drying. Probably the weavers dried their cloth here.
+Lodewijk Tripstraat | He and his brother built the Trippenhuis, on the Kloveniersburgwal.
+Van Baerlestraat | Van Baerle was a professor, and he wrote his poems in Latin.
+Nieuwebrugsteeg | It leads to the New Bridge. There's been a bridge there for six hundred years.
+Oudebrugsteeg | It led to the oldest bridge in the city, over the Damrak.
+Oosterdoksstraat; Oosterdokskade; Oosterdok | They closed off the harbour with a dike in 1832. That made the dock.
+Lastageweg | The Lastage was all shipyards and ropewalks, outside the sea dike.
+Walenpleintje | It's named after the Walloon church here.
+De Genestetstraat | De Genestet was a minister who wrote poems.
+Heiligeweg | Pilgrims came in along here, after the Miracle of Amsterdam. That's why it's the holy way.
+Langestraat | It just means the long street. And it is, compared with the others here.
+Diamantstraat | Diamonds! Asscher's cutting works were close by.
+Koningsplein | The king is Henry the Fourth, of France. He was an ally.
+Oetgensdwarsstraat | Oetgens was the mayor, and he owned the land here too.
+Borssenburgstraat | There was a country house here called Borssenburg. It's been gone since 1886.
+Kruithuisstraat | They kept the gunpowder here. Until the houses came a bit too close.
+Cornelis Schuytstraat | Cornelis Schuyt was an organist, and he wrote music.
+Turfdraagsterpad | The women who carried the peat lived here, in cottages along the path.
+Kwakersplein | Probably after the Quakers. They weren't allowed in the city, so they met out here.
+Mesdagstraat | Mesdag was a painter of the sea.
+Marie Altelaarplein | Aunt Marie, they called her. She fought the high rents here for fifteen years.
+De Kempenaerstraat | He helped write the constitution, in 1848.
+Beursplein | It's named after the exchange that Berlage built.
+Van Musschenbroekstraat | He proved that a rod gets longer when you heat it.
+Kattengat | A gap too narrow for a cat, that's one story. There are others.
+Zoutkeetsplein | They made coarse salt fit for the kitchen here, in sheds along the canal.
+Johannes Verhulststraat | Verhulst was a conductor. Around 1870 he was the boss of all the music in town.
+Barentszplein; Barentszstraat | Barentsz tried to reach the Indies over the top of the world. He spent the winter on Nova Zembla.
+Reijnier Vinkeleskade | Vinkeles made about three thousand prints. A lot of them are of Amsterdam.
+Kadijksplein; Laagte Kadijk; Hoogte Kadijk | The “kadijk” was a low summer dike, outside the big sea dike.
+Herenmarkt | The “heren” were the lords who ran the city.
+Kleine-Gartmanplantsoen | She was an actress, and the first woman to teach at the drama school.
+Marnixplein | Marnix was a friend of William of Orange. He may have written our national anthem.
+Neerlandiaplein | Neerlandia was a home for old married couples, from 1888.
+Pieter Pauwstraat | Pieter Pauw was an alderman of the city. His brother was the mayor.
+Amsteldijk; Nieuwe Amstelstraat | Named after the river, the same one the whole city got its name from.
+Enge Lombardsteeg | “Lombard” is the pawnshop. The city's own pawnshop has been close by since 1614.
+Spui | “Spui” means sluice. This was water, the southern edge of the city, and they filled it in in 1882.
+Nieuwe Weteringstraat | The Wetering was a stream that ran into the city, all the way to the Spui.
+Brouwersgracht | “Brouwers” are brewers. There were a lot of breweries around here, four hundred years ago.
+Raamgracht | The “ramen” were frames for drying dyed cloth. They had to stand outside the city, and this was outside.
+Westerkade | It's on the west side of the Lijnbaansgracht. That's probably all there is to it.
+Egelantiersstraat; Egelantiersgracht | We're named after a shrub, like half of the Jordaan.
+Spuistraat | This was a canal once, dug around 1385. You can still tell, because the street is so straight.
+Derde Looiersdwarsstraat | “Looiers” are tanners. They started out here when this was still outside the city.
+Vijzelgracht | Probably after two neighbours from around 1600, Cornelis and Jan Vijselaar.
+Valkenburgerstraat | This was an island called Valkenburg. Where the name came from, nobody knows.
+Korte Prinsengracht; Nieuwe Prinsengracht | The princes in the name are the Princes of Orange.
+Oudeschans | A “schans” is a rampart. They built it around 1516, against the Guelders.
+Kalkmarkt | “Kalk” is lime. They held the lime market on this quay, from about 1663.
+Weesperplein | The gate on the road to Weesp stood here.
+Zwanenburgwal | There was a house on the corner with the sign of Swanenburg. That's probably it.
+Nieuwe Foeliestraat | “Foelie” is mace. The East India Company kept its spices around here.
+Overtoom | They used to haul the boats over a dam at the end. This was all water until 1904.
+Beulingstraat | Gerrit Beulinck lived here, around 1660. He may have hung out a sign with his name.
+Oudezijds Armsteeg | It isn't about being poor. “Arm” is a bend here, the one in the Warmoesstraat.
+Fokke Simonszstraat | He sold books and wrote poems, and he lived on the canal that was here.
+Manegestraat | There was a French riding school here, for more than a hundred years.
+Tichelstraat | They baked tiles and bricks here, in the seventeenth century.
+Alberdingk Thijmstraat | He wrote poems and historical stories, and he taught art history.
+Geldersekade | This was the city moat. The quay on the old side is from around 1500.
+Sint Annenstraat | Probably after a little statue of St Anne.
+Pieter Jacobszstraat | Pieter Jacobsz owned the land here, six hundred years ago.
+J.W. Siebbeleshof | He worked for the older people of this neighbourhood, for years.
+Waterlooplein | It's the battle of Waterloo. There were two canals here before they filled them in.
+Korte Keizersstraat; Keizersstraat | They laid these streets out more than four hundred years ago, on the old Lastage.
+Kalverstraat | “Kalveren” are calves. It was already called that in 1393.
+Noordermarkt | The graveyard of the Noorderkerk was here, until 1655.
+Jodenbreestraat | This was the main street of the Jewish neighbourhood.
+Vondelstraat | Vondel was a poet. He wrote twenty-four tragedies.
+Dam | There was a dam in the Amstel here, and that's how the city got its name.
+Van der Duijnstraat | He was one of the three men who took charge of the country in 1813.
+Nieuwe Westerdokstraat; Westerdokskade | They closed off the harbour with a dike in the 1830s. That made the dock.
+Haarlemmerplein | Named after Haarlem. The Haarlem gate used to be here.
+Van Hilligaertstraat | Paulus van Hillegaert was a painter, in the time of Rembrandt.
+Falckstraat | Falck was a statesman, one of the leaders in 1813.
+Leidekkerssteeg | Heinrich de Leydecker lived here in 1550.
+Talmastraat | Talma was a minister, first in the church and then in the government.
+Stromarkt | They sold straw here. That's really all it was, a straw market.
+Onkelboerensteeg | It isn't about an uncle or a farmer. A man called Dirk Honckelboer lived here.
+Leidsekade | Named after Leiden, like everything around the old Leiden gate.
+Valckenierstraat | Gillis Valckenier was mayor nine times.
+Oosteinde; Achter Oosteinde | It's simply east of the old Utrecht gate.
+Nieuwe Vijzelstraat | Probably after two neighbours from around 1600, Cornelis and Jan Vijselaar.
+Eerste Nassaustraat; Nassauplein | That's Nassau as in Orange-Nassau, the royal house.
+Camperstraat | Petrus Camper was a professor of medicine, here and in Groningen.
+Wijngaardsstraatje | It means vineyard, but it was probably an inn. The name is from 1430!
+Teniersstraat | Teniers painted taverns and village fairs.
+Dijkstraat | This was a dike first, right through a marsh.
+Daniël de Langestraat | He wrote symphonies, and he helped start the conservatory.
+Van der Hoopstraat | He ran the city for a while, in 1813.
+Dusartstraat | Cornelis Dusart was a painter. He learned it from Van Ostade.
+Schippersgracht; Schippersstraat | “Schippers” are skippers. Sailors and skippers, that's who lived here.
+Montelbaanstraat | Named after the Montelbaan tower.
+Elandsstraat | Elk hides, that's what the tanners worked here. Deer and bear too.
+Tollensstraat | Tollens was a merchant from Rotterdam, and everybody knew his poems.
+Palamedesstraat | “Palamedes” is a play by Vondel. It's really about Van Oldenbarnevelt.
+Kostverlorenstraat; Eerste Kostverlorenkade; Tweede Kostverlorenkade | “Kost verloren” is money lost. They say it's because the canal cost so much in lawyers.
+Alexander Boersstraat | He was the mayor, back when this was still Nieuwer-Amstel.
+Kromme Waal | “Krom” is crooked, look at the shape of it. The big ships spent the winter here.
+Karel du Jardinstraat | He painted landscapes and animals.
+Kleine Houtstraat | “Hout” is wood. The timber trade was close by.
+Harry Banninkstraat | Harry Bannink wrote the music for “Ja zuster, nee zuster”.
+Binnen Dommersstraat; Buiten Dommersstraat | IJsbrand Dommer owned the land here. He was a ropemaker.
+Eerste Passeerdersdwarsstraat | They made fine Spanish leather here, after it was banned from the old centre in 1631.
+Van de Veldestraat | Two brothers. Adriaen painted the land and Willem painted the sea.
+Korte Koningsstraat | They laid this street out more than four hundred years ago, on the old Lastage.
+Hugo de Grootkade; Hugo de Grootplein; Eerste Hugo de Grootstraat; Tweede Hugo de Grootstraat; Derde Hugo de Grootstraat | They locked him up in a castle, and he escaped in a chest of books.
+Binnenkant | It's the inner side of the island. The outer side had its own name once.
+Joan Melchior Kemperstraat | He was a professor of law, and he fought the rule of the regents.
+Jozef Israëlskade | Jozef Israëls painted the lives of poor fishermen.
+Sint Willibrordusstraat | There was a church of St Willibrord here. They had to pull it down.
+Noorderstraat | This was the Noordse Bos, all gardens and ditches.
+Jacob Obrechtstraat | Obrecht wrote masses, more than five hundred years ago.
+Van Hallstraat | He was minister of finance, and he had an enormous debt to pay off.
+Pieter Lodewijk Takstraat | He was a journalist and a socialist, and he ran the newspaper Het Volk.
+Van Alphenstraat | Van Alphen wrote poems for children.
+Blasiusstraat | Blasius was a professor of medicine here, in the seventeenth century.
+Martelaarsgracht | Probably after a house called “the Martyr”.
+Jan Willem Brouwersstraat | He was a priest and a journalist.
+Van Beuningenstraat | Van Beuningen was mayor, and an envoy at half the courts of Europe.
+Antonie Heinsiusstraat | He was Grand Pensionary, and he stood by William the Third.
+Roelof Hartplein; Roelof Hartstraat | Roelof Hart was a doctor here, and he did a lot for people.
+Elisabeth Wolffstraat; Agatha Dekenstraat | Betje Wolff and Aagje Deken wrote their novels together.
+Rustenburgerdwarsstraat; Rustenburgerstraat | Rustenburg was a country estate, from 1620.
+Korte Marnixkade | Marnix was a friend of William of Orange. He may have written our national anthem.
+Blokmakerstraat | They made blocks for the ships. The yards were all around here.
+Westerpark | The Holland railway had its first station here, in 1843.
+Willemsparkweg | It ran to the Willemspark, which was meant to join up with the Vondelpark.
+Robijnstraat | A “robijn” is a ruby.
+Van Limburg Stirumstraat; Van Limburg Stirumplein | He got things ready for the first king, in 1813.
+Douwes Dekkerstraat | That's Multatuli, the writer. Douwes Dekker was his real name.
+Marie Heinekenplein | It isn't about the beer! Marie Heineken painted flowers.
+Buyskade | Buys was a professor. He wrote three volumes about the constitution.
+Churchill-laan | That's Winston Churchill. We partly owe him our freedom.
+Van Eeghenlaan; Van Eeghenstraat | It was Van Eeghen's idea to have the Vondelpark.
+Willem Frederik Hermansstraat | He wrote “The Darkroom of Damocles”. And he taught geography.
+Engelsesteeg | There were a lot of inns here. Probably it was the English sailors.
+Avercampstraat | Avercamp painted winter: everybody out on the ice.
+Kwakersstraat | Probably after the Quakers. They weren't allowed in the city, so they met out here.
+Korte Blekersstraat | They laid the linen out to bleach here, in the fields.
+Museumplein | It's the square of the Rijksmuseum. For years this was an ice rink.
+Hasebroekstraat | He was a minister, and he wrote under another name: Jonathan.
+Mauvestraat | Anton Mauve painted landscapes.
+Moreelsestraat | Moreelse was a painter. He looked hard at Titian.
+Fagelstraat | Fagel took over from Johan de Witt, in 1672.
+Van Boetzelaerstraat | He was one of the mayors. They had several at the same time then.
+Pontplein | The “pont” is the ferry. It docks right here.
+Rombout Hogerbeetsstraat | He was locked up in 1619, for siding with Hugo de Groot.
+Oudekerksplein | This was the graveyard of the Oude Kerk, the oldest church in the city.
+Fannius Scholtenstraat | He was a lawyer from The Hague, and he helped out in 1813.
+Amstelkade | Named after the river, the same one the whole city got its name from.
+Toldwarsstraat; Tolstraat | There was a toll gate on the corner. They used the money for the road along the Amstel.
+Frans van Mierisstraat | Van Mieris was a painter. So was his father, and so was his son.
+Kuipersstraat | There was a path here called the Kuiperspad, four hundred years ago.
+Michiel de Ruijtertunnel; De Ruijterkade | De Ruyter was an admiral. He lived close to the water here, on the Prins Hendrikkade.
+Deymanstraat | Deyman was a professor of anatomy here.
+Servaes Noutsstraat | He was the first to play the bells in the city hall on the Dam.
+Potgieterstraat | Potgieter was a merchant and a writer. He started the magazine De Gids.
+Nicolaas Maesstraat | Nicolaas Maes was one of Rembrandt's pupils.
+Tussen de Bogen | It means “between the arches”, the arches of the railway.
+Wanningstraat | Wanning was a musician. He led the choir in Danzig.
+Lutmastraat | Lutma worked in gold and silver.
+Winthontstraat | The Winthont was a ship. It carried enslaved people, and that shouldn't be forgotten.
+Andreas Bonnstraat | He was a professor of surgery here.
+Mauritskade | That's Prince Maurits, the stadtholder.
+Oostertoegang | It's the eastern way in, from the dock to the IJ.
+Burgemeester Tellegenstraat | He was mayor for six years. Before that he inspected the buildings.
+Zakslootje | It means a ditch with a dead end.
+Spinozastraat | Spinoza was a great thinker, and he ground lenses for a living.
+Wibautstraat | Wibaut was an alderman. He did a lot for housing in this city.
+Allard Piersonstraat | He was a minister, and later a professor of art history.
+Arie Biemondstraat | Biemond was a neurologist at the Wilhelmina hospital.
+Gerard Schaepstraat | He was an alderman, and an ambassador in England and Denmark.
+Nieuwe Amstelbrug | It was new in 1903. Berlage worked on it.
+Voormalige Stadstimmertuin | The city's carpenters had their yard here, until 1899.
+Jan Hanzenstraat | Jan Hanzen bought land here in 1564. He had to look after the path, that was the deal.
+Dirk Hartoghstraat | Hartogh found the west coast of Australia, in 1616.
+Carillonstraat | It's named after the carillon. You know, the bells.
+Willem Passtoorsstraat | He sold tobacco, and he started the Catholic workers' movement.
+Stadionweg | It ran past the stadium that was here in 1922.
+Cullinanplein | The Cullinan is a diamond, the biggest from South Africa.
+Gijsbrecht van Aemstelstraat | He was a lord of Amsterdam. Vondel wrote the famous play about him.
+Huddestraat | Hudde was mayor, and he knew all about water.
+Muntendamstraat | Muntendam worked on public health for sixty years.
+Cornelis Springerstraat | Springer painted towns.
+Smaksteeg | A “smak” is a kind of ship. It was on the gable stone at the corner.
+Hannie Dankbaarpassage | Hannie Dankbaar was a politician in this district. People loved her.
+'s-Gravenhekje | There was a timber yard here with a gate, a “hekje”.
+Geleenstraat; Jekerstraat | That's a little river, down in Limburg.
+Reggestraat | The Regge is a river in the east of the country.
+Slingerbeekstraat | That's a stream in the Achterhoek.
+Maasstraat | The Maas. It comes all the way from France.
+Maarten Jansz. Kosterstraat | He was the doctor of the king of Denmark.
+Henriëtte Ronnerstraat | She painted dogs and cats, mostly.
+Hacquartstraat | He played the viola da gamba for the Oranges.
+Vincent van Goghstraat | That's Vincent himself.
+Binnen Vissersstraat | “Vissers” are fishermen. A lot of them lived here.
+Ten Katestraat | Ten Kate was a poet. He translated Goethe, Dante and Andersen.
+Piet Heinkade | Piet Hein captured the Spanish silver fleet, in 1628.
+Van Hogendorpstraat | He was one of the three men who took charge of the country in 1813.
+Jan Lievensstraat | Jan Lievens has paintings on the walls of the palace on the Dam.
+Rapenburg | This was an island once. Where the name comes from, nobody knows.
+Swammerdamstraat | Swammerdam looked at tiny things through a microscope. His book was called the Bible of Nature.
+Prof. Tulpplein | Tulp was a doctor, and he was mayor several times.
+Victorieplein | It's for the victory in 1945. It got the name a year later.
+Grensstraat | “Grens” is a border. On the other side was another town, until 1896.
+Wichersstraat | He was minister of justice, in 1849.
+Eerste Breeuwersstraat | “Breeuwers” made ships watertight. A lot of them lived in this street.
+Bentinckstraat | Bentinck had to leave the country, because he stood by the stadtholder.
+Vondelpark | Vondel was a poet. He wrote twenty-four tragedies.
+Muzenplein | The muses, from the Greek stories.
+Hondecoeterstraat | He painted animals, and still lifes.
+Valeriusstraat | Valerius collected folk songs, and we still know them.

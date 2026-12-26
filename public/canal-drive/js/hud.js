@@ -753,109 +753,107 @@ class HUD {
   }
 
 
-  // The hint used to paint the whole screen in three translucent slabs
-  // labelled STEER / BRAKE / GAS, because the controls were invisible and had
-  // to be explained. The stick is visible now, so this is one line that fades.
-  drawTouchHint(ctx, controlMode) {
+  // One plain line over the controls, for the first seconds and until the rider sets off.
+  drawTouchHint(ctx, controlMode, parked = false) {
     const layout = this.layout;
     if (!layout?.dpad) return;
     const theme = window.CanalRecallUi.hudSurface;
     const pad = layout.dpad;
-    const text = controlMode === 'street'
-      ? 'tap to ride — ◀ ▶ turn at the next corner, ↺ turns round'
-      : controlMode === 'absolute'
-        ? 'hold here and point where you want to go'
-        : 'hold here to drive — slide to steer, pull back to brake';
+    const text = hudText(controlMode === 'street'
+      ? (parked ? 'ride.hintSetOff' : 'ride.hintTurns')
+      : controlMode === 'absolute' ? 'ride.hintPoint' : 'ride.hintStick');
     ctx.save();
-    ctx.font = `500 12px ${theme.fontUi}`;
+    ctx.font = `500 14px ${theme.fontUi}`;
     ctx.textAlign = 'center';
     // Middle baseline on the bar's centre line: an alphabetic baseline at a
     // fixed offset sat the text low in the bar (user, 2026-11-07).
     ctx.textBaseline = 'middle';
-    const width = Math.min(ctx.measureText(text).width + 22, CANVAS_W - 16);
+    const width = Math.min(ctx.measureText(text).width + 28, CANVAS_W - 16);
     // Clamped on screen: in landscape the zone sits at the left edge, and a
     // hint centred on it started at x = -62.
     const x = Math.max(8, Math.min(pad.cx - width / 2, CANVAS_W - width - 8));
-    const rect = { x, y: pad.bounds.y - 30, width, height: 22 };
+    const rect = { x, y: pad.bounds.y - 38, width, height: 30 };
     // Where it was drawn, for the phone-cards spec (#286): nothing may sit under it.
     this._touchHintDrawn = { x: rect.x, y: rect.y, w: rect.width, h: rect.height, at: performance.now() };
-    this.paperCard(ctx, rect, { radius: 9 });
-    ctx.fillStyle = theme.inkMuted;
+    this.paperCard(ctx, rect, { radius: 15 });
+    ctx.fillStyle = theme.ink;
     ctx.fillText(text, x + width / 2, rect.y + rect.height / 2);
     ctx.restore();
   }
 
-  // The street-follow pad (streetFollow.ts): two turn buttons over a back
-  // bar, in the stick's zone. A queued turn stays lit until it is taken, so
-  // the player can see the bike "remembers" the choice; at a junction with no
-  // way straight on, both arrows pulse to ask for one. Translucent like the
-  // stick, so the corridor behind stays visible.
+  // The street-follow buttons (streetFollow.ts, laid out in touchControls.ts):
+  // paper rounds like the minimap, a turn arrow in each lower corner and a
+  // small one for turning round. A queued turn stays copper until it is taken,
+  // so the player can see the bike "remembers" the choice; parked, or at a
+  // junction with no way straight on, a copper ring asks for a press.
   drawStreetPad(ctx, view) {
-    const layout = this.layout;
-    if (!layout?.dpad) return;
-    const ui = window.CanalRecallUi;
-    const surface = ui.hudSurface;
-    const rects = ui.streetPadRects(layout.dpad);
+    const rects = this.layout?.dpad?.buttons;
+    if (!rects) return;
+    const surface = window.CanalRecallUi.hudSurface;
     const held = view?.buttons || { left: false, right: false, back: false };
     const queued = view?.queuedTurn || 0;
-    // Parked at the start, or at a junction with no way straight on: the
-    // arrows pulse to ask for a press.
     const waiting = !!view?.awaitingChoice || !!view?.parked;
-    const pulse = waiting ? 0.5 + 0.5 * Math.sin(performance.now() / 180) : 0;
+    const pulse = waiting ? 0.5 + 0.5 * Math.sin(performance.now() / 300) : 0;
     const draw = (name, glyph) => {
       const rect = rects[name];
       const lit = held[name] || (name === 'left' && queued < 0) || (name === 'right' && queued > 0);
+      const r = rect.width / 2;
+      ctx.save();
+      ctx.translate(rect.x + r, rect.y + r);
+      const disc = radius => { ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); };
+      if (name !== 'back' && waiting && !lit) {
+        ctx.globalAlpha = 0.35 + 0.65 * pulse;
+        ctx.strokeStyle = surface.controlPressed;
+        ctx.lineWidth = 3;
+        disc(r + 1.5);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
       ctx.save();
       ctx.shadowColor = surface.shadow;
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 3;
-      ctx.fillStyle = lit ? surface.controlPressed : surface.control;
-      ctx.globalAlpha = lit ? 0.92 : 1;
-      roundRect(ctx, rect.x, rect.y, rect.width, rect.height, ui.hudRadius.control);
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = lit ? surface.controlPressed : surface.cardSolid;
+      disc(r);
       ctx.fill();
       ctx.restore();
-      ctx.save();
       ctx.strokeStyle = surface.border;
-      ctx.lineWidth = name !== 'back' && waiting ? 1 + 2 * pulse : 1;
-      roundRect(ctx, rect.x, rect.y, rect.width, rect.height, ui.hudRadius.control);
+      ctx.lineWidth = 1;
+      disc(r - 0.5);
       ctx.stroke();
-      ctx.fillStyle = lit ? surface.control : surface.controlInk;
-      ctx.translate(rect.x + rect.width / 2, rect.y + rect.height / 2);
-      glyph(Math.min(rect.width, rect.height));
-      ctx.restore();
-    };
-    const chevron = direction => size => {
-      const r = Math.max(9, size * 0.2);
-      ctx.strokeStyle = ctx.fillStyle;
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = ctx.fillStyle = lit ? surface.cardSolid : surface.ink;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      ctx.scale(r / 38, r / 38);
+      glyph();
+      ctx.restore();
+    };
+    // Road-sign arrows, drawn for a button of radius 38: up the street, then off to the side.
+    const turn = side => () => {
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(-direction * r * 0.4, -r);
-      ctx.lineTo(direction * r * 0.5, 0);
-      ctx.lineTo(-direction * r * 0.4, r);
+      ctx.moveTo(-side * 10, 16);
+      ctx.lineTo(-side * 10, 2);
+      ctx.arcTo(-side * 10, -7, 0, -7, 9);
+      ctx.lineTo(side * 14, -7);
+      ctx.moveTo(side * 6, -16);
+      ctx.lineTo(side * 15, -7);
+      ctx.lineTo(side * 6, 2);
       ctx.stroke();
     };
-    draw('left', chevron(-1));
-    draw('right', chevron(1));
-    draw('back', size => {
-      // A U-turn arrow: tap turns round, holding stops.
-      const r = Math.max(7, size * 0.22);
-      ctx.strokeStyle = ctx.fillStyle;
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = 'round';
+    draw('left', turn(-1));
+    draw('right', turn(1));
+    draw('back', () => {
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(r, r * 0.7);
-      ctx.lineTo(r, -r * 0.1);
-      ctx.arc(0, -r * 0.1, r, 0, Math.PI, true);
-      ctx.lineTo(-r, r * 0.4);
+      ctx.moveTo(12, 16);
+      ctx.lineTo(12, -4);
+      ctx.arc(1, -4, 11, 0, Math.PI, true);
+      ctx.lineTo(-10, 13);
+      ctx.moveTo(-19, 5);
+      ctx.lineTo(-10, 14);
+      ctx.lineTo(-1, 5);
       ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-r - 4.5, r * 0.15);
-      ctx.lineTo(-r, r * 0.85);
-      ctx.lineTo(-r + 4.5, r * 0.15);
-      ctx.closePath();
-      ctx.fill();
     });
   }
 

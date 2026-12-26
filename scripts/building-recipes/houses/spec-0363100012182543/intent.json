@@ -37,6 +37,10 @@
    "gable": "bell",
    "hoist": true,
    "id": "front0",
+   "panes": [
+    3,
+    3
+   ],
    "shopfront": {
     "colour": "#3a3430",
     "fascia": true,
