@@ -1040,20 +1040,20 @@ let deadEndSummary = '';
     lines.push(`A10 over Heemstedestraat (3364e549): motorway, ${up.stops}/${up.steps} m north blocked by design`);
   }
   // 48c3a4fe (2026-11-30, build 26769027, "need to not get stuck here"): the Oosterdok quay by the Prins Hendrikkade.
-  // The rider stands on BGT voetpad G0363.23b993bb (3,603 m2); heading 215 the bike meets a 3-5 m strip that is in no
-  // BGT plaza piece and on no corridor before the next voetpad piece (G0363.7deb41c7). KNOWN GAP: the strip is not in
-  // bgt-plazas-v1 (most likely the quay's parkeervlak or planting, which the plaza rule rejects). Opening it needs the
-  // BGT strip's class (PDOK, not reachable from this lane); the pin flips when a plaza or paved link covers it.
+  // The rider stands on the lower quay (BGT voetpad G0363.23b993bb); heading 215 the bike meets the wall between the quay
+  // and the street above it (BGT scheiding `muur` G0363.dc96085b, read from PDOK on 2026-12-26), 2 m ahead. A real wall, so it
+  // stops the bike BY DESIGN. When David reported it nothing was drawn there; ground-extras-v1 has drawn plaza walls since
+  // 2026-12-11. The quay is no trap: a flood over the ride map reaches 300 m in every direction from the report.
   {
     const report: [number, number] = [52.372276, 4.910159];
     const world = plazaWorld(report, 400, undefined, true, true, true);
     const at = world.toWorld(...report);
     assert.equal(world.blocked(at.x, at.y, world.bgt), false, '48c3a4fe: the report position rides (BGT voetpad)');
     const ahead = world.ride(report, north(report, 12, 215), world.bgt);
-    assert.ok(ahead.stops > 0 && ahead.stops <= 6, `48c3a4fe: KNOWN GAP, a narrow strip south-west of the report is off-road (${ahead.stops}/${ahead.steps} m blocked)`);
+    assert.ok(ahead.stops > 0 && ahead.stops <= 6, `48c3a4fe: the quay wall south-west of the report, and only that, stops the bike (${ahead.stops}/${ahead.steps} m blocked)`);
     const back = world.ride(report, north(report, 15, 90), world.bgt);
     assert.equal(back.stops, 0, '48c3a4fe: the rider can ride out east along the quay');
-    lines.push(`Oosterdok quay (48c3a4fe): known ${ahead.stops} m strip SW`);
+    lines.push(`Oosterdok quay (48c3a4fe): the quay wall stops ${ahead.stops} m SW by design`);
   }
   // 218082f3 (2026-12-14, build 5418636e, "also I should be able to bike here"): the Desideriusbrug (w35928211,
   // highway=footway bicycle=no bridge 396) into the Erasmuspark, behind bollards. OSM bans bikes on the bridge and on
