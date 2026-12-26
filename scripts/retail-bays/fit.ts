@@ -23,7 +23,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const only = process.argv.find(a => a.startsWith('--model='))?.slice(8);
 const { bays } = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/extracts/amsterdam/retail-bays.json'), 'utf8')) as RetailBaysExtract;
 const byModel = new Map<string, RetailBay[]>();
-for (const b of Object.values(bays).flat()) if (b.mode === 'open' && (!only || b.model === only)) byModel.set(b.model, [...(byModel.get(b.model) ?? []), b]);
+for (const b of Object.values(bays).flat()) if (b.mode === 'open' && !b.side && (!only || b.model === only)) byModel.set(b.model, [...(byModel.get(b.model) ?? []), b]);
 const specs = new Map((await gameModels(ROOT, [4.89, 52.37], 1e9)).specs.map(s => [s.id, s]));
 
 let measured = 0, unmeasured = 0;

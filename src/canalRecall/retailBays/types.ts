@@ -55,6 +55,9 @@ export interface RetailBay {
   glass?: BayGlass;
   /** `false`: the photos show glass here and no way in, so the live front draws none. Absent: the front decides. */
   door?: false;
+  /** The side street of a corner shop whose model opened the front only (sideBays.ts): it stands out of a whole wall and
+   *  belongs to the business at the nearest front bay's end. */
+  side?: true;
 }
 
 /**

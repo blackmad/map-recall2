@@ -2,6 +2,7 @@
 // building's own slot, and a shop set back in an arcade is still found from the pand's outline.
 //   node --import tsx --test src/canalRecall/retailBays/signBay.test.ts
 import test from 'node:test';
+import { shorterNames } from '../retailFront.js';
 import assert from 'node:assert/strict';
 import { retailFrontTris, type RetailFrontInput } from '../retailFront.js';
 import { luifelSignSlots } from '../buildingRecipe/luifel.js';
@@ -113,4 +114,12 @@ test('a bay\'s own glass: one wide pane, a lower crossbar, and the photo\'s fram
   assert.deepEqual(front({ glass: undefined }), plain, 'absent: the same front');
   const hexes = new Set(wide.map(t => (t as unknown as { hex?: string }).hex));
   assert.ok(hexes.has('#e8e6de') && hexes.has('#2c3230'), [...hexes].join(' '));
+});
+
+test('a name too long for its board loses its last words, never down to a common word', () => {
+  assert.deepEqual(shorterNames('HOENSON VRIJETIJDSKLEDING'), ['HOENSON VRIJETIJDSKLEDING', 'HOENSON']);
+  assert.deepEqual(shorterNames('THE SUN OF LISBON'), ['THE SUN OF LISBON']);
+  assert.deepEqual(shorterNames('LA FUCINA'), ['LA FUCINA']);
+  assert.deepEqual(shorterNames('COFFEESHOP GREEN PLACE'), ['COFFEESHOP GREEN PLACE', 'GREEN PLACE', 'GREEN']);
+  assert.deepEqual(shorterNames('AMSTERDAM'), ['AMSTERDAM']);
 });

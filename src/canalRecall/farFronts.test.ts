@@ -1,4 +1,5 @@
 // Lane r24-d-20261129: the coarse tier's far shopfronts (farFronts.ts).
+import { SANS_PAGE } from './retailLogos.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { farFrontsEnabled } from './farFronts.js';
@@ -27,8 +28,8 @@ test('far form: fewer triangles, same board and glass, no letters, props, mullio
     const full = retailFrontTris({ ...input } as never, E, 0.3, 6.3, 0, 3.4), far = retailFrontTris({ ...input, far: true } as never, E, 0.3, 6.3, 0, 3.4);
     assert.ok(far.length > 0 && far.length < full.length, `${input.template}: ${far.length} < ${full.length}`);
     // Lettering is the logo layer (99); the far form has none.
-    assert.equal(far.filter(t => (t as { layer?: number }).layer === 99).length, 0, `${input.template}: no letters`);
-    assert.ok(full.some(t => (t as { layer?: number }).layer === 99), `${input.template}: the full form is lettered`);
+    assert.equal(far.filter(t => [99, 99 + SANS_PAGE].includes((t as { layer?: number }).layer ?? -1)).length, 0, `${input.template}: no letters`);
+    assert.ok(full.some(t => [99, 99 + SANS_PAGE].includes((t as { layer?: number }).layer ?? -1)), `${input.template}: the full form is lettered`);
     // Every far triangle is one the full form also draws (the far form only leaves things out).
     const key = (t: { p: number[][]; hex: string }) => `${t.hex}:${t.p.map(p => p.map(v => v.toFixed(4)).join(',')).join(';')}`;
     const fullKeys = new Set(full.map(key));

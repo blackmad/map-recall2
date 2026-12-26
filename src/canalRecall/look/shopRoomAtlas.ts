@@ -473,7 +473,7 @@ const PALETTES_2: Partial<Record<ShopRoomFamily, RoomPalette>> = {
     ceiling: '#f2f3f0', floorA: '#b4b2ac', floorB: '#a8a6a0',
     shelfWood: '#f4f4f2', counter: '#d8dad6', counterTop: '#f4f4f2',
     lampRgb: '255,252,240', lampHex: '#fffcf0', lampStyle: 'strip',
-    accentBands: ['#d8452f', '#f2b92e', '#3f8f4a', '#2f6db0', '#ee7f2c', '#e8e4da', '#7cb342', '#c0392b'],
+    accentBands: ['#efe9dc', '#d9c39a', '#e3dfd6', '#b9574a', '#f1eee6', '#6f9273', '#dcb765', '#5f7f9f', '#e6dccb', '#c98a5c'],
     hasCounter: false, motif: 'aisles',
   },
   brownCafeAmber: {
@@ -1106,15 +1106,29 @@ function paintMotif(col: Ctx2D, em: Ctx2D | null, pal: RoomPalette, x0: number, 
       break;
     }
     case 'aisles': {
-      // Supermarket: white gondolas packed floor to head height with colour products and price rails, strip-lit.
+      // Supermarket: white gondolas with packs as shops stock them: a few of the same side by side, most of them pale, a
+      // darker label across each, a cooled case at one end. Ten different bright blocks a shelf read as toy bricks.
+      const caseW = (half - 8) * 0.26, top = Y(0.24), foot = Y(0.92);
+      vgrad(col, x0 + 2, top, half - 4, foot - top, '#d9dbd6', '#c3c5c0');
       for (let r = 0; r < 6; r++) {
-        const sy = Y(0.3 + r * 0.11);
-        col.fillStyle = '#f6f6f4'; col.fillRect(x0 + 2, sy, half - 4, 3);
-        col.fillStyle = '#ffd200'; col.fillRect(x0 + 2, sy + 3, half - 4, 1.5);
-        for (let k = 0; k < 10; k++) {
-          const bw = (half - 8) / 10, bh = Y(0.06 + seq(r * 10 + k) * 0.035) - Y(0);
-          col.fillStyle = acc[(r * 3 + k * 5) % acc.length]; col.fillRect(x0 + 4 + k * bw, sy - bh, bw - 1.5, bh);
+        const sy = Y(0.36 + r * 0.11), end = x0 + half - 6 - caseW;
+        for (let x = x0 + 4, run = 0; x < end - 3; run++) {
+          const id = r * 13 + run * 7, bw = 3.2 + seq(id) * 3.4, bh = (0.045 + seq(id + 3) * 0.035) * (Y(1) - Y(0));
+          const pack = acc[Math.floor(seq(id + 5) * acc.length) % acc.length], label = acc[Math.floor(seq(id + 9) * acc.length) % acc.length];
+          for (let n = 2 + Math.floor(seq(id + 1) * 4); n > 0 && x + bw < end; n--, x += bw + 0.6) {
+            col.fillStyle = pack; col.fillRect(x, sy - bh, bw, bh);
+            col.fillStyle = label; col.globalAlpha = 0.55; col.fillRect(x, sy - bh * 0.6, bw, bh * 0.24); col.globalAlpha = 1;
+          }
+          x += 1.6;
         }
+        col.fillStyle = 'rgba(40,44,48,0.28)'; col.fillRect(x0 + 2, sy + 3, half - 8 - caseW, 2.5);
+        col.fillStyle = '#f6f6f4'; col.fillRect(x0 + 2, sy, half - 8 - caseW, 3);
+      }
+      vgrad(col, x0 + half - 4 - caseW, top, caseW, foot - top, '#eef4f6', '#cbd8dd');
+      for (let r = 0; r < 5; r++) {
+        const sy = Y(0.38 + r * 0.13), pack = acc[(r * 3 + 1) % acc.length];
+        for (let x = x0 + half - 1 - caseW, k = 0; x < x0 + half - 9; x += 4.6, k++) { col.fillStyle = k % 5 < 3 ? '#f7f8f6' : pack; col.fillRect(x, sy - 0.06 * (Y(1) - Y(0)), 3.8, 0.06 * (Y(1) - Y(0))); }
+        col.fillStyle = '#9fb0b7'; col.fillRect(x0 + half - 4 - caseW, sy, caseW, 1.5);
       }
       glow(em, x0 + 2, Y(0.3), half - 4, 2, 0.5);
       break;

@@ -24,6 +24,20 @@ The light changes only with a new page, not in the middle of a ride.
 
 The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privacy still have a header of their own. Several tool pages print words for builders
 (coverage: "Bespoke GLB"; Building parts: "canal / upper"; Building queue: "Factory queue"). `allotment-houses-demo` needs new camera controls or can go.
+## Shops in hand-made buildings: what is left (P2, 2026-12-26) — HISTORY "Shops turn their corner"
+
+- 102 shop fronts in hand-made blocks still have no name (`npm run check:nameless-bays` lists them). Read them off street photos, and check the newest listing first.
+- 1,295 shop openings in landmark models, 634 matched to a tenant. Their rooms are flat pictures; the 3D rooms need the model's own glass cut out first. HEMA and Albert Heijn there have a plain dark board, not the chain's.
+- About 65 shop sides that hand-made models leave closed, mostly arcades (Kinkerstraat 109 and 173, the Schuytstraat side of French Connection).
+- Lombardo's: a name lettered on the glass is not drawn. Trattoria Graziella (Nieuwe Doelenstraat 12): its raised windows are 1.2 m wide, under the 1.5 m an opening needs.
+
+## Shop trades: what is left (P3, 2026-12-26) — HISTORY "Shops sell what they sell"
+
+- Hotels drawn as a restaurant (Bastion Noord, Park Plaza Victoria, Amadi Panorama, Jaz, Andaz) wait for the paused hotel lobbies.
+- MIDI Amsterdam's real sign has two lines, a sound wave and a plug; the kit letters one line.
+- Shops on neither list keep the trade their name suggests; street photos would settle them.
+- 550 named eateries keep the shared dining room: 261 have no category anywhere, the rest only say "Restaurant". Menus or signs on street photos would settle them.
+
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
 On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and

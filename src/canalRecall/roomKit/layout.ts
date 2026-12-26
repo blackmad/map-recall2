@@ -112,7 +112,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   // Light over it all: spots on a track, or pendants over the tables.
   const lx = Math.max(1, Math.round((slim - 0.4) / plan.lamp.each)), ly = D > 3 ? 2 : 1;
   if (plan.pitch && tables.length) for (const [x, y] of tables) put(plan.lamp.id, x, y, 0, { z: H });
-  else for (let r = 0; r < ly; r++) { const y = D * (ly === 1 ? 0.55 : r ? 0.72 : 0.32), l = left(y); for (let i = 0; i < lx; i++) put(plan.lamp.id, l + (i + 0.5) * (right(y) - l) / lx, y, 0, { z: H }); }
+  else for (let r = 0; r < ly; r++) { const y = D * (ly === 1 ? 0.55 : r ? 0.72 : 0.32), l = left(y); for (let i = 0; i < lx; i++) put(plan.lamp.alt && (i + r) % 2 ? plan.lamp.alt : plan.lamp.id, l + (i + 0.5) * (right(y) - l) / lx, y, 0, { z: H }); }
   if (benches) for (const i of out.filter(o => o.id === benches)) put(plan.lamp.id, i.x * 0.94, i.y, 0, { z: H });
   return out;
 }

@@ -3,6 +3,7 @@
 // with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
+import { NO_ROW_FIXES } from './shopNoteFixesNoRow.js';
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
 
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
@@ -16,6 +17,8 @@ export type NoteFix = {
   units?: 'drop' | Record<number, NoteUnit>;
   /** The pand's whole unit list, re-laid from street photos: each unit's template, word and stretch [lng0, lat0, lng1, lat1]. */
   layout?: ReadonlyArray<NoteUnit & { s: readonly [number, number, number, number] }>;
+  /** The board read off a photo: "#board/#letters" (retailShopBoard.ts; `crayons` for a colour a letter). */
+  board?: string;
   /** Pui paint (#rrggbb). */
   paint?: string;
 };
@@ -297,7 +300,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'overtoom-rows', place: 'Overtoom, row 135-149 (Reclamemakers)', pand: P('012237106'), why: 'panorama 2025-07: full colour prints', row: { template: 'copyShop', word: 'RECLAMEMAKERS', at: [4.8726503, 52.3619165] }, refine: 'copyShop' },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012073850'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8724929, 52.3621855] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012116218'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8725685, 52.3622061] } },
-  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] }, board: '#f6f5f1/crayons' },
+  { note: 'david-20261226', place: 'Overtoom 431 (MIDI Amsterdam)', pand: P('012161494'), why: 'panorama 2025-06: MIDI AMSTERDAM in dark brown on a wide white board; synthesizers, modular and studio gear, no guitars', row: { template: 'recordShop', word: 'MIDI AMSTERDAM', at: [4.860519, 52.358903] }, board: '#f3f2ee/#33221c' },
   { note: 'overtoom-rows', place: 'Overtoom, row 337-355 (La Souris)', pand: P('012159099'), why: 'panorama 2025-06: scooters, no minimarket', row: { template: 'bike', word: 'LA SOURIS', at: [4.8641384, 52.3598273] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 401-411 (Bariq)', pand: P('012161465'), why: 'panorama 2025-06: still Bariq on the glass', row: { template: 'coffeeBar', word: 'BARIQ', at: [4.8613328, 52.3591361] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 429-439 (Bycs)', pand: P('012156731'), why: 'panorama 2025-06', row: { template: 'office', word: 'BYCS', at: [4.8603260, 52.3588692] }, refine: 'office' },
@@ -414,7 +418,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'turkishBakery', word: 'BAKKERIJ BOS EN LOMMERPLEIN', s: [4.84529, 52.378268, 4.84526, 52.378325] },
       { template: 'kruidvat', word: '', s: [4.845253, 52.378338, 4.845223, 52.378395] },
       { template: 'kruidvat', word: '', s: [4.845217, 52.378408, 4.845187, 52.378465] },
-      { template: 'boutique', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
+      { template: 'stationery', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
       { template: 'febo', word: '', s: [4.845696, 52.378087, 4.84577, 52.378102] },
       { template: 'febo', word: '', s: [4.845772, 52.378122, 4.845751, 52.378163] },
       { template: 'boutique', word: 'MANZARAM', s: [4.84525, 52.377998, 4.845303, 52.378009] },
@@ -620,5 +624,27 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'rusland-20261225', place: 'Rusland 16 (Coffeeshop Rusland)', pand: P('012177863'), why: 'its own address; the front was lettered with a company name (HIT B V)',
     row: { template: 'coffeeshop', word: 'RUSLAND' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
+  { note: '31beeab4', place: 'Bilderdijkstraat 50-64 and De Clercqstraat 55-59 (Odin)', pand: P('012143235'), why: "David: Odin's front looks odd. Its shop stood 35 m too far north, on Pakkend's corner. Laid out again from the register's house numbers: Odin at 64 (OpenStreetMap, Foursquare September 2026), Onwijs West at 62 (September 2026), Pakkend at 50 (name on both windows, photo July 2025), Banque Chaabi at De Clercqstraat 55 (June 2026), Mesut at 59 (November 2026). Rebalance Massage is at De Clercqstraat 136, another block",
+    row: { template: 'supermarket', word: '@odin', at: [4.870166, 52.3704] },
+    layout: [
+      { template: 'supermarket', word: '@odin', s: [4.870167, 52.370355, 4.870166, 52.370445] },
+      { template: 'toyShop', word: 'ONWIJS WEST', s: [4.870166, 52.370451, 4.870166, 52.370495] },
+      { template: 'boutique', word: 'PAKKEND', s: [4.870175, 52.37063, 4.870181, 52.370724] },
+      { template: 'office', word: 'BANQUE CHAABI', s: [4.870116, 52.370766, 4.869836, 52.370705] },
+      { template: 'doner', word: 'MESUT', s: [4.86983, 52.370704, 4.869689, 52.370674] },
+      { template: 'eatery', word: 'MOTHER INDIA', s: [4.869909, 52.370277, 4.870175, 52.370336] },
+    ] },
+  { note: '1fcd668d', place: 'Haarlemmerplein 10-36 (HEMA, Albert Heijn, De Deli)', pand: P('012237434'), why: 'David: "this is a hema, right?" and "missing hema and AH and a cafe" (fde15c31). HEMA and Albert Heijn stood on the side streets, so the whole front on the square stayed dark glass, and the shelves of the Albert Heijn showed in the homes\' entrance round the corner. Laid out from the photos of June and July 2025: De Deli, Albert Heijn, the gate to the homes, HEMA to the corner and round it. All three in Foursquare, September and October 2026; Blueprint stays on the Haarlemmer Houttuinen',
+    row: { template: 'ah', word: '', at: [4.884052, 52.384854] },
+    layout: [
+      { template: 'coffeeBar', word: 'DE DELI', s: [4.883866, 52.38496, 4.883959, 52.384907] },
+      { template: 'ah', word: '', s: [4.883963, 52.384905, 4.884149, 52.3848] },
+      { template: 'hema', word: '', s: [4.884251, 52.384742, 4.884467, 52.38462] },
+      { template: 'hema', word: '', s: [4.884476, 52.384622, 4.884792, 52.384833] },
+      { template: 'bike', word: 'BLUEPRINT', s: [4.884792, 52.384833, 4.884219, 52.385154] },
+    ] },
+  { note: 'picture-20261226', place: 'Haarlemmerdijk 31', pand: P('012167794'), why: 'Street photo July 2025: "Pure Ink, Tattoo & Art" on the board and the glass; Six and Sons is gone from OpenStreetMap, whose street was gone over in October 2026',
+    row: { template: 'tattoo', word: 'PURE INK' } },
+  ...NO_ROW_FIXES,
   ...SOUVENIR_FIXES,
 ];
