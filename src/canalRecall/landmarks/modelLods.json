@@ -6931,17 +6931,17 @@
   }
  },
  "park-centraal-stadhouderskade": {
-  "sourceHash": "9d2e289dd785e756",
+  "sourceHash": "55a9ef204ed613b8",
   "buildVersion": 2,
-  "bytes": 148760,
-  "triangles": 7415,
-  "lod1SourceHash": "fddd9039857a7a5f",
+  "bytes": 149684,
+  "triangles": 7463,
+  "lod1SourceHash": "b5dffddf41009f61",
   "lod2": {
-   "sourceHash": "9d2e289dd785e756",
+   "sourceHash": "55a9ef204ed613b8",
    "buildVersion": 6,
-   "bytes": 16348,
-   "triangles": 467,
-   "lod1SourceHash": "fddd9039857a7a5f"
+   "bytes": 16392,
+   "triangles": 471,
+   "lod1SourceHash": "b5dffddf41009f61"
   }
  },
  "de-ateliers": {

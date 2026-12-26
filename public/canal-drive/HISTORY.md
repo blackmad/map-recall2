@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 2026-12-26: The cycle path along the Santoriniweg can be ridden
+
+- The strips across driveways joined two pieces of a cycle path nobody could ride: OpenStreetMap has no way for it, so the riding network left it out and `check:red-paths` rose in -8_5. Its middle
+  line now comes from the survey's outlines (`SURVEYED` in `stage-red-paths.ts`), both ends on the street's own nodes. City: 47,076 to 45,020 m2 of drawn cycle path that cannot be ridden; -8_5: 2,876 to 820.
+- Park Centraal's corner tower: glass and frames stood proud of the brick. They lie 9 cm back in it now (window stickers 0.234, limit 0.228, now 0.205).
+
 ## Thinner sash bars on 130 more hand-made blocks (2026-12-25)
 
 - **Count:** of 595 older hand-made models, 137 have small-paned sashes, and 131 of those drew them mostly at 4 cm or more (5,172 windows; the 2,337
