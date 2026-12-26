@@ -169,9 +169,11 @@ export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted:
 
 /** A piece of street under this area, m2, all of it within SLOT_M of a deck's edge, lies in a slot between two decks. */
 export const SLOT_M2 = 12, SLOT_M = 1.2;
-export function dropSlots(built: Record<string, MeshArrays | undefined>, noted: (x: number, y: number) => boolean, isLow: (x: number, y: number, z: number) => boolean, onDeck: (x: number, y: number) => boolean): number {
+/** The decks beside such a slot stand at least this far over it, metres: less is a deck's own end coming down to the street (Jan van Galenstraat, 52.372473, 4.841700). */
+export const SLOT_RISE_M = 1;
+export function dropSlots(built: Record<string, MeshArrays | undefined>, noted: (x: number, y: number) => boolean, isLow: (x: number, y: number, z: number) => boolean, onDeck: (x: number, y: number, z: number) => boolean): number {
   let gone = 0;
-  const beside = (x: number, y: number) => { let n = 0; for (let k = 0; k < 8; k++) if (onDeck(x + SLOT_M * Math.cos(k * Math.PI / 4), y + SLOT_M * Math.sin(k * Math.PI / 4))) n |= 1 << k; return [0, 1, 2, 3].some(k => (n >> k & 1) && (n >> (k + 4) & 1)); };
+  const beside = (x: number, y: number, z: number) => { let n = 0; for (let k = 0; k < 8; k++) if (onDeck(x + SLOT_M * Math.cos(k * Math.PI / 4), y + SLOT_M * Math.sin(k * Math.PI / 4), z)) n |= 1 << k; return [0, 1, 2, 3].some(k => (n >> k & 1) && (n >> (k + 4) & 1)); };
   for (const l of ['cycle', 'asphalt', 'klinker', 'brick', 'tram'] as const) {
     const m = built[l]; if (!m) continue;
     const p = m.positions, ix = m.indices, id = new Map<string, number>(), up: number[] = [], tris: [number, number][] = [];
@@ -187,7 +189,7 @@ export function dropSlots(built: Record<string, MeshArrays | undefined>, noted: 
     for (const [t, n] of tris) {
       const r = find(n), [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
       area.set(r, (area.get(r) ?? 0) + Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2);
-      if (area.get(r)! > SLOT_M2 || open.has(r)) open.add(r); else if (!beside((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3)) open.add(r);
+      if (area.get(r)! > SLOT_M2 || open.has(r)) open.add(r); else if (!beside((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3, (p[a + 2] + p[b + 2] + p[c + 2]) / 3)) open.add(r);
     }
     const drop = new Set(tris.filter(([, n]) => !open.has(find(n))).map(([t]) => t));
     if (!drop.size) continue;

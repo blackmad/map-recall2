@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "No more patches coming up through the paving",
+      "text": "On the low quay at the Oosterdok pieces of asphalt lay in the brick street, and in a yard off the Paulus Potterstraat dark strips lay in the paving. The ground was drawn twice there, once from each of two maps, and the lower one came through. The better map now wins in the whole city: at 1,897 car parks and squares that lay partly over a street, and on 916 roads and paths across a paved yard.",
+      "where": [
+        4.910186,
+        52.3723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-under-map-oost-before.jpg",
+          "alt": "Dark patches of asphalt in a brick street along a quay wall",
+          "caption": "Oosterdok — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.58,
+              0.13,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-oost-after.jpg",
+          "alt": "The brick street runs unbroken to the quay wall",
+          "caption": "Oosterdok — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-strip-before.jpg",
+          "alt": "Dark jagged strips in the paving between two buildings",
+          "caption": "The yard — Before",
+          "guard": {
+            "target": [
+              0.14,
+              0.48,
+              0.38,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-strip-after.jpg",
+          "alt": "One paved surface between the two buildings",
+          "caption": "The yard — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more kerbs across the road at a bridge",
+      "text": "On the Jan van Galenstraat a jagged kerb ran straight across the road where it goes on to the bridge over the A10. It was the paving under the bridge, which came up through the road. At Tussen de Bogen strips of pavement lay in the water: they belong up on the railway bridge. Both are repaired in the whole city, 280 pieces of paving at bridges and 53 paths along the railway.",
+      "where": [
+        4.8417,
+        52.37247
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-under-bridge-galen-before.jpg",
+          "alt": "A jagged kerb across the road in front of the bike",
+          "caption": "Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.66,
+              0.53,
+              0.34,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-galen-after.jpg",
+          "alt": "The road runs on to the bridge in one surface",
+          "caption": "Jan van Galenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-water-before.jpg",
+          "alt": "Strips of paving lying in the water",
+          "caption": "Tussen de Bogen — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.55,
+              0.4,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-water-after.jpg",
+          "alt": "Open water along the quay wall",
+          "caption": "Tussen de Bogen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [
