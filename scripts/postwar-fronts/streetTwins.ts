@@ -1,8 +1,8 @@
 /** Which walls carry a street front read off a photo: the same design elsewhere in its block (street-reads.ts). */
 import type { StreetWall } from './street-walls-list.ts';
 
-/** Twins are as long and as high within these (m). */
-const TWIN_LEN_M = 0.3, TWIN_TOP_M = 1;
+/** Twins are a year apart at most, as long and as high within these (m), and this close (m). */
+const TWIN_YEARS = 1, TWIN_LEN_M = 1.2, TWIN_TOP_M = 1.2, TWIN_REACH_M = 250;
 /** Two walls' ends this close (m) touch. */
 const TOUCH_M = 0.6;
 
@@ -24,15 +24,16 @@ export function isMirrored(read: StreetWall, wall: StreetWall, all: readonly Str
   const own = goesOn(read, all), its = goesOn(wall, all);
   return own.left !== own.right && its.left === own.right && its.right === own.left;
 }
-const isTwin = (p: StreetWall, q: StreetWall) => p.storeys === q.storeys && Math.abs(p.lenM - q.lenM) <= TWIN_LEN_M && Math.abs(p.topM - q.topM) <= TWIN_TOP_M;
-
-/** Every flat of a block with the read front it takes: its own, else that of the nearest flat of its size and height. */
-export function streetTwins(reads: readonly StreetWall[], block: ReadonlyMap<string, readonly StreetWall[]>): { wall: StreetWall; read: StreetWall; mirrored: boolean }[] {
-  const all = [...block.values()].flat();
-  return [...block].flatMap(([id, walls]) => {
-    const own = reads.find(r => r.id === id);
-    if (own) return [{ wall: own, read: own, mirrored: false }];
-    const near = reads.flatMap(read => { const wall = frontWall(walls, read.lenM); return wall && isTwin(read, wall) ? [{ wall, read, m: far(wall.left, read.left) }] : []; }).sort((p, q) => p.m - q.m)[0];
-    return near ? [{ wall: near.wall, read: near.read, mirrored: isMirrored(near.read, near.wall, all) }] : [];
-  });
+/** The nearest read front of the same design, and the wall of this flat it belongs on; null without one. */
+export function streetTwin(walls: readonly StreetWall[], reads: Iterable<StreetWall>): { wall: StreetWall; read: StreetWall } | null {
+  let best: { wall: StreetWall; read: StreetWall } | null = null, bestM = TWIN_REACH_M;
+  for (const read of reads) {
+    if (read.id === walls[0]?.id || Math.abs(read.year - (walls[0]?.year ?? NaN)) > TWIN_YEARS || far(read.left, walls[0].left) > TWIN_REACH_M) continue;
+    const wall = frontWall(walls, read.lenM);
+    if (!wall || Math.abs(wall.topM - read.topM) > TWIN_TOP_M) continue;
+    // A closer match in length beats a nearer one: a metre of length weighs as much as 100 m.
+    const m = far(read.left, wall.left) + 100 * Math.abs(read.lenM - wall.lenM);
+    if (m < bestM) { best = { wall, read }; bestM = m; }
+  }
+  return best;
 }

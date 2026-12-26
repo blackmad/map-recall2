@@ -15,7 +15,7 @@ const median = (v: number[]) => { const s = [...v].sort((p, q) => p - q); return
 const overlap = (p: { a0: number; a1: number }, q: { a0: number; a1: number }) => Math.min(p.a1, q.a1) - Math.max(p.a0, q.a0);
 
 /** The windows and doors of all photos of a front, in its own metres; a reason when they do not settle it. */
-export function streetOpenings(cuts: readonly StreetCut[], boxesOf: (key: string) => readonly FoundBox[] | undefined, topM: number): EndOpening[] | string {
+export function streetOpenings(cuts: readonly StreetCut[], boxesOf: (key: string) => readonly FoundBox[] | undefined): EndOpening[] | string {
   const front = cuts[0].front, px = 60, boxes: FoundBox[] = [];
   for (const cut of cuts) {
     const found = boxesOf(cut.key), width = (cut.s1 - cut.s0) * cut.px, high = cut.top * cut.px;
@@ -28,7 +28,7 @@ export function streetOpenings(cuts: readonly StreetCut[], boxesOf: (key: string
       boxes.push([kind, sure, Math.max(0.06, a0) * px, y0 / cut.px * px, Math.min(front - 0.06, a1) * px, Math.min(high, y1) / cut.px * px]);
     }
   }
-  return cleanOpenings({ id: cuts[0].key, lenM: front, topM, ppm: px, w: front * px + 4, h: cuts[0].top * px, foliage: 0, distM: 10 }, boxes);
+  return cleanOpenings({ id: cuts[0].key, lenM: front, topM: cuts[0].top, ppm: px, w: front * px + 4, h: cuts[0].top * px, foliage: 0, distM: 10 }, boxes);
 }
 
 /** A balcony door's width, and the least window left beside it (m). */
@@ -52,17 +52,23 @@ export function balconyDoors(openings: readonly EndOpening[], balconies: readonl
   return { openings: left, balconies: done };
 }
 
-const SLAB_M = 0.18, SURE = 40;
+/** `JOIN_M`: a lamp post in front splits one balcony in two this far apart. */
+const SLAB_M = 0.18, SURE = 40, JOIN_M = 0.35;
+/** Looked at by eye and no balcony: a canopy over the entrance, fences on a landing, a low rail, corner balconies called a gallery. */
+const NO_BALCONY = new Set(['0363100012113962-2', '0363100012109844', '0363100012116076-1', '0363100012116076-2', '0363100012140949-2']);
+/** No stair window but a balcony behind a tree. */
+const NO_STAIR = '0363100012091595';
 /** The balconies of all photos of a front: neighbours that touch are one, those of a column and a row line up. */
 export function streetBalconies(cuts: readonly StreetCut[], answers: ReadonlyMap<string, CutAnswer>): ReadBalcony[] {
   const front = cuts[0].front, found: ReadBalcony[] = [];
   for (const cut of cuts) for (const b of answers.get(cut.key)?.balconies ?? []) {
-    if (b.kind === 'rail' || b.sure < SURE) continue;
+    if (b.kind === 'rail' || b.sure < SURE || NO_BALCONY.has(cut.key)) continue;
     const at = (x: number) => Math.max(0.06, Math.min(front - 0.06, cut.s0 + x / 100 * (cut.s1 - cut.s0)));
     const hex = /^#[0-9a-f]{6}$/i.test(b.colour) ? b.colour.toLowerCase() : '#e4e2da';
     const made: ReadBalcony = { a0: at(b.x[0]), a1: at(b.x[1]), deckM: heightAt(cut, b.y[0]) + SLAB_M, ...(b.kind === 'in' || b.kind === 'both' ? { framed: true as const } : {}), front: b.front === 'panel' || b.front === 'brick' || b.front === 'glass' ? 'panel' : 'bars', hex };
-    if (made.a1 - made.a0 < 0.8) continue;
-    const same = found.find(q => Math.abs(q.deckM - made.deckM) < 0.7 && overlap(q, made) > -0.15);
+    // Mostly past the end of the front: the neighbour's.
+    if (made.a1 - made.a0 < Math.max(0.8, 0.5 * (b.x[1] - b.x[0]) / 100 * (cut.s1 - cut.s0))) continue;
+    const same = found.find(q => Math.abs(q.deckM - made.deckM) < 0.7 && overlap(q, made) > -JOIN_M);
     if (same) { same.a0 = Math.min(same.a0, made.a0); same.a1 = Math.max(same.a1, made.a1); } else found.push(made);
   }
   return found.map(b => {
@@ -75,9 +81,11 @@ export function streetBalconies(cuts: readonly StreetCut[], answers: ReadonlyMap
 const STRIP = { minM: 0.4, maxM: 3.2, highM: 2.2 } as const;
 export function streetStairs(cuts: readonly StreetCut[], answers: ReadonlyMap<string, CutAnswer>): StairStrip[] {
   const out: StairStrip[] = [];
-  for (const cut of cuts) for (const s of answers.get(cut.key)?.stairs ?? []) {
+  for (const cut of cuts) for (const s of cut.key.startsWith(NO_STAIR) ? [] : answers.get(cut.key)?.stairs ?? []) {
     const strip = { a0: cut.s0 + s.x[0] / 100 * (cut.s1 - cut.s0), a1: cut.s0 + s.x[1] / 100 * (cut.s1 - cut.s0), footM: heightAt(cut, s.y[0]), headM: heightAt(cut, s.y[1]) }, wide = strip.a1 - strip.a0;
-    if (wide < STRIP.minM || wide > STRIP.maxM || strip.headM - strip.footM < STRIP.highM || strip.a0 < 0.05 || strip.a1 > cut.front - 0.05 || out.some(q => overlap(q, strip) > -0.3)) continue;
+    if (wide < STRIP.minM || wide > STRIP.maxM || strip.headM - strip.footM < STRIP.highM 
+      // A glass front door.
+      || (strip.footM < 0.5 && strip.headM < 3.4) || strip.a0 < 0.05 || strip.a1 > cut.front - 0.05 || out.some(q => overlap(q, strip) > -0.3)) continue;
     out.push(strip);
   }
   return out;
@@ -152,6 +160,25 @@ export function doubt(openings: readonly EndOpening[], topM: number, hidden: rea
   if (hidden.some(h => /tree|foliage|leaves|branch|bush|glare/i.test(h)) && !(rows.length >= storeys - 1 && Math.min(...counts) >= 0.7 * Math.max(...counts))) return 'behind trees';
   if (rows.length < storeys - 1) return 'storeys missing';
   return null;
+}
+
+/** An end wall that faces the street: no balconies, and less than this share of each storey's length is window. */
+const END_GLASS = 0.25;
+export function isEndWall(openings: readonly EndOpening[], balconies: readonly ReadBalcony[], lenM: number): boolean {
+  const upper = openings.filter(o => !o.door && o.sillM >= 2.3), rows = windowRows(upper).length;
+  return !balconies.length && upper.reduce((s, o) => s + o.a1 - o.a0, 0) < END_GLASS * lenM * Math.max(1, rows);
+}
+
+/** The game's wall ends this far (m) over its highest window at least, and heights off by up to this share are squeezed to fit. */
+const OVER_M = 0.25, SQUEEZE = 0.85;
+/** How much lower than on the photo everything must stand to fit under the wall's top (1: it fits); null when a storey is missing in the game. */
+export function squeeze(openings: readonly EndOpening[], topM: number): number | null {
+  const k = Math.min(1, (topM - OVER_M) / Math.max(...openings.map(o => o.headM), 1));
+  return k < SQUEEZE ? null : k;
+}
+export function squeezed(read: ReadStreet, k: number): ReadStreet {
+  const low = <T extends { headM: number; sillM?: number; footM?: number }>(o: T): T => ({ ...o, headM: o.headM * k, ...(o.sillM === undefined ? {} : { sillM: o.sillM * k }), ...(o.footM === undefined ? {} : { footM: o.footM * k }) });
+  return { ...read, openings: read.openings.map(low), stairs: read.stairs.map(low), garages: read.garages.map(low), balconies: read.balconies.map(b => ({ ...b, deckM: b.deckM * k, ...(b.door ? { door: low(b.door) } : {}) })) };
 }
 
 /** A front of flats has a street door: where the photo shows none, in the widest free place, nearest the stair or the middle. */

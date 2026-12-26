@@ -1,6 +1,7 @@
 {
  "note": "What stands in the wide low openings of the street storey, by eye on the photos of flats/ (2026-12-26): garage or storage doors with their colour, and entrances of several leaves. at: left side (m along the front). The rest are windows.",
  "garages": [
+  {"pand":"0363100012155245","at":0.7,"hex":"#3f4448"},
   {"pand":"0363100012109933","at":3.8,"hex":"#384e5f"},
   {"pand":"0363100012114475","at":0.5,"hex":"#44555f"},
   {"pand":"0363100012113953","at":1.9,"hex":"#26415f"},

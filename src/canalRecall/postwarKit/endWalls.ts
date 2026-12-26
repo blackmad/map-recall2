@@ -114,8 +114,8 @@ const SAME_WALL_M = 0.7;
  * The read openings on a run of `lenM` and `topM`, along the run (`ltr`: it runs left to right as seen). `other` when it is
  * another piece of the building's end wall, which stays plain.
  */
-export function openingsOnRun(read: ReadEnd, lenM: number, topM: number, ltr: boolean): EndOpening[] | 'other' {
-  if (Math.abs(read.lenM - lenM) > SAME_WALL_M) return 'other';
+export function openingsOnRun(read: ReadEnd, lenM: number, topM: number, ltr: boolean, sameM: number = SAME_WALL_M): EndOpening[] | 'other' {
+  if (Math.abs(read.lenM - lenM) > sameM) return 'other';
   const k = lenM / read.lenM;
   return read.openings.flatMap(o => {
     const a0 = Math.max(0.05, o.a0 * k), a1 = Math.min(lenM - 0.05, o.a1 * k), sillM = Math.max(0, o.sillM), headM = Math.min(topM - 0.1, o.headM);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -10,10 +10,10 @@ const near = (p: number, q: number, by = 0.1) => assert.ok(Math.abs(p - q) < by,
 
 test('two photos make one front: a window in both counts once, one of the neighbour not at all', () => {
   const boxes = new Map([['a', [box(cuts[0], 1, 3, 4, 5.8), box(cuts[0], 6.4, 7.4, 4, 5.8), box(cuts[0], -0.9, -0.1, 4, 5.8)]], ['b', [box(cuts[1], 6.45, 7.45, 4, 5.8), box(cuts[1], 11, 13, 4, 5.8)]]]);
-  const read = streetOpenings(cuts, k => boxes.get(k), 14);
+  const read = streetOpenings(cuts, k => boxes.get(k));
   assert.ok(typeof read !== 'string');
   assert.deepEqual(read.map(o => Math.round(o.a0)), [1, 6, 11]);
-  assert.equal(streetOpenings(cuts, k => (k === 'a' ? [] : undefined), 14), 'a photo is not read');
+  assert.equal(streetOpenings(cuts, k => (k === 'a' ? [] : undefined)), 'a photo is not read');
 });
 
 const answer = (key: string, balconies: Partial<CutAnswer['balconies'][number]>[], stairs: CutAnswer['stairs'] = []): CutAnswer => ({ key, stairs, storeys: 4, hidden: null, balconies: balconies.map(b => ({ kind: 'out', x: [0, 10], y: [20, 27], front: 'bars', colour: '#4C8F5C', sure: 90, ...b })) });
@@ -33,4 +33,19 @@ test('the balcony door is cut from its window, and nothing stands behind the sta
   near(read.openings[0].a1, 2.7); near(read.openings[0].sillM, 4);
   near(read.balconies[0].door!.a0, 2.7); near(read.balconies[0].door!.a1, 3.6);
   near(read.stairs[0].footM, 3.45);
+});
+
+test('a front a little higher than the wall is squeezed under its top, one a storey higher is not', () => {
+  const read = streetFront(14, [{ a0: 1, a1: 3, sillM: 11, headM: 13 }], [{ a0: 5, a1: 7, deckM: 10, front: 'bars', hex: '#4c8f5c' }], []);
+  assert.equal(squeeze(read.openings, 14), 1);
+  assert.equal(squeeze(read.openings, 11), null);
+  const low = squeezed(read, squeeze(read.openings, 12.25)!);
+  near(low.openings[0].headM, 12); near(low.balconies[0].deckM, 9.23);
+});
+
+test('one column of windows on a wide wall is an end wall, a normal front or one with balconies is not', () => {
+  const column = [3, 6, 9].map(z => ({ a0: 9, a1: 10, sillM: z, headM: z + 1.3 })), more = [3, 6, 9].map(z => ({ a0: 2, a1: 5, sillM: z, headM: z + 1.3 }));
+  assert.equal(isEndWall(column, [], 12), true);
+  assert.equal(isEndWall([...column, ...more], [], 12), false);
+  assert.equal(isEndWall(column, [{ a0: 1, a1: 4, deckM: 3, front: 'bars', hex: '#ffffff' }], 12), false);
 });
