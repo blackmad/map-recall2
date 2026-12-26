@@ -1,0 +1,41 @@
+trace-point on 9eee6b7a9 (layer, source, cell, tri, corners local m with z, area)
+== 9_-7 52.310999,5.04555
+== 9_-7 52.310999,5.04555 +0,0  (local 9892.7, -6522.0)
+  asphalt   bgtCarriage   cell 9_-7   tri 1373  corners (0.4,-1.2,z0.50) (3.0,0.8,z0.50) (-0.7,-0.1,z0.50)  2.6 m²
+  deckTop   deck          cell 9_-7   tri 1963  corners (-0.1,-0.3,z0.35) (0.2,-0.0,z0.26) (-0.1,0.3,z0.35)  0.1 m²
+  deckBody  deck          cell 9_-7   tri 4944  corners (-4.5,-4.9,z0.17) (2.4,3.0,z0.17) (2.8,2.7,z0.17)  2.6 m²
+  cycle     bgtCycle      cell 9_-7   tri 5090  corners (-0.9,0.6,z-4.16) (-3.0,-1.0,z-4.11) (1.1,0.3,z-4.18)  1.8 m²
+  land      land          cell 9_-7   tri 88621  corners (0.1,-0.0,z-4.22) (0.1,0.1,z-4.23) (-0.0,-0.0,z-4.22)  0.0 m²
+== 9_-7 52.311073,5.045426
+== 9_-7 52.311073,5.045426 +0,0  (local 9884.2, -6513.8)
+  asphalt   bgtCarriage   cell 9_-7   tri 1343  corners (0.7,2.9,z0.53) (-0.6,-2.8,z0.53) (0.4,-0.3,z0.53)  1.2 m²
+  deckTop   deck          cell 9_-7   tri 3013  corners (-0.2,-0.3,z0.38) (0.0,0.0,z0.38) (-0.3,0.4,z0.38)  0.1 m²
+  deckBody  deck          cell 9_-7   tri 4979  corners (1.4,-6.5,z0.19) (-2.9,-2.4,z0.20) (2.3,3.1,z0.20)  22.3 m²
+  cycle     bgtCycle      cell 9_-7   tri 1603  corners (0.1,0.1,z-4.17) (-1.4,-3.5,z-4.09) (-0.6,-2.8,z-4.12)  0.9 m²
+  land      null          cell 9_-7   tri 116346  corners (-0.1,0.0,z-4.23) (0.0,-0.1,z-4.23) (0.0,0.0,z-4.23)  0.0 m²
+== 9_-7 52.311038,5.04549
+== 9_-7 52.311038,5.04549 +0,0  (local 9888.6, -6517.7)
+  asphalt   bgtCarriage   cell 9_-7   tri 1385  corners (4.1,-0.7,z0.51) (-1.0,0.3,z0.52) (0.3,-2.9,z0.51)  7.6 m²
+  deckTop   deck          cell 9_-7   tri 2497  corners (-0.0,-0.2,z0.36) (0.2,0.0,z0.36) (-0.1,0.4,z0.37)  0.1 m²
+  deckBody  deck          cell 9_-7   tri 4974  corners (-2.3,-2.6,z0.18) (2.2,2.8,z0.19) (2.6,2.5,z0.18)  1.7 m²
+  asphalt   bgtCarriage   cell 9_-7   tri 4468  corners (1.8,0.7,z-3.90) (-0.2,2.4,z-4.21) (-0.6,-0.7,z-4.16)  3.4 m²
+  land      null          cell 9_-7   tri 103160  corners (-0.1,0.0,z-4.21) (0.0,-0.1,z-4.21) (0.0,0.0,z-4.21)  0.0 m²
+== 3_3 52.398778,4.947012
+== 3_3 52.398778,4.947012 +0,0  (local 3195.3, 3181.1)
+  asphalt   bgtCarriage   cell 3_3    tri 30577  corners (1.2,-0.9,z-0.84) (-2.3,1.9,z-0.84) (0.5,-2.1,z-0.84)  3.1 m²
+  deckTop   deck          cell 3_3    tri 21296  corners (0.1,-0.0,z-0.99) (-0.3,0.2,z-0.93) (-0.2,-0.6,z-0.99)  0.2 m²
+  deckBody  deck          cell 3_3    tri 3470  corners (2.6,-7.7,z-1.17) (-4.6,-4.3,z-1.17) (-0.8,3.9,z-1.17)  36.0 m²
+  asphalt   bgtFoot       cell 3_3    tri 32619  corners (0.1,3.9,z-4.49) (-2.9,-2.3,z-4.51) (3.1,1.8,z-4.48)  12.6 m²
+  parkPath  park          cell 3_3    tri 2530  corners (3.1,1.8,z-4.60) (-1.7,1.2,z-4.62) (-1.4,-3.4,z-4.62)  11.1 m²
+  park      osmArea       cell 3_3    tri 190005  corners (0.3,-0.5,z-4.63) (3.8,5.1,z-4.61) (-0.5,-0.0,z-4.63)  3.0 m²
+  park      osmArea       cell 3_3    tri 190009  corners (0.3,-0.5,z-4.63) (3.8,5.1,z-4.61) (-0.5,-0.0,z-4.63)  3.0 m²
+  land      null          cell 3_3    tri 53278  corners (0.2,0.4,z-4.69) (-0.3,-0.1,z-4.69) (0.2,-0.1,z-4.69)  0.1 m²
+
+check-under-decks --ways=1142940874,1142940871,1142940876,1141513363 on 9eee6b7a9
+969 decks, 5 pieces, 2 cells
+streets and paths under a deck with something across the rider: 3 of 5 | rail 0 of 0, road 3 of 5 | inside the ring 0 of 2 | street 1 of 1, cycleway 2 of 2, foot 0 of 2, motorway 0 of 0
+lifted over 2 m onto the deck above: 1
+  lift 4.7 m cycleway  w1142940874@5.04555,52.31100 measured-1142940877-0
+  out  road cycleway  w1142940874@5.04555,52.31100 measured-1142940877-0: land from 0.4 over 0.5 of 8 m, cycle from 0.4 over 2.5 of 8 m, paving from 0.4 over 1.0 of 8 m, deckBody from 0.4 over 1.0 of 8 m, deckTop from 0.4 over 1.0 of 8 m
+  out  road cycleway  w1142940871@5.04543,52.31107 measured-1142940877-0: cycle from 0.4 over 2.0 of 8 m, paving from 1.8 over 1.0 of 8 m, deckBody from 1.4 over 1.0 of 8 m, deckTop from 1.6 over 1.0 of 8 m
+  out  road secondary Stationsweg w1142940876@5.04549,52.31104 measured-1142940877-0: land from 0.4 over 1.5 of 8 m, asphalt from 0.4 over 1.5 of 8 m
