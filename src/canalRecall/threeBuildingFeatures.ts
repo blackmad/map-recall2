@@ -71,6 +71,7 @@ import { prewarWall } from './look/prewarWalls.js';
 import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf, houseNear } from './look/annexes.js';
 import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
+import { VIADUCT_FRONT_HEX, viaductFrontsOf } from './viaductFronts.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -100,6 +101,7 @@ import { paintOverGuess } from './retailPuiPaint.js';
 import { terraceSeedOf, withTerraceSeeds } from './terraceRows.js';
 import { kitRoofEdge, lipMinAreaM2 } from './roofs/roofEdge.js';
 import { bikeFromCode } from './retailBikes.js';
+import { isBikeRoom } from './bikeRoom.js';
 import { postwarExtraIds, type PostwarKit } from './postwarKit/kit.js';
 import { handReadWall } from './buurtProfiles/modernPandWalls.js';
 import { pandAreaOf, pandAtOf, wholePandId } from './splitPands.js';
@@ -533,7 +535,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (retailShopBoard.ts).
     // Lane shops-onesource-20261211: a branch's own read board (MEASURED_PAND_BOARDS) first.
     const shopBoard = parts?.ownBoard ?? (SHOP_BOARD.on() ? shopBoardOf(p.shopBoard, h => h) : undefined);
-    building.retailFront = { template: template[0] as RetailTemplate, at: [template[1], template[2]], ...(template[3] && !chainKey ? { word: template[3], ...(p.shopOwnWord === 1 ? { ownWord: true } : {}) } : chainWord ? { word: chainWord } : {}), ...(retailChain ? { chain: { fascia: boardFix?.fascia ?? retailChain.fascia, letters: boardFix?.letters ?? retailChain.letters, word: retailChain.word, ...(retailChain.goods ? { goods: retailChain.goods } : {}) } } : {}), ...(redRow?.s ? { redLight: { span: redRow.s, ...(redRow.d ? { doors: redRow.d } : {}), ...(redRow.t ? { tube: redRow.t } : {}), ...(redRow.c ? { curtains: redRow.c } : {}), ...(redRow.f ? { frameHex: redRow.f } : {}) } } : {}), ...(template[4] === 1 ? { nearest: true } : {}), ...(logo && logoLayer !== null ? { logo: { layer: logoLayer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {}), ...(logoLayer !== null ? { letters: logoLayer } : {}), ...(logoLayer !== null && retailRealOn() ? { shopRoom: logoLayer + shopRoomBase() } : {}), ...(logoLayer !== null && retailRealOn() && realAccepted(template[0]) ? { goods: logoLayer + GOODS_BASE, faces: logoLayer + TYPE_BASE, ...(shopVarietyOn() ? { variety: logoLayer + VARIETY_BASE } : {}), ...(retailIndie2On() ? { goods2: logoLayer + goods2Base() } : {}) } : {}), ...(puiPaint && p.puiDark !== 1 && !retailChain ? { paint: puiPaint } : {}), ...(shopBoard && !retailChain ? { board: shopBoard } : {}), ...(bikeFromCode(p.bikeShop) ? { bike: bikeFromCode(p.bikeShop)! } : {}), ...(retailChain?.awning ? { awning: retailChain.awning } : {}), ...(retailChain?.frame ? { frameHex: retailChain.frame } : {}), ...(typeof p.shopAwning === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopAwning) ? { awning: p.shopAwning } : {}), ...(retailBrandOn() && (chainKey ?? template[0]) in BRAND_STYLES ? { brand: chainKey ?? template[0] } : {}), ...(isSpan(p.shopSpan) ? { span: p.shopSpan } : {}),
+    building.retailFront = { template: template[0] as RetailTemplate, at: [template[1], template[2]], ...(template[3] && !chainKey ? { word: template[3], ...(p.shopOwnWord === 1 ? { ownWord: true } : {}) } : chainWord ? { word: chainWord } : {}), ...(retailChain ? { chain: { fascia: boardFix?.fascia ?? retailChain.fascia, letters: boardFix?.letters ?? retailChain.letters, word: retailChain.word, ...(retailChain.goods ? { goods: retailChain.goods } : {}) } } : {}), ...(redRow?.s ? { redLight: { span: redRow.s, ...(redRow.d ? { doors: redRow.d } : {}), ...(redRow.t ? { tube: redRow.t } : {}), ...(redRow.c ? { curtains: redRow.c } : {}), ...(redRow.f ? { frameHex: redRow.f } : {}) } } : {}), ...(template[4] === 1 ? { nearest: true } : {}), ...(logo && logoLayer !== null ? { logo: { layer: logoLayer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {}), ...(logoLayer !== null ? { letters: logoLayer } : {}), ...(logoLayer !== null && retailRealOn() ? { shopRoom: logoLayer + shopRoomBase() } : {}), ...(logoLayer !== null && retailRealOn() && realAccepted(template[0]) ? { goods: logoLayer + GOODS_BASE, faces: logoLayer + TYPE_BASE, ...(shopVarietyOn() ? { variety: logoLayer + VARIETY_BASE } : {}), ...(retailIndie2On() ? { goods2: logoLayer + goods2Base() } : {}) } : {}), ...(puiPaint && p.puiDark !== 1 && !retailChain ? { paint: puiPaint } : {}), ...(shopBoard && !retailChain ? { board: shopBoard } : {}), ...(bikeFromCode(p.bikeShop) ? { bike: bikeFromCode(p.bikeShop)! } : {}), ...(isBikeRoom(p.bikeRoom) ? { bikeRoom: p.bikeRoom } : {}), ...(retailChain?.awning ? { awning: retailChain.awning } : {}), ...(retailChain?.frame ? { frameHex: retailChain.frame } : {}), ...(typeof p.shopAwning === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopAwning) ? { awning: p.shopAwning } : {}), ...(retailBrandOn() && (chainKey ?? template[0]) in BRAND_STYLES ? { brand: chainKey ?? template[0] } : {}), ...(isSpan(p.shopSpan) ? { span: p.shopSpan } : {}),
       // Lane r25-h (spanDoors.ts; the decorator stamps these only with `?spanDoors` / `?spanEven` on).
       ...(isSpan(p.shopSpan) && Array.isArray(p.shopSpanDoor) && isSpan(p.shopSpanDoor.slice(0, 4)) ? { spanDoor: { at: p.shopSpanDoor.slice(0, 4) as [number, number, number, number], ...(typeof p.shopSpanDoor[4] === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanDoor[4]) ? { hex: p.shopSpanDoor[4] } : {}) } } : {}),
       // homeDoors.ts (the decorator stamps it only with `?homeDoors` on).
@@ -690,6 +692,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
+  if ((building.notHome || p.largeTier === 'school') && !building.shop && !building.shopfront) building.noRooms = true;
   building.extras = !building.bare && !p.kitWall && !p.largeTier && !p.underViaduct;
   // Occupied units under a rail viaduct (e.g. Haarlemmer Houttuinen "De Bogen"): flat-topped, no pitched roof or
   // parapet lip poking into the viaduct soffit, and a cohesive muted brick/infill tone.
@@ -840,8 +843,24 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.parapetM = undefined;
     building.setbackCrown = false;
   }
-  if (p.underViaduct) setInArch(building, id);
+  if (p.underViaduct) { setInArch(building, id); setUnderViaduct(building, id, roofBase + 3); }
   return building;
+}
+
+/** A unit under the viaduct without an arch of its own (viaductFronts.ts): bare pale walls, the photographed fronts on its open sides. */
+function setUnderViaduct(building: MeshBuilding, id: string, flatLayer: number): void {
+  const fronts = viaductFrontsOf(id);
+  if (!fronts) return;
+  const f = building.retailFront, name = f?.word, letters = retailLogoLayer(), word = f?.chain?.word ?? f?.word;
+  building.viaductFronts = {
+    fronts: fronts.map(q => ({ ...q, a: fromLocal(...q.a), b: fromLocal(...q.b) })),
+    ...(archRoomsOn() ? { tenant: { template: f?.template ?? 'famServices', ...(word ? { word } : {}) } } : {}),
+    ...(name && letters !== null ? { name, letters } : {}),
+  };
+  building.bare = true; building.plainWalls = false; building.wallHex = VIADUCT_FRONT_HEX.panel; building.plainLayer = flatLayer;
+  building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.layoutScale = undefined;
+  building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
+  building.extras = false;
 }
 
 /** A shop in a brick viaduct's arch (archUnits.ts): its box steps back behind the viaduct's face and the glazed bay is its front. */

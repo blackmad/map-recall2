@@ -7,7 +7,7 @@ import { GREEN_MODEL_IDS } from '../frontGreens/models.ts';
 import { TUFTS } from '../frontGreens/tuft.ts';
 import { PLANT_MODELS, POT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
-import { grow, GROWN, grownTree, KINDS } from './grownTrees.ts';
+import { grow, GROWN, grownTree, KINDS, LEAF_CELL, LEAF_SHEET, leafOf, withLeaf } from './grownTrees.ts';
 
 test('everything is on unless the address says otherwise; a touch device keeps its old trees, bushes and hedges', () => {
   const parts = ['trees', 'boxes', 'beds'] as const, on = (search: string, touch = false) => parts.filter(p => freePlantsOn(p, search, { matchMedia: () => ({ matches: touch }) })).join();
@@ -70,4 +70,11 @@ test('a grown crown fills no more pixels than our own model of its kind: its car
     const now = area(grow(`${kind}-0`)[lod], true), own = area(modelMesh(`tree-${kind}-0`, 'lush', lod) as any, false);
     assert.ok(now < most * own, `${kind} ${lod}: ${(now / own).toFixed(2)} of our own`);
   }
+});
+
+test('a species has its own leaf, or the nearest; it travels with the instance colour and leaves the colour as it was', () => {
+  for (const [species, leaf] of [['platanus hispanica', 'plane'], ["ulmus hollandica 'vegeta'", 'elm'], ['acer campestre', 'maple'], ['acer negundo', 'ash'], ['salix alba', 'willow'], ['alnus glutinosa', 'alder'], ['tilia europaea', 'lime'], ['', null]] as const) assert.equal(leafOf(species), leaf, species);
+  assert.ok(Object.keys(LEAF_CELL).length <= LEAF_SHEET[0] * LEAF_SHEET[1]);
+  assert.equal(withLeaf(0.3, ''), 0.3);
+  for (const species of ['fraxinus excelsior', 'tilia cordata']) { const r = Math.fround(withLeaf(0.3, species)); assert.equal(Math.floor(r / 2) - 1, LEAF_CELL[leafOf(species)!]); assert.ok(Math.abs(r % 2 - 0.3) < 1e-5); }
 });

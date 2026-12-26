@@ -28,8 +28,9 @@ export const RETAIL_VOID = {
   /** The stone lintel over each void: height and projection. */
   lintelBandM: 0.22,
   lintelDepthM: 0.06,
-  /** Brick piers beside each void (the shopfront's pier width), standing this far proud of the wall. */
-  pierM: 0.3,
+  /** Party jambs beside each void, standing this far proud of the wall. 0.3 m until 2026-12-25: street photos show the pui
+   *  running wall to wall (6 of 8 sampled narrow fronts; Haarlemmerdijk 31-33, Kinkerstraat 21), so a thin jamb. */
+  pierM: 0.12,
   pierDepthM: 0.08,
   /** Nominal trim of the void opening (no frame is drawn; the library's bounds checks read it). */
   trimM: 0.04,
