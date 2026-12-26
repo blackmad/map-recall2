@@ -38,3 +38,9 @@ export function fitRoom(spans: readonly DepthSpan[], r0: number, r1: number, max
   }
   return best;
 }
+
+/** The depths behind the glass from r0 to r1, read every STEP_M: what fitRoom fits a room into. */
+export function depthSpans(r0: number, r1: number, depthAt: (a0: number, a1: number) => number): DepthSpan[] {
+  const n = Math.ceil((r1 - r0) / STEP_M), w = (r1 - r0) / n;
+  return Array.from({ length: n }, (_, i): DepthSpan => { const a = r0 + i * w, b = a + w; return [a, b, depthAt(a, b)]; });
+}

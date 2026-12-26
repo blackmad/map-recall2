@@ -256,11 +256,11 @@ export type LoftedHull = {
  * `stern` is +1 when the stern is at +a. `waterline` is the hull's z at y = 0.
  */
 export function loftedHull(s: TriSink, f: BoatXY, plan: readonly Pt2[], stern: 1 | -1, L: number, W: number, waterline: number, deckZ: number,
-  colours: { hull: string; gunwale: string; deck: string; strake?: string }, stations: number): LoftedHull {
+  colours: { hull: string; gunwale: string; deck: string; strake?: string }, stations: number, sheer: { bowSheer?: number; sternSheer?: number } = {}): LoftedHull {
   // The kit's frame has the bow at -s; the boat frame's stern is at stern*a: rotate by 180 degrees when stern is -1.
   const toS = (p: readonly [number, number]): Pt2 => [stern * p[0], stern * p[1]];
   const ring = smoothHullOutline(plan.map(toS), stations);
-  const loft = hullLoft(L, W, { hullHeight: deckZ - waterline });
+  const loft = hullLoft(L, W, { hullHeight: deckZ - waterline, ...sheer });
   const P = (q: readonly number[]): V3 => f.at(stern * q[0], stern * q[2], waterline + q[1]);
   const vStops = [0, 0.45, 0.8, 0.88, 1];
   const rings = vStops.map(v => loft.ringAt(ring, v));

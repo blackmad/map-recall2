@@ -1,6 +1,6 @@
 // The shopfront browser's index (lane shopfront-browser-20261116): one entry per generic template and per chain with the
-// number of pands that draw it and an example pand for the "See it in the game" link. Pure; the thumbnails are drawn by
-// scripts/retail-ground/shopfront-gallery.ts through retailFrontTris, the game's own path.
+// number of pands that draw it and an example pand for the "See it in the game" link. Pure; written by
+// scripts/retail-ground/shopfront-gallery.ts, its pictures by shopfront-thumbs-3d.ts.
 
 /** shop-templates.json rows: [template index, lng, lat, word ('@<chain>' or a name), nearest flag]. */
 export type ShopTemplateRow = [number, number, number, string?, number?];
@@ -8,6 +8,8 @@ export type ShopTemplateExtract = { templates: string[]; buildings: Record<strin
 export type ShopfrontEntry = {
   id: string; kind: 'chain' | 'template'; name: string; template: string; pands: number;
   example: { pand: string; lng: number; lat: number } | null;
+  /** The name lettered on a generic front in the gallery. */
+  word?: string;
   /** The chain's measured brand style draws by default (ACCEPTED_BRANDS). */
   brandAccepted: boolean;
   /** Where the logo came from (Wikimedia Commons page or the chain's own site), when the chain has one. */
@@ -15,9 +17,6 @@ export type ShopfrontEntry = {
   /** False when the game draws no template for it yet (a chain type that has not won its blind): no thumbnail. */
   drawn?: boolean;
   thumb: string | null;
-  /** The same front as the page's 3D preview renders it (scripts/retail-ground/shopfront-thumbs-3d.ts), under `3d/`
-   * beside the flat thumb; null when there is no thumb. The flat thumb stays the preview's fascia-colour source. */
-  thumb3d: string | null;
 };
 export type ShopfrontIndexInput = {
   extract: ShopTemplateExtract;
@@ -27,6 +26,7 @@ export type ShopfrontIndexInput = {
   chainTypeTemplates: readonly string[];
   chains: Readonly<Record<string, { name: string; template: string }>>;
   names?: Readonly<Record<string, string>>;
+  words?: Readonly<Record<string, string | undefined>>;
   brandAccepted: (key: string) => boolean;
   logoSource: (key: string, kind: 'chain' | 'template') => string | undefined;
   thumbBase: string;
@@ -40,9 +40,6 @@ export const humanise = (key: string): string => {
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 export const thumbFile = (kind: 'chain' | 'template', id: string): string => `${kind === 'chain' ? 'chain' : 'generic'}-${id}.webp`;
-
-/** The 3D thumb's URL for a flat thumb URL: same file name under `3d/`. */
-export const thumb3dUrl = (thumb: string | null): string | null => (thumb ? thumb.replace(/([^/]+)$/, '3d/$1') : null);
 
 export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] {
   const { extract: x } = inp, c = inp.centre ?? { lng: 4.8952, lat: 52.3702 };
@@ -73,8 +70,9 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
   const entry = (kind: 'chain' | 'template', id: string, name: string, template: string, a: Acc | undefined, brandKey: string, logoKind: 'chain' | 'template'): ShopfrontEntry => ({
     id, kind, name, template, pands: a?.n ?? 0,
     example: a?.row ? { pand: a.pand, lng: a.row[1], lat: a.row[2] } : null,
+    ...(kind === 'template' && inp.words?.[id] ? { word: inp.words[id] } : {}),
     brandAccepted: inp.brandAccepted(brandKey), ...(inp.logoSource(id, logoKind) ? { logoSource: inp.logoSource(id, logoKind) } : {}),
-    thumb: `${inp.thumbBase}${thumbFile(kind, id)}`, thumb3d: thumb3dUrl(`${inp.thumbBase}${thumbFile(kind, id)}`),
+    thumb: `${inp.thumbBase}${thumbFile(kind, id)}`,
   });
   for (const t of inp.chainTemplates) out.push(entry('chain', t, inp.names?.[t] ?? humanise(t), t, acc.get(`template-chain:${t}`), t, 'template'));
   for (const [k, ch] of Object.entries(inp.chains)) out.push(entry('chain', k, ch.name, ch.template, acc.get(`chain:${k}`), k, 'chain'));

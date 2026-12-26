@@ -1,0 +1,314 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-dapperstraat-1985",
+ "pand": "0363100012139269",
+ "brief": "scripts/landmarks/modern-dapperstraat-1985-brief.md",
+ "signature": [
+  "hanging-rooms",
+  "round-balconies",
+  "side-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-68",
+   "bearing": 68,
+   "lengthM": 38.1,
+   "centre": [
+    4.92805,
+    52.3614825
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002776_pano_0000_000237",
+   "capturedAt": "2022-08-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "hanging-rooms",
+     "kind": "other",
+     "where": "white rooms that hang under the roof edge",
+     "approxSizeM": [
+      2.04,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "closed bodies"
+    },
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "small round balconies with bars",
+     "approxSizeM": [
+      0.9,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "balcony()"
+    },
+    {
+     "id": "side-bays",
+     "kind": "other",
+     "where": "white glazed bays on the side streets",
+     "approxSizeM": [
+      5.6,
+      8.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-248",
+   "bearing": 248,
+   "lengthM": 7.2,
+   "centre": [
+    4.927765,
+    52.361444
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_08-20-13_00827",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-248",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-339",
+   "bearing": 339,
+   "lengthM": 6.6,
+   "centre": [
+    4.927694,
+    52.361582
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_08-20-13_00822",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-339",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-160",
+   "bearing": 160,
+   "lengthM": 6.3,
+   "centre": [
+    4.927702,
+    52.361464
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_10-39-18_00130",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-160",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-159",
+   "bearing": 159,
+   "lengthM": 5.4,
+   "centre": [
+    4.927893,
+    52.361252
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_10-39-18_00130",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-159",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-248",
+   "bearing": 248,
+   "lengthM": 5.3,
+   "centre": [
+    4.9278145,
+    52.361396
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_10-39-18_00134",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-248",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-158",
+   "bearing": 158,
+   "lengthM": 4.8,
+   "centre": [
+    4.9280755,
+    52.361297
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_10-39-18_00126",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-158",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w08-338",
+   "bearing": 338,
+   "lengthM": 4.7,
+   "centre": [
+    4.927797,
+    52.361366
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_08-20-13_00823",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-338",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w09-159",
+   "bearing": 159,
+   "lengthM": 4.2,
+   "centre": [
+    4.9280055,
+    52.361287
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_10-39-18_00128",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-159",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w10-340",
+   "bearing": 340,
+   "lengthM": 4.1,
+   "centre": [
+    4.927822,
+    52.3616125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_08-20-13_00820",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-340",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002776_pano_0000_000237",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

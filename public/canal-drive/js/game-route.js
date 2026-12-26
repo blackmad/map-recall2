@@ -1437,7 +1437,10 @@ class GameRouteRuntime {
     }
     // `?ride=free` (the landing page's Free Ride link) starts Free Ride straight away.
     if (new URLSearchParams(window.location.search).get('ride') === 'free' && !window.location.hash.startsWith('#race=')) {
-      this._overlay.store.patchPrefs({ cityId: 'amsterdam', routePattern: 'free' }, this._overlayZoom());
+      // `&travel=` picks the mode, as for a shared route below; without one the saved choice stands.
+      const travel = { bike: 'car', car: 'car', boat: 'boat', transit: 'transit' }[new URLSearchParams(window.location.search).get('travel')];
+      this._overlay.store.patchPrefs({ cityId: 'amsterdam', routePattern: 'free', ...(travel ? { travelMode: travel } : {}) }, this._overlayZoom());
+      if (travel) this._applyPrefsToRuntime(this._prefs());
       this._startConfiguredRoute();
       return;
     }

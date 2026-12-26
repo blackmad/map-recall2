@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { cityLetters } from './cityLetters';
+import { CRUISE_DOCKS, dockModel } from './cruiseDocks';
+import { DOCK_FACES } from '../engine/dockSigns';
 import { BOAT, CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty } from './cruiseMooring';
 import { FISH_STALLS, signRect, stallModel } from './fishStalls';
 import { HARBOUR_CRANES, craneAt, craneModel } from './harbourCranes';
+import { LAWN_LIZARDS, LIZARDS, LIZARD_BED, RIM_INSIDE, RIM_LIZARDS, RIM_OUTSIDE, lizardBed, lizardGarden, lizardModel } from './lizards';
 import { SLOOP, SLOOP_SPOTS, sloopFleet } from './rentalSloops';
 import { PLAY_PLACES } from '../playPlaces';
 import { IconSoup, yawOf, type IconArrays } from './soup';
@@ -76,6 +79,28 @@ test('a cruise mooring: the boat floats clear of the jetty, the jetty clear of t
   const [front, back, poster] = cruiseBooth().lettering; assert.ok(normal(front.corners).x < 0 && normal(back.corners).x > 0 && normal(poster.corners).x < 0);
 });
 
+test('the cruise landings: boats lie clear of each other, every sign has its lettering, each stays light', () => {
+  // Every boat in metres east and north of the Dam, so neighbours of another company count too.
+  const boats = CRUISE_DOCKS.flatMap(d => d.boats.map((b, i) => {
+    const e = (d.at[0] - 4.893) * 111320 * Math.cos(d.at[1] * Math.PI / 180), n = (d.at[1] - 52.373) * 111250, l = Math.hypot(b.bow[0] - b.stern[0], b.bow[1] - b.stern[1]);
+    return { id: `${d.id} ${i}`, l, w: b.width ?? 4, x: e + (b.bow[0] + b.stern[0]) / 2, y: n + (b.bow[1] + b.stern[1]) / 2, u: [(b.bow[0] - b.stern[0]) / l, (b.bow[1] - b.stern[1]) / l] };
+  }));
+  boats.forEach((a, i) => boats.slice(i + 1).forEach(b => {
+    // Apart along some side of either boat (bows are pointed: their last tenth may pass).
+    const clear = [a, b].some(o => [o.u, [-o.u[1], o.u[0]]].some(ax => {
+      const reach = (p: typeof a): number => Math.abs(p.u[0] * ax[0] + p.u[1] * ax[1]) * p.l * 0.45 + Math.abs(p.u[1] * ax[0] - p.u[0] * ax[1]) * p.w / 2;
+      return Math.abs((b.x - a.x) * ax[0] + (b.y - a.y) * ax[1]) > reach(a) + reach(b) - 0.25;
+    }));
+    assert.ok(clear, `${a.id} lies in ${b.id}`);
+  }));
+  for (const b of boats) assert.ok(b.l > 9 && b.l < 24, `${b.id} ${b.l}`);
+  for (const d of CRUISE_DOCKS) {
+    const m = dockModel(d), { lo, hi } = size(m.solid); assert.ok(m.solid.triangles < 8500, `${d.id} ${m.solid.triangles}`); assert.ok(lo[2] >= -0.61 && hi[2] < 11, `${d.id} ${lo[2]} ${hi[2]}`);
+    assert.ok(m.signs.length); for (const f of m.signs) assert.ok(DOCK_FACES[d.operator][f.face], `${d.id} ${f.face}`);
+    for (const p of d.pands) assert.match(p, /^NL\.IMBAG\.Pand\.\d{16}$/);
+  }
+});
+
 test('rental sloops: no two lie in each other, all float, a fleet stays light', () => {
   for (const s of SLOOP_SPOTS) {
     const hulls = s.boats.map(([e, n, own]) => { const a = (own ?? s.bearing) * Math.PI / 180; return { e, n, u: [Math.sin(a), Math.cos(a)] }; });
@@ -92,6 +117,21 @@ test('the city letters: as wide as on the aerial, taller than a rider, light', (
   assert.ok(hi[0] - lo[0] > 29 && hi[0] - lo[0] < 34, `${hi[0] - lo[0]}`); assert.ok(lo[2] >= -0.31 && hi[2] > 2.2 && hi[2] < 3); assert.ok(a.triangles < 4000, `${a.triangles}`);
 });
 
+test('the lizards of the Leidseplein: feet on the bed, life-size, inside its outline, rounded and light', () => {
+  assert.equal(LIZARDS.length, 35);
+  for (const z of LIZARDS) {
+    const m = lizardModel(z).done(), { lo, hi } = size(m), id = `${z.kind} at ${z.at}`;
+    assert.ok(lo[2] > -0.02 && lo[2] < 0.02, `${id} stands at ${lo[2]}`); assert.ok(hi[2] > 0.12 && hi[2] < 0.5, `${id} is ${hi[2]} high`);
+    assert.ok(hi[0] - lo[0] > 0.7 && hi[0] - lo[0] < 1.6, `${id} is ${hi[0] - lo[0]} long`); assert.ok(m.triangles < 1500);
+  }
+  const within = ([x, y]: readonly [number, number], shape: readonly (readonly [number, number])[]): boolean => shape.reduce((odd, a, i) => { const b = shape[(i + 1) % shape.length]; return (a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0] ? !odd : odd; }, false);
+  for (const z of RIM_LIZARDS) assert.ok(within(z.at, RIM_OUTSIDE) && !within(z.at, RIM_INSIDE), `on the granite: ${z.at}`);
+  for (const z of LAWN_LIZARDS) assert.ok(within(z.at, [...RIM_INSIDE, [8, -4.2], [5.5, -6.8], [3, -8.7], [0, -10]]), `on the lawn: ${z.at}`);
+  const bed = size(lizardBed().done()); assert.ok(bed.hi[2] > LIZARD_BED.rim && bed.hi[2] < 1.1); assert.ok(bed.hi[0] - bed.lo[0] < 21);
+  const all = lizardGarden(); assert.ok(all.triangles < 56000, `${all.triangles}`); assert.equal(all.normals!.length, all.positions.length);
+  for (let i = 0; i < all.normals!.length; i += 3) assert.ok(Math.abs(Math.hypot(...all.normals!.subarray(i, i + 3)) - 1) < 1e-3);
+});
+
 test('the layer builds what is near one a frame, turns it to its bearing, stands it on known ground and drops it when far', async () => {
   const g = globalThis as any;
   g.window ??= g; g.window.CanalRecallThree = { THREE }; g.location ??= { href: 'http://localhost/canal-drive/', search: '' };
@@ -100,8 +140,8 @@ test('the layer builds what is near one a frame, turns it to its bearing, stands
   let rider: [number, number] = HARBOUR_CRANES[0].at;
   const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => rider });
   layer.load('/data/extracts/amsterdam');
-  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + SLOOP_SPOTS.length + 1 + PLAY_PLACES.reduce((n, p) => n + p.parts.length, 0));
-  assert.equal(layer.hiddenPands().length, 3 + PLAY_PLACES.flatMap(p => p.pands).length);
+  assert.equal(layer.debug.icons, HARBOUR_CRANES.length + FISH_STALLS.length + CRUISE_MOORINGS.length * 3 + CRUISE_DOCKS.length + SLOOP_SPOTS.length + 2 + PLAY_PLACES.reduce((n, p) => n + p.parts.length, 0));
+  assert.equal(layer.hiddenPands().length, 3 + PLAY_PLACES.flatMap(p => p.pands).length + CRUISE_DOCKS.flatMap(d => d.pands).length);
   assert.equal(layer.update(0), 1);
   for (let i = 0; i < 40; i++) layer.update(i);
   const crane = layer.icons[0].built.group;

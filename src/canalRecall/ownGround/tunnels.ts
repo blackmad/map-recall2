@@ -82,7 +82,7 @@ export const SLOT_MAX_M = 150;
 /** A slot opens where the relief over the run rises at least this far above the line between its portal levels, metres. */
 export const SLOT_MIN_EXCESS_M = 1;
 /** A slot runs on this far past each portal (the DTM's smear of the embankment face lies over the road there), metres. */
-export const SLOT_EXT_M = 6;
+export const SLOT_EXT_M = 6, FOOT_EXT_MAX_M = 16, FOOT_EXT_MIN_M = 1;
 /** A slot's walls stand this far outside the way's drawn half-width (metres), at least SLOT_MIN_HALF_M from the centre. */
 export const SLOT_MARGIN_M = 0.5;
 export const SLOT_MIN_HALF_M = 1.6;
@@ -191,7 +191,7 @@ export interface CutPortal {
 }
 
 /** Planner options. `portalEnds` (#269, default off here; the stores turn it on, `?portalEnds=0` off): a mouth's top is the street's plateau within COVER_LID_MAX_M and its lid runs on to it. */
-export interface PlanOptions { /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
+export interface PlanOptions { /** The roads on bridges around, asked for only by a passage with a foot side (slotCut). */ over?: () => readonly BridgeRoad[]; /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
 
 /**
  * Portal sanity (lane G1 of the Ground v2 plan, issue #376). G0's audit found closed mouths with no tunnel way within
@@ -245,8 +245,27 @@ export interface Cut {
    * heading along the passage (surface.ts passageFloor); everything draped on the land lies on the top.
    */
   cover?: CutCover;
+  /** The raised foot side of a cycle passage (footBeside): the side it lies on and how far off the line it starts, metres. */
+  foot?: { side: 1 | -1; from: number; /** The run past each mouth, metres. */ ext: [number, number] };
   bbox: [number, number, number, number];
 }
+/** The foot side's pavement over the passage's floor, its kerb's width, metres. */
+export const FOOT_SIDE_M = 0.13, FOOT_KERB_M = 0.2;
+/** Under a yard of tracks (at least UNDER_TRACKS of them over it) a slot's walls reach the decks, this high over its floor: the height grid has the street's level there. */
+export const UNDER_TRACKS = 3, UNDER_TRACKS_WALL_M = 3.4;
+/** Passages whose foot side has a wall of pale tiles: the Cuyperspassage (Irma Boom's tile tableau along the footway). */
+const TILED = new Set([313016874]), TILE: RGB = [0.74, 0.78, 0.82];
+export function wallsToDecks(c: Cut, tracks: readonly (readonly Vec2[])[]): Cut {
+  if (c.kind !== 'slot' || c.cover) return c;
+  const n = c.x.length, over = tracks.filter(t => t.some((p, i) => i > 0 && c.x.some((_, k) => k > 0 && segmentsMeet(t[i - 1], p, [c.x[k - 1], c.y[k - 1]], [c.x[k], c.y[k]])))).length;
+  if (over < UNDER_TRACKS) return c;
+  const L = c.s[n - 1], ext = c.foot?.ext ?? [SLOT_EXT_M, SLOT_EXT_M], rim = (r: readonly number[]) => r.map((z, i) => (c.s[i] >= ext[0] && c.s[i] <= L - ext[1] ? Math.max(z, c.floor[i] + UNDER_TRACKS_WALL_M - PARAPET_M) : z));
+  return { ...c, rimL: rim(c.rimL), rimR: rim(c.rimR) };
+}
+const segmentsMeet = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => {
+  const o = (p: Vec2, q: Vec2, r: Vec2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return o(a, b, c) > 0 !== o(a, b, d) > 0 && o(c, d, a) > 0 !== o(c, d, b) > 0;
+};
 
 export interface CutCover { from: number; to: number; top: number; clear: number }
 
@@ -352,6 +371,12 @@ export function scanSide(g: (t: number) => number, floor: number, half: number, 
  */
 function rescanSide(g: (t: number) => number, floor: number, half: number, shared: ((t: number) => boolean) | null, minRise: number, wallReach: number, spanScale: number): SideScan | null {
   return scanSide(g, floor, half, shared, minRise, wallReach, false, spanScale);
+}
+
+/** A road on a bridge (its centre line and drawn half-width): never a cut's own road (cutWays leaves it out). */
+export interface BridgeRoad { points: Vec2[]; half: number }
+export function bridgeRoads(ways: readonly OsmWay[], project: (p: [number, number]) => Vec2): BridgeRoad[] {
+  return ways.filter(w => w.g.length > 1 && roadLike(w.tags) && isBridgeTags(w.tags)).map(w => ({ points: w.g.map(project), half: drawnHalfWidth(w.tags) }));
 }
 
 export interface CutWay { id: number; tags: Record<string, string>; points: Vec2[]; half: number; tunnel: boolean }
@@ -670,39 +695,66 @@ const lengthOf = (pts: readonly Vec2[]) => pts.reduce((a, p, i) => (i ? a + Math
  * A slot through a rideable tunnel run (both ends portals, at most SLOT_MAX_M): the floor is the line between the
  * relief just outside its two portals, and it opens where the relief over the run rises SLOT_MIN_EXCESS_M over it.
  */
-export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean }): Cut | null {
+export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean; /** The roads on bridges around: no foot side's bore runs on under one. */ over?: () => readonly BridgeRoad[] }): Cut | null {
   if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id))) return null;
   const L = lengthOf(run.points);
   if (L > SLOT_MAX_M || L < 4) return null;
+  // A foot side widens the slot on its own side only.
+  const foot = (sanity?.cover ?? []).filter(o => !rideableTags(o.ways[0].tags)), cover = (sanity?.cover ?? []).filter(o => rideableTags(o.ways[0].tags));
   // The run on SLOT_EXT_M past each portal: the DTM smears the embankment's face over the road outside it.
   const p0 = run.points[0], p1 = run.points[1], q0 = run.points[run.points.length - 1], q1 = run.points[run.points.length - 2];
   const l0 = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]) || 1, l1 = Math.hypot(q0[0] - q1[0], q0[1] - q1[1]) || 1;
-  const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * SLOT_EXT_M, p0[1] + (p0[1] - p1[1]) / l0 * SLOT_EXT_M], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * SLOT_EXT_M, q0[1] + (q0[1] - q1[1]) / l1 * SLOT_EXT_M];
+  // With a foot side the bore is as wide as the bank's smear is long: it runs on to where the street is level (FOOT_EXT_MAX_M at
+  // most) and eases to it, or the paving and the land it cuts stood up in shards at its ends.
+  // It stops short of a bridge's road past the mouth: the De Ruijterkade busway crosses there, and the bore's end put a wall
+  // over its lanes and took the paving from under them (way 326971930, 52.38015, 4.89912).
+  const wide = foot.length ? Math.max(...foot.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) + SLOT_MARGIN_M : 0;
+  const over = foot.length ? (sanity?.over?.() ?? []).filter(b => b.points.some((q, i) => i > 0 && polylineDistance([b.points[i - 1], q], (p0[0] + q0[0]) / 2, (p0[1] + q0[1]) / 2) < L)) : [];
+  const clearOf = (p: Vec2, dx: number, dy: number): number => {
+    for (let m = 1; m <= FOOT_EXT_MAX_M; m++) for (let o = -wide; o <= wide; o += 1) {
+      const x = p[0] + dx * m - dy * o, y = p[1] + dy * m + dx * o;
+      if (over.some(b => polylineDistance(b.points, x, y) < b.half)) return Math.max(FOOT_EXT_MIN_M, m - 1);
+    }
+    return FOOT_EXT_MAX_M;
+  };
+  const runOn = (p: Vec2, dx: number, dy: number): number => {
+    const z = (m: number) => ground(p[0] + dx * m, p[1] + dy * m), most = clearOf(p, dx, dy);
+    if (most <= SLOT_EXT_M) return most;
+    for (let m = SLOT_EXT_M; m < most; m += 2) if (Math.max(z(m - 2), z(m), z(m + 2), z(m + 4)) - Math.min(z(m - 2), z(m), z(m + 2), z(m + 4)) < 0.12) return m;
+    return most;
+  };
+  const xa = foot.length ? runOn(p0, (p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0) : SLOT_EXT_M, xb = foot.length ? runOn(q0, (q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1) : SLOT_EXT_M;
+  const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * xa, p0[1] + (p0[1] - p1[1]) / l0 * xa], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * xb, q0[1] + (q0[1] - q1[1]) / l1 * xb];
   const st = stationsAlong([a, ...run.points, b], STATION_M), n = st.p.length, Lx = st.s[n - 1];
   // Portal levels: the lowest relief at the portal and 3, 6, 9 m outside it, along the run's axis.
   const level = (p: Vec2, d: Vec2) => { const z = [0, 3, 6, 9].map(m => ground(p[0] + d[0] * m, p[1] + d[1] * m)); return sanity?.median ? lowerMedian(z) : Math.min(...z); };
   const za = level(p0, [(p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0]), zb = level(q0, [(q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1]);
-  const floor = st.s.map(s => za + (zb - za) * Math.max(0, Math.min(1, (s - SLOT_EXT_M) / (L || 1))));
+  const e0 = foot.length ? ground(a[0], a[1]) : za, e1 = foot.length ? ground(b[0], b[1]) : zb;
+  const floor = st.s.map(s => s < xa ? za + (e0 - za) * (xa - s) / xa : s > xa + L ? zb + (e1 - zb) * Math.min(1, (s - xa - L) / xb) : za + (zb - za) * Math.max(0, Math.min(1, (s - xa) / (L || 1))));
   void Lx;
   const excess = Math.max(...st.p.map((p, i) => ground(p[0], p[1]) - floor[i]));
   if (excess < SLOT_MIN_EXCESS_M) return null;
   // Portal sanity: the parallel runs merged into this slot lie inside it (their farthest point off the axis plus their half).
-  const coverHalf = sanity?.cover.length ? Math.max(...sanity.cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
+  const coverHalf = cover.length ? Math.max(...cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
   const half = Math.max(SLOT_MIN_HALF_M, Math.max(...run.ways.map(w => w.half)) + SLOT_MARGIN_M, coverHalf + SLOT_MARGIN_M);
+  const reach = { 1: half, [-1]: half } as Record<number, number>;
+  let footSide: { side: 1 | -1; from: number } | undefined;
+  for (const o of foot) { const w = Math.max(...o.ways.map(q => q.half)); for (const q of o.points) { let k = 0; for (let i = 1; i < n; i++) if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) < Math.hypot(st.p[k][0] - q[0], st.p[k][1] - q[1])) k = i; const off = (q[0] - st.p[k][0]) * -st.t[k][1] + (q[1] - st.p[k][1]) * st.t[k][0], sg = off > 0 ? 1 : -1; reach[sg] = Math.max(reach[sg], Math.min(PASSAGE_MAX_HALF_M, Math.abs(off) + w + SLOT_MARGIN_M)); const from = Math.max(Math.abs(off) - w, Math.max(...run.ways.map(r => r.half))); if (!footSide || from > footSide.from) footSide = { side: sg, from }; } }
   const sides: [SideScan | null, SideScan | null][] = st.p.map((p, i) => {
     const nx = -st.t[i][1], ny = st.t[i][0];
     const side = (sg: number): SideScan => {
-      const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (half + d), p[1] + ny * sg * (half + d))));
-      return { reach: half, wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
+      const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (reach[sg] + d), p[1] + ny * sg * (reach[sg] + d))));
+      return { reach: reach[sg], wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
     };
     return [side(1), side(-1)];
   });
   const cut = buildCut(`slot:${run.ways.map(w => w.id).join('+')}`, 'slot', false, st.p, st.s, floor, sides, half);
   // A slot's floor is the line, unsmoothed; its reach the fixed half.
-  cut.floor = floor; cut.left = cut.left.map(() => half); cut.right = cut.right.map(() => half);
+  cut.floor = floor; cut.left = cut.left.map(() => reach[1]); cut.right = cut.right.map(() => reach[-1]);
+  if (footSide && reach[footSide.side] - footSide.from > 1) cut.foot = { ...footSide, ext: [xa, xb] };
   // Its portals: where the embankment over the tunnel's end stands a real headwall above the floor, a lintel spans
   // the slot there (open: no dark mouth, the passage stays in view).
-  for (const [sAt, sg] of [[SLOT_EXT_M, 1], [SLOT_EXT_M + L, -1]] as const) {
+  for (const [sAt, sg] of [[xa, 1], [xa + L, -1]] as const) {
     let at = 0;
     for (let i = 0; i < n; i++) if (Math.abs(st.s[i] - sAt) < Math.abs(st.s[at] - sAt)) at = i;
     const d: Vec2 = [st.t[at][0] * sg, st.t[at][1] * sg];
@@ -716,20 +768,28 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
 const lowerMedian = (v: number[]): number => { const s = v.filter(x => x === x).sort((a, b) => a - b); return s.length ? s[(s.length - 1) >> 1] : NaN; };
 
 type Run = ReturnType<typeof tunnelRuns>[number];
+/** A foot tunnel on the same level as the cycle passage beside it: its pavement (`footway=sidewalk`) or of its name. Not a road's: the Overschiestraat's slot holds its footway already, and a foot side laid paving over the road. */
+const footBeside = (ride: Run, foot: Run): boolean => {
+  const a = ride.ways[0].tags, b = foot.ways[0].tags;
+  return a.highway === 'cycleway' && !rideableTags(b) && (b.highway === 'footway' || b.highway === 'pedestrian' || b.highway === 'path') && (a.layer ?? '0') === (b.layer ?? '0')
+    && (b.footway === 'sidewalk' || (!!a.name && a.name === b.name));
+};
 /**
  * Portal sanity: tunnel runs side by side (Overschiestraat's road, cycleway and footway, 6 m apart) grouped: a run joins
  * the widest run's group when every one of its points lies within PORTAL_SANITY.slotParallelM of that run and its
- * length agrees within half. Each group draws one slot.
+ * length agrees within half. Each group draws one slot. The foot side of a cycle passage joins it too (`footBeside`), as
+ * the Cuyperspassage's: without a bore of its own the bank stood 4 m high right beside the cycle path (David 2026-12-22,
+ * "a lot of walls when you go through the tunnel"), and the question street's band lay on top of it.
  */
 export function parallelRuns(runs: readonly Run[]): { run: Run; others: Run[] }[] {
-  const order = runs.map((r, i) => ({ r, i, half: Math.max(...r.ways.map(w => w.half)), len: lengthOf(r.points) })).sort((a, b) => b.half - a.half || b.len - a.len || a.i - b.i);
+  const order = runs.map((r, i) => ({ r, i, half: Math.max(...r.ways.map(w => w.half)), len: lengthOf(r.points) })).sort((a, b) => Number(rideableTags(b.r.ways[0].tags)) - Number(rideableTags(a.r.ways[0].tags)) || b.half - a.half || b.len - a.len || a.i - b.i);
   const taken = new Set<number>(), out: { run: Run; others: Run[] }[] = [];
   for (const a of order) {
     if (taken.has(a.i)) continue;
     taken.add(a.i);
     const others: Run[] = [];
     for (const b of order) {
-      if (taken.has(b.i) || !a.len || Math.abs(b.len - a.len) > a.len / 2 || rideableTags(a.r.ways[0].tags) !== rideableTags(b.r.ways[0].tags)) continue;
+      if (taken.has(b.i) || !a.len || Math.abs(b.len - a.len) > a.len / 2 || (rideableTags(a.r.ways[0].tags) !== rideableTags(b.r.ways[0].tags) && !footBeside(a.r, b.r))) continue;
       if (b.r.points.every(q => polylineDistance(a.r.points, q[0], q[1]) <= PORTAL_SANITY.slotParallelM)) { taken.add(b.i); others.push(b.r); }
     }
     out.push({ run: a.r, others });
@@ -957,7 +1017,7 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
   const runs = tunnelRuns(ways), groups = opts?.portalSanity ? parallelRuns(runs) : runs.map(r => ({ run: r, others: [] as typeof runs }));
   for (const { run, others } of groups) {
     if ([run, ...others].some(r => r.ways.some(w => skip.has(-w.id))) || ![run, ...others].some(r => r.points.some(within))) continue;
-    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true } : undefined);
+    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true, ...(opts.over ? { over: opts.over } : {}) } : undefined);
     for (const r of [run, ...others]) for (const w of r.ways) skip.add(-w.id);
     if (slot) cuts.push(slot);
     yield;
@@ -1327,7 +1387,7 @@ export function cutMedianQuads(c: Cut, owns: (x: number, y: number) => boolean):
   return out;
 }
 
-export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; walled: number; portals: number }
+export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; /** The foot side's pavement (Cut.foot). */ foot: MeshArrays; walled: number; portals: number }
 
 /**
  * A cut's geometry for one cell (`owns(x, y)`: the segment midpoints it draws): per walled side a concrete face from
@@ -1338,7 +1398,7 @@ export interface CutMeshes { walls: MeshArrays; floor: MeshArrays; walled: numbe
  * vertex-coloured (deckBody), the floor plain (asphalt).
  */
 export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutMeshes {
-  const walls = emptyMesh(true), floor = emptyMesh();
+  const walls = emptyMesh(true), floor = emptyMesh(), foot = emptyMesh();
   const C = TUNNEL_COLOURS, n = c.x.length, parapet = PARAPET_M;
   let walled = 0;
   const edge = (i: number, sg: 1 | -1, extra = 0): Vec2 => { const [nx, ny] = normalAt(c, i), r = (sg > 0 ? c.left[i] : c.right[i]) + extra; return [c.x[i] + nx * sg * r, c.y[i] + ny * sg * r]; };
@@ -1347,11 +1407,26 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const mx = (c.x[i] + c.x[i + 1]) / 2, my = (c.y[i] + c.y[i + 1]) / 2;
     if (!owns(mx, my)) continue;
     // Floor: edge to edge at the floor (the bands' own lifts sit above it).
-    const fl = [edge(i, 1), edge(i + 1, 1), edge(i + 1, -1), edge(i, -1)];
+    // On the foot side it stops at the kerb: that pavement is its own floor.
+    const raised = !!c.foot && c.s[i] >= c.foot.ext[0] - 0.1 && c.s[i + 1] <= c.s[n - 1] - c.foot.ext[1] + 0.1, stop = (j: number, sg: 1 | -1) => (c.foot?.side === sg ? edge(j, sg, c.foot.from + FOOT_KERB_M / 2 - (sg > 0 ? c.left : c.right)[j]) : edge(j, sg));
+    const fl = [stop(i, 1), stop(i + 1, 1), stop(i + 1, -1), stop(i, -1)];
     const zf = [c.floor[i], c.floor[i + 1], c.floor[i + 1], c.floor[i]].map(z => z + FLOOR_LIFT_M);
     const k = fl.map((p, q) => vertex(floor, p[0], p[1], zf[q]));
     // Up-facing: left edge (a, b) then right edge (b', a'): a, b, b', a' runs clockwise from above when the left normal is left.
     floor.indices.push(k[0], k[2], k[1], k[0], k[3], k[2]);
+    // Past the mouths the pavement lies level with the ride: its floor is paving too.
+    if (c.foot && !raised) {
+      const sg = c.foot.side, q = [stop(i, sg), stop(i + 1, sg), edge(i + 1, sg), edge(i, sg)].map((e, j) => vertex(foot, e[0], e[1], zf[j] - FLOOR_LIFT_M - 0.02)); // under the street's own layers
+      if (sg > 0) foot.indices.push(q[0], q[1], q[2], q[0], q[2], q[3]); else foot.indices.push(q[0], q[2], q[1], q[0], q[3], q[2]);
+    }
+    if (raised && c.foot) {
+      const sg = c.foot.side, reach = sg > 0 ? c.left : c.right, at = (j: number, o: number) => edge(j, sg, o - reach[j]), f0 = c.foot.from, f1 = f0 + FOOT_KERB_M;
+      const za = c.floor[i] + FOOT_SIDE_M, zb = c.floor[i + 1] + FOOT_SIDE_M, a0 = at(i, f0), b0 = at(i + 1, f0), a1 = at(i, f1), b1 = at(i + 1, f1), a2 = edge(i, sg), b2 = edge(i + 1, sg), nm = normalAt(c, i);
+      quad(walls, [[a0[0], a0[1], c.floor[i]], [b0[0], b0[1], c.floor[i + 1]], [b0[0], b0[1], zb], [a0[0], a0[1], za]], [-nm[0] * sg, -nm[1] * sg, 0], C.parapet);
+      quad(walls, [[a0[0], a0[1], za], [b0[0], b0[1], zb], [b1[0], b1[1], zb], [a1[0], a1[1], za]], [0, 0, 1], C.parapet);
+      const v = [[a1, za], [b1, zb], [b2, zb], [a2, za]].map(([p, z]) => vertex(foot, (p as Vec2)[0], (p as Vec2)[1], z as number));
+      if (sg > 0) foot.indices.push(v[0], v[1], v[2], v[0], v[2], v[3]); else foot.indices.push(v[0], v[2], v[1], v[0], v[3], v[2]);
+    }
     // Under a cover (Cut.cover): the side walls up to the roof and the roof's soffit, edge to edge; the land is the top.
     if (c.cover && i >= c.cover.from && i + 1 <= c.cover.to) {
       const cl = c.cover.clear, ra = c.floor[i] + cl, rb = c.floor[i + 1] + cl;
@@ -1373,11 +1448,13 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       if (!w[i] || !w[i + 1]) continue;
       if (rim[i] - c.floor[i] < 0.15 && rim[i + 1] - c.floor[i + 1] < 0.15) continue;
       const a = edge(i, sg), b = edge(i + 1, sg), into: [number, number, number] = [-(normalAt(c, i)[0]) * sg, -(normalAt(c, i)[1]) * sg, 0];
-      const ta = rim[i] + parapet, tb = rim[i + 1] + parapet, la = ta - COPING_LIP_M, lb = tb - COPING_LIP_M;
+      // A passage with a foot side: its parapets rise with the wall under them, from nothing at the level street.
+      const over = (j: number) => (c.foot ? parapet * Math.max(0, Math.min(1, (rim[j] - c.floor[j] - 0.15) / 0.85)) : parapet);
+      const ta = rim[i] + over(i), tb = rim[i + 1] + over(i + 1), la = ta - COPING_LIP_M, lb = tb - COPING_LIP_M;
       const fa = c.floor[i] - 0.3, fb = c.floor[i + 1] - 0.3;
       // Face: from under the floor up to the coping's lip, stained at the foot.
       quad(walls, [[a[0], a[1], fa], [b[0], b[1], fb], [b[0], b[1], lb], [a[0], a[1], la]], into,
-        [wallTint(fa, c.floor[i], ta), wallTint(fb, c.floor[i + 1], tb), wallTint(lb, c.floor[i + 1], tb), wallTint(la, c.floor[i], ta)]);
+        c.foot?.side === sg && TILED.has(c.way) ? TILE : [wallTint(fa, c.floor[i], ta), wallTint(fb, c.floor[i + 1], tb), wallTint(lb, c.floor[i + 1], tb), wallTint(la, c.floor[i], ta)]);
       // The coping: a pale lip over the trench, its top across the parapet, and the parapet's land face.
       const ao = edge(i, sg, -COPING_OVER_M), bo = edge(i + 1, sg, -COPING_OVER_M);
       quad(walls, [[ao[0], ao[1], la], [bo[0], bo[1], lb], [bo[0], bo[1], tb], [ao[0], ao[1], ta]], into, C.coping);
@@ -1387,8 +1464,11 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       quad(walls, [[am[0], am[1], ta], [bm[0], bm[1], tb], [b2[0], b2[1], tb], [a2[0], a2[1], ta]], [0, 0, 1], C.cap);
       quad(walls, [[a2[0], a2[1], ta], [b2[0], b2[1], tb], [b2[0], b2[1], rim[i + 1] - 0.4], [a2[0], a2[1], rim[i] - 0.4]], [-into[0], -into[1], 0], C.parapet);
       // The shade band: on the floor along the foot, over the carriageway's bands, as wide as a share of the depth.
-      const wa = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i] - c.floor[i]))), wb = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * (rim[i + 1] - c.floor[i + 1])));
-      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), za = c.floor[i] + SHADE_LIFT_M, zb = c.floor[i + 1] + SHADE_LIFT_M;
+      // A passage with a foot side is lit: its pavement gets none (on pale paving the band read as a hole along the wall), the ride a narrow one.
+      if (c.foot?.side === sg) { walled++; continue; }
+      const most = c.foot ? SHADE_MIN_M : SHADE_MAX_M;
+      const wa = Math.max(SHADE_MIN_M, Math.min(most, SHADE_PER_M * (rim[i] - c.floor[i]))), wb = Math.max(SHADE_MIN_M, Math.min(most, SHADE_PER_M * (rim[i + 1] - c.floor[i + 1])));
+      const ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wb), up = SHADE_LIFT_M, za = c.floor[i] + up, zb = c.floor[i + 1] + up;
       quad(walls, [[ag[0], ag[1], za], [bg[0], bg[1], zb], [b[0], b[1], zb], [a[0], a[1], za]], [0, 0, 1], [C.shadeEdge, C.shadeEdge, C.shadeFoot, C.shadeFoot]);
       walled++;
     }
@@ -1432,13 +1512,13 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     if (p.open) quad(walls, [[l[0], l[1], f + clear], [r[0], r[1], f + clear], [rb[0], rb[1], f + clear], [lb[0], lb[1], f + clear]], [0, 0, -1], C.headwall);
     portals++;
   }
-  return { walls, floor, walled, portals };
+  return { walls, floor, foot, walled, portals };
 }
 
 // ------------------------------------------------------------------ portal clip (engine round 5, R5-C2, issue #263)
 
 /** A ground triangle spanning a wall line by more than this (metres of height) is clipped there. */
-export const PORTAL_CLIP_SPAN_M = 0.3;
+export const PORTAL_CLIP_SPAN_M = 0.3, FOOT_CLIP_SPAN_M = 0.12;
 /** A vertex this far (metres) inside or outside a strip's edge counts as on that side; nearer is on the line. */
 const PORTAL_CLIP_EPS_M = 0.05;
 /** Lift kept over the side's level by a clipped piece, clamped (metres). */
@@ -1532,6 +1612,8 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
   if (!cuts.length || !m.indices.length) return m;
   // The ring's own box (a cut's bbox may be its centreline's: the strip reaches past it).
   const rings = cuts.flatMap(cutOpenRings).map(r => { return { ring: [r.map(q => [q[0], q[1]] as [number, number])] as Polygon, bbox: [Math.min(...r.map(q => q[0])), Math.min(...r.map(q => q[1])), Math.max(...r.map(q => q[0])), Math.max(...r.map(q => q[1]))] }; });
+  // A foot side's bore is as wide as the street: its shallow ends (an ankle's depth) are cut at the wall too.
+  const footCuts = cuts.filter(c => c.foot), nearFoot = (b: readonly number[]) => footCuts.some(c => b[0] <= c.bbox[2] && b[2] >= c.bbox[0] && b[1] <= c.bbox[3] && b[3] >= c.bbox[1]);
   const p = m.positions, keep: number[] = [], added: number[] = [];
   let out: MeshArrays | null = null;
   const st = stats ?? { split: 0, pieces: 0, dropped: 0, failed: 0 };
@@ -1546,7 +1628,7 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
     if (area2 < 1e-4) { keep.push(...v); continue; }
     const tb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     const local = rings.filter(r => !(r.bbox[2] < tb[0] || r.bbox[0] > tb[2] || r.bbox[3] < tb[1] || r.bbox[1] > tb[3])).map(r => r.ring);
-    if (!local.length || (keepInside && span <= PORTAL_CLIP_SPAN_M)) { keep.push(...v); continue; }
+    if (!local.length || (keepInside && span <= (footCuts.length && nearFoot(tb) ? FOOT_CLIP_SPAN_M : PORTAL_CLIP_SPAN_M))) { keep.push(...v); continue; }
     const side = v.map((_, j) => cutMargin(cuts, xs[j], ys[j], opts));
     const ins = side.filter(s => s.margin > PORTAL_CLIP_EPS_M).length, outs = side.filter(s => s.margin < -PORTAL_CLIP_EPS_M).length;
     // A !keepInside layer (land, park fills: masked out inside open tunnel slots anyway) whose triangle lies entirely
@@ -1557,6 +1639,19 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
     // headwall closes it), however near an open side its inside vertices are.
     const lid = ends ? v.map((_, j) => (side[j].margin < -PORTAL_CLIP_EPS_M ? mouthLid(cuts, xs[j], ys[j]) : NaN)) : null;
     const overLid = !!lid && side.every((q, j) => !(q.margin < -PORTAL_CLIP_EPS_M) || lid[j] === lid[j]);
+    // A corner on the wall line itself belongs to the side the others lie on: the drape gave it the other side's level, and
+    // the triangle stood up along the wall (the paving spikes at the Cuyperspassage's ends, 2026-12-23).
+    if (keepInside && !ins !== !outs) {
+      const wrong = v.map((_, j) => { if (Math.abs(side[j].margin) > PORTAL_CLIP_EPS_M || !side[j].walled) return NaN; const z = ins ? side[j].floor : outZ(xs[j], ys[j]); return Math.abs(zs[j] - z) > PORTAL_CLIP_LIFT_MAX_M && (ins ? zs[j] > z : zs[j] < z) ? z : NaN; });
+      if (wrong.some(z => z === z)) {
+        const lifts = v.flatMap((_, j) => (Math.abs(side[j].margin) > PORTAL_CLIP_EPS_M ? [zs[j] - (ins ? side[j].floor : outZ(xs[j], ys[j]))] : [])), lift = Math.max(0, Math.min(PORTAL_CLIP_LIFT_MAX_M, lifts.reduce((a, b) => a + b, 0) / lifts.length));
+        out ??= { positions: m.positions.slice(), uvs: m.uvs.slice(), indices: [], ...(m.colors ? { colors: m.colors.slice() } : {}) };
+        const o = out;
+        added.push(...v.map((q, j) => (wrong[j] === wrong[j] ? vertex(o, xs[j], ys[j], wrong[j] + lift, m.colors ? [m.colors[q * 3], m.colors[q * 3 + 1], m.colors[q * 3 + 2]] : undefined) : q)));
+        st.split++; st.pieces++;
+        continue;
+      }
+    }
     if (!ins || !outs || (!overLid && side.some(q => !q.walled && Math.abs(q.margin) < 6))) { keep.push(...v); continue; }
     const tri: Polygon = [[[xs[0], ys[0]], [xs[1], ys[1]], [xs[2], ys[2]], [xs[0], ys[0]]]];
     let outer: MultiPolygon, inner: MultiPolygon;

@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-37-45",
+ "pand": "0363100012176072",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-37-45-brief.md",
+ "signature": [
+  "h39",
+  "corner",
+  "oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-121",
+   "bearing": 121,
+   "lengthM": 7.9,
+   "centre": [
+    4.889177,
+    52.3635545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 7.8,
+   "centre": [
+    4.8889515,
+    52.3636325
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track17_Sphere_00072",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h39",
+     "kind": "other",
+     "where": "39: bell-shaped plaster gable with carved window cases and an arched three-part attic window",
+     "approxSizeM": [
+      7.9,
+      15.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "gableFace, moulding"
+    },
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "43-45: chamfered corner with a white oriel, an iron balcony, arched shop lights under red awnings and a tiled hipped roof",
+     "approxSizeM": [
+      8,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "hippedPrism, awning"
+    },
+    {
+     "id": "oriel",
+     "kind": "other",
+     "where": "41: white oriel with a balcony over a wine red shop floor",
+     "approxSizeM": [
+      2,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "poly, ironRail"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

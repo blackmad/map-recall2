@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "id": "varenweg-schools",
+ "pand": "0363100012128730",
+ "brief": "scripts/landmarks/varenweg-schools-brief.md",
+ "signature": [
+  "vs-corner",
+  "vs-panels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 33,
+   "centre": [
+    4.9165175,
+    52.389952
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_07-34-08_00627",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "vs-corner",
+     "kind": "tower",
+     "where": "rounded brick corner with a band of windows over a recessed entrance",
+     "approxSizeM": [
+      9,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001513_pano_0002_002614",
+     "how": "bend"
+    },
+    {
+     "id": "vs-panels",
+     "kind": "window-shape",
+     "where": "classroom windows between white posts with blue panels and a frieze of painted children",
+     "approxSizeM": [
+      17,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001513_pano_0002_002614",
+     "how": "classrooms"
+    }
+   ]
+  },
+  {
+   "tag": "w02-33",
+   "bearing": 33,
+   "lengthM": 27.7,
+   "centre": [
+    4.916282,
+    52.3902345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-33",
+   "bearing": 33,
+   "lengthM": 21.7,
+   "centre": [
+    4.9166585,
+    52.390089
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-213",
+   "bearing": 213,
+   "lengthM": 19,
+   "centre": [
+    4.91612,
+    52.390004
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-303",
+   "bearing": 303,
+   "lengthM": 18.9,
+   "centre": [
+    4.916036,
+    52.390229
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-122",
+   "bearing": 122,
+   "lengthM": 9.6,
+   "centre": [
+    4.916275,
+    52.3899945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-32",
+   "bearing": 32,
+   "lengthM": 5.7,
+   "centre": [
+    4.9168085,
+    52.3900045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-32",
+   "bearing": 32,
+   "lengthM": 5.7,
+   "centre": [
+    4.9164695,
+    52.3901355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-4-10",
+ "pand": "0363100012176048",
+ "brief": "scripts/landmarks/vijzelgracht-4-10-brief.md",
+ "signature": [
+  "h10",
+  "h8",
+  "h4"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 4.8,
+   "centre": [
+    4.8911735,
+    52.361492
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00185",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h10",
+     "kind": "other",
+     "where": "10: tall house of about 1885 under a bent gable, red bands and stone keystones, arched loft window",
+     "approxSizeM": [
+      8.1,
+      18.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "h8",
+     "kind": "other",
+     "where": "8: twin doors in a white case on a high stoop with iron rails",
+     "approxSizeM": [
+      2.7,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "slab, stoop"
+    },
+    {
+     "id": "h4",
+     "kind": "other",
+     "where": "4: low wooden lean-to with a pointed porch, three-part window beside the door",
+     "approxSizeM": [
+      4.8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "slab, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-12",
+   "bearing": 12,
+   "lengthM": 4,
+   "centre": [
+    4.891147,
+    52.3615485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-14",
+   "bearing": 14,
+   "lengthM": 3.9,
+   "centre": [
+    4.891093,
+    52.361567
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-102",
+   "bearing": 102,
+   "lengthM": 3.4,
+   "centre": [
+    4.891171,
+    52.36153
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

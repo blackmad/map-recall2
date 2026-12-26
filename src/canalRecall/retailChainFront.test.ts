@@ -8,7 +8,7 @@ import { CHAIN_FRONTS, CHAIN_GLASS_Z, chainFrontKey, chainFrontStyle, chainPuiPa
 import { effectiveChainLook } from './retailChainLook.js';
 import { RETAIL_CHAINS } from './retailChains.js';
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES, type RetailTemplate } from './retailTemplates.js';
-import { FRONT, ROOM_GLASS, retailFrontTris, retailWindowBays } from './retailFront.js';
+import { FRONT, ROOM_GLASS, doorHead, retailDoor, retailFrontTris, retailGlassSpan, retailWindowBays, standsClearOf } from './retailFront.js';
 import { archetypeFor, interiorTris } from './shopProps/archetypes/index.js';
 import { SHOP_PROPS, outsideProps } from './shopProps/layout.js';
 
@@ -158,4 +158,22 @@ test('vinyl words (note 98e76cf2): a poster with words letters them in its ink; 
     assert.ok(on.some(t => t.hex === ink) || on.length - off.length >= 4, 'the words drawn');
     assert.deepEqual(JSON.stringify(retailFrontTris({ template: 'gallgall', seed: 'g' }, e, 0, 6, 0, 3.6)), JSON.stringify(retailFrontTris({ template: 'gallgall', seed: 'g' }, e, 0, 6, 0, 3.6)));
   } finally { delete g.__canalRecallVinylWords; }
+});
+
+test('a chain has its own door and its glass to the pavement (David 2026-12-25)', () => {
+  const ah = retailDoor({ template: 'ah', seed: 'a' }, 0, 7)!, drug = retailDoor({ template: 'kruidvat', seed: 'a' }, 0, 7)!;
+  assert.ok(Math.abs(ah.a1 - ah.a0 - CHAIN_FRONTS.ah.door.widthM) < 1e-9 && ah.depthM < 0.2, 'sliding leaves on the glass line');
+  assert.ok(Math.abs((drug.a0 + drug.a1) / 2 - 3.5) < 1e-9, 'Kruidvat opens in the middle');
+  // A door traced from a photo wins; so does the plain front of a pand that is no longer the chain's.
+  assert.equal(retailDoor({ template: 'ah', seed: 'a', door: { a0: 2, a1: 3, depthM: 0.4 } }, 0, 7)!.a0, 2);
+  assert.ok(retailDoor({ template: 'ah', seed: 'a', neutral: true }, 0, 7)!.depthM > 0.2);
+  // The wall is cut where the glass stands: it was cut at the plain front's riser, and a strip of brick showed under the panes.
+  const span = retailGlassSpan({ template: 'ah' }, 0, 3.6), plain = retailGlassSpan({ template: 'bakery' }, 0, 3.6);
+  assert.equal(span.z0, CHAIN_FRONTS.ah.glazing.riserM); assert.ok(span.z1 > doorHead(0, 3.6));
+  assert.deepEqual(plain, { z0: FRONT.riserM, z1: doorHead(0, 3.6) });
+});
+test('stands on the pavement leave the door free', () => {
+  assert.deepEqual(standsClearOf(0, 8), [0.4, 7]);
+  for (const door of [{ a0: 0.3, a1: 1.5 }, { a0: 3, a1: 5 }, { a0: 6.2, a1: 7.8 }]) for (const a of standsClearOf(0, 8, door)) assert.ok(a + 0.6 <= door.a0 || a >= door.a1, `${a} before ${door.a0}`);
+  assert.deepEqual(standsClearOf(0, 2, { a0: 0.4, a1: 1.6 }), []);
 });

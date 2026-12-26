@@ -2,10 +2,12 @@
 // planned street's line, at rider width (+-0.6 m) and from 0.4 m over its ground to 2.5 m up, no drawn triangle of the deck,
 // its abutments, the ground or the paving crosses it.
 //   npm run check:under-rail [-- --before] [--where]     --before: the relief as AHN has it, judged on the same lines
+//   VIADUCT_OPTS='{"stackDecks":false}': other store options, as in check-viaducts.ts
 //   --where: the metres along each street where something stands, and how high over the line it starts
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { STACK_FLOORS } from '../../src/canalRecall/ownGround/stackDecks.ts';
 import { buildCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import type { UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 
@@ -18,8 +20,18 @@ const floors: UnderRailFloor[] = [...laid, ...Object.entries(back).map(([id, b])
 // --only=<way id>,...: just those streets.
 const only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(',');
 if (only) floors.splice(0, floors.length, ...floors.filter(f => only.includes(/^w(\d+)@/.exec(f.id)![1])));
-const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}) });
+const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
 await store.init();
+// A street lowered further for a measured deck (stackDecks.ts) is drawn at that lower level: judged on it. Where the ground did not follow, it stands over this line and fails.
+const opts = (process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) : {}) as { stackDecks?: boolean; stackFloors?: boolean };
+if (!before && (opts.stackFloors ?? opts.stackDecks ?? true)) {
+  const wayOf = (id: string) => id.split('@')[0], M = (a: readonly number[], b: readonly number[]) => [(b[0] - a[0]) * 68000, (b[1] - a[1]) * 111000];
+  for (const [n, f] of floors.entries()) for (const g of STACK_FLOORS) {
+    if (wayOf(g.id) !== wayOf(f.id)) continue;
+    const nap = f.nap.map((z, i) => { let low = z; for (let k = 0; k + 1 < g.pts.length; k++) { const [ux, uy] = M(g.pts[k], g.pts[k + 1]), [px, py] = M(g.pts[k], f.pts[i]), l2 = ux * ux + uy * uy || 1, t = Math.max(0, Math.min(1, (px * ux + py * uy) / l2)); if (Math.hypot(px - ux * t, py - uy * t) < 2) low = Math.min(low, g.nap[k] + (g.nap[k + 1] - g.nap[k]) * t); } return low; });
+    floors[n] = { ...floors[n], nap: nap.map((z, i) => Math.min(z, floors[n].nap[i])) };
+  }
+}
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
 for (const f of floors) { const pts = f.pts.map(p => toLocal(p[0], p[1]) as [number, number]); for (const k of new Set(pts.map(p => store.cellAt(p[0], p[1])))) (cells.get(k) ?? cells.set(k, []).get(k)!).push({ f, pts }); }
 /** For --where: per street and layer, the lowest height over the line in each metre along it. */
