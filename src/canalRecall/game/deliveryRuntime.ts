@@ -71,6 +71,8 @@ const BESIDE = 0.8;
 const IN_VIEW = 0.3;
 /** The door opens when the rider is this close to the end of the leg: late enough to be seen from round the corner. */
 const DOOR_OPENS_M = 28;
+/** Seconds of its speed that the bike still rolls once it is held back: half a metre with the key let go, two on a phone. */
+const ROLLS_S = 0.4;
 /** From the first place the bag can be handed over to where the bike stands. */
 const STOPPING_M = HAND_OVER_M - STANDS_AT_M;
 /** The speed limit while the bag changes hands: standing still, but not 0, which means no limit. */
@@ -420,7 +422,9 @@ class GameDeliveryRuntime {
   _deliveryAct(this: Self, stage: DoorStage): void {
     const round = this._delivery!;
     if (round.door) round.door.stage = stage;
-    const met = this.vectorMap.actDelivery?.(stage, stage === 'took' && this.player ? this._deliveryLatLng(this.player) : null);
+    // Where the bike comes to stand: held back, it still rolls a little.
+    const p = this.player, roll = (p?.speed ?? 0) * ROLLS_S;
+    const met = this.vectorMap.actDelivery?.(stage, stage === 'took' && p ? this._deliveryLatLng({ x: p.x + Math.cos(p.angle) * roll, y: p.y + Math.sin(p.angle) * roll }) : null);
     // They come to the bike where it stands, and that is where the rider looks.
     if (met && round.door) round.door.world = this.osmLoader?.latLngToWorld?.(met.lat, met.lng) ?? round.door.world;
   }

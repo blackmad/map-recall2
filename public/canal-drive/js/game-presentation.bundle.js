@@ -9998,6 +9998,7 @@
   var BESIDE = 0.8;
   var IN_VIEW = 0.3;
   var DOOR_OPENS_M = 28;
+  var ROLLS_S = 0.4;
   var STOPPING_M = HAND_OVER_M - STANDS_AT_M;
   var STANDING = 0.02 * PIXELS_PER_METER;
   var AREA_RADIUS_M = 170;
@@ -10230,7 +10231,8 @@
     _deliveryAct(stage) {
       const round = this._delivery;
       if (round.door) round.door.stage = stage;
-      const met = this.vectorMap.actDelivery?.(stage, stage === "took" && this.player ? this._deliveryLatLng(this.player) : null);
+      const p = this.player, roll = (p?.speed ?? 0) * ROLLS_S;
+      const met = this.vectorMap.actDelivery?.(stage, stage === "took" && p ? this._deliveryLatLng({ x: p.x + Math.cos(p.angle) * roll, y: p.y + Math.sin(p.angle) * roll }) : null);
       if (met && round.door) round.door.world = this.osmLoader?.latLngToWorld?.(met.lat, met.lng) ?? round.door.world;
     }
     /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
