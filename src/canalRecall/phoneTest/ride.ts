@@ -4,7 +4,7 @@
  * itself through the centre for a minute, then goes back to phone-test.html with the figures.
  */
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
-import { BEAT_MS, type Beat, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, variantOf, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -21,10 +21,10 @@ interface GameLike {
   state: number; freeRide?: boolean; travelMode?: string; player: Player; osmLoader: Loader; camera?: { introOverview?: unknown };
   track: { findRoute(a: XY, b: XY): XY[] };
   _quizFreezesRide(): boolean;
-  vectorMap?: { host?: { on(event: string, fn: () => void): void } };
+  vectorMap?: { host?: { on(event: string, fn: () => void): void }; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
 }
 declare const Game: { prototype: Record<string, unknown> };
-type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null } }; __canalRecallLoadSteps?: Array<[string, number]> };
+type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null }; rendererInfo?(): { geometries: number; textures: number } | null }; __canalRecallLoadSteps?: Array<[string, number]> };
 const w = window as W;
 
 const read = (): TestState | null => parseState(localStorage.getItem(STATE_KEY));
@@ -43,10 +43,13 @@ function run(state: TestState, variant: string): void {
   keepSaves();
   const t0 = performance.now(), clock = () => performance.now();
   let phase: Beat['phase'] = 'loading', over = false, setOff = 0, startedAt = 0, hidden = document.hidden;
+  const held: Held[] = [];
   const beat = () => {
     if (over) return;
-    const step = w.__canalRecallLoadSteps?.at(-1)?.[0];
-    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000) }, left: document.hidden || undefined };
+    const steps = w.__canalRecallLoadSteps ?? [], step = steps.at(-1)?.[0], map = w.canalRecallGame?.vectorMap, gl = w.__canalPerf?.rendererInfo?.();
+    held.push({ s: Math.round(clock() / 1000), blocks: map?._threeBuildings?.chunks?.size, shapes: gl?.geometries, pictures: gl?.textures });
+    const trail = trailText(map?._ownGround?.startup?.finishedGround, steps, held);
+    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000), trail }, left: document.hidden || undefined };
     write(state);
   };
   const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, o)); back(); };

@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 2026-12-26: The search for a crash on phones stops at the first crash
+
+- **Why:** on David's iPhone the ordinary ride still crashed (14 s, loading) and the barest one finished (loaded in 8.5 s, 13 frames a second), so the cause is one of the parts between them. The next
+  ride crashed too, and Safari then gave up on the tab ("A problem repeatedly occurred"): the other three rides never ran and that crash was never sent.
+- **Now** each ride puts one group of parts back (wall pictures; plants, stalls, bikes and terraces; early loading; normal quality) and the test ends at the first crash, so one test makes one crash at
+  most. The page names the part that came back last. If Safari shows its error all the same, opening the page again shows and sends the result, as before.
+- A crash is sent with its last seconds: where the ground came from (`on` = ready-made), the last six load steps with their time, and for twelve seconds how many blocks of houses, shapes and pictures
+  the page held. It fits in the 600 characters that the database takes, so no rule changes.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

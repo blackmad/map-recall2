@@ -1,5 +1,5 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, variantOf, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -68,15 +68,16 @@ async function show(s: TestState): Promise<void> {
     tick();
     return;
   }
-  $('status').textContent = 'Done.';
+  const done = s.kind === 'search' ? searchVerdict(s) : 'Done.';
+  $('status').textContent = done;
   $('again').hidden = false;
   const about = [device()], v = await version();
   if (v) about.push(`version ${v}`);
   about.push(new Date(s.startedAt).toLocaleString());
   $('about').textContent = about.join(' · ');
   if (!s.tells || !sends(location.hostname)) return;
-  $('status').textContent = 'Done. Sending the result…';
-  $('status').textContent = await sending ? 'Done, and the result is sent.' : 'Done, but the result could not be sent. It tries again when you open this page. A screenshot works too.';
+  $('status').textContent = `${done} Sending the result…`;
+  $('status').textContent = `${done} ${await sending ? 'The result is sent.' : 'The result could not be sent. It tries again when you open this page. A screenshot works too.'}`;
 }
 
 $('quick').addEventListener('click', () => void start('quick'));
