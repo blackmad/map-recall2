@@ -101,6 +101,7 @@ import { surveyedUnder } from './surveyedUnder.js';
 import { edgeSquares } from './edgeSquares.js';
 import { splitGreenStrips } from './greenStrips.js';
 import { darkLanes } from './darkLanes.js';
+import { cornerPaving } from './cornerPaving.js';
 import { wingLift, wingRails, type CopingPiece } from './bridgeWings.js';
 import { COPING_ON, COPING_UNDER, copingBase } from './quayCap.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
@@ -256,6 +257,8 @@ export interface CellInput {
   surveyedPiers?: boolean;
   /** The quays run on to the bridges' faces and leave the arches open (bridgeFeet.ts); false: each stops where its own source does. */
   bridgeFeet?: boolean;
+  /** The pavement beside a bridge runs on to the quay's stone edge (cornerPaving.ts); false: bare land between them. */
+  cornerPaving?: boolean;
   /** Road surfaces carried across bridges (deckCarry.ts, lane R5-C1 issue #262); default on (with bridgeGaps: `?bridgeGaps=0` turns both off), false: the build before it (`?bridgeCarry=0`). */
   bridgeCarry?: boolean;
   /** One red owner per junction mouth and the red on its own plane (lane R5-C1 issue #262); default on, false: before (`?redDedupe=0`). */
@@ -1241,7 +1244,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], opened = openingRings(feet, roadIndex ? (x, y) => roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0) : undefined), inOpening = inOpenings(opened.rings), atFoot = nearFeet(feet);
       // What a rider may ride along where a railing or a raised stone edge would stand beside a bridge.
       const wingWays = ways.filter(w => !w.tags.tunnel || w.tags.tunnel === 'no').map(w => ({ points: w.points, half: w.section.halfWidth }));
-      const wingEnds = input.bridgeWings === false ? [] : feet.flatMap(f => f.wings ?? []), copingLaid: CopingPiece[] = [], wing = wingEnds.length ? { lift: wingLift(wingEnds, wingWays), drawn: (c: CopingPiece) => { copingLaid.push(c); } } : undefined;
+      const wingEnds = input.bridgeWings === false ? [] : feet.flatMap(f => f.wings ?? []), copingLaid: CopingPiece[] = [], wing = wingEnds.length || (feet.length && input.cornerPaving !== false) ? { lift: wingLift(wingEnds, wingWays), drawn: (c: CopingPiece) => { copingLaid.push(c); } } : undefined;
       // Cut alike for the walls and for the joins: whether a piece is drawn is asked at its middle.
       const banksOf = feet.length ? finerUnderDecks(quayShores, atFoot) : quayShores;
       const leftOut = (x: number, y: number, nx: number, ny: number) => onPlatform(x, y) || inOpening(x, y) || (!!inWet?.(x, y) && (atFoot(x, y) ? 'under' : true)) || (quayUnder?.(x, y, nx, ny) ?? false);
@@ -1297,6 +1300,11 @@ export function buildCell(input: CellInput): BuiltCell {
         }
         const rails = wingRails(wingEnds, copingLaid, inCell, wingWays);
         if (rails.posts) { add('deckBody', rails.mesh, 'deck'); bridges.wingRailM = rails.metres; }
+        if (roadIndex && copingLaid.length && input.cornerPaving !== false) {
+          // Against the pavement as it is drawn: that lies a little over the ridden height, and a thin step showed.
+          const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), drawnAt = coping(laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]));
+          addAll(cornerPaving(laid, feet.flatMap(f => f.face.flat()), QUAY_CAP_M, (x, y) => roadIndex.meshAt(x, y), (x, y) => Math.max(surface.height(x, y), drawnAt?.(x, y) ?? -Infinity)), 'deck');
+        }
       }
     };
   }
