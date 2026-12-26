@@ -36,6 +36,7 @@ import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { saddleOnWall, seatedOn, streetWalls } from './roofs/frontSaddle.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
+import { DORMER_WALL_M, dormersInside, type DormerMark } from './roofs/dormersInside.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
 import { chimneyShare, SADDLE_MIN_M2, saddleOf, saddleRiseM, type SaddleStamp } from './roofs/measuredSaddle.js';
 import { zeroArea } from './roofOverhang.js';
@@ -133,7 +134,7 @@ type Vec2 = [number, number];
 
 /** slope/plate/dormer: textured as before; trim: flat-coloured closed solid; decal: flat-coloured one-sided paint just proud of a surface. */
 export type RoofPart = 'slope' | 'plate' | 'dormerFace' | 'dormerSide' | 'trim' | 'decal';
-export type RoofTri = { p: [V3, V3, V3]; uv: [V2, V2, V2]; part: RoofPart; n: V3; /** Buurt generator kit: an erker on the wall, outside the roof's outline cut. */ kit?: true; /** Flat colour for trim and decals (or a tint override). */ hex?: string; /** Shape of an explicitly admitted, exterior crown plate. */ sourceCrownShape?: GableShape; sourceCrownPairedOculi?: boolean };
+export type RoofTri = { p: [V3, V3, V3]; uv: [V2, V2, V2]; part: RoofPart; n: V3; /** Buurt generator kit: an erker on the wall, outside the roof's outline cut. */ kit?: true; /** Flat colour for trim and decals (or a tint override). */ hex?: string; /** Shape of an explicitly admitted, exterior crown plate. */ sourceCrownShape?: GableShape; sourceCrownPairedOculi?: boolean; /** The dormer it belongs to: one object for all its pieces (roofs/dormersInside.ts). */ dormer?: DormerMark };
 
 /** The generated eave overhang (0.3 m) the hang measure allows for. */
 export const ROOF_CLIP_OVERHANG_M = 0.32;
@@ -605,6 +606,14 @@ type DormerSpec = { axis: 'u' | 'v'; side: number; c: number; pf: number; dw: nu
  * back sits where the roof has risen over it, so it is closed against the roof.
  */
 function dormer(s: RoofSink, d: DormerSpec, plan: RoofPlan): boolean {
+  const from = s.out.length, stands = drawDormer(s, d, plan), way = s.dir(d.axis === 'v' ? [-d.c, 0, 0] : [0, -d.c, 0]);
+  const mark: DormerMark = { stated: !!d.standing, ...(d.band ? { bandRepeats: Math.max(1, Math.round(d.dw / 1.5)) } : {}), toMiddle: [way[0], way[1]],
+    back: by => { const at = new RoofSink(s.rect, s.h0, s.dims); return drawDormer(at, { ...d, pf: d.pf - by }, plan) ? at.out : []; } };
+  for (let i = from; i < s.out.length; i++) s.out[i].dormer = mark;
+  return stands;
+}
+
+function drawDormer(s: RoofSink, d: DormerSpec, plan: RoofPlan): boolean {
   const P = (a: number, b: number, z: number): V3 => (d.axis === 'v' ? [b, d.side * a, z] : [d.side * a, b, z]);
   const n: V3 = d.axis === 'v' ? [0, d.side, 0] : [d.side, 0, 0];
   const tan = (sg: number): V3 => (d.axis === 'v' ? [sg, 0, 0] : [0, sg, 0]);
@@ -802,10 +811,6 @@ function buildMansardHip(s: RoofSink, plan: RoofPlan, L: number, W: number, R: n
  * so a dormer at `a` stands at v = e * (a - 0.5) * W. Sized to its share of the front, at most 1.3 m wide.
  */
 const HOIST_DORMER: NonNullable<RoofPlan['rowDormers']> = [{ a: 0.5, kind: 'pediment', hoist: true }];
-/** Triangles of stated row dormers (rowDormersOnEnds), for the cut at the walls. */
-const ROW_DORMER_TRIS = new WeakSet<RoofTri>();
-/** Those stood back inside the walls (outlineRoof): never matched as a wall plate by the cut. */
-const ROW_DORMER_BACK = new WeakSet<RoofTri>();
 function rowDormersOnEnds(s: RoofSink, plan: RoofPlan, L: number, W: number, surf: (a: number) => number, pf: number): void {
   const ds = plan.rowDormers ?? [];
   if (!ds.length) return;
@@ -813,11 +818,9 @@ function rowDormersOnEnds(s: RoofSink, plan: RoofPlan, L: number, W: number, sur
   // Small and set back behind the cornice (pf), as the Kinkerstraat photos show them: at most 1.0 m wide, 1.15 m high.
   const dw = Math.max(0.7, Math.min(1.0, W / ds.length - 1.1));
   for (const e of ends) for (const dm of ds) {
-    const ornate = dm.kind === 'ornate-pinnacle', from = s.out.length;
+    const ornate = dm.kind === 'ornate-pinnacle';
     const kd = plan.buurtKit?.dormer;
     dormer(s, { axis: 'u', side: e, c: e * (dm.a - 0.5) * W, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm.kind, hoist: dm.hoist, standing: true, ...(plan.buurtKit ? { kitHoist: true } : {}) }, plan);
-    // A stated dormer's pieces (outlineRoof stands it back when they would stand outside the walls).
-    for (let i = from; i < s.out.length; i++) ROW_DORMER_TRIS.add(s.out[i]);
   }
 }
 
@@ -1150,9 +1153,11 @@ function sourceRoofWithinOutline(triangles:RoofTri[],outline:Vec2[],h0:number,di
     const near=(p:V3,a:Vec2,b:Vec2)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return Math.abs(((p[0]-a[0])*dy-(p[1]-a[1])*dx)/l)<.08;};
     for(const t of triangles){
       if(t.part==='slope')continue;
+      // A dormer already stands inside the walls (dormersInside), and its face is never a wall plate (it can fall on a
+      // stepped front's edge: Herengracht 65).
+      if(t.dormer){result.push(t);continue;}
       // A vertical plate standing on one wall edge (a gable or mansard end) is cut to that edge's extent and keeps closing it.
-      // A stood-back row dormer's face is never a wall plate (it can fall on a stepped front's edge: Herengracht 65).
-      const wall=Math.abs(t.n[2])<.05&&!ROW_DORMER_BACK.has(t)?ring.findIndex((r0,j)=>t.p.every(q=>near(q,r0,ring[(j+1)%ring.length]))):-1;
+      const wall=Math.abs(t.n[2])<.05?ring.findIndex((r0,j)=>t.p.every(q=>near(q,r0,ring[(j+1)%ring.length]))):-1;
       if(wall>=0){
         const r0=ring[wall],r1=ring[(wall+1)%ring.length],dx=r1[0]-r0[0],dy=r1[1]-r0[1];
         let poly:Vertex[]=half(t.p.map((p,i)=>({p,uv:t.uv[i]})),r0,[r0[0]-dy,r0[1]+dx],-1);
@@ -1248,10 +1253,14 @@ function gablePieceOnNativeWalls(triangles:RoofTri[],rect:Rect,outline:Vec2[],pl
     const a:Vec2=[ends[0][0][0]+(ends[0][1][0]-ends[0][0][0])*v,ends[0][0][1]+(ends[0][1][1]-ends[0][0][1])*v],b:Vec2=[ends[1][0][0]+(ends[1][1][0]-ends[1][0][0])*v,ends[1][0][1]+(ends[1][1][1]-ends[1][0][1])*v];
     return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,z];
   };
-  return triangles.map(t=>{
+  const onWalls=(t:RoofTri):RoofTri=>{
     const p=t.p.map(at) as RoofTri['p'],a=p[1].map((v,i)=>v-p[0][i]),b=p[2].map((v,i)=>v-p[0][i]),n:V3=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n);
     return {...t,p,n:n.map(v=>v/l) as V3};
-  });
+  };
+  // A dormer drawn again further back (dormersInside) goes through the same warp as the roof it stands on.
+  const marks=new Map<DormerMark,DormerMark>();
+  const markOf=(m:DormerMark):DormerMark=>{let w=marks.get(m);if(!w)marks.set(m,w={...m,back:by=>m.back(by).map(onWalls)});return w;};
+  return triangles.map(t=>t.dormer?{...onWalls(t),dormer:markOf(t.dormer)}:onWalls(t));
 }
 
 /**
@@ -1326,8 +1335,8 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
       let tris = roofTriangles(inside, rp, h0, dims);
       // A stated dormer standing outside the walls (a front stepped back behind a part that stands forward, Herengracht 51:
       // the box's end is the forward part's) would be cut away at the walls: it stands back by its overhang instead.
-      const keep = insetRing(openRing(mesh), -0.05) ?? openRing(mesh), hang = Math.max(0, ...tris.filter(t => ROW_DORMER_TRIS.has(t)).map(t => pointsHangM(t.p, keep)));
-      if (hang > ROOF_PART_HANG_M) { tris = roofTriangles(inside, { ...rp, rowDormerBackM: +(hang + 0.2).toFixed(2) }, h0, dims); for (const t of tris) if (ROW_DORMER_TRIS.has(t)) ROW_DORMER_BACK.add(t); }
+      const keep = insetRing(openRing(mesh), -0.05) ?? openRing(mesh), hang = trianglesHangM(tris.filter(t => t.dormer?.stated), keep);
+      if (hang > ROOF_PART_HANG_M) tris = roofTriangles(inside, { ...rp, rowDormerBackM: +(hang + 0.2).toFixed(2) }, h0, dims);
       // A row roof cut at its walls loses its ledge like any other: without its box here it got no board back.
       ends.push({ rect: inside, plan: rp }); out.push(...tris); continue;
     }
@@ -1342,7 +1351,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     ends.push({rect,plan:piece.corners?{...innerPlan,streetEnds:[!!innerPlan.streetEnds?.[0],false]}:innerPlan});
     if(!piece.corners){out.push(...seated);continue;}
     const behind=(p:V3)=>rect.len/2-(p[0]-rect.cx)*rect.ux-(p[1]-rect.cy)*rect.uy;
-    for(const t of seated)(t.part!=='slope'&&t.p.every(p=>behind(p)<0.6)?crown:out).push(t);
+    for(const t of seated)(t.part!=='slope'&&!t.dormer&&t.p.every(p=>behind(p)<0.6)?crown:out).push(t);
   }
   if(plan.sourceCrownFront) {
     const clipped=sourceRoofWithinOutline(out,mesh,h0,dims);out.length=0;out.push(...clipped);
@@ -1382,9 +1391,10 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   if (cut && !plan.sourceCrownFront) {
     // Cut the fitted box at the walls, so every eave stands on a wall top and the cut faces are closed. Fascia boards and
     // end plates that stood on the old box edge outside the walls are dropped; those on the walls stay (0.05 m of slack).
-    const wallRing = openRing(mesh), keepRing = insetRing(wallRing, -0.05) ?? wallRing;
-    const clipped = sourceRoofWithinOutline(out, wallRing, h0, dims, keepRing);
-    const finished = cutTrimOn() && ends.length ? trimCutRoof(out, clipped, wallRing, ends, h0, dims, [...erkers, ...crown]) : clipped;
+    const wallRing = openRing(mesh), keepRing = insetRing(wallRing, -0.05) ?? wallRing, dormerRing = insetRing(wallRing, DORMER_WALL_M) ?? wallRing;
+    const standing = dormersInside(out, p => pointsHangM(p, keepRing), p => pointsHangM(p, dormerRing));
+    const clipped = sourceRoofWithinOutline(standing, wallRing, h0, dims, keepRing);
+    const finished = cutTrimOn() && ends.length ? trimCutRoof(standing, clipped, wallRing, ends, h0, dims, [...erkers, ...crown]) : clipped;
     roofCutProbe.sink?.(plan, out, finished);
     out.length = 0; out.push(...finished);
   }

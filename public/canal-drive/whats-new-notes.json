@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Dormer windows stand on their roofs",
+      "text": "On 2,901 houses with a narrow, skewed or notched plan, dormer windows stuck out past the walls or were cut in half. They now stand whole on the roof, set back or moved along by up to a few metres. The few that fit nowhere are gone.",
+      "where": [
+        4.885532,
+        52.37786
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-before.jpg",
+          "alt": "A pointed roof with half a dormer: a grey bar in the sky and a white triangle on the tiles",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.14,
+              0.19,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-after.jpg",
+          "alt": "The same roof with a whole dormer behind its slope",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [
