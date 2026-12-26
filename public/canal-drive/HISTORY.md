@@ -1,5 +1,42 @@
 # Canal Recall — what is built
 
+## Shops turn their corner, openings follow the glass, fewer nameless fronts (2026-12-26)
+
+- **Why:** older ride notes of David's (a shop that stops at its corner, Haarlemmerplein, Odin, Xenos) and faults read off our own What's New pictures. Each was looked for citywide.
+- **Corners:** a row model draws one wall for a side street, so a corner shop ended at the corner. `scripts/retail-bays/side-bays.ts` measures the side wall on each model and `side-bays.json` holds 55 side bays of
+  51 shops, each with shop glass on a photo (`side-face-reads.json`; 14 sides have none and stay closed). A side bay belongs to the shop at the corner; from 4 m on it carries the name too (`retailBays/sideBays.ts`). 24 of the 55 walls run askew of the register's line, so a wall is
+  measured at both ends (`wallLine`): the first try let half a window sink into the brick.
+- **Slipped openings:** openings read off a model once went stale when the model was rebuilt. Two models were off (Brasserie George, A Fushion); `check:shop-openings` now measures all 83.
+- **Nameless fronts:** 144 shop fronts in hand-made blocks had no shop in the extract. 42 got one from street photos and listings (`shopNoteFixesNoRow.ts`); `check:nameless-bays` holds the other 102, may only fall. 29 more shops of the new rows on the Javastraat, Ceintuurbaan, Van Baerlestraat and Eerste
+  Constantijn Huygensstraat are named too, and five offices that are no shops are off the hidden list (`notShops.ts`).
+- **Blank boards:** a name too long for its board was not drawn at all (about 59 of 338 plain-lettered boards). It now loses its last words (`shorterNames` in `retailFront.ts`).
+- **Haarlemmerplein:** Albert Heijn and HEMA had been laid out along the Haarlemmerdijk side only. Units now stand where the photos have them. Bilderdijkstraat 1993 block (Xenos) opens.
+- **Supermarket room:** the flat room (hand-made models, phones) had ten bright blocks a shelf. It now has packs in rows, mostly pale, and a cooled case (`aisles` in `look/shopRoomAtlas.ts`).
+- **To publish:** `scripts/retail-bays/build.ts --publish`, then recompile the world.
+
+## David's 26 notes on the shop page: rooms by trade, names on hotels, generics sorted (2026-12-26)
+
+- **Why:** David went through `/shopfronts` card by card. Most notes had one of four causes, so each was fixed for every trade: a trade borrowed another trade's room, shelves were too full, printed letters were
+  blurry, or a card held shops of many kinds.
+- **Rooms:** new trades `white`, `lamps`, `rugs`, `pets`, `diy`, `yoga`, `duck`, `burger`, `turkish`, `club` (`roomKit/trades/`), plus men's and women's clothes; chain rooms take the chain's own fascia colour.
+- **Letters:** sans signs come from a second, sharper page of the letter atlas (`SANS_PAGE` in `retailLogos.ts`, `add-sans-letters.ts`), so a sans letter's layer is the word's layer plus `SANS_PAGE`.
+- **Sorting:** `listedRooms.ts` reads the Foursquare category, the OSM tags and the name. Of 1,940 named eateries 1,390 get a kind; of the other 550, 261 have no category anywhere and the rest only say "Restaurant".
+  251 of 326 takeaways and 163 of 624 boutiques are sorted; the other boutiques are mixed clothing. The page has a card for each kind with five shops or more (`ROOM_CARD_MIN`).
+- **Hotels:** 24 random street photos of the 263: nearly all keep house windows and doors and only carry a name. So no shopfront was made up; a `NAME_PLATE` hangs under the string course (`hotelName`, `namePlate()`).
+- **Judged:** a reviewer without context named 15 of 16 shops. `perf:quick` is within limits; one run in two of `desktop belt-36s` caught an extra far block loading (+5.8 % triangles), the repeat gave +0.4 %.
+
+## Shops sell what they sell: synths, daycares, 49 wrong trades (2026-12-26)
+
+- **Why:** David on Overtoom 431 ("it's not a guitar shop it's a synth store") and 215 ("I think it might be a daycarE?"). Every instrument shop took the guitar room unless its name said otherwise; the
+  daycare room was a copy of the toy shop; and many trades had been guessed from a word in the name.
+- **Rooms:** new kinds `synths`, `drums`, `violins`, `brass` and a real `daycare` (`roomKit/trades/synth.ts`, `play.ts`, two modules in `sound.ts`). No maker's name or panel is copied.
+- **Trades:** `listedRooms.ts` moves a childcare listing from a general front to `daycare` (26; a speech therapist filed as childcare stays) and sorts instruments by name. `roomKit/tradeFixes.ts` holds 49 shops
+  read one by one against OpenStreetMap and Foursquare. `settle-trades.ts` applies them and lists every front that shares nothing with its OSM tag (`apart` in `settled-trades.json`); a test keeps that
+  list at 61 or fewer. All 61 were looked at: stray tags, or two shops in one house.
+- **Names on glass:** pale film letters vanished before a light room, which is why MIDI had no name. Over a furnished room the name stands on a dark strip across the head of its bay.
+- **Signs:** a note fix may carry the board read off a photo (`board: '#f6f5f1/crayons'`, a colour a letter, for Fantasieland).
+
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
