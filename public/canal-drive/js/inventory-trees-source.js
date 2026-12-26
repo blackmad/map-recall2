@@ -9,7 +9,7 @@ import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 // EZ-Tree's crowns, grown here (`?freePlants=0` or a touch device: our own models).
 import {freePlantsOn,loadPicture,KEEP_NORMAL} from '../../../src/canalRecall/freePlants/pack.ts';
-import {GROWN,grow,grownTree} from '../../../src/canalRecall/freePlants/grownTrees.ts';
+import {GROWN,grow,grownTree,withLeaf,LEAF_GLSL} from '../../../src/canalRecall/freePlants/grownTrees.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
@@ -88,7 +88,7 @@ function freshGreen(c) {
 }
 // Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
 function barkColours(material,bothSides=false) {
-  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');};
+  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>',`#include <color_vertex>${LEAF_GLSL(bothSides)}\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);`);};
   material.customProgramCacheKey=()=>bothSides?'canal-tree-bark-both':'canal-tree-bark';
 }
 
@@ -360,7 +360,8 @@ export class InventoryTrees {
     const sized=tree.h>0,height=sized?tree.h:range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
     // A trained tree lies along its row; an allotment's own trees are wide for their height, as from the air.
     const row=kind==='trained'?this.rows?.get(tree):undefined,ratio=authored?.8:kind==='trained'||kind==='palm'?null:tree.w>0?tree.w/height:measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio,sized&&tree.w>0);
-    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(sized&&tree.w>0?1:.92+.16*u(8)),up,yaw:row??-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
+    const colour=freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23));colour.r=withLeaf(colour.r,species);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(sized&&tree.w>0?1:.92+.16*u(8)),up,yaw:row??-u(16)*Math.PI*2,colour};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {gridResiduals, isGlassMaterial, runDrift, windowGridScore} from './windowGridAudit';
+import {setBehindOtherFace, gridResiduals, isGlassMaterial, runDrift, windowGridScore} from './windowGridAudit';
 
 const grid = (us: number[], rows: number, w = 1.5) => rows > 0 ? Array.from({length: rows}, (_, k) => us.map(u => ({u, y: 2 + 3.4 * k, w}))).flat() : [];
 
@@ -39,4 +39,15 @@ test('gridResiduals, glass material and score', () => {
   assert.equal(isGlassMaterial({name: 'glass', unlit: true}), false);
   assert.equal(windowGridScore(0, 0), 0);
   assert.equal(windowGridScore(1, 1), 1);
+});
+
+test('a pane set behind a wall with trim before it is not a sticker on the wall\'s inner face', () => {
+  // Geldersekade 83: glass 20 cm behind the shop front all round, the front's inner face at the same place round half of it
+  assert.equal(setBehindOtherFace({reveal: 0.2, ring: 0.56}, {reveal: -0.2, ring: 1}, -0.04), true);
+  // a pane really standing 10 cm proud of a 30 cm wall: the inner face is further off
+  assert.equal(setBehindOtherFace({reveal: 0.1, ring: 1}, {reveal: -0.4, ring: 1}, -0.04), false);
+  // a face that shows round less of the pane does not count
+  assert.equal(setBehindOtherFace({reveal: 0.2, ring: 0.9}, {reveal: -0.2, ring: 0.5}, -0.04), false);
+  // an inset pane stays what it is
+  assert.equal(setBehindOtherFace({reveal: -0.1, ring: 1}, {reveal: -0.05, ring: 1}, -0.04), false);
 });

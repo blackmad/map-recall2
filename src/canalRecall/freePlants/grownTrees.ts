@@ -7,23 +7,52 @@
 import { loadPreset, Tree } from '../../vendor/ez-tree/index.js';
 import type { PlantMesh } from './pack.ts';
 
-/** Where a kind's leaf stands in `trees.webp`, two cells side by side. The last corner is white, for bark. */
-export const LEAF_CELL = { ash: 0, oak: 1 } as const;
+/** The leaf pictures in `trees.webp`, cells of a sheet of so many columns and rows. The last corner is white, for bark. */
+export const LEAF_SHEET = [4, 2] as const;
+export const LEAF_CELL = { ash: 0, oak: 1, plane: 2, elm: 3, maple: 4, willow: 5, alder: 6, lime: 7 } as const;
+export type Leaf = keyof typeof LEAF_CELL;
+/** The genus whose leaf comes closest: its own, or one of the same build. */
+const LEAF_OF: Record<Leaf, string> = {
+  // Many small leaflets.
+  ash: 'fraxinus robinia gleditsia sorbus juglans pterocarya sophora styphnolobium ailanthus koelreuteria aesculus gymnocladus carya',
+  oak: 'quercus crataegus', plane: 'platanus liriodendron ficus', maple: 'acer liquidambar',
+  // An oval with a point and teeth: most trees.
+  elm: 'ulmus zelkova carpinus ostrya betula prunus malus pyrus fagus castanea celtis amelanchier magnolia parrotia mespilus',
+  willow: 'salix elaeagnus hippophae', alder: 'alnus corylus ginkgo cercidiphyllum hamamelis', lime: 'tilia populus catalpa morus paulownia davidia cercis',
+};
+const BY_GENUS = new Map(Object.entries(LEAF_OF).flatMap(([leaf, genera]) => genera.split(' ').map(g => [g, leaf as Leaf] as const)));
+/** The leaf of `species` (tree-typology.js normalizedTreeName); null: not known, the tree keeps its shape's own. */
+export function leafOf(species: string): Leaf | null {
+  // The one maple with an ash's leaves.
+  return species.startsWith('acer negundo') ? 'ash' : BY_GENUS.get(species.split(' ')[0]) ?? null;
+}
+/**
+ * A tree's leaf travels in the red of its instance colour, which stays under 1: 2 for the first cell, 4 for the second, 0 for its
+ * shape's own. So one draw holds every species of a shape. barkColours in inventory-trees-source.js takes it out with `LEAF_GLSL`.
+ */
+export const withLeaf = (red: number, species: string): number => { const leaf = leafOf(species); return leaf ? red + 2 * (LEAF_CELL[leaf] + 1) : red; };
+/** After `color_vertex`: the instance's own colour, and with `sheet` the place of this corner in its leaf's cell. */
+export const LEAF_GLSL = (sheet: boolean): string => `
+#ifdef USE_INSTANCING_COLOR
+ float leafCell = floor(instanceColor.r * 0.5);
+ vColor.rgb = color.rgb * vec3(instanceColor.r - 2.0 * leafCell, instanceColor.gb);
+${sheet ? ` if (leafCell > 0.5 && bark < 0.5) vMapUv = (vec2(mod(leafCell - 1.0, ${LEAF_SHEET[0]}.0), floor((leafCell - 1.0) / ${LEAF_SHEET[0]}.0)) + fract(uv * vec2(${LEAF_SHEET.join('.0, ')}.0))) / vec2(${LEAF_SHEET.join('.0, ')}.0);
+` : ''}#endif`;
 const BARK_UV = 0.999;
-type Kind = { preset: string; leaf: keyof typeof LEAF_CELL; /** One a shape. */ seeds: number[]; /** Half the crown's width of our own near and far model, which nine leaves in ten stay inside. */ wide: [number, number]; /** Linear RGB, as our own model has it. */ bark: [number, number, number] };
+type Kind = { preset: string; /** Where the species is not known. */ leaf: Leaf; /** One a shape. */ seeds: number[]; /** Half the crown's width of our own near and far model, which nine leaves in ten stay inside. */ wide: [number, number]; /** Linear RGB, as our own model has it. */ bark: [number, number, number] };
 const BROWN: Kind['bark'] = [0.133, 0.095, 0.053];
 /** What stands in for each of our kinds. The palm, fir, weeping, pruned, globe and trained trees keep our own. */
 export const KINDS: Record<string, Kind> = {
-  elm: { preset: 'Ash Medium', leaf: 'ash', seeds: [36330, 11], wide: [0.27, 0.301], bark: BROWN },
-  plane: { preset: 'Oak Large', leaf: 'oak', seeds: [23399, 12], wide: [0.322, 0.348], bark: [0.275, 0.262, 0.175] },
+  elm: { preset: 'Ash Medium', leaf: 'elm', seeds: [36330, 11], wide: [0.27, 0.301], bark: BROWN },
+  plane: { preset: 'Oak Large', leaf: 'plane', seeds: [23399, 12], wide: [0.322, 0.348], bark: [0.275, 0.262, 0.175] },
   round: { preset: 'Oak Medium', leaf: 'ash', seeds: [35729, 13], wide: [0.265, 0.299], bark: BROWN },
-  dome: { preset: 'Ash Medium', leaf: 'oak', seeds: [21], wide: [0.251, 0.274], bark: [0.153, 0.122, 0.08] },
+  dome: { preset: 'Ash Medium', leaf: 'lime', seeds: [21], wide: [0.251, 0.274], bark: [0.153, 0.122, 0.08] },
   airy: { preset: 'Ash Small', leaf: 'ash', seeds: [31], wide: [0.274, 0.3], bark: [0.162, 0.122, 0.072] },
   spread: { preset: 'Oak Large', leaf: 'oak', seeds: [41], wide: [0.351, 0.385], bark: [0.114, 0.091, 0.058] },
   cone: { preset: 'Aspen Medium', leaf: 'ash', seeds: [51], wide: [0.208, 0.23], bark: BROWN },
   column: { preset: 'Aspen Medium', leaf: 'ash', seeds: [61], wide: [0.137, 0.166], bark: BROWN },
   upright: { preset: 'Aspen Medium', leaf: 'ash', seeds: [71], wide: [0.196, 0.223], bark: [0.147, 0.12, 0.08] },
-  birch: { preset: 'Aspen Medium', leaf: 'ash', seeds: [81], wide: [0.19, 0.209], bark: [0.687, 0.694, 0.558] },
+  birch: { preset: 'Aspen Medium', leaf: 'elm', seeds: [81], wide: [0.19, 0.209], bark: [0.687, 0.694, 0.558] },
 };
 /**
  * How a skeleton is meshed. What a crown costs is the pixels its cards fill, seen or empty, so `cards` holds it to that many
@@ -110,7 +139,7 @@ function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
       const h = (z - low) / (1 - low) - 0.42, m = Math.hypot(x, y, h * 0.6) || 1;
       let e = 0; for (const [q, v] of [x / m, y / m, h * 0.6 / m + 0.25].entries()) { N[3 * c + q] = 0.3 * N[3 * c + q] + 0.8 * v; e += N[3 * c + q] ** 2; }
       for (let q = 0; q < 3; q++) N[3 * c + q] /= Math.sqrt(e) || 1;
-      U[2 * c] = (leaf + 0.01 + 0.98 * uv.getX(i)) / 2; U[2 * c + 1] = 1 - (0.01 + 0.98 * uv.getY(i));
+      U[2 * c] = (leaf % LEAF_SHEET[0] + 0.01 + 0.98 * uv.getX(i)) / LEAF_SHEET[0]; U[2 * c + 1] = (Math.floor(leaf / LEAF_SHEET[0]) + 1 - (0.01 + 0.98 * uv.getY(i))) / LEAF_SHEET[1];
     }
   }
   branches.dispose(); leaves.dispose();
