@@ -20690,5 +20690,54 @@
    "triangles": 640,
    "cap": 800
   }
+ },
+ "majellakerk": {
+  "sourceHash": "dc61d75ac40a0dcb",
+  "buildVersion": 3,
+  "bytes": 165900,
+  "triangles": 9303,
+  "far": true,
+  "lod2": {
+   "sourceHash": "dc61d75ac40a0dcb",
+   "buildVersion": 6,
+   "bytes": 24012,
+   "triangles": 999,
+   "cap": 1000
+  }
+ },
+ "koninkrijkszaal-simon-stevinstraat": {
+  "sourceHash": "2f7d124eb92afd9d",
+  "buildVersion": 2,
+  "bytes": 35300,
+  "triangles": 1198,
+  "lod2": {
+   "sourceHash": "2f7d124eb92afd9d",
+   "buildVersion": 6,
+   "bytes": 13400,
+   "triangles": 369,
+   "cap": 800
+  }
+ },
+ "islamitisch-centrum-quba": {
+  "sourceHash": "fbff146fbed8767d",
+  "buildVersion": 2,
+  "bytes": 29816,
+  "triangles": 926,
+  "lod2": {
+   "sourceHash": "fbff146fbed8767d",
+   "buildVersion": 6,
+   "bytes": 11192,
+   "triangles": 289,
+   "cap": 500
+  }
+ },
+ "koninkrijkszaal-voorburgstraat": {
+  "lod2": {
+   "sourceHash": "bc24a164b6ba187e",
+   "buildVersion": 6,
+   "bytes": 8900,
+   "triangles": 277,
+   "cap": 400
+  }
  }
 }

@@ -22812,13 +22812,13 @@
       "dateSource": "asset-update"
     },
     "augustinuskerk-amstelveenseweg.lod1": {
-      "updatedAt": "2026-12-26T02:15:51.645Z",
-      "version": "95aa4f96a9c9239c",
+      "updatedAt": "2026-12-26T02:57:16.373Z",
+      "version": "db6a072eca81563f",
       "dateSource": "asset-update"
     },
     "augustinuskerk-amstelveenseweg.lod2": {
-      "updatedAt": "2026-12-26T02:15:55.893Z",
-      "version": "4d23cee4bfa3577d",
+      "updatedAt": "2026-12-26T02:57:19.765Z",
+      "version": "d3f2bb0e7902271f",
       "dateSource": "asset-update"
     },
     "augustinuskerk-nieuwendam": {
@@ -23001,6 +23001,46 @@
       "version": "c8c7c621881b3f3e",
       "dateSource": "asset-update"
     },
+    "islamitisch-centrum-quba": {
+      "updatedAt": "2026-12-26T03:29:12.477Z",
+      "version": "fbff146fbed8767d",
+      "dateSource": "asset-update"
+    },
+    "islamitisch-centrum-quba.lod1": {
+      "updatedAt": "2026-12-26T03:30:22.373Z",
+      "version": "e1dd3b8ccc2a165d",
+      "dateSource": "asset-update"
+    },
+    "islamitisch-centrum-quba.lod2": {
+      "updatedAt": "2026-12-26T03:30:26.997Z",
+      "version": "db5819540493c53f",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-simon-stevinstraat": {
+      "updatedAt": "2026-12-26T03:23:35.865Z",
+      "version": "2f7d124eb92afd9d",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-simon-stevinstraat.lod1": {
+      "updatedAt": "2026-12-26T03:30:22.273Z",
+      "version": "b5be57bded2b10c9",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-simon-stevinstraat.lod2": {
+      "updatedAt": "2026-12-26T03:30:26.569Z",
+      "version": "db0dd876870c8a54",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-voorburgstraat": {
+      "updatedAt": "2026-12-26T03:29:32.401Z",
+      "version": "bc24a164b6ba187e",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-voorburgstraat.lod2": {
+      "updatedAt": "2026-12-26T03:30:27.169Z",
+      "version": "4150a31c9032a8ca",
+      "dateSource": "asset-update"
+    },
     "laurenskerk-weesp": {
       "updatedAt": "2026-12-25T19:17:25.576Z",
       "version": "82e684db412db83b",
@@ -23016,19 +23056,34 @@
       "version": "ce8c0d7ba71e12e2",
       "dateSource": "asset-update"
     },
+    "majellakerk": {
+      "updatedAt": "2026-12-26T03:16:52.601Z",
+      "version": "dc61d75ac40a0dcb",
+      "dateSource": "asset-update"
+    },
+    "majellakerk.lod1": {
+      "updatedAt": "2026-12-26T03:30:22.173Z",
+      "version": "ce7fd793c6d65bf9",
+      "dateSource": "asset-update"
+    },
+    "majellakerk.lod2": {
+      "updatedAt": "2026-12-26T03:30:25.961Z",
+      "version": "3b1da26b27ee2a03",
+      "dateSource": "asset-update"
+    },
     "maranathakerk": {
       "updatedAt": "2026-12-26T02:56:33.629Z",
       "version": "639fa99d317da8e9",
       "dateSource": "asset-update"
     },
     "maranathakerk.lod1": {
-      "updatedAt": "2026-12-26T02:15:51.533Z",
-      "version": "cd255a9d0ab8ffb8",
+      "updatedAt": "2026-12-26T02:57:16.249Z",
+      "version": "728ab12ec508bb9e",
       "dateSource": "asset-update"
     },
     "maranathakerk.lod2": {
-      "updatedAt": "2026-12-26T02:15:55.421Z",
-      "version": "1c1ebf43a55f2f74",
+      "updatedAt": "2026-12-26T02:57:19.301Z",
+      "version": "6f22e9cbac28c9f5",
       "dateSource": "asset-update"
     },
     "metis-montessori-mauritskade": {
