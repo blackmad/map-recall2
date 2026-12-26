@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "cei-157-171",
+ "pand": "0363100012236440",
+ "brief": "scripts/landmarks/ceintuur-odd-builder.ts",
+ "signature": [
+  "blank-side",
+  "striped-awning",
+  "white-cornices",
+  "white-stripes",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 153,
+   "lengthM": 53.5,
+   "centre": [
+    4.8995843,
+    52.3544534
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_01381",
+   "capturedAt": "2025-09-29T07:57:15Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "blank-side",
+     "kind": "other",
+     "where": "nearly blank brick front with two small windows",
+     "approxSizeM": [
+      13,
+      15
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "striped-awning",
+     "kind": "other",
+     "where": "red awning over the cafe",
+     "approxSizeM": [
+      11,
+      1
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-29_07-24-00_01381",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

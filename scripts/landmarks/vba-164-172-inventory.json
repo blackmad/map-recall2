@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-164-172",
+ "pand": "0363100012076301",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "round-the-corner-balconies",
+  "white-canopy",
+  "raised-shop-arches",
+  "white-frames"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 67,
+   "lengthM": 37.2,
+   "centre": [
+    4.8816445,
+    52.3534451
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00056",
+   "capturedAt": "2025-07-30T09:10:33Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-the-corner-balconies",
+     "kind": "other",
+     "where": "brick balconies on white slabs that run round the corner",
+     "approxSizeM": [
+      14,
+      1.4
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-canopy",
+     "kind": "other",
+     "where": "white canopy over the ground storey",
+     "approxSizeM": [
+      9,
+      0.2
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "raised-shop-arches",
+     "kind": "other",
+     "where": "front doors under a round arch",
+     "approxSizeM": [
+      1.6,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-frames",
+     "kind": "other",
+     "where": "broad white windows in threes and small ones by the stairs",
+     "approxSizeM": [
+      1.8,
+      1.7
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

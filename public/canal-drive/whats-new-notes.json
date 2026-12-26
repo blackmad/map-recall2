@@ -3,6 +3,130 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Ceintuurbaan, house by house",
+      "text": "198 houses on the Ceintuurbaan now have their own fronts, read from street photos: brick houses with white corner blocks and iron balconies, wooden gables, white bays, narrow houses with deep porches, and hoisting dormers along the roofs. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88943,
+        52.35254
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-before.jpg",
+          "alt": "A flat brown brick block with rows of equal windows above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-after.jpg",
+          "alt": "A white wooden bay, brick gables with yellow arches and hoisting beams, and iron balconies above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-before.jpg",
+          "alt": "Long plain brick rows with the same window repeated",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-after.jpg",
+          "alt": "Brick houses with white corner blocks, bays and balconies, each over its own shop front",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Van Baerlestraat, house by house",
+      "text": "82 houses on the Van Baerlestraat now have their own fronts, read from street photos: plastered shop houses by the Vondelpark, stepped and shouldered gables, wooden gables with hoisting beams, and the brick corners with rounded balconies at the Roelof Hartplein. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88002,
+        52.35615
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-before.jpg",
+          "alt": "Two corner blocks of the same brown brick with rows of equal windows",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-after.jpg",
+          "alt": "A row of stepped and shouldered gables on the left and a red corner house with white bands and gables on the right",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-before.jpg",
+          "alt": "Long rows of brown and black fronts with the same windows",
+          "caption": "Van Baerlestraat, from the Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-after.jpg",
+          "alt": "Red fronts with white corner blocks, a dark plastered row, white balconies and tall dark shop fronts",
+          "caption": "Van Baerlestraat, from the Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Eerste Constantijn Huygensstraat, house by house",
+      "text": "51 houses on the Eerste Constantijn Huygensstraat now have their own fronts, read from street photos: the black brick corner with its white bands, red gables with hoisting beams, white balconies and bay windows. Before, the street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.87443,
+        52.364
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-before.jpg",
+          "alt": "The same brown brick corner house repeated along a street",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-after.jpg",
+          "alt": "A black brick corner house with white bands, then red brick gables with hoisting beams",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-before.jpg",
+          "alt": "Brown fronts with the same large windows on both sides",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-after.jpg",
+          "alt": "Lower brick houses with dormers, white balconies and one tall gabled house",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Javastraat, house by house",
+      "text": "140 houses on the Javastraat now have their own fronts, read from street photos: brown and pale brick, balconies, striped brick, gables with hoisting beams, the yellow Eltheto house and the two schools. Before, the whole street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.93345,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-before.jpg",
+          "alt": "A long row of near-identical dark brick fronts",
+          "caption": "Javastraat, odd side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-after.jpg",
+          "alt": "Brown and pale brick fronts with their own gables, balconies and stripes",
+          "caption": "Javastraat, odd side — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-before.jpg",
+          "alt": "A row of brick fronts with flat roofs",
+          "caption": "Javastraat, even side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-after.jpg",
+          "alt": "Brick fronts with gables, dormers and iron balconies",
+          "caption": "Javastraat, even side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [

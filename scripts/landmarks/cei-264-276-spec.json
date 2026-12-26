@@ -1,0 +1,39 @@
+{
+ "id": "cei-264-276",
+ "name": "Ceintuurbaan 264-276",
+ "heightMetres": 19.0,
+ "bagYear": 1896,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6f5d56",
+  "greyBrick": "#765b52",
+  "sandstone": "#9f8168",
+  "red": "#85543f",
+  "slate": "#5a5c5d",
+  "ochre": "#dfdccf",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a5136",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#6d7478",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#b39c70",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Ceintuurbaan 264-276 (1896)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

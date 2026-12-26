@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## The Ceintuurbaan, house by house (2026-12-26)
+
+- **What:** 198 houses that still wore generated fronts are 35 hand-made rows (`ceintuur-even-builder.ts`, `ceintuur-odd-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day.
+- **Shared pieces:** `ceintuur-kit.ts` writes a house in one line: `H(floors, eaves, ground storey, own things)`, and `row` cuts a straight building line into house widths.
+- **Left alone:** nos. 278 and 338 already have models. Still generated: 93-101, 111-139, 81-83, 89, 161, 199, 251-255, the second house of 191, 448-480 (one large block of 2000), and no. 282, the old cinema with
+  Coffee & Coconuts, which needs a model of its own.
+- **Not shops:** no. 243 (listed as a yoga school) and Javastraat 157 (Schaafsma) are homes without a shopfront, and are in `notShops.ts` now.
+- **Javastraat 100:** the building tiles draw it under an OpenStreetMap outline, so a second house stood inside our row and its shop window was empty. The outline is left out, and `drawnAs` in
+  `scripts/retail-bays/allow.json` files the shop under the id the city knows.
+- **Brick:** the first colours came out orange beside the photo. A model's colour is kept in the catalogue entry as well as in its spec, so a new spec colour alone changes nothing.
+- **Red slabs behind corner houses:** the foundation under a front without a body of its own ran 11.5 m back. It is shallow now, and `footing` puts one under the corner body (also mended two Van Baerlestraat corners).
+
+## The Van Baerlestraat, house by house (2026-12-26)
+
+- **What:** 82 houses that still wore generated fronts are twenty hand-made rows (`baerle-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved live shop
+  fronts on all five streets of this round on a card that day. Brick, gables and shops were checked against the street photo in game pictures.
+- **Left alone:** nos. 14-18, 22-50, 56-88, 92-98, 17, 21-27 and 33 already have models.
+- **Not shops:** no. 77 is a home and nos. 144-146 a notary's office; both had a made-up shop front and are in `notShops.ts` now.
+- **Shared pieces:** `rear` (a back wall that shows from a side street), `lit` (a row of real lights over a shop front) and `decks` (balconies round a corner) in `baerle-builder.ts`.
+- **Kit traps:** windows in the ground storey above a shop are hidden by the shop's paint, so use `lit`; a painted ground storey with a side door on a narrow corner front flickers, so leave that door in brick;
+  a pand with fronts on two streets needs both, or its side stays a blank wall (`npm run check:blank-walls`).
+
+## The Eerste Constantijn Huygensstraat, house by house (2026-12-26)
+
+- **What:** 51 houses that still wore generated fronts are eleven hand-made rows (`constantijn-builder.ts`), read from street photos of 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day. The brick and the gables were checked against the street photo in game pictures.
+- **Left alone:** nos. 71-73, 84, 98 and 102-106 already have models; 4-64 and the other large blocks of 2006-2012 are not repeated houses and wait for a lane of their own.
+- **Shared kit:** the looks and the one-line fronts of this street moved to `amsterdam-1890-row.ts`, for the Van Baerlestraat and the streets after it.
+- **Kit traps:** a street that slopes needs two models where the pavement bends (1 and 3-13); a yard lower than the street needs `founded`; an awning's top stays under 3.25 m or it covers the shop's name;
+  a corner facet under about 2 m takes straight window heads, as an arch runs outside its frame.
+
+## The Javastraat, house by house (2026-12-26)
+
+- **What:** the 140 houses of the Javastraat (nos. 1 to 196) that still wore generated fronts are 24 hand-made rows (`java-builder.ts`, `java-2-builder.ts`),
+  read from street photos of 2025: gables, balconies, striped brick, corner towers, the Eltheto house and the two schools. Their shops are live. Left alone: nos. 97-117, which are in a block face, and the flats of 1989-95 at 521-763.
+- **How:** three designs carry most of the street. `three`, `pairs`, `wide` and `homes` in `java-builder.ts` each take a roof, a balcony side and a shop colour, so a house is one line.
+- **Brick:** the first build used `#805c4e` for the redder houses. The game's light turned that orange beside the brown street, so it is `#7a5f56` now, and the pale brick lost its yellow (not Eltheto's, which is yellow).
+- **Kit traps:** a first-floor window below the ground storey's height (`foot`, 4 m unless set) is hidden behind it; give the row its real `foot`. Two rears that can be seen from the Borneostraat got their windows and the low shops in front of them.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
