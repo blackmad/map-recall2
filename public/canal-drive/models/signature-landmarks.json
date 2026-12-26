@@ -528409,6 +528409,206 @@
         "bytes": 13496,
         "triangles": 403
       }
+    },
+    "evangelisch-centrum-oost": {
+      "id": "evangelisch-centrum-oost",
+      "name": "Evangelisch Centrum",
+      "modelUrl": "./models/evangelisch-centrum-oost.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012117241"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.93467019,
+          52.36500349
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 20.1,
+        "widthMetres": 43.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.93467019,
+          52.36500349
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012117241 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1914,
+      "materialOverrides": {
+        "brick": "#64544a",
+        "concrete": "#a89d83",
+        "white": "#c4c1b4",
+        "glass": "#48535c",
+        "slate": "#4b4e52",
+        "red": "#6e4637",
+        "pink": "#6b6964",
+        "copper": "#6a2f2d",
+        "bronze": "#4b2722",
+        "ochre": "#5d6063",
+        "blue": "#2a4486",
+        "gold": "#7d4a26",
+        "dark": "#33302d"
+      },
+      "attribution": {
+        "title": "Evangelisch Centrum",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9349055,
+              52.3650121
+            ],
+            [
+              4.9349054,
+              52.3650133
+            ],
+            [
+              4.9348744,
+              52.365013
+            ],
+            [
+              4.9348746,
+              52.3650212
+            ],
+            [
+              4.9348035,
+              52.3650422
+            ],
+            [
+              4.9346809,
+              52.3650783
+            ],
+            [
+              4.9346792,
+              52.365076
+            ],
+            [
+              4.9344452,
+              52.3650735
+            ],
+            [
+              4.9344168,
+              52.3650732
+            ],
+            [
+              4.9344172,
+              52.3650629
+            ],
+            [
+              4.9343926,
+              52.3650625
+            ],
+            [
+              4.9343308,
+              52.3650626
+            ],
+            [
+              4.9343313,
+              52.3650354
+            ],
+            [
+              4.934316,
+              52.3650353
+            ],
+            [
+              4.9342805,
+              52.365035
+            ],
+            [
+              4.9342824,
+              52.3649693
+            ],
+            [
+              4.9342844,
+              52.3648965
+            ],
+            [
+              4.9348779,
+              52.3649028
+            ],
+            [
+              4.934878,
+              52.3649068
+            ],
+            [
+              4.9349173,
+              52.3649075
+            ],
+            [
+              4.9349161,
+              52.3649339
+            ],
+            [
+              4.934908,
+              52.3649338
+            ],
+            [
+              4.9349072,
+              52.3649497
+            ],
+            [
+              4.9349129,
+              52.3649498
+            ],
+            [
+              4.9349104,
+              52.3649948
+            ],
+            [
+              4.9349061,
+              52.3649947
+            ],
+            [
+              4.9349055,
+              52.3650121
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -26.319623947143555,
+          -0.46000000834465027,
+          -8.771416664123535
+        ],
+        "max": [
+          17.454139709472656,
+          12.100000381469727,
+          11.891769409179688
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.93467019,
+          52.36500349
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 43.77376365661621,
+        "heightMetres": 12.560000389814377,
+        "depthMetres": 20.663186073303223,
+        "depthCoverage": 0.47720984003009753
+      },
+      "triangles": 3128,
+      "bytes": 54572,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
