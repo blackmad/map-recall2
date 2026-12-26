@@ -697,7 +697,7 @@ export interface RoadBuildStats {
   carried?: number;
   groundCut?: number;
   groundUnder?: number;
-  kerbCut?: number;
+  /** Kerb runs drawn on bridges where the survey has none. */ kerbAdded?: number; kerbCut?: number;
   /** redDedupe: pavement-level polygons cut under a red fietspad of their own level. */
   redCut?: number;
   /** RoadBuildInput.covers: deck polygons drawn on a passage's roof, ground polygons drawn (in part) on a passage floor. */
@@ -1334,6 +1334,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   for (const e of cell.kerbs) for (const run of kerbRuns(e)) drawKerb(run);
   // zonePlateaus.ts: a plateau's edges against road level get the kerb face the survey has no run for.
   for (const run of index.plateauKerbRuns()) drawKerb(run);
+  // A raised strip on a bridge against its road, where the survey has no kerb: it stood 10 cm over the road without a face (Gooiseweg, 52.318672, 4.961664).
+  if (input.bridgeGaps && !far) {
+    const deckPolys: { c: RoadClass; h: number; rings: readonly (readonly Vec2[])[] }[] = [];
+    for (let k = 0; k < index.own; k++) if (index.records[k].h >= 1 && (isLow(index.drawClass(k)) || index.raised(k))) deckPolys.push({ c: index.drawClass(k), h: index.records[k].h, rings: index.ringsOf(k) });
+    if (deckPolys.length > 1) for (const run of bareKerbRuns(kerbEdges(deckPolys, 0.05), cell.kerbs.map(e => decodeKerb(e, 0)))) { stats.kerbAdded = (stats.kerbAdded ?? 0) + 1; drawKerb(run); }
+  }
   for (const l of Object.keys(layers) as RoadLayer[]) if (!layers[l]!.indices.length) delete layers[l];
   stats.ms = Date.now() - t0;
   return { layers, stats, skipped, ...(carry ? { lowDeck: (k: number) => lowDeckSet.has(k) } : {}) };
@@ -1457,6 +1463,29 @@ export function kerbEdges(polys: readonly { c: RoadClass; h: number; rings: read
     extend(run, true); extend(run, false);
     out.push(run);
   });
+  return out;
+}
+
+/** A kerb of the survey this near an edge, metres, is that edge's own. */
+const KERB_THERE_M = 0.6;
+/** The parts of `runs` that no line of `kerbs` runs along, segment by segment (judged at the middle). */
+export function bareKerbRuns(runs: readonly (readonly Vec2[])[], kerbs: readonly (readonly Vec2[])[]): Vec2[][] {
+  if (!runs.length) return [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of runs) for (const p of r) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+  const M = KERB_THERE_M, segs: [Vec2, Vec2][] = [];
+  for (const k of kerbs) for (let i = 1; i < k.length; i++) { const a = k[i - 1], b = k[i]; if (Math.max(a[0], b[0]) >= x0 - M && Math.min(a[0], b[0]) <= x1 + M && Math.max(a[1], b[1]) >= y0 - M && Math.min(a[1], b[1]) <= y1 + M) segs.push([a, b]); }
+  const there = (x: number, y: number) => segs.some(([a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0; return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) < M; });
+  const out: Vec2[][] = [];
+  for (const r of runs) {
+    let cur: Vec2[] = [];
+    for (let i = 1; i < r.length; i++) {
+      if (there((r[i - 1][0] + r[i][0]) / 2, (r[i - 1][1] + r[i][1]) / 2)) { if (cur.length > 1) out.push(cur); cur = []; continue; }
+      if (!cur.length) cur.push(r[i - 1]);
+      cur.push(r[i]);
+    }
+    if (cur.length > 1) out.push(cur);
+  }
   return out;
 }
 

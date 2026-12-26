@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeLine } from './parks';
 import { densifyOnRelief, emptyMesh, type MeshArrays } from './drape';
-import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing, deckStretches } from './roadSurfaces';
+import { bareKerbRuns, buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing, deckStretches } from './roadSurfaces';
 import { buildStreets, carriageGrid, crossCuts, discOnSurvey, junctionGeometry, prepareWays, LIFT, PAINT_ON_SURVEY, ROAD_MARK_LIFT, type LocalWay } from './streets';
 import { stations } from './drape';
 import { cycleThrough } from './cycleThrough';
@@ -434,4 +434,12 @@ test('a kerb that goes on to a viaduct and off it again is cut there, not for a 
   assert.deepEqual(deckStretches(5, [1, 2, 3]), [[0, 3], [3, 5]]);
   assert.deepEqual(deckStretches(10, [4, 5]), [[0, 10]]);
   assert.deepEqual(deckStretches(4, []), [[0, 4]]);
+});
+
+test('bareKerbRuns: only the stretch no kerb of the survey runs along is left', () => {
+  const run: [number, number][] = [[0, 0], [10, 0], [20, 0], [30, 0]];
+  assert.deepEqual(bareKerbRuns([run], []), [run]);
+  assert.deepEqual(bareKerbRuns([run], [[[-1, 0.1], [31, 0.1]]]), []);
+  assert.deepEqual(bareKerbRuns([run], [[[10, 0.2], [20, 0.2]]]), [[[0, 0], [10, 0]], [[20, 0], [30, 0]]]);
+  assert.deepEqual(bareKerbRuns([run], [[[0, 5], [30, 5]]]), [run], 'the kerb across the road is another');
 });

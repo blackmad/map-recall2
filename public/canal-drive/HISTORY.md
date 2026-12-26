@@ -28,9 +28,11 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- A raised strip on a bridge gets a kerb against its road where the survey has none (`bareKerbRuns`, deck level only): the strip between the two
+  halves of the Gooiseweg stood 10 cm over the road without a face (52.318672, 4.961664), before this branch too. Not counted yet.
 - Two decks that share a side line each carry the street 30 cm past it. They stopped just short of it, and the ground below came through: a slot
   some 20 cm wide along the viaduct, up to 3.5 m deep (Gooiseweg, 52.318672, 4.961664; 7_-5, 52.332372, 5.014776). It was there before the side
-  lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Not counted yet.
+  lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Counted: shards -3.7 m2, cut +5 m2, gaps +1.7 m, -5_2 mismatch 10 over its limit.
 - Beside a declared end where the height data steps by itself (`uneven` in deckEnds.json, measured by stage-deck-ends.ts; 141 of 501 ends), relief less
   than 10 cm over the land grid does not count (-4_-1, 52.365752, 4.842088). At every end the rule made as many steps as it took out (count: -4_-1
   repaired, new gaps in -1_6 and -13_6). Small steps round all ends: 3,220 without the rule, 3,476 with it everywhere, 2,334 with it at the uneven ones.
