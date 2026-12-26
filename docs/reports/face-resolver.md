@@ -45,7 +45,11 @@ It runs last on an export, on the corners as they are stored (`scripts/landmarks
 3. **It is proven.** A result counts only when the audit reads at most 0.5 m2 of flicker, a depth picture from 13 sides finds no hole, a look
    straight at each of the eight largest walls finds nothing painted over (a material that stood behind another and now shows), and no opening count of `check-glb-openings.ts`
    is higher than before. An installed landmark also has to stay within its size budget (`model-budget.ts`) and its share of sticker
-   windows (`check-window-stickers.ts`). If the first attempt fails, three others are tried. A result that fails is not kept.
+   windows (`check-window-stickers.ts`). If the first attempt fails, others are tried. A result that fails is not kept.
+
+When moving a front makes a window read worse, that front stays where it is and the wall is cut behind it instead; a place that still reads wrongly holds more of what is around it,
+for up to four rounds. The hole test looks again at a suspect spot with 2 cm pixels, passes over surfaces that only moved, and finds thin bars that vanished.
+With this 339 of 370 remaining models pass.
 
 Which of two faces on one plane stays is decided over the whole surface, not triangle by triangle. Painted letters stand 3 to 5 mm in front of their
 board, and rounding tilts and shifts their small triangles by as much; the sign of the Kesbeke shop lost parts of its letters that way, in a result
@@ -67,6 +71,8 @@ too: Symphony gained 10,700 triangles for 232 m2 of flicker, now 100. Moving cos
 
 ## Not covered
 
+- Walls wound inside out on two-sided materials. "In front" is read from the winding, so their windows move into the wall. Valley is the only large case found among 170 models
+  (2,008 m2 of window on the measure; the next is 7 m2 in the group of 69); `check:blank-walls` catches it.
 - Street fronts (`models/ordinary-buildings/chunks/`) and the buildings generated from the tiles have their own path (`coplanarSurfaces.ts`).
 - The simplified far models (`.lod1`, `.lod2`) are made from the resolved file but not resolved themselves.
 - Overlaps between two neighbouring models.

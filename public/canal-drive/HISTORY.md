@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 69 more buildings without flickering surfaces (2026-12-26)
+
+- **What:** 1,352 m2 of overlapping surfaces gone on 69 models (Vinoly, the Anton fire station, the Afrikahuis, the Rijksmuseum, many house blocks), for 1.8 % more triangles on them.
+  The list of `check:model-flicker` goes from 366 to 297 models, 9,796 to 8,443 m2. A close-up of every model was compared with the one before.
+- **The tool** leaves a window's front in place when moving it would make the window read wrongly (up to four rounds), and its hole test looks closer: 2 cm pixels, thin bars that vanish,
+  nothing said about surfaces that only moved. It reads the windows before the hole test, which is by far the slowest step, and skips that test for a result it has to repeat anyway.
+- **Valley is not in it** (2,990 m2, the largest left). The tool passes it, but `check:blank-walls` then counts 2,364 m2 of plain wall against 842. Many of its walls are wound inside out on
+  two-sided materials, so "in front" points inwards and the windows go deeper behind their wall. They are 1.5 to 3 cm behind it in the shipped model already, so nobody sees them today either.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
