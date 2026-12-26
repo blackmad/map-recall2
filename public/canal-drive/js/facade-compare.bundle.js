@@ -2645,6 +2645,20 @@
     }
   }
   function dormer(s2, d, plan) {
+    const from = s2.out.length, stands = drawDormer(s2, d, plan), way = s2.dir(d.axis === "v" ? [-d.c, 0, 0] : [0, -d.c, 0]);
+    const mark = {
+      stated: !!d.standing,
+      ...d.band ? { bandRepeats: Math.max(1, Math.round(d.dw / 1.5)) } : {},
+      toMiddle: [way[0], way[1]],
+      back: (by) => {
+        const at = new RoofSink(s2.rect, s2.h0, s2.dims);
+        return drawDormer(at, { ...d, pf: d.pf - by }, plan) ? at.out : [];
+      }
+    };
+    for (let i = from; i < s2.out.length; i++) s2.out[i].dormer = mark;
+    return stands;
+  }
+  function drawDormer(s2, d, plan) {
     const P2 = (a, b, z) => d.axis === "v" ? [b, d.side * a, z] : [d.side * a, b, z];
     const n = d.axis === "v" ? [0, d.side, 0] : [d.side, 0, 0];
     const tan = (sg) => d.axis === "v" ? [sg, 0, 0] : [0, sg, 0];
@@ -2824,17 +2838,15 @@
       for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s2, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W3 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
-  var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
     if (!ds.length) return;
     const ends2 = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
     const dw = Math.max(0.7, Math.min(1, W3 / ds.length - 1.1));
     for (const e of ends2) for (const dm2 of ds) {
-      const ornate = dm2.kind === "ornate-pinnacle", from = s2.out.length;
+      const ornate = dm2.kind === "ornate-pinnacle";
       const kd = plan.buurtKit?.dormer;
       dormer(s2, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W3, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W3 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
-      for (let i = from; i < s2.out.length; i++) ROW_DORMER_TRIS.add(s2.out[i]);
     }
   }
   function buildRowPitched(s2, plan, L, W3, R) {

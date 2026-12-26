@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Dormer windows stand on their roofs",
+      "text": "On 2,901 houses with a narrow, skewed or notched plan, dormer windows stuck out past the walls or were cut in half. They now stand whole on the roof, set back or moved along by up to a few metres. The few that fit nowhere are gone.",
+      "where": [
+        4.885532,
+        52.37786
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-before.jpg",
+          "alt": "A pointed roof with half a dormer: a grey bar in the sky and a white triangle on the tiles",
+          "caption": "Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-after.jpg",
+          "alt": "The same roof with a whole dormer behind its slope",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Old houses wear their real gables",
       "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
       "where": [
