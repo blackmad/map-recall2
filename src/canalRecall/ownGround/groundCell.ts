@@ -1219,6 +1219,8 @@ export function buildCell(input: CellInput): BuiltCell {
   const cutLand = (toWalls = input.shoreCut !== false) => {
     const atShore = mask && fine && toWalls ? { ...mask, sdf: trueToShores(mask, geoAround.shores, [x0 - 2, y0 - 2, x1 + 2, y1 + 2]) } : mask;
     const wetLand = atShore && input.wetHoles !== false && input.wetGround?.length ? { ...atShore, sdf: liftLandInRings(atShore, input.wetGround, roadIndex ? { covered: (x, y) => roadIndex.findAll(x, y).length > 0, clear: (x, y) => !(input.closeLandEdge !== false && (deckOver?.(x, y) || (input.bridgeWings !== false && roadIndex.findAll(x, y).some(k => roadIndex.records[k].h > 0)))) && surface.ground(x, y) - waterZAt(input.waterAround, x, y, CANAL_WATER_Z) >= WET_CLEAR_M } : undefined) } : atShore;
+    // The quay heads just put back spill half a metre past the walls beside them on the one metre raster: cut to the shore again, but for the heads.
+    if (wetLand && wetLand !== atShore && fine && toWalls) wetLand.sdf = trueToShores(wetLand, geoAround.shores, [x0 - 2, y0 - 2, x1 + 2, y1 + 2], insideRings(input.wetGround!));
     return wetLand && carried && input.cutUnderBridges !== false ? { ...wetLand, sdf: cutLandUnderBridges(wetLand, carried.rings, cutBanks ?? carried.shores) } : wetLand;
   };
   const feetAround: DeckBuildInfo[] = [];
