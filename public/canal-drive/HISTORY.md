@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## What's New pictures are read against the street photo first (2026-12-26)
+
+- **Why:** on 26 December David pointed at six published What's New pictures (a bare wall, off-centre windows, a daycare drawn as a toy shop). The faults could be seen before publishing.
+- **What:** `npm run picture:read` puts the picture, three enlarged parts and the street photo together; a fresh Sonnet fills in a form per house front; `whatsNewFrontForms.ts` turns the forms into
+  named faults. Each gets an answer in `scripts/whats-new/picture-reads/`. `check:whats-new-images` reminds of pictures from 27 December on that were not read. It never fails on them.
+- **Measured** on published pictures. Asked for "any faults", Sonnet found 1 of David's 5 clear ones in 44 pictures and Haiku none. With forms and enlarged parts it found 4 of 5 in 16 pictures. It named 48 things
+  there, and 35 were right when looked at (the form was shaped on some of the same pictures; the readers were new). Two of its rules were tightened after that count.
+- **Not covered:** the guitars at MIDI Amsterdam (a synthesizer shop) were missed in the last run; the photo may be a year or more old, so a new shop can look wrong. An AI verdict on the whole
+  picture was tried on 22 December and dropped.
 ## Tree crowns begin above the rider's head (2026-12-26)
 
 David's picture before Golden Thali on the Olympiaplein (52.346743, 4.865772): leaves as wide as a shop. The grown trees (`freePlants/grownTrees.ts`) are drawn 1 high and scaled, and
