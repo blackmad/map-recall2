@@ -4177,18 +4177,18 @@
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59": {
-      "updatedAt": "2026-12-26T01:30:26.043Z",
-      "version": "3f42e620a25124a7",
+      "updatedAt": "2026-12-26T11:51:22.656Z",
+      "version": "bb9d628d9a3a8f87",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod1": {
-      "updatedAt": "2026-12-26T01:30:33.447Z",
-      "version": "00c4151fc4e01c64",
+      "updatedAt": "2026-12-26T18:22:14.800Z",
+      "version": "f7de3351acd03ff1",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod2": {
-      "updatedAt": "2026-12-26T01:30:35.867Z",
-      "version": "ee44ab2a6b64d876",
+      "updatedAt": "2026-12-26T18:22:14.800Z",
+      "version": "55f3f235b2d9b3ef",
       "dateSource": "asset-update"
     },
     "danzigerkade-1": {
@@ -4352,13 +4352,13 @@
       "dateSource": "asset-update"
     },
     "danzigerkade-25": {
-      "updatedAt": "2026-12-26T01:02:05.911Z",
-      "version": "9a35bd690661c2f3",
+      "updatedAt": "2026-12-26T11:37:59.004Z",
+      "version": "dd3828b924dc2006",
       "dateSource": "asset-update"
     },
     "danzigerkade-25.lod2": {
-      "updatedAt": "2026-12-26T01:03:53.391Z",
-      "version": "7f3b660646ec887e",
+      "updatedAt": "2026-12-26T11:38:18.087Z",
+      "version": "40e5e3a5a916bf88",
       "dateSource": "asset-update"
     },
     "danzigerkade-3": {
@@ -17777,18 +17777,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192": {
-      "updatedAt": "2026-12-22T18:21:29.979Z",
-      "version": "eb6f05fcbe00d1cf",
+      "updatedAt": "2026-12-26T11:37:58.495Z",
+      "version": "ea3675d88ea854fa",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.423Z",
-      "version": "efec031e592d5344",
+      "updatedAt": "2026-12-26T11:38:17.492Z",
+      "version": "8cb92d5c1a74d732",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.099Z",
-      "version": "5dfa635255829c45",
+      "updatedAt": "2026-12-26T11:38:17.936Z",
+      "version": "92855d06a9be0b5f",
       "dateSource": "asset-update"
     },
     "prinsengracht-230-246": {
@@ -26162,13 +26162,13 @@
       "dateSource": "asset-update"
     },
     "wpw-59-71.lod1": {
-      "updatedAt": "2026-12-26T16:09:18.680Z",
-      "version": "c564cd75e0e0ac72",
+      "updatedAt": "2026-12-26T18:15:23.364Z",
+      "version": "ca0e35f5f9781d0b",
       "dateSource": "asset-update"
     },
     "wpw-59-71.lod2": {
-      "updatedAt": "2026-12-26T16:09:32.928Z",
-      "version": "475225eea3b0310c",
+      "updatedAt": "2026-12-26T18:15:23.968Z",
+      "version": "01e89d038756ff12",
       "dateSource": "asset-update"
     },
     "wpw-60-74": {
@@ -26279,6 +26279,186 @@
     "wpw-98-114.lod2": {
       "updatedAt": "2026-12-26T16:09:36.704Z",
       "version": "eac501091eed411e",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146": {
+      "updatedAt": "2026-12-26T00:05:19.454Z",
+      "version": "6f43af6e64bd816a",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "ebf6157c2c338e3b",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "c81a36b1aef60339",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2": {
+      "updatedAt": "2026-12-26T07:27:26.785Z",
+      "version": "1d691b0a46b5aeb2",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod1": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "469c8a5d50cae877",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod2": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "dd2d7acc088197d3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250": {
+      "updatedAt": "2026-12-26T00:02:40.942Z",
+      "version": "27d27846b50b02be",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "73ada991d7b65eb3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "bcfc55c5762c9bb3",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13": {
+      "updatedAt": "2026-12-26T12:25:49.026Z",
+      "version": "07f63db3cee2a4bb",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod1": {
+      "updatedAt": "2026-12-26T18:22:14.800Z",
+      "version": "967882379fa3393a",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod2": {
+      "updatedAt": "2026-12-26T18:22:14.800Z",
+      "version": "45e3bfa82aaa4c90",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-kubus": {
+      "updatedAt": "2026-12-26T09:35:00.324Z",
+      "version": "602efc8f40e613eb",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-kubus.lod1": {
+      "updatedAt": "2026-12-26T09:37:48.604Z",
+      "version": "bb4bb612ce2e6dd8",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-kubus.lod2": {
+      "updatedAt": "2026-12-26T10:40:48.916Z",
+      "version": "d5564b26a28fd703",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128": {
+      "updatedAt": "2026-12-26T08:13:35.365Z",
+      "version": "eff23c88c88f4b5e",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod1": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "0fcff3640fe458f0",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod2": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "e692adbedfacfa4b",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6": {
+      "updatedAt": "2026-12-26T10:31:13.728Z",
+      "version": "9669c0df4bdf9eee",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6.lod1": {
+      "updatedAt": "2026-12-26T10:32:46.460Z",
+      "version": "0b69240a898d3a77",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6.lod2": {
+      "updatedAt": "2026-12-26T10:40:44.544Z",
+      "version": "883d5872f3155bed",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370": {
+      "updatedAt": "2026-12-26T10:31:28.636Z",
+      "version": "0bf7da53f2a4583c",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370.lod1": {
+      "updatedAt": "2026-12-26T10:32:46.784Z",
+      "version": "db824f80584c13c0",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370.lod2": {
+      "updatedAt": "2026-12-26T10:40:45.892Z",
+      "version": "704f1e1eb9d23c17",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410": {
+      "updatedAt": "2026-12-26T10:31:36.900Z",
+      "version": "a91547233d730ef4",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410.lod1": {
+      "updatedAt": "2026-12-26T09:56:49.040Z",
+      "version": "c3471cb72a8bdf99",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410.lod2": {
+      "updatedAt": "2026-12-26T10:40:46.892Z",
+      "version": "b091958b41f43207",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7": {
+      "updatedAt": "2026-12-26T10:40:37.572Z",
+      "version": "c7ccf64aa7f74bda",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7.lod1": {
+      "updatedAt": "2026-12-26T10:40:43.876Z",
+      "version": "7fd7d5633c1b9397",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7.lod2": {
+      "updatedAt": "2026-12-26T10:40:48.372Z",
+      "version": "7ba2ceb45908e4bd",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24": {
+      "updatedAt": "2026-12-26T10:31:07.112Z",
+      "version": "babcca2411d6ddf4",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24.lod1": {
+      "updatedAt": "2026-12-26T09:37:47.848Z",
+      "version": "f6a50bf813aba794",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24.lod2": {
+      "updatedAt": "2026-12-26T10:32:48.720Z",
+      "version": "ae52ea5dc57826da",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80": {
+      "updatedAt": "2026-12-26T09:32:24.968Z",
+      "version": "fc2ed9e9313918c0",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod1": {
+      "updatedAt": "2026-12-26T09:32:54.620Z",
+      "version": "baf69dbc7924e083",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod2": {
+      "updatedAt": "2026-12-26T09:32:55.592Z",
+      "version": "7c8d71d040ec17c4",
       "dateSource": "asset-update"
     }
   }

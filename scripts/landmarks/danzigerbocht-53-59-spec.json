@@ -13,11 +13,13 @@
   "monuments": "none (new-build)"
  },
  "materialOverrides": {
+  "pink": "#46302b",
+  "gold": "#d2a93c",
   "frame": "#8d8a80",
   "glass": "#566b76",
   "dark": "#35383b",
   "slate": "#5f6366",
-  "bronze": "#4b4742",
+  "bronze": "#5b4039",
   "canopyGlass": "#a9b9bd",
   "greyBrick": "#4a4f53",
   "brick": "#64574f",
