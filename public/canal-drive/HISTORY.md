@@ -28,10 +28,13 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- The slab and the deck top of a bridge over dry land are no wider than the survey's road at the stations where it has nothing raised (`landedWidths`): the
+  deck ran on at its full width, and bare strips of it lay beside the road. 483 m2 at 73 bridges, 277 m2 of it 50 cm up or more (52.310137, 4.97916).
+  A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. Not counted yet.
 - A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).
-  Past that a strip of paving lay over the road: 121 m2 at 16 bridges (52.419359, 4.885668; 52.310107, 4.979141). Not counted yet.
+  Past that a strip of paving lay over the road: 121 m2 at 16 bridges (52.419359, 4.885668; 52.310107, 4.979141). Counted with the four before it: 31 to 29 over.
 - On the way to a declared end a bridge's slab is no wider than the road or pavement there, and no railing stands in the road (`landedWidths`, `railInRoad` in
-  decks.ts). The declared ends had added both: bare slab 163 to 723 m2 at 311 bridges, railing in the road 270 m more at 34 (52.388676, 4.920517;
+  decks.ts). The declared ends had added both: bare slab over the raw terrain 163 to 723 m2 at 311 bridges (418 m2 of it 50 cm up or more, now 154), railing in the road 270 m more at 34 (52.388676, 4.920517;
   52.337889, 4.891827). Now 270 m2, and 31 m more. Not counted yet.
 - A pavement that is level with a bridge at its end line belongs to it and is carried on, down to 3.5 m (`levelFoot` in groundStore.ts); before, only where the
   ground lay less than 2 m under the deck. It dropped 2.5 m into the canal's hole beside the bridge (52.405859, 4.922171). 6 of 307 bridges change. Not counted yet.

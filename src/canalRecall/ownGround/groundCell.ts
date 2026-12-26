@@ -1428,10 +1428,12 @@ export function buildCell(input: CellInput): BuiltCell {
   const onSurvey = (deck: DeckSurface, w: ReturnType<typeof deckWidths>) => (roadIndex?.hasDecks && input.deckLines !== false && deck.profile.family !== DRY_WAY_DECK ? onSurveyEdge(deck.profile, w, (x, y) => roadIndex.onDeck(x, y), input.deckLevel !== false) : w);
   // Over dry land only: beside a bridge over water the deck next to it is a bridge of its own, with its own railing (BRU2275).
   const dryDecks = [...input.decks, ...(input.decksAround ?? [])].filter(d => d.profile.family === DRY_WAY_DECK && !d.profile.overFlat);
+  // Over dry land a deck is no wider than the survey's road where that lies on the ground beside it (decks.ts landedWidths).
+  const trimmed = (deck: DeckSurface, w: ReturnType<typeof deckWidths>) => (roadIndex && deck.profile.family === DRY_WAY_DECK ? landedWidths(deck, w, (x, y) => roadIndex.findAll(x, y).length > 0, (x, y) => roadIndex.onDeck(x, y)) : w);
   const bodyOf = (deck: DeckSurface, reach: [number, number], info: DeckBuildInfo[]) => {
     const p = deck.profile, mid = p.x.length >> 1, beside = p.family === DRY_WAY_DECK ? besideDecks(deck, dryDecks) : null, inRoad = p.landing && roadIndex ? railInRoad(deck, (x, y) => roadIndex.findAll(x, y).some(k => { const c = roadIndex.drawClass(k); return c === 'carriage' || c === 'cycle' || c === 'parking'; })) : null, noRail: CrossingTest = beside || inRoad ? (x, y, d, dry) => !!beside?.(x, y) || !!inRoad?.(x, y) || crossing(x, y, d, dry) : crossing;
     const widths = clip ? onSurvey(deck, deckWidths(deck, overWater)) : undefined;
-    return measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, p.x[mid], p.y[mid], CANAL_WATER_Z), surface.height, info, lod === 0, reach, widths && p.landing && roadIndex ? landedWidths(deck, widths, (x, y) => roadIndex.findAll(x, y).length > 0) : widths, noRail, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) });
+    return measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, p.x[mid], p.y[mid], CANAL_WATER_Z), surface.height, info, lod === 0, reach, widths && trimmed(deck, widths), noRail, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) });
   };
   for (const placed of input.bridgeFeet !== false && lod === 0 ? input.decksAround ?? [] : []) {
     if (placed.profile.overFlat || placed.profile.family === DRY_WAY_DECK || bespokeBridge(placed.profile.id)) continue;
@@ -1473,7 +1475,8 @@ export function buildCell(input: CellInput): BuiltCell {
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);
     if (covered && roads) roads.decksCovered++;
-    const topWidths = bespoke ? { left: deck.profile.halfWidth, right: deck.profile.halfWidth } : covered ? (deck.profile.edges ? onEdge(deckWidths(deck, overWater)) : capWidths(deck, { left: deck.profile.halfWidth, right: deck.profile.halfWidth })) : clip ? deckWidths(deck, overWater, onBridgeBand) : undefined;
+    const fullWidths = bespoke ? { left: deck.profile.halfWidth, right: deck.profile.halfWidth } : covered ? (deck.profile.edges ? onEdge(deckWidths(deck, overWater)) : capWidths(deck, { left: deck.profile.halfWidth, right: deck.profile.halfWidth })) : clip ? deckWidths(deck, overWater, onBridgeBand) : undefined;
+    const topWidths = fullWidths && !bespoke ? trimmed(deck, fullWidths) : fullWidths;
     // Past the measured deck, on the way to a declared end (DeckProfile.landing), the street is the ground's own: only the body runs on
     // under it. A deck top there lay just under the grass and gardens beside the road.
     const land = deck.profile.landing, topReach: [number, number] = land ? [Math.max(reach[0], land[0]), Math.min(reach[1], deck.profile.s[deck.profile.s.length - 1] - land[1])] : reach;

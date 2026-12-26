@@ -182,16 +182,27 @@ const nearestStation = (p: DeckSurface['profile'], x: number, y: number): number
 /** A gap in what covers the slab at most this wide, metres, is a seam. */
 const COVER_GAP_M = 0.5;
 /**
- * Widths on the way to a declared end held to what the survey has there: past it the bare slab showed over the ground, 550 m2 at 106
- * bridges (52.388676, 4.920517). `covered`: is there a surveyed road or pavement here? The same arrays without a declared end.
+ * Widths held to what the survey has there on the way to a declared end, and at the stations before that where the survey has nothing `raised`
+ * across the deck: there the road runs on at ground level, and bare slab or deck lay beside it (52.388695, 4.920488; 52.310137, 4.97916: 8 m
+ * wide to each side of a road of 4). `covered`: is there a surveyed road or pavement here? The same arrays where nothing changes.
  */
-export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: Float64Array }, covered: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
-  const p = deck.profile;
-  if (!p.landing) return w;
+export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: Float64Array }, covered: (x: number, y: number) => boolean, raised?: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
+  const p = deck.profile, n = p.s.length;
+  if (!p.landing && !raised) return w;
+  const across = (i: number, t: number): Vec2 => { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; return [p.x[i] - dy / l * t, p.y[i] + dx / l * t]; };
+  const low = Array.from({ length: n }, (_, i) => {
+    // A bridge the survey has no road for keeps its width (a footbridge of 107 m, 52.432935, 4.752006).
+    if (![0, 0.5, -0.5].some(t => covered(...across(i, t)))) return false;
+    if (onLanding(p, p.s[i])) return true;
+    if (!raised) return false;
+    for (let t = -w.right[i]; t <= w.left[i] + 1e-6; t += 0.5) if (raised(...across(i, t))) return false;
+    return true;
+  });
+  if (!low.includes(true)) return w;
   const one = (from: Float64Array, side: 1 | -1) => Float64Array.from(from, (v, i) => {
-    if (!onLanding(p, p.s[i])) return v;
-    const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; let last = 0;
-    for (let t = 0; t <= v + 1e-6 && t - last <= COVER_GAP_M; t += 0.25) if (covered(p.x[i] - dy / l * side * t, p.y[i] + dx / l * side * t)) last = t;
+    if (!low[i]) return v;
+    let last = 0;
+    for (let t = 0; t <= v + 1e-6 && t - last <= COVER_GAP_M; t += 0.25) if (covered(...across(i, side * t))) last = t;
     return Math.min(v, Math.max(last, COVER_GAP_M));
   });
   return { left: one(w.left, 1), right: one(w.right, -1) };
