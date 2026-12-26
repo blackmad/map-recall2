@@ -319,7 +319,7 @@
     "check:canal:core": "tsx scripts/check-canal.ts --part=core",
     "check:canal:rail": "tsx scripts/check-canal.ts --part=rail",
     "check:projection-windows": "node --import tsx scripts/check-projection-windows.ts",
-    "check:glb-openings": "node --max-old-space-size=12288 --import tsx scripts/landmarks/check-glb-openings.ts",
+    "check:glb-openings": "node --max-old-space-size=4096 --import tsx scripts/landmarks/check-glb-openings.ts",
     "test:glb-openings": "node --import tsx --test scripts/landmarks/check-glb-openings.test.ts",
     "check:roof-glazing": "tsx scripts/check-roof-glazing.ts",
     "check:pilaster-tone": "node --import tsx scripts/check-pilaster-tone.ts",
