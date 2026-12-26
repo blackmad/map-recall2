@@ -523093,7 +523093,7 @@
         "slate": "#4b4c4d",
         "bronze": "#6a6b69",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#a6a298",
+        "concrete": "#999a99",
         "stone": "#bdbbb4",
         "brick": "#94552b"
       },
@@ -523211,13 +523211,13 @@
       "bytes": 76392,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "046a68ed94491c50",
+        "sourceHash": "09a778d706f728c7",
         "buildVersion": 2,
-        "bytes": 34740,
+        "bytes": 34744,
         "triangles": 1664
       },
       "lod2": {
-        "sourceHash": "046a68ed94491c50",
+        "sourceHash": "09a778d706f728c7",
         "buildVersion": 6,
         "bytes": 10304,
         "triangles": 337
@@ -523422,7 +523422,7 @@
         "slate": "#4b4c4d",
         "bronze": "#696c6e",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#94938d",
+        "concrete": "#8d9092",
         "stone": "#a9a8a1",
         "greyBrick": "#6f6761"
       },
@@ -523572,13 +523572,13 @@
       "bytes": 60676,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "08fc42a87e51c66b",
+        "sourceHash": "1e6329d9e0495ca5",
         "buildVersion": 2,
         "bytes": 35312,
         "triangles": 1639
       },
       "lod2": {
-        "sourceHash": "08fc42a87e51c66b",
+        "sourceHash": "1e6329d9e0495ca5",
         "buildVersion": 6,
         "bytes": 18204,
         "triangles": 806
@@ -523625,7 +523625,7 @@
         "slate": "#4b4c4d",
         "bronze": "#3f4143",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#a19e96",
+        "concrete": "#97999a",
         "stone": "#b3b1a9"
       },
       "attribution": {
@@ -523758,13 +523758,13 @@
       "bytes": 45104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b95c7bfd757547e6",
+        "sourceHash": "e9150a5d541fe84f",
         "buildVersion": 2,
         "bytes": 28816,
         "triangles": 1412
       },
       "lod2": {
-        "sourceHash": "b95c7bfd757547e6",
+        "sourceHash": "e9150a5d541fe84f",
         "buildVersion": 6,
         "bytes": 10352,
         "triangles": 401
@@ -524390,8 +524390,8 @@
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#4d5256",
-        "concrete": "#a7a59e",
-        "stone": "#bcbbb4",
+        "concrete": "#9fa2a4",
+        "stone": "#b4b8ba",
         "brick": "#4b4341",
         "blue": "#474f86"
       },
@@ -524695,13 +524695,13 @@
       "bytes": 91036,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9e1ed57bc3a3f1f0",
+        "sourceHash": "d425e04281b0380e",
         "buildVersion": 2,
-        "bytes": 34908,
+        "bytes": 34904,
         "triangles": 1513
       },
       "lod2": {
-        "sourceHash": "9e1ed57bc3a3f1f0",
+        "sourceHash": "d425e04281b0380e",
         "buildVersion": 6,
         "bytes": 10860,
         "triangles": 402
@@ -525403,8 +525403,8 @@
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#494c4d",
-        "concrete": "#b1aca0",
-        "stone": "#c4c0b5",
+        "concrete": "#aaafb1",
+        "stone": "#bfc4c5",
         "gold": "#b3953f"
       },
       "attribution": {
@@ -525544,10 +525544,10 @@
         "depthCoverage": 0.8972731819988168
       },
       "triangles": 2510,
-      "bytes": 44132,
+      "bytes": 44128,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "a1b7614d1ef1f41a",
+        "sourceHash": "f2c0f32871343984",
         "buildVersion": 6,
         "bytes": 7732,
         "triangles": 218
@@ -526161,7 +526161,7 @@
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#50565c",
-        "concrete": "#a3a29c",
+        "concrete": "#9c9fa1",
         "stone": "#bdbdb7",
         "blue": "#78868f",
         "gold": "#a88a36",
@@ -526288,7 +526288,7 @@
       "bytes": 53272,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "14834b61b3470ed5",
+        "sourceHash": "57df32b46515a66f",
         "buildVersion": 6,
         "bytes": 6656,
         "triangles": 111
@@ -526342,7 +526342,7 @@
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
         "greyBrick": "#4a4f53",
-        "brick": "#6e5a50",
+        "brick": "#64574f",
         "concrete": "#9c9d9a",
         "stone": "#b9bab4",
         "blue": "#8b979d"
@@ -526543,13 +526543,13 @@
       "bytes": 72280,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fffe896427c8260a",
+        "sourceHash": "3f42e620a25124a7",
         "buildVersion": 2,
         "bytes": 26576,
         "triangles": 1088
       },
       "lod2": {
-        "sourceHash": "fffe896427c8260a",
+        "sourceHash": "3f42e620a25124a7",
         "buildVersion": 6,
         "bytes": 8876,
         "triangles": 254
@@ -527030,8 +527030,8 @@
         "slate": "#4b4c4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "concrete": "#a9a8a2",
-        "stone": "#bfbeb8",
+        "concrete": "#a2a5a7",
+        "stone": "#b8bbbd",
         "greyBrick": "#5b6063",
         "copper": "#a2562f"
       },
@@ -527359,13 +527359,13 @@
       "bytes": 61808,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e6032f01526c3b4d",
+        "sourceHash": "ee619484d1f6940d",
         "buildVersion": 2,
-        "bytes": 25244,
+        "bytes": 25248,
         "triangles": 951
       },
       "lod2": {
-        "sourceHash": "e6032f01526c3b4d",
+        "sourceHash": "ee619484d1f6940d",
         "buildVersion": 6,
         "bytes": 9768,
         "triangles": 315

@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## 2026-12-26: The older sheds and offices round the Minervahaven
+
+- 36 buildings in 19 models, the last of the Houthavens with the generated look: the sheds of the Danzigerbocht, Rigakade, Archangelkade and Minervahavenweg, the offices at Danzigerkade 3, 11
+  and 17 and Koivistokade 3, the car park behind fins at Koivistokade 36 and the warehouse at Danzigerkade 1. Outlines from the BAG, heights from 3DBAG, walls from the city's street photos.
+- Shared parts are in `scripts/landmarks/shed-parts.ts`: `shed` (ribbed sheet on any outline, with foot, coping and gates), `windows`, `roller`, `door`, `bay`, `gables`, `rooflight`.
+- The street through Danzigerbocht 55 (OSM way 848812240) is an open drive, 4.4 m wide and 4 m high.
+- Every plain wall that a street sees was laid beside its photo and is in `blank-walls-confirmed.json`. Where trees or storage racks hide a wall the entry says so. That round
+  found missing gates, windows and fins on nine models.
+- In a yard that no photo shows, the wall is plain or repeats the side that is known.
+- Danzigerkade 8 and 25 showed a live shop in the generated wall. Their models have no shop room yet (TODO, Houthavens).
+
 ## 2026-12-26: Eighteen newer offices by the Minervahaven
 
 - The Danzigerkade (2, 4, 9, 13, 16, 19, 23, 221), Moermanskkade (301, 401, 500, 600), Archangelkade 22, Rigakade 28 and Koivistokade 54, 56 and 58 were generated blocks: the

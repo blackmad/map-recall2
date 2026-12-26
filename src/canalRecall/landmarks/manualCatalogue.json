@@ -451526,7 +451526,7 @@
    "slate": "#4b4c4d",
    "bronze": "#3f4143",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#a19e96",
+   "concrete": "#97999a",
    "stone": "#b3b1a9"
   },
   "attribution": {
@@ -451668,7 +451668,7 @@
    "slate": "#4b4c4d",
    "bronze": "#6a6b69",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#a6a298",
+   "concrete": "#999a99",
    "stone": "#bdbbb4",
    "brick": "#94552b"
   },
@@ -452042,7 +452042,7 @@
    "slate": "#4b4c4d",
    "bronze": "#696c6e",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#94938d",
+   "concrete": "#8d9092",
    "stone": "#a9a8a1",
    "greyBrick": "#6f6761"
   },
@@ -452724,7 +452724,7 @@
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
    "greyBrick": "#50565c",
-   "concrete": "#a3a29c",
+   "concrete": "#9c9fa1",
    "stone": "#bdbdb7",
    "blue": "#78868f",
    "gold": "#a88a36",
@@ -453122,8 +453122,8 @@
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
    "greyBrick": "#494c4d",
-   "concrete": "#b1aca0",
-   "stone": "#c4c0b5",
+   "concrete": "#aaafb1",
+   "stone": "#bfc4c5",
    "gold": "#b3953f"
   },
   "attribution": {
@@ -453282,7 +453282,7 @@
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
    "greyBrick": "#4a4f53",
-   "brick": "#6e5a50",
+   "brick": "#64574f",
    "concrete": "#9c9d9a",
    "stone": "#b9bab4",
    "blue": "#8b979d"
@@ -454415,8 +454415,8 @@
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
    "greyBrick": "#4d5256",
-   "concrete": "#a7a59e",
-   "stone": "#bcbbb4",
+   "concrete": "#9fa2a4",
+   "stone": "#b4b8ba",
    "brick": "#4b4341",
    "blue": "#474f86"
   },
@@ -454731,8 +454731,8 @@
    "slate": "#4b4c4d",
    "bronze": "#4b4742",
    "canopyGlass": "#a9b9bd",
-   "concrete": "#a9a8a2",
-   "stone": "#bfbeb8",
+   "concrete": "#a2a5a7",
+   "stone": "#b8bbbd",
    "greyBrick": "#5b6063",
    "copper": "#a2562f"
   },
