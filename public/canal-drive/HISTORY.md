@@ -17,6 +17,10 @@
   metre of the path under the Karspeldreef to the bridge's level (4_-7, 52.311478,4.965833). Read on the levels, not counted yet.
 - A raised piece of the survey over a street needs the deck as measured to be drawn, not the stretch to its line: paving beside a bridge's
   end came to lie on the street (52.338185, 4.841257). Near a line the road never lies a few centimetres under the land grid.
+- The stretch to a line is not the measured deck. Whether the survey's road covers a deck is asked of its measured part only: counted over
+  the longer deck, seven covered decks in 22 cells showed their bare top (five at the Europaboulevard, 52.33904, 4.8908). And a deck with a
+  declared end under a road piece is that piece's own: 80 m² of the IJdoornlaan (52.39999, 4.9386) fell 3.5 m into the underpass, because
+  its deck is measured over 11 m of a viaduct of some 75 m. The rest of that viaduct has no deck yet and still hangs in the hole.
 - Tried and taken back, no counter moved: letting the land grid take over from the relief gradually past a line, and stretching two
   decks to the side line they share (the Gooiseweg, 52.318672, 4.961664, keeps a 20 cm dip between them).
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving

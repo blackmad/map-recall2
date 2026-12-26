@@ -95,7 +95,7 @@ import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
-import { landedStretches, raisedPast, standingReaches } from './stackDecks.js';
+import { landedStretches, measuredRange, raisedPast, standingReaches } from './stackDecks.js';
 import { deckPad, type DeckSurface, GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { surveyedUnder } from './surveyedUnder.js';
 import { edgeSquares } from './edgeSquares.js';
@@ -1323,9 +1323,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // parapet; the deck top keeps to the road's half-width under them (no sides), so no grey slab shows beside the road.
   const roadsOnDeck = (deck: DeckSurface): boolean => {
     if (!roadIndex?.hasDecks) return false;
-    const p = deck.profile;
+    const p = deck.profile, [a, b] = measuredRange(p);
     let hit = 0;
-    for (const f of [0.3, 0.5, 0.7]) { const i = p.s.findIndex(s => s >= p.deck[0] + (p.deck[1] - p.deck[0]) * f); if (i >= 0 && roadIndex.onDeck(p.x[i], p.y[i])) hit++; }
+    for (const f of [0.3, 0.5, 0.7]) { const i = p.s.findIndex(s => s >= a + (b - a) * f); if (i >= 0 && roadIndex.onDeck(p.x[i], p.y[i])) hit++; }
     return hit >= 2;
   };
   // Water under a surveyed plein is not open water beside a deck (wetGround.ts): the Muntsluis (BRU0001), a 7 m strip

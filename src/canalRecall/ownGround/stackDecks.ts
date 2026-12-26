@@ -117,6 +117,14 @@ export function landedStretches(p: Pick<DeckProfile, 's' | 'under' | 'landing'>)
   if (p.landing?.[1]) out.push([Math.max(0, ...under.map(u => u[1])), last]);
   return out.filter(([a, b]) => b - a > 0.5);
 }
+/**
+ * The deck's own range as it was measured, as stations: without the stretches to declared ends, which lie on ground paving. With those
+ * counted, seven decks the survey's road covers no longer counted as covered, and their bare top showed through the street (at the
+ * Europaboulevard, 52.33904, 4.8908).
+ */
+export function measuredRange(p: Pick<DeckProfile, 's' | 'deck' | 'landing'>): [number, number] {
+  return [Math.max(p.deck[0], p.landing?.[0] ?? 0), Math.min(p.deck[1], p.s[p.s.length - 1] - (p.landing?.[1] ?? 0))];
+}
 /** An end this far over the ground is held: the next piece, or the next way's deck, carries on there. */
 export const HELD_END_M = 0.5;
 /** Two pieces meet where their ends lie this near each other, metres. */

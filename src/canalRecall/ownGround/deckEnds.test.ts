@@ -1,7 +1,7 @@
 // The measured decks' declared ends and side lines (deckEnds.json, stage-deck-ends.ts; step 7).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
+import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, measuredRange, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
 import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
@@ -114,4 +114,9 @@ test('a raised piece on the way to a declared end is drawn where nothing lies be
     return (buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: () => 0, deckWeight: () => 1, measuredDeckWeight: () => 0, overWater: () => false, bridgeGaps: true, bridgeCarry: true } as never).layers.paving?.positions.length ?? 0) > 0;
   };
   assert.equal(drawn(false), true); assert.equal(drawn(true), false);
+});
+
+test('whether road covers a deck is asked of the deck as measured, not of the stretch to its line', () => {
+  const p = { s: Float64Array.from([0, 13, 29, 38]), deck: [0, 38] as [number, number] };
+  assert.deepEqual(measuredRange(p), [0, 38]); assert.deepEqual(measuredRange({ ...p, landing: [13, 9] }), [13, 29]);
 });
