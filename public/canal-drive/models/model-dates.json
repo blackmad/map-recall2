@@ -3646,6 +3646,21 @@
       "version": "defc412bd8f6fee5",
       "dateSource": "asset-update"
     },
+    "corantijnstraat-2": {
+      "updatedAt": "2026-12-26T08:49:02.247Z",
+      "version": "ef40fa040be482a7",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod1": {
+      "updatedAt": "2026-12-26T08:20:06.843Z",
+      "version": "755e9eae32befbc4",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod2": {
+      "updatedAt": "2026-12-26T08:20:08.287Z",
+      "version": "850306bc75e24e66",
+      "dateSource": "asset-update"
+    },
     "coymanshuis": {
       "updatedAt": "2026-10-20T10:16:53.321Z",
       "version": "01eb50d717491f69",
@@ -15487,13 +15502,13 @@
       "dateSource": "asset-update"
     },
     "ove-148-176.lod1": {
-      "updatedAt": "2026-12-25T21:17:39.154Z",
-      "version": "45a83d65757b67b1",
+      "updatedAt": "2026-12-26T08:18:46.563Z",
+      "version": "2cb0fcdff477c315",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod2": {
-      "updatedAt": "2026-12-25T21:17:41.862Z",
-      "version": "ea981f8751917c86",
+      "updatedAt": "2026-12-26T08:18:46.563Z",
+      "version": "44109ad4e8b8a799",
       "dateSource": "asset-update"
     },
     "ove-182-198": {
@@ -16027,13 +16042,13 @@
       "dateSource": "asset-update"
     },
     "ove-5-35.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "2ed07cd66d412152",
+      "updatedAt": "2026-12-26T08:18:46.611Z",
+      "version": "e42aae3d211c7b1b",
       "dateSource": "asset-update"
     },
     "ove-5-35.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "d5963f55021f9b60",
+      "updatedAt": "2026-12-26T08:18:46.611Z",
+      "version": "9ac41da7ba45fd91",
       "dateSource": "asset-update"
     },
     "ove-50-80": {
@@ -16374,6 +16389,11 @@
     "pathe-de-munt.lod1": {
       "updatedAt": "2026-12-25T21:35:39.726Z",
       "version": "1e90a1a46143f4be",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod2": {
+      "updatedAt": "2026-12-25T21:35:39.726Z",
+      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -20796,6 +20816,21 @@
       "version": "eb884e6f2bcdccbd",
       "dateSource": "asset-update"
     },
+    "tweede-boerhaavestraat-51": {
+      "updatedAt": "2026-12-26T08:49:15.955Z",
+      "version": "26f7b7efdc400910",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod1": {
+      "updatedAt": "2026-12-26T08:20:10.311Z",
+      "version": "c6cad367c718066e",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod2": {
+      "updatedAt": "2026-12-26T08:20:12.675Z",
+      "version": "98867d2d58e12669",
+      "dateSource": "asset-update"
+    },
     "tweede-hugo-de-grootstraat-43": {
       "updatedAt": "2026-12-22T19:07:39.152Z",
       "version": "9a8aaa7f47c88bdc",
@@ -22566,6 +22601,21 @@
       "version": "714db2aa88070e63",
       "dateSource": "asset-update"
     },
+    "willem-witsenstraat-12": {
+      "updatedAt": "2026-12-26T08:19:58.443Z",
+      "version": "491bee4ec8e9c3ab",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod1": {
+      "updatedAt": "2026-12-26T08:20:08.963Z",
+      "version": "db8d75accca988be",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod2": {
+      "updatedAt": "2026-12-26T08:20:09.539Z",
+      "version": "622c3d8752db40d7",
+      "dateSource": "asset-update"
+    },
     "willem-witsenstraat-14": {
       "updatedAt": "2026-12-25T19:23:37.243Z",
       "version": "3eb230fd13997caa",
@@ -23564,11 +23614,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "pathe-de-munt.lod2": {
-      "updatedAt": "2026-12-25T21:35:39.726Z",
-      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     }
   }

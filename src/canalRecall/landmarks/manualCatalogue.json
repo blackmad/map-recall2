@@ -461692,6 +461692,172 @@
     }
   },
   {
+    "id": "corantijnstraat-2",
+    "name": "Corantijnstraat 2, primary school",
+    "modelUrl": "./models/corantijnstraat-2.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012080308",
+      "tower:0363100012080308"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.85259564,
+        52.36204847
+      ],
+      "headingDegrees": 89.0,
+      "lengthMetres": 52.4,
+      "widthMetres": 15.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.852595,
+        52.362048
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012080308 (CC0, built 1924) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2021, 2023 and 2024 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Corantijnstraat 2, primary school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002064_pano_0000_004171/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012080308 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1924,
+    "heightMetres": 15.5,
+    "galleryView": {
+      "yawDeg": 110,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#93835f",
+      "greyBrick": "#524840",
+      "white": "#ebe8de",
+      "concrete": "#e3e0d5",
+      "stone": "#57544e",
+      "red": "#6b3a2c",
+      "copper": "#8f9496",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "willem-witsenstraat-12",
+    "name": "Willemspark school, Willem Witsenstraat 12",
+    "modelUrl": "./models/willem-witsenstraat-12.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012112226",
+      "tower:0363100012112226"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86973516,
+        52.35107127
+      ],
+      "headingDegrees": 86.6,
+      "lengthMetres": 20,
+      "widthMetres": 23.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.869728,
+        52.351071
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012112226 (CC0, built 1983) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2022 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Willemspark school, Willem Witsenstraat 12, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002457_pano_0000_000964/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012112226 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1983,
+    "heightMetres": 14.2,
+    "galleryView": {
+      "yawDeg": 250,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#988d7d",
+      "stone": "#c2beb4",
+      "concrete": "#8a8276",
+      "white": "#ecebe4",
+      "dark": "#25282a",
+      "glass": "#4a5a66",
+      "slate": "#5b5a57",
+      "copper": "#9aa0a3",
+      "red": "#c03426",
+      "green": "#7f9a92"
+    }
+  },
+  {
+    "id": "tweede-boerhaavestraat-51",
+    "name": "Tweede Boerhaavestraat 47-51, former school",
+    "modelUrl": "./models/tweede-boerhaavestraat-51.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012236586",
+      "tower:0363100012236586"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91376055,
+        52.35992704
+      ],
+      "headingDegrees": 72.2,
+      "lengthMetres": 64.7,
+      "widthMetres": 20.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.913767,
+        52.359917
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012236586 (CC0, built 1899) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2023 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Tweede Boerhaavestraat 47-51, former school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002907_pano_0002_000058/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012236586 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1899,
+    "heightMetres": 21.6,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#6a5145",
+      "ochre": "#b39b70",
+      "greyBrick": "#5e4c46",
+      "white": "#e9e5da",
+      "concrete": "#dcd6c8",
+      "stone": "#8d8a83",
+      "copper": "#9aa0a3",
+      "green": "#2c3b36",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
     "id": "rode-kruisstraat-8",
     "name": "Rode Kruisstraat 8, school gym hall",
     "modelUrl": "./models/rode-kruisstraat-8.glb",
