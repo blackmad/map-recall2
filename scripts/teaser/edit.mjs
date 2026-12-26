@@ -48,12 +48,12 @@ const SHOTS = [
   { card: 'boot', dur: 3.4, tr: ['fadewhite', 0.3] },
   { card: 'logo', dur: 4.0, tr: ['star', 0.7] },
   { film: ['start'], dur: 5.0, title: 'RIDE AMSTERDAM — Reguliersgracht', word: 'EXPLORE!', sub: 'A whole city to ride, <b>built from open data</b>', tr: ['circleopen', 0.5] },
-  { film: ['question'], dur: 6.6, title: 'RIDE AMSTERDAM — By bike', word: 'LEARN!', sub: 'Every canal and street you pass <b>is a question</b>', tr: ['pixelize', 0.5] },
+  { film: ['question'], dur: 6.6, title: 'RIDE AMSTERDAM — By bike', word: 'LEARN!', sub: 'Turn into a street and <b>its sign goes up</b>', tr: ['pixelize', 0.5] },
   { film: ['shops'], dur: 4.6, title: 'RIDE AMSTERDAM — Haarlemmerdijk', word: 'BROWSE!', sub: 'Real shopping streets, <b>shop by shop</b>', tr: ['wipeleft', 0.5] },
   { film: ['boat'], dur: 4.8, title: 'RIDE AMSTERDAM — Prinsengracht by boat', word: 'SAIL!', sub: 'Swap the bike for a boat and <b>cruise the canals</b>', tr: ['circleclose', 0.5] },
   { film: ['rijksmuseum', 'mill', 'munt', 'centraal'], dur: 5.2, title: 'RIDE AMSTERDAM — Sights', word: 'DISCOVER!', sub: 'More than a thousand buildings <b>modelled one by one</b>', tr: ['star', 0.7] },
   { film: ['phone'], device: 'phone', only: 'h', dur: 4.0, word: 'POCKET IT!', sub: 'Plays on <b>your phone</b>, too', tr: ['circleopen', 0.5] },
-  { film: ['again'], dur: 4.8, title: 'RIDE AMSTERDAM — A week later', word: 'REMEMBER!', sub: 'Same corner, a week later: <b>now you know it</b>', tr: ['fadewhite', 0.5] },
+  { film: ['again'], dur: 6.6, title: 'RIDE AMSTERDAM — A week later', word: 'REMEMBER!', sub: 'Same corner, a week later: <b>find the turn yourself</b>', tr: ['fadewhite', 0.5] },
   { card: 'end', dur: 4.4 },
 ];
 const PLAN = { h: SHOTS.filter(s => s.only !== 'v'), v: SHOTS.filter(s => s.only !== 'h') };

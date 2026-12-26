@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## A What's New trailer, October against today (2026-12-26)
+
+- **Why:** David: "maybe we should make a whats new trailer that highlights changes since we cut the first trailer". First cut shown to David the same day; not on the site yet.
+- **October's game still runs.** `npm run film -- <shot> --then <checkout>` films an older commit's `public/` with the same rider on the same path (`scripts/film/then.ts` has the set-up). MapLibre comes from
+  the npm package, and the OpenFreeMap basemap is left empty, because the game's own ground already covered it. It is shown in the view it opened in, from the air.
+- **`npm run teaser:ride -- --film whats-new`** wipes one filming of a ride over another while the ride goes on: October to today, and day to golden hour to night.
+- **Teach first changed the question scene.** `question` and `again` are now the Prinsengracht into the Reestraat: the sign goes up the first time, a ride later the game asks for the turn (`met`, `filmFromTurnM`).
+  Those rides always draw the route line, so shots without cards switch it off.
+- **Silent.** David, on the first cut: "No sounds". The made-up street sounds are gone from the tool.
+- The caption "1,400 more buildings modelled" is counted: 510 in the two model catalogues on 22 October, 1,977 in `content-stats.json` today.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
@@ -4898,6 +4909,9 @@ Three open lines of the board, and a fault met on random ride 6 (`ride:random --
   filmed shots instead of live captures; `npm run teaser:ride` is "the same corner, twice", with words, street signs and synthesised street sounds.
   David asked for both (2026-12-22).
 - A shot without cards still gets asked for the street name. The rider answers at once; before, the bike stood still behind the blue question line.
+- **Upright and phone shots were saved at half their sharpness until 2026-12-26.** The browser's own screenshot call ignores the page's device scale (540x960 for a 1080x1920 film)
+  unless it is given a clip with that scale. The upright teasers of 23 December have the soft footage.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
