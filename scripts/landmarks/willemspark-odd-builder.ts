@@ -4,7 +4,7 @@
  * Every house is one line. Sizes were read off rectified panoramas of 2019 to 2023 (Gemeente Amsterdam, CC BY 4.0).
  */
 import type {P2} from './hand-block-kit';
-import type {Look, Pt} from './amsterdam-1900/pieces';
+import {railing, type Look, type Pt} from './amsterdam-1900/pieces';
 import {BRICK, doors, GREY, PAINT, TRIM, win} from './amsterdam-1910-row';
 import {all, balustrade, basement, cornice, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, cornerBody} from './amsterdam-1930-row';
@@ -154,7 +154,7 @@ const wpw87: Build = (_w, _d, b) => {
 };
 const drum = (flip: boolean): House => W => { const f = (t: number) => flip ? W - t : t, a = f(2.9), z = f(5.95), t2 = [-0.85, 0.85].map(d => a + d);
   return F(fl([[4.95, 7.2], [8.7, 10.8]]), 12.4, [...t2.map(t => ({t, w: 1.1})), {t: z, w: 1.05}], {doors: doors(z - 0.55, 1, 'bronze', 1.1), windows: t2.map(t => win(t, 1.1, 1.6, 3.7))}, {k: R, band: 'sandstone' as O['band'], heads: FIELD, gutter: 'blocks', foot: 4.2, doorTop: 3.3,
-    more: p => { const [t0, t1] = [a - 1.95, a + 1.95]; p.box(t0, t1, 4.3, 4.45, 0, 0.75, 'dark'); for (let t = t0; t < t1; t += 0.16) p.box(t, t + 0.03, 4.45, 5.3, 0.7, 0.73, 'dark'); p.box(t0, t1, 5.3, 5.35, 0.68, 0.75, 'dark'); },
+    more: p => { const [t0, t1] = [a - 1.95, a + 1.95]; p.box(t0, t1, 4.3, 4.45, 0, 0.75, 'dark'); railing(p, BLACK, t0, t1, 4.45, 0.9, 0.72, 0.2); },
     r: [[top([[1.9, 0.2], [1.75, 1.1], [1.75, 2.2], [1.6, 3.0], [1.1, 3.8], [0.5, 4.2], [0.05, 4.3]], [0.2, 1.8], {round: true, hoist: true}), a]]}); };
 const wpw103: Build = (_w, _d, b) => {
   const s105 = fl([[5.7, 7.8], [9.0, 11.1]]), frieze = (ts: number[], g: Ground, q: Q = {}): House => N(s105, 13.0, ts, g, {k: B, heads: same('arch'), wb: [0, 1], wide: 2.2, more: cornice(13.0, 0.9), roof: tall(2.1), dormers: [0.8], ...q});
@@ -185,7 +185,7 @@ const wpw135: Build = (_w, _d, b) => {
   const dressed = (S: Line['S'], e: number, ts: number[], g: Ground, q: Q = {}): House => N(S, e, ts, g, {k: B, band: true, heads: WHITE, bal: [0], wide: 2.4, more: cornice(e, 0.95), roof: tall(2.0), dormers: [0.9], ...q});
   run(b, founded(row([-0.25, -7.15], [-51.56, 14.94], [
     [6.75, gabled(4.15, 11.0)],
-    [7.09, N(fl([[6.1, 8.5]]), 10.0, [2.5, 4.3, 6.4], up(2, [2.6, 4.8], 1, {hood: true}), {k: B, heads: WHITE, mid: 0, roof: stair(1.7, 3.8), at: 3.3, more: all(p => { p.box(1.3, 5.3, 5.6, 5.75, 0, 0.8, TRIM); for (let t = 1.35; t < 5.25; t += 0.16) p.box(t, t + 0.03, 5.75, 6.5, 0.74, 0.77, 'dark'); p.box(1.3, 5.3, 6.5, 6.56, 0.7, 0.8, TRIM); }, cornice(10.0, 0.4)), lucarnes: [{t: 6.1, w: 0.9}]})],
+    [7.09, N(fl([[6.1, 8.5]]), 10.0, [2.5, 4.3, 6.4], up(2, [2.6, 4.8], 1, {hood: true}), {k: B, heads: WHITE, mid: 0, roof: stair(1.7, 3.8), at: 3.3, more: all(p => { p.box(1.3, 5.3, 5.6, 5.75, 0, 0.8, TRIM); railing(p, BLACK, 1.35, 5.25, 5.75, 0.8, 0.72, 0.2); p.box(1.3, 5.3, 6.5, 6.56, 0.7, 0.8, TRIM); }, cornice(10.0, 0.4)), lucarnes: [{t: 6.1, w: 0.9}]})],
     [7.04, dressed(fl([[6.9, 9.2]]), 10.6, [1.9, 3.8, 5.7], up(2, [3.3, 5.6], 1, {leaf: 'red'}), {roof: top([[1.75, 0.1], [0.9, 2.0], [0.9, 2.6], [0.05, 2.6]], [0.1, 1.4], {coping: TRIM, hoist: false}), more: cornice(10.6, 0.4)})],
     [7.09, dressed(fl([[6.0, 8.3]]), 10.1, [1.9, 3.9, 5.9], up(2, [2.4, 4.6]))], [6.92, dressed(fl([[6.8, 9.1]]), 11.0, [1.8, 3.7, 5.7], up(0, [3.3, 5.6]))],
     [7.15, dressed(fl([[6.7, 9.0]]), 11.0, [1.5, 3.5, 5.6], up(0, [2.9, 5.2]), {roof: spire(1.15, 3.9, [0.1, 1.4]), more: cornice(11.0, 0.5)})],

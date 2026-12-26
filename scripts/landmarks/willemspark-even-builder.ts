@@ -4,7 +4,7 @@
  * of 2019 to 2023 (Gemeente Amsterdam, CC BY 4.0).
  */
 import type {P2} from './hand-block-kit';
-import type {Look} from './amsterdam-1900/pieces';
+import {railing, type Look} from './amsterdam-1900/pieces';
 import {doors, GREY, PAINT, TRIM, win} from './amsterdam-1910-row';
 import {all, balustrade, basement, cornice, quoins, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, cornerBody} from './amsterdam-1930-row';
@@ -43,7 +43,7 @@ const wpw30: Build = (_w, _d, b) => {
   run(b, founded(row([-40.62, 30.44], [8.15, 9.12], [
     [6.47, twin(3.85, 'L', 0.8)],
     [6.18, N(S3, 10.1, [0.9, 2.75, 4.5], up(0, [2.6, 4.9]), {k: B, heads: WHITE, bal: [0], wide: 1.4, roof: arch(2.3), more: cornice(10.1, 0.6)})],
-    [8.7, N(fl([[6.2, 8.6]]), 10.1, [0.6, 2.9, 5.4, 7.7], up(0, [2.5, 4.9]), {k: BLACK, band: true, heads: WHITE, more: (p, W) => { p.box(W * 0.16, W * 0.8, 5.72, 5.85, 0, 0.75, 'dark'); for (let t = W * 0.16; t < W * 0.8; t += 0.16) p.box(t, t + 0.03, 5.85, 6.7, 0.7, 0.73, 'dark'); p.box(W * 0.16, W * 0.8, 6.7, 6.75, 0.68, 0.75, 'dark'); }, roof: wedge(2.7, 3.7, {}, 0.45), at: 4.35})],
+    [8.7, N(fl([[6.2, 8.6]]), 10.1, [0.6, 2.9, 5.4, 7.7], up(0, [2.5, 4.9]), {k: BLACK, band: true, heads: WHITE, more: (p, W) => { p.box(W * 0.16, W * 0.8, 5.72, 5.85, 0, 0.75, 'stone'); railing(p, BLACK, W * 0.17, W * 0.79, 5.85, 0.9, 0.7, 0.2); }, roof: wedge(2.7, 3.7, {}, 0.45), at: 4.35})],
     [6.23, N(S3, 9.9, [0.9, 2.8, 4.6], sold('R', DARK), {k: B, band: true, heads: WHITE, bal: [0], wide: 1.4, roof: tall(2.0), dormers: [1.2], more: cornice(9.9, 0.5), foot: 5.2})],
     [6.23, N(S3, 9.9, [0.8, 2.8, 4.7], up(0, [2.4, 4.6]), {...deco, roof: tall(2.0)})],
     [6.34, N(S3, 9.9, [0.9, 2.9, 4.9], up(2, [2.4, 4.7], 1, {leaf: 'bronze', hood: true}), {...deco, roof: arch(2.4)})],
@@ -58,7 +58,7 @@ const wpw46: Build = (_w, _d, b) => {
     [6.42, N(S4, 12.8, [1.0, 3.1, 5.1], front('R', DARK), {k: B, band: true, heads: WHITE, bal: [0, 1], roof: HOIST, more: cornice(12.8, 0.8), dormers: [1.0]})],
     [7.01, blocks(up(0, [2.0, 4.1], 2, {leaf: 'bronze'}), [1.1, 3.2, 5.3])],
     [6.91, blocks(up(2, [2.0, 4.1]), [1.1, 3.2, 5.3])],
-    [9.1, N(fl([[6.2, 8.7]]), 10.2, [0.6, 2.9, 5.3, 7.5], (_t, W) => ({y: [2.5, 4.8], rest: [2.7, 5.9, 7.7], g: {doors: [...doors(0.3, 1, DARK, 0.9), ...doors(W * 0.44, 1, 'bronze', 1.0)], windows: [2.65, 5.95, 7.8].map(t => win(t, 1.1, 2.5, 4.8))}}), {k: BLACK, band: true, heads: WHITE, more: (p, W) => { p.box(1.4, W - 2.2, 5.62, 5.75, 0, 0.75, 'dark'); for (let t = 1.4; t < W - 2.2; t += 0.16) p.box(t, t + 0.03, 5.75, 6.6, 0.7, 0.73, 'dark'); p.box(1.4, W - 2.2, 6.6, 6.65, 0.68, 0.75, 'dark'); }, roof: flight(2.7, 4.6, 5, [0.3, 1.8], {w: 1.9, n: 2, coping: TRIM}), at: 4.4})],
+    [9.1, N(fl([[6.2, 8.7]]), 10.2, [0.6, 2.9, 5.3, 7.5], (_t, W) => ({y: [2.5, 4.8], rest: [2.7, 5.9, 7.7], g: {doors: [...doors(0.3, 1, DARK, 0.9), ...doors(W * 0.44, 1, 'bronze', 1.0)], windows: [2.65, 5.95, 7.8].map(t => win(t, 1.1, 2.5, 4.8))}}), {k: BLACK, band: true, heads: WHITE, more: (p, W) => { p.box(1.4, W - 2.2, 5.62, 5.75, 0, 0.75, 'stone'); railing(p, BLACK, 1.4, W - 2.2, 5.75, 0.9, 0.72, 0.2); }, roof: flight(2.7, 4.6, 5, [0.3, 1.8], {w: 1.9, n: 2, coping: TRIM}), at: 4.4})],
     [6.99, W => F(s50, 14.6, [{t: 1.15, w: 1.1}, ...only([3.4, 5.35], 1.15, [0]), {t: 4.4, w: 3.1, floors: [1], door: 1, wide: 3.4}], {doors: doors(0.45, 2, DARK, 0.72), windows: [3.4, 5.35].map(t => win(t, 1.1, 2.7, 5.2))}, {k: R, heads: FIELD, foot: 5.9, doorTop: 5.0, gutter: 'coping', slope: flat(16.2), more: all(basement([3.4, 5.35], 1.0, 0.35, 1.3), p => {
       p.box(0, W, 13.2, 16.1, 0, 0.06, TRIM); for (const t of [1.15, 3.5, 5.3]) p.box(t - 0.6, t + 0.6, 13.6, 14.9, 0, 0.1, 'green'); for (let t = 0.1; t < W; t += 1.1) p.box(t, t + 0.12, 13.2, 15.4, 0, 0.13, 'bronze'); p.run([[0, 15.4], [0.95, 16.1], [0.95, 16.3], [-0.3, 16.3], [-0.3, 15.4]], 0, W, TRIM); })})],
     [7.0, N(fl([[4.6, 6.9], [8.5, 10.4]]), 13.0, [0.8, 2.9, 5.0], front('L', PAINT), {k: B, heads: same('lintel'), bay: [0], bw: 1.9, roof: lid(1.8), more: cornice(13.0, 1.1), foot: 3.7})],
