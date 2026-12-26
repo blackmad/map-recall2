@@ -105,7 +105,8 @@ export class Ride {
   private async start(p: Pose): Promise<void> {
     const { page, o } = this;
     // `?at=` is the live site's own link to a place: it starts there, on the bike.
-    await page.goto(`${o.site.url}/canal-drive/?at=${p.lat},${p.lng},${p.heading}&cam=${o.cam}&tier=high&governor=0&detailNotch=0${o.query ? `&${o.query}` : ''}`);
+    // A new rider is shown the street to learn as a blue band over the paving (teachFirst.ts, on by default): off here, unless --query asks for it.
+    await page.goto(`${o.site.url}/canal-drive/?at=${p.lat},${p.lng},${p.heading}&cam=${o.cam}&tier=high&governor=0&detailNotch=0${/(^|&)teach=/.test(o.query) ? '' : '&teach=0'}${o.query ? `&${o.query}` : ''}`);
     await page.waitForFunction(() => {
       const g = (window as any).canalRecallGame;
       return g?.player && g.camera?.introOverview === 0 && g.state >= 3;

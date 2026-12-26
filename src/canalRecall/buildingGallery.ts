@@ -53,7 +53,7 @@ async function main() {
     photo: 'Real brick photograph under drawn sash windows, shutters, fanlit doors; brick softened and lifted as in the game.',
   };
   for (const look of ['photo'] as const) {
-    const grid = section(`${look[0].toUpperCase()}${look.slice(1)}: bay drawings`, `${blurbs[look]} Every window style, shopfront type and bare wall for each period archetype (canal, school, modern).`);
+    const grid = section(`${look[0].toUpperCase()}${look.slice(1)}: facade sections`, `${blurbs[look]} Every window style, shopfront type and bare wall for each period type (canal houses, school, modern).`);
     const palette = PALETTES[look];
     const cells = new Map<string, { colour: Uint8Array; mask: Uint8Array }>();
     for (const entry of BAY_ENTRIES) {
@@ -72,28 +72,29 @@ async function main() {
       const wallHex = (PHOTO_WALLS)[(entry.layer * 3) % walls[look].length];
       const v = bayVariant(entry);
       const detail = `${v.windows}w ${v.shape}${v.shutters ? ' shutters' : ''}${v.paintedFrames ? ' painted' : ''}`;
-      grid.append(tile(compose(colourArr, maskArr, hex(wallHex), hex(palette[arche].accents[(entry.layer * 5) % palette[arche].accents.length]), 150), `${entry.archetype} / ${entry.kind}`, entry.kind === 'upper' || entry.kind === 'ground' || entry.kind === 'groundDoor' ? detail : ''));
+      const kindLabel: Record<string, string> = { upper: 'upper', ground: 'ground floor', groundDoor: 'ground floor with door' };
+      grid.append(tile(compose(colourArr, maskArr, hex(wallHex), hex(palette[arche].accents[(entry.layer * 5) % palette[arche].accents.length]), 150), `${entry.archetype} / ${kindLabel[entry.kind] ?? entry.kind}`, entry.kind === 'upper' || entry.kind === 'ground' || entry.kind === 'groundDoor' ? detail : ''));
     }
   }
 
   // 2. Roof and dormer textures.
-  const roofTex = section('Roof, dormer and flat-surface textures', 'One cell serves every roof colour.');
+  const roofTex = section('Roof, dormer and flat-surface textures', 'One pattern tile serves every roof colour.');
   for (const kind of ROOF_CELL_KINDS) {
     const px = paintRoofCell(kind), tint = hex(kind === 'tile' ? '#b5543a' : kind === 'slate' ? '#4a525d' : kind === 'dormer' ? '#a24d38' : '#d9b24c');
     roofTex.append(tile(compose(opaque(px), maskFromAlpha(px), tint, [255, 255, 255], 140), kind));
   }
 
   // 3. Palettes.
-  const pal = section('Palettes', 'Wall colours per look, and the roof tones. Photo reds dominate.');
-  pal.append(swatches(PHOTO_WALLS, 'Photo walls'));
-  for (const look of ['photo'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `${look} walls, ${period}`));
-  for (const look of ['photo'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look}`));
+  const pal = section('Palettes', 'Wall colours for each style of the game, and the roof tones. Photo reds dominate.');
+  pal.append(swatches(PHOTO_WALLS, 'Walls, photo style'));
+  for (const look of ['photo'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `Walls, ${look} style: ${period}`));
+  for (const look of ['photo'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look} style`));
   pal.append(swatches(Object.values(MAT_HEX), `Landmark materials (${Object.keys(MAT_HEX).join(', ')})`));
-  for (const look of ['photo'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `${look} accents, ${arche}`));
+  for (const look of ['photo'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `Accents, ${look} style: ${arche}`));
   void BAY_STYLES;
 
   // 4. Roof and gable 3D thumbnails.
-  const roofs = section('Roofs and gables in 3D', 'Every roof kind and Amsterdam gable shape (roofMesh.ts), white accents on, on a 5.5 x 13 m footprint (wider kinds on 10 x 16 m).');
+  const roofs = section('Roofs and gables in 3D', 'Every roof kind and Amsterdam gable shape, white trim on, on a 5.5 x 13 m outline (wider kinds on 10 x 16 m).');
   const THREE = (window as any).CanalRecallThree?.THREE;
   if (THREE) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(300, 230);
@@ -117,8 +118,9 @@ async function main() {
     shot({ ...base, kind: 'pitched', gable: 'plain', riseM: 2.2 }, 'pitched, tile', 35);
     shot({ ...base, kind: 'pitched', gable: 'plain', riseM: 2.2, dormers: true, material: 'slate', chimney: true, seed: 'c' }, 'pitched, slate, dormers, chimney', 35);
     shot({ ...base, kind: 'mansard', gable: 'plain', riseM: 2.6, dormers: true, material: 'slate' }, 'mansard with dormers', 35);
-    for (const gable of GABLE_SHAPES) shot({ ...base, kind: 'gable', gable, riseM: 2.0, accents: true, shutters: gable === 'spout', shutterHex: '#2f4a3a' }, `gable: ${gable}`, 25);
-    shot({ ...base, kind: 'mansardHip', gable: 'plain', riseM: 3.0, dormers: true, material: 'slate', accents: true }, 'mansardHip: c19 row, street dormers', 25, wideRect);
+    const GABLE_NAME: Record<string, string> = { step: 'step gable', neck: 'neck gable', bell: 'bell gable', spout: 'spout gable', plain: 'plain gable', clock: 'clock gable', raisedNeck: 'raised neck gable', cornice: 'cornice gable' };
+    for (const gable of GABLE_SHAPES) shot({ ...base, kind: 'gable', gable, riseM: 2.0, accents: true, shutters: gable === 'spout', shutterHex: '#2f4a3a' }, GABLE_NAME[gable] ?? gable, 25);
+    shot({ ...base, kind: 'mansardHip', gable: 'plain', riseM: 3.0, dormers: true, material: 'slate', accents: true }, 'hipped mansard: 19th-century row, street dormers', 25, wideRect);
     shot({ ...base, kind: 'hipped', gable: 'plain', riseM: 3.2, dormers: true, accents: true, chimney: true }, 'hipped (schilddak)', 35, wideRect);
     shot({ ...base, kind: 'halfHipped', gable: 'plain', riseM: 3.4, accents: true }, 'half-hipped (wolfdak)', 35, wideRect);
     shot({ ...base, kind: 'school', gable: 'plain', riseM: 5.0, dormers: true, accents: true }, 'Amsterdam School: steep, dormer band', 35, wideRect);
@@ -127,16 +129,16 @@ async function main() {
   }
 
   // 5. Landmark kits and the generator playground: their own pages (one shared WebGL context, deep links).
-  const kits = section('Landmark kits and the house playground (live 3D)', 'Two pages built from the game\'s own code. The landmark gallery shows every individually modelled kit over grey context (?kit=Westerkerk opens one). The house playground builds a house or terrace with the generic facade, roof and shopfront generators, or loads a real building.');
-  for (const [href, title, blurb] of [['landmark-gallery.html', 'Landmark gallery', 'every individually modelled landmark, orbit and zoom, triangle counts'], ['house-playground.html', 'House playground', 'period, year, size, look, gable, roof, shopfront, seed; or a real building']] as const) {
+  const kits = section('Landmark building sets and the house playground (live 3D)', 'Two pages built from the game\'s own code. The landmark gallery shows every individually modelled building set over grey surroundings (?kit=Westerkerk opens one). The house playground builds a house or a row with the standard facade, roof and shopfront builders, or loads a real building.');
+  for (const [href, title, blurb] of [['landmark-gallery.html', 'Landmark gallery', 'every individually modelled landmark to orbit and zoom, and how detailed each model is'], ['house-playground.html', 'House playground', 'period, year, size, style, gable, roof, shopfront, random variation; or a real building']] as const) {
     kits.append(el('a', { href, cls: 'tilelink' } as any, el('b', {}, title), ` ${blurb}`));
   }
-  const compare = section('Low-poly landmark reconstructions', 'Left to right: plain OSM prism, low-poly reconstruction (kit plus a measured front, flat colours, no textures), and the street panorama it was measured from, shown only as a reference. Panoramas: Gemeente Amsterdam.');
+  const compare = section('Simple landmark rebuilds', 'Left to right: the plain map shape, a simple rebuild (building set plus a measured front, flat colours, no textures), and the street panorama it was measured from, shown only as a reference. Panoramas: Gemeente Amsterdam.');
   for (const [name, view] of [['waag', 'r=95&el=14&az=-35'], ['bijenkorf', 'r=90&el=16&az=-35'], ['beurs', 'r=75&el=8&az=-25'], ['royal-palace', 'r=130&el=12&az=-25'], ['concertgebouw', 'r=110&el=12&az=-25'], ['tuschinski', 'r=70&el=12&az=-20']]) {
     const frame = el('iframe', { src: `facade-compare.html?name=${name}&${view}`, width: 900, height: 330, loading: 'lazy' } as any);
     compare.append(tile(frame, ({ waag: 'Waag', beurs: 'Beurs van Berlage', bijenkorf: 'Bijenkorf', 'royal-palace': 'Royal Palace', concertgebouw: 'Concertgebouw', tuschinski: 'Tuschinski' } as Record<string, string>)[name] ?? name));
   }
-  document.title = 'Building assets';
+  document.title = 'Building parts';
 }
 
 main();
