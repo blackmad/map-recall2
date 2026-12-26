@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Synths in the synth shop, a playroom in the daycare",
+      "text": "MIDI Amsterdam on the Overtoom showed a wall of guitars; it sells synthesizers, so it now has keyboards, patched modular cases, drum machines and speakers, under its own sign. Drum, violin, saxophone and piano shops show their own instruments too. Daycares looked like toy shops: all 50 now have a playroom with children's drawings, small coats, a low table and blocks, and 26 of them had been drawn as something else. Another 49 shops with the wrong trade are put right, such as the hairdresser Tommy'z Toko, which was a grocery. Names lettered on shop windows stand on a dark strip, so you can read them.",
+      "where": [
+        4.860519,
+        52.358903
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-before.jpg",
+          "alt": "A cream shop front without a readable name, full of guitars",
+          "caption": "MIDI Amsterdam, Overtoom 431 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.62,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-after.jpg",
+          "alt": "The same front with a MIDI AMSTERDAM board, synthesizers and speakers in the window",
+          "caption": "MIDI Amsterdam, Overtoom 431 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-before.jpg",
+          "alt": "A daycare with white letters on black and shelves of toys behind the glass",
+          "caption": "Fantasieland, Overtoom 215 — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.05,
+              0.35,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-after.jpg",
+          "alt": "A white board with a colour for every letter; drawings, coats and a rainbow on the window",
+          "caption": "Fantasieland, Overtoom 215 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",

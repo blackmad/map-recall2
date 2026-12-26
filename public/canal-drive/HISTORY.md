@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shops sell what they sell: synths, daycares, 49 wrong trades (2026-12-26)
+
+- **Why:** David on Overtoom 431 ("it's not a guitar shop it's a synth store") and 215 ("I think it might be a daycarE?"). Every instrument shop took the guitar room unless its name said otherwise; the
+  daycare room was a copy of the toy shop; and many trades had been guessed from a word in the name.
+- **Rooms:** new kinds `synths`, `drums`, `violins`, `brass` and a real `daycare` (`roomKit/trades/synth.ts`, `play.ts`, two modules in `sound.ts`). No maker's name or panel is copied.
+- **Trades:** `listedRooms.ts` moves a childcare listing from a general front to `daycare` (26; a speech therapist filed as childcare stays) and sorts instruments by name. `roomKit/tradeFixes.ts` holds 49 shops
+  read one by one against OpenStreetMap and Foursquare. `settle-trades.ts` applies them and lists every front that shares nothing with its OSM tag (`apart` in `settled-trades.json`); a test keeps that
+  list at 61 or fewer. All 61 were looked at: stray tags, or two shops in one house.
+- **Names on glass:** pale film letters vanished before a light room, which is why MIDI had no name. Over a furnished room the name stands on a dark strip across the head of its bay.
+- **Signs:** a note fix may carry the board read off a photo (`board: '#f6f5f1/crayons'`, a colour a letter, for Fantasieland).
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back

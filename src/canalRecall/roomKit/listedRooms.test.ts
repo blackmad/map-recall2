@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { CHAIN_ROOMS } from './chainRooms.ts';
 import { recipeFor } from './layout.ts';
@@ -6,6 +7,10 @@ import { listedRoom } from './listedRooms.ts';
 import { LISTED_ROOMS } from './listedRooms.gen.ts';
 import { PLANS, type Kind } from './plans.ts';
 import { listedKind } from './shopSlot.ts';
+import { TRADE_FIXES, worldsApart } from './tradeFixes.ts';
+
+/** 26 Dec 2026: each looked at; a stray tag, or two shops in one house. */
+const APART_MAX = 61;
 
 const at = (template: string, name: string, fsq: string[] = [], osm: Record<string, string> = {}) => listedRoom(template, { name, fsq, osm });
 
@@ -44,10 +49,30 @@ test('instruments are not records, and a network is not a repairer (David 2026-1
   const l = (name: string, osm: Record<string, string> = {}, ...fsq: string[]) => ({ name, osm, fsq });
   assert.deepEqual(listedRoom('recordShop', l('THE STRING', { shop: 'musical_instrument' }, 'Music Store')), { kind: 'guitars' });
   assert.deepEqual(listedRoom('recordShop', l('CLAVIS', { shop: 'musical_instrument' })), { kind: 'pianos' });
-  assert.deepEqual(listedRoom('recordShop', l('HET STRIJKKWARTET', { shop: 'musical_instrument' })), { kind: 'instruments' });
+  assert.deepEqual(listedRoom('recordShop', l('HET STRIJKKWARTET', { shop: 'musical_instrument' })), { kind: 'violins' });
   assert.equal(listedRoom('recordShop', l('RUSH HOUR', { shop: 'music' }, 'Record Store', 'Music Store')), null);
   assert.equal(listedRoom('recordShop', l('CHARLES KLASSIEK EN FOLKLORE', { shop: 'music' }, 'Record Store')), null);
   assert.deepEqual(listedRoom('electronics', l('ODIDO', { shop: 'mobile_phone' }, 'Mobile Phone Store')), { kind: 'telecom' });
   assert.deepEqual(listedRoom('electronics', l('GSM KING', { craft: 'electronics_repair' })), { kind: 'phone' });
   assert.equal(listedRoom('electronics', l('APPLE STORE', { shop: 'electronics' }, 'Mobile Phone Store')), null);
+});
+test('an instrument shop shows what it sells, a daycare its playroom (David 2026-12-26)', () => {
+  const music = (name: string) => at('recordShop', name, ['Music Store'], { shop: 'musical_instrument' });
+  for (const [name, kind] of [['MIDI AMSTERDAM', 'synths'], ['LIDAH DRUMS', 'drums'], ['BOL & SANDERS', 'pianos'], ['BAS MAAS VIOOLBOUW', 'violins'], ['SAXOMANIA', 'brass'], ['SACKSIONI GUITARSHOP', 'guitars'], ['DE PLUG', 'guitars']] as const) assert.deepEqual(music(name), { kind }, name);
+  assert.deepEqual(at('famServices', 'BARTELE', [], { amenity: 'childcare' }), { template: 'daycare' });
+  assert.equal(at('practice', 'LOGOPEDIEPRAKTIJK', [], { amenity: 'childcare' }), null);
+  assert.equal(at('toyShop', 'STA4KIDS', ['Toy Store'], { shop: 'toys' }), null);
+  assert.ok(![...PLANS.daycare.back, ...PLANS.daycare.sides, ...PLANS.daycare.window.ids].some(id => id.startsWith('gifts')), 'no shelves of toys for sale');
+  assert.ok(![...PLANS.synths.back, ...PLANS.synths.sides, ...PLANS.synths.window.ids].some(id => id.startsWith('sound')), 'no guitars');
+});
+test('every trade read by hand stands in the extract, and fronts at odds with their listing only get fewer', () => {
+  const read = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8')), ext = read('public/data/extracts/amsterdam/shop-templates.json'), plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  for (const f of TRADE_FIXES) {
+    const id = f.pand.replace(/^0/, 'NL.IMBAG.Pand.0'), row = ext.buildings[id], named = [ext.names?.[id], row?.[3]].some((n?: string) => n && plain(n) === plain(f.name));
+    const drawn = [...(named ? [ext.refine?.[id] ?? ext.trade?.[id] ?? ext.templates[row[0]]] : []), ...(ext.units?.[id] ?? []).filter((u: string[]) => u[5] && plain(u[5]) === plain(f.name)).map((u: number[]) => ext.templates[u[0]])];
+    assert.ok(drawn.length, `${f.name} is gone`); for (const t of drawn) assert.equal(t, f.template, f.name);
+  }
+  // settle-trades.ts writes the list: a front that shares nothing with its OSM tag. Read a new one, then fix it in tradeFixes.ts.
+  const apart: string[] = read('data/retail-ground/settled-trades.json').apart; assert.ok(apart.length <= APART_MAX, `${apart.length} fronts at odds, ${APART_MAX} known`);
+  assert.ok(worldsApart('toko', 'hairdresser') && worldsApart('famServices', 'daycare') && !worldsApart('cafe', 'coffeeBar') && !worldsApart('famGoods', 'boutique'));
 });

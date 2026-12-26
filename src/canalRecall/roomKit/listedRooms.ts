@@ -8,7 +8,7 @@ import type { Kind } from './plans.js';
 
 export type Listing = { name: string; /** The last word of each Foursquare category path. */ fsq: readonly string[]; osm: Readonly<Record<string, string>> };
 /** `kind`: the room only. `template`: the whole front changes, its room with it. */
-export type Verdict = { kind: Kind } | { template: 'coffeeshop' | 'brownBar' } | null;
+export type Verdict = { kind: Kind } | { template: 'coffeeshop' | 'brownBar' | 'daycare' } | null;
 
 const has = (l: Listing, re: RegExp): boolean => l.fsq.some(c => re.test(c));
 const only = (l: Listing, re: RegExp): boolean => l.fsq.length > 0 && l.fsq.every(c => re.test(c));
@@ -46,14 +46,20 @@ const servesFood = (l: Listing): boolean => /restaurant|fast_food|cafe/.test(l.o
 /** Shops filed under paper goods that sell something else, by OSM's word for them. */
 const PAPER: Readonly<Record<string, Kind>> = { clothes: 'boutique', fashion_accessories: 'jeweller', department_store: 'variety', variety_store: 'discount', party: 'toys', candles: 'housewares', christmas: 'souvenir', stones: 'jeweller' };
 
+const INSTRUMENT: ReadonlyArray<readonly [RegExp, Kind]> = [
+  [/\bmidi\b|synth|modular/i, 'synths'], [/\bdrum/i, 'drums'], [/piano|vleugel|clavis|van kerkwijk|bol & sanders/i, 'pianos'], [/viool|strijk|r[eé]sonance/i, 'violins'], [/saxo/i, 'brass'], [/broekmans/i, 'books'], [/hampe/i, 'instruments'],
+];
 /** Instruments, filed with the record shops (David 2026-12-23: "do we have a guitar shop interior, btw?"). */
 function instruments(l: Listing): Kind | null {
-  const named = /guitar|gitaar|\bstring\b|\baxe\b|\bpiano|vleugel|viool|strijk|saxo|\bdrum/i.test(l.name), records = /record|platen|vinyl/i.test(l.name) || has(l, /^Record Store$/) || l.osm.shop === 'music' && !/broekmans/i.test(l.name);
+  const named = /guitar|gitaar|\bstring\b|\baxe\b|\bpiano|vleugel|viool|strijk|saxo|\bdrum|synth/i.test(l.name), records = /record|platen|vinyl/i.test(l.name) || has(l, /^Record Store$/) || l.osm.shop === 'music' && !/broekmans/i.test(l.name);
   if (records || !(named || l.osm.shop === 'musical_instrument' || l.osm.shop === 'piano_services' || only(l, /^Music Store$/) || /broekmans/i.test(l.name))) return null;
-  if (/piano|vleugel|clavis|van kerkwijk/i.test(l.name)) return 'pianos';
-  return /viool|strijk|saxo|broekmans|r[eé]sonance|hampe|bol & sanders/i.test(l.name) ? 'instruments' : 'guitars';
+  // By what each sells (David 2026-12-26: "it's not a guitar shop it's a synth store"); Broekmans & van Poppel is sheet music.
+  return INSTRUMENT.find(([re]) => re.test(l.name))?.[1] ?? 'guitars';
 }
+/** Fronts a daycare hides behind. A speech therapist filed as childcare keeps its practice. */
+const childcare = (template: string, l: Listing): boolean => /^(famServices|famGoods|toyShop|kidsClothes|office)$/.test(template) && (/^(childcare|kindergarten)$/.test(l.osm.amenity ?? '') || has(l, /^(Daycare|Child Care Service|Preschool|Nursery School)$/) && !l.osm.shop);
 export function listedRoom(template: string, l: Listing): Verdict {
+  if (childcare(template, l)) return { template: 'daycare' };
   if (template === 'recordShop' || template === 'musicStore') { const k = instruments(l); return k ? { kind: k } : null; }
   // A network's own shop is no wall of phone cases, and a phone repairer no television shop.
   if (template === 'electronics') return /^(kpn|odido|vodafone|ziggo|t-mobile)/i.test(l.name) ? { kind: 'telecom' } : /^(apple|samsung)\b/i.test(l.name) ? null : has(l, /^Mobile Phone Store$/) || l.osm.shop === 'mobile_phone' || /\b(gsm|phone|mobile|telecom)/i.test(l.name) ? { kind: 'phone' } : null;

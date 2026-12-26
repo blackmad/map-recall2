@@ -100,6 +100,8 @@ export class Builder {
   readonly out: FrontTri[] = [];
   /** Lane r24-d (farFronts.ts): the far form draws no letters, glyphs or props. */
   far = false;
+  /** A colour a letter (retailShopBoard.ts CRAYONS), in turn; else the ink. */
+  hues?: readonly string[];
   /** Note 8d7fa6e3: fins draw a crack-catching back (the ground-floor path, whose wall is cut behind the front). */
   backs = false;
   constructor(readonly e: WallFrame) {}
@@ -132,6 +134,14 @@ export class Builder {
     }
   }
   /** A flat panel parallel to the wall at `o` out. */
+  /** A paper rainbow stuck on the glass, standing on `z`: half discs one over the other, 6 mm apart (20 triangles). */
+  rainbow(a: number, z: number, r: number, o: number): void {
+    const N = this.N(0, 1, 0), n = 6;
+    for (const [k, hex] of ['#dc4a3d', '#f5cb45', '#4a93cf', '#fbf9f4'].entries()) {
+      const at = (i: number): V3 => this.P(a + Math.cos(Math.PI * i / n) * r * (1 - k * 0.2), o + k * 0.006, z + Math.sin(Math.PI * i / n) * r * (1 - k * 0.2));
+      for (let i = 1; i < n; i++) this.tri(at(0), at(i), at(i + 1), N, hex);
+    }
+  }
   panel(a0: number, a1: number, o: number, z0: number, z1: number, hex: string, lit?: boolean, ao?: number): void {
     if (a1 - a0 < 1e-3 || z1 - z0 < 1e-3) return;
     this.face([this.P(a0, o, z0), this.P(a1, o, z0), this.P(a1, o, z1), this.P(a0, o, z1)], this.N(0, 1, 0), hex, lit, ao);
@@ -254,13 +264,13 @@ export class Builder {
     if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
-    for (const q of quads) {
+    for (const [i, q] of quads.entries()) {
       const first = this.out.length;
       // An accent mark (retailLogos.ts glyphLayout `z`) stands over its capital, 3 mm proud of the letter quads it overlaps.
       const z = (q as { z?: readonly [number, number] }).z;
       if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer!, q.rect);
       else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer!, q.rect);
-      const wc = wordColours(hex, board);
+      const wc = wordColours(this.hues?.[i % this.hues.length] ?? hex, board);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
     return [w0, w0 + width * h];
@@ -647,7 +657,7 @@ export type RetailFrontInput = {
   paint?: string;
   /** Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (measure-board.ts,
    *  retailShopBoard.ts) and its letters: over the template's board (and a measured pui paint's) on a front with no logo. */
-  board?: { fascia: string; letters: string };
+  board?: { fascia: string; letters: string; /** A colour a letter, in turn. */ hues?: readonly string[] };
   /** Lane ground-floor: a held or unaccepted template drawn only for its ground-floor record: a neutral fill (dark frame
    *  and board, glass, the type's goods; no template board colours, awning or blade). */
   neutral?: boolean;
@@ -991,20 +1001,11 @@ function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr:
         b.panel(x0 + j * dw + 0.015, x0 + (j + 1) * dw - 0.015, o, head - norenH, head - 0.02, norenHex, false, 0.88);
       }
     } else if (isDaycare) {
-      // Kinderopvang / daycare window dressing (Partou, CompaNanny — feedback 49443449): soft frosted lower privacy
-      // band + cheerful colourful paper-cutout window art decals along the glass.
-      const bandH = h * 0.28;
+      // Kinderopvang / daycare window dressing (Partou, CompaNanny, feedback 49443449; Fantasieland, Overtoom 215): a low
+      // frosted band, and a paper rainbow standing on it.
+      const bandH = h * 0.2, mid = (x0 + x1) / 2, w = x1 - x0;
       b.panel(x0, x1, o, zr + 0.02, zr + bandH, '#f0ece2', false, 0.94);
-      const decals = ['#e45a48', '#f4c430', '#4aa0d8', '#4ca86c', '#f08c38'];
-      const count = Math.max(1, Math.floor((x1 - x0) / 0.55));
-      const step = (x1 - x0 - 0.08) / count;
-      for (let j = 0; j < count; j++) {
-        const dx = x0 + 0.04 + (j + 0.5) * step;
-        const dz = zr + bandH + 0.18 + ((k + j) % 2) * 0.22;
-        if (dz + 0.14 < head - 0.06) {
-          b.panel(dx - 0.09, dx + 0.09, o + 0.004, dz, dz + 0.16, decals[(k * 2 + j) % decals.length], false, 0.96);
-        }
-      }
+      if (k === (panes - 1) >> 1) b.rainbow(mid, zr + bandH, Math.min(0.42, w * 0.38), o + 0.004);
     } else if (isFrosted) {
       // Subtle lower privacy band (0.24 * h) with a fine acid-etched pinstripe gap above it
       const bandH = h * 0.24;
@@ -1306,11 +1307,12 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  quad is its whole row: caps about 0.27 m, the bold sans's at MIN_LETTER_H), else (a name no pane holds at the
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
+export const GLASS_STRIP_M = 0.46;
 /** The widest pane between two upright bars: the photo's (BayGlass), the template's, the kit's. */
 const paneMax = (look: TemplateLook, input: Pick<RetailFrontInput, 'glass'>) => input.glass?.paneM ?? look.paneM ?? FRONT.paneMaxM;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
   // Over a furnished room the letters stand on the glass itself, without their plate.
-  const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
+  const g = { ...look.glassWord!, ...(kitFront(input) ? { ground: GLASS_CUT_HEX } : {}) };
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
@@ -1318,7 +1320,11 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
   if (!best) return;
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
-  const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  // Pale film on the glass is lost before a light room (MIDI Amsterdam, David 2026-12-26): there the name takes a dark strip
+  // across the head of its bay, as the café next door letters its top light.
+  const strip = kitFront(input) && head - zr > 1.2;
+  const zMid = strip ? head - GLASS_STRIP_M / 2 : zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  if (strip) { b.panel(best[0], best[1], FRONT.contentOutM + 0.02, head - GLASS_STRIP_M, head, look.glassWord!.ground); g.ground = look.glassWord!.ground; }
   const panes = Math.max(1, Math.ceil((best[1] - best[0]) / paneMax(look, input)));
   const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
   if (panes > 1 && paneClear >= 0.4) {
@@ -1488,7 +1494,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const look: TemplateLook = onGlass ? { ...look1, glassWord: onGlass } : look1;
   if (s1 - s0 < (input.minSpanM ?? 1.2)) return [];
   const b = new Builder(e), far = !!input.far;
-  b.far = far;
+  b.far = far; if (input.board?.hues && !input.logo) b.hues = input.board.hues;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
   // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.

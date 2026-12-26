@@ -326,6 +326,23 @@ const PLAN_LIST = {
     { palette: P('#efe4d2', '#a8703f', '#b8402f', '#2f5a6a', '#b98d62', ['#c8352f', '#e8b83a', '#2f7a8a', '#f2ead6', '#2f4a8a', '#5a9a7a', '#d8743a', '#2a2a2e'], '#f6eddd'), floor: 'planks', wall: 'plain' },
     { palette: P('#dfe6e2', '#8a5a38', '#2f6a5a', '#d8923a', '#a87c54', ['#2f6a5a', '#d8923a', '#a83a3a', '#efe6d0', '#3f6aa0', '#7a4a8a', '#c8b04a', '#2f2f35'], '#eef1ea'), floor: 'planks', wall: 'plain' },
   ] },
+  // Synthesizers, modular cases, monitors (MIDI Amsterdam, Overtoom 431).
+  synths: { packs: ['synth'], back: ['synth-wall-keys', 'synth-wall-modular', 'synth-wall-studio'], sides: ['synth-wall-studio', 'synth-wall-keys', 'synth-wall-modular'], floor: [['synth-stand', 1.3, 0.7], ['synth-table', 1.5, 0.8]], window: { ...baskets('synth-window'), ids: ['synth-window', 'synth-window-modular'] }, wallH: 2.3, lamp: { id: 'any-track', each: 1.9 }, sparse: true, looks: [
+    { palette: P('#e4dfd6', '#8d6a48', '#d8452f', '#2f8fa8', '#8f8a82', ['#d8452f', '#e8b83a', '#2f8fa8', '#f2ead6', '#4a5a9a', '#5aa57a', '#e07a36', '#6a4a8a'], '#ece7de'), floor: 'planks', wall: 'plain' },
+    { palette: P('#c9d2d6', '#5c4a3e', '#e8923a', '#3a78b8', '#7f7a74', ['#e8923a', '#3a78b8', '#c8403a', '#efe6d0', '#3f9a84', '#e8cc4a', '#8a5a9a', '#4a5058'], '#d9e0e2'), floor: 'planks', wall: 'plain' },
+  ] },
+  drums: { packs: ['sound'], back: ['sound-wall-drums'], sides: ['sound-wall-drums'], floor: [['sound-drums', 1.5, 1.2]], window: { ids: ['sound-drums'], d: 1.2, w: 1.5, each: 2.2, deck: false, fit: [0.9, 1.05] }, wallH: 2.3, lamp: { id: 'any-pendant', each: 1.7 }, sparse: true, looks: [
+    { palette: P('#efe4d2', '#a8703f', '#b8402f', '#2f5a6a', '#b98d62', ['#c8352f', '#e8b83a', '#2f7a8a', '#f2ead6', '#2f4a8a', '#5a9a7a', '#d8743a', '#2a2a2e'], '#f6eddd'), floor: 'planks', wall: 'plain' },
+    { palette: P('#dfe6e2', '#8a5a38', '#2f6a5a', '#d8923a', '#a87c54', ['#2f6a5a', '#d8923a', '#a83a3a', '#efe6d0', '#3f6aa0', '#7a4a8a', '#c8b04a', '#2f2f35'], '#eef1ea'), floor: 'planks', wall: 'plain' },
+  ] },
+  violins: { packs: ['sound'], back: ['sound-wall-strings'], sides: ['sound-wall-strings', 'any-rest-picture'], floor: [], window: baskets('sound-window-strings'), wallH: 2.3, lamp: { id: 'any-pendant', each: 1.7 }, sparse: true, looks: [
+    { palette: P('#efe4d2', '#a8703f', '#b8402f', '#2f5a6a', '#b98d62', ['#c8352f', '#e8b83a', '#2f7a8a', '#f2ead6', '#2f4a8a', '#5a9a7a', '#d8743a', '#2a2a2e'], '#f6eddd'), floor: 'planks', wall: 'plain' },
+    { palette: P('#dfe6e2', '#8a5a38', '#2f6a5a', '#d8923a', '#a87c54', ['#2f6a5a', '#d8923a', '#a83a3a', '#efe6d0', '#3f6aa0', '#7a4a8a', '#c8b04a', '#2f2f35'], '#eef1ea'), floor: 'planks', wall: 'plain' },
+  ] },
+  brass: { packs: ['sound'], back: ['sound-wall-brass'], sides: ['sound-wall-brass', 'any-rest-picture'], floor: [], window: baskets('sound-window-brass'), wallH: 2.3, lamp: { id: 'any-pendant', each: 1.7 }, sparse: true, looks: [
+    { palette: P('#efe4d2', '#a8703f', '#b8402f', '#2f5a6a', '#b98d62', ['#c8352f', '#e8b83a', '#2f7a8a', '#f2ead6', '#2f4a8a', '#5a9a7a', '#d8743a', '#2a2a2e'], '#f6eddd'), floor: 'planks', wall: 'plain' },
+    { palette: P('#dfe6e2', '#8a5a38', '#2f6a5a', '#d8923a', '#a87c54', ['#2f6a5a', '#d8923a', '#a83a3a', '#efe6d0', '#3f6aa0', '#7a4a8a', '#c8b04a', '#2f2f35'], '#eef1ea'), floor: 'planks', wall: 'plain' },
+  ] },
   // Violins, brass, a piano to try.
   instruments: { packs: ['sound'], back: ['sound-wall-strings', 'sound-wall-brass'], sides: ['sound-wall-brass', 'sound-wall-strings'], floor: [['sound-piano', 1.5, 0.95]], window: baskets('sound-window-strings'), wallH: 2.3, lamp: { id: 'any-pendant', each: 1.7 }, sparse: true, looks: [
     { palette: P('#efe4d2', '#a8703f', '#b8402f', '#2f5a6a', '#b98d62', ['#c8352f', '#e8b83a', '#2f7a8a', '#f2ead6', '#2f4a8a', '#5a9a7a', '#d8743a', '#2a2a2e'], '#f6eddd'), floor: 'planks', wall: 'plain' },
@@ -459,7 +476,8 @@ const PLAN_LIST = {
   vacant: { packs: ['care'], back: ['care-bare'], sides: ['care-bare'], wallH: 2.3, floor: [['care-ladder', 1.6, 1.0]], window: { ids: [], d: 0.1, w: 1, each: 1.9, deck: false }, lamp: { id: 'any-pendant', each: 2.6 }, sparse: true, looks: [
     { palette: P('#f2f1ec', '#d8c2a0', '#2f4f7a', '#e8a03a', '#d5d0c6', ['#2f4f7a', '#e8a03a', '#c8443a', '#f7f3ea', '#4f9a8a', '#e8b8a0', '#8a94b0', '#3a3a40'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },
   ] },
-  daycare: { packs: ['gifts'], back: ['gifts-toys', 'gifts-books'], sides: ['gifts-toys', 'gifts-books'], wallH: 2.3, floor: [['gifts-toy-table', 1.4, 0.8]], window: baskets('gifts-window-toys'), lamp: { id: 'any-pendant', each: 1.5 }, looks: [
+  // A playroom, not a toy shop (Fantasieland, Overtoom 215).
+  daycare: { packs: ['play'], back: ['play-wall-drawings', 'play-wall-kitchen', 'play-wall-coats'], sides: ['play-wall-coats', 'play-wall-drawings'], wallH: 2.3, floor: [['play-table', 1.4, 1.4], ['play-mat', 1.4, 1.1]], turn: 0.1, window: baskets('play-window'), lamp: { id: 'any-pendant', each: 1.5 }, looks: [
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
   ] },
