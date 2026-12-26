@@ -151,6 +151,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
+  'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
@@ -183,6 +185,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
   'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
   'adr-62-72': 320, 'adr-65-71': 320, 'adr-73-77': 320, 'adr-74-82': 320, 'adr-98-116': 320, 'adr-99-109': 320,
+  'ove-5-35': 320, 'ove-47-55': 320, 'ove-89-91': 320, 'ove-109-121': 320, 'ove-123-133': 320, 'ove-135-149': 320,
+  'ove-207-217': 320, 'ove-219-227': 320, 'ove-237-261': 320, 'ove-305-325': 320, 'ove-337-355': 320, 'ove-367-387': 320,
+  'ove-391-395': 320, 'ove-401-411': 320, 'ove-415-427': 320, 'ove-429-439': 320, 'ove-441-447': 320, 'ove-451-467': 320,
+  'ove-471-489': 320, 'ove-491-499': 320, 'ove-501-519': 320,
+  'ove-10-36': 320, 'ove-50-80': 320, 'ove-112-146': 320, 'ove-148-176': 320, 'ove-182-198': 320,
   'ove-306-318': 320, 'ove-320-332': 320, 'ove-334-344': 320, 'ove-346-356': 320, 'ove-200-210': 320, 'ove-212-222': 320,
   'ove-224-248': 320, 'ove-250-262': 320, 'ove-264-276': 320, 'ove-278-298': 320,
   'ove-390-398': 320, 'ove-400-412': 320, 'ove-414-426': 320, 'ove-428-442': 320, 'ove-444-458': 320, 'ove-460-474': 320,
@@ -403,6 +410,8 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
+  // Laurenskerk in Weesp (2026-12-25, from its plain source): at the default bound the lantern folds and the high windows go.
+  'laurenskerk-weesp': 0.7,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source

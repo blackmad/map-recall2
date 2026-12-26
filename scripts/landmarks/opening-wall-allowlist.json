@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -59,7 +59,6 @@
   },
   "beest-boulders": {
    "float": 14,
-   "poke": 2,
    "outside": 4
   },
   "beest-het-lab": {
@@ -604,8 +603,8 @@
    "poke": 34
   },
   "zevenlandenhuizen": {
-   "poke": 10,
-   "outside": 21
+   "poke": 8,
+   "outside": 18
   }
  }
 }
