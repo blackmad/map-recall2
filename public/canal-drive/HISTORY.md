@@ -45,6 +45,16 @@
   the overview's index tiles (10 MB) stayed with the draw callbacks (`tiledGeometry.ts` `drawAsSpans`).
 - **Nothing on screen changes:** every coordinate reads back to the last digit and water answers the same at 40,000 points (`overviewPacked.test.ts`); at 72 views over six zooms the same labels win in the same places.
 - **For the next one:** a callback or an unfinished `async` function keeps every local it can see. Look for `parameters_and_registers` and `context` in the snapshot's owners. The phone itself is not measured yet.
+## 2026-12-26: What's New in the order things went live
+
+- **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a
+  day's worth of them: 25 of the 26 that landed at 04:55 stood under 25 December, between notes that had been live since noon.
+- **The time is worked out, not written:** `scripts/whats-new/landed.ts` reads main's own landings (first parents) and notes for each note the first
+  landing that had it. The deploys run it on the commit they publish and fetch the history they need, so no pull request touches
+  `whats-new-landed.json`. The committed file only saves the walk from the first note. A note that got a new title keeps its time (its first picture).
+- **The page** starts with "Newest update", its time, its count and all its titles, then a part for each day. The toast on the homepage names a note from the newest landing.
+- When the history cannot be read, new notes get the published commit's time and the deploy goes on.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
