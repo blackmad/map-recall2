@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Straight cornices sit on their houses",
+      "text": "White strips no longer run down the corners of old houses with a straight top, and the cornice stands right above the top windows instead of on a tall band of bare brick. It covers the whole front too: on some houses it stood half a metre to one side. This is fixed on about 13,750 houses all over the city.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-cornices-prinsengracht-before.jpg",
+          "alt": "Cornices with white strips down the wall, high above the top windows",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.08,
+              0.45,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-prinsengracht-after.jpg",
+          "alt": "The same houses with cornices from corner to corner, right above the windows",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-singel-before.jpg",
+          "alt": "A row of houses with white strips under their cornices",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.1,
+              0.65,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-singel-after.jpg",
+          "alt": "The same row with plain cornices close above the windows",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

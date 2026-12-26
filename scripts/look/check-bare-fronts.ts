@@ -45,6 +45,9 @@ const trimM2 = (tris: readonly RoofTri[]) => partsM2(tris, 'trim', 'decal');
 /** The share of the slope the cut leaves standing. */
 const slopeKept = (before: readonly RoofTri[], after: readonly RoofTri[]) => Math.min(1, partsM2(after, 'slope') / Math.max(0.01, partsM2(before, 'slope')));
 
+/** A part of a house drawn at its own height that keeps less of the slope than this has no roof edge to dress. */
+const SLIVER = 0.02;
+
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const session = new PreviewSession('photo');
 const found: Record<string, Counts> = {};
@@ -53,7 +56,7 @@ for (const tile of TILES) {
   windowlessProbe.sink = (_, lenM, street) => { const wall = `${id} ${lenM.toFixed(2)}`; if ((street || lenM > 0.8) && !(into === steps && walls.has(wall))) into.add(wall); };
   // Of the whole house: a part drawn at its own height keeps only its own piece of the roof.
   const cutAway = (before: readonly RoofTri[], after: readonly RoofTri[]) => { if (into === walls && partsM2(before, 'slope') > 5 && slopeKept(before, after) < 0.2) lost.add(id); };
-  roofCutProbe.sink = (plan, before, after) => { cutAway(before, after); const m2 = trimM2(before); if (plan.accents && m2 > 0.5 && trimM2(after) < m2 / 2 * slopeKept(before, after)) roofs.add(id); };
+  roofCutProbe.sink = (plan, before, after) => { cutAway(before, after); const m2 = trimM2(before), kept = slopeKept(before, after); if (plan.accents && m2 > 0.5 && kept > SLIVER && trimM2(after) < m2 / 2 * kept) roofs.add(id); };
   // With the streets, as the ride builds it: which wall is a front decides where a roof ends and which steps are drawn.
   for (const row of await session.rows(tile)) {
     const streets = shellStreets(ROOT, [row.styled] as never);

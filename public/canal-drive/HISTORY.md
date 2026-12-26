@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Cornices that sit on their wall (2026-12-26)
+
+- **Report (David, 26 December, note 3c9dfe51, Prinsengracht by the Westermarkt):** "Is there something wrong with the flat gables here?" Three faults on one row, all three citywide:
+- **White strips down the wall:** `corniceFront` drew a white pilaster at each corner, to 1.6 m under the eaves, over the windows beside it. None of 48 street photos of such houses has one. Gone, on about 13,750 houses.
+- **Bare brick over the top windows:** the cornice stood at half the roof's rise, up to 2 m above the eaves, and the strips counted as eaves, so the windows were pushed down by 1.2 m as well. The cornice now closes the
+  wall right above the windows (`CORNICE_TOP_M`, 0.6 m) and the storeys have their full height back. A little of the roof shows above it, as on the photos.
+- **Cornice beside its wall:** a gable was fitted to one edge of the outline, and a front filed in two pieces got it on the longer piece only (0363100012172427: 0.7 m short on one side). `wholeWalls` in
+  `roofs/frontSaddle.ts` takes the front from corner to corner; 80 fronts put right. The frieze is a 12 cm board, or the bend in such a front showed through it.
+- Behind a cornice the roof's side eaves stand out 0.1 m instead of 0.3 m: they hung as a loose white line beside a lower neighbour.
+- A house with three street walls or more has room for its floor bands on each of them (`EXTRA_BUDGET.bandWall`); `check:band-steps` fell from 169 to 167.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

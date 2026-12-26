@@ -1480,12 +1480,12 @@
     rectDecal(s2, f8, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
     rectDecal(s2, f8, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
+  var FRIEZE_M = 0.12;
   function corniceFront(s2, g3, top) {
     const { f: f8, e, W: W3, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
     const u0 = Math.min(f8, f8 + e * depth), u1 = Math.max(f8, f8 + e * depth);
     s2.box(u0, u1, -W3 / 2 - over, W3 / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s2, f8, e, -W3 / 2, W3 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side2 of [-1, 1]) rectDecal(s2, f8, e, side2 < 0 ? -W3 / 2 : W3 / 2 - 0.3, side2 < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
+    s2.box(Math.min(f8, f8 + e * FRIEZE_M), Math.max(f8, f8 + e * FRIEZE_M), -W3 / 2, W3 / 2, top - h - 0.34, top - h, "trim", trimHex);
   }
   function vergeBoards(s2, f8, e, edges, hex, bw = 0.22) {
     for (const [a, b] of edges) outlineBand(s2, [a, b], f8, e, bw, hex);
@@ -2506,7 +2506,8 @@
     }
     return { cx: cu * ux - cv * uy, cy: cu * uy + cv * ux, ux, uy, len, wid, coverage: polyArea / (len * wid), maxDev };
   }
-  var corniceHeight = (roofRiseM) => roofRiseM * 0.5 + 0.3;
+  var CORNICE_TOP_M = 0.6;
+  var corniceHeight = (roofRiseM) => Math.min(CORNICE_TOP_M, roofRiseM * 0.5 + 0.3);
   function raisedNeckDims(widthM, R) {
     const half = widthM / 2, neck = half * 0.4, s0 = Math.max(0.9, R * 0.6 + 0.2), topN = R * 1.45 + 0.9, top = topN + neck * 0.6;
     let rc = Math.min(half - neck - 0.12, (topN - s0) * 0.45);
@@ -2933,9 +2934,9 @@
       return s2.out;
     }
     if (plan.kind === "parapet") return s2.out;
-    const ov = 0.3, drop = ov * (R / (W3 / 2));
-    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
     const cornice = plan.kind === "gable" && plan.gable === "cornice" && !plan.rowCrown;
+    const ov = cornice ? 0.1 : 0.3, drop = ov * (R / (W3 / 2));
+    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
     if (plan.kind === "halfHipped" || cornice) {
       const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W3 / 2 * (1 - zc / R);
       halfHipSlopes(s2, L, W3, R, zc, ov);
@@ -21553,6 +21554,7 @@ ${HIGHLIGHT_GLSL}`
   var EXTRA_BUDGET = {
     wall: 180,
     sideWall: 30,
+    bandWall: 60,
     building: 230,
     streetReserve: 160,
     stoopWall: 60,
