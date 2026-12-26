@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Machines no longer wipe each other's remembered checks (2026-12-26)
+
+- **Fault:** the shared folder holds one file per check with its last eight passes, and `syncResults` replaced that file whole by whichever copy was newer. A machine that had not seen a pass wiped it.
+  On 26 Dec ground-spots (31 min) ran again for group 15 although nothing it reads had changed, and PR 828's ground checks missed passes that a second checkout had.
+- **Now** (`scripts/gate/record.ts`, `mergePasses`): the two lists are merged, newest first, one pass for each state, eight at most. A merge that knows more than its source travels back to the shared folder.
+  A remembered pass is still held to every file it read, so this can only save runs, never let one through.
+- **Not covered:** two machines writing the same file in the same second; the pass then returns with the next run of the machine that has it.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
