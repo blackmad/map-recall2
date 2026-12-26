@@ -1,0 +1,22 @@
+{
+  "about": "Routing and caching of rideamsterdam.nl (Cloudflare Pages), read by build-pages-site.mjs. They used to stand in firebase.json, whose rules went on 13 Dec 2026 when the old Firebase host became a plain redirect; the live site then lost /progress and every cache lifetime. Two rules that match one path are joined into one header, so never give a path two Cache-Control rules.",
+  "redirects": [
+    { "source": "/ride/", "destination": "/ride", "type": 301 },
+    { "source": "/progress/", "destination": "/progress", "type": 301 }
+  ],
+  "rewrites": [
+    { "source": "/progress", "destination": "/quiz/index.html" },
+    { "source": "/quiz/**", "destination": "/quiz/index.html" }
+  ],
+  "headers": [
+    { "source": "/phone-test.html", "headers": [{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }] },
+    { "source": "/quiz/assets/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/data/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+    { "source": "/models/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+    { "source": "/room-kit/**", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=600" },
+      { "key": "Content-Type", "value": "application/x-protobuf" }
+    ] },
+    { "regex": "^/(js|css)/[^/]+-h[0-9a-f]{10}(\\.bundle)?\\.(m?js|css)$", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

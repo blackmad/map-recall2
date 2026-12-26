@@ -1,0 +1,19 @@
+{
+ "pair": "wn-shop-bikes-oud-west",
+ "sheet": "three-panel sheet: street photo (panorama recording_2025-06-16_03-37-16_00370, heading 118.5), then the two published frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "loss",
+ "why": "before looks more like the reference",
+ "reason": "two upright black bikes stand neatly parallel to the shop window with round wheels on the pavement, like a real bike dealer's front, while 1 has a single red bike set askew across the pavement",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "d8b3ac64892b4d006306cfa3818f8b2d6995bb83",
+   "after": "bf81bdb1f8b58ea6c63e7d73c51c84b031440906"
+  }
+ ],
+ "answer": "winner: 2",
+ "note": "The reviewer was not told that David asked for fewer bikes with the nose to the wall (2026-11-16, 2026-12-23). The note no longer speaks of the ground: Haarlemmerdijk's Shop 30, shot before and after, differs by 0.9 % of the picture."
+}

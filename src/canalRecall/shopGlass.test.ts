@@ -29,9 +29,13 @@ const BASE: Record<string, string> = {
   // note 4656f826: 12 sides round, 3 round the tube) redraws a ring prop in Club 204's rooms; nothing else moved.
   // club:walls re-taken 2026-12-22 (was fc80b600153b75fa): PR 508's unflagged storefront reworks (retailFront.ts glass
   // names fitted per pane, tiled risers, chainLook) moved Club 204's walls; its rooms and cell rooms did not move.
+  // club:walls re-taken 2026-12-25 (was 33526e398c6b0ef4): one or two bikes before a bike shop, on rounder wheels (David's
+  // "still too many bikes"; shopProps/layout.ts).
   // club:walls re-taken 2026-12-23 (was ee0c71a2f0663ffd): Club 204 is a bike shop, and its bikes have real tyres now
   // (bikes/cityBike.ts); its rooms and cell rooms did not move.
-  'club:walls': '33526e398c6b0ef4', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '925aa4841851dfbd',
+  // club:* walls and rooms re-taken 2026-12-25 (were 33526e398c6b0ef4, 4f53cda18c2baa0c): on both counts (bikes too): one of its
+  // windows stands before a wall more than 0.3 m back and now gets its room too (threeBuildingMesh.ts KIT_ROOM_STEP_MAX_M).
+  'club:walls': '1f371a4fd123e744', 'club:rooms': 'cbdbcd823972bd79', 'club:cellRooms': '925aa4841851dfbd',
 };
 // Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
 const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false, businessRooms: false } as const;

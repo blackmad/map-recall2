@@ -22,8 +22,9 @@ export function unitLevelOf(classes: readonly RoadClass[]): UnitLevel {
 /** The unit row with its level; a level 0 row stays as short as before. */
 export function withLevel(row: UnitRow, level: UnitLevel): UnitRow {
   const out: UnitRow = [row[0], row[1], row[2], row[3]];
-  if (row[4] !== undefined || level) out.push(row[4] ?? 0);
-  if (level) out.push(level);
+  if (row[4] !== undefined || level || row[6]) out.push(row[4] ?? 0);
+  if (level || row[6]) out.push(level);
+  if (row[6]) out.push(row[6]);
   return out;
 }
 

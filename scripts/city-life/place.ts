@@ -1,6 +1,7 @@
 // Where the borrowed clutter and birds go (thread free models, 2026-12-25; David: "canal birds plus deck and quay clutter").
 //
 //   npx tsx scripts/city-life/place.ts [--out file]        writes public/data/extracts/amsterdam/city-life-v1.json
+//   npx tsx scripts/city-life/place.ts --check             writes nothing; fails when the things on boats no longer fit the boats as drawn
 //
 // Nothing here claims to be what is really at an address: which boat has a gnome is a hash of its id. What is real is
 // where such a thing can be: a free stretch of a drawn deck, the strip of quay beside a houseboat that is not road,
@@ -130,6 +131,17 @@ if (has.has('mallard')) {
       for (let i = 0, m = 4 + Math.floor(rnd(k + 90) * 6); i < m; i++) { const q: P2 = [p[0] + (rnd(200 + k * 20 + i) - 0.5) * 3.6, p[1] + (rnd(400 + k * 20 + i) - 0.5) * 3.6]; if (standing(q, 0.15) && items.slice(-m).every(o => Math.hypot(o.x - q[0], o.y - q[1]) > 0.35)) put('square', 'pigeon', q, rnd(600 + k * 20 + i) * 2 * Math.PI, 'ground'); }
     }
   }
+  // Gulls circling over the water, above the trees.
+  const AIR = 220;
+  for (let gx = Math.floor(w / AIR); gx * AIR < e; gx++) for (let gy = Math.floor(s / AIR); gy * AIR < n; gy++) {
+    const key = `air ${gx},${gy}`; if (seeded(key, 1) > 0.6) continue;
+    for (let k = 0; k < 8; k++) {
+      const p: P2 = [(gx + seeded(key, 10 + k)) * AIR, (gy + seeded(key, 20 + k)) * AIR], at = fromLocal(...p);
+      if (!t.wet(...at) || t.shoreDistance(...at) < 6) continue;
+      for (let i = 0, count = 1 + Math.floor(seeded(key, 3) * 2.4); i < count; i++) put('air', 'gull_flying', [p[0] + i * 7, p[1] - i * 5], 0, 'air', 17 + seeded(key, 30 + i) * 9);
+      break;
+    }
+  }
 }
 
 const models = BORROWED.map(m => m.id), ex: CityLifeExtract = { version: 1, models, items: items.sort((a, b) => a.x - b.x || a.y - b.y).map(i => {
@@ -137,6 +149,14 @@ const models = BORROWED.map(m => m.id), ex: CityLifeExtract = { version: 1, mode
   if (i.z || i.lean) row.push(Math.round(i.z * 100)); if (i.lean) row.push(Math.round(i.lean));
   return row as CityLifeExtract['items'][number];
 }) };
-const out = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : `${AMS}/city-life-v1.json`, text = JSON.stringify(ex);
-writeFileSync(out, text);
-console.log(tally, `${ex.items.length} things, ${(text.length / 1024).toFixed(0)} kB -> ${out}`);
+/** New houseboat shapes left the things at their old spots, some in the air or inside a cabin (2026-12-25): one in fifty may be off. */
+const boatThings = (e: CityLifeExtract) => new Set(e.items.filter(i => LEVELS[i[4]] === 'boat').map(i => `${e.models[i[0]]} ${i[1]} ${i[2]} ${Math.round((i[5] ?? 0) / 10)}`));
+if (process.argv.includes('--check')) {
+  const shipped = boatThings(json('city-life-v1.json')), fresh = boatThings(ex), off = [...shipped].filter(k => !fresh.has(k)).length;
+  console.log(`${off} of ${shipped.size} things on houseboats no longer fit the boats as drawn`);
+  if (off > shipped.size / 50) { console.error('run `npm run city-life:place` and commit city-life-v1.json'); process.exit(1); }
+} else {
+  const out = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : `${AMS}/city-life-v1.json`, text = JSON.stringify(ex);
+  writeFileSync(out, text);
+  console.log(tally, `${ex.items.length} things, ${(text.length / 1024).toFixed(0)} kB -> ${out}`);
+}

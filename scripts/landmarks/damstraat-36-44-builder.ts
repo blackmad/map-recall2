@@ -57,12 +57,12 @@ export function buildDamstraat3644(_w: number, _d: number, b: BuildingTools) {
   const H38 = q.house(rings[3], 10.92, 14.14), r38 = [pair(4.55, 6.75), pair(7.85, 9.65)];
   const f38 = front('n28', H38.L, [[99, C.cream]], [...cells([1.02, 2.2], 0.96, r38, SASH(1, 2, {rows: 1, bars: [1.3]})), shopBay(0.25, 2.25, [0.12, 3.05], [3.2, 3.66]), at(2.72, 0.78, [0.1, 3.05], DOOR(2.3))], (t, F) => {
     shopFrame(t, F, [3.1, 3.72, 3.84], [[0.11, 0.2], [2.3, 0.1], [F.len - 0.07, 0.12]], {pier: C.white, fascia: C.iron, cornice: C.white}, {proj: 0.24}); slab(t, F.f, 1.25, 2.72, 2.1, 0.22, 0.55, C.red, 0.1);
-    for (const sg of [-1, 1]) slab(t, F.f, 1.61 + sg * 1.2, 4.25, 0.2, 5.6, 0.1, C.cream, 0); for (const [y0, y1] of r38) { slab(t, F.f, 1.61, y0, 0.16, y1 - y0, 0.14, C.white, 0); slab(t, F.f, 1.61, y1 - 0.5, 0.24, 0.16, 0.2, C.white, 0); slab(t, F.f, 1.61, y0 - 0.14, 2.6, 0.14, 0.16, C.cream, 0); for (const s of [1.02, 2.2]) lightRow(t, F, s - 0.42, s + 0.42, y1 - 0.52, y1 - 0.08, 3, {frame: C.white, light: C.dark}, -0.14); }
+    for (const sg of [-1, 1]) slab(t, F.f, 1.61 + sg * 1.2, 4.25, 0.2, 5.6, 0.1, C.cream, 0); for (const [y0, y1] of r38) { slab(t, F.f, 1.61, y0, 0.16, y1 - y0, 0.14, C.white, 0); slab(t, F.f, 1.61, y1 - 0.5, 0.24, 0.16, 0.2, C.white, 0); slab(t, F.f, 1.61, y0 - 0.14, 2.6, 0.14, 0.16, C.cream, 0); for (const s of [1.02, 2.2]) lightRow(t, F, s - 0.42, s + 0.42, y1 - 0.52, y1 - 0.08, 3, {frame: C.white, light: 'glass'}, -0.14); }
     slab(t, F.f, 1.61, 6.9, 2.6, 0.75, 0.06, C.cream, 0); slab(t, F.f, 1.61, 9.72, 2.8, 0.18, 0.2, C.cream, 0); archBand(t, F, 1.61, 9.92, 0.5, 0.22, C.white, 0.1, 0.16); for (const y of [4.7, 5.6, 6.5, 8.0, 8.9]) for (const [x0, x1] of [[0.02, 0.28], [F.len - 0.28, F.len - 0.02]]) longBand(t, F, x0, x1, y, y + 0.04, 0.045, C.hard); crown(t, F);
   });
   const H36 = q.house(rings[4], 14.14, 17.34), r36 = [pair(5.05, 6.95), pair(7.85, 9.8)];
   const f36 = front('n28', H36.L, [[4.0, C.white], [99, C.b36]], [...cells([0.92, 2.4], 0.98, r36, SASH(1, 2, {rows: 1, bars: [1.28]})), at(0.65, 0.78, [0.1, 3.4], DOOR(2.4)), shopBay(1.15, 2.95, [0.12, 3.4], [3.6, 3.96])], (t, F) => {
-    shopFrame(t, F, [3.45, 3.98, 4.12], [[0.12, 0.2], [1.1, 0.08], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.22}); headsAndSills(t, F, [0.92, 2.4], 0.98, r36, C.b36, C.white); for (const s of [0.92, 2.4]) for (const [, y1] of r36) lightRow(t, F, s - 0.42, s + 0.42, y1 - 0.58, y1 - 0.08, 2, {frame: C.white, light: C.dark}, -0.14); crown(t, F);
+    shopFrame(t, F, [3.45, 3.98, 4.12], [[0.12, 0.2], [1.1, 0.08], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.22}); headsAndSills(t, F, [0.92, 2.4], 0.98, r36, C.b36, C.white); for (const s of [0.92, 2.4]) for (const [, y1] of r36) lightRow(t, F, s - 0.42, s + 0.42, y1 - 0.58, y1 - 0.08, 2, {frame: C.white, light: 'glass'}, -0.14); crown(t, F);
   });
 
   raiseRow(b, raw, q, rings, {
