@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-8,
+          -5.2452087118126656e-08,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-8,
+          9.536743306171047e-08,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-7,
+          -3.814697322468419e-07,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -8.861071586608887
         ],
         "max": [
@@ -53816,11 +53816,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012167689",
       "name": "Keizersgracht 112",
-      "hash": "bb6d0aabc2a99d3da3db2a64e41967b53851c8f5b36872397ea56ae88eb1c0e5",
-      "sha256": "bb6d0aabc2a99d3da3db2a64e41967b53851c8f5b36872397ea56ae88eb1c0e5",
-      "bytes": 130628,
-      "triangles": 1904,
-      "materials": 7,
+      "hash": "4737e8f9200eb564c04b3b3951f24109dc53aa1fa78c1038071d2464a50f02fe",
+      "sha256": "4737e8f9200eb564c04b3b3951f24109dc53aa1fa78c1038071d2464a50f02fe",
+      "bytes": 134124,
+      "triangles": 1937,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -53913,8 +53913,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -53929,17 +53929,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167689",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:57:57.845Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012167709",
@@ -54310,11 +54310,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169008",
       "name": "Herengracht 116C",
-      "hash": "09163593ca534a528c0bcf4e3eb84f4617000f499efe1578fa90fccf3e50cdb0",
-      "sha256": "09163593ca534a528c0bcf4e3eb84f4617000f499efe1578fa90fccf3e50cdb0",
-      "bytes": 116776,
-      "triangles": 1682,
-      "materials": 8,
+      "hash": "810772b7530c51747dbe01767e31dc2d8f365762528eb23f13f7407f260b1600",
+      "sha256": "810772b7530c51747dbe01767e31dc2d8f365762528eb23f13f7407f260b1600",
+      "bytes": 146680,
+      "triangles": 2096,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -54379,8 +54379,8 @@
           "scripts-block-face-faces-herengracht-84-148-strip-json",
           "block-face-strip-herengracht-84-148-2021-01-25-40-px-m-gridd"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -54395,17 +54395,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169008",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:09.352Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169115",
@@ -54926,11 +54926,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169390",
       "name": "Keizersgracht 256",
-      "hash": "78b5684359841a3168da4462ecf8a74f374ef89627568f613e51455035209f08",
-      "sha256": "78b5684359841a3168da4462ecf8a74f374ef89627568f613e51455035209f08",
-      "bytes": 120756,
-      "triangles": 1750,
-      "materials": 7,
+      "hash": "5540d12cfec1f21504f13a0e59647cd7b2031350fd354814d9262c429c81cfe9",
+      "sha256": "5540d12cfec1f21504f13a0e59647cd7b2031350fd354814d9262c429c81cfe9",
+      "bytes": 128968,
+      "triangles": 1869,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -55019,8 +55019,8 @@
           "scripts-block-face-faces-keizersgracht-240-312-r1-strip-json",
           "block-face-strip-keizersgracht-240-312-2021-01-22-40-px-m-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -55035,28 +55035,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169390",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:20.881Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169444",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169444",
       "name": "Keizersgracht 254A",
-      "hash": "88ca14d7dee48d20f88b45c3f473216d048115944c206d8ca67db2377d33d9d3",
-      "sha256": "88ca14d7dee48d20f88b45c3f473216d048115944c206d8ca67db2377d33d9d3",
-      "bytes": 174256,
-      "triangles": 2522,
-      "materials": 8,
+      "hash": "293617f294c24a884494e8cf45e9f12ff929aaf3055c704592d09c9fbb07695e",
+      "sha256": "293617f294c24a884494e8cf45e9f12ff929aaf3055c704592d09c9fbb07695e",
+      "bytes": 174388,
+      "triangles": 2506,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -55145,8 +55145,8 @@
           "scripts-block-face-faces-keizersgracht-240-312-r1-strip-json",
           "block-face-strip-keizersgracht-240-312-2021-01-22-40-px-m-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -55161,17 +55161,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169444",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:23.617Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012170938",
@@ -55959,11 +55959,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171304",
       "name": "Herengracht 251A",
-      "hash": "37f83449d9bffdc9df4ce920c68cb47ebe43d847ff4027e980c3ed1359aff574",
-      "sha256": "37f83449d9bffdc9df4ce920c68cb47ebe43d847ff4027e980c3ed1359aff574",
-      "bytes": 116508,
-      "triangles": 1681,
-      "materials": 7,
+      "hash": "4a03a9027aa0342f848de8cec68bbd07706a815e5b09df3b108462bdaaa7e454",
+      "sha256": "4a03a9027aa0342f848de8cec68bbd07706a815e5b09df3b108462bdaaa7e454",
+      "bytes": 116060,
+      "triangles": 1654,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56048,8 +56048,8 @@
           "scripts-block-face-faces-herengracht-245-261-strip-json",
           "block-face-strip-herengracht-245-261-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56064,17 +56064,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171304",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:59:11.422Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171305",
@@ -56428,10 +56428,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171643",
       "name": "Zeedijk 61",
-      "hash": "b74030a0af74d29ba6d68ccbd87334fc169d5b4589b854c4b9c2f432e1769c99",
-      "sha256": "b74030a0af74d29ba6d68ccbd87334fc169d5b4589b854c4b9c2f432e1769c99",
-      "bytes": 121088,
-      "triangles": 1692,
+      "hash": "85f069582ce5e72a77740efa6eef65f9af22dc652a85bd6b1972760a500b9a3c",
+      "sha256": "85f069582ce5e72a77740efa6eef65f9af22dc652a85bd6b1972760a500b9a3c",
+      "bytes": 131168,
+      "triangles": 1836,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -56503,8 +56503,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56519,7 +56519,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -56529,7 +56529,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171643",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:59:31.647Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171696",
@@ -56771,11 +56771,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171919",
       "name": "Geldersekade 57",
-      "hash": "a587dc7b4206a8c3960f412e6f4f1c37bf88526cf27d87f7acbf82cce6bce3d4",
-      "sha256": "a587dc7b4206a8c3960f412e6f4f1c37bf88526cf27d87f7acbf82cce6bce3d4",
-      "bytes": 66592,
-      "triangles": 866,
-      "materials": 9,
+      "hash": "193b61ff1809a57cad43e3d3b26bdd03f0ff9d190d50d82eb11b86b8320bc062",
+      "sha256": "193b61ff1809a57cad43e3d3b26bdd03f0ff9d190d50d82eb11b86b8320bc062",
+      "bytes": 68680,
+      "triangles": 862,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56859,8 +56859,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012171919-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56876,7 +56876,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -56886,18 +56886,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171919",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:05.323Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171921",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171921",
       "name": "Geldersekade 59",
-      "hash": "ff5c03bfdc621570bec003239b888ca629a46b681654b05fb124ab44c12a80cb",
-      "sha256": "ff5c03bfdc621570bec003239b888ca629a46b681654b05fb124ab44c12a80cb",
-      "bytes": 85792,
-      "triangles": 1217,
-      "materials": 9,
+      "hash": "72573faafa7eb114a3bc05c744754995ec63ad16d567ae57469f32b1de580e27",
+      "sha256": "72573faafa7eb114a3bc05c744754995ec63ad16d567ae57469f32b1de580e27",
+      "bytes": 86992,
+      "triangles": 1229,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56981,8 +56981,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012171921-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56998,7 +56998,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -57008,18 +57008,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171921",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:11.174Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012173566",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012173566",
       "name": "Prinsengracht 130",
-      "hash": "747aa54a905d16ed3a859d6fa0eed550883eb8115a1a4f1f4fc67538eaa12bb3",
-      "sha256": "747aa54a905d16ed3a859d6fa0eed550883eb8115a1a4f1f4fc67538eaa12bb3",
-      "bytes": 188664,
-      "triangles": 2691,
-      "materials": 8,
+      "hash": "1ed7df95817bfdbfbf56ed6342892a41b393432853475707939707dd53a30b2d",
+      "sha256": "1ed7df95817bfdbfbf56ed6342892a41b393432853475707939707dd53a30b2d",
+      "bytes": 152048,
+      "triangles": 2163,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57112,8 +57112,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57128,17 +57128,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012173566",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:45.834Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012174415",
@@ -57386,11 +57386,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012174417",
       "name": "Prinsengracht 146",
-      "hash": "c810ffffd7d42313c619777bafb6298d127eb1d5d653c09446c8b4e2602d8494",
-      "sha256": "c810ffffd7d42313c619777bafb6298d127eb1d5d653c09446c8b4e2602d8494",
-      "bytes": 164148,
-      "triangles": 2356,
-      "materials": 7,
+      "hash": "95054d9a5bf1b1edb2fa89ece33450d32ba39d03bed4447a8d6dff777614ae92",
+      "sha256": "95054d9a5bf1b1edb2fa89ece33450d32ba39d03bed4447a8d6dff777614ae92",
+      "bytes": 196680,
+      "triangles": 2810,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57455,8 +57455,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57471,28 +57471,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012174417",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:58.603Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012174698",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012174698",
       "name": "Prinsengracht 134",
-      "hash": "7d9b12463b576db12a777cfe3395cd74495ccad86b2873c0c5531d780109cd15",
-      "sha256": "7d9b12463b576db12a777cfe3395cd74495ccad86b2873c0c5531d780109cd15",
-      "bytes": 144496,
-      "triangles": 2042,
-      "materials": 8,
+      "hash": "8367e2da825ebd2031743e685813ff36878ffb38cc9d79d35b1d809f3e6a9652",
+      "sha256": "8367e2da825ebd2031743e685813ff36878ffb38cc9d79d35b1d809f3e6a9652",
+      "bytes": 118336,
+      "triangles": 1658,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57581,8 +57581,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57597,28 +57597,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012174698",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:00.918Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012175699",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012175699",
       "name": "Herengracht 94A",
-      "hash": "30b95d4166356f78027a072fbfcef8bcca1318a794a77d3ff78389e2dc73d540",
-      "sha256": "30b95d4166356f78027a072fbfcef8bcca1318a794a77d3ff78389e2dc73d540",
-      "bytes": 128912,
-      "triangles": 1898,
-      "materials": 7,
+      "hash": "e954bc8f464d66ae80bb75744f2795d9ab8d23b4df8fa1de6ab0455bc480148b",
+      "sha256": "e954bc8f464d66ae80bb75744f2795d9ab8d23b4df8fa1de6ab0455bc480148b",
+      "bytes": 130628,
+      "triangles": 1910,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57701,8 +57701,8 @@
           "scripts-block-face-faces-herengracht-84-148-r1-strip-json",
           "block-face-strip-herengracht-84-148-2021-01-25-40-px-m-house"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57717,17 +57717,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012175699",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:03.394Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012175700",
@@ -58213,11 +58213,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012176490",
       "name": "Keizersgracht 118-120",
-      "hash": "08b591e447ebcf882798328f9c147f86bf9ed4fdc07411d21f31a62e3c967c24",
-      "sha256": "08b591e447ebcf882798328f9c147f86bf9ed4fdc07411d21f31a62e3c967c24",
-      "bytes": 170492,
-      "triangles": 2453,
-      "materials": 8,
+      "hash": "1a7f8a39aad3a14a171f669ac9357b1b51c501af4521c45ab5492c2c8c118a20",
+      "sha256": "1a7f8a39aad3a14a171f669ac9357b1b51c501af4521c45ab5492c2c8c118a20",
+      "bytes": 157380,
+      "triangles": 2253,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58322,8 +58322,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58338,17 +58338,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012176490",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:20.065Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012176494",
@@ -58489,11 +58489,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012176545",
       "name": "Keizersgracht 114",
-      "hash": "fbcb605359bb666009794d7a86308c1d76bd76ebe0b7cf8cd91263f3c4de3098",
-      "sha256": "fbcb605359bb666009794d7a86308c1d76bd76ebe0b7cf8cd91263f3c4de3098",
-      "bytes": 138044,
-      "triangles": 1985,
-      "materials": 7,
+      "hash": "15ad60a424f45a3dd78f48414a93dd11925072712fd1ca5b2c90b20cf31a89b2",
+      "sha256": "15ad60a424f45a3dd78f48414a93dd11925072712fd1ca5b2c90b20cf31a89b2",
+      "bytes": 119684,
+      "triangles": 1706,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58574,8 +58574,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58590,17 +58590,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012176545",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:24.681Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177169",
@@ -58713,11 +58713,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177179",
       "name": "Herengracht 259",
-      "hash": "3bd9418c2e490b6f94b6ad9376194de6529094dce41c9b95afda4fe67b8c1887",
-      "sha256": "3bd9418c2e490b6f94b6ad9376194de6529094dce41c9b95afda4fe67b8c1887",
-      "bytes": 142208,
-      "triangles": 2075,
-      "materials": 7,
+      "hash": "5f7c8b7e4e3b5d964a8ac43b5e1b25bd694199e5c2500c92680b5d915a42ecce",
+      "sha256": "5f7c8b7e4e3b5d964a8ac43b5e1b25bd694199e5c2500c92680b5d915a42ecce",
+      "bytes": 140752,
+      "triangles": 2041,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58822,8 +58822,8 @@
           "scripts-block-face-faces-herengracht-245-261-strip-json",
           "block-face-strip-herengracht-245-261-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58838,17 +58838,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177179",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:31.553Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177189",
@@ -59275,11 +59275,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177430",
       "name": "Herengracht 233",
-      "hash": "2e88df153dfd6ac406becc72234a3d790324c0934caf01335a1622d7496856ca",
-      "sha256": "2e88df153dfd6ac406becc72234a3d790324c0934caf01335a1622d7496856ca",
-      "bytes": 127136,
-      "triangles": 1848,
-      "materials": 7,
+      "hash": "29652939d17e918b8d354d3b349b6fe1a4018c6b8414516483ce11bbe1e63d82",
+      "sha256": "29652939d17e918b8d354d3b349b6fe1a4018c6b8414516483ce11bbe1e63d82",
+      "bytes": 112900,
+      "triangles": 1629,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -59388,8 +59388,8 @@
           "scripts-block-face-faces-herengracht-229-243-strip-json",
           "block-face-strip-herengracht-229-243-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -59404,17 +59404,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177430",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:42.000Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177503",
@@ -59522,11 +59522,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177514",
       "name": "Herengracht 229",
-      "hash": "7140bfd946bc24e4b41cc60773d1ded50869de68152d71d7f09cd8e11f9109e1",
-      "sha256": "7140bfd946bc24e4b41cc60773d1ded50869de68152d71d7f09cd8e11f9109e1",
-      "bytes": 66540,
-      "triangles": 914,
-      "materials": 8,
+      "hash": "40ac4e8184aa3e58d5d238f3f82871b783a1e70061297eea6670bfa16714b91a",
+      "sha256": "40ac4e8184aa3e58d5d238f3f82871b783a1e70061297eea6670bfa16714b91a",
+      "bytes": 76500,
+      "triangles": 1046,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -59599,8 +59599,8 @@
           "scripts-block-face-faces-herengracht-229-243-strip-json",
           "block-face-strip-herengracht-229-243-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -59615,17 +59615,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177514",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:45.779Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177515",
@@ -60925,10 +60925,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178392",
       "name": "Kloveniersburgwal 40",
-      "hash": "c7f123cadf513d70bcd2eddbaa7fbc4a68cac75ee793b85869299e942588fb4c",
-      "sha256": "c7f123cadf513d70bcd2eddbaa7fbc4a68cac75ee793b85869299e942588fb4c",
-      "bytes": 102996,
-      "triangles": 1435,
+      "hash": "ae5b4bcc85ed41276fcc8d2ded34a688cfe8161b071945ec496964c05beb5150",
+      "sha256": "ae5b4bcc85ed41276fcc8d2ded34a688cfe8161b071945ec496964c05beb5150",
+      "bytes": 116440,
+      "triangles": 1627,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -61000,8 +61000,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-pa"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61016,7 +61016,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Kloveniersburgwal: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61026,15 +61026,15 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178392",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:02:57.314Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181808",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181808",
       "name": "Nieuwmarkt 17-23",
-      "hash": "9e99947c20c3e327bbd2ad370e6000186a2235ce9164c487ddf25fc04480e097",
-      "sha256": "9e99947c20c3e327bbd2ad370e6000186a2235ce9164c487ddf25fc04480e097",
+      "hash": "503ef7a65981506047e8c5a9a8b6926d128e95cae1a0ada4003c0ac80ae901ea",
+      "sha256": "503ef7a65981506047e8c5a9a8b6926d128e95cae1a0ada4003c0ac80ae901ea",
       "bytes": 127476,
       "triangles": 1836,
       "materials": 9,
@@ -61137,8 +61137,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181808-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61153,28 +61153,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181808",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:08.553Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181817",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181817",
       "name": "Nieuwmarkt 7",
-      "hash": "84918ae753d19a3603d1e59d13ccfe5b088c914ee734632abe2a436f46d7e1b4",
-      "sha256": "84918ae753d19a3603d1e59d13ccfe5b088c914ee734632abe2a436f46d7e1b4",
-      "bytes": 86396,
-      "triangles": 1145,
-      "materials": 9,
+      "hash": "9e49c1b1e5f1dea7a2a6a7d03846e892e9d7fcd8f71a926d727b082ce3846ff7",
+      "sha256": "9e49c1b1e5f1dea7a2a6a7d03846e892e9d7fcd8f71a926d727b082ce3846ff7",
+      "bytes": 95152,
+      "triangles": 1265,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -61254,8 +61254,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181817-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61271,7 +61271,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61281,18 +61281,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181817",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:10.305Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181818",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181818",
       "name": "Nieuwmarkt 11",
-      "hash": "3d71db947fa428ace8a9dc13ffa5f699eadbfa47e3476627c8ef098b80e75e17",
-      "sha256": "3d71db947fa428ace8a9dc13ffa5f699eadbfa47e3476627c8ef098b80e75e17",
-      "bytes": 91576,
-      "triangles": 1269,
-      "materials": 9,
+      "hash": "374fd2c90b0f71fb21d3e68d1fd5956f67e38a6f5a028f20125a5b80d76c457b",
+      "sha256": "374fd2c90b0f71fb21d3e68d1fd5956f67e38a6f5a028f20125a5b80d76c457b",
+      "bytes": 113440,
+      "triangles": 1605,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -61360,8 +61360,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181818-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61377,7 +61377,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61387,7 +61387,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181818",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:11.866Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182248",
@@ -61936,11 +61936,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182375",
       "name": "Geldersekade 80",
-      "hash": "8529e6caf0c8dd5ab371b6249216167ea50bc09340d59e100045c55fe90bb64b",
-      "sha256": "8529e6caf0c8dd5ab371b6249216167ea50bc09340d59e100045c55fe90bb64b",
-      "bytes": 106488,
-      "triangles": 1466,
-      "materials": 9,
+      "hash": "a5a73541e31e3eb5614ebca0110a1400badff0d0930c89d310e374b4bda16da7",
+      "sha256": "a5a73541e31e3eb5614ebca0110a1400badff0d0930c89d310e374b4bda16da7",
+      "bytes": 115476,
+      "triangles": 1583,
+      "materials": 12,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -62028,8 +62028,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012182375-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -62045,7 +62045,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -62055,7 +62055,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182375",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:30.250Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182399",
@@ -62381,10 +62381,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182543",
       "name": "Zeedijk 31",
-      "hash": "5cbe8d2a682122472ceb7373e1bd7e3b4240d7256934ba8c598525c598ad272e",
-      "sha256": "5cbe8d2a682122472ceb7373e1bd7e3b4240d7256934ba8c598525c598ad272e",
-      "bytes": 108168,
-      "triangles": 1491,
+      "hash": "182c3cec8d9366f8e93408d12dc542b4d7daf02488b6a179ceb3b2a4b7ecdae6",
+      "sha256": "182c3cec8d9366f8e93408d12dc542b4d7daf02488b6a179ceb3b2a4b7ecdae6",
+      "bytes": 114888,
+      "triangles": 1587,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -62456,8 +62456,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -62472,7 +62472,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -62482,7 +62482,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182543",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:42.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182551",
@@ -62975,11 +62975,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182708",
       "name": "Zeedijk 38",
-      "hash": "de778922d62f8de90fa9bbfc2058813c42e095abadd37ec1d0401e63645f49da",
-      "sha256": "de778922d62f8de90fa9bbfc2058813c42e095abadd37ec1d0401e63645f49da",
-      "bytes": 124044,
-      "triangles": 1759,
-      "materials": 7,
+      "hash": "e96c421074f175fb8f00a394213940718ebcb64c5de919ab625ecdbe0034a6a2",
+      "sha256": "e96c421074f175fb8f00a394213940718ebcb64c5de919ab625ecdbe0034a6a2",
+      "bytes": 125236,
+      "triangles": 1771,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -63046,8 +63046,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -63063,7 +63063,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -63073,7 +63073,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182708",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:04:03.634Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182776",
@@ -63294,8 +63294,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182851",
       "name": "Nieuwmarkt 36",
-      "hash": "ee467b18fabb205ee6453525ed8017718ed4a7ab48961797d2f67822e0439c09",
-      "sha256": "ee467b18fabb205ee6453525ed8017718ed4a7ab48961797d2f67822e0439c09",
+      "hash": "3cda5ff2624fad473f6194eaf6207a13f6694aac033108b467e897604520728c",
+      "sha256": "3cda5ff2624fad473f6194eaf6207a13f6694aac033108b467e897604520728c",
       "bytes": 112884,
       "triangles": 1583,
       "materials": 8,
@@ -63370,8 +63370,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012182851-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -63386,17 +63386,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182851",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:04:40.423Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182857",
@@ -80535,10 +80535,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012167818",
       "name": "Haarlemmerdijk 20",
-      "hash": "01eedeb1a80aa8ab9d1514318ca5977d5d1a02fec18cec9016569ce7effdc84c",
-      "sha256": "01eedeb1a80aa8ab9d1514318ca5977d5d1a02fec18cec9016569ce7effdc84c",
-      "bytes": 77444,
-      "triangles": 1046,
+      "hash": "b55b7e31a2df1c079670c2fa55c982a1106c4e189be75053ab8adcbf049d3560",
+      "sha256": "b55b7e31a2df1c079670c2fa55c982a1106c4e189be75053ab8adcbf049d3560",
+      "bytes": 85844,
+      "triangles": 1166,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -80647,7 +80647,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167818",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169539",
@@ -81401,8 +81401,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171644",
       "name": "Zeedijk 58",
-      "hash": "094b648de294276a36227d7243630a3d0849fc25d0e24ba5976cce07590135cd",
-      "sha256": "094b648de294276a36227d7243630a3d0849fc25d0e24ba5976cce07590135cd",
+      "hash": "c0fe70fb09f08ab0f2dbf0991427a604c2c8e3f40e5341a74e64b80d62d81c90",
+      "sha256": "c0fe70fb09f08ab0f2dbf0991427a604c2c8e3f40e5341a74e64b80d62d81c90",
       "bytes": 168652,
       "triangles": 2404,
       "materials": 8,
@@ -81502,7 +81502,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171644",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171645",
@@ -81613,10 +81613,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171697",
       "name": "Geldersekade 93",
-      "hash": "6c2632c2b069af3a4f96344c14858f448cb06f0c0f91a25ba3b187e1b941aa8f",
-      "sha256": "6c2632c2b069af3a4f96344c14858f448cb06f0c0f91a25ba3b187e1b941aa8f",
-      "bytes": 103088,
-      "triangles": 1433,
+      "hash": "d5293da830f42f397786d7febd8ad962b82bd1a1543e00cf83b10923d624bcdc",
+      "sha256": "d5293da830f42f397786d7febd8ad962b82bd1a1543e00cf83b10923d624bcdc",
+      "bytes": 115692,
+      "triangles": 1613,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -81712,7 +81712,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171697",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171702",
@@ -81950,10 +81950,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171705",
       "name": "Kloveniersburgwal 20",
-      "hash": "5880ee39a40104828fc8731df7212dcd388301d8e2b843ae3ffb7f45b0173b25",
-      "sha256": "5880ee39a40104828fc8731df7212dcd388301d8e2b843ae3ffb7f45b0173b25",
-      "bytes": 79020,
-      "triangles": 1071,
+      "hash": "0b1c1966e55d71f5944a7c963aeede8c94bc826546cf26aefe1361b595007193",
+      "sha256": "0b1c1966e55d71f5944a7c963aeede8c94bc826546cf26aefe1361b595007193",
+      "bytes": 73980,
+      "triangles": 999,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -82059,7 +82059,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171705",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171707",
@@ -82536,10 +82536,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012172000",
       "name": "Zeedijk 119",
-      "hash": "5ec735cdc500c791ddbfafa5eda9b1cbc5be025f0435fbdbcffcba0c16577a57",
-      "sha256": "5ec735cdc500c791ddbfafa5eda9b1cbc5be025f0435fbdbcffcba0c16577a57",
-      "bytes": 93232,
-      "triangles": 1268,
+      "hash": "6a7b3b3d9568105aff6722743bf678ed52920442f770a86216cd97f623137db6",
+      "sha256": "6a7b3b3d9568105aff6722743bf678ed52920442f770a86216cd97f623137db6",
+      "bytes": 78108,
+      "triangles": 1052,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -82633,7 +82633,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012172000",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012172012",
@@ -84244,10 +84244,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177933",
       "name": "Zeedijk 134",
-      "hash": "5a97e8cc08543cdd788bc9933d23ef7c5a4d75c957ae349d548d19bc550ca3e1",
-      "sha256": "5a97e8cc08543cdd788bc9933d23ef7c5a4d75c957ae349d548d19bc550ca3e1",
-      "bytes": 130492,
-      "triangles": 1820,
+      "hash": "584a25094599a1321b19169c1e1b9194f2368f3253696ad36ad280ba4df5466a",
+      "sha256": "584a25094599a1321b19169c1e1b9194f2368f3253696ad36ad280ba4df5466a",
+      "bytes": 150652,
+      "triangles": 2108,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -84361,7 +84361,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177933",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177934",
@@ -84935,10 +84935,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178198",
       "name": "Kloveniersburgwal 36",
-      "hash": "0184c3ef7e5b58bf6e3dfb653b6cafde4ecbc49afa375e459be9e5d1a15487f1",
-      "sha256": "0184c3ef7e5b58bf6e3dfb653b6cafde4ecbc49afa375e459be9e5d1a15487f1",
-      "bytes": 95584,
-      "triangles": 1312,
+      "hash": "602058e9aaff3c9e7d15c34bfdeae2c626f8e313554c2353e11447c7e9061cea",
+      "sha256": "602058e9aaff3c9e7d15c34bfdeae2c626f8e313554c2353e11447c7e9061cea",
+      "bytes": 88024,
+      "triangles": 1204,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -85033,7 +85033,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178198",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012178199",
@@ -85633,8 +85633,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178305",
       "name": "Kloveniersburgwal 46",
-      "hash": "175cab5a169454036482d4a77b5a3151746b4257675b0959b63800f61e9e87fd",
-      "sha256": "175cab5a169454036482d4a77b5a3151746b4257675b0959b63800f61e9e87fd",
+      "hash": "14ee0695f646dab78e0a7077cd536bb9ce23ead9ef80c2d2f5bc0ac9f6be994e",
+      "sha256": "14ee0695f646dab78e0a7077cd536bb9ce23ead9ef80c2d2f5bc0ac9f6be994e",
       "bytes": 72532,
       "triangles": 983,
       "materials": 10,
@@ -85730,7 +85730,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178305",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012178393",
@@ -86238,8 +86238,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182303",
       "name": "Nieuwmarkt 9",
-      "hash": "177b5629031601d85ea09bd7b5959d0d1665a50d46e9cc1689d96674e3ad26fa",
-      "sha256": "177b5629031601d85ea09bd7b5959d0d1665a50d46e9cc1689d96674e3ad26fa",
+      "hash": "1bc2e5b7d90641e02865a53cd035ef348c8c440a486f8ba60e72626db31fe098",
+      "sha256": "1bc2e5b7d90641e02865a53cd035ef348c8c440a486f8ba60e72626db31fe098",
       "bytes": 78988,
       "triangles": 1067,
       "materials": 10,
@@ -86337,7 +86337,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182303",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182304",
@@ -86454,8 +86454,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182308",
       "name": "Geldersekade 114",
-      "hash": "97961d41629fb68a77a9af8bde37a68e33303a29e0970cfaeb147634079aec3e",
-      "sha256": "97961d41629fb68a77a9af8bde37a68e33303a29e0970cfaeb147634079aec3e",
+      "hash": "3601a15a0eeadb9f416ecb48d0ecf402c25a063543f691fd11747951fd3ca6aa",
+      "sha256": "3601a15a0eeadb9f416ecb48d0ecf402c25a063543f691fd11747951fd3ca6aa",
       "bytes": 99984,
       "triangles": 1413,
       "materials": 8,
@@ -86548,7 +86548,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182308",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182374",
@@ -86659,10 +86659,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182378",
       "name": "Zeedijk 66",
-      "hash": "5d315f6ce7b33784fb776db0e65881bdad69df5506f0220791cd08fe1d65bc6d",
-      "sha256": "5d315f6ce7b33784fb776db0e65881bdad69df5506f0220791cd08fe1d65bc6d",
-      "bytes": 76688,
-      "triangles": 1031,
+      "hash": "621c5b9234458bb2cf92351ba535058d67d2955164cf1c60ae9b79477bd08c92",
+      "sha256": "621c5b9234458bb2cf92351ba535058d67d2955164cf1c60ae9b79477bd08c92",
+      "bytes": 86772,
+      "triangles": 1175,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -86756,7 +86756,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182378",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182379",
@@ -87188,10 +87188,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182549",
       "name": "Zeedijk 51",
-      "hash": "94dd227fd378a09938f91342a62ecd9445927b29c01b10583900891aa4194ef6",
-      "sha256": "94dd227fd378a09938f91342a62ecd9445927b29c01b10583900891aa4194ef6",
-      "bytes": 83336,
-      "triangles": 1102,
+      "hash": "43d23ca1e6c029448bfadf03692bc81fdef4822f1ab934c5137a18b796759464",
+      "sha256": "43d23ca1e6c029448bfadf03692bc81fdef4822f1ab934c5137a18b796759464",
+      "bytes": 93420,
+      "triangles": 1246,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -87290,7 +87290,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182549",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182582",
@@ -88046,8 +88046,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182850",
       "name": "Nieuwmarkt 38",
-      "hash": "dde453de959e8a5e37cf7dd37f69af9c785d9b53ca70ad970826abe36e417593",
-      "sha256": "dde453de959e8a5e37cf7dd37f69af9c785d9b53ca70ad970826abe36e417593",
+      "hash": "d53010099fc46d70f6c160a608b6f3ac7473b7fd987e7f19a1f3c6461d8c8ffb",
+      "sha256": "d53010099fc46d70f6c160a608b6f3ac7473b7fd987e7f19a1f3c6461d8c8ffb",
       "bytes": 88552,
       "triangles": 1229,
       "materials": 8,
@@ -88141,17 +88141,17 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182850",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182852",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182852",
       "name": "Nieuwmarkt 32-34",
-      "hash": "399149b6f53354d68db4bcad5481db44b509464e43948c65be9c3456a459e606",
-      "sha256": "399149b6f53354d68db4bcad5481db44b509464e43948c65be9c3456a459e606",
-      "bytes": 190520,
-      "triangles": 2789,
+      "hash": "f0f1ff6a94ae4ea4fdbe567838720b1f273b8e7af4ea45bd1b1d90cf74152288",
+      "sha256": "f0f1ff6a94ae4ea4fdbe567838720b1f273b8e7af4ea45bd1b1d90cf74152288",
+      "bytes": 184640,
+      "triangles": 2705,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88260,7 +88260,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182852",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182854",
@@ -88372,8 +88372,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182855",
       "name": "Nieuwmarkt 26",
-      "hash": "a0cf32fb548f3876c099d72d38d1cfca1f007cb117500a3c3bb27f9d9e2c4395",
-      "sha256": "a0cf32fb548f3876c099d72d38d1cfca1f007cb117500a3c3bb27f9d9e2c4395",
+      "hash": "dbffaf60a05d1e8f29548108b4c4a1efbd6f42126f1be93b8aa39d46a4064fe0",
+      "sha256": "dbffaf60a05d1e8f29548108b4c4a1efbd6f42126f1be93b8aa39d46a4064fe0",
       "bytes": 51636,
       "triangles": 672,
       "materials": 10,
@@ -88466,7 +88466,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182855",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182856",
@@ -88582,10 +88582,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182858",
       "name": "Nieuwmarkt 18",
-      "hash": "d5e32a8df06fad37b439f3d65a9f37d9aff9bff06e455557e675c359c5c5ccf1",
-      "sha256": "d5e32a8df06fad37b439f3d65a9f37d9aff9bff06e455557e675c359c5c5ccf1",
-      "bytes": 120256,
-      "triangles": 1703,
+      "hash": "43db2b1c8b33119a3e9852dfab67206a05ab5ad74704d344d936f303c876599a",
+      "sha256": "43db2b1c8b33119a3e9852dfab67206a05ab5ad74704d344d936f303c876599a",
+      "bytes": 110172,
+      "triangles": 1559,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88700,7 +88700,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182858",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012253819",

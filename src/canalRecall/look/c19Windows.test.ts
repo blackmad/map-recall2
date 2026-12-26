@@ -146,7 +146,8 @@ test('pass 3b: the T-window maps to MUNTIN.tWindow; with both flags off no cell 
   const { MUNTIN, canvasWindows } = await import('./windowTable.ts');
   assert.equal(MUNTIN.tWindow, 6);
   assert.ok(canvasWindows({ archetype: 'c19', kind: 'upper', ...C19_CORRECTED[5] }).windows.every(w => w.muntin === MUNTIN.tWindow));
-  for (const e of off.BAY_ENTRIES) for (const w of canvasWindows(off.bayVariant(e)).windows) assert.notEqual(w.muntin, MUNTIN.tWindow, `layer ${e.layer}`);
+  // The buurt kit's casement cells (bayLook.ts PLAN_ZUID_CASEMENT, their own flag) paint the same glazing whatever these two flags say.
+  for (const e of off.BAY_ENTRIES) if (off.bayVariant(e).archetype !== 'school') for (const w of canvasWindows(off.bayVariant(e)).windows) assert.notEqual(w.muntin, MUNTIN.tWindow, `layer ${e.layer}`);
 });
 
 test('pass 4: with nothing set the flags take their defaults; the zeros draw the earlier picks; a page global reaches the workers', async () => {

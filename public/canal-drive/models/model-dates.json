@@ -24475,6 +24475,66 @@
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
       "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146": {
+      "updatedAt": "2026-12-26T00:05:19.454Z",
+      "version": "6f43af6e64bd816a",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "ebf6157c2c338e3b",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "c81a36b1aef60339",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2": {
+      "updatedAt": "2026-12-26T07:27:26.785Z",
+      "version": "1d691b0a46b5aeb2",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod1": {
+      "updatedAt": "2026-12-25T23:56:38.678Z",
+      "version": "21b9648d6ba5b61d",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod2": {
+      "updatedAt": "2026-12-25T23:56:39.646Z",
+      "version": "988ee67add952c23",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250": {
+      "updatedAt": "2026-12-26T00:02:40.942Z",
+      "version": "27d27846b50b02be",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "73ada991d7b65eb3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "bcfc55c5762c9bb3",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128": {
+      "updatedAt": "2026-12-26T08:13:35.365Z",
+      "version": "eff23c88c88f4b5e",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod1": {
+      "updatedAt": "2026-12-26T08:01:42.885Z",
+      "version": "f0a57ffea1a503bf",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod2": {
+      "updatedAt": "2026-12-26T08:01:43.941Z",
+      "version": "105ecd6d2d17cee1",
+      "dateSource": "asset-update"
     }
   }
 }
