@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "augustinuskerk-amstelveenseweg",
+ "pand": "0363100012103534",
+ "brief": "scripts/landmarks/augustinuskerk-amstelveenseweg-brief.md",
+ "signature": [
+  "ak-porch",
+  "ak-tower",
+  "ak-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 31.9,
+   "centre": [
+    4.8584055,
+    52.322433
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-89",
+   "bearing": 89,
+   "lengthM": 31.5,
+   "centre": [
+    4.8587945,
+    52.3222365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 28.9,
+   "centre": [
+    4.8583935,
+    52.322214
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-269",
+   "bearing": 269,
+   "lengthM": 19.3,
+   "centre": [
+    4.858127,
+    52.3223235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ak-porch",
+     "kind": "other",
+     "where": "deep porch of three pointed bays between pink brick piers, with a round window at the back",
+     "approxSizeM": [
+      9.85,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_00126",
+     "how": "West front"
+    },
+    {
+     "id": "ak-tower",
+     "kind": "tower",
+     "where": "square clock tower with paired pointed bell openings and a small steep roof",
+     "approxSizeM": [
+      25,
+      30
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_00126",
+     "how": "South side"
+    },
+    {
+     "id": "ak-windows",
+     "kind": "window-shape",
+     "where": "five tall pointed windows with tracery on each long side",
+     "approxSizeM": [
+      9,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_00126",
+     "how": "Long sides"
+    }
+   ]
+  },
+  {
+   "tag": "w05-179",
+   "bearing": 179,
+   "lengthM": 17.4,
+   "centre": [
+    4.8587165,
+    52.322031
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-267",
+   "bearing": 267,
+   "lengthM": 13.9,
+   "centre": [
+    4.8586115,
+    52.3221555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-89",
+   "bearing": 89,
+   "lengthM": 7,
+   "centre": [
+    4.8588425,
+    52.3220645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-88",
+   "bearing": 88,
+   "lengthM": 5.7,
+   "centre": [
+    4.8587665,
+    52.3224035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-358",
+   "bearing": 358,
+   "lengthM": 5.6,
+   "centre": [
+    4.858724,
+    52.322428
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

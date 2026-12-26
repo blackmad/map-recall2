@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Street surveys</title>
+<title>House rows · Ride Amsterdam</title>
 <style>
   :root{--bg:#ebe7dd;--ink:#303b43;--mut:#6d6a63;--line:#d4cfc3;--card:#f7f4ec;--link:#2f5d8a;
     --ok:#2f6b46;--ok-bg:#dcebdf;--held:#8a5a12;--held-bg:#f3e4c4;--staged:#5d5a73;--staged-bg:#e3e1ec;--bad:#9a3a2a;--bad-bg:#f4dcd6}
@@ -73,14 +73,20 @@
     td::before{content:attr(data-label);color:var(--mut);font-size:12px}
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{max-width:1280px;margin:0 auto}html.tool nav.streets a{border-radius:6px}
+</style>
 </head>
 <body>
-<header class="top">
-  <h1>Street surveys</h1>
-  <p><a href="whats-new.html"><strong>What's new</strong></a> &middot; <a href="manual-landmarks.html">Landmark models</a> &middot; <a href="manual-ordinary-buildings.html">Ordinary building models</a> &middot; <a href="street-chunks.html">Street chunks lab</a> &middot; <a href="landmark-queue.html">Building queue</a> &middot; <a href="coverage.html">Buurt coverage</a></p>
-  <p>The repetitive canal-house and block-face work: one rectified photo strip per block face against an orthographic render of the model at the same scale, the houses it covers, their shops, what the schema could not express, and inferred rears. These are drawn in the game but are never landmarks, destinations or quiz items. Per-house recipe models that a block face replaced are listed as superseded and are not shown: the game no longer draws them.</p>
+<script src="js/tool-page.bundle.js"></script>
+<header class="top tool-head">
+  <h1>House rows</h1>
+  <p class="tool-lede">Rows of houses beside a straightened photo of the same street, at the same scale. Below each row: the houses, their shops, and what the model could not show yet.</p>
 </header>
-<main id="surveys"><p class="empty">Loading street surveys…</p></main>
+<main id="surveys" class="tool-main"><p class="empty">Loading street surveys…</p></main>
 <script src="./js/street-surveys.bundle.js"></script>
 </body>
 </html>

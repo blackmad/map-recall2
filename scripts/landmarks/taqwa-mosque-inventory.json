@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "taqwa-mosque",
+ "pand": "0363100012241807",
+ "brief": "scripts/landmarks/taqwa-mosque-brief.md",
+ "signature": [
+  "tq-minarets",
+  "tq-dome",
+  "tq-gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 22.9,
+   "centre": [
+    4.8530355,
+    52.3946575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-01_11-45-33_02473",
+   "capturedAt": "2025-07-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "tq-minarets",
+     "kind": "tower",
+     "where": "two square minarets of white cut-out star screens round a slim core, with silver balls and a crescent",
+     "approxSizeM": [
+      1.2,
+      18.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_002397",
+     "how": "Both ends of the street front"
+    },
+    {
+     "id": "tq-dome",
+     "kind": "other",
+     "where": "white dome of the same screen work on the upper floor",
+     "approxSizeM": [
+      5.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_002397",
+     "how": "Behind the raised middle of the front"
+    },
+    {
+     "id": "tq-gate",
+     "kind": "lettering",
+     "where": "MOSKEE TAQWA AMSTERDAM in green over the open gate to the yard",
+     "approxSizeM": [
+      3.3,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002057_pano_0001_002397",
+     "how": "Street front, left half"
+    }
+   ]
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 22.8,
+   "centre": [
+    4.8532035,
+    52.3947615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-0",
+   "bearing": 0,
+   "lengthM": 18.2,
+   "centre": [
+    4.8530695,
+    52.3948635
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-268",
+   "bearing": 268,
+   "lengthM": 16.4,
+   "centre": [
+    4.8528735,
+    52.3947355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-270",
+   "bearing": 270,
+   "lengthM": 6.1,
+   "centre": [
+    4.8529365,
+    52.3948355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-2",
+   "bearing": 2,
+   "lengthM": 4.6,
+   "centre": [
+    4.852903,
+    52.3948085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
