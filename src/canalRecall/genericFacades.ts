@@ -37,7 +37,7 @@ import { pandAreaOf, wholePandId } from './splitPands.js';
 import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.js';
 import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
 import { wallRunsOn } from './look/wallFamilies.js';
-import { rowFrontFor } from './houseLine/rowFront.js';
+import { isStatedHouse } from './houseLine/statedHouses.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
 import { BUILDING_FACT_ZOOM, BUILDING_TYPES, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
@@ -231,7 +231,7 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
       if (!rows) return;
       // Runs with a described house: that house draws only the bands its record states, so its neighbours roll none either.
       const statedRuns = new Set<string>();
-      if (runs && wallRows) for (const [id, run] of wallRows) if (rowFrontFor(id)) statedRuns.add(run);
+      if (runs && wallRows) for (const [id, run] of wallRows) if (isStatedHouse(id)) statedRuns.add(run);
       for (const feature of features) {
         const drawnId = String(feature.properties?.id ?? ''), id = wholePandId(feature.properties);
         const row = rows[shortBuildingId(drawnId)] ?? rows[shortBuildingId(id)];

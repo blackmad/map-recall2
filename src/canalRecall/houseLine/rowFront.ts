@@ -172,6 +172,7 @@ export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eave
 
 export { ROW_FRONT_DEFAULT, rowFrontEnabled } from './rowFrontFlag.js';
 import { rowFrontEnabled } from './rowFrontFlag.js';
+import { offerStatedHouses } from './statedHouses.js';
 /**
  * Step e, subtract before adding: the only wall extras a front record's house draws unless a register or spec states
  * more. Gone: flower boxes, iron and Juliet balconies, corner pilasters and pale masonry quoins, cornice vases (the roof
@@ -316,6 +317,7 @@ export function rowFrontsFromFile(json: { records?: unknown[] }, interim: readon
 
 const records = new Map<string, RowFrontRecord>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
+offerStatedHouses(id => rowFrontOn() && records.has(key(id)));
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
 export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); added.clear(); for (const r of list) records.set(key(r.pandId), r); }
 /** Add records under the ones installed: a pand that already has a record keeps it (the centrum look, centrumLook/flag.ts). */

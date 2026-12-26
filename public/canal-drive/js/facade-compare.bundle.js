@@ -450,6 +450,12 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/houseLine/statedHouses.ts
+  var held = globalThis;
+  function offerStatedHouses(lookup) {
+    held.__canalRecallStatedHouse = lookup;
+  }
+
   // src/canalRecall/genericFacades.ts
   var FACADE_STYLES = ["canal", "c19", "school", "postwar", "modern", "tower"];
   var FACADE_PIXELS_PER_M = 8;
@@ -8581,8 +8587,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
 
   // src/canalRecall/shopCellRooms.ts
   function laneFlag(name2, env, fallback) {
-    const g3 = globalThis, key = `__canalRecall${name2[0].toUpperCase()}${name2.slice(1)}`;
-    if (typeof g3[key] === "boolean") return g3[key];
+    const g3 = globalThis, key2 = `__canalRecall${name2[0].toUpperCase()}${name2.slice(1)}`;
+    if (typeof g3[key2] === "boolean") return g3[key2];
     const m = new RegExp(`[?&]${name2}=(0|1)\\b`).exec(g3.location?.search ?? "");
     if (m) return m[1] === "1";
     const v = g3.process?.env?.[env];
@@ -14058,9 +14064,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var MEASURED_FRONTS = validateFronts(ROWS);
   var BY_ID = new Map(MEASURED_FRONTS.map((r) => [r.id, r]));
-  var tally = (rows, key) => {
+  var tally = (rows, key2) => {
     const out = {};
-    for (const r of rows) out[key(r)] = (out[key(r)] ?? 0) + 1;
+    for (const r of rows) out[key2(r)] = (out[key2(r)] ?? 0) + 1;
     return out;
   };
   function distributionOf(rows) {
@@ -14424,29 +14430,29 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var GRID_LAYER = { six: -1, nine: -1 };
   for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
     if (isShopKind(kind) && style !== 0) continue;
-    const key = cellKey(archetype, style, kind);
+    const key2 = cellKey(archetype, style, kind);
     if (archetype === "canal" && style === 4 && kind === "groundDoor") {
-      cellLayers.set(key, cellLayers.get(cellKey("canal", 3, kind)));
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", 3, kind)));
       C19_SMALL_LAYER = entries.length;
       entries.push({ archetype: "c19", style: C19_SMALL_BASE, kind: "upper", smallPanes: true });
       continue;
     }
     const grid = archetype === "canal" && kind === "groundDoor" ? GRID_SLOT[style] : void 0;
     if (grid) {
-      cellLayers.set(key, cellLayers.get(cellKey("canal", style - 6, kind)));
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", style - 6, kind)));
       GRID_LAYER[grid] = entries.length;
       entries.push({ archetype, style: CANAL_LARGE_STYLE, kind: "upper", grid });
       continue;
     }
-    if (!cellLayers.has(key)) {
-      cellLayers.set(key, entries.length);
+    if (!cellLayers.has(key2)) {
+      cellLayers.set(key2, entries.length);
       entries.push({ archetype, style: groundStyle(archetype, style, kind), kind });
     }
   }
   for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
-    const key = cellKey(archetype, 0, kind, true);
-    if (cellLayers.has(key)) continue;
-    cellLayers.set(key, entries.length);
+    const key2 = cellKey(archetype, 0, kind, true);
+    if (cellLayers.has(key2)) continue;
+    cellLayers.set(key2, entries.length);
     entries.push({ archetype, style: 0, kind: sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind, restrainedShop: true });
   }
   var FATIH_MASONRY_LAYER = entries.length;
@@ -14474,13 +14480,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const lintel = recipe.lintel ?? ((recipe.trim?.arches ?? 0) > 0.5 ? "arch" : "flat");
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
-    const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached11 = recipeStyles.get(key);
+    const key2 = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
+    const cached11 = recipeStyles.get(key2);
     if (cached11) return cached11[(h >>> 4) % cached11.length];
     const scored = styles.filter((_, i) => archetype !== "modern" || i !== LATE_DARK_STYLE).map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
-    recipeStyles.set(key, indices);
+    recipeStyles.set(key2, indices);
     return indices[(h >>> 4) % indices.length];
   }
   var PROFILE_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => !(archetype === "modern" && i === LATE_DARK_STYLE) && !v.openingGroup && !v.groundAssembly && !v.entranceAssembly && !v.facadeAssembly && (archetype === "modern" ? v.family === "punched" : !v.family || v.family === "masonry") ? [i] : [])]));
@@ -14759,12 +14765,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function headRise(g3, span2) {
     const ring = g3.voussoirs?.depth ?? 0;
     const arch3 = g3.shape === "round" ? span2 / 2 : g3.shape === "segmental" ? segRise(span2) : 0;
-    const key = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
+    const key2 = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
     if (g3.tablet) return tabletFoot(g3, span2) + HEAD.tablet.h;
     const crown2 = g3.crown === "jack-blocks" ? HEAD.jack.mid : 0, base = g3.lintel && !g3.voussoirs ? HEAD.lintel : arch3 + ring;
     const corner = g3.cornerBlocks ? HEAD.corner.h - HEAD.corner.down : 0;
     const hood = g3.hood ? (g3.shape === "flat" ? HEAD.architrave.w : arch3 + ring) + HEAD.hoodM.gap + HEAD.hoodM.h : 0;
-    return Math.max(g3.lintel ? HEAD.lintel : 0, arch3 + ring + key, base + crown2, corner, hood);
+    return Math.max(g3.lintel ? HEAD.lintel : 0, arch3 + ring + key2, base + crown2, corner, hood);
   }
   var tabletFoot = (g3, span2) => g3.relieving ? HEAD.relieve.lift + relieveRise(span2) + HEAD.relieve.depth - 0.04 : HEAD.tablet.gap;
   var relieveRise = (span2) => Math.min(HEAD.relieve.rise, (span2 + 2 * HEAD.relieve.over) * 0.14);
@@ -16284,14 +16290,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         return;
       }
       const restrained = !!c2.recipe && c2.recipe.trimDensity !== "ornate";
-      const key = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key ? 8 : 4, 5);
+      const key2 = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key2 ? 8 : 4, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c2, k)) {
         if (o.upper.arch) {
           s2.strip(c2.f, w.x - 0.1, w.x + 0.1, 0.07, w.z1 + 0.02, w.z1 + 0.26, WHITE);
           continue;
         }
         s2.strip(c2.f, w.x - w.hw - (restrained ? 0.03 : 0.1), w.x + w.hw + (restrained ? 0.03 : 0.1), restrained ? 0.025 : 0.05, w.z1 + 0.02, w.z1 + (restrained ? 0.07 : 0.2), WHITE);
-        if (key) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
+        if (key2) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
       }
     } },
     { id: "stucco-hoods", styles: CANAL, p: { c19: 0.5, canal: 0.12 }, wide: true, group: "window-head", build: (c2, s2, r) => {
@@ -19126,6 +19132,25 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/houseLine/boxCells.ts
   var SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX };
 
+  // src/canalRecall/houseLine/rowFrontFlag.ts
+  var ROW_FRONT_DEFAULT = true;
+  function rowFrontEnabled(search, env) {
+    const q2 = search ? /[?&]rowFront=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? ROW_FRONT_DEFAULT : v === "1";
+  }
+
+  // src/canalRecall/houseLine/rowFront.ts
+  var flagNow;
+  function rowFrontOn() {
+    if (flagNow !== void 0) return flagNow;
+    const g3 = globalThis;
+    return flagNow = rowFrontEnabled(g3.location?.search ?? null, g3.process?.env?.ROW_FRONT ?? null);
+  }
+  var records = /* @__PURE__ */ new Map();
+  var key = (id) => String(id).replace(/^NL\.IMBAG\.Pand\./, "").slice(-16);
+  offerStatedHouses((id) => rowFrontOn() && records.has(key(id)));
+
   // src/canalRecall/retailBrandStyles.gen.ts
   var BRAND_STYLES_GEN = {
     "action": { "seenIn": 0, "mount": "band", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#ffffff", "logoMark": null, "blade": null, "window": "plate", "windowFrame": null, "notes": "Neither crop shows an Action front: crop 1 is blocked by a tram (a white-banded shop with blue base behind it, no name), crop 2 is a row of shuttered/poster-covered units with no Action sign; fields are placeholders.", "conf": 0.05, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_00382", "date": "2025-06-30" }, { "pano": "2025_09_26_07_01_39_00290", "date": "2025-09-26" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Action_Nederland_Logo_2020.svg", "fetched": "2026-11-16" } },
@@ -19218,7 +19243,7 @@ ${HIGHLIGHT_GLSL}`
   }
   var cache = /* @__PURE__ */ new Map();
   function cityBike(level, crate2 = false) {
-    const key = level + crate2, had = cache.get(key);
+    const key2 = level + crate2, had = cache.get(key2);
     if (had) return had;
     const s2 = new Parts(), near = level === "show" || level === "near", show = level === "show", { r: R, axle: A, bars } = CITY_BIKE;
     for (const x of [-A, A]) {
@@ -19265,7 +19290,7 @@ ${HIGHLIGHT_GLSL}`
       s2.sheet([x1, -y, z0], [x1, y, z0], [x1, y, z1], [x1, -y, z1], "crate");
       s2.sheet([x0, y, z0], [x0, -y, z0], [x0, -y, z1], [x0, y, z1], "crate");
     }
-    cache.set(key, s2.tris);
+    cache.set(key2, s2.tris);
     return s2.tris;
   }
 
@@ -21677,8 +21702,8 @@ ${HIGHLIGHT_GLSL}`
   function mergeKitParts(parts) {
     const byId = /* @__PURE__ */ new Map();
     for (const part of parts) {
-      const held = byId.get(part.id);
-      if (held) held.tris.push(...part.tris);
+      const held2 = byId.get(part.id);
+      if (held2) held2.tris.push(...part.tris);
       else byId.set(part.id, { ...part, tris: [...part.tris] });
     }
     return [...byId.values()];
@@ -21770,11 +21795,11 @@ ${HIGHLIGHT_GLSL}`
   var POTS = ["#6e6d69", "#3c3d3f", "#8a8b87"];
   var LEAVES = ["#5f7349", "#6d8150", "#4e6a3c"];
   var STOREFRONT_PLANTER_STEM = ["#5b5245", "#4a4238"];
-  function storefrontPlanter(key) {
+  function storefrontPlanter(key2) {
     const m = new Mesh();
-    const pot = POTS[Math.floor(hash013(`${key}:pot`) * POTS.length)];
-    const leaf = LEAVES[Math.floor(hash013(`${key}:leaf`) * LEAVES.length)];
-    const tall = 0.9 + 0.2 * hash013(`${key}:h`), lean = (hash013(`${key}:lean`) - 0.5) * 0.12;
+    const pot = POTS[Math.floor(hash013(`${key2}:pot`) * POTS.length)];
+    const leaf = LEAVES[Math.floor(hash013(`${key2}:leaf`) * LEAVES.length)];
+    const tall = 0.9 + 0.2 * hash013(`${key2}:h`), lean = (hash013(`${key2}:lean`) - 0.5) * 0.12;
     const b = 0.26, t = 0.29, H2 = 0.56;
     m.quad([-b, b, 0], [b, b, 0], [t, t, H2], [-t, t, H2], pot, [0, 1, -0.05]);
     m.quad([-b, -b, 0], [-b, b, 0], [-t, t, H2], [-t, -t, H2], shade2(pot, 0.82), [-1, 0, -0.05]);
@@ -21785,7 +21810,7 @@ ${HIGHLIGHT_GLSL}`
     m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
     m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
     const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
-    const side2 = hash013(`${key}:side`) < 0.5 ? 1 : -1;
+    const side2 = hash013(`${key2}:side`) < 0.5 ? 1 : -1;
     const clumps = [
       [lean * 1.4, zc + 0.3 * tall, 0.42, 0.56 * tall],
       [lean + side2 * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
@@ -21793,16 +21818,16 @@ ${HIGHLIGHT_GLSL}`
     ];
     const N2 = 6;
     clumps.forEach(([cx2, cz, r, h], c2) => {
-      const rot = hash013(`${key}:rot${c2}`) * Math.PI, cy = 0.05;
+      const rot = hash013(`${key2}:rot${c2}`) * Math.PI, cy = 0.05;
       const ring = (k, j) => {
-        const a = rot + k * 2 * Math.PI / N2, wob = 1 + 0.25 * (hash013(`${key}:w${c2}:${k}:${j}`) - 0.5);
+        const a = rot + k * 2 * Math.PI / N2, wob = 1 + 0.25 * (hash013(`${key2}:w${c2}:${k}:${j}`) - 0.5);
         const rr = r * (j === 0 ? 0.95 : 0.8) * wob;
-        return [cx2 + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a), cz + (j === 0 ? -0.1 : 0.16) * h * 2 + 0.04 * (hash013(`${key}:z${c2}:${k}:${j}`) - 0.5)];
+        return [cx2 + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a), cz + (j === 0 ? -0.1 : 0.16) * h * 2 + 0.04 * (hash013(`${key2}:z${c2}:${k}:${j}`) - 0.5)];
       };
       const bottom = [cx2, cy, cz - 0.5 * h], apex = [cx2 + 0.02, cy, cz + 0.55 * h];
       for (let k = 0; k < N2; k++) {
         const mid = rot + (k + 0.5) * 2 * Math.PI / N2, nx = Math.cos(mid), ny = Math.sin(mid);
-        const t0 = Math.floor(hash013(`${key}:t${c2}:${k}`) * 2) + (c2 === 0 ? 0 : 1);
+        const t0 = Math.floor(hash013(`${key2}:t${c2}:${k}`) * 2) + (c2 === 0 ? 0 : 1);
         m.tri(bottom, ring(k + 1, 0), ring(k, 0), tones[t0], [nx * 0.5, ny * 0.5, -1]);
         m.quad(ring(k, 0), ring(k + 1, 0), ring(k + 1, 1), ring(k, 1), tones[t0 + 1], [nx, ny, 0]);
         m.tri(ring(k, 1), ring(k + 1, 1), apex, tones[Math.min(4, t0 + 2)], [nx * 0.5, ny * 0.5, 1]);
@@ -23597,7 +23622,7 @@ ${HIGHLIGHT_GLSL}`
     ids: BEURS_IDS,
     kit: KITS.find((k) => k.name === "Beurs van Berlage")
   };
-  for (const [key, f8] of Object.entries(FRONTS2)) if (!SETUPS[key]) SETUPS[key] = {
+  for (const [key2, f8] of Object.entries(FRONTS2)) if (!SETUPS[key2]) SETUPS[key2] = {
     centre: [(f8.start[0] + f8.end[0]) / 2, (f8.start[1] + f8.end[1]) / 2],
     ids: [...f8.ids, ...KITS.find((k) => k.name === f8.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f8.name)) : []],
     kit: KITS.find((k) => k.name === f8.name) ?? { name: f8.name, tiers: [], stacks: [], roofs: [] }
