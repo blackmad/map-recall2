@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bayFronts } from './mesh.ts';
 import { M_PER_DEG_LAT, bayLengthM, mPerDegLng } from './frame.ts';
-import { SIDE_BAY_OUT_M, joinSides, sideBayOf } from './sideBays.ts';
+import { SIDE_BAY_OUT_M, joinSides, sideBayOf, wallOutM } from './sideBays.ts';
 import type { RetailBay } from './types.ts';
 
 const origin = { lng: 4.8643, lat: 52.3625 }, kx = mPerDegLng(origin.lat);
@@ -30,4 +30,12 @@ test('of two shops in one building the side street is the one at the corner', ()
   const s = pieces.filter(p => p.pandBay === 1);
   assert.equal(s.length, 1);
   assert.equal(s[0].front.template, 'bakery');
+  assert.equal(s[0].front.word, 'EAST', 'the name stands on the side street too');
+});
+
+test('a wall that stands out of the register\'s line carries its shop front with it (Leidsestraat 2, 0.37 m: the glass was hidden)', () => {
+  assert.equal(wallOutM([...Array(100).fill(0.37), 0.55, 0.55, -3]), 0.37);
+  assert.equal(wallOutM([2, 2, 2, 2, 2, 2]), 0);
+  const far = sideBayOf({ pandId: 'p', a: ll(12, 0), b: ll(12, 8), n: [1, 0], bearingDeg: 90, wallM: 0.37 }, front(1, 11), kx, M_PER_DEG_LAT);
+  assert.ok(Math.abs((far.a[0] - origin.lng) * kx - 12.37 - SIDE_BAY_OUT_M) < 0.01);
 });

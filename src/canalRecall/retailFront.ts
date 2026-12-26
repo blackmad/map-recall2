@@ -1434,6 +1434,23 @@ export function looseInk(hex: { board: string; ink: string }, behind: string): s
   return far(hex.ink) ? hex.ink : far(hex.board) ? hex.board : hexLuma(behind) < 0.35 ? '#f4f1ea' : '#2b2724';
 }
 
+const JOINING = /^(&|\+|-|and|en|of|by|van|von|der|den|de|het|the|la|le|el|in|op|at|met|voor|'t|we|are|i)$/i;
+/** Words that name no shop by themselves. */
+const COMMON = /^(amsterdam|coffeeshop|kunsthandel|kapsalon|caf[eé]|restaurant|hotel|winkel|salon|design|studio|bakkerij|slagerij|bar|bistro|schaak|sushi|pizzeria|galerie|gallery|atelier|boutique|flower|tandarts|apotheek)$/i;
+/** A name, then what is left of it when the board is too short: without a common first word, then without its last words.
+ *  Never a common word alone, an end on a joining word or a single letter, or half of a name that starts with an article. */
+export function shorterNames(name: string): string[] {
+  const words = name.trim().split(/\s+/), out = [name];
+  if (words.length > 1 && COMMON.test(words[0]) && !JOINING.test(words[1])) words.shift(), out.push(words.join(' '));
+  if (JOINING.test(words[0])) return out;
+  for (let n = words.length - 1; n > 0; n--) {
+    const cut = words.slice(0, n), last = cut[n - 1];
+    if (JOINING.test(last) || last.length < 2 || n === 1 && COMMON.test(last)) continue;
+    if (cut.join('').replace(/[^\p{L}\p{N}]/gu, '').length >= 4) out.push(cut.join(' '));
+  }
+  return out;
+}
+
 /** The tenant's signs in the building's own slots (retailBays/signBay.ts), in the look this front resolved: the logo when
  *  there is one, else the name in the template's face. */
 function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, slot: SignBayIn, word: string | undefined, hex: { board: string; ink: string }, s0: number, s1: number, base: number): [number, number] | null {
@@ -1445,17 +1462,22 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   // slot of 0.45 m the board kept WOK TO WALK and stayed away for ARGENTINOS (Damstraat, 2026-12-22).
   const behind = slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4';
   // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
-  const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: 'oneWordToo' as const }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
-  const content: SignContent | null = logo ? {
+  const setIn = (text: string, avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: 'oneWordToo' as const }; return face && (fitWord(text, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
+  const contentOf = (text: string | undefined): SignContent | null => logo ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => { const w = Math.min(avail, maxH * aspect); return { widthM: w, heightM: w / aspect }; },
     draw: (a0, a1, zMid, o, maxH) => { const w = Math.min(a1 - a0, maxH * aspect), h = w / aspect, mid = (a0 + a1) / 2; b.textured(mid - w / 2, mid + w / 2, o, zMid - h / 2, zMid + h / 2, logo.layer, logo.rect, logoTint(hex.board), look.lit); },
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
-    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: 'oneWordToo' as const }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), letters ? looseInk(hex, behind) : hex.ink, letters ? behind : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), 'oneWordToo'); },
+    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(text, avail, maxH)?.face, { keepFullMultiWord: 'oneWordToo' as const }),
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), letters ? looseInk(hex, behind) : hex.ink, letters ? behind : hex.board, look.lit, input.letters, setIn(text, a1 - a0, maxH), 'oneWordToo'); },
   } : null;
-  const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
+  // A name too long for the slot loses its last words before the board stays blank (Hoenson Vrijetijdskleding, Haarlemmerdijk 29).
+  let drawn: [number, number] | null = null;
+  if (slot.main && !b.far) for (const t of logo || !text ? [text] : shorterNames(text)) {
+    const content = contentOf(t);
+    if (content && (drawn = drawMainSign(b, slot.main, content, s0, s1, base))) break;
+  }
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
   const small = input.word?.trim() || text?.trim();
   if (slot.under && small && input.letters !== undefined && !b.far) {

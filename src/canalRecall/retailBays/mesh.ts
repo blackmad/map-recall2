@@ -45,6 +45,9 @@ export const SLIVER_BAY_M = 1.8;
 /** ...and it joins a shop bay whose end lies this close (m). */
 export const SLIVER_REACH_M = 2.5;
 
+/** A corner shop's side this long carries the name as well (m); a shorter one is only a window. */
+export const SIDE_SIGN_MIN_M = 4;
+
 export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number; /** Whose piece it is: `own`, a unit `u<i>`, `vacant`, or `legacy`. */ shop: string }
 
 /** A sub-bay from s0 to s1 metres along the bay (a -> b), inset into the void. */
@@ -87,7 +90,11 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   bays.forEach((bay, k) => {
     if (bay.mode !== 'open') return;
     const L = bayLengthM(bay);
-    if (bay.side) { plan.push({ bay, k, pieces: [{ key: 'side', s0: 0, s1: L }] }); return; }
+    if (bay.side) {
+      // The shop whose own line runs along most of this side (Xenos, Bilderdijkstraat 169), else the one at the corner, below.
+      const at = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s); return c && Math.abs(along(bay, [c[2], c[3]]) - along(bay, [c[0], c[1]])) > L / 2 ? [{ key: isOwn(u) ? 'own' : `u${i}`, u, s0: 0, s1: L }] : []; });
+      plan.push({ bay, k, pieces: at.length ? [at[0]] : [{ key: 'side', s0: 0, s1: L }] }); return;
+    }
     const units = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s, undefined, bay.setbackM ? 4 + bay.setbackM : undefined); return c ? [{ u, i, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
     if (!tenants) {
       plan.push({ bay, k, pieces: front && units.length > (bay.setbackM && (front.units?.length ?? 0) > 1 ? 0 : 1) ? units.map(({ u, s0, s1 }) => ({ key: 'legacy', u, s0, s1 })) : [{ key: front ? 'own' : 'vacant', s0: 0, s1: L }] });
@@ -117,8 +124,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     if (best) { e.pieces = [{ key: best.key, u: best.u, s0: 0, s1: bayLengthM(e.bay) }]; changed = true; }
     }
   }
-  // A corner shop's side street is the business at the nearest end of the front bays, whoever a unit's line lies nearest.
-  for (const e of plan) if (e.bay.side) {
+  // A corner shop's side street is the business at the nearest end of the front bays, unless a shop's own line runs along it.
+  for (const e of plan) if (e.bay.side && e.pieces[0].key === 'side') {
     let best: { p: (typeof e.pieces)[number]; d: number } | undefined;
     for (const o of plan) if (!o.bay.side) for (const [q, p] of [[o.bay.a, o.pieces[0]], [o.bay.b, o.pieces[o.pieces.length - 1]]] as const) for (const m of [e.bay.a, e.bay.b]) {
       const d = Math.hypot((q[0] - m[0]) * mPerDegLng(m[1]), (q[1] - m[1]) * M_PER_DEG_LAT);
@@ -163,7 +170,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
         const u = p.u;
         f = isOwn(u) ? { ...strip(front), at: mid(p.s0, p.s1) } : { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(u.chain ? { chain: u.chain } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
       } else {
-        const sign = signOf.get(p.key), quiet = !bay.signs?.main?.each && !!(!tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j));
+        // A corner shop letters its name on the side street too (My Corner, Cheese Company, Xenos on the photos).
+        const sign = signOf.get(p.key), quiet = !(bay.side && bayLengthM(bay) >= SIDE_SIGN_MIN_M) && !bay.signs?.main?.each && !!(!tenants ? (signBay && signBay !== bay) : !(sign && sign.k === k && sign.j === j));
         const u = p.key === 'own' ? undefined : p.u!;
         const base: BayFrontIn = u
           ? { template: u.template, at: mid(p.s0, p.s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(u.chain ? { chain: u.chain } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint }

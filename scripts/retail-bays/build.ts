@@ -62,7 +62,7 @@ export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: 
 
 export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), sideBays: readonly SideBay[] = []) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
-  const refused: Record<string, string> = {}, problems: string[] = [], placing = new Map<string, readonly [readonly [number, number], readonly [number, number]]>();
+  const refused: Record<string, string> = {}, problems: string[] = [];
   for (const sc of sidecars) {
     const open = sc.bays.some(b => (b.mode ?? 'open') === 'open');
     const v = modelVerdict(sc.model, allow, catalogue.get(sc.model) ?? { id: sc.model }, open);
@@ -73,7 +73,6 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt ?? recipeAnchors.get(sc.model);
     if (!writtenAt) { problems.push(`${sc.model}: no anchor, so its bays cannot be placed on its openings`); continue; }
     const placedAt = chunkAt ? tileDatumAnchor(chunkAt) : writtenAt;
-    placing.set(sc.model, [writtenAt, placedAt]);
     for (const b0 of sc.bays) {
       const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
@@ -86,12 +85,13 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
       out.models[sc.model] = v.mode;
     }
   }
+  // A side was measured on its model where the game draws it (side-bays.ts `wallM`), so it is not moved again.
   for (const s of sideBays) {
     const fronts = (out.bays[s.pandId] ?? []).filter(b => b.mode === 'open' && !b.side), kx = mPerDegLng(s.a[1]);
     if (!fronts.length) continue;
     const gap = (b: RetailBay) => Math.min(...[b.a, b.b].flatMap(p => [s.a, s.b].map(q => Math.hypot((p[0] - q[0]) * kx, (p[1] - q[1]) * M_PER_DEG_LAT))));
-    const front = fronts.reduce((x, b) => (gap(b) < gap(x) ? b : x)), [written, placed] = placing.get(front.model)!;
-    const bay = sideBayOf({ ...s, a: placedPoint(s.a, written, placed), b: placedPoint(s.b, written, placed) }, front, kx, M_PER_DEG_LAT), p = bayProblems(bay);
+    const front = fronts.reduce((x, b) => (gap(b) < gap(x) ? b : x));
+    const bay = sideBayOf(s, front, kx, M_PER_DEG_LAT), p = bayProblems(bay);
     if (p.length) problems.push(...p); else out.bays[s.pandId].push(bay);
   }
   return { extract: out, refused, problems };
