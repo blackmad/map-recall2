@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Old house fronts stand in the middle again (2026-12-26)
+
+- **Why:** David, 2026-12-26, with a picture of Prinsengracht 122 and 120: "why slightly offcenter?" Both are straight and evenly spread in the street.
+- **Cause:** the building register files one step of a few to 45 cm in such a front. The step ends the wall run, so the windows and the gable stood in the
+  middle of the wide piece and the narrow piece stayed bare. Four storeys high, that reads as a front pushed to one side.
+- **Fix:** `isSteppedHouseFront` (joggedFronts.ts): a front of 3 to 9 m between two real corners, with a step of at most 45 cm and a piece under 2 m, is drawn
+  as one straight wall. 1,529 houses in the city, 997 of them on the street without a model of their own; 667 of those stood 15 cm or more off the middle.
+- **Only houses built before 1915.** Street photos of 106 such fronts: on every older one that shows clearly the windows spread evenly over the whole width (the
+  step is often a door recess at street level). From the 1920s on the narrow piece is often a stair, a porch or a bay, and the windows really stand to one side.
+- **Not** where the front steps on past the piece (a wider front would be cut in two), and not where a neighbour stands against the step.
+- `check:bare-fronts` counts such fronts (`pushedFronts`). The stair doors of the homes above shops moved along with their walls (`home-doors.ts --only`).
+- `home-doors.ts` lost homes in crowded squares: a cut-off page of the address service now holds 990 to 999 addresses, not 1,000, and was taken for whole.
+  Anything over 700 is split. Delete `.cache/retail-ground/home-doors` from before this date.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
