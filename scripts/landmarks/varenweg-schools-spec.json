@@ -1,0 +1,37 @@
+{
+ "id": "varenweg-schools",
+ "name": "Schools De Klimop and Oranje Nassau, Varenweg 2-6",
+ "heightMetres": 7.5,
+ "galleryView": {
+  "yawDeg": 213,
+  "pitchDeg": 10
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012128730 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012128730 Schools Varenweg 2-6 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#8b8178",
+  "red": "#a4513c",
+  "white": "#e8e6de",
+  "glass": "#4f6069",
+  "blue": "#35568c",
+  "pink": "#8db0cd",
+  "ochre": "#ebe7cf",
+  "sandstone": "#806657",
+  "concrete": "#97978f",
+  "green": "#1f7d5c",
+  "gold": "#dcb537"
+ },
+ "attribution": {
+  "title": "Schools De Klimop and Oranje Nassau, Varenweg 2-6",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.916102,
+  52.389978
+ ]
+}

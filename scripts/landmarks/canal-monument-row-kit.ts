@@ -34,11 +34,13 @@ export const STOUT = {edge: 0.07, bar: 0.045, mid: undefined, stile: undefined} 
  * house and 8 to 12 cm in the next, so it keeps 4.5 cm until its photo says otherwise (`stile`). Four big lights or fewer: unchanged.
  */
 export const slimSash = (cols: number, rows: number): Partial<OpenOpts> => cols < 2 || rows < 2 || cols * rows < 6 ? {} : cols === 2 ? {...SLIM, stile: 0.045} : SLIM;
+/** The openings of a row. A shop window is glass (its dark back read as a black hole; David, 2026-12-25), a door stays dark: draw its
+ *  leaf with `doorLeaf` (quay-row-kit). */
 export const windowKinds = (frame: Col, dark: Col, sash: Partial<OpenOpts> = {}) => ({
   // a window that states its own `bar` keeps it
   SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...(more.bar === undefined ? slimSash(cols, rows) : {}), ...(sash.bar ? {stile: undefined} : {}), ...sash, ...more}),
   DOOR: (transom?: number): OpenOpts => ({depth: 0.22, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: dark}),
-  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars, back: dark}),
+  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars}),
 });
 /** a grid of openings: every column `cols` at every row `ys`; `head` a segmental head that rises `head` m */
 export const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, head?: number): Win[] =>

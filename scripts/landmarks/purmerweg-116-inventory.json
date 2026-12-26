@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "purmerweg-116",
+ "pand": "0363100012086684",
+ "brief": "scripts/landmarks/purmerweg-116-brief.md",
+ "signature": [
+  "strip-windows",
+  "gable-windows",
+  "entrance",
+  "attic-slits",
+  "bay-balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-26",
+   "bearing": 26,
+   "lengthM": 37.2,
+   "centre": [
+    4.9478195,
+    52.3897215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-02-41_00147",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-windows",
+     "kind": "window-shape",
+     "where": "the white band of nineteen windows under the eaves, the second one dropped lower over a white ledge",
+     "approxSizeM": [
+      20.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "openings in a white cladding with corner posts, ledge and cornice"
+    },
+    {
+     "id": "gable-windows",
+     "kind": "window-shape",
+     "where": "two large windows of three by three panes in the left gable, three slits above",
+     "approxSizeM": [
+      3.96,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "cut openings with thick posts and dark safety bars"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "the varnished double door with its canopy, step and house number",
+     "approxSizeM": [
+      1.74,
+      2.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "panelled leaves, dark canopy, stone step, raised digits"
+    },
+    {
+     "id": "classrooms",
+     "kind": "window-shape",
+     "where": "three tall classroom windows under dark lintels",
+     "approxSizeM": [
+      2.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "openings with three casements of small panes"
+    },
+    {
+     "id": "sign-panel",
+     "kind": "sign",
+     "where": "small white school panel left of the door",
+     "approxSizeM": [
+      0.9,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "white panel with its green and blue marks; the small text is left out"
+    },
+    {
+     "id": "street-name",
+     "kind": "sign",
+     "where": "blue street-name plate at the left corner",
+     "approxSizeM": [
+      0.46,
+      0.18
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-24_14-02-41_00147",
+     "how": "plain blue plate; the small text is left out"
+    }
+   ]
+  },
+  {
+   "tag": "w02-206",
+   "bearing": 206,
+   "lengthM": 24.6,
+   "centre": [
+    4.9476525,
+    52.389641
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "back of the long wing on the inner yard; no street sees it, plain windows are a guess"
+  },
+  {
+   "tag": "w03-296",
+   "bearing": 296,
+   "lengthM": 13.1,
+   "centre": [
+    4.947532,
+    52.389742
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00360",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "attic-slits",
+     "kind": "window-shape",
+     "where": "a row of seven small windows high in the west gable",
+     "approxSizeM": [
+      4.7,
+      0.72
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00360",
+     "how": "cut openings"
+    },
+    {
+     "id": "white-rakes",
+     "kind": "other",
+     "where": "white boards along both roof edges, turned level at the feet",
+     "approxSizeM": [
+      13.6,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00360",
+     "how": "closed boards"
+    }
+   ]
+  },
+  {
+   "tag": "w04-206",
+   "bearing": 206,
+   "lengthM": 12.7,
+   "centre": [
+    4.9478945,
+    52.389563
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "south gable on the inner yard; the panorama shows the houses in front of it, not this wall; plain windows are a guess"
+  },
+  {
+   "tag": "w05-116",
+   "bearing": 116,
+   "lengthM": 6.7,
+   "centre": [
+    4.9480435,
+    52.389621
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00381",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "bay-balcony",
+     "kind": "canopy",
+     "where": "white glazed bay with a brick balcony on top and a dark lintel over its door",
+     "approxSizeM": [
+      2.57,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00381",
+     "how": "openings, brick parapet, dark coping and rail"
+    }
+   ]
+  },
+  {
+   "tag": "w06-116",
+   "bearing": 116,
+   "lengthM": 4.3,
+   "centre": [
+    4.9479915,
+    52.3895555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00382",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "east-wall",
+     "kind": "other",
+     "where": "the plain brick end of the same wall, right of a tree",
+     "approxSizeM": [
+      4.3,
+      8.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00382",
+     "how": "part of the east front"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

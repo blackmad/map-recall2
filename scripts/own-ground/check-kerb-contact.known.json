@@ -1,0 +1,7 @@
+{
+ "note": "Metres of kerb per cell that do not meet the street (check-kerb-contact.ts). May only fall.",
+ "cells": {
+  "-5_1": 1015,
+  "2_-3": 454
+ }
+}

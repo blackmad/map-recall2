@@ -89,8 +89,9 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
     assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, (cityGlassHouse, cityGlassPaneM, )?cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
     assert.match(b.fs, /diffuseColor\.rgb \*= 1\.0 - cityGlassK;/);
-    // Arithmetic only: the view adds no texture fetch.
-    const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
+    // Arithmetic only: the view adds no texture fetch of its own.
+    // The one exception is the pictures in the living rooms (homeArt.ts), sampled on a picture's own pixels.
+    const fetches = (s: string) => (s.replace('textureGrad(homeArt,', '').match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
     assert.equal(fetches(b.fs), fetches(a.fs), `${variantKey(v)}: no texture sample added`);
   }
   // Program count: the variants map one-to-one, so the set of programs is the same size on and off.
