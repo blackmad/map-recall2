@@ -14,5 +14,5 @@ test('the front is the wall of that length nearest its street', () => {
 
 test('flats of the same size share a front, the other end of the row mirrored', () => {
   const block = new Map([['west', pand('west', 0)], ['mid', pand('mid', 12, 14)], ['east', pand('east', 26)]]);
-  assert.deepEqual(streetTwins(block.get('west')![0], block).map(t => [t.wall.id, t.wall.bearingDeg, t.mirrored]), [['west', 180, false], ['east', 180, true]]);
+  assert.deepEqual(streetTwins([block.get('west')![0]], block).map(t => [t.wall.id, t.wall.bearingDeg, t.mirrored]), [['west', 180, false], ['east', 180, true]]);
 });

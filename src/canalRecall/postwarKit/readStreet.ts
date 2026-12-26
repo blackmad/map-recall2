@@ -25,21 +25,25 @@ export type StairStrip = { a0: number; a1: number; footM: number; headM: number 
 /** A balcony: left, right and the top of its floor (m), whether it stands out from the wall or between side walls, and its front. */
 export type ReadBalcony = { a0: number; a1: number; deckM: number; framed?: true; front: 'bars' | 'panel'; hex: string;
   /** The balcony door's left and right; it reaches from the floor to `headM`. */ door?: { a0: number; a1: number; headM: number } };
-export type ReadStreet = { lenM: number; /** The way the wall looks, degrees from north. */ bearingDeg: number; openings: EndOpening[]; stairs: StairStrip[]; balconies: ReadBalcony[] };
+/** A garage or storage door on the street storey: left, right and head (m). */
+export type GarageDoor = { a0: number; a1: number; headM: number; hex: string };
+/** What stands on a photographed front. */
+export type StreetParts = Pick<ReadStreet, 'openings' | 'stairs' | 'balconies' | 'garages'>;
+export type ReadStreet = { lenM: number; /** The way the wall looks, degrees from north. */ bearingDeg: number; openings: EndOpening[]; stairs: StairStrip[]; balconies: ReadBalcony[]; garages: GarageDoor[] };
 
 const dm = (m: number) => Math.round(m * 10), HEX = /^#[0-9a-f]{6}$/;
 /**
  * `151@88 7.33.23.44 d70.82.0.21 s71.80.28.120 bo15.38.14#4f8a5b.29.38.45`: length and bearing; windows and doors as an end
  * wall's (endWalls.ts parseReadEnd); `s` a stair strip; `b` a balcony, its `o`pen bars or `p`anel front (`O`, `P`: between side
- * walls), left, right and floor, colour, and its door's left, right and head. Decimetres. An `m` after the bearing: seen from the other end.
+ * walls), left, right and floor, colour, and its door's left, right and head; `g` a garage door's left, right and head, and colour. Decimetres. An `m` after the bearing: seen from the other end.
  */
 export function parseReadStreet(text: string): ReadStreet | null {
   const [size, ...rest] = text.split(' '), mirrored = size.endsWith('m'), [len, bearing] = size.replace('m', '').split('@').map(Number);
   if (!(len > 0) || !Number.isFinite(bearing)) return null;
-  const isPart = (p: string) => p[0] === 's' || p[0] === 'b';
+  const isPart = (p: string) => 'sbg'.includes(p[0]);
   const walls = parseReadEnd([len, ...rest.filter(p => !isPart(p))].join(' '));
   if (!walls) return null;
-  const stairs: StairStrip[] = [], balconies: ReadBalcony[] = [];
+  const stairs: StairStrip[] = [], balconies: ReadBalcony[] = [], garages: GarageDoor[] = [];
   for (const part of rest.filter(isPart)) {
     if (part[0] === 's') {
       const [a0, a1, footM, headM] = part.slice(1).split('.').map(n => Number(n) / 10);
@@ -47,24 +51,31 @@ export function parseReadStreet(text: string): ReadStreet | null {
       stairs.push({ a0, a1, footM, headM });
       continue;
     }
+    if (part[0] === 'g') {
+      const [door, colour] = part.slice(1).split('#'), [a0, a1, headM] = door.split('.').map(n => Number(n) / 10), hex = `#${colour}`;
+      if (!(a1 > a0 && headM > 0 && HEX.test(hex))) return null;
+      garages.push({ a0, a1, headM, hex });
+      continue;
+    }
     const [box, tail] = part.slice(2).split('#'), [a0, a1, deckM] = box.split('.').map(n => Number(n) / 10), [colour, ...door] = (tail ?? '').split('.'), hex = `#${colour}`;
     if (!(a1 > a0) || !Number.isFinite(deckM) || !HEX.test(hex) || !/[opOP]/.test(part[1])) return null;
     const [d0, d1, headM] = door.map(n => Number(n) / 10);
     balconies.push({ a0, a1, deckM, ...(part[1] === 'O' || part[1] === 'P' ? { framed: true as const } : {}), front: part[1].toLowerCase() === 'p' ? 'panel' : 'bars', hex, ...(d1 > d0 && headM > deckM ? { door: { a0: d0, a1: d1, headM } } : {}) });
   }
-  const read = { ...walls, bearingDeg: bearing, stairs, balconies };
+  const read = { ...walls, bearingDeg: bearing, stairs, balconies, garages };
   return mirrored ? mirrorStreet(read) : read;
 }
 export function formatReadStreet(r: ReadStreet): string {
   const box = (...m: number[]) => m.map(dm).join('.');
   return [`${dm(r.lenM)}@${Math.round(r.bearingDeg)}`, ...r.openings.map(o => `${o.door ? 'd' : ''}${box(o.a0, o.a1, o.sillM, o.headM)}`), ...r.stairs.map(s => `s${box(s.a0, s.a1, s.footM, s.headM)}`),
-    ...r.balconies.map(b => { const kind = b.front === 'panel' ? 'p' : 'o'; return `b${b.framed ? kind.toUpperCase() : kind}${box(b.a0, b.a1, b.deckM)}${b.hex}${b.door ? `.${box(b.door.a0, b.door.a1, b.door.headM)}` : ''}`; })].join(' ');
+    ...r.balconies.map(b => { const kind = b.front === 'panel' ? 'p' : 'o'; return `b${b.framed ? kind.toUpperCase() : kind}${box(b.a0, b.a1, b.deckM)}${b.hex}${b.door ? `.${box(b.door.a0, b.door.a1, b.door.headM)}` : ''}`; }),
+    ...r.garages.map(g => `g${box(g.a0, g.a1, g.headM)}${g.hex}`)].join(' ');
 }
 
 /** The same front seen from the other end: a twin entrance built the other way round. */
 export function mirrorStreet(r: ReadStreet): ReadStreet {
   const flip = <T extends { a0: number; a1: number }>(o: T): T => ({ ...o, a0: r.lenM - o.a1, a1: r.lenM - o.a0 });
-  return { ...r, openings: r.openings.map(flip), stairs: r.stairs.map(flip), balconies: r.balconies.map(b => ({ ...flip(b), ...(b.door ? { door: flip(b.door) } : {}) })) };
+  return { ...r, openings: r.openings.map(flip), stairs: r.stairs.map(flip), garages: r.garages.map(flip), balconies: r.balconies.map(b => ({ ...flip(b), ...(b.door ? { door: flip(b.door) } : {}) })) };
 }
 
 /**
@@ -80,13 +91,13 @@ export function streetFrontText(table: StreetFronts, pand: string): string | und
 /** The wall and the reading face the same way within this (degrees). */
 const SAME_WAY_DEG = 30;
 /** What stands on a run of a building's wall, along the run (`ltr`: it runs left to right as seen); null when the photo shows another wall. */
-export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number; nx: number; ny: number; ltr: boolean }): Pick<ReadStreet, 'openings' | 'stairs' | 'balconies'> | null {
+export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number; nx: number; ny: number; ltr: boolean }): StreetParts | null {
   const at = read.bearingDeg * Math.PI / 180;
   if (wall.nx * Math.sin(at) + wall.ny * Math.cos(at) < Math.cos(SAME_WAY_DEG * Math.PI / 180)) return null;
   const openings = openingsOnRun(read, wall.lenM, wall.topM, wall.ltr);
   if (openings === 'other') return null;
   const k = wall.lenM / read.lenM;
   const along = <T extends { a0: number; a1: number }>(o: T): T => { const a0 = o.a0 * k, a1 = o.a1 * k; return { ...o, a0: wall.ltr ? a0 : wall.lenM - a1, a1: wall.ltr ? a1 : wall.lenM - a0 }; };
-  return { openings, stairs: read.stairs.map(along).map(s => ({ ...s, headM: Math.min(s.headM, wall.topM - 0.15) })).filter(s => s.headM - s.footM > 1.5),
+  return { openings, garages: read.garages.map(along), stairs: read.stairs.map(along).map(s => ({ ...s, headM: Math.min(s.headM, wall.topM - 0.15) })).filter(s => s.headM - s.footM > 1.5),
     balconies: read.balconies.map(b => ({ ...along(b), ...(b.door ? { door: along(b.door) } : {}) })).filter(b => b.deckM + 1.2 < wall.topM) };
 }

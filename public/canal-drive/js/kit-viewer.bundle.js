@@ -16944,6 +16944,18 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s2.box(c2.f, Math.max(0.05, o.a0 - CANOPY.side), Math.min(c2.f.len - 0.05, o.a1 + CANOPY.side), 0, CANOPY.out, z, z + CANOPY.thick, SLAB_HEX, true);
       s2.commit();
     }
+    for (const g3 of read.garages) {
+      if (!on(g3)) continue;
+      const line = shadeHex2(g3.hex, 0.8), top = c2.base + g3.headM;
+      s2.begin();
+      s2.strip(c2.f, g3.a0, g3.a1, 0.012, c2.base + 0.02, top, FRAME_HEX, 6e-3);
+      s2.strip(c2.f, g3.a0 + 0.07, g3.a1 - 0.07, 0.022, c2.base + 0.02, top - 0.07, g3.hex, 6e-3);
+      for (let k = 1; k <= 4; k++) {
+        const z = c2.base + g3.headM * k / 5;
+        s2.strip(c2.f, g3.a0 + 0.07, g3.a1 - 0.07, 0.03, z - 0.012, z + 0.012, line, 4e-3);
+      }
+      s2.commit();
+    }
     for (const b of read.balconies) {
       if (!on(b)) continue;
       const deck = c2.base + b.deckM, depth = b.framed ? STACK.framedDepth : STACK.depth;

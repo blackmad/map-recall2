@@ -19,13 +19,20 @@ export function goesOn(wall: StreetWall, others: readonly StreetWall[]): { left:
   return { left: same.some(w => far(w.right, wall.left) < TOUCH_M), right: same.some(w => far(w.left, wall.right) < TOUCH_M) };
 }
 
-/** A front per wall of the block that has the read one's size; `mirrored` when it ends its row at the other side. */
-export function streetTwins(read: StreetWall, block: ReadonlyMap<string, readonly StreetWall[]>): { wall: StreetWall; mirrored: boolean }[] {
-  const all = [...block.values()].flat(), own = goesOn(read, all);
+/** Whether `wall` is built the other way round than the read one: it ends its row at the other side. */
+export function isMirrored(read: StreetWall, wall: StreetWall, all: readonly StreetWall[]): boolean {
+  const own = goesOn(read, all), its = goesOn(wall, all);
+  return own.left !== own.right && its.left === own.right && its.right === own.left;
+}
+const isTwin = (p: StreetWall, q: StreetWall) => p.storeys === q.storeys && Math.abs(p.lenM - q.lenM) <= TWIN_LEN_M && Math.abs(p.topM - q.topM) <= TWIN_TOP_M;
+
+/** Every flat of a block with the read front it takes: its own, else that of the nearest flat of its size and height. */
+export function streetTwins(reads: readonly StreetWall[], block: ReadonlyMap<string, readonly StreetWall[]>): { wall: StreetWall; read: StreetWall; mirrored: boolean }[] {
+  const all = [...block.values()].flat();
   return [...block].flatMap(([id, walls]) => {
-    const wall = id === read.id ? read : frontWall(walls, read.lenM);
-    if (!wall || wall.storeys !== read.storeys || Math.abs(wall.topM - read.topM) > TWIN_TOP_M) return [];
-    const its = goesOn(wall, all);
-    return [{ wall, mirrored: own.left !== own.right && its.left === own.right && its.right === own.left }];
+    const own = reads.find(r => r.id === id);
+    if (own) return [{ wall: own, read: own, mirrored: false }];
+    const near = reads.flatMap(read => { const wall = frontWall(walls, read.lenM); return wall && isTwin(read, wall) ? [{ wall, read, m: far(wall.left, read.left) }] : []; }).sort((p, q) => p.m - q.m)[0];
+    return near ? [{ wall: near.wall, read: near.read, mirrored: isMirrored(near.read, near.wall, all) }] : [];
   });
 }

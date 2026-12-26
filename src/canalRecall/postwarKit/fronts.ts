@@ -19,7 +19,7 @@ import type { ExtraContext, ExtraSink, WallComponent } from '../facadeExtraCore.
 import { doorSpan, drawClearBand, shadeHex, storeyZ, windowSpans } from '../facadeOrnaments.js';
 import { LATE_YEARS } from '../look/housingBlocks.js';
 import { hashSeed } from '../wallBays.js';
-import type { ReadStreet } from './readStreet.js';
+import type { StreetParts } from './readStreet.js';
 
 type FlagGlobals = { __canalRecallPostwarFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 export const POSTWAR_FRONTS_DEFAULT: boolean = true;
@@ -48,7 +48,7 @@ export type PostwarFront = {
   /** A closed ground storey (storage or garages, no homes) on the street side: what stands in its bare brick. */
   ground?: 'garages' | 'stores' | 'lights'; groundHex?: string;
   /** This wall as a photo shows it (readStreet.ts), in the wall's own metres; its windows and doors are the mesher's. */
-  read?: Pick<ReadStreet, 'openings' | 'stairs' | 'balconies'>;
+  read?: StreetParts;
 };
 type Shares = { balcony: number; panelFront: number; bands: number; panels: number };
 /** Shares of the read fronts; french balconies (a rail on a window) are not a stack and are left out. */
@@ -252,6 +252,15 @@ function readFront(c: ExtraContext, s: ExtraSink): void {
     const z = c.base + o.headM + CANOPY.over;
     s.begin();
     s.box(c.f, Math.max(0.05, o.a0 - CANOPY.side), Math.min(c.f.len - 0.05, o.a1 + CANOPY.side), 0, CANOPY.out, z, z + CANOPY.thick, SLAB_HEX, true);
+    s.commit();
+  }
+  for (const g of read.garages) {
+    if (!on(g)) continue;
+    const line = shadeHex(g.hex, 0.8), top = c.base + g.headM;
+    s.begin();
+    s.strip(c.f, g.a0, g.a1, 0.012, c.base + 0.02, top, FRAME_HEX, 0.006);
+    s.strip(c.f, g.a0 + 0.07, g.a1 - 0.07, 0.022, c.base + 0.02, top - 0.07, g.hex, 0.006);
+    for (let k = 1; k <= 4; k++) { const z = c.base + g.headM * k / 5; s.strip(c.f, g.a0 + 0.07, g.a1 - 0.07, 0.03, z - 0.012, z + 0.012, line, 0.004); }
     s.commit();
   }
   for (const b of read.balconies) {

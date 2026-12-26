@@ -110,7 +110,7 @@ test('a read balcony wins, and a short budget draws whole stacks or none', () =>
 test('never dice: every part is forced by the block\'s draw', () => {
   for (const p of POSTWAR_FRONT_COMPONENTS) { assert.equal(p.p, 0); assert.ok(WALL_COMPONENTS.includes(p)); }
   assert.deepEqual(postwarFrontIds({}), []);
-  assert.deepEqual(postwarFrontIds({ ...flat, bands: true, panelHex: '#fff', ground: 'lights', groundHex: '#fff', read: { openings: [], stairs: [], balconies: [] } }), POSTWAR_FRONT_COMPONENTS.map(p => p.id));
+  assert.deepEqual(postwarFrontIds({ ...flat, bands: true, panelHex: '#fff', ground: 'lights', groundHex: '#fff', read: { openings: [], stairs: [], balconies: [], garages: [] } }), POSTWAR_FRONT_COMPONENTS.map(p => p.id));
 });
 
 test('closed grounds: the read shares, never on a low row, and only the drawn kind', () => {

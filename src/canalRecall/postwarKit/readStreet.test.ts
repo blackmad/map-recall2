@@ -2,14 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { formatReadStreet, mirrorStreet, parseReadStreet, streetFrontText, streetOnRun } from './readStreet.ts';
 
-const TEXT = '138@88 2.25.21.39 d62.71.0.21 s62.72.25.110 bo15.36.16#4c8f5c.26.35.36 bP98.120.45#e4e2da';
+const TEXT = '138@88 2.25.21.39 d62.71.0.21 s62.72.25.110 bo15.36.16#4c8f5c.26.35.36 bP98.120.45#e4e2da g98.122.21#7d8a90';
 test('a street front reads and writes the same text', () => {
   const read = parseReadStreet(TEXT)!;
   assert.equal(formatReadStreet(read), TEXT);
   assert.equal(read.bearingDeg, 88);
   assert.deepEqual(read.stairs, [{ a0: 6.2, a1: 7.2, footM: 2.5, headM: 11 }]);
   assert.deepEqual(read.balconies.map(b => [b.front, !!b.framed, b.door?.headM]), [['bars', false, 3.6], ['panel', true, undefined]]);
-  for (const bad of ['', '138 2.25.21.39', '138@88 s72.62.25.110', '138@88 bo15.36.16', '138@88 bx15.36.16#4c8f5c']) assert.equal(parseReadStreet(bad), null, bad);
+  assert.deepEqual(read.garages, [{ a0: 9.8, a1: 12.2, headM: 2.1, hex: '#7d8a90' }]);
+  for (const bad of ['', '138@88 g98.122.21', '138 2.25.21.39', '138@88 s72.62.25.110', '138@88 bo15.36.16', '138@88 bx15.36.16#4c8f5c']) assert.equal(parseReadStreet(bad), null, bad);
 });
 
 test('the published table gives a pand its design, its bearing and its hand', () => {

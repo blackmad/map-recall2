@@ -20,7 +20,7 @@ const answer = (key: string, balconies: Partial<CutAnswer['balconies'][number]>[
 test('balconies of one storey that touch are one, a railing alone is none', () => {
   const read = streetBalconies(cuts, new Map([['a', answer('a', [{ x: [80, 100] }, { x: [20, 40], kind: 'rail' }])], ['b', answer('b', [{ x: [0, 30], y: [21, 28] }])]]));
   assert.equal(read.length, 1);
-  near(read[0].a0, 6); near(read[0].a1, 8.7); near(read[0].deckM, 3.6, 0.2);
+  near(read[0].a0, 6); near(read[0].a1, 8.7); near(read[0].deckM, 3.15);
   assert.equal(read[0].hex, '#4c8f5c');
 });
 

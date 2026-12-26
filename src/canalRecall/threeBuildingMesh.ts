@@ -38,7 +38,7 @@ import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { eraColumns, eraWindowsOn } from './look/eraWindows.js';
 import { END_EXTRAS, NEIGHBOUR_SHARE, endLook, endWallEdges, openingsOnRun, postwarEndsOn, type EndLook, type EndOpening, type ReadEnd } from './postwarKit/endWalls.js';
-import { streetOnRun, type ReadStreet } from './postwarKit/readStreet.js';
+import { streetOnRun, type ReadStreet, type StreetParts } from './postwarKit/readStreet.js';
 import { READ_FRONT_EXTRAS, postwarFrontIds, type PostwarFront } from './postwarKit/fronts.js';
 import { postwarColumns, postwarStoreys, type PostwarGrid } from './look/postwarWindows.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
@@ -1464,9 +1464,9 @@ function probedWall(run: readonly Edge[], topM: number, streetM: (e: Edge) => nu
 }
 
 /** A photographed front in the metres of one edge of its run, which starts `from` along it. */
-function readOnEdge(read: Pick<ReadStreet, 'openings' | 'stairs' | 'balconies'>, from: number): PostwarFront {
+function readOnEdge(read: StreetParts, from: number): PostwarFront {
   const shift = <T extends { a0: number; a1: number }>(o: T): T => ({ ...o, a0: o.a0 - from, a1: o.a1 - from });
-  return { read: { openings: read.openings.map(shift), stairs: read.stairs.map(shift), balconies: read.balconies.map(b => ({ ...shift(b), ...(b.door ? { door: shift(b.door) } : {}) })) } };
+  return { read: { openings: read.openings.map(shift), stairs: read.stairs.map(shift), garages: read.garages.map(shift), balconies: read.balconies.map(b => ({ ...shift(b), ...(b.door ? { door: shift(b.door) } : {}) })) } };
 }
 
 /** A unit's fronts under the viaduct in chunk metres, with the glass their room shows through. */
