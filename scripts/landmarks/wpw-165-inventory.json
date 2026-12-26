@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-165",
+ "pand": "0363100012159676",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "white-stripes",
+  "white-cornices",
+  "box-dormers",
+  "cut-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 158,
+   "lengthM": 8.3,
+   "centre": [
+    4.8710581,
+    52.355805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_11-08-35_01464",
+   "capturedAt": "2025-07-30T11:43:38Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01464",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01464",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "box-dormers",
+     "kind": "other",
+     "where": "white square dormer on the slate roof",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01464",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "cut-corner",
+     "kind": "other",
+     "where": "narrow front at the cut-off corner",
+     "approxSizeM": [
+      1.7,
+      8.6
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01464",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01464",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

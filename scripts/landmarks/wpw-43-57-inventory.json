@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-43-57",
+ "pand": "0363100012152796",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "basement-homes",
+  "white-stripes",
+  "white-balconies",
+  "white-cornices",
+  "street-gables",
+  "timber-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 54.5,
+   "centre": [
+    4.8760211,
+    52.3573638
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_10-47-04_00302",
+   "capturedAt": "2025-07-30T10:55:07Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies on every floor",
+     "approxSizeM": [
+      2,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad gable with round steps and white blocks",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "timber-gables",
+     "kind": "other",
+     "where": "timbered gable",
+     "approxSizeM": [
+      3.2,
+      4.3
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00302",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

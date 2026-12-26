@@ -15,6 +15,8 @@ export const NOT_SHOPS: Readonly<Record<string, string>> = {
   'NL.IMBAG.Pand.0363100012088135': 'James Wattstraat 56-58, the Chasse Hotel in the former Christus Koningkerk: the register gives lodging and a meeting hall; the front is a church front with its doors, no shop window',
   'NL.IMBAG.Pand.0363100012152421': 'Van Baerlestraat 77, listed as Terra Incognita: a dwelling house with two sash windows over a half-sunk basement and a pair of front doors (panorama 2025-07-30), no shopfront, no sign',
   'NL.IMBAG.Pand.0363100012117480': 'Javastraat 157, listed as Schaafsma: a dwelling house with one half-frosted window and a pair of front doors (panorama 2023-01-02), no shopfront, no sign',
+  'NL.IMBAG.Pand.0363100012157240': 'Willemsparkweg 142, listed as dental practice Bergman: a black-painted dwelling house with raised windows and a front door under a white pediment (panorama), no shopfront, no sign',
+  'NL.IMBAG.Pand.0363100012152325': "Willemsparkweg 205, the Neighbour's Magnolia hotel: a black-painted dwelling house with raised windows and a carved front door up a few steps (panorama), no lobby window, no shopfront",
   'NL.IMBAG.Pand.0363100012166095': 'Ceintuurbaan 243, listed as Sukha Yoga: a dwelling house with two sash windows and an arched pair of front doors (panorama 2025-07-14), no shopfront, no sign',
   'NL.IMBAG.Pand.0363100012236106': 'Van Baerlestraat 144-146, notary office Ploeg: a town house with raised windows and front doors (panorama 2025-07-30), no shopfront, no sign',
 };

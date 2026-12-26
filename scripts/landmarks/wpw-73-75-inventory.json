@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-73-75",
+ "pand": "0363100012157377",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "white-stripes",
+  "white-cornices",
+  "awnings",
+  "cut-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 280,
+   "lengthM": 14.0,
+   "centre": [
+    4.8749444,
+    52.3570082
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_11-08-35_01594",
+   "capturedAt": "2025-07-30T11:47:22Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01594",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01594",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "cloth awnings over the shops",
+     "approxSizeM": [
+      5,
+      0.8
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01594",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "cut-corner",
+     "kind": "other",
+     "where": "narrow front at the cut-off corner",
+     "approxSizeM": [
+      1,
+      10.8
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01594",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_01594",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}
