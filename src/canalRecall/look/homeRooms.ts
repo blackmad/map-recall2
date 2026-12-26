@@ -15,6 +15,7 @@
  * On by default; `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
  */
 import { HOME_ART_GLSL } from './homeArt.ts';
+import { TIME, type TimeLook } from './timeOfDay.ts';
 
 type FlagGlobals = { __canalRecallHomeRooms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -193,7 +194,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     if (gd < 0.09) {
       float bar = min(abs(u - g0.x), kitchen ? 1.0 : abs(p.y - 1.75));
       vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + seed * 30.0)));
-      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
+      c = mix(garden * ${TIME ? f(1.25 * TIME.ambient * TIME.ambient) : '1.25'}, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
     } else if (homeArtReady > 0.5 && !kitchen && max(abs(u - 4.95) - 0.33, abs(p.y - 1.62) - 0.44) < 0.03) {
       // A picture on the bare stretch past the garden window, whatever hangs or stands on the other side of it.
       vec2 q = vec2(u - 4.95, p.y - 1.62), a = abs(q) - vec2(0.33, 0.44);
@@ -340,7 +341,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
  * a half-lowered blind or drawn-back curtains where the window has them. A net curtain would only grey the room, so a pane
  * that opens takes none. The ribbon windows (muntin 5) are offices'.
  */
-export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: readonly number[] }): string => /* glsl */ `
+export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: readonly number[] }, time: TimeLook | null = null): string => /* glsl */ `
   float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
     ? smoothstep(${f(HOME_ROOM.paneM)}, ${f(HOME_ROOM.paneM + HOME_ROOM.paneFadeM)}, paneM) * smoothstep(${f(HOME_ROOM.px)}, ${f(HOME_ROOM.px + HOME_ROOM.pxFade)}, px) : 0.0;
   if (homeK > 0.0) {
@@ -348,7 +349,7 @@ export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: re
     vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
       ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
       : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w);
-    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}${time ? ` * mix(vec3(${f(time.ambient)}), vec3(${time.room.map(f).join(', ')}), cityLampOn)` : ''}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});

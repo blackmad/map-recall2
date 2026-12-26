@@ -26,6 +26,8 @@ import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
+import { TIME } from '../look/timeOfDay.js';
+import { StreetLights } from './streetLights.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
 import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
@@ -239,8 +241,8 @@ export class SharedFrame {
       installDepthIgnoresInstanceColor(THREE, g.__canalRecallDepthInstanceColor ?? /[?&]depthInstanceColor=([^&]*)/.exec(g.location?.search ?? '')?.[1]); }
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
-    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
-    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(TIME?.sky.haze ?? (hazeV2Flag() ? SKY.haze : SKY.horizon), 1e7, 2e7); }
+    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, TIME?.sky.zenith ?? SKY.zenith, TIME?.sky.haze ?? SKY.haze, TIME) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
@@ -248,12 +250,13 @@ export class SharedFrame {
     this.scene.matrixWorldAutoUpdate = false;
     this.camera = new THREE.Camera();
     this.camera.matrixWorldAutoUpdate = false;
-    this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
+    this.rig = createLightRig(THREE, { ...options.light, ...TIME?.rig, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
+    if (TIME) this.lightStreets(new StreetLights(THREE, TIME));
     // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {
-      this.lively = LIVELY_LIGHTS[look];
+      this.lively = { ...LIVELY_LIGHTS[look], ...TIME?.tone };
       installLivelyTone(THREE, this.lively);
       // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
       // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
@@ -269,6 +272,19 @@ export class SharedFrame {
     // ("cannot be restored after WebGL context loss"): until 2026-10-24 the 3D layer stayed blank until a reload.
     this.map.on?.('webglcontextlost', () => this.contextLost());
     this.map.on?.('webglcontextrestored', () => this.contextRestored());
+  }
+
+  /** The street lamps' light, evening and night only (look/timeOfDay.ts): the layers that draw lamps hand over their heads. */
+  streetLights: StreetLights | null = null;
+  private lightStreets(s: StreetLights): void {
+    this.streetLights = s;
+    for (const light of s.lights) this.scene.add(light);
+    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = mercatorUnitsPerMetre(oy);
+    const place = [u, 0, 0, 0, 0, -u, 0, 0, 0, 0, u, 0, ox, oy, 0, 1];
+    this.register('street-lights', { root: s.root, mercatorFromLocal: () => place, beforeRender: ctx => {
+      const e = ctx.frame.eye;
+      return s.update((e[0] - ox) / u, -(e[1] - oy) / u, this.viewport[1] || 900, p => worldOfMercator(ctx.frame, [ox + p.x * u, oy - p.y * u, p.z * u])) && ctx.zoom >= 15;
+    } }, { order: 90 });
   }
 
   private readonly host: FrameRendererHost | null;

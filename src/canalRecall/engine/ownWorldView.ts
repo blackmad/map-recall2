@@ -28,6 +28,7 @@ import { PerfHud, type PerfSnapshot } from './perfHud';
 import { latOfFrameMercatorY, lngOfFrameMercatorX } from '../rendererShared/worldFrame';
 import { SharedFrame } from '../rendererShared/sharedFrame';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny';
+import { TIME } from '../look/timeOfDay';
 import { FrameHost, type FrameSimulation } from './frameHost';
 import { guardFrameHost } from './frameGuards';
 import { SETTLE_GROUND_RADIUS_M, settleChecks } from './settle';
@@ -415,7 +416,7 @@ export class OwnWorldView implements WorldViewOracles {
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
     if (Number.isFinite(askedDpr) && askedDpr > 0) cap = askedDpr;
     const sky = mapLibreSky() as Record<string, unknown> | null;
-    const clearHex = hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
+    const clearHex = TIME ? TIME.sky.haze : hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
     const clear = new THREE.Color(clearHex).getHex();
     this.host = new FrameHost(THREE, container, {
       render: () => this.renderFrame(),
