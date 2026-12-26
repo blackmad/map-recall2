@@ -2,7 +2,7 @@
 
     python3 -m venv venv && venv/bin/pip install tensorflow-cpu pillow
     curl -s https://storage.googleapis.com/download.tensorflow.org/models/object_detection/faster_rcnn_inception_resnet_v2_atrous_oid_v4_2018_12_12.tar.gz | tar xz -C <dir>
-    venv/bin/python -I scripts/postwar-fronts/end-wall-model.py <dir>/faster_rcnn_inception_resnet_v2_atrous_oid_v4_2018_12_12/frozen_inference_graph.pb [--shard 0/2] [--watch] [--first <pand>,...]
+    venv/bin/python -I scripts/postwar-fronts/end-wall-model.py <dir>/faster_rcnn_inception_resnet_v2_atrous_oid_v4_2018_12_12/frozen_inference_graph.pb [--shard 0/2] [--watch] [--photos <folder>] [--first <pand>,...]
 
 Faster R-CNN on Inception ResNet, trained on Open Images V4 (TensorFlow detection model zoo, Apache 2.0). Writes
 artifacts/postwar-fronts/end-boxes-<shard>.jsonl, one line a photo: [class, sureness, left, top, right, bottom] in pixels
@@ -19,9 +19,12 @@ from PIL import Image
 from tensorflow.core.protobuf import rewriter_config_pb2
 
 BASE = 'artifacts/postwar-fronts'
+# --photos <folder>: another set of straight photos, all of them read; its boxes go to <folder>-boxes-<shard>.jsonl.
+SET = sys.argv[sys.argv.index('--photos') + 1] if '--photos' in sys.argv else None
+PHOTOS, BOXES = (SET, f'{SET}-boxes') if SET else (f'{BASE}/end-photos', f'{BASE}/end-boxes')
 CLASSES = {485: 'w', 160: 'd'}  # oid_v4_label_map: Window, Door
 mine, of = map(int, sys.argv[sys.argv.index('--shard') + 1].split('/')) if '--shard' in sys.argv else (0, 1)
-OUT = f'{BASE}/end-boxes-{mine}.jsonl'
+OUT = f'{BOXES}-{mine}.jsonl'
 
 FIRST = sys.argv[sys.argv.index('--first') + 1].split(',') if '--first' in sys.argv else []
 
@@ -37,19 +40,21 @@ config.graph_options.rewrite_options.auto_mixed_precision_onednn_bfloat16 = rewr
 session = tf.compat.v1.Session(graph=graph, config=config)
 
 done = set()
-for other in glob.glob(f'{BASE}/end-boxes-*.jsonl'):
+for other in glob.glob(f'{BOXES}-*.jsonl'):
     with open(other) as f:
         done |= {json.loads(line)['id'] for line in f if line.strip()}
 last = time.time()
 while True:
     # Photos with greenery over more than 0.3 of them are not used (endReads.ts), so not read either.
-    with open(f'{BASE}/end-photos.jsonl') as f:
-        clear = {p['id'] for p in map(json.loads, f) if not p.get('none') and p['foliage'] <= 0.3}
-    names = sorted(n[:-4] for n in os.listdir(f'{BASE}/end-photos') if n.endswith('.jpg'))
-    todo = [n for n in (sorted(names, key=lambda n: n not in FIRST)) if int(n) % of == mine and n in clear and n not in done]
+    names = sorted(n[:-4] for n in os.listdir(PHOTOS) if n.endswith('.jpg'))
+    clear = set(names)
+    if not SET:
+        with open(f'{BASE}/end-photos.jsonl') as f:
+            clear = {p['id'] for p in map(json.loads, f) if not p.get('none') and p['foliage'] <= 0.3}
+    todo = [n for n in (sorted(names, key=lambda n: n not in FIRST)) if int(n[:16]) % of == mine and n in clear and n not in done]
     for name in todo:
         try:
-            picture = Image.open(f'{BASE}/end-photos/{name}.jpg').convert('RGB')
+            picture = Image.open(f'{PHOTOS}/{name}.jpg').convert('RGB')
         except OSError:
             continue  # still being written: next round
         w, h = picture.size

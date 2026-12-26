@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Stair windows over the doors of the Lauernessestraat flats",
+      "text": "The 40 flats on and beside Lauernessestraat now have the front that street photos show: a tall strip of glass over each entrance, green balconies on either side, and every window in its own place. Before, windows and balconies ran straight over the doors.",
+      "where": [
+        4.84162,
+        52.38243
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-before.jpg",
+          "alt": "A brick row of flats with pale panels and windows straight over the entrances",
+          "caption": "Lauernessestraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.6,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-after.jpg",
+          "alt": "The same row with a tall strip of glass over each entrance and green balconies on either side",
+          "caption": "Lauernessestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [
