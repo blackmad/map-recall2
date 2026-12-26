@@ -531,6 +531,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (Array.isArray(p.retailBays) && p.retailBays.length) building.retailBays = p.retailBays as NonNullable<typeof building.retailBays>;
   // A hotel keeps its house's own ground storey (hotelFront.ts), unless its model opens windows onto the lobby (note b155bb16).
   const plainHotel = !!template && hotelPlainSkips(template[0]) && !building.retailBays;
+  // Its name still stands on that ground storey (David 2026-12-25 of the hotels: "there's ... nothing there?").
+  if (plainHotel && template?.[3]?.trim() && !chainKey && !building.retailFront) {
+    const letters = retailLogoLayer(), faces = letters !== null && retailRealOn() ? letters + TYPE_BASE : null;
+    building.hotelName = { at: [template[1], template[2]], word: template[3].trim(), ...(letters !== null ? { letters } : {}), ...(faces !== null ? { faces } : {}) };
+  }
   if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !plainHotel
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {

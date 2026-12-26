@@ -3,6 +3,186 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shops that sell what is on their sign",
+      "text": "Many shops borrowed another shop's room: a lamp shop full of sofas, a washing machine shop full of phones, a yoga studio with dumbbells. Lamps, white goods, carpets, pets, tools, yoga, burgers, rubber ducks and Turkish bakeries now have rooms of their own, and Starbucks, McDonald's, Praxis, HEMA and Odido are nearer to the real ones. Printed shop names are sharper everywhere.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-before.jpg",
+          "alt": "A white goods shop full of phones",
+          "caption": "White goods shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-after.jpg",
+          "alt": "The same shop with washing machines and fridges",
+          "caption": "White goods shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-before.jpg",
+          "alt": "A lamp shop with sofas between the lamps",
+          "caption": "Lamp shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-after.jpg",
+          "alt": "The same shop with dozens of lit lamps",
+          "caption": "Lamp shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-before.jpg",
+          "alt": "A Turkish bakery drawn as a pink pastry shop",
+          "caption": "Turkish bakery — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-after.jpg",
+          "alt": "The same bakery with blue tiles, simit and flat breads",
+          "caption": "Turkish bakery — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-before.jpg",
+          "alt": "A yoga studio with dumbbell racks",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-after.jpg",
+          "alt": "The same studio with mats, plants and paper lamps",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Restaurants by what they cook",
+      "text": "Some 1,400 restaurants all shared one dining room. About 900 of them now have a room that fits: Italian with a pizza oven, Japanese, Indian, Asian, Middle Eastern, Spanish and Latin, grill, bistro, lunch room or wine bar. Takeaways and clothes shops are sorted the same way, so a snack bar no longer looks like a toko and men's and women's shops differ.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-before.jpg",
+          "alt": "The dining room every restaurant shared",
+          "caption": "Restaurant — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-after.jpg",
+          "alt": "An Italian restaurant with a pizza oven",
+          "caption": "Restaurant — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Hotels carry their name",
+      "text": "Most Amsterdam hotels look like ordinary houses with a name by the door, so in the game nothing told you they were hotels. Now a small dark name plate hangs above the ground floor.",
+      "where": [
+        4.8797,
+        52.36465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-hotel-name-before.jpg",
+          "alt": "A brick hotel front without a name",
+          "caption": "Hotel Kooyk, Leidsekade — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.185,
+              0.2,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hotel-name-after.jpg",
+          "alt": "The same front with a name plate over the door",
+          "caption": "Hotel Kooyk, Leidsekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Synths in the synth shop, a playroom in the daycare",
+      "text": "MIDI Amsterdam on the Overtoom showed a wall of guitars; it sells synthesizers, so it now has keyboards, patched modular cases, drum machines and speakers, under its own sign. Drum, violin, saxophone and piano shops show their own instruments too. Daycares looked like toy shops: all 50 now have a playroom with children's drawings, small coats, a low table and blocks, and 26 of them had been drawn as something else. Another 49 shops with the wrong trade are put right, such as the hairdresser Tommy'z Toko, which was a grocery. Names lettered on shop windows stand on a dark strip, so you can read them.",
+      "where": [
+        4.860519,
+        52.358903
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-before.jpg",
+          "alt": "A cream shop front without a readable name, full of guitars",
+          "caption": "MIDI Amsterdam, Overtoom 431 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.62,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-after.jpg",
+          "alt": "The same front with a MIDI AMSTERDAM board, synthesizers and speakers in the window",
+          "caption": "MIDI Amsterdam, Overtoom 431 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-before.jpg",
+          "alt": "A daycare with white letters on black and shelves of toys behind the glass",
+          "caption": "Fantasieland, Overtoom 215 — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.05,
+              0.35,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-after.jpg",
+          "alt": "A white board with a colour for every letter; drawings, coats and a rainbow on the window",
+          "caption": "Fantasieland, Overtoom 215 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more roof boxes in the sky",
       "text": "Beside 101 houses, air conditioners, skylights and solar panels hung in the air, up to 48 metres from their own roof. They stand on the right roof again, or are gone where a house has been redrawn since the aerial photo was read.",
       "where": [
