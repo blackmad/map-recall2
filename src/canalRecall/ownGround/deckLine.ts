@@ -91,8 +91,37 @@ function side(p: Line, w: Float64Array, sg: 1 | -1, on: (x: number, y: number) =
     for (let i = last + 1; i < n && p.s[i] <= p.deck[1] && p.s[i] - p.s[last] < STUB_M; i++) if (stub(p, i, 1, last)) out[i] = out[last];
   }
   // Where the edge lies about NOTCH_M in, one stretch took the walk's width and the next did not: a notch at every pier (BRU0204).
-  if (levelled) level(p, normals, out, onDeck);
+  if (levelled) { level(p, normals, out, onDeck); easeJumps(p.s, out, onDeck); }
   return out;
+}
+
+/** The survey's outline may jump sideways by this much where two of its polygons meet, m: more is a real corner. */
+export const JUMP_M = 1.5;
+/** A jump happens within this far along the deck, m, and is laid out as a slant of EASE_SLOPE. */
+const JUMP_LONG_M = 1.6, EASE_SLOPE = 0.12;
+
+/**
+ * A jump in the edge laid out as a slant on its narrow side (David 2026-12-26: "parts are still not continuous"): a railing
+ * runs past such a joint in one line, ours went round it in two corners within a metre, at 40 bridges. Only a jump: before
+ * and after it the edge runs on, a slant or a corner that goes on keeps its place. Only outward: no street loses its deck.
+ */
+export function easeJumps(s: ArrayLike<number>, w: Float64Array, at: readonly number[]): void {
+  const was = Float64Array.from(w), last = at.length - 1, slope = (a: number, b: number) => (was[at[b]] - was[at[a]]) / (s[at[b]] - s[at[a]] || 1);
+  for (let a = 0; a < last; a++) {
+    if (Math.abs(slope(a, a + 1)) < 0.3) continue;
+    let b = a + 1;
+    while (b < last && Math.abs(slope(b, b + 1)) >= 0.3 && Math.sign(slope(b, b + 1)) === Math.sign(slope(a, a + 1))) b++;
+    const by = was[at[b]] - was[at[a]];
+    if (s[at[b]] - s[at[a]] <= JUMP_LONG_M && Math.abs(by) <= JUMP_M) {
+      const wide = by > 0 ? b : a, dir = by > 0 ? -1 : 1;
+      for (let k = wide + dir; k >= 0 && k <= last; k += dir) {
+        const line = was[at[wide]] - EASE_SLOPE * Math.abs(s[at[k]] - s[at[wide]]);
+        if (line <= w[at[k]]) { if (Math.abs(s[at[k]] - s[at[wide]]) > JUMP_LONG_M) break; continue; }
+        w[at[k]] = line;
+      }
+    }
+    a = b - 1;
+  }
 }
 
 /** Lays the stations between a and b on as few straight lines as stay within LINE_TOL_M of them, on the ground and not in widths. */
