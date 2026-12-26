@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The church of Ruigoord stands in its village again, with three churches from the sixties",
+      "text": "The church of Ruigoord, built in 1894, has its slim tower with the gold clock, the slate spire, the buttresses and the old oak doors under a small gable. The Sint-Lucaskerk on the Osdorper Ban, now the Ikeda Centre, has its striped brick walls, the steep green copper ridge and the open bell tower. The Weerenkapel in Noord has its white walls under one wide dark roof, and Emilie Knappertstraat 49 in Slotervaart its band of windows under a green roof edge.",
+      "where": [
+        4.7489,
+        52.4102
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-ruigoord-church-before.jpg",
+          "alt": "A plain brick block with blind buttresses and a brown roof, no tower",
+          "caption": "Church of Ruigoord — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.13,
+              0.19,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-ruigoord-church-after.jpg",
+          "alt": "A brick church front with a slim clock tower, arched windows and oak doors",
+          "caption": "Church of Ruigoord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-lucaskerk-osdorp-before.jpg",
+          "alt": "A bare orange block without windows behind the trees",
+          "caption": "Sint-Lucaskerk, Osdorper Ban — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.12,
+              0.62,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-lucaskerk-osdorp-after.jpg",
+          "alt": "Long walls of brown and grey brick bands with the name in metal letters, a green copper ridge above",
+          "caption": "Sint-Lucaskerk, Osdorper Ban — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-weerenkapel-before.jpg",
+          "alt": "A plain grey block",
+          "caption": "Weerenkapel, Het Breed — Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.32,
+              0.39,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-weerenkapel-after.jpg",
+          "alt": "A low white building with a strip of windows under a wide dark green roof",
+          "caption": "Weerenkapel, Het Breed — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-emilie-knappertstraat-49-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "Emilie Knappertstraat 49 — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.13,
+              0.58,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-emilie-knappertstraat-49-after.jpg",
+          "alt": "A brick hall with a band of windows under a green roof edge, a shutter and a blue sign",
+          "caption": "Emilie Knappertstraat 49 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Three churches and the curved building by Kraaiennest metro look like themselves",
       "text": "The Gunung Batu church on the Jacques Perkstraat has its tent roof and corner windows. The Herdenkingskerk on the Postjesweg has its long brick hall and white-framed glass, where a small office block stood. De Bron in Geuzenveld has its leaning roof, the tall window at the corner and the steel posts. Kraaiennest 120, with church rooms and a nursery, has its bent fronts and bands of windows.",
       "where": [
