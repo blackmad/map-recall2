@@ -15,6 +15,24 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
+
+The plan is to end patches between pairs of layers: one pass over a finished ground square (`groundResolver.ts`), proven by a validator (`groundValidator.ts`).
+It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3, -1_1, -2_-2, -2_0, -1_-1) meet all four conditions; no limit goes up for it.
+
+- **Cost, on the five trial squares (26 Dec):** in the ready-made ground (`build-finished-ground.ts --trials='{"groundWhole":true}'`) the pass costs a rider no building time. It does make
+  the files half as big again (2.2-2.6 to 3.5-4.2 MB a square) and gives them a fifth more triangles, mostly points on shared borders, which every layer stores for itself: store them once.
+  Phones build their own ground, where it still takes 1.2 to 1.6 times as long: not there.
+- **`overschiestraat-underpass`:** 556 m2 against its edge ceiling of 494 + 5 %. Only `thin` rose (103 to 214), a triangle's shape: asphalt is fanned to the deck top's strips. What shows fell (354 to 342).
+- **Views:** 11 of 100 faulty without it, 9 with it (steep 6, no deck 3, wrong surface 2). Of the six steep ones two are real slopes (Overschiestraat, Boomklokstraat); the other pictures show strips a
+  hand wide beside a kerb, which the measure should not call a fault.
+- **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
+- **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
+- **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
+  Bogen, the brick wall on the bus-station side of Centraal, the flickering alley floor in the Museumkwartier.
+- **Cornelis Lelylaan, both tram bridges** (52.35782,4.84213 and 52.35815,4.84286): the street meets the deck at 3.97 m and dips to 3.2 m within 5 m. Let the ramp ends run on at
+  deck level; the gravel patches of PR 763 can go then.
+
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
 On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and

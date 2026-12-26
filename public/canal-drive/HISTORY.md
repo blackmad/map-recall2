@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## One owner for every spot of ground: a validator and a last pass, on trial (2026-12-25)
+
+David: "I would really like to never again have a conversation about texture fighting [...] gaps in roads, streets/grass cutting into each other". Steps 4 and 5 of the plan he approved.
+Off by default (`?groundWhole=1`), so nothing visible changes yet.
+
+- **The validator** (`npm run ground:whole`) reads the drawn triangles, not a picture: holes, steps without a face, two surfaces on one spot, seams, deck ends, cliffs. On David's own notes it caught 36
+  of 47 and marked 14 of 60 other places.
+- **The pass:** every triangle is cut along the outlines of the surfaces that belong over it and what they cover goes; neighbours take the same points; what still stands open gets a face.
+  In the five trial squares ground lying on ground fell from 215,000-334,000 m2 a square to 47-523. Faulty rider's views: 11 to 9 of 100, holes 1 to 0.
+- **The whole city without the pass** (291 squares): ground lies on other ground over 78.4 km2, 209.6 km of open edges, 1,982 km of steps without a face, 0.19 km2 steeper than any street. Most of it
+  is hidden under what lies on top; it is what the pass takes away, not what a rider sees.
+- **Found on the way:** a folded or widthless triangle shares an edge and hides a real step, so edges are counted by direction. A road that dives under the end of a deck must not own the deck's
+  top. What was laid on a square (beds, terraces) owns its place whatever the usual order says.
+- **Not good enough to switch on:** a square takes 1.2 to 1.6 times as long to build. In the ready-made squares that costs a rider nothing, but there the files grow by half; and one viaduct record
+  is over its ceiling (TODO "Gaps and flicker"). Switched off, a square comes out byte for byte as before (-5_-3, both distances, computer and phone, 26 Dec).
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

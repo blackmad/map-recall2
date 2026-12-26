@@ -125,6 +125,8 @@ export const GROUND_TRIALS = [
   'streetDips',
   /** Lane ground-patchiness-20261220 (TODO P0 #6): settle lower ground layers under higher cover (levels/settle.ts settleLayers), smooth drape normals from the relief gradient (gradientNormals), and tone open-ground meadows away from courtyard grey-green (groundLook.ts MEADOW_TONE) independently of ?levels=1. Default off (`?groundSettle=1`). */
   'groundSettle',
+  /** The gaps-and-flicker plan's last pass (groundResolver.ts): one owner per spot, shared points, a face at every step. It replaces the seam skirts and the drape seal, which patched pairs of layers. */
+  'groundWhole',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
