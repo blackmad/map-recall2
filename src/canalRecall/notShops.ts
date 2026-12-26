@@ -14,6 +14,8 @@ export const NOT_SHOPS: Readonly<Record<string, string>> = {
   'NL.IMBAG.Pand.0363100012178217': 'an office called Equals, Raamgracht 4-6 (panorama 2020): a canal house with sash windows down to the foot and closed doors, no shopfront',
   'NL.IMBAG.Pand.0363100012164970': 'an office, Sarphatistraat 370 (panorama 2021): a barracks with round-headed windows, no shopfront',
   'NL.IMBAG.Pand.0363100012171254': 'the offices of a housing association, Sarphatistraat 410 (panorama 2022): two brick pavilions with windows, no shopfront',
+  'NL.IMBAG.Pand.0363100012132809': 'Hagedoornplein 2, the hotel BUNK in the former Stephanuskerk: the register gives the whole building as lodging, 2,740 m2; the front is a church front, the restaurant is inside',
+  'NL.IMBAG.Pand.0363100012088135': 'James Wattstraat 56-58, the Chasse Hotel in the former Christus Koningkerk: the register gives lodging and a meeting hall; the front is a church front with its doors, no shop window',
 };
 export const isHomeStay = (tags: Readonly<Record<string, string>> | undefined): boolean => !!tags && HOMES.test(tags.tourism ?? '') && !tags.shop && !tags.amenity;
 

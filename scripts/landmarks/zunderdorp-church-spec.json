@@ -1,0 +1,37 @@
+{
+ "id": "zunderdorp-church",
+ "name": "Church of Zunderdorp",
+ "heightMetres": 36,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012161733 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012161733 Church of Zunderdorp (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#96826f",
+  "greyBrick": "#7b6d62",
+  "stone": "#cfc6ae",
+  "concrete": "#e4e2da",
+  "white": "#efece3",
+  "glass": "#4d5a60",
+  "dark": "#34383a",
+  "slate": "#4b4d50",
+  "copper": "#656c70",
+  "bronze": "#4b302b",
+  "ochre": "#c39a3a"
+ },
+ "attribution": {
+  "title": "Church of Zunderdorp",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.966674,
+  52.406954
+ ]
+}

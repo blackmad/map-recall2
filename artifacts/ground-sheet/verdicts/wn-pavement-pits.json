@@ -1,0 +1,23 @@
+{
+ "pair": "wn-pavement-pits",
+ "sheet": "two places, two frames each, shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after more like a real street at both places",
+ "reason": "before: the stall's crates and buckets are buried in the paving, and a pit runs along the monument's wall; after: the stall stands on its own floor and the paving runs unbroken to the wall",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "bloemenmarkt-floor",
+   "before": "3d05d967afdffc3be32fd77ca73fc5693f9f925a",
+   "after": "7341a21e6a71adb2b1554352b558357e6e5d7d31"
+  },
+  {
+   "row": "namenmonument-pavement",
+   "before": "1edafacb2f7305207c0b593158b2f4585fe967c1",
+   "after": "9c5ac5849a7df074ddc0913b2c0ac16be0779eb0"
+  }
+ ],
+ "answer": "place 1 A (after), place 2 B (after)"
+}

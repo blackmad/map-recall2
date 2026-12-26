@@ -56,6 +56,11 @@ export function onlyRises(known: Readonly<Record<string, number>> | null, now: R
 export type ModelKind = 'landmarks' | 'ordinary' | 'rows';
 export interface BuildingCount { city: number; covered: number; kinds: Record<ModelKind, { models: number; buildings: number }> & Record<'designs' | 'fronts', { buildings: number }> }
 
+/** One area of the count: `templates` are buildings no evidence covers that a district's approved row template draws. */
+export interface AreaCount { city: number; covered: number; templates: number }
+export const areaCount = (list: readonly { id: string; evidence: Evidence }[], count: Pick<BuildingCount, 'city' | 'covered'>, templated: ReadonlySet<string>): AreaCount =>
+  ({ city: count.city, covered: count.covered, templates: list.filter(b => !COVERED.has(b.evidence) && templated.has(b.id)).length });
+
 /**
  * Real buildings per group, each counted once: a building two models claim goes to the first, so the groups add up to
  * `covered`. `outlineOnly` are models of a building the register tiles do not hold; each adds one building to both the

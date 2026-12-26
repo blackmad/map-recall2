@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "koivistokade-58",
+ "pand": "0363100012247876",
+ "brief": "scripts/landmarks/koivistokade-58-brief.md",
+ "signature": [
+  "kk58-channel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-57",
+   "bearing": 57,
+   "lengthM": 24.7,
+   "centre": [
+    4.8729904,
+    52.3970269
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00581",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-147",
+   "bearing": 147,
+   "lengthM": 24.2,
+   "centre": [
+    4.8729422,
+    52.3968745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-327",
+   "bearing": 327,
+   "lengthM": 24.2,
+   "centre": [
+    4.8727418,
+    52.3970597
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00452",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk58-channel",
+     "kind": "other",
+     "where": "tall panels of channel glass in the concrete frame",
+     "approxSizeM": [
+      21.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00449",
+     "how": "panels with seams"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
