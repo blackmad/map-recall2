@@ -61,9 +61,8 @@ def put(c, i, x, y, size, turn, narrow=1.0, foot=False):
 
 s1, s3, s4, se, gr, pw = sheet_of('shrub_01'), sheet_of('shrub_03'), sheet_of('shrub_04'), sheet_of('searsia_lucida'), sheet_of('grass_medium_02'), sheet_of('periwinkle_plant', 'opacity')
 FINE = [pale(cut(s4, b, t), 150, 0.35, 1.15) for b, t in (((108, 250, 146, 368), 0), ((236, 150, 282, 235), 0), ((232, 268, 262, 352), 0), ((52, 36, 92, 130), -20), ((212, 26, 246, 126), 5), ((150, 276, 194, 372), 5))]
-WIDE = [pale(cut(se, b, t), 150, 0.35, 1.1) for b, t in (((18, 26, 80, 90), 45), ((10, 78, 72, 160), 35), ((72, 90, 132, 160), 35), ((140, 86, 200, 156), -35), ((196, 6, 238, 82), -12))]
+WIDE = [pale(cut(pw, b, t), 150, 0.3, 0.85) for b, t in (((140, 315, 262, 392), 59), ((252, 312, 354, 392), 56), ((82, 40, 150, 78), 80), ((226, 262, 292, 308), 80))]
 TOOTH = [pale(cut(s1, b, t), 150, 0.3, 1.2) for b, t in (((82, 160, 190, 312), 0), ((282, 152, 372, 290), -10), ((176, 4, 276, 146), 0))] + [pale(cut(s3, b, t), 150, 0.3, 1.2) for b, t in (((12, 122, 126, 248), 0), ((184, 150, 238, 232), 0), ((126, 46, 206, 142), 0))]
-OVAL = [pale(cut(pw, b, t), 155, 0.3, 1.0) for b, t in (((140, 315, 262, 392), 59), ((252, 312, 354, 392), 56))]
 BLADE = [pale(cut(gr, b, t, 0), 165, 0.5, 1.0) for b, t in (((12, 4, 60, 392), 0), ((44, 60, 112, 390), 0), ((250, 66, 326, 362), 0), ((362, 10, 392, 398), 0), ((132, 88, 156, 292), 0), ((324, 100, 350, 240), 0))]
 FLOWER = [pale(cut(pw, b), 215, 0.0, 0.8) for b in ((113, 94, 213, 197), (315, 236, 388, 311))]
 
@@ -93,8 +92,8 @@ def spray(c, leaves, rings, size, pairs, narrow=1.0, loose=0.05):
     for k in range(5): put(c, tone(R.choice(leaves), R.uniform(.95, 1.2)), W / 2, W / 2, W * size * 0.8, 72 * k + R.uniform(-9, 9), narrow, True)
 
 
-spray(C['small'], FINE, [(15, .1, .29, .45), (15, .13, .22, .66), (7, .08, .16, .85), (7, .04, .16, 1.0), (6, .02, .13, 1.12)], .1, 6, loose=.1)
-spray(C['broad'], WIDE + OVAL, [(13, .12, .29, .42), (11, .1, .24, .68), (7, .06, .2, .9), (6, .02, .16, 1.05)], .15, 4, .85, .07)
+spray(C['small'], FINE, [(18, .12, .33, .5), (16, .14, .23, .7), (7, .08, .16, .85), (7, .04, .16, 1.0), (6, .02, .13, 1.12)], .1, 6, loose=.1)
+spray(C['broad'], WIDE, [(13, .12, .29, .42), (11, .1, .24, .68), (7, .06, .2, .9), (6, .02, .16, 1.05)], .15, 4, .85, .07)
 c = C['lobed']; W = c.width
 for k in range(150):  # leaves on stalks, each turned its own way, lying over one another like tiles
     t = k / 150; a = R.uniform(0, 6.283); r = W * 0.4 * math.sqrt(R.random()) * (1 - 0.25 * t); x, y = W / 2 + math.sin(a) * r, W / 2 + math.cos(a) * r
@@ -121,6 +120,12 @@ for k in range(24):
     t = (k + .5) / 24; r = W * .38 * math.sqrt(1 - t); a = k * 2.39996; put(c, tone(R.choice(FLOWER), .55 + .55 * t), W / 2 + math.cos(a) * r, W / 2 + math.sin(a) * r, W * .27 * R.uniform(.85, 1.1), R.uniform(0, 72), 1 - .3 * abs(math.cos(a)) * (1 - t))
 put(C['single'], tone(FLOWER[0], 1.1), W / 2, W / 2, W * .94, 0)
 
+# How light each is on average, linear: a plant's own colour is multiplied by it.
+LIGHT = dict(small=.37, broad=.36, lobed=.36, blades=.3, spike=.58)
+for k, want in LIGHT.items():
+    a = np.array(C[k]).astype(float); m = a[..., 3] > 100
+    for _ in range(6): a[..., :3] = np.clip(a[..., :3] * (want / ((a[..., :3][m] / 255) ** 2.2).mean()) ** (1 / 2.2), 0, 255)
+    C[k] = Image.fromarray(a.astype('uint8'))
 out = Image.new('RGBA', (N, N))
 for k, (x, y, w, h) in RECT.items(): out.paste(C[k], (int(x * N), int(y * N)))
 a = np.array(out); far = a[..., 3] < 100

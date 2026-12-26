@@ -175,12 +175,12 @@ class Bed {
     const edge = (a: number) => 0.86 + 0.1 * Math.sin(3 * a + 1) + 0.08 * Math.sin(5 * a), top = (q: number) => flat * (1 - 0.32 * q ** 3), lay = (p: V3[], n: V3, c: V3, uv: [number, number][]) => this.card(p.map(([x, y, z]): V3 => [x, y, Math.max(0.02, (z / flat) * share)]), n, c, uv, own);
     for (let i = 0; i < count; i++) {
       const q = Math.sqrt((i + 0.5) / count), a = i * 2.39996 + rnd() * 0.5, r = 0.5 * q * edge(a), low = q > 0.72 ? 0.14 : 0.4, lift = low + (1 - low) * rnd(), z = top(q) * lift, turn = a + (rnd() - 0.5) * (3.6 - 2.4 * q), tip = 0.3 + 0.55 * rnd() + 0.45 * q ** 2;
-      const out: V3 = unit([Math.cos(turn) * tip, Math.sin(turn) * tip, 0.8]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = (0.35 + 1.15 * lift) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd();
+      const out: V3 = unit([Math.cos(turn) * tip, Math.sin(turn) * tip, 0.8]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = (0.45 + 0.85 * lift) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd();
       const corner = (p: number, w: number): V3 => { const c = p * Math.cos(spin) - w * Math.sin(spin), d = p * Math.sin(spin) + w * Math.cos(spin); return [Math.cos(a) * r + s * (u[0] * c + v[0] * d), Math.sin(a) * r + s * (u[1] * c + v[1] * d), z + s * (u[2] * c + v[2] * d)]; };
       lay([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit([out[0] * 0.8, out[1] * 0.8, out[2] + 0.2]), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]));
     }
     for (let i = 0; i < fans; i++) {
-      const q = Math.sqrt((i + 0.5) / fans), a = i * 2.39996 + 1, r = 0.46 * q * edge(a), turn = a + (rnd() - 0.5) * 1.8, back = 0.3 + 0.35 * rnd(), high = Math.min(0.3, flat * (0.62 + 0.36 * rnd())), s = high * 0.52, z = top(q) * (0.85 + 0.6 * rnd()) - high * 0.6, side: V3 = [-Math.sin(turn), Math.cos(turn), 0], tone = 1.05 + 0.4 * rnd();
+      const q = Math.sqrt((i + 0.5) / fans), a = i * 2.39996 + 1, r = 0.46 * q * edge(a), turn = a + (rnd() - 0.5) * 1.8, back = 0.3 + 0.35 * rnd(), high = Math.min(0.3, flat * (0.62 + 0.36 * rnd())), s = high * 0.52, z = top(q) * (0.85 + 0.6 * rnd()) - high * 0.6, side: V3 = [-Math.sin(turn), Math.cos(turn), 0], tone = 0.95 + 0.35 * rnd();
       const at = (k: number, h: number): V3 => [Math.cos(a) * r + side[0] * k * s - Math.cos(turn) * h * back * high, Math.sin(a) * r + side[1] * k * s - Math.sin(turn) * h * back * high, z + h * high];
       const n = unit([Math.cos(turn), Math.sin(turn), 0.55]), lit = (k: number): V3 => [tint[0] * k, tint[1] * k, tint[2] * k];
       const first = this.m.bark.length; this.put([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)].map(([x, y, w]): V3 => [x, y, Math.max(0.02, (w / flat) * share)]), Array(4).fill(n), [lit(tone * 0.6), lit(tone * 0.6), lit(tone * 1.1), lit(tone * 1.1)], sprigUv(kinds[(i + 1) % kinds.length]), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first);
@@ -278,6 +278,8 @@ class Bed {
 
 /** Leaves in the sun as on the street photos: lighter and greyer than a plant's own green alone comes out under the game's light. */
 const SUNLIT: V3 = [1.36, 1.3, 1.65];
+/** The same for ground cover, seen from above in full light: greyer still, as measured on photos of seven beds. */
+const COVER: V3 = [1.72, 1.6, 1.8];
 /** Climbers and shrubs against a wall: deep, middle, light. */
 const WALL_GREENS = ['#5f8745', '#71964c', '#86a355'] as const;
 /** `k`: how many cards go: all near, few and large far off. */
@@ -344,7 +346,7 @@ TUFTS.forEach((id, i) => { for (const lo of [false, true]) {
 // The city's own beds and hedges (planting/plantingModels.ts, species.ts): 1 wide and 1 high, tinted by the species. The widest level stays ours.
 for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
   // The leaves of a flowering plant are always green: its colour is the flowers'.
-  const flowers = id === 'bloom' || id === 'spike', b = new Bed(flowers ? 1 : 0), far = lod === 'mid', sides = far ? 5 : 8, leaf = lin(id === 'spike' ? '#7f9a74' : '#7f9c5e').map((v, k) => v * SUNLIT[k]) as V3;
+  const flowers = id === 'bloom' || id === 'spike', b = new Bed(flowers ? 1 : 0), far = lod === 'mid', sides = far ? 5 : 8, leaf = lin(id === 'spike' ? '#7f9a74' : '#7f9c5e').map((v, k) => v * COVER[k]) as V3;
   // A piece is 1 m of a hedge, about 0.6 m deep and 0.85 m high, and stands a quarter into the next: its ends are hardly seen.
   if (id === 'hedge') b.hedge(0.5, 0.48, 0.98, [1, 0.6, 0.85], { ...(far ? { every: 0.09, size: 0.15, leaf: 0.45 } : { every: 0.016, size: 0.082 }), ends: 0.3, own: 0.5 });
   else if (id === 'tussock') b.tussock(far ? 5 : 11, far ? 8 : 40, far ? 0.02 : 0.008, far ? 2 : 3);
@@ -353,8 +355,8 @@ for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
     // How high the plant is for its width: species.ts and PLANT_SPEC have leaves at a third, flowers and shrubs at about half.
     const flat = id === 'leafy' ? 0.33 : id === 'bloom' || id === 'spike' ? 0.45 : 0.6;
     b.core([0, 0, 0.3 * top], [0.4, 0.4, 0.4 * top], id === 'spike' ? '#8ea67c' : '#86a95a', 0.6, sides, kinds[0]);
-    if (big) b.cover(kinds, far ? 22 : 92, far ? 0.18 : 0.1, flat, far ? 7 : 26, 0, SUNLIT);
-    else b.cover(kinds, far ? 14 : 40, far ? 0.2 : 0.135, flat * top, far ? 7 : 20, flowers ? 1 : 0, flowers ? leaf : SUNLIT, top);
+    if (big) b.cover(kinds, far ? 22 : 92, far ? 0.18 : 0.1, flat, far ? 7 : 26, 0, id === 'bush1' ? (COVER.map(v => v * 0.72) as V3) : COVER);
+    else b.cover(kinds, far ? 14 : 40, far ? 0.2 : 0.135, flat * top, far ? 7 : 20, flowers ? 1 : 0, flowers ? leaf : COVER, top);
     if (id === 'spike') b.spikes(far ? 16 : 46, far ? 0.036 : 0.02);
     if (id === 'bloom') b.heads(far ? 9 : 22, far ? 0.06 : 0.042, top);
   }
@@ -362,8 +364,8 @@ for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
 }
 // Plants in pots (freePlants/housePlants.ts, modelPlants.ts).
 for (const id of ['mound', 'flower'] as const) for (const lod of id === 'mound' ? (['near', 'mid'] as const) : (['near'] as const)) {
-  const flower = id === 'flower', b = new Bed(flower ? 1 : 0), far = lod === 'mid', leaf = lin('#7f9c5e').map((v, k) => v * SUNLIT[k]) as V3;
-  b.core([0, 0, 0.36], [0.36, 0.36, 0.42], GREEN.mid, 0.46, far ? 5 : 8, 'small').cover(['small', 'lobed'], far ? 14 : 44, far ? 0.27 : 0.17, 0.9, far ? 3 : 10, flower ? 1 : 0, flower ? leaf : SUNLIT);
+  const flower = id === 'flower', b = new Bed(flower ? 1 : 0), far = lod === 'mid', leaf = lin('#7f9c5e').map((v, k) => v * COVER[k]) as V3;
+  b.core([0, 0, 0.36], [0.36, 0.36, 0.42], GREEN.mid, 0.46, far ? 5 : 8, 'small').cover(['small', 'lobed'], far ? 14 : 44, far ? 0.27 : 0.17, 0.9, far ? 3 : 10, flower ? 1 : 0, flower ? leaf : COVER);
   if (flower) b.heads(26, 0.07, 1);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, 0);
 }
