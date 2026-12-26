@@ -208,11 +208,11 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
   const f = (i: number, a: number, z: number): HouseFrame => ({a: R[i][a], b: R[i][z]});
   const door = (t0: number, t1: number, hood = false): Door => ({t0, t1, hood});
   plain(b, f(1, 1, 2), {c: [1.32, 3.24, 4.99], top: 'dormer', pipe: 'right', g: {paint: [[2.2, 6]], doors: [door(0.78, 2.05, true)], windows: [{t: 3.25, w: 1.02, sill: 1.05, head: 3.2, arch: false}, {t: 4.95, w: 0.95, sill: 1.05, head: 3.2, arch: false}]}});
-  wide(b, f(2, 0, 1), {m: 2.1, win: 5.1, g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.72, t1: 3.8, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.7, blocks: true}], doors: [door(4.6, 5.75)]}});
-  plain(b, f(3, 1, 2), {c: [1.34, 3.3, 5.0], top: 'gable', pipe: 'right', g: {paint: [[0, 6]], piers: true, shops: [{t0: 2.75, t1: 5.4, y0: 1.0, y1: 2.85, col: 'concrete', fascia: 0.45}], doors: [door(0.55, 1.95)]}});
-  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.65, t1: 3.5, y0: 0.8, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.15, 5.6)]}});
-  wide(b, f(5, 1, 2), {m: 3.98, win: 1.26, peak: true, g: {paint: [[0, 2.65], [5.6, 5.95]], piers: true, shops: [{t0: 2.85, t1: 5.42, y0: 0.6, y1: 3.35, col: 'green', fascia: 0.3, blocks: true}], doors: [door(0.6, 1.95, true)]}});
-  plain(b, f(6, 0, 1), {c: [1.4, 3.12, 5.02], top: 'dormer', pipe: 'left', g: {paint: [[0, 5.98]], piers: true, shops: [{t0: 0.9, t1: 3.6, y0: 0.75, y1: 2.9, col: PAINT, fascia: 0.05}], doors: [door(4.4, 5.7, true)]}});
+  wide(b, f(2, 0, 1), {m: 2.1, win: 5.1, g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.5, t1: 4.7, y0: 0.7, y1: 2.72, col: PAINT, fascia: 0.7, blocks: true}], doors: [door(4.82, 5.65)]}});
+  plain(b, f(3, 1, 2), {c: [1.34, 3.3, 5.0], top: 'gable', pipe: 'right', g: {paint: [[0, 6]], piers: true, shops: [{t0: 1.3, t1: 5.4, y0: 1.0, y1: 2.85, col: 'concrete', fascia: 0.45}], doors: [door(0.3, 1.15)]}});
+  plain(b, f(4, 0, 1), {c: [1.28, 2.98, 4.92], top: 'gable', pipe: 'left', g: {paint: [[0, 6]], piers: true, shops: [{t0: 0.5, t1: 4.45, y0: 0.8, y1: 2.65, col: 'concrete', fascia: 0.65}], doors: [door(4.6, 5.45)]}});
+  wide(b, f(5, 1, 2), {m: 3.98, win: 1.26, peak: true, g: {paint: [[0, 2.65], [5.6, 5.95]], piers: true, shops: [{t0: 1.45, t1: 5.4, y0: 0.6, y1: 3.35, col: 'green', fascia: 0.3, blocks: true}], doors: [door(0.45, 1.3, true)]}});
+  plain(b, f(6, 0, 1), {c: [1.4, 3.12, 5.02], top: 'dormer', pipe: 'left', g: {paint: [[0, 5.98]], piers: true, shops: [{t0: 0.5, t1: 4.3, y0: 0.75, y1: 2.9, col: PAINT, fascia: 0.05}], doors: [door(4.45, 5.25, true)]}});
   for (const [i, a, z] of [[1, 1, 2], [2, 0, 1], [3, 1, 2], [4, 0, 1], [5, 1, 2], [6, 0, 1]] as const) {
     const q = R[i][a], r = R[i][z], l = Math.hypot(r[0] - q[0], r[1] - q[1]), n: P2 = [-(r[1] - q[1]) / l * 13.3, (r[0] - q[0]) / l * 13.3];
     blockBody(b, [q, r, [r[0] - n[0], r[1] - n[1]], [q[0] - n[0], q[1] - n[1]]], [0], slope, K.wall, 'copper');
@@ -224,7 +224,7 @@ export function buildClercq95Row(_w: number, _d: number, b: BuildingTools) {
     for (const t of [1.27, 3.45]) windows(p, holes, t);
     front(p, W, holes, null, []);
     brickEaves(p, K, 0, W, E); mansard(p, K, ROOF, [[0, W - 0.3]]);
-    ground(p, W, {piers: true, shops: [{t0: 2.05, t1: 4.02, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], doors: [door(0.42, 1.25)]});
+    ground(p, W, {piers: true, shops: [{t0: 1.65, t1: 4.02, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], doors: [door(0.15, 1.0)]});
     chamfer(b, {a: q1, b: q2}, {horns: true, leaf: PAINT, paint: PAINT});
     const s = new Pen(b, {a: q2, b: q3}), L = length(s.f);
     sideFront(s, 0, L, [4.62, 6.78, 9.4, 11.1], {street: side, piers: true, shops: [{t0: 1.15, t1: 3.85, y0: 0.6, y1: 3.3, col: PAINT, fascia: 0.3, blocks: true}], windows: [6.78, 9.4, 11.1].map(t => ({t, w: 1.06, sill: 1.0, head: 3.25}))}, 7.4);

@@ -160,7 +160,7 @@ export function buildClercq111Row(_w: number, _d: number, b: BuildingTools) {
   }
   const w = (i: number) => length(f(i));
   curved(b, f(2), {c: [1.4, 3.1, 4.8], roof: 'bronze', porch: {at: 'right', t: w(2), w: 1.25}, g: {shops: [{t0: 0.8, t1: 5.15, y0: 0.55, y1: 3.05, col: PAINT, fascia: 0.5}]}});
-  paired(b, f(3), {win: 1.93, l: 4.05, r: 5.2, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(3) - 0.08, g: {paint: [[1.3, 5.95]], shops: [{t0: 2.6, t1: 5.75, y0: 0.6, y1: 2.65, col: PAINT, fascia: 0.7}], doors: [{t0: 1.5, t1: 2.3, leaf: PAINT, flat: true}]}});
+  paired(b, f(3), {win: 1.93, l: 4.05, r: 5.2, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(3) - 0.08, g: {paint: [[1.3, 5.95]], shops: [{t0: 1.3, t1: 5.75, y0: 0.6, y1: 2.65, col: PAINT, fascia: 0.7}]}});
   curved(b, f(4), {c: [1.35, 3.1, 4.7], roof: 'slate', porch: {at: 'right', t: w(4), w: 1.25}, loft: 1.4, g: {shops: [{t0: 0.8, t1: 5.1, y0: 0.7, y1: 3.1, col: GREY, fascia: 0.45}]}});
   paired(b, f(5), {win: 1.92, l: 4.05, r: 5.25, porch: {at: 'left', t: 0, w: 1.25}, pipe: w(5) - 0.08, g: {shops: [{t0: 1.35, t1: 6.05, y0: 0.6, y1: 3.0, col: PAINT, fascia: 0.45}]}});
   curved(b, f(6), {c: [1.29, 3.02, 4.62], roof: 'slate', porch: {at: 'middle', t: 5.68, w: 0.9}, loft: 1.2, pipe: 0.1, g: {shops: [{t0: 0.72, t1: 4.72, y0: 0.6, y1: 3.05, col: PAINT, fascia: 0.45}]}});
