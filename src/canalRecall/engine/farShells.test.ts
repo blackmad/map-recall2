@@ -1,5 +1,6 @@
 // The far tier (lane R2-B, #229): the cell plan, the budget, the flag, and the per-tile hand-over to coarse shells.
 // Run: node --import tsx --test src/canalRecall/engine/farShells.test.ts
+import { InterleavedBuffer, InterleavedBufferAttribute } from 'three';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cellDistanceM, farCellOrigin, farPartHidden, farShellBudget, farShellsEnabled, FarShells, nearTileCells, planFarCells, tileBounds, type FarCellData, type FarShellHost } from './farShells.js';
@@ -47,7 +48,7 @@ test('farCellOrigin is the shell origin of the key', () => {
 class Attr { needsUpdate = false; constructor(public array: any, public itemSize: number) {} get count() { return this.array.length / this.itemSize; } }
 class Geometry { attrs = new Map<string, Attr>(); index: Attr | null = null; disposed = false; boundingSphere: unknown = null; get attributes() { return Object.fromEntries(this.attrs); } setAttribute(n: string, a: Attr) { this.attrs.set(n, a); } getAttribute(n: string) { return this.attrs.get(n)!; } setIndex(a: Attr | null) { this.index = a; } deleteAttribute(n: string) { this.attrs.delete(n); } computeBoundingSphere() {} dispose() { this.disposed = true; } }
 class Mesh { name = ''; visible = true; parent: any = null; castShadow = true; receiveShadow = true; userData: any = {}; position = { set: (..._: number[]) => {}, copy: (_: unknown) => {} }; scale = { set: (..._: number[]) => {}, copy: (_: unknown) => {} }; constructor(public geometry: Geometry, public material: any) {} }
-const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, Mesh };
+const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, InterleavedBuffer, InterleavedBufferAttribute, Mesh };
 
 function harness(drawn: Set<string>) {
   const added: Mesh[] = [];

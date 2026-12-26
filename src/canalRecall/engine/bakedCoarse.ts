@@ -23,6 +23,7 @@
  *   a lifted detail chunk stripes through the complementary dissolve, swap-zfight at s1-hoftuin). A cell installed
  *   without its CPU copy is fetched again when it comes within that radius.
  */
+import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { drapeRange } from '../ownGround/placement.js';
 import type { HeightFn } from '../ownGround/surface.js';
 import { LeavingFades, popFadeFlag } from './popFade.js';
@@ -244,8 +245,6 @@ export interface BakedCoarseHost {
   detach(entry: BakedEntry): void;
   /** Whether the far tier holds this cell's prisms, drawn (a released cell shows them; lane R4-I). Absent: never released. */
   farReady?(key: string): boolean;
-  /** Whether meshes need the `swapSlot` byte (the complementary dissolve is on). */
-  swapSlots(): boolean;
   /** `exact`: Float32 metres at the SHEL's own unit (a cell within the lift radius), else Int16 decimetres. */
   fetchShell(key: string, signal: AbortSignal, exact?: boolean, compact?: boolean): Promise<BakedCellData | BakedRecordCellData>;
   /**
@@ -573,24 +572,24 @@ export class BakedCoarse {
     g.setAttribute('position', keepPositions ? position : release(position));
     if (record) {
       // F1: wall metres (x wallUnit in the shader), the record index and the wall kind; no uv/layer/tint/accent/thin.
-      g.setAttribute('wall', release(new THREE.BufferAttribute(record.walls, 3, false)));
-      g.setAttribute('rec', release(new THREE.BufferAttribute(record.recs, 1, false)));
-      g.setAttribute('wallKind', release(new THREE.BufferAttribute(record.wallKinds, 1, false)));
+      g.setAttribute('wall', alignedAttribute(THREE, record.walls, 3, false, true));
+      g.setAttribute('rec', alignedAttribute(THREE, record.recs, 1, false, true));
+      g.setAttribute('wallKind', alignedAttribute(THREE, record.wallKinds, 1, false, true));
     } else {
       const d = data as BakedCellData;
       // A kept cell keeps its uv with its positions (lane F): the draped feet's v follows them (8 bytes a vertex).
       const uv = new THREE.BufferAttribute(d.uvs, 2);
       g.setAttribute('uv', keepPositions ? uv : release(uv));
-      g.setAttribute('layer', release(new THREE.BufferAttribute(d.layers, 1, false)));
+      g.setAttribute('layer', alignedAttribute(THREE, d.layers, 1, false, true));
       g.setAttribute('tint', release(new THREE.BufferAttribute(d.tints, 4, true)));
       // RGB under the R4-I layout: the vec4 attribute's w defaults to 1.0, which is every SHEL accent's alpha (255).
-      g.setAttribute('accent', release(new THREE.BufferAttribute(d.accents, d.accentSize ?? 4, true)));
+      g.setAttribute('accent', alignedAttribute(THREE, d.accents, d.accentSize ?? 4, true, true));
       // The runtime coarse chunk's `thin` (look/thinFade.ts): without it the eaves and cornice strips the chunk fades out
       // under a pixel stayed solid on the baked shell, which differed from the detail chunk there (swap-zfight).
-      if (d.thin && d.thin.length === n * 2) g.setAttribute('thin', release(new THREE.BufferAttribute(d.thin, 2, false)));
+      if (d.thin && d.thin.length === n * 2) g.setAttribute('thin', alignedAttribute(THREE, d.thin, 2, false, true));
     }
     g.setAttribute('hidden', new THREE.BufferAttribute(new Uint8Array(n), 1, false));
-    if (this.host.swapSlots()) g.setAttribute('swapSlot', new THREE.BufferAttribute(new Uint8Array(n), 1, false));
+    // `swapSlot` is added when a swap first marks a building here (threeBuildingsBrowser.ts `paintSwap`); absent reads as 0.
     // `?cellSkip`: the index stays on the CPU, permuted as buildings hide and show (HiddenRunSkip).
     const runs = this.cellSkip && data.runs?.length ? new HiddenRunSkip(data.indices, data.runs, data.ranges.length) : null;
     const index = new THREE.BufferAttribute(data.indices, 1);
@@ -613,9 +612,9 @@ export class BakedCoarse {
     // A record cell counts its wall/rec/wallKind bytes under uv/layer/tint (the R4-I table's columns).
     const attrs: BakedAttrBytes = record
       ? { vertices: n, position: positions.byteLength, uv: record.walls.byteLength, layer: record.recs.byteLength, tint: record.wallKinds.byteLength, accent: 0, thin: 0,
-        hidden: n, swapSlot: g.getAttribute('swapSlot') ? n : 0, index: data.indices.byteLength, float32: positions instanceof Float32Array, index32: data.indices instanceof Uint32Array }
+        hidden: n, swapSlot: 0, index: data.indices.byteLength, float32: positions instanceof Float32Array, index32: data.indices instanceof Uint32Array }
       : { vertices: n, position: positions.byteLength, uv: (data as BakedCellData).uvs.byteLength, layer: (data as BakedCellData).layers.byteLength, tint: (data as BakedCellData).tints.byteLength, accent: (data as BakedCellData).accents.byteLength,
-      thin: g.getAttribute('thin') ? (data as BakedCellData).thin!.byteLength : 0, hidden: n, swapSlot: g.getAttribute('swapSlot') ? n : 0, index: data.indices.byteLength, float32: positions instanceof Float32Array, index32: data.indices instanceof Uint32Array };
+      thin: g.getAttribute('thin') ? (data as BakedCellData).thin!.byteLength : 0, hidden: n, swapSlot: 0, index: data.indices.byteLength, float32: positions instanceof Float32Array, index32: data.indices instanceof Uint32Array };
     const r: Resident = { key: data.key, mesh, ranges, ...(own ? { own } : {}), triangles: data.triangles, gzBytes: data.gzBytes, drawn: !clone, attrs,
       bytes: attrs.position + attrs.uv + attrs.layer + attrs.tint + attrs.accent + attrs.thin + attrs.hidden + attrs.swapSlot + attrs.index,
       // A cell widened from the decimetre grid is drawn and lifted now, and fetched again exact (reliftNear).

@@ -12,6 +12,7 @@
  * thread only wraps transferred buffers. Cells arrive nearest first, at most FAR_SHELL_INFLIGHT at a time, and
  * dissolve in over FAR_SHELL_FADE_MS; the resident set is capped by cell count and triangles (farShellBudget).
  */
+import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { CELL_GRID, cellBounds, parseCellKey } from '../world/cellGrid.js';
 export { farPartHidden, nearTileCells, tileBounds } from './farHandover.js';
 import { shellOrigin } from '../world/shellMesh.js';
@@ -188,8 +189,9 @@ export class FarShells {
     if (!scene || !material || !data.indices.length) { this.knownTriangles.set(data.key, 0); return; }
     const [ox, oy] = this.host.origin(data.key), n = data.layers.length;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(data.positions, 3, false));
-    g.setAttribute('layer', new THREE.BufferAttribute(data.layers, 1, false));
+    // On 4-byte steps, or Safari keeps a padded copy beside them (rendererShared/alignedAttribute.ts).
+    g.setAttribute('position', alignedAttribute(THREE, data.positions, 3));
+    g.setAttribute('layer', alignedAttribute(THREE, data.layers, 1));
     g.setAttribute('tint', new THREE.BufferAttribute(data.tints, 4, true));
     // The chunk shader's other inputs: white accents, UV 0 (far cells sample each layer's mean: depth fade), drawn.
     // Constant per vertex: one shared pair for every far mesh (uploaded once, grown for a bigger cell).

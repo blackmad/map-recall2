@@ -61,6 +61,7 @@ import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
 import { levelRing } from './rowLevels.js';
 import { modelBaseOf, modelRise } from './modelBases.js';
 import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
+import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
 import { cellTileGrid, type CellTile } from './cellTiles.js';
 import { inTouchRing, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM } from '../engine/worldStreamer.js';
@@ -1722,8 +1723,9 @@ export class OwnGround {
       g.setAttribute('position', new THREE.InterleavedBufferAttribute(shared, 3, 0));
       // A track's bed keeps its own uv (compactMesh UV_LAYERS: sleepers across, rails along the track).
       g.setAttribute('uv', p.uvs ? new THREE.BufferAttribute(p.uvs, 2) : new THREE.InterleavedBufferAttribute(shared, 2, 0));
-      g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3, true));
-      if (p.colors) g.setAttribute('color', new THREE.BufferAttribute(p.colors, 3, true));
+      // On 4-byte steps, or Safari keeps a padded copy beside them (rendererShared/alignedAttribute.ts).
+      g.setAttribute('normal', alignedAttribute(THREE, p.normals, 3, true));
+      if (p.colors) g.setAttribute('color', alignedAttribute(THREE, p.colors, 3, true));
       if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
       g.setIndex(new THREE.BufferAttribute(p.indices, 1));
       const sphere = boundingSphereOf(p.positions);
