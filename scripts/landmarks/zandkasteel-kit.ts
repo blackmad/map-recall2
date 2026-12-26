@@ -1,5 +1,5 @@
 import type {BuildingTools} from './cultural-builders';
-import {opening, outline, rect, solidBox, type Col, type Front, type Hole, type P2} from './masonry-front-kit';
+import {opening, outline, rect, solidBox, strokeLetters, type Col, type Front, type Hole, type P2} from './masonry-front-kit';
 import {hallKit} from './plain-hall-kit';
 
 /**
@@ -27,10 +27,20 @@ export interface TowerSpec {
   /** A glazed arch at the foot of the nose, or of the left or right wing. */
   arches?: ('nose' | 'left' | 'right')[];
   chimney?: boolean;
+  /** Sides with tall windows over doors at street level. */
+  street?: ('left' | 'right')[];
+  /** The left side stands on the square: arched doors under arched windows (panoramas of 31 January 2020). */
+  square?: boolean;
+  /** Red glazed entrance in the outer flank of the left wing. */
+  entrance?: boolean;
+  /** Letters over the arch of the left wing. */
+  name?: string;
 }
 /** Middle of the tall chimney, at the outer corner of the left wing. */
 const STACK: P2 = [20.1, 18.6];
-export interface Solid {ring: P2[]; top: number}
+/** An opening with its own frame colour, and a door instead of glass if `shut`. */
+interface Opening extends Hole {frame?: Col; shut?: boolean; lights?: number; bars?: number[]}
+export interface Solid {ring: P2[]; top: number; /** Underside, for a bridge. */ foot?: number}
 
 const inside = ([x, y]: P2, r: P2[]) => { let hit = false; r.forEach(([a, b], i) => { const [c, d] = r[(i + 1) % r.length]; if (b > y !== d > y && x < a + (c - a) * (y - b) / (d - b)) hit = !hit; }); return hit; };
 const ccw = (r: P2[]) => r.reduce((s, [x, y], i) => { const [p, q] = r[(i + 1) % r.length]; return s + x * q - p * y; }, 0) > 0 ? r : [...r].reverse();
@@ -50,13 +60,14 @@ export function zandkasteelKit(tools: BuildingTools, anchorRD: readonly number[]
   type V3 = [number, number, number];
 
   /** Is the wall from p to q free of the other volumes round this opening, and a metre out from it? */
-  const free = (p: P2, q: P2, h: Hole) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), x = (q[0] - p[0]) / l, z = (q[1] - p[1]) / l; return [-1, 0, 1].every(s => [0.06, 0.5, 1].every(o => { const t = h.t + s * (h.w / 2 + 0.3), at: P2 = [p[0] + x * t + z * o, p[1] + z * t - x * o]; return !solids.some(v => h.y0 < v.top + 0.3 && inside(at, v.ring)); })); };
-  const window = (f: Front, h: Hole) => {
+  const free = (p: P2, q: P2, h: Hole) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), x = (q[0] - p[0]) / l, z = (q[1] - p[1]) / l; return [-1, 0, 1].every(s => [0.06, 0.5, 1].every(o => { const t = h.t + s * (h.w / 2 + 0.3), at: P2 = [p[0] + x * t + z * o, p[1] + z * t - x * o]; return !solids.some(v => h.y0 < v.top + 0.3 && h.y1 > (v.foot ?? 0) && inside(at, v.ring)); })); };
+  const window = (f: Front, h: Opening) => {
+    if (h.frame) { pane(f, h, {frame: h.frame, glass: h.shut ? h.frame : C.glass, depth: 0.16, lights: h.lights ?? 2, transoms: h.bars ?? [], bar: 0.08}); return; }
     if (!plainOne(h)) pane(f, h, {frame: C.frame, glass: C.glass, depth: 0.16, lights: h.w > 1.4 ? 2 : 1, transoms: h.y1 - h.y0 > 1.8 ? [h.y1 - 0.65] : [], bar: 0.09});
     else simple(f, h, C.frame);
   };
   /** Wall from p to q up to `top` with the openings in it, and light lintels over the groups of windows. */
-  const front = (p: P2, q: P2, y0: number, top: number, holes: Hole[], lintels = true) => {
+  const front = (p: P2, q: P2, y0: number, top: number, holes: Opening[], lintels = true) => {
     const f = wall(p, q), ok = holes.filter(h => free(p, q, h)); f.face(rect(0, f.len, y0, top), ok.map(h => outline(h)), 0, C.brick); ok.filter(h => !plainOne(h)).forEach(h => f.rim(outline(h), -0.18, 0, C.brick, true)); ok.forEach(h => window(f, h));
     const rows = new Map<string, Hole[]>(); ok.filter(h => !h.rise).forEach(h => { const id = h.y1.toFixed(2), r = rows.get(id) ?? []; r.push(h); rows.set(id, r); });
     if (lintels) for (const r of rows.values()) { let g: Hole[] = []; const put = () => { if (g.length) ledge(f, Math.max(0.02, g[0].t - g[0].w / 2 - 0.22), Math.min(f.len - 0.02, g[g.length - 1].t + g[g.length - 1].w / 2 + 0.22), g[0].y1 + 0.03, g[0].y1 + 0.38, 0.07, C.band); g = []; }; r.sort((a, b) => a.t - b.t).forEach(h => { const last = g[g.length - 1]; if (last && h.t - h.w / 2 - last.t - last.w / 2 > 1) put(); g.push(h); }); put(); }
@@ -85,27 +96,28 @@ export function zandkasteelKit(tools: BuildingTools, anchorRD: readonly number[]
     const a = w(A), b = w(B), arch = s.arches?.includes('nose'), noseLow = arch ? 5.4 : low, N = 9.6, m = N / 2, nose = storeys(noseLow).map(n => { const half = n < 2 ? 0.8 : n < 5 ? 1.1 : 1.6; return opening(m - half, m + half, sill(n, n > 4 ? 2.4 : 1.9), R - 1.8 - n * STOREY); });
     const entry: Hole = {t: m, w: 5.4, y0: 0.12, y1: 4.1, rise: 0.9, seg: 4}, f = front(a, b, 0, R, arch ? [...nose, entry] : nose);
     if (arch) f.surround(entry, C.band, 0.4, 0.1);
-    solidBox(f, m - 2.7, m + 2.7, R - 1.42, R + 0.1, -0.1, 0.05, C.louvre); for (let y = R - 1.3; y < R; y += 0.26) solidBox(f, m - 2.6, m + 2.6, y, y + 0.09, 0.02, 0.12, C.louvre);
+    solidBox(f, m - 2.7, m + 2.7, R - 1.42, R + 0.1, -0.1, 0.05, C.louvre); for (let y = R - 1.3; y < R; y += 0.36) solidBox(f, m - 2.6, m + 2.6, y, y + 0.12, 0.02, 0.12, C.louvre);
     for (const [t0, t1] of [[0, 1.15], [N - 1.15, N]]) { solidBox(f, t0, t1, R - 0.02, R + 1.5, -1.1, 0.03, C.brick); solidBox(f, t0 - 0.06, t1 + 0.06, R + 1.5, R + 1.72, -1.16, 0.09, C.band); }
     for (const sgn of [-1, 1]) f.prism([[m + sgn * 2.7, R - 1.5], [m + sgn * 3.6, R - 0.4], [m + sgn * 3.6, R + 0.1], [m + sgn * 2.7, R + 0.1]], -0.05, 0.07, C.band);
 
     // ---- The two sides, drawn from the wing to the nose on the left and the other way on the right
     const SIDE = [[0.45, 1.25], [2.4, 3.3], [3.9, 4.9], [5.6, 6.4], [12.7, 13.5], [14, 14.9], [15.7, 16.5]], TOP3 = [[7.6, 8.4], [9, 10.1], [10.6, 11.4]], L = 20.05;
     const crest: P2[] = [[0, R + 2.6], [4.7, R + 1], [7.5, R + 1], [14.7, R + 4.8], [L, R + 1.2]];
-    const flip = (h: Hole): Hole => ({...h, t: L - h.t});
+    const flip = (h: Opening): Opening => ({...h, t: L - h.t});
     for (const left of [true, false]) {
-      const from = (left ? s.left : s.right) ?? low, c = w([10.2, left ? 10.2 : -10.2]), n = left ? a : b, [p, q] = left ? [c, n] : [n, c], turned = (h: Hole) => left ? h : flip(h);
-      const all = [...holes(SIDE, from), ...TOP3.map(([t0, t1]) => opening(t0, t1, R - 3.7, R - 1.8))].map(turned); front(p, q, 0, R, all);
+      const from = (left ? s.left : s.right) ?? low, c = w([10.2, left ? 10.2 : -10.2]), n = left ? a : b, shop = s.street?.includes(left ? 'left' : 'right'), square = left && s.square, [p, q] = left ? [c, n] : [n, c], turned = (h: Opening) => left ? h : flip(h);
+      const base: Opening[] = shop ? [opening(2.5, 5, 5, 7.8), opening(12.9, 15.5, 5, 7.8), {...opening(13.2, 15.2, 0.12, 2.8), frame: C.gate, shut: true}, {...opening(2.5, 5, 0.9, 3.2), frame: C.gate, bars: [2.4]}, {...opening(16.6, 18, 0.12, 2.8), frame: C.gate, shut: true}] : square ? [{t: 1.8, w: 1, y0: 0.12, y1: 3}, {t: 4.6, w: 3.2, y0: 0.12, y1: 3.6, rise: 0.8, seg: 4}, opening(3.3, 5.9, 5, 7.7), {t: 14.3, w: 2.8, y0: 0.12, y1: 3.6, rise: 0.7, seg: 4}, opening(13, 15.6, 5, 7.7)] : [], all = [...base, ...holes(SIDE, shop || square ? 9 : from), ...TOP3.map(([t0, t1]) => opening(t0, t1, R - 3.7, R - 1.8))].map(turned); front(p, q, 0, R, all);
       const eye = turned(opening(13, 13.8, R + 0.5, R + 1.8)); parapet(p, q, R, left ? crest : crest.map(([t, y]): P2 => [L - t, y]).reverse(), []); const g = wall(p, q); solidBox(g, eye.t - 0.4, eye.t + 0.4, eye.y0, eye.y1, -0.02, 0.05, C.frame); g.patch(eye.t - 0.3, eye.t + 0.3, eye.y0 + 0.1, eye.y1 - 0.1, 0.1, C.glass);
       // the stacked bay window under its slanting cap
       const top = R - 4.1, foot = Math.max(from + 0.02, sill(Math.max(0, storeys(from + 2).length - 1), 1.9) - 0.7); if (top - foot > 2) { const pt = (t: number, o: number): P2 => { const [x, z] = g.at(left ? t : L - t, o), [ox, oz] = k.at(0, 0); return [x - ox, oz - z]; }, r: P2[] = [pt(7.9, -0.02), pt(8.6, 1.35), pt(11.2, 1.35), pt(11.9, -0.02)], e = left ? r : [...r].reverse(); for (let i = 0; i < 3; i++) front(e[i], e[i + 1], foot, top, i === 1 ? storeys(from).filter(n2 => n2 > 0 && sill(n2, 1.9) > foot + 0.2).map(n2 => opening(0.7, 1.9, sill(n2, 1.9), R - 1.8 - n2 * STOREY - 0.2)) : [], false); const cap = (x: number, z: number) => { const i = r.findIndex(v => Math.hypot(v[0] - x, v[1] - z) < 1e-6); return (i === 0 || i === 3 ? R - 3.65 : top) + 0.07; }; sheet(r, cap, C.band, [0, 1, 2]); tri([[...e[0], top], [...e[1], top], [...e[0], R - 3.65]], C.brick); tri([[...e[2], top], [...e[3], top], [...e[3], R - 3.65]], C.brick); sheet(r, () => foot, C.band, [0, 1, 2], 0.3); }
       // wing: inner flank, end, outer flank, and the back up to the middle
-      const at = ([u, v]: P2) => w([u, left ? v : -v]), [d, e2, f2, g2, h] = [[12.3, 16.9], [20.6, 16.9], [22.4, 8.4], [24.7, 7], [25.5, 0]].map(v => at(v as P2)), run = (x: P2, y: P2, hs: number[][], rise: P2, extra: Hole[] = [], eyes: Hole[] = []) => { const [i, j] = left ? [y, x] : [x, y], len = Math.hypot(i[0] - j[0], i[1] - j[1]), turn2 = (o: Hole) => left ? {...o, t: len - o.t} : o; const fr = front(i, j, 0, R, [...holes(hs, from), ...extra].map(turn2)); parapet(i, j, R, [[0, R + rise[left ? 1 : 0]], [len, R + rise[left ? 0 : 1]]], eyes.map(turn2)); return fr; };
+      const at = ([u, v]: P2) => w([u, left ? v : -v]), [d, e2, f2, g2, h] = [[12.3, 16.9], [20.6, 16.9], [22.4, 8.4], [24.7, 7], [25.5, 0]].map(v => at(v as P2)), run = (x: P2, y: P2, hs: number[][], rise: P2, extra: Opening[] = [], eyes: Hole[] = []) => { const [i, j] = left ? [y, x] : [x, y], len = Math.hypot(i[0] - j[0], i[1] - j[1]), turn2 = (o: Opening) => left ? {...o, t: len - o.t} : o; const fr = front(i, j, 0, R, [...holes(hs, extra.length > 1 ? 9 : extra.length ? 6 : from), ...extra].map(turn2)); parapet(i, j, R, [[0, R + rise[left ? 1 : 0]], [len, R + rise[left ? 0 : 1]]], eyes.map(turn2)); return fr; };
       const smoke = s.chimney && left; run(c, d, [[1.1, 1.9], [2.6, 3.4], [4.1, 4.9]], smoke ? [2.6, 5] : [2.6, 3.9]);
-      const gate = s.arches?.includes(left ? 'left' : 'right'), door: Hole = {t: 4.15, w: 4.4, y0: 0.12, y1: 3.4, rise: 0.8, seg: 4}, end = run(d, e2, s.roof > 20 ? [[1.2, 2], [2.7, 3.5], [5, 5.8], [6.5, 7.3]] : [[2.4, 3.3], [4.6, 5.5]], smoke ? [5, 8.6] : [3.9, 3.9], gate ? [door] : [], smoke ? [opening(2, 2.9, R + 1.2, R + 3), opening(4.2, 5.2, R + 1.6, R + 4)] : []); if (gate) end.surround({...door, t: 4.15}, C.band, 0.35, 0.1);
-      run(e2, f2, [[1.4, 2.2], [3, 3.8], [5.2, 6], [6.6, 7.4]], smoke ? [5, 1.2] : [3.9, 1.2]); run(f2, g2, [], [1.2, 1.2]); run(g2, h, [[1.2, 2], [2.8, 3.6], [4.6, 5.4]], [1.2, 1.2]);
+      const gate = s.arches?.includes(left ? 'left' : 'right'), door: Hole = {t: 4.15, w: 4.4, y0: 0.12, y1: 3.4, rise: 0.8, seg: 4}, end = run(d, e2, s.roof > 20 ? [[1.2, 2], [2.7, 3.5], [5, 5.8], [6.5, 7.3]] : [[2.4, 3.3], [4.6, 5.5]], smoke ? [5, 8.6] : [3.9, 3.9], gate ? [door, opening(2.8, 5.5, 5.6, 8.3)] : [], smoke ? [opening(2, 2.9, R + 1.2, R + 3), opening(4.2, 5.2, R + 1.6, R + 4)] : []); if (gate) end.surround({...door, t: 4.15}, C.band, 0.35, 0.1); if (left && s.name) strokeLetters(end, s.name, 4.15, 4.35, 0.1, 0.42, C.band, 7.8, 0.1, 0.14);
+      if (!smoke) { solidBox(end, 3.65, 4.65, R + 0.7, R + 2.5, -0.02, 0.05, C.frame); end.patch(3.76, 4.54, R + 0.81, R + 2.39, 0.1, C.glass); }
+      run(e2, f2, [[1.4, 2.2], [3, 3.8], [5.2, 6], [6.6, 7.4]], smoke ? [5, 1.2] : [3.9, 1.2], left && s.entrance ? [{...opening(2, 6.8, 0.12, 5), frame: C.gate, lights: 4, bars: [2.5, 3.8]}] : []); run(f2, g2, [], [1.2, 1.2]); run(g2, h, [[1.2, 2], [2.8, 3.6], [4.6, 5.4]], [1.2, 1.2]);
       // the feet of nose and wing lean out
-      const skirt = Math.min(R - 6, Math.max(low + 5, 10.5)); if (left) batter(c, a, b, 3.1, 1.9, skirt, 1.7); else batter(a, b, c, 1.9, 3.1, skirt, 1.7);
+      const skirt = Math.min(R - 6, Math.max(low + 5, 10.5)); const heel = shop ? 1.8 : 3.1; if (left) batter(c, a, b, heel, 1.9, skirt, 1.7); else batter(a, b, c, 1.9, heel, skirt, 1.7);
       if (left) batter(e2, d, c, 1.1, 1, 7.5 + low / 2, 0.8); else batter(c, d, e2, 1, 1.1, 7.5 + low / 2, 0.8);
     }
 
@@ -140,12 +152,14 @@ export function zandkasteelKit(tools: BuildingTools, anchorRD: readonly number[]
       const hs = y0 - from > 1.9 ? Array.from({length: n}, (_, j) => opening((f.len - n * 2.6) / 2 + j * 2.6 + 0.3, (f.len - n * 2.6) / 2 + j * 2.6 + 2.3, from + 0.75, y0 - 0.55)).filter(h => free(p, q, h)) : []; const under = (x: P2, z: P2) => { const l = Math.hypot(x[0] - z[0], x[1] - z[1]); return y0 - 0.1 + (y1 - y0 + 0.1) * 0.5 / (l + 0.5) - 0.27; }; cut(f, [[0, 0], [f.len, 0], [f.len, under(q, b)], [0, under(p, a)]], hs, C.brick, 0.18); hs.forEach(h => pane(f, h, {frame: C.frame, glass: C.glass, depth: 0.16, lights: 2, bar: 0.09}));
       const o = 0.5, d = (x: P2, z: P2): P2 => { const l = Math.hypot(x[0] - z[0], x[1] - z[1]); return [x[0] + (x[0] - z[0]) / l * o, x[1] + (x[1] - z[1]) / l * o]; }, P0 = d(p, a), Q0 = d(q, b), e = y0 - 0.1; const h = (x: number, z: number) => [P0, Q0].some(v => Math.hypot(v[0] - x, v[1] - z) < 1e-6) ? e : y1;
       sheet([P0, Q0, b], h, C.copper, undefined, 0.28); sheet([P0, b, a], h, C.copper, undefined, 0.28); }
-    const [f0, f1] = [pairs[0], pairs[pairs.length - 1]]; for (const [p, q] of [[f0[1], f0[0]], [f1[0], f1[1]]]) { const g = wall(p, q), up = p === f0[1]; g.wall([[0, 0], [g.len, 0], [g.len, up ? y0 - 0.37 + (y1 - y0 + 0.1) * 0.5 / (g.len + 0.5) : y1 - 0.31], [0, up ? y1 - 0.31 : y0 - 0.37 + (y1 - y0 + 0.1) * 0.5 / (g.len + 0.5)]], [], C.brick); }
+    const [f0, f1] = [pairs[0], pairs[pairs.length - 1]]; for (const [p, q] of [[f0[1], f0[0]], [f1[0], f1[1]]]) { const g = wall(p, q), up = p === f0[1], small = from >= 2 && g.len > 6 ? [up ? 0.35 : 0.65].map(k => opening(g.len * k - 0.85, g.len * k + 0.85, from + 1.1, from + 2.3)).filter(h => free(p, q, h)) : from < 2 && g.len > 7 ? [0.35, 0.6].map(k => opening(g.len * k - 0.5, g.len * k + 0.5, 3, 4.3)).filter(h => free(p, q, h)) : []; small.forEach(h => pane(g, h, {frame: from < 2 ? C.gate : C.frame, glass: C.glass, depth: 0.16, lights: 1, bar: 0.08})); g.wall([[0, 0], [g.len, 0], [g.len, up ? y0 - 0.37 + (y1 - y0 + 0.1) * 0.5 / (g.len + 0.5) : y1 - 0.31], [0, up ? y1 - 0.31 : y0 - 0.37 + (y1 - y0 + 0.1) * 0.5 / (g.len + 0.5)]], small, C.brick); }
   };
-  /** The brick deck the gardens lie on, with red-brown louvres in its longer walls; edges in `bare` have no louvres and those in `skip` stand against a building. */
-  const deck = (ring: P2[], skip: number[] = [], bare: number[] = []) => {
-    ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; if (skip.includes(i)) { plain(p, q, 0, DECK, C.brick); return; } const f = wall(p, q), n = bare.includes(i) ? 0 : Math.floor(f.len / 6.5); cut(f, rect(0, f.len, 0, DECK), [], C.foot);
-      for (let j = 0; j < n; j++) { const t = (j + 0.5) * f.len / n; f.box(t - 1.5, t + 1.5, 3.7, 5, 0, 0.06, C.gate); for (const y of [4.05, 4.6]) f.box(t - 1.5, t + 1.5, y - 0.06, y + 0.06, 0, 0.13, C.gate); }
+  /** The brick deck the gardens lie on, with red-brown louvres in its longer walls; edges in `bare` have no louvres, those in `skip` stand against a building and `fronts` have doors, one blue door or a car park's portal at street level. */
+  const deck = (ring: P2[], skip: number[] = [], bare: number[] = [], fronts: Record<number, 'doors' | 'portal' | 'door'> = {}) => {
+    ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], kind = fronts[i]; if (skip.includes(i)) { plain(p, q, 0, DECK, C.brick); return; } const f = wall(p, q), n = kind || bare.includes(i) ? 0 : Math.floor(f.len / 6.5);
+      const m = Math.max(1, Math.floor(f.len / (kind === 'portal' ? 5.6 : 2.8))), w = f.len / m, holes: Opening[] = !kind ? [] : kind === 'door' ? [{...opening(f.len / 2 - 0.9, f.len / 2 + 0.9, 0.12, 2.7), frame: C.frame, shut: true}] : Array.from({length: m}, (_, j) => { const t = (j + 0.5) * w; return kind === 'portal' ? {...opening(t - w / 2 + 0.45, t + w / 2 - 0.45, 0.12, 4.4), frame: C.gate, lights: 3, bars: [2.6]} : j % 3 === 1 ? {...opening(t - 0.95, t + 0.95, 0.12, 3.1), frame: C.gate, shut: true, bars: [2.3]} : {...opening(t - 0.75, t + 0.75, 1.1, 3.6), frame: C.gate, bars: [1.7, 2.3, 2.9]}; }).filter(h => free(p, q, h));
+      cut(f, rect(0, f.len, 0, DECK), holes, C.foot); holes.forEach(h => window(f, h));
+      for (let j = 0; j < n; j++) { const t = (j + 0.5) * f.len / n; f.box(t - 1.8, t + 1.8, 3.5, 5.1, 0, 0.06, C.gate); for (const y of [4, 4.55]) f.box(t - 1.8, t + 1.8, y - 0.06, y + 0.06, 0, 0.13, C.gate); }
       solidBox(f, 0, f.len, DECK, DECK + 0.4, -0.35, 0, C.brick); solidBox(f, -0.05, f.len + 0.05, DECK + 0.4, DECK + 0.58, -0.4, 0.07, C.band); });
     flat(ring, DECK + 0.09, 0.06, C.garden, C.garden, ring.map((_, i) => i));
   };

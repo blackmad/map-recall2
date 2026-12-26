@@ -24477,13 +24477,33 @@
       "dateSource": "asset-update"
     },
     "zandkasteel-oost": {
-      "updatedAt": "2026-12-26T13:05:30.734Z",
-      "version": "dada221c31a4691b",
+      "updatedAt": "2026-12-26T13:36:57.150Z",
+      "version": "dea41a887e21cfff",
+      "dateSource": "asset-update"
+    },
+    "zandkasteel-oost.lod1": {
+      "updatedAt": "2026-12-26T13:17:33.202Z",
+      "version": "ddee732893d5d656",
+      "dateSource": "asset-update"
+    },
+    "zandkasteel-oost.lod2": {
+      "updatedAt": "2026-12-26T13:17:37.418Z",
+      "version": "fa002a6945f17620",
       "dateSource": "asset-update"
     },
     "zandkasteel-west": {
-      "updatedAt": "2026-12-26T13:05:33.666Z",
-      "version": "a23c864487e5a2bd",
+      "updatedAt": "2026-12-26T13:39:59.690Z",
+      "version": "28d9e95287c6f67e",
+      "dateSource": "asset-update"
+    },
+    "zandkasteel-west.lod1": {
+      "updatedAt": "2026-12-26T13:17:33.382Z",
+      "version": "83cde6a2a7fd9062",
+      "dateSource": "asset-update"
+    },
+    "zandkasteel-west.lod2": {
+      "updatedAt": "2026-12-26T13:17:40.530Z",
+      "version": "1b1999947a9fd18d",
       "dateSource": "asset-update"
     }
   }

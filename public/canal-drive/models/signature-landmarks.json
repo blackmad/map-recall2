@@ -554734,7 +554734,7 @@
       "bagYear": 1987,
       "materialOverrides": {
         "concrete": "#c9ccc4",
-        "greyBrick": "#7a5444",
+        "greyBrick": "#78685a",
         "red": "#40312e",
         "ochre": "#b0946a",
         "brick": "#8f785f",
@@ -555601,21 +555601,21 @@
         "depthMetres": 149.3808479309082,
         "depthCoverage": 0.8349963551196657
       },
-      "triangles": 38455,
-      "bytes": 425520,
+      "triangles": 39991,
+      "bytes": 437652,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dada221c31a4691b",
+        "sourceHash": "dea41a887e21cfff",
         "buildVersion": 3,
-        "bytes": 426484,
-        "triangles": 29800,
+        "bytes": 443884,
+        "triangles": 31108,
         "far": true
       },
       "lod2": {
-        "sourceHash": "dada221c31a4691b",
+        "sourceHash": "dea41a887e21cfff",
         "buildVersion": 6,
-        "bytes": 45624,
-        "triangles": 1944,
+        "bytes": 48280,
+        "triangles": 2086,
         "cap": 900
       }
     },
@@ -555687,7 +555687,7 @@
       },
       "bagYear": 1987,
       "materialOverrides": {
-        "greyBrick": "#7a5444",
+        "greyBrick": "#78685a",
         "brick": "#8f785f",
         "blue": "#35608c",
         "white": "#38658f",
@@ -556206,21 +556206,21 @@
         "depthMetres": 135.47090530395508,
         "depthCoverage": 0.8530913432238985
       },
-      "triangles": 31423,
-      "bytes": 342212,
+      "triangles": 38075,
+      "bytes": 415100,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a23c864487e5a2bd",
+        "sourceHash": "28d9e95287c6f67e",
         "buildVersion": 3,
-        "bytes": 337836,
-        "triangles": 23738,
+        "bytes": 389160,
+        "triangles": 27371,
         "far": true
       },
       "lod2": {
-        "sourceHash": "a23c864487e5a2bd",
+        "sourceHash": "28d9e95287c6f67e",
         "buildVersion": 6,
-        "bytes": 32084,
-        "triangles": 1362,
+        "bytes": 40032,
+        "triangles": 1745,
         "cap": 900
       }
     }

@@ -21749,30 +21749,30 @@
   }
  },
  "zandkasteel-oost": {
-  "sourceHash": "dada221c31a4691b",
+  "sourceHash": "dea41a887e21cfff",
   "buildVersion": 3,
-  "bytes": 426484,
-  "triangles": 29800,
+  "bytes": 443884,
+  "triangles": 31108,
   "far": true,
   "lod2": {
-   "sourceHash": "dada221c31a4691b",
+   "sourceHash": "dea41a887e21cfff",
    "buildVersion": 6,
-   "bytes": 45624,
-   "triangles": 1944,
+   "bytes": 48280,
+   "triangles": 2086,
    "cap": 900
   }
  },
  "zandkasteel-west": {
-  "sourceHash": "a23c864487e5a2bd",
+  "sourceHash": "28d9e95287c6f67e",
   "buildVersion": 3,
-  "bytes": 337836,
-  "triangles": 23738,
+  "bytes": 389160,
+  "triangles": 27371,
   "far": true,
   "lod2": {
-   "sourceHash": "a23c864487e5a2bd",
+   "sourceHash": "28d9e95287c6f67e",
    "buildVersion": 6,
-   "bytes": 32084,
-   "triangles": 1362,
+   "bytes": 40032,
+   "triangles": 1745,
    "cap": 900
   }
  }
