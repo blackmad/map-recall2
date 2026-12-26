@@ -1,5 +1,93 @@
 # Canal Recall — what is built
 
+## Louise Wentstraat 230 and Van Beuningenstraat 48 rebuilt from photos (2026-12-26)
+
+- **Models:** `louise-wentstraat-230` (39,600 triangles) and `van-beuningenstraat-48` (20,000). They replace installed recipe models that drew every side as the same flat front; those are on hold (`held.json`, batch
+  `corner-houses-3`). All street sides and the canal side measured on panoramas laid flat, heights on the national height scan.
+- **Louise Wentstraat 230** is one register number with seven parts round a raised garden: two striped wings with glass stair towers, a low row, three towers of different design and two low rows between them on the canal.
+  The middle tower has a white steel frame with glazed and open balconies and a barrel roof.
+- **Van Beuningenstraat 48** is two blocks with one pattern: a rain pipe with a window on either side every 18 m, and between them a balcony half set into the wall. One function (`side`) draws every street wall from its list
+  of pipes, windows and balconies, and gives the outline of the roof back with the notches.
+- **Two heights from two photos:** a front seen from 9 m and one from 20 m over the water disagree by up to a tenth. The roof heights of the height scan decide, and a set-back wall needs its own scale.
+- **The openings check compares glass with the wall behind it:** an all-glass corner or porch has too little wall to be judged by. Draw it as small panes in a grid of ironwork, or as one closed glass skin.
+- **Brought up to date with main in the same change:** two checks that main gained that day read these new models too. `check:missing-fronts` found that Het Zandkasteel lacked its entrance roof on the Bijlmerplein and the
+  roof over its drive on the Hoogoorddreef: both are open copper roofs on brick piers (`canopy` in `zandkasteel-kit.ts`), folds and heights from the national height scan. `check:flat-doors` found 39 bare doors and cellar
+  windows on eleven models; each was looked at beside its street photo and has its entry in `dressFlatDoors.ts`.
+- **A merge can hold commits without their files:** main's history had PRs 887 and 891 while their files were missing. Merging main then drops them without a conflict. This branch was merged against the main before that
+  (`git merge-tree --merge-base=`), and the list of files was compared before and after.
+- **Assumed:** the garden sides are on no photo; they have plain rows of windows. The painted scene on the west end wall of Van Beuningenstraat 48 is not drawn.
+
+## Spuistraat 242-250, Herengracht 149 and Kloveniersburgwal 17 and 21 rebuilt from photos (2026-12-26)
+
+- **Models:** `spuistraat-242-250` (8,900 triangles), `herengracht-149` (2,400), `kloveniersburgwal-17` and `kloveniersburgwal-21` (2,000 each). They replace installed models whose doors, gables and windows did not match the
+  photos; those are on hold (`held.json`, batch `older-models-20261226b`). Fronts measured on panoramas laid flat, roofs on the national height scan.
+- **One register number, two buildings:** Spuistraat 242-250 is a block of flats of 1990s brick and the old gabled house beside it. The old model stretched the flats over both.
+- **Photos from the water are the best measure of a canal house:** 20 m off, no lens stretch at the gable. The street photo from 5 m gives the doors and the basement. One place can have forty visits over the years, so list
+  the panoramas in the building's own axes (`uvp.py`) and take the winter ones.
+- **Small parts shared:** `canal-house-parts.ts` has the coping, the back of a standing gable, wall anchors, French railings and a door leaf.
+- **Assumed:** the yard sides are on no photo; they have plain rows of windows.
+
+## Three old houses get their front doors: Nieuwmarkt 14, Herengracht 245A and Keizersgracht 248K (2026-12-26)
+
+- **Models:** `nieuwmarkt-14` (5,300 triangles), `herengracht-245a` (2,300) and `keizersgracht-248` (3,000). They replace installed recipe models of 20 December that had no front door and plain side walls; those installs are
+  on hold (`held.json`, batch `corner-houses-20261226`). Sides measured on panoramas of 2019 to 2025 laid flat, heights on the national height scan.
+- **A corner house has two fronts:** the recipe described one. Nieuwmarkt 14 has windows and a side door on its long side, Herengracht 245A three window rows and half its shopfront; its shop door stands in the cut-off corner
+  under the house above.
+- **The triage list has aged:** of the 69 ordinary and block models it marks for a missing door, most are no longer in the game or lie under a newer model. The ones left had more wrong than the door, so they are rebuilt.
+- **A light over a door is a box, not a sheet:** glass laid 5 cm in front of a door leaf counts as a part that floats; as a thin box that starts in the leaf it does not.
+
+## A Chinese church under an office, a chapel of 1894, and a church ship (2026-12-26)
+
+- **Models:** `cec-amsterdam-poeldijkstraat` (Poeldijkstraat 8, 1998) and `looiersgracht-70` (chapel Simon de Looier, 1894), 5,300 and 2,400 triangles. They had only a rule-made kit. Sides measured on panoramas of 2018 to
+  2021 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891, 908, 910 and 921, 64 of the 392 are done.
+- **An office on columns stood on the church:** the register outline of Heemstede Veste is a solid block to the street and swallowed half the church. The model draws that wing itself (two floors on round columns, the glass
+  front set back) and hides the piece `passage:NL.IMBAG.Pand.0363100012571511:1`. The hall behind it is seen on no photo but for a strip through the car park; its windows there are an assumption, copied from its south side.
+- **A church can be a ship:** OpenStreetMap w276686506, tagged as a church on the Surinamekade, is the coaster Avontuur. Its church kit is off (`NOT_WORSHIP_FORM`) and it is in `houseboats.json` with the shape the height scan
+  and the photos from the water give. Counted as the fourteenth wrong kit.
+
+## Four churches from the fifties and nineties get real models (2026-12-26)
+
+- **Models:** `calvariekerk` (Derkinderenstraat 90, 1957), `augustanakerk` (by the Westerpark, 1957), `kerkgebouw-de-nieuwe-stad` (Bijlmer, 1992) and `koninkrijkszaal-ganzenhoef` (Bijlmer, 1998), 3,900 to 10,000 triangles
+  each. They had only a rule-made kit. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891, 908 and 910, 62 of the 392 are done.
+- **A building's register outline names its parts:** at the Kingdom Hall every small jog in the outline is a strip of glass or a fin that the photos show, so read the jogs before measuring.
+- **Things on the square belong to the church:** the bell of De Nieuwe Stad hangs in a steel frame that the register does not have; its place comes from the air photo and the height scan (`detachedStructures` in the spec).
+
+## Two mosques and a Kingdom Hall in Noord get real models (2026-12-26)
+
+- **Models:** `al-houda-moskee` (J. Drijverweg 5, 1974, with the !WOON office), `emir-sultan-moskee` (Spelderholt 167, 1968) and `koninkrijkszaal-breedveld` (Breedveld 9, 2010), 2,400 to 6,000 triangles each. They had only
+  a rule-made kit. Sides measured on panoramas of 2018 to 2025 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891 and 908, 58 of the 392 are done.
+- **Low buildings live on their bands:** all three are under 5 m; what makes them recognisable is the blue edge, the red posts under a slab that stands 0.9 m out, or the light lines in dark brick, so those are measured and the
+  plain wall is left plain.
+- **A stacked batch must rebuild its lists on its parent branch.** The Zandkasteel branch rebuilt the generated model lists from `main` and so dropped the four models of the batch below it (Pathé Noord, Bijlmerparktheater,
+  Sacramentskerk, De Rietwijker). `npm run check:manual-landmarks` finds it ("stale model cache fingerprint"); fixed on that branch.
+
+## Het Zandkasteel gets a real model (2026-12-26)
+
+- **Models:** `zandkasteel-oost` and `zandkasteel-west` (Alberts and Van Huut, 1987; 40,000 and 38,000 triangles, one per register building). The game drew it as 70 loose OpenStreetMap parts and called it a cinema. The eastern
+  one also holds the white flats over the shops of Bijlmerplein and the Frame Building, which share its deck and its register number. With PRs 847, 848, 852, 863 and 891, 55 of the 392 rule-made kits are done.
+- **One tower, ten times:** cutting the height scan into its flat roofs showed ten towers with the same outline, turned and mirrored. `zandkasteel-kit.ts` holds that tower once; a tower is a place, a turn and a roof height.
+- **A building younger than the height scan:** the Frame Building (about 2021) is missing on it. Its 57 m come from two panoramas laid flat.
+- **Which level a wide building stands on:** the western half lies between a raised road and a square 4 m lower, and its anchor sits in between, so the model stood 3 m too high. `check:hovering-models` found it; `groundAltitudeMetres` puts it on the square.
+- **The blank-wall check pays again:** it asked for photos of 25 plain walls. Winter panoramas of 2020 show arched doors and windows, a second car park entrance and red doors between the leaning piers; eleven walls really are plain or hidden.
+- **Light windows:** more than a thousand windows fit in the budget as a flat frame, a pane 4.5 cm behind it and one quad for the sill, instead of a full reveal.
+
+## Pathé Noord, the Bijlmerparktheater, the Sacramentskerk and De Rietwijker get real models (2026-12-26)
+
+- **Models:** `pathe-noord` (2020, 8,400 triangles), `bijlmerparktheater` (2009, 8,800), `sacramentskerk` (1939, 6,100) and `de-rietwijker` (community hall, 1981, 2,400). They had only a rule-made kit. Sides measured on
+  panoramas of 2016 to 2025 laid flat, roofs on the national height scan. Counted with the batch of Durgerdam, Holysloot and Sloten (PR 863), 54 of the 392 are done.
+- **An oval by arc length:** every window, fin and letter of the theatre has a distance along the wall, read from several panoramas at once; that finds the same window within 0.3 m from different spots.
+- **The blank-wall check pays again:** it asked for a photo of the theatre's water side, first drawn as closed steel. Pictures of 2020 between the trees show a strip of glass over the water all along it.
+- **Not on any photo:** the top storey of the theatre's water side and the wall behind the choir of the Sacramentskerk are behind trees and gardens; both are drawn by assumption, said so in the builders.
+- **Window frames need a frame name:** a frame in the palette colour `stone` or `blue` counts as wall and buries its own glass in the audit; `white` with a grey hex does not.
+## Eight building faults from the picture check, and dark boards for arched windows in 53 old rows (2026-12-26)
+
+- **Dark board where the photo has arched glass:** the old Overtoom, Admiraal de Ruijterweg, Sarphatistraat and Spaarndammerstraat rows drew the light over a door as a flat slate half disc on the wall. `arches` (`amsterdam-1910-row.ts`)
+  and `fan` (`overtoom-200-builder.ts`) now cut a real arched hole and put glass with bars in it (`archedLight`); a `Piece` can hand its holes to the wall (`opens`). A hole that meets the door's own hole breaks the wall, so the glass starts 6 cm above it. A light higher than the ground storey is cut into the wall above it.
+- **Windows hung on the brick behind a white bay:** the front of a boarded bay in the `white` colour counts as a window, so its panes were measured against the brick behind it. Those bays use `blue` (off-white there) with slot `stucco`. Boards beside the glass: `side` in `bay()`.
+- **Zaandijkstraat school:** glass bays to the ground, doors at both ends, and the 7.7 m garden wall in the 4 m gap beside the old school; that school's red is softer.
+- **Cafe Hoppe** was a flat drawn front and is a model now (`cafe-hoppe`). **Letters on drawn fronts** (`landmarkFronts.ts`) were blocks; they are drawn with `pixelFont.ts`.
+- **Eosstraat gate:** a door in `photo-doors.ts` can be `boarded` (red to the top of the arch, no glass) and can say which colour of gate it replaces (`drawnAs`).
+- **Also:** real windows above the doors of Overtoom 213, and the flicker in 31 of these rows is resolved in the model (`resolve-models.ts`). The stair windows on Lauernessestraat belong to the post-war lane.
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

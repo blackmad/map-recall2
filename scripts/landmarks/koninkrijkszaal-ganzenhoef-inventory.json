@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "id": "koninkrijkszaal-ganzenhoef",
+ "pand": "0363100012132791",
+ "brief": "scripts/landmarks/koninkrijkszaal-ganzenhoef-brief.md",
+ "signature": [
+  "kzg-wedge",
+  "kzg-screen"
+ ],
+ "walls": [
+  {
+   "tag": "w01-151",
+   "bearing": 151,
+   "lengthM": 33.2,
+   "centre": [
+    4.9631734,
+    52.3204079
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-01_11-37-05_02883",
+   "capturedAt": "2025-09-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "kzg-wedge",
+     "kind": "other",
+     "where": "wedge of near-black brick under one sloping roof, cut through by a tall slit at its narrow east end",
+     "approxSizeM": [
+      35,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_02883",
+     "how": "street front in the builder"
+    },
+    {
+     "id": "kzg-bend",
+     "kind": "other",
+     "where": "west side bent inwards, clad in grey boards between two strips of glass",
+     "approxSizeM": [
+      18,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_02883",
+     "how": "BEND in the builder"
+    },
+    {
+     "id": "kzg-screen",
+     "kind": "other",
+     "where": "bent screen of grey boards before the low wing, with the entrance and the name",
+     "approxSizeM": [
+      22.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_02883",
+     "how": "SCREEN in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

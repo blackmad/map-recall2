@@ -1,0 +1,400 @@
+{
+ "schemaVersion": 1,
+ "id": "van-beuningenstraat-48",
+ "pand": "0363100012093853",
+ "brief": "scripts/landmarks/van-beuningenstraat-48-brief.md",
+ "signature": [
+  "vb-balconies",
+  "vb-pipes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-315",
+   "bearing": 315,
+   "lengthM": 54.6,
+   "centre": [
+    4.8772005,
+    52.384093
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_00230",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "vb-balconies",
+     "kind": "other",
+     "where": "balconies with sloping brick ends, half set into the wall and open to the sky at the top",
+     "approxSizeM": [
+      5.4,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_00228",
+     "how": "balconies in the builder"
+    },
+    {
+     "id": "vb-pipes",
+     "kind": "other",
+     "where": "dark red rain pipes between pairs of windows",
+     "approxSizeM": [
+      0.2,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_00228",
+     "how": "sides in the builder"
+    },
+    {
+     "id": "vb-centre",
+     "kind": "other",
+     "where": "neighbourhood centre with wide windows and glass doors on the ground floor",
+     "approxSizeM": [
+      33,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_00228",
+     "how": "south block in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w02-135",
+   "bearing": 135,
+   "lengthM": 54.6,
+   "centre": [
+    4.877169,
+    52.3835575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-45",
+   "bearing": 45,
+   "lengthM": 40.1,
+   "centre": [
+    4.877691,
+    52.384143
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-135",
+   "bearing": 135,
+   "lengthM": 27,
+   "centre": [
+    4.8773315,
+    52.383961
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-315",
+   "bearing": 315,
+   "lengthM": 26.6,
+   "centre": [
+    4.8770415,
+    52.3836915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-225",
+   "bearing": 225,
+   "lengthM": 13.6,
+   "centre": [
+    4.8768175,
+    52.3834245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-45",
+   "bearing": 45,
+   "lengthM": 13.6,
+   "centre": [
+    4.8773775,
+    52.3837755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-315",
+   "bearing": 315,
+   "lengthM": 13.5,
+   "centre": [
+    4.8765305,
+    52.3836725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-224",
+   "bearing": 224,
+   "lengthM": 13.5,
+   "centre": [
+    4.8769925,
+    52.383875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-135",
+   "bearing": 135,
+   "lengthM": 12.9,
+   "centre": [
+    4.877836,
+    52.3839755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-225",
+   "bearing": 225,
+   "lengthM": 8.2,
+   "centre": [
+    4.877644,
+    52.384009
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-45",
+   "bearing": 45,
+   "lengthM": 8.1,
+   "centre": [
+    4.8767895,
+    52.3836815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-315",
+   "bearing": 315,
+   "lengthM": 6.2,
+   "centre": [
+    4.876678,
+    52.383709
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-135",
+   "bearing": 135,
+   "lengthM": 6.2,
+   "centre": [
+    4.877692,
+    52.383941
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-315",
+   "bearing": 315,
+   "lengthM": 6.2,
+   "centre": [
+    4.877655,
+    52.383963
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-45",
+   "bearing": 45,
+   "lengthM": 6.2,
+   "centre": [
+    4.8772735,
+    52.3838475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w17-225",
+   "bearing": 225,
+   "lengthM": 6,
+   "centre": [
+    4.876532,
+    52.383595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w18-225",
+   "bearing": 225,
+   "lengthM": 5.9,
+   "centre": [
+    4.876655,
+    52.3835215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w19-44",
+   "bearing": 44,
+   "lengthM": 4.3,
+   "centre": [
+    4.876623,
+    52.3837025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w20-224",
+   "bearing": 224,
+   "lengthM": 4.3,
+   "centre": [
+    4.877747,
+    52.3839475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w21-225",
+   "bearing": 225,
+   "lengthM": 4.2,
+   "centre": [
+    4.876586,
+    52.3835535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w22-224",
+   "bearing": 224,
+   "lengthM": 4.2,
+   "centre": [
+    4.876708,
+    52.38348
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w23-224",
+   "bearing": 224,
+   "lengthM": 4.2,
+   "centre": [
+    4.877108,
+    52.383797
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

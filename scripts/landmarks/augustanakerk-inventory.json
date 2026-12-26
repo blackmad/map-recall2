@@ -1,0 +1,202 @@
+{
+ "schemaVersion": 1,
+ "id": "augustanakerk",
+ "pand": "0363100012107219",
+ "brief": "scripts/landmarks/augustanakerk-brief.md",
+ "signature": [
+  "aug-deep",
+  "aug-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-170",
+   "bearing": 170,
+   "lengthM": 26.6,
+   "centre": [
+    4.8532249,
+    52.3765467
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-358",
+   "bearing": 358,
+   "lengthM": 25.2,
+   "centre": [
+    4.8534273,
+    52.3768851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-88",
+   "bearing": 88,
+   "lengthM": 23.5,
+   "centre": [
+    4.8534109,
+    52.376674
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-350",
+   "bearing": 350,
+   "lengthM": 17.8,
+   "centre": [
+    4.853138,
+    52.376615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-178",
+   "bearing": 178,
+   "lengthM": 17.6,
+   "centre": [
+    4.8535339,
+    52.3767828
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-268",
+   "bearing": 268,
+   "lengthM": 16.3,
+   "centre": [
+    4.8532623,
+    52.3767033
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000474_pano_0000_000202",
+   "capturedAt": "2019-11-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "aug-deep",
+     "kind": "other",
+     "where": "groups of three deep windows in dark brick, small squares with white corner stones over them",
+     "approxSizeM": [
+      3.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000474_pano_0000_000199",
+     "how": "north side in the builder"
+    },
+    {
+     "id": "aug-tower",
+     "kind": "other",
+     "where": "open bell tower with crosses cut through two walls",
+     "approxSizeM": [
+      3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000474_pano_0000_000199",
+     "how": "bell tower in the builder"
+    },
+    {
+     "id": "aug-entrance",
+     "kind": "other",
+     "where": "white framed glass entrance under a thin canopy",
+     "approxSizeM": [
+      6.5,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000474_pano_0000_000199",
+     "how": "front in the builder"
+    },
+    {
+     "id": "aug-name",
+     "kind": "lettering",
+     "where": "dark letters on the tower",
+     "approxSizeM": [
+      2.5,
+      0.24
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000474_pano_0000_000199",
+     "how": "strokeLetters in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w07-79",
+   "bearing": 79,
+   "lengthM": 10.9,
+   "centre": [
+    4.8536871,
+    52.3768416
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-269",
+   "bearing": 269,
+   "lengthM": 8.9,
+   "centre": [
+    4.8532441,
+    52.3768411
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-260",
+   "bearing": 260,
+   "lengthM": 8.5,
+   "centre": [
+    4.8530213,
+    52.3765623
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

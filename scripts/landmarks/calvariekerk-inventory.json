@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "id": "calvariekerk",
+ "pand": "0363100012134976",
+ "brief": "scripts/landmarks/calvariekerk-brief.md",
+ "signature": [
+  "cal-glass",
+  "cal-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 32.4,
+   "centre": [
+    4.840929,
+    52.3644759
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 26.3,
+   "centre": [
+    4.8409787,
+    52.3643298
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-269",
+   "bearing": 269,
+   "lengthM": 12.8,
+   "centre": [
+    4.8406741,
+    52.3643999
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_39_51_00633",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "cal-glass",
+     "kind": "other",
+     "where": "seven tall bays of leaded glass on both long sides, each under its own little gable",
+     "approxSizeM": [
+      18.9,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001310_pano_0000_001400",
+     "how": "the two long sides in the builder"
+    },
+    {
+     "id": "cal-front",
+     "kind": "other",
+     "where": "grey plaster field between four ribs over an open porch with a thin canopy, and a six-sided window with a cross",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001310_pano_0000_001400",
+     "how": "the front in the builder"
+    },
+    {
+     "id": "cal-name",
+     "kind": "lettering",
+     "where": "green and blue letters on the canopy",
+     "approxSizeM": [
+      5.8,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001310_pano_0000_001400",
+     "how": "strokeLetters in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w04-89",
+   "bearing": 89,
+   "lengthM": 12.6,
+   "centre": [
+    4.8413,
+    52.3644079
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-178",
+   "bearing": 178,
+   "lengthM": 8.9,
+   "centre": [
+    4.8412366,
+    52.3643499
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-0",
+   "bearing": 0,
+   "lengthM": 8.9,
+   "centre": [
+    4.8412327,
+    52.3644641
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-182",
+   "bearing": 182,
+   "lengthM": 6.1,
+   "centre": [
+    4.8407406,
+    52.3643267
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

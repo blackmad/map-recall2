@@ -1,0 +1,35 @@
+{
+ "id": "bijlmerparktheater",
+ "name": "Bijlmerparktheater",
+ "heightMetres": 12.1,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 2009,
+ "surveyedSource": "BAG pand 0363100012085618 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012085618 Bijlmerparktheater (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#959da3",
+  "ochre": "#a98f5c",
+  "bronze": "#5a5046",
+  "glass": "#4a5963",
+  "dark": "#39414a",
+  "greyBrick": "#868d92",
+  "slate": "#8a8880",
+  "stone": "#c9c8c2",
+  "copper": "#a5acb1"
+ },
+ "attribution": {
+  "title": "Bijlmerparktheater",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.959896,
+  52.314584
+ ]
+}

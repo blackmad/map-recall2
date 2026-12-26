@@ -1,0 +1,43 @@
+{
+ "id": "calvariekerk",
+ "name": "Calvariekerk",
+ "heightMetres": 14.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1957,
+ "surveyedSource": "BAG pand 0363100012134976 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012134976 Calvariekerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6b5a4b",
+  "concrete": "#9a968b",
+  "stone": "#c3c2ba",
+  "slate": "#55575a",
+  "glass": "#3c444a",
+  "dark": "#2b2d2f",
+  "bronze": "#8a4a24",
+  "white": "#d9d8d2",
+  "ochre": "#86817a",
+  "greyBrick": "#77756f",
+  "green": "#5c8a2c",
+  "blue": "#2f6ea8",
+  "sandstone": "#a59a86"
+ },
+ "attribution": {
+  "title": "Calvariekerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.840623,
+  52.364404
+ ],
+ "extraSuppressOsmIds": [
+  "w330159868",
+  "tower:NL.IMBAG.Pand.0363100012134976"
+ ]
+}

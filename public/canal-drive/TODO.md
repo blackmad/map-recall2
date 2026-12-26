@@ -343,11 +343,10 @@ Free for Antigravity:
     list); 56 kind "large" models with shop rows still bake their shopfronts (large kit, no retail bays yet); 4
     Bilderdijkstraat houses (bilder-079721, -152363, -153622, -153782) keep their shopfront because the slot leaves 4
     open edges (3.7 m); 30 houses bake a shopfront where the extract has no shop row.
-    13 canal houses with a shop row draw a plain house ground floor (no shopfront in the intent). Street photos
-    (2024-12/2025-06): Herengracht 245A (Juicebrothers, white timber corner front), Keizersgracht 94 (Pancakes, awning) and
+    11 canal houses with a shop row draw a plain house ground floor (no shopfront in the intent). Street photos
+    (2024-12/2025-06): Keizersgracht 94 (Pancakes, awning) and
     Geldersekade 90 (Wah Nam Hong) show a shopfront: give them a `retailSlot` once the photo is matched to the pand
-    (David rejected a corner shop drawn in the next building); Keizersgracht 248K (Purcy Bikes) is a souterrain shop and
-    is right as drawn; the rest are offices, a hotel and a GP (Herengracht 160, Kloveniersburgwal 97). 16 old hand-made
+    (David rejected a corner shop drawn in the next building); the rest are offices, a hotel and a GP (Herengracht 160, Kloveniersburgwal 97). 16 old hand-made
     `experiments/ordinary-ten` models with shop rows have no recipe and need one first. 56 kind "large" models: the
     live-retail thread adds large-kit bays on top of "Fix weak large-building models"' branch.
 
@@ -695,6 +694,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - 18 brick surfaces in a colour no Amsterdam brick has (`UNREAD_BRICK_COLOURS` in `scripts/landmarks/painted-not-brick.ts`): read each against a photo,
   then tag it brick or paint. Silodam's containers and the Atrium's blue-grey walls first.
 - The paving's edge runs in teeth along the dark wall near Kalverstraat 150 (52.36880, 4.89110): ground work.
+- The shop frames of Overtoom 250-262 stand 0.4 m up behind the new arched glass above them: end them at the arch's foot.
 - 23 shops in hand-built blocks (Menno Kroon, Cornelis Schuytstraat) have their name in the extract, but the block's own board is modelled blank.
 - Fronts with a trade word or an awning in place of a name: 395, list by `node --import tsx scripts/retail-ground/fill-by-address.ts`.
 ## Every building in the city: what is left (P1, 2026-12-22) — HISTORY "Zeeburgerdijk: 22 buildings from their street photos"
@@ -816,7 +816,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
   export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; AVL curved w29 wall drawn straight. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands. Landed in #548, Wave 10: `koivistokade-24` curved pavilion roof edge, `stadsloket-nieuw-west` curved stone wall `w05`, `oba-bijlmerplein` recessed plinth, and `astoria` verified pale stone on upper side walls.)*
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
-- **Rule-made kits to real models** (P2, 2026-12-25): thirty-four of 392 are done and twelve were never a church, cinema or hall (HISTORY); 346 left, 268 of the 392 are schools. Next: down the ranking
+- **Rule-made kits to real models** (P2, 2026-12-25): sixty-four of 392 are done and fourteen were never a church, cinema or hall (HISTORY); 314 left (counted with PRs 847, 848, 852, 863, 891, 908, 910 and 921), 268 of the 392 are schools. Next: down the ranking
   (`building-triage/rule-made-only.json` in the project files). New models need `build-covers` and a world compile before they show in the default world.
 - **Weak-model pass, rounds 1 to 10** (P2, 2026-12-23): seventy-eight models are done (HISTORY); the rest of the ranking is not. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;
@@ -1908,7 +1908,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **CI allocation test:** the `contactsInto` allocation guard (roadSurfaceScratch.test.ts) needs V8's `total_allocated_bytes`, which CI's Node 24 lacks. It returned NaN and failed main's Canal CI from 9d1e8c28a4 to 33999be021, and it now skips there. Give it a Node 24 measurement (for example `--expose-gc` plus `used_heap_size`) or move CI to Node 26.
 - **Render-note leftovers (r23-a):** the till screen (5 mm off its box) and other parallel faces under 2 mm on shopfronts (wall window cells vs boards, the Etos glass layer, boards vs letters). The bigger lever is the aerial near plane (`distance / 50`), engine-wide and unmeasured.
 - **Building-note leftovers (r23-b):** one-storey shopfronts of 3+ bays keep a house door bay city-wide (try `layout.storeys === 0` → no door, with a sweep and a blind). Overhanging roof plates for pavilions and shops are missing. Glass draws opaque. The retail templates need a `word: 'name'` option (Museumshop). The Rijksmuseum's fourth passage arch and its remaining audit holes are open.
-- **Ordinary models whose doors and windows do not match the photo:** the triage of 2026-12-22 names 58 with a missing door. Four are replaced (Kloveniersburgwal 105-115). Next by rides: Haarlemmerweg 63-109 (six blocks), Louise Wentstraat 230, Van Beuningenstraat 48, Nieuwmarkt 14, Herengracht 245A.
+- **Ordinary models whose doors and windows do not match the photo:** the triage of 2026-12-22 names 58 with a missing door. Thirteen are replaced (Kloveniersburgwal 105-115, 17 and 21, Nieuwmarkt 14, Herengracht 245A and 149, Keizersgracht 248K, Spuistraat 242-250, Louise Wentstraat 230, Van Beuningenstraat 48); most of the others are no longer in the game or lie under a newer model, so look first. The Zeemanlaboratorium was looked at and left as it is. Left to draw: the painted scene on the west end wall of Van Beuningenstraat 48.
 - **Landmark leftovers (r22):** Eden Hotel kit gaps (segmental or pointed arches, flush quoins, a curved copper oriel cap, multi-pane glazing). Reguliersdwarsstraat 108–114 (pand 185850) was not started; its brief is parked in the r22-c worktree under `artifacts/r22c/held-reguliersdwarsstraat-108/`. Still missing: a taller Ooievaar spire, a deliberate mass for the lodge's hall roof (kit gap: a large rear hall roof behind a front gable), compare:facades elevations for the four new fronts, and the source archive for r22-c. The rider's heading snaps to the road, so What's New shots cannot face a front across a street.
 - **Landmark leftovers (r22):** Eden Hotel: the Amstelstraat wing is rebuilt (2026-12-25); the Rembrandtplein side still has painted windows. Reguliersdwarsstraat 108–114 (pand 185850) was not started; its brief is parked in the r22-c worktree under `artifacts/r22c/held-reguliersdwarsstraat-108/`. Still missing: a taller Ooievaar spire, a deliberate mass for the lodge's hall roof (kit gap: a large rear hall roof behind a front gable), compare:facades elevations for the four new fronts, and the source archive for r22-c. The rider's heading snaps to the road, so What's New shots cannot face a front across a street.
 - **Shopfront coverage plan (`docs/handoffs/shopfront-coverage-plan-20261129.md`):** goal ~0 blank fronts; pilot Jan Pieter Heijestraat (10 generic left of 50).

@@ -3,6 +3,681 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Louise Wentstraat 230 and Van Beuningenstraat 48, rebuilt from photos",
+      "text": "Both were plain blocks without a single front door. Louise Wentstraat 230 now has its glass corner, its stair towers of glass, its three tall towers with balconies and the brick terrace wall along the water. Van Beuningenstraat 48 gets its corner balconies, white bands, dark red pipes and green doors. The painted scene on its west end wall is not drawn yet.",
+      "where": [
+        4.9242,
+        52.3655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-before.jpg",
+          "alt": "A dark brown brick block with one kind of window and no door",
+          "caption": "Louise Wentstraat 230 at its corner — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.85,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-after.jpg",
+          "alt": "A grey-brown brick block with a glass corner from top to bottom, a door in it, and set-back upper floors",
+          "caption": "Louise Wentstraat 230 at its corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-before.jpg",
+          "alt": "A dark brown wall with windows and no door",
+          "caption": "Louise Wentstraat 230, the low row on the square — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.66,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-after.jpg",
+          "alt": "A lighter brick row with a glass door, recessed balconies and a tower with balconies behind",
+          "caption": "Louise Wentstraat 230, the low row on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-before.jpg",
+          "alt": "An orange block with one long balcony and no doors",
+          "caption": "Van Beuningenstraat 48 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.0,
+              0.75,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-after.jpg",
+          "alt": "A brick block with rounded corner balconies, white bands, dark red pipes and green doors",
+          "caption": "Van Beuningenstraat 48 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Spuistraat 242-250 and three canal houses, rebuilt from photos",
+      "text": "Spuistraat 242-250 was a mustard yellow block; it now has its pinkish brick, rose balconies, red glass bay and the old gabled house beside it. Herengracht 149 gets its curved window hoods, Kloveniersburgwal 17 its high gable and tall shop windows, and number 21 its arched warehouse entrance. The yard sides are on no photo and are a guess.",
+      "where": [
+        4.88902,
+        52.3709
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-before.jpg",
+          "alt": "A mustard yellow block with green glass",
+          "caption": "Spuistraat 242-250 — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.7,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-after.jpg",
+          "alt": "Pinkish brick wings with dark windows and rose balconies, and a set-back middle with a red canopy over the door",
+          "caption": "Spuistraat 242-250 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-before.jpg",
+          "alt": "A white front with two bare windows and a door",
+          "caption": "Herengracht 149 — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.24,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-after.jpg",
+          "alt": "A white front with curved hoods over tall dark windows, a door and two barred windows",
+          "caption": "Herengracht 149 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-before.jpg",
+          "alt": "A dark brick house with loose windows and a wide shop window",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-after.jpg",
+          "alt": "A brick warehouse with a big arched entrance between two small doors, and a hatch with white corner blocks",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three old houses get their doors and side walls",
+      "text": "Nieuwmarkt 14 and Herengracht 245A stand on a corner, but the game drew only one front and left the other side blank. Both now have their windows, side door and white shopfront round the corner. Keizersgracht 248 has its stoop, double door, small panes and the bicycle shop in the basement. Measured from street photos.",
+      "where": [
+        4.89985,
+        52.37283
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-before.jpg",
+          "alt": "A blank yellow side wall",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.0,
+              0.25,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-after.jpg",
+          "alt": "A brown brick side with windows, a side door up a stoop and a white shopfront round the corner",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-before.jpg",
+          "alt": "A dark house with a blank side and tall windows down to the street",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.0,
+              0.25,
+              0.54
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-after.jpg",
+          "alt": "A dark house with windows on both sides, and a white shopfront with its door in the cut-off corner",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-before.jpg",
+          "alt": "A white front with a door at street level and very tall windows",
+          "caption": "Keizersgracht 248 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.0,
+              0.28,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-after.jpg",
+          "alt": "A white front with a stoop, dark small-paned windows and a bicycle shop in the basement",
+          "caption": "Keizersgracht 248 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A church under an office, an old chapel and a church ship",
+      "text": "The Chinese church on the Poeldijkstraat was swallowed by the office above it. It now stands free, half under two floors on columns. The chapel of 1894 on the Looiersgracht has its orange and dark brick, arched windows and wide door. On the Surinamekade a church roof hung in the air over a moored ship: the Avontuur is a ship again. Measured from street photos and the height scan.",
+      "where": [
+        4.84378,
+        52.35072
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "The Chinese church from the Poeldijkstraat — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.0,
+              0.18,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-after.jpg",
+          "alt": "The yellow brick church with its cross, half under a grey office on round columns",
+          "caption": "The Chinese church from the Poeldijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-before.jpg",
+          "alt": "Plain brown brick with blind arched windows",
+          "caption": "The chapel on the Looiersgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.64
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-after.jpg",
+          "alt": "Orange and dark brick, arched windows, two hanging signs and a wide white-framed door",
+          "caption": "The chapel on the Looiersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-before.jpg",
+          "alt": "A hull of brick with a loose church roof hanging over it",
+          "caption": "The church ship on the Surinamekade — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.08,
+              0.56,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-after.jpg",
+          "alt": "A coaster with a dark hull and a wheelhouse, moored along the quay",
+          "caption": "The church ship on the Surinamekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Four churches stop being bare boxes",
+      "text": "The Calvariekerk near the Postjesweg, the Augustanakerk by the Westerpark, and De Nieuwe Stad and the Kingdom Hall in the Bijlmer were plain blocks. They now have their own walls, windows, doors and roofs, the Augustanakerk its bell tower, and De Nieuwe Stad the bell on its square. Measured from street photos and the height scan.",
+      "where": [
+        4.9688,
+        52.319
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-before.jpg",
+          "alt": "Bare brown walls",
+          "caption": "De Nieuwe Stad from the Luthuliplein — Before",
+          "guard": {
+            "target": [
+              0.09,
+              0.07,
+              0.68,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-after.jpg",
+          "alt": "The fan of yellow-brown brick with strips of glass, the low round wing and the bell in its frame",
+          "caption": "De Nieuwe Stad from the Luthuliplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-before.jpg",
+          "alt": "A brown box with seven arched windows",
+          "caption": "The Augustanakerk by the Westerpark — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.19,
+              0.4,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-after.jpg",
+          "alt": "The church with its slim bell tower, three tall windows and the long low wing",
+          "caption": "The Augustanakerk by the Westerpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-before.jpg",
+          "alt": "A low brown hall with arched windows",
+          "caption": "The Calvariekerk from the Postjesweg — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.21,
+              0.26,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-after.jpg",
+          "alt": "The tall gabled front with a pale plaster field, a cross and a canopy over the doors",
+          "caption": "The Calvariekerk from the Postjesweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-before.jpg",
+          "alt": "A dark block without windows",
+          "caption": "The Kingdom Hall from the street — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.02,
+              0.4,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-after.jpg",
+          "alt": "The dark brick wedge with its bent side of grey boards, windows and timber doors",
+          "caption": "The Kingdom Hall from the street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two mosques and a Kingdom Hall in Noord",
+      "text": "Three low buildings in Noord were bare boxes. The Al Houda mosque now has its brown brick, blue edge and corner windows, the Emir Sultan mosque its red posts and rows of small windows, and the Kingdom Hall on the Breedveld its strip of glass over the hall. Measured from street photos and the height scan.",
+      "where": [
+        4.9441,
+        52.4015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-before.jpg",
+          "alt": "A dark brown block without a window or a door",
+          "caption": "The Al Houda mosque from the J. Drijverweg — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.27,
+              0.52,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-after.jpg",
+          "alt": "The brick building with its blue corner window, blue door and the low wing with a blue edge",
+          "caption": "The Al Houda mosque from the J. Drijverweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-before.jpg",
+          "alt": "A plain orange wall",
+          "caption": "The Emir Sultan mosque from the Spelderholt — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.7,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-after.jpg",
+          "alt": "The low white building with red posts under a wide roof, rows of small windows and the entrance boards",
+          "caption": "The Emir Sultan mosque from the Spelderholt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-before.jpg",
+          "alt": "A plain orange box",
+          "caption": "The Kingdom Hall from the path beside it — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.26,
+              0.5,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-after.jpg",
+          "alt": "Dark brick with light lines and the strip of glass over the hall",
+          "caption": "The Kingdom Hall from the path beside it — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Het Zandkasteel stands in the Bijlmer",
+      "text": "The former bank office of 1987 beside Bijlmerplein was drawn as seventy loose parts, as if it were a cinema. Now its ten leaning brick towers stand there, with copper roofs, blue windows, the roof garden, the tall chimney and the bridge over the street. The white flats over the shops and the Frame Building next to it are new too. Measured from the height scan and street photos.",
+      "where": [
+        4.95193,
+        52.31393
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-before.jpg",
+          "alt": "A long brown block with two rows of office windows",
+          "caption": "Het Zandkasteel, its main entrance — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-after.jpg",
+          "alt": "A folded copper roof on brick piers over glass doors, with the brick towers behind",
+          "caption": "Het Zandkasteel, its main entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-before.jpg",
+          "alt": "A yellow block of loose parts with ordinary office windows",
+          "caption": "Het Zandkasteel from Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.0,
+              0.45,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-after.jpg",
+          "alt": "The brick tower with its leaning piers, arched blue entrance and copper roofs, the Frame Building behind it",
+          "caption": "Het Zandkasteel from Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-before.jpg",
+          "alt": "A brown wall beside a red box and a glass front",
+          "caption": "The school on the square — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-after.jpg",
+          "alt": "The brick tower with small blue windows, a large window over an arched entrance and arched doors along the side",
+          "caption": "The school on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-before.jpg",
+          "alt": "A yellow brick wall with house windows and a bridge",
+          "caption": "The street under the bridge — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-after.jpg",
+          "alt": "The low brick wall with red doors and slatted windows, and the office bridge over the street",
+          "caption": "The street under the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two theatres, a church and a community hall look like themselves",
+      "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
+      "where": [
+        4.96015,
+        52.31456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-before.jpg",
+          "alt": "A blind cream oval without a single window",
+          "caption": "Bijlmerparktheater — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.04,
+              0.4,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-after.jpg",
+          "alt": "The oval theatre in grey steel with wooden fins, bands of windows and its name along the roof edge",
+          "caption": "Bijlmerparktheater — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-before.jpg",
+          "alt": "A cream office block with small windows",
+          "caption": "Pathé Noord, Buikslotermeerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.0,
+              0.65,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-after.jpg",
+          "alt": "The dark brick corner and the glass bays of the cinema",
+          "caption": "Pathé Noord, Buikslotermeerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-before.jpg",
+          "alt": "A red brick box with slate boards for windows",
+          "caption": "Sacramentskerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.04,
+              0.92,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-after.jpg",
+          "alt": "A low brown church with a gabled porch, wooden doors and round-headed windows",
+          "caption": "Sacramentskerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-before.jpg",
+          "alt": "A red two-storey block",
+          "caption": "De Rietwijker, Noord — Before",
+          "guard": {
+            "target": [
+              0.59,
+              0.24,
+              0.41,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-after.jpg",
+          "alt": "The low white hall with its dark red roof edge and the name RIETWIJKER in thin lines",
+          "caption": "De Rietwijker, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Arched windows above old doors, and Café Hoppe with its own front",
+      "text": "The arches above doors and shops in old rows along the Overtoom, Admiraal de Ruijterweg and Spaarndammerstraat were dark boards. They are windows with bars now. Café Hoppe on the Spui is a real house instead of a flat front with blocks for letters. The school on the Zaandijkstraat has its door, its tall windows and the brick wall beside it, the gate on the Eosstraat is one arched gate again, and Stach on the Nieuwe Spiegelstraat has its corner door.",
+      "where": [
+        4.88862,
+        52.36876
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-before.jpg",
+          "alt": "A brick school with small windows, no doors and an open gap beside it",
+          "caption": "Zaandijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.14,
+              0.75,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-after.jpg",
+          "alt": "The school with glass down to its foot, a door, red top lights and a closed brick wall beside it",
+          "caption": "Zaandijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-before.jpg",
+          "alt": "A flat black front with blocks for letters and no windows",
+          "caption": "Café Hoppe, Spui — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.0,
+              0.24,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-after.jpg",
+          "alt": "A black gabled house with real windows, the name in green letters and red awnings",
+          "caption": "Café Hoppe, Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-before.jpg",
+          "alt": "Dark slate boards in the arches above the shops",
+          "caption": "Overtoom 250-262 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.2,
+              0.62,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-after.jpg",
+          "alt": "Arched windows above the shops",
+          "caption": "Overtoom 250-262 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-before.jpg",
+          "alt": "A red half circle and a second gate drawn across each other",
+          "caption": "Eosstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.0,
+              0.72,
+              0.68
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-after.jpg",
+          "alt": "One arched red gate in its opening",
+          "caption": "Eosstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-before.jpg",
+          "alt": "A closed brick corner",
+          "caption": "Stach, Nieuwe Spiegelstraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.0,
+              0.18,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-after.jpg",
+          "alt": "A tall arched glass door on the corner with a white bay above it",
+          "caption": "Stach, Nieuwe Spiegelstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

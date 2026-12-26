@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwmarkt-14",
+ "pand": "0363100012182848",
+ "brief": "scripts/landmarks/nieuwmarkt-14-brief.md",
+ "signature": [
+  "nm-gable",
+  "nm-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-198",
+   "bearing": 198,
+   "lengthM": 12.6,
+   "centre": [
+    4.899776,
+    52.3728225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-286",
+   "bearing": 286,
+   "lengthM": 7.5,
+   "centre": [
+    4.8997025,
+    52.3728725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-113",
+   "bearing": 113,
+   "lengthM": 4.2,
+   "centre": [
+    4.899876,
+    52.3728225
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track23_Sphere_00097",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "nm-gable",
+     "kind": "other",
+     "where": "bell gable with white copings, a loft window and a hoist beam",
+     "approxSizeM": [
+      4.2,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_02923",
+     "how": "front in the builder"
+    },
+    {
+     "id": "nm-shop",
+     "kind": "other",
+     "where": "white wooden shopfront of two rows round the corner, with green letters",
+     "approxSizeM": [
+      4.2,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_02923",
+     "how": "front and side in the builder"
+    },
+    {
+     "id": "nm-stoop",
+     "kind": "other",
+     "where": "door up a brick stoop with a railing in the side wall",
+     "approxSizeM": [
+      1.4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_02923",
+     "how": "side in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

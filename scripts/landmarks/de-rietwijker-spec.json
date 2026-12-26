@@ -1,0 +1,40 @@
+{
+ "id": "de-rietwijker",
+ "name": "De Rietwijker",
+ "heightMetres": 8.5,
+ "galleryView": {
+  "yawDeg": 217,
+  "pitchDeg": 10
+ },
+ "bagYear": 1981,
+ "surveyedSource": "BAG pand 0363100012084484 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012084484 De Rietwijker (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#c8cbca",
+  "greyBrick": "#4c5159",
+  "red": "#7a1f29",
+  "ochre": "#ae701f",
+  "brick": "#7b6455",
+  "blue": "#444950",
+  "white": "#d9dad6",
+  "glass": "#48545c",
+  "bronze": "#6b3420",
+  "pink": "#8aa892",
+  "sandstone": "#c9b68f",
+  "stone": "#a5a9aa",
+  "slate": "#54565a",
+  "dark": "#2f3338"
+ },
+ "attribution": {
+  "title": "De Rietwijker",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.92282,
+  52.411087
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-21",
+ "pand": "0363100012182776",
+ "brief": "scripts/landmarks/kloveniersburgwal-21-brief.md",
+ "signature": [
+  "kw-hatches",
+  "kw-gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 22.6,
+   "centre": [
+    4.899863,
+    52.371583
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-301",
+   "bearing": 301,
+   "lengthM": 6.3,
+   "centre": [
+    4.8997415,
+    52.3716565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03074",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kw-hatches",
+     "kind": "other",
+     "where": "column of arched warehouse hatches with white corner blocks",
+     "approxSizeM": [
+      1.6,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00046",
+     "how": "hatches in the builder"
+    },
+    {
+     "id": "kw-gate",
+     "kind": "other",
+     "where": "arched entrance between two small doors",
+     "approxSizeM": [
+      2.2,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00046",
+     "how": "entrance in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w03-114",
+   "bearing": 114,
+   "lengthM": 6.1,
+   "centre": [
+    4.900026,
+    52.371559
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
