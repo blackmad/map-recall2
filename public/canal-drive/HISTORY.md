@@ -1,5 +1,33 @@
 # Canal Recall — what is built
 
+## Straight roofs, whole fronts, no gable by lot (2026-12-26)
+
+- **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
+  way too flat" (pointed tops where the photos show cornices).
+- **Lopsided roofs:** the saddle lies over the box fitted round the whole plan, and on a wedge or a skewed plot the street wall cuts it beside its ridge. `roofs/frontSaddle.ts` starts the ridge over
+  the middle of the front and fans the slopes out behind it. Inner city (46,500 roofs in 25 tiles): 1,080 lopsided street fronts, 611 after. About half of the rest is built after 1915, most others are corners.
+- **Squashed fronts:** the register counts the steps to the front door as house, so the front bent round a piece of 1.1 by 1.6 m and the windows were squeezed beside a blank strip. `frontSteps.ts` leaves
+  that piece out on houses built before 1870 (270 houses; 13 of 13 looked at are flat on their photo). Later pieces of this size are often real bays, and stay.
+- **No gable by lot:** 3,413 houses nobody described drew a stepped, neck or bell gable by chance. Of 60 looked at beside their photo about 8 have a gable across the front. They wear a straight cornice now,
+  with a hoist dormer on the 19th-century ones; about 5,000 more showed a bare brick point on the street and have the cornice too. A gable that is really there goes into `scripts/look/gables-seen.json`
+  (`plain` is new: a plain pointed one).
+- **Carving left hanging in the air:** the cut at the walls kept crumbs of the scrolls of a gable standing before its wall. The crown of a saddle seated on its front is outside the cut.
+- A window on a narrow bent piece of wall was dropped when a cornice came down over it; the band is now its own piece of wall.
+- `check:bare-fronts` builds each house with its streets, as the ride does. The new ceilings are not comparable with the old ones; on the same measure nothing went up.
+
+## The gable the photo shows (2026-12-26)
+
+- **Fault:** of 2,745 old canal houses read from street photos, 319 wore another top in the game: 140 real neck and bell gables stood as a plain roof or a cornice, 124 straight cornices wore a
+  drawn gable, 55 were spouts or steps. Where the monuments register says nothing the planner drew lots, and where it does it names the historic gable, which may be gone.
+- **Fix:** `scripts/look/gables-seen.json` (every one of the 480 disagreements looked at beside its photo, 319 kept) goes into read-fronts.json `gables`; `withHouseSpecCrown` puts it over the register,
+  its gate and the draw. Only a hand-made front beats it. The same file adds a crest to 77 gables and a carved attic to 22 cornices.
+- **Houses of 3 to 3.6 m wide had a flat lid whatever their gable** (`NAMED_GABLE_MIN_M` in roofMesh.ts): a described gable now stands from 3 m.
+- **515 described fronts had no crown on the street** (123 gables, 392 cornices): the pieces inscribed in a plan that is no neat rectangle had their only outside end at the back. `onStreetFront`
+  in roofMesh.ts gives them the box round the whole house, cut at the walls. 15 are left (that box covers too little of the house, or sees no street).
+- **Carved attics were drawn only on roofs cut at their walls**, so 14 of the 22 never showed (the cornice branch of `buildRoofTriangles` did not carve). Shells and vases are closed behind.
+- The reading's "scrolls" on 499 houses needed nothing: every neck and bell gable already carries them (gableCarving.ts).
+- The reader is good at tops: with a clear view nearly every neck, bell and step was right. Its errors: a dormer over a cornice called a gable, the neighbour's house, a corner house seen from the side.
+
 ## The tool bar on the neighbourhood pages, credits and privacy, and plain words (2026-12-26)
 
 - The 79 neighbourhood pages get the shared bar from their template (`buurtPages/template.ts`) and keep their own headings; credits and privacy get it by hand. Those two no longer go dark with the system,

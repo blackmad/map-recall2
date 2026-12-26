@@ -505,7 +505,7 @@ export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolea
 /** Census hook (`?curvedFronts`, on by default): a narrow facet of a curve that keeps the run's grid instead of plain wall, with the
  *  windows of the upper row that land on it. */
 /** Census hook (`?narrowFacetWindows`): a facet windowlessFacet blanks that draws one fitted window instead (its branch). */
-export const narrowFacetProbe: { sink?: (id: string, lenM: number, street: boolean, fit: NarrowFacetFit) => void; /** A fit left plain: the lowered band could not ride on its window cell. */ held?: (id: string, lenM: number) => void } = {};
+export const narrowFacetProbe: { sink?: (id: string, lenM: number, street: boolean, fit: NarrowFacetFit) => void; /** A fit left plain: a neighbour's box cuts the facet. */ held?: (id: string, lenM: number) => void } = {};
 /** Census hook (scripts/terraces/doors.ts): every street door the walls draw, its middle in chunk metres, the wall's outward
  *  normal and the opening's width. A cell's door reports a metre: the leaf is painted inside its bay. */
 export const doorProbe: { sink?: (d: { id: string; x: number; y: number; nx: number; ny: number; widthM: number }) => void } = {};
@@ -2152,11 +2152,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           // `?narrowFacetWindows` (off by default; bentFrontFacets.ts narrowFacetFit): one window that fits, centred, uv only.
           const fit = narrowFacetWindowsOn() && !b.described && !b.specRecipe && !b.rowSeries ? narrowFacetFit(e.len, bw, upperLayer, windowRow, b.layers ? narrowerUpperCells(upperLayer) : [], b.postwarGrid ? WIDE_WINDOW_FACET : undefined) : null;
           const fitQuad: Quad | null = fit ? { kind: 'upper', e, u0: fit.u0, u1: fit.u1, v1: layout.storeys, layer: fit.layer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 } : null;
-          // No triangle is added: a lowered run's band must still ride on the facet's uv (eavesClearance.ts extendTopQuads),
-          // else the window cell would need its own band quad, and the facet stays plain.
-            // Likewise a facet a neighbour's box cuts (wallCuts): partyWallStoreys keeps whole window rows by splitting the
-          // cell into a plain and a window piece, a quad more than the plain wall it replaces.
-          const bandHeld = !!fitQuad && (!!wallCuts.get(e)?.length || lowered > 0 && !extendTopQuads([{ ...fitQuad }], 0, facadeTop, facadeTop + lowered, b.plainLayer, windowRow?.sill ?? null));
+          // Under a lowered run's band (eavesClearance.ts) the window keeps its place and the band is a quad of its own where it
+          // cannot ride on the cell. A facet a neighbour's box cuts (wallCuts) stays plain: partyWallStoreys keeps whole window
+          // rows by splitting the cell into a plain and a window piece.
+          const bandHeld = !!fitQuad && !!wallCuts.get(e)?.length;
           if (bandHeld) narrowFacetProbe.held?.(b.id, e.len);
           if (fit && fitQuad && !bandHeld) { narrowFacetProbe.sink?.(b.id, e.len, doorAllowed.has(e), fit); quads.push(fitQuad); }
           else { windowlessProbe.sink?.(b.id, e.len, doorAllowed.has(e), { startM: s, bayM: bw, row: windowRow!, layer: upperLayer }); quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 }); }

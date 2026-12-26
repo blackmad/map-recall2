@@ -24,7 +24,10 @@
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { PreviewSession } from '../house-preview/preview.ts';
+import { shellStreets } from '../world/shellBake.ts';
+import { SegmentGrid } from '../../src/canalRecall/streetFronts.ts';
 import { roofCutProbe, type RoofTri } from '../../src/canalRecall/roofMesh.ts';
 import { straightenJoggedPolygons } from '../../src/canalRecall/joggedFronts.ts';
 import { buildFeatureChunk, drawnOutline, isOldHouse } from '../../src/canalRecall/threeBuildingFeatures.ts';
@@ -42,6 +45,7 @@ const trimM2 = (tris: readonly RoofTri[]) => partsM2(tris, 'trim', 'decal');
 /** The share of the slope the cut leaves standing. */
 const slopeKept = (before: readonly RoofTri[], after: readonly RoofTri[]) => Math.min(1, partsM2(after, 'slope') / Math.max(0.01, partsM2(before, 'slope')));
 
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const session = new PreviewSession('photo');
 const found: Record<string, Counts> = {};
 for (const tile of TILES) {
@@ -50,18 +54,20 @@ for (const tile of TILES) {
   // Of the whole house: a part drawn at its own height keeps only its own piece of the roof.
   const cutAway = (before: readonly RoofTri[], after: readonly RoofTri[]) => { if (into === walls && partsM2(before, 'slope') > 5 && slopeKept(before, after) < 0.2) lost.add(id); };
   roofCutProbe.sink = (plan, before, after) => { cutAway(before, after); const m2 = trimM2(before); if (plan.accents && m2 > 0.5 && trimM2(after) < m2 / 2 * slopeKept(before, after)) roofs.add(id); };
+  // With the streets, as the ride builds it: which wall is a front decides where a roof ends and which steps are drawn.
   for (const row of await session.rows(tile)) {
+    const streets = shellStreets(ROOT, [row.styled] as never);
     const { roofParts, ...whole } = row.styled.properties as Record<string, unknown>;
     id = String(row.styled.properties.id); into = walls;
-    const drawn = drawnOutline(row.styled, []);
+    const drawn = drawnOutline(row.styled, [], [], streets?.length ? new SegmentGrid(streets) : null);
     if (straightenJoggedPolygons(drawn) !== drawn) stepped.add(id);
     else if (straightenJoggedPolygons(drawn, undefined, isOldHouse(row.styled.properties)) !== drawn) pushed.add(id);
     if (roofParts) {
       const sink = roofCutProbe.sink; roofCutProbe.sink = (_, before, after) => cutAway(before, after);
-      buildFeatureChunk([{ ...row.styled, properties: whole } as typeof row.styled], 'photo', 'walls');
+      buildFeatureChunk([{ ...row.styled, properties: whole } as typeof row.styled], 'photo', 'walls', streets);
       roofCutProbe.sink = sink; into = steps;
     }
-    buildFeatureChunk([row.styled], 'photo', 'walls');
+    buildFeatureChunk([row.styled], 'photo', 'walls', streets);
   }
   found[tile] = { emptyColumns: walls.size, stepWalls: steps.size, bareRoofs: roofs.size, steppedFronts: stepped.size, pushedFronts: pushed.size, lostRoofs: lost.size };
   console.log(`${tile}: ${walls.size} walls with an empty column, ${steps.size} narrow walls at a height step, ${roofs.size} roofs without their edge, ${stepped.size} fronts in short steps, ${pushed.size} pushed off the middle by a step, ${lost.size} roofs cut away`);
