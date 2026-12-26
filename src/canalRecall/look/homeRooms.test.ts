@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
 import { HOME_ART, homeArtOn, homeArtUniforms } from './homeArt.ts';
-import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, markGrand, marksGrand, marksNoHome, markNoHome } from './homeRooms.ts';
+import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_SILL, HOME_TASTE, homeRoomsOn, markGrand, marksGrand, marksNoHome, markNoHome } from './homeRooms.ts';
 import { GRAND_TASTE } from './homeGrand.ts';
 import { grandAreaAt, isGrandHome } from './grandHomes.ts';
 import { canvasWindows } from './windowTable.ts';
@@ -84,4 +84,15 @@ test('grand homes stand in the costly neighbourhoods only, and not every home th
   assert.ok(Math.abs(share(4.8745, 52.3535) - 0.9) < 0.03);
   const herengracht = grandAreaAt(4.8885, 52.3664); assert.ok(herengracht && herengracht.share > 0.4 && herengracht.share < 0.95, JSON.stringify(herengracht?.name));
   assert.equal(share(4.8050, 52.3790), 0, 'Geuzenveld'); assert.equal(share(4.9800, 52.3160), 0, 'Zuidoost');
+});
+
+test('every named corner thing and sill thing has its own branch in the shader', () => {
+  const body = (name: string) => { const at = HOME_ROOM_GLSL.indexOf(`${name}(`), end = HOME_ROOM_GLSL.indexOf('\n}', at); return HOME_ROOM_GLSL.slice(at, end); };
+  const steps = (text: string) => new Set([...text.matchAll(/what < (\d)\.5/g)].map(m => m[1])).size;
+  // "Nothing" is < 0.5, and the last thing is what is left over.
+  assert.equal(steps(body('void homeLeft')), HOME_TASTE.left.length - 1);
+  assert.equal(steps(body('void homeRight')), HOME_TASTE.right.length - 1);
+  // Plants are drawn by homeSill itself.
+  assert.equal(steps(body('vec3 homeSillThing')), HOME_SILL.length - 2);
+  assert.equal(HOME_TASTE.kind.length, 10);
 });

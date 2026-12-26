@@ -7,17 +7,20 @@
 
 /** Names for the preview page, in the order of the shader's numbers: as many of each as HOME_TASTE has. */
 export const GRAND_TASTE = {
-  kind: ['Salon with fireplace', 'Music room', 'Grand dining room', 'Marble kitchen', 'Library', 'Designer lounge'],
+  kind: ['Salon with fireplace', 'Music room', 'Grand dining room', 'Marble kitchen', 'Library', 'Designer lounge', 'Winter garden', 'Billiard room', 'Sculpture gallery', 'Bar'],
   wall: ['Ivory', 'Powder blue', 'Bottle green', 'Aubergine', 'Pink plaster', 'Ink blue'],
   cloth: ['Emerald', 'Sapphire', 'Burgundy', 'Gold', 'Blush', 'Ivory'],
   wood: ['Walnut', 'Oak', 'Dark', 'Pale'],
   lamp: ['Crystal chandelier', 'Brass chandelier', 'Gold ring', 'Glass globes', 'Silk drum'],
   back: ['Paintings', 'Bookcase'],
+  left: ['Nothing', 'Tall clock', 'Reading lamp', 'Wood stove', 'Guitar'],
+  right: ['Nothing', 'Dog in its basket', 'Aquarium', 'Record player', 'Big plant'],
 } as const;
 
-/** `homeGrandDraw`: the grand twin of homeRoomDraw, same arguments. It follows the shared parts in the shader text. */
-export const HOME_GRAND_GLSL = /* glsl */ `
-const vec3 HOME_GOLD = vec3(0.78, 0.55, 0.20);
+export const HOME_GOLD_GLSL = /* glsl */ `
+const vec3 HOME_GOLD = vec3(0.78, 0.55, 0.20);`;
+/** The parts of a grand room, which the rooms of look/homeMore.ts use too. */
+export const HOME_GRAND_PARTS_GLSL = /* glsl */ `
 /** Wall panels: skirting, a dado with its rail, tall mouldings above it and a cornice under the ceiling. */
 void homePanels(vec2 p, float H, vec3 wall, float aa, inout vec3 c) {
   float k = 1.0 - smoothstep(0.012, 0.05, aa), w = 0.011 + 0.5 * aa;
@@ -106,7 +109,9 @@ void homeBouquet(vec3 o, vec3 rd, vec3 b, vec3 vase, vec3 k, float size, inout f
     vec2 q = p / 0.095, i = floor(q), f = fract(q) - 0.5; float h = homeHash(i.x + 9.0, i.y + 4.0);
     if (d < -0.05 || length(f) < 0.40) { t = tp; c = length(f) < 0.42 && h > 0.25 ? mix(k, vec3(0.92, 0.88, 0.82), step(0.62, h)) * (1.1 - 0.8 * length(f)) : vec3(0.10, 0.24, 0.08); }
   }
-}
+}`;
+/** `homeGrandDraw`: the grand twin of homeRoomDraw, same arguments. It follows the shared parts in the shader text. */
+export const HOME_GRAND_GLSL = /* glsl */ `
 vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
   vec3 wall = homePal(T.wall, vec3(0.84, 0.80, 0.70), vec3(0.56, 0.68, 0.76), vec3(0.10, 0.27, 0.21), vec3(0.30, 0.13, 0.22), vec3(0.82, 0.60, 0.53), vec3(0.10, 0.18, 0.32));
   vec3 cloth = homePal(T.cloth, vec3(0.03, 0.34, 0.23), vec3(0.07, 0.17, 0.48), vec3(0.42, 0.05, 0.09), vec3(0.74, 0.48, 0.10), vec3(0.80, 0.46, 0.44), vec3(0.80, 0.76, 0.66));
@@ -114,8 +119,8 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
   vec3 wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
   vec3 dark = vec3(0.10, 0.09, 0.09), stone = vec3(0.88, 0.86, 0.82), black = vec3(0.045, 0.043, 0.045);
   if (T.wall > 1.5 && length(wall - cloth) < 0.18) cloth = second;
-  bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5;
-  if (lounge) wall = mix(wall, vec3(0.86, 0.85, 0.82), 0.75);
+  bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5 && T.kind < 5.5, winter = T.kind > 5.5 && T.kind < 6.5, gallery = T.kind > 7.5 && T.kind < 8.5;
+  if (lounge || gallery) wall = mix(wall, vec3(0.86, 0.85, 0.82), 0.75);
   vec3 lit = vec3(kitchen || dining ? 2.2 : 1.9, min(H - 0.55, 2.22), dining || kitchen ? 1.9 : 0.5 * D);
   float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? 5.6 : -0.8) - o.x) / rd.x, t = min(min(tz, ty), tx);
   vec3 p = o + rd * t, c;
@@ -150,6 +155,12 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
       if (p.x < 0.35 && p.y > 0.1) c = wood * (abs(fract(p.x / 0.07) - 0.5) > 0.34 ? 0.45 : 1.25);
       homeGilt(p.xy - vec2(1.85, 1.75), vec2(0.98, 0.60), homeLandscape(seed, 0.0), f0, cloth, second, c);
     } else if (kitchen && p.x > -0.1 && p.x < 3.2 && p.y > 0.9 && p.y < 2.2) c = homeMarble(p.xy, stone);
+    else if (gallery) homeGilt(p.xy - vec2(1.75, 1.75), vec2(0.98, 0.60), homeLandscape(seed, 0.0), f0, cloth, second, c);
+    else if (winter) {
+      // Tall glazing with the garden behind it.
+      vec2 q = vec2(abs(fract((p.x + 0.65) / 0.62) - 0.5) * 0.62, p.y);
+      if (p.x > -0.65 && p.x < 3.07 && p.y > 0.42 && p.y < H - 0.28) c = q.x > 0.285 || abs(fract(p.y / 0.62) - 0.5) > 0.475 ? vec3(0.86, 0.87, 0.84) : mix(vec3(0.24, 0.42, 0.17), vec3(0.88, 0.94, 0.98), smoothstep(1.0, 2.3, p.y + 0.30 * sin(p.x * 5.0 + seed * 30.0) + 0.10 * sin(p.x * 17.0))) * 1.25;
+    }
     // Tall garden doors under heavy curtains on a gilt rail.
     vec2 g = abs(p.xy - g0) - vec2(0.66, 1.24); float gd = max(g.x, g.y);
     if (gd < 0.07) {
@@ -164,7 +175,7 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
     // A stucco ceiling: a border, and a rose above the lamp.
     c = vec3(0.86, 0.85, 0.81); float r = length(p.xz - lit.xz), e = min(min(p.x + 0.8, 5.6 - p.x), min(p.z, D - p.z));
     if (!lounge) { if (abs(e - 0.35) < 0.03 || abs(e - 0.45) < 0.012 || e < 0.10) c *= 0.80; if (r < 0.55) c *= 0.84 + 0.16 * step(0.0, cos(atan(p.z - lit.z, p.x - lit.x) * 12.0) * 0.08 + 0.40 - r) - 0.10 * step(r, 0.16); }
-  } else if (kitchen) {
+  } else if (kitchen || winter) {
     // Marble tiles with small dark ones on their corners.
     vec2 q = fract(p.xz / 0.62) - 0.5; c = abs(q.x) + abs(q.y) > 0.83 ? vec3(0.10, 0.11, 0.12) : homeMarble(p.xz * 1.3, stone * 0.92);
   } else {
@@ -241,6 +252,8 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
     tp = (D - 1.2 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(3.25, 0.95); float r = length(q);
     if (tp > 0.0 && tp < t) { if (r < 0.27) { t = tp; glow = 0.0; c = mix(vec3(0.16, 0.36, 0.48), vec3(0.72, 0.58, 0.32), step(0.15, sin(q.x * 17.0 + seed * 20.0) * sin(q.y * 14.0 + 1.0))) * (1.15 - 2.2 * dot(q + 0.05, q + 0.05)); } else if (r < 0.30 || (q.y < -0.27 && abs(abs(q.x) - 0.22 * (-0.27 - q.y) / 0.68) < 0.018 && q.y > -0.95)) { t = tp; glow = 0.0; c = HOME_GOLD * 0.8; } }
     float t0 = t; homeFauteuil(o, rd, 4.35, D - 2.0, vec3(0.46, 0.19, 0.08), t, c); if (t < t0) glow = 0.0;
+  } else if (!lounge) {
+    homeMoreGrand(o, rd, H, D, T.kind, seed, T.right, wall, cloth, second, wood, t, c, glow);
   } else {
     // The designer lounge: a long low sofa, an arc lamp over it, a stone table, a sculpture on its plinth.
     homeSofa(o, rd, 1.85, D - 0.85, 1.45, 1.0, cloth, second, t, c);
@@ -257,6 +270,9 @@ vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, f
   if (kitchen) for (int i = 0; i < 3; i++) homeChandelier(o, rd, vec3(1.4 + 0.8 * float(i), lit.y, 2.0), T.lamp > 1.5 && T.lamp < 2.5 ? 4.0 : T.lamp, second, 0.62, t, c, glow);
   else homeChandelier(o, rd, lit, T.lamp, second, 1.2, t, c, glow);
   if (!kitchen && !dining) homeChandelier(o, rd, vec3(4.3, lit.y, lit.z), T.lamp, second, 0.85, t, c, glow);
+  // The corners, where the room's own furniture leaves them free.
+  if (!kitchen && !lounge && !library && !winter) homeLeft(o, rd, D, H, T.left, wood, cloth, t, c, glow);
+  if (!lounge && !winter) homeRight(o, rd, D, T.right, seed, wood, cloth, t, c, glow);
   vec3 hp = o + rd * t, hl = hp - lit + vec3(0.0, 0.2, 0.0);
   c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.62, smoothstep(0.0, D, hp.z)) * vec3(0.78, 0.77, 0.75) + 0.60 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.74, 0.46);
   return c;

@@ -16,7 +16,8 @@
  */
 import { HOME_ART_GLSL } from './homeArt.ts';
 import { TIME, type TimeLook } from './timeOfDay.ts';
-import { HOME_GRAND_GLSL } from './homeGrand.ts';
+import { HOME_GOLD_GLSL, HOME_GRAND_GLSL, HOME_GRAND_PARTS_GLSL } from './homeGrand.ts';
+import { HOME_MORE_GLSL, HOME_THINGS_GLSL } from './homeMore.ts';
 
 type FlagGlobals = { __canalRecallHomeRooms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -71,15 +72,19 @@ export const HOME_ROOM_SET = `
 
 /** What a room can be: names for the preview page (scripts/home-rooms), in the order of the shader's numbers. */
 export const HOME_TASTE = {
-  kind: ['Sitting room', 'TV room', 'Dining room', 'Kitchen', 'Study', 'Sofa and dining table'],
+  kind: ['Sitting room', 'TV room', 'Dining room', 'Kitchen', 'Study', 'Sofa and dining table', 'Playroom', 'Painter\'s room', 'Room full of plants', 'Bike workshop'],
   wall: ['Cream', 'Sage', 'Terracotta', 'Blue', 'White', 'Dark green'],
   cloth: ['Teal', 'Rust', 'Oatmeal', 'Mustard', 'Navy', 'Pink'],
   wood: ['Walnut', 'Oak', 'Dark', 'Pale'],
   lamp: ['Dome', 'Paper globe', 'Cone', 'Drum', 'Bare bulbs'],
   back: ['Bookcase', 'Pictures'],
+  left: ['Nothing', 'Tall clock', 'Reading lamp', 'Wood stove', 'Guitar'],
+  right: ['Nothing', 'Dog in its basket', 'Aquarium', 'Record player', 'Big plant'],
 } as const;
 /** Homes per hundred with each kind of room at the street, in the order of HOME_TASTE.kind: a guess, not a count. */
-export const HOME_KIND_SHARE = [24, 18, 18, 14, 8, 18] as const;
+export const HOME_KIND_SHARE = [20, 15, 16, 12, 7, 14, 5, 3, 5, 3] as const;
+/** What can stand on the sill, in the order of the shader's numbers (look/homeMore.ts homeSillThing); plants come from HOME_ROOM_GLSL itself. */
+export const HOME_SILL = ['Plants', 'Cat', 'Tulips', 'Little canal houses', 'Model ship', 'Candles'] as const;
 const kindSteps = HOME_KIND_SHARE.reduce<number[]>((a, v) => [...a, (a.at(-1) ?? 0) + v / 100], []).slice(0, -1);
 
 /**
@@ -88,7 +93,7 @@ const kindSteps = HOME_KIND_SHARE.reduce<number[]>((a, v) => [...a, (a.at(-1) ??
  * pixel. `homeTasteOf` picks the room from the hash; `homeRoomDraw` draws a picked room, for the preview page too.
  */
 export const HOME_ROOM_GLSL = /* glsl */ `
-struct HomeTaste { float kind, wall, cloth, wood, lamp, back; };
+struct HomeTaste { float kind, wall, cloth, wood, lamp, back, left, right; };
 float homeHash(float a, float b) { return fract(sin(a * 91.17 + b * 47.53) * 43758.5453); }${HOME_ART_GLSL}
 vec3 homePick(float h, vec3 a, vec3 b, vec3 c, vec3 d) { return h < 0.25 ? a : h < 0.5 ? b : h < 0.75 ? c : d; }
 vec3 homePal(float i, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e, vec3 g) { return i < 0.5 ? a : i < 1.5 ? b : i < 2.5 ? c : i < 3.5 ? d : i < 4.5 ? e : g; }
@@ -96,7 +101,8 @@ vec3 homePal(float i, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e, vec3 g) { return i
 HomeTaste homeTasteOf(float house, float at) {
   float k = homeHash(house, at + 9.0);
   return HomeTaste(${kindSteps.map((v, i) => `k < ${f(v)} ? ${i}.0 : `).join('')}${kindSteps.length}.0,
-    floor(homeHash(house, 2.0) * 6.0), floor(homeHash(house, 3.0) * 6.0), floor(homeHash(house, 4.0) * 4.0), floor(homeHash(house, 5.0) * 5.0), floor(homeHash(house, at + 31.0) * 2.0));
+    floor(homeHash(house, 2.0) * 6.0), floor(homeHash(house, 3.0) * 6.0), floor(homeHash(house, 4.0) * 4.0), floor(homeHash(house, 5.0) * 5.0), floor(homeHash(house, at + 31.0) * 2.0),
+    floor(homeHash(house, at + 61.0) * 5.0), floor(homeHash(house, at + 71.0) * 5.0));
 }
 /** A box (centre b, half size s) of colour k, if it is nearer than t: top light, front mid, sides dark, edges softly darker. */
 bool homeBox(vec3 o, vec3 rd, vec3 b, vec3 s, vec3 k, inout float t, inout vec3 c) {
@@ -167,6 +173,7 @@ void homeBooks(vec2 b, float top, float seed, vec3 wood, float aa, inout vec3 c)
   c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
   if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
 }
+${HOME_GOLD_GLSL}${HOME_THINGS_GLSL}${HOME_GRAND_PARTS_GLSL}${HOME_MORE_GLSL}
 vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
   vec3 wall = homePal(T.wall, vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68), vec3(0.86, 0.85, 0.82), vec3(0.16, 0.32, 0.26));
   vec3 cloth = homePal(T.cloth, vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.62, 0.56, 0.46), vec3(0.68, 0.43, 0.07), vec3(0.09, 0.15, 0.32), vec3(0.72, 0.36, 0.36));
@@ -174,7 +181,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   vec3 wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
   vec3 shade = homePal(floor(homeHash(seed, 8.0) * 5.0), vec3(0.80, 0.34, 0.10), vec3(0.12, 0.13, 0.13), vec3(0.84, 0.80, 0.70), vec3(0.16, 0.36, 0.32), vec3(0.76, 0.60, 0.16), vec3(0.5));
   vec3 dark = vec3(0.12, 0.11, 0.10);
-  bool sofaAtBack = T.kind < 0.5 || T.kind > 4.5, tv = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, study = T.kind > 3.5 && T.kind < 4.5;
+  bool sofaAtBack = T.kind < 0.5 || (T.kind > 4.5 && T.kind < 5.5), tv = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, study = T.kind > 3.5 && T.kind < 4.5;
   // Floor, ceiling, side walls and back wall.
   float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? ${f(HOME_ROOM.roomM - HOME_ROOM.sideM)} : ${f(-HOME_ROOM.sideM)}) - o.x) / rd.x, t = min(min(tz, ty), tx);
   vec3 p = o + rd * t, c;
@@ -212,9 +219,9 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     } else if (kitchen) {
       // Tiles between the worktop and the cupboards.
       if (u > 0.2 && u < 4.4 && p.y > 0.9 && p.y < 1.5) { vec2 q = abs(fract(vec2(u / 0.15 + 0.5 * floor(p.y / 0.075), p.y / 0.075)) - 0.5); c = mix(mix(cloth, vec3(0.80), 0.55), vec3(0.62), smoothstep(0.44, 0.5, max(q.x, q.y)) * (1.0 - smoothstep(0.01, 0.05, aa))); }
-    } else if ((T.back < 0.5 && !tv) || study) {
+    } else if ((T.back < 0.5 && !tv && T.kind < 5.5) || study) {
       homeBooks(vec2(u - 0.35, p.y - 0.1), min(H - 0.5, 2.3), seed, wood, aa, c);
-    } else if (!tv) {
+    } else if (!tv && T.kind < 7.5) {
       // Two pictures, one large, one small.
       vec2 m1 = homeArtReady > 0.5 ? vec2(0.62, 0.453) : vec2(0.52, 0.38), a1 = abs(vec2(u - 1.25, p.y - 1.62)) - m1, a2 = abs(vec2(u - 2.25, p.y - 1.70)) - vec2(0.24, 0.31);
       float d1 = max(a1.x, a1.y), d2 = max(a2.x, a2.y), d = min(d1, d2);
@@ -290,6 +297,8 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     homeBox(o, rd, vec3(2.2, 0.90, 1.80), vec3(1.05, 0.025, 0.42), wood * 1.45, t, c);
     homeBox(o, rd, vec3(1.75, 0.97, 1.80), vec3(0.17, 0.045, 0.13), pillow, t, c);
     for (int i = 0; i < 3; i++) { float x = 1.5 + 0.7 * float(i); homeBox(o, rd, vec3(x, 0.66, 1.18), vec3(0.17, 0.025, 0.17), wood * 1.1, t, c); homeLegs(o, rd, x, 1.06, 0.13, 0.64, dark, t, c); }
+  } else if (T.kind > 5.5) {
+    homeMoreRoom(o, rd, H, D, T.kind, seed, wall, cloth, pillow, wood, t, c);
   } else {
     // A desk against the wall with a screen, a chair pulled up to it, and an armchair to read in.
     lit = vec3(2.2, min(H - 0.55, 1.85), 1.9);
@@ -312,6 +321,8 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     homeLamp(o, rd, lit, T.lamp, shade, 1.15, t, c, glow);
     homeLamp(o, rd, vec3(4.8 - lit.x, lit.y, D - 1.5), T.lamp, shade, 0.95, t, c, glow);
   }
+  homeLeft(o, rd, D, H, T.left, wood, cloth, t, c, glow);
+  homeRight(o, rd, D, T.right, seed, wood, cloth, t, c, glow);
   // Lamp light on what stands near it, daylight fading into the depth.
   vec3 hp = o + rd * t, hl = hp - lit + vec3(0.0, 0.2, 0.0);
   c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.50, smoothstep(0.0, D, hp.z)) * vec3(0.66, 0.66, 0.67) + 0.5 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.72, 0.42);
@@ -319,10 +330,13 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
 }
 ${HOME_GRAND_GLSL}
 /** Plants on the window sill, in front of everything. */
-vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
+vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house, float pick) {
   float ts = 0.16 / rd.z, sxp = ro.x + rd.x * ts, pc = floor(sxp / 0.62), ph = homeHash(pc, house + 2.0);
-  if (ph >= 0.30) return c;
   vec2 q = vec2(sxp - (pc + 0.5) * 0.62, ro.y + rd.y * ts - sill);
+  // Pick puts one thing on the middle stretch (the preview page); in the game (-1) about one stretch in seven has something else than a plant.
+  if (pick > 0.5) { if (pc == 3.0) return homeSillThing(c, q, pick, homeHash(pc, house + 5.0)); }
+  else if (pick < -0.5 && ph >= 0.30 && ph < 0.44) return homeSillThing(c, q, 1.0 + floor(homeHash(pc, house + 4.0) * 5.0), homeHash(pc, house + 5.0));
+  if (ph >= 0.30) return c;
   // Six blades fanned out of the pot.
   float leaf = 1.0, tone = 0.0;
   for (int i = 0; i < 6; i++) {
@@ -346,7 +360,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   // A grand room is ${GRAND_ROOM.riseM} m higher and ${GRAND_ROOM.deepM} m deeper than the ordinary one behind the same window.
   vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + ${f(GRAND_ROOM.riseM)}, D + ${f(GRAND_ROOM.deepM)}, homeTasteOf(house, at), fract(house + at * 0.37), mpp)
     : homeRoomDraw(o, r, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
-  return homeSill(c, ro, rd, sill, house);
+  return homeSill(c, ro, rd, sill, house, -1.0);
 }`;
 
 /**

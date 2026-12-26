@@ -1,7 +1,7 @@
 // The room shuffler page (scripts/home-rooms/build.ts). ROOMS comes from rooms.js, written from the game's own shader text.
 {
 const $ = id => document.getElementById(id), R = window.ROOMS;
-const homeParts = T => ({ kind: ['Room', T.kind], lamp: ['Hanging lamp', T.lamp], cloth: ['Couch colour', T.cloth], wall: ['Wall', T.wall], wood: ['Wood', T.wood], back: ['Back wall', T.back], pane: ['Window', ['Two tall sashes', 'One wide pane', 'Post-war window', 'Small pane']], cover: ['Covering', ['Open', 'Curtains drawn back', 'Blind half down', 'Blind shut']] });
+const homeParts = T => ({ kind: ['Room', T.kind], lamp: ['Hanging lamp', T.lamp], cloth: ['Couch colour', T.cloth], wall: ['Wall', T.wall], wood: ['Wood', T.wood], back: ['Back wall', T.back], left: ['Left corner', T.left], right: ['Right corner', T.right], sill: ['Window sill', R.sill], pane: ['Window', ['Two tall sashes', 'One wide pane', 'Post-war window', 'Small pane']], cover: ['Covering', ['Open', 'Curtains drawn back', 'Blind half down', 'Blind shut']] });
 const PARTS = {
   home: homeParts(R.taste), grand: homeParts(R.grandTaste),
   shop: { kind: ['Shop', R.shops.map(s => s[1])], size: ['Width', ['Narrow', 'Normal', 'Wide']] },
@@ -29,7 +29,7 @@ const VS = `#version 300 es
 in vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 const FS = `#version 300 es
 precision highp float; out vec4 frag;
-uniform vec2 res, eye; uniform vec4 taste, pane; uniform vec3 more; uniform float seed, scale, grand;
+uniform vec2 res, eye; uniform vec4 taste, pane; uniform vec3 extra; uniform vec3 more; uniform float seed, scale, grand;
 ${R.glsl}
 float n2(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
 vec3 brick(vec2 p) {
@@ -57,9 +57,9 @@ vec3 look(vec2 fc) {
   if (hh > 0.95 && abs(q.y - 0.12) < 0.028) return frame;
   float H = 2.0 * hh + sill + 0.34, D = 4.5, nv = -rd.z * -1.0;
   vec3 o = vec3(p.x + 2.3, p.y, 0.0), r = homeRay(rd);
-  HomeTaste T = HomeTaste(taste.x, taste.y, taste.z, taste.w, more.x, more.y);
+  HomeTaste T = HomeTaste(taste.x, taste.y, taste.z, taste.w, more.x, more.y, extra.x, extra.y);
   vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + float(${R.grandRoom.riseM}), D + float(${R.grandRoom.deepM}), T, seed, scale / res.y) : homeRoomDraw(o, r, H, D, T, seed, scale / res.y);
-  c = homeSill(c, o, r, sill, seed);
+  c = homeSill(c, o, r, sill, seed, extra.z);
   float cover = more.z; vec3 linen = vec3(0.74, 0.71, 0.64);
   if (cover > 0.5 && cover < 1.5) { float d = hw - abs(q.x); if (d < 0.26 * min(hw, 0.9)) c = linen * (0.72 + 0.28 * sin(q.x * 95.0)); }
   if (cover > 1.5 && q.y > (cover > 2.5 ? -hh : 0.15 * hh)) c = linen * (0.94 + 0.06 * step(0.12, fract(q.y / 0.05)));
@@ -78,7 +78,7 @@ const setup = () => {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'seed', 'scale', 'grand', 'homeArtReady']) U[u] = gl.getUniformLocation(prog, u);
+  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'extra', 'seed', 'scale', 'grand', 'homeArtReady']) U[u] = gl.getUniformLocation(prog, u);
   const im = new Image(); im.src = R.art;
   im.decode().then(() => {
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
@@ -90,7 +90,7 @@ const size = () => { const b = $('view').getBoundingClientRect(), d = Math.min(d
 const drawHome = r => {
   const [w, h] = size(), c = $('cv'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   gl.viewport(0, 0, w, h); gl.uniform2f(U.res, w, h); gl.uniform2f(U.eye, S.x * (S.near ? 1.6 : 3), S.near ? 2.2 : 5);
-  gl.uniform4f(U.taste, r.kind, r.wall, r.cloth, r.wood); gl.uniform3f(U.more, r.lamp, r.back, r.cover); gl.uniform4f(U.pane, ...PANES[r.pane]);
+  gl.uniform4f(U.taste, r.kind, r.wall, r.cloth, r.wood); gl.uniform3f(U.more, r.lamp, r.back, r.cover); gl.uniform3f(U.extra, r.left ?? 0, r.right ?? 0, r.sill ?? 0); gl.uniform4f(U.pane, ...PANES[r.pane]);
   gl.uniform1f(U.seed, r.seed); gl.uniform1f(U.grand, S.tab === 'grand' ? 1 : 0);
   // The whole window fits a narrow phone picture too.
   const wide = PANES[r.pane][0] * 2 * PANES[r.pane][2] + PANES[r.pane][3] + 0.3;
