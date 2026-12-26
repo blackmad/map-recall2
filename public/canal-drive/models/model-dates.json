@@ -20482,18 +20482,18 @@
       "dateSource": "asset-update"
     },
     "theater-amsterdam": {
-      "updatedAt": "2026-12-13T21:29:57.411Z",
-      "version": "741ac3c002b495c6",
+      "updatedAt": "2026-12-25T23:49:39.047Z",
+      "version": "626b01ec9c490252",
       "dateSource": "asset-update"
     },
     "theater-amsterdam.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.102Z",
-      "version": "b85a35cc1577e385",
+      "updatedAt": "2026-12-25T23:49:51.347Z",
+      "version": "0f1eeeacb52f989f",
       "dateSource": "asset-update"
     },
     "theater-amsterdam.lod2": {
-      "updatedAt": "2026-12-13T22:09:00.683Z",
-      "version": "d614ef1bd29c0d49",
+      "updatedAt": "2026-12-25T23:49:53.155Z",
+      "version": "ca01baf1a44c493d",
       "dateSource": "asset-update"
     },
     "theater-bellevue": {
@@ -23909,6 +23909,466 @@
     "zunderdorp-church.lod2": {
       "updatedAt": "2026-12-25T22:22:30.720Z",
       "version": "d72acb861679477f",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-22": {
+      "updatedAt": "2026-12-25T23:49:39.587Z",
+      "version": "ee38906b3aa8b243",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-22.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.235Z",
+      "version": "62a94196f1d1da90",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-22.lod2": {
+      "updatedAt": "2026-12-25T23:49:55.907Z",
+      "version": "ad63406102708d9b",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-13": {
+      "updatedAt": "2026-12-25T23:49:39.187Z",
+      "version": "69a661f63394f647",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-13.lod2": {
+      "updatedAt": "2026-12-25T23:49:53.703Z",
+      "version": "1c1affc69f88dccf",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-16": {
+      "updatedAt": "2026-12-25T23:49:39.223Z",
+      "version": "7a9527a044af3682",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-16.lod1": {
+      "updatedAt": "2026-12-25T23:49:51.595Z",
+      "version": "cbcc1a5fc4cc41ad",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-16.lod2": {
+      "updatedAt": "2026-12-25T23:49:53.979Z",
+      "version": "fc2b6cafe283abd6",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-19": {
+      "updatedAt": "2026-12-25T23:49:39.247Z",
+      "version": "20168704cbf8568a",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-19.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.459Z",
+      "version": "a05158e3491ed712",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-19.lod2": {
+      "updatedAt": "2026-12-25T23:49:56.499Z",
+      "version": "dac2236b899ffca2",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-2": {
+      "updatedAt": "2026-12-25T23:49:39.079Z",
+      "version": "21d3e7a629930057",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-221": {
+      "updatedAt": "2026-12-25T23:49:39.307Z",
+      "version": "ac673451eb0a1fcd",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-23": {
+      "updatedAt": "2026-12-25T23:49:39.279Z",
+      "version": "14c31be7c898524e",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-23.lod1": {
+      "updatedAt": "2026-12-25T23:49:51.839Z",
+      "version": "19ee4ebeb627a9f1",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-23.lod2": {
+      "updatedAt": "2026-12-25T23:49:54.555Z",
+      "version": "785ad5414fcfeed3",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-4": {
+      "updatedAt": "2026-12-26T00:04:00.671Z",
+      "version": "f25ac22c6e398e93",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-4.lod1": {
+      "updatedAt": "2026-12-25T23:49:51.719Z",
+      "version": "27db7131c5188251",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-4.lod2": {
+      "updatedAt": "2026-12-25T23:49:54.275Z",
+      "version": "c07d854d5b9d289e",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-9": {
+      "updatedAt": "2026-12-25T23:49:39.163Z",
+      "version": "c0663deb10b08185",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-9.lod1": {
+      "updatedAt": "2026-12-25T23:49:51.479Z",
+      "version": "3585a494df94561a",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-9.lod2": {
+      "updatedAt": "2026-12-25T23:49:53.459Z",
+      "version": "0bf7d64c5c329695",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-54": {
+      "updatedAt": "2026-12-25T23:49:39.611Z",
+      "version": "d80ff75b4eb4af2c",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-56": {
+      "updatedAt": "2026-12-25T23:49:39.635Z",
+      "version": "d85f3cf2cf56dd9d",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-58": {
+      "updatedAt": "2026-12-25T23:49:39.655Z",
+      "version": "073951e1d6bbc0d1",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-58.lod2": {
+      "updatedAt": "2026-12-25T23:49:55.259Z",
+      "version": "693b2e59c9e73e23",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-301": {
+      "updatedAt": "2026-12-25T23:49:39.375Z",
+      "version": "f94e6b9c1789c502",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-301.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.351Z",
+      "version": "319098532ae3dfc3",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-301.lod2": {
+      "updatedAt": "2026-12-25T23:32:01.510Z",
+      "version": "3890a1098514c385",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-401": {
+      "updatedAt": "2026-12-25T23:49:39.439Z",
+      "version": "b161e8fe4ff9e937",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-401.lod1": {
+      "updatedAt": "2026-12-25T23:49:51.967Z",
+      "version": "1b7aa3283b99034d",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-401.lod2": {
+      "updatedAt": "2026-12-25T23:49:55.067Z",
+      "version": "ed58d0fb739939e1",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-500": {
+      "updatedAt": "2026-12-25T23:49:39.475Z",
+      "version": "015a9d0bfd03280f",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-600": {
+      "updatedAt": "2026-12-25T23:49:39.523Z",
+      "version": "c7ae64e802b2cc4e",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-600.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.107Z",
+      "version": "0d6e20c6ce550c00",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-600.lod2": {
+      "updatedAt": "2026-12-25T23:49:55.611Z",
+      "version": "970fdbcb7081d937",
+      "dateSource": "asset-update"
+    },
+    "rigakade-28": {
+      "updatedAt": "2026-12-25T23:49:39.599Z",
+      "version": "8bbadb39fea42439",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-2.lod2": {
+      "updatedAt": "2026-12-25T23:49:56.731Z",
+      "version": "5aa29163a8207a6b",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-221.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.591Z",
+      "version": "d3721be21f7e6bd5",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-221.lod2": {
+      "updatedAt": "2026-12-25T23:49:56.959Z",
+      "version": "4ba69e474663832c",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-54.lod2": {
+      "updatedAt": "2026-12-25T23:49:57.475Z",
+      "version": "e61d19a5aea963fc",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-56.lod2": {
+      "updatedAt": "2026-12-25T23:49:57.619Z",
+      "version": "7125523d4376aa56",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-500.lod1": {
+      "updatedAt": "2026-12-25T23:49:52.783Z",
+      "version": "07c8aaa285013489",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-500.lod2": {
+      "updatedAt": "2026-12-25T23:49:57.163Z",
+      "version": "088dfc2e4a09a665",
+      "dateSource": "asset-update"
+    },
+    "rigakade-28.lod2": {
+      "updatedAt": "2026-12-25T23:49:57.339Z",
+      "version": "42361aae5588d48c",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-23-31": {
+      "updatedAt": "2026-12-26T00:51:18.027Z",
+      "version": "b6ab13d7878d6cfb",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-23-31.lod1": {
+      "updatedAt": "2026-12-26T00:52:06.927Z",
+      "version": "4ff2bc188b3651b5",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-23-31.lod2": {
+      "updatedAt": "2026-12-26T00:52:10.635Z",
+      "version": "7313217dcc0f323f",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-43-49": {
+      "updatedAt": "2026-12-26T01:30:26.175Z",
+      "version": "ee619484d1f6940d",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-43-49.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.555Z",
+      "version": "0bf7f6e784af02b1",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-43-49.lod2": {
+      "updatedAt": "2026-12-26T01:30:36.143Z",
+      "version": "ad6b0604c7a88042",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-9-21": {
+      "updatedAt": "2026-12-26T01:48:38.287Z",
+      "version": "b5097cf57c7dbb4c",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-9-21.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.331Z",
+      "version": "c1415e431451a53d",
+      "dateSource": "asset-update"
+    },
+    "archangelkade-9-21.lod2": {
+      "updatedAt": "2026-12-26T01:30:35.183Z",
+      "version": "318dbb674e099cdf",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-15-17": {
+      "updatedAt": "2026-12-26T01:30:26.019Z",
+      "version": "f2c0f32871343984",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-15-17.lod2": {
+      "updatedAt": "2026-12-26T01:30:35.363Z",
+      "version": "ba682ce26fee9c4d",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-21-27": {
+      "updatedAt": "2026-12-26T01:02:34.799Z",
+      "version": "95c485d15d9b7d71",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-21-27.lod1": {
+      "updatedAt": "2026-12-26T01:03:51.203Z",
+      "version": "3bc92778cff89416",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-21-27.lod2": {
+      "updatedAt": "2026-12-26T01:03:53.067Z",
+      "version": "3a90ad5483e63f3d",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-35": {
+      "updatedAt": "2026-12-26T00:46:50.027Z",
+      "version": "3670768f9efbe740",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-35.lod2": {
+      "updatedAt": "2026-12-26T00:52:08.887Z",
+      "version": "a57e530d323aed59",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-53-59": {
+      "updatedAt": "2026-12-26T01:30:26.043Z",
+      "version": "3f42e620a25124a7",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-53-59.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.447Z",
+      "version": "00c4151fc4e01c64",
+      "dateSource": "asset-update"
+    },
+    "danzigerbocht-53-59.lod2": {
+      "updatedAt": "2026-12-26T01:30:35.867Z",
+      "version": "ee44ab2a6b64d876",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-1": {
+      "updatedAt": "2026-12-26T00:50:27.399Z",
+      "version": "e142a2501451786b",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-1.lod2": {
+      "updatedAt": "2026-12-26T00:52:08.731Z",
+      "version": "1b8581896b4d3c3a",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-11": {
+      "updatedAt": "2026-12-26T01:30:25.851Z",
+      "version": "09a778d706f728c7",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-11.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.011Z",
+      "version": "cc7105dffbc69d6d",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-11.lod2": {
+      "updatedAt": "2026-12-26T01:30:33.899Z",
+      "version": "f5bc666af465106e",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-17": {
+      "updatedAt": "2026-12-26T01:08:53.971Z",
+      "version": "e6a5c9dd11ff295b",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-17.lod2": {
+      "updatedAt": "2026-12-26T01:09:17.847Z",
+      "version": "c7f5558e5e485505",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-25": {
+      "updatedAt": "2026-12-26T01:02:05.911Z",
+      "version": "9a35bd690661c2f3",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-25.lod2": {
+      "updatedAt": "2026-12-26T01:03:53.391Z",
+      "version": "7f3b660646ec887e",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-3": {
+      "updatedAt": "2026-12-26T01:03:14.667Z",
+      "version": "ca7a09290464a8e0",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-3.lod2": {
+      "updatedAt": "2026-12-26T01:03:51.931Z",
+      "version": "1ea3ef6d11c3b81b",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-8": {
+      "updatedAt": "2026-12-26T01:48:38.315Z",
+      "version": "aee33116cbcc9ec3",
+      "dateSource": "asset-update"
+    },
+    "danzigerkade-8.lod2": {
+      "updatedAt": "2026-12-26T00:52:11.183Z",
+      "version": "63b5a28857098cfe",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-3": {
+      "updatedAt": "2026-12-26T01:30:25.807Z",
+      "version": "e9150a5d541fe84f",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-3.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.223Z",
+      "version": "9d571b5feb671013",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-3.lod2": {
+      "updatedAt": "2026-12-26T01:30:34.655Z",
+      "version": "68b6b258dbcae862",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-36": {
+      "updatedAt": "2026-12-26T01:30:25.911Z",
+      "version": "1e6329d9e0495ca5",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-36.lod1": {
+      "updatedAt": "2026-12-26T01:30:33.127Z",
+      "version": "0a59593663e11f4c",
+      "dateSource": "asset-update"
+    },
+    "koivistokade-36.lod2": {
+      "updatedAt": "2026-12-26T01:30:34.407Z",
+      "version": "6cc7f231adc32498",
+      "dateSource": "asset-update"
+    },
+    "minervahavenweg-17-19": {
+      "updatedAt": "2026-12-26T01:30:25.983Z",
+      "version": "57df32b46515a66f",
+      "dateSource": "asset-update"
+    },
+    "minervahavenweg-17-19.lod2": {
+      "updatedAt": "2026-12-26T01:30:35.531Z",
+      "version": "730d9adbf15a73f4",
+      "dateSource": "asset-update"
+    },
+    "rigakade-12": {
+      "updatedAt": "2026-12-26T00:48:55.623Z",
+      "version": "8259102cbfd2ff2a",
+      "dateSource": "asset-update"
+    },
+    "rigakade-12.lod2": {
+      "updatedAt": "2026-12-26T00:52:09.819Z",
+      "version": "1565b2e7714bdbe9",
+      "dateSource": "asset-update"
+    },
+    "rigakade-29-37": {
+      "updatedAt": "2026-12-26T00:48:55.199Z",
+      "version": "b4beddfff8b89712",
+      "dateSource": "asset-update"
+    },
+    "rigakade-29-37.lod1": {
+      "updatedAt": "2026-12-26T00:52:07.187Z",
+      "version": "3c0da6e31545be4d",
+      "dateSource": "asset-update"
+    },
+    "rigakade-29-37.lod2": {
+      "updatedAt": "2026-12-26T00:52:12.447Z",
+      "version": "09e49856e6d00fb9",
+      "dateSource": "asset-update"
+    },
+    "rigakade-39-41": {
+      "updatedAt": "2026-12-26T00:47:59.879Z",
+      "version": "0223cb7ba0348e12",
+      "dateSource": "asset-update"
+    },
+    "rigakade-39-41.lod2": {
+      "updatedAt": "2026-12-26T00:52:12.671Z",
+      "version": "62c9a4687adb9eb6",
       "dateSource": "asset-update"
     }
   }

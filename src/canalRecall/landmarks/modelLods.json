@@ -1776,15 +1776,15 @@
     }
   },
   "theater-amsterdam": {
-    "sourceHash": "741ac3c002b495c6",
+    "sourceHash": "626b01ec9c490252",
     "buildVersion": 2,
-    "bytes": 32308,
-    "triangles": 539,
+    "bytes": 27868,
+    "triangles": 1249,
     "lod2": {
-      "sourceHash": "741ac3c002b495c6",
+      "sourceHash": "626b01ec9c490252",
       "buildVersion": 6,
-      "bytes": 4860,
-      "triangles": 108
+      "bytes": 6304,
+      "triangles": 123
     }
   },
   "vondelpark-open-air-theater": {
@@ -21281,6 +21281,374 @@
       "bytes": 15800,
       "triangles": 640,
       "cap": 800
+    }
+  },
+  "danzigerkade-9": {
+    "sourceHash": "c0663deb10b08185",
+    "buildVersion": 2,
+    "bytes": 40416,
+    "triangles": 2161,
+    "lod2": {
+      "sourceHash": "c0663deb10b08185",
+      "buildVersion": 6,
+      "bytes": 8396,
+      "triangles": 289
+    }
+  },
+  "danzigerkade-13": {
+    "lod2": {
+      "sourceHash": "69a661f63394f647",
+      "buildVersion": 6,
+      "bytes": 7392,
+      "triangles": 244
+    }
+  },
+  "danzigerkade-16": {
+    "sourceHash": "7a9527a044af3682",
+    "buildVersion": 2,
+    "bytes": 41932,
+    "triangles": 2189,
+    "lod2": {
+      "sourceHash": "7a9527a044af3682",
+      "buildVersion": 6,
+      "bytes": 8628,
+      "triangles": 275
+    }
+  },
+  "danzigerkade-4": {
+    "sourceHash": "f25ac22c6e398e93",
+    "buildVersion": 2,
+    "bytes": 32644,
+    "triangles": 1636,
+    "lod2": {
+      "sourceHash": "f25ac22c6e398e93",
+      "buildVersion": 6,
+      "bytes": 10668,
+      "triangles": 490
+    }
+  },
+  "danzigerkade-23": {
+    "sourceHash": "14c31be7c898524e",
+    "buildVersion": 2,
+    "bytes": 23144,
+    "triangles": 981,
+    "lod2": {
+      "sourceHash": "14c31be7c898524e",
+      "buildVersion": 6,
+      "bytes": 8204,
+      "triangles": 270
+    }
+  },
+  "moermanskkade-401": {
+    "sourceHash": "b161e8fe4ff9e937",
+    "buildVersion": 2,
+    "bytes": 86420,
+    "triangles": 5156,
+    "lod2": {
+      "sourceHash": "b161e8fe4ff9e937",
+      "buildVersion": 6,
+      "bytes": 12060,
+      "triangles": 506
+    }
+  },
+  "koivistokade-58": {
+    "lod2": {
+      "sourceHash": "073951e1d6bbc0d1",
+      "buildVersion": 6,
+      "bytes": 8012,
+      "triangles": 208
+    }
+  },
+  "moermanskkade-600": {
+    "sourceHash": "c7ae64e802b2cc4e",
+    "buildVersion": 2,
+    "bytes": 78380,
+    "triangles": 4801,
+    "lod2": {
+      "sourceHash": "c7ae64e802b2cc4e",
+      "buildVersion": 6,
+      "bytes": 12248,
+      "triangles": 439
+    }
+  },
+  "archangelkade-22": {
+    "sourceHash": "ee38906b3aa8b243",
+    "buildVersion": 2,
+    "bytes": 58124,
+    "triangles": 3715,
+    "lod2": {
+      "sourceHash": "ee38906b3aa8b243",
+      "buildVersion": 6,
+      "bytes": 8484,
+      "triangles": 260
+    }
+  },
+  "moermanskkade-301": {
+    "sourceHash": "f94e6b9c1789c502",
+    "buildVersion": 2,
+    "bytes": 77396,
+    "triangles": 5303,
+    "lod2": {
+      "sourceHash": "f94e6b9c1789c502",
+      "buildVersion": 6,
+      "bytes": 10504,
+      "triangles": 410
+    }
+  },
+  "danzigerkade-19": {
+    "sourceHash": "20168704cbf8568a",
+    "buildVersion": 2,
+    "bytes": 31632,
+    "triangles": 1570,
+    "lod2": {
+      "sourceHash": "20168704cbf8568a",
+      "buildVersion": 6,
+      "bytes": 7792,
+      "triangles": 233
+    }
+  },
+  "danzigerkade-2": {
+    "lod2": {
+      "sourceHash": "21d3e7a629930057",
+      "buildVersion": 6,
+      "bytes": 9104,
+      "triangles": 294
+    }
+  },
+  "danzigerkade-221": {
+    "sourceHash": "ac673451eb0a1fcd",
+    "buildVersion": 2,
+    "bytes": 38984,
+    "triangles": 1963,
+    "lod2": {
+      "sourceHash": "ac673451eb0a1fcd",
+      "buildVersion": 6,
+      "bytes": 9120,
+      "triangles": 255
+    }
+  },
+  "moermanskkade-500": {
+    "sourceHash": "015a9d0bfd03280f",
+    "buildVersion": 2,
+    "bytes": 49028,
+    "triangles": 3038,
+    "lod2": {
+      "sourceHash": "015a9d0bfd03280f",
+      "buildVersion": 6,
+      "bytes": 7384,
+      "triangles": 197
+    }
+  },
+  "rigakade-28": {
+    "lod2": {
+      "sourceHash": "8bbadb39fea42439",
+      "buildVersion": 6,
+      "bytes": 7020,
+      "triangles": 194
+    }
+  },
+  "koivistokade-54": {
+    "lod2": {
+      "sourceHash": "d80ff75b4eb4af2c",
+      "buildVersion": 6,
+      "bytes": 6012,
+      "triangles": 116
+    }
+  },
+  "koivistokade-56": {
+    "lod2": {
+      "sourceHash": "d85f3cf2cf56dd9d",
+      "buildVersion": 6,
+      "bytes": 5448,
+      "triangles": 85
+    }
+  },
+  "danzigerkade-11": {
+    "sourceHash": "09a778d706f728c7",
+    "buildVersion": 2,
+    "bytes": 34744,
+    "triangles": 1664,
+    "lod2": {
+      "sourceHash": "09a778d706f728c7",
+      "buildVersion": 6,
+      "bytes": 10304,
+      "triangles": 337
+    }
+  },
+  "danzigerkade-3": {
+    "lod2": {
+      "sourceHash": "ca7a09290464a8e0",
+      "buildVersion": 6,
+      "bytes": 4660,
+      "triangles": 70
+    }
+  },
+  "koivistokade-36": {
+    "sourceHash": "1e6329d9e0495ca5",
+    "buildVersion": 2,
+    "bytes": 35312,
+    "triangles": 1639,
+    "lod2": {
+      "sourceHash": "1e6329d9e0495ca5",
+      "buildVersion": 6,
+      "bytes": 18204,
+      "triangles": 806
+    }
+  },
+  "koivistokade-3": {
+    "sourceHash": "e9150a5d541fe84f",
+    "buildVersion": 2,
+    "bytes": 28816,
+    "triangles": 1412,
+    "lod2": {
+      "sourceHash": "e9150a5d541fe84f",
+      "buildVersion": 6,
+      "bytes": 10352,
+      "triangles": 401
+    }
+  },
+  "danzigerkade-1": {
+    "lod2": {
+      "sourceHash": "e142a2501451786b",
+      "buildVersion": 6,
+      "bytes": 6416,
+      "triangles": 123
+    }
+  },
+  "danzigerbocht-35": {
+    "lod2": {
+      "sourceHash": "3670768f9efbe740",
+      "buildVersion": 6,
+      "bytes": 5892,
+      "triangles": 112
+    }
+  },
+  "danzigerbocht-21-27": {
+    "sourceHash": "95c485d15d9b7d71",
+    "buildVersion": 2,
+    "bytes": 32436,
+    "triangles": 1265,
+    "lod2": {
+      "sourceHash": "95c485d15d9b7d71",
+      "buildVersion": 6,
+      "bytes": 9860,
+      "triangles": 314
+    }
+  },
+  "archangelkade-9-21": {
+    "sourceHash": "b5097cf57c7dbb4c",
+    "buildVersion": 2,
+    "bytes": 34764,
+    "triangles": 1520,
+    "lod2": {
+      "sourceHash": "b5097cf57c7dbb4c",
+      "buildVersion": 6,
+      "bytes": 10680,
+      "triangles": 401
+    }
+  },
+  "rigakade-12": {
+    "lod2": {
+      "sourceHash": "8259102cbfd2ff2a",
+      "buildVersion": 6,
+      "bytes": 5212,
+      "triangles": 67
+    }
+  },
+  "archangelkade-23-31": {
+    "sourceHash": "b6ab13d7878d6cfb",
+    "buildVersion": 2,
+    "bytes": 42240,
+    "triangles": 2157,
+    "lod2": {
+      "sourceHash": "b6ab13d7878d6cfb",
+      "buildVersion": 6,
+      "bytes": 12788,
+      "triangles": 516
+    }
+  },
+  "danzigerbocht-15-17": {
+    "lod2": {
+      "sourceHash": "f2c0f32871343984",
+      "buildVersion": 6,
+      "bytes": 7732,
+      "triangles": 218
+    }
+  },
+  "danzigerkade-17": {
+    "lod2": {
+      "sourceHash": "e6a5c9dd11ff295b",
+      "buildVersion": 6,
+      "bytes": 6940,
+      "triangles": 196
+    }
+  },
+  "danzigerkade-8": {
+    "lod2": {
+      "sourceHash": "aee33116cbcc9ec3",
+      "buildVersion": 6,
+      "bytes": 6164,
+      "triangles": 110
+    }
+  },
+  "danzigerkade-25": {
+    "lod2": {
+      "sourceHash": "9a35bd690661c2f3",
+      "buildVersion": 6,
+      "bytes": 5816,
+      "triangles": 131
+    }
+  },
+  "minervahavenweg-17-19": {
+    "lod2": {
+      "sourceHash": "57df32b46515a66f",
+      "buildVersion": 6,
+      "bytes": 6656,
+      "triangles": 111
+    }
+  },
+  "danzigerbocht-53-59": {
+    "sourceHash": "3f42e620a25124a7",
+    "buildVersion": 2,
+    "bytes": 26576,
+    "triangles": 1088,
+    "lod2": {
+      "sourceHash": "3f42e620a25124a7",
+      "buildVersion": 6,
+      "bytes": 8876,
+      "triangles": 254
+    }
+  },
+  "rigakade-29-37": {
+    "sourceHash": "b4beddfff8b89712",
+    "buildVersion": 2,
+    "bytes": 35848,
+    "triangles": 1543,
+    "lod2": {
+      "sourceHash": "b4beddfff8b89712",
+      "buildVersion": 6,
+      "bytes": 11492,
+      "triangles": 436
+    }
+  },
+  "rigakade-39-41": {
+    "lod2": {
+      "sourceHash": "0223cb7ba0348e12",
+      "buildVersion": 6,
+      "bytes": 6120,
+      "triangles": 131
+    }
+  },
+  "archangelkade-43-49": {
+    "sourceHash": "ee619484d1f6940d",
+    "buildVersion": 2,
+    "bytes": 25248,
+    "triangles": 951,
+    "lod2": {
+      "sourceHash": "ee619484d1f6940d",
+      "buildVersion": 6,
+      "bytes": 9768,
+      "triangles": 315
     }
   }
 }

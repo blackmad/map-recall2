@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## 2026-12-26: The older sheds and offices round the Minervahaven
+
+- 36 buildings in 19 models, the last of the Houthavens with the generated look: the sheds of the Danzigerbocht, Rigakade, Archangelkade and Minervahavenweg, the offices at Danzigerkade 3, 11
+  and 17 and Koivistokade 3, the car park behind fins at Koivistokade 36 and the warehouse at Danzigerkade 1. Outlines from the BAG, heights from 3DBAG, walls from the city's street photos.
+- Shared parts are in `scripts/landmarks/shed-parts.ts`: `shed` (ribbed sheet on any outline, with foot, coping and gates), `windows`, `roller`, `door`, `bay`, `gables`, `rooflight`.
+- The street through Danzigerbocht 55 (OSM way 848812240) is an open drive, 4.4 m wide and 4 m high.
+- Every plain wall that a street sees was laid beside its photo and is in `blank-walls-confirmed.json`. Where trees or storage racks hide a wall the entry says so. That round
+  found missing gates, windows and fins on nine models.
+- In a yard that no photo shows, the wall is plain or repeats the side that is known.
+- Four of the new models hid a live shop (`check:hidden-shops`): Danzigerkade 4, 8 and 25 and Archangelkade 9. Their glass is open now (`allow.json`, aperture mode); panes that are no shop are
+  skipped with a reason. The newest street photo decides: number 8 was repainted yellow and dark grey and got its cafés after the photo of 2024, and Archangelkade 9 has a glass corner on the yard side.
+
+## 2026-12-26: Eighteen newer offices by the Minervahaven
+
+- The Danzigerkade (2, 4, 9, 13, 16, 19, 23, 221), Moermanskkade (301, 401, 500, 600), Archangelkade 22, Rigakade 28 and Koivistokade 54, 56 and 58 were generated blocks: the
+  right outline with the same windows all round. Each has its own model now, read from the city's street photos of 2019-2025. Theater Amsterdam already had a plain model; it is rebuilt.
+- Shared parts are in `scripts/landmarks/glass-office-parts.ts`: `strips` (rows of window bays), `sheet` (a wall and its openings), `glassFloor` (a glass storey on any outline), `posts`.
+- Floors on columns and gateways are open: Theater Amsterdam's canopy, Danzigerkade 13 and 23, Moermanskkade 600, Archangelkade 22 and Koivistokade 56 (`throughPassages` in their specs).
+- Yard sides that no street photo sees repeat the front's rhythm (Koivistokade 54, 56 and 58). Every plain wall seen from a street has its photo in `blank-walls-confirmed.json`.
+- Several builds at once overwrite each other's lines in `signature-landmarks.json` and the model lists: build the whole batch once with `--only=a,b,c` before committing.
 ## 2026-12-26: Viaducts stand on their pillars
 
 - **What was missing.** A road viaduct over streets was drawn as a slab with nothing under it (`slabOnly`): a guessed row of piers had stood in the streets below. The city's

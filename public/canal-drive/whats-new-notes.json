@@ -2,6 +2,262 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+     "date": "2026-12-26",
+     "title": "The sheds round the Minervahaven get their own walls",
+     "text": "The older halls of the Danzigerbocht, Rigakade and Archangelkade were plain boxes with the same windows. Each is now built from street photos: painted gables, ribbed sheet, orange and yellow gates, dark window boxes. With the offices of this morning, every building round the Minervahaven has its own model.",
+     "where": [
+      4.877793,
+      52.396703
+     ],
+     "images": [
+      {
+       "src": "whats-new/2026-12-26-minervahaven-gables-before.jpg",
+       "alt": "Danzigerbocht 15: a plain cream box",
+       "caption": "Danzigerbocht 15 and 17 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-gables-after.jpg",
+       "alt": "Danzigerbocht 15: two pale gables with a long dark window in each and a yellow gate",
+       "caption": "Danzigerbocht 15 and 17 — After"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-archangelkade-before.jpg",
+       "alt": "Archangelkade 43: a row of blank white boxes",
+       "caption": "Archangelkade 43 to 49 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-archangelkade-after.jpg",
+       "alt": "Archangelkade 43: ribbed halls with dark window boxes upstairs and an orange gate",
+       "caption": "Archangelkade 43 to 49 — After"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-rigakade-before.jpg",
+       "alt": "Rigakade 29: a long beige wall with grey hatches",
+       "caption": "Rigakade 29 to 37 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-rigakade-after.jpg",
+       "alt": "Rigakade 29: a dark row of workshops under an orange band",
+       "caption": "Rigakade 29 to 37 — After"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "title": "A drive right through Danzigerbocht 55",
+     "text": "This brick hall with a dark top has a street running through it. The opening is as wide and high as the real one now, and you can ride through.",
+     "where": [
+      4.875424,
+      52.396109
+     ],
+     "images": [
+      {
+       "src": "whats-new/2026-12-26-minervahaven-drive-before.jpg",
+       "alt": "A tall grey block with a narrow slot at the bottom",
+       "caption": "Danzigerbocht 55 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-drive-after.jpg",
+       "alt": "A brick hall with a dark gable and a square drive through the middle",
+       "caption": "Danzigerbocht 55 — After"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "title": "Koivistokade: a car park behind concrete fins",
+     "text": "Koivistokade 36 was drawn as flats. It is a car park, with open decks behind upright fins and a brown lift tower. Koivistokade 3 and Danzigerkade 11 next to it are the pale concrete offices with narrow slits and orange wood they are in the street.",
+     "where": [
+      4.876263,
+      52.398004
+     ],
+     "images": [
+      {
+       "src": "whats-new/2026-12-26-minervahaven-carpark-before.jpg",
+       "alt": "Koivistokade 36: dark brick flats beside a white tower",
+       "caption": "Koivistokade 36 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-carpark-after.jpg",
+       "alt": "Koivistokade 36: open parking decks behind upright concrete fins",
+       "caption": "Koivistokade 36 — After"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-before.jpg",
+       "alt": "Koivistokade 3 and Danzigerkade 11: two dark brick blocks",
+       "caption": "Koivistokade 3 and Danzigerkade 11 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-after.jpg",
+       "alt": "Koivistokade 3 and Danzigerkade 11: pale concrete with tall slits, and orange wood in front of the top floors",
+       "caption": "Koivistokade 3 and Danzigerkade 11 — After"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "title": "A deli and a butcher at the Minervahaven",
+     "text": "The Italian deli at Danzigerkade 25 has its flag along the roof edge and tables behind the glass. The sausage makers at Archangelkade 9 have their glass corner under a white band. You can look into both, and into the cafés at Danzigerkade 4 and 8.",
+     "where": [
+      4.876437,
+      52.400574
+     ],
+     "images": [
+      {
+       "src": "whats-new/2026-12-26-minervahaven-deli-before.jpg",
+       "alt": "Danzigerkade 25: a dark brown box with one shop window",
+       "caption": "Danzigerkade 25 — Before"
+      },
+      {
+       "src": "whats-new/2026-12-26-minervahaven-deli-after.jpg",
+       "alt": "Danzigerkade 25: a grey front with a green, white and red edge along the roof",
+       "caption": "Danzigerkade 25 — After"
+      },
+      {"src": "whats-new/2026-12-26-minervahaven-butcher-before.jpg", "alt": "Archangelkade 9: a blank blue hall corner", "caption": "Archangelkade 9 — Before"},
+      {"src": "whats-new/2026-12-26-minervahaven-butcher-after.jpg", "alt": "Archangelkade 9: a dark tower over a glass corner shop with a white band", "caption": "Archangelkade 9 — After"}
+     ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Danzigerkade 2 and 4, rust red and ochre",
+      "text": "The two office blocks at the south end of the Danzigerkade were the same white block twice. Number 2 is now a rust red steel frame with terraces cut into it, and number 4 has ochre bands and a round corner. Theater Amsterdam next door is rebuilt too, with its glass hall behind tall black columns.",
+      "where": [
+        4.878286,
+        52.396964
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-south-before.jpg",
+          "alt": "Danzigerkade 2 and 4: two near-identical white office blocks",
+          "caption": "Danzigerkade 2 and 4 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-south-after.jpg",
+          "alt": "Danzigerkade 2 and 4: a rust red block with cut-out terraces beside one with ochre bands and a round corner",
+          "caption": "Danzigerkade 2 and 4 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The offices further up the Danzigerkade",
+      "text": "Numbers 9 to 23 and 221 each look like themselves. Number 9 is bare concrete with long balconies, number 16 has sliding screens and its number on the wall, and number 23 stands on columns that you can look under.",
+      "where": [
+        4.876624,
+        52.400348
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-9-before.jpg",
+          "alt": "Danzigerkade 9: a brown brick block with rows of small windows",
+          "caption": "Danzigerkade 9 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-9-after.jpg",
+          "alt": "Danzigerkade 9: a concrete building with long balconies",
+          "caption": "Danzigerkade 9 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-23-before.jpg",
+          "alt": "Danzigerkade 23: a grey shed with a closed ground floor",
+          "caption": "Danzigerkade 23 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-23-after.jpg",
+          "alt": "Danzigerkade 23: a brown ribbed building raised on concrete columns",
+          "caption": "Danzigerkade 23 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-before.jpg",
+          "alt": "Danzigerkade 221: a brick block over a glass ground floor",
+          "caption": "Danzigerkade 221 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.76,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-after.jpg",
+          "alt": "Danzigerkade 221: tall windows between brown panels over a pale concrete ground floor",
+          "caption": "Danzigerkade 221 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "White and dark offices on the Moermanskkade",
+      "text": "Five offices behind the Moermanskkade got their own shapes: white walls with small windows and balconies wrapped round the corner, a brown one with a deck at every floor, and a dark one whose floors hang out over the square.",
+      "where": [
+        4.870373,
+        52.399361
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-500-before.jpg",
+          "alt": "Moermanskkade 500: a plain glass box",
+          "caption": "Moermanskkade 500 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-500-after.jpg",
+          "alt": "Moermanskkade 500: a white building with small square windows and wide balconies at the corner",
+          "caption": "Moermanskkade 500 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-600-before.jpg",
+          "alt": "Moermanskkade 600: a white office block with stepped corners",
+          "caption": "Moermanskkade 600 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-600-after.jpg",
+          "alt": "Moermanskkade 600: a dark building with a wide band sticking out at every floor",
+          "caption": "Moermanskkade 600 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Slanted glass and a red wall on the Koivistokade",
+      "text": "Numbers 54, 56 and 58 were blocks with the same windows all round. Number 56 now leans its glass forward floor by floor beside a red ribbed wall and stands open at street level, and number 58 has pale metal panels over its shopfront. The builders' merchant on the Rigakade has its long glass corner.",
+      "where": [
+        4.872384,
+        52.397164
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-before.jpg",
+          "alt": "Koivistokade 56 and 58: a white and a black block with the same windows all round",
+          "caption": "Koivistokade 56 and 58 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-after.jpg",
+          "alt": "Koivistokade 56 and 58: slanted glass floors beside a red wall, and pale metal panels next door",
+          "caption": "Koivistokade 56 and 58 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-28-before.jpg",
+          "alt": "Rigakade 28: a grey shed with four closed shutters",
+          "caption": "Rigakade 28 — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.15,
+              0.72,
+              0.36
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-28-after.jpg",
+          "alt": "Rigakade 28: a low grey building with a long glass corner",
+          "caption": "Rigakade 28 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Viaducts stand on pillars",
       "text": "Motorways and roads that cross over your street used to hang in the air. They now stand on their pillars, 871 across the city, each one where the city's own survey has it and as thick as it really is.",
