@@ -32,6 +32,7 @@ test('steps in the middle go and the joint of the two walls stays', () => {
 test('a back stair, a small step, a wide wing and a deep wing stay', () => {
   const stay = (ring: P[], street = down) => assert.equal(cutFrontSteps(ring, street), ring);
   stay(atEnd, () => false);
+  assert.equal(cutFrontSteps(atEnd, down, () => false), atEnd, 'a neighbour stands against the far side');
   stay(atEnd.map(([x, y]) => [x, y < 0 ? -0.3 : y]));
   stay(atEnd.map(([x, y]) => [x, y < 0 ? -2.5 : y]));
   stay(atEnd.map(([x, y]) => [x === 1.6 ? 3 : x === 5 ? 8 : x, y]));

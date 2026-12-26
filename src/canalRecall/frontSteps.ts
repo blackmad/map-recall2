@@ -43,7 +43,7 @@ function corners(pts: readonly P[]): number[] {
 }
 
 /** One flight of steps taken off the open, counter-clockwise ring, or null when it has none. */
-function withoutOne(pts: readonly P[], onStreet: (a: P, b: P) => boolean): P[] | null {
+function withoutOne(pts: readonly P[], onStreet: (a: P, b: P) => boolean, free: (a: P, b: P) => boolean): P[] | null {
   const c = corners(pts), n = c.length;
   if (n < 6) return null;
   for (let k = 0; k < n; k++) for (const by of [1, -1] as const) {
@@ -56,6 +56,8 @@ function withoutOne(pts: readonly P[], onStreet: (a: P, b: P) => boolean): P[] |
     const middle = back <= STEPS_MAX_OUT_M && square(-by * turnAt(p(3), p(4), p(5)));
     if (!middle && back < out + FRONT_MIN_M) continue;
     if (!(by > 0 ? onStreet(p(0), p(1)) : onStreet(p(1), p(0)))) continue;
+    // Steps stand free in the street: a piece whose far side is a neighbour's wall is house (pands 0363100012175602 and 0363100012175596).
+    if (!(by > 0 ? free(p(2), p(3)) : free(p(3), p(2)))) continue;
     // Where the front's line meets the wall the steps end at.
     const [ax, ay] = p(1), ux = p(1)[0] - p(0)[0], uy = p(1)[1] - p(0)[1], [bx, by_] = p(3), vx = p(4)[0] - bx, vy = p(4)[1] - by_, det = ux * vy - uy * vx;
     if (!det) continue;
@@ -70,8 +72,8 @@ function withoutOne(pts: readonly P[], onStreet: (a: P, b: P) => boolean): P[] |
   return null;
 }
 
-/** A closed ring in metres without its front steps; the same array when it has none. `onStreet`: a wall, the house on its left. */
-export function cutFrontSteps(ring: readonly P[], onStreet: (a: P, b: P) => boolean): readonly P[] {
+/** A closed ring in metres without its front steps; the same array when it has none. `onStreet`: a wall, the house on its left; `free`: nothing is built against it. */
+export function cutFrontSteps(ring: readonly P[], onStreet: (a: P, b: P) => boolean, free: (a: P, b: P) => boolean = () => true): readonly P[] {
   if (ring.length < 7) return ring;
   let area = 0;
   for (let i = 1; i < ring.length; i++) area += ring[i - 1][0] * ring[i][1] - ring[i][0] * ring[i - 1][1];
@@ -79,15 +81,15 @@ export function cutFrontSteps(ring: readonly P[], onStreet: (a: P, b: P) => bool
   let pts: P[] = ring.slice(0, -1), changed = false;
   pts = pts.filter((p, i) => dist(pts[(i + pts.length - 1) % pts.length], p) > SAME_CORNER_M);
   if (area < 0) pts.reverse();
-  for (let i = 0; i < 4; i++) { const next = withoutOne(pts, onStreet); if (!next) break; pts = next; changed = true; }
+  for (let i = 0; i < 4; i++) { const next = withoutOne(pts, onStreet, free); if (!next) break; pts = next; changed = true; }
   if (!changed) return ring;
   if (area < 0) pts.reverse();
   return [...pts, pts[0]];
 }
 
 const M_PER_DEG_LAT = 111_320;
-/** The same over a pand's polygons in degrees, outer rings only. `onStreet` gets degrees too. */
-export function cutFrontStepsPolygons(polygons: number[][][][], onStreet: (a: number[], b: number[]) => boolean): number[][][][] {
+/** The same over a pand's polygons in degrees, outer rings only. `onStreet` and `free` get degrees too. */
+export function cutFrontStepsPolygons(polygons: number[][][][], onStreet: (a: number[], b: number[]) => boolean, free: (a: number[], b: number[]) => boolean = () => true): number[][][][] {
   let changed = false;
   const out = polygons.map(polygon => {
     const ring = polygon[0];
@@ -95,7 +97,7 @@ export function cutFrontStepsPolygons(polygons: number[][][][], onStreet: (a: nu
     const [lng0, lat0] = ring[0], kx = M_PER_DEG_LAT * Math.cos(lat0 * Math.PI / 180), source = new Map<P, number[]>();
     const metres = ring.map((p): P => { const m: P = [(p[0] - lng0) * kx, (p[1] - lat0) * M_PER_DEG_LAT]; source.set(m, p); return m; });
     const degrees = (m: P) => source.get(m) ?? [lng0 + m[0] / kx, lat0 + m[1] / M_PER_DEG_LAT];
-    const cut = cutFrontSteps(metres, (a, b) => onStreet(degrees(a), degrees(b)));
+    const cut = cutFrontSteps(metres, (a, b) => onStreet(degrees(a), degrees(b)), (a, b) => free(degrees(a), degrees(b)));
     if (cut === metres) return polygon;
     changed = true;
     return [cut.map(degrees), ...polygon.slice(1)];
