@@ -27,3 +27,11 @@ export const IGNORED_ERRORS: readonly RegExp[] = [
 export function isIgnoredErrorMessage(message: string): boolean {
   return IGNORED_ERRORS.some(pattern => pattern.test(message));
 }
+
+/**
+ * Is this one of our own test rides, not a rider? A driven browser (Playwright, safaridriver) says so itself; Claude's
+ * desktop browser names itself in the user agent. Sentry events from these carry the tag `testRide: yes`; they are still sent.
+ */
+export function isTestRide(browser: { webdriver?: boolean; userAgent?: string }): boolean {
+  return browser.webdriver === true || /\bClaude\/|HeadlessChrome/.test(browser.userAgent ?? '');
+}

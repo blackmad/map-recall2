@@ -3,7 +3,7 @@
 //
 //   npx tsx scripts/own-ground/build-overhangs.ts [--dir public/data/extracts/amsterdam/roads-v1/cells-v3] [--out <dir>] [--check]
 //
-// Run it last, after build-flush-verges.ts and build-road-tips.ts: both read whole polygons. --check writes nothing and
+// Run it last, after build-flush-verges.ts, build-road-tips.ts and build-paths-through.ts: they read whole polygons. --check writes nothing and
 // fails when a polygon still reaches more than OVERHANG_DM into a cell that could draw it.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';

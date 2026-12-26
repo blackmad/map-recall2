@@ -1,0 +1,35 @@
+{
+ "id": "taqwa-mosque",
+ "name": "Taqwa mosque",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 2014,
+ "surveyedSource": "BAG pand 0363100012241807 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012241807 Taqwa mosque (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#edebe6",
+  "white": "#f0efea",
+  "glass": "#55646a",
+  "dark": "#3b4144",
+  "stone": "#eeebe2",
+  "greyBrick": "#aab0b5",
+  "slate": "#7f8280",
+  "green": "#1f7a52",
+  "copper": "#c4c6c2"
+ },
+ "attribution": {
+  "title": "Taqwa mosque",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.853025,
+  52.39463
+ ]
+}

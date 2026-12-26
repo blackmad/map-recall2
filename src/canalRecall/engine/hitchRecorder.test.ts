@@ -49,8 +49,10 @@ test('the frame path allocates nothing: sampled heap of the loop with the record
   // charges them to the caller, so the whole profile is summed, not the recorder's frames), but not GC bookkeeping,
   // which makes total_allocated_bytes (below) noisy. An object or boxed number per frame would add 16+ bytes a frame.
   const { Session } = await import('node:inspector/promises');
+  // The recorder reads the fake clock: Node 22 boxes performance.now's result in the recorder's own functions, 74-82
+  // bytes a frame that are the clock's and not the recorder's.
   const clock = { t: 0 };
-  const rec = new HitchRecorder();
+  const rec = new HitchRecorder(() => clock.t);
   const none = new NoRecorder();
   rec.setNotch(3); rec.setPixelRatio(2); rec.setState(true, false, false);
   drive(rec, 3 * FRAME_SLOTS, clock);
@@ -70,18 +72,20 @@ test('the frame path allocates nothing: sampled heap of the loop with the record
     walk(profile.head);
     return { bytes, own };
   };
-  const base = await sampled(() => driveNone(none, n, clock));
-  const withRec = await sampled(() => drive(rec, n, clock));
+  // The lowest of four rounds: now and then V8 leaves one double boxed for a round (16 bytes a frame); a real object is in all.
+  let own = Infinity, perFrame = Infinity;
+  for (let round = 0; round < 4; round++) {
+    const base = await sampled(() => driveNone(none, n, clock));
+    const withRec = await sampled(() => drive(rec, n, clock));
+    own = Math.min(own, withRec.own / n); perFrame = Math.min(perFrame, (withRec.bytes - base.bytes) / n);
+  }
   session.disconnect();
-  const perFrame = (withRec.bytes - base.bytes) / n;
-  // Nothing in the recorder's own functions; the loop as a whole boxes about two clock reads a frame (~35 bytes): Node's
-  // performance.now is a JS function whose double result is boxed (16 bytes) when the 25-call loop runs out of inlining
-  // budget. Each call alone measures ~0.1 bytes a frame. An array per frame (frame path) would add 40-100+ bytes.
-  // Thresholds (2026-11-30): CI's Node 24 read 0.84 own and 49.8 whole-loop bytes a frame, and a local run at load 94 read
-  // 1.17 own, against 0.5 and 48 before. The bars now sit at half an object a frame (an object is 16+ bytes), above
-  // sampling noise and below any real per-frame allocation inside the recorder.
-  assert.ok(withRec.own / n < 8, `${(withRec.own / n).toFixed(3)} sampled bytes a frame inside hitchRecorder.ts`);
-  assert.ok(perFrame < 96, `${perFrame.toFixed(3)} sampled bytes a frame over the loop's own ${(base.bytes / n).toFixed(3)}`);
+  // The recorder's own functions stay under half an object a frame (16 bytes). The loop has its own bar because V8 charges an
+  // object made in an inlined function to the loop that called it.
+  // Measured 2026-12-25 on Node 22 and 24: at most 7 bytes a frame in 40 runs, and 16 or more with a one-field object added
+  // to any one of frameBegin, frameEnd, commitMotion, begin and end.
+  assert.ok(own < 8, `${own.toFixed(3)} sampled bytes a frame inside hitchRecorder.ts`);
+  assert.ok(perFrame < 14, `${perFrame.toFixed(3)} sampled bytes a frame over the loop's own`);
 });
 type SampleNode = { callFrame: { url: string; functionName: string }; selfSize: number; children: SampleNode[] };
 

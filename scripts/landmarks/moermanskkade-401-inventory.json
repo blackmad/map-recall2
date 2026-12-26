@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "moermanskkade-401",
+ "pand": "0363100012245506",
+ "brief": "scripts/landmarks/moermanskkade-401-brief.md",
+ "signature": [
+  "mk401-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-251",
+   "bearing": 251,
+   "lengthM": 39.3,
+   "centre": [
+    4.8704425,
+    52.399613
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00548",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-71",
+   "bearing": 71,
+   "lengthM": 39.2,
+   "centre": [
+    4.870745,
+    52.3996775
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_003125",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "mk401-bands",
+     "kind": "other",
+     "where": "white parapet bands that turn the rounded corners",
+     "approxSizeM": [
+      41.7,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00532",
+     "how": "boxes on a rounded ring"
+    }
+   ]
+  },
+  {
+   "tag": "w03-161",
+   "bearing": 161,
+   "lengthM": 20.1,
+   "centre": [
+    4.8706925,
+    52.3994715
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00556",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-341",
+   "bearing": 341,
+   "lengthM": 10.5,
+   "centre": [
+    4.8704285,
+    52.3998055
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00539",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-341",
+   "bearing": 341,
+   "lengthM": 6.8,
+   "centre": [
+    4.8705865,
+    52.399839
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00536",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
