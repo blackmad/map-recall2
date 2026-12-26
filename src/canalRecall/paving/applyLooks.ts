@@ -13,7 +13,7 @@ type P2 = readonly [number, number];
 export interface LookSurface { h: number; /** The survey's class; without one no cycle path is told apart. */ c?: string; rings: readonly (readonly P2[])[] }
 type Layers = Partial<Record<string, PackedMesh>>;
 
-const BIN_M = 20;
+const BIN_M = 20, PAST_M = 0.25;
 const BESIDE: readonly P2[] = [[0, 0], ...[0.4, 0.9].flatMap(r => [0, 1, 2, 3, 4, 5, 6, 7].map((k): P2 => [r * Math.cos(k * Math.PI / 4), r * Math.sin(k * Math.PI / 4)]))];
 /** Which surface with a look a point lies in: ground level first, then the decks. */
 export function surfaceFinder(surfaces: readonly LookSurface[], looks: ReadonlyMap<number, SurfaceLook>): (x: number, y: number, hint: number) => number {
@@ -122,7 +122,15 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
       const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
       hint = at((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, hint);
       // Paving laid on from a surface (the strip along a quay, cornerPaving.ts) touches it with a corner only.
-      if (hint < 0 && layer !== 'cycle') for (const v of [a, b, c]) if ((hint = at(P[v], P[v + 1], last)) >= 0) break;
+      // The built pavement reaches a hand past the survey's line, so the corner is also looked for a little further on.
+      if (hint < 0 && layer !== 'cycle') {
+        const mx = (P[a] + P[b] + P[c]) / 3, my = (P[a + 1] + P[b + 1] + P[c + 1]) / 3;
+        for (const past of [0, PAST_M]) for (const v of [a, b, c]) {
+          if (hint >= 0) break;
+          const dx = P[v] - mx, dy = P[v + 1] - my, l = Math.hypot(dx, dy) || 1;
+          hint = at(P[v] + dx / l * past, P[v + 1] + dy / l * past, last);
+        }
+      }
       if (hint >= 0) last = hint;
       const look = hint < 0 ? undefined : looks.get(hint), target = (look && lookLayer(layer, look, surfaces[hint].c)) || '';
       let d = to.get(target); if (!d) to.set(target, d = { take: [], look: [] });

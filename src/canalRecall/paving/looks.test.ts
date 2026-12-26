@@ -120,5 +120,6 @@ test('paving laid on from a surface, touching it with a corner only, takes its l
   const m = (x: number): PackedMesh => ({ positions: Float32Array.from([x, 1, 0, x + 6, 1, 0, x + 6, 3, 0]), normals: new Float32Array(9), uvs: new Float32Array(6), indices: Uint32Array.from([0, 1, 2]) });
   const looks = new Map([[0, lookOf('tile', 'pavement')]]), on = (x: number) => applyLooks({ paving: m(x) } as Record<string, PackedMesh>, [square(0)], looks);
   assert.equal(on(9.9).pavingTile?.indices.length, 3);
+  assert.equal(on(10.2).pavingTile?.indices.length, 3, 'the built pavement reaches a hand past the survey');
   assert.equal(on(10.5).paving?.indices.length, 3);
 });

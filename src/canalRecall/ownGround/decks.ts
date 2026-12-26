@@ -328,6 +328,8 @@ const CLEAR_SPAN_M = 35;
 const PINCH_MAX_M = 2.5;
 /** The edge goes straight on for this far past the parapet's end at most, m. */
 const STRAIGHT_ON_M = 4;
+/** The water is no further off than this, m, where the edge past the parapet's end keeps the deck's own level. */
+const WET_TO_M = 0.5;
 
 /**
  * One measured deck. `ground` is the relief without decks (for burying the
@@ -363,8 +365,13 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const out = widths?.walked, el = Math.max(hl, out?.left[i] ?? 0), er = Math.max(hr, out?.right[i] ?? 0);
     const oL: Vec2 = [p.x[i] + n[0] * el, p.y[i] + n[1] * el], oR: Vec2 = [p.x[i] - n[0] * er, p.y[i] - n[1] * er];
     // Past the road's half-width (an outline wider than the road, DeckProfile.sides) the surface there is the canal: the deck's own level.
-    const zAt = (q: Vec2, w: number) => (!height ? z : w > hw + 0.01 ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
-    return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl), zR: zAt(R, hr),
+    // Past the parapet's end it is the street beside the bridge once the water is behind: the deck's side stood up through the pavement there (BRU0069, note 01e0bffd).
+    const onStreet = (q: Vec2, side: number) => {
+      const e = ends[side], end = !e ? -1 : i < e[0] ? e[0] : i > e[1] ? e[1] : -1, d = end < 0 ? 1 : Math.hypot(p.x[end] - p.x[i], p.y[end] - p.y[i]) || 1;
+      return end >= 0 && ![0, 0.5, 1].some(b => overWater(q[0] + (p.x[end] - p.x[i]) / d * b * WET_TO_M, q[1] + (p.y[end] - p.y[i]) / d * b * WET_TO_M));
+    };
+    const zAt = (q: Vec2, w: number, side: number) => (!height ? z : w > hw + 0.01 && !onStreet(q, side) ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
+    return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl, 0), zR: zAt(R, hr, 1),
       water: overWater(p.x[i], p.y[i]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: ground(L[0], L[1]), gR: ground(R[0], R[1]),
       // Over a hole past a way deck's water (wayDecks.ts HOLE_M: an underpass, its ramps) or a dry overpass
       // (dryOverpasses.ts), an edge with a drop outside it takes a parapet, as over the water; an edge beside

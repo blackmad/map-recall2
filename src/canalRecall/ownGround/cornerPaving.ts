@@ -15,6 +15,8 @@ export const CORNER_REACH_M = 14;
 /** The pavement is looked for this far inland of the stone, m: the map's shore is no further off. */
 const STRIP_MAX_M = 3.5;
 const LOOK_STEP_M = 0.1, ALONG_M = 0.5;
+/** The pavement's edge is ragged: a corner of it between two feet, further off their line than this, gets a foot of its own, m; feet stand no closer than that. */
+const OFF_LINE_M = 0.04, FEET_MIN_M = 0.05;
 /** It goes in under the stone and over the pavement's edge by this much, m, and lies this much over the land. */
 const LAP_M = 0.06, OVER_M = 0.015;
 
@@ -35,7 +37,10 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
   const hit = (f: Foot): { at: Vec2; of: RoadMesh; d: number } | null => {
     for (let d = capM; d <= STRIP_MAX_M; d += LOOK_STEP_M) {
       const x = f.at[0] + f.in[0] * d, y = f.at[1] + f.in[1] * d, of = paving(x, y);
-      if (of) return { at: [f.at[0] + f.in[0] * (d + LAP_M), f.at[1] + f.in[1] * (d + LAP_M)], of, d };
+      if (!of) continue;
+      let out = Math.max(capM, d - LOOK_STEP_M), on = d;
+      while (on - out > 0.01) { const m = (on + out) / 2; if (paving(f.at[0] + f.in[0] * m, f.at[1] + f.in[1] * m)) on = m; else out = m; }
+      return { at: [f.at[0] + f.in[0] * (on + LAP_M), f.at[1] + f.in[1] * (on + LAP_M)], of, d: on };
     }
     return null;
   };
@@ -48,14 +53,27 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
   });
   for (const c of near) {
     const l = Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]), n = Math.max(1, Math.ceil(l / ALONG_M)), ia = inland(c.a, c.in), ib = inland(c.b, c.in);
-    const feet = Array.from({ length: n + 1 }, (_, k): Foot => {
-      const t = k / n, w: Vec2 = [ia[0] + (ib[0] - ia[0]) * t, ia[1] + (ib[1] - ia[1]) * t], wl = Math.hypot(w[0], w[1]) || 1;
+    const foot = (t: number): Foot => {
+      const w: Vec2 = [ia[0] + (ib[0] - ia[0]) * t, ia[1] + (ib[1] - ia[1]) * t], wl = Math.hypot(w[0], w[1]) || 1;
       return { at: [c.a[0] + (c.b[0] - c.a[0]) * t, c.a[1] + (c.b[1] - c.a[1]) * t], z: c.a[2] + (c.b[2] - c.a[2]) * t, in: [w[0] / wl, w[1] / wl] };
-    });
-    const hits = feet.map(hit);
-    for (let k = 0; k < n; k++) {
+    };
+    const feet: Foot[] = [foot(0)], hits = [hit(feet[0])];
+    /** Feet between the last one and `t`, as many as the pavement's edge asks for. */
+    const walk = (t0: number, p: ReturnType<typeof hit>, t: number, f: Foot, q: ReturnType<typeof hit>): void => {
+      if ((t - t0) * l > FEET_MIN_M * 2) {
+        const mids = [0.25, 0.5, 0.75].map(u => { const at = t0 + (t - t0) * u, g = foot(at), h = hit(g); return { u, at, g, h }; });
+        if (mids.some(({ u, h }) => !p || !q || !h ? !!(p || q || h) : Math.abs(h.d - (p.d + (q.d - p.d) * u)) > OFF_LINE_M || h.of !== p.of)) {
+          const m = mids[1];
+          walk(t0, p, m.at, m.g, m.h); walk(m.at, m.h, t, f, q);
+          return;
+        }
+      }
+      feet.push(f); hits.push(q);
+    };
+    for (let k = 0; k < n; k++) { const f = foot((k + 1) / n); walk(k / n, hits[hits.length - 1], (k + 1) / n, f, hit(f)); }
+    for (let k = 0; k + 1 < feet.length; k++) {
       const p = hits[k], q = hits[k + 1];
-      if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + LOOK_STEP_M / 2) continue;
+      if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + 0.02) continue;
       const g = feet[k], h = feet[k + 1], d = (p.d + q.d) / 2;
       if ([0.25, 0.5, 0.75, 1].some(t => [g, h, null].some(f => { const at = f ?? { at: mid(g.at, h.at), in: mid(g.in, h.in) }, s = capM + (d - capM) * t; return onStone(at.at[0] + at.in[0] * s, at.at[1] + at.in[1] * s); }))) continue;
       const m = (out[p.of] ??= emptyMesh()), rows = [[feet[k], p], [feet[k + 1], q]].map(([f, h]) => {

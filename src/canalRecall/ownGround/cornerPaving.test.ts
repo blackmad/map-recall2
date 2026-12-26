@@ -25,3 +25,12 @@ test('nothing where the pavement lies against the stone, is grass, or is far off
   assert.deepEqual(strip(1.5, 'grass'), {});
   assert.deepEqual(strip(5), {});
 });
+
+test('a corner of the pavement between two feet leaves no tear: the strip follows a ragged edge', () => {
+  // The pavement reaches 1 m further out in a tooth between x = 3.1 and 3.4, where no half-metre foot stands.
+  const edge = (x: number) => (x > 3.1 && x < 3.4 ? 0.7 : 1.7), m = cornerPaving(quay, [[0, 0]], CAP, (x, y) => (y <= -edge(x) ? 'paving' : null), () => 0.9).paving!, P = m.positions;
+  const covers = (x: number, y: number) => { for (let t = 0; t < m.indices.length; t += 3) { const [a, b, c] = [0, 1, 2].map(k => m.indices[t + k] * 3), side = (p: number, q: number) => (P[q] - P[p]) * (y - P[p + 1]) - (P[q + 1] - P[p + 1]) * (x - P[p]); if (side(a, b) >= -1e-9 && side(b, c) >= -1e-9 && side(c, a) >= -1e-9) return true; } return false; };
+  const deepest = (x: number) => { let y = -CAP; while (covers(x, y - 0.01)) y -= 0.01; return -y; };
+  for (const x of [2.3, 2.9, 3.6, 4.2]) assert.ok(deepest(x) >= 1.7, `bare land at x ${x}: paved to ${deepest(x).toFixed(2)} m`);
+  assert.ok(deepest(3.25) < 0.9, 'over the tooth it stops at the tooth');
+});
