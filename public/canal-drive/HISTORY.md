@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shop names read from the street photos (2026-12-26)
+
+- **What:** 99 fronts take the name on their 2025 sign (`shopNoteFixesPhotoNames.ts`, spread into `NOTE_FIXES`): 53 where the game had another name
+  (changeBackedByListing) and 46 where it had none (namelessBackedByListing), from the sign-reading thread's
+  `/mnt/project-files/sign-reading/answers/names-to-change.json`, each looked at by eye. Only listing-backed names: a newer listing than the game's
+  name must agree with the photo (David's rule, De Clercqstraat 40). The trade follows the name.
+- **Left out:** AMSTA (a vacant note fix wins), a sushi sign that can't be read, RONGSEN and WILLEM TIEMAN (trade unclear). The 67 photo-only changes
+  and 41 photo-only names, and the 10 listing-backed entries added at 09:10 UTC, are not applied yet.
+- **Watch:** Kinkerstraat 8 (TeleWorld) was already lettered on the neighbouring pand, so a name can stand twice where two pands share a front.
+  `sign-punctuation.ts` turns PULL BEAR into PULL & BEAR on main's data; it was not re-run here.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
