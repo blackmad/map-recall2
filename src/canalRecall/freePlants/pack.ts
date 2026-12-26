@@ -89,12 +89,31 @@ async function readPack(root: string): Promise<PlantPack | null> {
 }
 
 const textures = new WeakMap<PlantPack, any>();
-/** The pack's one texture, shared by every layer that draws from it: never dispose it. */
+/** The pack's one texture, shared by every layer that draws from it: never dispose it. Plain filtering: a sharper one (anisotropy 4) made far leaves flash (`calmFar`). */
 export function packTexture(THREE: any, pack: PlantPack): any {
   let t = textures.get(pack);
-  if (!t) textures.set(pack, t = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 4, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }));
+  if (!t) textures.set(pack, t = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 1, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }));
   return t;
 }
 
 /** Both sides of a leaf are lit as the crown it hangs in: three.js turns a back face's normal round, which blackens half the leaves. */
 export const KEEP_NORMAL = (chunk: string): string => chunk.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
+
+/**
+ * The photographed leaves have fine light and dark in them. On a plant a few pixels big that detail falls between the
+ * pixels, and beds 10 to 40 m away flashed while riding (26 Dec 2026, the OLVG junction). So where a leaf is drawn
+ * small, its colour goes half way to a coarser level of the picture: not at all below 2 texels a pixel, in full from 8
+ * on. Its outline is always read at the normal level: a coarser one closes the gaps, and bushes became cabbages.
+ */
+export const FAR_CALM = { from: 1, full: 3, levels: 2, share: 0.5 } as const;
+const CALM_MAP = /* glsl */ `
+#ifdef USE_MAP
+  vec2 leafTexels = vec2(textureSize(map, 0)), leafX = dFdx(vMapUv) * leafTexels, leafY = dFdy(vMapUv) * leafTexels;
+  float leafLevel = 0.5 * log2(max(max(dot(leafX, leafX), dot(leafY, leafY)), 1e-6));
+  vec4 leafTexel = texture2D(map, vMapUv);
+  vec3 leafCalm = texture2D(map, vMapUv, ${FAR_CALM.levels.toFixed(1)}).rgb;
+  float leafShare = ${FAR_CALM.share} * clamp((leafLevel - ${FAR_CALM.from.toFixed(1)}) / ${(FAR_CALM.full - FAR_CALM.from).toFixed(1)}, 0.0, 1.0);
+  diffuseColor *= vec4(mix(leafTexel.rgb, leafCalm, leafShare), leafTexel.a);
+#endif`;
+/** The fragment shader of a material that draws from the pack's picture, calm at a distance. */
+export const calmFar = (fragmentShader: string): string => fragmentShader.replace('#include <map_fragment>', CALM_MAP);

@@ -25,7 +25,7 @@ import { HANGING_LIGHTS_EXTRACT, decodeLights } from '../hangingLights/extract';
 import { lightMesh } from '../hangingLights/models';
 import { ROAD_COVERS_EXTRACT, coverMesh, decodeCovers } from '../roadCovers/extract';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
-import { KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantMesh, type PlantPack } from '../freePlants/pack';
+import { calmFar, KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantMesh, type PlantPack } from '../freePlants/pack';
 
 const W = () => globalThis as any;
 function flagOn(name: string, env: string, kill: string, dflt: boolean): boolean {
@@ -240,6 +240,7 @@ export class StreetLifeLayer {
 #ifdef USE_INSTANCING_COLOR
  vColor.rgb = mix(color.rgb, instanceColor.rgb, step(0.98, color.r) * step(color.g, 0.02) * step(0.98, color.b));
 #endif`);
+        if (pack) s.fragmentShader = calmFar(s.fragmentShader);
         if (pack && paint) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vItemFade;')
           .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
