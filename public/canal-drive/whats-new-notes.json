@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Buildings no longer hang in the air while a place loads",
+      "text": "Hand-made buildings waited until a whole square kilometre around them was finished before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own street is known.",
+      "where": [
+        5.019412,
+        52.307
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-before.jpg",
+          "alt": "The fire station of Driemond hanging above the bank with daylight under it",
+          "caption": "Fire station, Driemond — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.2,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
+          "alt": "The same fire station standing on the bank",
+          "caption": "Fire station, Driemond — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more dark rings on ribbed walls",
       "text": "The ribbed teal hall on the Haparandaweg showed dark rings that moved as you rode past. They came from the soft shade the game puts in corners, which mistook some of the thin ribs for corners. It now sees such a wall as one flat surface, so the ribs stay and the rings are gone, on this hall and on every other wall with fine ribs or slats.",
       "where": [
@@ -1334,35 +1363,6 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Buildings no longer hang in the air while a place loads",
-      "text": "Hand-made buildings waited until a whole square kilometre around them was finished before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own street is known.",
-      "where": [
-        5.019412,
-        52.307
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-models-stand-early-before.jpg",
-          "alt": "The fire station of Driemond hanging above the bank with daylight under it",
-          "caption": "Fire station, Driemond — Before",
-          "guard": {
-            "target": [
-              0.18,
-              0.2,
-              0.65,
-              0.45
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
-          "alt": "The same fire station standing on the bank",
-          "caption": "Fire station, Driemond — After"
         }
       ]
     },
