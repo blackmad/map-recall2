@@ -20364,12 +20364,12 @@
     }
   },
   "danzigerkade-4": {
-    "sourceHash": "84627216c5af71fd",
+    "sourceHash": "f25ac22c6e398e93",
     "buildVersion": 2,
     "bytes": 32644,
     "triangles": 1636,
     "lod2": {
-      "sourceHash": "84627216c5af71fd",
+      "sourceHash": "f25ac22c6e398e93",
       "buildVersion": 6,
       "bytes": 10668,
       "triangles": 490

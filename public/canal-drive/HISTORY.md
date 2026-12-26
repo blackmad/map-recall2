@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 2026-12-25: Eighteen newer offices by the Minervahaven
+## 2026-12-26: Eighteen newer offices by the Minervahaven
 
 - The Danzigerkade (2, 4, 9, 13, 16, 19, 23, 221), Moermanskkade (301, 401, 500, 600), Archangelkade 22, Rigakade 28 and Koivistokade 54, 56 and 58 were generated blocks: the
   right outline with the same windows all round. Each has its own model now, read from the city's street photos of 2019-2025. Theater Amsterdam already had a plain model; it is rebuilt.

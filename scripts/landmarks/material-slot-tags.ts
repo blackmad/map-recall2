@@ -6829,7 +6829,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#4a4b4d', why: 'flat bitumen roof'},
     bronze: {slot: 'paint', measured: '#4b4742', why: 'dark bronze rails, gates and copings'},
     canopyGlass: {slot: 'glass', measured: '#a9b9bd', why: 'glass balcony rails'},
-    gold: {slot: 'paint', measured: '#8a6d42', why: 'gold metal floors, ribs and frames'},
+    gold: {slot: 'paint', measured: '#7a694c', why: 'gold metal floors, ribs and frames'},
     concrete: {slot: 'stucco', measured: '#989a9d', why: 'concrete plinth and column'},
   },
   'danzigerkade-9': {

@@ -3,6 +3,130 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Danzigerkade 2 and 4, rust red and ochre",
+      "text": "The two office blocks at the south end of the Danzigerkade were the same white block twice. Number 2 is now a rust red steel frame with terraces cut into it, and number 4 has ochre bands and a round corner. Theater Amsterdam next door is rebuilt too, with its glass hall behind tall black columns.",
+      "where": [
+        4.878286,
+        52.396964
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-south-before.jpg",
+          "alt": "Danzigerkade 2 and 4: two near-identical white office blocks",
+          "caption": "Danzigerkade 2 and 4 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-south-after.jpg",
+          "alt": "Danzigerkade 2 and 4: a rust red block with cut-out terraces beside one with ochre bands and a round corner",
+          "caption": "Danzigerkade 2 and 4 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The offices further up the Danzigerkade",
+      "text": "Numbers 9 to 23 and 221 each look like themselves. Number 9 is bare concrete with long balconies, number 16 has sliding screens and its number on the wall, and number 23 stands on columns that you can look under.",
+      "where": [
+        4.876624,
+        52.400348
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-9-before.jpg",
+          "alt": "Danzigerkade 9: a brown brick block with rows of small windows",
+          "caption": "Danzigerkade 9 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-9-after.jpg",
+          "alt": "Danzigerkade 9: a concrete building with long balconies",
+          "caption": "Danzigerkade 9 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-23-before.jpg",
+          "alt": "Danzigerkade 23: a grey shed with a closed ground floor",
+          "caption": "Danzigerkade 23 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-23-after.jpg",
+          "alt": "Danzigerkade 23: a brown ribbed building raised on concrete columns",
+          "caption": "Danzigerkade 23 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-before.jpg",
+          "alt": "Danzigerkade 221: a brick block over a glass ground floor",
+          "caption": "Danzigerkade 221 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-after.jpg",
+          "alt": "Danzigerkade 221: tall windows between brown panels over a pale concrete ground floor",
+          "caption": "Danzigerkade 221 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "White and dark offices on the Moermanskkade",
+      "text": "Five offices behind the Moermanskkade got their own shapes: white walls with small windows and balconies wrapped round the corner, a brown one with a deck at every floor, and a dark one whose floors hang out over the square.",
+      "where": [
+        4.870373,
+        52.399361
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-500-before.jpg",
+          "alt": "Moermanskkade 500: a plain glass box",
+          "caption": "Moermanskkade 500 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-500-after.jpg",
+          "alt": "Moermanskkade 500: a white building with small square windows and wide balconies at the corner",
+          "caption": "Moermanskkade 500 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-600-before.jpg",
+          "alt": "Moermanskkade 600: a white office block with stepped corners",
+          "caption": "Moermanskkade 600 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-moermanskkade-600-after.jpg",
+          "alt": "Moermanskkade 600: a dark building with a wide band sticking out at every floor",
+          "caption": "Moermanskkade 600 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Slanted glass and a red wall on the Koivistokade",
+      "text": "Numbers 54, 56 and 58 were blocks with the same windows all round. Number 56 now leans its glass forward floor by floor beside a red ribbed wall and stands open at street level, and number 58 has pale metal panels over its shopfront. The builders' merchant on the Rigakade has its long glass corner.",
+      "where": [
+        4.872384,
+        52.397164
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-before.jpg",
+          "alt": "Koivistokade 56 and 58: a white and a black block with the same windows all round",
+          "caption": "Koivistokade 56 and 58 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-after.jpg",
+          "alt": "Koivistokade 56 and 58: slanted glass floors beside a red wall, and pale metal panels next door",
+          "caption": "Koivistokade 56 and 58 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-28-before.jpg",
+          "alt": "Rigakade 28: a grey shed with four closed shutters",
+          "caption": "Rigakade 28 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-28-after.jpg",
+          "alt": "Rigakade 28: a low grey building with a long glass corner",
+          "caption": "Rigakade 28 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [

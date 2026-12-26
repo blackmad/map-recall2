@@ -520008,7 +520008,7 @@
         "slate": "#4a4b4d",
         "bronze": "#4b4742",
         "canopyGlass": "#a9b9bd",
-        "gold": "#8a6d42",
+        "gold": "#7a694c",
         "concrete": "#989a9d"
       },
       "attribution": {
@@ -520241,13 +520241,13 @@
       "bytes": 68556,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "84627216c5af71fd",
+        "sourceHash": "f25ac22c6e398e93",
         "buildVersion": 2,
         "bytes": 32644,
         "triangles": 1636
       },
       "lod2": {
-        "sourceHash": "84627216c5af71fd",
+        "sourceHash": "f25ac22c6e398e93",
         "buildVersion": 6,
         "bytes": 10668,
         "triangles": 490
