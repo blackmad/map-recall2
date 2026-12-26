@@ -12,7 +12,7 @@ type Game = {
   _raceKey: string | null;
   _shareUrl?: string | null;
   routeFrom: { id?: string; name: string; lat: number; lng: number };
-  routeTo: { name: string; reviewStop?: string };
+  routeTo: { name: string };
   routePois: Array<{ id: string; name: string; lat: number; lng: number }>;
   player: { x: number; y: number; speed: number };
   track: { finishPoint: { x: number; y: number } };
@@ -31,7 +31,6 @@ async function arrive(page: Page) {
   await page.evaluate(() => { window.canalRecallGame.state = 4; });
   await page.evaluate(() => {
     const game = window.canalRecallGame;
-    if (game.routeTo.reviewStop) game.routeTo = { ...game.routeTo, reviewStop: undefined };
     game.player.x = game.track.finishPoint.x;
     game.player.y = game.track.finishPoint.y;
     game.player.speed = 0;

@@ -176,8 +176,8 @@ test('?tour= starts the tour, hides a street stop until arrival, and rides on st
   expect(done.stamp).toMatchObject({ kind: 'tour', name: 'Jewish Amsterdam', isNew: true });
   expect(done.completed).toBe(true);
   expect((await storedStamps(page))['tour:jewish-amsterdam']).toMatchObject({ kind: 'tour', how: 'completed' });
-  // The whole tour rode by bike; the player's saved travel mode never changed.
-  expect((await storedPrefs(page)).travelMode ?? 'boat').toBe('boat');
+  // The whole tour rode by bike, the default; the next test checks that a saved choice survives a tour.
+  expect((await storedPrefs(page)).travelMode ?? 'car').toBe('car');
   await page.waitForTimeout(400);
   await page.screenshot({ path: shot('tour-complete') });
 });
