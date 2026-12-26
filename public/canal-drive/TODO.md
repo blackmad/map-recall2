@@ -80,9 +80,13 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 - **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
 ## Ornate gables and small panes (Claude, lane ornate-gables)
 
-- Read the panes of the other houses from before 1860 without a model (canal belt and Jordaan, about 3,000) from street photos, and which of the
-  82 houses with a cornice and register-named carving have a carved attic. Results go in `scripts/look/build-read-fronts.ts` (`w`, `carving`).
-- 16 stepped fronts are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+- The bulk photo reading (project folder `ornate-gables/pane-reading/read-by-neon-low.json`) also names carving on 705 houses (499 scrolls, 206 crests). Look at
+  a sample before carving from it: one spout gable with plain stone trim was called scrolls.
+- 260 old houses have no usable street view and 67 have a doubtful pane count; windows of 16 panes and more are drawn with twelve.
+- Per-house models whose windows say `sash-small-panes` still draw 7 to 10 cm bars. Count their panes on the photo, put `panes` on the front and reinstall
+  (41 done). Not reinstalled: Geldersekade 90 (over the triangle budget), Nieuwmarkt 20-22 (a reinstall would open its ground floor as a live shop).
+- 11 stepped fronts and 25 pushed off the middle are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+- The readings of the city's front plants are only partly saved (`street-realism/readings`), so `build-front-leaves.ts` can't be run again for the whole city.
 
 ## Canal houses from photos (Claude, lane canal-gables)
 
@@ -682,6 +686,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
+- **Row templates by district** (`docs/handoffs/buurt-generators-20261115.md`, round 10): Bos en Lommer and the measured De Baarsjes are staged and need David's yes on the look, then
+  `publish.ts` and a world recompile. Next in the template: bay windows, balconies, stair strips, wide and narrow windows, paired doors. Next area: Museumkwartier and Willemspark, front by front (3,255
+  fronts, readings in the project's `coverage/reads/museumkwartier`).
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
 - **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
 - **Sint Antoniesbreestraat:** main blocks done; neighbours left: panden 171628 (Pentagon), 182986-182988, 183056, 182579, 182578, 182320, 182329-182331, 182909, 185844, 171311.
@@ -1705,6 +1712,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **strawinskypad-100:** the canopy is 1.55 m deep where the real one is ~4 m (the see-through gate limits it); the glass corners are square where the real ones are rounded.
 - **oosterdokseiland-wonen:** no glass balustrades; curved corner facets have no windows; the loggia pattern is approximate.
 - **republica:** the north-strip balconies fail the overhang gate; the outside stair and roof railings are missing.
+- **Van Vloten, Meeuwenlaan 128:** the room behind the windows is the workshop of the garage trade (tyres, tools); the real one is a car showroom, which the room kit does not have.
+- **Bos en Lommerplein shopping centre:** still missing are the stairs under the east bridge (the ground is a slope there) and the lift and small pavilion on the square; the walls round the yards are inferred.
 - **bos-en-lommerplein-kantoor:** the tower's metal-panel face is drawn as brick, and the low east part is not separated from the tower.
 - **zaandammerplein-blok-a:**
   - The gablets over the chamfered gateway corners are missing.
@@ -1878,7 +1887,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Distant landmarks at lod1:** `?landmarkFarLod=<m>` is merged off. The frames (2026-11-27) showed a visible loss on De Bijenkorf, Hotel de l'Europe and the Stopera at 300 m, for 4–12 % fewer triangles. David has not ruled. Better lod1s for the large-facade landmarks are needed before any default.
 - **Next triangle work:** hidden cell buildings were skipped in round 20261127d, but the GPU saving was only 3–4 %. Before any further cut, cost the remaining ~2.2 M triangles a frame in GPU ms per layer. Batch the hide-only index uploads (about 5 MB/s while riding). swap-zfight now gates at a 150 px ceiling (main 77–98 px; the round-1 bug was 292).
 - **Flag leftovers:** a few repeats of the Dam aerial before/after pair, to settle the one hazy frame. Dead code after the retirement: groundShare ShareHost/shareClient, the worker's 'order' handler, pendingWalls.ts, and the unused SPEC_WALL_LIFT fields.
-- **iPhone crash:** not reproduced; the friend's kills were on the now-deleted MapLibre path. Ask for the iPhone's Analytics Data (JetsamEvent) to confirm. The margin is measured on the simulator only. The next memory target is boot memory and the overview-map vertex arrays.
+- **iPhone crash (P0):** proven on 25 Dec by the iPhone's own log: iOS closes the page process at 2 GB, and even with every optional part off a ride dies after 14 to 25 s. Aim well under 2 GB. Done: the overview and leftovers, tables as data (HISTORY, 26 Dec). Next: lists of small objects (road snap segments 27 MB, ferry track 33, clearances 25), loading in steps on a phone, the road network (about 48 MB), the workers (about 500 MB in all), graphics memory; then confirm on the phone.
 - **Desktop power left (`docs/perf/desktop-power-20261127.md`):** allocation 33–50 MB/s → under 20 (three's uniform uploads, spread game-frame calls); wrapper objects force world-matrix updates through whole subtrees every frame (~0.4 ms); `onViewChange` costs 15–19 ms/s, throttle to ~10 Hz; the GPU is geometry-bound at dpr 2; a landmark budget of 96 needs a quiet-GPU memory reading; a 10-minute post-GC heap series.
 - **Perf end-game: PARKED 2026-11-29 (David's plan, executor session "Ring faces and smooth ride").** Lanes 3–5, triangle counts and governor work are stopped. Smoothness belongs to the executor; no perf lane starts without a cause ranked by its in-game hitch recorder. Earlier notes: **Perf end-game (`docs/handoffs/perf-endgame-plan-20261128.md`):** David's rulings 2026-11-28: the engine may lower distant detail by itself; hard ceilings that fail merges (only David raises one); battery behaves as mains. Lane 1 merged (round 20261129b: fixed ceilings at 13 poses, desktop gates, iPhone reports until repeatable); lanes 2–5 next. Bench: `PORT=<dev port> CANAL_PW_TIMING=1 /tmp/canal-pw.sh npx tsx scripts/perf/bench.mjs --label mains-quiet` (then `battery-quiet`). Benches need two quiet 20-minute windows (mains, battery) and one real-iPhone run. A quiet Mac draws ~6 ms of GPU a frame; the 11-28 choppiness was another Metal job sharing the GPU (`docs/perf/desktop-gpu-20261128.md`).
 - **Perf rulings (#404, 2026-11-29):** lanes 2–3 aim at the weighted budget (far layers ×0.2), not 2.4 M raw. Detail drops only through the governor on devices that miss frames, and today's ceilings stay as the no-growth gate. Aerial desktop GPU limit is 800 MB (was 700). Lane 2 (r24-e) is merged: weighted census, four detail notches and the governor, on by default (`?frameBudget=0`). Lane r24-d is merged: all 13 desktop views are under their ceilings on the Mac. Open: lane 3 (count gates per notch); the quiet bench windows on mains and battery; a real iPhone ride; the "always" far-levels step, held after it failed the blind test (Westerkerk nave see-through); sustained outside GPU load (ollama) can hold the governor at its floor, a pixel ratio of 0.75 and notch 4.

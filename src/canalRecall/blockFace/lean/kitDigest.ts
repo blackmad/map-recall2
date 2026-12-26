@@ -151,6 +151,7 @@ export const NOT_FOR_AUTHORS: Readonly<Record<string, string>> = {
   loggia: 'Transvaalbuurt 1922 loggias; no ring face', friezeVents: 'canal-belt attic lights', corbelTable: 'Duivelseiland corbel tables; no ring face', eavesOverhang: 'Plan Zuid flat-roof overhangs; no ring face',
   dormerParty: 'Treslong half dormers', dormerHoist: 'De Pijp shop rows', dormerCap: 'hoist caps (canal belt)',
   retailSlot: 'code-set (scripts/block-face/retail-slot-migrate.ts opens a shopfront to the live retail layer)',
+  panes: 'code-set (the pane counts read on each house photo, scripts/look pane counts, PR 824)',
 };
 
 /** The member names of an exported interface in the validator source (one level). */

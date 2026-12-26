@@ -478284,6 +478284,800 @@
     }
   },
   {
+    "id": "bos-en-lommerplein-2",
+    "name": "Bos en Lommerplein 2-136",
+    "category": "ordinary",
+    "modelUrl": "./models/bos-en-lommerplein-2.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012097332"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84648677,
+        52.37851706
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 60.2,
+      "widthMetres": 74.6
+    },
+    "surveyed": {
+      "anchor": [
+        4.84648677,
+        52.37851706
+      ],
+      "northOffsetDegrees": -0.428,
+      "source": "Vertex average of the BAG 0363100012097332 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the Leeuwendalersweg pavement, 0.7 m NAP (scripts/landmarks/bos-en-lommerplein-2-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerplein-2-inventory.json. North offset -0.43: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 26,
+    "bagYear": 2003,
+    "materialOverrides": {
+      "brick": "#645a5b",
+      "greyBrick": "#564d4d",
+      "ochre": "#7f4a42",
+      "stone": "#dedfda",
+      "frame": "#cfcec6",
+      "slate": "#4a4e50",
+      "copper": "#bfa694",
+      "sandstone": "#77716c",
+      "concrete": "#8f908c",
+      "pink": "#8b887b",
+      "blue": "#8fa3ab",
+      "red": "#7a3a36",
+      "glass": "#5d6f7a",
+      "white": "#8b8f8e",
+      "bronze": "#54463f",
+      "green": "#2f6b45"
+    },
+    "attribution": {
+      "title": "Bos en Lommerplein 2-136 (2003)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012097332",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): dark brick homes with balconies over a glass shop floor, a corner tower with white window boxes, a red brick front with a glass wall over the shops on the raised square; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.84664098,
+            52.37827654
+          ],
+          [
+            4.84701332,
+            52.3783502
+          ],
+          [
+            4.84692718,
+            52.3785145
+          ],
+          [
+            4.8467454,
+            52.37886045
+          ],
+          [
+            4.8467241,
+            52.37885622
+          ],
+          [
+            4.84670599,
+            52.37885265
+          ],
+          [
+            4.84668452,
+            52.37884841
+          ],
+          [
+            4.84664599,
+            52.37884081
+          ],
+          [
+            4.84662425,
+            52.37883652
+          ],
+          [
+            4.84658611,
+            52.37882899
+          ],
+          [
+            4.84625986,
+            52.37876462
+          ],
+          [
+            4.84647226,
+            52.3783611
+          ],
+          [
+            4.84637249,
+            52.37834152
+          ],
+          [
+            4.8463682,
+            52.37834973
+          ],
+          [
+            4.84612956,
+            52.37830329
+          ],
+          [
+            4.84613404,
+            52.37829469
+          ],
+          [
+            4.84614839,
+            52.37826712
+          ],
+          [
+            4.84617965,
+            52.37820702
+          ],
+          [
+            4.8461838,
+            52.37819905
+          ],
+          [
+            4.84618939,
+            52.37818782
+          ],
+          [
+            4.84664098,
+            52.37827654
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bos-en-lommerplein-146",
+    "name": "Bos en Lommerplein 138-174 and the Blue Tower",
+    "category": "ordinary",
+    "modelUrl": "./models/bos-en-lommerplein-146.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012150733",
+      "NL.IMBAG.Pand.0363100012201129",
+      "NL.IMBAG.Pand.0363100012227645",
+      "NL.IMBAG.Pand.0363100012201127",
+      "passage:NL.IMBAG.Pand.0363100012227645:0",
+      "passage:NL.IMBAG.Pand.0363100012227645:1",
+      "passage:NL.IMBAG.Pand.0363100012227645:2"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84573113,
+        52.37916537
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 79.8,
+      "widthMetres": 69.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.84573113,
+        52.37916537
+      ],
+      "northOffsetDegrees": -0.429,
+      "source": "Vertex average of the BAG 0363100012150733 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the Leeuwendalersweg pavement, 0.7 m NAP (scripts/landmarks/bos-en-lommerplein-146-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerplein-146-inventory.json. North offset -0.43: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 41.5,
+    "bagYear": 2003,
+    "materialOverrides": {
+      "brick": "#645a5b",
+      "greyBrick": "#564d4d",
+      "ochre": "#7f4a42",
+      "stone": "#dedfda",
+      "frame": "#cfcec6",
+      "slate": "#4a4e50",
+      "copper": "#bfa694",
+      "sandstone": "#77716c",
+      "concrete": "#8f908c",
+      "pink": "#8b887b",
+      "blue": "#8fa3ab",
+      "red": "#7a3a36",
+      "glass": "#5d6f7a",
+      "white": "#8b8f8e",
+      "bronze": "#38708f",
+      "green": "#4389a3",
+      "gold": "#c4202f"
+    },
+    "attribution": {
+      "title": "Bos en Lommerplein 138-174 and the Blue Tower (2003)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012150733",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): dark brick homes with balconies over shops, a hotel tower in blue glass on a brick foot, a red brick front with a glass wall over the shops on the raised square, two volumes that bridge the ways up to it; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.84644959,
+            52.37942371
+          ],
+          [
+            4.84597124,
+            52.37932943
+          ],
+          [
+            4.84556426,
+            52.37932155
+          ],
+          [
+            4.84555871,
+            52.37932135
+          ],
+          [
+            4.84555321,
+            52.37932084
+          ],
+          [
+            4.84554781,
+            52.37932003
+          ],
+          [
+            4.84554255,
+            52.37931893
+          ],
+          [
+            4.84553746,
+            52.37931755
+          ],
+          [
+            4.84553261,
+            52.3793159
+          ],
+          [
+            4.84552802,
+            52.37931398
+          ],
+          [
+            4.84552371,
+            52.37931182
+          ],
+          [
+            4.84551975,
+            52.37930944
+          ],
+          [
+            4.84551614,
+            52.37930686
+          ],
+          [
+            4.84551292,
+            52.37930407
+          ],
+          [
+            4.84551013,
+            52.37930113
+          ],
+          [
+            4.84550777,
+            52.37929805
+          ],
+          [
+            4.84550587,
+            52.37929485
+          ],
+          [
+            4.84550444,
+            52.37929155
+          ],
+          [
+            4.84550351,
+            52.37928819
+          ],
+          [
+            4.84550307,
+            52.3792848
+          ],
+          [
+            4.84550313,
+            52.37928139
+          ],
+          [
+            4.84551323,
+            52.37909701
+          ],
+          [
+            4.84551395,
+            52.37909388
+          ],
+          [
+            4.84551481,
+            52.37909077
+          ],
+          [
+            4.84551581,
+            52.37908766
+          ],
+          [
+            4.84551795,
+            52.37908208
+          ],
+          [
+            4.8455205,
+            52.37907657
+          ],
+          [
+            4.84552348,
+            52.37907113
+          ],
+          [
+            4.84559425,
+            52.37908505
+          ],
+          [
+            4.84561625,
+            52.37904277
+          ],
+          [
+            4.84565586,
+            52.37905041
+          ],
+          [
+            4.84566674,
+            52.37903029
+          ],
+          [
+            4.84562717,
+            52.3790224
+          ],
+          [
+            4.84565931,
+            52.37896105
+          ],
+          [
+            4.84560106,
+            52.37894942
+          ],
+          [
+            4.84568369,
+            52.37879271
+          ],
+          [
+            4.84651884,
+            52.37895721
+          ],
+          [
+            4.84655611,
+            52.37896455
+          ],
+          [
+            4.84657808,
+            52.37896888
+          ],
+          [
+            4.8466174,
+            52.37897662
+          ],
+          [
+            4.84663906,
+            52.37898089
+          ],
+          [
+            4.8466781,
+            52.37898859
+          ],
+          [
+            4.84644959,
+            52.37942371
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bos-en-lommerplein-250",
+    "name": "Stadsloket West, Bos en Lommerplein 176-270",
+    "category": "ordinary",
+    "modelUrl": "./models/bos-en-lommerplein-250.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012118358"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84524238,
+        52.3785128
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 71.7,
+      "widthMetres": 149.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.84524238,
+        52.3785128
+      ],
+      "northOffsetDegrees": -0.429,
+      "source": "Vertex average of the BAG 0363100012118358 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the Leeuwendalersweg pavement, 0.7 m NAP (scripts/landmarks/bos-en-lommerplein-250-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerplein-250-inventory.json. North offset -0.43: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 26,
+    "bagYear": 2003,
+    "materialOverrides": {
+      "brick": "#645a5b",
+      "greyBrick": "#564d4d",
+      "ochre": "#7f4a42",
+      "stone": "#dedfda",
+      "frame": "#cfcec6",
+      "slate": "#4a4e50",
+      "copper": "#bfa694",
+      "sandstone": "#77716c",
+      "concrete": "#8f908c",
+      "pink": "#8b887b",
+      "blue": "#8fa3ab",
+      "red": "#7a3a36",
+      "glass": "#5d6f7a",
+      "white": "#8b8f8e",
+      "bronze": "#2e2d2c",
+      "green": "#6a3b45",
+      "gold": "#b0243a"
+    },
+    "attribution": {
+      "title": "Stadsloket West, Bos en Lommerplein 176-270 (2003)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012118358",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): red steel offices on a black tiled foot, a tall glass door in smooth dark brick, homes with balconies, a corner tower that stands out over the street, a red brick front with a glass wall over the shops on the raised square; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.84538077,
+            52.37904264
+          ],
+          [
+            4.84542813,
+            52.37905236
+          ],
+          [
+            4.84542321,
+            52.3790616
+          ],
+          [
+            4.84541923,
+            52.37907101
+          ],
+          [
+            4.84541622,
+            52.37908055
+          ],
+          [
+            4.84541418,
+            52.37909019
+          ],
+          [
+            4.84541312,
+            52.37909988
+          ],
+          [
+            4.84540314,
+            52.37927965
+          ],
+          [
+            4.84540169,
+            52.37931921
+          ],
+          [
+            4.8451919,
+            52.37931482
+          ],
+          [
+            4.84517282,
+            52.37927492
+          ],
+          [
+            4.84514238,
+            52.37920344
+          ],
+          [
+            4.84492846,
+            52.37871031
+          ],
+          [
+            4.84493046,
+            52.37871009
+          ],
+          [
+            4.84487995,
+            52.37859309
+          ],
+          [
+            4.84487761,
+            52.37859326
+          ],
+          [
+            4.84472946,
+            52.37825199
+          ],
+          [
+            4.8447757,
+            52.37824364
+          ],
+          [
+            4.84472743,
+            52.37813291
+          ],
+          [
+            4.84488373,
+            52.37810843
+          ],
+          [
+            4.84491612,
+            52.37810415
+          ],
+          [
+            4.84494896,
+            52.37810142
+          ],
+          [
+            4.84498205,
+            52.37810023
+          ],
+          [
+            4.84501518,
+            52.37810062
+          ],
+          [
+            4.84504816,
+            52.37810257
+          ],
+          [
+            4.84505446,
+            52.37810301
+          ],
+          [
+            4.8450812,
+            52.37797597
+          ],
+          [
+            4.84512297,
+            52.37797883
+          ],
+          [
+            4.84512345,
+            52.37797663
+          ],
+          [
+            4.84520518,
+            52.37799287
+          ],
+          [
+            4.84520535,
+            52.37799354
+          ],
+          [
+            4.84544335,
+            52.3780407
+          ],
+          [
+            4.84578049,
+            52.37810706
+          ],
+          [
+            4.84577428,
+            52.37811895
+          ],
+          [
+            4.84573437,
+            52.37819478
+          ],
+          [
+            4.84572422,
+            52.37821407
+          ],
+          [
+            4.84572001,
+            52.37822207
+          ],
+          [
+            4.84548212,
+            52.37817521
+          ],
+          [
+            4.84548654,
+            52.3781668
+          ],
+          [
+            4.84535702,
+            52.37814164
+          ],
+          [
+            4.84510177,
+            52.3786266
+          ],
+          [
+            4.84512544,
+            52.37868235
+          ],
+          [
+            4.84558594,
+            52.37877331
+          ],
+          [
+            4.84550329,
+            52.37892978
+          ],
+          [
+            4.84544552,
+            52.37891867
+          ],
+          [
+            4.84538077,
+            52.37904264
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "meeuwenlaan-128",
+    "name": "Van Vloten, Meeuwenlaan 128",
+    "category": "ordinary",
+    "modelUrl": "./models/meeuwenlaan-128.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012095789"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.92403226,
+        52.3868915
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 45.5,
+      "widthMetres": 56.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.92403226,
+        52.3868915
+      ],
+      "northOffsetDegrees": -0.367,
+      "source": "Vertex average of the BAG 0363100012095789 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.95 m NAP (scripts/landmarks/meeuwenlaan-128-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/meeuwenlaan-128-inventory.json. North offset -0.37: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 14.3,
+    "bagYear": 1952,
+    "materialOverrides": {
+      "brick": "#cfcdc6",
+      "stone": "#dfe1de",
+      "white": "#d3d8d8",
+      "slate": "#2f3133",
+      "concrete": "#9aa0a4",
+      "pink": "#82888d",
+      "bronze": "#b9bebd",
+      "greyBrick": "#6d6f6e",
+      "sandstone": "#cfd2d0",
+      "copper": "#a5765c",
+      "ochre": "#75675f",
+      "blue": "#8b9092",
+      "frame": "#e4e6e4",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Van Vloten, Meeuwenlaan 128 (1952)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012095789",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a low glass showroom between white brick piers that bends round the corner under a white and black roof edge, a white tiled box, and a workshop hall of white frames under grey corrugated cladding; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9237657,
+            52.38693519
+          ],
+          [
+            4.92370103,
+            52.38687251
+          ],
+          [
+            4.92363075,
+            52.38680441
+          ],
+          [
+            4.92365462,
+            52.38679568
+          ],
+          [
+            4.92416394,
+            52.38660089
+          ],
+          [
+            4.92429912,
+            52.38673321
+          ],
+          [
+            4.92410922,
+            52.38680642
+          ],
+          [
+            4.92411699,
+            52.38681456
+          ],
+          [
+            4.92412191,
+            52.38681933
+          ],
+          [
+            4.92419166,
+            52.38688698
+          ],
+          [
+            4.92419113,
+            52.38688838
+          ],
+          [
+            4.9242307,
+            52.38689405
+          ],
+          [
+            4.92423268,
+            52.38689428
+          ],
+          [
+            4.92422327,
+            52.38691974
+          ],
+          [
+            4.92422556,
+            52.38692006
+          ],
+          [
+            4.92426418,
+            52.38695776
+          ],
+          [
+            4.92422613,
+            52.38705971
+          ],
+          [
+            4.92409902,
+            52.38710873
+          ],
+          [
+            4.92393181,
+            52.38708549
+          ],
+          [
+            4.92378479,
+            52.38694248
+          ],
+          [
+            4.92377698,
+            52.386935
+          ],
+          [
+            4.9237687,
+            52.38693809
+          ],
+          [
+            4.9237657,
+            52.38693519
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "id": "prinsengracht-289-293",
     "name": "Prinsengracht 289-293 and Westermarkt 21",
     "modelUrl": "./models/prinsengracht-289-293.glb",

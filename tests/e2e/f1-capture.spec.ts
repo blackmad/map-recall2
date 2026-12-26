@@ -14,10 +14,8 @@ test('landing', async ({ page }, info) => {
     localStorage.setItem('canalRecall.whatsNewSeen.v1', '9999-12-31');
   }, entries);
   await page.goto('/canal-drive/landing.html');
-  await expect(page.locator('#landing-returning-slot')).toBeVisible();
+  await expect(page.locator('html.landing-returning .hero-words')).toBeVisible();
   await page.waitForTimeout(500);
-  const cards = await page.locator('[data-landing-card]').count();
-  console.log(`F1 ${TAG} ${info.project.name} landing cards=${cards}`);
   await page.screenshot({ path: `${SHOTS}/${TAG}-landing-${info.project.name}.png` });
 });
 

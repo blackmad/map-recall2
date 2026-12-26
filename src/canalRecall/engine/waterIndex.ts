@@ -3,17 +3,21 @@
 // vector-map.js `isWater`'s queryRenderedFeatures on the basemap's fills:
 // deterministic, works off screen, does not depend on what is drawn.
 
-import { PolygonGrid } from '../ownMap/geometry';
+import { PolygonGrid, type PolygonSource } from '../ownMap/geometry';
 import { toLocal, type Vec2 } from '../ownMap/frame';
 
 export class WaterIndex {
   private readonly grid: PolygonGrid;
+  private readonly under: PolygonGrid | null;
   /** `underBridges`: the channels under bridges the polygons leave out (ownMap/underBridges.ts). */
-  constructor(polygons: readonly (readonly (readonly Vec2[])[])[], underBridges: readonly (readonly Vec2[])[] = []) { this.grid = new PolygonGrid(underBridges.length ? [...polygons, ...underBridges.map(r => [r])] : polygons); }
+  constructor(polygons: readonly (readonly (readonly Vec2[])[])[] | PolygonSource, underBridges: PolygonSource | null = null) {
+    this.grid = new PolygonGrid(polygons);
+    this.under = underBridges?.length ? new PolygonGrid(underBridges) : null;
+  }
   isWater(lng: number, lat: number): boolean {
     const [x, y] = toLocal(lng, lat);
     return this.contains(x, y);
   }
   /** The same in the map's own metres. */
-  contains(x: number, y: number): boolean { return this.grid.contains(x, y); }
+  contains(x: number, y: number): boolean { return this.grid.contains(x, y) || !!this.under?.contains(x, y); }
 }

@@ -3697,6 +3697,30 @@
         "232:25.2": "not the sausage makers' glass corner (street photo 2025-09-29)"
       }
     },
+    "bos-en-lommerplein-2": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Bos en Lommerplein 2 (2026-12-25). Albert Heijn, KFC, HEMA, Holland & Barrett, Coffee Company, TrainMore, Petit Kaddour and Droppie: all fourteen shopfronts are open bays.",
+      "approved": "2026-12-26"
+    },
+    "bos-en-lommerplein-146": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Bos en Lommerplein 146 (2026-12-25). Vomar, Basic-Fit, Xenos, La Chica, De Valentino's and Johnny's Burgers: all thirteen shopfronts are open bays.",
+      "approved": "2026-12-26"
+    },
+    "bos-en-lommerplein-250": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Bos en Lommerplein 250 (2026-12-25). ADL Markt, Kruidvat, the bakery, Dilara, FEBO and Manzaram: all twelve shopfronts are open bays.",
+      "approved": "2026-12-26"
+    },
+    "meeuwenlaan-128": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Van Vloten, Meeuwenlaan 128 (2026-12-26): the car dealer's glass showroom; its thirteen windows between brick piers are open bays of one shop.",
+      "approved": "2026-12-26"
+    },
     "prinsengracht-290-294": {
       "mode": "open",
       "kind": "shop-row",

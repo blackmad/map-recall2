@@ -4,7 +4,7 @@ import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
-import { straightenJoggedPolygons } from './joggedFronts.js';
+import { STEP_BUILT_BEFORE, straightenJoggedPolygons } from './joggedFronts.js';
 import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
@@ -356,7 +356,7 @@ type UnitLogo = { layer: number; rect: readonly [number, number, number, number]
 type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
  * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts), a flat front filed as short
- * steps as one line (joggedFronts.ts). Not where walls were read
+ * steps, or an old house's with one small step, as one line (joggedFronts.ts). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
  * another of `pool` (the chunk's features and its context) stands on.
  */
@@ -372,9 +372,11 @@ export function drawnOutline(feature: Feature, pool: readonly Feature[], profile
     });
   };
   // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
-  const straight = straightenJoggedPolygons(filed, neighbours);
+  const straight = straightenJoggedPolygons(filed, neighbours, isOldHouse(p));
   return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
 }
+/** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
+export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
 function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const polygon of polygons) for (const [x, y] of polygon[0] ?? []) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
@@ -439,6 +441,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // `?runDesign=houses`: only the storey and ground scale (the run's times the house's own factor); nothing else changes.
   const runHouse = runHouseSeedOf(p);
   if (runHouse) building.runHouse = runHouse;
+  if (runHouse && p.wallRunStated === true) building.runStated = true;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;

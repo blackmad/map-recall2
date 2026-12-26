@@ -924,7 +924,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.readBalconies && !definingComponent && (comp.group === 'balcony' ? !(comp.id === 'iron-balconies' && c.readBalconies.length) : comp.id === 'brick-balcony' && !c.readBalconies.length)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;
     if (c.designMember && !DESIGN_MEMBER_COMPONENTS.has(comp.id)) continue;
-    if (c.loneInRow && LONE_BAND_IDS.has(comp.id) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
+    if ((c.loneInRow && LONE_BAND_IDS.has(comp.id) || c.runStated && RUN_BAND_IDS.has(comp.id)) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
     // A spec's stated parts (`statedFirst`) dress in their own pass; a later pass never draws one twice.
     if (phase === 'stated' ? !c.statedFirst?.includes(comp.id) : phase === 'bands' ? !RUN_BAND_IDS.has(comp.id) || used.includes(comp.id) : (c.statedFirst || c.bandRun) && used.includes(comp.id)) continue;
     // Ornaments follow the building's period; street furniture (a stoop, a hoist beam) also its

@@ -20,6 +20,8 @@ working behavior, and leave it easier for the next session to continue.
   change can be seen. Screenshots go to the separate
   `blackmad/map-recall2-screenshots` repository (its README has the layout)
   and are linked from the note's `images`; never add them to this repository.
+- Before publishing a What's New picture of a street, `npm run picture:read -- --pic after.jpg --at lat,lng,heading` lays it beside the
+  street photo and says how to have a fresh Sonnet read it. Look at each fault it names, answer it, and fix the clear ones first.
 - Make periodic, coherent commits after verification. Do not accumulate an
   entire long session into one opaque commit.
 - Integrate completed branches back into `main` regularly. Before merging,
