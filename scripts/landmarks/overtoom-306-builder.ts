@@ -21,7 +21,7 @@ const on = (i: number[], bays: Bay[]): Bay[] => bays.map(c => ({...c, floors: i}
 const dk = (t0: number, n = 1, w = 0.85) => doors(t0, n, 'dark', w);
 type Light = [number, number];
 /** A white wooden bay with square corners. */
-const box = (b: BuildingTools, t: number, w: number, lights: Light[], y0: number, y1: number, d = 0.44): Piece => bay(b, {...WHITE, wall: 'blue'}, [[t - w / 2 - 0.05, 0], [t - w / 2 - 0.05, d], [t + w / 2 + 0.05, d], [t + w / 2 + 0.05, 0]], lights, y0, y1, {lid: 0.14, side: 0.12});
+const box = (b: BuildingTools, t: number, w: number, lights: Light[], y0: number, y1: number, d = 0.44): Piece => bay(b, WHITE, [[t - w / 2, 0], [t - w / 2, d], [t + w / 2, d], [t + w / 2, 0]], lights, y0, y1, {lid: 0.14});
 /** Two round-headed windows of a ground-floor home. */
 const homes = (ts: number[], y = 2.7): {g: Front['g']['windows']; arch: Piece} => ({g: ts.map(t => ({t, w: 1.1, sill: 1.05, head: y + 0.45})), arch: all(...ts.map(t => (p: Parameters<Piece>[0]) => { for (const s of [-1, 1]) p.box(t + s * 0.72 - 0.12, t + s * 0.72 + 0.12, y - 0.1, y + 0.1, 0, 0.06, STONE); }))});
 

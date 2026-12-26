@@ -5,14 +5,13 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archRing, balcony, railing, type Col, type Hole, type Look, type Pen, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archRing, balcony, railing, type Col, type Look, type Pen, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {BRICK, front, STONE, TRIM, type Bay, type Front} from './amsterdam-1910-row';
 import {flatDormer} from './clercq-even-builder';
 import type {Floor} from './clercq-84-builder';
 
-/** What stands on a front beyond its windows. `opens`: the arched lights it draws, which the wall behind has to leave open. */
-export type Piece = ((p: Pen, W: number) => void) & {opens?: Hole[]};
-export const all = (...list: Piece[]): Piece => Object.assign((p: Pen, W: number) => { for (const f of list) f(p, W); }, {opens: list.flatMap(f => f.opens ?? [])});
+export type Piece = (p: Pen, W: number) => void;
+export const all = (...list: Piece[]): Piece => (p, W) => { for (const f of list) f(p, W); };
 /** The white cornice up to the roof edge `e`, its board `h` deep, with a row of blocks (their spacing) under the gutter. */
 export const cornice = (e: number, h = 0.95, gap = 0.5, over = 0.05): Piece => (p, W) => {
   p.box(-over, W + over, e - h, e - 0.3, 0, 0.08, TRIM); p.box(-over, W + over, e - h, e - h + 0.12, 0, 0.16, TRIM);

@@ -382,7 +382,6 @@ import {buildSimonStevinstraat1} from './koninkrijkszaal-simon-stevinstraat-buil
 import {buildQuba} from './islamitisch-centrum-quba-builder';
 import {buildVoorburgstraat246} from './koninkrijkszaal-voorburgstraat-builder';
 import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
-import {buildCafeHoppe} from './cafe-hoppe-builder';
 import {buildDanzigerkade2} from './danzigerkade-2-builder';
 import {buildDanzigerkade4} from './danzigerkade-4-builder';
 import {buildTheaterAmsterdam} from './theater-amsterdam-builder';
@@ -420,10 +419,6 @@ import {buildRigakade39} from './minervahaven-sheds-builder';
 import {buildArchangelkade23} from './archangelkade-sheds-builder';
 import {buildArchangelkade9} from './archangelkade-sheds-builder';
 import {buildArchangelkade43} from './archangelkade-sheds-builder';
-import {buildPatheNoord} from './pathe-noord-builder';
-import {buildBijlmerparktheater} from './bijlmerparktheater-builder';
-import {buildSacramentskerk} from './sacramentskerk-builder';
-import {buildDeRietwijker} from './de-rietwijker-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2891,7 +2886,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='islamitisch-centrum-quba')buildQuba(w,d,helpers);
     else if(id==='koninkrijkszaal-voorburgstraat')buildVoorburgstraat246(w,d,helpers);
     else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
-    else if(id==='cafe-hoppe')buildCafeHoppe(w,d,helpers);
     else if(id==='danzigerkade-2')buildDanzigerkade2(w,d,helpers);
     else if(id==='danzigerkade-4')buildDanzigerkade4(w,d,helpers);
     else if(id==='theater-amsterdam')buildTheaterAmsterdam(w,d,helpers);
@@ -2929,10 +2923,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='archangelkade-23-31')buildArchangelkade23(w,d,helpers);
     else if(id==='archangelkade-9-21')buildArchangelkade9(w,d,helpers);
     else if(id==='archangelkade-43-49')buildArchangelkade43(w,d,helpers);
-    else if(id==='pathe-noord')buildPatheNoord(w,d,helpers);
-    else if(id==='bijlmerparktheater')buildBijlmerparktheater(w,d,helpers);
-    else if(id==='sacramentskerk')buildSacramentskerk(w,d,helpers);
-    else if(id==='de-rietwijker')buildDeRietwijker(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

@@ -29,14 +29,10 @@ export type PhotoDoor = {
   light?: number;
   /** Half-round head, inside `h`. */
   arch?: boolean;
-  /** The leaves fill the arch too: boards up to its top, no glass (a garage gate). */
-  boarded?: boolean;
   /** Flat canopy over the door: how far it stands out. */
   canopy?: number;
   /** The doors stand in the middle of the window drawn there, which stays round them (a glazed arch with doors in it). */
   within?: boolean;
-  /** Palette colour of the gate the builder drew here, when it is not one of the usual opening colours: the door goes onto it. */
-  drawnAs?: string;
   /** Stay where it was measured, whatever is drawn there. */
   exact?: boolean;
   /** Stone steps up to the sill, as wide as the door and its frame (default when the sill lies over 0.12 m). */
@@ -63,8 +59,8 @@ export function doorParts(d: PhotoDoor, deep: number): DoorPart[] {
   else { box(-w / 2 - FRAME, w / 2 + FRAME, 0, h + FRAME, -deep, -back, 'frame', frame); box(-w / 2, w / 2, 0, h, -back, 0.02 - back, 'frame', frame); box(-w / 2 - FRAME, w / 2 + FRAME, h, h + FRAME, 0.02 - back, PROUD_M, 'frame', frame); }
   for (const s of [-1, 1]) box(s * (w / 2 + FRAME / 2) - FRAME / 2, s * (w / 2 + FRAME / 2) + FRAME / 2, 0, d.arch ? leafH : h, 0.02 - back, PROUD_M, 'frame', frame);
   // window over the leaves
-  if (d.arch) d.boarded ? round(w / 2, 0.02 - back, 0.055 - back, 'door', d.leaf) : round(w / 2, 0.02 - back, 0.055 - back, 'glass'); else if (light) box(-w / 2, w / 2, leafH, h, 0.02 - back, 0.055 - back, 'glass');
-  if (light && !d.boarded) { box(-w / 2, w / 2, leafH - 0.05, leafH + 0.05, 0.02 - back, 0.12 - back, 'frame', frame); for (let k = 1; k < n; k++) box(-w / 2 + k * w / n - 0.025, -w / 2 + k * w / n + 0.025, leafH, leafH + light * (d.arch ? 0.85 : 1), 0.02 - back, 0.09 - back, 'frame', frame); }
+  if (d.arch) round(w / 2, 0.02 - back, 0.055 - back, 'glass'); else if (light) box(-w / 2, w / 2, leafH, h, 0.02 - back, 0.055 - back, 'glass');
+  if (light) { box(-w / 2, w / 2, leafH - 0.05, leafH + 0.05, 0.02 - back, 0.12 - back, 'frame', frame); for (let k = 1; k < n; k++) box(-w / 2 + k * w / n - 0.025, -w / 2 + k * w / n + 0.025, leafH, leafH + light * (d.arch ? 0.85 : 1), 0.02 - back, 0.09 - back, 'frame', frame); }
   // the leaves: stiles and rails round raised panels or panes, a handle at the meeting side
   const top = leafH - (light ? 0.05 : 0), lw = w / n;
   for (let k = 0; k < n; k++) {
@@ -164,7 +160,7 @@ export function addPhotoDoors<C extends string>(root: string, spec: SignatureMod
     const plane = (hit((g0 + g1) / 2, 1) ?? hit(0, 1))?.d, runs: Run[] = [];
     if (plane === undefined) { skipped.push(...list.map(x => `${x.i}: past the edge of the wall`)); continue; }
     for (let u = g0 - LOOK_M; u <= g1 + LOOK_M; u += STEP_M) {
-      let low = Infinity, top = -Infinity, solid = true; for (const y of [0.3, 0.7, 1.1, 1.5, 1.9, 2.3, 2.8]) { const h = hit(u, sill + y); if (h && Math.abs(h.d - plane) * k < 0.8 && (OPENING.has(h.colour) || h.colour === lead.drawnAs)) { low = Math.min(low, y); top = Math.max(top, y); if (h.colour.startsWith('glass')) solid = false; } }
+      let low = Infinity, top = -Infinity, solid = true; for (const y of [0.3, 0.7, 1.1, 1.5, 1.9, 2.3, 2.8]) { const h = hit(u, sill + y); if (h && Math.abs(h.d - plane) * k < 0.8 && OPENING.has(h.colour)) { low = Math.min(low, y); top = Math.max(top, y); if (h.colour.startsWith('glass')) solid = false; } }
       if (top < 0) continue;
       const r = runs[runs.length - 1]; if (r && u - r.u1 < 0.22) { r.u1 = u; r.low = Math.min(r.low, low); r.top = Math.max(r.top, top); r.solid &&= solid; } else runs.push({u0: u, u1: u, low, top, solid});
     }
@@ -190,7 +186,7 @@ export function addPhotoDoors<C extends string>(root: string, spec: SignatureMod
     /** Takes the glass, bars and frame of one window off the wall, and closes the hole with the wall beside it. */
     function wallUp(r: Run) {
       const beside = [r.u0 - 0.25, r.u1 + 0.25].flatMap(u => [1, 1.6].map(y => hit(u, sill + y))).find(h => h && !OPENING.has(h.colour)); if (!beside) return;
-      let y1 = sill + r.top; while (y1 < sill + 4.5 && [0.3, 0.5, 0.7].some(t => { const h = hit(r.u0 + (r.u1 - r.u0) * t, y1); return h && (OPENING.has(h.colour) || h.colour === lead.drawnAs); })) y1 += 0.1;
+      let y1 = sill + r.top; while (y1 < sill + 4.5 && [0.3, 0.5, 0.7].some(t => { const h = hit(r.u0 + (r.u1 - r.u0) * t, y1); return h && OPENING.has(h.colour); })) y1 += 0.1;
       const y0 = sill + (r.low > 0.31 ? Math.max(0, r.low - 0.45) : 0), wall = parts.find(p => !p.hex && p.c === beside.colour), lo = r.u0 - 0.12, hi = r.u1 + 0.12, v = new T.Vector3();
       for (const p of parts) {
         if (p.hex && !p.named || p.c === beside.colour) continue;

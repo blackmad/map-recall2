@@ -151,8 +151,6 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
-  // Kits to models, 2026-12-26: two broad halls, an oval without small parts and a low church, read by their outline.
-  'pathe-noord': 500, 'bijlmerparktheater': 500, 'sacramentskerk': 500, 'de-rietwijker': 400,
   // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.
   'bunk-stephanuskerk': 1000, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 1000, 'haarlemmerweg-91-109': 1000,
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
@@ -160,7 +158,6 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
   // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
   'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
-  'cafe-hoppe': 350,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
@@ -194,10 +191,6 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
   'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
   'adr-62-72': 320, 'adr-65-71': 320, 'adr-73-77': 320, 'adr-74-82': 320, 'adr-98-116': 320, 'adr-99-109': 320,
-  'jav-1': 320, 'jav-11-35': 320, 'jav-111': 320, 'jav-116-128': 320, 'jav-119-137': 320, 'jav-134-156': 320,
-  'jav-139-151': 320, 'jav-155-173': 320, 'jav-158-172': 320, 'jav-174-196': 320, 'jav-28-46': 320, 'jav-3-9': 320,
-  'jav-37-55': 320, 'jav-4-24': 320, 'jav-48-66': 320, 'jav-57-75': 320, 'jav-68-86': 320, 'jav-77-89': 320,
-  'jav-88': 320, 'jav-91': 320, 'jav-93': 320, 'jav-94-96': 320, 'jav-95': 320, 'jav-98-114': 320,
   'ove-5-35': 320, 'ove-47-55': 320, 'ove-89-91': 320, 'ove-109-121': 320, 'ove-123-133': 320, 'ove-135-149': 320,
   'ove-207-217': 320, 'ove-219-227': 320, 'ove-237-261': 320, 'ove-305-325': 320, 'ove-337-355': 320, 'ove-367-387': 320,
   'ove-391-395': 320, 'ove-401-411': 320, 'ove-415-427': 320, 'ove-429-439': 320, 'ove-441-447': 320, 'ove-451-467': 320,

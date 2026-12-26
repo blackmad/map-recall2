@@ -13,11 +13,11 @@ import type {Line, Piece} from './amsterdam-1870-row';
 /** Lights from their sills and heads. */
 export type Light = [sill: number, head: number];
 /** A bay on any plan, [along, out] from the viewer's left: brick or white between its floors, each side filled with one white-framed light. */
-export const bay = (b: BuildingTools, k: Look, pts: Pt[], lights: Light[], y0: number, y1: number, o: {/** a white lid of this height */ lid?: number; /** the stone foot's top */ base?: number; /** board or brick beside the glass (0.07) */ side?: number} = {}): Piece => main => {
+export const bay = (b: BuildingTools, k: Look, pts: Pt[], lights: Light[], y0: number, y1: number, o: {/** a white lid of this height */ lid?: number; /** the stone foot's top */ base?: number} = {}): Piece => main => {
   const l = length(main.f), u: P2 = [(main.f.b[0] - main.f.a[0]) / l, (main.f.b[1] - main.f.a[1]) / l], at = (t: number, d: number): P2 => [main.f.a[0] + u[0] * t - u[1] * d, main.f.a[1] + u[1] * t + u[0] * d];
   for (let i = 0; i + 1 < pts.length; i++) {
     const p = new Pen(b, {a: at(...pts[i]), b: at(...pts[i + 1])}), W = length(p.f), holes: Pt[][] = [];
-    if (W > 0.45) for (const [sill, head] of lights) sashWindow(p, holes, {...k, sill: TRIM}, {t: W / 2, w: W - 2 * (o.side ?? 0.07), sill, head, rise: 0});
+    if (W > 0.45) for (const [sill, head] of lights) sashWindow(p, holes, {...k, sill: TRIM}, {t: W / 2, w: W - 0.14, sill, head, rise: 0});
     brickFront(p, k, rect(0, W, y0, y1), holes);
     if (o.base) p.box(0, W, y0, o.base, -0.05, 0.04, GREY);
     if (o.lid) p.box(-0.06, W + 0.06, y1 - o.lid, y1, -0.05, 0.1, TRIM);
@@ -51,14 +51,14 @@ export const triangles = (e: number, ts: number[], w = 1.15, h = 1.05): Piece =>
 /** A house whose tile roof is hipped at one end or both: the body behind it, with that slope along its side. */
 export const hipped = (o: Line & {deep: number}, left: boolean, right: boolean): Line => {
   const s = o.slope ?? {eaves: o.e, roof: o.e + 2.4, lean: 2.4}, k = o.k ?? BRICK, D = -o.deep;
-  return {...o, slope: s, bare: true, ends: [left ? s.lean : 0, right ? s.lean : 0], more: Object.assign((p: Pen, W: number) => {
+  return {...o, slope: s, bare: true, ends: [left ? s.lean : 0, right ? s.lean : 0], more: (p, W) => {
     o.more?.(p, W);
     const l = left ? s.lean : 0, r = W - (right ? s.lean : 0), E = left || right ? s.eaves : s.roof;
     p.quad([W, 0, D], [0, 0, D], [0, E, D], [W, E, D], k.wall); p.quad([l, s.roof, -s.lean], [r, s.roof, -s.lean], [r, s.roof, D], [l, s.roof, D], 'copper');
     p.quad([0, 0, D], [0, 0, 0], [0, s.eaves, 0], [0, s.eaves, D], k.wall); p.quad([W, 0, 0], [W, 0, D], [W, s.eaves, D], [W, s.eaves, 0], k.wall);
     p.quad([0, s.eaves, D], [0, s.eaves, 0], [l, s.roof, -s.lean], [l, s.roof, D], left ? k.roof : k.wall); p.quad([W, s.eaves, 0], [W, s.eaves, D], [r, s.roof, D], [r, s.roof, -s.lean], right ? k.roof : k.wall);
     if (left !== right || left) p.quad([W, E, D], [0, E, D], [l, s.roof, D], [r, s.roof, D], k.wall);
-  }, {opens: o.more?.opens})};
+  }};
 };
 /** Stairs along the wall up to a dark recess between stone posts under a flat lid, half of it: the other half is the neighbour's. `t` is the seam, `s` the side of it this house lies on. */
 export const portico = (t: number, s: 1 | -1, y = 3.0, top = 6.35): Piece => p => {

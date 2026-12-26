@@ -6,7 +6,7 @@
  */
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archedLight, archPoints, archRing, balcony, balconyDoors, bands, brickFront, dormer, glazingBars, holeRing, mansard, Pen, railing, rect, sashWindow, stairPorch, tripleDoors, type Col, type Hole, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archedLight, archPoints, archRing, balcony, balconyDoors, bands, brickFront, dormer, glazingBars, mansard, Pen, railing, rect, sashWindow, stairPorch, tripleDoors, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {length, type Ground} from './clercq-95-builder';
 import {eaves} from './clercq-79-builder';
 import {flatDormer} from './clercq-even-builder';
@@ -21,7 +21,7 @@ export type Head = 'flat' | 'lintel' | 'white' | 'field' | 'round' | 'blocks' | 
 /** `t` along the front from the viewer's left; `door` the lowest floor with balcony doors; `side` narrow lights to both sides, their distance from t. */
 export interface Bay {t: number; w?: number; door?: number; wide?: number; side?: number; grid?: boolean; /** one window under a round-cornered arch on every floor */ arched?: boolean; /** another head on the top floor */ top?: Head; /** its own head on every floor it stands on */ head?: Head; /** only these floors */ floors?: number[]; /** two narrow windows this far to both sides of t, under one stone lintel each floor */ pair?: number; /** the sill this much higher, for a small window over a stair */ raise?: number; /** the head this much lower */ low?: number}
 /** A brick bay standing out on canted sides over the floors `on`, with a railing on its flat top. */
-export interface Oriel {/** how far the slanting sides run along the wall, about a quarter of the width by default */ cant?: number; t: number; w: number; on: number[]; depth?: number; /** runs up into the gutter, which turns round it */ up?: number; /** boarded white, its middle light in three */ white?: boolean | Col}
+export interface Oriel {t: number; w: number; on: number[]; depth?: number; /** runs up into the gutter, which turns round it */ up?: number; /** boarded white, its middle light in three */ white?: boolean}
 /** A gable from its shoulder up to its top, one half: [distance from the middle, height]. */
 export interface Top {m: number; half: Pt[]; /** the whole outline from left to right in place of `half`, for a gable that two houses share */ line?: Pt[]; /** its window */ w?: number; y: [number, number]; n?: number; /** more windows beside it: place and width */ also?: Pt[]; round?: boolean; at?: number; coping?: Col; hoist?: boolean; /** white boards along the slopes */ barge?: boolean}
 export interface Front {S: Floor[]; slope: Slope; bays: Bay[]; heads?: Head[]; tops?: Top[]; g: Ground; k?: Look; band?: Col | null; bandYs?: number[]; dormers?: number[]; /** tall white dormers over the doors: a pointed roof, or a flat one */ lucarnes?: {t: number; w?: number; flat?: boolean; /** height of a flat one */ h?: number}[]; /** broad dormers of three lights */ broad?: number[];
@@ -86,8 +86,8 @@ function timber(p: Pen, W: number, y: number, e: number, tops: Top[]) {
   }
 }
 function oriel(b: BuildingTools, p: Pen, look: Look, v: Oriel, S: Floor[], low: number) {
-  const k: Look = v.white ? {...look, wall: v.white === true ? TRIM : v.white, arch: TRIM} : look;
-  const D = v.depth ?? 0.75, c = v.cant ?? Math.min(0.75, v.w * 0.27), l = length(p.f), u: P2 = [(p.f.b[0] - p.f.a[0]) / l, (p.f.b[1] - p.f.a[1]) / l], at = (t: number, o: number): P2 => [p.f.a[0] + u[0] * t - u[1] * o, p.f.a[1] + u[1] * t + u[0] * o];
+  const k: Look = v.white ? {...look, wall: TRIM, arch: TRIM} : look;
+  const D = v.depth ?? 0.75, c = Math.min(0.75, v.w * 0.27), l = length(p.f), u: P2 = [(p.f.b[0] - p.f.a[0]) / l, (p.f.b[1] - p.f.a[1]) / l], at = (t: number, o: number): P2 => [p.f.a[0] + u[0] * t - u[1] * o, p.f.a[1] + u[1] * t + u[0] * o];
   const a = v.t - v.w / 2, z = v.t + v.w / 2, pts: Pt[] = [[a, 0], [a + c, D], [z - c, D], [z, 0]], foot = Math.max(low + 0.02, S[v.on[0]].sill - 0.75), top = v.up ?? S[v.on[v.on.length - 1]].head + 0.75;
   for (let i = 0; i < 3; i++) {
     const q = new Pen(b, {a: at(...pts[i]), b: at(...pts[i + 1])}), W = length(q.f), holes: Pt[][] = [];
@@ -103,17 +103,12 @@ function oriel(b: BuildingTools, p: Pen, look: Look, v: Oriel, S: Floor[], low: 
 
 export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
   const p = new Pen(b, {a, b: z}), W = length(p.f), holes: Pt[][] = [], k = o.k ?? BRICK, e = o.slope.eaves, foot = o.foot === undefined ? 4 : Math.min(o.foot, o.S[0]?.floor ?? o.foot), top = o.doorTop ?? (o.arches?.length ? foot - 0.95 : Math.min(3.05, foot - 0.45));
-  /** the arched light over a pair of doors, clear of their head */
-  const over = (c: number): Hole => { const y = Math.max(foot - 0.9, top + 0.06); return {t: c, w: 1.5, sill: y, spring: y + 0.04, crown: Math.max(y + 0.45, Math.min(y + 0.7, foot - 0.3))}; };
-  const lights: Hole[] = [...(o.arches ?? []).map(over), ...o.more?.opens ?? []];
-  const above = [...o.g.above ?? [], ...lights.filter(h => h.sill < foot).map(holeRing)];
-  holes.push(...lights.filter(h => h.sill >= foot).map(holeRing)); // lights over a tall shop front stand in the wall above the ground storey
-  const g: Ground = o.foot === undefined ? {...o.g, above} : {...o.g, above, foot, doors: o.g.doors?.map(d => ({...d, h: top}))};
+  const g: Ground = o.foot === undefined ? o.g : {...o.g, foot, doors: o.g.doors?.map(d => ({...d, h: top}))};
   for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) opening(p, holes, k, c, c.low ? {...s, head: s.head - c.low} : s, i, (c.arched ? 'round' : c.head ?? (i === o.S.length - 1 ? c.top : undefined)) ?? o.heads?.[i] ?? 'flat');
   for (const v of o.oriels ?? []) oriel(b, p, k, v, o.S, foot);
   if (o.band !== null) bands(p, o.band ?? BAND, o.bandYs ?? o.S.flatMap(s => [s.sill - 0.45, s.head - 0.55]), 0, W, holes, 0.08, 0.008);
   for (const c of o.bays) if (c.door !== undefined) for (const [i, s] of o.S.entries()) if (i >= c.door && (!c.floors || c.floors.includes(i))) { const w = c.w ?? 1.15; balcony(p, k, {t: c.t, w: c.wide ?? w + (w > 1.75 ? 0.75 : 0.7), top: s.floor, corbel: 'bracket', gap: o.iron ?? 0.2}); }
-  for (const c of o.arches ?? []) archedLight(p, [], {...k, frame: TRIM, sill: TRIM}, over(c), {posts: [c], ring: {th: 0.2}});
+  for (const c of o.arches ?? []) { const y = foot - 0.86, r = archPoints(c, 1.5, y, y + 0.66); p.face([[c - 0.75, y - 0.04], [c + 0.75, y - 0.04], ...[...r].reverse()], [], 0.012, 'slate'); p.box(c - 0.05, c + 0.05, y - 0.06, y + 0.62, 0, 0.05, TRIM); archRing(p, {t: c, w: 1.52, sill: 2, spring: y, crown: y + 0.66}, k.arch, {th: 0.2}); }
   o.more?.(p, W);
   const gables = (o.tops ?? []).map((v): Gable => { const line = outline(v, e), t = v.at ?? v.m, w = v.w ?? 0.95, [y0, y1] = v.y;
     return {l: line[0][0], r: line[line.length - 1][0], shoulder: line[1][1], line, coping: v.coping ?? k.arch, ...(v.hoist === false ? {} : {hoist: Math.max(...v.half.map(q => q[1])) - 0.6}), ...(v.line ? {peak: v.line.reduce((a, q) => q[1] > a[1] ? q : a)[0]} : {}),

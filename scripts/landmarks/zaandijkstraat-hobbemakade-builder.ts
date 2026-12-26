@@ -30,27 +30,17 @@ function wallWord(b: BuildingTools, f: Frame, text: string, t: number, y: number
 
 export function buildModernZaandijkstraat(tools: BuildingTools) {
   const b = up(tools, -0.22, 0), s = lineAt(b, [-3530.498, 2414.801])([-3498.83, 2415.92], [-3508.13, 2435.19]), TOP = 12.3;
-  // glass under white lintels down to the pavement, a pale board at its foot and a row of small lights on top
-  const glassBays: [number, number, number, number[]][] = [[1.35, 2.95, 2, [0.72, 2.62]], [4.3, 6.55, 3, [0.72, 2.62]], [7.35, 9.65, 3, [0.72, 2.62]], [11.75, 13.6, 2, [0.72, 2.62]], [14.4, 16.95, 3, [0.72, 2.62]], [18.5, 19.75, 2, [0.72, 2.62]]];
   // the high front: three pairs of tall windows under white hoods, with a red pipe through the middle of each
   const mid = [3.5, 10.65, 17.85];
   s.body([[0, 0], [21.4, 0], [21.4, 12.4], [0, 12.5]], -9, TOP, 'brick', {
     0: [...mid.flatMap(m => [...([[m - 2.0, m - 0.25], [m + 0.3, m + 2.0]] as P2[]).map(([p, q], i) => span(p, q, 7.95, 2.95, {...red, at: [i ? 0.6 : 1.1], bars: i ? [1.8] : [1.8]})), span(m - 0.85, m - 0.25, 6.15, 1.72, dark), span(m + 0.3, m + 0.9, 6.15, 1.72, dark)]),
-      ...glassBays.map(([p, q, cols, bars]) => span(p, q, 0.06, 3.3, {...pale, cols, bars, depth: 0.35, sill: false})), span(0.6, 1.3, 0.06, 3.3, {...pale, cols: 1, bars: [2.62], depth: 0.35, sill: false}), span(19.8, 20.55, 0.06, 3.3, {...pale, cols: 1, bars: [2.62], depth: 0.35, sill: false})],
+      span(0.75, 2.8, 1.45, 2.0, {...pale, cols: 2}), span(4.35, 6.4, 1.45, 2.0, {...pale, cols: 2}), span(7.0, 9.6, 1.45, 2.0, {...pale, cols: 3}), span(11.8, 13.9, 1.45, 2.0, {...pale, cols: 2}), span(14.3, 16.9, 1.45, 2.0, {...pale, cols: 3}), span(18.6, 20.4, 1.45, 2.0, {...pale, cols: 2})],
     2: yard(21, [8.6]), 3: yard(12, [2.0, 5.2, 8.6])});
   for (const m of mid) {
     s.body(s.box(m - 2.15, m + 2.15, -0.62, 0.03), 11.0, 12.45, 'stone', {}, 'greyBrick'); for (let i = 1; i < 6; i++) slab(b, s.fr([m - 2.15, -0.62], [m + 2.15, -0.62]).f, 2.15, 11.0 + i * 0.24, 4.26, 0.03, 0.06, 'concrete', -0.015);
     pipe(b, s.F, m, 0.2, 10.98, 'red');
   }
   for (const [p, q] of [[0.55, 3.0], [4.15, 9.8], [11.6, 17.1], [18.4, 20.6]]) slab(b, s.F.f, (p + q) / 2, 3.5, q - p, 0.24, 0.07, 'stone', -0.02);
-  for (const [p, q] of glassBays) slab(b, s.F.f, (p + q) / 2, 0.14, q - p - 0.18, 0.6, 0.04, 'stone', -0.31);
-  // a red light in the top row of every bay, and the entrances at both ends of the front: pale doors beside the glass
-  for (const [p, q] of [[1.44, 2.13], [5.05, 5.75], [7.45, 8.15], [11.84, 12.65], [15.3, 16.05], [18.6, 19.1]]) for (const [t, y, w, h] of [[(p + q) / 2, 2.74, q - p, 0.07], [(p + q) / 2, 3.21, q - p, 0.07], [p + 0.035, 2.74, 0.07, 0.54], [q - 0.035, 2.74, 0.07, 0.54]]) slab(b, s.F.f, t, y, w, h, 0.05, 'red', -0.29);
-  for (const [p, q] of [[6.55, 7.35], [13.6, 14.4]]) slab(b, s.F.f, (p + q) / 2, 0.03, q - p, 3.36, 0.05, 'stone', -0.02);
-  // low planters in front of the two wide bays
-  for (const [p, q] of [[5.7, 8.6], [13.2, 15.6]]) s.body(s.box(p, q, -0.45, 0.03), -9, 0.55, 'brick', {});
-  // the closed garden wall that fills the gap to the old school
-  s.body([[-3.9, 0], [0.02, 0], [0.02, 0.35], [-3.9, 0.35]], -9, 7.7, 'brick', {});
   // the name of the school runs over the whole front, with loose letters of the alphabet scattered above it
   for (const [w, p, q] of [['bre', 1.6, 3.2], ['de', 3.85, 4.95], ['school', 5.55, 8.9], ['el', 9.65, 10.4], ['isabeth-pau', 11.2, 17.45], ['lus', 18.2, 19.75]] as [string, number, number][]) wallWord(b, s.F.f, w, (p + q) / 2, 4.5, 0.68, q - p, false);
   for (const [c, t, y] of [['o', 0.6, 9.0], ['d', 1.85, 6.35], ['e', 5.25, 7.15], ['h', 6.95, 10.85], ['c', 7.65, 8.05], ['s', 8.35, 6.35], ['e', 12.75, 6.3], ['l', 13.95, 10.1], ['r', 15.4, 7.3], ['o', 19.4, 6.45], ['b', 20.7, 8.1]] as [string, number, number][]) wallWord(b, s.F.f, c, t, y, 0.68, 0.7, true);

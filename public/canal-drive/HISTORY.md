@@ -78,24 +78,6 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
   looked at from above once, with the same kind of picture (`pavingUnder`).
 - The sun's shadow map is drawn anew only every so often, so a walking figure's shadow lagged behind it: they have a soft spot under their feet instead.
 
-## Floor bands beside described houses (2026-12-26)
-## Pathé Noord, the Bijlmerparktheater, the Sacramentskerk and De Rietwijker get real models (2026-12-26)
-
-- **Models:** `pathe-noord` (2020, 8,400 triangles), `bijlmerparktheater` (2009, 8,800), `sacramentskerk` (1939, 6,100) and `de-rietwijker` (community hall, 1981, 2,400). They had only a rule-made kit. Sides measured on
-  panoramas of 2016 to 2025 laid flat, roofs on the national height scan. Counted with the batch of Durgerdam, Holysloot and Sloten (PR 863), 54 of the 392 are done.
-- **An oval by arc length:** every window, fin and letter of the theatre has a distance along the wall, read from several panoramas at once; that finds the same window within 0.3 m from different spots.
-- **The blank-wall check pays again:** it asked for a photo of the theatre's water side, first drawn as closed steel. Pictures of 2020 between the trees show a strip of glass over the water all along it.
-- **Not on any photo:** the top storey of the theatre's water side and the wall behind the choir of the Sacramentskerk are behind trees and gardens; both are drawn by assumption, said so in the builders.
-- **Window frames need a frame name:** a frame in the palette colour `stone` or `blue` counts as wall and buries its own glass in the audit; `white` with a grey hex does not.
-## Eight building faults from the picture check, and dark boards for arched windows in 53 old rows (2026-12-26)
-
-- **Dark board where the photo has arched glass:** the old Overtoom, Admiraal de Ruijterweg, Sarphatistraat and Spaarndammerstraat rows drew the light over a door as a flat slate half disc on the wall. `arches` (`amsterdam-1910-row.ts`)
-  and `fan` (`overtoom-200-builder.ts`) now cut a real arched hole and put glass with bars in it (`archedLight`); a `Piece` can hand its holes to the wall (`opens`). A hole that meets the door's own hole breaks the wall, so the glass starts 6 cm above it. A light higher than the ground storey is cut into the wall above it.
-- **Windows hung on the brick behind a white bay:** the front of a boarded bay in the `white` colour counts as a window, so its panes were measured against the brick behind it. Those bays use `blue` (off-white there) with slot `stucco`. Boards beside the glass: `side` in `bay()`.
-- **Zaandijkstraat school:** glass bays to the ground, doors at both ends, and the 7.7 m garden wall in the 4 m gap beside the old school; that school's red is softer.
-- **Cafe Hoppe** was a flat drawn front and is a model now (`cafe-hoppe`). **Letters on drawn fronts** (`landmarkFronts.ts`) were blocks; they are drawn with `pixelFont.ts`.
-- **Eosstraat gate:** a door in `photo-doors.ts` can be `boarded` (red to the top of the arch, no glass) and can say which colour of gate it replaces (`drawnAs`).
-- **Also:** real windows above the doors of Overtoom 213, and the flicker in 31 of these rows is resolved in the model (`resolve-models.ts`). The stair windows on Lauernessestraat belong to the post-war lane.
 ## Six much-seen buildings that looked plainly wrong (2026-12-26)
 
 - **Why these:** David on the 1920s brick streets: "was this super worth the immediate effort? looks like it was pretty good already". So the ride list (`check:building-coverage -- --rides`) was laid beside the street photos first,
@@ -109,14 +91,6 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **After the game pictures:** Sarphatistraat 370 got grey joints in its white corners (`rusticated` takes a joint colour) and lost its heavy white arches; the hotel's end
   on the Vondelstraat got its wide windows. San George in the hotel's glass corner became Shakerato (city catering licence of 2025-12-19).
 - **Guessed:** court sides (Sarphatistraat 370's west court is on a photo), the back of the villa behind trees, the hotel's stone figure is left out.
-## The Javastraat, house by house (2026-12-26)
-
-- **What:** the 140 houses of the Javastraat (nos. 1 to 196) that still wore generated fronts are 24 hand-made rows (`java-builder.ts`, `java-2-builder.ts`),
-  read from street photos of 2025: gables, balconies, striped brick, corner towers, the Eltheto house and the two schools. Their shops are live. Left alone: nos. 97-117, which are in a block face, and the flats of 1989-95 at 521-763.
-- **How:** three designs carry most of the street. `three`, `pairs`, `wide` and `homes` in `java-builder.ts` each take a roof, a balcony side and a shop colour, so a house is one line.
-- **Brick:** the first build used `#805c4e` for the redder houses. The game's light turned that orange beside the brown street, so it is `#7a5f56` now, and the pale brick lost its yellow (not Eltheto's, which is yellow).
-- **Kit traps:** a first-floor window below the ground storey's height (`foot`, 4 m unless set) is hidden behind it; give the row its real `foot`. Two rears that can be seen from the Borneostraat got their windows and the low shops in front of them.
-
 ## Three fronts David flagged on What's New pictures (2026-12-26)
 
 - **Shop names behind the window bars (Mister B, Prinsengracht 190-192):** live names were hung on the glass of a hand-made model, behind its glazing bars. `extract-glb-apertures.ts` now measures how far the bars
@@ -134,6 +108,15 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
   where the raster had it: put back beside a bridge's opening it grew a knob (52.34415, 4.83699).
 - `check:quay-coping` counts both faults of the quays: the buried stone, and (`<cell> past`) the land past the wall. One square in seven
   had 4.4 km of it before, so about 30 km in the city; half a kilometre is left, on 4,000 km of banks.
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
 ## Wibautstraat 80 (2026-12-26)
 
 - **Wibautstraat 62-84** (0363100012129127), a 1966 office block turned into homes over Albert Heijn, Gall & Gall and Etos, replaces a generated large recipe
@@ -143,13 +126,6 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
 - `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
 - `solid-word-kit.ts` sets any word in solid letters on a wall.
-
-## Floor bands beside described houses (2026-12-26)
-
-- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
-  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
-- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
-  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
 
 ## 881 buildings with an article tell facts from it (2026-12-26)
 
@@ -251,7 +227,6 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Sky through the slab.** From below there was a slot 1 m wide right across the road at every joint: the kit asks for stations strictly inside an opening, so each slab lost its
   underside over its last 0.5 m. The old guessed pier hid the one over the Basisweg (52.3917, 4.8184, looking north) until the real pillars came. The opening now runs a centimetre
   past both ends (`SLAB_PAST_M`), the underside draws its half of the wedge too (`joinWedge`), and `check:deck-joints` looks up at every joint: 172 with sky before, none now.
-
 ## Climbing plants are one mass of leaves again (2026-12-26)
 
 - **Seen** on the live site at Oude Waal 21 (52.37288,4.90420 heading 250): level rows of little trees on shelves with bare wall between them.
@@ -259,6 +234,13 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
   branches, so each piece read as a tree of its own. The five wall plants of `front-greens-v1` were built from the same bush.
 - **Now:** `Bed.wall()` in `build-fronts.ts`: a leafy body and sprigs of the beds' small leaves that lie along the wall and reach past the rim, in fewer triangles near by than our own pieces (68 against 104). The pieces
   also stand up to 9 cm off the photo's half-metre grid. A test holds it: the leaves face the street and no wall shows between four pieces. Phones keep the older pieces.
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
+
 ## Van Vloten, Meeuwenlaan 128 (2026-12-26)
 
 - One pand (0363100012095789, 1952), three parts that share nothing: a glass showroom bent round the corner, a tiled box, and a hall of concrete frames with metal cladding. The generic

@@ -12,7 +12,6 @@
 // reference only: no photo pixels reach the game, so there is no texture
 // licence to clear and nothing that clashes with the flat-shaded city.
 
-import { textRects } from './pixelFont.js';
 import { type BuildingLook } from './look/palette.js';
 
 export type FrontBox = {
@@ -183,9 +182,10 @@ export function frontKitGeometry(front: Front, origin: { lng: number; lat: numbe
   return { id: front.ids[0], tris };
 }
 
-/** A sign's name in the shop signs' own pixel letters (pixelFont.ts), as tall as z0..z1 allows and centred on x0..x1. */
-export function lettering(x0: number, x1: number, z0: number, z1: number, out: number, hex: string, text: string): FrontBox[] {
-  return textRects(text, x0, x1, z0, z1).map(r => ({ ...r, out0: out, out1: out + 0.04, hex, face: true }));
+/** A sign's name as pale letter blocks: n blocks across x0..x1 (lettering read at a distance, not text). */
+export function lettering(x0: number, x1: number, z0: number, z1: number, out: number, hex: string, n: number): FrontBox[] {
+  const step = (x1 - x0) / n;
+  return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex }));
 }
 
 /** An awning in alternating stripes, sloping down and out from the wall. */

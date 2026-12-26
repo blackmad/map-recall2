@@ -38,7 +38,7 @@ export function doors(p: Pen, holes: Pt[][], t: number, w = 1.12, wide = 1.8, fl
 
 interface Shop {t0: number; t1: number; y0: number; y1: number; col: Col; fascia?: number; blocks?: boolean; tenantPand?: string}
 interface Door {t0: number; t1: number; hood?: boolean; leaf?: Col; /** square-headed, a light over the leaf, no arch */ flat?: boolean; /** the top of its frame, 3.05 by default */ h?: number}
-export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean; /** square-headed under a flat brick course, in few triangles */ flat?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** arched lights over the doors and shops, drawn elsewhere */ above?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number; /** real piers of wall stand beside the shop's glass on the photo: leave its width as written */ piers?: boolean}
+export interface Ground {paint?: Pt[]; col?: Col; shops?: Shop[]; doors?: Door[]; windows?: {t: number; w: number; sill: number; head: number; arch?: boolean; /** square-headed under a flat brick course, in few triangles */ flat?: boolean}[]; street?: string; /** openings drawn elsewhere, such as a stair porch */ open?: Pt[][]; /** the brick, where the house is not in the row's own */ wall?: Col; /** the top of the ground storey, FOOT by default */ foot?: number; /** real piers of wall stand beside the shop's glass on the photo: leave its width as written */ piers?: boolean}
 /**
  * A shop runs the whole width of its house, as the photos show: its glass ends 0.3 m from the next door, window or stair and 0.4 m from
  * the edge of the house, and never reaches into one; two panes keep a post of 0.4 m between them. Gaps over 1.3 m hold something else and stay.
@@ -67,10 +67,10 @@ export function ground(p: Pen, W: number, given: Ground, t0 = 0) {
   for (const d of g.doors ?? []) if (d.flat) flatDoor(p, holes, K, {t0: d.t0, t1: d.t1, leaf: d.leaf ?? DOOR, h: d.h}); else archedDoor(p, holes, K, {t0: d.t0, t1: d.t1, hood: d.hood, leaf: d.leaf ?? DOOR, tile: TILE, stone: STONE});
   for (const w of g.windows ?? []) if (w.flat) { sashWindow(p, holes, K, {...w, rise: 0}); p.face(rect(w.t - w.w / 2 - 0.06, w.t + w.w / 2 + 0.06, w.head + 0.05, w.head + 0.27), [], 0.014, K.arch); } else { sashWindow(p, holes, K, {...w, rise: w.arch === false ? 0.03 : 0.3, fill: TILE, ring: {th: 0.16}}); if (w.arch !== false) springers(p, {t: w.t, w: w.w, sill: w.sill, spring: w.head + 0.04, crown: w.head + 0.34}, STONE); }
   const doorsAndWindows = [...holes];
-  holes.push(...g.open ?? [], ...g.above ?? []);
+  holes.push(...g.open ?? []);
   const lights = (g.windows ?? []).map(w => rect(w.t - w.w / 2, w.t + w.w / 2, w.sill, w.head)), doorways = (g.doors ?? []).map(d => rect(d.t0, d.t1, 0, d.h ?? 3.05));
   // a board under 0.3 m on the photo means that something else starts there: an awning, a lid, a raised floor
-  const shops = (g.shops ?? []).map(s => ({...s, glass: s.y1, ...liveBay(s, (s.fascia ?? 0.35) < 0.3 ? s.y1 + s.fascia! : foot - 0.45, [...lights, ...doorways, ...g.open ?? [], ...g.above ?? []])}));
+  const shops = (g.shops ?? []).map(s => ({...s, glass: s.y1, ...liveBay(s, (s.fascia ?? 0.35) < 0.3 ? s.y1 + s.fascia! : foot - 0.45, [...lights, ...doorways, ...g.open ?? []])}));
   for (const s of shops) holes.push(rect(s.t0, s.t1, s.y0, s.y1));
   p.face(rect(t0, W, 0, foot), holes, 0, wall);
   for (const h of doorsAndWindows) cheeks(p, h, wall);
@@ -80,7 +80,7 @@ export function ground(p: Pen, W: number, given: Ground, t0 = 0) {
     let at = a;
     for (const s of shops.filter(q => q.t1 > a && q.t0 < z).sort((q, r) => q.t0 - r.t0)) {
       const l = Math.max(a, s.t0 - 0.1), r = Math.min(z, s.t1 + 0.1); // the shop's own frame is 0.1 m wide
-      sheet(at, Math.max(at, l), low, top); sheet(l, r, low, s.y0); if (r - l > 0.12 && top - s.y1 > 0.15) p.face(rect(l, r, s.y1, top), clip(g.above ?? [], l, r, top, s.y1), 0.012, g.col ?? PAINT);
+      sheet(at, Math.max(at, l), low, top); sheet(l, r, low, s.y0); sheet(l, r, s.y1, top);
       at = r;
     }
     sheet(at, z, low, top);
