@@ -1,0 +1,15 @@
+2d507e6e5 fails 33 (799: 30, dc3f5df8d: 47)
+NEW vs 799:
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_-4 gap: 15, ceiling 5
+FAIL -1_5 shard: 76, ceiling 71
+FAIL -4_-1 gap: 5, ceiling 2
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_2 gap: 21, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 2_3 gap: 38, ceiling 35
+FAIL 3_-8 shard: 91, ceiling 88
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 5_-8 shard: 21, ceiling 14
