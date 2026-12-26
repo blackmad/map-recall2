@@ -341,10 +341,12 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) idx.push(i);
   if (idx.length < 2) return emptyMesh(true);
   const widthAt = (i: number) => (widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i)) as [number, number];
+  // A deck with a road or path under it too ends in lanes and not at a quay: there the railing keeps its own end (Ringweg-Noord, OSM7376770).
+  const wings = trial.wings && !p.under?.length;
   // Past the parapet's own end the edge goes straight on over the water to the quay, where the outline turns in or out a little:
   // the railing goes with it (wings), and half a metre of kink stood at 64 bridges' corners.
   const sides = widths ? parapetRuns(deck, widths) : undefined;
-  const ends = trial.wings ? [0, 1].map(side => { const [a, b] = sides?.[side] ?? p.deck, on = idx.filter(i => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6); return on.length ? [on[0], on[on.length - 1]] : null; }) : [];
+  const ends = wings ? [0, 1].map(side => { const [a, b] = sides?.[side] ?? p.deck, on = idx.filter(i => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6); return on.length ? [on[0], on[on.length - 1]] : null; }) : [];
   const rows: KitRow[] = idx.map(i => {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
     const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], own = widthAt(i);
@@ -440,7 +442,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const l = edge('wL'), r = edge('wR');
     return l === null || r === null ? [] : [[l, r]];
   }) } : undefined;
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(trial.wings ? { wings: true, openWater: overWater } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(wings ? { wings: true, openWater: overWater } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
   info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}), ...(k.feet ? { feet: k.feet } : {}) });
   return mesh;
 }

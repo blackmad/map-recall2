@@ -20,6 +20,12 @@ test('the stone comes down from the bridge in one slope, and never under the pav
   assert.equal(lift(1, 0, 1.4), 1.4);
 });
 
+test('the stone stays low where a path goes over it', () => {
+  const over = wingLift([end], [{ points: [[2, -5], [2, 5]], half: 1 }]);
+  assert.equal(over(2, 0, 0.6), 0.6);
+  assert.equal(over(0, 0, 0.6), lift(0, 0, 0.6));
+});
+
 test('beside a bridge that stands far over its quay the coping keeps its own line', () => {
   assert.equal(lift(0, 0, 1 - 2 * WING_LIFT_M), 1 - 2 * WING_LIFT_M);
 });

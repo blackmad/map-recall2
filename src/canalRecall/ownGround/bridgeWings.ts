@@ -17,6 +17,8 @@ const RAIL_MIN_M = 3, RAIL_MAX_M = 12, RAIL_PAST_M = 1.5, RAIL_LEAST_M = 0.6;
 /** Two pieces of coping are one line when their ends lie this near, m; a bridge's corner is on it from this near. */
 const SAME_M = 0.08, CORNER_M = 1.1;
 const POST_STEP_M = 1.9;
+/** Within this of a path's middle the stone stays level with the path, m; from there it rises by this much a metre at most. */
+const PATH_FREE_M = 0.8, PATH_SLOPE = 0.4;
 
 type V3 = [number, number, number];
 /** Where a bridge's stone edge ends, `z` its top; `rail`: its railing ends there too, at `p`. */
@@ -24,8 +26,8 @@ export type WingEnd = NonNullable<KitFeet['wings']>[number];
 /** A drawn piece of a quay's coping, water on the left; `in`: the way inland. */
 export interface CopingPiece { a: V3; b: V3; in: Vec2 }
 
-/** The coping's height at a shore point near a bridge: down from the bridge's stone edge in one slope, never lower than `z`. */
-export function wingLift(ends: readonly WingEnd[]): (x: number, y: number, z: number) => number {
+/** The coping's height at a shore point near a bridge: down from the bridge's stone edge in one slope, never lower than `z`, and with no step across the middle of a path that goes over it. */
+export function wingLift(ends: readonly WingEnd[], ways: readonly WingWay[] = []): (x: number, y: number, z: number) => number {
   if (!ends.length) return (_x, _y, z) => z;
   return (x, y, z) => {
     let over = 0;
@@ -33,6 +35,10 @@ export function wingLift(ends: readonly WingEnd[]): (x: number, y: number, z: nu
       const d = Math.hypot(e.at[0] - x, e.at[1] - y), r = e.z - WING_SLOPE * d - z;
       // Too high a step fades out rather than ending in a tooth.
       if (r > over) over = Math.max(over, r <= WING_LIFT_M ? r : Math.max(0, 2 * WING_LIFT_M - r));
+    }
+    if (over > 0) for (const { points } of ways) for (let k = 1; k < points.length; k++) {
+      const [ax, ay] = points[k - 1], dx = points[k][0] - ax, dy = points[k][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      over = Math.min(over, Math.max(0, Math.hypot(ax + dx * t - x, ay + dy * t - y) - PATH_FREE_M) * PATH_SLOPE);
     }
     return z + over;
   };

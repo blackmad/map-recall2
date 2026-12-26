@@ -1239,7 +1239,9 @@ export function buildCell(input: CellInput): BuiltCell {
     drawQuays = () => {
       const levelAt = input.bridgeWings === false ? (x: number, y: number) => waterZAt(input.waterAround, x, y, CANAL_WATER_Z) : waterBesideZ(input.waterAround, CANAL_WATER_Z);
       const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], opened = openingRings(feet, roadIndex ? (x, y) => roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0) : undefined), inOpening = inOpenings(opened.rings), atFoot = nearFeet(feet);
-      const wingEnds = input.bridgeWings === false ? [] : feet.flatMap(f => f.wings ?? []), copingLaid: CopingPiece[] = [], wing = wingEnds.length ? { lift: wingLift(wingEnds), drawn: (c: CopingPiece) => { copingLaid.push(c); } } : undefined;
+      // What a rider may ride along where a railing or a raised stone edge would stand beside a bridge.
+      const wingWays = ways.filter(w => !w.tags.tunnel || w.tags.tunnel === 'no').map(w => ({ points: w.points, half: w.section.halfWidth }));
+      const wingEnds = input.bridgeWings === false ? [] : feet.flatMap(f => f.wings ?? []), copingLaid: CopingPiece[] = [], wing = wingEnds.length ? { lift: wingLift(wingEnds, wingWays), drawn: (c: CopingPiece) => { copingLaid.push(c); } } : undefined;
       // Cut alike for the walls and for the joins: whether a piece is drawn is asked at its middle.
       const banksOf = feet.length ? finerUnderDecks(quayShores, atFoot) : quayShores;
       const leftOut = (x: number, y: number, nx: number, ny: number) => onPlatform(x, y) || inOpening(x, y) || (!!inWet?.(x, y) && (atFoot(x, y) ? 'under' : true)) || (quayUnder?.(x, y, nx, ny) ?? false);
@@ -1293,7 +1295,7 @@ export function buildCell(input: CellInput): BuiltCell {
           if (open.length) add('quay', quayWallMesh({ polygons: [], shores: open, shoreLevels: open.map(l => levelAt(l[0][0], l[0][1])) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => (underDecks?.(x, y) ? 'under' : false), underStreet, undefined, coping(open), underTop, wing), 'quay');
           bridges.landEdges = open.length;
         }
-        const rails = wingRails(wingEnds, copingLaid, inCell, ways.filter(w => !w.tags.tunnel || w.tags.tunnel === 'no').map(w => ({ points: w.points, half: w.section.halfWidth })));
+        const rails = wingRails(wingEnds, copingLaid, inCell, wingWays);
         if (rails.posts) { add('deckBody', rails.mesh, 'deck'); bridges.wingRailM = rails.metres; }
       }
     };
