@@ -3303,13 +3303,13 @@
   }
  },
  "petrus-en-paulus-kerk": {
-  "sourceHash": "4f735d992ed92cbb",
+  "sourceHash": "43e5f84b8fd4fa1e",
   "buildVersion": 2,
   "bytes": 65052,
   "triangles": 3004,
   "lod1SourceHash": "67b1484ac678de11",
   "lod2": {
-   "sourceHash": "4f735d992ed92cbb",
+   "sourceHash": "43e5f84b8fd4fa1e",
    "buildVersion": 6,
    "bytes": 10564,
    "triangles": 256,
@@ -5488,15 +5488,15 @@
   }
  },
  "oranje-nassau-kazerne": {
-  "sourceHash": "c0886eb509ab4404",
+  "sourceHash": "cab79a6a3493fd70",
   "buildVersion": 3,
-  "bytes": 232696,
-  "triangles": 16002,
+  "bytes": 235916,
+  "triangles": 16171,
   "far": true,
   "lod2": {
-   "sourceHash": "c0886eb509ab4404",
+   "sourceHash": "cab79a6a3493fd70",
    "buildVersion": 6,
-   "bytes": 14880,
+   "bytes": 14976,
    "triangles": 600,
    "cap": 600
   }
@@ -5966,15 +5966,15 @@
   }
  },
  "winkelcentrum-plein-40-45": {
-  "sourceHash": "528de05bb5d6e1c5",
+  "sourceHash": "6bba91b221771963",
   "buildVersion": 3,
-  "bytes": 224844,
-  "triangles": 16134,
+  "bytes": 225468,
+  "triangles": 16160,
   "far": true,
   "lod2": {
-   "sourceHash": "528de05bb5d6e1c5",
+   "sourceHash": "6bba91b221771963",
    "buildVersion": 6,
-   "bytes": 28864,
+   "bytes": 28356,
    "triangles": 1500
   }
  },
@@ -6160,16 +6160,16 @@
   }
  },
  "raadhuisstraat-galerij": {
-  "sourceHash": "70e8cc8379b78216",
+  "sourceHash": "b8775e62ff4f2674",
   "buildVersion": 3,
-  "bytes": 246508,
-  "triangles": 14583,
+  "bytes": 247316,
+  "triangles": 14636,
   "far": true,
   "lod2": {
-   "sourceHash": "70e8cc8379b78216",
+   "sourceHash": "b8775e62ff4f2674",
    "buildVersion": 6,
-   "bytes": 15328,
-   "triangles": 596,
+   "bytes": 15836,
+   "triangles": 597,
    "cap": 600
   }
  },
@@ -6458,15 +6458,15 @@
   }
  },
  "escape-rembrandtplein": {
-  "sourceHash": "307e8d4f8169e3d4",
+  "sourceHash": "09fc547a2b080509",
   "buildVersion": 2,
-  "bytes": 72564,
-  "triangles": 1697,
+  "bytes": 73456,
+  "triangles": 1733,
   "lod2": {
-   "sourceHash": "307e8d4f8169e3d4",
+   "sourceHash": "09fc547a2b080509",
    "buildVersion": 6,
-   "bytes": 11252,
-   "triangles": 300,
+   "bytes": 11616,
+   "triangles": 299,
    "cap": 300
   }
  },
