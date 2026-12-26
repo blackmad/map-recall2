@@ -1,5 +1,34 @@
 # Canal Recall — what is built
 
+## Black doorways, batch 3: 68 more models (2026-12-25)
+
+- The housing rows of West and Zuid (Orteliusstraat, Hoofdweg, Mercatorplein, Aurikelstraat) and the last single buildings no other pull request held:
+  house doors with panels, barred cellar lights, garage doors with slats, by the same rules as batches 1 and 2.
+- Left out until their builder is looked at (a rebuild differs from the model in the game): midwest, petruskerk, oba-staatsliedenbuurt, amsterdam-pipe-museum, kesbeke-shop.
+- Door pieces of all batches carry their own material name (`leafpaint-`): as `decal-` they counted as lettering, and `check:shop-signs` read panels as hidden
+  shop names. SIMYO (KPN Teleport) and BIOSCOOP (De Roode Bioscoop) moved a few centimetres clear of a window bar and the console.
+
+## Black doorways, batch 2: 72 more models (2026-12-25)
+
+- Door leaves, glass and bars on 68 models from the Rozengracht to Oost, by the same rules as batch 1 (`dressFlatDoors.ts`), after a street photo of each patch.
+- Magna Plaza, the Raadhuisstraat arcade, the Beurs van Berlage and the Hugo de Vries laboratory were at the size limit. Their face directions are stored
+  in 8 bits now (`NORMAL8_IDS`), so each file is 13 to 16 % smaller than before with its doors and bars in.
+- `check:flat-doors`: 2,387 doorways and 827 basement windows left.
+- Left out because a rebuild from today's builder differs from the model in the game (window cuts, floating glass): niod, occii, delamar, rozengracht-133,
+  de-bijenkorf. They need their builder looked at first.
+
+## Black doorways, busiest streets first: 43 more models, and a count that may only fall (2026-12-25)
+
+- 102 doorways and 135 basement windows on the 43 models most riders pass now have leaves, glass or bars, each after a look at a street photo
+  (Stadhuis, Droogbak, Trippenhuis, Telefooncentrale, Utrechtsestraat 9-17 and others). 28 more patches are dark in the photo too and stay (`leave`).
+- `check:flat-doors` counts the patches per model against `flat-doors.known.json` (2,728 doorways and 1,166 basement windows at the start, 2,622 and
+  1,015 now). `open` in `dressFlatDoors.ts` marks a patch nobody could see in a photo: it stays in the count.
+- Three faults of the first eight models, fixed on all of them:
+  - **Lit from inside.** The pieces' triangles turned the wrong way, so the game lit them from behind. A test holds every piece to its normal.
+  - **Covered panes.** A new panel could hide a pane the builder had drawn, also one behind a hole in the leaf (Westerkerk). `clearOfDetail` leaves that panel out.
+  - **Sticker glass.** On a patch in the face of its wall a pane on top is a sticker. `framed` keeps the patch as the glass and puts a frame and bars round it.
+- `slim` is for models at their size limit (Westerkerk, Droogbak). Magna Plaza and the Raadhuisstraat arcade have no room left and wait.
+
 ## End walls of post-war housing read from photos, and flats that lost their top floor (2026-12-25)
 
 - **"is this building really single windows on that wall?" (David, Archimedesplantsoen, pand 0363100012105838):** yes, four, one a floor, but by the right-hand corner; the
@@ -487,6 +516,8 @@ is with the sign-reading thread; the block faces and hand-made models follow fro
 - `dressFlatDoors.ts` adds leaves, handles, rails or bars to such patches at export, for listed models only; every patch of a
   listed model was looked at beside a street photo first. Eight are listed; the other models still have to be looked at.
 - Roeterseiland's entrance stays a dark glazed opening: its own centre strip would end up behind added rails.
+
+## 2026-12-25: The phone test sends its own results
 ## Six buildings that had only a rule-made kit are real models (2026-12-25)
 
 - **Question (David):** "landmark kits [...] should we make those all real models?" Counted: 548 buildings carry a rule-made tower, dome, hall or roof; 156 also have

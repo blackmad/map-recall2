@@ -739,7 +739,8 @@
     "check:shop-signs": "node --import tsx scripts/shop-signs/check.ts",
     "city-life:place": "tsx scripts/city-life/place.ts",
     "check:city-life-places": "tsx scripts/city-life/place.ts --check",
-    "city-life:credits": "tsx scripts/city-life/credits.ts"
+    "city-life:credits": "tsx scripts/city-life/credits.ts",
+    "check:flat-doors": "node --import tsx scripts/landmarks/flat-doors-report.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
