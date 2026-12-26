@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1049-1053",
+ "pand": "0363100012171932",
+ "brief": "scripts/landmarks/prinsengracht-1049-1053-brief.md",
+ "signature": [
+  "bell-1051",
+  "oriel-1049"
+ ],
+ "walls": [
+  {
+   "tag": "w01-76",
+   "bearing": 76,
+   "lengthM": 17.7,
+   "centre": [
+    4.8984975,
+    52.362315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-165",
+   "bearing": 165,
+   "lengthM": 10.6,
+   "centre": [
+    4.8984544,
+    52.362225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01482",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bell-1051",
+     "kind": "crest",
+     "where": "1051: bell gable with blocks on its shoulders and a small crest",
+     "approxSizeM": [
+      6.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000879",
+     "how": "bellGable"
+    },
+    {
+     "id": "oriel-1049",
+     "kind": "other",
+     "where": "1049: white oriel of two storeys under a mansard with a dormer",
+     "approxSizeM": [
+      2.0,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000879",
+     "how": "oriel"
+    },
+    {
+     "id": "sign-1051",
+     "kind": "sign",
+     "where": "1051: N.V. ABAS painted on the hardstone foot",
+     "approxSizeM": [
+      1.9,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000879",
+     "how": "letters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

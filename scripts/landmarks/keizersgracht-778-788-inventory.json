@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-778-788",
+ "pand": "0363100012169209",
+ "brief": "scripts/landmarks/keizersgracht-778-788-brief.md",
+ "signature": [
+  "five-gables",
+  "doorcase-780",
+  "gable-788"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 34.7,
+   "centre": [
+    4.8992036,
+    52.3637455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00884",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "five-gables",
+     "kind": "crest",
+     "where": "778 to 786: five neck gables of one design with leafy claws and vases",
+     "approxSizeM": [
+      5.95,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001457",
+     "how": "scrollNeckGable, lumps, urn"
+    },
+    {
+     "id": "doorcase-780",
+     "kind": "other",
+     "where": "780: curved white doorcase on a high stoop",
+     "approxSizeM": [
+      2.3,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000227",
+     "how": "puiPosts, poly, doorSteps"
+    },
+    {
+     "id": "gable-788",
+     "kind": "crest",
+     "where": "788: narrower neck gable with two oval lights",
+     "approxSizeM": [
+      5.0,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001460",
+     "how": "scrollNeckGable, ovalLight"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 13.3,
+   "centre": [
+    4.899335,
+    52.363568
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 11.5,
+   "centre": [
+    4.8991015,
+    52.3635155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 10.4,
+   "centre": [
+    4.899174,
+    52.3635515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 10.3,
+   "centre": [
+    4.8992505,
+    52.363566
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 9.4,
+   "centre": [
+    4.8994165,
+    52.3636035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-252",
+   "bearing": 252,
+   "lengthM": 8.8,
+   "centre": [
+    4.899486,
+    52.3636285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-253",
+   "bearing": 253,
+   "lengthM": 7.9,
+   "centre": [
+    4.8995435,
+    52.36356
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 6.8,
+   "centre": [
+    4.8991075,
+    52.363588
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w10-162",
+   "bearing": 162,
+   "lengthM": 5.7,
+   "centre": [
+    4.899233,
+    52.363514
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w11-163",
+   "bearing": 163,
+   "lengthM": 5.6,
+   "centre": [
+    4.899267,
+    52.3636175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w12-171",
+   "bearing": 171,
+   "lengthM": 4.7,
+   "centre": [
+    4.899398,
+    52.3635145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w13-73",
+   "bearing": 73,
+   "lengthM": 4.7,
+   "centre": [
+    4.899422,
+    52.363538
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

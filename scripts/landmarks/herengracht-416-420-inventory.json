@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-416-420",
+ "pand": "0363100012171668",
+ "brief": "scripts/landmarks/herengracht-416-420-brief.md",
+ "signature": [
+  "h420-neck",
+  "h416-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 27.2,
+   "centre": [
+    4.887448,
+    52.3667905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 15,
+   "centre": [
+    4.887502,
+    52.366927
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0009_000015",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h420-neck",
+     "kind": "crest",
+     "where": "420: black neck gable with white leafy wings, garlands and a cartouche",
+     "approxSizeM": [
+      8,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000545",
+     "how": "scrollNeckGable, garland, cartouche"
+    },
+    {
+     "id": "h420-festoons",
+     "kind": "sculpture",
+     "where": "420: white festoons under the second-floor windows",
+     "approxSizeM": [
+      1.5,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000545",
+     "how": "festoon, garland"
+    },
+    {
+     "id": "h418-mansard",
+     "kind": "other",
+     "where": "418: tiled mansard with the hoist window through the gutter",
+     "approxSizeM": [
+      7.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000544",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "h418-door",
+     "kind": "other",
+     "where": "418: white door case with Ionic pilasters",
+     "approxSizeM": [
+      2.8,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000544",
+     "how": "slabs, volute"
+    },
+    {
+     "id": "h416-neck",
+     "kind": "crest",
+     "where": "416: tall neck gable with pilasters, scrolled wings and a shell in the round head",
+     "approxSizeM": [
+      7.5,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000544",
+     "how": "scrollNeckGable, leaf, volute"
+    },
+    {
+     "id": "h416-ledges",
+     "kind": "sculpture",
+     "where": "416: stone ledges, carved panels and two cartouches",
+     "approxSizeM": [
+      7.5,
+      8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000544",
+     "how": "longBand, cartouche, lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 7.7,
+   "centre": [
+    4.8871771,
+    52.3667625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

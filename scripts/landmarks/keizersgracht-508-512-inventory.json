@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-508-512",
+ "pand": "0363100012169249",
+ "brief": "scripts/landmarks/keizersgracht-508-512-brief.md",
+ "signature": [
+  "porch-510",
+  "corner-508"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 19.2,
+   "centre": [
+    4.8863245,
+    52.365724
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00686",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "porch-510",
+     "kind": "other",
+     "where": "510-512: a balcony lid on three ornate white posts before the shop",
+     "approxSizeM": [
+      10.3,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000040",
+     "how": "slab, longBand, crest"
+    },
+    {
+     "id": "corner-508",
+     "kind": "crest",
+     "where": "the corner house: white lijst broken by an arched dormer on the Leidsestraat, stepped white blocks round the ground floor",
+     "approxSizeM": [
+      4.1,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001047_pano_0000_001050",
+     "how": "lidDormer, lijst, slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

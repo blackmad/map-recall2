@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-325-329",
+ "pand": "0363100012171900",
+ "brief": "scripts/landmarks/herengracht-325-329-brief.md",
+ "signature": [
+  "h325-attic",
+  "h327-doors",
+  "h329-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 17.7,
+   "centre": [
+    4.8871595,
+    52.3697385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01953",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h325-attic",
+     "kind": "crest",
+     "where": "325: white attic with four slit vents",
+     "approxSizeM": [
+      6.0,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002971_pano_0003_000032",
+     "how": "longBand"
+    },
+    {
+     "id": "h327-doors",
+     "kind": "other",
+     "where": "327: two blue-grey doors under star lights",
+     "approxSizeM": [
+      4.7,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002971_pano_0003_000032",
+     "how": "poly"
+    },
+    {
+     "id": "h329-gable",
+     "kind": "crest",
+     "where": "329: broad neck gable between white wings with garlands and an oval light",
+     "approxSizeM": [
+      6.4,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002971_pano_0003_000032",
+     "how": "scrollNeckGable, festoon"
+    }
+   ]
+  },
+  {
+   "tag": "w02-97",
+   "bearing": 97,
+   "lengthM": 5.6,
+   "centre": [
+    4.8873054,
+    52.369729
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

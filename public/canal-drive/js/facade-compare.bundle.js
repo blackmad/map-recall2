@@ -2506,6 +2506,9 @@
     return { cx: cu * ux - cv * uy, cy: cu * uy + cv * ux, ux, uy, len, wid, coverage: polyArea / (len * wid), maxDev };
   }
   var corniceHeight = (roofRiseM) => roofRiseM * 0.5 + 0.3;
+  var SECOND_FRONT_CORNICE_M = 1.2;
+  var secondFrontHeight = (roofRiseM) => Math.min(corniceHeight(roofRiseM), SECOND_FRONT_CORNICE_M);
+  var secondFrontRise = (roofRiseM) => 2 * (secondFrontHeight(roofRiseM) - 0.3);
   function raisedNeckDims(widthM, R) {
     const half = widthM / 2, neck = half * 0.4, s0 = Math.max(0.9, R * 0.6 + 0.2), topN = R * 1.45 + 0.9, top = topN + neck * 0.6;
     let rc = Math.min(half - neck - 0.12, (topN - s0) * 0.45);
@@ -2891,6 +2894,11 @@
     for (const sv of [-1, 1]) s2.slopePoly([[-L / 2, sv * E, -drop], [L / 2, sv * E, -drop], [L / 2, sv * vc, zc], [L / 2 - d, 0, R], [-L / 2 + d, 0, R], [-L / 2, sv * vc, zc]], [0, sv, 1]);
     for (const su of [-1, 1]) s2.slopeTri([su * L / 2, -vc, zc], [su * L / 2, vc, zc], [su * (L / 2 - d), 0, R], [su, 0, 1]);
   }
+  function oneHipSlopes(s2, L, W3, R, zc, ov, e) {
+    const drop = ov * (R / (W3 / 2)), E = W3 / 2 + ov, vc = W3 / 2 * (1 - zc / R), f8 = e * L / 2, tip = f8 - e * Math.min(vc, L / 2);
+    for (const sv of [-1, 1]) s2.slopePoly([[-f8, sv * E, -drop], [f8, sv * E, -drop], [f8, sv * vc, zc], [tip, 0, R], [-f8, 0, R]], [0, sv * R, W3 / 2]);
+    s2.slopeTri([f8, -vc, zc], [f8, vc, zc], [tip, 0, R], [e, 0, 1]);
+  }
   function buildSawtooth(s2, plan, L, W3, R) {
     const n = Math.max(2, Math.round(L / 7)), p = L / n;
     for (let k = 0; k < n; k++) {
@@ -2939,7 +2947,7 @@
       halfHipSlopes(s2, L, W3, R, zc, ov);
       for (const e of [-1, 1]) {
         const f8 = e * L / 2;
-        if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
+        if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && (plan.streetEnds?.[e < 0 ? 0 : 1] !== false || plan.secondFront?.[e < 0 ? 0 : 1])) {
           const prof = gableProfile("cornice", W3, R);
           gableSlab(s2, prof, e, L, accents ? "trim" : "plate", trim);
           if (accents) gableAccents(s2, { shape: "cornice", prof, f: f8, e, W: W3, R, trimHex: trim, shutterHex: "", shutters: false });
@@ -2954,11 +2962,21 @@
       if (accents) for (const sv of [-1, 1]) fascia(s2, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
       return s2.out;
     }
-    for (const sv of [-1, 1]) s2.slopePoly([[-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W3 / 2]);
+    const second = plan.kind === "gable" && plan.secondFront ? [-1, 1].find((e, i) => plan.secondFront[i] && plan.gableEnds?.[i] !== false) : void 0;
+    const zs = secondFrontHeight(R);
+    const hipped = second !== void 0 && zs < R;
+    if (hipped) oneHipSlopes(s2, L, W3, R, zs, ov, second);
+    else for (const sv of [-1, 1]) s2.slopePoly([[-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W3 / 2]);
     if (accents) for (const sv of [-1, 1]) fascia(s2, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
-    chimney(s2, plan, L, W3, R, (_u, v) => surfV(v));
+    chimney(s2, plan, L, W3, R, (u, v) => hipped ? Math.min(surfV(v), zs + (L / 2 - u * second) * R / (W3 / 2)) : surfV(v));
     for (const e of [-1, 1]) {
       const f8 = e * L / 2;
+      if (e === second) {
+        const rise = secondFrontRise(R), prof2 = gableProfile("cornice", W3, rise);
+        gableSlab(s2, prof2, e, L, accents ? "trim" : "plate", trim);
+        if (accents) gableAccents(s2, { shape: "cornice", prof: prof2, f: f8, e, W: W3, R: rise, trimHex: trim, shutterHex: "", shutters: false });
+        continue;
+      }
       const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
       const rear = plan.kind === "gable" && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
       if (plan.kind === "pitched" || !exterior || rear) {
@@ -21081,6 +21099,7 @@ ${HIGHLIGHT_GLSL}`
     const { cx: cx2, cy, ux, uy } = c2.rect, vx = -uy, vy = ux;
     return s2.box({ x0: cx2 + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex, false);
   }
+  var endsInGable = (c2) => c2.crownOnWall === true;
   var STREET_FURNITURE = [
     // --- Canal houses --------------------------------------------------------------
     { id: "hoist-beam", group: "hoist", street: true, styles: ["canal"], p: 0.55, build: (c2, s2) => {
@@ -21275,6 +21294,7 @@ ${HIGHLIGHT_GLSL}`
       s2.box(c2.f, x - 1.18 * k, x + 1.18 * k, 0, 0.52, zz1, zz1 + 0.12, WHITE2, true);
     } },
     { id: "cornice-brackets", group: "crown", styles: ["c19", "canal"], p: 0.35, build: (c2, s2) => {
+      if (endsInGable(c2)) return;
       const z = c2.top - 0.15;
       s2.box(c2.f, 0, c2.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE2, true);
       for (let x = 0.4; x < c2.f.len - 0.2; x += 1.1) s2.box(c2.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE2);
@@ -21293,6 +21313,7 @@ ${HIGHLIGHT_GLSL}`
     } },
     // No downpipe extra (removed 2026-11-13, feedback "what's with these vertical lines", user decision): a random 40 % of every wall drew a dark stripe street to eaves.
     { id: "gutter", group: "crown", styles: ["canal", "c19", "school"], p: 0.3, build: (c2, s2) => {
+      if (endsInGable(c2)) return;
       s2.box(c2.f, 0, c2.f.len, 0, 0.16, c2.top - 0.12, c2.top, "#3a3d40", true);
     } },
     // --- Amsterdam School ------------------------------------------------------------

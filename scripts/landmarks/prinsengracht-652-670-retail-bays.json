@@ -1,0 +1,23 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "prinsengracht-652-670",
+ "bays": [
+  {
+   "pandId": "0363100012179988",
+   "a": [
+    4.89260777,
+    52.36184684
+   ],
+   "b": [
+    4.89258306,
+    52.36185019
+   ],
+   "y0": 0.75,
+   "y1": 3.2,
+   "depthM": 4,
+   "paint": "#8e8b85",
+   "signs": {},
+   "pavementM": 0.7
+  }
+ ]
+}

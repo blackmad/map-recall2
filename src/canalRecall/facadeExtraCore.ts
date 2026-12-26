@@ -45,7 +45,7 @@ export type ExtraContext = {
   groundFrontageActive?: boolean;
   canopyFrames?: readonly WallFrame[];
   id: string; style: FacadeStyle; wallKey: string; f: WallFrame; base: number; top: number;
-  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; groundLevel: boolean;
+  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; /** The planned roof draws a gable or cornice crown on this wall. */ crownOnWall?: true; groundLevel: boolean;
   /**
    * The building's period when it differs from the layout style: the bay looks lay every pre-1915
    * house out as `canal`, but a known 19th-century house should still get 19th-century stucco.

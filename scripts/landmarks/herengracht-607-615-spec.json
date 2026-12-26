@@ -1,0 +1,39 @@
+{
+ "id": "herengracht-607-615",
+ "name": "Herengracht 607-615",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": 164,
+  "pitchDeg": 10
+ },
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012182432 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012182432 Herengracht 607; 0363100012171565 Herengracht 609; 0363100012171568 Herengracht 611; 0363100012171566 Herengracht 613; 0363100012171567 Herengracht 615",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#7a4a3c",
+  "pink": "#8c7560"
+ },
+ "attribution": {
+  "title": "Herengracht 607-615",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  73,
+  74,
+  253,
+  255,
+  343,
+  344
+ ]
+}

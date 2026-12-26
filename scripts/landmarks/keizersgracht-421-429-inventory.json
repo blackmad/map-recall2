@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-421-429",
+ "pand": "0363100012172278",
+ "brief": "scripts/landmarks/keizersgracht-421-429-brief.md",
+ "signature": [
+  "spout-425",
+  "oriel-421",
+  "attic-427"
+ ],
+ "walls": [
+  {
+   "tag": "w01-134",
+   "bearing": 134,
+   "lengthM": 12.5,
+   "centre": [
+    4.885659,
+    52.366793
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 10.7,
+   "centre": [
+    4.885538,
+    52.3667845
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00179",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "spout-425",
+     "kind": "crest",
+     "where": "425: warehouse gable with a spout top, twin round lights with shutters and a hoist",
+     "approxSizeM": [
+      7.35,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000137",
+     "how": "step gable, sweptEdge, poly"
+    },
+    {
+     "id": "oriel-421",
+     "kind": "other",
+     "where": "421: white wooden oriel of two storeys with a balcony on top",
+     "approxSizeM": [
+      2.35,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0004_000119",
+     "how": "oriel, windowRail"
+    },
+    {
+     "id": "attic-427",
+     "kind": "other",
+     "where": "427-429: white attic storey over the lijst and a grid of tall windows below",
+     "approxSizeM": [
+      7.35,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000137",
+     "how": "lijst, longBand, puiPosts"
+    }
+   ]
+  },
+  {
+   "tag": "w03-312",
+   "bearing": 312,
+   "lengthM": 7.6,
+   "centre": [
+    4.8855175,
+    52.3668425
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

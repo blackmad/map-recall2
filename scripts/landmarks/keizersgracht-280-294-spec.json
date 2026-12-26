@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-280-294",
+ "name": "Keizersgracht 280-294",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 94,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012169388 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012169388 Keizersgracht 280; 0363100012169377 Keizersgracht 282; 0363100012169379 Keizersgracht 284; 0363100012169378 Keizersgracht 286; 0363100012169376 Keizersgracht 288; 0363100012169250 Keizersgracht 290; 0363100012169206 Keizersgracht 292-294",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#5b524e",
+  "bronze": "#574a43",
+  "ochre": "#85705e",
+  "pink": "#9c614a",
+  "red": "#5e5854",
+  "blue": "#25292b"
+ },
+ "attribution": {
+  "title": "Keizersgracht 280-294",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  4,
+  274
+ ]
+}

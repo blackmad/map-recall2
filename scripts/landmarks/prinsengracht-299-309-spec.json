@@ -1,0 +1,39 @@
+{
+ "id": "prinsengracht-299-309",
+ "name": "Prinsengracht 299-309",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": -93,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012174217 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012174217 Prinsengracht 299-309",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#d9d2bf",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4a4442",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "bronze": "#6a5850",
+  "pink": "#745a4e",
+  "greyBrick": "#4a484f",
+  "copper": "#6b4a30",
+  "blue": "#262a30"
+ },
+ "attribution": {
+  "title": "Prinsengracht 299-309",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  3,
+  93,
+  183
+ ]
+}

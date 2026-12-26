@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-218-224",
+ "pand": "0363100012173944",
+ "brief": "scripts/landmarks/prinsengracht-218-224-brief.md",
+ "signature": [
+  "p224-neck",
+  "p222-neck",
+  "p218-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-338",
+   "bearing": 338,
+   "lengthM": 14,
+   "centre": [
+    4.882541,
+    52.3728025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 11.5,
+   "centre": [
+    4.882631,
+    52.3727745
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_000589",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "p224-neck",
+     "kind": "crest",
+     "where": "224: neck gable with white wings and a round head",
+     "approxSizeM": [
+      5.5,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0008_000051",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p224-pui",
+     "kind": "other",
+     "where": "224: white wooden pui of two storeys with carved arms over it",
+     "approxSizeM": [
+      5.5,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000270",
+     "how": "slabs, windowRail, lumps"
+    },
+    {
+     "id": "p222-neck",
+     "kind": "crest",
+     "where": "222: small neck gable with fat scrolls and a shell in its head",
+     "approxSizeM": [
+      5.7,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000270",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p220-lijst",
+     "kind": "crest",
+     "where": "220: high white lijst with a hatch",
+     "approxSizeM": [
+      5.9,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000270",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "p218-bell",
+     "kind": "crest",
+     "where": "218: plain bell gable with a triple loft window and a pink hatch",
+     "approxSizeM": [
+      4.5,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000271",
+     "how": "step gable, swept"
+    },
+    {
+     "id": "p218-pui",
+     "kind": "other",
+     "where": "218: small-paned wooden pui",
+     "approxSizeM": [
+      4.5,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000271",
+     "how": "sash, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-248",
+   "bearing": 248,
+   "lengthM": 8.1,
+   "centre": [
+    4.882453,
+    52.3727195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

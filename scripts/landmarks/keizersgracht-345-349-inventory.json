@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-345-349",
+ "pand": "0363100012172402",
+ "brief": "scripts/landmarks/keizersgracht-345-349-brief.md",
+ "signature": [
+  "k345-attic",
+  "k345-gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-275",
+   "bearing": 275,
+   "lengthM": 15.8,
+   "centre": [
+    4.884929,
+    52.369113
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0001_000104",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "k345-attic",
+     "kind": "crest",
+     "where": "345: white attic with a loft hatch under a small curved head",
+     "approxSizeM": [
+      4.9,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000168",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "k345-gate",
+     "kind": "other",
+     "where": "345: narrow gate house under the same toothed lijst",
+     "approxSizeM": [
+      2.8,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000168",
+     "how": "canalRow"
+    }
+   ]
+  },
+  {
+   "tag": "w02-93",
+   "bearing": 93,
+   "lengthM": 9,
+   "centre": [
+    4.8853424,
+    52.3690575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-184",
+   "bearing": 184,
+   "lengthM": 5.7,
+   "centre": [
+    4.885297,
+    52.3690185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 4.3,
+   "centre": [
+    4.885379,
+    52.3691165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

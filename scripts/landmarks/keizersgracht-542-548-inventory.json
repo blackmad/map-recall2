@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-542-548",
+ "pand": "0363100012171443",
+ "brief": "scripts/landmarks/keizersgracht-542-548-brief.md",
+ "signature": [
+  "k548-gable",
+  "k546-gable",
+  "k544-gable",
+  "k542-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 26.3,
+   "centre": [
+    4.8874653,
+    52.3650685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00193",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k548-gable",
+     "kind": "crest",
+     "where": "548: neck gable under a pediment, dark shutters",
+     "approxSizeM": [
+      5.1,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000115",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k546-gable",
+     "kind": "crest",
+     "where": "546: bell gable edged and crowned in carved stone",
+     "approxSizeM": [
+      4.9,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000115",
+     "how": "bellGable, poly"
+    },
+    {
+     "id": "k544-gable",
+     "kind": "crest",
+     "where": "544: neck gable with garlands under a pediment",
+     "approxSizeM": [
+      5.8,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000115",
+     "how": "scrollNeckGable, garland"
+    },
+    {
+     "id": "k542-dormer",
+     "kind": "other",
+     "where": "542: scrolled dormer in the tiled roof",
+     "approxSizeM": [
+      1.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000115",
+     "how": "slab, poly"
+    },
+    {
+     "id": "k542-name",
+     "kind": "sign",
+     "where": "542: KUNSTHANDEL M.L. DE BOER on the grey ground floor",
+     "approxSizeM": [
+      3.2,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000115",
+     "how": "letters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 17.8,
+   "centre": [
+    4.8872861,
+    52.3648946
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 8.6,
+   "centre": [
+    4.887116,
+    52.3649565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-314",
+   "bearing": 314,
+   "lengthM": 5.1,
+   "centre": [
+    4.8872086,
+    52.3650295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

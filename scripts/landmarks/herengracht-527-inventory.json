@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-527",
+ "pand": "0363100012179345",
+ "brief": "scripts/landmarks/herengracht-527-brief.md",
+ "signature": [
+  "pediment",
+  "pilasters",
+  "door",
+  "balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 15.1,
+   "centre": [
+    4.8934731,
+    52.3652985
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003004_pano_0004_000035",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "pediment",
+     "kind": "crest",
+     "where": "broad pediment with a toothed cornice",
+     "approxSizeM": [
+      11.9,
+      2.65
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000590",
+     "how": "pedimentSolid"
+    },
+    {
+     "id": "pilasters",
+     "kind": "relief",
+     "where": "four fluted Ionic pilasters through two storeys",
+     "approxSizeM": [
+      1.0,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000590",
+     "how": "slab, lumps"
+    },
+    {
+     "id": "door",
+     "kind": "other",
+     "where": "round-headed red door with a fanlight and a carved keystone",
+     "approxSizeM": [
+      2.7,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000590",
+     "how": "archMouth"
+    },
+    {
+     "id": "balcony",
+     "kind": "balcony-ironwork",
+     "where": "iron balcony under a stone hood",
+     "approxSizeM": [
+      2.8,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000590",
+     "how": "windowRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 12.8,
+   "centre": [
+    4.8935455,
+    52.3654525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 8,
+   "centre": [
+    4.8934665,
+    52.3655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -13,6 +13,7 @@
 //
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
+import { positionsOf } from '../rendererShared/fastBounds.js';
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
 
 export interface BatchStats {
@@ -129,6 +130,7 @@ export class LandmarkBatch {
 
   /** The suppression depth bias (signature-landmarks-source.js `_applySuppression`), as the per-model materials take it. */
   setDepthBias(bias: number): void {
+    if (bias === this.depthBias) return; // every arrival asks again; a material marked changed is looked up anew
     this.depthBias = bias;
     for (const batch of this.batches.values()) this.applyDepthBias(batch.mesh.material);
   }
@@ -453,11 +455,6 @@ function exactLayoutOf(geometry: any): string {
   }).join(',');
 }
 
-/** One vertex component as stored (no normalisation applied), plain or interleaved. */
-function rawComponent(a: any, vertex: number, c: number): number {
-  return a.isInterleavedBufferAttribute ? a.data.array[vertex * a.data.stride + a.offset + c] : a.array[vertex * a.itemSize + c];
-}
-
 /**
  * Full and lod1 levels under the city look (lane R4-B #244): a landmark GLB is one node of ~8 primitives, and the
  * look gives them 1–3 shared city materials, so ~8 draws draw what 1–3 could. Sibling meshes (same parent, same local
@@ -501,9 +498,13 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (mixed) for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = src.getComponent(v, c);
+        if (mixed && src.normalized && size === 3) out.set(positionsOf(src), vo * size);
+        else if (mixed && src.normalized) for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = src.getComponent(v, c);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
-        else for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = rawComponent(src, v, c);
+        else {
+          const from = src.data.array, stride = src.data.stride;
+          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride) for (let c = 0; c < size; c++) out[o++] = from[i + c];
+        }
         vo += n;
       }
       geometry.setAttribute(name, new THREE.BufferAttribute(out, size, !mixed && a.normalized));
@@ -512,7 +513,8 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     let vo = 0, io = 0;
     for (const m of meshes) {
       const g = m.geometry, n = g.getAttribute('position').count, idx = g.getIndex();
-      if (idx) for (let i = 0; i < idx.count; i++) index[io + i] = vo + idx.getX(i);
+      if (idx && !idx.isInterleavedBufferAttribute) { const from = idx.array; for (let i = 0, k = idx.count; i < k; i++) index[io + i] = vo + from[i]; }
+      else if (idx) for (let i = 0; i < idx.count; i++) index[io + i] = vo + idx.getX(i);
       else for (let i = 0; i < n; i++) index[io + i] = vo + i;
       io += idx ? idx.count : n; vo += n;
     }

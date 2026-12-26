@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-768-776",
+ "pand": "0363100012178798",
+ "brief": "scripts/landmarks/keizersgracht-768-776-brief.md",
+ "signature": [
+  "dormers-774-776",
+  "lijst-768"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 22.2,
+   "centre": [
+    4.898787,
+    52.363561
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 15.4,
+   "centre": [
+    4.898852,
+    52.363678
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00880",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "dormers-774-776",
+     "kind": "crest",
+     "where": "774 and 776: a round zinc dormer over a corbelled lijst",
+     "approxSizeM": [
+      1.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002926_pano_0007_000043",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "sign-770",
+     "kind": "sign",
+     "where": "770: RESTAURANT BONJOUR over the door",
+     "approxSizeM": [
+      2.0,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002364_pano_0002_000134",
+     "how": "letters"
+    },
+    {
+     "id": "lijst-768",
+     "kind": "crest",
+     "where": "768: corbelled lijst with a hoist and ornamental anchors",
+     "approxSizeM": [
+      5.1,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002363_pano_0001_000130",
+     "how": "lijst, poly, anchors"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 8.6,
+   "centre": [
+    4.898896,
+    52.3634715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-165",
+   "bearing": 165,
+   "lengthM": 5.9,
+   "centre": [
+    4.899,
+    52.363486
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

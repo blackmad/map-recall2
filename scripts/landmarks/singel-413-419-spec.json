@@ -1,0 +1,36 @@
+{
+ "id": "singel-413-419",
+ "name": "Singel 413-419",
+ "heightMetres": 18.7,
+ "galleryView": {
+  "yawDeg": -129,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012175034 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012175034 Singel 413-415; 0363100012175033 Singel 417-419",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#64514a",
+  "bronze": "#594a45",
+  "pink": "#2f4a40",
+  "blue": "#2b2d30"
+ },
+ "attribution": {
+  "title": "Singel 413-419",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  327
+ ]
+}

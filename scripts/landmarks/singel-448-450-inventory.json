@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-448-450",
+ "pand": "0363100012176302",
+ "brief": "scripts/landmarks/singel-448-450-brief.md",
+ "signature": [
+  "s450-steps",
+  "s448-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-50",
+   "bearing": 50,
+   "lengthM": 12.5,
+   "centre": [
+    4.8884865,
+    52.367839
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00020",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "s450-steps",
+     "kind": "crest",
+     "where": "450: crowstep gable of 1642 with white blocks and the ANNO tablet, carried on from the church's strip",
+     "approxSizeM": [
+      4.8,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000719_pano_0000_000716",
+     "how": "poly, slabs, faceWindow"
+    },
+    {
+     "id": "s450-pui",
+     "kind": "other",
+     "where": "450: white wooden front with a tall small-paned window",
+     "approxSizeM": [
+      4.8,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000719_pano_0000_000716",
+     "how": "slabs"
+    },
+    {
+     "id": "s448-arches",
+     "kind": "other",
+     "where": "448: three arched windows between hardstone strips over a banded ground floor",
+     "approxSizeM": [
+      12.5,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002996_pano_0008_000023",
+     "how": "segmental heads, slabs"
+    },
+    {
+     "id": "s448-lijst",
+     "kind": "crest",
+     "where": "448: wide white panelled lijst",
+     "approxSizeM": [
+      12.5,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002996_pano_0008_000023",
+     "how": "cornice, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 11.3,
+   "centre": [
+    4.8884835,
+    52.367763
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 11.3,
+   "centre": [
+    4.888483,
+    52.367763
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-229",
+   "bearing": 229,
+   "lengthM": 5.2,
+   "centre": [
+    4.8882969,
+    52.3677835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-48",
+   "bearing": 48,
+   "lengthM": 4.8,
+   "centre": [
+    4.8885705,
+    52.36778
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-320",
+   "bearing": 320,
+   "lengthM": 4.5,
+   "centre": [
+    4.888297,
+    52.367753
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

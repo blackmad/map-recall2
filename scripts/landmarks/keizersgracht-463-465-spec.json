@@ -1,0 +1,35 @@
+{
+ "id": "keizersgracht-463-465",
+ "name": "Keizersgracht 463-465",
+ "heightMetres": 18.7,
+ "galleryView": {
+  "yawDeg": -137,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012176400 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176400 Keizersgracht 463; 0363100012176401 Keizersgracht 465",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#7b5c4d",
+  "bronze": "#444448",
+  "red": "#a3202b"
+ },
+ "attribution": {
+  "title": "Keizersgracht 463-465",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  143,
+  323
+ ]
+}

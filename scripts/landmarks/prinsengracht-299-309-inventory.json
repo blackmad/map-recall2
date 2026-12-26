@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-299-309",
+ "pand": "0363100012174217",
+ "brief": "scripts/landmarks/prinsengracht-299-309-brief.md",
+ "signature": [
+  "bell-299",
+  "bell-303",
+  "neck-307"
+ ],
+ "walls": [
+  {
+   "tag": "w01-274",
+   "bearing": 274,
+   "lengthM": 37.2,
+   "centre": [
+    4.883337,
+    52.373356
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241121_1354_Track03_Sphere_00467",
+   "capturedAt": "2024-11-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "bell-299",
+     "kind": "crest",
+     "where": "299: a bell gable all of sandstone, with carved swags over the brick",
+     "approxSizeM": [
+      6.4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000580",
+     "how": "canalRow bell gable, layers"
+    },
+    {
+     "id": "bell-303",
+     "kind": "crest",
+     "where": "303: bell gable with carved feet and a crest",
+     "approxSizeM": [
+      5.8,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000582",
+     "how": "canalRow bell gable"
+    },
+    {
+     "id": "neck-307",
+     "kind": "crest",
+     "where": "307: tall neck gable under a round crown",
+     "approxSizeM": [
+      5.7,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000582",
+     "how": "canalRow neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-183",
+   "bearing": 183,
+   "lengthM": 23.1,
+   "centre": [
+    4.8836125,
+    52.3732535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 17,
+   "centre": [
+    4.8837885,
+    52.3733245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-93",
+   "bearing": 93,
+   "lengthM": 11.9,
+   "centre": [
+    4.8836935,
+    52.3734575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-93",
+   "bearing": 93,
+   "lengthM": 10.6,
+   "centre": [
+    4.883439,
+    52.3732115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-3",
+   "bearing": 3,
+   "lengthM": 7.2,
+   "centre": [
+    4.883742,
+    52.3734025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

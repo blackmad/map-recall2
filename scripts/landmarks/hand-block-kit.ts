@@ -479,6 +479,8 @@ function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {
     ...(bay.paint ? {paint: bay.paint} : {}), ...(bay.storeys ? {storeys: bay.storeys} : {}),
     ...(bay.canopySoffitM !== undefined ? {canopySoffitM: bay.canopySoffitM} : {}),
     ...(bay.signs ? {signs: bay.signs} : {}),
+    ...(bay.setbackM ? {setbackM: bay.setbackM} : {}), ...(bay.pavementM ? {pavementM: bay.pavementM} : {}),
+    ...(bay.glass ? {glass: bay.glass} : {}), ...(bay.door === false ? {door: bay.door} : {}),
   });
 }
 /**

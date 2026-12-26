@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-457-461",
+ "pand": "0363100012174687",
+ "brief": "scripts/landmarks/prinsengracht-457-461-brief.md",
+ "signature": [
+  "p459-front",
+  "p461-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-3",
+   "bearing": 3,
+   "lengthM": 10.9,
+   "centre": [
+    4.883144,
+    52.3703175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 10.3,
+   "centre": [
+    4.8830584,
+    52.370274
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02295",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p459-front",
+     "kind": "other",
+     "where": "459: wooden ground floor with two windows and two doors under one lid",
+     "approxSizeM": [
+      5.1,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001287",
+     "how": "slabs, puiPosts"
+    },
+    {
+     "id": "p461-dormer",
+     "kind": "crest",
+     "where": "461: bell-shaped dormer with a hoist beam over a white lijst",
+     "approxSizeM": [
+      5.3,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001287",
+     "how": "poly, cornice"
+    },
+    {
+     "id": "p461-window",
+     "kind": "other",
+     "where": "461: a window as wide as the front",
+     "approxSizeM": [
+      3.6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_001287",
+     "how": "openings"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

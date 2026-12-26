@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-809-813",
+ "pand": "0363100012177625",
+ "brief": "scripts/landmarks/prinsengracht-809-813-brief.md",
+ "signature": [
+  "p809-dormer",
+  "p811-dormer",
+  "p813-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 9.3,
+   "centre": [
+    4.8884275,
+    52.3628315
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00194",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "p809-dormer",
+     "kind": "crest",
+     "where": "809: scrolled dormer in a steep tiled roof",
+     "approxSizeM": [
+      4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001152",
+     "how": "slabs, poly, volute"
+    },
+    {
+     "id": "p811-dormer",
+     "kind": "crest",
+     "where": "811: round dormer over a stone-coloured lijst",
+     "approxSizeM": [
+      5.3,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001152",
+     "how": "poly, cornice"
+    },
+    {
+     "id": "p811-shop",
+     "kind": "other",
+     "where": "811: shop window between two doors in one front",
+     "approxSizeM": [
+      5.3,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000504",
+     "how": "slabs"
+    },
+    {
+     "id": "p813-lijst",
+     "kind": "crest",
+     "where": "813: lijst on carved brackets, dormer with a small pediment",
+     "approxSizeM": [
+      6.5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001152",
+     "how": "cornice, lumps, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 8.9,
+   "centre": [
+    4.8885081,
+    52.3628612
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 8.9,
+   "centre": [
+    4.8885086,
+    52.3628612
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 6.5,
+   "centre": [
+    4.8885415,
+    52.362816
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
