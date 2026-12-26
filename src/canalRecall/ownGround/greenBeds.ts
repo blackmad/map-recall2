@@ -28,7 +28,8 @@ const PAD_M = 30;
 const SPLIT_M = 0.4;
 const TIE_M = 0.01, HIDDEN_M2 = 1;
 
-export const BED_LAYERS: readonly GroundLayer[] = ['park', 'wood', 'lawn', 'bed', 'shrub', 'bark', 'garden'];
+/** Bare soil and sand too since 2026-12-26: the survey's tree beds in a pavement ("onverhard") lay in the same pits. */
+export const BED_LAYERS: readonly GroundLayer[] = ['park', 'wood', 'lawn', 'bed', 'shrub', 'bark', 'garden', 'bare', 'sand'];
 const PAVED: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'square', 'parking', 'parkGravel', 'parkPath', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb']);
 
 type Layers = Partial<Record<GroundLayer, MeshArrays>>;

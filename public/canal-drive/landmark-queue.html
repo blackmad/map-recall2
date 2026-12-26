@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amsterdam landmark queue</title>
+<title>Building queue · Ride Amsterdam</title>
 <style>
   *{box-sizing:border-box}body{margin:0;background:#ebe7dd;color:#35434c;font:14px system-ui}main{max-width:1160px;margin:auto;padding:28px 20px}
   h1{font-size:25px;margin:0 0 8px}p{line-height:1.6;max-width:760px;margin:8px 0}a{color:#336a88}nav{display:flex;flex-wrap:wrap;gap:18px;margin:20px 0}
@@ -15,9 +15,16 @@
   .status{white-space:nowrap;color:#617269;font-size:12px}.pending{color:#986233}.catalogue-model{color:#786b92}.links{display:flex;gap:14px;white-space:nowrap}.requested{font-size:11px;color:#986233;margin-left:8px;font-weight:400}
   @media(max-width:600px){main{padding:20px 12px}td,th{padding:12px 10px}table th:first-child,table td:first-child{display:none}}
 </style>
-<main><h1>Amsterdam landmark queue</h1>
-<p>Current model coverage, active work, and requested additions. Large buildings are ranked automatically for research; this is not a complete inventory of gray buildings or proof that a building needs a custom model.</p>
-<nav><a href="whats-new.html">What's new</a><a href="ordinary-buildings.html">Large ordinary buildings</a><a href="manual-landmarks.html">Landmark models</a><a href="park-landscape.html">Park views</a><a href="tree-models.html">Tree models</a><a href="https://arcam.nl/architectuur-gids/">Arcam architecture guide ↗</a></nav>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{padding-top:26px}html.tool .metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}html.tool .metric{min-width:0}html.tool .metric strong{font:700 28px/1.1 var(--font-plaque)}html.tool :is(.metric,.filters,.table-wrap){background:var(--card);border-color:var(--line);border-radius:10px}html.tool th{background:var(--chip);color:var(--mut)}html.tool td{border-color:var(--line)}html.tool a{color:var(--link)}
+</style>
+<body>
+<script src="js/tool-page.bundle.js"></script>
+<main class="tool-main"><h1>Building queue</h1>
+<p class="tool-lede">Which places have a model, which are being worked on, and which still wait. Big buildings are ranked by the computer, so a place on this list is not proof that it needs a model of its own.</p>
 <div id="metrics" class="metrics" aria-label="Progress"></div>
 <div class="filters"><select id="inventory" aria-label="Work inventory"><option value="destinations">POI destinations</option><option value="tasks">Work progress</option><option value="dominant">Large building candidates</option><option value="factory">Factory queue (1000 programme)</option><option value="streets">Requested streets</option></select><input id="search" type="search" placeholder="Find a place" aria-label="Find a place">
 <select id="status" aria-label="Model status"><option value="pending">Needs work</option><option value="all">All destinations</option><option value="manual-model">Original model</option><option value="procedural-kit">Existing kit</option><option value="catalogue-model">Reference model</option><option value="landscape">Park landscape</option></select>

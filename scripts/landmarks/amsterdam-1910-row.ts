@@ -106,7 +106,8 @@ export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
   /** the arched light over a pair of doors, clear of their head */
   const over = (c: number): Hole => { const y = Math.max(foot - 0.9, top + 0.06); return {t: c, w: 1.5, sill: y, spring: y + 0.04, crown: Math.max(y + 0.45, Math.min(y + 0.7, foot - 0.3))}; };
   const lights: Hole[] = [...(o.arches ?? []).map(over), ...o.more?.opens ?? []];
-  const above = [...o.g.above ?? [], ...lights.map(holeRing)];
+  const above = [...o.g.above ?? [], ...lights.filter(h => h.sill < foot).map(holeRing)];
+  holes.push(...lights.filter(h => h.sill >= foot).map(holeRing)); // lights over a tall shop front stand in the wall above the ground storey
   const g: Ground = o.foot === undefined ? {...o.g, above} : {...o.g, above, foot, doors: o.g.doors?.map(d => ({...d, h: top}))};
   for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) opening(p, holes, k, c, c.low ? {...s, head: s.head - c.low} : s, i, (c.arched ? 'round' : c.head ?? (i === o.S.length - 1 ? c.top : undefined)) ?? o.heads?.[i] ?? 'flat');
   for (const v of o.oriels ?? []) oriel(b, p, k, v, o.S, foot);

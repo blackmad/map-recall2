@@ -287,6 +287,21 @@ test('mergeSiblingsByMaterial: siblings sharing a material become one draw with 
   assert.equal((node.children[1] as THREE.Mesh).material, other, 'another material keeps its own mesh');
 });
 
+test('mergeSiblingsByMaterial: a sibling whose foot was lowered (Float32 positions) still joins, at the numbers the shader read', () => {
+  const shared = new THREE.MeshLambertMaterial(), root = new THREE.Group();
+  const part = (position: THREE.BufferAttribute) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', position); g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array([0, 32767, 0, 0, 32767, 0, 0, 32767, 0]), 3, true)); g.setIndex([0, 1, 2]); return new THREE.Mesh(g, shared); };
+  const stored = [-32767, 0, 16000, 100, -7, 0, 0, 32767, 1], lowered = [0.25, -0.6, 0, 1, 0, 0, 0, 1, 0];
+  root.add(part(new THREE.BufferAttribute(new Int16Array(stored), 3, true)), part(new THREE.BufferAttribute(new Float32Array(lowered), 3)));
+  // Integers that are not normalised are other numbers to the shader: never mixed in.
+  root.add(part(new THREE.BufferAttribute(new Int16Array(stored), 3, false)));
+  assert.deepEqual(mergeSiblingsByMaterial(root, THREE), { before: 3, after: 2 });
+  const g = (root.children[0] as THREE.Mesh).geometry, p = g.getAttribute('position'), n = g.getAttribute('normal');
+  assert.ok(p.array instanceof Float32Array && !p.normalized);
+  assert.deepEqual(Array.from(p.array), [...stored.map(v => Math.fround(v / 32767)), ...lowered.map(Math.fround)]);
+  assert.ok(n.array instanceof Int16Array && n.normalized, 'the other streams stay as they were');
+  assert.deepEqual(Array.from(g.getIndex()!.array), [0, 1, 2, 3, 4, 5]);
+});
+
 test('mergeSiblingsByMaterial: different local matrices or layouts are not merged', () => {
   const shared = new THREE.MeshLambertMaterial(), root = new THREE.Group();
   const a = new THREE.Mesh(lod2Geometry(1), shared), b = new THREE.Mesh(lod2Geometry(1), shared), c = new THREE.Mesh(lod2Geometry(1).deleteAttribute('color'), shared);

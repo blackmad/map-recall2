@@ -6,6 +6,7 @@ import {houseShells, isParty} from './canal-ensemble-kit';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import source from './kloveniersburgwal-47-55-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Kloveniersburgwal 47-55 (monument ensembles pilot, lane mon-kloveniersburgwal-41-20261209): the canal row between the
@@ -53,7 +54,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {face, flushFaces, planFrame, resetFaces, slotLoggia, strut} from './modern-front-kit';
+import {face, flushFaces, opening, planFrame, resetFaces, slotLoggia, strut} from './modern-front-kit';
 import {dropArmAwning} from '../../src/canalRecall/landmarks/dropArmAwning';
 
 const sink = () => { const geoms: T.BufferGeometry[] = []; return {geoms, b: {add: (g: T.BufferGeometry) => { geoms.push(g); }} as unknown as BuildingTools}; };
@@ -68,4 +68,22 @@ test('slotLoggia cuts one slot, makes its back face and stacks a balcony per flo
   flushFaces(b);
   assert.ok(geoms.length > before, 'faces flushed');
   assert.throws(() => slotLoggia(b, F, {slot: [5, 5], y: [0, 1], depth: 1, back: 'stone', floors: [], balcony: [0, 1], out: 1}));
+});
+
+test('opening: `mid` thickens only the meeting rail, `stile` only the middle upright; without them every bar is `bar`', () => {
+  const {fr} = planFrame([0, 0], [1, 0], [0, 1]);
+  const bars = (o: Parameters<typeof opening>[6]) => {
+    resetFaces();
+    const {geoms, b} = sink(), F = face(fr([0, 0], [4, 0]), 0, 4, 'brick');
+    opening(b, F, 2, 1, 1.2, 1.8, {bar: 0.03, edge: 0.05, ...o});
+    resetFaces();
+    const size = geoms.map(g => { g.computeBoundingBox(); const s = g.boundingBox!.getSize(new T.Vector3()); return [+Math.hypot(s.x, 0).toFixed(3), +s.y.toFixed(3), +g.boundingBox!.getCenter(new T.Vector3()).y.toFixed(2)]; });
+    return {rails: size.filter(s => s[0] > 1.05 && s[1] < 0.09 && s[2] > 1.1 && s[2] < 2.7).map(s => s.slice(1)), uprights: size.filter(s => s[1] > 1.6 && s[0] < 0.2).map(s => s[0])};
+  };
+  const plain = bars({cols: 2, rows: 3}), slim = bars({cols: 2, rows: 3, mid: 0.07, stile: 0.1});
+  assert.deepEqual(plain.rails.map(r => r[0]), [0.03, 0.03]);
+  assert.ok(plain.uprights.includes(0.03));
+  assert.deepEqual(slim.rails, [[0.03, 1.6], [0.07, 2.2]], 'the upper sash is the smaller one');
+  assert.ok(slim.uprights.includes(0.1) && !slim.uprights.includes(0.03));
+  assert.ok(bars({cols: 3, rows: 2, stile: 0.1}).uprights.every(w => w !== 0.1), 'an odd number of lights has no middle upright');
 });

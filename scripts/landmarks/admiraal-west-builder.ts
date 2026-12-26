@@ -36,6 +36,9 @@ export function buildAdmiraal85Row(_w: number, _d: number, b: BuildingTools) {
     {...F, bays: [{t: 0.6}, {t: 2.35, door: 0}, {t: 4.1}], tops: [block(1.58, 1.57, 13.25, y, [[0.6, 1.1], [2.35, 1.1]])], dormers: [3.95], pipe: 5.5, g: paint(6, {col: 'dark', shops: [shop(0.25, 2.9, 'dark', 0.8, 2.85, 0.4), shop(3.6, 4.7, 'dark', 0.35, 2.85, 0.4)], doors: doors(5.0, 1, 'dark')})},
     {...F, bays: [{t: 1.25}, {t: 3.0, door: 0}, {t: 4.75}], tops: [block(4.08, 1.96, 13.55, y, [[3.0, 1.1], [4.75, 1.1]])], dormers: [1.1], pipe: 0.25, g: paint(6, {col: 'dark', shops: [shop(1.3, 3.0, 'dark', 0.8, 2.85, 0.4), shop(3.4, 5.5, 'dark', 0.8, 2.85, 0.4)], doors: doors(0.45, 1, 'dark')})},
   ]);
+  // the single storey beside it, a terrace behind a low wall on its roof
+  front(b, [-11.87, 5.0], back, {S: [], slope: {eaves: 4.0, roof: 4.05, lean: 0.4}, band: null, gutter: 'coping', foot: 3.8, deep: 5.9, bays: [], g: {street: 'Jan Evertsenstraat', windows: [win(1.5, 1.15, 0.95, 3.1), win(3.75, 1.45, 0.95, 3.1)]},
+    more: (p, W) => { for (const t of [0.2, 3.1, W - 0.2]) p.box(t - 0.2, t + 0.2, 4.0, 4.9, -0.3, 0.02, 'brick'); p.box(0.4, W - 0.4, 4.7, 4.78, -0.18, -0.12, 'green'); for (let t = 0.55; t < W - 0.4; t += 0.24) if (Math.abs(t - 3.1) > 0.25) p.box(t - 0.02, t + 0.02, 4.05, 4.7, -0.17, -0.13, 'green'); }});
 }
 
 export function buildAdmiraal154Row(_w: number, _d: number, b: BuildingTools) {
@@ -103,7 +106,7 @@ export function buildAdmiraal275Row(_w: number, _d: number, b: BuildingTools) {
   row(b, [[3.34, -6.35], [-0.04, -11.9], [-3.42, -17.45], [-6.8, -23.0]], S, R, [
     {...F, bays: [{t: 0.95, floors: UP}, {t: 3.2, door: 0, floors: UP}, {t: 5.15, floors: UP}, {t: 0.95, w: 1.0, floors: [2]}], tops: [block(4.2, 2.28, 14.7, y, [[4.1, 1.95]], {n: 2, hoist: true})], arches: [1.0], g: {windows: [win(3.2, 1.15, ...G), win(5.15, 1.15, ...G)], doors: doors(0.24, 2, 'red')}},
     {...F, bays: [{t: 0.75, floors: UP}, {t: 2.55, door: 0, floors: UP}, {t: 4.75, floors: UP}, {t: 4.75, w: 1.0, floors: [2]}], tops: [block(1.8, 1.78, 14.45, y, [[1.65, 1.95]], {n: 2, hoist: true})], pipe: 6.1, arches: [4.65], g: {windows: [win(0.75, 1.15, ...G), win(2.55, 1.15, ...G)], doors: doors(3.89, 2, WOOD)}},
-    {...F, k: RUST, band: null, S: at([4.05, 6.35, 3.65], [7.35, 9.6, 6.95], [10.7, 11.95, 10.4]), slope: {eaves: 12.3, roof: 13.0, lean: 1.0}, bays: [{t: 0.8, floors: UP, arched: true}, {t: 3.75, door: 1, floors: [1], side: 1.05}, {t: 0.8, w: 1.0, floors: [2]}], oriels: [{t: 3.75, w: 2.9, on: [0], depth: 0.6}],
+    {...F, k: RUST, band: null, S: at([4.05, 6.35, 3.65], [7.35, 9.6, 6.95], [10.7, 11.95, 10.4]), slope: {eaves: 12.3, roof: 13.0, lean: 1.0}, bays: [{t: 0.8, floors: UP, arched: true}, {t: 3.75, door: 1, floors: [1], side: 1.05}, {t: 0.8, w: 1.0, floors: [2]}], oriels: [{t: 3.75, w: 2.9, on: [0], depth: 0.6, cant: 0.55}],
       tops: [{m: 3.75, half: [[2.0, 13.6], [0.95, 13.6], [0.95, 14.2]], w: 2.5, n: 3, y: [10.7, 12.7]}], arches: [0.95], g: {windows: [win(2.95, 1.2, 0.8, 3.0), win(4.75, 1.2, 0.8, 3.0)], doors: doors(0.19, 2, WOOD)}},
   ]);
 }

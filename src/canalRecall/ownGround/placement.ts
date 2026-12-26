@@ -115,8 +115,41 @@ function quantileInPlace(values: Float64Array, n: number, q: number): number {
   const s = values.subarray(0, n).sort();
   return s[Math.min(n - 1, Math.max(0, Math.round(q * (n - 1))))];
 }
+/**
+ * A small building (under BANK_MAX_AREA_M2) is not lifted by a bank: over BANK_RAISE_M of raise, a sample on ground
+ * steeper than BANK_SLOPE does not count, only level ground, as a street is. Dike slopes lifted cabins and sheds of 3 m by
+ * 0.6 to 1 m, some by over 2 m, and the draped walls made them towers (Uitdammerdijk, 2026-12-25). Larger footprints keep
+ * the rule: a real street often climbs beside them.
+ */
+export const BANK_MAX_AREA_M2 = 45;
+export const BANK_RAISE_M = 0.4;
+/** Ground that climbs away from the wall, or runs up or down along it, steeper than this is a bank: no street here is. */
+export const BANK_SLOPE = 0.2;
+/** The slope is read from the sample to this much further out, and this far to either side of it, metres. */
+export const BANK_OUT_M = 1.75, BANK_SIDE_M = 1;
 /** frontBase's outside samples (grown as needed, never shrunk; frontBase is not re-entrant through `height`). */
 let frontScratch = new Float64Array(256);
+
+/** The FRONT_QUANTILE of the relief FRONT_OUT_M outside the walls, null without samples; `level`: without those on a bank. */
+function frontLevel(ring: readonly Vec2[], height: HeightFn, outward: number, step: number, level: boolean): number | null {
+  let zs = frontScratch, count = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length], len = hypot2(b[0] - a[0], b[1] - a[1]);
+    if (len < 1e-6) continue;
+    const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = uy * outward, ny = -ux * outward;
+    const n = Math.max(1, Math.round(len / step));
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n, x = a[0] + (b[0] - a[0]) * t + nx * FRONT_OUT_M, y = a[1] + (b[1] - a[1]) * t + ny * FRONT_OUT_M, z = height(x, y);
+      if (!Number.isFinite(z)) continue;
+      // Unknown relief beside it (NaN) compares false: the sample counts, as before.
+      if (level && (height(x + nx * BANK_OUT_M, y + ny * BANK_OUT_M) - z > BANK_SLOPE * BANK_OUT_M
+        || Math.abs(height(x + ux * BANK_SIDE_M, y + uy * BANK_SIDE_M) - height(x - ux * BANK_SIDE_M, y - uy * BANK_SIDE_M)) > BANK_SLOPE * 2 * BANK_SIDE_M)) continue;
+      if (count === zs.length) { const grown = new Float64Array(zs.length * 2); grown.set(zs); zs = frontScratch = grown; }
+      zs[count++] = z;
+    }
+  }
+  return count ? quantileInPlace(zs, count, FRONT_QUANTILE) : null;
+}
 
 /**
  * The street-wall base of a footprint (lane F4): FRONT_QUANTILE of the relief FRONT_OUT_M outside its walls, never below
@@ -134,22 +167,11 @@ export function frontBase(ring: readonly Vec2[], height: HeightFn): BaseHeight &
   }
   const outward = area > 0 ? 1 : -1; // CCW ring: the outside is to the right of each edge
   const step = Math.max(FRONT_STEP_M, perimeter / FRONT_MAX_SAMPLES);
-  let zs = frontScratch, count = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length], len = hypot2(b[0] - a[0], b[1] - a[1]);
-    if (len < 1e-6) continue;
-    const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = uy * outward * FRONT_OUT_M, ny = -ux * outward * FRONT_OUT_M;
-    const n = Math.max(1, Math.round(len / step));
-    for (let k = 0; k < n; k++) {
-      const t = (k + 0.5) / n, z = height(a[0] + (b[0] - a[0]) * t + nx, a[1] + (b[1] - a[1]) * t + ny);
-      if (!Number.isFinite(z)) continue;
-      if (count === zs.length) { const grown = new Float64Array(zs.length * 2); grown.set(zs); zs = frontScratch = grown; }
-      zs[count++] = z;
-    }
-  }
-  if (!count) return { ...low, front: low.base, low: low.base };
-  const front = Math.min(low.base + FRONT_MAX_RAISE_M, Math.max(low.base, quantileInPlace(zs, count, FRONT_QUANTILE)));
-  return { ...low, base: front, front, low: low.base };
+  const front = frontLevel(ring, height, outward, step, false);
+  if (front === null) return { ...low, front: low.base, low: low.base };
+  let raised = Math.min(low.base + FRONT_MAX_RAISE_M, Math.max(low.base, front));
+  if (raised - low.base > BANK_RAISE_M && Math.abs(area) / 2 < BANK_MAX_AREA_M2) raised = Math.min(raised, Math.max(low.base, frontLevel(ring, height, outward, step, true) ?? low.base));
+  return { ...low, base: raised, front: raised, low: low.base };
 }
 
 /**
