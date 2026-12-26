@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-54-58",
+ "pand": "0363100012177102",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-54-58-brief.md",
+ "signature": [
+  "h54",
+  "h56"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 9.3,
+   "centre": [
+    4.888515,
+    52.3633175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00356",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h54",
+     "kind": "other",
+     "where": "54: brick corner house in stepped towers with slotted parapets, cross windows, a red flue pipe on the side street",
+     "approxSizeM": [
+      6,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "prisms, slab"
+    },
+    {
+     "id": "h56",
+     "kind": "other",
+     "where": "56: brown brick gable with a low round top over a light blue shop front with wooden doors",
+     "approxSizeM": [
+      4.7,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "gableFace"
+    },
+    {
+     "id": "h58",
+     "kind": "other",
+     "where": "58: brown-red brick, two sashes a floor, a green awning",
+     "approxSizeM": [
+      4.7,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "awning"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
