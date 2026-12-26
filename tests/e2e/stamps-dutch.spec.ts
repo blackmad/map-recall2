@@ -85,7 +85,7 @@ for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
     await seed(page, { ...landingFixtureEntries('returning', Date.now()), ...overrides });
 
     await page.goto('/canal-drive/landing.html');
-    await expect(page.locator('[data-landing-stats]')).toContainText(`Passport · ${earned} stamps`);
+    await expect(page.locator('[data-landing-progress]')).toContainText(`${earned} stamps`);
     if (name === 'spec') await page.screenshot({ path: shot(`01-landing-${name}`) });
 
     await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=0' });

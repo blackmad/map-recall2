@@ -40,7 +40,7 @@ test('overview arrays: every geometry and its span tiles equal the main-thread b
     pierLines: () => lineGeometry(data.pierLines),
   };
   for (const l of data.landuse) reference[`landuse:${l.cls}`] ??= () => polygonGeometry(data.landuse.filter(m => m.cls === l.cls).map(m => m.rings));
-  for (const g of railGroups(data)) reference[`rail:${g.key}`] = () => lineGeometry(g.lines);
+  for (const g of railGroups(data)) reference[`rail:${g.key}`] = () => lineGeometry(g.lines());
   for (const s of data.streets) reference[`street:${s.cls}`] ??= () => lineGeometry(data.streets.filter(t => t.cls === s.cls).map(t => t.points));
   const recipes = overviewRecipes(data), built = buildOverview(data, OVERVIEW_TILES, OVERVIEW_TILE_MIN_TRIANGLES);
   assert.ok(recipes.length >= 10, `${recipes.length} geometries`);

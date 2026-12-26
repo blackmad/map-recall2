@@ -228,7 +228,7 @@ test('footprints: the worker arrays match three.js colour management and extrude
   assert.equal(Math.max(...Array.from(a.position).filter((_, i) => i % 3 === 2)), 12);
 });
 
-test('overview streets are packed (#130): the same classes, names and points as decodeLine, named ones kept', () => {
+test('overview streets are packed (#130): the same classes, names and points as decodeLine, none kept', () => {
   const file = JSON.parse(gunzipSync(readFileSync('public/data/extracts/amsterdam/own-map-v1/overview.json.gz')).toString()) as OverviewFile;
   const synthetic: OverviewFile = { ...file, streets: [[0, -1, 10, 20, -3, 4, 0, 0, 7, -8], [1, 0, 5, 5], [2, 0]] };
   for (const f of [synthetic, file]) {
@@ -238,7 +238,7 @@ test('overview streets are packed (#130): the same classes, names and points as 
       const s = data.streets[i];
       assert.equal(s.name, name(row[1])); assert.equal(s.cls, STREET_CLASSES[row[0]]);
       assert.deepEqual(s.points, decodeLine(row, f.unit, 2), `street ${i}`);
-      if (s.name) assert.equal(s.points, s.points, 'a named street keeps its decoded points (labels read them every rebuild)');
+      if (i < 50) assert.notEqual(s.points, s.points, 'no street keeps decoded points: the city names 50,000 of them');
     });
   }
   // Exactly the doubles decodeLine gives, not merely close.
