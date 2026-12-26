@@ -6,8 +6,8 @@
   52.3586,4.87925).
 - **Cause:** the same ground drawn twice, a few centimetres apart. The Oosterdok: OSM's car park lies over the surveyed street, and only triangles wholly over the street were left
   out, so the ones half over it stayed. The slabs were the bare land, higher than the street where the quay slopes. The yard: OSM bands give way to surveyed streets, not to surveyed yards.
-- **Fix:** a paved OSM fill is cut at the surveyed streets (`offStreets`, groundCell.ts); the land goes down under every surveyed street, not only under the flush ones
-  (`sinkUnderFlush`); an OSM band gives way to a paved yard that has most of its width (`RoadsOption.yard`).
+- **Fix:** a paved OSM fill is cut at the surveyed streets (`offStreets`, groundCell.ts); the land goes down under a surveyed street there too, not only under the flush
+  ones (`sinkUnderFlush`; not under every street: on the Gooiseweg it bared a small step between two lanes); an OSM band gives way to a paved yard that has most of its width (`RoadsOption.yard`).
 - **Citywide:** 1,897 car parks and squares in 225 squares lay partly over a surveyed street (2.18 km2); 916 ways in 146 squares ran over a paved yard (46.6 km, 62 of them named).
 - **Look for the cause in Node:** `build-views.ts` with `see-ground.ts` showed both in a minute; hiding layers in the page did not find the car park, because the area fills are not one of its switches.
 
