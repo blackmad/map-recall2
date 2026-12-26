@@ -1046,7 +1046,6 @@ export class OwnWorldView implements WorldViewOracles {
         ...(records.size ? { recordMaterial: (key: string, set: FacadeRecordSet, wallUnit: number) => tb.bakedCoarseHost()?.recordMaterial(key, set, wallUnit) ?? null, freeRecords: (key: string) => tb.bakedCoarseHost()?.freeRecords(key) } : {}),
         attach: entry => tb.bakedCoarseHost()?.attach(entry),
         detach: entry => tb.bakedCoarseHost()?.detach(entry),
-        swapSlots: () => !!tb.bakedCoarseHost()?.swapSlots(),
         // Lane R4-K (#255): not where a near detail chunk draws inside the cell (its far part stays hidden there).
         farReady: (key: string) => !!this._farShells?.ready?.(key) && !tb.farShellHost?.()?.nearInCell?.(key),
         fetchShell: (key: string, signal: AbortSignal, exact?: boolean, compact?: boolean) => world.shell(key, signal, base, exact, compact, records.has(key)),
@@ -1068,7 +1067,7 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse(), paceInstalls: !!arrivalPaceOption()?.baked, compact: bakedBytesEnabled(), releaseM: bakedReleaseM() });
       this._bakedCoarse = baked;
-      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), previewCovers: (cells: ReadonlySet<string>) => baked.previewCovers(cells), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => baked.contextLost() });
+      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), previewCovers: (cells: ReadonlySet<string>) => baked.previewCovers(cells), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => { baked.contextLost(); this._farShells?.contextLost(); } });
       host.setFrame(() => baked.frame());
     }
     const baked = this._bakedCoarse;
@@ -1409,6 +1408,7 @@ export class OwnWorldView implements WorldViewOracles {
    */
   settleTick(): void {
     const cam = this.cameraMap.camera, subject: [number, number] = [cam.lng, cam.lat];
+    this._ownGround?.setHeading?.(cam.bearing);
     this._ownGround?.update(subject, cam.zoom, cam.pitch);
     this.updateFarShells(subject, this._ownGround?.farRadiusM ?? 0);
     this.host.triggerRepaint();
@@ -1743,6 +1743,8 @@ export class OwnWorldView implements WorldViewOracles {
     if (this._ownGround) {
       // Panned off the rider (RE-CENTER showing), the ground's ring follows the view, not the rider (#232: the user's
       // S4 corridor 2.8 km from the rider drew from the far ring, no ballast beds); `?groundView=0` follows the rider.
+      this._ownGround.setHeading?.(view.bearing);
+      this._ownGround.setEyeAtRider?.(this.fpsDrawn);
       this._ownGround.update(groundCentre(view, this.groundView), view.introFlat > 0 ? 0 : view.zoom, pitch, view.lngLat);
       lap('ground update: own ground');
       // First person never flies: `view.zoom` is still the chase camera's there, and a phone's far one with the eye's flat
