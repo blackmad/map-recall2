@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Two mosques, a synagogue and the Joods Cultureel Centrum look like themselves",
+      "text": "The El Ouma mosque in Slotervaart has its two minarets, its two dark domes and the tall cream portals in the red brick wing. The Joods Cultureel Centrum in Buitenveldert is a long white block again, with its name on the thin canopy and blue panels round the high hall behind. The synagogue Moadon nearby has its red door in a tall blue frame, and the Hacı Bayram mosque in Osdorp its two tiled roofs, five dormers and round-headed doors. A church that never stood behind the Looiersgracht is gone.",
+      "where": [
+        4.83925,
+        52.36364
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-el-ouma-mosque-before.jpg",
+          "alt": "A plain red block with two rows of wide windows",
+          "caption": "El Ouma mosque, Slotervaart — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.81,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-el-ouma-mosque-after.jpg",
+          "alt": "A red brick wing with tall narrow windows, a cream portal with a pointed arch and a dark dome behind",
+          "caption": "El Ouma mosque, Slotervaart — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-joods-cultureel-centrum-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "Joods Cultureel Centrum, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.02,
+              0.75,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-joods-cultureel-centrum-after.jpg",
+          "alt": "A white brick block with a band of windows and a thin canopy with the name on it",
+          "caption": "Joods Cultureel Centrum, Buitenveldert — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-moadon-synagogue-before.jpg",
+          "alt": "A plain sand-coloured block",
+          "caption": "Synagogue Moadon, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.23,
+              0.5,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-moadon-synagogue-after.jpg",
+          "alt": "Low white blocks with grey roof edges, blue windows and a red door",
+          "caption": "Synagogue Moadon, Buitenveldert — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-haci-bayram-mosque-before.jpg",
+          "alt": "Two red brick blocks with steep dark roofs and wide windows",
+          "caption": "Hacı Bayram mosque, Osdorp — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.02,
+              0.86,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-haci-bayram-mosque-after.jpg",
+          "alt": "A brown brick building with two tiled roofs, dormers, white gutters and a grey annex",
+          "caption": "Hacı Bayram mosque, Osdorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The church of Ruigoord stands in its village again, with three churches from the sixties",
       "text": "The church of Ruigoord, built in 1894, has its slim tower with the gold clock, the slate spire, the buttresses and the old oak doors under a small gable. The Sint-Lucaskerk on the Osdorper Ban, now the Ikeda Centre, has its striped brick walls, the steep green copper ridge and the open bell tower. The Weerenkapel in Noord has its white walls under one wide dark roof, and Emilie Knappertstraat 49 in Slotervaart its band of windows under a green roof edge.",
       "where": [
