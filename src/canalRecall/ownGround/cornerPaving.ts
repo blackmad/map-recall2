@@ -39,6 +39,13 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
     }
     return null;
   };
+  /** On the stone of any piece: at a tight corner the strip of one crossed the stone of the next. */
+  const onStone = (x: number, y: number) => near.some(c => {
+    const dx = x - c.a[0], dy = y - c.a[1], deep = dx * c.in[0] + dy * c.in[1];
+    if (deep < 0 || deep > capM - LAP_M * 1.5) return false;
+    const ux = c.b[0] - c.a[0], uy = c.b[1] - c.a[1], t = dx * ux + dy * uy;
+    return t >= 0 && t <= ux * ux + uy * uy;
+  });
   for (const c of near) {
     const l = Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]), n = Math.max(1, Math.ceil(l / ALONG_M)), ia = inland(c.a, c.in), ib = inland(c.b, c.in);
     const feet = Array.from({ length: n + 1 }, (_, k): Foot => {
@@ -49,6 +56,8 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
     for (let k = 0; k < n; k++) {
       const p = hits[k], q = hits[k + 1];
       if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + LOOK_STEP_M / 2) continue;
+      const g = feet[k], h = feet[k + 1], d = (p.d + q.d) / 2;
+      if ([0.25, 0.5, 0.75, 1].some(t => [g, h, null].some(f => { const at = f ?? { at: mid(g.at, h.at), in: mid(g.in, h.in) }, s = capM + (d - capM) * t; return onStone(at.at[0] + at.in[0] * s, at.at[1] + at.in[1] * s); }))) continue;
       const m = (out[p.of] ??= emptyMesh()), rows = [[feet[k], p], [feet[k + 1], q]].map(([f, h]) => {
         const foot = f as Foot, to = h as NonNullable<ReturnType<typeof hit>>, from: Vec2 = [foot.at[0] + foot.in[0] * (capM - LAP_M), foot.at[1] + foot.in[1] * (capM - LAP_M)];
         // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).
@@ -61,6 +70,8 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
   }
   return out;
 }
+
+const mid = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
 /** A triangle that faces up. */
 function tri(m: MeshArrays, a: number, b: number, c: number): void {
