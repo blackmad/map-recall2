@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Pathé Noord, the Bijlmerparktheater, the Sacramentskerk and De Rietwijker get real models (2026-12-26)
+
+- **Models:** `pathe-noord` (2020, 8,400 triangles), `bijlmerparktheater` (2009, 8,800), `sacramentskerk` (1939, 6,100) and `de-rietwijker` (community hall, 1981, 2,400). They had only a rule-made kit. Sides measured on
+  panoramas of 2016 to 2025 laid flat, roofs on the national height scan. Counted with the batch of Durgerdam, Holysloot and Sloten (PR 863), 54 of the 392 are done.
+- **An oval by arc length:** every window, fin and letter of the theatre has a distance along the wall, read from several panoramas at once; that finds the same window within 0.3 m from different spots.
+- **The blank-wall check pays again:** it asked for a photo of the theatre's water side, first drawn as closed steel. Pictures of 2020 between the trees show a strip of glass over the water all along it.
+- **Not on any photo:** the top storey of the theatre's water side and the wall behind the choir of the Sacramentskerk are behind trees and gardens; both are drawn by assumption, said so in the builders.
+- **Window frames need a frame name:** a frame in the palette colour `stone` or `blue` counts as wall and buries its own glass in the audit; `white` with a grey hex does not.
 ## Eight building faults from the picture check, and dark boards for arched windows in 53 old rows (2026-12-26)
 
 - **Dark board where the photo has arched glass:** the old Overtoom, Admiraal de Ruijterweg, Sarphatistraat and Spaarndammerstraat rows drew the light over a door as a flat slate half disc on the wall. `arches` (`amsterdam-1910-row.ts`)
