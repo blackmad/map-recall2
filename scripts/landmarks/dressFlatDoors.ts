@@ -13,6 +13,12 @@ type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave
 export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // ---- models of 26 December 2026, each beside its street photo ----
+  // the dark letter box beside the church door
+  'dorpskerk-durgerdam': {doors: 'leave', basements: 'leave'},
+  // the tower door has its panels already (October 2025); the three doors on the closed yard are not seen from a street, so they follow it
+  'el-ouma-mosque': {doors: 'panels', basements: 'leave', as: [{at: [-19.54, -17.72], look: 'leave'}]},
+  // two dark leaves with a handle, under a flat arch (July 2025)
+  'sint-pancratiuskerk-sloten': {doors: 'panels', basements: 'leave', as: [{at: [-13.26, 12.1], look: 'panels', leaves: 2, high: 2.5}]},
   // a flush black door; its letter plate is drawn
   'herengracht-149': {doors: 'leave', basements: 'leave'},
   // dark plinth boards under the shop windows

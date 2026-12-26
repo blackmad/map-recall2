@@ -20850,14 +20850,14 @@
   }
  },
  "el-ouma-mosque": {
-  "sourceHash": "366997e25ce198b8",
+  "sourceHash": "3f0cc5ae2a02fc60",
   "buildVersion": 2,
-  "bytes": 47852,
-  "triangles": 2251,
+  "bytes": 48244,
+  "triangles": 2271,
   "lod2": {
-   "sourceHash": "366997e25ce198b8",
+   "sourceHash": "3f0cc5ae2a02fc60",
    "buildVersion": 6,
-   "bytes": 14172,
+   "bytes": 14164,
    "triangles": 498,
    "cap": 500
   }
@@ -20898,15 +20898,15 @@
   }
  },
  "dorpskerk-durgerdam": {
-  "sourceHash": "7d3e25151cf8b831",
+  "sourceHash": "d62d5966bc175d1f",
   "buildVersion": 2,
-  "bytes": 29220,
-  "triangles": 721,
+  "bytes": 29800,
+  "triangles": 743,
   "lod2": {
-   "sourceHash": "7d3e25151cf8b831",
+   "sourceHash": "d62d5966bc175d1f",
    "buildVersion": 6,
-   "bytes": 9476,
-   "triangles": 211,
+   "bytes": 10396,
+   "triangles": 234,
    "cap": 350
   }
  },
@@ -20929,15 +20929,15 @@
   }
  },
  "sint-pancratiuskerk-sloten": {
-  "sourceHash": "3a029c7a57d69b1f",
+  "sourceHash": "fd59c152dd532549",
   "buildVersion": 2,
-  "bytes": 51684,
-  "triangles": 1995,
+  "bytes": 57216,
+  "triangles": 2184,
   "lod2": {
-   "sourceHash": "3a029c7a57d69b1f",
+   "sourceHash": "fd59c152dd532549",
    "buildVersion": 6,
-   "bytes": 18456,
-   "triangles": 671,
+   "bytes": 18876,
+   "triangles": 673,
    "cap": 500
   }
  },

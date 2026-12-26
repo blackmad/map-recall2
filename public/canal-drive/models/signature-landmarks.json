@@ -533668,7 +533668,7 @@
         "glass": "#3c474b",
         "slate": "#4b4541",
         "pink": "#4f4e4b",
-        "bronze": "#5e2b22"
+        "bronze": "#3a3d42"
       },
       "attribution": {
         "title": "El Ouma mosque",
@@ -533899,18 +533899,18 @@
         "depthCoverage": 1.0032801692550246
       },
       "triangles": 10239,
-      "bytes": 117684,
+      "bytes": 118472,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "366997e25ce198b8",
+        "sourceHash": "3f0cc5ae2a02fc60",
         "buildVersion": 2,
-        "bytes": 47852,
-        "triangles": 2251
+        "bytes": 48244,
+        "triangles": 2271
       },
       "lod2": {
-        "sourceHash": "366997e25ce198b8",
+        "sourceHash": "3f0cc5ae2a02fc60",
         "buildVersion": 6,
-        "bytes": 14172,
+        "bytes": 14164,
         "triangles": 498,
         "cap": 500
       }
@@ -534495,7 +534495,8 @@
       "name": "Dorpskerk Durgerdam",
       "modelUrl": "./models/dorpskerk-durgerdam.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012162454"
+        "NL.IMBAG.Pand.0363100012162454",
+        "tower:NL.IMBAG.Pand.0363100012162454"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -534845,20 +534846,20 @@
         "depthMetres": 16.81836986541748,
         "depthCoverage": 0.7859051338980132
       },
-      "triangles": 3002,
-      "bytes": 55280,
+      "triangles": 3087,
+      "bytes": 55996,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7d3e25151cf8b831",
+        "sourceHash": "d62d5966bc175d1f",
         "buildVersion": 2,
-        "bytes": 29220,
-        "triangles": 721
+        "bytes": 29800,
+        "triangles": 743
       },
       "lod2": {
-        "sourceHash": "7d3e25151cf8b831",
+        "sourceHash": "d62d5966bc175d1f",
         "buildVersion": 6,
-        "bytes": 9476,
-        "triangles": 211,
+        "bytes": 10396,
+        "triangles": 234,
         "cap": 350
       }
     },
@@ -535634,20 +535635,20 @@
         "depthMetres": 33.95195960998535,
         "depthCoverage": 0.9483787600554568
       },
-      "triangles": 12379,
-      "bytes": 163236,
+      "triangles": 13258,
+      "bytes": 174420,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3a029c7a57d69b1f",
+        "sourceHash": "fd59c152dd532549",
         "buildVersion": 2,
-        "bytes": 51684,
-        "triangles": 1995
+        "bytes": 57216,
+        "triangles": 2184
       },
       "lod2": {
-        "sourceHash": "3a029c7a57d69b1f",
+        "sourceHash": "fd59c152dd532549",
         "buildVersion": 6,
-        "bytes": 18456,
-        "triangles": 671,
+        "bytes": 18876,
+        "triangles": 673,
         "cap": 500
       }
     },

@@ -7711,7 +7711,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     slate: {slot: 'paint', measured: '#4b4541', why: 'lead domes'},
     pink: {slot: 'bitumen', measured: '#4f4e4b', why: 'flat roofs'},
-    bronze: {slot: 'door', measured: '#5e2b22', why: 'red-brown wooden doors'},
+    bronze: {slot: 'door', measured: '#3a3d42', why: 'dark grey panelled doors'},
   },
   'joods-cultureel-centrum': {
     greyBrick: {slot: 'brick', measured: '#979ca4', why: 'white painted brick'},

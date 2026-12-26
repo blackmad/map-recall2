@@ -4666,6 +4666,16 @@
       "version": "a5733277c3197785",
       "dateSource": "asset-update"
     },
+    "de-bron-geuzenveld": {
+      "updatedAt": "2026-12-26T04:36:10.281Z",
+      "version": "c896d82ffd4e1e6c",
+      "dateSource": "asset-update"
+    },
+    "de-bron-geuzenveld.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.709Z",
+      "version": "c4756e3275e53292",
+      "dateSource": "asset-update"
+    },
     "de-bron": {
       "updatedAt": "2026-12-25T20:22:26.384Z",
       "version": "619a72b0cb0e0da7",
@@ -5346,6 +5356,21 @@
       "version": "fd6275187b2bb484",
       "dateSource": "asset-update"
     },
+    "dorpskerk-durgerdam": {
+      "updatedAt": "2026-12-26T22:43:24.675Z",
+      "version": "d62d5966bc175d1f",
+      "dateSource": "asset-update"
+    },
+    "dorpskerk-durgerdam.lod1": {
+      "updatedAt": "2026-12-26T07:27:43.926Z",
+      "version": "b57ce2b5f108f699",
+      "dateSource": "asset-update"
+    },
+    "dorpskerk-durgerdam.lod2": {
+      "updatedAt": "2026-12-26T07:27:46.362Z",
+      "version": "3a655e133bbf4556",
+      "dateSource": "asset-update"
+    },
     "dorus-theus-brug": {
       "updatedAt": "2026-10-20T10:15:09.343Z",
       "version": "e0265562540b159e",
@@ -5556,6 +5581,21 @@
       "version": "21e05e9ddb00192a",
       "dateSource": "asset-update"
     },
+    "el-ouma-mosque": {
+      "updatedAt": "2026-12-26T22:43:54.447Z",
+      "version": "3f0cc5ae2a02fc60",
+      "dateSource": "asset-update"
+    },
+    "el-ouma-mosque.lod1": {
+      "updatedAt": "2026-12-26T06:19:30.949Z",
+      "version": "e54168e345b843cd",
+      "dateSource": "asset-update"
+    },
+    "el-ouma-mosque.lod2": {
+      "updatedAt": "2026-12-26T06:19:34.689Z",
+      "version": "127afe839eaf6caf",
+      "dateSource": "asset-update"
+    },
     "el-tawheed": {
       "updatedAt": "2026-10-20T10:15:06.940Z",
       "version": "5fa5f3ef794687df",
@@ -5684,6 +5724,16 @@
     "embassy-free-mind.lod2": {
       "updatedAt": "2026-11-07T14:08:58.147Z",
       "version": "f034dd8aa087e315",
+      "dateSource": "asset-update"
+    },
+    "emilie-knappertstraat-49": {
+      "updatedAt": "2026-12-26T05:14:42.609Z",
+      "version": "f2ea93478b6f0462",
+      "dateSource": "asset-update"
+    },
+    "emilie-knappertstraat-49.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.853Z",
+      "version": "1b1d1d8215ea6167",
       "dateSource": "asset-update"
     },
     "emir-sultan-moskee": {
@@ -7701,6 +7751,21 @@
       "version": "dc30b5d56310ed51",
       "dateSource": "asset-update"
     },
+    "haci-bayram-mosque": {
+      "updatedAt": "2026-12-26T06:18:41.101Z",
+      "version": "90d2faaf787cb25d",
+      "dateSource": "asset-update"
+    },
+    "haci-bayram-mosque.lod1": {
+      "updatedAt": "2026-12-26T06:19:31.173Z",
+      "version": "a29a76489781fe99",
+      "dateSource": "asset-update"
+    },
+    "haci-bayram-mosque.lod2": {
+      "updatedAt": "2026-12-26T06:19:35.641Z",
+      "version": "aeb48672f1662ad0",
+      "dateSource": "asset-update"
+    },
     "hajenius-rokin": {
       "updatedAt": "2026-12-22T20:42:31.759Z",
       "version": "50c706a2c9b35f8a",
@@ -8319,6 +8384,21 @@
     "herberg-zeeburg.lod2": {
       "updatedAt": "2026-12-20T16:21:57.858Z",
       "version": "fd6c6ee17ab7f19c",
+      "dateSource": "asset-update"
+    },
+    "herdenkingskerk": {
+      "updatedAt": "2026-12-26T04:23:23.549Z",
+      "version": "565cbec12d2a8fdf",
+      "dateSource": "asset-update"
+    },
+    "herdenkingskerk.lod1": {
+      "updatedAt": "2026-12-26T04:37:40.897Z",
+      "version": "a142d80684060779",
+      "dateSource": "asset-update"
+    },
+    "herdenkingskerk.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.517Z",
+      "version": "26aa054858f117d3",
       "dateSource": "asset-update"
     },
     "herengracht-141-147": {
@@ -9866,6 +9946,21 @@
       "version": "8927f44402618207",
       "dateSource": "asset-update"
     },
+    "joods-cultureel-centrum": {
+      "updatedAt": "2026-12-26T06:37:32.225Z",
+      "version": "565bd96148a180a1",
+      "dateSource": "asset-update"
+    },
+    "joods-cultureel-centrum.lod1": {
+      "updatedAt": "2026-12-26T07:02:53.765Z",
+      "version": "a18314cf70d19636",
+      "dateSource": "asset-update"
+    },
+    "joods-cultureel-centrum.lod2": {
+      "updatedAt": "2026-12-26T07:02:53.765Z",
+      "version": "2a3f2d3e9c0c6ec0",
+      "dateSource": "asset-update"
+    },
     "joods-verzetsmonument": {
       "updatedAt": "2026-12-01T12:31:28.743Z",
       "version": "68b174d90bf04162",
@@ -10229,6 +10324,16 @@
     "keizersgrachtkerk.lod2": {
       "updatedAt": "2026-12-25T19:34:58.000Z",
       "version": "c5b301577715cd57",
+      "dateSource": "asset-update"
+    },
+    "kerk-jacques-perkstraat": {
+      "updatedAt": "2026-12-26T04:20:50.201Z",
+      "version": "364e977240c18354",
+      "dateSource": "asset-update"
+    },
+    "kerk-jacques-perkstraat.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.033Z",
+      "version": "8753069733c1cb00",
       "dateSource": "asset-update"
     },
     "kerkgebouw-de-nieuwe-stad": {
@@ -11276,6 +11381,21 @@
       "version": "e1c5c2e3da32a975",
       "dateSource": "asset-update"
     },
+    "kraaiennest-120": {
+      "updatedAt": "2026-12-26T04:36:42.441Z",
+      "version": "76a9619b50528843",
+      "dateSource": "asset-update"
+    },
+    "kraaiennest-120.lod1": {
+      "updatedAt": "2026-12-26T04:37:41.029Z",
+      "version": "4264eae1fe430015",
+      "dateSource": "asset-update"
+    },
+    "kraaiennest-120.lod2": {
+      "updatedAt": "2026-12-26T05:21:37.073Z",
+      "version": "d4d4db44800a6190",
+      "dateSource": "asset-update"
+    },
     "kraanspoor": {
       "updatedAt": "2026-12-23T06:58:06.504Z",
       "version": "19978d027a758e06",
@@ -12157,13 +12277,28 @@
       "dateSource": "asset-update"
     },
     "louise-wentstraat-230.lod1": {
-      "updatedAt": "2026-12-26T22:16:41.763Z",
-      "version": "14f330db08635b8a",
+      "updatedAt": "2026-12-26T22:19:00.323Z",
+      "version": "7c2557dba9472395",
       "dateSource": "asset-update"
     },
     "louise-wentstraat-230.lod2": {
-      "updatedAt": "2026-12-26T22:16:50.451Z",
-      "version": "755fba47bd4b5f35",
+      "updatedAt": "2026-12-26T22:19:05.123Z",
+      "version": "612e8d96f6c2f83d",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp": {
+      "updatedAt": "2026-12-26T05:43:25.457Z",
+      "version": "702ddb688e585579",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp.lod1": {
+      "updatedAt": "2026-12-26T05:43:53.793Z",
+      "version": "6429e649e8810b17",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp.lod2": {
+      "updatedAt": "2026-12-26T05:43:56.861Z",
+      "version": "a6981b22fce1f897",
       "dateSource": "asset-update"
     },
     "luther-museum": {
@@ -13104,6 +13239,16 @@
     "minervahavenweg-17-19.lod2": {
       "updatedAt": "2026-12-26T01:30:35.531Z",
       "version": "730d9adbf15a73f4",
+      "dateSource": "asset-update"
+    },
+    "moadon-synagogue": {
+      "updatedAt": "2026-12-26T06:37:53.925Z",
+      "version": "d72082b850397a66",
+      "dateSource": "asset-update"
+    },
+    "moadon-synagogue.lod2": {
+      "updatedAt": "2026-12-26T07:02:53.893Z",
+      "version": "340c76dc5e0f61e0",
       "dateSource": "asset-update"
     },
     "moco-museum": {
@@ -19276,6 +19421,21 @@
       "version": "f48608c4fb6af100",
       "dateSource": "asset-update"
     },
+    "ruigoord-church": {
+      "updatedAt": "2026-12-26T05:17:46.725Z",
+      "version": "3d42fdfe38742b3c",
+      "dateSource": "asset-update"
+    },
+    "ruigoord-church.lod1": {
+      "updatedAt": "2026-12-26T05:19:08.017Z",
+      "version": "f48f2ec1b17aec6e",
+      "dateSource": "asset-update"
+    },
+    "ruigoord-church.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.313Z",
+      "version": "7cd1e810006efadf",
+      "dateSource": "asset-update"
+    },
     "sacramentskerk": {
       "updatedAt": "2026-12-26T11:30:45.466Z",
       "version": "2f22b7a3bcb50b4d",
@@ -20349,6 +20509,21 @@
     "sint-olofskapel.lod2": {
       "updatedAt": "2026-12-25T18:44:23.572Z",
       "version": "feb8a796cc45a4c0",
+      "dateSource": "asset-update"
+    },
+    "sint-pancratiuskerk-sloten": {
+      "updatedAt": "2026-12-26T22:44:27.075Z",
+      "version": "fd59c152dd532549",
+      "dateSource": "asset-update"
+    },
+    "sint-pancratiuskerk-sloten.lod1": {
+      "updatedAt": "2026-12-26T22:39:30.815Z",
+      "version": "7df67407d41db3b0",
+      "dateSource": "asset-update"
+    },
+    "sint-pancratiuskerk-sloten.lod2": {
+      "updatedAt": "2026-12-26T22:39:30.815Z",
+      "version": "0ca55f5142e94d7c",
       "dateSource": "asset-update"
     },
     "skatecafe": {
@@ -23226,6 +23401,16 @@
       "version": "dac7744d41db0b8e",
       "dateSource": "asset-update"
     },
+    "weerenkapel": {
+      "updatedAt": "2026-12-26T05:12:57.061Z",
+      "version": "0db7bd19f6286812",
+      "dateSource": "asset-update"
+    },
+    "weerenkapel.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.625Z",
+      "version": "b25a337ee609d12a",
+      "dateSource": "asset-update"
+    },
     "weesperplein-4": {
       "updatedAt": "2026-12-25T19:08:27.068Z",
       "version": "38a648c16055da00",
@@ -23876,6 +24061,16 @@
       "version": "d6cb4943dc35ac1d",
       "dateSource": "asset-update"
     },
+    "wi-eegi-kerki": {
+      "updatedAt": "2026-12-26T07:51:18.734Z",
+      "version": "e660ef37c82b39ef",
+      "dateSource": "asset-update"
+    },
+    "wi-eegi-kerki.lod2": {
+      "updatedAt": "2026-12-26T22:39:30.815Z",
+      "version": "856f460b0ad0d201",
+      "dateSource": "asset-update"
+    },
     "wibautstraat-80": {
       "updatedAt": "2026-12-26T09:32:24.968Z",
       "version": "fc2ed9e9313918c0",
@@ -24084,6 +24279,16 @@
     "witte-boei-wittenburg.lod2": {
       "updatedAt": "2026-11-22T16:58:25.324Z",
       "version": "af3bb8aeb9f0a3f8",
+      "dateSource": "asset-update"
+    },
+    "witte-kerk-holysloot": {
+      "updatedAt": "2026-12-26T07:21:59.141Z",
+      "version": "74bb3cb6832e9ef3",
+      "dateSource": "asset-update"
+    },
+    "witte-kerk-holysloot.lod2": {
+      "updatedAt": "2026-12-26T07:27:46.510Z",
+      "version": "a7423ec23a31b341",
       "dateSource": "asset-update"
     },
     "wittenburgergracht-5-71": {
@@ -25039,211 +25244,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "de-bron-geuzenveld": {
-      "updatedAt": "2026-12-26T04:36:10.281Z",
-      "version": "c896d82ffd4e1e6c",
-      "dateSource": "asset-update"
-    },
-    "de-bron-geuzenveld.lod2": {
-      "updatedAt": "2026-12-26T04:37:44.709Z",
-      "version": "c4756e3275e53292",
-      "dateSource": "asset-update"
-    },
-    "dorpskerk-durgerdam": {
-      "updatedAt": "2026-12-26T07:21:42.597Z",
-      "version": "7d3e25151cf8b831",
-      "dateSource": "asset-update"
-    },
-    "dorpskerk-durgerdam.lod1": {
-      "updatedAt": "2026-12-26T07:27:43.926Z",
-      "version": "b57ce2b5f108f699",
-      "dateSource": "asset-update"
-    },
-    "dorpskerk-durgerdam.lod2": {
-      "updatedAt": "2026-12-26T07:27:46.362Z",
-      "version": "3a655e133bbf4556",
-      "dateSource": "asset-update"
-    },
-    "el-ouma-mosque": {
-      "updatedAt": "2026-12-26T06:18:18.749Z",
-      "version": "366997e25ce198b8",
-      "dateSource": "asset-update"
-    },
-    "el-ouma-mosque.lod1": {
-      "updatedAt": "2026-12-26T06:19:30.949Z",
-      "version": "e54168e345b843cd",
-      "dateSource": "asset-update"
-    },
-    "el-ouma-mosque.lod2": {
-      "updatedAt": "2026-12-26T06:19:34.689Z",
-      "version": "127afe839eaf6caf",
-      "dateSource": "asset-update"
-    },
-    "emilie-knappertstraat-49": {
-      "updatedAt": "2026-12-26T05:14:42.609Z",
-      "version": "f2ea93478b6f0462",
-      "dateSource": "asset-update"
-    },
-    "emilie-knappertstraat-49.lod2": {
-      "updatedAt": "2026-12-26T05:19:12.853Z",
-      "version": "1b1d1d8215ea6167",
-      "dateSource": "asset-update"
-    },
-    "haci-bayram-mosque": {
-      "updatedAt": "2026-12-26T06:18:41.101Z",
-      "version": "90d2faaf787cb25d",
-      "dateSource": "asset-update"
-    },
-    "haci-bayram-mosque.lod1": {
-      "updatedAt": "2026-12-26T06:19:31.173Z",
-      "version": "a29a76489781fe99",
-      "dateSource": "asset-update"
-    },
-    "haci-bayram-mosque.lod2": {
-      "updatedAt": "2026-12-26T06:19:35.641Z",
-      "version": "aeb48672f1662ad0",
-      "dateSource": "asset-update"
-    },
-    "herdenkingskerk": {
-      "updatedAt": "2026-12-26T04:23:23.549Z",
-      "version": "565cbec12d2a8fdf",
-      "dateSource": "asset-update"
-    },
-    "herdenkingskerk.lod1": {
-      "updatedAt": "2026-12-26T04:37:40.897Z",
-      "version": "a142d80684060779",
-      "dateSource": "asset-update"
-    },
-    "herdenkingskerk.lod2": {
-      "updatedAt": "2026-12-26T04:37:44.517Z",
-      "version": "26aa054858f117d3",
-      "dateSource": "asset-update"
-    },
-    "joods-cultureel-centrum": {
-      "updatedAt": "2026-12-26T06:37:32.225Z",
-      "version": "565bd96148a180a1",
-      "dateSource": "asset-update"
-    },
-    "joods-cultureel-centrum.lod1": {
-      "updatedAt": "2026-12-26T07:02:53.765Z",
-      "version": "a18314cf70d19636",
-      "dateSource": "asset-update"
-    },
-    "joods-cultureel-centrum.lod2": {
-      "updatedAt": "2026-12-26T07:02:53.765Z",
-      "version": "2a3f2d3e9c0c6ec0",
-      "dateSource": "asset-update"
-    },
-    "kerk-jacques-perkstraat": {
-      "updatedAt": "2026-12-26T04:20:50.201Z",
-      "version": "364e977240c18354",
-      "dateSource": "asset-update"
-    },
-    "kerk-jacques-perkstraat.lod2": {
-      "updatedAt": "2026-12-26T04:37:44.033Z",
-      "version": "8753069733c1cb00",
-      "dateSource": "asset-update"
-    },
-    "kraaiennest-120": {
-      "updatedAt": "2026-12-26T04:36:42.441Z",
-      "version": "76a9619b50528843",
-      "dateSource": "asset-update"
-    },
-    "kraaiennest-120.lod1": {
-      "updatedAt": "2026-12-26T04:37:41.029Z",
-      "version": "4264eae1fe430015",
-      "dateSource": "asset-update"
-    },
-    "kraaiennest-120.lod2": {
-      "updatedAt": "2026-12-26T05:21:37.073Z",
-      "version": "d4d4db44800a6190",
-      "dateSource": "asset-update"
-    },
-    "lucaskerk-osdorp": {
-      "updatedAt": "2026-12-26T05:43:25.457Z",
-      "version": "702ddb688e585579",
-      "dateSource": "asset-update"
-    },
-    "lucaskerk-osdorp.lod1": {
-      "updatedAt": "2026-12-26T05:43:53.793Z",
-      "version": "6429e649e8810b17",
-      "dateSource": "asset-update"
-    },
-    "lucaskerk-osdorp.lod2": {
-      "updatedAt": "2026-12-26T05:43:56.861Z",
-      "version": "a6981b22fce1f897",
-      "dateSource": "asset-update"
-    },
-    "moadon-synagogue": {
-      "updatedAt": "2026-12-26T06:37:53.925Z",
-      "version": "d72082b850397a66",
-      "dateSource": "asset-update"
-    },
-    "moadon-synagogue.lod2": {
-      "updatedAt": "2026-12-26T07:02:53.893Z",
-      "version": "340c76dc5e0f61e0",
-      "dateSource": "asset-update"
-    },
-    "ruigoord-church": {
-      "updatedAt": "2026-12-26T05:17:46.725Z",
-      "version": "3d42fdfe38742b3c",
-      "dateSource": "asset-update"
-    },
-    "ruigoord-church.lod1": {
-      "updatedAt": "2026-12-26T05:19:08.017Z",
-      "version": "f48f2ec1b17aec6e",
-      "dateSource": "asset-update"
-    },
-    "ruigoord-church.lod2": {
-      "updatedAt": "2026-12-26T05:19:12.313Z",
-      "version": "7cd1e810006efadf",
-      "dateSource": "asset-update"
-    },
-    "sint-pancratiuskerk-sloten": {
-      "updatedAt": "2026-12-26T07:51:37.138Z",
-      "version": "3a029c7a57d69b1f",
-      "dateSource": "asset-update"
-    },
-    "sint-pancratiuskerk-sloten.lod1": {
-      "updatedAt": "2026-12-26T07:27:44.050Z",
-      "version": "4e7ff63fc4dc62bf",
-      "dateSource": "asset-update"
-    },
-    "sint-pancratiuskerk-sloten.lod2": {
-      "updatedAt": "2026-12-26T07:27:47.614Z",
-      "version": "fd508cf73c3ca010",
-      "dateSource": "asset-update"
-    },
-    "weerenkapel": {
-      "updatedAt": "2026-12-26T05:12:57.061Z",
-      "version": "0db7bd19f6286812",
-      "dateSource": "asset-update"
-    },
-    "weerenkapel.lod2": {
-      "updatedAt": "2026-12-26T05:19:12.625Z",
-      "version": "b25a337ee609d12a",
-      "dateSource": "asset-update"
-    },
-    "wi-eegi-kerki": {
-      "updatedAt": "2026-12-26T07:51:18.734Z",
-      "version": "e660ef37c82b39ef",
-      "dateSource": "asset-update"
-    },
-    "wi-eegi-kerki.lod2": {
-      "updatedAt": "2026-12-26T07:27:46.662Z",
-      "version": "4ee00efb54a1b168",
-      "dateSource": "asset-update"
-    },
-    "witte-kerk-holysloot": {
-      "updatedAt": "2026-12-26T07:21:59.141Z",
-      "version": "74bb3cb6832e9ef3",
-      "dateSource": "asset-update"
-    },
-    "witte-kerk-holysloot.lod2": {
-      "updatedAt": "2026-12-26T07:27:46.510Z",
-      "version": "a7423ec23a31b341",
       "dateSource": "asset-update"
     }
   }
