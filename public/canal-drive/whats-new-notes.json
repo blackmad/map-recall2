@@ -2,6 +2,49 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "The same bar on the neighbourhood pages, and plainer words",
+      "text": "The neighbourhood pages, the credits and the privacy page have the same bar at the top as the other pages, so the way back to the game is always in one place. The map of what is modelled, the building lists and the house rows say things in plain words.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-before.jpg",
+          "alt": "The page of the Apollobuurt with its own blue sign at the top",
+          "caption": "Apollobuurt — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-after.jpg",
+          "alt": "The same page with the bar of the other pages",
+          "caption": "Apollobuurt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-before.jpg",
+          "alt": "The map page with words such as GLB, kit chunk and generic extrusion",
+          "caption": "What is modelled where — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.32,
+              0.94,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-after.jpg",
+          "alt": "The same page with hand-made model, row set and plain shapes",
+          "caption": "What is modelled where — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",

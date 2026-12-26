@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The tool bar on the neighbourhood pages, credits and privacy, and plain words (2026-12-26)
+
+- The 79 neighbourhood pages get the shared bar from their template (`buurtPages/template.ts`) and keep their own headings; credits and privacy get it by hand. Those two no longer go dark with the system,
+  as the rest of the site does not, and they load no web font: no request to Google from the privacy page.
+- The map of what is modelled, Building parts, Building queue and House rows say "building", "outline", "row of houses", "hand-made model", "ready but not in the game yet" instead of pand, footprint, block
+  face, GLB, staged. Left: words that come from the data ("pand", "chunk" in notes, "Chunk in 3D"), which need the data rebuilt.
+- Made with Mistral's command line tool and checked here.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back

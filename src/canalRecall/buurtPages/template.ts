@@ -1,6 +1,8 @@
-// HTML for the neighbourhood pages (data.ts decides the content). Static, no
-// script beyond the index filter and an image fallback; one shared stylesheet
-// inlined per page so a page works on its own. Pages live in canal-drive/buurt/.
+// HTML for the neighbourhood pages (data.ts decides the content). The shared bar
+// (tool-page.bundle.js, data-bar) is the first script in the body and takes over
+// the wordmark; beyond that a page is static, with only the index filter and an
+// image fallback. One shared stylesheet is inlined per page so a page works on
+// its own. Pages live in canal-drive/buurt/, one folder deeper than the other pages.
 
 import { rideUrl, type BuildingInput, type BuurtPage, type PageFact, type PageName, type PostcardPhoto } from './data';
 
@@ -37,14 +39,15 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--gutter)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:8px}
-.wordmark{display:inline-flex;align-items:center;padding:10px 16px 11px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:clamp(10px,2.4vw,24px)}
 .top nav a{font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 2px}
 .top nav a:hover{color:var(--copper-ink)}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
-h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
-h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
+/* The bar's sheet (tool-page.css, linked above this block) restyles headings and fields under html.tool;
+   these pages keep their own look, so the clashing selectors are repeated with html.tool and win by order. */
+h1,html.tool h1,h2,html.tool h2,h3,html.tool h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,html.tool h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2,html.tool h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
+h3,html.tool h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
 .kicker{font:700 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 12px}
 .kicker a{color:inherit}
 .lede{margin:18px 0 0;max-width:36rem;color:var(--muted);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
@@ -103,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 footer p{margin:0;max-width:46rem}
 footer p a{color:var(--muted)}
 .filter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 0}
-.filter input{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
+.filter input,html.tool .filter input[type=search]{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
 .filter span{color:var(--muted);font-size:15px}
 .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .hoods a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -148,11 +151,12 @@ ${opts.image ? `<meta property="og:image" content="https://rideamsterdam.nl/buur
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="../css/enamel.css" rel="stylesheet">
+<link href="../css/tool-page.css" rel="stylesheet">
 <style>${STYLE}</style>
 </head>
 <body>
+<script src="../js/tool-page.bundle.js" data-bar></script>
 <header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="../landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
   <nav aria-label="Site">
     <a href="index.html">Neighbourhoods</a>
     <a class="hide-sm" href="../explore.html">Buildings</a>
