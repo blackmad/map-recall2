@@ -2,6 +2,118 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Three churches and a mosque get their real shape, part three",
+      "text": "The El Hijra mosque shows its brick hall with concrete fins, the green bell frame of the old church and the new round hall beside it. Mor Sharbil in Slotermeer has its three arched doors, the bell lantern on the corner and the priests' house. De Nieuwe Augustinus in Noord has its star window, and the Heilige Familiekerk in Betondorp its deep porch with a stone relief. All four were plain blocks with long blind windows.",
+      "where": [
+        4.8279,
+        52.3832
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mor-sharbil-church-before.jpg",
+          "alt": "A pink brick block with tall blind windows",
+          "caption": "Mor Sharbil church, Burgemeester Vening Meineszlaan — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.03,
+              0.54,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-mor-sharbil-church-after.jpg",
+          "alt": "A yellow brick church with arched doors, a tiled roof and a bell lantern on the corner",
+          "caption": "Mor Sharbil church, Burgemeester Vening Meineszlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-el-hijra-mosque-before.jpg",
+          "alt": "A brown block with a tall blind window",
+          "caption": "El Hijra mosque, Burgemeester Rendorpstraat — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-el-hijra-mosque-after.jpg",
+          "alt": "A brick hall with a white double door under a tilted canopy and a round hall beside it",
+          "caption": "El Hijra mosque, Burgemeester Rendorpstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-augustinus-before.jpg",
+          "alt": "A long brick wall with blind windows",
+          "caption": "De Nieuwe Augustinus, Noord — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.08,
+              0.7,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-augustinus-after.jpg",
+          "alt": "A brick church front with a round star window over an arched door",
+          "caption": "De Nieuwe Augustinus, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-heilige-familiekerk-before.jpg",
+          "alt": "A red brick block with blind windows",
+          "caption": "Heilige Familiekerk, Betondorp — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.03,
+              0.42,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-heilige-familiekerk-after.jpg",
+          "alt": "A brick porch with a wooden door under a stone relief",
+          "caption": "Heilige Familiekerk, Betondorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Buildings no longer hang in the air while you ride up",
+      "text": "A hand-made building that loaded before the ground under it could hang above the street for a while, most of all in the low parts of town. It now drops onto its ground as soon as that ground is there. 240 buildings stand low enough to have hung more than a metre up.",
+      "where": [
+        4.9394,
+        52.3399
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-models-stand-before.jpg",
+          "alt": "A brick church hanging in the air, with daylight and a house under it",
+          "caption": "Zaaiersweg, Betondorp — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.0,
+              0.85,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-models-stand-after.jpg",
+          "alt": "The same church standing on the ground beside the path",
+          "caption": "Zaaiersweg, Betondorp — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Three churches and a mosque get their real shape, part two",
       "text": "The old brick tower of Zunderdorp stands there with its corner stones, clocks and slate spire. The Taqwa mosque is white, with a walled yard and two minarets of cut-out stars. Bunk, the hotel in the church on the Hagedoornplein, and the Christus Koningkerk on the James Wattstraat have their own doors, windows and towers. They were plain brick blocks.",

@@ -9,7 +9,7 @@
 - **Fix:** a model without ground is marked `groundWaiting`, and `standWaitingModels` stands only those as relief tiles arrive, at most every 0.4 s. Models that stand are not measured again.
   Test: `src/canalRecall/landmarks/modelsWaitForGround.test.ts`.
 
-## Three more churches and the El Hijra mosque get real models (2026-12-25)
+## Three more churches and the El Hijra mosque get real models (2026-12-26)
 
 - **Models:** `nieuwe-augustinus` (Noord, 1934, church and presbytery, 6,100 triangles), `el-hijra-mosque` (the former church De Olijftak, 1956, 6,200), `mor-sharbil-church`
   (Slotermeer, 1958, church and presbytery, 8,600) and `heilige-familiekerk` (Betondorp, 1952, 6,800). Twenty-two of the 392 are done. Sides measured on panoramas of 2020 to 2025
