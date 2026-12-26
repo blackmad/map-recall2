@@ -66,6 +66,7 @@ import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
+import { positionsOf } from '../rendererShared/fastBounds.ts';
 import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
 import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
 import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
@@ -1319,8 +1320,9 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
     return same;
   }
   geometry.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(n).fill(layer), 1, false));
+  // One vertex, then doubled: a `set` per vertex was half of what dressing an arriving model cost.
   const tints = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) tints.set(tint, i * 4);
+  if (n) { tints.set(tint); for (let filled = 4; filled < tints.length; filled *= 2) tints.copyWithin(filled, 0, filled); }
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
 }
@@ -1335,12 +1337,13 @@ export function levelFacesAsFlatRoof(THREE: any, root: any, mesh: any, geometry:
   const [r, g, b] = slotTintBytes('bitumen', hex, hints.source);
   root.updateWorldMatrix(true, true);
   const rel = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
-  const nm = new THREE.Matrix3().getNormalMatrix(rel), v = new THREE.Vector3();
+  const m = new THREE.Matrix3().getNormalMatrix(rel).elements, normals = positionsOf(normal);
   const flat = slotLayerOf('bitumen', hints);
   let moved = 0;
   for (let i = 0; i < normal.count; i++) {
-    v.set(normal.getX(i), normal.getY(i), normal.getZ(i)).applyMatrix3(nm).normalize();
-    if (v.y < LEVEL_ROOF_MIN_UP) continue;
+    const nx = normals[i * 3], ny = normals[i * 3 + 1], nz = normals[i * 3 + 2];
+    const x = m[0] * nx + m[3] * ny + m[6] * nz, y = m[1] * nx + m[4] * ny + m[7] * nz, z = m[2] * nx + m[5] * ny + m[8] * nz;
+    if (y * (1 / (Math.sqrt(x * x + y * y + z * z) || 1)) < LEVEL_ROOF_MIN_UP) continue;
     layer.setX(i, flat); tint.setXYZW(i, r / 255, g / 255, b / 255, 1);
     moved++;
   }
