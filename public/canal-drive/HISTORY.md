@@ -8,6 +8,7 @@ David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, 
 - **Fix:** `cornerPaving.ts` lays the strip within 14 m of every bridge corner in the surface it lies against, from the stone edge to the pavement as drawn. Not where the survey has grass. Reaching the canal's
   water further past the bridge's face was tried first and changed nothing: the wall follows the map's shore.
 - **Counted:** more than 2,000 bridge corners (2,125 counted in 124 of the 158 bridge cells, the rest not counted). The land beside ordinary quays is left as it is.
+- **Not paved:** a bank deeper than 70 cm (52.33466,4.93633), and the strip beside a cycle path is pavement, not red.
 - **Second look (note 01e0bffd, Prinsengracht BRU0069):** the hole there showed only from the rider's own view, not from the note's point. The first strip left a tear and pale triangles: it met the pavement where the survey has its edge, not where it is drawn (up to 10 cm higher), and skipped corners between two feet. It now walks the drawn edge (`pavedTop`). A second tear was the deck's own side, kept at the deck's level on land past the parapet's end; it follows the street now (`onStreet`, decks.ts), pinned in `bridgeAndLaneSeams20261213.test.ts`. The Wismarbrug pin there now tells a slope from a step by looking every 5 cm where two points half a metre apart differ by 20 cm.
 - **Found on the way:** a surveyed pillar (viaduct-pillars-v1) stood in viaduct concrete before the arches of BRU0038; an arch bridge draws its own piers and gets none of those.
 
