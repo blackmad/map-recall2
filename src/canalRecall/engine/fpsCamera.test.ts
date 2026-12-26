@@ -76,7 +76,7 @@ test('fpsRequested reads ?cam= and the stored choice', () => {
 // `exact` test put the eye point itself inside pand ...4217 (top 14.25 m) and ...2887 (8.95 m), the teleport spots being
 // off the road graph on the plaza that the footprint covers. Not a margin fault.
 import { eyeInsideBuilding, nearPlaneReachM } from './streetVisibility';
-import { FPS_NEAR_DIVISOR, FPS_NEAR_DIVISOR_OPEN, fpsNearDivisor, clearBackM as clearBack } from './fpsCamera';
+import { FPS_LOOK_MAX_YAW_DEG, FPS_NEAR_DIVISOR, FPS_NEAR_DIVISOR_OPEN, fpsNearDivisor, turnFpsLook, clearBackM as clearBack } from './fpsCamera';
 
 const wallEast = (lng: number, lat: number, gapM: number, topM = 12) => {
   const x0 = lng + gapM / kx, x1 = x0 + 10 / kx, dy = 10 / 111_320;
@@ -202,4 +202,13 @@ test('the near plane is close only with a wall at arm\'s length', () => {
   assert.equal(at(5, false), FPS_NEAR_DIVISOR);
   // Nothing the open near plane cuts off is beyond the reach asked for.
   assert.ok(reach(20.65 / FPS_NEAR_DIVISOR_OPEN) > 20.65 / FPS_NEAR_DIVISOR_OPEN);
+});
+
+test('the head turns to a door the short way round, within what a drag allows, and comes level', () => {
+  let look = { yawDeg: 0, downDeg: 10 };
+  for (let i = 0; i < 200; i++) look = turnFpsLook(look, 330, 1 / 60);
+  assert.ok(Math.abs(look.yawDeg + 30) < 0.5 && look.downDeg < 0.5, JSON.stringify(look));
+  for (let i = 0; i < 400; i++) look = turnFpsLook(look, 170, 1 / 60);
+  assert.ok(look.yawDeg <= FPS_LOOK_MAX_YAW_DEG && look.yawDeg > FPS_LOOK_MAX_YAW_DEG - 1);
+  assert.equal(turnFpsLook(look, 0, 0), look);
 });

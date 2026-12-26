@@ -6725,6 +6725,53 @@ float homeLandscape(float seed, float k) { return mod(floor(homeHash(seed, 21.0)
 float homePortrait(float seed, float k) { return ${HOME_ART.landscapes}.0 + mod(floor(homeHash(seed, 22.0) * ${HOME_ART.portraits}.0) + k, ${HOME_ART.portraits}.0); }`
   );
 
+  // src/canalRecall/look/timeOfDay.ts
+  var TIMES = ["day", "golden", "night"];
+  var TIME_LOOKS = {
+    golden: {
+      rig: { sunAzimuthDeg: 292, sunElevationDeg: 17, sunColour: "#ffb066", sunIntensity: 7, skyColour: "#dccfe2", groundColour: "#efbd8c", skyIntensity: 2.7, skyLean: 0.45, shadowIntensity: 0.9 },
+      tone: { exposure: 1.42, saturation: 1.1 },
+      sky: { zenith: "#a9c2ea", haze: "#ffe3bf", horizon: "#f6c79b", under: "#b8a7a5" },
+      glow: { colour: "#ffb45e", power: 9, strength: 0.6, disc: 0.9994, stars: 0 },
+      mirrored: { facades: "#7a6150", street: "#93806b" },
+      ambient: 0.72,
+      home: { houses: 0.7, upper: 0.4, street: 0.75 },
+      lamp: [1.2, 0.72, 0.32],
+      curtain: [1.2, 0.78, 0.4],
+      room: [1.55, 1.2, 0.8],
+      shop: [1.35, 1.14, 0.88],
+      kit: [1.1, 0.98, 0.82],
+      spill: [0.12, 0.075, 0.035],
+      street: { head: 0, light: 0, pool: 0, colour: "#ffc987" },
+      water: { bank: [0.1, 0.07, 0.04], horizon: [0.8, 0.5, 0.28], zenith: [0.26, 0.34, 0.5], foot: [0.03, 0.022, 0.014], smear: 0.95 }
+    },
+    night: {
+      rig: { sunAzimuthDeg: 215, sunElevationDeg: 40, sunColour: "#b9c9ff", sunIntensity: 0.42, skyColour: "#8ea4e6", groundColour: "#8d86a6", skyIntensity: 0.95, skyLean: 0.2, shadowIntensity: 0.7 },
+      tone: { exposure: 1.4, saturation: 1.1, contrast: 1 },
+      sky: { zenith: "#101c44", haze: "#3b4a7c", horizon: "#33416f", under: "#a89ba1" },
+      glow: { colour: "#8fa3e0", power: 24, strength: 0.4, disc: 0.99965, stars: 1 },
+      mirrored: { facades: "#231f2b", street: "#2c2833" },
+      ambient: 0.16,
+      home: { houses: 0.78, upper: 0.55, street: 0.82 },
+      lamp: [0.95, 0.56, 0.24],
+      curtain: [0.72, 0.45, 0.21],
+      room: [1.25, 0.95, 0.6],
+      shop: [1.05, 0.88, 0.66],
+      kit: [1.02, 0.86, 0.66],
+      spill: [0.17, 0.105, 0.045],
+      street: { head: 1, light: 7.5, pool: 0.07, colour: "#ffc27a" },
+      water: { bank: [0.02, 0.02, 0.03], horizon: [0.045, 0.065, 0.14], zenith: [0.012, 0.02, 0.05], foot: [6e-3, 6e-3, 8e-3], smear: 1.5 }
+    }
+  };
+  function timeOfDayFrom(search) {
+    const g3 = globalThis;
+    const v = /[?&]time=([\w-]+)/.exec(search ?? g3.location?.search ?? "")?.[1] ?? (search === void 0 ? g3.__canalRecallTime : void 0);
+    return TIMES.includes(v ?? "") ? v : "day";
+  }
+  var timeLookOf = (t) => t === "day" ? null : TIME_LOOKS[t];
+  var touch = () => !!globalThis.matchMedia?.("(pointer: coarse)").matches;
+  var TIME = touch() ? null : timeLookOf(timeOfDayFrom());
+
   // src/canalRecall/look/homeGrand.ts
   var HOME_GRAND_GLSL = (
     /* glsl */
@@ -7126,7 +7173,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     if (gd < 0.09) {
       float bar = min(abs(u - g0.x), kitchen ? 1.0 : abs(p.y - 1.75));
       vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + seed * 30.0)));
-      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
+      c = mix(garden * ${TIME ? f(1.25 * TIME.ambient * TIME.ambient) : "1.25"}, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
     } else if (homeArtReady > 0.5 && !kitchen && max(abs(u - 4.95) - 0.33, abs(p.y - 1.62) - 0.44) < 0.03) {
       // A picture on the bare stretch past the garden window, whatever hangs or stands on the other side of it.
       vec2 q = vec2(u - 4.95, p.y - 1.62), a = abs(q) - vec2(0.33, 0.44);
@@ -7271,7 +7318,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   return homeSill(c, ro, rd, sill, house);
 }`
   );
-  var homeRoomView = (P2) => (
+  var homeRoomView = (P2, time = null) => (
     /* glsl */
     `
   float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
@@ -7281,7 +7328,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
     vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
       ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
       : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w, cityGrand);
-    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}${time ? ` * mix(vec3(${f(time.ambient)}), vec3(${time.room.map(f).join(", ")}), cityLampOn)` : ""}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
@@ -18145,7 +18192,7 @@ vec3 facadeRecordColour(out vec2 m) {
     /** Share of the reflected sky covered by drifting cloud (0 = the clear measured sky). */
     clouds: 0.55
   };
-  var GLASS_ENV_COLOURS = { zenith: SKY.zenith, horizon: SKY.horizon, facades: "#69635c", street: "#8f887c", sun: "#fff4e2", cloud: "#e9edf0" };
+  var GLASS_ENV_COLOURS = { zenith: TIME?.sky.zenith ?? SKY.zenith, horizon: TIME?.sky.horizon ?? SKY.horizon, facades: TIME?.mirrored.facades ?? "#69635c", street: TIME?.mirrored.street ?? "#8f887c", sun: TIME?.glow.colour ?? "#fff4e2", cloud: TIME?.sky.haze ?? "#e9edf0" };
   var lin2 = (v) => {
     const s2 = v / 255;
     return s2 <= 0.04045 ? s2 / 12.92 : ((s2 + 0.055) / 1.055) ** 2.4;
@@ -18307,7 +18354,7 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
 }
 #endif`
   );
-  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS) {
+  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS, time = TIME) {
     const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
     const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
     const home = coherent && hasDepth && homeRooms;
@@ -18335,7 +18382,16 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
 ` : ""}  float s = fract(hash * 3.71), cs = mix(${f7(P2.coveredUpper)}, ${f7(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
   float R = s >= cs && s < cs + ${f7(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f7(P2.reflMin)} + ${f7(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+${time ? `  // Somebody in: by house first, then by window; a street room by its house (homeRooms.ts reads the same).
+#ifdef CITY_SLOT
+  // A hand-made model is one record for a whole row of houses: each pane is its own.
+  float cityLampOn = step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.houses * time.home.upper)});
+#else
+  float cityIn = step(fract(${coherent ? "house" : "hash"} * 57.3), ${f7(time.home.houses)});
+  float cityLampOn = cityIn * (ground > 0.5 ? step(fract(${coherent ? "house" : "hash"} * 91.1), ${f7(time.home.street)}) : step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.upper)}));
+#endif
+  vec3 cityCoverL = mix(vec3(${f7(time.ambient)}), ${v33(time.curtain)}, cityLampOn);
+` : ""}  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
@@ -18365,11 +18421,12 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC = roomC * rGain + rWarm * 0.14;
-  }` : ""}${home ? `
-#ifndef CITY_SLOT${homeRoomView(P2)}
+    roomC = roomC * rGain + rWarm * 0.14;${time ? `
+    roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * (0.35 + 0.65 * rGain) * (0.55 + 0.45 * fract(cityW * 83.7)) + rWarm * 0.5, cityLampOn);` : ""}
+  }${time ? ` else roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * 0.5, cityLampOn);` : ""}` : ""}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P2, time)}
 #endif` : ""}
-  vec3 o = mix(roomC, env, R);
+${time ? "  R *= 1.0 - 0.6 * cityLampOn; // a lit room drowns what the glass mirrors\n" : ""}  vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f7(P2.coverMaxM)}` : ""}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P2.fadePx[0])}, ${f7(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
@@ -18384,7 +18441,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))}${time ? " * cityCoverL" : ""} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
     } else if (isVenetian) {
       float hem = e < ${f7(P2.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -18395,18 +18452,18 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < ${f7(P2.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f7(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < ${f7(P2.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f7(P2.foldPitch[0])} + ${f7(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f7(P2.foldDepth[0])} + ${f7(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      o = mix(o, ${v33(linHex(P2.curtain))}${time ? " * cityCoverL" : ""} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -18652,6 +18709,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   var WINDOW_GRID_LAYER_FLAG = 64;
   var BRICK20_FROM = PERIOD_FROM.school;
   var HIGHLIGHT_SRGB = "vec3(1.0, 0.824, 0.122)";
+  var SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map((v) => (v * TIME.ambient).toFixed(4)).join(", ")})` : "vec3(0.035, 0.05, 0.07)";
   var GLASS_VIEW_SLOT_SHARE = (
     /* glsl */
     `
@@ -19637,9 +19695,9 @@ ${HIGHLIGHT_GLSL}`
       tanning: "clubtan sun-city sunday-s sundays sunfit sunfit-beauty sunfit-beauty-care the-sunflower tropics zonnestudio zonnestudio-spring"
     },
     boutique: {
-      menswear: "9-heren a-fish-named a-fish-named-free afura bb-jeans bijenkorf closed de-9-heren de-bijenkorf english-hatter ermenegildo ermenegildo-zegna fl-neur flaneur four frederick-matthew hackett hoenson hoenson-vrijetijdskleding hope joe-merino just-brands local-service margriet-nannings massimu-dutti n-lson nolabels oger ongers pakkend profuomo rob samsoe-samsoe shirt-shop society state-of-art stone-island suit-inc suitable the-english-hatter the-society-shop tip-bruin wam-suit zumo",
+      menswear: "9-heren a-fish-named a-fish-named-free afura bb-jeans bijenkorf closed de-9-heren de-bijenkorf english-hatter ermenegildo ermenegildo-zegna fl-neur flaneur frederick-matthew hackett hoenson hoenson-vrijetijdskleding hope joe-merino just-brands local-service margriet-nannings massimu-dutti n-lson nolabels oger ongers pakkend profuomo rob samsoe-samsoe shirt-shop society state-of-art stone-island suit-inc suitable the-english-hatter the-society-shop tip-bruin wam-suit zumo",
       secondHand: "all-luck-in-world",
-      womenswear: "almohtajiba angel-basics armine azzurro-2 ba-sh beone bershka bijt bimba-y-lola brandmission brandy brandy-melville brick-lane caftan-jauharra-boutique carla carolina carolina-herrera catwalk-junkie cottoncake dante6 darling de-gouden-koets elisabetta elisabetta-franchi esprit g-star-raw jobo-style jutka-riska kant kenza kooka kookai la-peri lady-sting le-bump lena luba maje mango-magna-plaza manzaram max-mara meet-me-there modarabia modelux moise noor only oso-couture prada robin robin-uitgaansmode rum sandro sess-n sessun sisera-due sjerpetine soraya spetters-mode studio-chicas studio-s studio-soraya summum taffi-fashion tally-ho tekbir-giyim the-darling things-i-like things-i-like-things-i-love vera-mode wolf-ware your-brands-2 zilch zyclone",
+      womenswear: "almohtajiba angel-basics armine azzurro-2 ba-sh beone bershka bijt bimba-y-lola brandmission brandy brandy-melville brick-lane caftan-jauharra-boutique carla carolina carolina-herrera catwalk-junkie cottoncake dante6 darling de-gouden-koets elisabetta elisabetta-franchi esprit g-star-raw jobo-style jutka-riska kant kenza kooka kookai la-peri lady-sting le-bump lena luba maje mango-magna-plaza manzaram max-mara meet-me-there modarabia modelux moise noor only oso-couture prada robin robin-uitgaansmode rum sandro sess-n sessun sisera-due sjerpetine soraya spetters-mode studio-chicas studio-s studio-soraya summum taffi-fashion tally-ho tekbir-giyim the-darling things-i-like-things-i-love vera-mode wolf-ware your-brands-2 zilch zyclone",
       housewares: "artwear-jordaan badjassenwinkel collect concrete-matter dutch-design gays-gadgets lot mulberry",
       shoes: "australian c-jong-en-zn cafe-moda floris manfield moda sunika",
       bags: "cellarrich demure-couture demure-couture-hat dsign forever-young gucci jerome jerome-dreyfuss komono louis-vuitton memento romolini",
@@ -19669,7 +19727,7 @@ ${HIGHLIGHT_GLSL}`
       asian: "66-chinese adam-siam asian-flavours asian-kitchen azura b-hn-m-king bab bahn-mi-king banh-mi-corner bar-mai-mai billy-s-thai billy-s-thai-restaurant boi-boi boi-boi-southwest boiboi caf-wu casa-di-leo chang-i chengdu china-si-chuan china-si-chuan-restaurant china-supreme china-town chinees chinees-restaurant-jumbo chok-dee-thai chong-kee chop-chop chopstix chow chutima-s-thai chutima-s-thai-food-house de-patchka dim-sum-district dim-sum-thing dragon-i dumpling-bros fook-sing fu-dumplings fu-dumplings-noodles full-moon full-moon-garden fulu-mandarijn golden-chopsticks gyoza hanoi-old hanoi-old-quarter-restaurant happy-thai happy-thai-take-away-kitchen hawaiian-pok-bowl hawaiian-poke hoi-tin hong-kong hong-kong-kitchen hongdae jeju-korean jeju-korean-kitchen-and-bar jinja-asian jinweide-hand joya kam-yin kediri kediri-indonesische-traiteur khan khong-kha kilo-s-kitchen kim-s-so kim-so-s-korean-food koh-kitchen-of-happiness kooning-van-siam korea krabi-thai kramer kratiam-thai lilly-s-thai lilly-s-thai-take-away little-buddha little-kyoto little-kyoto-noord little-thai little-thai-prince lotus-thai-food lucky-garden mai-caf mai-vietnamees-restaurant mama-wok mchi mei-wah mi-gudu mi-lobie miduo-chinese miduo-chinese-cuisine mister-chen mister-chen-cha-house mr-chikin-amsterdam-west mr-chikin-west my-etles-uyghur-restaurant nam-kee new-china-city new-season nk-thai nk-thai-noodles nom-nom nom-nom-vietnamese-eetwinkel nomi noord-oost noord-oost-chinees-eethuis northeast northeast-kitchen o-cha o-mai olakino-pok-bowl olakino-poke orient-kitchen oriental-city oriental-restaurant-gouden-kom parida-thai patchka pho-91 phutakun pok-sisters poke-lab poke-perfect poke-sisters r-haan-thai r-haan-thai-thai rakang-tha-restaurant rakang-thai restaurant-chang-i restaurant-korea royal-fook royal-fook-long sawaddee-ka sen-viet seoul-food shanghai shanghai-noodle shanghai-soup shanghai-soup-dumplings si-chuan sichuan sichuan-chengdu-paradise sichuan-territory sojubar sukhothai sukhothai-thanee suvarnadhum sweet-asia take-wok tarim-uyghur thai-coon thai-kitchen thai-thai thai-thai-poppetje thai-xpress thais-pasoek thaise-afhaal-dong-son the-bab the-golden-elephant the-pok-lab tjon-express tokoh-asian-deli tom-yum-kung umami-by-han veganees vi-n wang-s-flavour warie-s-thai warie-s-thai-food wau wing-kee wok-rembrandt wok-thai wok-together wu xi-an xi-an-delicious-foods-express yasami yellow-river yuan-s-hot-pot",
       cafe: "a-d-plas alchemist alchemist-garden alles-voor-de-lunch alles-voor-lunch amsterdam-pancake-company ankara-market at-seven bagels-beans bakers bakers-roasters bar bar-bouwmeester belly-pepper bems-restaurant benji-s bonboon boulesbitesbar-amsterdam-noord breakfast-room brunchdale brunchie buffet-van-odette bussia cafe-wiesje caffe-combo-b cancanteen charlie-s charlie-s-kitchen cora cotidiano-brunch-club dam-tasty davie-s de-deli de-joffers de-nieuwe-rai de-osdorper de-pancake-s de-pindakaaswinkel de-waaghals deli deli-dingen delta dignita-westerpark dutch-pancake dutch-pancake-masters eggs eggs-benaddicted flo-s-deli florentin-st flow foodware fratellini froda-s froda-s-sourdough-focaccia gallery-3 golden-temple gorgo gorgo-lunchroom grand-caf-frankendael groene-paleis haarlemsch-koffiehuis have-a-roll health-corner healthy-spot hearth het-groene-paleis ijver j-j-ooijevaar joe-juice joffers juliette kessens knabbel-en-babbel knock-knock knock-knock-bakery koffie-ende koffie-ende-koecke koffiehuis kok-op-stelten la-salonard lavinia-good lavinia-good-food libertine libertine-petit-cafe little-paradise-sandwich-shop lloyd-hotel locals locals-coffee locatie-nrd lunchcaf-waterloo lunchcafe lunchroom lunchroom-grannies lunchroom-lastig madam-pancake meatless meatless-district meets mems-brunch mkz moak morris-bella nieuwe-rai olive-cookie omelegg osdorper padron pancake pancake-corner pancake-s pancakes park-kiosk-bea paviljoen-van-beuningen pequ pindakaaswinke q-global q-global-kitchen rainbowls renzo-s renzo-s-delicatessen robin-food-kollektief ros-l sab-s-deli samuel-s sardi simz-exotic simz-exotic-food soil-vegan soil-vegan-cafe sophie-eats soup-en-zo spirit sterk-in-eten sterren-van-de-hemel sterren-van-hemel stroom studio-2 t-singeltje testtafel the-healthy-spot the-meets the-sandwich-bar the-villy-rhapsody thulls toos-roos van-dam vascobelo-v vegan-temple vegan-temple-bar vennington verbroederij-b villy-rhapsody waaghals weesper wiesje wild-the-moon wink-eten wink-eten-drinken",
       japanese: "a-fusion am-sushi ama-sushi ama-sushi-ramen ayumi azuma bar-hana bar-hana-ichiba de-japanner-west en-japanese en-japanese-kitchen-sake-bar fine-sushi geisha genki-sushi genki-sushi-bowl hakata hakata-senpachi hayai-sushi hayai-sushi-amsterdam-zuid hikage hosakowa-shusi i-love-sushi ichiraku-ramen ichisin-ramen-hokkaido in-bread izakaya japans-umeno k-sushi kitchen kitchen-impossible kokohili ku-kitchen-bar kumo-ramen lekker-sushi maru-japanese-kitchen-and-bar maru-japanse mizu momo mr-sushi musashi-sushi-grill new-miso origami otemba otemba-ramen ramen sapporo-ramen sapporo-ramen-sora shouryuu shouryuu-izakaya sukina-sushi sumo sumo-sushi sushi-and-sake sushi-ikigai sushi-kings sushi-misaki sushi-only-amsterdam-west sushi-su sushi-supply sushi-top sushi-world sushiclub-b-v sushipoint sushito takumi-ramen taste-of-culture terrazen terrazen-centre tokyo-ramen tokyo-ramen-takeichi tomo-sushi umei-sushi undercover vegan-sushi vegan-sushi-bar wagyu-kanata wagyu-yakiniku wagyu-yakiniku-kanata wok-sushi yakitori-la-kushi yuzu-dining yuzu-dining-bar zushi",
-      pizzeria: "a-sentimento-pizza a-volo al-bacaro al-dente-pasta al-dente-pasta-lab alberto alberto-pozzetto-private antonio-s antonio-s-restaurante argentalia ava-thomas bar-barolo bar-dancing bar-dancing-multipla bar-ristorante-gallizia barpiazza beatzza bella-regina bella-storia bella-storia-bos-en-lommer bella-storia-trattoria bello-gio-s benissimo bravi-ragazzi buon-gusto cafe-piazza calisto casa-di-italiana casa-di-sergio casa-italiana casa-nostra cecconi-s chateau ciro-1939 ciro-passami-l cucina cucina-casalinga cucina-tipica-italiana dal-pagliaccio dante dapper-tutto de-italiaan de-kaskantine de-pizzabakkers de-pizzabakkers-to-go de-pizzakamer demetra destra-del-ponte dolcica dp-pizzaria duchess eatalia-gastronomia eddy-spaghetti eetcafe-koevoet eetwinkel eetwinkel-buurman-buurman fabian fantasia fantasia-trattoria ferilli-s-specialit-uptown ferrili-s fiaschetteria fiaschetteria-pistoia fiko fireaway-pizza firma firma-pekelhaaring florence focacceria forno frizzanteria gallizia gianna gianna-homemade-pasta gusto-world-of-pizza harry-s-all harry-s-all-day-italian hotel-larende il-boccalino il-bocconcino il-bocconcino-da-rimini il-cavallino il-delfino-blu il-pacioccone il-panorama il-primo il-re-di-puglia incanto italiaan italian italian-district kaskantine klaproos koevoet l-antica l-antica-pizzeria-da-michele l-arena la-casa-di-angelo la-casa-di-madonna la-casa-di-michael la-due-sicilie la-favola la-fiorita la-fucina la-lotteria la-madonnina la-nostra-gigi la-piazza la-piccola la-piccola-baracca la-piccola-trattoria la-polpetta la-zoccola la-zoccola-del-pacioccone la-zoccola-singel las-estrellas las-marias lazagne le-4-stagioni leonardo-s leonardo-s-ravioli-bar linguini linguini-trattoria linguini-west lo-stivale-d lo-stivale-d-oro lola-italian lola-italian-deli loulou loulou-pizzabar luigi-pizzeri luna-rossa mama-impasto mangia-pasta mangia-pizza mangia-pizza-centrum mangimangi mappa marco-polo mario-s-pasta momenti nico-s-trattoria noemi norma number-1 number-one osteria-bella osteria-bella-ciao papa-john-s parmigiano pasta-e-basta pasta-factory pasta-panini pasta-pasta pastabar pastificio paulien paulien-culinair pazzi pazzo pepenero pepenero-cucina-pizza peperoncino piazza piazzeta piazzeta-romana piccola-storia piccolino piccolo-mondo pinsas-restaurant pisa pizza-beppe pizza-dam pizza-express pizza-pasta pizza-pasta-steaks pizza-project-bar pizza-stazione pizza-taxi pizza-vagabond pizzabakkers pizzakamer pizzalina pizzeria pizzeria-b-v pizzeria-da-michele pizzeria-fantasia pizzeria-san pizzeria-san-marco pizzeria-san-remo pizzeria-steakhouse-ijburg pizzeria-steakhouse-plaza pomodoro pompa-pasta-bar ponte-arcari ponte-magro ponte-vecchio qv-winebar qv-winebar-osteria rafi ravioli-s renato-s renato-s-osteria renato-s-pizzeria restaurant-florence restaurant-il-cavallino restaurant-klaproos restaurant-lucca ristorante ristorante-casa-italiana ristorante-isola-bella ristorante-italiano-gustatio ristorante-orvieto ristorante-papa-carlo ristorante-pepe ristorante-pizzeria ristorante-pizzeria-monte ristorante-sardegna ristorante-settebello rossi-sandwiches rossini rosti rufus rufus-restaurant san-george san-tommaso santa-vergine santi-santini sapore sapore-italiano sophia-s sophia-s-italian sotto-pizza spaghetteria spaghetteria-caff spaghetteria-caff-jan-pieter spaghetteria-pasta-bar spazio steakhouse-pizzeria-baarsjes steakhouse-pizzeria-bos steakhouse-pizzeria-osdorp strangelove the-duchess the-pizza-vagabond toni-loco trattoria-breda trattoria-da-tonino trattoria-l trattoria-l-angoletto trattoria-la-bocca trattoria-that trattoria-that-s-amore uliveto venezia-del-nord ventuno-sky ventuno-sky-lounge verona vincenzo vincenzo-capuano wilde-westen zenzero zenzero-pizzeria zero-zero",
+      pizzeria: "a-sentimento-pizza a-volo al-bacaro al-dente-pasta al-dente-pasta-lab alberto alberto-pozzetto-private antonio-s antonio-s-restaurante argentalia ava-thomas bar-barolo bar-dancing bar-dancing-multipla bar-ristorante-gallizia barpiazza beatzza bella-regina bella-storia bella-storia-bos-en-lommer bella-storia-trattoria bello-gio-s benissimo bravi-ragazzi buon-gusto cafe-piazza calisto casa-di-italiana casa-di-sergio casa-italiana casa-nostra cecconi-s chateau ciro-1939 ciro-passami-l cucina cucina-casalinga cucina-tipica-italiana dal-pagliaccio dante dapper-tutto de-italiaan de-kaskantine de-pizzabakkers de-pizzabakkers-to-go de-pizzakamer demetra destra-del-ponte dolcica dp-pizzaria duchess eatalia-gastronomia eddy-spaghetti eetcafe-koevoet eetwinkel eetwinkel-buurman-buurman fabian fantasia fantasia-trattoria ferilli-s-specialit-uptown ferrili-s fiaschetteria fiaschetteria-pistoia fiko fireaway-pizza firma firma-pekelhaaring florence focacceria forno frizzanteria gallizia gianna gianna-homemade-pasta gusto-world-of-pizza harry-s-all harry-s-all-day-italian hotel-larende il-boccalino il-bocconcino il-bocconcino-da-rimini il-cavallino il-delfino-blu il-pacioccone il-panorama il-primo il-re-di-puglia incanto italiaan italian italian-district kaskantine klaproos koevoet l-antica l-antica-pizzeria-da-michele l-arena la-casa-di-angelo la-casa-di-madonna la-casa-di-michael la-due-sicilie la-favola la-fiorita la-fucina la-lotteria la-madonnina la-nostra-gigi la-piazza la-piccola la-piccola-baracca la-piccola-trattoria la-polpetta la-zoccola la-zoccola-del-pacioccone la-zoccola-singel las-estrellas las-marias lazagne le-4-stagioni leonardo-s leonardo-s-ravioli-bar linguini linguini-trattoria linguini-west lo-stivale-d lo-stivale-d-oro lola-italian lola-italian-deli loulou loulou-pizzabar luigi-pizzeri luna-rossa mama-impasto mangia-pasta mangia-pizza mangia-pizza-centrum mangimangi mappa marco-polo mario-s-pasta momenti nico-s-trattoria noemi norma number-1 number-one osteria-bella osteria-bella-ciao papa-john-s parmigiano pasta-e-basta pasta-factory pasta-panini pasta-pasta pastabar pastificio paulien paulien-culinair pazzi pazzo pepenero pepenero-cucina-pizza peperoncino piazza piazzeta piazzeta-romana piccola-storia piccolino piccolo-mondo pinsas-restaurant pisa pizza-beppe pizza-dam pizza-express pizza-pasta pizza-pasta-steaks pizza-project-bar pizza-stazione pizza-taxi pizza-vagabond pizzabakkers pizzakamer pizzalina pizzeria pizzeria-b-v pizzeria-da-michele pizzeria-fantasia pizzeria-san pizzeria-san-marco pizzeria-san-remo pizzeria-steakhouse-ijburg pizzeria-steakhouse-plaza pomodoro pompa-pasta-bar ponte-arcari ponte-magro ponte-vecchio qv-winebar qv-winebar-osteria rafi ravioli-s renato-s renato-s-osteria renato-s-pizzeria restaurant-florence restaurant-il-cavallino restaurant-klaproos restaurant-lucca ristorante ristorante-casa-italiana ristorante-isola-bella ristorante-italiano-gustatio ristorante-orvieto ristorante-papa-carlo ristorante-pepe ristorante-pizzeria ristorante-pizzeria-monte ristorante-sardegna ristorante-settebello rossi-sandwiches rossini rosti rufus rufus-restaurant san-tommaso santa-vergine santi-santini sapore sapore-italiano sophia-s sophia-s-italian sotto-pizza spaghetteria spaghetteria-caff spaghetteria-caff-jan-pieter spaghetteria-pasta-bar spazio steakhouse-pizzeria-baarsjes steakhouse-pizzeria-bos steakhouse-pizzeria-osdorp strangelove the-duchess the-pizza-vagabond toni-loco trattoria-breda trattoria-da-tonino trattoria-l trattoria-l-angoletto trattoria-la-bocca trattoria-that trattoria-that-s-amore uliveto venezia-del-nord ventuno-sky ventuno-sky-lounge verona vincenzo vincenzo-capuano wilde-westen zenzero zenzero-pizzeria zero-zero",
       mezze: "abyssinia alexandros amra anatoliaa athene baba barada barakah batoni batoni-khinkali ber-nali bere-nali beyrouth biladi bramble brio caf-soleil cedars chhiwat-bladi citria citria-restaurant couscous-bar couscous-club cyrus-de-grote cyrus-grote dabka de-aardige-pers de-buurman de-kruidenier de-vrouwenbazaar demirel dionysos dionysos-taverna eethuis-maraba eetkunst eetkunst-asmara effendy-lahmacun-cafe esh-pitabar esra ethiopisch ethiopisch-restaurant-addis family-home fenan-klein fenan-klein-afrika gibraltar gitane glatt-kosjer greek greek-embassy green-moon grekas-greek grekas-greek-deli grieks-plato gyros-lab harmani hawawshi hello-couscous hfk-halal-food hfk-halal-food-kitchen hummus-habibis i-kriti ikaria-park il-forno kaia kenneh kilimanjaro kruidenier lalibela lavash le-falafel lebanese lemoene lepita makan manoto marhaba mata-hari maydanoz maz-mez mehtap mesiba middl-eat middle-east mima mitsos mosob-asmara mozo mr-blou-i-love-you mykonos nara-nara noara-s noara-s-resturant-and-lounge obalade-suya oeverzicht og-r ogiri olijfje olivity oma ons-dorpje oresti-s oresti-s-taverna orontes-west oud-zuid palmyra paloma-blanca parsa-persian pita-palace pita-queen pota potae queen-of-sheba rainarai restaurant-mesiba reyhoon romio-s romio-s-taverna room-66 roum roum-cafe rue-d-alger rue-la-bastille sababa sallora selam-afrika semai semhar shakshuk sham sham-maza singel sitari soleil soussi sumakh-roses t-stuivertje t-stuivertje-marocaine tasty-eten teheran the-family-home-restaurant the-greek-embassy the-gyros-lab the-lebanese-sajeria toet turquoise turquoise-meating twins-olives tyros-libanese-foodcar vrouwenbazaar yalla-yalla yemen za zest zorba-de-griek",
       brownBar: "adm-noord ali-ns-cafe alins avonden barlotta black-dog caf-cook caf-luxembourg caf-maxwell cafe-de-prins cook de-nieuwe-khl de-pael-brewery de-tros de-zingende-zwaan eetcaf-adm-noord eetcaf-blauwbrug eetcaf-de-goos eetcaf-lotgenoten eetcaf-t-gasthuys eetcaf-tetouan eetcafe-de-avonden eetcafe-van-beeren gloria-s goos gs-pijp kikkie la-place live-amsterdam-restaurant live-and-bar london-bridge lotgenoten luxembourg maxwell myrabelle nieuwe-khl old-church oliver-s pelusa pllek prins sonneveld sonneveld-eetcafe stoop-stoop stoop-stoop-eetcaf t-gasthuys the-black-dog the-crown-prince the-old-church tros van-beeren vita-lente zingende-zwaan",
       grill: "agabi-santa agabi-santa-maria allstars american-bar american-bar-bq angus-american-steakhouse angus-steak angus-steak-house bazooka-steak bazooka-steak-burgers beymen-bbq beymen-steakhouserestaurant big-apple black buffalo buffalo-steakhouse caf-carb-n caf-de-klos cannibale-royale-du-nord cannibale-royale-lange-niezel carbon casa-del-toro cheese-steak-factory chicken-bar chris-kip cua-steakhouse day-s-foodbar de-maria de-markies de-nachtwacht de-royal-chop-house doedels-place downtown eetcaf-de-hut eetcaf-menora eetcaf-t-pakhuis el-elasador el-torado el-torado-grill flame flame-steakhouse formosa formosa-argentina gaja-korean gaja-korean-bbq-bar gauchos grasshopper greazy grill-steak-house-mama hard-rock hard-rock-cafe hazenstraat het-wapen-van-diemen hut iris jay-s-bbq juana-la-dama klos la-casa-argentina la-gouch la-reinita la-reinita-empanadas la-stego la-vaca la-vaca-argentijns-grill la-vida la-vida-argentinian-steakhouse loetje los-argentinos los-santos maria markies mas-y-mas maximus-nl-b-v maximus-steak maximus-steak-house menora mr-meat mr-porter mr-watson nachtwacht nader-vof new-york-steakhouse pendergast pera-grillroom pera-restaurant-grillroom piet-de-leeuw piet-leeuw red roos roos-steakhouse royal-chop saint-morris san-thomas seafood-grill siga-la-vaca silver-grill sizzler-grill sizzler-grill-more st-george stacks-diner star-bbq steakhouse-tango t-pakhuis the-big-apple the-chicken-bar the-grasshopper the-uptown-meat-club uptown-meat wapen-van-diemen zanzi-grillroom",

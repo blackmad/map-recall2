@@ -8,6 +8,7 @@ export type TradeFix = { pand: string; name: string; template: string; why: stri
 const fix = (template: string, rows: ReadonlyArray<readonly [pand: string, name: string, why: string]>): TradeFix[] => rows.map(([pand, name, why]) => ({ pand: /^([wr]|0437)/.test(pand) ? pand : `0363${pand}`, name, template, why }));
 
 export const TRADE_FIXES: readonly TradeFix[] = [
+  ...fix('boutique', [['100012177348', 'THINGS I LIKE', 'osm shop=boutique, Foursquare Boutique (October 2026); the word "things" is no stationery']]),
   ...fix('hairdresser', [['100012157646', "TOMMY'Z TOKO", 'osm shop=hairdresser, Foursquare Hair Salon']]),
   ...fix('eatery', [['0437100000004078', 'EETCAFÉ LOTGENOTEN', 'osm amenity=restaurant; "genoten" is no nut'], ['100012176505', 'PASTIFICIO', 'Foursquare Italian Restaurant']]),
   ...fix('asian', [['100012178002', 'WING TSOEN TONG', 'osm amenity=restaurant, Foursquare Chinese Restaurant']]),

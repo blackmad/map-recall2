@@ -20,8 +20,11 @@ test('named regression: Huis Bartolotti arrives with a published fact, not the b
 });
 
 test('the rotation moves on: a committed fact is not told again on the next arrival', () => {
-  const first = finishBlurb(BARTOLOTTI, facts, emptyRotationState(), 'fallback');
-  const next = finishBlurb(BARTOLOTTI, facts, recordShown(emptyRotationState(), first.choice!), 'fallback');
+  // Three facts; Huis Bartolotti has one, which can only repeat.
+  const papegaai = {id: 'extract_landmarks_1601841225', detail: 'De Papegaai is a church.', longDetail: 'De Papegaai is a church in the Kalverstraat.'};
+  assert.ok(facts.get(papegaai.id)!.facts.length > 1);
+  const first = finishBlurb(papegaai, facts, emptyRotationState(), 'fallback');
+  const next = finishBlurb(papegaai, facts, recordShown(emptyRotationState(), first.choice!), 'fallback');
   assert.notEqual(next.choice?.fact.text, first.choice?.fact.text);
 });
 

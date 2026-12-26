@@ -16,7 +16,9 @@ const EMERALD = { id: 'NL.IMBAG.Pand.0363100012102098', center: [4.94757, 52.377
 const BATAVIA = { id: 'NL.IMBAG.Pand.0363100012171926', center: [4.90167, 52.37665] as [number, number] };
 
 async function boot(page: Page) {
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, query: '?world=live' });
+  // A landmark question owns the bottom of the screen and would hide the card.
+  await page.evaluate(() => { (window as any).canalRecallGame._landmarkQuestionsOn = () => false; });
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
     return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size > 3;
@@ -90,6 +92,7 @@ test('an ordinary building with a Wikipedia article opens it: Emerald Empire and
   const emerald = await clickBuilding(page, EMERALD.id);
   expect(emerald.type).toBe('building');
   expect(emerald.detail).toMatch(/Jo Coenen/);
+  expect(emerald.detail).toMatch(/girdle of emerald|quarter circle/); // a fact, not the article's first lines
   expect(emerald.extractLang).toBe('en');
   expect(emerald.wikipediaUrl).toMatch(/wikipedia\.org\/wiki\/Emerald_Empire/);
   expect(emerald.imageUrl).toMatch(/^https:\/\//);
@@ -102,8 +105,8 @@ test('an ordinary building with a Wikipedia article opens it: Emerald Empire and
   await resident(page, BATAVIA.id);
   await clickBuilding(page, BATAVIA.id);
   // A mapped place ("Batavia") shares the footprint: its POI card keeps the
-  // name and gains the article's lede and link (_poiCardWithArticle).
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._landmarkNotice?.detail || ''), { timeout: 10_000 }).toMatch(/Prins Hendrikkade/);
+  // name and gains the article's link and the fact read from it (_poiCardWithArticle, articleFacts.ts).
+  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._landmarkNotice?.detail || ''), { timeout: 10_000 }).toMatch(/arak/);
   const batavia = await clickBuilding(page, BATAVIA.id);
   expect(batavia.name).toMatch(/Batavia/);
   expect(batavia.extractLang).toBe('en');

@@ -7,7 +7,7 @@
    "kind": "template",
    "name": "Brown cafe",
    "template": "brownBar",
-   "pands": 688,
+   "pands": 689,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168379",
     "lng": 4.893854,
@@ -51,27 +51,11 @@
    "drawn": true
   },
   {
-   "id": "office",
-   "kind": "template",
-   "name": "Office",
-   "template": "office",
-   "pands": 408,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012179861",
-    "lng": 4.894711,
-    "lat": 52.369647
-   },
-   "word": "ADVOCATEN",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-office.webp",
-   "drawn": true
-  },
-  {
    "id": "boutique",
    "kind": "template",
    "name": "Boutique",
    "template": "boutique",
-   "pands": 402,
+   "pands": 407,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171240",
     "lng": 4.896089,
@@ -80,6 +64,22 @@
    "word": "ATELIER NOORD",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-boutique.webp",
+   "drawn": true
+  },
+  {
+   "id": "office",
+   "kind": "template",
+   "name": "Office",
+   "template": "office",
+   "pands": 401,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012179861",
+    "lng": 4.894711,
+    "lat": 52.369647
+   },
+   "word": "ADVOCATEN",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-office.webp",
    "drawn": true
   },
   {
@@ -135,7 +135,7 @@
    "kind": "template",
    "name": "Bike",
    "template": "bike",
-   "pands": 265,
+   "pands": 267,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168375",
     "lng": 4.892804,
@@ -151,7 +151,7 @@
    "kind": "template",
    "name": "Bakery",
    "template": "bakery",
-   "pands": 210,
+   "pands": 211,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175265",
     "lng": 4.892976,
@@ -199,7 +199,7 @@
    "kind": "template",
    "name": "Pizzeria",
    "template": "pizzeria",
-   "pands": 174,
+   "pands": 173,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168196",
     "lng": 4.891653,
@@ -231,7 +231,7 @@
    "kind": "template",
    "name": "Gallery",
    "template": "gallery",
-   "pands": 156,
+   "pands": 157,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177859",
     "lng": 4.896518,
@@ -263,7 +263,7 @@
    "kind": "template",
    "name": "Furnishing",
    "template": "furnishing",
-   "pands": 147,
+   "pands": 154,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171174",
     "lng": 4.895987,
@@ -439,7 +439,7 @@
    "kind": "template",
    "name": "Fitness",
    "template": "fitness",
-   "pands": 116,
+   "pands": 117,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012251237",
     "lng": 4.901359,
@@ -562,6 +562,22 @@
    "drawn": true
   },
   {
+   "id": "practice",
+   "kind": "template",
+   "name": "Practice",
+   "template": "practice",
+   "pands": 92,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012168476",
+    "lng": 4.891391,
+    "lat": 52.366722
+   },
+   "word": "HUISARTSEN",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-practice.webp",
+   "drawn": true
+  },
+  {
    "id": "laundry",
    "kind": "template",
    "name": "Laundry",
@@ -578,27 +594,11 @@
    "drawn": true
   },
   {
-   "id": "practice",
-   "kind": "template",
-   "name": "Practice",
-   "template": "practice",
-   "pands": 90,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012168476",
-    "lng": 4.891391,
-    "lat": 52.366722
-   },
-   "word": "HUISARTSEN",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-practice.webp",
-   "drawn": true
-  },
-  {
    "id": "tailor",
    "kind": "template",
    "name": "Tailor",
    "template": "tailor",
-   "pands": 89,
+   "pands": 90,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179024",
     "lng": 4.896846,
@@ -614,7 +614,7 @@
    "kind": "template",
    "name": "Fam services",
    "template": "famServices",
-   "pands": 87,
+   "pands": 89,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179122",
     "lng": 4.893656,
@@ -674,6 +674,22 @@
    "drawn": true
   },
   {
+   "id": "takeaway",
+   "kind": "template",
+   "name": "Takeaway",
+   "template": "takeaway",
+   "pands": 81,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175270",
+    "lng": 4.892717,
+    "lat": 52.369536
+   },
+   "word": "HET FRIETHUYS",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-takeaway.webp",
+   "drawn": true
+  },
+  {
    "id": "apotheek",
    "kind": "template",
    "name": "Apotheek",
@@ -690,27 +706,11 @@
    "drawn": true
   },
   {
-   "id": "takeaway",
-   "kind": "template",
-   "name": "Takeaway",
-   "template": "takeaway",
-   "pands": 80,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175270",
-    "lng": 4.892717,
-    "lat": 52.369536
-   },
-   "word": "HET FRIETHUYS",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-takeaway.webp",
-   "drawn": true
-  },
-  {
    "id": "books",
    "kind": "template",
    "name": "Books",
    "template": "books",
-   "pands": 78,
+   "pands": 79,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177878",
     "lng": 4.897468,
@@ -1057,22 +1057,6 @@
    "drawn": true
   },
   {
-   "id": "estateAgent",
-   "kind": "template",
-   "name": "Estate agent",
-   "template": "estateAgent",
-   "pands": 47,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012571560",
-    "lng": 4.896067,
-    "lat": 52.370401
-   },
-   "word": "MAKELAARDIJ",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-estateAgent.webp",
-   "drawn": true
-  },
-  {
    "id": "daycare",
    "kind": "template",
    "name": "Daycare",
@@ -1086,6 +1070,22 @@
    "word": "KINDEROPVANG",
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-daycare.webp",
+   "drawn": true
+  },
+  {
+   "id": "estateAgent",
+   "kind": "template",
+   "name": "Estate agent",
+   "template": "estateAgent",
+   "pands": 46,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012571560",
+    "lng": 4.896067,
+    "lat": 52.370401
+   },
+   "word": "MAKELAARDIJ",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-estateAgent.webp",
    "drawn": true
   },
   {
@@ -1137,6 +1137,22 @@
    "drawn": true
   },
   {
+   "id": "cocktailBar",
+   "kind": "template",
+   "name": "Cocktail bar",
+   "template": "cocktailBar",
+   "pands": 41,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012180197",
+    "lng": 4.895105,
+    "lat": 52.369215
+   },
+   "word": "VESPER",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cocktailBar.webp",
+   "drawn": true
+  },
+  {
    "id": "kruidvat",
    "kind": "chain",
    "name": "Kruidvat",
@@ -1150,22 +1166,6 @@
    "brandAccepted": false,
    "logoSource": "https://commons.wikimedia.org/wiki/File:Kruidvat_logo.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-kruidvat.webp",
-   "drawn": true
-  },
-  {
-   "id": "cocktailBar",
-   "kind": "template",
-   "name": "Cocktail bar",
-   "template": "cocktailBar",
-   "pands": 40,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012180197",
-    "lng": 4.895105,
-    "lat": 52.369215
-   },
-   "word": "VESPER",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cocktailBar.webp",
    "drawn": true
   },
   {
@@ -1189,7 +1189,7 @@
    "kind": "template",
    "name": "Stationery",
    "template": "stationery",
-   "pands": 39,
+   "pands": 38,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168378",
     "lng": 4.89317,
@@ -1249,22 +1249,6 @@
    "drawn": true
   },
   {
-   "id": "boutique-menswear",
-   "kind": "template",
-   "name": "Boutique: men's clothes",
-   "template": "boutique",
-   "pands": 36,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012182332",
-    "lng": 4.899719,
-    "lat": 52.370803
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-boutique-menswear.webp",
-   "word": "THE ENGLISH HATTER",
-   "drawn": true
-  },
-  {
    "id": "fishmonger",
    "kind": "template",
    "name": "Fishmonger",
@@ -1281,6 +1265,38 @@
    "drawn": true
   },
   {
+   "id": "greengrocer",
+   "kind": "template",
+   "name": "Greengrocer",
+   "template": "greengrocer",
+   "pands": 36,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012171087",
+    "lng": 4.897892,
+    "lat": 52.363978
+   },
+   "word": "SENER",
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-greengrocer.webp",
+   "drawn": true
+  },
+  {
+   "id": "boutique-menswear",
+   "kind": "template",
+   "name": "Boutique: men's clothes",
+   "template": "boutique",
+   "pands": 35,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012182332",
+    "lng": 4.899719,
+    "lat": 52.370803
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-boutique-menswear.webp",
+   "word": "THE ENGLISH HATTER",
+   "drawn": true
+  },
+  {
    "id": "eatery-indian",
    "kind": "template",
    "name": "Eatery: indian",
@@ -1294,22 +1310,6 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-eatery-indian.webp",
    "word": "RESTAURANT SHIVA",
-   "drawn": true
-  },
-  {
-   "id": "greengrocer",
-   "kind": "template",
-   "name": "Greengrocer",
-   "template": "greengrocer",
-   "pands": 34,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012171087",
-    "lng": 4.897892,
-    "lat": 52.363978
-   },
-   "word": "SENER",
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-greengrocer.webp",
    "drawn": true
   },
   {
