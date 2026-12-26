@@ -10,7 +10,7 @@
   "eatery > bistro": 264,
   "takeaway > cafe": 64,
   "eatery > grill": 104,
-  "eatery > pizzeria": 237,
+  "eatery > pizzeria": 236,
   "recordShop > pianos": 6,
   "eatery > mezze": 151,
   "eatery > japanese": 82,
@@ -24,7 +24,7 @@
   "eatery > cafe": 138,
   "takeaway > doner": 24,
   "boutique > womenswear": 91,
-  "beautySalon > massage": 102,
+  "beautySalon > massage": 104,
   "deli > coffeeBar": 12,
   "takeaway > pizzeria": 33,
   "recordShop > guitars": 9,
@@ -83,8 +83,8 @@
   "deli > grocery": 1
  },
  "signs": {
-  "left blank: nothing known": 203,
-  "left blank: drawn next door": 18
+  "left blank: nothing known": 202,
+  "left blank: drawn next door": 16
  },
  "apart": [
   "0362100001080243 LOT: boutique, osm souvenir",
@@ -1047,6 +1047,7 @@
   "NL.IMBAG.Pand.0363100012155156 ELEVATE COFFEE LAB": "coffeeBar > roastery; foursquare \"Elevate\" Coffee Shop, Bar, Coffee Roaster 2026-11-07; osm amenity=cafe",
   "NL.IMBAG.Pand.0363100012155235 IN 'T VIERDE BAARSJE": "eatery > bistro; foursquare \"In 't Vierde Baarsje\" French Restaurant 2026-09-13; osm amenity=restaurant cuisine=french",
   "NL.IMBAG.Pand.0363100012155235 OBALADE SUYA": "eatery > mezze; not on foursquare; osm amenity=restaurant cuisine=african",
+  "NL.IMBAG.Pand.0363100012155331 HET MASSAGEHUYS": "beautySalon > massage; foursquare \"Het Massagehuys\" Massage Clinic 2026-08-24; not on osm",
   "NL.IMBAG.Pand.0363100012155438 MEMS BRUNCH": "eatery > cafe; not on foursquare; not on osm",
   "NL.IMBAG.Pand.0363100012155461 STUDIO CHICAS": "boutique > womenswear; not on foursquare; osm shop=clothes",
   "NL.IMBAG.Pand.0363100012155471 AZUMA": "eatery > japanese; foursquare \"Azuma Amsterdam\" Sushi Restaurant 2026-06-29; osm amenity=restaurant",
