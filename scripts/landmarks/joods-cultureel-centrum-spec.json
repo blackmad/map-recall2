@@ -13,7 +13,7 @@
     "monuments": "see monument-facts.json"
   },
   "materialOverrides": {
-    "greyBrick": "#a3a199",
+    "greyBrick": "#979ca4",
     "concrete": "#a5a49e",
     "frame": "#a9aaa6",
     "glass": "#3f4a4e",

@@ -20841,12 +20841,12 @@
   }
  },
  "joods-cultureel-centrum": {
-  "sourceHash": "e31e3ca1fbfbdbe9",
+  "sourceHash": "565bd96148a180a1",
   "buildVersion": 2,
-  "bytes": 47192,
+  "bytes": 47188,
   "triangles": 2388,
   "lod2": {
-   "sourceHash": "e31e3ca1fbfbdbe9",
+   "sourceHash": "565bd96148a180a1",
    "buildVersion": 6,
    "bytes": 10384,
    "triangles": 302,
@@ -20855,7 +20855,7 @@
  },
  "moadon-synagogue": {
   "lod2": {
-   "sourceHash": "62e71a5b328d233f",
+   "sourceHash": "d72082b850397a66",
    "buildVersion": 6,
    "bytes": 7468,
    "triangles": 219,

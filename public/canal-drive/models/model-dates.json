@@ -22941,6 +22941,16 @@
       "version": "366997e25ce198b8",
       "dateSource": "asset-update"
     },
+    "el-ouma-mosque.lod1": {
+      "updatedAt": "2026-12-26T06:19:30.949Z",
+      "version": "e54168e345b843cd",
+      "dateSource": "asset-update"
+    },
+    "el-ouma-mosque.lod2": {
+      "updatedAt": "2026-12-26T06:19:34.689Z",
+      "version": "127afe839eaf6caf",
+      "dateSource": "asset-update"
+    },
     "emilie-knappertstraat-49": {
       "updatedAt": "2026-12-26T05:14:42.609Z",
       "version": "f2ea93478b6f0462",
@@ -23016,6 +23026,16 @@
       "version": "90d2faaf787cb25d",
       "dateSource": "asset-update"
     },
+    "haci-bayram-mosque.lod1": {
+      "updatedAt": "2026-12-26T06:19:31.173Z",
+      "version": "a29a76489781fe99",
+      "dateSource": "asset-update"
+    },
+    "haci-bayram-mosque.lod2": {
+      "updatedAt": "2026-12-26T06:19:35.641Z",
+      "version": "aeb48672f1662ad0",
+      "dateSource": "asset-update"
+    },
     "heilige-familiekerk": {
       "updatedAt": "2026-12-25T23:13:35.652Z",
       "version": "9e2fbeb0fc4d4679",
@@ -23062,8 +23082,18 @@
       "dateSource": "asset-update"
     },
     "joods-cultureel-centrum": {
-      "updatedAt": "2026-12-26T06:14:00.305Z",
-      "version": "e31e3ca1fbfbdbe9",
+      "updatedAt": "2026-12-26T06:37:32.225Z",
+      "version": "565bd96148a180a1",
+      "dateSource": "asset-update"
+    },
+    "joods-cultureel-centrum.lod1": {
+      "updatedAt": "2026-12-26T06:19:31.069Z",
+      "version": "03fac90dce584de6",
+      "dateSource": "asset-update"
+    },
+    "joods-cultureel-centrum.lod2": {
+      "updatedAt": "2026-12-26T06:19:35.065Z",
+      "version": "e401c9eff9f2478c",
       "dateSource": "asset-update"
     },
     "kerk-jacques-perkstraat": {
@@ -23192,8 +23222,13 @@
       "dateSource": "asset-update"
     },
     "moadon-synagogue": {
-      "updatedAt": "2026-12-26T06:15:47.125Z",
-      "version": "62e71a5b328d233f",
+      "updatedAt": "2026-12-26T06:37:53.925Z",
+      "version": "d72082b850397a66",
+      "dateSource": "asset-update"
+    },
+    "moadon-synagogue.lod2": {
+      "updatedAt": "2026-12-26T06:19:35.233Z",
+      "version": "a912371d0b5898ae",
       "dateSource": "asset-update"
     },
     "montessori-lyceum-hobbemakade": {

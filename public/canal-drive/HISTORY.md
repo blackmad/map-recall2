@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## El Ouma, the Joods Cultureel Centrum, Moadon and Hacı Bayram get real models (2026-12-26)
+
+- **Models:** `el-ouma-mosque` (Slotervaart, pale mosque of 1992 with the red wing added later, 10,200 triangles), `joods-cultureel-centrum` (Buitenveldert, 1967, 4,100), `moadon-synagogue`
+  (Buitenveldert, 1992, 1,800) and `haci-bayram-mosque` (Osdorp, a building of 1931, 4,000). Forty-six of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs and domes on the national height scan.
+- **Wrong kit:** Looiersgracht 70 is a shop building of 1894 inside its block, not a church; it is in `kitTypeOverrides.ts` now, the thirteenth of the 392 that never was a church, cinema or hall.
+- **Lettering left out:** the Arabic texts of El Ouma stay plain panels, because the letter kit has Latin capitals only.
+- **Narrow windows:** in a window under 0.6 m wide a frame bar of 9 cm hides more than a third of the glass and the audit calls it buried; `moadon-synagogue-builder.ts` takes thinner bars for those.
+- **Roof edges over windows:** a boarded edge that windows cut into is a thin sheet with notches before one whole brick wall. Two walls meeting at the window's middle made the window count as standing outside its wall.
+
 ## The church of Ruigoord, the Weerenkapel, Emilie Knappertstraat 49 and the Sint-Lucaskerk get real models (2026-12-26)
 
 - **Models:** `ruigoord-church` (Sint-Gertrudiskerk, 1894, 10,900 triangles), `weerenkapel` (Het Breed, Noord, 1969, 1,900), `emilie-knappertstraat-49` (Slotervaart, 1968, 2,200) and `lucaskerk-osdorp`
