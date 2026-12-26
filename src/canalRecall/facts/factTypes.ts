@@ -32,6 +32,13 @@ export const FACT_KINDS: readonly FactKind[] = [
   'naming', 'history', 'people', 'design', 'culture', 'surprise',
 ];
 
+/**
+ * How much a sentence is worth telling, as its editor judged it (`factEdits.ts`):
+ * 3 you would retell it, 2 it tells a rider something real, 1 a plain record
+ * ("designed by X in 1931") for a reader who asked for more. Absent counts as 2.
+ */
+export type FactInterest = 1 | 2 | 3;
+
 /** Human-readable label for the card's kind chip. */
 export const FACT_KIND_LABELS: Readonly<Record<FactKind, string>> = {
   naming: 'Name',
@@ -88,6 +95,7 @@ export interface Fact {
   /** The independent pass that checked it; only `grounded` may be shown. */
   textNlVerification?: 'grounded';
   kind: FactKind;
+  interest?: FactInterest;
   /** Article heading the source passage came from; `''` for the lede. */
   section: string;
   /** Exact Wikipedia passage that supports the locally written fact. */
@@ -123,7 +131,9 @@ export interface FeatureFacts {
    * Shown ahead of a rotated trivia sentence so a people or history punchline
    * is not orphaned — e.g. who Nicolaas Beems was, then a second detail from
    * the article. Optional on older catalogs; the runtime falls back to the
-   * feature's published encyclopedia lede when this is absent.
+   * feature's published encyclopedia lede when this is absent. '' is an
+   * editor's answer: the heading already says it (a -gracht is a canal), so the
+   * card goes straight to the fact.
    */
   opening?: string;
   /** The Dutch article's first lede sentence, when there is a Dutch fact. */

@@ -147,6 +147,34 @@ Names remain native map identities. When Wikipedia explicitly explains a
 name, the writer may add its English meaning only as a gloss alongside the
 native form—`Magere Brug (“Skinny Bridge”)`—never as a replacement heading.
 
+### The editor's pass (`facts:edit`)
+
+The writer is a small model and its verifier let one fact in eight through that
+said something its own quote did not (2026-12-26, all 2,351 Amsterdam facts read
+against their quotes: 296). So a stronger model reads every sentence beside its
+source, and the answer is kept in `scripts/data/fact-edits-amsterdam.json`,
+keyed by feature and sentence:
+
+- `text`: the sentence as it should read (at most 175 characters, own words, nothing the quote does not say);
+- `interest`: 3 worth repeating to someone, 2 good, 1 a plain record. The game tells 3 before 2 before 1, and opens a card by itself only for 2 and 3. A fact without a grade counts as 2;
+- `drop`: why the sentence does not ship.
+
+`openings` holds one short line per place saying what it is, for a card that
+already carries the name; `''` means none is needed, and stops the fall-back to
+the encyclopedia's first sentence. Run `npm run facts:edit` after
+`facts:publish`: a sentence nobody has read is left out and listed. It also
+takes away articles about a namesake (`scripts/data/wrong-articles-amsterdam.json`).
+`npm run test:facts-edit` fails when the published files differ from what the
+edits make of them. The other three cities have not had this pass.
+
+**Street names.** `street-name-origins.json` has `line` and `lineNl` (one
+sentence, at most 90 characters, for under the street sign) and `interest`,
+from `scripts/data/street-name-lines-amsterdam.json` by
+`npm run add:street-name-lines`, which runs after `publish:street-name-origins`
+and `add:dutch-street-origins`. The same file replaces 655 English texts that
+belonged to another name: the translations are cached by their Dutch text, so
+every street the register calls just "De heester." shared one shrub.
+
 ### Longer-term catalog
 
 1. **Seed:** load the city boundary plus OSM landmarks, monuments, bridges, squares, museums, historic objects, and buildings with knowledge identifiers.

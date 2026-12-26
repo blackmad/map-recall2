@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Every trivia fact read against its source, and the best one told first (2026-12-26)
+
+- David: keep building the trivia, "and also refining the facts in it, how we summarize and pick".
+- **All 2,351 Amsterdam facts were read beside their source quotes.** 296, one in eight, said something the source did not: "2 hoog" (second floor) had become a two-metre window, the
+  Kostverlorenvaart a "Lost Fleet", clockworks hourglasses. 382 facts went, nearly all others were rewritten; 1,969 are left at 904 places. A second model read the rewrites and flagged 11, 9 of them rightly.
+- **Picking:** each fact has a grade (`interest` 1 to 3) and the best unseen one comes first; before, the kind of fact decided. The map quiz tells a plain record only where there is nothing better.
+- **What a place is:** the card's first line was the encyclopedia's first sentence, often with pronunciation signs or cut off with "…". It is now one short line, or none where the name says it all.
+- **Wrong place:** 17 names carried the article of a namesake (the Grote Haven told of Valletta's harbour); removed from streets, water and street knowledge.
+- **Street names:** 5,427 names have one sentence in English and Dutch saying why. 655 of them had another street's English: translations were cached by the Dutch text, so the Egelantiersgracht was named after the barberry.
+- The verdicts are data (`scripts/data/fact-edits-amsterdam.json`, `street-name-lines-amsterdam.json`), applied by `facts:edit` and `add:street-name-lines`; `test:facts-edit` is in the gate. See `FACT_PIPELINE.md`.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

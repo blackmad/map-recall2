@@ -40,7 +40,8 @@ export function buildFactIndex(file: FactsFile | null | undefined): FactIndex {
     if (feature?.id && feature.facts?.length) {
       index.set(feature.id, {
         facts: feature.facts,
-        opening: feature.opening?.trim() || undefined,
+        // '' stays '': the editor's "no framing line", not a missing one.
+        opening: feature.opening?.trim(),
         openingNl: feature.openingNl?.trim() || undefined,
       });
     }
@@ -187,7 +188,7 @@ export function factCardText(
   const factBody = dutchFact ? choice.fact.textNl! : choice.fact.text;
   const composed = composeFactWithOpening(
     factBody,
-    dutchFact ? entry.openingNl : (entry.opening || fallbackOpening),
+    dutchFact ? entry.openingNl : (entry.opening ?? fallbackOpening),
   );
   const others = expandedFacts(entry.facts, choice.fact.text);
   const all = composed.opening

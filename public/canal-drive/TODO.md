@@ -522,6 +522,12 @@ Free for Antigravity:
 - Refresh `data/shops/listings.json.gz` (`shops:listings`) with the monthly `retail:refresh`: hours and websites age.
 - Building stories on the card are English in the Dutch game (`buildingFacts.ts` has no Dutch).
 
+## Trivia facts (P2, 2026-12-26; HISTORY "Every trivia fact read against its source")
+
+- Grow: about 1,100 streets have an encyclopedia article but no fact. New facts go through `facts:edit` with a grade and a source quote.
+- Check against the live article whether these carry another place's text: Brug 388, Brug 361, HvA, Ringweg-West, Molenaarsweg, Nieuwe Houthaven, IJhaven, the BPC monument.
+- Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
+
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
