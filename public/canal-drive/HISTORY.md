@@ -38,12 +38,15 @@
   (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
   143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). On the mouth's own line as well, for the triangles are cut there afterwards
   (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
+- The Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985): it sank 3 to 4 m to the street over some 50 m. Its two decks had been left out by name
+  for want of room for their embankment. The planner (`stage-embankments.ts`) took the street's pavement right in front of the abutment for a path beside the
+  embankment; it lies before the strip, which starts behind it already. Two decks, four embankments, four declared ends and three street levels. Not counted yet; the other embankments were not planned again.
 - A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed bare
   land (52.390617, 4.915599). So is what the way runs on to at the ramp's top without a step, and what touches that at the same height, over a cell's edge as
   well: a car park (52.390773, 4.915094; 52.391206, 4.913832) and a square (52.348892, 4.8316). 45 polygons, 5,580 m2, in seven cells. First count: mismatch
   -2,079 m2, but steep +127, a hole and a raised edge. Two causes, both mended since: ground no road climbs (over 20 % in 3 m) is the bank at a bridge's end, though
   OSM has no bridge there (52.388784, 4.836892; the Karspeldreef at 52.3117, 4.9663), and a ramp lay tilted on its bank: it is level from side to side now, with
-  a wall under its open edge (`climbingWalls`): 135 to 43 m2 steep at 52.390553, 4.915709. Not counted yet. Another 60,000 m2 of raised road with a way that is no
+  a wall under its open edge (`climbingWalls`): 135 to 43 m2 steep at 52.390553, 4.915709. Second count: 28 squares over, from 34; the hole and the raised edge are gone, steep -100 m2. Another 60,000 m2 of raised road with a way that is no
   bridge shows bare land, much of it truly raised (the squares round the stadium, 52.317186, 4.957141).
 - A ramp up a bank is no tunnel ramp (`onBank`): a car-park ramp had an 11 m wide floor hanging up to 4 m over the slope beside it (52.390585, 4.91563). The only
   one of 181. Asked after neighbouring trenches are merged; before that 15 more looked the same. Not counted yet.
