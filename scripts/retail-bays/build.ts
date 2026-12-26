@@ -7,13 +7,15 @@
 // Sources (RetailBaySidecar, schema retail-bays-sidecar-v1):
 //   scripts/landmarks/<model>-retail-bays.json          hand-built blocks (hand-block-kit retailBay())
 //   scripts/block-face/faces/<face>/retail-bays.json     block-face chunks (buildingRecipe retailSlot)
+//   scripts/retail-bays/side-bays.json                   the side streets of corner shops in any of these (side-bays.ts)
 //   scripts/building-recipes/houses/<id>/retail-bays.json per-house recipe models (building-recipes/install.ts)
 // A model not on scripts/retail-bays/allow.json is refused, with its reason; so is any protected building.
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
-import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
+import { sideBayOf, type SideBay } from '../../src/canalRecall/retailBays/sideBays.ts';
+import { M_PER_DEG_LAT, mPerDegLng, placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
 import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
@@ -58,9 +60,9 @@ export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: 
   return best === undefined ? undefined : Math.round(best * 100) / 100;
 }
 
-export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
+export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), recipeAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(), sideBays: readonly SideBay[] = []) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
-  const refused: Record<string, string> = {}, problems: string[] = [];
+  const refused: Record<string, string> = {}, problems: string[] = [], placing = new Map<string, readonly [readonly [number, number], readonly [number, number]]>();
   for (const sc of sidecars) {
     const open = sc.bays.some(b => (b.mode ?? 'open') === 'open');
     const v = modelVerdict(sc.model, allow, catalogue.get(sc.model) ?? { id: sc.model }, open);
@@ -71,6 +73,7 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt ?? recipeAnchors.get(sc.model);
     if (!writtenAt) { problems.push(`${sc.model}: no anchor, so its bays cannot be placed on its openings`); continue; }
     const placedAt = chunkAt ? tileDatumAnchor(chunkAt) : writtenAt;
+    placing.set(sc.model, [writtenAt, placedAt]);
     for (const b0 of sc.bays) {
       const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
@@ -82,6 +85,14 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
       (out.bays[bay.pandId] ??= []).push(bay);
       out.models[sc.model] = v.mode;
     }
+  }
+  for (const s of sideBays) {
+    const fronts = (out.bays[s.pandId] ?? []).filter(b => b.mode === 'open' && !b.side), kx = mPerDegLng(s.a[1]);
+    if (!fronts.length) continue;
+    const gap = (b: RetailBay) => Math.min(...[b.a, b.b].flatMap(p => [s.a, s.b].map(q => Math.hypot((p[0] - q[0]) * kx, (p[1] - q[1]) * M_PER_DEG_LAT))));
+    const front = fronts.reduce((x, b) => (gap(b) < gap(x) ? b : x)), [written, placed] = placing.get(front.model)!;
+    const bay = sideBayOf({ ...s, a: placedPoint(s.a, written, placed), b: placedPoint(s.b, written, placed) }, front, kx, M_PER_DEG_LAT), p = bayProblems(bay);
+    if (p.length) problems.push(...p); else out.bays[s.pandId].push(bay);
   }
   return { extract: out, refused, problems };
 }
@@ -113,7 +124,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const chunkAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/chunks.json').chunks as Array<{ id: string; instance: { anchor: [number, number] } }>).map(c => [c.id, c.instance.anchor] as const));
-  const { extract, refused, problems } = buildRetailBays(sidecars.filter(sc => !notDrawn.has(sc.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, recipeAnchors);
+  const { extract, refused, problems } = buildRetailBays(sidecars.filter(sc => !notDrawn.has(sc.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, recipeAnchors, read('scripts/retail-bays/side-bays.json') as SideBay[]);
   for (const id of notDrawn) if (sidecars.some(sc => sc.model === id)) refused[id] = 'not drawn in the game (a landmark shadows it, a hold keeps it out, or a block-face chunk took its pand)';
   console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.

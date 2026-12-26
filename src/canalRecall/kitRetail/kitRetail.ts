@@ -244,7 +244,8 @@ export interface PandGroundUse {
   osm?: {lngLat?: P2; tags?: Record<string, string>}[];
 }
 
-export type SideEvidence = 'osm-shop-on-side' | 'bag-shop-on-side-street' | 'bag-shop-corner';
+/** `live-shop-corner`: only the live retail bays ask for it (slot sides), and only a street photo turns it into a front. */
+export type SideEvidence = 'osm-shop-on-side' | 'bag-shop-on-side-street' | 'bag-shop-corner' | 'live-shop-corner';
 const SHOP_USES = ['winkelfunctie', 'bijeenkomstfunctie'];
 const isShopTag = (t: Record<string, string> | undefined) => !!t && !!(t.shop || ['restaurant', 'cafe', 'bar', 'pub', 'fast_food', 'ice_cream', 'pharmacy', 'bank'].includes(t.amenity ?? '') || t.craft || t.office === 'estate_agent');
 

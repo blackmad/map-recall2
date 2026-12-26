@@ -3,6 +3,7 @@
 // with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
+import { NO_ROW_FIXES } from './shopNoteFixesNoRow.js';
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
 
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
@@ -545,5 +546,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'rusland-20261225', place: 'Rusland 16 (Coffeeshop Rusland)', pand: P('012177863'), why: 'its own address; the front was lettered with a company name (HIT B V)',
     row: { template: 'coffeeshop', word: 'RUSLAND' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
+  { note: 'picture-20261226', place: 'Haarlemmerdijk 31', pand: P('012167794'), why: 'Street photo July 2025: "Pure Ink, Tattoo & Art" on the board and the glass; Six and Sons is gone from OpenStreetMap, whose street was gone over in October 2026',
+    row: { template: 'tattoo', word: 'PURE INK' } },
+  ...NO_ROW_FIXES,
   ...SOUVENIR_FIXES,
 ];

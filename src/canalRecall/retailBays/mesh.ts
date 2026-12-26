@@ -81,12 +81,13 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
   // An empty shop has no word either, but it is never the row's business (Bos en Lommerweg 357: a second bakery).
   const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word && u.template !== 'vacant'));
-  const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
+  const fronts = open.filter(b => !b.side), signBay = front && open.length > 1 && fronts.length ? fronts.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: fronts[0], d: Infinity }).b : undefined;
   const tenants = bayTenantsOn() && !!front?.units?.length;
   const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];
   bays.forEach((bay, k) => {
     if (bay.mode !== 'open') return;
     const L = bayLengthM(bay);
+    if (bay.side) { plan.push({ bay, k, pieces: [{ key: 'side', s0: 0, s1: L }] }); return; }
     const units = (front?.units ?? []).flatMap((u, i) => { const c = clipUnitToBay(bay, u.s, undefined, bay.setbackM ? 4 + bay.setbackM : undefined); return c ? [{ u, i, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
     if (!tenants) {
       plan.push({ bay, k, pieces: front && units.length > (bay.setbackM && (front.units?.length ?? 0) > 1 ? 0 : 1) ? units.map(({ u, s0, s1 }) => ({ key: 'legacy', u, s0, s1 })) : [{ key: front ? 'own' : 'vacant', s0: 0, s1: L }] });
@@ -116,11 +117,20 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     if (best) { e.pieces = [{ key: best.key, u: best.u, s0: 0, s1: bayLengthM(e.bay) }]; changed = true; }
     }
   }
+  // A corner shop's side street is the business at the nearest end of the front bays, whoever a unit's line lies nearest.
+  for (const e of plan) if (e.bay.side) {
+    let best: { p: (typeof e.pieces)[number]; d: number } | undefined;
+    for (const o of plan) if (!o.bay.side) for (const [q, p] of [[o.bay.a, o.pieces[0]], [o.bay.b, o.pieces[o.pieces.length - 1]]] as const) for (const m of [e.bay.a, e.bay.b]) {
+      const d = Math.hypot((q[0] - m[0]) * mPerDegLng(m[1]), (q[1] - m[1]) * M_PER_DEG_LAT);
+      if (!best || d < best.d) best = { p, d };
+    }
+    e.pieces = [{ ...(best?.p ?? { key: 'vacant' }), s0: 0, s1: bayLengthM(e.bay) }];
+  }
   // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit;
   // one that may have a door goes first) carries the word, logo and door; its other pieces are its windows.
   const signOf = new Map<string, { k: number; j: number; d: number }>();
   for (const { bay, k, pieces } of plan) pieces.forEach((p, j) => {
-    if (p.key === 'vacant' || p.key === 'legacy') return;
+    if (p.key === 'vacant' || p.key === 'legacy' || bay.side) return;
     const m = pointOnBay(bay, (p.s0 + p.s1) / 2);
     const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0) + (bay.door === false ? 1000 : 0);
     const best = signOf.get(p.key);
