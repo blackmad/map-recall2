@@ -754,9 +754,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 - **Homepage:** put four silent loops (`npm run film -- shops boat rijksmuseum question --seconds 6.7`, then `npm run teaser:loops`) on the media server
   and name them in `LOOPS` in `landing.html`; retake "My progress" (`knowledge.webp`).
-- **Teasers:** both kinds were cut wide and upright on 2026-12-23 (`/mnt/project-files/homepage/final/`), before the new water, trees and street signs.
-  Film all shots again (about 5 h in the cloud: 4-6 min loading a shot, 5 s a frame, two at a time) after PRs 886, 897 and 903 (climbers, window boxes, leaf edges) and
-  879 land. 879 makes teach-first the normal ride, so `question` and `again` must be written anew: the sign first, then the steer into the street.
+- **Teasers and the What's New trailer** (2026-12-26, first cuts in `/mnt/project-files/homepage/final-1227/` and `whats-new-trailer/`): wait for David's remarks, then a place on the site.
+  The trailer can take in the bridges (PR 925) and the new planting beds. Upright versions of the trailer are not filmed.
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 
