@@ -74,7 +74,7 @@ export function buildSintJosephkerk(_w: number, _d: number, tools: BuildingTools
     for (const u of north ? [21.6, 15.4, 7.1, -4.8, -16.8] : [7.6, -4.8, -17.5]) { f.box(t(u) - 0.07, t(u) + 0.07, 0.4, LOW - 0.35, 0.05, 0.17, C.steel); f.box(t(u) - 0.13, t(u) + 0.13, LOW - 0.4, LOW - 0.12, 0.03, 0.2, C.steel); }
     flat(north ? [[NW, H], [NE, H], [NE, A], [NW, A]] : [[NW, -H], [NE, -H], [NE, -24.05], [10.1, -24.05], [10.1, -A], [-20.7, -A], [-20.7, -H]], LOW);
   }
-  low(wall([NE, H], [NE, A]), []);
+  low(wall([NE, H], [NE, A]), []); for (const [p, q] of [[-H, -6.4], [6.4, H]]) wall([NE, p], [NE, q]).wall(rect(0, q - p, 0, LOW), [], C.panel);
 
   // ==== South wing with the hall
   {

@@ -1,5 +1,5 @@
 {
-  "toolchain": "9e50de268e30e7396ba01adb2baa494c5fe5b254f83a66a5c0c2dda8771dc324",
+  "toolchain": "6367703fdc0ba4ec3ab07c66b000e54ae35b907761a43e24df673099f9eb498c",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -55,6 +55,7 @@
     "amsterdams-lyceum": "0d4bdb7a24aaeff932dc9e41b5079608acce25b4d6b33b7bf4519e85fc7abb55",
     "andaz-prinsengracht": "d9b14af4d2fff68623021b079307ae42a4dbb4a51fb2d6ed84829f347389658f",
     "andreas-ensemble": "42d51c4357082a73364c19415115b808593880caad8725977507adc465202fac",
+    "andrieskerk": "94d955d4ee1e23c60a37a4e69d9062bfd3e7ab4435fb9ff63312601968e5fe46",
     "anne-frank-house": "013b86e566ba39bf747e85efb36e6f3b3c00b2c9de7971a7c688d52e7779c49c",
     "anne-frank-merwedeplein": "fd7bafe04c7979cd2a15aa26507603d1f63cd3235c2c22b2d9aabaf19a144ac5",
     "antoni-van-leeuwenhoek": "06c3f3eec889e53fb568626dc4824bba0126c4640e2310c5479b09f9995a9056",
@@ -1272,7 +1273,7 @@
     "sint-agneskerk": "4eaff19d18d8fe4692dba401176c924de33fcaf3cc4333cd9bc854515818dcf0",
     "sint-jacob-plantage": "e6da99d551011266f4dcb2a98a16235f555605829a876ffa71f69a7ba6095bc4",
     "sint-jorishof": "d45346169dc6e395670fae4fc658039a95313e65ce18e198acf3485f0c04ddde",
-    "sint-josephkerk": "07ad4c6103033e5e41a2aae086e120385e599dabb3836254db214867fd6c74a9",
+    "sint-josephkerk": "f23c0a9b2a84ba4c49d312f86029fe65a21cf0dc14c6a77f206b5e8bd8aaa36e",
     "sint-nicolaas": "3f5ccc56541ba467d441bb9227aa96e4589ef00794ca1647ef906baefd83d849",
     "sint-nicolaaslyceum": "95cbbac150de145f9c6eaa3c16ee95de4a574081c02836a76bf73f0339d73e5c",
     "sint-olofskapel": "f70a6676b900cda47decd0bee2c472561a0afe3887937108f063444772c3d4e2",
