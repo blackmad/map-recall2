@@ -252,7 +252,7 @@ export class SharedFrame {
     this.camera.matrixWorldAutoUpdate = false;
     this.rig = createLightRig(THREE, { ...options.light, ...TIME?.rig, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
-    if (TIME) this.lightStreets(new StreetLights(THREE, TIME));
+    if (TIME?.street.head) this.lightStreets(new StreetLights(THREE, TIME));
     // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {

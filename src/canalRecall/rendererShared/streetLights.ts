@@ -35,7 +35,10 @@ const HEAD_VERTEX = /* glsl */`
 uniform float pixels;
 varying float vNear;
 void main() {
-  vec4 at = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  // Half a metre before its lamp, or the lamp's own glass hides it.
+  vec4 eye = modelViewMatrix * vec4(position, 1.0);
+  eye.xyz *= max(0.2, 1.0 - 0.5 / length(eye.xyz));
+  vec4 at = projectionMatrix * eye;
   gl_Position = at;
   gl_PointSize = clamp(pixels * 0.95 / at.w, 3.0, pixels * 0.075);
   vNear = 1.0 - smoothstep(${(REACH_M * 0.6).toFixed(1)}, ${REACH_M.toFixed(1)}, at.w);
@@ -73,6 +76,7 @@ export class StreetLights {
   private lamps: LampAt[] = [];
   private shown: LampAt[] = [];
   private at: [number, number] | null = null;
+  private picks: LampPick[] = []; private pickedAt: [number, number] = [Infinity, Infinity];
   private heads: any = null; private pools: any = null;
   private readonly headMaterial: any; private readonly poolMaterial: any;
 
@@ -83,7 +87,7 @@ export class StreetLights {
     this.headMaterial = new THREE.ShaderMaterial({ vertexShader: HEAD_VERTEX, fragmentShader: HEAD_FRAGMENT, uniforms: { colour: { value: colour }, strength: { value: s.head }, pixels: { value: 900 } }, ...add });
     this.poolMaterial = new THREE.ShaderMaterial({ vertexShader: POOL_VERTEX, fragmentShader: POOL_FRAGMENT, uniforms: { colour: { value: colour } }, ...add, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 });
     if (s.light > 0) for (let i = 0; i < LIT; i++) {
-      const light = new THREE.PointLight(s.colour, 0, LIGHT_REACH_M, 1.6);
+      const light = new THREE.PointLight(s.colour, 0, LIGHT_REACH_M, 1);
       light.name = `street-light-${i}`; light.castShadow = false; this.lights.push(light);
     }
   }
@@ -95,14 +99,16 @@ export class StreetLights {
     this.headMaterial.uniforms.pixels.value = pixels;
     const moved = !this.at || Math.hypot(this.at[0] - x, this.at[1] - y) > REBUILD_M;
     if (moved) this.rebuild(x, y);
-    const picks = this.lights.length ? nearestLamps(this.shown, x, y) : [], k = this.look.street;
+    const k = this.look.street, again = moved || Math.hypot(this.pickedAt[0] - x, this.pickedAt[1] - y) > 0.1;
+    if (again) { this.picks = this.lights.length ? nearestLamps(this.shown, x, y) : []; this.pickedAt = [x, y]; }
+    const picks = this.picks;
     this.stats.lit = picks.length;
     this.lights.forEach((light, i) => {
       const p = picks[i]; light.intensity = p ? k.light * p.weight : 0;
       if (p) { const w = toWorld(this.shown[p.index]); light.position.set(w[0], w[1], w[2] - 0.35); }
       light.updateMatrixWorld?.();
     });
-    if (this.pools) {
+    if (this.pools && again) {
       const a = this.pools.geometry.getAttribute('strength'); a.array.fill(k.pool);
       for (const p of picks) a.array[p.index] = k.pool * (1 - p.weight);
       a.needsUpdate = true;

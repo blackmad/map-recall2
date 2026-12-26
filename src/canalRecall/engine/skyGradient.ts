@@ -71,7 +71,7 @@ export function createSkyGradient(THREE: any, zenithHex: string = SKY.zenith, ho
       uInvProj: { value: invProj },
       uZenith: { value: new THREE.Color(zenithHex) },
       uHorizon: { value: new THREE.Color(horizonHex) },
-      ...(time ? { uSun: { value: new THREE.Vector3(...sunDirection(time.rig.sunAzimuthDeg, time.rig.sunElevationDeg)) }, uGlow: { value: new THREE.Color(time.glow.colour) }, uGround: { value: new THREE.Color(time.mirrored.street) } } : {}),
+      ...(time ? { uSun: { value: new THREE.Vector3(...sunDirection(time.rig.sunAzimuthDeg, time.rig.sunElevationDeg)) }, uGlow: { value: new THREE.Color(time.glow.colour) }, uGround: { value: new THREE.Color(time.sky.under) } } : {}),
     },
     depthTest: true,
     depthWrite: false,
