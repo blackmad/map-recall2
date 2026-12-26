@@ -8421,16 +8421,16 @@
   }
  },
  "volewijkshof": {
-  "sourceHash": "2d88a6fc134db7ae",
+  "sourceHash": "3277bb9a4de596a2",
   "buildVersion": 3,
-  "bytes": 167852,
-  "triangles": 10717,
+  "bytes": 169884,
+  "triangles": 10926,
   "far": true,
   "lod2": {
-   "sourceHash": "2d88a6fc134db7ae",
+   "sourceHash": "3277bb9a4de596a2",
    "buildVersion": 6,
-   "bytes": 17556,
-   "triangles": 648,
+   "bytes": 17996,
+   "triangles": 643,
    "cap": 650
   }
  },

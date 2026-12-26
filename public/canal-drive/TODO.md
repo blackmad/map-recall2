@@ -366,10 +366,9 @@ Free for Antigravity:
 - **Leftover outlines:** 25 OSM building outlines still lie inside 11 models without being suppressed (booking-hq 11, room-mate-aitana 5, and one or
   two each in noorderkerk, volkshotel, nieuw-engeland, conservatorium, mauritskade-61, pentagon, jan-swammerdam-complex, villa-heineken). Counted from
   the outlines only; look at each in the game first.
-- **327 open pieces of outline on 105 hand-made models** (`npm run check:missing-fronts`, `missing-fronts.known.json`). On the rows they are yards, gates and low backs over the water (largest: Marnixstraat 307-317, about 50 m on the
+- **324 open pieces of outline on 105 hand-made models** (`npm run check:missing-fronts`, `missing-fronts.known.json`). On the rows they are yards, gates and low backs over the water (largest: Marnixstraat 307-317, about 50 m on the
   Lijnbaansgracht; Weteringschans 91-181). The 29 most seen on other buildings are read too: squares, gardens,
-  underground garages and canopies, but for one real hole, **Volewijkshof** (302 m): the shop floor on the Mosveld with the car park on top was never built, and the whole model stands on the dike's level, 3.9 m over the
-  Mosveld (`check:hovering-models` has it at 3.3 m). Lower the model first, then build that floor's three outer walls. Vriesseveem 9 also lacks its glass bridge and gate on the Piet Heinkade.
+  underground garages and canopies. Vriesseveem 9 lacks its glass bridge and gate on the Piet Heinkade.
 - **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses"):** Javastraat, Eerste Constantijn
   Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg. Each new street needs David's yes for live shops. Left out so far: Weteringschans 24,
   140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,

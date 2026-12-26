@@ -1,4 +1,6 @@
 {"walls": [
+  {"id": "volewijkshof", "at": [4.913748, 52.391355], "bearing": 33.3, "width": 89.3, "bottom": 0, "height": 5, "what": "the plain brick wall round the car park; all but its top metre and a half is behind the dike", "photo": "recording_2025-06-30_11-38-09_01808", "date": "2025-06-30"},
+  {"id": "volewijkshof", "at": [4.914985, 52.390878], "bearing": 33.3, "width": 73.3, "bottom": 0, "height": 5, "what": "the plain brick wall round the car park, east of the way in", "photo": "recording_2025-06-30_11-38-09_01808", "date": "2025-06-30"},
   {"id": "monk-amsterdam", "at": [4.929263, 52.383889], "bearing": 332.4, "width": 99.5, "bottom": 7.8, "height": 7, "what": "plain dark red ribbed north side of the high hall above the low roofs; its east part is on recording_2025-09-04_07-46-10_00844", "photo": "recording_2025-09-04_07-46-10_00703", "date": "2025-09-04"},
   {"id": "monk-amsterdam", "at": [4.929509, 52.383782], "bearing": 152.4, "width": 80.5, "bottom": 9, "height": 5.8, "what": "dark red ribbed side of the high hall above the low roofs", "photo": "TMX7316010203-001587_pano_0000_002175", "date": "2020-01-23"},
   {"id": "monk-amsterdam", "at": [4.928929, 52.383594], "bearing": 152.4, "width": 7.5, "bottom": 9, "height": 5.8, "what": "the west end of the same red side", "photo": "TMX7316010203-001587_pano_0000_002175", "date": "2020-01-23"},

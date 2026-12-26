@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Volewijkshof stands on the Mosveld, with its shop floor and car park (2026-12-26)
+
+- **Why:** `check:missing-fronts` read 302 m of missing wall. The model's anchor lies on the car park on the roof, so all of it stood 3.8 m over the market; the shop floor under the cars was never built, because 3DBAG leaves it out.
+- `volewijkshof` has a set height in `stage-model-bases.ts`. New in its builder: the glass front on the square, the exit ramp's outer wall on the Wingerdweg (3.7 m outside the registered line) and the wall round the cars. The deck itself is
+  the game's ground: the height survey keeps it.
+- **Ground:** the survey has the market and the deck and nothing between, so the hole fill laid a slope through the shops. Three rings in `staleRelief.ts` set it to the market's level. A ring can be `covered` now: it also sets the ground
+  under a building, which `levelNAP` alone skips. Tile 122_489 is spliced, 1,309 of 250,000 samples changed.
+- Left of the 302 m: 208 m, all lines with no wall in reality (the edge of the deck inside the car park, and the underpass below the Johan van Hasseltweg).
+
 ## No street front goes missing from a hand-made model unseen (2026-12-25)
 
 - **Why:** eight fronts were missing from the Overtoom's rows. A registered building can have two street fronts, or run on round a corner; a model takes the whole building off the map, so a front left out is a hole. `check:hidden-houses`
