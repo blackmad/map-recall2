@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room shuffler</title>
+<meta name="claude:search" content="A preview tool for generated interiors seen through a street window. Shuffle to get a new home or shop room, drag the picture to walk past it, lock the parts you like, and save a verdict with a note. A brick wall with a big window fills the top; controls sit below. Also: interior generator, room randomiser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1715);--ink:light-dark(#1f1a18,#f5efec);--soft:light-dark(#6a5f5a,#b9aca6);--line:light-dark(#d9d0cb,#453a35);--red:#a5351f;--blue:light-dark(#1d4f86,#8fc0f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:20px;font-weight:800;line-height:1.1;margin:0}
+h2{font-size:20px;line-height:1.2;margin:0 0 8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+.wrap{max-width:1240px;margin:auto}
+#view{position:relative;background:#5a3026;height:min(50vh,560px);height:min(50svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab}
+#view canvas,#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+#hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
+#busy{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#0007}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:4px 10px;font-weight:600}
+.tabs [aria-pressed=true]{border-color:var(--red)}
+main{display:grid;gap:28px 40px;padding:12px 16px 48px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+#shuffle{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;font-size:19px;min-height:54px}
+#name{margin:10px 0;font-weight:600}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate button{font-weight:600;min-height:50px}
+.on,.tags [aria-pressed=true]{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tags button{padding:2px 12px;font-size:15px}
+textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+#save{font-weight:600;margin-top:6px}
+#status{color:var(--soft);min-height:24px;margin:6px 0 0}
+.part{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.part select{width:100%}
+.lock{display:flex;align-items:center;gap:6px;min-height:44px}
+.lock input{width:22px;height:22px;accent-color:var(--red)}
+p.s{color:var(--soft);margin:0 0 12px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;gap:8px;align-items:start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+#list button{flex:none}
+#list b{display:block}
+#list span{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="wrap"><h1>Room shuffler</h1>
+<div class="tabs"><button id="t-home" aria-pressed="true">Homes</button><button id="t-shop" aria-pressed="false">Shops</button></div></header>
+<div id="view"><canvas id="cv"></canvas><img id="im" alt="The shop room" hidden><div id="busy" hidden>Fetching the shop's goods</div><div id="hint">Drag sideways to walk past</div></div>
+<main class="wrap">
+<section>
+<div class="go"><button id="back">Back</button><button id="shuffle">Shuffle</button><button id="dist">Closer</button></div>
+<p id="name"></p>
+<div class="rate"><button data-v="good">Good</button><button data-v="nearly">Nearly</button><button data-v="no">No</button></div>
+<div class="tags" id="tags"></div>
+<label for="note">What should change?</label>
+<textarea id="note" placeholder="This room, or the rooms in general"></textarea>
+<button id="save">Save note</button>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>Choose the parts</h2>
+<p class="s">Tick Keep to hold a part while you shuffle the rest.</p>
+<div id="parts"></div>
+</section>
+<section><h2>Your feedback</h2><p class="s" id="none">Nothing saved yet. Tap Good, Nearly or No under a room.</p><ul id="list"></ul></section>
+</main>
+<script src="rooms.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

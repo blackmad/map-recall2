@@ -21,6 +21,7 @@ import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorW
 import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
 import { LOOK_VARIANTS } from './palette.js';
 import { frameColour, frameWidth } from './clearWindows.js';
+import { HOME_ROOMS } from './homeRooms.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
 import { lookAtlasLayers } from './paintLookAtlas.js';
 
@@ -73,18 +74,29 @@ function ribbonOf(w: number, y: number, h: number): CanvasWindow {
   return { x: 14, y: y - 8, w: w - 28, h: h + 16, shape: 'rect', muntin: MUNTIN.ribbon, inset: 10, insetY: 8, frame: '#cfd3d4', accent: false, rise: 0 };
 }
 
+/** The windows beside the door of a door cell, where the painter draws them (bayTextures.ts `draw`, kind groundDoor). */
+function doorCellWindows(v: BayVariant, w: number, h: number, look: Look): CanvasWindow[] {
+  if (v.groundAssembly) { const row = canalGroundGeometry(v); return row.axes.slice(0, -1).map(a => windowOf(w * (a - row.width / 2), h * (1 - row.head), w * row.width, h * (row.head - row.sill), v)); }
+  const g = bayDoorWindowGeometry(v, look);
+  if (v.facadeAssembly === 'stacked-open-balcony') return [.17, .83].map(a => windowOf(w * a - w * .145 / 2, bayWindowGeometry(v, 70, 240, look).y, w * .145, bayWindowGeometry(v, 70, 240, look).height, { ...v, sash: 'transom' }));
+  const axes = v.entranceAssembly === 'raised-plain' ? [.20, .47] : v.entranceAssembly === 'raised-pilaster' ? [.53, .80] : [g.axis];
+  return axes.map(a => windowOf(w * a - g.width / 2, g.y, g.width, g.height, v));
+}
+
 /**
  * The windows the painter draws in a bay variant's cell (canvas px), or none with the reason. Mirrors `draw` in
  * bayTextures.ts branch by branch for the kinds the atlas holds (BAY_KINDS: upper, ground, groundDoor, shops, plain).
  */
-export function canvasWindows(v: BayVariant, look: Look = 'photo'): { cellH: number; windows: CanvasWindow[]; reason?: string } {
+export function canvasWindows(v: BayVariant, look: Look = 'photo', homeRooms = HOME_ROOMS): { cellH: number; windows: CanvasWindow[]; reason?: string } {
   const w = BAY_PX, h = v.kind === 'upper' || v.kind === 'upperTall' || v.kind === 'attic' || v.kind === 'plain' ? STOREY_PX : GROUND_PX;
   const none = (reason: string) => ({ cellH: h, windows: [], reason });
   if (v.kind === 'plain') return none('plain');
   if (isShop(v.kind)) return none('shop');
   // The glazing beside a ribbon front's entrance is the band's own glass; every other door cell stays painted.
   if (v.kind === 'groundDoor' && (v.family === 'ribbon' || v.family === 'curtain')) { const band = RIBBON_GROUND[v.family]; return { cellH: h, windows: [ribbonOf(w * RIBBON_GROUND.doorCellGlazing, band.y, band.height)] }; }
-  if (v.kind === 'groundDoor') return none('door');
+  if (v.kind === 'groundDoor' && !homeRooms) return none('door');
+  // `?homeRooms=1`: the window beside a front door is a home's largest on the street; the painted one can't show a room.
+  if (v.kind === 'groundDoor') return { cellH: h, windows: doorCellWindows(v, w, h, look) };
   const ground = v.kind === 'ground';
   if (v.family === 'ribbon' || v.family === 'curtain') {
     if (!ground) return { cellH: h, windows: [ribbonOf(w, v.family === 'curtain' ? 8 : v.kind === 'attic' ? 120 : 70, v.family === 'curtain' ? h - 24 : v.kind === 'attic' ? 90 : 140)] };

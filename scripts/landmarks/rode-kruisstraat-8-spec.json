@@ -1,0 +1,32 @@
+{
+ "id": "rode-kruisstraat-8",
+ "name": "Rode Kruisstraat 8, school gym hall",
+ "heightMetres": 7,
+ "bagYear": 1978,
+ "galleryView": {
+  "yawDeg": 30,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012142124 (CC0, built 1978) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2018, 2024 and 2025 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6f4a40",
+  "greyBrick": "#8a7f70",
+  "white": "#e4e4dc",
+  "dark": "#25282a",
+  "glass": "#46525a",
+  "slate": "#4c4b49",
+  "copper": "#9aa0a3",
+  "green": "#2c3b36",
+  "stone": "#b9b5a8"
+ },
+ "attribution": {
+  "title": "Rode Kruisstraat 8, school gym hall, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001508_pano_0005_000060/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012142124 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ },
+ "belowGroundMetres": -2.25,
+ "belowGroundReason": "The grass falls two metres at the east end wall (AHN)"
+}

@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-10-36",
+ "pand": "0363100012166053",
+ "brief": "scripts/landmarks/overtoom-10-builder.ts",
+ "signature": [
+  "white-courses",
+  "white-cornices",
+  "street-gables",
+  "black-fronts",
+  "white-front",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 155,
+   "lengthM": 87.5,
+   "centre": [
+    4.8773552,
+    52.3635123
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01769",
+   "capturedAt": "2025-07-31T07:48:06Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone bands across dark brick between the windows",
+     "approxSizeM": [
+      6.2,
+      0.2
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gables at both ends of the school of no. 16",
+     "approxSizeM": [
+      7,
+      3.6
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "black-fronts",
+     "kind": "other",
+     "where": "two fronts painted dark with white frames round every window",
+     "approxSizeM": [
+      6.5,
+      12
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-front",
+     "kind": "other",
+     "where": "white front with two brick arches, a long balcony and two towers over the garage",
+     "approxSizeM": [
+      9.5,
+      14
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "raised-doors",
+     "kind": "other",
+     "where": "front doors up a stone stair",
+     "approxSizeM": [
+      1.2,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01769",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

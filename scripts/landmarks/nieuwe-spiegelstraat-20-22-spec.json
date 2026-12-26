@@ -1,0 +1,40 @@
+{
+ "id": "nieuwe-spiegelstraat-20-22",
+ "name": "Nieuwe Spiegelstraat 20-22",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1905,
+ "surveyedSource": "BAG pand 0363100012176162 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176162 Nieuwe Spiegelstraat 22 / Keizersgracht 539-543; 0363100012176165 Nieuwe Spiegelstraat 20 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#76564a",
+  "red": "#7f5c4d",
+  "sandstone": "#a38c7e",
+  "pink": "#33373a",
+  "gold": "#6e2b32",
+  "green": "#24302d",
+  "copper": "#8c4f3d",
+  "brick": "#8a5445"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 20-22",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  29
+ ]
+}
