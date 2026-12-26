@@ -1,5 +1,5 @@
 {
-  "toolchain": "119e962d473250e0d3d3353b8074ff9371a21c988af33b4ed92fabf36d79ab6c",
+  "toolchain": "7075eff1a3cd848f8eb677add3424e337484ff4edb04271973f9b3a6bb030dc8",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -374,7 +374,7 @@
     "escape-rembrandtplein": "f612b5f21d766867ec6353b8f5914ade31e6de1331d1849b98cd00b9298161ae",
     "esso-marnixstraat": "6b17c9d6bdb50ecef0bebf8efd07d32e739546d7a00b37d6edc56e2fbdfe5adc",
     "europarking-marnixstraat": "793e2c383dc54fcad87defee1e92e32289da7e67117cbf07bbb8f14152096ace",
-    "evangelisch-centrum-oost": "18bb1e2cbb42f1fb14c23f0ce0af622775ffb1fdd97463532dbb1a23b99b4e53",
+    "evangelisch-centrum-oost": "46e48d9346921648abe5b9473916644975c1f266e8c81b543c4b387c06004160",
     "eye-filmmuseum": "9f81e40016fded28a6fbc4feffd4049d8091c97de0eec1c852462cee49290ff7",
     "faralda-crane-hotel": "82a52e6dd27494ba2082995c7234590e2a751214c241f184803d10337e1f04df",
     "fatih-moskee": "7dc86f00812790214530ba0784c09d73d8c1f02886b93ca9e953820746e38350",
@@ -805,6 +805,7 @@
     "mar-401-403": "144b5b278088074cbc58440d03ea376f03bb8a67ce037d4e8fc73afc5c0351f2",
     "mar-46-56": "e6256bebf75baa67d052ad662ef34233041f1b22d741f40050e7b2f7cf1a25f2",
     "mar-78-82": "55e7695b3003019daf9248ba031b3b59c931dbec50d0d0583e8b686277792af4",
+    "maranathakerk": "ad8bc4ad39256f0d7663f185bdf346f7b4b18c8631477ef4c26dfc54ae10ccc4",
     "marinekazerne-kattenburgerstraat": "f32b598892cbed062b4b3967d485cd3dc83f9a4498691b38e5f57802b9f4a4f9",
     "marnixbad": "d6d863bae01ef1682ff8fd60ef0cebd283de76efca738a7e92d1fa3bb37e18ae",
     "marnixstraat-1980": "06237a5df43ad08960f3877ecc42bbb8be1f322865cf64a4414663a8ee76caa0",

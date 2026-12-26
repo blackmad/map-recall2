@@ -1,6 +1,7 @@
 {
  "id": "evangelisch-centrum-oost",
  "name": "Evangelisch Centrum",
+ "partyWallBearings": [269],
  "heightMetres": 12,
  "galleryView": {
   "yawDeg": 0,

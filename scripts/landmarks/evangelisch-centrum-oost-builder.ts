@@ -44,7 +44,7 @@ export function buildEvangelischCentrumOost(_w: number, _d: number, tools: Build
     for (const t of [8.6, 17.35, 31.45]) { f.box(t - 0.06, t + 0.06, 0.1, 6, 0.06, 0.18, C.zinc); }
     for (const [i, g] of G.entries()) {
       const d = back; for (const s of [-1, 1]) {
-        const u = W + g, e: [number, number, number][] = [[u + s * half, S, TOP], [u, S, PEAK], [u, d(PEAK), PEAK], [u + s * half, d(TOP), TOP]]; poly(s < 0 ? e : [...e].reverse(), i === 2 ? C.tile : C.rust); const c: [number, number, number][] = [[u + s * half, S, EAVE], [u + s * half, S, TOP], [u + s * half, d(TOP), TOP]]; poly(s < 0 ? c : [...c].reverse(), C.brick);
+        const u = W + g, e: [number, number, number][] = [[u + s * half, S, TOP], [u, S, PEAK], [u, d(PEAK), PEAK], [u + s * half, d(TOP), TOP]]; poly(s < 0 ? e : [...e].reverse(), C.rust); const c: [number, number, number][] = [[u + s * half, S, EAVE], [u + s * half, S, TOP], [u + s * half, d(TOP), TOP]]; poly(s < 0 ? c : [...c].reverse(), C.brick);
         const p: P2[] = [[g, PEAK - 0.1], [g + s * (half + 0.3), TOP - 0.3], [g + s * (half + 0.3), TOP - 0.08], [g, PEAK + 0.12]]; f.prism(s < 0 ? [...p].reverse() : p, -0.05, 0.5, C.strip);
       }
     }

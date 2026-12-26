@@ -5482,8 +5482,8 @@
       "dateSource": "asset-update"
     },
     "evangelisch-centrum-oost": {
-      "updatedAt": "2026-12-26T01:50:07.021Z",
-      "version": "223aafe98aaa55ee",
+      "updatedAt": "2026-12-26T01:56:35.201Z",
+      "version": "aa544bf4613869d2",
       "dateSource": "asset-update"
     },
     "eye-filmmuseum": {
@@ -11739,6 +11739,11 @@
     "mar-78-82.lod2": {
       "updatedAt": "2026-12-23T07:04:32.881Z",
       "version": "498b19e071b58b3e",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk": {
+      "updatedAt": "2026-12-26T01:56:58.013Z",
+      "version": "cb0a45fea9212072",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat": {
