@@ -1,5 +1,5 @@
 {
-  "toolchain": "a7f1ce520cfb223eb86609fbb95173b60321eb5d1484908e86e208b74ff1c561",
+  "toolchain": "1f48e159992d853674bd62f5151bb63a709235891b111ca7cd26d26b2c0e59e5",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1612,6 +1612,7 @@
     "fons-vitae-lyceum": "fa722853ad0562038171262100e9aea4e8d2976072d512dbb9ed53678df95c75",
     "laurenskerk-weesp": "763bee438fba09a9335502b83c29e0928af44ac4efd48a993c078e859a770e0f",
     "ransdorp-church": "42164c42beb0897b62915ba9fe572b2c8365b7fcbaec4047cec07f31b191496a",
-    "varenweg-schools": "6623e9aac227b147a3a58de3e281e21c0a0df2559d6f26479496bed6a2e931fc"
+    "varenweg-schools": "6623e9aac227b147a3a58de3e281e21c0a0df2559d6f26479496bed6a2e931fc",
+    "mercatorplein-10": "77dd9daf4fedce2dddbd4f89eb83ae6f663ccb69a27167cac41ec785f9c7934c"
   }
 }

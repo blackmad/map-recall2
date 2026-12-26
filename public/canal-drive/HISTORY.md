@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Mercatorplein 10: Dirk van den Broek, taken out of the shop row (2026-12-25)
+
+- **Pand 0363100012085815**, 1927, one part of H.P. Berlage's housing round the square: Dirk on the square, shops and a gate on the Jan Evertsenstraat, a
+  wing in the car-free street. `mercatorplein-10-builder.ts`, 25,000 triangles, measured on panoramas of 2022 to 2025.
+- **It was drawn twice.** The compiled row `evertsen-91-135` already held the pand, so the new model stood in an orange copy of itself. The row now leaves it
+  out: `continuity.ownModels` names the pand, its model and the two houses that may stand apart there; every other pair must still meet within 5 cm.
+- **Tenants:** Dirk is lettered and listed at Mercatorplein 6-13; noi and Primera only on the panoramas of 2025-09-26. One front is empty.
+- Inferred: the walls round the yards, the homes behind the balconies over the canopy, the inside of the gate.
 ## 2026-12-26: Every tool page on What's New, in one look
 
 - David: "room shuffler (and other generative previewers) should be in the tools here [What's New] - also we should make those tools look and feel consistent".
