@@ -358,6 +358,8 @@ const rowTags = (id: string): Readonly<Record<string, SlotTag>> => {
 };
 /** Beethovenstraat 11-119: the white plastered bays and set-back stair houses are walls. */
 const plasterTags = (id: string): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, sandstone: {...own.sandstone, slot: 'stucco', why: 'white plaster of the bays and the set-back houses'}}; };
+/** Overtoom 306-356 and Admiraal de Ruijterweg 263: the boarded white bays are walls, with windows set into them. */
+const bayTags = (id: string, name: 'blue'): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, [name]: {...own[name], slot: 'stucco', why: 'the white boarded walls of the bays'}}; };
 /** De Clercqstraat 29-41 (1901, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_29_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#7d6757', why: 'the brown fronts'},
@@ -6958,6 +6960,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     blue: {slot: 'paint', measured: '#26303f', why: 'clock faces'},
     bronze: {slot: 'door', measured: '#2b3030', why: 'church doors'},
   },
+  'cafe-hoppe': {
+    greyBrick: {slot: 'paint', measured: '#2f3033', why: 'black painted brick'},
+    concrete: {slot: 'stucco', measured: '#a5a199', why: 'cream plastered side wall'},
+    pink: {slot: 'paint', measured: '#a8a497', why: 'cream cornices, shop front and glass terrace'},
+    white: {slot: 'frame', measured: '#b4b3ab', why: 'white window frames'},
+    glass: {slot: 'glass', why: 'window glass'},
+    ochre: {slot: 'paint', measured: '#5b4231', why: 'brown wooden cafe front'},
+    red: {slot: 'paint', measured: '#b3261e', why: 'red letters'},
+    bronze: {slot: 'paint', measured: '#7c1f27', why: 'red awnings'},
+    green: {slot: 'paint', measured: '#2f9a5c', why: 'green letters'},
+    copper: {slot: 'roofTile', measured: '#7d4a37', why: 'red-brown pantiles'},
+    dark: {slot: 'frame', measured: '#26282a', why: 'dark openings'},
+  },
   'haarlemmerweg-63-89': {
     brick: {slot: 'brick', measured: '#8b8176', why: 'buff brick'},
     pink: {slot: 'paint', measured: '#cfccc2', why: 'white panels of the top storeys'},
@@ -8783,10 +8798,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'ove-250-262': rowTags('ove-250-262'),
   'ove-264-276': rowTags('ove-264-276'),
   'ove-278-298': rowTags('ove-278-298'),
-  'ove-306-318': rowTags('ove-306-318'),
-  'ove-320-332': rowTags('ove-320-332'),
-  'ove-334-344': rowTags('ove-334-344'),
-  'ove-346-356': rowTags('ove-346-356'),
+  'ove-306-318': bayTags('ove-306-318', 'blue'),
+  'ove-320-332': bayTags('ove-320-332', 'blue'),
+  'ove-334-344': bayTags('ove-334-344', 'blue'),
+  'ove-346-356': bayTags('ove-346-356', 'blue'),
   'ove-500-522': rowTags('ove-500-522'),
   'ove-524-546': rowTags('ove-524-546'),
   'ove-548-556': rowTags('ove-548-556'),
@@ -8899,7 +8914,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'adr-154-160': rowTags('adr-154-160'),
   'adr-221-227': rowTags('adr-221-227'),
   'adr-251-261': rowTags('adr-251-261'),
-  'adr-263-271': rowTags('adr-263-271'),
+  'adr-263-271': bayTags('adr-263-271', 'blue'),
   'adr-275-281': rowTags('adr-275-281'),
   'adr-262-268': rowTags('adr-262-268'),
   'adr-385-389': rowTags('adr-385-389'),
