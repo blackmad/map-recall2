@@ -32,5 +32,7 @@
   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
  },
  "siteModel": true,
- "siteModelEvidence": "street fronts measured on straightened municipal panoramas of 2017 to 2023; roofs from the national height scan; the garden side is mostly hidden by trees"
+ "siteModelEvidence": "street fronts measured on straightened municipal panoramas of 2017 to 2023; roofs from the national height scan; the garden side is mostly hidden by trees",
+ "belowGroundMetres": -1.15,
+ "belowGroundEvidence": "the outer walls run on under the street line, because the ground falls away by up to a metre round the building (height model of the game)"
 }

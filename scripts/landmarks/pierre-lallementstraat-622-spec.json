@@ -28,5 +28,7 @@
   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
  },
  "siteModel": true,
- "siteModelEvidence": "all sides measured on straightened municipal panoramas; plan from the national height scan, heights from the storeys on the photos"
+ "siteModelEvidence": "all sides measured on straightened municipal panoramas; plan from the national height scan, heights from the storeys on the photos",
+ "belowGroundMetres": -1.25,
+ "belowGroundEvidence": "the outer walls run on under the street line, because the ground falls away by up to a metre round the building (height model of the game)"
 }

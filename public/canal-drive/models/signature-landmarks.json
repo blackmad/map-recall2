@@ -557018,7 +557018,7 @@
     },
     "leidseplein-19-21": {
       "id": "leidseplein-19-21",
-      "name": "Leidseplein 19-21, the glass café block",
+      "name": "The Diamond, Leidseplein 19-21",
       "modelUrl": "./models/leidseplein-19-21.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012255075"
@@ -557063,7 +557063,7 @@
         "dark": "#23262a"
       },
       "attribution": {
-        "title": "Leidseplein 19-21, the glass café block",
+        "title": "The Diamond, Leidseplein 19-21",
         "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
       },
       "buildingFootprint": {
@@ -557208,7 +557208,20 @@
       },
       "triangles": 9314,
       "bytes": 137688,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "43817906a1d05bd5",
+        "buildVersion": 2,
+        "bytes": 68304,
+        "triangles": 3859
+      },
+      "lod2": {
+        "sourceHash": "43817906a1d05bd5",
+        "buildVersion": 6,
+        "bytes": 12024,
+        "triangles": 500,
+        "cap": 500
+      }
     },
     "pierre-lallementstraat-622": {
       "id": "pierre-lallementstraat-622",
@@ -557325,7 +557338,7 @@
       "bounds": {
         "min": [
           -36.05625915527344,
-          0,
+          -1.2000000476837158,
           -28.270002365112305
         ],
         "max": [
@@ -557339,20 +557352,33 @@
           4.92242302,
           52.34914605
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.2000000476837158,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 86.41798782348633,
-        "heightMetres": 61.060001373291016,
+        "heightMetres": 62.26000142097473,
         "depthMetres": 46.80991554260254,
         "depthCoverage": 0.541781429891233
       },
-      "triangles": 12688,
-      "bytes": 166820,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 12610,
+      "bytes": 165680,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5924c9c052dceae5",
+        "buildVersion": 2,
+        "bytes": 50644,
+        "triangles": 2621
+      },
+      "lod2": {
+        "sourceHash": "5924c9c052dceae5",
+        "buildVersion": 6,
+        "bytes": 46540,
+        "triangles": 2499,
+        "cap": 500
+      }
     },
     "herengracht-498-500": {
       "id": "herengracht-498-500",
@@ -557582,7 +557608,20 @@
       },
       "triangles": 18080,
       "bytes": 253116,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e12b165c6a350b48",
+        "buildVersion": 2,
+        "bytes": 86568,
+        "triangles": 5149
+      },
+      "lod2": {
+        "sourceHash": "e12b165c6a350b48",
+        "buildVersion": 6,
+        "bytes": 12080,
+        "triangles": 500,
+        "cap": 500
+      }
     },
     "weteringschans-79": {
       "id": "weteringschans-79",
@@ -557913,7 +557952,20 @@
       },
       "triangles": 9108,
       "bytes": 144060,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0fb1b90e85c9b5c5",
+        "buildVersion": 2,
+        "bytes": 45252,
+        "triangles": 2021
+      },
+      "lod2": {
+        "sourceHash": "0fb1b90e85c9b5c5",
+        "buildVersion": 6,
+        "bytes": 15216,
+        "triangles": 500,
+        "cap": 500
+      }
     },
     "rijksmuseum-philipsvleugel": {
       "id": "rijksmuseum-philipsvleugel",
@@ -558222,9 +558274,22 @@
         "depthMetres": 45.59038066864014,
         "depthCoverage": 1.0361450151963667
       },
-      "triangles": 13465,
-      "bytes": 192728,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 13868,
+      "bytes": 197592,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "247f2f9bec507804",
+        "buildVersion": 2,
+        "bytes": 50856,
+        "triangles": 2170
+      },
+      "lod2": {
+        "sourceHash": "247f2f9bec507804",
+        "buildVersion": 6,
+        "bytes": 11332,
+        "triangles": 335,
+        "cap": 700
+      }
     },
     "joh-m-coenenstraat-32-64": {
       "id": "joh-m-coenenstraat-32-64",
@@ -558421,7 +558486,7 @@
       "bounds": {
         "min": [
           -28.86826515197754,
-          0,
+          -1.100000023841858,
           -10.396430015563965
         ],
         "max": [
@@ -558435,20 +558500,33 @@
           4.87904448,
           52.35173257
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.100000023841858,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 47.246253967285156,
-        "heightMetres": 21.899999618530273,
+        "heightMetres": 22.99999964237213,
         "depthMetres": 30.733994483947754,
         "depthCoverage": 0.6567092838450375
       },
       "triangles": 19542,
-      "bytes": 279440,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "bytes": 279492,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "fd7e28c133795e70",
+        "buildVersion": 2,
+        "bytes": 99064,
+        "triangles": 5946
+      },
+      "lod2": {
+        "sourceHash": "fd7e28c133795e70",
+        "buildVersion": 6,
+        "bytes": 12640,
+        "triangles": 500,
+        "cap": 500
+      }
     },
     "honthorststraat-19": {
       "id": "honthorststraat-19",
@@ -558609,7 +558687,20 @@
       },
       "triangles": 13500,
       "bytes": 202316,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "404f19d4adeac03a",
+        "buildVersion": 2,
+        "bytes": 68604,
+        "triangles": 3872
+      },
+      "lod2": {
+        "sourceHash": "404f19d4adeac03a",
+        "buildVersion": 6,
+        "bytes": 14508,
+        "triangles": 499,
+        "cap": 500
+      }
     },
     "muntplein-2-4": {
       "id": "muntplein-2-4",
@@ -558973,9 +559064,23 @@
         "depthMetres": 58.94068145751953,
         "depthCoverage": 0.9973042547803643
       },
-      "triangles": 32009,
-      "bytes": 432900,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 31865,
+      "bytes": 430708,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "fb6e50e94706ce29",
+        "buildVersion": 3,
+        "bytes": 126664,
+        "triangles": 7149,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "fb6e50e94706ce29",
+        "buildVersion": 6,
+        "bytes": 19308,
+        "triangles": 700,
+        "cap": 700
+      }
     }
   }
 }

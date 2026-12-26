@@ -480805,7 +480805,7 @@
   },
  {
   "id": "leidseplein-19-21",
-  "name": "Leidseplein 19-21, the glass café block",
+  "name": "The Diamond, Leidseplein 19-21",
   "modelUrl": "./models/leidseplein-19-21.glb",
   "suppressOsmIds": [
    "NL.IMBAG.Pand.0363100012255075"
@@ -480850,7 +480850,7 @@
    "dark": "#23262a"
   },
   "attribution": {
-   "title": "Leidseplein 19-21, the glass café block",
+   "title": "The Diamond, Leidseplein 19-21",
    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
   },
   "buildingFootprint": {

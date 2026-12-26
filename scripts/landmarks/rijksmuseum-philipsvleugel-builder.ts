@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {archSlab, disc, poly, slab} from './nearbar-kit';
 import {addPolys, type Col, type FR} from './modern-front-kit';
 import {longBand, type P2, type Win} from './hand-block-kit';
-import {front, windowKinds} from './canal-monument-row-kit';
+import {front, line, windowKinds} from './canal-monument-row-kit';
 import {archBand, at, quayRow, type RowSource} from './quay-row-kit';
 import {hipBoxes, lump, raiseBoxes, sides, type HipBox} from './hip-block-kit';
 import source from './rijksmuseum-philipsvleugel-footprints.json';
@@ -68,4 +68,7 @@ export function buildRijksmuseumPhilipsvleugel(b: BuildingTools) {
     }),
     front('pve', E[2], [[99, C.brick]], [at(5.9, 0.95, [0.45, 2.5], SASH(2, 4))], (t, F) => { lines(t, F, 8.9); archBand(t, F, 5.9, 2.55, 1.2, 0.3, C.stone, 0.2, 0.1); for (const s of [2.4, 6.4]) lump(t, F, s, 7.2, 0.5, 0.4, 0.12, C.stone, 0); }),
   ], {wall: C.brick, roof: C.slate, ledge: C.stone, frame: C.frame}, () => true);
+  // the short return beside the Hobbemastraat: plain brick with one carved panel
+  const G = line(P(5, -9.1), P(0, -9.1)), F: FR = {f: {origin: G.A, tangent: G.U, n: G.N}, len: G.L};
+  lines(b, F); for (const [x, y, r] of [[1.4, 5.0, 0.3], [1.9, 5.15, 0.34], [2.5, 5.2, 0.4], [3.1, 5.1, 0.34], [3.6, 4.95, 0.3]]) lump(b, F, x, y, r, r * 1.2, 0.18, C.bronze, 0); slab(b, F.f, 2.5, 4.5, 2.7, 0.14, 0.2, C.bronze, 0);
 }

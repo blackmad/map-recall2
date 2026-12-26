@@ -547,6 +547,28 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     ] },
   { note: 'rusland-20261225', place: 'Rusland 16 (Coffeeshop Rusland)', pand: P('012177863'), why: 'its own address; the front was lettered with a company name (HIT B V)',
     row: { template: 'coffeeshop', word: 'RUSLAND' } },
+  // Shops behind the much-seen buildings of 2026-12-26, read on the street photos of 2025.
+  { note: 'most-seen-20261226', place: 'Muntplein 2-4 (Zeekr, Oogwereld, The English Bookshop, Geldmaat)', pand: P('012165110'), why: 'street photos of January to July 2025: ZEEKR on the glass front and both ochre-banded ends, glasses signs of the optician in the left arch and round the Muntplein corner, the bookshop in the right arch and in the alley, Geldmaat on the Kalverstraat',
+    row: { template: 'gallery', word: 'ZEEKR' },
+    layout: [
+      { template: 'gallery', word: 'ZEEKR', s: [4.8931115, 52.3675576, 4.8929245, 52.3677226] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8929205, 52.3677266, 4.8928775, 52.3677636] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8928765, 52.3677646, 4.8928265, 52.3677996] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8928205, 52.3677976, 4.8927535, 52.3677656] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8924345, 52.3675496, 4.8926115, 52.3674576] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8926295, 52.3674596, 4.8926765, 52.3674356] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8926705, 52.3674216, 4.8927555, 52.3673786] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8927585, 52.3673766, 4.8928725, 52.3673326] },
+      { template: 'gallery', word: 'ZEEKR', s: [4.8925265, 52.3676396, 4.8924375, 52.3675926] },
+      { template: 'optician', word: 'OOGWERELD', s: [4.8932595, 52.3674276, 4.8932235, 52.3674586] },
+      { template: 'books', word: 'THE ENGLISH BOOKSHOP', s: [4.8932185, 52.3674636, 4.8931825, 52.3674946] },
+      { template: 'optician', word: 'OOGWERELD', s: [4.8932265, 52.3673606, 4.8932725, 52.3673966] },
+      { template: 'exchange', word: 'GELDMAAT', s: [4.8931125, 52.3672746, 4.8931745, 52.3673186] },
+      { template: 'exchange', word: 'GELDMAAT', s: [4.8929945, 52.3672906, 4.8930635, 52.3672676] },
+      { template: 'books', word: 'THE ENGLISH BOOKSHOP', s: [4.8929315, 52.3673156, 4.8929875, 52.3672966] },
+    ] },
+  { note: 'most-seen-20261226', place: 'Leidseplein 19-21 (Heineken Hoek)', pand: P('012255075'), why: 'catering licence for Heineken Hoek at Leidseplein 19, granted until 2027-08; the café under hotel The Diamond, which replaced the low building in 2024',
+    row: { template: 'eatery', word: 'HEINEKEN HOEK' }, units: 'drop' },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];

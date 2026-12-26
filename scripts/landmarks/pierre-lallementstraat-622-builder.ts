@@ -5,6 +5,7 @@ import {longBand, type P2} from './hand-block-kit';
 import {front, line} from './canal-monument-row-kit';
 import {quayRow, type RowSource} from './quay-row-kit';
 import {joinShells, prisms, raiseBoxes} from './hip-block-kit';
+import {founded} from './plain-front-kit';
 import source from './pierre-lallementstraat-622-footprints.json';
 
 /**
@@ -33,7 +34,9 @@ function lattice(t: BuildingTools, F: FR, from: number, rows: number, top: numbe
   }
 }
 
-export function buildPierreLallementstraat622(b: BuildingTools) {
+export function buildPierreLallementstraat622(tools: BuildingTools) {
+  // the ground falls away round the building: walls run on under the street line
+  const b = founded(tools, 1.2);
   const raw = source as unknown as RowSource & {corners: Record<'a' | 'c', P2>}, {P} = quayRow({...raw, nativeRings: []}, raw.corners.a, raw.corners.c);
   const pull = (ring: V2[], by: number): P2[] => { const m: V2 = [ring.reduce((v, p) => v + p[0], 0) / 3, ring.reduce((v, p) => v + p[1], 0) / 3]; return ring.map(p => { const l = Math.hypot(p[0] - m[0], p[1] - m[1]); return P(m[0] + (p[0] - m[0]) * (1 - by / l), m[1] + (p[1] - m[1]) * (1 - by / l)); }); };
   const A: V2 = [0, 0], B: V2 = [34.8, 0], D: V2 = [17.45, -30.05], E: V2 = [44.71, -77.07], tower = pull([A, B, D], 2 * SET), [a, c, d] = tower;

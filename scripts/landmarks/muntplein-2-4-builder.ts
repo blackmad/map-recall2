@@ -57,7 +57,7 @@ function curtain(tag: string, L: Line, s0: number, s1: number, cuts: number[], s
   const e = [s0, ...cuts, s1], bays = e.slice(1).map((v, k): V2 => [e[k] + 0.09, v - 0.09]);
   return front(tag, L, [[6.2, C.grey], [99, C.white]], [...bays.flatMap(([a, z]) => TIERS.map(y => at((a + z) / 2, z - a, y, {depth: 0.12, edge: 0.06, bar: 0.055, cols: Math.max(2, Math.round((z - a) / 0.56)), rows: 3, frame: C.frame, sill: false}))), ...shops, ...more], (t, F) => {
     longBand(t, F, s0, s1, 17.28, 18.35, 0.28, C.white); for (const y of [6.2, 9.85, 13.5]) longBand(t, F, s0, s1, y, y + 0.24, 0.24, C.white); for (const s of e) slab(t, F.f, Math.min(s1 - 0.09, Math.max(s0 + 0.09, s)), 6.2, 0.18, 11.1, 0.2, C.white, 0);
-    longBand(t, F, s0, s1, 4.05, 4.2, 0.95, C.black); longBand(t, F, s0, s1, 0, 0.55, 0.05, C.grey); if (brickFrom) slab(t, F.f, (brickFrom[0] + brickFrom[1]) / 2, 0, brickFrom[1] - brickFrom[0], 18.2, 0.06, C.grey, 0);
+    if (!brickFrom && s1 > 9) longBand(t, F, s0, s1, 4.05, 4.2, 0.95, C.black); longBand(t, F, s0, s1, 0, 0.55, 0.05, C.grey); if (brickFrom) slab(t, F.f, (brickFrom[0] + brickFrom[1]) / 2, 0, brickFrom[1] - brickFrom[0], 18.2, 0.06, C.grey, 0);
   });
 }
 const glazing = (list: [number, number][]): Win[] => list.flatMap(([a, z]) => [shop((a + z) / 2, z - a, [0.6, 3.95], Math.max(1, Math.round((z - a) / 2.2))), shop((a + z) / 2, z - a, [4.25, 4.95], Math.max(1, Math.round((z - a) / 1.1)))]);
@@ -93,8 +93,8 @@ export function buildMuntplein24(b: BuildingTools) {
     palace('mpr', L([0.6, -23.3], [-5.0, -20.9]), {cols: [[0.85, 0.52], [2.1, 1.25], [3.4, 0.52]], arches: [[2.3, 3.3]]}),
     palace('mpq', L([5.16, -25.51], [0.6, -23.3]), {cols: [[0.85, 1.1], [2.3, 0.5], [3.5, 1.2]], arches: [[2.4, 3.4]]}),
     curtain('mpg', L([18.12, 0], [42.58, 0]), 2.0, 24.2, [9.8, 16.7], glazing([[2.3, 6.2], [6.6, 11.3], [11.7, 16.2], [16.6, 20.2], [20.6, 24.0]])),
-    curtain('mpn', L([24.85, -33.37], [17.32, -31.26]), 0.1, 7.72, [1.4], glazing([[0.5, 7.5]])),
-    curtain('mpo', L([17.32, -31.26], [7.49, -27.02]), 0.05, 9.0, [], glazing([[0.3, 8.6]]), [], [9.02, 10.65]),
+    curtain('mpn', L([24.85, -33.37], [17.32, -31.26]), 0.1, 7.72, [1.4], [shop(4, 7, [0.6, 4.5], 2)]),
+    curtain('mpo', L([17.32, -31.26], [7.49, -27.02]), 0.05, 9.0, [], [shop(4.45, 8.3, [0.6, 4.5], 3)], [], [9.02, 10.65]),
     front('mpe', L([52.93, -6.93], [50.67, -26.9]), [[99, C.grey]], [[1.2, 4.2], [6.3, 9.0], [10.1, 12.8], [13.9, 16.6]].flatMap(y => [6, 14.6].map(s => at(s, 7.6, y as V2, {depth: 0.2, edge: 0.08, bar: 0.06, cols: 3, rows: 2, frame: C.frame, sill: false}))), (t, F) => { for (const y of [5.4, 9.5, 13.3, 17.3]) longBand(t, F, 0, F.len, y, y + 0.35, 0.12, C.white); }),
     front('mps', S, [[4.7, C.grey], [99, C.brick]], [...Array.from({length: 7}, (_, k) => at(2.85, 1.2, [5.2 + k * 2.05, 6.0 + k * 2.05], {...SASH(4, 1), sill: false})), at(2.2, 1.7, [0.4, 2.6], {depth: 0.35, back: C.dark, frame: C.black, cols: 2, rows: 1, sill: false})], (t, F) => { longBand(t, F, 0, F.len, 4.62, 4.75, 0.05, C.grey); longBand(t, F, 0, F.len, 22.25, 22.45, 0.1, C.brick); }),
     front('mpu', U[0], [[99, C.brick]], Array.from({length: 11}, (_, k) => at(2.6 + k * 2.2, 0.75, [21.1, 22.0], {...SASH(3, 1), sill: false})), (t, F) => { longBand(t, F, 0, F.len, 24.7, 25, 0.12, C.brick); longBand(t, F, 0, F.len, 22.9, 23, 0.03, C.grey); }),

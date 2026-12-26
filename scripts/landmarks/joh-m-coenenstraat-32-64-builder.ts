@@ -5,6 +5,7 @@ import {longBand, type P2, type Win} from './hand-block-kit';
 import {front, line, windowKinds} from './canal-monument-row-kit';
 import {at, ironRail, quayRow, type RowSource} from './quay-row-kit';
 import {chimney, hipBoxes, joinShells, raiseBoxes, sides, type HipBox} from './hip-block-kit';
+import {founded} from './plain-front-kit';
 import source from './joh-m-coenenstraat-32-64-footprints.json';
 
 /**
@@ -40,7 +41,9 @@ function roofLight(t: BuildingTools, F: FR, s: number, w: number) {
 }
 const foot = (t: BuildingTools, F: FR) => longBand(t, F, 0, F.len, 0, 0.75, 0.05, C.foot);
 
-export function buildJohMCoenenstraat3264(b: BuildingTools) {
+export function buildJohMCoenenstraat3264(tools: BuildingTools) {
+  // the ground falls away round the building: walls run on under the street line
+  const b = founded(tools, 1.1);
   const raw = source as unknown as RowSource & {corners: Record<'a' | 'c', P2>}, {P} = quayRow({...raw, nativeRings: []}, raw.corners.a, raw.corners.c);
   const mansard = (a: V2, r: V2, b2: V2, l: V2, top = TOP): HipBox['levels'] => [{y: EAVES, in: [0, 0, 0, 0]}, {y: KNEE, in: [a[0], r[0], b2[0], l[0]]}, {y: top, in: [a[1], r[1], b2[1], l[1]]}], M: V2 = [0.8, 3.6], O: V2 = [0.01, 0.01];
   const street: HipBox = {s: [0, 25], d: [0, -9.5], levels: mansard(M, O, M, O, TOP - 0.06)}, head: HipBox = {s: [21.48, 32.93], d: [3.17, -9.81], levels: mansard(M, M, [0.8, 2], M)}, bay: HipBox = {s: [6.35, 16.28], d: [-9.52, -14.1], levels: [{y: 17.3, in: [0, 0, 0, 0]}]};
