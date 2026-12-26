@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## A first ride goes to a cheerful place (2026-12-26)
+
+- **Why:** David, after ride note 084e4236 (a picture whose ride went to the war institute: "it's depressing"), said "Sure" to keeping such places out of a new rider's first ride.
+- **What:** `game/firstRidePlaces.ts`: until a rider has met a street, the places the game picks from leave out war memorials, cemeteries and a short list of places about war, slavery, murder and death: 36 of 425. In 20,000 drawn
+  rides 1 in 9 ended at one before, mostly the Anne Frank House, the National Monument and the Hollandsche Schouwburg. Later rides still go there, and so does a rider who picks one. Daily rides and tours are untouched.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of

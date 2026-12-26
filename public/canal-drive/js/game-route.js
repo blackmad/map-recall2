@@ -596,7 +596,7 @@ class GameRouteRuntime {
     // Free Ride starts where the rider is (location already shared), else at
     // the next of a rotation of the city's hand-picked landmarks, in the
     // thick of things, not at a random extract POI in an industrial park.
-    const pool = freeRide && curated.length >= 2 ? curated : this.routePois;
+    const pool = freeRide && curated.length >= 2 ? curated : this._ownPickPois();
     const choices = pool.filter(poi => poi.id !== this.routeFrom?.id || pool.length < 3);
     // Review ride: with Plan review on, pick the pair that passes due names.
     this._reviewRoute = freeRide ? null : this._pickReviewRide(choices);
@@ -755,8 +755,14 @@ class GameRouteRuntime {
       : [];
   }
 
+  /** What the game itself may pick a ride's ends from: no sad places on a new rider's first ride (firstRidePlaces.ts). */
+  _ownPickPois() {
+    const firstRide = !!this.recall?.hasMetAny && !this.recall.hasMetAny(this.cityId || 'amsterdam');
+    return CanalRecallRoute.placesForRide(this.routePois, firstRide);
+  }
+
   _pickDestinationNear(from, alsoExcludeId = null) {
-    return CanalRecallRoute.pickDestinationNear(this.routePois, from, undefined, alsoExcludeId, this._masterySamples());
+    return CanalRecallRoute.pickDestinationNear(this._ownPickPois(), from, undefined, alsoExcludeId, this._masterySamples());
   }
 
   /** Where recent rides from this home ended, most recent first. */
@@ -787,7 +793,7 @@ class GameRouteRuntime {
       : [];
     const home = this.homeBase || from;
     const picked = CanalRecallRoute.pickHomeDestination(
-      this.routePois, home, samples, undefined, alsoExcludeId, this._recentHomeDestinationIds(),
+      this._ownPickPois(), home, samples, undefined, alsoExcludeId, this._recentHomeDestinationIds(),
       from === home ? null : from);
     if (picked) {
       this._homeLearningRadiusKm = picked.radiusKm;
@@ -808,7 +814,7 @@ class GameRouteRuntime {
   // Nearest POI to `target` that actually snaps onto the mapped network.
 
   _nearestSnappableDestination(target, segments, centreLat, centreLng, snapLimit, excludeId = null) {
-    return CanalRecallRoute.nearestSnappableDestination(this.routePois, target,
+    return CanalRecallRoute.nearestSnappableDestination(this._ownPickPois(), target,
       poi => this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, centreLat, centreLng, segments, snapLimit),
       excludeId);
   }
@@ -818,7 +824,7 @@ class GameRouteRuntime {
 
   _retargetToReachableDestination(start, originalFinish, segments, centreLat, centreLng) {
     const shortlist = CanalRecallRoute.rankRetargetCandidates(
-      this.routePois, start, originalFinish,
+      this._ownPickPois(), start, originalFinish,
       poi => this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, centreLat, centreLng, segments, MAX_SNAP_DIST),
       MIN_START_FINISH_DIST, this.routeFrom?.id ?? null);
     // One Dijkstra covers the whole graph, so there is no reason to cap how
