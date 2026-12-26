@@ -453,8 +453,15 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
   return { ...deck, profile: { ...deck.profile, deck: core }, span: [Math.max(deck.span[0], core[0]), Math.min(deck.span[1], core[1])] };
 }
 
-/** The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). */
-export const overGridBy = (relief: number, grid: number, w: number): number => (relief > grid ? grid + (relief - grid) * Math.min(1, w) : grid);
+/**
+ * The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). Under NOISE_M higher it
+ * is the height data's own unevenness, steps of 13 to 28 cm at some ends (52.365752, 4.842088), and the grid stays; from GRID_SMEARED_M it is the hole.
+ */
+export const NOISE_M = 0.1, GRID_SMEARED_M = 0.3;
+export const overGridBy = (relief: number, grid: number, w: number): number => {
+  const e = relief - grid, up = e <= NOISE_M ? 0 : e >= GRID_SMEARED_M ? e : GRID_SMEARED_M * (e - NOISE_M) / (GRID_SMEARED_M - NOISE_M);
+  return grid + up * Math.min(1, w);
+};
 
 /** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
 export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, 0.15) * Math.max(0, Math.min(1, (0.6 - under) / 0.3)));

@@ -143,7 +143,9 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
 });
 
 test('the ground beside a declared end runs from the relief to the land grid without a step', () => {
-  assert.equal(overGridBy(2.66, 2.35, 1), 2.66); assert.equal(overGridBy(2.66, 2.35, 0), 2.35); assert.equal(overGridBy(2, 2.35, 1), 2.35, 'never under the grid');
+  assert.ok(Math.abs(overGridBy(2.66, 2.35, 1) - 2.66) < 1e-9); assert.equal(overGridBy(2.66, 2.35, 0), 2.35); assert.equal(overGridBy(2, 2.35, 1), 2.35, 'never under the grid');
+  assert.equal(overGridBy(2.44, 2.35, 1), 2.35, 'a little higher is noise');
+  for (let e = 0; e < 1; e += 0.01) assert.ok(Math.abs(overGridBy(e + 0.01, 0, 1) - overGridBy(e, 0, 1)) < 0.016, 'no step on the way');
   for (let w = 0; w < 1; w += 0.01) assert.ok(Math.abs(overGridBy(2.66, 2.35, w + 0.01) - overGridBy(2.66, 2.35, w)) < 0.004);
 });
 
