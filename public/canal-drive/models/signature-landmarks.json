@@ -91915,7 +91915,7 @@
         ],
         "max": [
           136.3695831298828,
-          4.599999904632568,
+          4.529999732971191,
           25.164609909057617
         ]
       },
@@ -91931,25 +91931,25 @@
       },
       "extent": {
         "widthMetres": 227.90129852294922,
-        "heightMetres": 6.569999933242798,
+        "heightMetres": 6.499999761581421,
         "depthMetres": 52.62998580932617,
         "depthCoverage": 3.5086657206217446
       },
       "triangles": 51293,
-      "bytes": 723868,
+      "bytes": 725888,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8c814f32a781de26",
+        "sourceHash": "747125a75d11dcdd",
         "buildVersion": 3,
-        "bytes": 379244,
-        "triangles": 26502,
+        "bytes": 382200,
+        "triangles": 26632,
         "far": true
       },
       "lod2": {
-        "sourceHash": "8c814f32a781de26",
+        "sourceHash": "747125a75d11dcdd",
         "buildVersion": 6,
-        "bytes": 22528,
-        "triangles": 1024
+        "bytes": 22744,
+        "triangles": 1023
       }
     },
     "kiosk-park-bea": {
@@ -118798,22 +118798,22 @@
         "depthMetres": 56.53918266296387,
         "depthCoverage": 0.7184140109652334
       },
-      "triangles": 26579,
-      "bytes": 344084,
+      "triangles": 26546,
+      "bytes": 341516,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "32627f78d3bde686",
+        "sourceHash": "9d2e289dd785e756",
         "buildVersion": 2,
-        "bytes": 149336,
+        "bytes": 148760,
         "triangles": 7415,
-        "lod1SourceHash": "62d3d151f99b0a49"
+        "lod1SourceHash": "fddd9039857a7a5f"
       },
       "lod2": {
-        "sourceHash": "32627f78d3bde686",
+        "sourceHash": "9d2e289dd785e756",
         "buildVersion": 6,
-        "bytes": 16336,
-        "triangles": 465,
-        "lod1SourceHash": "62d3d151f99b0a49"
+        "bytes": 16348,
+        "triangles": 467,
+        "lod1SourceHash": "fddd9039857a7a5f"
       }
     },
     "de-ateliers": {
@@ -386237,14 +386237,14 @@
       "bytes": 290156,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2626564b7f3dda17",
+        "sourceHash": "a2617428ab7c5876",
         "buildVersion": 3,
         "bytes": 129360,
         "triangles": 7425,
         "far": true
       },
       "lod2": {
-        "sourceHash": "2626564b7f3dda17",
+        "sourceHash": "a2617428ab7c5876",
         "buildVersion": 6,
         "bytes": 15596,
         "triangles": 699,

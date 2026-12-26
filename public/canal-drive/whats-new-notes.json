@@ -873,6 +873,100 @@
     },
     {
       "date": "2026-12-26",
+      "title": "The flower market stands on its street, and 6,764 pits in the pavement are filled",
+      "text": "The Singel climbs to a bridge at both ends of the Bloemenmarkt, but all sixteen stalls stood on one level, so the pavement buried the flowers of the outer ones. Each stall now stands on its own piece of street. All over the city, small holes in the pavement around posts and along walls showed bare ground; 6,764 of them are paved, and tree beds of bare soil lie level with the pavement.",
+      "where": [
+        4.892836,
+        52.36665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bloemenmarkt-floor-before.jpg",
+          "alt": "Crates and buckets of flowers sunk into the pavement",
+          "caption": "Bloemenmarkt — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemenmarkt-floor-after.jpg",
+          "alt": "The stall and its flowers stand on their own floor",
+          "caption": "Bloemenmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-namenmonument-pavement-before.jpg",
+          "alt": "A pit in the pavement along the wall",
+          "caption": "Namenmonument — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.75,
+              0.25,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-namenmonument-pavement-after.jpg",
+          "alt": "The pavement runs up to the wall",
+          "caption": "Namenmonument — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Cycle paths run on past garages, and no more double pavements",
+      "text": "The red cycle path used to stop on both sides of a garage entrance and start again behind it. It now runs on, at 236 driveways in the city. Next to tram lines, 239 pavements were drawn twice, 15 centimetres apart, because the game took them for tram stops; they are one pavement again. At Park Centraal the floor of the passage lies on the street.",
+      "where": [
+        4.8832,
+        52.3616
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-park-centraal-path-before.jpg",
+          "alt": "The red path ends at the garage entrance",
+          "caption": "Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0,
+              0.5,
+              1,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-park-centraal-path-after.jpg",
+          "alt": "The red path runs on past the garage entrance",
+          "caption": "Stadhouderskade — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-park-centraal-pavement-before.jpg",
+          "alt": "A step in the pavement beside the passage",
+          "caption": "Park Centraal — Before",
+          "guard": {
+            "target": [
+              0,
+              0.42,
+              0.42,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-park-centraal-pavement-after.jpg",
+          "alt": "One flat pavement in front of the passage",
+          "caption": "Park Centraal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [
