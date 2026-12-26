@@ -186,3 +186,12 @@ test('a street under a viaduct keeps its own markings; a road that is only up th
   const at = (deck: boolean, ground: number) => ({ onDeck: () => deck, findAtLevel: () => ground });
   assert.ok(streetBelow(at(true, 3), 0, 0)); assert.ok(!streetBelow(at(true, -1), 0, 0)); assert.ok(!streetBelow(at(false, 3), 0, 0));
 });
+
+test('the road is carried onto the surveyed deck, wherever its edge lies between two stations', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), p = { x: s, y: new Float64Array(n), s, halfWidth: new Float64Array(n).fill(5), under: [[8, 40]] as [number, number][], landing: [0, 6] as [number, number] };
+  // `hi` less its pad: from there on the road is up. It has to lie on the deck, by no more than a hand.
+  for (const edge of [30.05, 30.3, 30.5, 30.7, 30.95]) for (const v of endCarry(p, x => x > edge, x => x <= edge, () => true)!.hi) assert.ok(v - HOLE_CARRY_PAD_M < edge && v - HOLE_CARRY_PAD_M > edge - 0.2, `${v - HOLE_CARRY_PAD_M} for ${edge}`);
+  // A strip of a metre before the deck is the road's own; three metres are a path below.
+  const from = (wide: number) => endCarry(p, x => x > 30 + wide, x => x <= 30, () => true)!.hi[5] - HOLE_CARRY_PAD_M;
+  assert.ok(from(1) < 30, `${from(1)}`); assert.ok(from(3) > 32, `${from(3)}`);
+});

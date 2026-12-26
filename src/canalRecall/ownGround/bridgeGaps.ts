@@ -390,6 +390,8 @@ export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e:
   }
   return { left, right };
 }
+/** The carried road reaches this far onto the surveyed deck, and over a strip this wide before it, metres. */
+const EDGE_IN_M = 0.1, STRIP_MAX_M = 1.25;
 /**
  * A measured deck (stackDecks.ts) is cut off square at its ends, the surveyed deck under it often at a slant: between the two the survey still
  * draws the road as ground level (`road`), and it stayed on the slope under the deck. Per lane column, from each end in, that road is
@@ -411,7 +413,19 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     const stop = i !== e && !!p.landing?.[e ? 1 : 0] && !!below?.(x, y, i), edge = (p.s[i] + p.s[i === e ? i : i - dir]) / 2;
     // A lane is a metre wide: on a slanted end it is over the path below once both its sides are on the deck (52.405859, 4.922171).
     const side = (o: number) => onDeck(x - dy / l * o, y + dx / l * o);
-    if (stop && (onDeck(x, y) ? side(0.5) && side(-0.5) : !road(x, y, i))) { any = true; if (dir > 0) lo[c] = edge - HOLE_CARRY_PAD_M; else hi[c] = edge + HOLE_CARRY_PAD_M; break; }
+    // A strip this narrow before the surveyed deck is the road's own, no path below: the road stopped a metre short of its bridge (52.409314, 4.915388).
+    const strip = () => { for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= STRIP_MAX_M; j += dir) if (onDeck(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c])) return true; return false; };
+    if (stop && (onDeck(x, y) ? side(0.5) && side(-0.5) : !road(x, y, i) && !strip())) {
+      // The surveyed deck's own edge, between this station and the last: halfway, the road's corners on that edge fell to the street (52.390579, 4.916088).
+      let at = edge;
+      if (onDeck(x, y) && i !== e) {
+        const px = p.x[i - dir] - dy / l * cols[c], py = p.y[i - dir] + dx / l * cols[c], on = (t: number) => [0, 0.5, -0.5].every(o => onDeck(px + (x - px) * t - dy / l * o, py + (y - py) * t + dx / l * o));
+        let out = 0, inn = 1;
+        if (on(0)) inn = 0; else for (let k = 0; k < 6; k++) { const t = (out + inn) / 2; if (on(t)) inn = t; else out = t; }
+        at = p.s[i - dir] + (p.s[i] - p.s[i - dir]) * inn + dir * EDGE_IN_M;
+      }
+      any = true; if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M; break;
+    }
     if (stop && onDeck(x, y)) { gap = 0; continue; }
     if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) { any = true; if (dir > 0) lo[c] = p.s[i]; else hi[c] = p.s[i]; } break; }
     // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
