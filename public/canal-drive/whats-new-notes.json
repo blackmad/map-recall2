@@ -873,6 +873,63 @@
     },
     {
       "date": "2026-12-26",
+      "title": "Three schools rebuilt from street photos",
+      "text": "The Frankendael school on the Hogeweg has its white blocks over the windows, red doors and higher middle part. The St. Antonius school on the Lastageweg has its concrete frame, tall windows with red edges and cut-off corner on the canal. De Kleine Nicolaas on the Cornelis Krusemanstraat has its stepped brown-brick walls, small balcony and arched door. All three were plain boxes with equal windows before.",
+      "where": [
+        4.902175,
+        52.373167
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-lastageweg-school-before.jpg",
+          "alt": "A brown box with rows of equal windows behind a small canal bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-lastageweg-school-after.jpg",
+          "alt": "The same school with a pale concrete frame and tall windows with red edges",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-hogeweg-school-before.jpg",
+          "alt": "A plain brick box with small square windows in three rows",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.08,
+              0.37,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hogeweg-school-after.jpg",
+          "alt": "The same school with tall windows, white blocks and a white roof edge",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kleine-nicolaas-school-before.jpg",
+          "alt": "A box with wide dark window bands on the street corner",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.06,
+              0.57,
+              0.41
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kleine-nicolaas-school-after.jpg",
+          "alt": "The same corner with stepped brown-brick walls and white grid windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [

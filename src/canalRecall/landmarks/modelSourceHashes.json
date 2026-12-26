@@ -1,5 +1,5 @@
 {
-  "toolchain": "ec4073ec76bc1d33541d9ebb36572ab7e2c4b9ea888908f3d95e23975dea06e0",
+  "toolchain": "bd502b8b34ac78c63d318cdd3cb33f7be25faa3a2a24d99b7ae1e646e280102f",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1671,6 +1671,9 @@
     "minervahavenweg-17-19": "0c3adedf725db635f617789efc35e71659f387c04faa06ae1523fc5390798281",
     "rigakade-12": "f485541f16b47470adea94f52db89859fcdcae2d85e153f4128c3b0a8af519c3",
     "rigakade-29-37": "7d4dcbf14bfebc54815a11dc6802cc5cb38ec517eb5e27053b303550f9d672e6",
-    "rigakade-39-41": "2b137101eeaedbb3c9e87e3214a91fe95c5d64ec57b7998fb8994f889407d094"
+    "rigakade-39-41": "2b137101eeaedbb3c9e87e3214a91fe95c5d64ec57b7998fb8994f889407d094",
+    "cornelis-krusemanstraat-10": "d8f7c552cfc311afbc3423b08f53e24b76ca5ee39c008a9db57a5134fd18baa4",
+    "hogeweg-61": "a94a4b713bcc49ba2c8b029f0483f49b456c25a18a1a24552cd19d9c3380d963",
+    "lastageweg-50": "aaada50b6aba225baeea342b71fc8a2490d5063a7d70fa3867a4ae4420003978"
   }
 }

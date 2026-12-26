@@ -15487,12 +15487,12 @@
       "dateSource": "asset-update"
     },
     "ove-148-176.lod1": {
-      "updatedAt": "2026-12-25T21:46:58.942Z",
+      "updatedAt": "2026-12-26T03:56:25.444Z",
       "version": "2cb0fcdff477c315",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod2": {
-      "updatedAt": "2026-12-25T21:47:01.806Z",
+      "updatedAt": "2026-12-26T03:56:25.444Z",
       "version": "44109ad4e8b8a799",
       "dateSource": "asset-update"
     },
@@ -16027,12 +16027,12 @@
       "dateSource": "asset-update"
     },
     "ove-5-35.lod1": {
-      "updatedAt": "2026-12-25T21:46:59.222Z",
+      "updatedAt": "2026-12-26T03:56:25.488Z",
       "version": "e42aae3d211c7b1b",
       "dateSource": "asset-update"
     },
     "ove-5-35.lod2": {
-      "updatedAt": "2026-12-25T21:47:09.154Z",
+      "updatedAt": "2026-12-26T03:56:25.488Z",
       "version": "9ac41da7ba45fd91",
       "dateSource": "asset-update"
     },
@@ -24369,6 +24369,51 @@
     "rigakade-39-41.lod2": {
       "updatedAt": "2026-12-26T00:52:12.671Z",
       "version": "62c9a4687adb9eb6",
+      "dateSource": "asset-update"
+    },
+    "cornelis-krusemanstraat-10": {
+      "updatedAt": "2026-12-26T03:59:10.348Z",
+      "version": "c42767ff79919b6c",
+      "dateSource": "asset-update"
+    },
+    "cornelis-krusemanstraat-10.lod1": {
+      "updatedAt": "2026-12-26T04:00:01.000Z",
+      "version": "3384971b44945344",
+      "dateSource": "asset-update"
+    },
+    "cornelis-krusemanstraat-10.lod2": {
+      "updatedAt": "2026-12-26T04:00:03.000Z",
+      "version": "2bb69b3bfbdbfda7",
+      "dateSource": "asset-update"
+    },
+    "hogeweg-61": {
+      "updatedAt": "2026-12-26T03:58:20.716Z",
+      "version": "930110591fd8aa02",
+      "dateSource": "asset-update"
+    },
+    "hogeweg-61.lod1": {
+      "updatedAt": "2026-12-26T03:59:52.000Z",
+      "version": "f6209f885e8e39de",
+      "dateSource": "asset-update"
+    },
+    "hogeweg-61.lod2": {
+      "updatedAt": "2026-12-26T03:59:56.000Z",
+      "version": "716852ce3802f044",
+      "dateSource": "asset-update"
+    },
+    "lastageweg-50": {
+      "updatedAt": "2026-12-26T03:59:03.592Z",
+      "version": "e675b5e9decdb60d",
+      "dateSource": "asset-update"
+    },
+    "lastageweg-50.lod1": {
+      "updatedAt": "2026-12-26T03:59:57.000Z",
+      "version": "2715e4be6188c75e",
+      "dateSource": "asset-update"
+    },
+    "lastageweg-50.lod2": {
+      "updatedAt": "2026-12-26T04:00:00.000Z",
+      "version": "0bf9cf77b7b21d75",
       "dateSource": "asset-update"
     }
   }
