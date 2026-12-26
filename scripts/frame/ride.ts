@@ -198,7 +198,7 @@ export class Ride {
       return { pitch: c.pitch as number, vfov: c.fovDeg as number };
     }, [...SKY_MARK]);
     if (!view) return null;
-    try { return await holesInShot(await this.page.screenshot({ type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
+    try { return await holesInShot(await this.page.screenshot({ timeout: 180_000, type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
   }
 
   async shoot(p: Pose): Promise<Shot> {
@@ -217,11 +217,11 @@ export class Ride {
     await this.pixelRatio(null);
     if (this.o.tap && !await this.tap(this.o.tap)) problems.push('the point to click is not on the screen');
     // The first shot only shows what was still coming: keep the one that matches the shot before it.
-    let state = loaded.pending.length ? loaded : await this.settle(deadline), image = await this.page.screenshot({ type: 'png' }), small = await thumb(image), moved = 1;
+    let state = loaded.pending.length ? loaded : await this.settle(deadline), image = await this.page.screenshot({ timeout: 180_000, type: 'png' }), small = await thumb(image), moved = 1;
     for (let k = 1; k < MAX_SHOTS && moved > STILL_SHARE && !state.pending.length; k++) {
       await this.page.waitForTimeout(2000);
       state = await this.settle(deadline);
-      image = await this.page.screenshot({ type: 'png' });
+      image = await this.page.screenshot({ timeout: 180_000, type: 'png' });
       const next = await thumb(image);
       moved = changedShare(small, next);
       small = next;

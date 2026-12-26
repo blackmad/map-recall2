@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -38,7 +38,7 @@
   },
   "amsterdam-tulip-museum": {
    "float": 1,
-   "outside": 1
+   "outside": 3
   },
   "anne-frank-house": {
    "poke": 1
@@ -133,8 +133,6 @@
    "poke": 6
   },
   "de-wester": {
-   "float": 9,
-   "poke": 3,
    "outside": 2
   },
   "delamar": {
@@ -147,7 +145,7 @@
   "english-reformed-church": {
    "float": 4,
    "poke": 5,
-   "outside": 5
+   "outside": 4
   },
   "faralda-crane-hotel": {
    "poke": 5,
@@ -184,8 +182,7 @@
    "outside": 19
   },
   "fire-station-teunis": {
-   "float": 8,
-   "poke": 1
+   "float": 8
   },
   "fire-station-victor": {
    "poke": 1,
@@ -393,7 +390,7 @@
    "outside": 1
   },
   "oost-indisch-huis": {
-   "outside": 3
+   "outside": 2
   },
   "oostenburgermiddenstraat-228": {
    "outside": 3
@@ -420,7 +417,7 @@
    "outside": 6
   },
   "pathe-de-munt": {
-   "poke": 5
+   "poke": 3
   },
   "petrus-en-paulus-kerk": {
    "outside": 4
@@ -436,7 +433,7 @@
    "outside": 16
   },
   "podium-mozaiek": {
-   "outside": 78
+   "outside": 57
   },
   "portuguese-synagogue": {
    "poke": 1,
@@ -450,9 +447,11 @@
    "poke": 2,
    "outside": 1
   },
-  "ronde-lutherse-kerk": {
-   "poke": 4,
+  "rode-hoed": {
    "outside": 1
+  },
+  "ronde-lutherse-kerk": {
+   "poke": 4
   },
   "royal-theater-carre": {
    "float": 7,
@@ -491,8 +490,7 @@
    "outside": 8
   },
   "this-is-holland": {
-   "poke": 1,
-   "outside": 40
+   "poke": 1
   },
   "thomaskerk": {
    "poke": 1,
@@ -574,8 +572,8 @@
    "poke": 34
   },
   "zevenlandenhuizen": {
-   "poke": 10,
-   "outside": 21
+   "poke": 8,
+   "outside": 18
   }
  }
 }

@@ -201,7 +201,7 @@ const south: Front = {
 // ---- the round corner: three facets, one curved window per storey
 const round: Front[] = [0, 1, 2].map((i): Front => {
   const a = ROUND[i], b = ROUND[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), q = (15 + 30 * i) * Math.PI / 180;
-  return {tag: `corner ${i}`, a, b, n: [Math.sin(q), Math.cos(q)], ownEdge: true, segs: [{s: [0, L], bands: [[0.8, C.roof], [99, C.plaster]], wins: [
+  return {tag: `corner ${i}`, a, b, n: [Math.sin(q), Math.cos(q)], ownEdge: true, joinSplit: false, segs: [{s: [0, L], bands: [[0.8, C.roof], [99, C.plaster]], wins: [
     win(L / 2, L - 0.12, [0.95, 4.0], pane(1, [2.65])),
     ...([[5.75, 8.0], [9.25, 11.55], [12.45, 14.75], [15.75, 17.9]] as [number, number][]).map(y => win(L / 2, L - 0.12, y, {...glass(1, [1.5]), edge: 0.05}))]}]};
 });

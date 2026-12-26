@@ -1,0 +1,95 @@
+/** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
+import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, settleUnfinished, variantOf, verdict } from './model.ts';
+import { deviceLabel, sendResults, sends } from './send.ts';
+
+const $ = (id: string) => document.getElementById(id)!;
+const read = () => parseState(localStorage.getItem(STATE_KEY));
+const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s));
+const nameOf = (id: string) => variantOf(id)?.name ?? id;
+/** Between two rides, so the last page's memory is really gone. */
+const BREAK_S = 5;
+
+const rideUrl = (id: string) => `${location.pathname.includes('/canal-drive/') ? './' : '/ride'}?${rideQuery(id)}`;
+
+async function start(kind: TestState['kind']): Promise<void> {
+  const buttons = [...document.querySelectorAll('button')];
+  for (const b of buttons) b.disabled = true;
+  let engine = '';
+  if (kind === 'compare') {
+    $('status').textContent = 'Looking which parts this site has…';
+    try { engine = (await Promise.all(['js/engine.bundle.js', 'js/three-buildings.bundle.js'].map(async u => (await fetch(u)).text()))).join('\n'); } catch { /* then only the plain ride */ }
+  }
+  const s = newTest(kind, planRides(kind, engine), Date.now());
+  write(s);
+  location.href = rideUrl(s.plan[0]);
+}
+
+function el(tag: string, cls: string, text = ''): HTMLElement { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
+
+function card(o: Outcome, n: number, again: boolean): HTMLElement {
+  const box = el('section', 'ride');
+  box.append(el('h2', '', `${n}. ${nameOf(o.variant)}${again ? ', once more' : ''}`));
+  if (o.kind === 'done') {
+    const f = o.figures, dl = el('dl', '');
+    box.append(el('p', 'verdict', verdict(f)));
+    const row = (k: string, v: string) => { const d = el('div', ''); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); };
+    row('Frames a second', String(Math.round(f.fps)));
+    row('Slowest 5 %', `${Math.round(f.p95Ms)} ms`);
+    row('Pauses over 0.1 s', String(f.pauses));
+    row('Longest pause', `${(f.longestMs / 1000).toFixed(1)} s`);
+    row('Loading', `${Math.round(f.loadS)} s`);
+    if (f.dprStart != null && f.dprEnd != null) row('Sharpness', f.dprStart === f.dprEnd ? `${f.dprEnd.toFixed(1)}×` : `${f.dprStart.toFixed(1)}× to ${f.dprEnd.toFixed(1)}×`);
+    box.append(dl);
+  } else {
+    box.append(el('p', 'verdict bad', o.kind === 'crashed' ? `The page crashed ${o.phase === 'loading' ? 'while loading' : 'during the ride'}, after ${o.s} s${o.step ? ` (${o.step})` : ''}.`
+      : o.kind === 'interrupted' ? 'Not measured: the page was left or the screen went off.' : `Did not start: ${o.why}.`));
+  }
+  return box;
+}
+
+const device = () => deviceLabel({ userAgent: navigator.userAgent, width: screen.width, height: screen.height, ratio: devicePixelRatio });
+const version = async (): Promise<string> => { try { return (await (await fetch('deployment.json')).json() as { short?: string }).short ?? ''; } catch { return ''; /* a local page has none */ } };
+
+/** Sends the rides not sent yet; true once all are. A ride page may have opened meanwhile, so only the count is written. */
+async function send(s: TestState): Promise<boolean> {
+  if (!sends(location.hostname)) return false;
+  const sent = await sendResults(s, device(), await version()), now = read();
+  if (now?.startedAt === s.startedAt) write({ ...now, sent });
+  return sent === s.results.length;
+}
+
+async function show(s: TestState): Promise<void> {
+  const next = nextRide(s), sending = send(s);
+  $('intro').hidden = true;
+  $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
+  if (next) {
+    let left = BREAK_S;
+    const tick = () => { $('status').textContent = `Next: ${nameOf(next).toLowerCase()} (ride ${s.results.length + 1} of ${s.plan.length}), in ${left} s`; if (left-- <= 0) location.href = rideUrl(next); else setTimeout(tick, 1000); };
+    tick();
+    return;
+  }
+  $('status').textContent = 'Done.';
+  $('again').hidden = false;
+  const about = [device()], v = await version();
+  if (v) about.push(`version ${v}`);
+  about.push(new Date(s.startedAt).toLocaleString());
+  $('about').textContent = about.join(' · ');
+  if (!s.tells || !sends(location.hostname)) return;
+  $('status').textContent = 'Done. Sending the result…';
+  $('status').textContent = await sending ? 'Done, and the result is sent.' : 'Done, but the result could not be sent. It tries again when you open this page. A screenshot works too.';
+}
+
+$('quick').addEventListener('click', () => void start('quick'));
+$('compare').addEventListener('click', () => void start('compare'));
+$('search').addEventListener('click', () => void start('search'));
+$('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
+
+const found = read();
+if (found) {
+  // Opened with a ride still under way (the browser gave up reloading a page that crashed): count it and go on.
+  const s = settleUnfinished(found);
+  write(s);
+  void show(s);
+}
+// Back from the ride page through the browser's own memory of this one: read the state afresh.
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });

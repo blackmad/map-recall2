@@ -1,3 +1,4 @@
+import { markPlant, PETALS } from './plant-marks';
 import * as T from 'three';
 import { fitRect } from '../../src/canalRecall/roofMesh';
 import { houseboatHullProfile } from '../../src/canalRecall/houseboats';
@@ -571,17 +572,8 @@ export function addSideWindow(
   if (opts.flowerbox) {
     const fbT = side * (wallHalfW + 0.16);
     place(0, -0.14, fbT, 0.20, 0.15, winLen * 0.88, 'brick');
-    const nBlobs = Math.max(2, Math.round(winLen / 0.35));
-    for (let k = 0; k < nBlobs; k++) {
-      const bs = s - winLen * 0.34 + (winLen * 0.68 * k) / Math.max(1, nBlobs - 1);
-      const [bx, bz] = f.at(bs, fbT);
-      const bush = new T.IcosahedronGeometry(0.13, 1);
-      b.add(bush, 'green', bx, y + 0.05, bz, f.ang);
-      if (k % 2 === 0) {
-        const bloom = new T.IcosahedronGeometry(0.065, 0);
-        b.add(bloom, k % 4 === 0 ? 'red' : 'gold', bx, y + 0.15, bz, f.ang);
-      }
-    }
+    const [px, pz] = f.at(s, side * (wallHalfW + 0.24)), [ox, oz] = f.at(s, side * (wallHalfW + 1.24));
+    markPlant({kind: 'box', at: [px, y, pz], size: [winLen * 0.86, 1, 1], out: [ox - px, oz - pz], colour: PETALS.red});
   }
 }
 
@@ -1100,7 +1092,7 @@ export function addLifebuoy(
   }
 }
 
-/** Lush multi-sphere potted deck plant in terracotta, timber barrel, orzinc planter. */
+/** Potted deck plant in a terracotta, timber or zinc planter. */
 export function addDeckPlanter(
   f: BoatFrame,
   b: BuildingTools,
@@ -1118,23 +1110,10 @@ export function addDeckPlanter(
   const rim = new T.CylinderGeometry(0.35 * scale, 0.34 * scale, 0.06 * scale, 14);
   b.add(rim, potCol, px, y + potH, pz, f.ang);
 
-  // Clustered organic foliage spheres
-  const blobs: [number, number, number, number][] = [
-    [0, 0.24, 0, 0.32],
-    [-0.14, 0.16, 0.11, 0.24],
-    [0.15, 0.18, -0.10, 0.25],
-    [0.04, 0.40, 0.05, 0.22],
-  ];
-  for (const [ds, dy, dt, r] of blobs) {
-    const [bx, bz] = f.at(s + ds * scale, t + dt * scale);
-    b.add(new T.IcosahedronGeometry(r * scale, 1), 'green', bx, y + potH + dy * scale, bz, f.ang);
-  }
-  if (flowerCol) {
-    for (const [ds, dy, dt] of [[-0.10, 0.46, 0.10], [0.12, 0.42, -0.08], [0.02, 0.54, 0.02]] as const) {
-      const [fx, fz] = f.at(s + ds * scale, t + dt * scale);
-      b.add(new T.IcosahedronGeometry(0.085 * scale, 0), flowerCol, fx, y + potH + dy * scale, fz, f.ang);
-    }
-  }
+  // A plain green core inside the leaves the game plants here (plant-marks.ts); it is all that shows from far away.
+  b.add(new T.IcosahedronGeometry(0.25 * scale, 1), 'green', px, y + potH + 0.2 * scale, pz, f.ang);
+  markPlant({kind: flowerCol ? 'flower' : 'mound', at: [px, y + potH - 0.02 * scale, pz], size: [0.58 * scale, 0.58 * scale, 0.56 * scale],
+    colour: flowerCol === 'red' ? PETALS.red : flowerCol ? PETALS.gold : '#6f9a45'});
 }
 
 /** Stove flue chimney pipe with collar & conical Dutch rain cap. */

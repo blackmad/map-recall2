@@ -1362,8 +1362,8 @@ export interface ZFightResult {
 
 /**
  * Coplanar overlap (lane zfight-audit 2026-10-13). Every pair of same-facing triangles whose normals agree within `zAngleTol`
- * and whose smaller triangle's corners all lie within `zNearTol` of the larger one's plane is clipped in 2-D; the mean corner
- * offset (under `zPlaneTol`: coplanar, else near-coplanar) is the gap. The corner test, not the angle, is what makes two faces
+ * and whose smaller triangle's corners all lie within `zNearTol` of the larger one's plane is clipped in 2-D; the offset
+ * where the two overlap (under `zPlaneTol`: coplanar, else near-coplanar) is the gap. The corner test, not the angle, is what makes two faces
  * coplanar: 2.5 degrees only admits the noisy normals of narrow strips in quantised GLBs. Pairs from different parts or
  * materials always count; pairs of one part and one material count too (adjacent triangles share an edge, so the abutment
  * shrink leaves them no overlap; what remains is a doubled face). Overlap is summed per part pair and facing into patches;
@@ -1372,8 +1372,10 @@ export interface ZFightResult {
  * Candidates come from a spatial hash: quantised normal (bins as wide as the angle tolerance), 2 m cell, and the signed
  * distance from that cell's centre to the plane (0.1 m bins). Measuring the offset at the cell rather than at the origin keeps
  * two planes 2 degrees apart and 300 m from the origin in neighbouring bins (their origin offsets differ by metres).
+ *
+ * `flickerOnly` measures `area` and `tightArea` alone, several times faster: pairs of one material and pairs over `zTightTol` apart are skipped.
  */
-export function auditZFight(s: MaterialSoup, th: GeometryAuditThresholds = GEOMETRY_THRESHOLDS, part = partsOf(s, th.weld)): ZFightResult {
+export function auditZFight(s: MaterialSoup, th: GeometryAuditThresholds = GEOMETRY_THRESHOLDS, part = partsOf(s, th.weld), flickerOnly = false): ZFightResult {
   const nTri = s.indices.length / 3;
   interface T { i: number; p: V3[]; n: V3; d: number; area: number; min: V3; max: V3 }
   const tris: T[] = [];
@@ -1429,16 +1431,22 @@ export function auditZFight(s: MaterialSoup, th: GeometryAuditThresholds = GEOME
       if (B.min[0] > A.max[0] + th.zNearTol || A.min[0] > B.max[0] + th.zNearTol || B.min[1] > A.max[1] + th.zNearTol || A.min[1] > B.max[1] + th.zNearTol || B.min[2] > A.max[2] + th.zNearTol || A.min[2] > B.max[2] + th.zNearTol) continue;
       // The larger triangle carries the plane; the smaller one's corners are measured against it. A narrow strip's own normal
       // is noisy in a quantised GLB (3 mm of position error over a 20 cm strip tilts it 1.5 degrees), and extrapolating that
-      // plane across a big roof cell would turn the error into centimetres. All corners must lie within the band; the mean
-      // (signed) offset says which face is in front.
+      // plane across a big roof cell would turn the error into centimetres. All corners must lie within the band; the (signed)
+      // offset where the two overlap says how far apart they are and which face is in front. (Until 2026-12-25 it was the mean over the
+      // three corners, which for a 60 m rail over a short wall panel measures metres away from the overlap.)
       const R = A.area >= B.area ? A : B, Q = R === A ? B : A;
-      let offMax = 0, sd = 0;
-      for (const q of Q.p) { const o = R.n[0] * q[0] + R.n[1] * q[1] + R.n[2] * q[2] - R.d; offMax = Math.max(offMax, Math.abs(o)); sd += o / 3; }
+      let offMax = 0;
+      for (const q of Q.p) offMax = Math.max(offMax, Math.abs(R.n[0] * q[0] + R.n[1] * q[1] + R.n[2] * q[2] - R.d));
       if (offMax > th.zNearTol) continue;
+      // A material over itself cannot show, so it gets its own patch: in a mixed one it either counted as flicker or hid some.
+      const same = s.materials[s.triMaterial[A.i]].name === s.materials[s.triMaterial[B.i]].name;
+      if (flickerOnly && same) continue;
       const ov = coplanarOverlap(R.p, Q.p, R.n, th.zAbut);
       if (!ov || ov.area < 1e-4) continue;
+      const oc = ov.centroid, sd = (Q.d - Q.n[0] * oc[0] - Q.n[1] * oc[1] - Q.n[2] * oc[2]) / (Q.n[0] * R.n[0] + Q.n[1] * R.n[1] + Q.n[2] * R.n[2]);
       const near = Math.abs(sd) > th.zPlaneTol, tight = near && Math.abs(sd) < th.zTightTol, o = ov.area;
-      const pa = part[A.i], pb = part[B.i], k = `${Math.min(pa, pb)}|${Math.max(pa, pb)}|${near ? (tight ? 1 : 2) : 0}|${Math.round(R.n[0] * 20)},${Math.round(R.n[1] * 20)},${Math.round(R.n[2] * 20)}`;
+      if (flickerOnly && near && !tight) continue;
+      const pa = part[A.i], pb = part[B.i], k = `${same ? '=' : ''}${Math.min(pa, pb)}|${Math.max(pa, pb)}|${near ? (tight ? 1 : 2) : 0}|${Math.round(R.n[0] * 20)},${Math.round(R.n[1] * 20)},${Math.round(R.n[2] * 20)}`;
       let P = patches.get(k);
       if (!P) {
         const ma = s.materials[s.triMaterial[A.i]].name, mb = s.materials[s.triMaterial[B.i]].name;

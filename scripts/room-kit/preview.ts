@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { RoomKitLayer } from '../../src/canalRecall/roomKit/layer.js';
 import type { KitRoom } from '../../src/canalRecall/roomKit/slots.js';
 
+/** Where the packs are served: sheet.mjs's /kit unless a bundle says otherwise (scripts/home-rooms/build.ts). */
+declare const __KIT_BASE__: string | undefined;
 const w = window as unknown as { shoot: (rooms: KitRoom[], cam: { eye: number[]; at: number[]; fov: number }, size: [number, number]) => Promise<string>; picture: (room: KitRoom, cam: { eye: number[]; at: number[]; fov: number }, size: [number, number], px: [number, number]) => Promise<string>; stats: () => unknown };
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#8d6f5c');
-const layer = new RoomKitLayer(THREE, { base: '/kit', liftOf: () => 0, repaint: () => {} });
+const layer = new RoomKitLayer(THREE, { base: typeof __KIT_BASE__ === 'string' ? __KIT_BASE__ : '/kit', liftOf: () => 0, repaint: () => {} });
 scene.add(layer.root);
 w.shoot = async (rooms, cam, size) => {
   layer.setChunk('a', rooms);
@@ -14,6 +16,7 @@ w.shoot = async (rooms, cam, size) => {
   const c = new THREE.PerspectiveCamera(cam.fov, size[0] / size[1], 0.05, 300); c.up.set(0, 0, 1); c.position.set(cam.eye[0], cam.eye[1], cam.eye[2]); c.lookAt(cam.at[0], cam.at[1], cam.at[2]); c.updateMatrixWorld(); c.updateProjectionMatrix();
   // The layer makes a few new meshes a frame: a still waits for all of them.
   for (let i = 0; i < 8; i++) layer.update(c.position, new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+  while (layer.loading) await new Promise(r => setTimeout(r, 20)); // the covers and posters, asked for by the first mesh that has them
   renderer.setSize(size[0], size[1], false); renderer.render(scene, c);
   return renderer.domElement.toDataURL('image/jpeg', 0.92);
 };
