@@ -156,6 +156,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
+  // Rebuilt rows and blocks in closed streets (2026-12-27): only roofs show from afar.
+  'ot301': 300, 'noorlander-bellamystraat': 420, 'zaandammerplein-blok-c-dijk': 420, 'gratama-mozartkade': 420, 'kinkerstraat-89': 450, 'kinkerstraat-32': 450, 'westerdoksdijk-215': 700, 'treehouse-ndsm': 450, 'telegraaf-gebouw': 420, 'noorlander-hasebroekstraat': 420,
   // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
   'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
@@ -295,7 +297,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
   'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
   // round 11 (2026-12-23)
-  'begijnhofkapel': 600, 'rode-hoed': 500, 'royal-theater-carre': 700, 'zevenlandenhuizen': 450, 'bitterzoet': 400, 'diamant-museum': 450,
+  'begijnhofkapel': 380, 'rode-hoed': 500, 'royal-theater-carre': 700, 'zevenlandenhuizen': 420, 'bitterzoet': 300, 'diamant-museum': 380,
   'nieuwe-herengracht-93-143': 450,
   // round 10 (2026-12-23)
   'atrium-zuidas': 800, 'oude-turfmarkt-139': 800, 'binnengasthuis-kloveniersburgwal': 750, 'krakeling-passeerdersstraat': 700,
@@ -362,12 +364,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'wg-bastiaansestraat-2-10': 350,
   'wg-pesthuislaan-2-88': 350,
   // Kinkerstraat custom blocks (lane kinkerstraat-custom-20261213): wide multi-pand street rows and 1980s arcades capped with the fleet
-  'kinkerstraat-265': 400, 'kinkerstraat-227': 400, 'kinkerstraat-109': 400, 'kinkerstraat-173': 400,
-  'kinkerstraat-49-63': 400, 'kinkerstraat-65-87': 400, 'kinkerstraat-31-49': 400, 'kinkerstraat-315-359': 400,
-  'kinkerstraat-142-178': 400, 'kinkerstraat-334-374': 400, 'kinkerstraat-288-332': 400, 'kinkerstraat-244-286': 400,
+  'kinkerstraat-265': 400, 'kinkerstraat-227': 400, 'kinkerstraat-109': 330, 'kinkerstraat-173': 400,
+  'kinkerstraat-49-63': 260, 'kinkerstraat-65-87': 260, 'kinkerstraat-31-49': 260, 'kinkerstraat-315-359': 360,
+  'kinkerstraat-142-178': 300, 'kinkerstraat-334-374': 400, 'kinkerstraat-288-332': 400, 'kinkerstraat-244-286': 400,
   'kinkerstraat-363-371': 400, 'kinkerstraat-120-138': 400, 'kinkerstraat-186-202': 400, 'kinkerstraat-386-392': 400,
-  'kinkerstraat-1-29': 400, 'kinkerstraat-2-30': 400, 'kinkerstraat-56-84': 400, 'kinkerstraat-86-110': 400,
-  'kinkerstraat-112-116': 400, 'kinkerstraat-206-242': 400, 'kinkerstraat-376-380': 400,
+  'kinkerstraat-1-29': 400, 'kinkerstraat-2-30': 260, 'kinkerstraat-56-84': 260, 'kinkerstraat-86-110': 400,
+  'kinkerstraat-112-116': 240, 'kinkerstraat-206-242': 400, 'kinkerstraat-376-380': 400,
   // Low-poly upgrade (2026-12-17): the Antigravity models rebuilt to 7-36k triangles hit the 1,500 cap at 17-30 KB and
   // lifted the set's average over its 14 KB budget; from the air their slabs, podia and courts read at 450-500.
   // (Antoni van Leeuwenhoek's 1,823 is the cap bound's floor for ~30 separate roof levels: no cap gets it lower.)
@@ -446,7 +448,7 @@ export const LOD2_MIN_ALPHA = 0.5;
  * binnengasthuis-kloveniersburgwal (2026-12-25): 2,923 triangles, 55 KB uncapped (8.5-10 % "lost", its door leaves and
  * rails); capped 19 KB.
  */
-export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'binnengasthuis-kloveniersburgwal', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['ot301', 'treehouse-ndsm', 'kinkerstraat-89', 'kinkerstraat-32', 'westerdoksdijk-215', 'molenwerf-2-10', 'binnengasthuis-kloveniersburgwal', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',

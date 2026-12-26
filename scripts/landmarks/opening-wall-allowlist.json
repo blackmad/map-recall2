@@ -64,10 +64,6 @@
   "beest-het-lab": {
    "outside": 4
   },
-  "begijnhofkapel": {
-   "poke": 13,
-   "outside": 1
-  },
   "booking-hq": {
    "poke": 1
   },
@@ -428,9 +424,6 @@
    "float": 2,
    "outside": 18
   },
-  "ot301": {
-   "outside": 5
-  },
   "oude-kerk": {
    "poke": 1,
    "outside": 3
@@ -473,16 +466,8 @@
    "poke": 2,
    "outside": 1
   },
-  "rode-hoed": {
-   "outside": 1
-  },
   "ronde-lutherse-kerk": {
    "poke": 4,
-   "outside": 1
-  },
-  "royal-theater-carre": {
-   "float": 7,
-   "poke": 1,
    "outside": 1
   },
   "scheepvaartmuseum": {
@@ -535,10 +520,6 @@
   },
   "torture-museum": {
    "outside": 4
-  },
-  "treehouse-ndsm": {
-   "float": 3,
-   "poke": 1
   },
   "tropenmuseum": {
    "outside": 1
@@ -601,10 +582,6 @@
   },
   "wtc-amsterdam": {
    "poke": 34
-  },
-  "zevenlandenhuizen": {
-   "poke": 8,
-   "outside": 18
   }
  }
 }
