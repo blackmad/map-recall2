@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Cheerful example places (2026-12-26)
+
+- **Why:** David, ride note 084e4236, on the picture of steering into a street: its ride went to the war and genocide institute. "Please stop using this as our example poi, it's depressing. Remember that."
+- The picture pair and the ride in `tests/e2e/junction-calls.spec.ts` now go to the Houseboat Museum. Pick a cheerful destination for every picture, demo link and test ride; the junction (Weteringstraat to Prinsengracht) is the same.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
