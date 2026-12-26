@@ -52,10 +52,10 @@
           "caption": "Brick cube, Kattenburgerstraat — Before",
           "guard": {
             "target": [
-              0.02,
-              0.02,
-              0.96,
-              0.6
+              0,
+              0,
+              1,
+              0.82
             ]
           }
         },
