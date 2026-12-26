@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Two mosques and a Kingdom Hall in Noord get real models (2026-12-26)
+
+- **Models:** `al-houda-moskee` (J. Drijverweg 5, 1974, with the !WOON office), `emir-sultan-moskee` (Spelderholt 167, 1968) and `koninkrijkszaal-breedveld` (Breedveld 9, 2010), 2,400 to 6,000 triangles each. They had only
+  a rule-made kit. Sides measured on panoramas of 2018 to 2025 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891 and 908, 58 of the 392 are done.
+- **Low buildings live on their bands:** all three are under 5 m; what makes them recognisable is the blue edge, the red posts under a slab that stands 0.9 m out, or the light lines in dark brick, so those are measured and the
+  plain wall is left plain.
+- **A stacked batch must rebuild its lists on its parent branch.** The Zandkasteel branch rebuilt the generated model lists from `main` and so dropped the four models of the batch below it (Pathé Noord, Bijlmerparktheater,
+  Sacramentskerk, De Rietwijker). `npm run check:manual-landmarks` finds it ("stale model cache fingerprint"); fixed on that branch.
+
 ## Het Zandkasteel gets a real model (2026-12-26)
 
 - **Models:** `zandkasteel-oost` and `zandkasteel-west` (Alberts and Van Huut, 1987; 40,000 and 38,000 triangles, one per register building). The game drew it as 70 loose OpenStreetMap parts and called it a cinema. The eastern
