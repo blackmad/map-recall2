@@ -31,7 +31,7 @@ import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
 import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlotInference.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
 import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
@@ -61,6 +61,7 @@ import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/model
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
+import { urlParams } from '../../../src/canalRecall/urlParams.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
 
@@ -102,14 +103,14 @@ const flagOn = (name, fallback = true) => {
   const global = window[`__canalRecall${name[0].toUpperCase()}${name.slice(1)}`];
   if (typeof global === 'boolean') return global;
   try {
-    const value = new URLSearchParams(window.location.search).get(name);
+    const value = urlParams(window.location.search).get(name);
     if (value === '0' || value === 'false') return false;
     if (value === '1' || value === 'true') return true;
   } catch { /* no location */ }
   return fallback;
 };
 const numberFlag = name => {
-  try { const v = Number(new URLSearchParams(window.location.search).get(name)); return Number.isFinite(v) && v > 0 ? v : undefined; } catch { return undefined; }
+  try { const v = Number(urlParams(window.location.search).get(name)); return Number.isFinite(v) && v > 0 ? v : undefined; } catch { return undefined; }
 };
 
 /**
@@ -188,6 +189,9 @@ export class SignatureLandmarks {
      * 1000 m touch; `?landmarkReach=0` is the horizon-deep reach before (Infinity).
      */
     this.reachM = options.reachM ?? landmarkReachM(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
+    /** Phones: only models on the screen or this close (metres) load and count as in view (landmarkResidency.ts); null: all in the bounds. */
+    this.screenNearM = landmarkScreenNearM(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
+    this.screenMinPx = landmarkScreenMinPx(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
     /**
      * No model loads below this zoom (2026-10-23). The overview raster draws the
      * city to z15.6; below z15 "visible" is every landmark in Amsterdam, which is
@@ -746,6 +750,22 @@ export class SignatureLandmarks {
   /** A model's half-diagonal, metres (what `_nearby` pads the view by). */
   _radiusM(spec) { return Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2; }
 
+  /**
+   * Whether a model inside the view's bounds is wanted: always without `screenNearM` and from the air, otherwise when it
+   * is close by or its sphere is within `margin` half screens of the screen.
+   */
+  _screenWanted(spec, anchor, centre, margin) {
+    if (this.screenNearM === null || !anchor) return true;
+    return screenWanted(anchorDistanceM(anchor, centre) - this._radiusM(spec), this.screenNearM, () => this._onScreen(spec, margin) && !this._tooSmall(spec, anchor, margin));
+  }
+
+  /** Too small on the screen to hold as a model (`landmarkScreenMinPx`); never the building the ride asks about or lights up. */
+  _tooSmall(spec, anchor, margin) {
+    if (!this.screenMinPx || this._isLit({ spec })) return false;
+    const px = this._chunkRadiusPx(anchor, Math.max(this._radiusM(spec), spec.heightMetres || 0));
+    return tooSmallOnScreen(px, this.screenMinPx, margin > LANDMARK_SCREEN_LOAD_MARGIN);
+  }
+
   /** Keep loading and render culling aligned, including large footprint edges. */
   _nearby(spec, anchor = spec.surveyed?.anchor || spec.footprint?.centre, bounds = null) {
     if (!anchor) return !this.loadVisibleOnly;
@@ -792,6 +812,7 @@ export class SignatureLandmarks {
     const heading = this.camera.bearing() * Math.PI / 180, fx = Math.sin(heading), fy = Math.cos(heading);
     // Lane P2 (#325, `?popFade`): kept while within 1.25 x the reach, and never given back in its first 10 s.
     const hysteresis = this._popFade ??= popFadeFlag(), keepReach = keepReachM(this.reachM, hysteresis);
+    const screenRule = this.screenNearM !== null && !this._aerialNow();
     const models = this._entries.map(entry => {
       const anchor = entry.placement?.anchor || entry.spec.surveyed?.anchor || entry.spec.footprint?.centre;
       const highlighted = entry.highlighted || (this.activeLandmarkId && entry.spec.landmarkId === this.activeLandmarkId);
@@ -799,7 +820,8 @@ export class SignatureLandmarks {
         id: entry.spec.id,
         distanceSq: anchor ? ((anchor[0] - center.lng) * cos) ** 2 + (anchor[1] - center.lat) ** 2 : 0,
         behind: ahead && !!anchor && ((anchor[0] - center.lng) * cos * fx + (anchor[1] - center.lat) * fy) < 0,
-        inView: !anchor || (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))),
+        inView: !anchor || (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))
+          && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN))),
         // Procedural building types rebuild a whole instanced scene; a level swap in flight owns its entry.
         evictable: !!anchor && !entry.spec.sceneFactory && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
       };
@@ -880,6 +902,21 @@ export class SignatureLandmarks {
     this._requestModelsPass(null);
   }
 
+  /**
+   * The walk judges the screen by the last drawn camera, and skips while its clock runs, so a camera that stops may leave
+   * models on the screen unasked. Looks again after the clock, until the camera it judged is the one that is drawn.
+   */
+  _walkAgainOnceDrawn() {
+    if (this._screenWalkTimer) return;
+    const judged = this._clipFromWorld?.elements.slice() ?? null;
+    this._screenWalkTimer = setTimeout(() => {
+      this._screenWalkTimer = 0;
+      const now = this._clipFromWorld?.elements;
+      if (this._removed || !now || (judged && now.every((v, i) => v === judged[i]))) return;
+      this._requestModels();
+    }, LANDMARK_SCREEN_WALK_MS);
+  }
+
   /** One request walk; `reveal` (the reveal hand-over) lets it run while suspended, for its remaining budget. */
   _requestModelsPass(reveal) {
     const maxPending = this._maxFetchPending || 8;
@@ -896,10 +933,25 @@ export class SignatureLandmarks {
       this._gateCheck(view);
       return;
     }
+    // Models beside the screen wait (`screenNearM`); a turn brings them in without moving the bounds much, so the walk is
+    // repeated on a clock while any wait.
+    const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
+    if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) return;
     const reachFrom = this.loadVisibleOnly && Number.isFinite(this.reachM) ? this.camera.center() : null;
     let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
         && (!reachFrom || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, reachFrom, this.reachM, this._radiusM(spec))))));
+    let beside = 0;
+    if (screenRule) {
+      const from = this.camera.center();
+      candidates = candidates.filter(spec => {
+        const wanted = this._screenWanted(spec, spec.surveyed?.anchor || spec.footprint?.centre, from, LANDMARK_SCREEN_LOAD_MARGIN);
+        if (!wanted) beside++;
+        return wanted;
+      });
+    }
+    this._screenWalk = beside && !candidates.length ? { at: performance.now(), rev: this._requestRev } : null;
+    if (beside) this._walkAgainOnceDrawn();
     // Desktop-perf 2026-11-27 (landmarkResidency.ts, `?landmarkCooldown=0` off): one given back lately waits, unless on
     // screen. While any waits the gate stays open, so it is asked for the walk after its wait ends.
     let cooling = 0;
@@ -914,7 +966,7 @@ export class SignatureLandmarks {
       });
     }
     this.cooldownSkips = (this.cooldownSkips || 0) + cooling;
-    this._requestIdle = view && !reveal && !candidates.length && !cooling ? { rev: this._requestRev, models: this.models, generation: this._generation, view: { ...view }, slack: this._loadableSlack(view) } : null;
+    this._requestIdle = view && !reveal && !candidates.length && !cooling && !beside ? { rev: this._requestRev, models: this.models, generation: this._generation, view: { ...view }, slack: this._loadableSlack(view) } : null;
     const center = this.camera.center();
     const cosLat = Math.cos(center.lat * Math.PI / 180);
     let fwdX = 0, fwdY = 0, hasFwd = false;
@@ -1598,7 +1650,7 @@ export class SignatureLandmarks {
   _releaseOn() {
     if (this._releaseFlag === undefined) {
       let off = false;
-      try { off = new URLSearchParams(window.location.search).get('landmarkRelease') === '0'; } catch { /* no location */ }
+      try { off = urlParams(window.location.search).get('landmarkRelease') === '0'; } catch { /* no location */ }
       this._releaseFlag = !off;
     }
     return this._releaseFlag;
@@ -1716,12 +1768,12 @@ export class SignatureLandmarks {
   }
 
   /** Whether a model's footprint sphere is on screen through the last drawn camera (true before a frame: unknown). */
-  _onScreen(spec) {
+  _onScreen(spec, margin = 0.1) {
     const clip = this._clipFromWorld, anchor = spec.surveyed?.anchor || spec.footprint?.centre;
     if (!clip || !this._sharedRoot || !anchor) return true;
     const h = spec.heightMetres || 20, m = this.maplibregl.MercatorCoordinate.fromLngLat(anchor, h / 2);
     const p = (this._onScreenV ??= new THREE.Vector3()).set(m.x, m.y, m.z).applyMatrix4(this._sharedRoot.matrixWorld);
-    return sphereOnScreen(clip.elements, [p.x, p.y, p.z], Math.hypot(this._radiusM(spec), h / 2));
+    return sphereOnScreen(clip.elements, [p.x, p.y, p.z], Math.hypot(this._radiusM(spec), h / 2), margin);
   }
 
   /** A footprint radius at `anchor` in CSS pixels through the last drawn camera (null before a frame or behind it). */

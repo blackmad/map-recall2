@@ -15,6 +15,11 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
+
+Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once a real iPhone has ridden `?cam=chase`, `close` and `fps` and the low view takes no more memory and holds its frame rate. Riders who chose a view keep it. Also
+left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
+
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
 
 Phones and tablets stay on the Bright day until their crash is understood (`look/timeOfDay.ts` `touch`). Lamps baked into the ground (parks), floodlit churches and bridges, boats and the bike's own lamp give no light yet.

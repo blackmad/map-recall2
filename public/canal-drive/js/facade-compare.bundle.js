@@ -76,10 +76,10 @@
   }
   var rgbToHex = (c2) => "#" + c2.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0")).join("");
   function rgbToHsl([r, g3, b]) {
-    const R = r / 255, G2 = g3 / 255, B2 = b / 255, max = Math.max(R, G2, B2), min = Math.min(R, G2, B2), l = (max + min) / 2;
+    const R = r / 255, G2 = g3 / 255, B3 = b / 255, max = Math.max(R, G2, B3), min = Math.min(R, G2, B3), l = (max + min) / 2;
     if (max === min) return [0, 0, l];
     const d = max - min, s2 = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    const h = max === R ? (G2 - B2) / d + (G2 < B2 ? 6 : 0) : max === G2 ? (B2 - R) / d + 2 : (R - G2) / d + 4;
+    const h = max === R ? (G2 - B3) / d + (G2 < B3 ? 6 : 0) : max === G2 ? (B3 - R) / d + 2 : (R - G2) / d + 4;
     return [h * 60, s2, l];
   }
   function hslToRgb([h, s2, l]) {
@@ -450,6 +450,17 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = new URLSearchParams();
+  function urlParams(search) {
+    if (search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/houseLine/statedHouses.ts
   var held = globalThis;
   function offerStatedHouses(lookup) {
@@ -485,16 +496,16 @@
       let n = cross2(sub2(b, a), sub2(c2, a));
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-7) return;
-      let B2 = b, C = c2, UB = ub, UC = uc;
+      let B3 = b, C = c2, UB = ub, UC = uc;
       if (dot2(n, hint) < 0) {
-        B2 = c2;
+        B3 = c2;
         C = b;
         UB = uc;
         UC = ub;
         n = [-n[0], -n[1], -n[2]];
       }
       const w = this.dir([n[0] / l, n[1] / l, n[2] / l]);
-      const t = { p: [this.world(a), this.world(B2), this.world(C)], uv: [ua, UB, UC], part, n: w };
+      const t = { p: [this.world(a), this.world(B3), this.world(C)], uv: [ua, UB, UC], part, n: w };
       if (hex) t.hex = hex;
       this.out.push(t);
     }
@@ -884,9 +895,9 @@
     const disc3 = (rr, z, part, up, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
-        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B2 = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
-        if (up) s2.tri(O, A, B2, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
-        else s2.tri(O, B2, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
+        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B3 = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
+        if (up) s2.tri(O, A, B3, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
+        else s2.tri(O, B3, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
       }
     };
     ring(rad, foot, r.riseM, "plate");
@@ -1048,31 +1059,31 @@
   }
   var BALCONY_LOOK = { depthM: 1, slabM: 0.2, railM: 1, barM: 0.025, barGapM: 0.11, railBarM: 0.05, slab: "#c9c4b8", dark: "#262828" };
   function drawBalconies(s2, kit, L, W3, e) {
-    const B2 = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    const B3 = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     for (const b of kit.balconies ?? []) {
-      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B2.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B2.dark;
+      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B3.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B3.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
       for (let r = r0; r < r1; r++) {
-        const zf = kit.z0 + r * kit.storeyM, zr = zf + B2.railM;
-        frontBox(s2, L, e, c0, c1, PLATE_O - 0.02, d, zf - B2.slabM, zf, "trim", B2.slab);
+        const zf = kit.z0 + r * kit.storeyM, zr = zf + B3.railM;
+        frontBox(s2, L, e, c0, c1, PLATE_O - 0.02, d, zf - B3.slabM, zf, "trim", B3.slab);
         if (b.rail === "solid") {
           frontBox(s2, L, e, c0, c1, d - 0.12, d, zf, zr, "trim", wh);
           continue;
         }
-        frontBox(s2, L, e, c0, c1, d - B2.railBarM, d, zr - B2.railBarM, zr, "trim", hex);
-        q2(c0, c1, zf + 0.08, zf + 0.08 + B2.railBarM, d - B2.railBarM / 2, "trim", hex);
-        const n = Math.max(2, Math.round((c1 - c0) / B2.barGapM));
+        frontBox(s2, L, e, c0, c1, d - B3.railBarM, d, zr - B3.railBarM, zr, "trim", hex);
+        q2(c0, c1, zf + 0.08, zf + 0.08 + B3.railBarM, d - B3.railBarM / 2, "trim", hex);
+        const n = Math.max(2, Math.round((c1 - c0) / B3.barGapM));
         for (let i = 0; i <= n; i++) {
-          const x = c0 + (c1 - c0) * i / n, h = B2.barM / 2;
-          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B2.railBarM / 2, "trim", hex);
+          const x = c0 + (c1 - c0) * i / n, h = B3.barM / 2;
+          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B3.railBarM / 2, "trim", hex);
         }
-        const m = Math.max(2, Math.round((d - PLATE_O) / B2.barGapM));
+        const m = Math.max(2, Math.round((d - PLATE_O) / B3.barGapM));
         for (const [c2, sg] of [[c0, -1], [c1, 1]]) {
           const hint = [0, e * sg, 0];
-          s2.quad(P2(c2, PLATE_O, zr - B2.railBarM), P2(c2, d, zr - B2.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
+          s2.quad(P2(c2, PLATE_O, zr - B3.railBarM), P2(c2, d, zr - B3.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           for (let i = 0; i < m; i++) {
-            const o = PLATE_O + (d - PLATE_O) * i / m, h = B2.barM / 2;
+            const o = PLATE_O + (d - PLATE_O) * i / m, h = B3.barM / 2;
             s2.quad(P2(c2, o - h, zf), P2(c2, o + h, zf), P2(c2, o + h, zr), P2(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           }
         }
@@ -1872,9 +1883,9 @@
     const belt = c2.dress === "belt" && (c2.shape === "neck" || c2.shape === "bell");
     const neck = clamp3((c2.neckW ?? (belt ? 2 * foot * (c2.shape === "bell" ? 0.46 : 0.5) : defaultNeck)) / 2, 0.45, foot * 0.8);
     const kitCap = c2.shape === "neck" || c2.shape === "bell" ? capRiseOf({ gable: c2.shape, ...c2.cap ? { crownCap: c2.cap } : {} }, T, 2 * foot) : 0;
-    const B2 = BELT_GABLE;
-    const cap2 = belt ? c2.shape === "bell" ? clamp3(T * B2.bellCap[0], 0.3, B2.bellCap[1]) : clamp3(T * B2.neckCap[0], 0.3, B2.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
-    const steps = c2.shape === "step" ? c2.steps && c2.steps >= 1 ? clamp3(Math.round(c2.steps), 1, 8) : c2.dress === "belt" ? clamp3(Math.round(T / B2.tread), B2.steps[0], B2.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
+    const B3 = BELT_GABLE;
+    const cap2 = belt ? c2.shape === "bell" ? clamp3(T * B3.bellCap[0], 0.3, B3.bellCap[1]) : clamp3(T * B3.neckCap[0], 0.3, B3.neckCap[1]) : c2.shape === "neck" || c2.shape === "bell" ? kitCap : c2.shape === "raised" ? clamp3(c2.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c2.bandM ?? 0.5)) * 0.35)) : 0;
+    const steps = c2.shape === "step" ? c2.steps && c2.steps >= 1 ? clamp3(Math.round(c2.steps), 1, 8) : c2.dress === "belt" ? clamp3(Math.round(T / B3.tread), B3.steps[0], B3.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
     return { half, T, foot, neck, cap: cap2, steps };
   }
   var KIT_Z = 10;
@@ -3094,9 +3105,9 @@
   var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   var crossV = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   function tri(out, a, b, c2, ua, ub, uc, layer, hex, hint) {
-    let n = crossV(sub3(b, a), sub3(c2, a)), B2 = b, C = c2, UB = ub, UC = uc;
+    let n = crossV(sub3(b, a), sub3(c2, a)), B3 = b, C = c2, UB = ub, UC = uc;
     if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) {
-      B2 = c2;
+      B3 = c2;
       C = b;
       UB = uc;
       UC = ub;
@@ -3104,7 +3115,7 @@
     }
     const l = Math.hypot(n[0], n[1], n[2]);
     if (l < 1e-9) return;
-    out.push({ p: [a, B2, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
+    out.push({ p: [a, B3, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
   }
   function formTriangles(form, ring, toLocal2) {
     let pts = cleanRing(ring);
@@ -6104,9 +6115,9 @@
   var TriSink = class {
     out = [];
     tri(a, b, c2, ua, ub, uc, layer, hex, hint) {
-      let n = cross3(sub4(b, a), sub4(c2, a)), B2 = b, C = c2, UB = ub, UC = uc;
+      let n = cross3(sub4(b, a), sub4(c2, a)), B3 = b, C = c2, UB = ub, UC = uc;
       if (dot3(n, hint) < 0) {
-        B2 = c2;
+        B3 = c2;
         C = b;
         UB = uc;
         UC = ub;
@@ -6114,7 +6125,7 @@
       }
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-9) return;
-      this.out.push({ p: [a, B2, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
+      this.out.push({ p: [a, B3, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
     }
   };
   function stage(sink, cx2, cy, ang, shape, w0, w1, z0, z1, mat, hexOverride) {
@@ -7402,20 +7413,20 @@ if (vGrid > 1.5) {
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
   function guardRun(box, r, y, top, kind, guardM) {
-    const B2 = BALUSTER;
+    const B3 = BALUSTER;
     const rail3 = (ya, yb, w) => r.along === "x" ? box(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
-    rail3(top - B2.railHM, top, B2.railDM);
-    rail3(y, y + B2.baseHM, B2.railDM * 0.8);
-    const pitch = kind === "iron" ? B2.ironPitchM : B2.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
+    rail3(top - B3.railHM, top, B3.railDM);
+    rail3(y, y + B3.baseHM, B3.railDM * 0.8);
+    const pitch = kind === "iron" ? B3.ironPitchM : B3.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
     let balusters = 0;
     for (let k = 1; k < count; k++) {
       const t = r.a + (r.c - r.a) * k / count;
       const post = (w, ya, yb, skip) => r.along === "x" ? box(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
-      if (kind === "iron") post(B2.ironBarM, y + B2.baseHM, top - B2.railHM, ["top", "bottom", "back"]);
+      if (kind === "iron") post(B3.ironBarM, y + B3.baseHM, top - B3.railHM, ["top", "bottom", "back"]);
       else {
-        const span2 = guardM - B2.railHM - B2.baseHM, mid = y + B2.baseHM + span2 * B2.bulbAtK;
-        post(B2.shaftM, y + B2.baseHM, top - B2.railHM, ["top", "bottom", "back"]);
-        post(B2.bulbM, mid - B2.bulbHM / 2, mid + B2.bulbHM / 2, ["top", "bottom", "back"]);
+        const span2 = guardM - B3.railHM - B3.baseHM, mid = y + B3.baseHM + span2 * B3.bulbAtK;
+        post(B3.shaftM, y + B3.baseHM, top - B3.railHM, ["top", "bottom", "back"]);
+        post(B3.bulbM, mid - B3.bulbHM / 2, mid + B3.bulbHM / 2, ["top", "bottom", "back"]);
       }
       balusters++;
     }
@@ -8322,9 +8333,9 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     /** A four-sided bump (a low pyramid) over the rectangle at height z, apex `h` up: 4 tris, each face its own light. */
     bump(x0, x1, y0, y1, z, h, hex, hex2 = hex) {
       const c2 = [(x0 + x1) / 2, (y0 + y1) / 2, z + h];
-      const A = [x0, y0, z], B2 = [x1, y0, z], C = [x1, y1, z], D2 = [x0, y1, z];
-      this.tri(A, B2, c2, shade2(hex, 0.82), [0, -1, 1]);
-      this.tri(B2, C, c2, hex2, [1, 0, 1]);
+      const A = [x0, y0, z], B3 = [x1, y0, z], C = [x1, y1, z], D2 = [x0, y1, z];
+      this.tri(A, B3, c2, shade2(hex, 0.82), [0, -1, 1]);
+      this.tri(B3, C, c2, hex2, [1, 0, 1]);
       this.tri(C, D2, c2, hex, [0, 1, 1]);
       this.tri(D2, A, c2, shade2(hex2, 0.9), [-1, 0, 1]);
     }
@@ -15272,13 +15283,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return top;
   }
   function blockCourse(c2, s2, row) {
-    const B2 = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
+    const B3 = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
     const xs = row.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
     for (const [x0, x1] of xs) {
-      const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B2.w + B2.gap))), step = (x1 - x0 + 0.2) / n;
+      const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B3.w + B3.gap))), step = (x1 - x0 + 0.2) / n;
       for (let i = 0; i < n; i++) {
-        const a = x0 - 0.1 + i * step + (step - B2.w) / 2, h = i % 2 ? B2.short : B2.tall;
-        s2.strip(c2.f, a, a + B2.w, B2.out, z, Math.min(c2.top, z + h), white);
+        const a = x0 - 0.1 + i * step + (step - B3.w) / 2, h = i % 2 ? B3.short : B3.tall;
+        s2.strip(c2.f, a, a + B3.w, B3.out, z, Math.min(c2.top, z + h), white);
       }
     }
     const gaps = [];
@@ -15289,21 +15300,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     gaps.push([at, c2.f.len]);
     for (const [g0, g1] of gaps) {
-      const n = Math.floor((g1 - g0) / B2.pier);
+      const n = Math.floor((g1 - g0) / B3.pier);
       for (let i = 0; i < n; i++) {
-        const a = g0 + (g1 - g0) * (i + 0.5) / n - B2.w / 2;
-        s2.strip(c2.f, a, a + B2.w, B2.out, z, Math.min(c2.top, z + (i % 2 ? B2.short : B2.tall)), white);
+        const a = g0 + (g1 - g0) * (i + 0.5) / n - B3.w / 2;
+        s2.strip(c2.f, a, a + B3.w, B3.out, z, Math.min(c2.top, z + (i % 2 ? B3.short : B3.tall)), white);
       }
     }
   }
   function brickBand(c2, s2, row) {
-    const B2 = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c2.top, z + B2.h);
+    const B3 = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c2.top, z + B3.h);
     if (zt - z < 0.1) return;
-    s2.strip(c2.f, 0, c2.f.len, B2.out, z, zt, shadeHex2(c2.wallHex, B2.band));
-    const n = Math.max(1, Math.floor(c2.f.len / B2.pitch)), zm = (z + zt) / 2;
+    s2.strip(c2.f, 0, c2.f.len, B3.out, z, zt, shadeHex2(c2.wallHex, B3.band));
+    const n = Math.max(1, Math.floor(c2.f.len / B3.pitch)), zm = (z + zt) / 2;
     for (let i = 0; i < n; i++) {
       const x = (i + 0.5) * c2.f.len / n;
-      s2.strip(c2.f, x - B2.block / 2, x + B2.block / 2, B2.blockOut, zm - B2.block / 2, zm + B2.block / 2, shadeHex2(c2.wallHex, B2.dark));
+      s2.strip(c2.f, x - B3.block / 2, x + B3.block / 2, B3.blockOut, zm - B3.block / 2, zm + B3.block / 2, shadeHex2(c2.wallHex, B3.dark));
     }
   }
   var ARCH_GLASS = "#3d4955";
@@ -15326,13 +15337,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var windowDice = (c2, row, x) => [hash012(`${c2.id}:hang:${row}:${x.toFixed(1)}`), hash012(`${c2.id}:hang2:${row}:${x.toFixed(1)}`)];
   function rowSashPieces(g3, x0, x1, z0, z1, dice) {
-    const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B2 = g3.barM;
+    const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B3 = g3.barM;
     if (w < 0.3 || h < 0.4) return [];
     const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out = [];
     const glass = (a, b, hex) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex });
     const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE });
-    const vbar = (x, b0, b1) => piece(x - B2 / 2, x + B2 / 2, b0, b1);
-    const hbar = (z, wide = 1) => piece(gx0, gx1, z - B2 * wide / 2, z + B2 * wide / 2);
+    const vbar = (x, b0, b1) => piece(x - B3 / 2, x + B3 / 2, b0, b1);
+    const hbar = (z, wide = 1) => piece(gx0, gx1, z - B3 * wide / 2, z + B3 * wide / 2);
     const split = gz1 - (gz1 - gz0) * 0.29;
     if (dice) out.push(...rowClearGlass(gx0, gx1, gz0, split, gz1, ...dice).map((p) => ({ ...p, out: ROW_SASH_OUT.glass })));
     else {
@@ -15355,8 +15366,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const zt = gz1 - gh * 0.36;
       hbar(zt, 1.8);
       vbar(mid, gz0, gz1);
-      out[out.length - 1].x0 = mid - B2 * 0.9;
-      out[out.length - 1].x1 = mid + B2 * 0.9;
+      out[out.length - 1].x0 = mid - B3 * 0.9;
+      out[out.length - 1].x1 = mid + B3 * 0.9;
     } else {
       const zt = g3.kind === "casement-toplight" ? gz1 - gh * 0.25 : split;
       hbar(zt, 1.4);
@@ -15728,13 +15739,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     s2.box(c2.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
     s2.box(c2.f, 0, L, 0, K2.coronaOut, zc, t, P2, true);
     if (dr.centre === "pediment" || dr.centre === "segmental") {
-      const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B2 = K2.pediment.band;
+      const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B3 = K2.pediment.band;
       if (dr.centre === "pediment") {
         s2.wallQuad(c2.f, [[a, t], [b, t], [mid, t + rise], [mid, t + rise]], 0.04, shadeHex2(P2, 0.9));
         for (const [p0, p1] of [[[a - 0.04, t], [mid, t + rise]], [[mid, t + rise], [b + 0.04, t]]]) {
-          wallBar(c2, s2, [p0[0], p0[1] - B2 * 0.35], [p1[0], p1[1] - B2 * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
-          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.15], [p1[0], p1[1] + B2 * 0.15], B2 * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
-          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.6], [p1[0], p1[1] + B2 * 0.6], B2 * 0.55, K2.bedOut, P2);
+          wallBar(c2, s2, [p0[0], p0[1] - B3 * 0.35], [p1[0], p1[1] - B3 * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
+          wallBar(c2, s2, [p0[0], p0[1] + B3 * 0.15], [p1[0], p1[1] + B3 * 0.15], B3 * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
+          wallBar(c2, s2, [p0[0], p0[1] + B3 * 0.6], [p1[0], p1[1] + B3 * 0.6], B3 * 0.55, K2.bedOut, P2);
         }
         s2.box(c2.f, a, b, 0, K2.bedOut - 0.08, t, t + 0.08, shadeHex2(P2, 0.86));
       } else {
@@ -15742,7 +15753,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         for (let i = 0; i < n; i++) {
           const u0 = i / n, u1 = (i + 1) / n, x0 = a + w * u0, x1 = a + w * u1;
           s2.wallQuad(c2.f, [[x0, t], [x1, t], [x1, t + h(u1)], [x0, t + h(u0)]], 0.06, P2);
-          wallBar(c2, s2, [x0, t + h(u0) + B2 / 2], [x1, t + h(u1) + B2 / 2], B2, K2.bedOut, P2);
+          wallBar(c2, s2, [x0, t + h(u0) + B3 / 2], [x1, t + h(u1) + B3 / 2], B3, K2.bedOut, P2);
         }
       }
     } else if (dr.centre === "balustrade") {
@@ -16493,7 +16504,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     // --- Projections --------------------------------------------------------------------------
     { id: "read-bay", styles: ["school", "c19", "canal"], p: 0, street: true, group: "oriel", build: (c2, s2) => {
-      const brick = (c2.period ?? c2.style) === "school", B2 = READ_BAY;
+      const brick = (c2.period ?? c2.style) === "school", B3 = READ_BAY;
       for (const p of readBays(c2)) {
         const face = (a, b, u0, u1, out, z0, z1, hex) => {
           const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, no = dx / l, f8 = c2.f;
@@ -16503,17 +16514,17 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           };
           s2.quad(at2(u0, z0), at2(u1, z0), at2(u1, z1), at2(u0, z1), [f8.ux * nx + f8.nx * no, f8.uy * nx + f8.ny * no, 0], hex);
         };
-        const cant = B2.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B2.depth], [p.x + p.hw - cant, B2.depth], [p.x + p.hw, 0]];
+        const cant = B3.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B3.depth], [p.x + p.hw - cant, B3.depth], [p.x + p.hw, 0]];
         const sides = [0, 1, 2].map((i) => [corners[i], corners[i + 1]]);
         const at = ([x, o], z) => [c2.f.x0 + c2.f.ux * x + c2.f.nx * o, c2.f.y0 + c2.f.uy * x + c2.f.ny * o, z];
         for (const [a, b] of sides) face(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
         s2.quad(at(corners[0], p.z0 - 0.14), at(corners[3], p.z0 - 0.14), at(corners[2], p.z0 - 0.14), at(corners[1], p.z0 - 0.14), [0, 0, -1], brick ? CREAM : WHITE);
-        s2.box(c2.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B2.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
+        s2.box(c2.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B3.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
         for (const [a, b] of sides) face(a, b, 0, 1, 0, p.z0, p.z1, brick ? c2.wallHex : WHITE);
         for (const { z0, z1 } of p.rows) for (const [i, [a, b]] of sides.entries()) {
-          const edge = B2.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
-          face(a, b, 0.02, 0.98, 0.012, z0 - B2.rail, z1 + B2.rail, WHITE);
-          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B2.glass);
+          const edge = B3.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
+          face(a, b, 0.02, 0.98, 0.012, z0 - B3.rail, z1 + B3.rail, WHITE);
+          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B3.glass);
         }
       }
     } },
@@ -17370,7 +17381,7 @@ if (vThinM > 0.0) {
   var DEPTH_FADE_DETAIL_SPAN = 0.4;
   function depthFadeStrength() {
     const g3 = globalThis;
-    const fromUrl = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("fadeStrength") : null;
+    const fromUrl = typeof URLSearchParams === "function" ? urlParams(g3.location?.search ?? "").get("fadeStrength") : null;
     const raw = g3.__canalRecallFadeStrength ?? fromUrl;
     const n = raw === null || raw === void 0 || raw === "" ? NaN : Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(2, n)) : 1;
@@ -19438,6 +19449,10 @@ ${HIGHLIGHT_GLSL}`
     luggage: ["freitag", "freitag-store", "kapten-son", "rimowa", "longchamp"]
   };
   var BY_KEY = new Map(Object.entries(BRAND_ROOMS).flatMap(([room3, keys]) => keys.map((k) => [k, room3])));
+
+  // src/canalRecall/shopProps/coplanar.ts
+  var A2 = new Float64Array(6);
+  var B2 = new Float64Array(6);
 
   // src/canalRecall/shopProps/archetypes/toTris.ts
   var TAU2 = Math.PI * 2;
@@ -22046,14 +22061,14 @@ ${HIGHLIGHT_GLSL}`
   var BAY_W2 = { D: 1.05, C: 1.8, d: 1, P: 0.35 };
   var STRIP = { doorM: 0.8, maxM: 1.7, leafM: 0.95 };
   function layoutBays(tokens, x0, x1) {
-    const parsed = tokens.map((t) => {
+    const parsed2 = tokens.map((t) => {
       const [k, w] = t.split(":");
       return { k, w: w ? Number(w) : BAY_W2[k] };
     });
-    const fixed = parsed.reduce((s2, t) => s2 + (t.w ?? 0), 0), flex = parsed.filter((t) => t.w == null).length;
+    const fixed = parsed2.reduce((s2, t) => s2 + (t.w ?? 0), 0), flex = parsed2.filter((t) => t.w == null).length;
     const scale2 = fixed > x1 - x0 - 0.4 * flex || !flex && fixed > 0 ? (x1 - x0 - 0.4 * flex) / fixed : 1, share = flex ? (x1 - x0 - fixed * scale2) / flex : 0;
     let x = x0;
-    return parsed.map((t) => {
+    return parsed2.map((t) => {
       const w = t.w != null ? t.w * scale2 : share, b = { kind: t.k, x0: x, x1: x + w };
       x += w;
       return b;

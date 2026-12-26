@@ -1,8 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
+import type { RideView } from './rideViews.ts';
 import {
   Bike,
   Compass,
   Crosshair,
+  Eye,
   Home,
   LocateFixed,
   MapPinned,
@@ -11,6 +13,7 @@ import {
   Shuffle,
   SlidersHorizontal,
   Train,
+  Video,
 } from 'lucide-react';
 import type { CanalPreferences } from '../game/preferences.ts';
 
@@ -27,10 +30,12 @@ export const TRAVEL_ICONS: Record<CanalPreferences['travelMode'], LucideIcon> = 
   transit: Train,
 };
 
-export const VIEW_ICONS: Partial<Record<CanalPreferences['viewMode'], LucideIcon>> = {
+export const VIEW_ICONS: Record<RideView, LucideIcon> = {
   north: Compass,
   heading: Navigation2,
   chase: Crosshair,
+  close: Video,
+  fps: Eye,
 };
 
 export const ROUTE_ICONS: Record<CanalPreferences['routePattern'], LucideIcon> = {

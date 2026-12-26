@@ -10,6 +10,7 @@
 // near-plane and far-plane options it needs.
 
 import { DEFAULT_FOV_DEG, EARTH_RADIUS, MAX_PITCH_DEG } from '../ownMap/mapCamera';
+import { urlParams } from '../urlParams';
 
 /** The first lane's eye (issue #171: a pedestrian's 1.6 m) and lens (72 deg); `?fpsEye=1.6&fpsFov=72` brings them back. */
 export const FPS_EYE_HEIGHT_LEGACY_M = 1.6;
@@ -161,20 +162,118 @@ export function fpsRequested(search: string, stored: string | null): boolean {
 /**
  * The rider camera the V key cycles (David 2026-12-11, "easily toggle FPS mode and close-3rd person mode"): the
  * chase camera, a close chase (low, a few metres behind the rider), and first person. `?cam=chase|close|fps`, else
- * the stored choice, else chase.
+ * the stored choice, else `fallback` (phoneCamDefault).
  */
 export const CAM_VIEWS = ['chase', 'close', 'fps'] as const;
 export type CamView = typeof CAM_VIEWS[number];
-export function camViewRequested(search: string, stored: string | null): CamView {
-  const q = new URLSearchParams(search).get('cam');
+export function camViewRequested(search: string, stored: string | null, fallback: CamView = 'chase'): CamView {
+  const q = urlParams(search).get('cam');
   const ok = (v: string | null): v is CamView => !!v && (CAM_VIEWS as readonly string[]).includes(v);
-  return ok(q) ? q : ok(stored) ? stored : 'chase';
+  return ok(q) ? q : ok(stored) ? stored : fallback;
 }
 /** The next view on V: chase → close → fps → chase. */
 export function nextCamView(v: CamView): CamView { return CAM_VIEWS[(CAM_VIEWS.indexOf(v) + 1) % CAM_VIEWS.length]; }
 /** Close chase: the chase camera's base pitch (degrees; chase is 60) and extra zoom (log2: +1 halves the distance). */
 export const CLOSE_CHASE_PITCH_DEG = 74;
 export const CLOSE_CHASE_ZOOM_EXTRA = 1.6;
+
+/**
+ * The close chase on a phone (David 2026-12-26: the overhead view does not show how the game looks, "either FPS or 3rd
+ * person"). The two map-style chase views measure their distance in screen widths: on a 390 px screen they stand about
+ * four times as far off as on a desktop, over the roofs, and their 37 deg lens is 18 deg wide on an upright phone. So a
+ * phone's close view is placed in metres, with the first-person pose moved back and up behind the rider. Upright, the
+ * bike stands at 58-75 % of the height, above the touch buttons.
+ */
+export interface FollowLens { eyeHeightM: number; backM: number; fovDeg: number; lookDownDeg: number }
+/** What is ridden: a real-size bike, the 9 m canal boat, or the 33 m IJ ferry. */
+export type FollowVehicle = 'bike' | 'boat' | 'ferry';
+const FOLLOW_STAND: Record<FollowVehicle, { eyeHeightM: number; backM: number }> = {
+  bike: { eyeHeightM: 3.4, backM: 7 }, boat: { eyeHeightM: 5.2, backM: 13 }, ferry: { eyeHeightM: 13, backM: 34 },
+};
+export function followLens(aspect: number, vehicle: FollowVehicle = 'bike'): FollowLens {
+  return { ...FOLLOW_STAND[vehicle], ...(aspect < 1 ? { fovDeg: 65, lookDownDeg: 8 } : { fovDeg: 45, lookDownDeg: 12 }) };
+}
+/**
+ * Another stand to try on a phone: `?follow=<height>,<back>,<lens>,<look down>[,<turn>]`, metres and degrees; `turn` looks
+ * that far right (left when negative) of the way ahead. Null when absent or out of bounds.
+ */
+export function followFromQuery(search: string): (FollowLens & { turnDeg: number }) | null {
+  const q = urlParams(search).get('follow');
+  if (!q) return null;
+  const [eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg = 0] = q.split(',').map(Number);
+  const within = (v: number, lo: number, hi: number) => Number.isFinite(v) && v >= lo && v <= hi;
+  return within(eyeHeightM, 1, 60) && within(backM, 1, 80) && within(fovDeg, 30, 100) && within(lookDownDeg, 5, 60) && within(turnDeg, -60, 60)
+    ? { eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg } : null;
+}
+
+/** The eye's height `backM` behind the rider: the lens's own at full distance, the rider's eye when a wall leaves no room. */
+export function followEyeHeightM(lens: FollowLens, backM: number): number {
+  const share = Math.max(0, Math.min(1, backM / lens.backM));
+  return FPS_EYE_HEIGHT_M + (lens.eyeHeightM - FPS_EYE_HEIGHT_M) * share;
+}
+/** Yaw smoothing behind the rider, seconds: slower than the rider's own head, so the bike is seen to lean into a turn. */
+export const FOLLOW_YAW_TAU_S = 0.3;
+/** Nearer than this the bike is not drawn: a wall has pushed the eye onto the rider. */
+export const FOLLOW_HIDE_RIDER_M = 2;
+/** How far the eye eases back out once a wall no longer pushes it in, metres a second. */
+export const FOLLOW_OUT_M_S = 4;
+
+/** The farthest the eye can stand behind the rider, up to `maxBackM`, with no wall on the way; 0 when one is at once behind. */
+export function followBackM(inside: (backM: number) => boolean, maxBackM: number, stepM = 0.5): number {
+  let clear = 0;
+  for (let back = stepM; back <= maxBackM + 1e-9; back += stepM) { if (inside(back)) return clear; clear = back; }
+  return maxBackM;
+}
+
+/** How far aside the eye may step, metres (the bike then stands about 95 px off the middle of a phone's screen), and how fast it returns. */
+export const FOLLOW_SIDE_MAX_M = 1;
+export const FOLLOW_SIDE_M_S = 1;
+/** Room worth stepping aside another half metre for. */
+const FOLLOW_SIDE_GAIN_M = 0.5;
+
+/**
+ * The step aside with the most room behind the rider, the smallest one first. `roomAt(shift)` is followBackM there;
+ * `heldM` is the step still held from the last frame (easing back), kept while it has full room.
+ */
+export function followSide(roomAt: (shiftM: number) => number, fullM: number, heldM = 0): { shiftM: number; roomM: number } {
+  const held = Math.min(FOLLOW_SIDE_MAX_M, Math.max(0, heldM));
+  let best = { shiftM: held, roomM: roomAt(held) };
+  for (let shift = held + 0.25; best.roomM < fullM && shift <= FOLLOW_SIDE_MAX_M + 1e-9; shift += 0.25) {
+    const roomM = roomAt(shift);
+    if (roomM >= best.roomM + FOLLOW_SIDE_GAIN_M) best = { shiftM: shift, roomM };
+  }
+  return best;
+}
+/** The point `m` metres from `at` towards `to`, or `to` when it is nearer. */
+export function stepToward(at: readonly [number, number], to: readonly [number, number], m: number): [number, number] {
+  const length = Math.hypot((to[0] - at[0]) * mLng(at[1]), (to[1] - at[1]) * M_LAT);
+  const t = length > 0 ? Math.min(1, m / length) : 0;
+  return [at[0] + (to[0] - at[0]) * t, at[1] + (to[1] - at[1]) * t];
+}
+
+/** The longest short side of a phone's screen, CSS px (the largest iPhone is 440; the smallest iPad is 744). */
+export const PHONE_SHORT_SIDE_PX = 500;
+type ScreenOf = { matchMedia?: (q: string) => { matches: boolean }; screen?: { width: number; height: number } };
+export function isPhoneScreen(w: ScreenOf = globalThis as never): boolean {
+  try { return !!w.screen && Math.min(w.screen.width, w.screen.height) <= PHONE_SHORT_SIDE_PX && !!w.matchMedia?.('(pointer: coarse)')?.matches; } catch { return false; }
+}
+/**
+ * The view a phone opens in when its rider never chose one. Still the high chase until the low view's memory and frame
+ * times are measured on a real iPhone; set to 'close' then. `?phoneCam=close|fps|chase` tries one.
+ */
+export const PHONE_CAM_DEFAULT: CamView = 'chase';
+/** What `camViewRequested` falls back to on this screen. */
+export function camDefault(search: string, phone: boolean): CamView {
+  const q = urlParams(search).get('phoneCam');
+  return phone ? (CAM_VIEWS.find(v => v === q) ?? PHONE_CAM_DEFAULT) : 'chase';
+}
+/** The view this page opens in: the address, the rider's last choice, else the screen's default. */
+export function camViewAtStart(w: ScreenOf & { location?: { search: string }; localStorage?: Pick<Storage, 'getItem'> } = globalThis as never): CamView {
+  const search = w.location?.search ?? '';
+  let stored: string | null = null;
+  try { stored = w.localStorage?.getItem('canalRecallCam') ?? null; } catch { /* storage may be blocked */ }
+  return camViewRequested(search, stored, camDefault(search, isPhoneScreen(w)));
+}
 
 /** A finite number in [lo, hi] from a query value, else null. */
 function boundedParam(v: string | null, lo: number, hi: number): number | null {
