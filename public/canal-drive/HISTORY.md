@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Hand-made buildings are one draw again (2026-12-25)
+
+Found while tracing why a ride with 338 new canal houses (PR 776) was rougher than main.
+
+- Cause: `sinkFoot` (`modelFoot.ts`) writes the positions of the walls it lowers as Float32 and leaves the other parts 16-bit.
+  `mergeSiblingsByMaterial` (`landmarkBatch.ts`) joins only equal layouts, so most hand-made buildings cost two draws of one material.
+- Now positions that read as floats join whatever they are stored in; the joined mesh is Float32, the same numbers the shader read before.
+  Two canal views before and after are the same picture.
+- Draws in two views on main: 321 to 302 (Prinsengracht) and 256 to 238 (Keizersgracht). Triangles are the same, graphics memory 2 to 4 MB up.
 ## 2026-12-25: The quick frame check waits until the count holds still
 
 - In a gate it once measured 3,592,810 triangles at the Westerkerk (+6.9 %), and 3,365,412 on the same tree right after. A busy machine alone does not do that: two runs side by side with two
