@@ -6,7 +6,8 @@
   survey has every pillar's outline (BGT overbruggingsdelen, type pijler: 5,933), so none has to be guessed. `viaduct-pillars-v1` (122 KB, `fetch-viaduct-pillars.ts`) holds them.
 - **How tall.** `viaductPillars.ts` raises each outline from the ground to the underside of the deck, read from the deck's mesh as drawn: a pillar can neither end in the air nor
   come through the road. Where the game draws no road deck over it there is none; most of those carry the railway and the metro, which draw their own (`railBridge.ts`).
-- **Count.** 897 pillars stand under road decks now, none before. Five more would stand in the middle of a mapped footpath and are left out (`PILLAR_WAY_M`). Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
+- **Count.** 871 pillars stand under road decks now, none before. 31 more would stand in or against a mapped path and are left out (`PILLAR_WAY_M`, asked of the whole
+  outline: a pillar can be a wall of 6 m, and one stood across a footpath with its middle beside it). Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
 
 ## 2026-12-25: No bridge you can see in behind, straight railings (second bridge pass)
 
