@@ -67,18 +67,23 @@ export function buildTaibahMosque(_w: number, _d: number, tools: BuildingTools) 
     ring.forEach((p, k) => { const w = wall(p, ring[(k + 1) % n]); w.box(0, w.len, y1 + 0.98, y1 + 1.03, -0.03, 0.02, C.metal); const m = Math.round(w.len / 0.3); for (let i = 0; i < m; i++) w.box(i * w.len / m - 0.012, i * w.len / m + 0.012, y1, y1 + 1, -0.02, 0.01, C.metal); });
   };
   /** Slits in the flat sides of a shaft whose sides lie `r` from its middle. */
-  const slits = (u: number, v: number, r: number, ys: P2[], w: number, dirs: number[]) => { for (const k of dirs) { const q = k * Math.PI / 4, f = wall([u + r * Math.cos(q) + 0.5 * Math.sin(q), v + r * Math.sin(q) - 0.5 * Math.cos(q)], [u + r * Math.cos(q) - 0.5 * Math.sin(q), v + r * Math.sin(q) + 0.5 * Math.cos(q)]); for (const [y0, y1] of ys) { f.box(0.5 - w / 2 - 0.05, 0.5 + w / 2 + 0.05, y0 - 0.05, y1 + 0.05, -0.05, 0.05, C.trim); f.box(0.5 - w / 2, 0.5 + w / 2, y0, y1, -0.05, 0.1, w > 0.3 ? C.glass : C.metal); } } };
+  const slits = (u: number, v: number, r: number, ys: P2[], w: number, dirs: number[]) => { for (const k of dirs) { const q = k * Math.PI / 4, f = wall([u + r * Math.cos(q) + 0.5 * Math.sin(q), v + r * Math.sin(q) - 0.5 * Math.cos(q)], [u + r * Math.cos(q) - 0.5 * Math.sin(q), v + r * Math.sin(q) + 0.5 * Math.cos(q)]); for (const [y0, y1] of ys) { f.box(0.5 - w / 2 - 0.05, 0.5 + w / 2 + 0.05, y0 - 0.05, y1 + 0.05, -0.05, 0.05, C.trim); f.box(0.5 - w / 2, 0.5 + w / 2, y0, y1, -0.05, 0.1, C.metal); } } };
   const top = (u: number, v: number, r: number, y: number, h: number) => { lathe(u, v, [[r, y], [r, y + h * 0.55], [r * 1.28, y + h]], C.trim); slits(u, v, r * 0.924, [[y + 0.35, y + h * 0.55]], 0.2, [0, 1, 2, 3, 4, 5, 6, 7]); lathe(u, v, [[r * 1.28, y + h], [r * 1.05, y + h + 0.05], [r * 1.05, y + h + r * 1.25], [r * 0.75, y + h + r * 1.75], [0, y + h + r * 2]], C.dome); crescent(u, v, y + h + r * 2 - 0.05, 0.36); };
   const cos = Math.cos(Math.PI / 8), foot: P2[] = [[1.75, 3.15], [4.7, 6.1], [7.65, 9.05]], shaft = (u: number, v: number, r: number, y0: number, y1: number) => lathe(u, v, [[r, y0], [r, y1]], C.brick);
+  /** The foot of a shaft: eight flat sides, with real openings for the three windows above each other on the sides in `dirs`. */
+  const footShaft = (u: number, v: number, r: number, y1: number, dirs: number[]) => { for (let k = 0; k < 8; k++) {
+    const q = (k + 0.5) * Math.PI / 4, z = (k - 0.5) * Math.PI / 4, f = wall([u + r * Math.cos(z), v + r * Math.sin(z)], [u + r * Math.cos(q), v + r * Math.sin(q)]), wins = dirs.includes(k) ? foot.map(([y0, top]) => opening(f.len / 2 - 0.23, f.len / 2 + 0.23, y0 - 0.05, top + 0.05)) : [];
+    f.wall(rect(0, f.len, 0, y1), wins, C.brick, 0, 0.14); wins.forEach(h => f.glaze(h, {frame: C.white, glass: C.glass, depth: 0.1, lights: 1, bar: 0.035}));
+  } };
   for (const [u, v] of [[15.2, -0.1], [-15.36, -0.22]] as P2[]) {
-    shaft(u, v, 1.72, 0, 11); slits(u, v, 1.72 * cos, foot, 0.36, u > 0 ? [0, 1, 2, 3, 7] : [1, 2, 3, 4, 5]); eave(u, v, 1.72, 2.4, 11, 12.55);
+    footShaft(u, v, 1.72, 11, u > 0 ? [0, 1, 2, 3, 7] : [1, 2, 3, 4, 5]); eave(u, v, 1.72, 2.4, 11, 12.55);
     shaft(u, v, 1.27, 12.5, 17.7); slits(u, v, 1.27 * cos, [[16.6, 17.35]], 0.22, [0, 1, 2, 3, 4, 5, 6, 7]); eave(u, v, 1.27, 1.85, 17.7, 19.05);
     shaft(u, v, 1.06, 19, 22.1); slits(u, v, 1.06 * cos, [[21.5, 21.85]], 0.22, [0, 1, 2, 3, 4, 5, 6, 7]); eave(u, v, 1.06, 1.5, 22.1, 23.4); top(u, v, 0.8, 23.4, 2.3);
   }
   for (const [u, v, d] of [[-15.6, -30.65, [3, 4, 5]], [11.15, -30.9, [7, 0, 1]]] as [number, number, number[]][]) {
-    shaft(u, v, 1.55, 0, 11); slits(u, v, 1.55 * cos, foot, 0.36, d); eave(u, v, 1.55, 2.15, 11, 12.55); shaft(u, v, 1.1, 12.5, 15.5); slits(u, v, 1.1 * cos, [[14.85, 15.3]], 0.22, [0, 1, 2, 3, 4, 5, 6, 7]); eave(u, v, 1.1, 1.5, 15.5, 16.75); top(u, v, 0.8, 16.75, 2.1);
+    footShaft(u, v, 1.55, 11, d); eave(u, v, 1.55, 2.15, 11, 12.55); shaft(u, v, 1.1, 12.5, 15.5); slits(u, v, 1.1 * cos, [[14.85, 15.3]], 0.22, [0, 1, 2, 3, 4, 5, 6, 7]); eave(u, v, 1.1, 1.5, 15.5, 16.75); top(u, v, 0.8, 16.75, 2.1);
   }
-  shaft(-14.75, -43.35, 1.5, 0, 9.5); lathe(-14.75, -43.35, [[1.56, 9.2], [1.56, 9.55], [0, 9.55]], C.trim); slits(-14.75, -43.35, 1.5 * cos, foot, 0.36, [4, 5, 6]);
+  footShaft(-14.75, -43.35, 1.5, 9.5, [4, 5, 6]); lathe(-14.75, -43.35, [[1.56, 9.2], [1.56, 9.55], [0, 9.55]], C.trim);
 
   // ==== Ribbed domes
   const dome = (u: number, v: number, r: number, y: number, h: number, n: number, drum = 0) => {

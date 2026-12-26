@@ -21107,16 +21107,16 @@
   }
  },
  "taibah-mosque": {
-  "sourceHash": "f23a63c45da1ac44",
+  "sourceHash": "ab41f51824ab2a64",
   "buildVersion": 3,
-  "bytes": 108336,
-  "triangles": 6094,
+  "bytes": 112228,
+  "triangles": 6320,
   "far": true,
   "lod2": {
-   "sourceHash": "f23a63c45da1ac44",
+   "sourceHash": "ab41f51824ab2a64",
    "buildVersion": 6,
-   "bytes": 20780,
-   "triangles": 794,
+   "bytes": 20956,
+   "triangles": 796,
    "cap": 800
   }
  },

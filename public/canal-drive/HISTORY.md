@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Three faults settled before merge group 16 landed (2026-12-26)
+
+- **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
+  (`footShaft`; window stickers 0.588, now under 0.2; 22,421 to 21,981 triangles).
+- **Majellakerk:** the registered outline has a strip of 2 by 9 m from the church to the presbytery that `check:missing-fronts` wanted a wall on. Aerial photos from 2016 to 2025 and the height scan show
+  garden there, so the spot is in `missing-fronts.gone.json`; `stoodIn` may be left out when no photo shows the part standing.
+- **Hotels in churches:** BUNK (Hagedoornplein 2) and the Chasse Hotel (James Wattstraat 56) were listed as shop fronts and counted as hidden by their models. They are in `NOT_SHOPS` now. Hidden shops: 530 to 528.
+
 ## 2026-12-26: The cycle path along the Santoriniweg can be ridden
 
 - The strips across driveways joined two pieces of a cycle path nobody could ride: OpenStreetMap has no way for it, so the riding network left it out and `check:red-paths` rose in -8_5. Its middle
