@@ -58,7 +58,7 @@ vec3 look(vec2 fc) {
   float H = 2.0 * hh + sill + 0.34, D = 4.5, nv = -rd.z * -1.0;
   vec3 o = vec3(p.x + 2.3, p.y, 0.0), r = homeRay(rd);
   HomeTaste T = HomeTaste(taste.x, taste.y, taste.z, taste.w, more.x, more.y, extra.x, extra.y);
-  vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + float(${R.grandRoom.riseM}), D + float(${R.grandRoom.deepM}), T, seed, scale / res.y) : homeRoomDraw(o, r, H, D, T, seed, scale / res.y);
+  vec3 c = homeDraw(grand, o, r, grand > 0.5 ? H + float(${R.grandRoom.riseM}) : H, grand > 0.5 ? D + float(${R.grandRoom.deepM}) : D, T, seed, scale / res.y);
   c = homeSill(c, o, r, sill, seed, extra.z);
   float cover = more.z; vec3 linen = vec3(0.74, 0.71, 0.64);
   if (cover > 0.5 && cover < 1.5) { float d = hw - abs(q.x); if (d < 0.26 * min(hw, 0.9)) c = linen * (0.72 + 0.28 * sin(q.x * 95.0)); }

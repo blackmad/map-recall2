@@ -96,3 +96,10 @@ test('every named corner thing and sill thing has its own branch in the shader',
   assert.equal(steps(body('vec3 homeSillThing')), HOME_SILL.length - 2);
   assert.equal(HOME_TASTE.kind.length, 10);
 });
+
+test('a painting, a book wall, a lamp and a seat are each written out once in the shader, or it takes twice as long to prepare', () => {
+  for (const [name, most] of Object.entries({ homePicture: 1, homeEdge: 1, homeSofa: 1, homeChair: 1, homeFauteuil: 1, homeBouquet: 1, homeLamp: 1, homeLeft: 1, homeRight: 1, homeBooks: 3, homeChandelier: 1 }))
+    assert.ok(HOME_ROOM_GLSL.split(`${name}(`).length - 2 <= most, name);
+  // The queues hold what the fullest room asks for.
+  assert.match(HOME_ROOM_GLSL, /vec4 homeSeatAt\[6\], homeVaseAt\[4\]/);
+});

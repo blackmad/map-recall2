@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Eight more kinds of room, and a cat on the sill (2026-12-26)
+
+- **David,** 26 Dec, on the grand rooms: "these are super fun, feel free to build some more componrents". Ordinary homes get a playroom, a painter's room, a room full of plants and a bike workshop
+  (`look/homeMore.ts`); grand homes a winter garden with a tiled fountain, a billiard room, a sculpture gallery and a bar. Ten kinds each now; the new ordinary four are rare, 16 homes in 100 together.
+- **Loose things,** in any room with space for them: a tall clock, a reading lamp, a wood stove or a guitar in the left corner; a dog in its basket, an aquarium, a record player or a big plant in the right one;
+  and on some sills a cat, tulips, little canal houses, a model ship or candles in place of the plant (one stretch of glass in seven).
+- **Preview page:** choices for Left corner, Right corner and Window sill.
+- **Cost:** @@COST@@
+- **Written as loops:** what a room costs to prepare grows with every call written out in the shader, not with how often it runs. All plants are one loop over a table of places.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
@@ -698,17 +708,6 @@ the 2025 street photo, two of them citywide.
 - **Trees were black:** a tree's scene has no light of its own since the shared frame carries it, so the page adds some.
 - **Parks were plain blue:** `SharedFrame` drew the sky gradient over the whole MapLibre canvas. It now does that only for a host, whose canvas is its own.
 
-## Grand rooms in the costly neighbourhoods (2026-12-25)
-
-- **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
-  a salon with a marble fireplace, a music room with a grand piano, a dining room for eight, a marble kitchen, a library, a designer lounge (`look/homeGrand.ts`). They hang the same sixteen paintings.
-- **Which homes:** the public average home value of each neighbourhood (CBS 2024, WOZ). None up to 600,000 euros, nine homes in ten from 1,050,000, a sliding share between; rural neighbourhoods are left out.
-  That is 89 neighbourhoods and about 28,000 homes on paper, 6 % of the city, mostly in Oud-Zuid and on the canals. Which house is a hash of its number: nothing about any one home is read
-  (`look/grandHomes.ts`, data written by `scripts/home-rooms/grand-homes.ts`). Offices and shops never get one.
-- **How:** the same ray and the same parts as the ordinary rooms. The workers put a second mark in the low two bits of the wall's accent colour (`markGrand`, beside `markNoHome`), so no new vertex data and no recompile. An
-  accent carries the mark by chance once in 64: a rare grand room elsewhere. Three in four of these houses leave their panes uncovered, because white curtains hid the rooms.
-- **Cost:** in a software renderer a full window of these rooms takes as long as one of the ordinary rooms (six kinds each: 139 against 138 ms on average). Not timed on a real graphics card. The game's scripts grow by about 12 KB each, zipped.
-- **Preview page:** a third tab, Grand homes, with the same choices and verdicts.
 ## 2026-12-25: The flat bike, boat, ferry and metro
 
 - David: "that top-down bicycle sprite is not great". There were two: a cyclist on the map view, and a cruder one, half side view, on a ride until
