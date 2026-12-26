@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "jav-139-151",
+ "pand": "0363100012131991",
+ "brief": "scripts/landmarks/java-2-builder.ts",
+ "signature": [
+  "paired-windows",
+  "white-hoist-dormers",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 179,
+   "lengthM": 51.5,
+   "centre": [
+    4.9381449,
+    52.3638785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_01284",
+   "capturedAt": "2025-09-26T08:01:08Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "paired-windows",
+     "kind": "other",
+     "where": "four rows of windows in pairs under a flat roof edge",
+     "approxSizeM": [
+      2.4,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01284",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01284",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01284",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01284",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

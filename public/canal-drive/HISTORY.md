@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## The Eerste Constantijn Huygensstraat, house by house (2026-12-26)
+
+- **What:** 51 houses that still wore generated fronts are eleven hand-made rows (`constantijn-builder.ts`), read from street photos of 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day. The brick and the gables were checked against the street photo in game pictures.
+- **Left alone:** nos. 71-73, 84, 98 and 102-106 already have models; 4-64 and the other large blocks of 2006-2012 are not repeated houses and wait for a lane of their own.
+- **Shared kit:** the looks and the one-line fronts of this street moved to `amsterdam-1890-row.ts`, for the Van Baerlestraat and the streets after it.
+- **Kit traps:** a street that slopes needs two models where the pavement bends (1 and 3-13); a yard lower than the street needs `founded`; an awning's top stays under 3.25 m or it covers the shop's name;
+  a corner facet under about 2 m takes straight window heads, as an arch runs outside its frame.
+
+## The Javastraat, house by house (2026-12-26)
+
+- **What:** the 140 houses of the Javastraat (nos. 1 to 196) that still wore generated fronts are 24 hand-made rows (`java-builder.ts`, `java-2-builder.ts`),
+  read from street photos of 2025: gables, balconies, striped brick, corner towers, the Eltheto house and the two schools. Their shops are live. Left alone: nos. 97-117, which are in a block face, and the flats of 1989-95 at 521-763.
+- **How:** three designs carry most of the street. `three`, `pairs`, `wide` and `homes` in `java-builder.ts` each take a roof, a balcony side and a shop colour, so a house is one line.
+- **Brick:** the first build used `#805c4e` for the redder houses. The game's light turned that orange beside the brown street, so it is `#7a5f56` now, and the pale brick lost its yellow (not Eltheto's, which is yellow).
+- **Kit traps:** a first-floor window below the ground storey's height (`foot`, 4 m unless set) is hidden behind it; give the row its real `foot`. Two rears that can be seen from the Borneostraat got their windows and the low shops in front of them.
+
 ## 2026-12-26: What's New in the order things went live
 
 - **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a

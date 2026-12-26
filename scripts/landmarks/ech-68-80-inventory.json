@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-68-80",
+ "pand": "0363100012159023",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-hoist-dormers",
+  "white-stripes",
+  "white-corner-bays",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 67,
+   "lengthM": 39.7,
+   "centre": [
+    4.874469,
+    52.3635857
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00940",
+   "capturedAt": "2025-07-31T11:17:22Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed and square brick gables",
+     "approxSizeM": [
+      2.2,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-corner-bays",
+     "kind": "other",
+     "where": "narrow white front with a window on every floor at the cut-off corner",
+     "approxSizeM": [
+      1.9,
+      9
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_10-53-44_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

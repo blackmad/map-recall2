@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-103",
+ "pand": "0363100012153215",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "black-brick",
+  "white-cornices",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 248,
+   "lengthM": 7.0,
+   "centre": [
+    4.8756378,
+    52.3624673
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00175",
+   "capturedAt": "2025-07-31T08:51:17Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-brick",
+     "kind": "other",
+     "where": "black painted front with white lintels",
+     "approxSizeM": [
+      7,
+      15
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00175",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00175",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00175",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

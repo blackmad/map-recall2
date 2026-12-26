@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "jav-91",
+ "pand": "0363100012074801",
+ "brief": "scripts/landmarks/java-2-builder.ts",
+ "signature": [
+  "street-gables",
+  "balcony-door-rows",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 180,
+   "lengthM": 11.2,
+   "centre": [
+    4.9352255,
+    52.3638486
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_01324",
+   "capturedAt": "2025-09-26T08:02:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "square brick gable on the cut-off corner",
+     "approxSizeM": [
+      2.2,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "balcony-door-rows",
+     "kind": "other",
+     "where": "three windows a floor, balcony doors in the middle one",
+     "approxSizeM": [
+      5.4,
+      2
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01324",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}
