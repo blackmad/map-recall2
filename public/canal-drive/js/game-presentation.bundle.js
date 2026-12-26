@@ -569,7 +569,7 @@
     "help.settings": "Settings",
     "help.sound": "Sound",
     "help.multipleChoice": "Multiple-choice answer",
-    "help.noIdeaTellMe": "No idea \u2014 tell me",
+    "help.noIdeaTellMe": "No idea, tell me",
     "help.wikipediaLandmark": "Wikipedia for the on-screen landmark",
     "help.fullArticle": "Full landmark article",
     "help.minimap": "Minimap",
@@ -605,7 +605,7 @@
     "prompt.waterway": "Waterway",
     "prompt.turn": "You made a turn",
     "prompt.submit": "Submit answer",
-    "prompt.noIdea": "No idea \u2014 tell me",
+    "prompt.noIdea": "No idea, tell me",
     "prompt.ridingOn": "Riding on",
     "utility.settings": "Settings",
     "utility.help": "How to play",
@@ -679,7 +679,7 @@
     "quiz.highlighted": "Highlighted on the map",
     "quiz.which": "Which {kind} is this?",
     "quiz.inContext": "In {context}",
-    "quiz.noIdeaReveal": "No idea \u2014 reveal the answer",
+    "quiz.noIdeaReveal": "No idea, reveal the answer",
     "quiz.skipped": "Skipped",
     "quiz.correct": "Correct",
     "quiz.notQuite": "Not quite",
@@ -1019,6 +1019,10 @@
     "ride.recenter": "Re-center",
     "ride.you": "You",
     "ride.tapToStart": "Tap to start riding",
+    "ride.hintSetOff": "Tap an arrow to set off",
+    "ride.hintTurns": "The arrows choose your next turn",
+    "ride.hintPoint": "Hold here and point where you want to go",
+    "ride.hintStick": "Hold here to ride, slide to steer",
     "ride.keyToStart": "Press any key to start",
     "ride.startTag": "Start",
     "ride.resume": "Resume",
@@ -1464,7 +1468,7 @@
     "help.settings": "Instellingen",
     "help.sound": "Geluid",
     "help.multipleChoice": "Meerkeuzeantwoord",
-    "help.noIdeaTellMe": "Geen idee \u2014 vertel me",
+    "help.noIdeaTellMe": "Geen idee, vertel me",
     "help.wikipediaLandmark": "Wikipedia voor het landmark op het scherm",
     "help.fullArticle": "Volledig artikel over het landmark",
     "help.minimap": "Minikaart",
@@ -1500,7 +1504,7 @@
     "prompt.waterway": "Waterweg",
     "prompt.turn": "Je sloeg af",
     "prompt.submit": "Antwoord insturen",
-    "prompt.noIdea": "Geen idee \u2014 vertel het me",
+    "prompt.noIdea": "Geen idee, vertel het me",
     "prompt.ridingOn": "Je rijdt verder",
     "utility.settings": "Instellingen",
     "utility.help": "Hoe speel je",
@@ -1511,7 +1515,7 @@
     "help.rideTouch": "Houd de ring onderaan het scherm vast en schuif. Zijwaarts stuurt, omhoog gaat sneller, terug remt. In kompasmodus wijs je waar je heen wilt.",
     "help.ridePointer": "Pijltjestoetsen of WASD sturen. In kompasmodus wijzen ze de richting aan: \u2192 rijdt oostwaarts op een noord-boven-kaart.",
     "help.nameTitle": "Benoem het",
-    "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
+    "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee, hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
     "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
@@ -1574,7 +1578,7 @@
     "quiz.highlighted": "Licht op de kaart op",
     "quiz.which": "Welke {kind} is dit?",
     "quiz.inContext": "In {context}",
-    "quiz.noIdeaReveal": "Geen idee \u2014 toon het antwoord",
+    "quiz.noIdeaReveal": "Geen idee, toon het antwoord",
     "quiz.skipped": "Overgeslagen",
     "quiz.correct": "Goed",
     "quiz.notQuite": "Bijna",
@@ -1914,6 +1918,10 @@
     "ride.recenter": "Centreer",
     "ride.you": "Jij",
     "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.hintSetOff": "Tik op een pijl om te vertrekken",
+    "ride.hintTurns": "Kies je volgende afslag met de pijlen",
+    "ride.hintPoint": "Houd hier vast en wijs waar je heen wilt",
+    "ride.hintStick": "Houd vast om te rijden, schuif om te sturen",
     "ride.keyToStart": "Druk op een toets om te beginnen",
     "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
@@ -13843,6 +13851,9 @@
         utility.style.display = visibility === "none" ? "none" : "";
         const riding = visibility === "tuckable";
         const now = performance.now();
+        const beside = riding && this.state === GameState.RACING && this.viewport.mode === "compact" && this.viewport.orientation === "portrait" ? this._hudRects().compass : null;
+        if (beside) utility.style.setProperty("--ride-top", `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`);
+        utility.classList.toggle("beside-map", !!beside);
         if (riding && !this._wasRiding) this._utilityRevealUntil = revealOnEnter(true, !!this._intro) ? now + UTILITY_REVEAL_MS : 0;
         this._wasRiding = riding;
         const box = utility.getBoundingClientRect();
@@ -14139,7 +14150,7 @@
           finishAngle
         );
       }
-      if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+      if (this._compassDrawn()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
       if (free) this._renderFreeRideMarkers();
@@ -14163,7 +14174,7 @@
         } else {
           this.hud.drawStick(ctx, this.input.stickView);
         }
-        if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode);
+        if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode, !!this.player?.streetFollowView?.parked);
       }
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
@@ -14330,6 +14341,10 @@
       this._recenterBtnBounds = { x, y, w: width, h: height };
     }
     // ---- Minimap ----
+    /** The minimap shows north too, so the compass is only there without it. */
+    _compassDrawn() {
+      return !rideHudOn() || !this.showMiniMap || !this._radarAvailable();
+    }
     /** The radar needs the own-map extract, which exists for Amsterdam only;
      *  the M key's whole-city sheet is the other choice. */
     _radarAvailable() {

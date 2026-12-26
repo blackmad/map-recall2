@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## A clearer riding screen on a phone (2026-12-26)
+
+- David, playing on an iPhone 16 Pro in Safari: "god that UI looks awful". On that screen (402 x 681 points) three grey see-through slabs stood in the middle of the lower half, over the road and close to
+  the bike, under a hint line full of symbols.
+- **Turn buttons** (`touchControls.ts`, `turnButtonLayout`): round, 76 px, one in each lower corner; turning round is a 52 px button between them. The map between them can be tapped and dragged. They start
+  at 86 % of the height, where the slabs started at 73 %. On its side the phone has cards along the right, so all three sit at the left hand. The stick of the other control modes is as it was; which of the
+  two is laid out travels on the viewport (`streetPad`), because the cards are placed round it.
+- **Settings, help and Report a problem** shared the right corner; upright they now open under the top cards, opposite the minimap.
+- The sign for where you ride to is small on a phone (the large one is the street you are on), and the distance keeps its line. The question card on a short phone drops its chip for room round the question.
+- A ride that a link starts by itself (`?ride=free`, `review`, `daily` without a pair) goes to the loading screen at once; the settings sheet stood there for seconds first. The loading title is in sentence case.
+- The speed test page has the game's own colours and buttons.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
