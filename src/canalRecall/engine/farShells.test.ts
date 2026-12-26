@@ -44,7 +44,7 @@ test('farCellOrigin is the shell origin of the key', () => {
 });
 
 // A minimal three stand-in: enough for install / hidden / drop.
-class Attr { needsUpdate = false; constructor(public array: any, public itemSize: number) {} get count() { return this.array.length / this.itemSize; } }
+class Attr { onUpload() {} needsUpdate = false; constructor(public array: any, public itemSize: number) {} get count() { return this.array.length / this.itemSize; } }
 class Geometry { attrs = new Map<string, Attr>(); index: Attr | null = null; disposed = false; boundingSphere: unknown = null; get attributes() { return Object.fromEntries(this.attrs); } setAttribute(n: string, a: Attr) { this.attrs.set(n, a); } getAttribute(n: string) { return this.attrs.get(n)!; } setIndex(a: Attr | null) { this.index = a; } deleteAttribute(n: string) { this.attrs.delete(n); } computeBoundingSphere() {} dispose() { this.disposed = true; } }
 class Mesh { name = ''; visible = true; parent: any = null; castShadow = true; receiveShadow = true; userData: any = {}; position = { set: (..._: number[]) => {}, copy: (_: unknown) => {} }; scale = { set: (..._: number[]) => {}, copy: (_: unknown) => {} }; constructor(public geometry: Geometry, public material: any) {} }
 const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, Mesh };

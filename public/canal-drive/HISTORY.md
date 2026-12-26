@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Phones hold what is on the screen or close by, not the whole box around the view (2026-12-26)
+
+- **Why:** the iPhone's 2 GB again. A profile of one phone-sized ride (Prinsengracht, 45 s, 1,054 MB) put 152 MB in hand-made models and 268 in the ground. Only about 170 MB is city-wide data.
+- **Models:** "in view" meant the box around the view's four ground corners, and a model in view is never given back. So a phone held 180 models under a budget of 24, with 69 on the screen, and on the Dam 415. Now, on touch, a model counts when it is within 250 m or within a third of a screen of the picture (`landmarkResidency.ts` `screenWanted`). Prinsengracht 87, Dam 184. `?landmarkScreen=0` gives the box back.
+- **Ground:** a tilted view on a tall screen reaches 1.2 km ahead, and the squares were held that far in every direction. Now those past 400 m must lie in the camera's sector (`worldStreamer.ts` `inViewSector`): 10 squares to 7, on the Dam 9 to 4. One already held stays until it is 45 degrees outside. `?groundSector=0` gives the disc back.
+- **Far shells** drop their arrays once uploaded, about 7 MB. A lost graphics context fetches them again.
+- **Measured** in a phone-sized Chromium, 48 s in, page + workers + graphics: 990 MB, 930 with the models, 882 with the ground too, 876 with the shells.
+- **Pictures:** the Westermarkt is the same with and without. On the Dam everything within 1 km is there; a few models past it, which the old rule had kept from earlier in the start, are plain blocks.
+- **Trade-off:** after a sharp turn the ground and models beyond the near ring load again, from the browser's cache.
+
+## Vertex data on 4-byte steps: tried against Safari's second copies, off (2026-12-26)
+
+- **Why:** in the iPhone simulator the graphics process held 499 MB where a Chromium counts 270. Thousands of small buffers, and more Metal buffers than WebGL ones.
+- **Cause**, read in Safari's own source (ANGLE, `VertexArrayMtl.mm`): Metal takes a vertex attribute only at a step of a multiple of 4 bytes. Normals of 3 bytes, colours of 6 and single bytes such as `layer` get a padded copy, made by a compute pass at the first draw and kept beside the original. Counted over a phone-sized ride: 72 MB of copies.
+- **Tried**, behind `?alignVertices=1`: `rendererShared/alignedAttribute.ts` pads the ground's normals and colours, the far shells and the house layers before the upload. Two phone pictures at the Raadhuisstraat are the same to the pixel.
+- **Measured** in the simulator, three rides each: 494 MB without, 521 with. There are fewer Metal buffers (about 1,060 extra ones to 610) and less address space (806 to 664 MB), but the copies are hardly counted as used memory there, and the padding is. So it stays off until a real iPhone shows that it counts the copies.
+- **Kept:** the all-zero `swapSlot` bytes of the house shells are made only when a swap first marks a building there. On phones the culled tiles get them too.
+- **Also copied:** the index of anything drawn with `flat` shader values (Metal takes the first vertex of a triangle, WebGL the last), about 11 MB.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
@@ -134,6 +153,7 @@
 - **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
 - **Now** `overviewArrays.ts` `forUpload` leaves out the height that was always 0 and sends the line direction and corner as 16-bit numbers. The span tiles are cut first, from the full arrays (`uploadWithTiles`).
 - **Measured:** the overview 34.3 to 23.3 MB of graphics memory on a phone-sized ride, on every device. Drawn both ways over 0.8, 5 and 24 km, 5, 3 and 1 of 640,000 pixels differ.
+- The cycle-track, transit and neighbourhood lines (`overlays/flatLines.ts`) use the same form: the cycle tracks 7.2 to 4.6 MB.
 
 ## On touch the page drops the streets its bridges were planned from (2026-12-26)
 

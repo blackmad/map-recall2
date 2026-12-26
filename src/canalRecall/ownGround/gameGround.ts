@@ -61,9 +61,10 @@ import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
 import { levelRing } from './rowLevels.js';
 import { modelBaseOf, modelRise } from './modelBases.js';
 import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
+import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
 import { cellTileGrid, type CellTile } from './cellTiles.js';
-import { inTouchRing, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM } from '../engine/worldStreamer.js';
+import { inTouchRing, inViewSector, residentRadius, TOUCH_SECTOR_KEEP_DEG, TOUCH_SECTOR_LOAD_DEG, TOUCH_SECTOR_STEP_DEG, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewHalfAngleDeg, viewReachM } from '../engine/worldStreamer.js';
 import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, FAR_STEP_M, type BuiltFar } from './farRing.js';
 import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
@@ -642,6 +643,10 @@ export class OwnGround {
   get farRadiusM(): number { return this.farRadius; }
   /** A `view` ring's extra reach ahead of the moving rider, metres (residency.ts touchAheadMarginM). */
   private aheadM = 0;
+  /** A `view` ring's heading (unit vector) and half angle at the last plan; null: the whole disc (`?groundSector=0`, no heading yet, or seen from above). */
+  private sector: { direction: Vec2; halfDeg: number; headingDeg: number } | null = null;
+  private headingDeg: number | null = null;
+  private readonly sectorOn = !/[?&]groundSector=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
   private readonly far = new Map<string, FarResident>();
   private readonly farPending = new Set<string>();
   /** Far blocks with nothing to draw (outside the extracts). */
@@ -815,6 +820,9 @@ export class OwnGround {
     this.host.repaint();
   }
 
+  /** The camera's heading, degrees clockwise from north; call before `update`. A `view` ring then holds what lies that way (worldStreamer.ts inViewSector). */
+  setHeading(deg: number | null | undefined): void { this.headingDeg = typeof deg === 'number' && Number.isFinite(deg) ? deg : null; }
+
   /** The rider's position (lng/lat) and the map zoom; call once per camera sync. */
   update(lngLat: LngLat, zoom: number, pitchDeg = 60, focus?: LngLat | null): void {
     // The first game update plans the whole ring (the hold asked only the first few, groundPrefetch.ts).
@@ -868,6 +876,13 @@ export class OwnGround {
       // The ahead margin follows the speed in steps, so a steady ride does not re-plan every frame.
       const ahead = this.lookAheadOn ? Math.round(touchAheadMarginM(this.motion.speed) / 50) * 50 : 0;
       if (ahead !== this.aheadM) { this.aheadM = ahead; this.residencyAt = null; }
+      const heading = this.sectorOn && pitchDeg > 20 ? this.headingDeg : null, was = this.sector;
+      if (heading === null) { if (was) { this.sector = null; this.residencyAt = null; } }
+      else if (!was || Math.abs(((heading - was.headingDeg) % 360 + 540) % 360 - 180) >= TOUCH_SECTOR_STEP_DEG) {
+        const a = heading * Math.PI / 180;
+        this.sector = { direction: [Math.sin(a), Math.cos(a)], halfDeg: viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h), headingDeg: heading };
+        this.residencyAt = null;
+      } else was.halfDeg = viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h);
     } else {
       reach = viewReachM(zoom, pitchDeg, lngLat[1]);
       radius = residentRadius(reach, this.opts.radiusM, this.opts.aerialRadiusM);
@@ -1028,6 +1043,10 @@ export class OwnGround {
       const rect = this.store.cellRect(key), d = this.rectDistance(rect, this.centre);
       const near: [number, number] = [Math.max(rect[0], Math.min(rect[2], x)), Math.max(rect[1], Math.min(rect[3], y))];
       if (view ? !inTouchRing(d, d > 1e-6 && direction ? ((near[0] - x) * direction[0] + (near[1] - y) * direction[1]) / d : 0, R, ahead) : d > R) continue;
+      if (view && this.sector && d > this.opts.radiusM) {
+        const { direction: looking, halfDeg } = this.sector, held = this.resident.has(key) || this.pending.has(key);
+        if (!inViewSector(rect, this.centre, looking, halfDeg + (held ? TOUCH_SECTOR_KEEP_DEG : TOUCH_SECTOR_LOAD_DEG), R + ahead)) continue;
+      }
       const own = dx === 0 && dy === 0, beside = Math.abs(dx) <= 1 && Math.abs(dy) <= 1;
       const fine = this.opts.groundNear === 'all' ? false : own || (this.opts.groundNear === 'block' && beside);
       out.push({ key, lod: d <= this.opts.nearM ? 0 : 1, detail: this.opts.detail === 'touch' && !fine ? 'touch' : 'full', d, rank: this.focus && inFocusBlock(key, this.focusCell) ? FOCUS_RANK_BASE + this.rectDistance(rect, this.focus) : direction ? aheadRankXY(this.centre, near, direction) : d });
@@ -1722,8 +1741,9 @@ export class OwnGround {
       g.setAttribute('position', new THREE.InterleavedBufferAttribute(shared, 3, 0));
       // A track's bed keeps its own uv (compactMesh UV_LAYERS: sleepers across, rails along the track).
       g.setAttribute('uv', p.uvs ? new THREE.BufferAttribute(p.uvs, 2) : new THREE.InterleavedBufferAttribute(shared, 2, 0));
-      g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3, true));
-      if (p.colors) g.setAttribute('color', new THREE.BufferAttribute(p.colors, 3, true));
+      // `?alignVertices=1`: on 4-byte steps (rendererShared/alignedAttribute.ts).
+      g.setAttribute('normal', alignedAttribute(THREE, p.normals, 3, true));
+      if (p.colors) g.setAttribute('color', alignedAttribute(THREE, p.colors, 3, true));
       if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
       g.setIndex(new THREE.BufferAttribute(p.indices, 1));
       const sphere = boundingSphereOf(p.positions);
