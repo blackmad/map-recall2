@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Bridges rest on their own quays",
+      "text": "Many bridges stand on two brick heads that reach out from the quay; 85 of them now have those heads, so the Hennetjesbrug no longer spans a canal twice too wide. Brick piers that don't exist are gone from more than 200 bridges, and the passage under the Muntsluis is open. Railings and stone edges run on from the bridge along the quay in one line: bridges with a step in the railing went from 56 to 10.",
+      "where": [
+        4.879192,
+        52.374404
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-hennetjesbrug-before.jpg",
+          "alt": "A thin bridge deck spans the whole canal with no brick beside it",
+          "caption": "Hennetjesbrug — Before",
+          "guard": {
+            "target": [
+              0.58,
+              0.38,
+              0.17,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hennetjesbrug-after.jpg",
+          "alt": "The bridge rests on two brick heads that stand out from the quay",
+          "caption": "Hennetjesbrug — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-muntsluis-passage-before.jpg",
+          "alt": "A wall and a brick pier close most of the passage",
+          "caption": "Under the Muntsluis — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.36,
+              0.45,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-muntsluis-passage-after.jpg",
+          "alt": "The passage runs through to the light on the other side",
+          "caption": "Under the Muntsluis — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemgracht-railing-before.jpg",
+          "alt": "The railing starts in the middle of the canal corner, with an open gap beside it",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.5,
+              0.2,
+              0.167
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemgracht-railing-after.jpg",
+          "alt": "The railing closes the corner and runs on along the quay",
+          "caption": "Bloemgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-leidsegracht-edge-before.jpg",
+          "alt": "The stone edge and the railing stop where the bridge meets the quay",
+          "caption": "Leidsegracht — Before",
+          "guard": {
+            "target": [
+              0.75,
+              0.2,
+              0.25,
+              0.11
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-leidsegracht-edge-after.jpg",
+          "alt": "The stone edge comes down to the quay in one line, and the railing goes with it",
+          "caption": "Leidsegracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The car showroom on the Meeuwenlaan",
       "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
       "where": [

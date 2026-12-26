@@ -58,6 +58,11 @@ Eight leaves stand for 1,600 species names (`leafOf`); the next worth drawing ar
 The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 
+## Fronts by the Bloemgracht bridge (P2, 2026-12-26)
+
+From 52.374404,4.879192 heading 89 the 2025 photo shows a business with a lettered cream ground floor and one with awnings right of the canal; the game draws homes.
+Two fronts on the left have their windows off centre, one with a darker strip. Reading: `scripts/whats-new/picture-reads/2026-12-26-bloemgracht-railing-after.json`.
+
 ## Hand-read shop fronts still drawn as a relief (P2, 2026-12-25) — HISTORY "Hand-read shop fronts draw as live fronts"
 
 59 of 291, listed with their reasons at the end of `storefrontLive.generated.ts`. About 22 hang on a name: the reading and the shop data name different businesses (Mamas & Tapas against

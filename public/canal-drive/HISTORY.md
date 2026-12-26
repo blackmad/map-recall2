@@ -17,6 +17,8 @@ Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and 
 - **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
 - **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
   and the land's edge was checked only 10 m from a bridge's faces, now 16.
+- **Kept clear:** `check:footbridge-ends` against main showed a longer railing and a raised stone edge lying across paths; the railing stops where a path's own middle passes through it (`wingFree`) and the
+  stone stays low there (`PATH_FREE_M`). A deck with a road under it keeps its own ends (Ringweg-Noord).
 - **Counted on 949 bridges:** stepped railings 56 to 10, places to see in behind a wall 38 to 22 (from 29 bridges to 18; from up to 7 m2 to slits under 1 m2, one bridge aside), railing
   24.7 to 25.2 km on the bridges themselves. `bridge-join-faults.ts` cuts walls at 0.6 m over the bridge's own water.
 
